@@ -43,3 +43,8 @@
 .woodcut-place { display: block; padding: 6px 12px 9px; color: #155d5d; font-size: 12px; font-weight: 700; }
 .woodcut-credit { inset-block-end: 8px; inset-inline-start: 12px; max-width: calc(100% - 24px); padding: 4px 9px; font-size: 10px; font-weight: 650; }
 .woodcut-note { inset-block-start: 58px; inset-inline-end: 12px; margin: 0; padding: 6px 9px; font-size: 12px; }
+
+.woodcut-map-credit {
+  display: block; padding: 0 9px 7px; color: #3b5957; font-size: 10px; line-height: 1.35;
+}
+.woodcut-map-credit a { color: inherit; }

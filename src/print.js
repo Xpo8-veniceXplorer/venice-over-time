@@ -3,7 +3,8 @@ import { modernStyle } from './modern.js'
 import './print.css'
 
 // Fractions of the uncropped Cleveland impression, measured on its 3400 × 1637 proof.
-const points = [
+/** @type {Array<[string, string, number, number]>} */
+const measured = [
   ['ponte-di-rialto', 'Ponte di Rialto', 1242, 628],
   ['arsenale', 'Arsenale', 2313, 957],
   ['piazza-san-marco', 'Piazza San Marco', 1250, 918],
@@ -11,7 +12,8 @@ const points = [
   ['basilica-di-san-marco', 'Basilica di San Marco', 1448, 899],
   ['palazzo-ducale', 'Palazzo Ducale', 1468, 945],
   ['san-giorgio-maggiore', 'San Giorgio Maggiore', 1618, 1318],
-].map(([id, name, x, y]) => ({id, name, x: x / 3400, y: y / 1637}))
+]
+const points = measured.map(([id, name, x, y]) => ({id, name, x: x / 3400, y: y / 1637}))
 
 const words = {
   en: {
@@ -46,16 +48,18 @@ export function mountPrint(container, {place, locale, onSelect}) {
       <summary>${t.locator}</summary>
       <div class="woodcut-map"></div>
       <a class="woodcut-place" target="_blank" rel="noreferrer"></a>
+      <small class="woodcut-map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></small>
     </details>
     <p class="woodcut-note" role="status" hidden></p>
     <a class="woodcut-credit" href="https://www.clevelandart.org/art/1949.565" target="_blank" rel="noreferrer">Jacopo de’ Barbari · Cleveland Museum of Art · CC0</a>`
   container.replaceChildren(root)
 
-  const plane = root.querySelector('.woodcut-plane')
-  const note = root.querySelector('.woodcut-note')
+  const plane = /** @type {HTMLDivElement} */ (root.querySelector('.woodcut-plane'))
+  const note = root.querySelector('p')
+  const buttons = root.querySelector('.woodcut-tools').querySelectorAll('button')
   const locator = root.querySelector('details')
-  const mapHost = root.querySelector('.woodcut-map')
-  const placeLink = root.querySelector('.woodcut-place')
+  const mapHost = locator.querySelector('div')
+  const placeLink = /** @type {HTMLAnchorElement} */ (locator.querySelector('.woodcut-place'))
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let selected = place
   let disposed = false
@@ -111,7 +115,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   }
 
   viewer.addOnceHandler('open', () => {
-    for (const button of root.querySelectorAll('.woodcut-tools button')) button.disabled = false
+    for (const button of buttons) button.disabled = false
     const image = viewer.world.getItemAt(0)
     for (const point of points) {
       const button = document.createElement('button')
@@ -132,22 +136,22 @@ export function mountPrint(container, {place, locale, onSelect}) {
   })
   viewer.addHandler('canvas-click', event => {
     const pin = event.originalTarget?.closest('[data-print-place]')
-    if (pin) {
+    if (pin instanceof HTMLButtonElement) {
       event.preventDefaultAction = true
       if (event.quick) onSelect(pin.dataset.printPlace)
     }
   })
   viewer.addHandler('animation', positionPins)
   viewer.addHandler('resize', positionPins)
-  viewer.addOnceHandler('tile-drawn', () => { root.querySelector('.woodcut-overview').hidden = true })
+  viewer.addOnceHandler('tile-drawn', () => { root.querySelector('img').hidden = true })
   viewer.addHandler('tile-load-failed', () => { printFailed = true; report() })
-  for (const button of root.querySelectorAll('[data-zoom]')) {
+  for (const button of buttons) {
     button.onclick = () => {
+      if (!button.dataset.zoom) { viewer.viewport.goHome(reduced); return }
       viewer.viewport.zoomBy(Number(button.dataset.zoom), null, reduced)
       viewer.viewport.applyConstraints(reduced)
     }
   }
-  root.querySelector('[data-fit]').onclick = () => viewer.viewport.goHome(reduced)
 
   function updateLocator() {
     const [lng, lat] = selected.coordinate
@@ -169,7 +173,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
       map = new gl.Map({
         container: mapHost, style: modernStyle(), center: selected.coordinate, zoom: 14.8,
         bearing: -13, pitch: 52, interactive: false, renderWorldCopies: false,
-        attributionControl: {compact: true},
+        attributionControl: false,
       })
       const dot = document.createElement('span')
       dot.className = 'woodcut-map-pin'
