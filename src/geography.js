@@ -1,0 +1,289 @@
+import maplibregl from 'maplibre-gl'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { insideFootprint } from './state.js'
+import { modernStyle, modernBounds } from './modern.js'
+
+// Every tile within a survey's declared bounds is published, including transparent
+// edge tiles. A 404 here is a missing release asset, so report it like other failures.
+maplibregl.addProtocol('survey', async ({ url }, { signal }) => {
+  const response = await fetch(url.slice('survey://'.length), { signal })
+  if (!response.ok)
+    throw new Error('Survey tile request failed: ' + response.status)
+  return {
+    data: await response.arrayBuffer(),
+    cacheControl: response.headers.get('Cache-Control'),
+    expires: response.headers.get('Expires'),
+  }
+})
+
+function historicalStyle(era) {
+  /** @type {import('maplibre-gl').StyleSpecification} */
+  const style = {
+    version: 8,
+    sources: {},
+    layers: [
+      {
+        id: 'outside-sheet',
+        type: 'background',
+        paint: { 'background-color': '#e7e1d3' },
+      },
+    ],
+  }
+  style.sources.survey = {
+    type: 'raster',
+    tiles: era.tiles.map((path) => 'survey://' + path),
+    tileSize: 256,
+    bounds: era.bounds,
+    minzoom: era.minzoom,
+    maxzoom: era.maxzoom,
+  }
+  style.layers.push({
+    id: 'survey',
+    type: 'raster',
+    source: 'survey',
+    paint: { 'raster-fade-duration': 0 },
+  })
+  return style
+}
+
+export function mountMap(
+  host,
+  { state, era, places, onSelect, onCamera, onStatus, locale },
+) {
+  const base = document.createElement('div')
+  const overlay = document.createElement('div')
+  const pins = document.createElement('div')
+  base.className = 'map-surface'
+  overlay.className = 'map-surface survey-map'
+  pins.className = 'pins'
+  host.replaceChildren(base, overlay, pins)
+  let view = state.view
+  let current = era
+  let selected = state.place
+  let comparison
+  let split = state.split
+  let failed = false
+  let baseFailed = false
+  let primaryContextLost = false
+  const options = {
+    ...state.camera,
+    minZoom: 11,
+    maxZoom: 18,
+    maxPitch: 60,
+    renderWorldCopies: false,
+    maxBounds: [
+      [modernBounds[0], modernBounds[1]],
+      [modernBounds[2], modernBounds[3]],
+    ],
+    attributionControl: false,
+    dragRotate: true,
+    pitchWithRotate: true,
+    locale: locale === 'it' ? { 'Map.Title': 'Mappa di Venezia' } : {},
+  }
+  const primary = new maplibregl.Map({
+    ...options,
+    container: base,
+    style: view === 'historic' ? historicalStyle(era) : modernStyle(),
+  })
+  const camera = () => ({
+    center: primary.getCenter().toArray(),
+    zoom: primary.getZoom(),
+    bearing: primary.getBearing(),
+    pitch: primary.getPitch(),
+  })
+  function status() {
+    const [lng, lat] = primary.getCenter().toArray()
+    const b = current.bounds
+    const outside = current.footprint
+      ? !insideFootprint([lng, lat], current.footprint)
+      : b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3])
+    onStatus(
+      baseFailed || primaryContextLost
+        ? 'baseFailed'
+        : failed
+          ? 'failed'
+          : view !== 'today' && outside
+            ? 'outside'
+            : '',
+    )
+  }
+  function surveyFailure() {
+    if (failed || view === 'today') return
+    failed = true
+    if (view === 'historic') primary.setStyle(modernStyle(), { diff: false })
+    else overlay.hidden = true
+    status()
+  }
+  function observe(map) {
+    map.on('error', (e) => {
+      if (e.sourceId === 'survey') {
+        surveyFailure()
+      } else if (e.sourceId === 'venice') {
+        baseFailed = true
+        status()
+      }
+    })
+    map.on('webglcontextlost', () => {
+      if (map !== primary) surveyFailure()
+      else {
+        primaryContextLost = true
+        status()
+      }
+    })
+    if (map === primary) {
+      map.on('webglcontextrestored', () => {
+        primaryContextLost = false
+        status()
+      })
+    }
+  }
+  observe(primary)
+  const markers = places.map((place) => {
+    const pin = document.createElement('button')
+    pin.type = 'button'
+    pin.className = 'pin'
+    pin.setAttribute('aria-label', place.name)
+    pin.title = place.name
+    const dot = document.createElement('span')
+    dot.className = 'pin-dot'
+    const label = document.createElement('span')
+    label.className = 'pin-name'
+    label.textContent = place.name
+    pin.append(dot, label)
+    pin.addEventListener('click', () => onSelect(place.id))
+    pins.append(pin)
+    return { place, pin }
+  })
+  function positionPins() {
+    const seen = []
+    const sorted = markers
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(b.place.id === selected) - Number(a.place.id === selected),
+      )
+    for (const { place, pin } of sorted) {
+      const { x, y } = primary.project(place.coordinate)
+      const active = place.id === selected
+      pin.classList.toggle('selected', active)
+      pin.hidden =
+        x < 0 ||
+        y < 0 ||
+        x > host.clientWidth ||
+        y > host.clientHeight ||
+        seen.some((point) => Math.hypot(x - point.x, y - point.y) < 41)
+      if (!pin.hidden) {
+        seen.push({ x, y })
+        pin.style.left = x + 'px'
+        pin.style.top = y + 'px'
+      }
+    }
+  }
+  function applySplit(value) {
+    split = value
+    overlay.style.clipPath = 'inset(0 ' + (100 - split) + '% 0 0)'
+  }
+  function configureComparison() {
+    if (comparison && view === 'split') {
+      comparison.setStyle(historicalStyle(current), { diff: true })
+      overlay.hidden = false
+      return
+    }
+    if (comparison) comparison.remove()
+    comparison = undefined
+    overlay.hidden = view !== 'split'
+    if (view === 'split') {
+      try {
+        comparison = new maplibregl.Map({
+          ...options,
+          ...camera(),
+          container: overlay,
+          style: historicalStyle(current),
+          interactive: false,
+          canvasContextAttributes: { antialias: false },
+        })
+      } catch {
+        overlay.replaceChildren()
+        surveyFailure()
+        return
+      }
+      comparison.getCanvas().tabIndex = -1
+      overlay.setAttribute('aria-hidden', 'true')
+      observe(comparison)
+      applySplit(split)
+    }
+  }
+  primary.on('move', () => {
+    comparison?.jumpTo(camera())
+    positionPins()
+    onCamera(camera(), false)
+  })
+  primary.on('moveend', () => {
+    onCamera(camera(), true)
+    status()
+  })
+  configureComparison()
+  const observer = new ResizeObserver(() => {
+    primary.resize()
+    comparison?.resize()
+    positionPins()
+  })
+  observer.observe(host)
+  positionPins()
+  return {
+    update(next, nextEra) {
+      const previous = view
+      const eraChanged = current.id !== nextEra.id
+      view = next.view
+      current = nextEra
+      selected = next.place
+      if (previous !== view || eraChanged) {
+        failed = false
+        if (view === 'historic' || previous === 'historic')
+          primary.setStyle(
+            view === 'historic' ? historicalStyle(current) : modernStyle(),
+            { diff: false },
+          )
+        configureComparison()
+      }
+      applySplit(next.split)
+      positionPins()
+      status()
+    },
+    move: (next) => primary.jumpTo(next),
+    control(action) {
+      const c = camera()
+      const changes = {
+        left: { bearing: c.bearing - 15 },
+        right: { bearing: c.bearing + 15 },
+        up: { pitch: Math.min(60, c.pitch + 10) },
+        down: { pitch: Math.max(0, c.pitch - 10) },
+        north: { bearing: 0 },
+        flat: { pitch: 0 },
+        in: { zoom: c.zoom + 0.5 },
+        out: { zoom: c.zoom - 0.5 },
+      }
+      if (changes[action]) primary.jumpTo(changes[action])
+    },
+    retrySurvey() {
+      if (!failed || baseFailed || primaryContextLost) return false
+      failed = false
+      if (view === 'historic')
+        primary.setStyle(historicalStyle(current), { diff: false })
+      else {
+        comparison?.remove()
+        comparison = undefined
+        configureComparison()
+      }
+      status()
+      return true
+    },
+    applySplit,
+    destroy() {
+      observer.disconnect()
+      comparison?.remove()
+      primary.remove()
+      host.replaceChildren()
+    },
+  }
+}

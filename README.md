@@ -1,5 +1,36 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# Venice Over Time
 
-# vx-interactive-old-map
+A standalone, bilingual atlas of Venice based on the Pocket design. Open the English or Italian viewer, select a landmark, and move through eight editions while keeping the same camera. Share copies the place, edition, comparison setting and camera into a link.
 
-Created in [T3 Code](https://t3.codes).
+## Run locally
+
+Use Node.js 22.12 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. English is at `/` and Italian at `/it/`. Both routes include the complete dated landmark index in their HTML. The viewer serves its map tiles, print, fonts and content locally.
+
+## Collection
+
+The 1500 woodcut has seven identified positions and a modern locator. Five registered plans cover c. 1729, 1846, c. 1863, c. 1886 and 1913. A Landsat image records Venice on 17 September 1997. The modern basemap uses the 15 November 2026 OpenFreeMap extract. Fifty places across the six sestieri and Giudecca have 104 dated observations with citations in English and Italian.
+
+Historic comparisons are appropriate at district scale. The five plan registrations have 90th-percentile held-out errors of 37–92 m. The Landsat scene has 30 m pixels. Each edition provides its own coverage, credit, rights, and accuracy notes. Place markers locate the modern site. When an observation comes from a different year, the card gives its date. The stories and translations have not received independent specialist signoff.
+
+## Verify and publish
+
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run preview
+```
+
+To run the browser suite with a local Chrome installation, set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. The build validates source records, footprints, tile availability and bilingual observations. Serve the contents of `dist/` at the root of a static host. Preserve its directories and serve both language index files. Publish the complete build together. A previous build or Git revision reproduces the previous collection.
+
+See the source records and control points in [scripts/surveys](scripts/surveys/), the [woodcut release notes](docs/woodcut-1500.md), and the [modern basemap credits](public/modern/CREDITS.txt). The [original plan](docs/venice-over-time-plan.md) and [Pocket mockup](mockups/04-pocket.html) describe the design and its wider vX integration.

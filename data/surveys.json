@@ -1,0 +1,626 @@
+[
+  {
+    "id": "c1729",
+    "label": "c. 1729",
+    "year": 1729,
+    "title": "Ughi",
+    "credit": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia. Library of Congress, Geography and Map Division, World Digital Library.",
+    "url": "https://www.loc.gov/item/2006629148/",
+    "rights": "World Digital Library collection. No known restrictions on use or reuse.",
+    "depiction": "Surveyed c. 1729",
+    "publication": "Published c. 1729",
+    "depictionIt": "Rilievo del 1729 circa",
+    "publicationIt": "Pubblicata nel 1729 circa",
+    "rightsIt": "World Digital Library. Nessuna restrizione nota su uso e riutilizzo.",
+    "registration": {
+      "checkpoints": 13,
+      "medianMeters": 35,
+      "p90Meters": 68,
+      "maxMeters": 82
+    },
+    "accuracy": "District-scale alignment. At 13 held-out points, 90% of offsets were within 68 m.",
+    "accuracyIt": "Confronto a scala di quartiere. Su 13 punti indipendenti, il 90% degli scarti è entro 68 m.",
+    "footprint": [
+      [
+        12.3097114,
+        45.4311689
+      ],
+      [
+        12.3148724,
+        45.4376552
+      ],
+      [
+        12.3160199,
+        45.4400442
+      ],
+      [
+        12.3168927,
+        45.4455293
+      ],
+      [
+        12.318465,
+        45.4480618
+      ],
+      [
+        12.3213824,
+        45.4484846
+      ],
+      [
+        12.3244998,
+        45.4480969
+      ],
+      [
+        12.325743,
+        45.4497092
+      ],
+      [
+        12.3369212,
+        45.4467036
+      ],
+      [
+        12.3467271,
+        45.4403545
+      ],
+      [
+        12.3596287,
+        45.4378452
+      ],
+      [
+        12.3621397,
+        45.4352538
+      ],
+      [
+        12.3615686,
+        45.4316639
+      ],
+      [
+        12.3588486,
+        45.4262801
+      ],
+      [
+        12.3461901,
+        45.4266432
+      ],
+      [
+        12.3451717,
+        45.4257545
+      ],
+      [
+        12.3415645,
+        45.4244411
+      ],
+      [
+        12.3372477,
+        45.4225718
+      ],
+      [
+        12.3263885,
+        45.42299
+      ],
+      [
+        12.3174337,
+        45.4252735
+      ],
+      [
+        12.3176559,
+        45.4282781
+      ],
+      [
+        12.3187265,
+        45.4294954
+      ]
+    ],
+    "bounds": [
+      12.309711358214685,
+      45.422571794578424,
+      12.3621397192222,
+      45.449709172180114
+    ],
+    "assetVersion": 1,
+    "minzoom": 11,
+    "maxzoom": 16,
+    "tiles": [
+      "/maps/v1/c1729/{z}/{x}/{y}.webp"
+    ],
+    "thumbnail": "/maps/v1/c1729/thumbnail.webp"
+  },
+  {
+    "id": "1846",
+    "label": "1846",
+    "year": 1846,
+    "title": "Pianta della R. città",
+    "credit": "Pianta della R. città di Venezia, 1846. Norman B. Leventhal Map & Education Center, Boston Public Library.",
+    "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "rights": "Boston Public Library identifies this scan as having no known restrictions on use.",
+    "rightsIt": "La Boston Public Library non indica restrizioni note per questa riproduzione.",
+    "depiction": "Revised through 1846, according to the map inscription.",
+    "depictionIt": "Riveduta fino al 1846, secondo l’iscrizione.",
+    "publication": "Published 1846",
+    "publicationIt": "Pubblicata nel 1846",
+    "registration": {
+      "checkpoints": 16,
+      "medianMeters": 24,
+      "p90Meters": 37,
+      "maxMeters": 67
+    },
+    "accuracy": "District-scale alignment. At 16 held-out points, 90% of offsets were within 37 m.",
+    "accuracyIt": "Confronto a scala di quartiere. Su 16 punti indipendenti, il 90% degli scarti è entro 37 m.",
+    "footprint": [
+      [
+        12.3090322,
+        45.4312746
+      ],
+      [
+        12.3098944,
+        45.4326526
+      ],
+      [
+        12.3133156,
+        45.4367897
+      ],
+      [
+        12.3146906,
+        45.4398365
+      ],
+      [
+        12.3152673,
+        45.445033
+      ],
+      [
+        12.3181568,
+        45.4485933
+      ],
+      [
+        12.3211054,
+        45.4484073
+      ],
+      [
+        12.3256165,
+        45.4495102
+      ],
+      [
+        12.3353544,
+        45.4471318
+      ],
+      [
+        12.3472184,
+        45.4398085
+      ],
+      [
+        12.358837,
+        45.437755
+      ],
+      [
+        12.3622159,
+        45.435114
+      ],
+      [
+        12.3614967,
+        45.4321901
+      ],
+      [
+        12.3580438,
+        45.4266522
+      ],
+      [
+        12.3458458,
+        45.4256654
+      ],
+      [
+        12.3398256,
+        45.4238395
+      ],
+      [
+        12.3378239,
+        45.4225373
+      ],
+      [
+        12.3258322,
+        45.4228055
+      ],
+      [
+        12.3165683,
+        45.4251684
+      ],
+      [
+        12.3168334,
+        45.4284712
+      ],
+      [
+        12.3159563,
+        45.429901
+      ]
+    ],
+    "bounds": [
+      12.309032183829714,
+      45.42253729234241,
+      12.3622159418764,
+      45.449510199849975
+    ],
+    "assetVersion": 1,
+    "minzoom": 11,
+    "maxzoom": 16,
+    "tiles": [
+      "/maps/v1/1846/{z}/{x}/{y}.webp"
+    ],
+    "thumbnail": "/maps/v1/1846/thumbnail.webp"
+  },
+  {
+    "id": "c1863",
+    "label": "c. 1863",
+    "year": 1863,
+    "title": "Ettling",
+    "credit": "Theodor Ettling, Venice (Venezia), Weekly Dispatch Atlas, c. 1863. Norman B. Leventhal Map & Education Center, Boston Public Library.",
+    "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "rights": "Boston Public Library identifies this scan as having no known restrictions on use.",
+    "rightsIt": "La Boston Public Library non indica restrizioni note per questa riproduzione.",
+    "depiction": "Atlas depiction c. 1863; survey date unknown.",
+    "depictionIt": "Rappresentazione del 1863 circa; data del rilievo sconosciuta.",
+    "publication": "Published c. 1863",
+    "publicationIt": "Pubblicata nel 1863 circa",
+    "registration": {
+      "checkpoints": 16,
+      "medianMeters": 27,
+      "p90Meters": 92,
+      "maxMeters": 94
+    },
+    "accuracy": "District-scale alignment. At 16 held-out points, 90% of offsets were within 92 m.",
+    "accuracyIt": "Confronto a scala di quartiere. Su 16 punti indipendenti, il 90% degli scarti è entro 92 m.",
+    "footprint": [
+      [
+        12.309274,
+        45.4480358
+      ],
+      [
+        12.3099189,
+        45.4480031
+      ],
+      [
+        12.3155826,
+        45.4446989
+      ],
+      [
+        12.3170118,
+        45.4452796
+      ],
+      [
+        12.3186202,
+        45.4477158
+      ],
+      [
+        12.3212534,
+        45.4471906
+      ],
+      [
+        12.3254032,
+        45.4494398
+      ],
+      [
+        12.3328159,
+        45.4479801
+      ],
+      [
+        12.3358751,
+        45.4467485
+      ],
+      [
+        12.347531,
+        45.4399406
+      ],
+      [
+        12.3591653,
+        45.4373812
+      ],
+      [
+        12.3619925,
+        45.4358696
+      ],
+      [
+        12.3611247,
+        45.431739
+      ],
+      [
+        12.3594363,
+        45.4268823
+      ],
+      [
+        12.3473553,
+        45.4259554
+      ],
+      [
+        12.3387472,
+        45.4234557
+      ],
+      [
+        12.3336432,
+        45.423267
+      ],
+      [
+        12.3256119,
+        45.4239718
+      ],
+      [
+        12.3178399,
+        45.4253502
+      ],
+      [
+        12.3171174,
+        45.4289016
+      ],
+      [
+        12.3101884,
+        45.4315403
+      ],
+      [
+        12.3112708,
+        45.4340653
+      ],
+      [
+        12.3154799,
+        45.4393536
+      ],
+      [
+        12.3149521,
+        45.4430997
+      ],
+      [
+        12.309174,
+        45.4474176
+      ]
+    ],
+    "bounds": [
+      12.309173986833486,
+      45.423267014247244,
+      12.361992455528792,
+      45.44943977561381
+    ],
+    "assetVersion": 1,
+    "minzoom": 11,
+    "maxzoom": 16,
+    "tiles": [
+      "/maps/v1/c1863/{z}/{x}/{y}.webp"
+    ],
+    "thumbnail": "/maps/v1/c1863/thumbnail.webp"
+  },
+  {
+    "id": "c1886",
+    "label": "c. 1886",
+    "year": 1886,
+    "title": "Wagner & Debes",
+    "credit": "Wagner & Debes, Venezia. Library of Congress, Geography and Map Division, World Digital Library.",
+    "url": "https://www.loc.gov/item/2001620482/",
+    "rights": "World Digital Library collection. No known restrictions on use or reuse.",
+    "rightsIt": "World Digital Library. Nessuna restrizione nota su uso e riutilizzo.",
+    "depiction": "Guidebook depiction c. 1886; survey date unknown.",
+    "depictionIt": "Guida del 1886 circa; data del rilievo sconosciuta.",
+    "publication": "Published c. 1886",
+    "publicationIt": "Pubblicata nel 1886 circa",
+    "registration": {
+      "checkpoints": 16,
+      "medianMeters": 30,
+      "p90Meters": 63,
+      "maxMeters": 76
+    },
+    "accuracy": "District-scale alignment. At 16 held-out points, 90% of offsets were within 63 m.",
+    "accuracyIt": "Confronto a scala di quartiere. Su 16 punti indipendenti, il 90% degli scarti è entro 63 m.",
+    "footprint": [
+      [
+        12.3078772,
+        45.4475363
+      ],
+      [
+        12.3170118,
+        45.4475864
+      ],
+      [
+        12.3169997,
+        45.4497784
+      ],
+      [
+        12.3490612,
+        45.4500506
+      ],
+      [
+        12.3492822,
+        45.4401874
+      ],
+      [
+        12.3533924,
+        45.4383313
+      ],
+      [
+        12.3615279,
+        45.4384004
+      ],
+      [
+        12.3617672,
+        45.4260683
+      ],
+      [
+        12.3599922,
+        45.4260533
+      ],
+      [
+        12.3581266,
+        45.4267776
+      ],
+      [
+        12.3457623,
+        45.4256035
+      ],
+      [
+        12.3376795,
+        45.4231773
+      ],
+      [
+        12.3286558,
+        45.4231281
+      ],
+      [
+        12.3200531,
+        45.4240967
+      ],
+      [
+        12.3136015,
+        45.4248095
+      ],
+      [
+        12.3080649,
+        45.4309026
+      ]
+    ],
+    "bounds": [
+      12.307877162076664,
+      45.423128098441836,
+      12.361767189175595,
+      45.45005056570938
+    ],
+    "assetVersion": 1,
+    "minzoom": 11,
+    "maxzoom": 16,
+    "tiles": [
+      "/maps/v1/c1886/{z}/{x}/{y}.webp"
+    ],
+    "thumbnail": "/maps/v1/c1886/thumbnail.webp"
+  },
+  {
+    "id": "1913",
+    "label": "1913",
+    "year": 1913,
+    "title": "Baedeker",
+    "credit": "Wagner & Debes, Venezia, Baedeker’s Northern Italy, 1913. Perry-Castañeda Library Map Collection, University of Texas Libraries.",
+    "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "rights": "Public domain. Source scan from the Perry-Castañeda Library Map Collection.",
+    "rightsIt": "Pubblico dominio. Riproduzione della Perry-Castañeda Library Map Collection.",
+    "depiction": "Guidebook depiction, 1913 edition; survey date unknown.",
+    "depictionIt": "Guida del 1913; data del rilievo sconosciuta.",
+    "publication": "Published 1913",
+    "publicationIt": "Pubblicata nel 1913",
+    "registration": {
+      "checkpoints": 16,
+      "medianMeters": 29,
+      "p90Meters": 71,
+      "maxMeters": 80
+    },
+    "accuracy": "District-scale alignment. At 16 held-out points, 90% of offsets were within 71 m.",
+    "accuracyIt": "Confronto a scala di quartiere. Su 16 punti indipendenti, il 90% degli scarti è entro 71 m.",
+    "footprint": [
+      [
+        12.3079069,
+        45.4472791
+      ],
+      [
+        12.3170136,
+        45.4473769
+      ],
+      [
+        12.3169431,
+        45.4500332
+      ],
+      [
+        12.3494349,
+        45.4503819
+      ],
+      [
+        12.3497048,
+        45.4402216
+      ],
+      [
+        12.3534651,
+        45.4383716
+      ],
+      [
+        12.3613726,
+        45.4384565
+      ],
+      [
+        12.3617479,
+        45.4243217
+      ],
+      [
+        12.3530269,
+        45.423817
+      ],
+      [
+        12.3332784,
+        45.4235501
+      ],
+      [
+        12.3279193,
+        45.4234925
+      ],
+      [
+        12.3181184,
+        45.4241272
+      ],
+      [
+        12.3124413,
+        45.4247514
+      ],
+      [
+        12.3078813,
+        45.4313064
+      ]
+    ],
+    "bounds": [
+      12.307881313869416,
+      45.423492543901745,
+      12.361747914799906,
+      45.450381935492736
+    ],
+    "assetVersion": 1,
+    "minzoom": 11,
+    "maxzoom": 16,
+    "tiles": [
+      "/maps/v1/1913/{z}/{x}/{y}.webp"
+    ],
+    "thumbnail": "/maps/v1/1913/thumbnail.webp"
+  },
+  {
+    "id": "1997",
+    "year": 1997,
+    "label": "1997",
+    "title": "Landsat 5",
+    "credit": "Landsat 5 Thematic Mapper. Landsat image courtesy of the U.S. Geological Survey.",
+    "url": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LT05_L2SP_191029_19970917_02_T1_SR",
+    "rights": "USGS Landsat data are in the public domain.",
+    "rightsIt": "I dati Landsat dell’USGS sono di pubblico dominio.",
+    "depiction": "Captured 17 September 1997",
+    "depictionIt": "Acquisizione del 17 settembre 1997",
+    "publication": "Landsat Collection 2, Level 2",
+    "publicationIt": "Landsat Collection 2, Level 2",
+    "accuracy": "30 m Landsat pixels show the urban footprint and lagoon. Individual buildings and small canals are below this scale.",
+    "accuracyIt": "I pixel Landsat da 30 m mostrano il tessuto urbano e la laguna. Edifici singoli e piccoli canali non sono distinguibili a questa scala.",
+    "footprint": [
+      [
+        12.28,
+        45.466
+      ],
+      [
+        12.382,
+        45.466
+      ],
+      [
+        12.382,
+        45.407
+      ],
+      [
+        12.28,
+        45.407
+      ]
+    ],
+    "bounds": [
+      12.280000000000001,
+      45.407,
+      12.382000000000033,
+      45.465999999999994
+    ],
+    "assetVersion": 1,
+    "minzoom": 11,
+    "maxzoom": 13,
+    "tiles": [
+      "/maps/v1/1997/{z}/{x}/{y}.webp"
+    ],
+    "thumbnail": "/maps/v1/1997/thumbnail.webp"
+  }
+]

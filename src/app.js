@@ -1,0 +1,411 @@
+import '@fontsource-variable/plus-jakarta-sans'
+import './style.css'
+import { copy } from './copy.js'
+import { editions, places, nearestObservation, normalized } from './catalog.js'
+import { escape as h, icon, illustration, placeIcon } from './template.js'
+import { readState, stateURL } from './state.js'
+
+const locale = document.documentElement.lang
+const t = copy[locale]
+const eras = editions(locale)
+const $ = (id) => document.getElementById(id)
+const nextControl = /** @type {HTMLButtonElement} */ ($('next'))
+const prevControl = /** @type {HTMLButtonElement} */ ($('prev'))
+const infoControl = /** @type {HTMLDialogElement} */ ($('info'))
+const queryControl = /** @type {HTMLInputElement} */ ($('query'))
+const scrubControl = /** @type {HTMLInputElement} */ ($('scrub'))
+const dateControl = /** @type {HTMLSelectElement} */ ($('date'))
+const findEra = () => eras.find((era) => era.id === state.era)
+const findPlace = () => places.find((place) => place.id === state.place)
+let state = readState(location.search, eras, places)
+let map,
+  print,
+  revision = 0,
+  ignoreMove = false
+let listOpen = false,
+  expanded = false,
+  scrubbing = false
+const small = matchMedia('(max-width: 760px)')
+const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
+function cameraReadout() {
+  $('angles').textContent =
+    Math.round(state.camera.pitch) + '° / ' + heading() + '°'
+  $('angles').setAttribute(
+    'aria-label',
+    t.tilt +
+      ' ' +
+      Math.round(state.camera.pitch) +
+      '°, ' +
+      t.heading +
+      ' ' +
+      heading() +
+      '°',
+  )
+  const needle = document.querySelector('.compass').querySelector('i')
+  needle.style.transform = 'rotate(' + -state.camera.bearing + 'deg)'
+}
+function url() {
+  return stateURL(state, location.href)
+}
+function record(push) {
+  const link = url()
+  if (link.href !== location.href)
+    history[push ? 'pushState' : 'replaceState'](null, '', link)
+  link.pathname = locale === 'en' ? '/it/' : '/'
+  $('lang').setAttribute('href', link.href)
+}
+function setList(open) {
+  listOpen = open
+  $('app').classList.toggle('list-open', open)
+  $('places-toggle').setAttribute('aria-expanded', String(open))
+  if (open) queryControl.focus()
+}
+function setSheet(open) {
+  expanded = open
+  $('app').classList.toggle('sheet-open', open)
+  $('peek').setAttribute('aria-expanded', String(!small.matches || open))
+}
+function placeList() {
+  const term = normalized(queryControl.value.trim())
+  const matches = places.filter((p) =>
+    normalized([p.name, p.district, ...p.aliases].join(' ')).includes(term),
+  )
+  $('count').textContent = String(matches.length)
+  $('place-list').innerHTML =
+    matches
+      .map(
+        (p) =>
+          `<button data-place="${h(p.id)}" aria-pressed="${p.id === state.place}"><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small></span></button>`,
+      )
+      .join('') || '<p>' + t.empty + '</p>'
+}
+function citations(observation) {
+  return `<a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>`
+}
+function renderStory() {
+  const p = findPlace(),
+    era = findEra()
+  const closest = nearestObservation(p, era.year)
+  const exact = closest.year === era.year
+  $('peek').innerHTML =
+    `<span class="grab"></span><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
+  const hero =
+    p.id === 'ponte-di-rialto' && closest.year >= 1591
+      ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
+      : ''
+  $('story').innerHTML =
+    `<header><p>${h(p.district)}</p><h2>${h(p.name)}</h2></header>
+    <section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
+    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
+    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    <button class="notes" data-info>${icon('info')}${t.notes}</button>`
+}
+function divider(value) {
+  state.split = Math.max(5, Math.min(95, value))
+  $('divider').style.left = state.split + '%'
+  $('divider').setAttribute('aria-valuenow', String(Math.round(state.split)))
+  map?.applySplit(state.split)
+}
+function mapStatus(code) {
+  const fallback = code === 'failed'
+  $('divider').hidden = state.view !== 'split' || fallback
+  $('historic-tag').hidden =
+    !['split', 'historic'].includes(state.view) || fallback
+  $('today-tag').hidden = !['today', 'split'].includes(state.view) && !fallback
+  $('map-status').hidden = !code
+  $('map-status').innerHTML = code
+    ? h(t[code]) +
+      (code === 'outside'
+        ? ''
+        : ' <button data-retry>' +
+          t.retry +
+          '</button> <a href="#reader">' +
+          t.reader +
+          '</a>')
+    : ''
+}
+async function renderMap() {
+  const currentRevision = ++revision
+  const era = findEra()
+  const pictorial = era.mode === 'print'
+  $('print').hidden = !pictorial
+  $('geography').hidden = pictorial
+  $('tools').hidden = pictorial
+  $('app').classList.toggle('pictorial', pictorial)
+  mapStatus('')
+  try {
+    if (pictorial) {
+      map?.destroy()
+      map = undefined
+      if (print) {
+        print.update(findPlace())
+        return
+      }
+      const { mountPrint } = await import('./print.js')
+      if (currentRevision !== revision) return
+      print = mountPrint($('print'), {
+        place: findPlace(),
+        locale,
+        onSelect: selectPlace,
+      })
+    } else {
+      print?.destroy()
+      print = undefined
+      if (map) {
+        map.update(state, era)
+        return
+      }
+      const { mountMap } = await import('./geography.js')
+      if (currentRevision !== revision) return
+      map = mountMap($('geography'), {
+        state,
+        era,
+        places,
+        locale,
+        onSelect: selectPlace,
+        onStatus: mapStatus,
+        onCamera(camera, end) {
+          if (ignoreMove) return
+          state.camera = camera
+          cameraReadout()
+          if (end && !scrubbing) record(false)
+        },
+      })
+    }
+  } catch (err) {
+    console.error(err)
+    if (currentRevision === revision) mapStatus('baseFailed')
+  }
+}
+function refresh() {
+  const era = findEra(),
+    i = eras.indexOf(era)
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.toggleAttribute('disabled', era.mode !== 'survey')
+    button.setAttribute(
+      'aria-pressed',
+      String(button.getAttribute('data-mode') === state.view),
+    )
+  }
+  for (const chip of $('chips').children)
+    chip.setAttribute(
+      'aria-pressed',
+      String(chip.getAttribute('data-era') === era.id),
+    )
+  const strip = $('chips'),
+    chip = /** @type {HTMLButtonElement} */ (strip.children[i])
+  strip.scrollLeft =
+    chip.offsetLeft -
+    strip.offsetLeft -
+    (strip.clientWidth - chip.offsetWidth) / 2
+  dateControl.value = era.id
+  scrubControl.value = String(i)
+  scrubControl.setAttribute('aria-valuetext', era.label)
+  prevControl.disabled = !i
+  nextControl.disabled = i === eras.length - 1
+  $('historic-tag').textContent = era.label + ' · ' + era.title
+  $('survey-credit').hidden = state.view === 'today' || era.mode === 'print'
+  $('survey-credit').innerHTML =
+    icon('info') + '<span>' + h(era.credit) + '</span>'
+  if (era.mode === 'survey') {
+    const scale = document.createElement('strong')
+    scale.textContent =
+      locale === 'it' ? 'Scala di quartiere' : 'District scale'
+    $('survey-credit').prepend(scale)
+  }
+  $('survey-credit').title =
+    (locale === 'it' ? era.accuracyIt : era.accuracy) || era.title
+  divider(state.split)
+  renderStory()
+  placeList()
+  cameraReadout()
+  setSheet(expanded)
+  renderMap()
+}
+function chooseEra(id, preview = false) {
+  if (!eras.some((era) => era.id === id)) return
+  const prior = state.view
+  state.era = id
+  const era = findEra()
+  state.view =
+    era.mode === 'survey'
+      ? ['historic', 'today', 'split'].includes(prior) && prior !== 'today'
+        ? prior
+        : 'split'
+      : era.mode
+  if (!preview) record(true)
+  refresh()
+}
+function selectPlace(id) {
+  const p = places.find((place) => place.id === id)
+  if (!p) return
+  state.place = id
+  if (state.view !== 'print')
+    state.camera = { ...state.camera, center: p.coordinate }
+  record(true)
+  ignoreMove = true
+  map?.move(state.camera)
+  ignoreMove = false
+  setList(false)
+  setSheet(false)
+  refresh()
+}
+function info() {
+  const era = findEra()
+  $('dialog-content').innerHTML =
+    `<h2>${t.notes}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
+    <p>${h((locale === 'it' ? era.depictionIt : era.depiction) || era.depiction || '')} · ${h((locale === 'it' ? era.publicationIt : era.publication) || era.publication || era.label)}</p>
+    <p><a href="${h(era.url)}">${h(era.credit)}</a></p>
+    ${era.accuracy ? '<h4>' + t.registration + '</h4><p>' + h(locale === 'it' ? era.accuracyIt || era.accuracy : era.accuracy) + ' ' + t.coverage + '</p>' : ''}
+    <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
+  infoControl.showModal()
+}
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return
+  const button = event.target.closest('button')
+  if (!button) return
+  if (button.dataset.place && button.closest('#place-list')) {
+    const keyboard = event.detail === 0
+    selectPlace(button.dataset.place)
+    if (keyboard) {
+      const target = small.matches
+        ? $('peek')
+        : $('place-list').querySelector('button[aria-pressed="true"]')
+      if (target instanceof HTMLElement) target.focus()
+    }
+    return
+  }
+  if (button.dataset.era) return chooseEra(button.dataset.era)
+  if (button.dataset.mode) {
+    state.view = button.dataset.mode
+    record(true)
+    refresh()
+    return
+  }
+  if (button.dataset.camera === 'fit')
+    return map?.move({ center: findPlace().coordinate })
+  if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.hasAttribute('data-info')) return info()
+  if (button.hasAttribute('data-retry')) {
+    if (map?.retrySurvey()) return
+    map?.destroy()
+    map = undefined
+    renderMap()
+    return
+  }
+  if (button.classList.contains('dismiss')) return infoControl.close()
+  if (button.classList.contains('mobile-close')) {
+    setList(false)
+    $('places-toggle').focus()
+  }
+})
+$('places-toggle').onclick = () => setList(!listOpen)
+queryControl.oninput = placeList
+$('peek').onclick = () => {
+  setSheet(!expanded)
+  renderStory()
+}
+let startY
+$('peek').onpointerdown = (e) => {
+  startY = e.clientY
+  $('peek').setPointerCapture(e.pointerId)
+}
+$('peek').onpointerup = (e) => {
+  if (Math.abs(e.clientY - startY) < 25) return
+  setSheet(e.clientY < startY)
+  renderStory()
+  $('peek').addEventListener('click', (e) => e.stopImmediatePropagation(), {
+    capture: true,
+    once: true,
+  })
+}
+$('camera-toggle').onclick = () => {
+  const open = $('tools').classList.toggle('open')
+  $('camera-toggle').setAttribute('aria-expanded', String(open))
+}
+prevControl.onclick = () => chooseEra(eras[eras.indexOf(findEra()) - 1]?.id)
+nextControl.onclick = () => chooseEra(eras[eras.indexOf(findEra()) + 1]?.id)
+dateControl.onchange = () => chooseEra(dateControl.value)
+scrubControl.oninput = () => {
+  scrubbing = true
+  chooseEra(eras[Number(scrubControl.value)].id, true)
+}
+scrubControl.onchange = () => {
+  scrubbing = false
+  record(true)
+}
+const drag = $('divider')
+const moveDivider = (e) => {
+  const r = drag.parentElement.getBoundingClientRect()
+  divider(((e.clientX - r.left) / r.width) * 100)
+}
+drag.onpointerdown = (e) => {
+  drag.setPointerCapture(e.pointerId)
+  moveDivider(e)
+}
+drag.onpointermove = (e) => {
+  if (drag.hasPointerCapture(e.pointerId)) moveDivider(e)
+}
+drag.onpointerup = () => record(true)
+drag.onkeydown = (e) => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
+  e.preventDefault()
+  divider(
+    e.key === 'Home'
+      ? 5
+      : e.key === 'End'
+        ? 95
+        : state.split + (e.key === 'ArrowLeft' ? -5 : 5),
+  )
+  record(true)
+}
+$('share').onclick = async () => {
+  const link = url().href
+  try {
+    await navigator.clipboard.writeText(link)
+    $('notice').textContent = t.copied
+    setTimeout(() => {
+      $('notice').textContent = ''
+    }, 2200)
+  } catch {
+    $('dialog-content').innerHTML =
+      '<h2>' +
+      t.shareLink +
+      '</h2><input aria-label="' +
+      t.shareLink +
+      '" readonly>'
+    const field = $('dialog-content').querySelector('input')
+    field.value = link
+    infoControl.showModal()
+    field.select()
+  }
+}
+window.addEventListener('popstate', () => {
+  state = readState(location.search, eras, places)
+  ignoreMove = true
+  map?.move(state.camera)
+  ignoreMove = false
+  refresh()
+  record(false)
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && listOpen) {
+    setList(false)
+    $('places-toggle').focus()
+  }
+})
+function positionSheet() {
+  const host = small.matches
+    ? $('sheet-slot')
+    : document.querySelector('.stage')
+  host.append($('detail'))
+}
+small.addEventListener('change', () => {
+  positionSheet()
+  setList(false)
+  setSheet(false)
+})
+positionSheet()
+record(false)
+refresh()
+document.documentElement.classList.add('ready')

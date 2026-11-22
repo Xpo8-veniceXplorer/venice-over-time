@@ -1,0 +1,50 @@
+.woodcut {
+  position: relative; width: 100%; height: 100%; isolation: isolate; overflow: hidden;
+  background: #e8dabc; color: #202f2c; container-type: size;
+}
+.woodcut-overview, .woodcut-plane { position: absolute; inset: 0; width: 100%; height: 100%; }
+.woodcut-overview { object-fit: contain; }
+.woodcut-plane .openseadragon-canvas:focus-visible { outline: 3px solid #08777a; outline-offset: -4px; }
+.woodcut-tools, .woodcut-locator, .woodcut-credit, .woodcut-note {
+  position: absolute; background: #fffaf3; border: 1px solid #d8cbb0;
+  border-radius: 14px; box-shadow: 0 3px 14px #37302227; color: #332d24;
+}
+.woodcut-tools { display: flex; inset-block-start: 12px; inset-inline-end: 12px; overflow: hidden; }
+.woodcut-tools button {
+  appearance: none; background: transparent; border: 0; border-radius: 0;
+  padding: 0 10px; min-height: 40px; min-width: 40px; color: inherit; font: inherit;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.woodcut-tools button + button { border-inline-start: 1px solid #d8cbb0; }
+.woodcut-tools [data-zoom] { font-size: 21px; }
+.woodcut-tools button:focus-visible { outline-offset: -3px; }
+.woodcut-plane .woodcut-pin {
+  display: grid; place-content: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: transparent; font-size: 0; cursor: pointer;
+}
+.woodcut-plane .woodcut-pin::before, .woodcut-map-pin {
+  content: ''; display: block; width: 15px; height: 15px; border-radius: 50%;
+  background: #0c7578; border: 3px solid white; box-shadow: 0 1px 4px #1c303778;
+}
+.woodcut-plane .woodcut-pin[aria-pressed="true"]::before {
+  background: #af4829; width: 22px; height: 22px; box-shadow: 0 0 0 4px #b64d3461, 0 1px 4px #503a2e88;
+}
+.woodcut-locator { inset-block-end: 42px; inset-inline-start: 12px; width: min(205px, 56%); overflow: hidden; }
+.woodcut-locator summary {
+  padding: 10px 12px; color: #175754; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.woodcut-locator summary:focus-visible, .woodcut-place:focus-visible { outline-offset: -3px; }
+.woodcut-map { position: relative; height: clamp(72px, 16cqh, 116px); background: #d1e5df; }
+.woodcut-map[data-error]::after {
+  content: attr(data-error); position: absolute; inset: 0; display: grid; place-content: center;
+  padding: 8px; background: #e6eeea; color: #304947; font-size: 12px; text-align: center;
+}
+.woodcut-map-pin { background: #b1492e; }
+.woodcut-place { display: block; padding: 6px 12px 9px; color: #155d5d; font-size: 12px; font-weight: 700; }
+.woodcut-credit { inset-block-end: 8px; inset-inline-start: 12px; max-width: calc(100% - 24px); padding: 4px 9px; font-size: 10px; font-weight: 650; }
+.woodcut-note { inset-block-start: 58px; inset-inline-end: 12px; margin: 0; padding: 6px 9px; font-size: 12px; }
+
+.woodcut-map-credit {
+  display: block; padding: 0 9px 7px; color: #3b5957; font-size: 10px; line-height: 1.35;
+}
+.woodcut-map-credit a { color: inherit; }
