@@ -1,6 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
 import { landmarkModels } from './city-landmarks.js'
+import { attachRoofscape } from './roofscape.js'
 
 // Compute the hatch phase in the city's local meter grid. Derivatives soften
 // the strokes and fade them when their spacing falls below a screen pixel.
@@ -45,6 +46,7 @@ export function createEngravingLayer(eraId) {
   const mapProjection = new THREE.Matrix4()
   /** @type {THREE.WebGLRenderer | undefined} */
   let renderer
+  let disposeRoofs
 
   return {
     id: 'reconstruction-engraving',
@@ -95,6 +97,7 @@ export function createEngravingLayer(eraId) {
 
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
+      disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave)
       map.triggerRepaint()
     },
     render(gl, { defaultProjectionData, projectionMatrix }) {
@@ -112,6 +115,8 @@ export function createEngravingLayer(eraId) {
       renderer.render(scene, camera)
     },
     onRemove() {
+      disposeRoofs?.()
+      disposeRoofs = undefined
       /** @type {Set<THREE.Material>} */
       const materials = new Set()
       /** @type {Set<THREE.BufferGeometry>} */

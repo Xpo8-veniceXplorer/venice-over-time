@@ -1,0 +1,172 @@
+"""Bake pitched roof meshes from the same dated wall geometry as the city tiles.
+
+Run city-geography.py with --keep-buildings, then:
+uv run --with 'shapely==2.2.0' python scripts/roofscape-build.py
+"""
+
+from collections import defaultdict
+import gzip
+import json
+import math
+from pathlib import Path
+import sys
+
+from shapely import constrained_delaunay_triangles, make_valid, orient_polygons, transform
+from shapely.geometry import LineString, Polygon, shape
+from numpy import log, radians, tan
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / '.city-buildings.geojson'
+OUT = ROOT / 'public/roofscape'
+ORIGIN = (12.335, 45.435)
+METERS_PER_WORLD = 2 * math.pi * 6371008.8 * math.cos(math.radians(ORIGIN[1]))
+CHUNK_SIZE = 540
+QUANTIZATION = 16
+
+
+def mercator_y(lat):
+    return 0.5 - log(tan(math.pi / 4 + radians(lat) / 2)) / (2 * math.pi)
+
+
+def local(lng, lat):
+    return ((lng - ORIGIN[0]) * METERS_PER_WORLD / 360,
+            (mercator_y(ORIGIN[1]) - mercator_y(lat)) * METERS_PER_WORLD)
+
+
+def components(geometry, kind):
+    if geometry.geom_type == kind:
+        if not geometry.is_empty:
+            yield geometry
+    elif hasattr(geometry, 'geoms'):
+        for item in geometry.geoms:
+            yield from components(item, kind)
+
+
+def roof_planes(polygon):
+    vertices = list(polygon.minimum_rotated_rectangle.exterior.coords)[:4]
+    length, index = max((math.dist(vertices[i], vertices[(i + 1) % 4]), i) for i in range(4))
+    width = math.dist(vertices[index - 1], vertices[index])
+    midpoint = polygon.minimum_rotated_rectangle.centroid
+    cos = (vertices[(index + 1) % 4][0] - vertices[index][0]) / length
+    sin = (vertices[(index + 1) % 4][1] - vertices[index][1]) / length
+
+    def flat(x, y):
+        x -= midpoint.x
+        y -= midpoint.y
+        return cos * x + sin * y, -sin * x + cos * y
+
+    def world(x, y):
+        return midpoint.x + cos * x - sin * y, midpoint.y + sin * x + cos * y
+
+    # Buffer only the analytical rectangle by a small fraction so exact rim
+    # vertices stay on the roof when the clipping lines meet at floating precision.
+    half_x, half_y = length / 2 + 1e-6, width / 2 + 1e-6
+    rise = min(4.4, max(0.65, width * 0.26))
+    outline = transform(polygon, flat, interleaved=False)
+    gabled = length / max(width, 0.01) > 2.8
+    ridge = half_x if gabled else max(half_x * 0.25, half_x - half_y * 0.83)
+    for side in (-1, 1):
+        if gabled:
+            face = Polygon([(-half_x, 0), (half_x, 0), (half_x, side * half_y), (-half_x, side * half_y)])
+        else:
+            face = Polygon([(-ridge, 0), (ridge, 0), (half_x, side * half_y), (-half_x, side * half_y)])
+        yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (1 - abs(y) / half_y))
+    if not gabled:
+        for side in (-1, 1):
+            face = Polygon([(side * ridge, 0), (side * half_x, -half_y), (side * half_x, half_y)])
+            yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (half_x - abs(x)) / (half_x - ridge))
+
+
+def roof_mesh(polygon, eaves, offset_x, offset_y):
+    faces = []
+    strokes = []
+    eaves += 0.13
+
+    def encode(world, x, y, z):
+        x, y = world(x, y)
+        return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
+
+    for clipped, rim, world, rise in roof_planes(polygon):
+        for panel in components(clipped, 'Polygon'):
+            if panel.area < 0.025:
+                continue
+            for triangle in orient_polygons(constrained_delaunay_triangles(panel)).geoms:
+                vertices = [encode(world, x, y, eaves + rise(x, y)) for x, y in list(triangle.exterior.coords)[:3]]
+                if len(set(map(tuple, vertices))) == 3:
+                    faces.extend(value for point in vertices for value in point)
+
+            # Exposed tops of irregular wall segments receive a gable or fascia
+            # where the clipped plane meets them above the surrounding eaves.
+            for line in components(panel.boundary, 'LineString'):
+                points = list(line.coords)
+                for (x1, y1), (x2, y2) in zip(points, points[1:]):
+                    if rim.distance(LineString([(x1, y1), (x2, y2)]).interpolate(0.5, normalized=True)) > 1e-4:
+                        continue
+                    if max(rise(x1, y1), rise(x2, y2)) <= 0.15:
+                        continue
+                    a0 = encode(world, x1, y1, eaves - 0.10)
+                    b0 = encode(world, x2, y2, eaves - 0.10)
+                    a1 = encode(world, x1, y1, eaves + rise(x1, y1))
+                    b1 = encode(world, x2, y2, eaves + rise(x2, y2))
+                    faces.extend(a0 + b0 + a1 + b0 + b1 + a1)
+
+            # The flat-frame line y=0 crosses the two principal pitched slopes.
+            left, _, right, _ = panel.bounds
+            line = panel.intersection(LineString([(left, 0), (right, 0)]))
+            for segment in components(line, 'LineString'):
+                if segment.length < 0.8:
+                    continue
+                for x, y in (segment.coords[0], segment.coords[-1]):
+                    strokes.append(tuple(encode(world, x, y, eaves + rise(x, y) + 0.15)))
+
+    # The ridge is shared by two planes. Emit a single stroke for each interval.
+    edges = dict.fromkeys(tuple(sorted((a, b))) for a, b in zip(strokes[::2], strokes[1::2]) if a != b)
+    return faces, [v for edge in edges for vertex in edge for v in vertex]
+
+
+def main():
+    chunks = defaultdict(lambda: defaultdict(lambda: [[], []]))
+    bounds = {}
+    footprints = json.loads(SOURCE.read_text())['features']
+    for item in footprints:
+        props = item['properties']
+        if props['tier'] != 'wall':
+            continue
+        for polygon in components(make_valid(transform(shape(item['geometry']), local, interleaved=False)), 'Polygon'):
+            if polygon.area < 1:
+                continue
+            centroid = polygon.centroid
+            cx = math.floor(centroid.x / CHUNK_SIZE) * CHUNK_SIZE
+            cy = math.floor(centroid.y / CHUNK_SIZE) * CHUNK_SIZE
+            chunk = cx, cy
+            positions, strokes = roof_mesh(polygon, props['height'], cx, cy)
+            if not positions:
+                continue
+            batch = chunks[chunk][props['first'], props['last'], props['tone'] % 6]
+            batch[0].extend(positions)
+            batch[1].extend(strokes)
+            previous = bounds.setdefault(chunk, list(polygon.bounds))
+            for i, value in enumerate(polygon.bounds):
+                previous[i] = min(previous[i], value) if i < 2 else max(previous[i], value)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    manifest = []
+    written = set()
+    for (cx, cy), geometry in sorted(chunks.items()):
+        key = f'{cx}_{cy}'
+        manifest.append([key, cx, cy, *(round(value, 2) for value in bounds[cx, cy])])
+        file = OUT / f'{key}.json.gz'
+        batches = [[*interval, *buffers] for interval, buffers in sorted(geometry.items())]
+        file.write_bytes(gzip.compress(json.dumps(batches, separators=(',', ':')).encode(), mtime=0))
+        written.add(file)
+    index = OUT / 'index.json'
+    index.write_text(json.dumps(dict(origin=ORIGIN, quantization=QUANTIZATION, chunks=manifest), separators=(',', ':')) + '\n')
+    for stale in OUT.glob('*_*.json*'):
+        if stale not in written:
+            stale.unlink()
+    print(f'Baked {len(chunks)} roofscape chunks from {SOURCE.relative_to(ROOT)}')
+
+
+if __name__ == '__main__':
+    main()
