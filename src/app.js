@@ -3,7 +3,9 @@ import './style.css'
 import { copy } from './copy.js'
 import { editions, places, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
-import { readState, stateURL } from './state.js'
+import { editionView, readState, stateURL } from './state.js'
+import { reconstructionNotes } from './reconstruction-notes.js'
+import { sceneLocation } from './scene-location.js'
 
 const locale = document.documentElement.lang
 const t = copy[locale]
@@ -20,6 +22,7 @@ const findPlace = () => places.find((place) => place.id === state.place)
 let state = readState(location.search, eras, places)
 let map,
   print,
+  mapIsCity = false,
   revision = 0,
   ignoreMove = false
 let listOpen = false,
@@ -87,6 +90,7 @@ function renderStory() {
     era = findEra()
   const closest = nearestObservation(p, era.year)
   const exact = closest.year === era.year
+  const model = state.view === '3d' ? reconstructionNotes(era.id, p.id, locale) : null
   $('peek').innerHTML =
     `<span class="grab"></span><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
   const hero =
@@ -97,6 +101,7 @@ function renderStory() {
     `<header><p>${h(p.district)}</p><h2>${h(p.name)}</h2></header>
     <section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
+    ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a><button class="notes" data-source>${icon('book')}${t.openSource}</button></section>` : ''}
     <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }
@@ -110,11 +115,12 @@ function mapStatus(code) {
   const fallback = code === 'failed'
   $('divider').hidden = state.view !== 'split' || fallback
   $('historic-tag').hidden =
-    !['split', 'historic'].includes(state.view) || fallback
+    !['3d', 'split', 'historic'].includes(state.view) || fallback
   $('today-tag').hidden = !['today', 'split'].includes(state.view) && !fallback
   $('map-status').hidden = !code
   $('map-status').innerHTML = code
     ? h(t[code]) +
+      (code === 'cityFailed' ? ' <button data-source>' + t.openSource + '</button>' : '') +
       (code === 'outside'
         ? ''
         : ' <button data-retry>' +
@@ -127,11 +133,13 @@ function mapStatus(code) {
 async function renderMap() {
   const currentRevision = ++revision
   const era = findEra()
-  const pictorial = era.mode === 'print'
+  const pictorial = state.view === 'print'
+  const city = state.view === '3d'
   $('print').hidden = !pictorial
   $('geography').hidden = pictorial
   $('tools').hidden = pictorial
   $('app').classList.toggle('pictorial', pictorial)
+  $('app').classList.toggle('reconstruction', city)
   mapStatus('')
   try {
     if (pictorial) {
@@ -151,17 +159,24 @@ async function renderMap() {
     } else {
       print?.destroy()
       print = undefined
-      if (map) {
+      if (map && mapIsCity === city) {
         map.update(state, era)
         return
       }
-      const { mountMap } = await import('./geography.js')
+      map?.destroy()
+      map = undefined
+      const [{ mountMap }, cityLayers] = await Promise.all([
+        import('./geography.js'),
+        city ? import('./reconstruction.js') : null,
+      ])
       if (currentRevision !== revision) return
+      mapIsCity = city
       map = mountMap($('geography'), {
         state,
         era,
         places,
         locale,
+        cityLayers,
         onSelect: selectPlace,
         onStatus: mapStatus,
         onCamera(camera, end) {
@@ -174,14 +189,17 @@ async function renderMap() {
     }
   } catch (err) {
     console.error(err)
-    if (currentRevision === revision) mapStatus('baseFailed')
+    if (currentRevision === revision) mapStatus(city ? 'cityFailed' : 'baseFailed')
   }
 }
 function refresh() {
   const era = findEra(),
     i = eras.indexOf(era)
   for (const button of document.querySelectorAll('[data-mode]')) {
-    button.toggleAttribute('disabled', era.mode !== 'survey')
+    const mode = button.getAttribute('data-mode')
+    button.toggleAttribute('hidden', mode !== '3d' && (
+      era.mode === 'survey' ? mode === 'print' : mode !== era.mode
+    ))
     button.setAttribute(
       'aria-pressed',
       String(button.getAttribute('data-mode') === state.view),
@@ -203,14 +221,15 @@ function refresh() {
   scrubControl.setAttribute('aria-valuetext', era.label)
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
-  $('historic-tag').textContent = era.label + ' · ' + era.title
-  $('survey-credit').hidden = state.view === 'today' || era.mode === 'print'
+  const city = state.view === '3d'
+  $('historic-tag').textContent = era.label + ' · ' + (city ? t.reconstruction : era.title)
+  $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(era.credit) + '</span>'
-  if (era.mode === 'survey') {
+  if (city || era.mode === 'survey') {
     const scale = document.createElement('strong')
     scale.textContent =
-      locale === 'it' ? 'Scala di quartiere' : 'District scale'
+      city ? t.districtModel : locale === 'it' ? 'Scala di quartiere' : 'District scale'
     $('survey-credit').prepend(scale)
   }
   $('survey-credit').title =
@@ -227,12 +246,7 @@ function chooseEra(id, preview = false) {
   const prior = state.view
   state.era = id
   const era = findEra()
-  state.view =
-    era.mode === 'survey'
-      ? ['historic', 'today', 'split'].includes(prior) && prior !== 'today'
-        ? prior
-        : 'split'
-      : era.mode
+  state.view = editionView(era, prior === 'today' ? 'split' : prior)
   if (!preview) record(true)
   refresh()
 }
@@ -240,8 +254,7 @@ function selectPlace(id) {
   const p = places.find((place) => place.id === id)
   if (!p) return
   state.place = id
-  if (state.view !== 'print')
-    state.camera = { ...state.camera, center: p.coordinate }
+  state.camera = { ...state.camera, center: ['3d', 'print'].includes(state.view) ? sceneLocation(p) : p.coordinate }
   record(true)
   ignoreMove = true
   map?.move(state.camera)
@@ -252,10 +265,12 @@ function selectPlace(id) {
 }
 function info() {
   const era = findEra()
+  const model = state.view === '3d' ? reconstructionNotes(era.id, state.place, locale) : null
   $('dialog-content').innerHTML =
     `<h2>${t.notes}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
     <p>${h((locale === 'it' ? era.depictionIt : era.depiction) || era.depiction || '')} · ${h((locale === 'it' ? era.publicationIt : era.publication) || era.publication || era.label)}</p>
     <p><a href="${h(era.url)}">${h(era.credit)}</a></p>
+    ${model ? '<h4>' + t.modelNotes + '</h4><p>' + h(model.edition) + '</p>' : ''}
     ${era.accuracy ? '<h4>' + t.registration + '</h4><p>' + h(locale === 'it' ? era.accuracyIt || era.accuracy : era.accuracy) + ' ' + t.coverage + '</p>' : ''}
     <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
   infoControl.showModal()
@@ -276,14 +291,15 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.dataset.era) return chooseEra(button.dataset.era)
-  if (button.dataset.mode) {
-    state.view = button.dataset.mode
+  if (button.dataset.mode || button.hasAttribute('data-source')) {
+    const era = findEra()
+    state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode)
     record(true)
     refresh()
     return
   }
   if (button.dataset.camera === 'fit')
-    return map?.move({ center: findPlace().coordinate })
+    return map?.move({ center: state.view === '3d' ? sceneLocation(findPlace()) : findPlace().coordinate })
   if (button.dataset.camera) return map?.control(button.dataset.camera)
   if (button.hasAttribute('data-info')) return info()
   if (button.hasAttribute('data-retry')) {

@@ -5,7 +5,7 @@ test('compare registered maps, change dates, reopen a shared camera, and use Bac
   page,
   context,
 }) => {
-  await page.goto('/')
+  await page.goto('/?view=split')
   const canvases = page.locator('#geography canvas')
   await expect(canvases).toHaveCount(2)
   expect((await canvases.first().boundingBox()).height).toBeGreaterThan(350)
@@ -50,6 +50,7 @@ test('mobile search, place sheet, print locator, and Italian deep links', async 
   await expect(page.locator('#story header h2')).toHaveText('Arsenale')
   await page.locator('#peek').click()
   await page.locator('[data-era="1500"]').click()
+  await page.getByRole('button', { name: 'Original print', exact: true }).click()
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText(
     'Arsenale',
   )
@@ -79,7 +80,7 @@ test('historical request failure keeps the modern map and recovers on retry', as
   await page.route(match, (route) =>
     route.fulfill({ status: 503, body: 'unavailable' }),
   )
-  await page.goto('/')
+  await page.goto('/?view=split')
   await expect(page.locator('#map-status')).toContainText(
     'historical map could not load',
   )
@@ -100,10 +101,13 @@ test('WebGL failure leaves dated observations and citations readable', async ({
     }
   })
   await page.goto('/')
-  await expect(page.locator('#map-status')).toContainText('Map unavailable')
+  await expect(page.locator('#map-status')).toContainText('3D scene could not load')
   await page.locator('#map-status a').click()
   await expect(page.locator('#reader')).toBeVisible()
   await expect(page.locator('#read-ponte-di-rialto')).toContainText('1500')
+  await page.locator('#reader header a').click()
+  await page.locator('#map-status [data-source]').click()
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
 })
 
 test('the Italian index and source links work with JavaScript disabled', async ({
@@ -136,7 +140,7 @@ test('a failed second WebGL context can retry while the modern map stays interac
       return original.call(this, type, ...args)
     }
   })
-  await page.goto('/')
+  await page.goto('/?view=split')
   await expect(page.locator('#map-status')).toContainText(
     'The historical map could not load',
   )
@@ -197,7 +201,7 @@ test('keyboard place selection keeps focus in the desktop list and opens the mob
 test('automatic primary WebGL restoration clears the failure and keeps the camera usable', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/?view=split')
   const canvas = page
     .locator('#geography > .map-surface')
     .first()

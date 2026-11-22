@@ -31,3 +31,15 @@ test('bad camera and unknown selections recover to Rialto', () => {
 test('the woodcut cannot open in split mode', () => {
   assert.equal(readState('?era=1500&view=split', eras, places).view, 'print')
 })
+
+test('a fresh visit starts over the 1500 reconstruction and dated legacy links keep their source', () => {
+  const initial = readState('', eras, places)
+  assert.equal(initial.era, '1500')
+  assert.equal(initial.view, '3d')
+  assert.equal(readState('?era=1500', eras, places).view, 'print')
+  assert.equal(readState('?era=1729', eras, places).view, 'split')
+  for (const { id } of eras) {
+    const state = readState('?view=3d&era=' + id + '&cam=12.336,45.438,17,45,90', eras, places)
+    assert.deepEqual(readState(stateURL(state, 'https://example.org/it/').search, eras, places), state)
+  }
+})

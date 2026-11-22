@@ -46,7 +46,7 @@ export function reader(locale) {
 export function shell(locale) {
   const t = copy[locale]
   const eras = editions(locale)
-  const modes = ['historic', 'split', 'today']
+  const modes = ['3d', 'print', 'historic', 'split', 'today']
   const tool = (id, symbol) =>
     `<button type="button" data-camera="${id}" aria-label="${t[id]}" title="${t[id]}">${icon(symbol)}</button>`
   return `<div id="app"><a class="skip" href="#reader">${t.reader}</a>

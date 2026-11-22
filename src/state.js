@@ -1,4 +1,5 @@
 import { modernBounds } from './modern.js'
+import { sceneLocation } from './scene-location.js'
 export const defaultCamera = {
   center: [12.3359, 45.438],
   zoom: 14.7,
@@ -7,24 +8,28 @@ export const defaultCamera = {
 }
 export const homePlace = 'ponte-di-rialto'
 
+export function editionView(era, requested) {
+  if (requested === '3d') return '3d'
+  if (era.mode !== 'survey') return era.mode
+  return ['historic', 'today'].includes(requested) ? requested : 'split'
+}
+
 export function readState(search, eras, places) {
   const params = new URLSearchParams(search)
-  const fallback =
-    eras.find((era) => era.year > 1500 && era.mode === 'survey') || eras.at(-1)
+  const requested = params.get('view')
+  const fresh = !['era', 'view', 'place', 'cam', 'split'].some((key) => params.has(key))
+  const city = fresh || requested === '3d'
+  const initialMode = city ? 'print' : 'survey'
+  const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
   const era = eras.find((era) => era.id === params.get('era')) || fallback
   const place =
     places.find((place) => place.id === params.get('place')) ||
     places.find((place) => place.id === homePlace) ||
     places[0]
-  const requested = params.get('view')
-  const view =
-    era.mode === 'survey' && ['historic', 'today'].includes(requested)
-      ? requested
-      : era.mode === 'survey'
-        ? 'split'
-        : era.mode
+  const view = editionView(era, city ? '3d' : requested)
   const raw = params.get('cam')?.split(',')
   let camera = { ...defaultCamera, center: place.coordinate }
+  if (city) camera = { center: sceneLocation(place), zoom: 17.7, pitch: 55, bearing: 22 }
   if (
     raw?.length === 5 &&
     raw.every((value) => value.trim() && Number.isFinite(Number(value)))
