@@ -3,6 +3,19 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { insideFootprint } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
 
+// Every tile within a survey's declared bounds is published, including transparent
+// edge tiles. A 404 here is a missing release asset, so report it like other failures.
+maplibregl.addProtocol('survey', async ({ url }, { signal }) => {
+  const response = await fetch(url.slice('survey://'.length), { signal })
+  if (!response.ok)
+    throw new Error('Survey tile request failed: ' + response.status)
+  return {
+    data: await response.arrayBuffer(),
+    cacheControl: response.headers.get('Cache-Control'),
+    expires: response.headers.get('Expires'),
+  }
+})
+
 function historicalStyle(era) {
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
@@ -18,7 +31,7 @@ function historicalStyle(era) {
   }
   style.sources.survey = {
     type: 'raster',
-    tiles: era.tiles,
+    tiles: era.tiles.map((path) => 'survey://' + path),
     tileSize: 256,
     bounds: era.bounds,
     minzoom: era.minzoom,
@@ -51,6 +64,7 @@ export function mountMap(
   let split = state.split
   let failed = false
   let baseFailed = false
+  let primaryContextLost = false
   const options = {
     ...state.camera,
     minZoom: 11,
@@ -84,7 +98,7 @@ export function mountMap(
       ? !insideFootprint([lng, lat], current.footprint)
       : b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3])
     onStatus(
-      baseFailed
+      baseFailed || primaryContextLost
         ? 'baseFailed'
         : failed
           ? 'failed'
@@ -112,10 +126,16 @@ export function mountMap(
     map.on('webglcontextlost', () => {
       if (map !== primary) surveyFailure()
       else {
-        baseFailed = true
+        primaryContextLost = true
         status()
       }
     })
+    if (map === primary) {
+      map.on('webglcontextrestored', () => {
+        primaryContextLost = false
+        status()
+      })
+    }
   }
   observe(primary)
   const markers = places.map((place) => {
@@ -246,7 +266,7 @@ export function mountMap(
       if (changes[action]) primary.jumpTo(changes[action])
     },
     retrySurvey() {
-      if (!failed || baseFailed) return false
+      if (!failed || baseFailed || primaryContextLost) return false
       failed = false
       if (view === 'historic')
         primary.setStyle(historicalStyle(current), { diff: false })

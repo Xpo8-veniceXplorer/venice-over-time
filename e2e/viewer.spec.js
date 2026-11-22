@@ -170,7 +170,7 @@ test('Historic shows only the historical sheet until a failed request triggers t
   expect(modern).toHaveLength(0)
   await expect(page.locator('#geography canvas')).toHaveCount(1)
   await page.route('**/maps/v1/c1729/**/*.webp', (route) =>
-    route.fulfill({ status: 503 }),
+    route.fulfill({ status: 404 }),
   )
   await page.reload()
   await expect(page.locator('#map-status')).toContainText(
@@ -192,4 +192,23 @@ test('keyboard place selection keeps focus in the desktop list and opens the mob
   await expect(page.locator('#peek')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('#story .story-copy')).toBeVisible()
+})
+
+test('automatic primary WebGL restoration clears the failure and keeps the camera usable', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const canvas = page
+    .locator('#geography > .map-surface')
+    .first()
+    .locator('canvas')
+  const extension = await canvas.evaluateHandle((el) =>
+    el.getContext('webgl2').getExtension('WEBGL_lose_context'),
+  )
+  await extension.evaluate((ext) => ext.loseContext())
+  await expect(page.locator('#map-status')).toContainText('Map unavailable')
+  await extension.evaluate((ext) => ext.restoreContext())
+  await expect(page.locator('#map-status')).toBeHidden()
+  await page.getByRole('button', { name: 'Turn left', exact: true }).click()
+  await expect(page.locator('#angles')).toHaveText('45° / 285°')
 })
