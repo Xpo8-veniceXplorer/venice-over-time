@@ -120,3 +120,76 @@ test('the Italian index and source links work with JavaScript disabled', async (
   )
   await context.close()
 })
+
+test('a failed second WebGL context can retry while the modern map stays interactive', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (
+        type.includes('webgl') &&
+        this.closest('.survey-map') &&
+        !document.body.dataset.allowSplit
+      )
+        return null
+      return original.call(this, type, ...args)
+    }
+  })
+  await page.goto('/')
+  await expect(page.locator('#map-status')).toContainText(
+    'The historical map could not load',
+  )
+  const primary = page
+    .locator('#geography > .map-surface')
+    .first()
+    .locator('canvas')
+  await primary.evaluate((canvas) => (canvas.dataset.original = 'true'))
+  await page.getByRole('button', { name: 'Turn right', exact: true }).click()
+  await expect(page.locator('#angles')).toHaveText('45° / 315°')
+  await page.getByRole('button', { name: 'Retry' }).click()
+  await expect(page.locator('#map-status')).toContainText(
+    'The historical map could not load',
+  )
+  await page.evaluate(() => (document.body.dataset.allowSplit = 'true'))
+  await page.getByRole('button', { name: 'Retry' }).click()
+  await expect(primary).toHaveAttribute('data-original', 'true')
+  await expect(page.locator('#map-status')).toBeHidden()
+  await expect(page.locator('#geography canvas')).toHaveCount(2)
+})
+
+test('Historic shows only the historical sheet until a failed request triggers the modern fallback', async ({
+  page,
+}) => {
+  const modern = []
+  page.on('request', (request) => {
+    if (/\/modern\/\d+\//.test(request.url())) modern.push(request.url())
+  })
+  await page.goto('/?view=historic&cam=12.33593,45.43804,12,0,0')
+  await page.waitForLoadState('networkidle')
+  expect(modern).toHaveLength(0)
+  await expect(page.locator('#geography canvas')).toHaveCount(1)
+  await page.route('**/maps/v1/c1729/**/*.webp', (route) =>
+    route.fulfill({ status: 503 }),
+  )
+  await page.reload()
+  await expect(page.locator('#map-status')).toContainText(
+    'The historical map could not load',
+  )
+  await expect.poll(() => modern.length).toBeGreaterThan(0)
+})
+
+test('keyboard place selection keeps focus in the desktop list and opens the mobile story', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const result = page.locator('#place-list [data-place="arsenale"]')
+  await result.press('Enter')
+  await expect(result).toBeFocused()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('#places-toggle').click()
+  await result.press('Enter')
+  await expect(page.locator('#peek')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#story .story-copy')).toBeVisible()
+})

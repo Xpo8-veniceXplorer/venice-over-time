@@ -107,6 +107,11 @@ function divider(value) {
   map?.applySplit(state.split)
 }
 function mapStatus(code) {
+  const fallback = code === 'failed'
+  $('divider').hidden = state.view !== 'split' || fallback
+  $('historic-tag').hidden =
+    !['split', 'historic'].includes(state.view) || fallback
+  $('today-tag').hidden = !['today', 'split'].includes(state.view) && !fallback
   $('map-status').hidden = !code
   $('map-status').innerHTML = code
     ? h(t[code]) +
@@ -198,10 +203,7 @@ function refresh() {
   scrubControl.setAttribute('aria-valuetext', era.label)
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
-  $('divider').hidden = state.view !== 'split'
-  $('historic-tag').hidden = state.view === 'today' || era.mode === 'print'
   $('historic-tag').textContent = era.label + ' · ' + era.title
-  $('today-tag').hidden = !['today', 'split'].includes(state.view)
   $('survey-credit').hidden = state.view === 'today' || era.mode === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(era.credit) + '</span>'
@@ -254,7 +256,7 @@ function info() {
     `<h2>${t.notes}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
     <p>${h((locale === 'it' ? era.depictionIt : era.depiction) || era.depiction || '')} · ${h((locale === 'it' ? era.publicationIt : era.publication) || era.publication || era.label)}</p>
     <p><a href="${h(era.url)}">${h(era.credit)}</a></p>
-    ${era.accuracy ? '<h4>' + t.registration + '</h4><p>' + h(locale === 'it' ? era.accuracyIt || era.accuracy : era.accuracy) + '</p>' : ''}
+    ${era.accuracy ? '<h4>' + t.registration + '</h4><p>' + h(locale === 'it' ? era.accuracyIt || era.accuracy : era.accuracy) + ' ' + t.coverage + '</p>' : ''}
     <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
   infoControl.showModal()
 }
@@ -262,7 +264,17 @@ document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return
   const button = event.target.closest('button')
   if (!button) return
-  if (button.dataset.place) return selectPlace(button.dataset.place)
+  if (button.dataset.place && button.closest('#place-list')) {
+    const keyboard = event.detail === 0
+    selectPlace(button.dataset.place)
+    if (keyboard) {
+      const target = small.matches
+        ? $('peek')
+        : $('place-list').querySelector('button[aria-pressed="true"]')
+      if (target instanceof HTMLElement) target.focus()
+    }
+    return
+  }
   if (button.dataset.era) return chooseEra(button.dataset.era)
   if (button.dataset.mode) {
     state.view = button.dataset.mode
@@ -275,6 +287,7 @@ document.addEventListener('click', (event) => {
   if (button.dataset.camera) return map?.control(button.dataset.camera)
   if (button.hasAttribute('data-info')) return info()
   if (button.hasAttribute('data-retry')) {
+    if (map?.retrySurvey()) return
     map?.destroy()
     map = undefined
     renderMap()

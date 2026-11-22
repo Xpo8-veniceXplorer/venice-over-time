@@ -43,6 +43,7 @@ export const copy = {
     failed: 'The historical map could not load. The modern map is available.',
     baseFailed:
       'Map unavailable. You can still read the places and their sources.',
+    coverage: 'Plain beige areas are outside the surviving map image.',
     outside: 'The map centre is outside this edition’s footprint.',
     retry: 'Retry',
     reader: 'Read the landmark index',
@@ -111,6 +112,7 @@ export const copy = {
       'La mappa storica non è disponibile. Puoi consultare la mappa moderna.',
     baseFailed:
       'Mappa non disponibile. Puoi leggere le schede dei luoghi e le relative fonti.',
+    coverage: 'Le aree beige indicano le zone non coperte dalla carta.',
     outside:
       'Il centro della mappa è fuori dall’area coperta da questa edizione.',
     retry: 'Riprova',

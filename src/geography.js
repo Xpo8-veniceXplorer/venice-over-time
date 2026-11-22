@@ -3,11 +3,19 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { insideFootprint } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
 
-function historicalStyle(era, withModern = true) {
+function historicalStyle(era) {
   /** @type {import('maplibre-gl').StyleSpecification} */
-  const style = withModern
-    ? modernStyle()
-    : { version: 8, sources: {}, layers: [] }
+  const style = {
+    version: 8,
+    sources: {},
+    layers: [
+      {
+        id: 'outside-sheet',
+        type: 'background',
+        paint: { 'background-color': '#e7e1d3' },
+      },
+    ],
+  }
   style.sources.survey = {
     type: 'raster',
     tiles: era.tiles,
@@ -85,18 +93,29 @@ export function mountMap(
             : '',
     )
   }
+  function surveyFailure() {
+    if (failed || view === 'today') return
+    failed = true
+    if (view === 'historic') primary.setStyle(modernStyle(), { diff: false })
+    else overlay.hidden = true
+    status()
+  }
   function observe(map) {
     map.on('error', (e) => {
       if (e.sourceId === 'survey') {
-        failed = true
-        if (comparison) overlay.hidden = true
-        status()
+        surveyFailure()
       } else if (e.sourceId === 'venice') {
         baseFailed = true
         status()
       }
     })
-    map.on('webglcontextlost', () => onStatus('baseFailed'))
+    map.on('webglcontextlost', () => {
+      if (map !== primary) surveyFailure()
+      else {
+        baseFailed = true
+        status()
+      }
+    })
   }
   observe(primary)
   const markers = places.map((place) => {
@@ -146,7 +165,7 @@ export function mountMap(
   }
   function configureComparison() {
     if (comparison && view === 'split') {
-      comparison.setStyle(historicalStyle(current, false), { diff: true })
+      comparison.setStyle(historicalStyle(current), { diff: true })
       overlay.hidden = false
       return
     }
@@ -154,14 +173,20 @@ export function mountMap(
     comparison = undefined
     overlay.hidden = view !== 'split'
     if (view === 'split') {
-      comparison = new maplibregl.Map({
-        ...options,
-        ...camera(),
-        container: overlay,
-        style: historicalStyle(current, false),
-        interactive: false,
-        canvasContextAttributes: { antialias: false },
-      })
+      try {
+        comparison = new maplibregl.Map({
+          ...options,
+          ...camera(),
+          container: overlay,
+          style: historicalStyle(current),
+          interactive: false,
+          canvasContextAttributes: { antialias: false },
+        })
+      } catch {
+        overlay.replaceChildren()
+        surveyFailure()
+        return
+      }
       comparison.getCanvas().tabIndex = -1
       overlay.setAttribute('aria-hidden', 'true')
       observe(comparison)
@@ -219,6 +244,19 @@ export function mountMap(
         out: { zoom: c.zoom - 0.5 },
       }
       if (changes[action]) primary.jumpTo(changes[action])
+    },
+    retrySurvey() {
+      if (!failed || baseFailed) return false
+      failed = false
+      if (view === 'historic')
+        primary.setStyle(historicalStyle(current), { diff: false })
+      else {
+        comparison?.remove()
+        comparison = undefined
+        configureComparison()
+      }
+      status()
+      return true
     },
     applySplit,
     destroy() {
