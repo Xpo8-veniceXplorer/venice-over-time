@@ -1,6 +1,17 @@
 import { expect, test } from '@playwright/test'
 import surveys from '../data/surveys.json' with { type: 'json' }
 
+test('a missing city tile reports the failure and allows recovery', async ({ page }) => {
+  const tiles = '**/city/tiles/**/*.pbf'
+  await page.route(tiles, route => route.fulfill({ status: 503, body: 'unavailable' }))
+  await page.goto('/')
+  await expect(page.locator('#map-status')).toContainText('3D scene could not load')
+  await page.unroute(tiles)
+  await page.getByRole('button', { name: 'Retry', exact: true }).click()
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('#map-status')).toBeHidden()
+})
+
 test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from one camera', async ({ page }) => {
   test.setTimeout(120_000)
   const errors = []

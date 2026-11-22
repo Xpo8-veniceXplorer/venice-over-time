@@ -141,8 +141,9 @@ export function mountMap(
     map.on('error', (e) => {
       if (e.sourceId === 'survey') {
         surveyFailure()
-      } else if (e.sourceId === 'venice' || (cityLayers && e.sourceId)) {
+      } else if (cityLayers || e.sourceId === 'venice') {
         baseFailed = true
+        if (cityLayers) host.setAttribute('aria-busy', 'false')
         status()
       }
     })
