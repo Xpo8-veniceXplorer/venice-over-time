@@ -82,7 +82,7 @@ export function cityStyle(era) {
         type: 'fill',
         source: 'revisions',
         filter: ['all', surfaces, ['==', ['get', 'kind'], 'water']],
-        paint: { 'fill-color': water, 'fill-outline-color': shore },
+        paint: { 'fill-color': water, 'fill-antialias': false },
       },
       // Paint old shoreline additions over the hatching, including small reclaimed islets.
       {
