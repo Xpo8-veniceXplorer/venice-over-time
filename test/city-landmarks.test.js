@@ -1,0 +1,79 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { Box3, Raycaster, Vector3 } from 'three'
+import surveys from '../data/surveys.json' with { type: 'json' }
+import { landmarkModels } from '../src/city-landmarks.js'
+
+function models(era) {
+  return Object.fromEntries(landmarkModels(era).map(({ id, model }) => [id, model]))
+}
+
+test('landmark chronology distinguishes absences, predecessors and replacements', () => {
+  const early = models('1500')
+  const ughi = models('c1729')
+  const later = models('1846')
+  const iron = models('c1863')
+  const baedeker = models('1913')
+  const satellite = models('1997')
+  const today = models('today')
+
+  assert.match(early['ponte-di-rialto'].name, /raised leaves/)
+  assert.match(ughi['ponte-di-rialto'].name, /shop rows/)
+  assert.match(early['campanile-di-san-marco'].name, /temporary timber cap/)
+  assert.match(iron['campanile-di-san-marco'].name, /before the 1902 collapse/)
+  assert.match(baedeker['campanile-di-san-marco'].name, /rebuilt in 1912/)
+  assert.match(early['san-stae'].name, /inferred medieval/i)
+  assert.match(ughi['san-stae'].name, /Rossi/)
+  assert.match(ughi['ponte-delle-guglie'].name, /before the pinnacles/)
+  assert.match(later['ponte-delle-guglie'].name, /with stone pinnacles/)
+  assert.ok(ughi['il-redentore'] && ughi['santa-maria-della-salute'])
+  assert.equal(early['il-redentore'], undefined)
+  assert.equal(early['santa-maria-della-salute'], undefined)
+  assert.equal(later['ponte-dell-accademia'], undefined)
+  assert.match(iron['ponte-dell-accademia'].name, /Iron/)
+  assert.match(satellite['ponte-dell-accademia'].name, /Timber/)
+  assert.equal(satellite['ponte-della-costituzione'], undefined)
+  assert.ok(today['ponte-della-costituzione'])
+})
+
+test('bridge meshes expose a navigable main channel below their decks', () => {
+  const today = models('today')
+  for (const id of ['ponte-di-rialto', 'ponte-delle-guglie', 'ponte-dell-accademia', 'ponte-della-costituzione']) {
+    const model = today[id]
+    model.updateMatrixWorld(true)
+    const underDeck = new Raycaster(new Vector3(0, -16, 1.5), new Vector3(0, 1, 0))
+    const deck = new Raycaster(new Vector3(0, 0, 30), new Vector3(0, 0, -1))
+    assert.equal(underDeck.intersectObject(model).length, 0, id)
+    assert.ok(deck.intersectObject(model).length, id)
+  }
+})
+
+test('edition landmarks have unique IDs, finite geometry and merged material geometry', () => {
+  for (const era of ['1500', ...surveys.map(({ id }) => id), 'today']) {
+    const landmarks = landmarkModels(era)
+    assert.equal(new Set(landmarks.map(({ id }) => id)).size, landmarks.length, era)
+    for (const { id, coordinate, bearing, model } of landmarks) {
+      const { min, max } = new Box3().setFromObject(model)
+      assert.ok([...coordinate, bearing, ...min, ...max].every(Number.isFinite), id)
+      assert.ok(max.z > 0, id)
+      assert.ok(model.children.length >= 1 && model.children.length <= 7, id)
+    }
+  }
+})
+
+test('Fondaco roof distinguishes an inferred predecessor, open court and later glazed cover', () => {
+  const id = 'fondaco-dei-tedeschi'
+  const early = models('1500')[id]
+  const rebuilt = models('c1729')[id]
+  const satellite = models('1997')[id]
+  assert.match(early.name, /inferred/i)
+
+  const courtyard = new Raycaster(new Vector3(0, 0, 30), new Vector3(0, 0, -1))
+  assert.ok(courtyard.intersectObject(rebuilt)[0].point.z < 1)
+  assert.ok(courtyard.intersectObject(satellite)[0].point.z > 20)
+
+  const portico = new Raycaster(new Vector3(0, 30, 2), new Vector3(0, -1, 0))
+  assert.ok(portico.intersectObject(rebuilt)[0].point.y < 20)
+  const pier = new Raycaster(new Vector3(2.44, 30, 2), new Vector3(0, -1, 0))
+  assert.ok(pier.intersectObject(rebuilt)[0].point.y > 23)
+})

@@ -1,0 +1,207 @@
+import { LandmarkGeometry } from './landmark-geometry.js'
+
+function rail(g, half, width, segments, deck, { tone = 'wood', height = 1.2, cross = false } = {}) {
+  for (const side of [-1, 1]) {
+    const y = side * (width / 2 - 0.24)
+    for (let i = 0; i <= segments; i++) {
+      const x = half * (2 * i / segments - 1)
+      const z = deck(x)
+      g.box(x, y, z - 0.08, 0.25, 0.35, height + 0.12, tone)
+      if (i === segments) break
+      const nextX = half * (2 * (i + 1) / segments - 1)
+      const nextZ = deck(nextX)
+      g.beam([x, y, z + height], [nextX, y, nextZ + height], 0.32, 0.23, tone)
+      if (cross) {
+        g.beam([x, y, z + 0.15], [nextX, y, nextZ + height], 0.16, 0.18, tone)
+        g.beam([x, y, z + height], [nextX, y, nextZ + 0.15], 0.16, 0.18, tone)
+      }
+    }
+  }
+}
+
+function continuousDeck(g, half, width, segments, top, bottom, tone) {
+  const xs = Array.from({ length: segments + 1 }, (_, i) => half * (2 * i / segments - 1))
+  g.profile([...xs.map(x => [x, bottom(x)]), ...xs.toReversed().map(x => [x, top(x)])], 0, width, tone)
+}
+
+function treads(g, half, width, count, deck, tone = 'trim') {
+  const step = half / count
+  for (let i = 0; i < count; i++) {
+    const x = step * (i + 0.5)
+    for (const sign of [-1, 1]) {
+      g.box(sign * x, 0, deck(x) - 0.19, step + 0.02, width, 0.19, tone)
+    }
+  }
+}
+
+export function timberRialto() {
+  const g = new LandmarkGeometry()
+  const land = 23
+  const pivot = 5
+  const deck = x => 0.45 + (land - Math.abs(x)) * 0.235
+  for (const side of [-1, 1]) {
+    g.profile([
+      [side * land, 0], [side * pivot, deck(pivot) - 0.65],
+      [side * pivot, deck(pivot)], [side * land, deck(land)],
+    ], 0, 7, 'wood')
+
+    for (const x of [5, 10.5, 16, 21]) {
+      const high = deck(x) - 0.35
+      for (const y of [-3.1, 3.1]) {
+        g.box(side * x, y, -0.35, 0.83, 0.83, high + 0.35, 'wood')
+        if (x < 21) g.beam([side * x, y, 0.4], [side * (x + 5), y, deck(x + 5) - 0.35], 0.44, 0.46)
+        g.beam([side * x, y, high], [side * x, -y, 0.25], 0.34, 0.4)
+        g.box(side * x, y, deck(x) - 0.12, 0.23, 0.21, 1.42, 'wood')
+      }
+      g.box(side * x, 0, high - 0.3, 0.65, 7.6, 0.5, 'wood')
+    }
+
+    for (const y of [-3.1, 3.1]) {
+      g.beam([side * land, y, deck(land) + 1.24], [side * pivot, y, deck(pivot) + 1.24], 0.26, 0.26)
+      g.beam([side * pivot, y, deck(pivot)], [side * 1.7, y, 9.5], 0.33, 0.38)
+    }
+
+    g.profile([
+      [side * pivot, deck(pivot) - 0.3], [side * 1.7, 9.22],
+      [side * 1.7, 9.58], [side * pivot, deck(pivot)],
+    ], 0, 6.5, 'wood')
+  }
+  return g.finish('Timber Rialto with raised leaves')
+}
+
+export function stoneRialto() {
+  const g = new LandmarkGeometry()
+  const half = 24
+  const width = 21.5
+  const span = 31.8
+  const deck = x => 1.15 + 7.3 * (1 - Math.abs(x / half) ** 1.4)
+  const underside = x => Math.abs(x) < span / 2 ? 0.36 + 6.6 * Math.sqrt(1 - (2 * x / span) ** 2) : -0.35
+  const inner = Array.from({ length: 33 }, (_, i) => {
+    const angle = Math.PI * (32 - i) / 32
+    const x = Math.cos(angle) * span / 2
+    return [x, 0.36 + 6.6 * Math.sin(angle)]
+  })
+  const upper = Array.from({ length: 49 }, (_, i) => {
+    const x = half * (1 - i / 24)
+    return [x, deck(x)]
+  })
+  g.profile([[-half, underside(-half)], [-span / 2, -0.35], ...inner, [span / 2, -0.35], [half, -0.35], ...upper], 0, width)
+  treads(g, half, width - 0.5, 28, deck)
+  for (const y of [-10.82, 10.82]) g.arch(0, y, 0.36, span, 6.6, 0.75, 0.36, 'trim', 32)
+  rail(g, half, width, 24, deck, { tone: 'trim', height: 1.15 })
+
+  for (const row of [-1, 1]) {
+    const y = row * 5.6
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const x = side * (3.65 + i * 2.72)
+        const z = deck(x) - 0.26
+        g.box(x, y, z, 2.76, 4.65, 3.52, 'stone')
+        g.gable(x, y, z + 3.45, 3.05, 4.9, 0.95)
+        g.archedPanel(x, y - row * 2.35, z + 0.32, 1.42, 2.56)
+        g.archedPanel(x, y + row * 2.35, z + 1.25, 0.94, 1.5)
+      }
+    }
+    for (const x of [-2.9, 2.9]) g.box(x, y, 8.15, 0.8, 4.8, 4.1, 'trim')
+    g.arch(0, y, 10.62, 5.0, 2.25, 0.65, 4.8)
+    g.gable(0, y, 13.47, 7.25, 5.25, 1.7, 'trim')
+  }
+  return g.finish('Stone Rialto with shop rows')
+}
+
+export function accademia(iron) {
+  const g = new LandmarkGeometry()
+  const half = 37
+  const span = 52
+  const width = iron ? 4 : 5.1
+  if (iron) {
+    const deck = x => Math.min(4.2, 0.65 + (half - Math.abs(x)) * 0.33)
+    continuousDeck(g, half, width, 30, deck, x => deck(x) - 0.63, 'iron')
+    treads(g, half, width - 0.32, 38, deck, 'wood')
+    rail(g, half, width, 26, deck, { tone: 'iron', height: 1.85, cross: true })
+    for (const x of [-27, 27]) g.box(x, 0, -0.35, 1.85, width + 0.75, 4, 'stone')
+    return g.finish('Iron Ponte della Carità')
+  }
+
+  const deck = x => 0.48 + 7.6 * (1 - (x / half) ** 2)
+  continuousDeck(g, half, width, 48, deck, x => deck(x) - 0.79, 'wood')
+  treads(g, half, width - 0.28, 36, deck, 'wood')
+  rail(g, half, width, 24, deck, { height: 1.33, cross: true })
+  for (const side of [-1, 1]) {
+    const y = side * (width / 2 - 0.42)
+    const curve = x => 0.7 + 5.65 * (1 - (x / (span / 2)) ** 2)
+    g.box(side * (span / 2 + 1.2), 0, -0.35, 3.0, width + 0.4, 2.85)
+    for (let i = 0; i < 18; i++) {
+      const a = span * (i / 18 - 0.5)
+      const b = a + span / 18
+      g.beam([a, y, curve(a)], [b, y, curve(b)], 0.66, 0.8, 'wood')
+      g.beam([a, y, curve(a)], [b, y, deck(b) - 0.62], 0.32, 0.34, 'wood')
+      g.beam([a, y, curve(a)], [a, y, deck(a) - 0.57], 0.42, 0.43, 'wood')
+      g.beam([a, y, curve(a)], [a, -y, curve(a)], 0.33, 0.4, 'wood')
+    }
+  }
+  return g.finish('Timber Accademia')
+}
+
+export function guglie(year) {
+  const g = new LandmarkGeometry()
+  const half = 14
+  const width = 5.4
+  if (year < 1580) {
+    const deck = x => 0.35 + 2.7 * (1 - (x / half) ** 2)
+    continuousDeck(g, half, width - 0.8, 18, deck, x => deck(x) - 0.44, 'wood')
+    rail(g, half, width - 0.8, 12, deck)
+    for (const x of [-10, -5, 5, 10]) for (const y of [-1.9, 1.9]) {
+      g.box(x, y, -0.2, 0.42, 0.44, deck(x) + 0.2, 'wood')
+    }
+    return g.finish('Inferred early timber crossing at Guglie')
+  }
+
+  const span = 21.5
+  const deck = x => 0.55 + 4.0 * (1 - Math.abs(x / half) ** 1.42)
+  const intrados = Array.from({ length: 25 }, (_, i) => {
+    const angle = Math.PI * (24 - i) / 24
+    return [Math.cos(angle) * span / 2, Math.sin(angle) * 3.35]
+  })
+  const top = Array.from({ length: 33 }, (_, i) => {
+    const x = half * (1 - i / 16)
+    return [x, deck(x)]
+  })
+  g.profile([[-half, -0.3], [-span / 2, -0.3], ...intrados, [span / 2, -0.3], [half, -0.3], ...top], 0, width, 'brick')
+  treads(g, half, width - 0.6, 22, deck)
+  for (const y of [-width / 2, width / 2]) {
+    g.arch(0, y, 0, span, 3.35, 0.48, 0.28)
+    for (let i = 0; i < 20; i++) {
+      const a = half * (i / 10 - 1)
+      const b = a + half / 10
+      g.beam([a, y, deck(a) + 0.42], [b, y, deck(b) + 0.42], 0.85, 0.47, 'trim')
+    }
+    if (year >= 1823) for (const x of [-12.3, 12.3]) {
+      const z = deck(x)
+      g.box(x, y, z, 0.93, 0.93, 0.78, 'trim')
+      g.round(x, y, z + 0.78, 0.48, 0.12, 2.35, 'stone', 8)
+      g.round(x, y, z + 3.13, 0.15, 0, 0.49, 'trim', 8)
+    }
+  }
+  return g.finish(year >= 1823 ? 'Guglie with stone pinnacles' : 'Stone Guglie before the pinnacles')
+}
+
+export function costituzione() {
+  const g = new LandmarkGeometry()
+  const half = 47
+  const deck = x => 0.52 + 8.65 * (1 - (x / half) ** 2)
+  continuousDeck(g, half, 6.9, 42, deck, x => deck(x) - 0.52, 'trim')
+  const arcHalf = 40.5
+  const arc = x => 0.7 + 5.6 * (1 - (x / arcHalf) ** 2)
+  for (const y of [-2.75, 0, 2.75]) {
+    for (let i = 0; i < 28; i++) {
+      const a = arcHalf * (i / 14 - 1)
+      const b = a + arcHalf / 14
+      g.beam([a, y, arc(a)], [b, y, arc(b)], 0.44, 0.55, 'brick')
+      g.beam([a, y, arc(a)], [a, y, deck(a) - 0.4], 0.24, 0.31, 'brick')
+    }
+  }
+  treads(g, half, 6.1, 45, deck, 'stone')
+  rail(g, half, 6.9, 30, deck, { tone: 'lead', height: 1.2 })
+  return g.finish('Ponte della Costituzione')
+}

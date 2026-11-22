@@ -1,0 +1,128 @@
+import surveys from '../data/surveys.json' with { type: 'json' }
+import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
+import { redentore, salute, sanStae } from './landmark-churches.js'
+import { fondaco } from './landmark-fondaco.js'
+import { LandmarkGeometry } from './landmark-geometry.js'
+import { arsenaleGate } from './scene-location.js'
+
+const years = new Map([['1500', 1500], ['today', 2026]])
+for (const { id, year } of surveys) years.set(id, year)
+
+/** @typedef {{ id: string, coordinate: [number, number], bearing: number, model: import('three').Group }} Landmark */
+
+function campanile(year) {
+  const g = new LandmarkGeometry()
+  const medieval = year < 1513
+  const rebuilt = year >= 1912
+  const shaft = 52.7
+  g.box(0, 0, 0, 12.9, 12.9, 1.4, 'stone')
+  g.box(0, 0, 1.4, 11.85, 11.85, shaft - 1.4, 'brick')
+  for (const edge of [-5.1, 5.1]) {
+    for (const side of [-1, 1]) {
+      g.box(edge, side * 5.93, 2.0, 0.64, 0.32, shaft - 2.0, 'brick')
+      g.box(side * 5.93, edge, 2.0, 0.32, 0.64, shaft - 2.0, 'brick')
+    }
+  }
+  const belfry = shaft + 1.8
+  const gallery = belfry + (medieval ? 7 : 8.8)
+  g.box(0, 0, shaft, 13.3, 13.3, 1.8, 'trim')
+  g.box(0, 0, belfry, 3.6, 3.6, gallery - belfry, 'ink')
+  for (const side of [-1, 1]) {
+    const y = side * 5.5
+    for (const x of [-5.5, -1.85, 1.85, 5.5]) {
+      g.box(x, y, belfry, 0.96, 0.96, gallery - belfry, 'trim')
+    }
+    for (const x of [-1.85, 1.85]) g.box(side * 5.5, x, belfry, 0.96, 0.96, gallery - belfry, 'trim')
+    for (const x of [-3.675, 0, 3.675]) g.arch(x, y, gallery - 2.0, 2.75, 1.55, 0.45, 0.85)
+  }
+  g.box(0, 0, gallery, 13.2, 13.2, 1.45, 'trim')
+  if (medieval) {
+    g.round(0, 0, gallery + 1.45, 9.2, 0.7, 3.2, 'wood', 4, Math.PI / 4)
+    return g.finish('Campanile with its temporary timber cap')
+  }
+  const attic = 9.1
+  g.box(0, 0, gallery + 1.45, 11.5, 11.5, attic, 'stone')
+  for (const side of [-1, 1]) {
+    g.profile([[-3.5, gallery + 3.2], [3.5, gallery + 3.2], [3.5, gallery + 8.4], [-3.5, gallery + 8.4]], side * 5.76, 0.14, 'trim')
+    g.box(0, side * 5.9, gallery + 4.85, 3.8, 0.19, 2.15, 'brick')
+  }
+  const roof = gallery + 1.45 + attic
+  g.box(0, 0, roof, 12.9, 12.9, 0.9, 'trim')
+  const spire = 21.1
+  g.round(0, 0, roof + 0.9, 9.05, 0.55, spire, 'lead', 4, Math.PI / 4)
+  g.round(0, 0, roof + spire + 0.9, 0.55, 0.42, 0.65, 'trim', 8)
+  g.box(0, 0, roof + spire + 1.55, 0.66, 0.65, 2.7, 'trim')
+  g.beam([-1.2, 0, roof + spire + 2.95], [1.05, 0, roof + spire + 3.87], 0.37, 0.29, 'trim')
+  return g.finish(rebuilt ? 'Campanile rebuilt in 1912' : 'Campanile before the 1902 collapse')
+}
+
+function arsenale(year) {
+  const g = new LandmarkGeometry()
+  const victoryMonuments = year >= 1571
+  for (const [x, height] of [[-10, 16.4], [10, 14.9]]) {
+    g.box(x, 0, 0, 4.3, 4.4, height, 'brick')
+    g.box(x, 0, 0, 4.7, 4.85, 1.35)
+    g.box(x, 0, height - 1.2, 4.65, 4.9, 0.48, 'trim')
+    g.box(x, 0, height, 4.96, 5.06, 0.45, 'brick')
+    for (const delta of [-1.7, 0, 1.7]) {
+      for (const side of [-1, 1]) {
+        g.box(x + delta, side * 2.15, height + 0.45, 0.92, 0.68, 1.0, 'brick')
+        g.box(x + side * 2.15, delta, height + 0.45, 0.68, 0.92, 1.0, 'brick')
+      }
+    }
+    g.archedPanel(x, -2.24, height - 6.9, 1.2, 2.3)
+    g.archedPanel(x, 2.24, height - 6.9, 1.2, 2.3)
+    g.box(x - 0.65, -2.24, height - 10.4, 0.3, 0.12, 1.8, 'ink')
+    g.gable(x, 0, height + 0.38, 3.73, 3.74, 1.8)
+  }
+
+  // The Porta Magna is west of the separate water gate and faces the campo.
+  const portalX = -26
+  const panel = [[-7, 0], [7, 0], [7, 10.25], [-7, 10.25]].map(([x, z]) => [x + portalX, z])
+  g.profile(panel, 2.4, 3.1)
+  g.archedPanel(portalX, 0.79, 0.48, 4.25, 7.7)
+  g.arch(portalX, 0.74, 6.27, 4.25, 1.92, 0.6, 0.62)
+  for (const side of [-1, 1]) {
+    const x = portalX + side * 4.7
+    g.round(x, 0.5, 0, 0.89, 0.89, 1.07)
+    g.round(x, 0.5, 1.07, 0.61, 0.49, 7.85)
+    g.box(x, 0.5, 8.92, 1.6, 1.66, 0.7, 'trim')
+  }
+  g.box(portalX, 2.3, 10.15, 14.9, 3.69, 1.1, 'trim')
+  g.box(portalX, 2.35, 11.25, 11.2, 2.6, 2.3, 'brick')
+  g.gable(portalX, 2.35, 13.55, 12.0, 2.8, 2.5, 'trim')
+  g.box(portalX, 0.88, 11.45, 4.8, 0.52, 1.42, 'trim')
+  if (victoryMonuments) g.round(portalX, 2.35, 16.05, 0.64, 0.25, 1.85, 'trim', 8)
+  if (year >= 1687) {
+    for (const x of [-4.95, 4.95]) {
+      g.box(portalX + x, -3.9, 0, 1.38, 2.26, 0.84, 'stone')
+      g.box(portalX + x, -3.85, 0.84, 0.97, 1.67, 0.72, 'trim')
+      g.round(portalX + x, -4.47, 1.25, 0.44, 0.34, 0.79, 'trim', 8)
+    }
+  }
+  return g.finish('Arsenale water gate and Porta Magna')
+}
+
+/**
+ * Detailed landmarks in local meters, with east, north and vertical axes.
+ * Positive bearings rotate clockwise around the anchor.
+ * @returns {Landmark[]}
+ */
+export function landmarkModels(eraId) {
+  const year = years.get(eraId)
+  if (!year) return []
+  /** @type {Landmark[]} */
+  const landmarks = [
+    { id: 'fondaco-dei-tedeschi', coordinate: [12.33669, 45.438257], bearing: -75, model: fondaco(year) },
+    { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, model: year < 1592 ? timberRialto() : stoneRialto() },
+    { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, model: campanile(year) },
+    { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, model: guglie(year) },
+    { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, model: sanStae(year < 1709) },
+    { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, model: arsenale(year) },
+  ]
+  if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, model: redentore() })
+  if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, model: salute() })
+  if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, model: accademia(year < 1933) })
+  if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, model: costituzione() })
+  return landmarks
+}

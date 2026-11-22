@@ -1,0 +1,111 @@
+import {
+  BoxGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh,
+  MeshStandardMaterial, Quaternion, Shape, Vector2, Vector3,
+} from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+
+const palette = {
+  stone: 0xddd0b7,
+  trim: 0xeee0c5,
+  brick: 0x9d846b,
+  roof: 0x988572,
+  lead: 0x81786c,
+  wood: 0xad9274,
+  iron: 0x655a4a,
+  ink: 0x40372d,
+}
+
+const up = new Vector3(0, 0, 1)
+
+export class LandmarkGeometry {
+  /** @type {Map<keyof typeof palette, import('three').BufferGeometry[]>} */
+  parts = new Map()
+
+  add(geometry, tone) {
+    if (!this.parts.has(tone)) this.parts.set(tone, [])
+    if (geometry.index) {
+      const indexed = geometry
+      geometry = geometry.toNonIndexed()
+      indexed.dispose()
+    }
+    this.parts.get(tone).push(geometry)
+  }
+
+  box(x, y, z, width, depth, height, tone = 'stone') {
+    this.add(new BoxGeometry(width, depth, height).translate(x, y, z + height / 2), tone)
+  }
+
+  round(x, y, z, bottom, top, height, tone = 'trim', sides = 16, angle = 0) {
+    const shape = new CylinderGeometry(top, bottom, height, sides)
+    shape.rotateX(Math.PI / 2).rotateZ(angle).translate(x, y, z + height / 2)
+    this.add(shape, tone)
+  }
+
+  profile(points, y, depth, tone = 'stone') {
+    const shape = new Shape(points.map(([x, z]) => new Vector2(x, z)))
+    const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false })
+    this.add(geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0), tone)
+  }
+
+  beam(a, b, width, thickness, tone = 'wood') {
+    const start = new Vector3(...a)
+    const end = new Vector3(...b)
+    const axis = end.clone().sub(start)
+    const turn = new Quaternion().setFromUnitVectors(up, axis.clone().normalize())
+    const middle = start.lerp(end, 0.5)
+    const geometry = new BoxGeometry(width, thickness, axis.length())
+    geometry.applyQuaternion(turn).translate(middle.x, middle.y, middle.z)
+    this.add(geometry, tone)
+  }
+
+  gable(x, y, z, width, depth, rise, tone = 'roof') {
+    this.profile([[x - width / 2, z], [x + width / 2, z], [x, z + rise]], y, depth, tone)
+  }
+
+  arch(x, y, base, span, rise, thickness, depth, tone = 'trim', steps = 16) {
+    const points = []
+    for (let i = 0; i <= steps; i++) {
+      const angle = Math.PI * i / steps
+      points.push([x + Math.cos(angle) * (span / 2 + thickness), base + Math.sin(angle) * (rise + thickness)])
+    }
+    for (let i = steps; i >= 0; i--) {
+      const angle = Math.PI * i / steps
+      points.push([x + Math.cos(angle) * span / 2, base + Math.sin(angle) * rise])
+    }
+    this.profile(points, y, depth, tone)
+  }
+
+  archedPanel(x, y, base, width, height, tone = 'ink') {
+    const r = width / 2
+    const spring = base + height - r
+    const points = [[x - r, base], [x + r, base]]
+    for (let i = 0; i <= 10; i++) {
+      const angle = Math.PI * i / 10
+      points.push([x + r * Math.cos(angle), spring + r * Math.sin(angle)])
+    }
+    this.profile(points, y, 0.24, tone)
+  }
+
+  dome(x, y, z, radius, height, tone = 'lead') {
+    const points = Array.from({ length: 13 }, (_, step) => {
+      const angle = Math.PI * step / 24
+      return new Vector2(radius * Math.cos(angle), height * Math.sin(angle))
+    })
+    const geometry = new LatheGeometry(points, 32)
+    // The lathe's top and wall use a vertical Y axis.
+    this.add(geometry.rotateX(Math.PI / 2).translate(x, y, z), tone)
+  }
+
+  finish(name) {
+    const group = new Group()
+    group.name = name
+    for (const [tone, parts] of this.parts) {
+      const merged = mergeGeometries(parts)
+      for (const part of parts) part.dispose()
+      const material = new MeshStandardMaterial({ color: palette[tone], roughness: 1 })
+      material.name = 'landmark-' + tone
+      group.add(new Mesh(merged, material))
+    }
+    return group
+  }
+}
