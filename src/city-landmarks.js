@@ -1,12 +1,11 @@
-import surveys from '../data/surveys.json' with { type: 'json' }
+import { editions } from './catalog.js'
 import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
 import { redentore, salute, sanStae } from './landmark-churches.js'
 import { fondaco } from './landmark-fondaco.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
 
-const years = new Map([['1500', 1500], ['today', 2026]])
-for (const { id, year } of surveys) years.set(id, year)
+const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
 /** @typedef {{ id: string, coordinate: [number, number], bearing: number, model: import('three').Group }} Landmark */
 
