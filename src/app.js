@@ -101,7 +101,8 @@ function renderStory() {
     `<header><p>${h(p.district)}</p><h2>${h(p.name)}</h2></header>
     <section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
-    ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a><button class="notes" data-source>${icon('book')}${t.openSource}</button></section>` : ''}
+    ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
+      <div class="model-actions"><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-era="today">${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }

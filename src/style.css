@@ -1286,8 +1286,10 @@ dialog input {
 .model-note p {
   margin: 5px 0;
 }
-.model-note .notes {
+.model-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 9px;
 }
 .reconstruction .pin:not(.selected) .pin-dot {

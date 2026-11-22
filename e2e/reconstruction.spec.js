@@ -18,6 +18,9 @@ test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from 
   await page.getByRole('button', { name: 'View original source' }).click()
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
   await page.getByRole('button', { name: '3D city', exact: true }).click()
+  await page.getByRole('button', { name: 'Compare with Today', exact: true }).click()
+  await expect(page.locator('#date')).toHaveValue('today')
+  expect(new URL(page.url()).searchParams.get('cam')).toBe(camera)
   for (const id of ['1500', ...surveys.map((era) => era.id), 'today']) {
     await page.locator('#date').selectOption(id)
     await expect(city).toHaveAttribute('aria-busy', 'false')
