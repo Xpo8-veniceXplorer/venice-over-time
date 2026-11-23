@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
-import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, readState } from '../src/state.js'
@@ -38,6 +38,27 @@ test('sensitive terrain cards show the mapped class, uncertainty and localized d
         const description = t.landscapeKinds[feature.properties.classification] + ' · ' + t.landscapeKinds.uncertain
         assert.ok(markup.includes(`<p>${escape(description)}</p>`))
         assert.ok(markup.includes(`<p>${escape(t.waterDatum)}</p>`))
+      }
+    }
+  }
+})
+
+test('terrain sources show the translated notes with their original citations', () => {
+  for (const locale of ['en', 'it']) {
+    const era = editions(locale).find(item => item.id === 'c840')
+    const reference = { water: 'working', terrainReference: true }
+    const panels = [
+      [earlyLandscapeCard('', era, reference, locale), [
+        'woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557', ...earlySeaLevels['1500'].sourceIds,
+      ]],
+      [earlyEditionNotes(era, locale), earlySeaLevels[era.id].sourceIds],
+    ]
+    for (const [markup, sourceIds] of panels) {
+      for (const id of sourceIds) {
+        const { title, url, note } = earlyLandscapeSources[id]
+        assert.ok(note[locale]?.trim(), `${id} is missing its ${locale} note`)
+        assert.notEqual(note.en, note.it, id)
+        assert.ok(markup.includes(`href="${escape(url)}" target="_blank" rel="noopener">${escape(title)}</a><p>${escape(note[locale])}</p>`), id)
       }
     }
   }
