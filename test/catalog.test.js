@@ -114,11 +114,12 @@ test('the northern catalog puts visitors at the dated sites and keeps the geogra
 test('the northern place notes follow the evidence available in each edition', () => {
   const expected = {
     altinum: [
-      [/under construction/, /in costruzione/], [/30 × 20 m/, /30 × 20 m/],
+      [/under construction.*Ground elevations.*remain uncertain at all eight sites/, /in costruzione.*quote del suolo.*incerte in tutti e otto i siti/],
+      [/30 × 20 m/, /30 × 20 m/],
       [/dismantling/, /smantellata/], [/after the c\. 700 edition/, /Dopo l’edizione del 700 circa/],
     ],
     torcello: [
-      [/finds around the later cathedral/, /ritrovamenti attorno alla futura cattedrale/],
+      [/Fifth-century walls.*near the later cathedral/, /Muri del V secolo.*presso la futura cattedrale/],
       [/25 × 11 m is inferred/, /25 × 11 m del magazzino è ipotetica/],
       [/639 inscription to Torcello remains disputed/, /epigrafe del 639 resta discussa/],
       [/639 inscription to Torcello remains disputed/, /epigrafe del 639 resta discussa/],
@@ -132,7 +133,9 @@ test('the northern place notes follow the evidence available in each edition', (
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
     ],
     'lio-piccolo': [
-      [/seven oak posts/, /sette pali di quercia/], [/open courtyard/, /cortile aperto/],
+      [/seven oak posts.*clay fill in a coastal wetland.*shoreline and ground elevation.*remain uncertain/i,
+        /sette pali di quercia.*riporti d’argilla in una zona umida costiera.*linea di riva locale e la quota del suolo.*incerte/],
+      [/open courtyard/, /cortile aperto/],
       [/geographic reference only/, /solo un riferimento geografico/],
     ],
     'san-francesco-del-deserto': [

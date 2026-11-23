@@ -122,7 +122,7 @@ function buildPlaceLists(locale) {
       const observation = place.observations.findLast(({ year }) => year <= era.year)
       if (!observation) return []
 
-      const entry = { ...place, observations: [observation] }
+      const entry = { ...place, district: locale === 'it' ? place.districtIt : place.district, observations: [observation] }
       if (place.id === 'early-torcello' && era.year <= 540) {
         return [{
           ...entry, coordinate: torcelloArchaeology,

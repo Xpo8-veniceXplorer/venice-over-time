@@ -50,6 +50,7 @@ test('northern place notes open the edition’s archaeological record and retain
           assert.ok(!records[index])
           continue
         }
+        assert.equal(place.district, locale === 'it' ? 'Laguna settentrionale' : 'Northern lagoon')
         const state = readState(`?era=${era.id}&place=${placeId}`, eras, allPlaces)
         const observation = nearestObservation(place, era.year)
         const markup = earlyStory(era, place, observation, state, locale, '/')
@@ -64,6 +65,23 @@ test('northern place notes open the edition’s archaeological record and retain
         assert.ok(review.includes(`<p>${escape(properties.note[locale])}</p>`))
         for (const sourceId of properties.sourceIds) assert.ok(review.includes(`href="${escape(sources[sourceId].url)}"`))
       }
+    }
+  }
+})
+
+test('Torcello terrain cards distinguish 421 occupation from the later port', () => {
+  for (const [locale, occupation, port] of [
+    ['en', 'Torcello occupation vicinity', 'Torcello settlement and port shore'],
+    ['it', 'Area della frequentazione a Torcello', 'Abitato e riva portuale di Torcello'],
+  ]) {
+    const era = id => editions(locale).find(edition => edition.id === id)
+    for (const water of ['low', 'working', 'high']) {
+      const options = { water, terrainReference: false }
+      const early = earlyLandscapeCard('421-torcello-occupation-1', era('421'), options, locale)
+      const later = earlyLandscapeCard('c540-torcello-port-1', era('c540'), options, locale)
+      assert.ok(early.includes(`<h2>${occupation}</h2>`))
+      assert.ok(early.includes(earlyLandscapeSources['torcello-occupation'].url))
+      assert.ok(later.includes(`<h2>${port}</h2>`))
     }
   }
 })

@@ -85,6 +85,7 @@ const landscapeAreas = {
   'sile-inflow': [north],
   'torcello-channel': [north],
   'torcello-delta': [north],
+  'torcello-occupation': [north],
   'torcello-port': [north],
   'torcello-shore': [north],
   'treporti-flats': [north],

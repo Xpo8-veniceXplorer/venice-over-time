@@ -118,13 +118,14 @@ const observation = (year, title, text, source) => ({ year, title, text, source:
 /** @param {[number, number]} coordinate @param {'site' | 'edge' | 'locator'} type @param {'C' | 'D'} positionGrade */
 function place(id, name, aliases, area, coordinate, coordinateSource, type, year, title, text, source, positionGrade = 'C', ...laterObservations) {
   return {
-    id: `early-${id}`, name, aliases, district: areas[area].it, coordinate, coordinateSource, type, positionGrade,
+    id: `early-${id}`, name, aliases, district: areas[area].en, districtIt: areas[area].it,
+    coordinate, coordinateSource, type, positionGrade,
     observations: [observation(year, title, text, source), ...laterObservations],
   }
 }
 
 const altinumChurch = citation('Calaon and Possenti · Excavations at Altino', 'Calaon e Possenti · Scavi ad Altino', 'https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/')
-const torcelloEarlyActivity = citation('Lellia Cracco Ruggini · Treccani', 'Lellia Cracco Ruggini · Treccani', 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/')
+const torcelloEarlyActivity = citation('Housley et al. · That Sinking Feeling', 'Housley et al. · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
 const torcelloInscription = citation('Locus Globus · Readings of the 639 inscription', 'Locus Globus · Letture dell’epigrafe del 639', 'https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello')
 const torcelloCathedral = citation('Lorenzoni · Medieval monuments', 'Lorenzoni · Monumenti medievali', 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/')
 const ammianaExcavations = citation('Gelichi and Moine · Excavations at San Lorenzo di Ammiana', 'Gelichi e Moine · Scavi a San Lorenzo di Ammiana', 'https://iris.unive.it/handle/10278/40762')
@@ -137,8 +138,8 @@ const desertChapel = citation('Friars Minor · History of San Francesco del Dese
 export const earlyPlaces = [
   place('altinum', 'Altinum', ['Altino', 'Roman Altinum'], north, [12.3989, 45.5464], 'https://en.wikipedia.org/wiki/Altinum', 'site', 421,
     bi('The Roman city on the mainland edge', 'La città romana sul margine di terraferma'),
-    bi('Aerial survey locates streets, walls, canals and public buildings. The seven Roman monument markers give approximate positions. Near Via Sant’Eliodoro, excavators identified an early episcopal church that may still have been under construction around 421. Its ground marker indicates the approximate site.',
-      'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. I sette simboli dei monumenti romani indicano posizioni approssimative. Presso via Sant’Eliodoro, gli scavi hanno individuato una prima chiesa episcopale, forse ancora in costruzione intorno al 421. Il simbolo a terra ne indica la posizione approssimativa.'), altinumChurch, 'C',
+    bi('Aerial survey locates streets, walls, canals and public buildings. The seven Roman monument markers give approximate positions. Near Via Sant’Eliodoro, excavators identified an early episcopal church that may still have been under construction around 421. Its ground marker indicates the approximate site. Ground elevations around 421 remain uncertain at all eight sites.',
+      'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. I sette simboli dei monumenti romani indicano posizioni approssimative. Presso via Sant’Eliodoro, gli scavi hanno individuato una prima chiesa episcopale, forse ancora in costruzione intorno al 421. Il simbolo a terra ne indica la posizione approssimativa. Le quote del suolo intorno al 421 restano incerte in tutti e otto i siti.'), altinumChurch, 'C',
     observation(540, bi('The episcopal church', 'La chiesa episcopale'),
       bi('The hall near Via Sant’Eliodoro uses the excavated dimensions of 30 × 20 m and an approximate center. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise to the ridge are estimates. The Campo Rialto marker gives an approximate location.',
         'L’aula presso via Sant’Eliodoro riprende le dimensioni di scavo di 30 × 20 m e ha una posizione approssimativa. Il tetto a due falde si ispira ad aule analoghe di Aquileia e Parenzo. La quota di gronda di 7 m e il dislivello di 3 m fino al colmo sono ipotetici. Il simbolo di Campo Rialto indica una posizione approssimativa.'), altinumChurch),
@@ -149,9 +150,9 @@ export const earlyPlaces = [
       bi('The point locates Altinum. The atlas stops showing archaeological features here after the c. 700 edition.',
         'Il punto indica Altino. Dopo l’edizione del 700 circa, l’atlante non mostra strutture archeologiche in questo sito.'), sources.altinum)),
   place('torcello', 'Torcello', ['Torcèlo'], north, [12.4173, 45.4966], 'https://en.wikipedia.org/wiki/Torcello', 'site', 421,
-    bi('Torcello before the port quarter', 'Torcello prima del quartiere portuale'),
-    bi('Evidence for activity around 421 is sparse. The ground marker shows the area of finds around the later cathedral. The excavated port quarter belongs to a later phase.',
-      'Le testimonianze di attività intorno al 421 sono scarse. Il simbolo a terra indica l’area dei ritrovamenti attorno alla futura cattedrale. Il quartiere portuale rinvenuto negli scavi appartiene a una fase successiva.'), torcelloEarlyActivity, 'C',
+    bi('Late Roman activity at Torcello', 'Frequentazione tardoromana a Torcello'),
+    bi('Fifth-century walls and other finds attest to sparse activity near the later cathedral. The marker gives the approximate location of the finds. The excavated port quarter belongs to a later phase.',
+      'Muri del V secolo e altri reperti attestano una frequentazione sporadica presso la futura cattedrale. Il simbolo indica la posizione approssimativa dei ritrovamenti. Il quartiere portuale rinvenuto negli scavi appartiene a una fase successiva.'), torcelloEarlyActivity, 'C',
     observation(540, bi('The early port quarter', 'Il primo quartiere portuale'),
       bi('The excavated bank, warehouse foundations and nearby timber houses document port activity. Excavators found about 3 m of the warehouse foundation and a plinth about 0.8 × 0.8 m. The displayed warehouse plan of 25 × 11 m is inferred.',
         'La sponda, le fondazioni del magazzino e le vicine case lignee rinvenute negli scavi documentano l’attività portuale. Sono emersi circa 3 m di fondazione e un plinto di circa 0,8 × 0,8 m. La pianta di 25 × 11 m del magazzino è ipotetica.'), sources.torcello),
@@ -179,8 +180,8 @@ export const earlyPlaces = [
         'Dal 1185 la chiesa faceva parte di un monastero benedettino femminile. Il simbolo a terra ne indica il sito. Il perimetro e l’altezza degli edifici restano incerti.'), ammianaExcavations)),
   place('lio-piccolo', 'Lio Piccolo', ['Canale Rigà'], north, [12.4825, 45.4935], sources.coast.url, 'site', 421,
     bi('Timber foundation at Sparesera', 'Fondazione lignea a Sparesera'),
-    bi('A short ground strip represents seven oak posts excavated in the productive wing of the villa at Sparesera. The strip is approximate, and the full plan remains uncertain.',
-      'Una breve fascia a terra rappresenta sette pali di quercia rinvenuti nel settore produttivo della villa di Sparesera. La fascia è approssimativa e la pianta complessiva resta incerta.'), sparesera, 'C',
+    bi('Seven oak posts were found in the villa’s productive wing, on ground raised with clay fill in a coastal wetland. The strip gives their approximate location. The full building plan, local shoreline and ground elevation around 421 remain uncertain. The surrounding colours show regional water scenarios.',
+      'Nel settore produttivo della villa sono stati rinvenuti sette pali di quercia, su un terreno rialzato con riporti d’argilla in una zona umida costiera. Il tratto ne indica la posizione approssimativa. La pianta complessiva dell’edificio, la linea di riva locale e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali.'), sparesera, 'C',
     observation(540, bi('Brick courtyard walls at Sparesera', 'Muri in laterizio del cortile di Sparesera'),
       bi('Excavators interpret two later brick walls as part of an open courtyard that followed the timber building. The diagram places the walls approximately at Sparesera.',
         'Gli archeologi interpretano due muri in laterizio di una fase successiva come parte di un cortile aperto, realizzato dopo l’edificio ligneo. Lo schema colloca i muri in modo approssimativo a Sparesera.'), sparesera),

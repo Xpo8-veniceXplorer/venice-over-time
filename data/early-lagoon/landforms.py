@@ -23,6 +23,11 @@ MEDIEVAL_RIALTO = {
     }
 }
 
+TORCELLO_EXCAVATION_VICINITY = [
+    (12.4189,45.49842),(12.41922,45.49834),(12.41961,45.49842),
+    (12.41969,45.49862),(12.4193,45.49876),(12.41891,45.49865),
+]
+
 # Lower-priority zones are clipped where later entries overlap.
 # Elevations are proxies above each edition's working water level.
 # A tuple gives one elevation per edition, in chronological order.
@@ -133,11 +138,11 @@ LAND_FORMS = [
         (12.4161,45.4958),(12.4177,45.4954),(12.4195,45.4966),(12.4202,45.4983),
         (12.4198,45.4991),(12.4187,45.499),(12.4172,45.4977),
     ]),
+    ("torcello-occupation", "Torcello occupation vicinity", "Area della frequentazione a Torcello",
+     "torcello-occupation torcello-excavations north1983", (.33,None,None,None,None,None),
+     TORCELLO_EXCAVATION_VICINITY),
     ("torcello-port", "Torcello settlement and port shore", "Abitato e riva portuale di Torcello",
-     "torcello-excavations north1983", (.33,.53,.83,.88,None,None), [
-        (12.4189,45.49842),(12.41922,45.49834),(12.41961,45.49842),
-        (12.41969,45.49862),(12.4193,45.49876),(12.41891,45.49865),
-    ]),
+     "torcello-excavations north1983", (None,.53,.83,.88,None,None), TORCELLO_EXCAVATION_VICINITY),
     ("torcello-cathedral-ground", "Torcello cathedral ground", "Suolo della cattedrale di Torcello",
      "north1983 torcello-excavations", (None,None,.74,.89,.98,1.05), [
         (12.41850,45.49812),(12.4189,45.49792),(12.4196,45.49798),(12.41983,45.49813),
@@ -163,8 +168,10 @@ LAND_FORMS = [
         (12.46105,45.50327),(12.46143,45.50298),(12.46193,45.50311),(12.46213,45.50336),
         (12.4619,45.50366),(12.46135,45.50363),
     ]),
+    # The 421 Sparesera marker sits over the regional model. The excavated
+    # raised ground lacks a registered shoreline and site elevation for 421.
     ("lio-piccolo-bank", "Lio Piccolo excavated bank vicinity", "Area della riva scavata di Lio Piccolo",
-     "lio-villa north2025", (.61,.51,None,None,None,None), [
+     "lio-villa north2025", (None,.51,None,None,None,None), [
         (12.48258,45.49296),(12.48277,45.49288),(12.48302,45.49295),
         (12.48298,45.49318),(12.48268,45.49316),
     ]),

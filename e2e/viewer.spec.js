@@ -262,14 +262,14 @@ test('the Italian index preserves historic places, dates, and sources without Ja
       'https://www.clevelandart.org/art/1949.565',
     )
     await expect(torcello.locator('section h3')).toHaveText([
-      '421 · Torcello prima del quartiere portuale',
+      '421 · Frequentazione tardoromana a Torcello',
       '540 · Il primo quartiere portuale',
       '700 · Case sul canale e primo sito episcopale',
       '1200 · Il complesso della cattedrale dopo il 1008',
     ])
-    await expect(torcello.getByRole('link', { name: /Treccani/ })).toHaveAttribute(
+    await expect(torcello.locator('section a').first()).toHaveAttribute(
       'href',
-      'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/',
+      'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf',
     )
 
     const scalzi = place('ponte-degli-scalzi')

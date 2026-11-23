@@ -121,6 +121,7 @@ test('unknown water scenarios reproduce the working classifications and styling'
 test('northern occupation anchors have local surfaces independently of the surrounding wet ground', () => {
   const anchors = [
     ['421', [12.3989, 45.5464], 'altinum', ['land', 'land', 'land']],
+    ['421', [12.41927, 45.49854], 'torcello-occupation', ['land', 'land', 'mudflat']],
     ['c540', [12.41924, 45.49862], 'torcello-port', ['land', 'land', 'mudflat']],
     ['c700', [12.4193, 45.4982], 'torcello-cathedral-ground', ['land', 'land', 'marsh']],
     ['c700', [12.4173, 45.4966], 'torcello-shore', ['land', 'marsh', 'mudflat']],
@@ -131,7 +132,7 @@ test('northern occupation anchors have local surfaces independently of the surro
     ['c840', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'marsh']],
     ['c1200', [12.4375, 45.503056], 'costanziaco', ['land', 'land', 'land']],
     ['c1200', [12.442, 45.5069], 'costanziaco-la-cura', ['land', 'land', 'land']],
-    ['421', [12.48277, 45.49303], 'lio-piccolo-bank', ['land', 'land', 'marsh']],
+    ['c540', [12.48277, 45.49303], 'lio-piccolo-bank', ['land', 'land', 'mudflat']],
     ['c700', [12.48277, 45.49303], 'treporti-flats', ['mudflat', 'mudflat', 'channel']],
     ['421', [12.50, 45.37], 'adriatic', ['channel', 'channel', 'channel']],
   ]
@@ -143,6 +144,18 @@ test('northern occupation anchors have local surfaces independently of the surro
       return match[0].properties.classification
     })
     assert.deepEqual(classifications, expected, zone)
+  }
+})
+
+test('Sparesera’s 421 marker and former bank location show regional terrain in every scenario', () => {
+  for (const [index, scenario] of scenarios.entries()) {
+    const { features } = earlyLandscape('421', scenario)
+    assert.ok(features.every(f => f.properties.zone !== 'lio-piccolo-bank'))
+    for (const point of [[12.48309, 45.49354], [12.48277, 45.49303]]) {
+      const [terrain] = features.filter(({ geometry }) => includesPoint(geometry, point))
+      assert.equal(terrain.properties.zone, 'treporti-flats')
+      assert.equal(terrain.properties.classification, ['marsh', 'mudflat', 'channel'][index])
+    }
   }
 })
 

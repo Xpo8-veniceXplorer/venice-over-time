@@ -6,7 +6,7 @@ const editionIds = [...earlyIds, '1500', 'c1729', '1846', 'c1863', 'c1886', '191
 const churchReadings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
 const torcello = 'early-torcello'
 const printSource = 'https://www.clevelandart.org/art/1949.565'
-const torcelloSource = 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/'
+const torcelloSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf'
 const locales = {
   en: {
     path: '/', today: 'Today', flat: 'Flat', city: '3D city',
