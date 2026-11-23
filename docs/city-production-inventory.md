@@ -44,6 +44,12 @@ The inventory contains 51,416 assigned ordinary feature–edition entries. It re
 
 For San Polo in 1846, the published tiles provide 321 ordinary IDs. The editor’s audit generator draws 30 ordinary IDs and adds seven mandatory records. The source and field review of this inventory remains pending.
 
+### Census cross-check at Sant’Elena and Stazione Marittima
+
+The 2021 ISTAT sections place both 1997 study outlines in municipality `027042` and submunicipal area `27042001`, Venezia–Murano–Burano. The western mole lies inside section `270420001000`, classified as port infrastructure. That section covers 547,584 m², about 3.89 times the traced mole. At Sant’Elena, 43 sections intersect the tracing by at least one square metre. The largest intersection occupies 102,720 m² of sports section `270420000439`. Another 19,263 m² lies in water section `270420000766`. These areas were measured in the census files’ WGS84 / UTM 32N projection. ISTAT supplies its data under CC BY 4.0. [2021 submunicipal boundaries](https://www.istat.it/wp-content/uploads/2025/04/ASC_21.zip) · [2021 Veneto census sections](https://www.istat.it/storage/cartografia/basi_territoriali/2021/R05_21.zip) · [ISTAT definitions and licence](https://www.istat.it/wp-content/uploads/2024/07/Descrizione-dei-dati-Basi-territoriali.pdf)
+
+The census geography establishes the municipal area and present-day land use. It supplies no finer sestiere field for these sections. The Port Authority identifies Stazione Marittima, while La Biennale gives a Castello address for the nearby Giardini. The historical waterline in each edition requires its own evidence. [Port Authority](https://www.port.venice.it/in-evidenza/commissario-crociere-venezia-aggiudicato-il-contratto-per-la-progettazione-dellintervento-di-dragaggio-di-accesso-alla-stazione-marittima/) · [La Biennale](https://www.labiennale.org/it/sedi/giardini-della-biennale)
+
 ## Recalculate the remaining finish window
 
 Time each accepted unit through research, digitization, engineering and review. For each role, capture accepted units, hours by unit and available weekly hours. Time the interval between an archive request and delivery and identify which tasks actually wait for it. Record one-off tasks such as release verification separately. The delivery plan's provisional window remains 16–29 months from kickoff, with 22 months as the planning assumption. A forecast for remaining elapsed weeks requires measured rates and real staffing capacity. [Delivery plan](citywide-3d-delivery-plan.md#recalculate-the-finish-date-after-accademia)
