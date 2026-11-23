@@ -1,0 +1,104 @@
+{
+  "service": "MASE Veneto LiDAR",
+  "requests": [
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=GetCapabilities",
+      "status": 200,
+      "contentType": "text/xml",
+      "document": "Capabilities",
+      "coverageIds": [],
+      "exceptions": []
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=DescribeCoverage&coverageId=EL.LIDAR.VENETO.1x1.DSM_FIRST",
+      "status": 200,
+      "contentType": "text/xml",
+      "document": "CoverageDescriptions",
+      "coverageIds": [],
+      "exceptions": []
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=GetCoverage&coverageId=EL.LIDAR.VENETO.1x1.DSM_FIRST&format=image%2Ftiff&subset=Long%2812.3346%2C12.3372%29&subset=Lat%2845.4371%2C45.4391%29",
+      "status": 200,
+      "contentType": "text/html",
+      "document": "HTML",
+      "error": "WCS server error. RASTER Layer with no DATA statement and no WCS virtual dataset metadata.  Tileindexed raster layers not supported for WCS without virtual dataset metadata (cm->extent, wcs_res, wcs_size)."
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=DescribeCoverage&coverageId=EL.LIDAR.VENETO.1x1.DTM",
+      "status": 200,
+      "contentType": "text/xml",
+      "document": "CoverageDescriptions",
+      "coverageIds": [],
+      "exceptions": []
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=GetCoverage&coverageId=EL.LIDAR.VENETO.1x1.DTM&format=image%2Ftiff&subset=Long%2812.3346%2C12.3372%29&subset=Lat%2845.4371%2C45.4391%29",
+      "status": 200,
+      "contentType": "text/html",
+      "document": "HTML",
+      "error": "WCS server error. RASTER Layer with no DATA statement and no WCS virtual dataset metadata.  Tileindexed raster layers not supported for WCS without virtual dataset metadata (cm->extent, wcs_res, wcs_size)."
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=DescribeCoverage&coverageId=EL.LIDAR.VENETO.2x2.DSM_FIRST",
+      "status": 200,
+      "contentType": "text/xml",
+      "document": "CoverageDescriptions",
+      "coverageIds": [],
+      "exceptions": []
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=GetCoverage&coverageId=EL.LIDAR.VENETO.2x2.DSM_FIRST&format=image%2Ftiff&subset=Long%2812.3346%2C12.3372%29&subset=Lat%2845.4371%2C45.4391%29",
+      "status": 200,
+      "contentType": "text/html",
+      "document": "HTML",
+      "error": "WCS server error. RASTER Layer with no DATA statement and no WCS virtual dataset metadata.  Tileindexed raster layers not supported for WCS without virtual dataset metadata (cm->extent, wcs_res, wcs_size)."
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=DescribeCoverage&coverageId=EL.LIDAR.VENETO.2x2.DTM",
+      "status": 200,
+      "contentType": "text/xml",
+      "document": "CoverageDescriptions",
+      "coverageIds": [],
+      "exceptions": []
+    },
+    {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fservizi-LiDAR%2FLIDAR_VENETO.map&service=WCS&version=2.0.1&request=GetCoverage&coverageId=EL.LIDAR.VENETO.2x2.DTM&format=image%2Ftiff&subset=Long%2812.3346%2C12.3372%29&subset=Lat%2845.4371%2C45.4391%29",
+      "status": 200,
+      "contentType": "text/html",
+      "document": "HTML",
+      "error": "WCS server error. RASTER Layer with no DATA statement and no WCS virtual dataset metadata.  Tileindexed raster layers not supported for WCS without virtual dataset metadata (cm->extent, wcs_res, wcs_size)."
+    }
+  ],
+  "tileIndex": {
+    "2m": {
+      "url": "https://gis.platform.sim.mase.gov.it/portalgis/rest/services/Hosted/Grigliato_lidar/FeatureServer/1/query?where=1%3D1&geometry=12.306%2C45.421%2C12.374%2C45.4512&geometryType=esriGeometryEnvelope&inSR=4326&outFields=fid%2Ctavola%2Ccontratto%2Cdata%2Cx1%2Cy1%2Cx2%2Cy3&returnGeometry=false&f=json",
+      "candidateTiles": 8,
+      "availableTiles": [
+        {
+          "fid": 81532,
+          "contratto": "140",
+          "data": "080209",
+          "y1": 45.44,
+          "x1": 12.36,
+          "x2": 12.38,
+          "y3": 45.42,
+          "tavola": "C45421236_0202"
+        }
+      ],
+      "pilotTiles": {
+        "Rialto": 0,
+        "Accademia": 0
+      }
+    },
+    "1m": {
+      "url": "https://gis.platform.sim.mase.gov.it/portalgis/rest/services/Hosted/Grigliato_lidar/FeatureServer/2/query?where=1%3D1&geometry=12.306%2C45.421%2C12.374%2C45.4512&geometryType=esriGeometryEnvelope&inSR=4326&outFields=fid%2Ctavola%2Ccontratto%2Cdata%2Cx1%2Cy1%2Cx2%2Cy3&returnGeometry=false&f=json",
+      "candidateTiles": 32,
+      "availableTiles": [],
+      "pilotTiles": {
+        "Rialto": 0,
+        "Accademia": 0
+      }
+    }
+  }
+}

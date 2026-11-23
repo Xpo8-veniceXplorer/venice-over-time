@@ -1,0 +1,37 @@
+{
+  "source": "MASE PST coastal tile C45421236_0202 / contract 140",
+  "acquisition": "2008-02-09",
+  "license": "CC BY 4.0",
+  "verticalDatum": "Unspecified in delivered metadata; same campaign pair",
+  "raster": {
+    "crs": "EPSG:4326",
+    "bounds": [
+      12.360000000000001,
+      45.419999999999995,
+      12.38,
+      45.44
+    ],
+    "pixelSize": [
+      2e-05,
+      2e-05
+    ],
+    "largestPixelSideM": 2.223
+  },
+  "method": "DSM minus DTM, interior eaves band, 20th percentile",
+  "areas": {
+    "City": {
+      "rasterCells": 665000,
+      "pairedValidCells": 2581,
+      "normalizedRangeM": [
+        -0.01,
+        1.5
+      ],
+      "eligible": 10226,
+      "withinRasterExtent": 234,
+      "sampled": 0,
+      "withinOneMetre": 0,
+      "medianAbsoluteResidualM": null,
+      "records": []
+    }
+  }
+}
