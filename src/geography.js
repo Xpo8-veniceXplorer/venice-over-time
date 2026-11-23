@@ -5,7 +5,6 @@ import { insideFootprint, earlyBounds, earlyMinZoom } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
-import { earlyStyle } from './early-style.js'
 import { sceneLocation } from './scene-location.js'
 import { releasePath } from './release-path.js'
 
@@ -64,12 +63,14 @@ function cameraLimits(lagoon) {
 
 export function mountMap(
   host,
-  { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, cityLayers },
+  { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, renderers },
 ) {
+  const city = state.view === '3d'
   let styleStarted = performance.now()
   let firstLoadMs
   let lastSwitchMs
   let roofsBusy = false
+  let sceneLoading = false
   const lifetime = new AbortController()
   const base = document.createElement('div')
   const overlay = document.createElement('div')
@@ -98,12 +99,12 @@ export function mountMap(
   let pendingStyle = false
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
-    if (current.mode === 'early') return earlyStyle(current.id, {
+    if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
       water, reading, terrainReference, flat: view !== '3d', grade: earlyGrade(),
     })
-    if (!cityLayers) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon })
+    if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon })
     const reference = ['cadastre', 'tracings'].includes(inspection)
-    const style = cityLayers.cityStyle(current, {
+    const style = renderers.cityStyle(current, {
       cadastre: inspection === 'cadastre', grade: reference ? '' : inspection,
     })
     if (building && inspection && !reference) {
@@ -129,27 +130,33 @@ export function mountMap(
     ...cameraLimits(lagoon),
     container: base,
     style: style(),
-    canvasContextAttributes: { antialias: Boolean(cityLayers) },
+    canvasContextAttributes: { antialias: city },
   })
   function removeEngraving() {
-    if (cityLayers && !primaryContextLost && primary.getLayer('reconstruction-engraving'))
+    if (city && !primaryContextLost && primary.getLayer('reconstruction-engraving'))
       primary.removeLayer('reconstruction-engraving')
   }
-  if (cityLayers || current.mode === 'early') host.setAttribute('aria-busy', 'true')
+  if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
+  else host.removeAttribute('aria-busy')
   primary.on('movestart', () => {
-    if (cityLayers || current.mode === 'early') host.setAttribute('aria-busy', 'true')
+    if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
-  if (cityLayers) {
+  if (city) {
     primary.on('style.load', () => {
-      if (primaryContextLost || pendingStyle || primary.getLayer('reconstruction-engraving')) return
+      if (!renderers.createEngravingLayer || primaryContextLost || pendingStyle || primary.getLayer('reconstruction-engraving')) return
       const early = current.mode === 'early'
       if (early ? view === '3d' && !terrainReference : !['cadastre','tracings'].includes(inspection)) {
         try {
-          primary.addLayer(cityLayers.createEngravingLayer(current.id, early ? earlyGrade() : inspection, busy => {
-            roofsBusy = busy
-            if (busy) host.setAttribute('aria-busy', 'true')
-            else primary.triggerRepaint()
-          }, early ? { reading } : undefined))
+          primary.addLayer(renderers.createEngravingLayer({
+            eraId: current.id,
+            grade: early ? earlyGrade() : inspection,
+            reading,
+            onBusy(busy) {
+              roofsBusy = busy
+              if (busy) host.setAttribute('aria-busy', 'true')
+              else primary.triggerRepaint()
+            },
+          }))
         } catch (error) {
           console.error(error)
           baseFailed = true
@@ -170,7 +177,7 @@ export function mountMap(
       const landscape = site ? undefined : features.find(feature => feature.properties.id)
       if (site) onInspect('early-site', { id: site.properties.id })
       else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
-    } else if (cityLayers && inspection) {
+    } else if (city && inspection) {
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
         : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
@@ -181,7 +188,7 @@ export function mountMap(
     }
   })
   primary.on('idle', () => {
-    if (roofsBusy || primaryContextLost || !(cityLayers || current.mode === 'early')) return
+    if (sceneLoading || roofsBusy || primaryContextLost || !(city || current.mode === 'early')) return
     host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
       const ms = Math.round(performance.now() - styleStarted)
@@ -204,10 +211,10 @@ export function mountMap(
       : b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3])
     onStatus(
       baseFailed || primaryContextLost
-        ? (cityLayers || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
+        ? (city || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
         : failed
           ? 'failed'
-          : !cityLayers && current.mode !== 'early' && view !== 'today' && outside
+          : !city && current.mode !== 'early' && view !== 'today' && outside
             ? 'outside'
             : '',
     )
@@ -223,9 +230,9 @@ export function mountMap(
     map.on('error', (e) => {
       if (e.sourceId === 'survey') {
         surveyFailure()
-      } else if (cityLayers || current.mode === 'early' || e.sourceId === 'venice') {
+      } else if (city || current.mode === 'early' || e.sourceId === 'venice') {
         baseFailed = true
-        if (cityLayers || current.mode === 'early') host.setAttribute('aria-busy', 'false')
+        if (!sceneLoading && (city || current.mode === 'early')) host.setAttribute('aria-busy', 'false')
         status()
       }
     })
@@ -284,7 +291,7 @@ export function mountMap(
           Number(b.place.id === selected) - Number(a.place.id === selected),
       )
     for (const { place, pin } of sorted) {
-      const { x, y } = primary.project(cityLayers && current.mode !== 'early' ? sceneLocation(place) : place.coordinate)
+      const { x, y } = primary.project(city && current.mode !== 'early' ? sceneLocation(place) : place.coordinate)
       const active = place.id === selected
       pin.classList.toggle('selected', active)
       pin.hidden =
@@ -357,7 +364,14 @@ export function mountMap(
   observer.observe(host)
   positionPins()
   return {
-    update(next, nextEra, nextPlaces = places) {
+    waitForScene() {
+      sceneLoading = true
+      host.setAttribute('aria-busy', 'true')
+    },
+    update(next, nextEra, nextPlaces, nextRenderers) {
+      const wasLoadingScene = sceneLoading
+      sceneLoading = false
+      renderers = nextRenderers
       const previous = view
       const wasEarly = current.mode === 'early'
       const early = nextEra.mode === 'early'
@@ -383,12 +397,12 @@ export function mountMap(
         markers = createMarkers(nextPlaces)
       if (previous !== view || eraChanged || inspectionChanged || earlyOptionsChanged || limitsChanged) {
         failed = false
-        if (cityLayers || early || wasEarly || limitsChanged || view === 'historic' || previous === 'historic') {
+        if (city || early || wasEarly || limitsChanged || view === 'historic' || previous === 'historic') {
           removeEngraving()
           roofsBusy = false
           styleStarted = performance.now()
           baseFailed = false
-          if (cityLayers || early) host.setAttribute('aria-busy', 'true')
+          if (city || early) host.setAttribute('aria-busy', 'true')
           else host.removeAttribute('aria-busy')
           if (primaryContextLost) pendingStyle = true
           else primary.setStyle(style(), { diff: false })
@@ -406,6 +420,10 @@ export function mountMap(
       applySplit(next.split)
       positionPins()
       status()
+      if (wasLoadingScene) {
+        if (city || early) primary.triggerRepaint()
+        else host.removeAttribute('aria-busy')
+      }
     },
     move: (next) => primary.jumpTo(next),
     traceCamera(bounds) {

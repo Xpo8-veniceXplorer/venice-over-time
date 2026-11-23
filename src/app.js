@@ -49,6 +49,7 @@ let map,
   mapIsCity = false,
   revision = 0,
   ignoreMove = false
+let geography, earlyRenderer, earlyReconstruction, reconstruction
 let earlyReaderAction = 0
 let measuring
 let listOpen = false,
@@ -224,9 +225,10 @@ async function renderMap() {
   const era = findEra()
   const pictorial = state.view === 'print'
   const city = state.view === '3d'
+  const host = $('geography')
   const visiblePlaces = activePlaces()
   $('print').hidden = !pictorial
-  $('geography').hidden = pictorial
+  host.hidden = pictorial
   $('tools').hidden = pictorial
   $('app').classList.toggle('pictorial', pictorial)
   $('app').classList.toggle('reconstruction', city)
@@ -249,24 +251,41 @@ async function renderMap() {
     } else {
       print?.destroy()
       print = undefined
-      if (map && mapIsCity === city) {
-        map.update(state, era, visiblePlaces)
+      if (map && mapIsCity !== city) {
+        map.destroy()
+        map = undefined
+      }
+      const early = era.mode === 'early' || state.terrainReference
+      const legacyCity = city && !early
+      const ducal = city && !state.terrainReference && ['c840', 'c1200', 'c1346'].includes(era.id)
+      if (!geography || (early && !earlyRenderer) || (legacyCity && !reconstruction) || (ducal && !earlyReconstruction)) {
+        if (map) map.waitForScene()
+        else if (city || early) host.setAttribute('aria-busy', 'true')
+        await Promise.all([
+          geography ?? import('./geography.js').then(module => (geography = module)),
+          early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
+          legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
+          ducal && (earlyReconstruction ?? import('./early-reconstruction.js').then(module => (earlyReconstruction = module))),
+        ])
+        if (currentRevision !== revision) return
+      }
+      const renderers = {
+        earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
+        cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
+        createEngravingLayer: legacyCity ? reconstruction.createEngravingLayer
+          : ducal ? earlyReconstruction.createEngravingLayer : undefined,
+      }
+      if (map) {
+        map.update(state, era, visiblePlaces, renderers)
         return
       }
-      map?.destroy()
-      map = undefined
-      const [{ mountMap }, cityLayers] = await Promise.all([
-        import('./geography.js'),
-        city ? import('./reconstruction.js') : null,
-      ])
-      if (currentRevision !== revision) return
       mapIsCity = city
-      map = mountMap($('geography'), {
+      map = geography.mountMap(host, {
         state,
         era,
         places: visiblePlaces,
         locale,
-        cityLayers,
+        renderers,
         onSelect: selectPlace,
         onStatus: mapStatus,
         onInspect(layer, properties) {
@@ -292,7 +311,14 @@ async function renderMap() {
     }
   } catch (err) {
     console.error(err)
-    if (currentRevision === revision) mapStatus(city ? 'cityFailed' : 'baseFailed')
+    if (currentRevision === revision) {
+      if (!pictorial) {
+        map?.destroy()
+        map = undefined
+        if (city || era.mode === 'early') host.setAttribute('aria-busy', 'false')
+      }
+      mapStatus(city ? 'cityFailed' : 'baseFailed')
+    }
   }
 }
 function renderReviewKey() {
