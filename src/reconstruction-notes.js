@@ -176,13 +176,17 @@ const placesById = new Map(places.map((place) => [place.id, place]))
 export function reconstructionNotes(eraId, placeId, locale) {
   const language = locale === 'it' ? 'it' : 'en'
   const era = supportedEditions.find(({ id }) => id === eraId) ?? supportedEditions.at(-1)
+  if (era.mode === 'early') {
+    const description = language === 'it' ? era.depictionIt : era.depiction
+    return { edition: description, place: description, credit: era.credit, url: era.url }
+  }
   const landmark = Object.hasOwn(landmarks, placeId)
     ? landmarks[placeId].findLast(({ from }) => from <= era.year)
     : undefined
   const source = landmark?.evidence ?? placesById.get(placeId)?.observations.find(
     ({ year }) => year === landmark?.sourceYear,
   )
-  const sourceEdition = landmark?.sourceYear === 1500 ? supportedEditions[0] : era
+  const sourceEdition = landmark?.sourceYear === 1500 ? supportedEditions.find(item => item.id === '1500') : era
   return {
     edition: editionNotes[era.id][language],
     place: landmark?.[language] ?? (era.id === 'today' ? editionNotes.today[language] : estimatedContext[language]),

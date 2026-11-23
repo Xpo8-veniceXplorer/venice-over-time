@@ -2,12 +2,11 @@ import maplibregl from 'maplibre-gl'
 import {
   BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
-import { editions as atlasEditions } from './catalog.js'
+import { evidenceEditionIds } from './city-evidence.js'
 import { releasePath } from './release-path.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
-const editions = atlasEditions('en').map(({ id }) => id)
 const roofTones = ['#b78360', '#ad7657', '#c1906a', '#b3805b', '#bd865f', '#c49671'].map(hex => new Color(hex))
 
 /** @typedef {[string, number, number, number, number, number, number]} Chunk */
@@ -104,7 +103,7 @@ function chunkGroup(buffers, material, lineMaterial) {
  * @param {(busy:boolean) => void} [onBusy]
  */
 export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy) {
-  const edition = editions.indexOf(eraId)
+  const edition = evidenceEditionIds.indexOf(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
   engrave?.(material)
   const ridgeMaterial = new LineBasicMaterial({ color: '#624632', opacity: 0.62, transparent: true })

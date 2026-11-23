@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import maplibregl from 'maplibre-gl'
 import { Box3 } from 'three'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
-import { places, editions } from '../src/catalog.js'
+import { places, legacyEditions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { gradeColors } from '../src/review-style.js'
@@ -14,7 +14,7 @@ import { reviewCamera, reviewRoute } from '../src/review-cameras.js'
 import { featureCard, reviewPanel } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.org')
-const eras = editions('en')
+const eras = legacyEditions('en')
 test('every attribute inspection is a valid style and survives an edition link', () => {
   for (const era of eras) for (const grade of evidenceAttributes) {
     assert.deepEqual(validateStyleMin(cityStyle(era, {grade})), [], era.id + grade)
