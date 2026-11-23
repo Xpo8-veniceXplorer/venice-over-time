@@ -7,9 +7,10 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
 import { cityStyle } from '../src/city-style.js'
+import { fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
-import { featureCard } from '../src/review-reader.js'
+import { featureCard, traceCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -257,6 +258,74 @@ function buildingTile(tile) {
     ...layer.feature(i).toGeoJSON(x, y, z), tile,
   }))
 }
+
+test('the shipped Giudecca walls draw one documented edge and two inferred ranges in Today', () => {
+  const tile = { x: 35010, y: 23464, z: 16 }
+  const features = [buildingTile(tile), buildingTile({ ...tile, x: tile.x - 1 })].flat()
+  const map = mapWith(features, 16.5)
+  map.bounds = new LngLatBounds([12.3152, 45.4265], [12.3172, 45.4285])
+  assert.deepEqual([...new Set(features.filter(f => giudeccaFacadeWall(f.properties))
+    .map(f => f.properties.building_id))].sort(), [
+    fregnanWallId, 'osm-490573610-5e96c721866bda42', 'osm-490573610-cb093ed2024a5ba9',
+  ])
+  const scene = new Scene()
+  const remove = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 0)
+  assert.equal(map.queries, 0)
+  map.zoom = 18
+  map.emit('zoom')
+  assert.equal(map.queries, 1)
+  assert.equal(scene.children.length, 1)
+  const [{ geometry, material }] = scene.children
+  const walls = wallLayouts(geometry)
+  assert.equal(walls.filter(wall => wall.entrance === 2).length, 1)
+  assert.ok(walls.some(wall => wall.entrance === 0 && wall.bays > 4))
+  assert.ok(walls.every(wall => [0, 2].includes(wall.entrance)))
+  assert.equal(compile(material).facadeFade.value, 1)
+  assert.equal(material.customProgramCacheKey(), 'giudecca-facades')
+  map.zoom = 16.5
+  map.emit('zoom')
+  assert.equal(scene.children.length, 0)
+  remove()
+  map.zoom = 18
+  const remove1997 = attachOrdinaryFacades(map, scene, '1997', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 0)
+  assert.equal(map.queries, 1)
+  remove1997()
+})
+
+test('Giudecca evidence is bilingual and scoped to the supported dated wall or trace', () => {
+  const features = buildingTile({ x: 35010, y: 23464, z: 16 })
+  const wall = features.find(({ properties: p }) => p.building_id === fregnanWallId && giudeccaFacadeWall(p))
+  const estate = features.find(({ properties: p }) => p.building_id === 'osm-490573610-5e96c721866bda42' && giudeccaFacadeWall(p))
+  const trace = {
+    id: 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', label: { en: 'Southwest range', it: 'Corpo sud-occidentale' },
+    note: { en: 'Project trace', it: 'Tracciato del progetto' }, grades: {}, sourceIds: [],
+  }
+  for (const [locale, material, facade, roof, colour] of [
+    ['en', 'Prefabricated reinforced concrete', 'Sacca Fisola estate housing', 'Roof material', 'Wall colour'],
+    ['it', 'Calcestruzzo armato prefabbricato', 'Edilizia residenziale di Sacca Fisola', 'Materiale della copertura', 'Colore dei muri'],
+  ]) {
+    const actual = featureCard('today', 'ordinary-building', locale, wall.properties)
+    const housing = featureCard('today', 'ordinary-building', locale, estate.properties)
+    const historic = traceCard('1997', trace, {}, locale)
+    assert.ok(actual.includes(material) && historic.includes(material))
+    assert.match(actual, /NP069743/)
+    assert.match(historic, /NP071805/)
+    assert.ok(housing.includes(facade))
+    assert.match(housing, /\?p=42565/)
+    for (const html of [actual, historic, housing]) assert.ok(!html.includes(roof) && !html.includes(colour))
+    assert.doesNotMatch(traceCard('1913', trace, {}, locale), /NP069743/)
+  }
+  for (const mismatch of [
+    { building_id: 'osm-20804210-7fffe6c949b2c3d5' }, // held Lot 2 envelope
+    { building_id: 'ctrn-2826089-50b43dfb8db4f620' }, // raised canal range
+    { building_id: 'osm-20804210-f6726d0537930a01' }, // Stucky
+    { building_id: 'osm-20804210-9012c7bd7c0d2a73' }, // Junghans
+    { building_id: 'il-redentore' }, { tier: 'roof' }, { base: 3.41 },
+    { last: 6 }, { first: 8 }, { height: 28 },
+  ]) assert.equal(giudeccaFacadeWall({ ...wall.properties, ...mismatch }), undefined)
+})
 
 test('the shipped Rialto tile supplies distinct ordinary walls and profiles for the trial editions', () => {
   const features = buildingTile(west)

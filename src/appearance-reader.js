@@ -41,6 +41,7 @@ const materialNames = {
   iron: ['Iron', 'Ferro'],
   'patinated-bronze': ['Patinated bronze', 'Bronzo patinato'],
   'sheet-metal': ['Sheet metal', 'Lamiera'],
+  'prefabricated-reinforced-concrete': ['Prefabricated reinforced concrete', 'Calcestruzzo armato prefabbricato'],
 }
 
 const facadeNames = {
@@ -52,6 +53,8 @@ const facadeNames = {
   'modern-house': ['Modern house', 'Casa contemporanea'],
   'rialto-timber-bridge': ['Timber Rialto bridge', 'Ponte di Rialto in legno'],
   'rialto-stone-bridge': ['Stone Rialto bridge', 'Ponte di Rialto in pietra'],
+  'fregnan-lot-1-panels': ['Ex-Fregnan Lot 1 panelled façade', 'Facciata a pannelli del lotto 1 ex Fregnan'],
+  'sacca-fisola-housing': ['Sacca Fisola estate housing', 'Edilizia residenziale di Sacca Fisola'],
 }
 
 /** @typedef {ReturnType<typeof import('./period-materials.js').appearanceFor>} Appearance */
@@ -71,24 +74,25 @@ function sourceLinks(ids, locale) {
 }
 
 /**
- * @param {Appearance} appearance
+ * @param {Partial<Appearance>} appearance
  * @param {'en' | 'it'} locale
  * @param {AppearanceField[]} [fields]
  */
 export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 'roof', 'colour', 'facade']) {
+  fields = fields.filter(field => appearance[field])
   if (!fields.length) return ''
   const t = words[locale]
   const language = locale === 'it' ? 1 : 0
   return `<details data-appearance-evidence><summary>${h(t.title)}</summary>
     <dl class="attribute-grades">${fields.map(field => {
-      const { value, grade, sourceIds, illustrative } = appearance[field]
+      const { value, grade, sourceIds, illustrative, note: evidenceNote } = appearance[field]
       let label = h(value)
       if (field === 'facade') label = h(facadeNames[value][language])
       else if (field !== 'colour') label = h(materialNames[value][language])
       else if (/^#[0-9a-f]{6}$/i.test(value)) {
         label = `<span class="grade-key"><i style="background:${value}" aria-hidden="true"></i>${h(value)}</span>`
       }
-      const note = illustrative ? t.illustrativeFinish : field === 'colour' && grade === 'C' ? t.inferredColour : ''
+      const note = evidenceNote?.[locale] ?? (illustrative ? t.illustrativeFinish : field === 'colour' && grade === 'C' ? t.inferredColour : '')
       return `<div><dt>${h(t.fields[field])}</dt><dd><details>
         <summary>${label} · ${h(grade)} · ${h(t.grades[grade])}</summary>
         ${note ? `<p>${h(note)}</p>` : ''}

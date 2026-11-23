@@ -2,6 +2,7 @@ import castello1913Inspector from '../data/district-work/castello-1913-inspector
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
+import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -96,6 +97,7 @@ const geometryUseStatusIt = new Map([
 
 export function traceCard(eraId, trace, sources, locale) {
   const t = words[locale]
+  const appearance = giudeccaFacadeEvidence(eraId, trace.id)
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -115,7 +117,7 @@ export function traceCard(eraId, trace, sources, locale) {
         }
         return `<li><a href="${h(source.url)}">${h(source.title)}</a>
           ${role}<br>${h(rights)}</li>`
-      }).join('')}</ul></div>`
+      }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}</div>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
@@ -131,7 +133,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   let appearance = ''
   if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
       properties.building_id && !isRialtoNonHouse(properties.building_id) && f.id === 'ordinary-building') {
-    appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
+    const housing = eraId === 'today' ? giudeccaFacadeWall(properties) : undefined
+    appearance = appearanceSection(housing ?? appearanceFor(eraId, properties.building_id, properties), locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)

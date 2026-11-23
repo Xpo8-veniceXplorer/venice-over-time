@@ -20,7 +20,8 @@
     "marmorino": { "baseColor": "#ded3bc", "roughness": 0.72, "metalness": 0, "firstYear": 1473 },
     "iron": { "baseColor": "#555b59", "roughness": 0.78, "metalness": 0.6, "firstYear": 1854 },
     "patinated-bronze": { "baseColor": "#575c4f", "roughness": 0.82, "metalness": 0.55, "firstYear": 1887 },
-    "sheet-metal": { "baseColor": "#858c8e", "roughness": 0.78, "metalness": 0.52, "firstYear": 1729 }
+    "sheet-metal": { "baseColor": "#858c8e", "roughness": 0.78, "metalness": 0.52, "firstYear": 1729 },
+    "prefabricated-reinforced-concrete": { "baseColor": "#b1ab9e", "roughness": 0.9, "metalness": 0, "firstYear": 1989 }
   },
   "editions": {
     "421": "lagoon",
@@ -83,6 +84,33 @@
     }
   },
   "sources": {
+    "fregnan-facade-drawing": {
+      "kind": "study",
+      "title": { "en": "Ex-Fregnan Lot 1, AP Iuav elevation NP069743 (Maranelli, fig. 2)", "it": "Ex Fregnan, lotto 1, prospetto AP Iuav NP069743 (Maranelli, fig. 2)" },
+      "url": "https://scindeks-clanci.ceon.rs/data/pdf/1821-3952/2023/1821-39522303370M.pdf#page=10",
+      "note": {
+        "en": "The definitive project drawing shows two horizontal runs of window and infill panels above solid spandrels.",
+        "it": "Il prospetto di progetto definitivo mostra due fasce di finestre e tamponamenti sopra i parapetti pieni."
+      }
+    },
+    "fregnan-wall-panels": {
+      "kind": "study",
+      "title": { "en": "Maranelli, pp. 378–379 and 384, AP Iuav construction photographs NP071805", "it": "Maranelli, pp. 378–379 e 384, fotografie di cantiere AP Iuav NP071805" },
+      "url": "https://scindeks-clanci.ceon.rs/data/pdf/1821-3952/2023/1821-39522303370M.pdf#page=9",
+      "note": {
+        "en": "The project and construction photographs document the prefabricated wall system. The project specifies a pastellone finish at Sacca Fisola.",
+        "it": "Il progetto e le fotografie di cantiere documentano il sistema di facciata prefabbricato. Per Sacca Fisola il progetto prevede la finitura in pastellone."
+      }
+    },
+    "sacca-fisola-housing-photos": {
+      "kind": "study",
+      "title": { "en": "Alfonso Bussolin, Sacca Fisola estate housing photographs", "it": "Alfonso Bussolin, fotografie dell’edilizia residenziale di Sacca Fisola" },
+      "url": "https://www.conoscerevenezia.it/?p=42565",
+      "note": {
+        "en": "The photographed ranges show regular rectangular domestic openings. The gallery supplies a comparison for the estate type.",
+        "it": "I corpi fotografati mostrano aperture residenziali rettangolari e regolari. La galleria offre un confronto per il tipo edilizio del quartiere."
+      }
+    },
     "period-appearance-plan": {
       "kind": "reconstruction",
       "title": { "en": "Venice atlas period-appearance research note", "it": "Nota dell’atlante sull’aspetto storico di Venezia" },

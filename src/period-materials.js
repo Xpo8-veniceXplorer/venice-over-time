@@ -7,8 +7,10 @@ export const periodAppearanceSources = data.sources
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
 /** @typedef {'none' | 'lagoon-house' | 'romanesque-house' | 'gothic-house' |
- * 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge'} Facade */
-/** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C', sourceIds: SourceId[], illustrative?: boolean}} AppearanceField */
+ * 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge' |
+ * 'fregnan-lot-1-panels' | 'sacca-fisola-housing'} Facade */
+/** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C', sourceIds: SourceId[], illustrative?: boolean,
+ * note?: {en: string, it: string}}} AppearanceField */
 /** @typedef {{
  *   wall: AppearanceField<MaterialId>,
  *   trim: AppearanceField<MaterialId>,
