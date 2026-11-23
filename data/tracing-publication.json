@@ -90,7 +90,7 @@
     }
   },
   "giudecca-modern.json": {
-    "sha256": "701082edad4073e42e01fdfee60778460929d1e9b069165604d7c76f9d87c67a",
+    "sha256": "d859e5664e0df1478cf4697dba034ca5b848c53b76fa9186e3b9e5adcc6b6351",
     "geometrySources": {
       "giudecca-ex-fregnan-ctrn": "CC BY 3.0"
     }
@@ -163,6 +163,16 @@
     "sha256": "76090e968e889ee0d460a79626c31901e231dbc074ee3a8b227b00530dd99078",
     "geometrySources": {
       "epfl-1808-san-polo-split": "CC BY 4.0"
+    }
+  },
+  "san-polo-market-1886-1913.json": {
+    "sha256": "a30b00ef484e2bf0aafb764c28f31a55cdd1fb1e1569cb12e015e163f576671b",
+    "geometrySources": {
+      "pescaria-beltrami-1901": "Public domain",
+      "pescaria-osm-controls": "ODbL 1.0",
+      "pescaria-osm-square": "ODbL 1.0",
+      "pescaria-osm-loggia": "ODbL 1.0",
+      "pescaria-osm-stalon": "ODbL 1.0"
     }
   },
   "san-polo.json": {
