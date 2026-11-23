@@ -1,7 +1,7 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 
-addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–147', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
+addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
 addReference('railway-1846', 'Railway bridge chronology', 'Ferrovie.it', 'https://www.ferrovie.it/portale/leggi.php?id=4527')
 
@@ -53,6 +53,9 @@ export const revisions = {
     bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
   'arsenale-before-dry-docks': revision('castello', 0, 3, 'Arsenale before the northern dry docks', 'Arsenale prima dei bacini di carenaggio settentrionali', ['c1863', 'arsenale-works'], [docks]),
+  'arsenale-piemonte-before-expansion': revision('castello', 4, 4, 'Open water east of the paired dry docks', 'Acque aperte a est dei due bacini di carenaggio', ['arsenale-works', 'c1886', 'today'], [], bi(
+    'The 1880 and 1881 works plans show two dry docks with water to the east. The later Piemonte dock belongs to the 1903–1917 expansion. The guidebook inset obscures the local shore, so its displayed edge is approximate. Construction progress in 1913 remains uncertain.',
+    'Le piante dei lavori del 1880 e del 1881 mostrano due bacini di carenaggio con acqua a est. Il bacino Piemonte appartiene all’ampliamento del 1903–1917. Il riquadro della guida nasconde la riva, qui approssimativa. Resta incerto lo stato dei lavori nel 1913.')),
   'arsenale-darsena-channels': revision('castello', 0, 3, 'Arsenale channels before the basin works', 'Canali dell’Arsenale prima dei lavori alle darsene', ['c1863', 'arsenale-works'], [basin]),
   'rio-de-san-leonardo': revision('cannaregio', 0, 1, 'Open Rio di San Leonardo', 'Rio di San Leonardo aperto', ['c1729', 's-leonardo-history'], [leonardo]),
   'rio-de-castelo': revision('castello', 0, 1, 'Open canal along present Via Garibaldi', 'Canale aperto lungo l’attuale Via Garibaldi', ['c1729', '1846'], placeEvents['via-garibaldi']),

@@ -163,6 +163,13 @@ surface('arsenale-before-dry-docks', 'water', 0, 3, polygon([
 surface('arsenale-darsena-channels', 'water', 0, 3,
         line([(51.37, 36.8), (51.75, 36.23), (51.67, 36.13)]).buffer(5))
 
+# Suppress the later Piemonte headland in the c. 1886 comparison. This is a
+# conservative display mask across the modern projection, with an approximate
+# landward closure. The 1881 works plan shows the two older docks and open water
+# farther east. The guidebook does not cover the entire site of the later dock.
+surface('arsenale-piemonte-before-expansion', 'water', 4, 4, polygon([
+    (61.15, 37.77), (63.4, 37.77), (63.4, 41.25), (61.15, 41.25),
+]), True)
 surface('rio-de-san-leonardo', 'water', 0, 1,
         line([(25.76, 43.71), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
               (28.5, 43.98)]).buffer(5.0, cap_style='flat'), True)
