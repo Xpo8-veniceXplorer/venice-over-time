@@ -10,7 +10,7 @@ const torcelloSource = 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-p
 const locales = {
   en: {
     path: '/', today: 'Today', flat: 'Flat', city: '3D city',
-    legend: /421.*legendary/i, legendNote: /chronicles from the 13th century.*1152/i,
+    legend: /421.*legendary/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 March 421.*1152/i,
     water: 'Estimated sea level', reading: 'Reading of the ducal centre',
     compare: 'Compare with Today', back: 'Back to the historical edition',
     reader: 'Read the landmark index', mapFailed: /historical scene could not load/i,
@@ -18,7 +18,7 @@ const locales = {
   },
   it: {
     path: '/it/', today: 'Oggi', flat: 'In piano', city: 'Città 3D',
-    legend: /421.*leggendari[oa]/i, legendNote: /cronache dal Duecento.*1152/i,
+    legend: /421.*leggendari[oa]/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 marzo 421.*1152/i,
     water: 'Livello del mare stimato', reading: 'Interpretazione del centro ducale',
     compare: 'Confronta con oggi', back: 'Torna all’edizione storica',
     reader: 'Leggi l’indice dei luoghi', mapFailed: /scena storica non è disponibile/i,
