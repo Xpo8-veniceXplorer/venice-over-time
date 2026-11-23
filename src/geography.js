@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { insideFootprint } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
+import { sceneLocation } from './scene-location.js'
 
 // Every tile within a survey's declared bounds is published, including transparent
 // edge tiles. A 404 here is a missing release asset, so report it like other failures.
@@ -48,7 +49,7 @@ function historicalStyle(era) {
 
 export function mountMap(
   host,
-  { state, era, places, onSelect, onCamera, onStatus, locale },
+  { state, era, places, onSelect, onCamera, onStatus, locale, cityLayers },
 ) {
   const base = document.createElement('div')
   const overlay = document.createElement('div')
@@ -65,6 +66,9 @@ export function mountMap(
   let failed = false
   let baseFailed = false
   let primaryContextLost = false
+  let pendingStyle = false
+  const style = () => cityLayers ? cityLayers.cityStyle(current) :
+    view === 'historic' ? historicalStyle(current) : modernStyle()
   const options = {
     ...state.camera,
     minZoom: 11,
@@ -83,8 +87,28 @@ export function mountMap(
   const primary = new maplibregl.Map({
     ...options,
     container: base,
-    style: view === 'historic' ? historicalStyle(era) : modernStyle(),
+    style: style(),
+    canvasContextAttributes: { antialias: Boolean(cityLayers) },
   })
+  function removeEngraving() {
+    if (cityLayers && !primaryContextLost && primary.getLayer('reconstruction-engraving'))
+      primary.removeLayer('reconstruction-engraving')
+  }
+  if (cityLayers) {
+    host.setAttribute('aria-busy', 'true')
+    primary.on('style.load', () => {
+      if (!primary.getLayer('reconstruction-engraving')) {
+        try {
+          primary.addLayer(cityLayers.createEngravingLayer(current.id))
+        } catch (error) {
+          console.error(error)
+          baseFailed = true
+          status()
+        }
+      }
+    })
+    primary.on('idle', () => host.setAttribute('aria-busy', 'false'))
+  }
   const camera = () => ({
     center: primary.getCenter().toArray(),
     zoom: primary.getZoom(),
@@ -99,10 +123,10 @@ export function mountMap(
       : b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3])
     onStatus(
       baseFailed || primaryContextLost
-        ? 'baseFailed'
+        ? cityLayers ? 'cityFailed' : 'baseFailed'
         : failed
           ? 'failed'
-          : view !== 'today' && outside
+          : !cityLayers && view !== 'today' && outside
             ? 'outside'
             : '',
     )
@@ -118,8 +142,9 @@ export function mountMap(
     map.on('error', (e) => {
       if (e.sourceId === 'survey') {
         surveyFailure()
-      } else if (e.sourceId === 'venice') {
+      } else if (cityLayers || e.sourceId === 'venice') {
         baseFailed = true
+        if (cityLayers) host.setAttribute('aria-busy', 'false')
         status()
       }
     })
@@ -133,6 +158,11 @@ export function mountMap(
     if (map === primary) {
       map.on('webglcontextrestored', () => {
         primaryContextLost = false
+        // A style lost before its first frame has no snapshot to restore.
+        if (pendingStyle || !primary.style) {
+          pendingStyle = false
+          primary.setStyle(style(), { diff: false })
+        }
         status()
       })
     }
@@ -163,7 +193,7 @@ export function mountMap(
           Number(b.place.id === selected) - Number(a.place.id === selected),
       )
     for (const { place, pin } of sorted) {
-      const { x, y } = primary.project(place.coordinate)
+      const { x, y } = primary.project(cityLayers ? sceneLocation(place) : place.coordinate)
       const active = place.id === selected
       pin.classList.toggle('selected', active)
       pin.hidden =
@@ -239,11 +269,13 @@ export function mountMap(
       selected = next.place
       if (previous !== view || eraChanged) {
         failed = false
-        if (view === 'historic' || previous === 'historic')
-          primary.setStyle(
-            view === 'historic' ? historicalStyle(current) : modernStyle(),
-            { diff: false },
-          )
+        if (cityLayers || view === 'historic' || previous === 'historic') {
+          removeEngraving()
+          baseFailed = false
+          if (cityLayers) host.setAttribute('aria-busy', 'true')
+          if (primaryContextLost) pendingStyle = true
+          else primary.setStyle(style(), { diff: false })
+        }
         configureComparison()
       }
       applySplit(next.split)
@@ -282,8 +314,10 @@ export function mountMap(
     destroy() {
       observer.disconnect()
       comparison?.remove()
+      removeEngraving()
       primary.remove()
       host.replaceChildren()
+      host.removeAttribute('aria-busy')
     },
   }
 }

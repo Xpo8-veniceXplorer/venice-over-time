@@ -1,6 +1,6 @@
 # Venice Over Time
 
-A standalone, bilingual atlas of Venice based on the Pocket design. Open the English or Italian viewer, select a landmark, and move through eight editions while keeping the same camera. Share copies the place, edition, comparison setting and camera into a link.
+A standalone, bilingual atlas of Venice. The English and Italian viewers open above the timber Rialto in 1500. Drag to explore, right-drag or use the camera buttons to orbit, and change the timeline date to compare the same spot across eight engraved 3D scenes. The source controls open the original woodcut, registered plans, satellite image or modern map. Shared links restore the place, edition, view and camera.
 
 ## Run locally
 
@@ -16,6 +16,8 @@ Open the local address printed by Vite. English is at `/` and Italian at `/it/`.
 ## Collection
 
 The 1500 woodcut has seven identified positions and a modern locator. Five registered plans cover c. 1729, 1846, c. 1863, c. 1886 and 1913. A Landsat image records Venice on 17 September 1997. The modern basemap uses the 15 November 2026 OpenFreeMap extract. Fifty places across the six sestieri and Giudecca have 104 dated observations with citations in English and Italian.
+
+The 3D scenes use local map data for the city fabric and dated geometry for selected waterways, shorelines and landmarks. Ordinary building heights, roofs and historical footprints are approximate. At Rialto, compare the wooden drawbridge with the later stone arch and the changing Fondaco frontage. At Accademia, follow an open channel through the iron and timber crossings. Each edition and landmark has reconstruction notes. [Landmark models](docs/city-landmarks.md) · [Historical sources](docs/city-sources.md) · [Geography and asset rebuild](docs/city-geography.md) · [Citywide plan by edition](docs/citywide-3d-delivery-plan.md)
 
 Historic comparisons are appropriate at district scale. The five plan registrations have 90th-percentile held-out errors of 37–92 m. The Landsat scene has 30 m pixels. Each edition provides its own coverage, credit, rights, and accuracy notes. Place markers locate the modern site. When an observation comes from a different year, the card gives its date. The stories and translations have not received independent specialist signoff.
 

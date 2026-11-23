@@ -1,0 +1,134 @@
+import { expect, test } from '@playwright/test'
+import surveys from '../data/surveys.json' with { type: 'json' }
+
+test('a missing city tile reports the failure and allows recovery', async ({ page }) => {
+  const tiles = '**/city/tiles/**/*.pbf'
+  await page.route(tiles, route => route.fulfill({ status: 503, body: 'unavailable' }))
+  await page.goto('/')
+  await expect(page.locator('#map-status')).toContainText('3D scene could not load')
+  await page.unroute(tiles)
+  await page.getByRole('button', { name: 'Retry', exact: true }).click()
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('#map-status')).toBeHidden()
+})
+
+test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from one camera', async ({ page }) => {
+  test.setTimeout(120_000)
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+  await page.goto('/')
+  const city = page.locator('#geography')
+  await expect(page.locator('#date')).toHaveValue('1500')
+  await expect(page.getByRole('button', { name: '3D city', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await page.getByRole('button', { name: 'Turn right', exact: true }).click()
+  const camera = new URL(page.url()).searchParams.get('cam')
+  await page.getByRole('button', { name: 'View original source' }).click()
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
+  await page.getByRole('button', { name: '3D city', exact: true }).click()
+  await page.getByRole('button', { name: 'Compare with Today', exact: true }).click()
+  await expect(page.locator('#date')).toHaveValue('today')
+  expect(new URL(page.url()).searchParams.get('cam')).toBe(camera)
+  for (const id of ['1500', ...surveys.map((era) => era.id), 'today']) {
+    await page.locator('#date').selectOption(id)
+    await expect(city).toHaveAttribute('aria-busy', 'false')
+    await expect(page.locator('#map-status')).toBeHidden()
+    await expect(city.locator('canvas')).toHaveCount(1)
+    const params = new URL(page.url()).searchParams
+    expect(params.get('view')).toBe('3d')
+    expect(params.get('cam')).toBe(camera)
+  }
+  await page.locator('#lang').click()
+  await expect(page.getByRole('button', { name: 'Città 3D', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#story')).toContainText('Questa ricostruzione')
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  expect(errors).toEqual([])
+})
+
+for (const asset of ['index.json', '*.json.gz']) {
+  test(`a missing roof asset (${asset}) offers a working retry`, async ({ page }) => {
+    const pattern = '**/roofscape/' + asset
+    await page.route(pattern, route => route.fulfill({ status: 503 }))
+    await page.goto('/')
+    await expect(page.locator('#map-status')).toContainText('3D scene could not load')
+    await page.unroute(pattern)
+    const recovered = page.waitForResponse(r => r.url().includes('/roofscape/') && r.url().endsWith('.gz') && r.ok())
+    await page.getByRole('button', { name: 'Retry', exact: true }).click()
+    await recovered
+    await expect(page.locator('#map-status')).toBeHidden()
+  })
+}
+
+test('a survey source is accessible when WebGL is unavailable at startup', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.includes('webgl') ? null : original.call(this, type, ...args)
+    }
+  })
+  await page.goto('/?era=c1729&view=3d')
+  await expect(page.locator('#map-status').getByRole('link', { name: 'View original source' }))
+    .toHaveAttribute('href', surveys.find(era => era.id === 'c1729').url)
+})
+
+test('a lost city context permits date changes, retry and the original woodcut', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/')
+  const city = page.locator('#geography')
+  const status = page.locator('#map-status')
+  async function loseContext() {
+    await expect(city).toHaveAttribute('aria-busy', 'false')
+    const extension = await city.locator('canvas').evaluateHandle(el =>
+      el.getContext('webgl2').getExtension('WEBGL_lose_context'))
+    await extension.evaluate(ext => ext.loseContext())
+    await expect(status).toContainText('3D scene could not load')
+    return extension
+  }
+  const extension = await loseContext()
+  await page.locator('#date').selectOption('c1729')
+  await expect(status.getByRole('link', { name: 'View original source' })).toBeVisible()
+  await extension.evaluate(ext => ext.restoreContext())
+  await expect(status).toBeHidden()
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await loseContext()
+  await status.getByRole('button', { name: 'Retry' }).click()
+  await expect(status).toBeHidden()
+  await page.locator('#date').selectOption('1500')
+  await loseContext()
+  await status.getByRole('button', { name: 'View original source' }).click()
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
+  expect(errors).toEqual([])
+})
+
+test('context loss during an edition change restores the new city', async ({ page }) => {
+  await page.goto('/')
+  const city = page.locator('#geography')
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  const context = await page.evaluateHandle(() => {
+    const canvas = document.querySelector('#geography canvas')
+    const extension = canvas.getContext('webgl2').getExtension('WEBGL_lose_context')
+    // MapLibre loads the next style on an animation frame. Hold that frame
+    // until the browser delivers the real context-loss event.
+    const frame = window.requestAnimationFrame
+    window.requestAnimationFrame = () => 0
+    const date = document.querySelector('#date')
+    date.value = 'c1729'
+    date.dispatchEvent(new Event('change'))
+    extension.loseContext()
+    return { extension, frame }
+  })
+  await expect(page.locator('#map-status')).toContainText('3D scene could not load')
+  const tile = page.waitForResponse(r => r.url().includes('/city/tiles/') && r.ok(), { timeout: 5000 })
+  await context.evaluate(({ extension, frame }) => {
+    window.requestAnimationFrame = frame
+    extension.restoreContext()
+  })
+  await tile
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('#map-status')).toBeHidden()
+  await expect(page.locator('#date')).toHaveValue('c1729')
+})

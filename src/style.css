@@ -1270,7 +1270,48 @@ dialog input {
   position: absolute;
 }
 
-.pictorial .segments {
+.model-note {
+  margin: 15px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.model-note h3 {
+  font-size: 0.9rem;
+}
+.model-note p,
+.model-note a {
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.model-note p {
+  margin: 5px 0;
+}
+.model-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.reconstruction .pin:not(.selected) .pin-dot {
+  width: 13px;
+  height: 13px;
+  background: #766143;
+}
+.reconstruction .pin:not(.selected) .pin-dot:after {
+  display: none;
+}
+.reconstruction .pin.selected {
+  transform: translate(-50%, -100%) translateY(-38px);
+}
+.reconstruction .pin.selected:before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  height: 36px;
+  border-left: 1px solid #604b34;
+  pointer-events: none;
+}
+.reconstruction .map-wash {
   display: none;
 }
 @media (max-width: 760px) {
