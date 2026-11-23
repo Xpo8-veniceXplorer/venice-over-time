@@ -10,6 +10,8 @@ test('the six early editions have localized reader metadata and source links', (
     assert.deepEqual(editions.map(({ id }) => id), earlyEditionIds)
     assert.deepEqual(editions.map(({ year }) => year), [421, 540, 700, 840, 1200, 1346])
     assert.equal(editions[0].label, locale === 'en' ? '421 · legendary' : '421 · data leggendaria')
+    assert.ok(editions[0].citations.some(({ url }) => url === 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up'))
+    assert.equal(editions[1].url, 'https://fontesistrie.eu/537_CV3')
     for (const edition of editions) {
       assert.equal(edition.mode, 'early')
       for (const key of ['label', 'title', 'credit', 'rights', 'accuracy', 'depiction']) assert.ok(edition[key])

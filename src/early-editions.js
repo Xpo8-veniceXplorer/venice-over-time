@@ -2,10 +2,10 @@ const bi = (en, it) => ({ en, it })
 const citation = (en, it, url) => ({ title: bi(en, it), url })
 const sources = {
   legend: citation('Treccani · The foundation tradition', 'Treccani · La tradizione della fondazione', 'https://www.treccani.it/enciclopedia/le-rappresentazioni-della-comunita_(Storia-di-Venezia)/'),
-  daCanal: citation('Martino da Canal · Les Estoires de Venise', 'Martino da Canal · Les Estoires de Venise', 'https://medievalsourcesbibliography.org/sources.php?id=2146116328'),
+  daCanal: citation('Martino da Canal · Les Estoires de Venise · Polidori, p. 274', 'Martino da Canal · Les Estoires de Venise · Polidori, p. 274', 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up'),
   dondi: citation('Treccani · Jacopo Dondi’s account', 'Treccani · Il racconto di Jacopo Dondi', 'https://www.treccani.it/enciclopedia/iacopo-dondi-dall-orologio_(Dizionario-Biografico)/'),
   altinum: citation('Ninfo et al. · Aerial survey of Altinum', 'Ninfo et al. · Rilievo aereo di Altino', 'https://doi.org/10.1126/science.1174206'),
-  cassiodorus: citation('Cassiodorus · Variae XII.24', 'Cassiodoro · Variae XII.24', 'https://www.gutenberg.org/files/18590/18590-h/18590-h.htm'),
+  cassiodorus: citation('Cassiodorus · Variae XII.24', 'Cassiodoro · Variae XII.24', 'https://fontesistrie.eu/537_CV3'),
   foscari: citation('Meadows et al. · Early medieval structures at Ca’ Foscari', 'Meadows et al. · Strutture altomedievali a Ca’ Foscari', 'https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D'),
   sanMarco: citation('Ammerman et al. · Excavations beneath San Marco', 'Ammerman et al. · Scavi sotto San Marco', 'https://doi.org/10.15184/aqy.2017.164'),
   pact: citation('Pactum Lotharii · 840', 'Pactum Lotharii · 840', 'https://fontesistrie.eu/840_PL'),
@@ -29,15 +29,15 @@ const editionData = [
   {
     id: '421', year: 421, label: bi('421 · legendary', '421 · data leggendaria'),
     title: bi('The lagoon before Venice', 'La laguna prima di Venezia'), source: sources.legend,
-    depiction: bi('Altinum, northern lagoon working sites and tidal ground at Rialto in the early fifth century. Chronicles from the thirteenth century onward place the foundation on 25 March 421. Later accounts add Paduan consuls and a first church at Rialto.',
-      'Altino, siti di lavoro nella laguna settentrionale e terreni soggetti alle maree a Rialto all’inizio del V secolo. Le cronache dal XIII secolo collocano la fondazione il 25 marzo 421. I racconti successivi aggiungono i consoli padovani e una prima chiesa a Rialto.'),
+    depiction: bi('The scene depicts Altinum, working sites in the northern lagoon and tidal ground at Rialto in the early fifth century. The foundation passage in Martino da Canal’s 13th-century chronicle gives only the year 421. Jacopo Dondi’s 14th-century account attributes the founding to three Paduan consuls at Rialto on 25 March 421. A later tradition names San Giacomo di Rialto as the first church. The earliest certain reference to the church dates to 1152.',
+      'La scena mostra Altino, i siti di lavoro nella laguna settentrionale e i terreni soggetti alle maree a Rialto all’inizio del V secolo. Nel passo sulla fondazione della sua cronaca duecentesca, Martino da Canal indica soltanto l’anno 421. Nel Trecento Jacopo Dondi attribuisce la fondazione a tre consoli padovani a Rialto il 25 marzo 421. Una tradizione successiva indica San Giacomo di Rialto come prima chiesa. La prima attestazione certa della chiesa risale al 1152.'),
     accuracy: noPicture, citations: [sources.legend, sources.daCanal, sources.dondi, sources.altinum, sources.coast, sources.palaeogeography],
   },
   {
     id: 'c540', year: 540, label: bi('c. 540', '540 circa'),
     title: bi('Ports and tidal banks', 'Porti e rive soggette alle maree'), source: sources.cassiodorus,
-    depiction: bi('Altinum remains occupied and Torcello develops a port quarter. Cassiodorus describes communities living with the tide.',
-      'Altino rimane abitata e a Torcello si sviluppa un quartiere portuale. Cassiodoro descrive comunità che convivono con le maree.'),
+    depiction: bi('Altinum remains occupied and Torcello develops a port quarter. In 537–538 Cassiodorus ordered maritime tribunes to carry wine, oil and grain from Istria to Ravenna. His description of dwellings in a tidal landscape provides regional context. Their location and whether any shipment passed through the Venetian Lagoon remain uncertain.',
+      'Altino rimane abitata e a Torcello si sviluppa un quartiere portuale. Nel 537–538 Cassiodoro ordinò ai tribuni marittimi di trasportare vino, olio e grano dall’Istria a Ravenna. La sua descrizione di abitazioni in un ambiente di marea offre un quadro regionale. L’ubicazione delle abitazioni e l’eventuale passaggio dei carichi nella laguna veneta restano da accertare.'),
     accuracy: noPicture, citations: [sources.cassiodorus, sources.altinum, sources.torcello],
   },
   {
