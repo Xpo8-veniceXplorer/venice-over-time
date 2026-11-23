@@ -147,3 +147,14 @@ test('the 1987 Guglie ramps exchange sides at the crown', () => {
     }
   }
 })
+
+test('the rebuilt tower and Salute lantern retain their documented heights at both detail levels', () => {
+  for (const overview of [false,true]) {
+    const site = id => landmarkDefinitions('today').find(feature => feature.id === id).build(overview)
+    const tower = new Box3().setFromObject(site('campanile-di-san-marco'))
+    assert.ok(Math.abs(tower.max.z - 98.6) < 0.01)
+    const lead = site('santa-maria-della-salute').children.find(mesh => mesh.material.name === 'landmark-lead')
+    const cap = new Box3().setFromObject(lead)
+    assert.ok(Math.abs(cap.max.z - 33.35 - 71 * 0.347735) < 0.01)
+  }
+})

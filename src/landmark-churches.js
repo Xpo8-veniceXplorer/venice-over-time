@@ -20,7 +20,7 @@ function pediment(g, y, z, width, rise, depth) {
   }
 }
 
-function lantern(g, x, y, z, radius, height) {
+function lantern(g, x, y, z, radius, height, capRise = radius * 0.72) {
   g.round(x, y, z, radius * 1.04, radius * 1.04, 0.64)
   g.round(x, y, z + 0.64, radius * 0.77, radius * 0.77, height - 0.64, 'stone', 12)
   for (let i = 0; i < 8; i++) {
@@ -30,8 +30,8 @@ function lantern(g, x, y, z, radius, height) {
     g.round(px, py, z + 0.5, 0.2, 0.16, height - 0.49, 'trim', 6)
   }
   g.round(x, y, z + height, radius * 0.97, radius * 0.97, 0.5)
-  g.dome(x, y, z + height + 0.5, radius * 0.92, radius * 0.72)
-  g.round(x, y, z + height + 0.55 + radius * 0.72, 0.22, 0.08, 1.25, 'ink', 8)
+  g.dome(x, y, z + height + 0.5, radius * 0.92, capRise)
+  g.round(x, y, z + height + 0.55 + capRise, 0.22, 0.08, 1.25, 'ink', 8)
 }
 
 function finial(g, x, y, z, scale = 1) {
@@ -53,9 +53,15 @@ export function salute(overview = false) {
   g.round(0, 12, 21.5, 19.35, 18.3, 1.8, 'trim', 8, Math.PI / 8)
   g.round(0, 12, 23.3, 13.0, 13.0, 9.25, 'stone', 32)
   g.round(0, 12, 32.55, 13.45, 13.45, 0.8)
-  g.dome(0, 12, 33.35, 13.25, 13.4)
-  lantern(g, 0, 12, 45.85, 3.17, 4.3)
-  finial(g, 0, 12, 53.5, 1.38)
+  // Diedo, Tav. 144. From the outer springing to D is 71 Venetian feet.
+  // B–C spans 24 feet and C–D spans the 11-foot timber lantern cap.
+  const venetianFoot = 0.347735
+  const springing = 33.35
+  const lanternBase = springing + 36 * venetianFoot
+  const capTop = springing + 71 * venetianFoot
+  g.dome(0, 12, springing, 13.25, 13.4)
+  lantern(g, 0, 12, lanternBase, 3.17, 24 * venetianFoot - 0.5, 11 * venetianFoot)
+  finial(g, 0, 12, capTop + 0.57, 1.38)
 
   for (let i = 0; i < 8; i++) {
     const theta = Math.PI / 4 * i + Math.PI / 8

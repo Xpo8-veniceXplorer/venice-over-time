@@ -80,13 +80,24 @@ art('accademia-2015-photo', 'Accademia Bridge, south-east view', 'Wikimedia Comm
   bi('Shows the wood-clad arch before the 2017–2018 restoration. The bridge’s supporting material and dimensions require engineering records.',
     'Mostra l’arcata rivestita in legno prima del restauro 2017–2018. Il materiale portante e le dimensioni richiedono documentazione tecnica.'))
 
+addReference('salute-diedo-section', 'Tempio di Santa Maria della Salute · tav. 144', 'Diedo · Getty Research Institute',
+  'https://archive.org/details/gri_33125014244046/page/n300/mode/1up', {
+    publication: bi('1858', '1858'),
+    limits: bi('The section marks 71 Venetian feet from the main roof springing to the top of the lantern cap and 11 feet for the cap. The model applies these to the outer roof.', 'La sezione indica 71 piedi veneti dall’imposta del tetto principale alla sommità del cupolino della lanterna e 11 piedi per il solo cupolino. Il modello applica le misure al tetto esterno.'),
+  })
+addReference('redentore-cisa-plan', 'Chiesa del Redentore · rilievo R0000105', 'CISA Andrea Palladio',
+  'https://mediateca.palladiomuseum.org/palladio/immagine.php?id=6487', {
+    publication: bi('July 1961 survey, published 1969', 'Rilievo del luglio 1961, pubblicato nel 1969'),
+    limits: bi('Scaling the plan preview gives about 28.4–28.9 m across the nave and side chapels, between exterior masonry faces. The modeled body is 28.8 m wide.', 'Dalla riproduzione in scala si ricavano circa 28,4–28,9 m tra i paramenti esterni del corpo della navata con le cappelle laterali. Il modello ha una larghezza di 28,8 m.'),
+  })
+
 export const landmarkResearch = {
   'ponte-di-rialto': ['rialto-iuav-survey'],
   'ponte-dell-accademia': ['accademia-revellini', 'accademia-trovo'],
-  'santa-maria-della-salute': ['salute-hopkins'],
+  'santa-maria-della-salute': ['salute-hopkins', 'salute-diedo-section'],
   'ponte-delle-guglie': ['guglie-iuav-analysis'],
   arsenale: ['arsenale-carlevarijs'],
-  'il-redentore': ['redentore-iuav-survey', 'redentore-iuav-models'],
+  'il-redentore': ['redentore-iuav-survey', 'redentore-iuav-models', 'redentore-cisa-plan'],
 }
 
 export const landmarkDepictions = {
