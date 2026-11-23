@@ -83,7 +83,7 @@ export function timberRialto(overview = false) {
   return g.finish('Timber Rialto with raised leaves and boarded shop ranges')
 }
 
-export function stoneRialto(overview = false) {
+export function stoneRialto(overview = false, today = false) {
   const g = new LandmarkGeometry(overview)
   const half = 24
   const width = 21.5
@@ -118,7 +118,7 @@ export function stoneRialto(overview = false) {
     }
     for (const x of [-2.9, 2.9]) g.box(x, y, 8.15, 0.8, 4.8, 4.1, 'trim')
     g.arch(0, y, 10.62, 5.0, 2.25, 0.65, 4.8)
-    g.gable(0, y, 13.47, 7.25, 5.25, 1.7, 'trim')
+    g.gable(0, y, 13.47, 7.25, 5.25, 1.7, 'trim', today ? 'roof' : 'trim')
   }
   return g.finish('Stone Rialto with shop rows')
 }

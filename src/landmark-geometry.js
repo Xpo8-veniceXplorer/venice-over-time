@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh,
+  BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, Mesh,
   MeshStandardMaterial, Quaternion, Shape, Vector2, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -26,7 +26,7 @@ export class LandmarkGeometry {
     this.overview = overview
   }
 
-  add(geometry, tone) {
+  add(geometry, tone, upperTone = tone) {
     if (this.overview) {
       geometry.computeBoundingBox()
       const lengths = geometry.boundingBox.getSize(new Vector3()).toArray().sort((a,b) => b-a)
@@ -35,13 +35,34 @@ export class LandmarkGeometry {
         return
       }
     }
-    if (!this.parts.has(tone)) this.parts.set(tone, [])
     if (geometry.index) {
       const indexed = geometry
       geometry = geometry.toNonIndexed()
       indexed.dispose()
     }
-    this.parts.get(tone).push(geometry)
+    if (upperTone === tone) {
+      if (!this.parts.has(tone)) this.parts.set(tone, [])
+      this.parts.get(tone).push(geometry)
+      return
+    }
+
+    // Preserve the authored triangles. Only upward-facing surfaces take the covering.
+    const normal = geometry.getAttribute('normal')
+    for (const finish of [tone, upperTone]) {
+      const surface = new BufferGeometry()
+      for (const name of ['position', 'normal', 'uv']) {
+        const { array, itemSize, count } = geometry.getAttribute(name)
+        const values = []
+        for (let vertex = 0; vertex < count; vertex += 3) {
+          const material = normal.getZ(vertex) > 1e-6 ? upperTone : tone
+          if (material === finish) values.push(...array.slice(vertex * itemSize, (vertex + 3) * itemSize))
+        }
+        surface.setAttribute(name, new Float32BufferAttribute(values, itemSize))
+      }
+      if (!this.parts.has(finish)) this.parts.set(finish, [])
+      this.parts.get(finish).push(surface)
+    }
+    geometry.dispose()
   }
 
   box(x, y, z, width, depth, height, tone = 'stone') {
@@ -54,10 +75,10 @@ export class LandmarkGeometry {
     this.add(shape, tone)
   }
 
-  profile(points, y, depth, tone = 'stone') {
+  profile(points, y, depth, tone = 'stone', upperTone = tone) {
     const shape = new Shape(points.map(([x, z]) => new Vector2(x, z)))
     const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false })
-    this.add(geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0), tone)
+    this.add(geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0), tone, upperTone)
   }
 
   beam(a, b, width, thickness, tone = 'wood') {
@@ -71,8 +92,8 @@ export class LandmarkGeometry {
     this.add(geometry, tone)
   }
 
-  gable(x, y, z, width, depth, rise, tone = 'roof') {
-    this.profile([[x - width / 2, z], [x + width / 2, z], [x, z + rise]], y, depth, tone)
+  gable(x, y, z, width, depth, rise, tone = 'roof', upperTone = tone) {
+    this.profile([[x - width / 2, z], [x + width / 2, z], [x, z + rise]], y, depth, tone, upperTone)
   }
 
   arch(x, y, base, span, rise, thickness, depth, tone = 'trim', steps = 16) {
