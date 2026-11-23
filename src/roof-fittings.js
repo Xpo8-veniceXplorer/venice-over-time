@@ -143,6 +143,5 @@ export function attachRoofFittings(map, scene, eraId, origin, scale, placements)
       mesh.geometry.dispose()
       mesh.material.dispose()
     }
-    map.triggerRepaint()
   }
 }

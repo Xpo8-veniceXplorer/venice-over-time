@@ -152,8 +152,10 @@ test('roof fittings remove the movement listener and release GPU resources once'
   const releases = []
   for (const resource of resources) resource.addEventListener('dispose', () => { releases.push(resource) })
 
+  const paints = map.paints
   dispose()
   dispose()
+  assert.equal(map.paints, paints)
   assert.equal(map.listening, false)
   assert.equal(scene.children.length, 0)
   assert.deepEqual(releases, resources)
