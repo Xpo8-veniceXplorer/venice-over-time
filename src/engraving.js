@@ -36,10 +36,10 @@ function engrave(/** @type {THREE.MeshStandardMaterial} */ material) {
 }
 
 /**
- * @param {{id: string, coordinate: [number, number], bearing: number, build: (overview: boolean) => THREE.Group}[]} landmarks
+ * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
  * @param {(id: string) => keyof typeof gradeColors} [gradeFor]
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number, materialStyle: typeof engrave) => () => void} [attachRoofs]
- * @returns {import('maplibre-gl').CustomLayerInterface}
+ * @returns {import('maplibre-gl').CustomLayerInterface & { pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement): string | undefined }}
  */
 export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
   const scene = new THREE.Scene()
@@ -48,8 +48,11 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
   camera.matrixWorldAutoUpdate = false
   const localToMercator = new THREE.Matrix4()
   const mapProjection = new THREE.Matrix4()
+  /** @type {Map<THREE.Object3D, string>} */
+  const pickableMeshes = new Map()
   /** @type {THREE.WebGLRenderer | undefined} */
   let renderer
+  let hasRendered = false
   let edgeInk
   let disposeLandmarks
   let disposeRoofs
@@ -67,7 +70,7 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
       localToMercator.makeScale(scale, -scale, scale)
       localToMercator.setPosition(origin.x, origin.y, 0)
       edgeInk = new THREE.LineBasicMaterial({ color: '#46352b' })
-      function buildLandmark({ id, coordinate, bearing, build }, overview) {
+      function buildLandmark({ id, coordinate, bearing, pickable = false, build }, overview) {
         const model = build(overview)
         const anchor = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
         model.position.set((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale, 0)
@@ -80,6 +83,7 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
           if (part instanceof THREE.Mesh) meshes.push(part)
         })
         for (const mesh of meshes) {
+          if (pickable) pickableMeshes.set(mesh, id)
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
             if (material instanceof THREE.MeshStandardMaterial) {
@@ -138,8 +142,28 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
       renderer.resetState()
       renderer.setViewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
       renderer.render(scene, camera)
+      hasRendered = true
+    },
+    pickLandmark(point, canvas) {
+      if (!hasRendered || !pickableMeshes.size || !canvas.clientWidth || !canvas.clientHeight) return
+
+      // MapLibre click coordinates and the canvas size are both in CSS pixels.
+      // Unproject through the camera from the last rendered frame.
+      const x = 2 * point.x / canvas.clientWidth - 1
+      const y = 1 - 2 * point.y / canvas.clientHeight
+      const raycaster = new THREE.Raycaster()
+      const origin = raycaster.ray.origin.set(x, y, -1).unproject(camera)
+      raycaster.ray.direction.set(x, y, 0).unproject(camera).sub(origin).normalize()
+      const meshes = []
+      scene.traverseVisible(part => {
+        if (pickableMeshes.has(part)) meshes.push(part)
+      })
+      const [hit] = raycaster.intersectObjects(meshes, false)
+      return hit && pickableMeshes.get(hit.object)
     },
     onRemove() {
+      hasRendered = false
+      pickableMeshes.clear()
       disposeLandmarks?.()
       disposeLandmarks = undefined
       disposeRoofs?.()

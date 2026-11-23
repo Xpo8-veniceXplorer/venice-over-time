@@ -59,6 +59,8 @@ export function mountMap(
   let lastSwitchMs
   let roofsBusy = false
   let sceneLoading = false
+  /** @type {ReturnType<typeof import('./engraving.js').createEngravingLayer> | undefined} */
+  let engravingLayer
   const lifetime = new AbortController()
   const base = document.createElement('div')
   const overlay = document.createElement('div')
@@ -119,6 +121,7 @@ export function mountMap(
     canvasContextAttributes: { antialias: city },
   })
   function removeEngraving() {
+    engravingLayer = undefined
     if (city && !primaryContextLost && primary.getLayer('reconstruction-engraving'))
       primary.removeLayer('reconstruction-engraving')
   }
@@ -133,7 +136,7 @@ export function mountMap(
       const early = current.mode === 'early'
       if (early ? view === '3d' && !terrainReference : !['cadastre','tracings'].includes(inspection)) {
         try {
-          primary.addLayer(renderers.createEngravingLayer({
+          const layer = renderers.createEngravingLayer({
             eraId: current.id,
             grade: early ? earlyGrade() : inspection,
             reading,
@@ -142,7 +145,9 @@ export function mountMap(
               if (busy) host.setAttribute('aria-busy', 'true')
               else primary.triggerRepaint()
             },
-          }))
+          })
+          primary.addLayer(layer)
+          engravingLayer = layer
         } catch (error) {
           console.error(error)
           baseFailed = true
@@ -155,6 +160,9 @@ export function mountMap(
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
+      const landmark = engravingLayer?.pickLandmark(event.point, primary.getCanvas())
+      if (landmark) return onInspect('early-site', { id: landmark })
+
       const layers = ['early-site-volume', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return

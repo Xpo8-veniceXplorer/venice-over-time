@@ -4,7 +4,7 @@ import { earlySiteFeatures } from './early-sites.js'
 import { createEngravingLayer as engraveLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
-/** @returns {{id: string, coordinate: [number, number], bearing: number, build: (overview: boolean) => import('three').Group}[]} */
+/** @returns {{id: string, coordinate: [number, number], bearing: number, pickable: boolean, build: (overview: boolean) => import('three').Group}[]} */
 export function earlyAltinumLandmarks(features) {
   const hall = features.find(({ properties }) => properties.id === 'altinum-episcopal-church')
   if (!hall) return []
@@ -21,6 +21,7 @@ export function earlyAltinumLandmarks(features) {
     id,
     coordinate: centre.toLngLat().toArray(),
     bearing: 90,
+    pickable: true,
     build(overview) {
       const geometry = new LandmarkGeometry(overview)
       geometry.gable(0, 0, height, width, length, roofRise)

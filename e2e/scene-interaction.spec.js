@@ -22,6 +22,24 @@ async function delayEarlyDetails(page) {
   return { started: started.promise, release: release.resolve }
 }
 
+test('the Altinum roof and the landscape beside it open their own evidence', async ({ page }) => {
+  await page.goto('/?era=c540&view=3d&place=early-altinum&cam=12.39982,45.54632,18.00,58,125')
+  await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+  const dialog = page.getByRole('dialog')
+
+  for (const [x, y, name] of [
+    [610, 305, 'Altinum · Episcopal church'],
+    [620, 310, 'Altinum · Episcopal church'],
+    [610, 295, 'Altinum rise'],
+    [555, 325, 'Altinum rise'],
+  ]) {
+    await page.mouse.click(x, y)
+    await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  }
+})
+
 test('only the displayed edition can open map evidence and select pins', async ({ page }) => {
   const load = await delayEarlyDetails(page)
   const dialog = page.getByRole('dialog')
