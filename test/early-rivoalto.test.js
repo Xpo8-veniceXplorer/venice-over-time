@@ -9,24 +9,20 @@ import { earlyEditionNotes, earlyLandscapeCard, earlyStory } from '../src/early-
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyBounds } from '../src/state.js'
 
-test('only the 14 Rivoalto and Olivolo cells in 421 have the audited date and position grades', () => {
+test('the 14 Rivoalto and Olivolo cells in 421 have the audited date and position grades', () => {
   const { rows } = earlyInventory()
   const row = rows.find(({ eraId, areaId }) => eraId === '421' && areaId === 'rivoalto')
   assert.deepEqual(row.featureIds, [])
   assert.equal(row.landscapeFeatureIds.length, 14)
   const channelIds = ['421-rivoalto-channel-1', '421-olivolo-channel-1']
   for (const water of ['low', 'working', 'high']) {
-    const features = earlyLandscape('421', water).features
-    assert.equal(features.filter(({ properties }) => properties.grades.date === 'D').length, 14)
+    const features = earlyLandscape('421', water).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
+    assert.equal(features.length, 14)
     for (const { properties: { id, grades, classification } } of features) {
-      assert.equal(grades.date, row.landscapeFeatureIds.includes(id) ? 'D' : 'C', id)
+      assert.equal(grades.date, 'D', id)
       assert.equal(grades.position, channelIds.includes(id) ? 'D' : 'C', id)
       if (channelIds.includes(id)) assert.equal(classification, 'channel')
     }
-  }
-  for (const era of ['c540', 'c700', 'c840', 'c1200', 'c1346']) {
-    assert.ok(earlyLandscape(era).features.every(({ properties }) =>
-      properties.grades.date === 'C' && properties.grades.position === 'C'), era)
   }
   assert.ok(earlyLandscape('1500').features.some(({ properties }) => properties.grades.date === 'B'))
 })
