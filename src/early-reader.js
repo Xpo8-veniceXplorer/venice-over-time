@@ -180,6 +180,7 @@ export function earlyReview(era, state, locale, featureId = '') {
     <details data-early-coverage><summary>${h(t.coverage)} · ${h(era.label)}</summary>
       <p><a href="${h(releasePath('/reviews/coverage.json'))}" download>${h(t.inventory)}</a></p>
       <p><a href="${h(releasePath('/reviews/early-coverage.json'))}" download>${h(t.earlyInventory)}</a></p>
+      ${era.year <= 840 ? `<p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(t.polygonAudit)}</a></p>` : ''}
       ${rows.map(row => `<section data-area-id="${h(row.areaId)}"><h4>${h(row.name[locale])}</h4>
         <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         <p>${h(t.archaeology)} · ${h(row.review.archaeology.status === 'pending' ? rt.pending : row.review.archaeology.status)}</p>

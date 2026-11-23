@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { districtTracingPlugin } from './scripts/district-tracings.mjs'
+import { earlyPolygonAuditPlugin } from './scripts/audit-early-polygons.mjs'
 import { earlyCoveragePlugin } from './scripts/early-coverage.mjs'
 import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
@@ -12,6 +13,7 @@ export default defineConfig({
   plugins: [
     districtTracingPlugin(),
     earlyCoveragePlugin(),
+    earlyPolygonAuditPlugin(),
     {
       name: 'pocket-static-pages',
       buildStart() {
