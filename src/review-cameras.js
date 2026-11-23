@@ -12,9 +12,15 @@ export const reviewRoute = [
 export function reviewCamera(place, approach) {
   const route = reviewRoute.find(([id]) => id === place.id)
   const bearing = Number(route?.[2] ?? 25)
+  const closeZoom = {
+    'campanile-di-san-marco': 16.25,
+    'santa-maria-della-salute': 16.9,
+    'il-redentore': 16.9,
+    'ponte-delle-guglie': 18,
+  }[place.id] ?? 17.5
   return {
     center: sceneLocation(place),
-    zoom: approach === 'route' ? Number(route?.[1] ?? 16) : 17.5,
+    zoom: approach === 'route' ? Number(route?.[1] ?? 16) : closeZoom,
     pitch: 55,
     bearing: (bearing + ({ first: 0, second: 120, third: 240 }[approach] ?? 0)) % 360,
   }
