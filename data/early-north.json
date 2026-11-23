@@ -70,6 +70,11 @@
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
       "rights": "Istituto della Enciclopedia Italiana. Architectural interpretation cited."
     },
+    "torcello-inscription-readings": {
+      "title": "Torcello’s 639 inscription, transcription and interpretations",
+      "url": "https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello",
+      "rights": "Transcription and historiographical references cited. No reproduction used."
+    },
     "torcello-cathedral-phases": {
       "title": "Venturi, Opus sectile pavimentale, medieval building phases of Santa Maria Assunta (2018), pp. 6–9",
       "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
@@ -874,8 +879,8 @@
           "it": "Torcello · Case altomedievali sul canale"
         },
         "note": {
-          "en": "Post-built houses followed the warehouse phase. Around 700 the transition may still have been under way, and activities could have overlapped in nearby areas. The spacing, count and volume of the water-facing row are interpretive.",
-          "it": "Le case su pali seguirono la fase del magazzino. Attorno al 700 la transizione poteva essere ancora in corso, con attività concomitanti nelle aree vicine. Distanze, numero e volumi della fila affacciata sull’acqua sono ipotetici."
+          "en": "Post-built houses followed the warehouse phase. Around 700 the transition may still have been under way, and activities could have overlapped in nearby areas. One later excavated house was slightly under 3 m across. The wider displayed row gives an inferred number, layout and height.",
+          "it": "Case su pali seguirono la fase del magazzino. Intorno al 700 il passaggio poteva essere ancora in corso e le attività potevano sovrapporsi in zone vicine. Una delle abitazioni più tarde rinvenute era larga poco meno di 3 m. La fila più ampia rappresentata propone un numero, una disposizione e un’altezza ipotetici."
         },
         "grades": {
           "position": "C",
@@ -922,8 +927,8 @@
           "it": "Torcello · Prima chiesa episcopale"
         },
         "note": {
-          "en": "A smaller basilica is inferred within the later cathedral site. The inscription gives 639, and its origin is contested. The same core volume is used around 840 because the date and form of ninth-century alterations remain disputed.",
-          "it": "Nel sito della cattedrale successiva si ipotizza una basilica più piccola. L’iscrizione reca la data del 639 e la sua provenienza è discussa. Il nucleo è riproposto attorno all’840 perché data e forme delle modifiche del IX secolo sono controverse."
+          "en": "A smaller early basilica is inferred within the later church site. Lazzarini and Pertusi read the inscription as a local foundation in 639, Cessi proposed reuse from Cittanova, and Gelichi questioned its origin and authenticity. The same schematic core is used around 840 while later ninth-century alterations remain unresolved.",
+          "it": "Si ipotizza una basilica più piccola nell’area della chiesa successiva. Lazzarini e Pertusi lessero l’iscrizione come prova di una fondazione locale nel 639, Cessi propose un reimpiego da Cittanova e Gelichi ne mise in dubbio l’origine e l’autenticità. Si mantiene lo stesso nucleo schematico intorno all’840 e restano incerte le modifiche della seconda parte del IX secolo."
         },
         "grades": {
           "position": "C",
@@ -934,6 +939,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "torcello-inscription-readings",
           "gelichi-2010",
           "torcello-cathedral-phases",
           "lorenzoni-1992",
@@ -975,8 +981,8 @@
           "it": "Torcello · Battistero di San Giovanni"
         },
         "note": {
-          "en": "Excavation puts construction around the end of the seventh or start of the eighth century. The proposed octagon is centred on the mapped remains. Size and plan are approximate. The height remains unresolved.",
-          "it": "Gli scavi collocano la costruzione tra la fine del VII e l’inizio dell’VIII secolo. L’ottagono ipotetico è centrato sui resti mappati. Dimensioni e pianta sono approssimative. L’altezza resta da stabilire."
+          "en": "The suggested construction range, late seventh to early eighth century, straddles the c. 700 edition. The proposed octagon is centred on the mapped remains. The exact plan, dimensions and height remain unresolved.",
+          "it": "L’intervallo di costruzione proposto, tra fine VII e inizio VIII secolo, comprende il 700 circa. L’ottagono proposto è centrato sui resti cartografati. Pianta esatta, dimensioni e altezza restano incerte."
         },
         "grades": {
           "position": "C",
