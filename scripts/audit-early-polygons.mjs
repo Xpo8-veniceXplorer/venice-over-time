@@ -54,8 +54,8 @@ function checkParts(geometry) {
   })
 }
 
-function checkRecord(feature, era, rowSet, sources, { reading, landscape = false }) {
-  const { id, grades, label } = feature.properties
+function checkRecord(feature, era, rowSet, sources, { reading = 'forlati', landscape = false }) {
+  const { id, grades, label, note } = feature.properties
   const evidence = earlyEvidence({ eraId: era, id, reading })
   const owningRows = rowSet.filter(row => (landscape ? row.landscapeFeatureIds : row.featureIds).includes(id))
   const areaIds = owningRows.map(row => row.areaId)
@@ -69,14 +69,14 @@ function checkRecord(feature, era, rowSet, sources, { reading, landscape = false
     Object.values(evidence.sources).some(source => !sourceIds.some(id => sources[id] === source))) {
     errors.push('missing-or-different-source')
   }
-  if (!label?.en || !label.it || (!landscape && (!evidence.note?.en || !evidence.note.it))) errors.push('missing-translation')
+  if (!label?.en || !label.it || (!landscape && (!note?.en || !note.it))) errors.push('missing-translation')
   if (evidenceAttributes.some(attribute => !/^[ACD]$/.test(grades[attribute]))) errors.push('invalid-pre-900-grade')
   const polygons = checkParts(feature.geometry)
   if (!polygons.length) errors.push('missing-polygon')
   const placeholderAttributes = evidenceAttributes.filter(attribute => grades[attribute] === 'D')
   return {
     id, label, areaIds, sourceIds, grades, placeholderAttributes,
-    polygons, errors, evidence,
+    polygons, errors,
   }
 }
 
@@ -106,14 +106,14 @@ function siteRecords(era, rows, sources) {
     for (const feature of earlySiteFeatures(era, reading).features) {
       const { properties } = feature
       if (index && !properties.reading) continue
-      const { evidence, ...record } = checkRecord(feature, era, rows, sources, { reading })
+      const record = checkRecord(feature, era, rows, sources, { reading })
       if (!Number.isFinite(properties.height) || properties.height < (properties.base ?? 0) ||
           !Number.isFinite(properties.base ?? 0) || (properties.grades.height === 'D' && properties.height !== 0)) {
         record.errors.push('inconsistent-extrusion')
       }
       records.push({
-        ...record, site: evidence.site, reading: evidence.reading ?? null, kind: evidence.kind,
-        baseM: evidence.base ?? 0, heightM: evidence.height, note: evidence.note,
+        ...record, site: properties.site, reading: properties.reading ?? null, kind: properties.kind,
+        baseM: properties.base ?? 0, heightM: properties.height, note: properties.note,
       })
     }
   }
@@ -128,7 +128,7 @@ function terrainRecords(era, rows, sources) {
   ]))
   const records = working.map(feature => {
     const { id, geometry, properties } = feature
-    const { evidence, ...record } = checkRecord(feature, era, rows, sources, { landscape: true })
+    const record = checkRecord(feature, era, rows, sources, { landscape: true })
     const scenarios = Object.fromEntries(waterLevels.map(water => {
       const actual = byScenario[water].get(id)
       const observed = actual?.properties.classification
@@ -143,7 +143,7 @@ function terrainRecords(era, rows, sources) {
       record.errors.push('sensitivity-display-mismatch')
     }
     return {
-      ...record, zone: properties.zone, basis: evidence.basis, surfaceM: properties.surfaceM,
+      ...record, zone: properties.zone, basis: properties.basis, surfaceM: properties.surfaceM,
       scenarios, sensitive,
     }
   })
