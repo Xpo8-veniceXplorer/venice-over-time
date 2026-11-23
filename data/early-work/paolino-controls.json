@@ -1,0 +1,114 @@
+{
+  "purpose": "Pilot symbol identification and held-out residuals. Pixels are measured from a Marciana web facsimile. Coordinates identify current locations or sites by independent map references.",
+  "source": {
+    "shelfmark": "Venezia, Biblioteca Nazionale Marciana, Lat. Z. 399 (=1610), fol. 7r",
+    "viewer": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.243.14917&mode=all&teca=marciana",
+    "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.243.14917/19.jpg",
+    "imageSizePx": [1536, 2126],
+    "pageIndex": 18,
+    "sha256": "dc41472e1854aa63a7d213041f3896a102727b4f8a6e50cb158cca6d74b8ca86",
+    "terms": "https://www.internetculturale.it/it/15/termini-d-uso"
+  },
+  "datum": {
+    "wgs84Order": ["longitude", "latitude"],
+    "localOrigin": [12.35, 45.43],
+    "localMetresPerDegree": [78100, 111100],
+    "imageOrigin": "top left of the complete JPEG",
+    "imageScaling": 1000,
+    "symbolAnchor": "Approximate centre of the main enclosed building body, excluding the towers and label. Integer pixel readings carry an estimated 5–15 px manual uncertainty."
+  },
+  "points": [
+    {"id":"san-nicolo-lido","name":"San Nicolò al Lido","pixel":[718,669],"coordinate":[12.380852,45.427925],"group":"fit","reading":"s. nic. by the outer waterway, church and detached tower","location":"https://www.openstreetmap.org/way/140950703"},
+    {"id":"sant-elena","name":"Sant’Elena","pixel":[835,1030],"coordinate":[12.365659,45.427119],"group":"fit","reading":"s. lena beside the cross-channel at the eastern confluence","location":"https://www.openstreetmap.org/way/138800732","woodcut":"sant-elena-convent"},
+    {"id":"san-lazzaro","name":"San Lazzaro degli Armeni","pixel":[1165,1021],"coordinate":[12.361770,45.412434],"group":"fit","reading":"s. laz. on the Lido-side branch, distinct from the later church of the Mendicanti","location":"https://www.openstreetmap.org/way/326955044"},
+    {"id":"san-biagio","name":"San Biagio","pixel":[691,1199],"coordinate":[12.350280,45.432506],"group":"fit","reading":"s. bia. under the church on the basin side of the Arsenale lettering","location":"https://www.openstreetmap.org/way/138803212","epfl":"way/3837"},
+    {"id":"san-zaccaria","name":"San Zaccaria","pixel":[723,1282],"coordinate":[12.343569,45.434712],"group":"fit","reading":"s. za. on the eastern approach to the Bacino di San Marco","location":"https://www.openstreetmap.org/way/162035005","epfl":"way/3973"},
+    {"id":"san-giorgio-maggiore","name":"San Giorgio Maggiore","pixel":[849,1328],"coordinate":[12.343279,45.429389],"group":"fit","reading":"large isolated church at the basin bend, abbreviated Georgii label","location":"https://www.openstreetmap.org/way/138804537","woodcut":"san-giorgio-maggiore"},
+    {"id":"san-luca","name":"San Luca","pixel":[685,1494],"coordinate":[12.333795,45.435762],"group":"fit","reading":"luc. under a small symbol beside the upper part of the inner canal bend","location":"https://www.openstreetmap.org/way/138800554","epfl":"way/6557"},
+    {"id":"san-gregorio","name":"San Gregorio","pixel":[826,1471],"coordinate":[12.333956,45.430665],"group":"fit","reading":"gre. on the Dorsoduro side of the Grand Canal mouth","location":"https://www.openstreetmap.org/way/138800410","epfl":"way/631"},
+    {"id":"san-pietro-castello","name":"San Pietro di Castello","pixel":[612,1028],"coordinate":[12.359973,45.434515],"group":"holdout","reading":"The main building in the Episcopatus enclosure above the Castello channel. Temanza p. 74 identifies this enclosure with the bishop’s church on Olivolo.","location":"https://www.openstreetmap.org/way/138800730","epfl":"way/2163","woodcut":"san-pietro-di-castello"},
+    {"id":"santa-maria-nazareth","name":"Santa Maria di Nazareth, Lazzaretto Vecchio","pixel":[1373,1021],"coordinate":[12.359490,45.406193],"group":"holdout","reading":"S. Ma. d’ Na(zareth)o at the far end of the branch, identified by the Lagoon museum. Location is the island, as the church was demolished.","location":"https://en.wikipedia.org/wiki/Lazzaretto_Vecchio","identity":"https://museiveneto.cultura.gov.it/musei/museo-archeologico-nazionale-della-laguna-di-venezia/sede"},
+    {"id":"san-fantin","name":"San Fantin","pixel":[726,1488],"coordinate":[12.334267,45.433880],"group":"holdout","reading":"fant. on the same shore as San Luca and south of that symbol","location":"https://www.openstreetmap.org/way/138803200","epfl":"way/4553"},
+    {"id":"santa-maria-carita","name":"Santa Maria della Carità","pixel":[854,1622],"coordinate":[12.328500,45.431310],"group":"holdout","reading":"carita below the symbol on the opposite shore of the second canal bend","location":"https://www.openstreetmap.org/way/138842956","epfl":"relation/40","woodcut":"santa-maria-della-carita"}
+  ],
+  "results": {
+    "affine": {
+      "heldOutRmsM": 225.6,
+      "heldOutMedianM": 175.7,
+      "heldOutMaxM": 353.6,
+      "heldOut": [
+        {
+          "id": "san-pietro-castello",
+          "errorM": 117.5,
+          "eastNorthResidualM": [
+            38.8,
+            111.0
+          ]
+        },
+        {
+          "id": "santa-maria-nazareth",
+          "errorM": 353.6,
+          "eastNorthResidualM": [
+            302.9,
+            -182.4
+          ]
+        },
+        {
+          "id": "san-fantin",
+          "errorM": 136.8,
+          "eastNorthResidualM": [
+            -68.8,
+            118.3
+          ]
+        },
+        {
+          "id": "santa-maria-carita",
+          "errorM": 214.6,
+          "eastNorthResidualM": [
+            -210.4,
+            -42.3
+          ]
+        }
+      ]
+    },
+    "thinPlateSpline": {
+      "heldOutRmsM": 237.6,
+      "heldOutMedianM": 252.1,
+      "heldOutMaxM": 304.2,
+      "heldOut": [
+        {
+          "id": "san-pietro-castello",
+          "errorM": 230.7,
+          "eastNorthResidualM": [
+            185.0,
+            -137.8
+          ]
+        },
+        {
+          "id": "santa-maria-nazareth",
+          "errorM": 304.2,
+          "eastNorthResidualM": [
+            7.9,
+            -304.1
+          ]
+        },
+        {
+          "id": "san-fantin",
+          "errorM": 72.5,
+          "eastNorthResidualM": [
+            -42.4,
+            58.8
+          ]
+        },
+        {
+          "id": "santa-maria-carita",
+          "errorM": 273.6,
+          "eastNorthResidualM": [
+            -182.6,
+            -203.8
+          ]
+        }
+      ]
+    }
+  }
+}
