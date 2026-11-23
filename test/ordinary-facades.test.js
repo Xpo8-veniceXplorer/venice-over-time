@@ -6,6 +6,7 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
 
 const { LngLatBounds, MercatorCoordinate } = maplibregl
 const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
@@ -77,13 +78,30 @@ function compile(material) {
   const shader = { ...ShaderLib.standard, uniforms: {} }
   material.onBeforeCompile(shader)
   assert.match(shader.vertexShader, /vFacadePosition = facadePosition;/)
-  assert.match(shader.fragmentShader, /diffuseColor\.rgb = facadeColour\(diffuseColor\.rgb\);/)
+  assert.match(shader.fragmentShader, /diffuseColor = facadeColour\(diffuseColor\.rgb\);/)
+  assert.match(shader.fragmentShader, /if \(alpha \* detail == 0\.0\) discard;/)
+  assert.equal(material.transparent, true)
+  assert.equal(material.depthWrite, false)
   return shader.uniforms
 }
 
+function wallLayouts(geometry) {
+  const { position, facadeLayout } = geometry.attributes
+  return Array.from({ length: position.count / 4 }, (_, i) => {
+    const offset = i * 4
+    return {
+      start: [position.getX(offset), position.getY(offset)],
+      end: [position.getX(offset + 1), position.getY(offset + 1)],
+      spacing: facadeLayout.getX(offset),
+      bays: facadeLayout.getZ(offset),
+      entrance: facadeLayout.getW(offset),
+    }
+  }).sort((a, b) => a.start[0] - b.start[0] || a.start[1] - b.start[1] || a.end[0] - b.end[0] || a.end[1] - b.end[1])
+}
+
 test('complete canonical wall edges are rendered once through a buffered tile seam', () => {
-  const left = 4070
-  const right = 4200
+  const left = 4080
+  const right = 4210
   const clipped = wall(west, left, 4096 + 64)
   const complete = wall(east, left, right)
   const reversed = { ...complete, geometry: { ...complete.geometry, coordinates: [complete.geometry.coordinates[0].toReversed()] } }
@@ -95,7 +113,7 @@ test('complete canonical wall edges are rendered once through a buffered tile se
   assert.equal(geometry.attributes.position.count, 16)
   assert.equal(geometry.index.count, 24)
   const expectedLength = (right - left) / extent / scale
-  const { facadePosition, facadeLayout, position, normal, color } = geometry.attributes
+  const { facadePosition, facadeLayout, facadeTrim, position, normal, color } = geometry.attributes
   const expectedColour = new Color('#c59f76')
   assert.ok(Math.abs(color.getX(0) - expectedColour.r) < 1e-6)
 
@@ -103,28 +121,54 @@ test('complete canonical wall edges are rendered once through a buffered tile se
   const centreX = (centre.x - origin.x) / scale
   const centreY = (origin.y - centre.y) / scale
   for (let i = 0; i < position.count; i += 4) {
-    assert.ok(Math.abs(facadePosition.getX(i + 1) - expectedLength) < 1e-5)
+    assert.ok(Math.abs(facadePosition.getX(i + 1) - facadePosition.getX(i) - expectedLength) < 1e-5)
     assert.equal(facadePosition.getY(i + 2), 9)
     assert.equal(facadeLayout.getY(i), 3)
-    assert.equal(facadeLayout.getW(i), 1)
+    assert.equal(facadeTrim.getX(i), 1)
     const edgeX = (position.getX(i) + position.getX(i + 1)) / 2 - centreX
     const edgeY = (position.getY(i) + position.getY(i + 1)) / 2 - centreY
     assert.ok(normal.getX(i) * edgeX + normal.getY(i) * edgeY > 0)
   }
-  assert.ok(compile(material).facadePeriod.value.z > 0)
-  const snapshot = Array.from(facadeLayout.array)
+  const uniforms = compile(material)
+  assert.ok(uniforms.facadePeriod.value.z > 0)
+  assert.ok(uniforms.facadeStone.value.equals(new Color(periodMaterials['istrian-stone'].baseColor)))
+  const snapshot = wallLayouts(geometry)
+  assert.equal(snapshot.filter(wall => wall.entrance).length, 1)
   dispose()
 
+  map.features = [reversed, complete, clipped]
   const rebuilt = attachOrdinaryFacades(map, scene, '1500', origin, scale, appearanceFor)
-  assert.deepEqual(Array.from(scene.children[0].geometry.attributes.facadeLayout.array), snapshot)
+  assert.deepEqual(wallLayouts(scene.children[0].geometry), snapshot)
   rebuilt()
+})
+
+test('dated footprints leave party and courtyard walls blank and limit alley frontage', () => {
+  const house = wall(west, 2660, 2910, {}, 3050)
+  house.geometry.coordinates.push(wall(west, 2720, 2760, {}, 3010, 2950).geometry.coordinates[0].toReversed())
+  const party = wall(west, 2580, 2660, { building_id: 'party' }, 3050)
+  const acrossAlley = wall(west, 2932, 2990, { building_id: 'alley' }, 3050)
+  const later = wall(west, 2660, 2910, { building_id: 'later', first: 7 }, 2900, 2850)
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(mapWith([house, party, acrossAlley, later]), scene, '1500', origin, scale, appearanceFor)
+  const walls = wallLayouts(scene.children[0].geometry)
+  assert.equal(walls.length, 3)
+  const [alley] = walls.filter(({ start, end }) => start[0] === end[0])
+  const eastEdge = MercatorCoordinate.fromLngLat(lngLat(2910, 2900))
+  assert.ok(Math.abs(alley.start[0] - (eastEdge.x - origin.x) / scale) < 1e-4)
+  assert.equal(alley.bays, 2)
+  assert.equal(alley.entrance, 0)
+  const broad = walls.filter(({ start, end }) => start[1] === end[1])
+  assert.equal(broad.length, 2)
+  assert.ok(broad.every(({ bays, spacing }) => bays === 3 && spacing > 2.5))
+  assert.equal(broad.filter(({ entrance }) => entrance).length, 1)
+  dispose()
 })
 
 test('zoom, loaded tiles, edition, category, and evidence control attachment and disposal', () => {
   const map = mapWith([], 16)
   const scene = new Scene()
   const eligible = wall(west, 2830, 2950)
-  const other = (id, props = {}) => wall(west, 2820, 2900, { building_id: id, ...props })
+  const other = (id, props = {}) => wall(west, 2550, 2650, { building_id: id, ...props })
   const asked = new Set()
   const appearance = (era, buildingId) => {
     asked.add(buildingId)
@@ -140,7 +184,10 @@ test('zoom, loaded tiles, edition, category, and evidence control attachment and
   unsupported()
   const dispose = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, appearance)
   assert.equal(map.queries, 0)
-  map.zoom = 17
+  map.zoom = 16.75
+  map.emit('zoom')
+  assert.equal(map.queries, 0)
+  map.zoom = 16.76
   map.emit('zoom')
   assert.equal(scene.children.length, 0)
   map.features = [
@@ -156,7 +203,9 @@ test('zoom, loaded tiles, edition, category, and evidence control attachment and
 
   const [mesh] = scene.children
   assert.equal(mesh.geometry.attributes.position.count, 16)
-  assert.equal(compile(mesh.material).facadePeriod.value.z, 0)
+  const uniforms = compile(mesh.material)
+  assert.equal(uniforms.facadePeriod.value.z, 0)
+  assert.ok(uniforms.facadeFade.value > 0 && uniforms.facadeFade.value < 0.001)
   assert.deepEqual(asked, new Set(['osm-trial-house', 'osm-none', 'osm-documented', 'osm-unsourced']))
   map.emit('moveend')
   assert.equal(scene.children[0], mesh)
@@ -165,8 +214,22 @@ test('zoom, loaded tiles, edition, category, and evidence control attachment and
   let materialDisposals = 0
   mesh.geometry.addEventListener('dispose', () => geometryDisposals++)
   mesh.material.addEventListener('dispose', () => materialDisposals++)
-  map.zoom = 16.99
+  const queries = map.queries
+  const strengths = [16.99, 17.01, 17.20, 17.65, 18].map(zoom => {
+    map.zoom = zoom
+    map.emit('zoom')
+    assert.equal(scene.children[0], mesh)
+    return uniforms.facadeFade.value
+  })
+  const [before, after, halfway, full, close] = strengths
+  assert.ok(before > 0 && after > before && after - before < 0.04)
+  assert.ok(Math.abs(halfway - 0.5) < 1e-6)
+  assert.equal(full, 1)
+  assert.equal(close, 1)
+  assert.equal(map.queries, queries)
+  map.zoom = 16.75
   map.emit('zoom')
+  assert.equal(uniforms.facadeFade.value, 0)
   assert.equal(scene.children.length, 0)
   assert.equal(geometryDisposals, 1)
   assert.equal(materialDisposals, 0)
@@ -192,14 +255,15 @@ test('the shipped Rialto tile supplies distinct ordinary walls and profiles for 
   const periods = new Map()
   for (const era of Object.keys(profiles)) {
     const scene = new Scene()
-    const dispose = attachOrdinaryFacades(mapWith(features, 17.5), scene, era, origin, scale, appearanceFor)
+    const dispose = attachOrdinaryFacades(mapWith(features, 17.5), scene, era, origin, scale, periodAppearance)
     assert.equal(scene.children.length, 1)
     const [{ geometry, material }] = scene.children
     counts.set(era, geometry.index.count)
     periods.set(era, compile(material).facadePeriod.value.toArray())
-    const layout = geometry.attributes.facadeLayout
-    assert.ok(layout.array.some((coordinate, i) => i % 4 === 2 && coordinate > 0))
-    assert.ok(geometry.index.count > 1000)
+    const walls = wallLayouts(geometry)
+    assert.ok(walls.filter(({ entrance }) => entrance).length > 10)
+    assert.ok(walls.length > 100)
+    assert.ok(walls.every(({ bays }) => bays <= (era === '1500' ? 3 : 4)))
     dispose()
   }
   assert.notEqual(counts.get('1500'), counts.get('today'))
