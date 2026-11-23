@@ -20,6 +20,10 @@ export function reviewCamera(place, approach) {
     'il-redentore': 16.9,
     'ponte-delle-guglie': 18,
   }[place.id] ?? 17.5
+  // A lower pitch clears the roofs in front of the Guglie crossing.
+  if (place.id === 'ponte-delle-guglie' && approach === 'first') {
+    return {center: sceneLocation(place), zoom: closeZoom, pitch: 20, bearing}
+  }
   // From the piazza, the Campanile's plinth clears the foreground roofs.
   if (place.id === 'campanile-di-san-marco' && approach === 'first') {
     return {center: sceneLocation(place), zoom: closeZoom, pitch: 45, bearing: 65}
@@ -41,12 +45,13 @@ const districtViews = {
   'san-marco': [[12.3345,45.4345,14.6,78], [12.32894,45.43169,17.05,238]],
   'san-polo': [[12.3300,45.4375,15,70], [12.33594,45.43805,16.4,42]],
   'santa-croce': [[12.3213,45.4381,14.6,80], [12.32179,45.44093,16.5,132]],
-  giudecca: [[12.3278,45.4259,14.3,86], [12.3269,45.4279,15.7,10]],
+  giudecca: [[12.3258,45.4270,14.3,0,32], [12.3269,45.4279,15.7,10]],
 }
 
 export function districtCamera(area, approach) {
-  const [lng,lat,zoom,bearing] = districtViews[area][approach === 'boundary' ? 1 : 0]
-  return {center:[lng,lat],zoom,bearing,pitch:approach === 'boundary' ? 52 : 35}
+  const boundary = approach === 'boundary'
+  const [lng,lat,zoom,bearing,pitch = boundary ? 52 : 35] = districtViews[area][boundary ? 1 : 0]
+  return {center:[lng,lat],zoom,bearing,pitch}
 }
 
 export function nearestPlace(places, center) {
