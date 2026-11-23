@@ -118,6 +118,37 @@ test('Today leaves the five Fondaco canal bays clear and keeps the adjoining sur
   assert.ok(surveyWalls.has('2848963'))
 })
 
+test('Today retains the five San Marco dome masses and adjacent surveyed eaves', () => {
+  // Sample the mapped roof surfaces just east of the lantern footprints.
+  const domePoints = [
+    [12.33995, 45.434566], [12.340029, 45.434392], [12.339722, 45.434516],
+    [12.340173, 45.434605], [12.339879, 45.434737],
+  ]
+  const path = new URL('../public/city/tiles/16/35014/23462.pbf', import.meta.url)
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+  const today = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+    .filter(feature => feature.properties.last === 7)
+  for (const point of domePoints) {
+    const tiers = today.filter(feature => {
+      const { geometry } = feature.toGeoJSON(35014, 23462, 16)
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+      return polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
+        !holes.some(hole => insideRing(point, hole)))
+    }).map(({ properties }) => properties)
+    const wall = tiers.find(({ tier }) => tier === 'wall')
+    assert.equal(wall?.height_source, 'atlas-modern-massing', String(point))
+    assert.ok(wall.first <= 6 && wall.height === 38, String(point))
+    assert.ok(tiers.some(({ tier, building_id }) => tier === 'roof' && building_id === wall.building_id), String(point))
+  }
+  // Keep the survey provenance for the lower west front and the adjoining Doge’s Palace.
+  for (const id of ['2848191', '2848375']) {
+    const wall = today.map(({ properties }) => properties)
+      .find(({ tier, height_source_id }) => tier === 'wall' && height_source_id === id)
+    assert.equal(wall?.height_source, 'arpav-ctrn-edifici', id)
+    assert.equal(wall.height, wall.survey_eaves_m, id)
+  }
+})
+
 test('verified ACTV walls and roofs follow their edition cutoffs', () => {
   const platforms = [
     ['osm-19269730-ac5ce62d3d4976ef', 6, [12.3485975, 45.4327480]], // Arsenale "A"

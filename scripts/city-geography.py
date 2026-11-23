@@ -443,10 +443,18 @@ def extract_buildings(extract):
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
                      key=lambda entry: entry[0].get('height', 0), reverse=True)
+    # The CTRN eave survey does not describe the five raised domes of San Marco.
+    # Keep the OSM massing inside the mapped drum footprints in Today as well.
+    # The tile ID groups other buildings, so select only drums within the basilica outline.
+    landmark_parts = {record['id']: geometry for record, geometry in records
+                      if record.get('id') in (1388009322, 4310035210)}
+    basilica = landmark_parts.get(1388009322, Polygon())  # OSM way 138800932
+    drums = features(landmark_parts.get(4310035210, Polygon()), 'Polygon')
+    dome_mask = unary_union([drum for drum in drums if basilica.covers(drum)])
     geometries = [geometry.intersection(bounds) for _, geometry in records]
     tree = STRtree(geometries)
     modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
-    surveyed = survey_footprints(modern, bounds, masks[7])
+    surveyed = survey_footprints(modern, bounds, masks[7].union(dome_mask))
     survey_tree = STRtree(surveyed)
     for index, (record, _) in enumerate(records):
         geometry = geometries[index]
@@ -474,6 +482,10 @@ def extract_buildings(extract):
                 if fragment.area <= 18:
                     continue
                 if runs and runs[-1][1] == edition - 1 and runs[-1][2].equals(fragment):
+                    # Keep the earlier ring order when extending a dome run. GEOS may
+                    # reorder equal rings, which can alter tile and roof simplification.
+                    if edition == 7 and dome_mask.intersects(footprint):
+                        fragment = runs[-1][2]
                     runs[-1] = (runs[-1][0], edition, fragment)
                 else:
                     runs.append((edition, edition, fragment))
