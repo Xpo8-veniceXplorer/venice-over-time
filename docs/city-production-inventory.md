@@ -30,19 +30,19 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 
 | Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 1,666 | 1,666 | 1,666 | 1,666 | 1,674 | 1,674 | 1,726 | 3,201 |
+| Cannaregio | 1,666 | 1,666 | 1,666 | 1,666 | 1,674 | 1,674 | 1,726 | 3,200 |
 | Castello | 1,046 | 1,047 | 1,046 | 1,046 | 1,073 | 1,076 | 1,252 | 3,336 |
 | Dorsoduro | 585 | 585 | 585 | 585 | 585 | 585 | 668 | 1,576 |
 | San Marco | 801 | 808 | 808 | 808 | 808 | 808 | 816 | 2,097 |
-| San Polo | 317 | 317 | 317 | 317 | 317 | 319 | 320 | 952 |
+| San Polo | 317 | 317 | 317 | 317 | 317 | 317 | 320 | 952 |
 | Santa Croce | 604 | 604 | 604 | 604 | 616 | 616 | 733 | 1,344 |
 | Giudecca | 369 | 369 | 369 | 369 | 369 | 371 | 462 | 843 |
-| Outside mapped areas | 256 | 256 | 258 | 258 | 258 | 258 | 313 | 357 |
+| Outside mapped areas | 256 | 256 | 258 | 258 | 258 | 258 | 311 | 355 |
 | Cross-boundary, included above | 19 | 19 | 19 | 19 | 19 | 19 | 20 | 33 |
 
-The inventory contains 51,791 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 57 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+The inventory contains 51,788 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 57 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
 
-The fixed draw `source-verification-8092ca1124ec-1` covers 2,789 ordinary samples and 681 mandatory record appearances in 56 packets. Sample locations were regenerated from the dated wall tiles after the waterfront, market and landmark corrections. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
+The fixed draw `source-verification-8058ed684a30-1` covers 2,788 ordinary samples and 689 mandatory record appearances in 56 packets. Sample locations were regenerated from the dated wall tiles after the waterfront, market and landmark corrections. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
 
 ### Frozen release baseline
 
