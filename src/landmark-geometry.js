@@ -20,7 +20,7 @@ const palette = {
 const up = new Vector3(0, 0, 1)
 
 export class LandmarkGeometry {
-  /** @type {Map<keyof typeof palette, import('three').BufferGeometry[]>} */
+  /** @type {Map<string, import('three').BufferGeometry[]>} */
   parts = new Map()
 
   constructor(overview = false) {
@@ -134,11 +134,13 @@ export class LandmarkGeometry {
   finish(name) {
     const group = new Group()
     group.name = name
-    for (const [tone, parts] of this.parts) {
+    for (const [key, parts] of this.parts) {
+      const [tone, surface] = key.split(':')
       const merged = mergeGeometries(parts)
       for (const part of parts) part.dispose()
       const material = new MeshStandardMaterial({ color: palette[tone], roughness: 1 })
       material.name = 'landmark-' + tone
+      if (surface) material.userData.surface = surface
       group.add(new Mesh(merged, material))
     }
     return group

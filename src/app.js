@@ -11,6 +11,7 @@ import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { releasePath } from './release-path.js'
+import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -147,6 +148,8 @@ function renderStory() {
   }
   const exact = closest.year === era.year
   const model = state.view === '3d' ? reconstructionNotes(era.id, p.id, locale) : null
+  const mouthView = hasGrandCanalMouthView(era.id, p.id)
+    ? `<button class="notes" data-approach="grand-canal-mouth">${h(grandCanalMouthView.label[locale])}</button>` : ''
   const hero =
     p.id === 'ponte-di-rialto' && closest.year >= 1591
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
@@ -155,7 +158,7 @@ function renderStory() {
     header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
-      <div class="model-actions"><button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
+      <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }
@@ -597,6 +600,7 @@ document.addEventListener('click', (event) => {
   }
   if (button.dataset.orbit) return benchmark(button.dataset.orbit)
   if (button.dataset.approach) {
+    if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     showApproach(findPlace(), button.dataset.approach)
     return
   }

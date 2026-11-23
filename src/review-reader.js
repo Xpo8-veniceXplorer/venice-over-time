@@ -5,6 +5,7 @@ import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { sites } from './evidence-landmarks.js'
+import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
@@ -126,6 +127,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)
+  }
+  if (hasGrandCanalMouthView(eraId, f.id)) {
+    const { title, notes } = grandCanalMouthAppearance
+    appearance += `<details data-appearance-evidence><summary>${h(title[locale])}</summary>
+      <p>${h(notes[locale])}</p><ul>${sourceLinks([grandCanalMouthSource.id], locale)}</ul></details>`
   }
   const fitting = f.roofFitting
   return `<h3>${h(f.form[locale])}</h3>

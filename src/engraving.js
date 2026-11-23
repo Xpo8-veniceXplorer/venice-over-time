@@ -1,6 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
 import { gradeColors } from './grade-colors.js'
+import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
@@ -28,7 +29,8 @@ function landmarkFinish(material, eraId, id) {
   if (!finish) return
   const useWallColour = exact.includes('colour') && materialId === wall &&
     (['stone', 'brick', 'wood'].includes(part) || (part === 'trim' && stoneWall))
-  material.color.set(useWallColour ? appearance.colour.value : finish.baseColor)
+  const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
+  material.color.set(surfaceColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
   material.roughness = finish.roughness
   material.metalness = finish.metalness
 }

@@ -12,8 +12,8 @@ function column(g, x, y, z, radius, height) {
   g.box(x, y, z + height - 0.45, radius * 2.35, radius * 2.35, 0.45, 'trim')
 }
 
-function pediment(g, y, z, width, rise, depth) {
-  g.gable(0, y, z, width, depth, rise, 'stone')
+function pediment(g, y, z, width, rise, depth, tone = 'stone') {
+  g.gable(0, y, z, width, depth, rise, tone)
   g.box(0, y, z - 0.55, width + 0.6, depth + 0.48, 0.65, 'trim')
   for (const sign of [-1, 1]) {
     g.beam([sign * (width / 2 + 0.35), y, z], [0, y, z + rise + 0.38], 0.56, depth + 0.48, 'trim')
@@ -45,13 +45,14 @@ function cross(g, x, y, z, height) {
   g.box(x, y, z + height * 0.64, height * 0.64, 0.2, 0.2, 'ink')
 }
 
-export function salute(overview = false) {
+export function salute(overview = false, depictedSurfaces = false) {
   const g = new LandmarkGeometry(overview)
+  const surfaceTone = (tone, id) => depictedSurfaces ? tone + ':' + id : tone
   plinth(g, 0, 33.7, 23, 8, 7, 0.24)
   g.round(0, 12, 0, 21.4, 21.4, 1.9, 'trim', 8, Math.PI / 8)
   g.round(0, 12, 1.9, 20.45, 20.45, 19.6, 'stone', 8, Math.PI / 8)
   g.round(0, 12, 21.5, 19.35, 18.3, 1.8, 'trim', 8, Math.PI / 8)
-  g.round(0, 12, 23.3, 13.0, 13.0, 9.25, 'stone', 32)
+  g.round(0, 12, 23.3, 13.0, 13.0, 9.25, surfaceTone('stone', 'principal-drum-wall'), 32)
   g.round(0, 12, 32.55, 13.45, 13.45, 0.8)
   // Diedo, Tav. 214. From the outer springing to D is 71 Venetian feet.
   // B–C spans 24 feet and C–D spans the 11-foot timber lantern cap.
@@ -59,7 +60,7 @@ export function salute(overview = false) {
   const springing = 33.35
   const lanternBase = springing + 36 * venetianFoot
   const capTop = springing + 71 * venetianFoot
-  g.dome(0, 12, springing, 13.25, 13.4)
+  g.dome(0, 12, springing, 13.25, 13.4, surfaceTone('lead', 'principal-dome-shell'))
   lantern(g, 0, 12, lanternBase, 3.17, 24 * venetianFoot - 0.5, 11 * venetianFoot)
   finial(g, 0, 12, capTop + 0.57, 1.38)
 
@@ -90,13 +91,13 @@ export function salute(overview = false) {
   g.archedPanel(0, 35.18, 2.0, 5.8, 12.2)
   for (const x of [-7.05, -4.4, 4.4, 7.05]) column(g, x, 35.72, 1.5, 0.78, 17.7)
   g.arch(0, 35.2, 10.85, 5.8, 3.35, 0.64, 0.65)
-  pediment(g, 34.4, 20.84, 19.7, 4.15, 2.1)
+  pediment(g, 34.4, 20.84, 19.7, 4.15, 2.1, surfaceTone('stone', 'entrance-pediment'))
   for (const x of [-8.9, 0, 8.9]) finial(g, x, 34.45, x === 0 ? 25.05 : 20.9)
 
   g.box(0, -14.7, 0, 26.3, 32.7, 15.7)
   g.round(0, -17.4, 15.7, 9.55, 9.55, 7.1, 'stone', 24)
   g.round(0, -17.4, 22.8, 9.77, 9.77, 0.72)
-  g.dome(0, -17.4, 23.52, 9.42, 8.25)
+  g.dome(0, -17.4, 23.52, 9.42, 8.25, surfaceTone('lead', 'secondary-dome-shell'))
   lantern(g, 0, -17.4, 31.22, 1.85, 2.45)
   for (const x of [-14, 14]) {
     g.box(x, -15.8, 0, 5.05, 6.45, 24.0, 'brick')
