@@ -6,7 +6,7 @@
     "castello.geojson": "e42fac8817832b8c5daa83a920cd2aa0b9db8986d0161e53f509291ae849b8fa",
     "dorsoduro.geojson": "99dab47e9e3630900c8c336e40a18a12e345b495d74bb495584d5103a712ef0c",
     "giudecca.geojson": "002d8c94bbf741084400121d2cc8159d15eaf6540b63c1c0a1d1ce5cf67cc6c0",
-    "san-marco.geojson": "f82cadbc213eef3933175a64e62d2f1ee753bfd17b42da245029c9f5dbaa0071",
+    "san-marco.geojson": "cb1c6dae7b8ac1184959ff0d08f504a9ba24d95b5ba226f8d8b17556a1498709",
     "san-polo.geojson": "fc250daa81876f9b74bf532777d8eb776903ef7cd3520b225de85969027f0b70",
     "santa-croce.geojson": "5522775af22bbca05481587d1bab8f56613d2e1bd483c824fd120710bfb6f7a3"
   },
@@ -374,13 +374,13 @@
     {
       "area": "san-marco",
       "edition": "1997",
-      "candidates": 2,
-      "buildingCandidates": 1,
+      "candidates": 4,
+      "buildingCandidates": 3,
       "blockCandidates": 0,
-      "tracedM2": 113976,
+      "tracedM2": 114778,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 90839,
-      "modernAreaWithoutTracingsM2": 548119,
+      "tracedInsideModernAreaM2": 91641,
+      "modernAreaWithoutTracingsM2": 547317,
       "tracedOutsideModernAreaM2": 23137
     },
     {
