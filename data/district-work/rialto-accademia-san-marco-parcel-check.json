@@ -1,0 +1,108 @@
+{
+  "area": "san-marco",
+  "sources": {
+    "epfl-1808-parcel-check": {
+      "title": "1808 Napoleonic land register, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso & Frédéric Kaplan (EPFL)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Original EPFL parcel geometry."
+    },
+    "san-marco-ii": {
+      "title": "Austrian cadastre, San Marco II (ASVE_MA_003229)",
+      "url": "https://asve.arianna4.cloud/patrimonio/f784f97b-4c59-494e-8363-a1396ae92801",
+      "rights": "Archivio di Stato di Venezia catalogue reference. Reproduction and derivative footprint omitted."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3354553,
+              45.4372572
+            ],
+            [
+              12.3352601,
+              45.4370785
+            ],
+            [
+              12.3355899,
+              45.4368196
+            ],
+            [
+              12.335603,
+              45.4368268
+            ],
+            [
+              12.3356881,
+              45.4368873
+            ],
+            [
+              12.3358164,
+              45.437000099999985
+            ],
+            [
+              12.3359114,
+              45.4370865
+            ],
+            [
+              12.3354553,
+              45.4372572
+            ]
+          ],
+          [
+            [
+              12.3356005,
+              45.4371094
+            ],
+            [
+              12.335758,
+              45.4370431
+            ],
+            [
+              12.3356539,
+              45.4369283
+            ],
+            [
+              12.3354964,
+              45.4369983
+            ],
+            [
+              12.3356005,
+              45.4371094
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-1808-parcel-1830-austrian-check",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Courtyard building on Riva del Ferro",
+          "it": "Edificio con corte in Riva del Ferro"
+        },
+        "note": {
+          "en": "1808 parcel 1830 and Austrian parcel 711 show the same four principal street edges and central quadrangular court. Small frontage jogs are below the confidence of this comparison. The local comparison’s 3 held-out points give a P90 offset of 3.94 m. This candidate carries the 1808 vector footprint into the 1846 edition using the 1838–1846 Austrian series as evidence. The sheet’s individual survey date and the building height remain unverified.",
+          "it": "Il mappale 1830 del 1808 e il mappale austriaco 711 mostrano gli stessi quattro fronti principali e una corte centrale quadrangolare. Il confronto non risolve le piccole rientranze dei fronti. Il confronto locale su 3 punti di controllo indipendenti ha uno scarto P90 di 3.94 m. Il candidato riprende la pianta vettoriale del 1808 nell’edizione del 1846 sulla base della serie austriaca del 1838–1846. La data del singolo foglio e l’altezza dell’edificio restano da verificare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-parcel-check",
+          "san-marco-ii"
+        ]
+      }
+    }
+  ]
+}
