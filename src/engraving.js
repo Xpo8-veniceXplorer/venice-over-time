@@ -4,6 +4,9 @@ import { evidenceGrade } from './city-evidence.js'
 import { gradeColors } from './review-style.js'
 import { landmarkDefinitions } from './city-landmarks.js'
 import { attachRoofscape } from './roofscape.js'
+import { earlyEditionIds } from './early-editions.js'
+import { earlyDucalLandmarks } from './early-ducal.js'
+import { earlySiteFeatures } from './early-sites.js'
 
 // Compute the hatch phase in the city's local meter grid. Derivatives soften
 // the strokes and fade them when their spacing falls below a screen pixel.
@@ -38,8 +41,15 @@ function engrave(/** @type {THREE.MeshStandardMaterial} */ material) {
   }
 }
 
-/** @param {string} eraId @param {string} [grade] @param {(busy:boolean)=>void} [onBusy] @returns {import('maplibre-gl').CustomLayerInterface} */
-export function createEngravingLayer(eraId, grade = '', onBusy) {
+/**
+ * @param {string} eraId
+ * @param {string} [grade]
+ * @param {(busy:boolean)=>void} [onBusy]
+ * @param {{reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner'}} [options]
+ * @returns {import('maplibre-gl').CustomLayerInterface}
+ */
+export function createEngravingLayer(eraId, grade = '', onBusy, { reading = 'forlati' } = {}) {
+  const early = earlyEditionIds.includes(eraId)
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -57,8 +67,10 @@ export function createEngravingLayer(eraId, grade = '', onBusy) {
     type: 'custom',
     renderingMode: '3d',
     onAdd(map, gl) {
-      const landmarks = landmarkDefinitions(eraId)
+      const landmarks = early ? earlyDucalLandmarks(eraId, reading) : landmarkDefinitions(eraId)
       if (!landmarks.length) return
+      const earlyGrades = early && grade ? new Map(earlySiteFeatures(eraId, reading).features.map(({ properties }) =>
+        [properties.id, properties[grade + '_grade']])) : undefined
 
       const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
       const scale = origin.meterInMercatorCoordinateUnits()
@@ -82,8 +94,10 @@ export function createEngravingLayer(eraId, grade = '', onBusy) {
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
             if (material instanceof THREE.MeshStandardMaterial) {
-              if (grade) material.color.set(gradeColors[evidenceGrade(eraId, id, grade)])
-              else if (!overview) engrave(material)
+              if (grade) {
+                const attributeGrade = earlyGrades ? earlyGrades.get(id) ?? 'D' : evidenceGrade(eraId, id, grade)
+                material.color.set(gradeColors[attributeGrade])
+              } else if (!overview) engrave(material)
             }
           }
           if (overview) continue
@@ -121,7 +135,7 @@ export function createEngravingLayer(eraId, grade = '', onBusy) {
 
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
-      if (!grade) disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy)
+      if (!early && !grade) disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy)
       map.triggerRepaint()
     },
     render(gl, { defaultProjectionData, projectionMatrix }) {

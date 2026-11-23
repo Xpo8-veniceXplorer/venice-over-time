@@ -1,0 +1,89 @@
+import { earlyLandscape } from './early-landscape.js'
+import { earlySiteFeatures } from './early-sites.js'
+import { gradeColors } from './review-style.js'
+
+const waterColor = '#afc5bc'
+
+/** @param {string} property @returns {import('maplibre-gl').ExpressionSpecification} */
+function gradeColor(property) {
+  return ['match', ['get', property], 'A', gradeColors.A, 'B', gradeColors.B,
+    'C', gradeColors.C, gradeColors.D]
+}
+
+/**
+ * @param {string} eraId
+ * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string}} [options]
+ * @returns {import('maplibre-gl').StyleSpecification}
+ */
+export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat = false, grade = '' } = {}) {
+  const landscape = earlyLandscape(eraId, water)
+  /** @type {import('maplibre-gl').StyleSpecification} */
+  const style = {
+    version: 8,
+    sources: {
+      'early-landscape': {
+        type: 'geojson',
+        data: grade ? {
+          ...landscape,
+          features: landscape.features.map(feature => ({
+            ...feature,
+            properties: { ...feature.properties, review_grade: feature.properties.grades?.[grade] },
+          })),
+        } : landscape,
+      },
+      'early-sites': { type: 'geojson', data: earlySiteFeatures(eraId, reading) },
+    },
+    light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
+    layers: [
+      { id: 'early-water', type: 'background', paint: { 'background-color': waterColor } },
+      {
+        id: 'early-landscape', type: 'fill', source: 'early-landscape',
+        filter: ['==', ['geometry-type'], 'Polygon'],
+        paint: {
+          'fill-color': grade ? gradeColor('review_grade') : ['match', ['get', 'kind'],
+            'land', '#eeddb6', 'marsh', '#abb590', 'mudflat', '#cdbd9f',
+            'channel', '#98b6ae', 'uncertain', '#d8caac', waterColor],
+          'fill-antialias': false,
+        },
+      },
+      {
+        id: 'early-landscape-ink', type: 'line', source: 'early-landscape',
+        filter: ['!=', ['get', 'uncertain'], true],
+        paint: {
+          'line-color': ['match', ['get', 'kind'], 'land', '#887858', 'marsh', '#687754',
+            'mudflat', '#978265', 'channel', '#6e928a', '#78877d'],
+          'line-opacity': 0.76,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.65, 17, 1.6],
+        },
+      },
+      {
+        id: 'early-landscape-uncertainty', type: 'line', source: 'early-landscape',
+        filter: ['==', ['get', 'uncertain'], true],
+        paint: { 'line-color': '#8d7456', 'line-width': 1, 'line-dasharray': [3, 2] },
+      },
+    ],
+  }
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const siteColor = grade ? gradeColor(grade + '_grade') : ['match', ['get', 'material'],
+    ['timber', 'wood'], '#a57b56', 'brick', '#b27154', ['masonry', 'stone'], '#d9c5a6',
+    ['earth', 'wattle', 'reed'], '#bd9c68',
+    ['match', ['get', 'kind'], 'water', '#93b1a9', 'marsh', '#a0ad81',
+      'land', '#d9c79e', 'block', '#c09b78', '#c2a17e']]
+  style.layers.push({
+    id: 'early-site', type: 'fill', source: 'early-sites',
+    filter: ['==', ['geometry-type'], 'Polygon'],
+    paint: { 'fill-color': siteColor, 'fill-outline-color': '#665141' },
+  })
+  if (!flat) style.layers.push({
+    id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'],
+      ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]],
+    paint: {
+      'fill-extrusion-color': siteColor,
+      'fill-extrusion-height': ['number', ['get', 'height'], 0],
+      'fill-extrusion-base': ['number', ['get', 'base'], 0],
+      'fill-extrusion-vertical-gradient': false,
+    },
+  })
+  return style
+}
