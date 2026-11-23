@@ -157,3 +157,18 @@ test('inspect grades, a cadastral source and a saved route across editions and l
   await expect(page.locator('#review-key')).toContainText('Catasto del 1808')
   await expect(page.locator('#map-status')).toBeHidden()
 })
+
+test('a sampled building reopens at its recorded camera with a readable feature ID', async ({page}) => {
+  await page.goto('/?era=1846&view=3d')
+  await page.locator('[data-review]').click()
+  await page.locator('#sample-chooser summary').click()
+  const sample = page.locator('#sample-form option').first()
+  await expect(sample).toBeAttached()
+  const id = await sample.getAttribute('value')
+  await page.locator('#sample-form button').click()
+  expect(new URL(page.url()).searchParams.get('building')).toBe(id)
+  await page.reload()
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy','false')
+  await page.locator('[data-open-building]').click()
+  await expect(page.getByRole('dialog')).toContainText(id)
+})

@@ -8,6 +8,7 @@ const words = {
   en: {
     tracings: 'Period tracings', traceNote: 'Preliminary outlines traced from dated sources. Select a shape to inspect it.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
+    sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     inventory: 'Download the 56 area–edition records',
     noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
     title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
@@ -28,6 +29,7 @@ const words = {
   it: {
     tracings: 'Tracciati storici', traceNote: 'Sagome preliminari ricavate da fonti datate. Seleziona una forma per esaminarla.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
+    sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     inventory: 'Scarica le 56 schede zona–edizione',
     noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
     title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
@@ -104,6 +106,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
         <p>${h(t.approvals)} · ${h(row.review.specialist.status === 'pending' ? t.pending : row.review.specialist.status)}</p>
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p><a href="/reviews/building-draws.json" download>${h(t.draws)}</a></p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

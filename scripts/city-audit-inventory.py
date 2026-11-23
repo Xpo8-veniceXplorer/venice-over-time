@@ -73,6 +73,7 @@ def catalog(stream, boundaries):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--packets', action='store_true', help='Emit all 56 populations with published wall anchors for audit draws')
     parser.add_argument('--area', help='Area slug for an audit input')
     parser.add_argument('--era', choices=EDITIONS, help='Edition for an audit input')
     parser.add_argument('--run', help='Stable audit run identifier')
@@ -80,10 +81,19 @@ def main():
     boundaries = load_areas()
     if any((args.area, args.era, args.run)) and (args.area not in boundaries or not args.era or not args.run):
         parser.error('--area, --era and --run are required together')
-    inventories, unassigned, shared = catalog(sys.stdin, boundaries)
+    anchors = {}
+    def with_anchors():
+        for line in sys.stdin:
+            record = json.loads(line)
+            anchors[record['id']] = record['anchor']
+            yield line
+
+    inventories, unassigned, shared = catalog(with_anchors() if args.packets else sys.stdin, boundaries)
     if not any(unassigned.values()) and not any(any(values.values()) for values in inventories.values()):
         parser.error('No building wall features arrived from the tile decoder')
-    if args.area:
+    if args.packets:
+        report = {'populations': inventories, 'anchors': anchors}
+    elif args.area:
         report = {
             'eraId': args.era, 'area': args.area, 'run': args.run, 'inventoryComplete': False,
             'ordinaryIds': inventories[args.era][args.area],

@@ -24,3 +24,22 @@ An evidence request contains `eraId` and `id`, for example `{"eraId":"1846","id"
 6. File the result and the external specialist’s independent review with the fixed-camera images and any unresolved interpretation. File the native-speaker historical review of the Italian notes. Publish the actual reviewers, dates and record references in [city-reviews.json](../data/city-reviews.json), using keys like `san-polo/1846`. Each stage (`research`, `artist`, `editor`, `specialist`, `italian`) has `status`, `reviewer`, `date` (ISO calendar date) and `record` (the traceable report or attestation). Use `passed` or `corrections-required` for documented decisions. An omitted stage is pending. A reviewed approximation is recorded with its accepted scope and its remaining uncertainty in the finding and coverage note.
 
 The district and building inventories awaiting archival checks remain open. The register includes only the evidence and review records available in the repository. [Citywide accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard)
+
+## Prepared building samples
+
+The atlas includes one reproducible draw for each of the 56 area–edition records. The baseline is the published wall population for the named run. Open **Inspect the reconstruction → Building audit sample** to choose a building, read its grade or share its camera and stable ID. The downloadable file includes the mandatory features and event records for each area alongside its sampled ordinary building IDs. Each packet still needs its six attribute checks and review findings.
+
+Rebuild the baseline after a geometry release. Choose a new run identifier for a fresh draw after corrections.
+
+```sh
+set -o pipefail
+node scripts/city-audit-tiles.mjs \
+  | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --packets \
+  | node scripts/sample-citywide.mjs b288752-1 > building-draws.json
+```
+
+Compare the result to [the published draws](../public/reviews/building-draws.json) before replacing them. The baseline contains 2,762 sampled ordinary feature–edition entries. An independent historian can also generate the 192 fixed-camera review images and the corresponding feature and edition index against a built collection.
+
+```sh
+node scripts/review-cameras.mjs http://127.0.0.1:4188 review-images
+```

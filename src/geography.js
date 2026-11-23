@@ -68,6 +68,7 @@ export function mountMap(
   host.replaceChildren(base, overlay, pins)
   let view = state.view
   let inspection = state.inspection
+  let building = state.building
   let current = era
   let selected = state.place
   let comparison
@@ -82,6 +83,12 @@ export function mountMap(
     const style = cityLayers.cityStyle(current, {
       cadastre: inspection === 'cadastre', grade: reference ? '' : inspection,
     })
+    if (building && inspection && !reference) {
+      const wall = style.layers.find(layer => layer.id === 'city-buildings')
+      style.layers.push({type:'line',id:'audit-building-outline',source:'buildings','source-layer':'buildings',
+        filter:['all', wall.filter, ['==',['get','building_id'],building]],
+        paint:{'line-color':'#283037','line-width':4,'line-offset':2}})
+    }
     return inspection === 'tracings' ? addDistrictTraces(style, evidenceEditionIds.indexOf(current.id)) : style
   }
   const options = {
@@ -301,7 +308,8 @@ export function mountMap(
     update(next, nextEra) {
       const previous = view
       const eraChanged = current.id !== nextEra.id
-      const inspectionChanged = inspection !== next.inspection
+      const inspectionChanged = inspection !== next.inspection || building !== next.building
+      building = next.building
       inspection = next.inspection
       view = next.view
       current = nextEra
@@ -350,6 +358,15 @@ export function mountMap(
       }
       status()
       return true
+    },
+    inspectBuilding() {
+      if (!building || !primary.getSource('buildings')) return false
+      const edition = evidenceEditionIds.indexOf(current.id)
+      const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
+        ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
+        ['<=',['get','first'],edition], ['>=',['get','last'],edition]]})
+      if (feature) onInspect('city-buildings',feature.properties)
+      return Boolean(feature)
     },
     async benchmark(request) {
       const signal = AbortSignal.any([request, lifetime.signal])

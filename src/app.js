@@ -291,6 +291,8 @@ function refresh() {
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>`
+  if (inspect && state.building) $('review-key').insertAdjacentHTML('beforeend',
+    `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
   divider(state.split)
   renderStory()
   placeList()
@@ -302,6 +304,7 @@ function chooseEra(id, preview = false) {
   if (!eras.some((era) => era.id === id)) return
   const prior = state.view
   state.era = id
+  state.building = ''
   const era = findEra()
   state.view = editionView(era, prior === 'today' ? 'split' : prior)
   if (!preview) record(true)
@@ -311,6 +314,7 @@ function selectPlace(id) {
   const p = places.find((place) => place.id === id)
   if (!p) return
   state.place = id
+  state.building = ''
   state.camera = { ...state.camera, center: ['3d', 'print'].includes(state.view) ? sceneLocation(p) : p.coordinate }
   record(true)
   ignoreMove = true
@@ -358,8 +362,27 @@ document.addEventListener('click', (event) => {
   if (button.dataset.camera === 'fit')
     return map?.move({ center: state.view === '3d' ? sceneLocation(findPlace()) : findPlace().coordinate })
   if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.hasAttribute('data-open-building')) {
+    if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
+    return
+  }
   if (button.hasAttribute('data-review')) {
     $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+    const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
+    samples.addEventListener('toggle', async () => {
+      if (!samples.open) return
+      const host = samples.querySelector('div')
+      try {
+        const response = await fetch('/reviews/building-draws.json')
+        if (!response.ok) throw new Error()
+        const { packets } = await response.json()
+        const groups = packets.filter(p => p.eraId === state.era).map(p =>
+          `<optgroup label="${h(p.area)}">${p.ordinary.map(([id,lng,lat]) =>
+            `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(id)}</option>`).join('')}</optgroup>`).join('')
+        host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
+          <button class="notes">${h(rt.go)}</button></form>`
+      } catch { host.textContent = rt.unavailable }
+    })
     const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
     chooser.addEventListener('toggle', async () => {
       if (!chooser.open) return
@@ -419,7 +442,12 @@ async function benchmark(kind) {
     if (measuring === controller) measuring = undefined
   }
 }
-function showApproach(place, approach, fixedCamera = reviewCamera(place, approach)) {
+function nearestPlace(center) {
+  const distance = p => Math.hypot((p.coordinate[0] - center[0]) * 0.7, p.coordinate[1] - center[1])
+  return places.reduce((a, b) => distance(a) < distance(b) ? a : b)
+}
+function showApproach(place, approach, fixedCamera = reviewCamera(place, approach), building = '') {
+  state.building = building
   infoControl.close()
   state.place = place.id
   state.camera = fixedCamera
@@ -435,15 +463,20 @@ infoControl.addEventListener('submit', async (event) => {
   if (!(form instanceof HTMLFormElement)) return
   event.preventDefault()
   const fields = new FormData(form)
+  if (form.id === 'sample-form') {
+    const option = form.querySelector('option:checked')
+    if (!(option instanceof HTMLOptionElement)) return
+    state.inspection = 'height'
+    const center = [Number(option.dataset.lng),Number(option.dataset.lat)]
+    showApproach(nearestPlace(center), 'first', {center, zoom:18, pitch:42, bearing:15}, option.value)
+    return
+  }
   if (form.id === 'trace-form') {
     const feature = (await loadTraceRecord()).find(f => f.id === fields.get('feature'))
     if (!feature) return
     const [w,s,e,n] = feature.bounds
     const center = [(w + e) / 2, (s + n) / 2]
-    const place = places.reduce((a, b) => {
-      const distance = p => Math.hypot((p.coordinate[0] - center[0]) * 0.7, p.coordinate[1] - center[1])
-      return distance(a) < distance(b) ? a : b
-    })
+    const place = nearestPlace(center)
     state.inspection = 'tracings'
     const span = Math.max(e - w, (n - s) / 0.7, .001)
     const zoom = Math.max(13, Math.min(17.4, Math.log2(240 / span)))
@@ -456,6 +489,7 @@ infoControl.addEventListener('submit', async (event) => {
   }
   if (form.id === 'inspection-form') {
     state.inspection = String(fields.get('inspection') || '')
+    state.building = ''
     infoControl.close()
     setSheet(false)
     record(true)
