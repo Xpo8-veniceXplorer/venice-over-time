@@ -1,0 +1,82 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review 75d1f28a",
+  "date": "2026-11-23",
+  "note": {
+    "en": "The 421 review covers 12 site markers and 31 terrain polygons. Eight Altinum markers have approximate locations. At Lio Piccolo the timber structure lies 33.51 m from its named bank and falls on mudflat at the working water level. At Torcello the evidence supports sparse activity. Site elevations and the fifth-century shoreline remain unresolved.",
+    "it": "La revisione del 421 riguarda 12 indicatori di sito e 31 poligoni del terreno. Gli otto indicatori di Altino hanno una posizione approssimativa. A Lio Piccolo la struttura lignea dista 33,51 m dalla sponda indicata e ricade su una velma nello scenario idrico di riferimento. A Torcello le fonti attestano una frequentazione sporadica. Restano incerte le quote dei siti e la linea di riva del V secolo."
+  },
+  "reviewedRevision": "ebc6a2628da6e7f9b123e1002737f1c131b70e4f",
+  "scope": "Complete site and terrain census, with low, working and high water.",
+  "siteFeatureIds": [
+    "altinum-city-wall",
+    "altinum-forum",
+    "altinum-theatre",
+    "altinum-odeon",
+    "altinum-amphitheatre",
+    "altinum-canal-alignment",
+    "altinum-harbour-gate",
+    "altinum-episcopal-church-site",
+    "torcello-late-roman-occupation",
+    "lio-piccolo-timber-building",
+    "ammiana-late-roman-villa",
+    "san-francesco-north-bank-palisades"
+  ],
+  "terrainFeatureIds": [
+    "421-altinum-1",
+    "421-ammiana-1",
+    "421-ammiana-motta-1",
+    "421-costanziaco-1",
+    "421-costanziaco-la-cura-1",
+    "421-east-barrier-1",
+    "421-lagoon-1",
+    "421-lagoon-2",
+    "421-lagoon-3",
+    "421-lagoon-4",
+    "421-lagoon-5",
+    "421-landward-marsh-1",
+    "421-landward-marsh-2",
+    "421-landward-marsh-3",
+    "421-lio-piccolo-bank-1",
+    "421-mainland-1",
+    "421-murano-flats-1",
+    "421-northern-margin-1",
+    "421-san-francesco-bank-1",
+    "421-san-francesco-marsh-1",
+    "421-sant-erasmo-1",
+    "421-sant-erasmo-2",
+    "421-sant-erasmo-inlet-1",
+    "421-sant-erasmo-inlet-2",
+    "421-sile-inflow-1",
+    "421-torcello-channel-1",
+    "421-torcello-delta-1",
+    "421-torcello-delta-2",
+    "421-torcello-port-1",
+    "421-torcello-shore-1",
+    "421-treporti-flats-1"
+  ],
+  "scenarioChecks": 93,
+  "scenarioSensitiveAreaM2": 79001916.89,
+  "cameraChecks": {
+    "failedNorthernOverview": 4,
+    "savedZoom": 11.7,
+    "observedZoom": 11.82,
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "sources": [
+    {
+      "title": "Delpozzo and Balletti, mapping ancient Altinum (2023)",
+      "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023"
+    },
+    {
+      "title": "Delpozzo, Paiano and Sperti, Campo Rialto excavations (2023)",
+      "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf"
+    }
+  ],
+  "censusSha256": "e32bb9bfc59fb0ad18b76e18291d0c5001b31e13e81f2c75d2c6fcbd9dd737fc"
+}
