@@ -139,8 +139,8 @@ const landmarks = {
       it: 'La chiesa cupolata è ancora assente all’imbocco del Canal Grande. Venezia fece voto di erigerla durante la peste del 1630.',
     },
     { from: 1687, evidence: { source: 'Basilica della Salute · La basilica', url: 'https://basilicasalutevenezia.it/la-basilica/' },
-      en: 'Consecrated in 1687, the Salute marks the canal entrance. The engraved section on plate 144 gives 71 Venetian feet (about 24.7 m) from the outer roof springing to the top of the lantern cap. The model follows this upper silhouette.',
-      it: 'Consacrata nel 1687, la Salute segna l’imbocco del canale. La sezione incisa della tavola 144 indica 71 piedi veneti (circa 24,7 m) dall’imposta del tetto esterno alla sommità del cupolino della lanterna. Il modello riprende questo profilo.',
+      en: 'Consecrated in 1687, the Salute marks the canal entrance. The engraved section on plate 214 gives 71 Venetian feet (about 24.7 m) from the outer roof springing to the top of the lantern cap. The model follows this upper silhouette.',
+      it: 'Consacrata nel 1687, la Salute segna l’imbocco del canale. La sezione incisa della tavola 214 indica 71 piedi veneti (circa 24,7 m) dall’imposta del tetto esterno alla sommità del cupolino della lanterna. Il modello riprende questo profilo.',
     },
   ],
   'ponte-dell-accademia': [

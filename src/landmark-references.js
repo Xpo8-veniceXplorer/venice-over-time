@@ -80,7 +80,7 @@ art('accademia-2015-photo', 'Accademia Bridge, south-east view', 'Wikimedia Comm
   bi('Shows the wood-clad arch before the 2017–2018 restoration. The bridge’s supporting material and dimensions require engineering records.',
     'Mostra l’arcata rivestita in legno prima del restauro 2017–2018. Il materiale portante e le dimensioni richiedono documentazione tecnica.'))
 
-addReference('salute-diedo-section', 'Tempio di Santa Maria della Salute · tav. 144', 'Diedo · Getty Research Institute',
+addReference('salute-diedo-section', 'Tempio di Santa Maria della Salute · tav. 214', 'Diedo · Getty Research Institute',
   'https://archive.org/details/gri_33125014244046/page/n300/mode/1up', {
     publication: bi('1858', '1858'),
     limits: bi('The section marks 71 Venetian feet from the main roof springing to the top of the lantern cap and 11 feet for the cap. The model applies these to the outer roof.', 'La sezione indica 71 piedi veneti dall’imposta del tetto principale alla sommità del cupolino della lanterna e 11 piedi per il solo cupolino. Il modello applica le misure al tetto esterno.'),

@@ -53,7 +53,7 @@ export function salute(overview = false) {
   g.round(0, 12, 21.5, 19.35, 18.3, 1.8, 'trim', 8, Math.PI / 8)
   g.round(0, 12, 23.3, 13.0, 13.0, 9.25, 'stone', 32)
   g.round(0, 12, 32.55, 13.45, 13.45, 0.8)
-  // Diedo, Tav. 144. From the outer springing to D is 71 Venetian feet.
+  // Diedo, Tav. 214. From the outer springing to D is 71 Venetian feet.
   // B–C spans 24 feet and C–D spans the 11-foot timber lantern cap.
   const venetianFoot = 0.347735
   const springing = 33.35
