@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { build, createServer } from 'vite'
 import { fileURLToPath } from 'node:url'
-import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { churchReadings } from '../src/state.js'
@@ -28,8 +28,15 @@ function checkInventories(early, late, combined) {
   assert.deepEqual(combined.sources, late.sources)
   assert.deepEqual(combined.earlySources, early.sources)
   assert.deepEqual(combined.rows.slice(0, 30), early.rows)
-  for (const row of early.rows) {
-    assert.deepEqual(row.review, { specialist: pending, italian: pending, archaeology: pending })
+  for (const [index, row] of early.rows.entries()) {
+    const registry = earlyCoverageRows[index]
+    assert.equal(row.status, registry.status)
+    assert.deepEqual(row.review, registry.review)
+    assert.equal(row.status, 'open')
+    assert.deepEqual(row.review, {
+      research: pending, artist: pending, editor: pending, independent: pending,
+      specialist: pending, italian: pending, archaeology: pending,
+    })
     assert.ok(row.citations.length && row.gaps.length)
     const geometryIds = [...row.featureIds, ...row.landscapeFeatureIds]
     assert.equal(new Set(geometryIds).size, geometryIds.length)

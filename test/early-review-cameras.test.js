@@ -23,7 +23,7 @@ test('gallery adds the 30 early coverage rows and retains the 307 legacy photos'
   assert.equal(legacy.length + photos.length, 384)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
-  assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.archaeology.status))
+  assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
 })
 
 test('early overview and boundary cameras repeat by area', () => {

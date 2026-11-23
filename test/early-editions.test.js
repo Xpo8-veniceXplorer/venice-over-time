@@ -50,7 +50,7 @@ test('the early place catalog reuses the existing Rialto anchor and distinguishe
   for (const id of ['early-altinum', 'early-torcello', 'early-olivolo', 'early-malamocco']) assert.ok(ids.has(id))
 })
 
-test('coverage keeps the 30 area–edition combinations and pending archaeology review', () => {
+test('coverage keeps the 30 area–edition combinations and separates required and optional reviews', () => {
   assert.equal(earlyCoverageRows.length, 30)
   assert.equal(new Set(earlyCoverageRows.map(({ eraId, areaId }) => `${eraId}/${areaId}`)).size, 30)
   for (const [index, eraId] of earlyEditionIds.entries()) {
@@ -58,10 +58,13 @@ test('coverage keeps the 30 area–edition combinations and pending archaeology 
     assert.deepEqual(rows.map(row => row.areaId), index < 4
       ? ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']
       : ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca', 'northern-lagoon', 'lido-mainland-edge'])
-    for (const { name, gaps, citations, review } of rows) {
+    for (const { name, gaps, citations, review, status } of rows) {
       assert.ok(name.en && name.it && gaps.every(({ en, it }) => en && it))
       assert.ok(citations.length > 1 && citations.every(({ title, url }) => title.en && title.it && url.startsWith('https:')))
-      assert.deepEqual(review.archaeology, { status: 'pending', reviewer: null, date: null, record: null })
+      assert.equal(status, 'open')
+      const pending = { status: 'pending', reviewer: null, date: null, record: null }
+      assert.deepEqual(review.independent, pending)
+      assert.deepEqual(review.archaeology, pending)
     }
   }
 })

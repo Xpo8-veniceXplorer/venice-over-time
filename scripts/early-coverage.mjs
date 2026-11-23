@@ -12,7 +12,6 @@ const combinedPath = 'reviews/coverage.json'
 const latePath = 'district-tracings/coverage.json'
 const publicationFile = new URL('../data/tracing-publication.json', import.meta.url)
 const districtDirectory = new URL('../data/district-work/', import.meta.url)
-const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
 
 const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
@@ -148,7 +147,6 @@ export function earlyInventory() {
     alternatives: {},
     featureSources: {},
     sourceIds: [],
-    review: { specialist: pendingReview(), italian: pendingReview(), ...row.review },
   }))
   const byKey = new Map(rows.map(row => [`${row.eraId}/${row.areaId}`, row]))
   function add(eraId, properties, areaIds, records, landscape = false) {

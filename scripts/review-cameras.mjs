@@ -136,7 +136,7 @@ function earlyRecord(row, era) {
     }
   }
   return {area:areaId,name:row.name.en,era:era.label,eraId,
-    state:row.review.archaeology.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
+    state:row.review.independent.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
 }
 
 async function capture(page, base, root, era, {file, place, eraId, camera, approach, district, trace, source, caption, water, reading}) {

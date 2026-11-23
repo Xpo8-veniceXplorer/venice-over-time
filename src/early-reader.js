@@ -195,6 +195,28 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     ${waterEvidence(terrainId, locale)}</div>`
 }
 
+function areaReviewNotes(review, locale) {
+  const t = copy[locale].early
+  const rt = reviewWords(locale)
+  const labels = {
+    independent: rt.approvals,
+    archaeology: t.archaeology + (locale === 'it' ? ' (facoltativa)' : ' (optional)'),
+    specialist: locale === 'it' ? 'Revisione specialistica facoltativa' : 'Optional specialist review',
+    italian: locale === 'it' ? 'Revisione linguistica facoltativa' : 'Optional Italian language review',
+  }
+  const statuses = {
+    pending: rt.pending,
+    passed: locale === 'it' ? 'Approvata' : 'Passed',
+    'corrections-required': locale === 'it' ? 'Correzioni necessarie' : 'Corrections required',
+  }
+  return Object.entries(labels).map(([stage, label]) => {
+    const { status, reviewer, date, record } = review[stage]
+    if (['specialist', 'italian'].includes(stage) && status === 'pending') return ''
+    const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${h(record)}` : ''
+    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>`
+  }).join('')
+}
+
 export function earlyReview(era, state, locale, featureId = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
@@ -223,7 +245,7 @@ export function earlyReview(era, state, locale, featureId = '') {
       ${era.year <= 840 ? `<p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(t.polygonAudit)}</a></p>` : ''}
       ${rows.map(row => `<section data-area-id="${h(row.areaId)}"><h4>${h(row.name[locale])}</h4>
         <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
-        <p>${h(t.archaeology)} · ${h(row.review.archaeology.status === 'pending' ? rt.pending : row.review.archaeology.status)}</p>
+        ${areaReviewNotes(row.review, locale)}
         <details><summary>${h(rt.sources)}</summary>${sourceList(row.citations, locale)}</details></section>`).join('')}</details>
     ${era.id === pact.era ? pactRegister(locale) : ''}
   </div>`

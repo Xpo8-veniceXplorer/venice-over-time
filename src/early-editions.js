@@ -1,3 +1,5 @@
+import { areaReview } from './area-review.js'
+
 const bi = (en, it) => ({ en, it })
 const citation = (en, it, url) => ({ title: bi(en, it), url })
 const sources = {
@@ -233,5 +235,5 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
     areaId, eraId, name: areas[areaId],
     gaps: [areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations])],
-    review: { archaeology: { status: 'pending', reviewer: null, date: null, record: null } },
+    ...areaReview(areaId, eraId, undefined, true),
   })))

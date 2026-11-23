@@ -3,7 +3,7 @@ import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
-import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
+import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, readState } from '../src/state.js'
 import { escape } from '../src/template.js'
@@ -118,5 +118,19 @@ test('source notes link the license beside localized rights when available', () 
     const era = editions(locale).find(item => item.id === 'c540')
     const markup = earlyEditionNotes({ ...era, citations: [citation] }, locale)
     assert.ok(markup.includes(`<small>${citation.rights[locale]} · <a href="${escape(citation.licenseUrl)}" target="_blank" rel="noopener">${licenseLabel}</a></small>`))
+  }
+})
+
+test('early coverage distinguishes required independent review from optional archaeology', () => {
+  for (const [locale, independent, archaeology, pending] of [
+    ['en', 'Independent review', 'Archaeology review (optional)', 'Pending'],
+    ['it', 'Revisione indipendente', 'Revisione archeologica (facoltativa)', 'In attesa'],
+  ]) {
+    const eras = editions(locale)
+    const era = eras.find(item => item.id === 'c540')
+    const state = readState('?era=c540', eras, allPlaces)
+    const markup = earlyReview(era, state, locale)
+    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${pending}<`))
+    assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${pending}<`))
   }
 })
