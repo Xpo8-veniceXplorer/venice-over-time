@@ -9,6 +9,7 @@ const words = {
     tracings: 'Period tracings', traceNote: 'Select a traced outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
     sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    overview: 'District overview', boundaryView: 'View across the boundary',
     inventory: 'Download the 56 area–edition records',
     noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
     title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
@@ -30,6 +31,7 @@ const words = {
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
     sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     inventory: 'Scarica le 56 schede zona–edizione',
     noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
     title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
@@ -103,6 +105,8 @@ export function reviewPanel(era, place, places, inspection, locale) {
     ${featureCard(era.id, place.id, locale)}
     <details><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="/district-tracings/coverage.json" download>${h(t.inventory)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>
+        <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
+          <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         <p>${h(t.approvals)} · ${h(row.review.specialist.status === 'pending' ? t.pending : row.review.specialist.status)}</p>
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>

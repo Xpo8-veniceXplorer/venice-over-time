@@ -192,3 +192,17 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   await expect(record).toContainText('Ughi raffigura')
   await expect(record.getByRole('link', { name:/Ughi/ })).toHaveAttribute('href', 'https://www.loc.gov/item/2006629148/')
 })
+
+test('the districts sharing Rialto can inspect both banks from the same camera', async ({page}) => {
+  await page.goto('/?era=1846&view=3d')
+  async function boundary(area) {
+    await page.locator('[data-review]').click()
+    await page.getByText('District coverage ·', {exact:false}).first().click()
+    await page.locator('[data-district="' + area + '"][data-approach="boundary"]').click()
+    await expect(page.locator('#geography')).toHaveAttribute('aria-busy','false')
+    return new URL(page.url()).searchParams.get('cam')
+  }
+  const west = await boundary('san-polo')
+  await page.locator('#date').selectOption('c1729')
+  expect(await boundary('san-marco')).toBe(west)
+})

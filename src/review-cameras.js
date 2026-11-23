@@ -25,3 +25,25 @@ export function reviewCamera(place, approach) {
     bearing: (bearing + ({ first: 0, second: 120, third: 240 }[approach] ?? 0)) % 360,
   }
 }
+
+// Modern geographic anchors keep adjoining banks at the same position across dates.
+// The Giudecca boundary approach crosses open water towards the Zattere.
+const districtViews = {
+  cannaregio: [[12.3289,45.4447,14.6,118], [12.32179,45.44093,16.5,132]],
+  castello: [[12.3528,45.4355,14.3,88], [12.3414,45.43433,16.6,5]],
+  dorsoduro: [[12.3244,45.4316,14.5,100], [12.32894,45.43169,16.4,305]],
+  'san-marco': [[12.3345,45.4345,14.6,78], [12.33594,45.43805,16.4,42]],
+  'san-polo': [[12.3300,45.4375,15,70], [12.33594,45.43805,16.4,42]],
+  'santa-croce': [[12.3213,45.4381,14.6,80], [12.32179,45.44093,16.5,132]],
+  giudecca: [[12.3278,45.4259,14.3,86], [12.3269,45.4279,15.7,10]],
+}
+
+export function districtCamera(area, approach) {
+  const [lng,lat,zoom,bearing] = districtViews[area][approach === 'boundary' ? 1 : 0]
+  return {center:[lng,lat],zoom,bearing,pitch:approach === 'boundary' ? 52 : 35}
+}
+
+export function nearestPlace(places, center) {
+  const distance = p => Math.hypot((p.coordinate[0] - center[0]) * 0.7, p.coordinate[1] - center[1])
+  return places.reduce((a, b) => distance(a) < distance(b) ? a : b)
+}

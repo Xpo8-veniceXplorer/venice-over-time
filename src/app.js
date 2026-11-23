@@ -8,7 +8,7 @@ import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords } from './review-reader.js'
 import { loadTraceRecord } from './district-tracings.js'
 import { evidenceAttributes } from './city-evidence.js'
-import { reviewCamera } from './review-cameras.js'
+import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 
 performance.setResourceTimingBufferSize(5000)
@@ -362,6 +362,11 @@ document.addEventListener('click', (event) => {
   if (button.dataset.camera === 'fit')
     return map?.move({ center: state.view === '3d' ? sceneLocation(findPlace()) : findPlace().coordinate })
   if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.dataset.district) {
+    const camera = districtCamera(button.dataset.district, button.dataset.approach)
+    showApproach(nearestPlace(places, camera.center), 'route', camera)
+    return
+  }
   if (button.hasAttribute('data-open-building')) {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
@@ -442,10 +447,6 @@ async function benchmark(kind) {
     if (measuring === controller) measuring = undefined
   }
 }
-function nearestPlace(center) {
-  const distance = p => Math.hypot((p.coordinate[0] - center[0]) * 0.7, p.coordinate[1] - center[1])
-  return places.reduce((a, b) => distance(a) < distance(b) ? a : b)
-}
 function showApproach(place, approach, fixedCamera = reviewCamera(place, approach), building = '') {
   state.building = building
   infoControl.close()
@@ -468,7 +469,7 @@ infoControl.addEventListener('submit', async (event) => {
     if (!(option instanceof HTMLOptionElement)) return
     state.inspection = 'height'
     const center = [Number(option.dataset.lng),Number(option.dataset.lat)]
-    showApproach(nearestPlace(center), 'first', {center, zoom:18, pitch:42, bearing:15}, option.value)
+    showApproach(nearestPlace(places, center), 'first', {center, zoom:18, pitch:42, bearing:15}, option.value)
     return
   }
   if (form.id === 'trace-form') {
@@ -477,7 +478,7 @@ infoControl.addEventListener('submit', async (event) => {
     const camera = map?.traceCamera(feature.bounds)
     if (!camera) return
     state.inspection = 'tracings'
-    showApproach(nearestPlace(camera.center), 'route', camera)
+    showApproach(nearestPlace(places, camera.center), 'route', camera)
     return
   }
   if (form.id === 'route-form') {
