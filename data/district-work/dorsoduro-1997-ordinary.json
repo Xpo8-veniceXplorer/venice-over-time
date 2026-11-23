@@ -1,0 +1,133 @@
+{
+  "area": "dorsoduro",
+  "sources": {
+    "dorsoduro-ordinary-osm-2026": {
+      "title": "OpenStreetMap buildings, OpenFreeMap Venice extract, 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Unchanged polygon component via OpenFreeMap, planet 20261115_080022_pt."
+    },
+    "dorsoduro-ordinary-aima-1996": {
+      "title": "AIMA, national black-and-white orthophoto mosaic, MASE – Geoportale Nazionale",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "rights": "Public WMS view with source credit. Cited for visual comparison. Imagery redistribution and geometry derivation rights are unconfirmed."
+    },
+    "dorsoduro-ordinary-agea-2012": {
+      "title": "AGEA, national colour orthophoto mosaic, MASE – Geoportale Nazionale",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": "Public WMS view with source credit. Cited for visual comparison. Imagery redistribution and geometry derivation rights are unconfirmed."
+    },
+    "dorsoduro-ordinary-arpav-edifici": {
+      "title": "Edifici (CTRN), ARPA Veneto (ARPAV), survey outline comparison",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0. Used for outline comparison. The data_ini markers do not establish individual survey dates."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-campiello-calbo-ordinary-range-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Building group west of Campiello Calbo",
+          "it": "Gruppo di edifici a ovest di Campiello Calbo"
+        },
+        "note": {
+          "en": "The northern roof edge and the turn beside Campiello Calbo are visible in both national orthophoto mosaics. A nearby Accademia flight-index sample gives August 1996 and 30 May 2012. The acquisition dates at the building group remain unverified. The recurring roof outline suggests that the group was present on 17 September 1997. The modern OpenStreetMap outline approximates the group’s footprint. Individual wall lines, heights, façades and uses in 1997 remain unverified.",
+          "it": "Il margine settentrionale delle coperture e il cambio di direzione accanto a Campiello Calbo si riconoscono in entrambi i mosaici di ortofoto nazionali. L’indice dei voli riporta agosto 1996 e 30 maggio 2012 per un punto vicino, all’Accademia. Le date di ripresa in corrispondenza del gruppo restano da verificare. La corrispondenza delle coperture suggerisce che il gruppo fosse presente il 17 settembre 1997. Il perimetro moderno di OpenStreetMap ne approssima l’impronta a terra. I singoli muri, le altezze, le facciate e gli usi nel 1997 restano da verificare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-ordinary-osm-2026",
+          "dorsoduro-ordinary-aima-1996",
+          "dorsoduro-ordinary-agea-2012",
+          "dorsoduro-ordinary-arpav-edifici"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-ordinary-osm-2026"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.327218055725098,
+              45.43073682538002
+            ],
+            [
+              12.327239513397217,
+              45.43081588177546
+            ],
+            [
+              12.327437996864319,
+              45.43077823588666
+            ],
+            [
+              12.327459454536438,
+              45.43081964636295
+            ],
+            [
+              12.32742726802826,
+              45.43082717553719
+            ],
+            [
+              12.32742190361023,
+              45.43081964636295
+            ],
+            [
+              12.327352166175842,
+              45.43083094012391
+            ],
+            [
+              12.327362895011902,
+              45.43086105680882
+            ],
+            [
+              12.327319979667664,
+              45.43086858597755
+            ],
+            [
+              12.327309250831604,
+              45.430838469296646
+            ],
+            [
+              12.327218055725098,
+              45.43085729222409
+            ],
+            [
+              12.327260971069336,
+              45.43097399423408
+            ],
+            [
+              12.327566742897034,
+              45.43092129013044
+            ],
+            [
+              12.327550649642944,
+              45.43080082342294
+            ],
+            [
+              12.327497005462646,
+              45.43069165024724
+            ],
+            [
+              12.327218055725098,
+              45.43073682538002
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

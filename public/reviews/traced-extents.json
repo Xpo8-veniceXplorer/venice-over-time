@@ -4,7 +4,7 @@
   "geometrySHA256": {
     "cannaregio.geojson": "db7b77d2d3be7656b45a8f2e625c6f94f2147c454110070bbe9b13148f878976",
     "castello.geojson": "b9cf01c14e0c78a0037b0f8be0cedaefef9efc175395565bca78b31fb8aea14d",
-    "dorsoduro.geojson": "99dab47e9e3630900c8c336e40a18a12e345b495d74bb495584d5103a712ef0c",
+    "dorsoduro.geojson": "7c87ca9339fe68f0abf3951dfcbd14b374a4c53b9d733474ec72806c39dc20aa",
     "giudecca.geojson": "002d8c94bbf741084400121d2cc8159d15eaf6540b63c1c0a1d1ce5cf67cc6c0",
     "san-marco.geojson": "cb1c6dae7b8ac1184959ff0d08f504a9ba24d95b5ba226f8d8b17556a1498709",
     "san-polo.geojson": "fc250daa81876f9b74bf532777d8eb776903ef7cd3520b225de85969027f0b70",
@@ -278,8 +278,8 @@
     {
       "area": "dorsoduro",
       "edition": "1997",
-      "candidates": 6,
-      "buildingCandidates": 5,
+      "candidates": 7,
+      "buildingCandidates": 6,
       "blockCandidates": 0,
       "tracedM2": 186527,
       "modernAreaM2": 970944,
