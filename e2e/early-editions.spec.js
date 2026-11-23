@@ -11,6 +11,7 @@ const locales = {
   en: {
     path: '/', today: 'Today', flat: 'Flat', city: '3D city',
     legend: /421.*legendary/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 March 421.*1152/i,
+    dondi: 'Treccani · Jacopo Dondi’s account',
     rialto: 'Rialto tidal flats',
     water: 'Estimated sea level', reading: 'Reading of the ducal centre',
     compare: 'Compare with Today', back: 'Back to the historical edition',
@@ -20,6 +21,7 @@ const locales = {
   it: {
     path: '/it/', today: 'Oggi', flat: 'In piano', city: 'Città 3D',
     legend: /421.*leggendari[oa]/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 marzo 421.*1152/i,
+    dondi: 'Treccani · Il racconto di Jacopo Dondi',
     rialto: 'Piane di marea di Rialto',
     water: 'Livello del mare stimato', reading: 'Interpretazione del centro ducale',
     compare: 'Confronta con oggi', back: 'Torna all’edizione storica',
@@ -142,8 +144,11 @@ for (const [locale, t] of Object.entries(locales)) {
       await expectScene(page)
       await expect(page.locator('#story')).toContainText(t.legendNote)
       await page.locator('#story [data-info]').click()
-      const legendSource = page.getByRole('dialog').getByRole('link', { name: /Martino da Canal/ })
-      await expect(legendSource).toHaveAttribute('href', 'https://medievalsourcesbibliography.org/sources.php?id=2146116328')
+      const sources = page.getByRole('dialog')
+      await expect(sources.getByRole('link', { name: 'Martino da Canal · Les Estoires de Venise · Polidori, p. 274', exact: true }))
+        .toHaveAttribute('href', 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up')
+      await expect(sources.getByRole('link', { name: t.dondi, exact: true }))
+        .toHaveAttribute('href', 'https://www.treccani.it/enciclopedia/iacopo-dondi-dall-orologio_(Dizionario-Biografico)/')
       await page.keyboard.press('Escape')
       const mode = page.locator('.segments')
       const flat = mode.getByRole('button', { name: t.flat, exact: true })
