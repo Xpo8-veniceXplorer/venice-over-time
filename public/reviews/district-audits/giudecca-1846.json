@@ -1,0 +1,73 @@
+{
+  "area": "giudecca",
+  "edition": "1846",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review a2fbcea8",
+  "date": "2026-11-23",
+  "note": {
+    "en": "Of 180 checks on 30 proposed 1846 building groups, 28 footprints and two continuity dates lacked adequate evidence. Local P90 offsets range from 5.50 to 16.63 m. West of Campo San Giacomo, lot 221 shows open ground behind the built quay. Its tracing is approximate. The working scene wall overlaps 475.6 m² of that open-ground core.",
+    "it": "Su 180 verifiche relative a 30 gruppi di edifici proposti per il 1846, per 28 sagome e due date di continuità mancano riscontri sufficienti. Gli scarti locali al 90º percentile vanno da 5,50 a 16,63 m. A ovest di Campo San Giacomo il mappale 221 mostra un terreno aperto dietro il fronte edificato della fondamenta. Il tracciato è approssimativo. Nel modello un muro occupa 475,6 m² della porzione di terreno aperto individuata."
+  },
+  "scope": "Proposed flat building groups in the Combatti survey, issued in 1847.",
+  "coordinateSource": {
+    "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. città di Venezia, surveyed 1846, issued 1847. BnF, département Cartes et plans, GE D-25454, frame 3.",
+    "url": "https://commons.wikimedia.org/?curid=121225966",
+    "rights": "Wikimedia Commons reproduction marked Public domain. Credit Bernardo and Gaetano Combatti and the Bibliothèque nationale de France, département Cartes et plans. Adapted as an approximate traced core.",
+    "rightsIt": "Riproduzione su Wikimedia Commons indicata come di pubblico dominio. Crediti a Bernardo e Gaetano Combatti e alla Bibliothèque nationale de France, département Cartes et plans. Il tracciato individua approssimativamente parte del terreno aperto."
+  },
+  "ordinaryPopulation": 31,
+  "sampleSize": 30,
+  "attributeChecks": 180,
+  "returnedAttributes": 30,
+  "returnedByAttribute": {
+    "footprint": 28,
+    "date": 2
+  },
+  "mandatoryReview": {
+    "records": 64,
+    "attributeChecks": 384,
+    "failures": {
+      "position": 16,
+      "footprint": 29,
+      "date": 11,
+      "appearance": 9
+    },
+    "returnedAttributes": 65
+  },
+  "sampleSeed": "giudecca-1846|artist-editor",
+  "separator": "|",
+  "sampling": "Ascending SHA-256 of the seed, separator, and candidate ID",
+  "sampleIds": [
+    "giudecca-1846-zitelle-second-east-quay-range",
+    "giudecca-1846-palada-south-bank-east-range",
+    "giudecca-1846-san-biagio-east-quay-west-range",
+    "giudecca-1846-zitelle-west-quay-end",
+    "giudecca-1846-eufemia-picolo-quay-range",
+    "giudecca-1846-ponte-longo-east-quay-range",
+    "giudecca-1846-san-cosmo-court-range",
+    "giudecca-1846-eufemia-long-quay-group",
+    "giudecca-1846-convertite-quay-east-range",
+    "giudecca-1846-croce-zitelle-middle-front",
+    "giudecca-1846-redentore-cloister-east-range",
+    "giudecca-1846-eufemia-quay-garden-front",
+    "giudecca-1846-palada-north-quay-middle",
+    "giudecca-1846-eastern-point-frontage",
+    "giudecca-1846-zitelle-west-row",
+    "giudecca-1846-croce-convent-range",
+    "giudecca-1846-san-biagio-inland-court",
+    "giudecca-1846-palada-southern-mouth-range",
+    "giudecca-1846-san-biagio-west-outbuilding",
+    "giudecca-1846-eufemia-quay-court-range",
+    "giudecca-1846-convertite-south-bank-range",
+    "giudecca-1846-croce-zitelle-court-front",
+    "giudecca-1846-san-biagio-quay-range",
+    "giudecca-1846-ponte-longo-west-quay-range",
+    "giudecca-1846-convertite-quay-courts",
+    "giudecca-1846-longo-south-mouth-building",
+    "giudecca-1846-convertite-convent-court",
+    "giudecca-1846-san-biagio-east-quay-long-range",
+    "giudecca-1846-san-giacomo-west-quay-frontage",
+    "giudecca-1846-picolo-east-frontage"
+  ],
+  "scorecardSha256": "52138002e16f4c8576602264d3479e1b608db6e0903d1c8807c01e327ba5ef07"
+}
