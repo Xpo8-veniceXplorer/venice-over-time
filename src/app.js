@@ -5,9 +5,9 @@ import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservat
 import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { churchReadings, earlyBounds, editionView, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
-import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords } from './review-reader.js'
+import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { loadTraceRecord } from './district-tracings.js'
-import { evidenceAttributes, evidenceEditionIds, productionAreas } from './city-evidence.js'
+import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { releasePath } from './release-path.js'
@@ -207,12 +207,7 @@ async function showTrace(id, area = '') {
     state.trace = id
     renderReviewKey()
     record(false)
-    $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(f.label[locale])}</h2><p>${h(f.note[locale])}</p>
-      <p class="record-id">${h(eraId)} / ${h(f.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
-        `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(f.grades[attr])}</dd></div>`).join('')}</dl>
-      <p class="grade-legend">${gradeLegend(locale)}</p><h3>${h(rt.sources)}</h3><ul>${f.sourceIds.map(key =>
-        `<li><a href="${h(sources[key].url)}">${h(sources[key].title)}</a>
-          ${f.geometrySourceIds?.includes(key) ? `<span> · ${h(rt.coordinateSource)} · ${h(sources[key].geometryLicense)}</span>` : ''}<br>${h(sources[key].rights)}</li>`).join('')}</ul></div>`
+    $('dialog-content').innerHTML = traceCard(eraId, f, sources, locale)
   } catch {
     if (token !== revision) return
     $('dialog-content').innerHTML = '<p>' + h(rt.unavailable) + '</p>'

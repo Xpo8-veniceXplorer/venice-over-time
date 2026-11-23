@@ -1,3 +1,4 @@
+import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -43,7 +44,8 @@ const words = {
     attrs: ['Posizione', 'Sagoma in pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
     grades: ['Misurato', 'Raffigurato', 'Inferito', 'Segnaposto'], legend: 'Gradi di riscontro', gradingNote: 'A richiede una misura riferibile all’edizione o ai rilievi più vicini prima e dopo la sua data. B indica un attributo visibile in una pianta, una veduta o una fotografia datata.',
     lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
-    coordinateSource: 'Fonte delle coordinate', sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
+    coordinateSource: 'Fonte delle coordinate', corroboration: 'Fonte di riscontro',
+    sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
     approvals: 'Revisione specialistica', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
     route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
     measured: 'L’atlante riusa sagome in pianta e quote di gronda del rilievo regionale dove coincidono con il costruito cartografato. Restano da verificare la data del rilievo del singolo edificio e la sua corrispondenza allo stato dell’edizione.',
@@ -75,6 +77,35 @@ export function attributeName(attribute, locale) {
 
 export function cadastreCredit() {
   return `<a href="${cadastre1808.doi}">${h(cadastre1808.credit)}</a> · <a href="${cadastre1808.license}">CC BY 4.0</a>`
+}
+
+const geometryUseStatusIt = new Map([
+  ['No known restrictions', 'Nessuna restrizione nota'],
+  ['Public domain', 'Pubblico dominio'],
+])
+
+export function traceCard(eraId, trace, sources, locale) {
+  const t = words[locale]
+  return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
+      <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
+        `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
+      <p class="grade-legend">${gradeLegend(locale)}</p><h3>${h(t.sources)}</h3><ul>${trace.sourceIds.map(key => {
+        const source = sources[key]
+        const coordinate = trace.geometrySourceIds?.includes(key)
+        let role = ''
+        let rights = source.rights
+        if (coordinate) {
+          const useStatus = locale === 'it' ? geometryUseStatusIt.get(source.geometryLicense) : undefined
+          role = `<span> · ${h(t.coordinateSource)} · ${h(useStatus ?? source.geometryLicense)}</span>`
+        }
+        if (locale === 'it') {
+          if (coordinate === false) role = `<span> · ${h(words.it.corroboration)}</span>`
+          if (typeof source.rightsIt === 'string' && source.rightsIt.trim()) rights = source.rightsIt
+          else if (Object.hasOwn(tracingRightsIt, rights)) rights = tracingRightsIt[rights]
+        }
+        return `<li><a href="${h(source.url)}">${h(source.title)}</a>
+          ${role}<br>${h(rights)}</li>`
+      }).join('')}</ul></div>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
