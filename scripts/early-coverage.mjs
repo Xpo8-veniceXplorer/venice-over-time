@@ -1,7 +1,10 @@
 import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
 import { URL } from 'node:url'
-import { earlyCoverageRows } from '../src/early-editions.js'
+import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
+import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { churchReadings, waterLevels } from '../src/state.js'
 import { readPublishedTracings, traceAssets } from './district-tracings.mjs'
 
 const earlyPath = 'reviews/early-coverage.json'
@@ -11,18 +14,182 @@ const publicationFile = new URL('../data/tracing-publication.json', import.meta.
 const districtDirectory = new URL('../data/district-work/', import.meta.url)
 const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
 
-function earlyInventory() {
-  return {
-    rows: earlyCoverageRows.map(row => ({
-      ...row,
-      review: { specialist: pendingReview(), italian: pendingReview(), ...row.review },
-    })),
-  }
+const north = 'northern-lagoon'
+const edge = 'lido-mainland-edge'
+const city = ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca']
+
+// Ownership follows the historical sites in docs/early-work. The production
+// boundary includes San Giorgio in San Marco. Rialto spans two districts.
+const siteAreas = {
+  altinum: [north],
+  torcello: [north],
+  'lio-piccolo': [north],
+  'san-lorenzo-di-ammiana': [north],
+  'san-francesco-del-deserto': [north],
+  'ca-foscari': ['dorsoduro'],
+  malibran: ['cannaregio'],
+  'ex-cinema': ['san-marco'],
+  'san-lorenzo': ['castello'],
+  olivolo: ['castello'],
+  'san-zaccaria': ['castello'],
+  'ducal-centre': ['san-marco'],
+  'medieval-rialto': ['san-polo', 'san-marco'],
+  'medieval-rialto-market': ['san-polo'],
+  'medieval-santa-croce': ['santa-croce'],
+  'medieval-frari': ['san-polo'],
+  'medieval-castello': ['castello'],
+  'medieval-arsenale': ['castello'],
+  'medieval-zanipolo': ['castello'],
+  'medieval-cannaregio': ['cannaregio'],
+  'medieval-dorsoduro': ['dorsoduro'],
+  'medieval-giudecca': ['giudecca'],
+  'medieval-san-marco-mercatoria': ['san-marco'],
+  'medieval-san-polo': ['san-polo'],
+  'medieval-murano-glass': [north],
+  'medieval-lido-mainland': [edge],
 }
 
-function combinedInventory(early, late) {
+const landscapeAreas = {
+  adriatic: [edge],
+  altinum: [north],
+  ammiana: [north],
+  'ammiana-motta': [north],
+  costanziaco: [north],
+  'costanziaco-la-cura': [north],
+  'dorsoduro-flats': ['dorsoduro'],
+  'east-barrier': [north, edge],
+  lagoon: [north, edge],
+  'landward-marsh': [north, edge],
+  'lido-barrier': [edge],
+  'lio-piccolo-bank': [north],
+  mainland: [north, edge],
+  'malamocco-inlet': [edge],
+  'murano-flats': [north],
+  'northern-margin': [north],
+  olivolo: ['castello'],
+  'olivolo-channel': ['castello'],
+  'rivoalto-channel': ['cannaregio', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce'],
+  'rivoalto-flats': city.filter(area => area !== 'giudecca'),
+  'rivoalto-north': ['cannaregio', 'santa-croce'],
+  'rivoalto-south': ['san-marco', 'san-polo'],
+  'san-francesco-bank': [north],
+  'san-francesco-marsh': [north],
+  'san-nicolo-inlet': [edge],
+  'sant-erasmo': [north],
+  'sant-erasmo-inlet': [north],
+  'sile-inflow': [north],
+  'torcello-channel': [north],
+  'torcello-delta': [north],
+  'torcello-port': [north],
+  'torcello-shore': [north],
+  'treporti-flats': [north],
+  'western-flats': [edge],
+  'piave-vecchia': [north],
+  'torcello-cathedral-ground': [north],
+  'brenta-sant-ilario': [edge],
+  'brenta-southern': [edge],
+  'san-francesco-monastery-ground': [north],
+}
+
+// These overlays have explicit bank or site ownership within the shared
+// Rialto scene. The crossing and canal remain relevant to both banks.
+const rialtoAreas = {
+  'medieval-rialto-west-bank': ['san-polo'],
+  'medieval-rialto-east-bank': ['san-marco'],
+  'medieval-rialto-market-open': ['san-polo'],
+  'medieval-fondaco-tedeschi': ['san-marco'],
+}
+
+function featureAreas(era, owners, key) {
+  if (!owners) throw new Error('Missing historical coverage ownership: ' + key)
+  return [...new Set(owners.map(area => earlyEditionIds.indexOf(era) < 4 && city.includes(area) ? 'rivoalto' : area))]
+}
+
+function siteAreaIds(era, id, site) {
+  return featureAreas(era, rialtoAreas[id] ?? siteAreas[site], id)
+}
+
+function citedSources(properties, sources) {
+  return Object.fromEntries(properties.sourceIds.map(id => {
+    if (!sources[id]?.url) throw new Error(`Missing source ${id} for ${properties.id}`)
+    return [id, sources[id]]
+  }))
+}
+
+export function earlyEvidence({ eraId, id, reading = 'forlati', water = 'working' }) {
+  if (!earlyEditionIds.includes(eraId)) throw new Error('Unknown early edition: ' + eraId)
+  if (!churchReadings.some(value => value === reading)) throw new Error('Unknown church reading: ' + reading)
+  const scenario = waterLevels.find(value => value === water)
+  if (!scenario) throw new Error('Unknown water scenario: ' + water)
+  const site = earlySiteRecord(id, eraId, reading)
+  if (site) {
+    const { properties, sources } = site
+    return { ...properties, eraId, areaIds: siteAreaIds(eraId, properties.id, properties.site), sources: citedSources(properties, sources) }
+  }
+  const ground = earlyLandscape(eraId, scenario).features.find(feature => feature.id === id)
+  if (!ground) throw new Error(`No early feature ${id} in ${eraId} for reading ${reading}`)
+  const { properties } = ground
+  return { ...properties, eraId, water, areaIds: featureAreas(eraId, landscapeAreas[properties.zone], properties.zone),
+    sources: citedSources(properties, earlyLandscapeSources) }
+}
+
+export function earlyInventory() {
+  const sources = {}
+  const rows = earlyCoverageRows.map(row => ({
+    ...row,
+    featureIds: [],
+    landscapeFeatureIds: [],
+    alternatives: {},
+    featureSources: {},
+    sourceIds: [],
+    review: { specialist: pendingReview(), italian: pendingReview(), ...row.review },
+  }))
+  const byKey = new Map(rows.map(row => [`${row.eraId}/${row.areaId}`, row]))
+  function add(eraId, properties, areaIds, records, landscape = false) {
+    const refs = Object.entries(citedSources(properties, records)).map(([id, source]) => {
+      // The site packets can use the same source ID for distinct annotations.
+      const key = landscape ? `landscape/${id}` : `site/${properties.site}/${id}`
+      if (sources[key] && JSON.stringify(sources[key]) !== JSON.stringify(source)) {
+        throw new Error('Conflicting early source: ' + key)
+      }
+      sources[key] = source
+      return key
+    })
+    for (const areaId of areaIds) {
+      const row = byKey.get(`${eraId}/${areaId}`)
+      if (!row) throw new Error(`Unknown historical area ${areaId} for ${eraId}/${properties.id}`)
+      const list = landscape ? row.landscapeFeatureIds : row.featureIds
+      if (list.includes(properties.id)) throw new Error('Duplicate early feature: ' + properties.id)
+      list.push(properties.id)
+      if (properties.reading) (row.alternatives[properties.reading] ??= []).push(properties.id)
+      row.featureSources[properties.id] = refs
+      row.sourceIds.push(...refs)
+    }
+  }
+  for (const era of earlyEditionIds) {
+    for (const [index, reading] of churchReadings.entries()) {
+      for (const { properties } of earlySiteFeatures(era, reading).features) {
+        if (index && !properties.reading) continue
+        add(era, properties, siteAreaIds(era, properties.id, properties.site), earlySiteRecord(properties.id, era, reading).sources)
+      }
+    }
+    for (const { properties } of earlyLandscape(era).features) {
+      add(era, properties, featureAreas(era, landscapeAreas[properties.zone], properties.zone), earlyLandscapeSources, true)
+    }
+  }
+  return { sources, rows: rows.map(row => ({ ...row, sourceIds: [...new Set(row.sourceIds)].sort() })) }
+}
+
+export function publishedLateInventory() {
+  const publication = JSON.parse(readFileSync(publicationFile, 'utf8'))
+  const districts = readPublishedTracings(publication, file => readFileSync(new URL(file, districtDirectory), 'utf8'))
+  return JSON.parse(traceAssets(districts).get('coverage.json'))
+}
+
+export function combinedInventory(early, late) {
   return {
     sources: late.sources,
+    earlySources: early.sources,
     assets: {
       earlyCoverage: './early-coverage.json',
       lateCoverage: '../district-tracings/coverage.json',
@@ -55,7 +222,7 @@ export function earlyCoveragePlugin() {
       },
     },
     configureServer(server) {
-      let combined
+      let combined, early
       server.watcher.add([districtDirectory.pathname, publicationFile.pathname])
       server.watcher.on('all', (_event, file) => {
         if (file.startsWith(districtDirectory.pathname) || file === publicationFile.pathname) combined = undefined
@@ -63,14 +230,11 @@ export function earlyCoveragePlugin() {
       server.middlewares.use((req, res, next) => {
         const path = req.url?.slice(1).split('?')[0]
         if (path !== earlyPath && path !== combinedPath) return next()
-        const early = earlyInventory()
+        early ??= earlyInventory()
         res.setHeader('Content-Type', 'application/json')
         if (path === earlyPath) return res.end(JSON.stringify(early))
         if (!combined) {
-          const publication = JSON.parse(readFileSync(publicationFile, 'utf8'))
-          const districts = readPublishedTracings(publication, file => readFileSync(new URL(file, districtDirectory), 'utf8'))
-          const late = JSON.parse(traceAssets(districts).get('coverage.json'))
-          combined = JSON.stringify(combinedInventory(early, late))
+          combined = JSON.stringify(combinedInventory(early, publishedLateInventory()))
         }
         res.end(combined)
       })
