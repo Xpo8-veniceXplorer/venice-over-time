@@ -82,5 +82,29 @@
       },
       "record": "/reviews/district-audits/giudecca-1997.json"
     }
+  },
+  "rivoalto/421": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 7d8d76b2",
+      "date": "2026-11-23",
+      "note": {
+        "en": "The review found no dated structures to show in Rivoalto and Olivolo. The two channel routes and the date of each of the 14 modeled terrain cells lack local evidence for 421. The shoreline error is unknown. About 9.8 km² of modeled terrain changes class between the low and high water scenarios. The founding date is legendary.",
+        "it": "La revisione non ha individuato strutture databili da rappresentare a Rivoalto e Olivolo. Mancano riscontri locali riferibili al 421 per il tracciato dei due canali e per la datazione delle 14 aree del terreno modellato. Lo scarto della linea di riva resta ignoto. Tra lo scenario basso e quello alto circa 9,8 km² di superficie modellata cambiano classe. La data di fondazione è leggendaria."
+      },
+      "record": "/reviews/district-audits/rivoalto-421.json"
+    }
+  },
+  "lido-mainland-edge/421": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review bde08dea",
+      "date": "2026-11-23",
+      "note": {
+        "en": "Keep the 421 Lido and mainland edge as a schematic research preview. All 21 terrain polygons pass geometry and scenario consistency checks. Nine change class across the provisional lagoon-wide mean-sea-level scenarios. The fifth-century shoreline, inlet locations and local elevations remain uncertain. The model displays no dated settlement or route here. Production approval remains open pending stronger local evidence and a fresh bilingual visitor check from the fixed cameras.",
+        "it": "Mantenere il Lido e il margine di terraferma del 421 come anteprima di ricerca schematica. Tutti i 21 poligoni del terreno superano le verifiche geometriche e di coerenza degli scenari. Nove cambiano classe tra gli scenari provvisori del livello medio del mare per l’intera laguna. La linea di riva del V secolo, l’ubicazione delle bocche lagunari e le quote locali restano incerte. In quest’area il modello non mostra insediamenti o percorsi attribuiti al 421. L’approvazione per la pubblicazione definitiva resta in sospeso in attesa di riscontri locali più solidi e di una nuova verifica della visita in entrambe le lingue dalle inquadrature fisse."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-421.json"
+    }
   }
 }

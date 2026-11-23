@@ -230,10 +230,15 @@ const areaGaps = {
   giudecca: bi('Identify dated settlement and gardens along the medieval bank.', 'Identificare abitati e orti datati lungo la riva medievale.'),
 }
 
+const edge421Gap = bi(
+  'The coast, inlets and western flats are schematic. The water scenarios show how the modelled terrain changes class. The position of older Metamauco remains unresolved. The Fusina piles and the Sant’Ilario chapel belong to later centuries.',
+  'La costa, le bocche lagunari e le piane di marea occidentali sono schematiche. Gli scenari del livello del mare mostrano come cambia la classificazione del terreno ricostruito. L’ubicazione dell’antica Metamauco resta incerta. I pali di Fusina e la cappella di Sant’Ilario appartengono a secoli successivi.',
+)
+
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
-    gaps: [areaGaps[areaId], accuracy],
+    gaps: [eraId === '421' && areaId === edge ? edge421Gap : areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations])],
     ...areaReview(areaId, eraId, undefined, true),
   })))
