@@ -52,7 +52,8 @@ The Archivio di Stato di Venezia publishes two different forms covering fee-exem
 
 Proposed enquiry for the archive’s published contact, **as-ve@cultura.gov.it**:
 
-> Oggetto — Catasto austriaco, mappe di Venezia e rettifiche. Condizioni d’uso per un atlante storico digitale  
+> Oggetto — Catasto austriaco, mappe di Venezia e rettifiche. Condizioni d’uso per un atlante storico digitale
+>
 > Stiamo preparando un atlante bilingue della città di Venezia. Per confrontare le particelle napoleoniche con le mappe austriache vorremmo consultare i fogli dei sestieri e le rettifiche per la Giudecca. Il registro allegato identifica le schede e i manifesti IIIF. Potete indicarci le condizioni applicabili separatamente alla pubblicazione di ritagli delle immagini, di coordinate di controllo e di geometrie vettoriali ottenute dal confronto? Chiediamo anche la dicitura di credito, l’eventuale canone, i tempi per il rilascio del nulla osta e le date di rilevamento e rettifica disponibili per i singoli fogli. La richiesta riguarda informazioni e preventivo.
 
 This enquiry is prepared for the project’s rights holder to submit with the applicable publication details. Record the archive’s actual reply, permitted uses and costs against each affected area. Attribute-level checks and residuals may proceed on reference material as its terms allow.
