@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, Mesh,
+  BoxGeometry, BufferGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, LatheGeometry, Mesh,
   MeshStandardMaterial, Quaternion, Shape, Vector2, Vector3,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -134,13 +134,31 @@ export class LandmarkGeometry {
   finish(name) {
     const group = new Group()
     group.name = name
+    const batches = new Map()
     for (const [key, parts] of this.parts) {
       const [tone, surface] = key.split(':')
+      if (!batches.has(tone)) batches.set(tone, [])
+      batches.get(tone).push({ surface, parts })
+    }
+    for (const [tone, entries] of batches) {
+      const parts = entries.flatMap(entry => entry.parts)
       const merged = mergeGeometries(parts)
+      if (entries.some(entry => entry.surface)) {
+        let start = 0
+        merged.userData.surfaceRanges = entries.map(({ surface, parts }) => {
+          const count = parts.reduce((sum, part) => sum + part.getAttribute('position').count, 0)
+          const range = { surface, start, count }
+          start += count
+          return range
+        })
+        const colour = new Color(palette[tone])
+        const colours = new Float32Array(start * 3)
+        for (let i = 0; i < start; i++) colour.toArray(colours, i * 3)
+        merged.setAttribute('color', new Float32BufferAttribute(colours, 3))
+      }
       for (const part of parts) part.dispose()
       const material = new MeshStandardMaterial({ color: palette[tone], roughness: 1 })
       material.name = 'landmark-' + tone
-      if (surface) material.userData.surface = surface
       group.add(new Mesh(merged, material))
     }
     return group

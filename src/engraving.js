@@ -35,6 +35,30 @@ function landmarkFinish(material, eraId, id) {
   material.metalness = finish.metalness
 }
 
+// Named painted surfaces share the physical material's draw and lighting properties.
+export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
+  const material = mesh.material
+  if (gradeFor) {
+    material.vertexColors = false
+    material.color.set(gradeColors[gradeFor(id)])
+    return
+  }
+  landmarkFinish(material, eraId, id)
+  const ranges = mesh.geometry.userData.surfaceRanges
+  if (!ranges) return
+  const colour = mesh.geometry.getAttribute('color')
+  const finish = material.clone()
+  for (const { surface, start, count } of ranges) {
+    finish.userData.surface = surface
+    landmarkFinish(finish, eraId, id)
+    for (let i = start; i < start + count; i++) colour.setXYZ(i, finish.color.r, finish.color.g, finish.color.b)
+  }
+  finish.dispose()
+  colour.needsUpdate = true
+  material.vertexColors = true
+  material.color.set(0xffffff)
+}
+
 /**
  * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
  * @param {((id: string) => keyof typeof gradeColors) | undefined} gradeFor
@@ -86,8 +110,7 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
             if (material instanceof THREE.MeshStandardMaterial) {
-              if (gradeFor) material.color.set(gradeColors[gradeFor(id)])
-              else landmarkFinish(material, eraId, id)
+              finishLandmarkMesh({ geometry: mesh.geometry, material }, eraId, id, gradeFor)
             }
           }
         }
