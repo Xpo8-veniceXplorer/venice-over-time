@@ -111,5 +111,17 @@
       "giacomo-osm-apsidi": "ODbL 1.0",
       "giacomo-epfl-check": "CC BY 4.0"
     }
+  },
+  "santa-croce.json": {
+    "sha256": "2d8e50225f3fd33552dde5c3be6b38061d5e2471b3b606c38bb50de0e981feb3",
+    "geometrySources": {
+      "ughi-c1729": "No known restrictions",
+      "bpl-1846": "No known restrictions",
+      "ettling-c1863": "No known restrictions",
+      "wagner-debes-c1886": "No known restrictions",
+      "baedeker-1913": "Public domain",
+      "landsat-1997": "Public domain",
+      "osm-santa-croce": "ODbL 1.0"
+    }
   }
 }
