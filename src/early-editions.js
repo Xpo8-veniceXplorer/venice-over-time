@@ -27,7 +27,7 @@ const noSurvey = bi('No survey survives from this date.', 'Non si conserva alcun
 const citeOnly = bi('Source link only. Reproduction rights are unconfirmed.', 'Solo collegamento alla fonte. Diritti di riproduzione da verificare.')
 const editionData = [
   {
-    id: '421', year: 421, label: bi('421 · legendary', '421 · leggendario'),
+    id: '421', year: 421, label: bi('421 · legendary', '421 · data leggendaria'),
     title: bi('The lagoon before Venice', 'La laguna prima di Venezia'), source: sources.legend,
     depiction: bi('Altinum, northern lagoon working sites and tidal ground at Rialto in the early fifth century. Chronicles from the thirteenth century onward place the foundation on 25 March 421. Later accounts add Paduan consuls and a first church at Rialto.',
       'Altino, siti di lavoro nella laguna settentrionale e terreni soggetti alle maree a Rialto all’inizio del V secolo. Le cronache dal XIII secolo collocano la fondazione il 25 marzo 421. I racconti successivi aggiungono i consoli padovani e una prima chiesa a Rialto.'),

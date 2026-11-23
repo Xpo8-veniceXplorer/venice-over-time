@@ -47,7 +47,9 @@ function datedForms(place, locale, prefix) {
 
 export function reader(locale, prefix = '') {
   const t = copy[locale]
-  const earlyEras = editions(locale).filter(era => era.mode === 'early')
+  const eras = editions(locale)
+  const atlasPath = prefix + (locale === 'it' ? '/it/' : '/')
+  const earlyEras = eras.filter(era => era.mode === 'early')
   const firstEra = new Map()
   for (const era of earlyEras) {
     for (const place of placesForEra(era, locale)) {
@@ -55,11 +57,15 @@ export function reader(locale, prefix = '') {
     }
   }
   return `<section id="reader" tabindex="-1"><header><div><h1>${t.all}</h1><p>${t.indexNote}</p></div><a href="#app">${t.return}</a></header>
+    <nav aria-labelledby="reader-timeline"><h2 id="reader-timeline">${t.timeline}</h2><ol>${eras.map(era =>
+      `<li><a href="${escape(atlasPath)}?era=${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</a>
+      · <a href="${escape(era.url)}" aria-label="${t.source} · ${escape(era.label)}">${t.source}</a></li>`
+    ).join('')}</ol></nav>
     <div class="reader-grid">${allPlaces.map(record => {
       const first = firstEra.get(record.id)
       const era = first?.era
       const place = record.id.startsWith('early-') && first ? first.place : record
-      const link = era ? prefix + (locale === 'it' ? '/it/' : '/') + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
+      const link = era ? atlasPath + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
       return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
     ${link ? `<p><a href="${link}">${escape(t.map)} · ${escape(era.label)}</a></p>` : ''}
     ${place.observations.map((o) => `<section><h3>${o.year} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a></section>`).join('')}${datedForms(place, locale, prefix)}</article>`

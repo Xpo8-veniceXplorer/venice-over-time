@@ -178,6 +178,41 @@ test('WebGL failure leaves dated observations and citations readable', async ({
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
 })
 
+for (const { path, heading, firstEdition, lastEdition, source } of [
+  { path: '/', heading: 'Timeline', firstEdition: '421 · legendary · The lagoon before Venice', lastEdition: 'Today · Modern map', source: 'Source' },
+  { path: '/it/', heading: 'Cronologia', firstEdition: '421 · data leggendaria · La laguna prima di Venezia', lastEdition: 'Oggi · Mappa moderna', source: 'Fonte' },
+]) {
+  test(`${heading} links all fourteen editions without JavaScript`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+    try {
+      const page = await context.newPage()
+      await page.goto(path)
+      await expect(page.locator('#app')).toBeHidden()
+      const timeline = page.locator('#reader').getByRole('navigation', { name: heading })
+      await expect(timeline.getByRole('heading', { level: 2 })).toBeVisible()
+      const ids = [
+        '421', 'c540', 'c700', 'c840', 'c1200', 'c1346', '1500',
+        'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
+      ]
+      const entries = timeline.getByRole('listitem')
+      await expect(entries).toHaveCount(ids.length)
+      for (const [index, id] of ids.entries()) {
+        const entry = entries.nth(index)
+        const edition = entry.getByRole('link').first()
+        await expect(edition).toBeVisible()
+        await expect(edition).toHaveJSProperty('href', new URL(`${path}?era=${id}`, baseURL).href)
+        await expect(entry.getByRole('link', { name: new RegExp(`^${source} · `) })).toHaveAttribute('href', /^https:\/\//)
+      }
+      await expect(timeline.getByRole('link', { name: lastEdition })).toBeVisible()
+      await timeline.getByRole('link', { name: firstEdition }).click()
+      await expect(page).toHaveURL(`${path}?era=421`)
+      await expect(timeline).toBeVisible()
+    } finally {
+      await context.close()
+    }
+  })
+}
+
 test('the Italian index preserves historic places, dates, and sources without JavaScript', async ({
   browser,
   baseURL,
@@ -243,16 +278,10 @@ test('the Italian index preserves historic places, dates, and sources without Ja
       'https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi',
     )
 
-    const earlyMap = torcello.getByRole('link', { name: 'Mappa · 421 · leggendario' })
+    const earlyMap = torcello.getByRole('link', { name: 'Mappa · 421 · data leggendaria' })
     await earlyMap.click()
     await expect(page).toHaveURL('/it/?view=flat&era=421&place=early-torcello')
     await expect(torcello).toBeVisible()
-    const dates = page.locator('#date option')
-    expect(await dates.evaluateAll((options) => options.map((option) => option.value))).toEqual([
-      '421', 'c540', 'c700', 'c840', 'c1200', 'c1346', '1500',
-      'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
-    ])
-    await expect(dates.first()).toHaveText('421 · leggendario · La laguna prima di Venezia')
   } finally {
     await context.close()
   }

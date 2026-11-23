@@ -9,7 +9,7 @@ test('the six early editions have localized reader metadata and source links', (
     const editions = earlyEditions(locale)
     assert.deepEqual(editions.map(({ id }) => id), earlyEditionIds)
     assert.deepEqual(editions.map(({ year }) => year), [421, 540, 700, 840, 1200, 1346])
-    assert.match(editions[0].label, locale === 'en' ? /legendary/ : /leggendario/)
+    assert.equal(editions[0].label, locale === 'en' ? '421 · legendary' : '421 · data leggendaria')
     for (const edition of editions) {
       assert.equal(edition.mode, 'early')
       for (const key of ['label', 'title', 'credit', 'rights', 'accuracy', 'depiction']) assert.ok(edition[key])
