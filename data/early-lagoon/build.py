@@ -52,10 +52,11 @@ def classify(surface, water):
 
 def edition(era, index, levels):
     low, working, high = levels
-    zones = [
-        (zone, en, it, refs, height[index] if isinstance(height, tuple) else height, Polygon(points))
-        for zone, en, it, refs, height, points in LAND_FORMS
-    ]
+    zones = []
+    for zone, en, it, refs, elevations, points in LAND_FORMS:
+        height = elevations[index] if isinstance(elevations, tuple) else elevations
+        if height is not None:
+            zones.append((zone, en, it, refs, height, Polygon(points)))
     zones.extend(
         (zone, en, it, refs, -1.35, channel_polygon(points, width))
         for zone, en, it, refs, dates, width, points in CHANNELS

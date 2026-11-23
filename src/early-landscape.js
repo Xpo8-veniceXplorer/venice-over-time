@@ -5,16 +5,23 @@ export const earlyLandscapeBounds = model.bounds
 export const earlyLandscapeSources = sources
 
 const waterDatum = 'm relative to 1897 Punta della Salute tide-gauge zero (ZMPS)'
-export const earlySeaLevels = Object.fromEntries(Object.entries(model.editions).map(([eraId, { levels }], index) => [
+const waterSources = {
+  '421': ['datum', 'central1999', 'north2025', 'north1983'],
+  c540: ['datum', 'central1999', 'north2017', 'north2025', 'north1983'],
+  c700: ['datum', 'central2017', 'north2017', 'north1983'],
+  c840: ['datum', 'central2017', 'north2017', 'north1983'],
+  c1200: ['datum', 'central1999', 'north1983'],
+  c1346: ['datum', 'central1999', 'north1983', 'stairs'],
+}
+export const earlySeaLevels = Object.fromEntries(Object.entries(model.editions).map(([eraId, { levels }]) => [
   eraId,
   {
     ...levels,
     datum: waterDatum,
-    sourceIds: ['datum', 'central1999', 'central2017', 'north2025', ...(index >= 4 ? ['stairs'] : [])],
+    sourceIds: waterSources[eraId],
   },
 ]))
 
-const scenarioIndex = { low: 0, working: 1, high: 2 }
 const grades = {
   position: 'C',
   footprint: 'D',
@@ -34,11 +41,12 @@ const grades = {
  * }>}
  */
 export function earlyLandscape(eraId, water = 'working') {
+  const scenario = water === 'low' ? 0 : water === 'high' ? 2 : 1
   const edition = Object.hasOwn(model.editions, eraId) ? model.editions[eraId] : null
   return {
     type: 'FeatureCollection',
     features: (edition?.features ?? []).map(({ geometry, classes, ...properties }) => {
-      const classification = classes[scenarioIndex[water] ?? scenarioIndex.working]
+      const classification = classes[scenario]
       const uncertain = classes[0] !== classes[2]
       return {
         type: 'Feature',
@@ -47,7 +55,7 @@ export function earlyLandscape(eraId, water = 'working') {
         properties: {
           ...properties,
           classification,
-          kind: water === 'working' && uncertain ? 'uncertain' : classification,
+          kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
           grades,
           basis: 'schematic',

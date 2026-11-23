@@ -13,3 +13,15 @@ Regenerate the checked-in output with Python and Shapely 2.1.2 installed in your
 ```sh
 python3 -B data/early-lagoon/build.py
 ```
+
+## Location controls and shoreline limits
+
+The Altinum rise surrounds the aerial survey’s known city centre and the anchors of the late Roman site packet. Its higher proxy value distinguishes the rise from adjacent mainland ground. The survey’s topographic relief belongs to its own reference frame. The landscape proxy height remains an authored value above the working water level.
+
+Torcello’s small first-millennium port cell follows the excavation vicinity, and its separate cathedral ground begins in the seventh-century edition. The surrounding low island and Sile delta retain their own surfaces. The partly contested walking horizon in the Torcello cores belongs to the survey’s sea-level reference frame. It constrains the qualitative placement without supplying a converted surface height. At San Francesco del Deserto the marsh island and the earlier palisaded north bank have distinct proxies. The early fifth-century −2.15 m estimate in Beltrame et al. refers to local sea level. The bank elevation remains schematic. The late edition adds a separate ground unit near the attested monastery.
+
+San Lorenzo di Ammiana sits on a small cell around the excavation locality in Gelichi and Moine, with the Piave proxy passing north of that cell. Its c. 540 surface expresses local inundation and possible reclamation. Sant’Ariano and La Cura follow the relative locations in Cottica et al., figure 1, with authored shorelines. The dated Lio Piccolo dry-bank cell follows the villa vicinity used by the northern site packet. Submerged Rigà evidence and the adjacent Treporti shoals retain separate interpretations.
+
+The Adriatic has a distinct zone seaward of the schematic barrier. It shares the channel/deep-water class with the basin. The San Nicolò and Sant’Erasmo openings retain approximate positions across all six dates. D’Alpaos discusses the later drawings used to suggest their c. 1346 arrangement. The Malamocco opening is a conjectural barrier break. Early mouth positions and shorelines at Treporti, Lio Maggiore and Albiola remain unresolved.
+
+Area and classification describe the base landscape. Scenario- and date-specific archaeology, structures and superseding surfaces in the separate site packets are outside that calculation. Local site footprint grades and render heights belong to those packets. The current edition water planes lack an independently calibrated spatial correction. Differences in source datum and proxy type leave an estimated 0.20–0.34 m unresolved comparison band in the research notes. The c. 1346 source list includes Camuffo et al. for comparison with observations beginning in 1350.

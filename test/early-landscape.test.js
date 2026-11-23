@@ -108,3 +108,39 @@ test('river corridors reflect the modelled Piave and Brenta chronology', () => {
   assert.ok(hasZone('c1346', 'sant-erasmo-inlet'))
   assert.ok(hasZone('c1346', 'san-nicolo-inlet'))
 })
+
+test('unknown water scenarios reproduce the working classifications and styling', () => {
+  const working = earlyLandscape('421')
+  for (const unknown of ['unrecognized', 'constructor', '__proto__']) {
+    assert.deepEqual(earlyLandscape('421', unknown), working)
+  }
+  assert.deepEqual(earlyLandscape('__proto__').features, [])
+})
+
+test('northern occupation anchors have local surfaces independently of the surrounding wet ground', () => {
+  const anchors = [
+    ['421', [12.3989, 45.5464], 'altinum', ['land', 'land', 'land']],
+    ['c540', [12.41924, 45.49862], 'torcello-port', ['land', 'land', 'mudflat']],
+    ['c700', [12.4193, 45.4982], 'torcello-cathedral-ground', ['land', 'land', 'marsh']],
+    ['c700', [12.4173, 45.4966], 'torcello-shore', ['land', 'marsh', 'mudflat']],
+    ['421', [12.417115, 45.47384], 'san-francesco-bank', ['land', 'land', 'mudflat']],
+    ['421', [12.4169, 45.4731], 'san-francesco-marsh', ['land', 'marsh', 'mudflat']],
+    ['c1346', [12.41717, 45.47359], 'san-francesco-monastery-ground', ['land', 'land', 'land']],
+    ['c540', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'marsh', 'mudflat']],
+    ['c840', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'marsh']],
+    ['c1200', [12.4375, 45.503056], 'costanziaco', ['land', 'land', 'land']],
+    ['c1200', [12.442, 45.5069], 'costanziaco-la-cura', ['land', 'land', 'land']],
+    ['421', [12.48277, 45.49303], 'lio-piccolo-bank', ['land', 'land', 'marsh']],
+    ['c700', [12.48277, 45.49303], 'treporti-flats', ['mudflat', 'mudflat', 'channel']],
+    ['421', [12.50, 45.37], 'adriatic', ['channel', 'channel', 'channel']],
+  ]
+  for (const [era, point, zone, expected] of anchors) {
+    const classifications = scenarios.map(scenario => {
+      const match = earlyLandscape(era, scenario).features.filter(({ geometry }) => includesPoint(geometry, point))
+      assert.equal(match.length, 1, zone)
+      assert.equal(match[0].properties.zone, zone)
+      return match[0].properties.classification
+    })
+    assert.deepEqual(classifications, expected, zone)
+  }
+})
