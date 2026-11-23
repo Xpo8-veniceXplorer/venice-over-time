@@ -16,6 +16,43 @@ const sanGiacomoSource = {
   url: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto',
 }
 
+const northernPlaceRecords = {
+  'early-altinum': {
+    '421': 'altinum-episcopal-church-site',
+    c540: 'altinum-episcopal-church',
+    c700: 'altinum-episcopal-spoliation',
+  },
+  'early-torcello': {
+    '421': 'torcello-late-roman-occupation',
+    c540: 'torcello-port-warehouse',
+    c700: 'torcello-cathedral-first',
+    c840: 'torcello-cathedral-first',
+    c1200: 'torcello-cathedral-orseolo',
+    c1346: 'torcello-cathedral-orseolo',
+  },
+  'early-ammiana': {
+    '421': 'ammiana-late-roman-villa',
+    c540: 'ammiana-reclamation',
+    c700: 'ammiana-cemetery',
+    c840: 'ammiana-cemetery',
+    c1200: 'ammiana-benedictine-site',
+    c1346: 'ammiana-benedictine-site',
+  },
+  'early-lio-piccolo': {
+    '421': 'lio-piccolo-timber-building',
+    c540: 'lio-piccolo-brick-courtyard',
+  },
+  'early-san-francesco-del-deserto': {
+    '421': 'san-francesco-north-bank-palisades',
+    c540: 'san-francesco-north-bank-palisades-uncertain',
+    c1346: 'san-francesco-minorite-site',
+  },
+  'early-murano': {
+    c1200: 'medieval-murano-donato-ground',
+    c1346: 'medieval-murano-donato-ground',
+  },
+}
+
 const localized = (value, locale) => typeof value === 'string' ? value : value?.[locale] || ''
 const sourceLink = (source, locale) =>
   `<a href="${h(source.url)}" target="_blank" rel="noopener">${h(localized(source.title, locale))}</a>`
@@ -98,8 +135,11 @@ export function earlyStory(era, place, observation, state, locale, terrainHref) 
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const showScene = oldAnchor || (legend && place.id === 'ponte-di-rialto')
+  const id = northernPlaceRecords[place.id]?.[era.id]
+  const record = id && earlySiteRecord(id, era.id, state.reading)
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
-    <a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>`
+    <a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>
+    ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `<section class="story-card"><div class="story-copy">

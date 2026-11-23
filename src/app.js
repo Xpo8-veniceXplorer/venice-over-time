@@ -544,6 +544,7 @@ document.addEventListener('click', (event) => {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
   }
+  if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature)
   if (button.hasAttribute('data-review')) {
     if (findEra().mode === 'early') return openEarlyReview()
     $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)

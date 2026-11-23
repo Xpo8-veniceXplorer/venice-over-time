@@ -3,7 +3,7 @@ import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
-import { earlyEditionNotes, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
+import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, readState } from '../src/state.js'
 import { escape } from '../src/template.js'
@@ -21,6 +21,49 @@ test('the reading selector shows each first church interpretation and its citati
       assert.ok(markup.includes(`value="${reading}" selected`))
       assert.ok(markup.includes(`<p id="early-reading-note">${escape(properties.note[locale])}</p>`))
       for (const id of properties.sourceIds) assert.ok(markup.includes(`href="${escape(sources[id].url)}"`))
+    }
+  }
+})
+
+test('northern place notes open the edition’s archaeological record and retain the report link', () => {
+  const cases = [
+    ['altinum', ['altinum-episcopal-church-site', 'altinum-episcopal-church', 'altinum-episcopal-spoliation']],
+    ['torcello', ['torcello-late-roman-occupation', 'torcello-port-warehouse', 'torcello-cathedral-first',
+      'torcello-cathedral-first', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo']],
+    ['ammiana', ['ammiana-late-roman-villa', 'ammiana-reclamation', 'ammiana-cemetery',
+      'ammiana-cemetery', 'ammiana-benedictine-site', 'ammiana-benedictine-site']],
+    ['lio-piccolo', ['lio-piccolo-timber-building', 'lio-piccolo-brick-courtyard']],
+    ['san-francesco-del-deserto', ['san-francesco-north-bank-palisades', 'san-francesco-north-bank-palisades-uncertain',
+      null, null, null, 'san-francesco-minorite-site']],
+    ['murano', [null, null, null, null, 'medieval-murano-donato-ground', 'medieval-murano-donato-ground']],
+    ['equilo', []],
+    ['cittanova', []],
+  ]
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const early = eras.filter(era => era.mode === 'early')
+    for (const [placeName, records] of cases) {
+      for (const [index, era] of early.entries()) {
+        const placeId = 'early-' + placeName
+        const place = placeForEra(era, placeId, locale)
+        if (!place) {
+          assert.ok(!records[index])
+          continue
+        }
+        const state = readState(`?era=${era.id}&place=${placeId}`, eras, allPlaces)
+        const observation = nearestObservation(place, era.year)
+        const markup = earlyStory(era, place, observation, state, locale, '/')
+        assert.ok(markup.includes(`class="citation" href="${escape(observation.url)}"`))
+        const id = records[index]
+        assert.equal(markup.match(/data-review-feature="([^"]+)"/)?.[1], id || undefined, `${placeId}, ${era.id}`)
+        if (!id) continue
+
+        const { properties, sources } = earlySiteRecord(id, era.id, state.reading)
+        const review = earlyReview(era, state, locale, id)
+        assert.ok(review.includes(`value="${id}" selected`))
+        assert.ok(review.includes(`<p>${escape(properties.note[locale])}</p>`))
+        for (const sourceId of properties.sourceIds) assert.ok(review.includes(`href="${escape(sources[sourceId].url)}"`))
+      }
     }
   }
 })
