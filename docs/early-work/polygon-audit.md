@@ -13,7 +13,7 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | 421 · legendary | 12 / 12 | 0 | 12 | 56 | 14 / 18 / 8 / 16 | 37 / 147.46 km² |
 | c. 540 | 15 / 17 | 0 | 14 | 60 | 15 / 18 / 16 / 11 | 39 / 145.02 km² |
 | c. 700 | 10 / 12 | 0 | 8 | 59 | 15 / 14 / 13 / 17 | 38 / 145.02 km² |
-| c. 840 | 17 / 21 | 5 | 7 | 59 | 15 / 12 / 12 / 20 | 35 / 144.37 km² |
+| c. 840 | 17 / 21 | 5 | 7 | 61 | 17 / 17 / 6 / 21 | 34 / 143.90 km² |
 
 All four editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². An independent Shapely 2.2 check found all four terrain unions equal to the scene rectangle with no positive-area overlap and validated the site and terrain polygon topology. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)
 
