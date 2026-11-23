@@ -16,7 +16,7 @@ const ordinaryNotes = [
   bi('Ordinary forms use modern outlines. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
   bi('Ordinary forms use modern outlines. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
   bi('Ordinary forms use modern outlines. Landsat supports broad land extent. Building outlines and heights need near-date aerial checks.', 'Le forme ordinarie usano sagome moderne. Landsat documenta l’estensione generale delle terre. Edifici e altezze richiedono verifiche su riprese prossime alla data.'),
-  bi('Ordinary forms use OpenStreetMap. The published footprint, roof and height require individual survey and provenance checks.', 'Le forme ordinarie usano OpenStreetMap. Sagoma, copertura e altezza richiedono verifiche puntuali del rilievo e della provenienza.'),
+  bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
 
 /** @param {string} eraId @param {string} id */
@@ -58,7 +58,7 @@ export function featureEvidence(eraId, id) {
   }
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
-      edition === 7 ? ['today'] : ['today', eraId], ordinaryNotes[edition], [])
+      edition === 7 ? ['today', 'arpav-ctrn-edifici'] : ['today', eraId], ordinaryNotes[edition], [])
   }
   if (id === 'modern-water') {
     return entry(id, null, 'proxy', bi('Base water and shoreline', 'Acque e linea di riva di base'), 'CCCCCC',
@@ -106,6 +106,16 @@ const candidateIds = [
 // Published attestations are empty until review records are supplied. Pending
 // material remains visible in every row of the public inventory.
 export const reviewStages = ['research', 'artist', 'editor', 'specialist', 'italian']
+function documentedReview(record) {
+  if (!record) return pendingReview()
+  if (!['passed', 'corrections-required'].includes(record.status) ||
+    ![record.reviewer, record.record].every(field => typeof field === 'string' && field.trim()) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || !Number.isFinite(Date.parse(record.date)) ||
+    new Date(record.date).toISOString().slice(0,10) !== record.date) {
+    throw new Error('A review decision requires its reviewer, date and evidence record')
+  }
+  return record
+}
 const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
 export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
   evidenceEditionIds.map((eraId, index) => {
@@ -119,7 +129,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const sourceIds = [...new Set([...geometry.sourceIds,
       ...[...detailed, ...relatedRevisions].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     const recorded = reviewRecords[`${areaId}/${eraId}`]
-    const review = Object.fromEntries(reviewStages.map((stage) => [stage, recorded?.[stage] ?? pendingReview()]))
+    const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
     return {
       area: name, areaId, eraId, extent, owner: name,
       status: Object.values(review).every(({ status }) => status === 'passed') ? 'reviewed' : 'open',

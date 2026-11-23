@@ -3,7 +3,7 @@ import { URL } from 'node:url'
 import { GeoJSONVT } from '@maplibre/geojson-vt'
 import { fromGeojsonVt } from '@maplibre/vt-pbf'
 import { districtTraceBounds as bounds } from '../src/district-tracings.js'
-import { productionAreas, evidenceAttributes } from '../src/city-evidence.js'
+import { productionAreas, evidenceAttributes, coverageRows, evidenceSources, evidenceEditionIds } from '../src/city-evidence.js'
 
 const sourceDir = new URL('../data/district-work/', import.meta.url)
 const world = [-180, -85, 180, 85]
@@ -61,6 +61,12 @@ export function traceAssets(districts) {
   }
   for (const [area, catalog] of catalogs) assets.set(area + '.json', JSON.stringify(catalog))
   assets.set('index.json', JSON.stringify(index))
+  const rows = coverageRows.map(row => {
+    const edition = evidenceEditionIds.indexOf(row.eraId)
+    const traces = index.filter(f => f.area === row.areaId && f.first <= edition && edition <= f.last)
+    return { ...row, traceRecord: traces.length ? row.areaId + '.json' : null, tracedFeatures: traces.map(f => f.id) }
+  })
+  assets.set('coverage.json', JSON.stringify({sources:evidenceSources, rows}))
   const tiles = new GeoJSONVT({type: 'FeatureCollection', features}, { maxZoom: 15, extent: 4096, tolerance: 0.5 })
   for (let z = 11; z <= 15; z++) {
     const [left, bottom] = project(bounds[0], bounds[1], z)

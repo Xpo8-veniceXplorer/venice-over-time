@@ -8,6 +8,7 @@ const words = {
   en: {
     tracings: 'Period tracings', traceNote: 'Preliminary outlines traced from dated sources. Select a shape to inspect it.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
+    inventory: 'Download the 56 area–edition records',
     noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
     title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
     attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
@@ -27,6 +28,7 @@ const words = {
   it: {
     tracings: 'Tracciati storici', traceNote: 'Sagome preliminari ricavate da fonti datate. Seleziona una forma per esaminarla.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
+    inventory: 'Scarica le 56 schede zona–edizione',
     noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
     title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
     attrs: ['Posizione', 'Pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
@@ -97,7 +99,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <p class="grade-legend">${gradeLegend(locale)}</p>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale)}
-    <details><summary>${h(t.coverage)} · ${h(era.label)}</summary>${rows.map(row =>
+    <details><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="/district-tracings/coverage.json" download>${h(t.inventory)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>
         <p>${h(t.approvals)} · ${h(row.review.specialist.status === 'pending' ? t.pending : row.review.specialist.status)}</p>
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
