@@ -1,3 +1,5 @@
+import { resolve } from 'node:path'
+import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
 import { validateCatalog } from './scripts/validate.js'
@@ -9,6 +11,9 @@ export default defineConfig({
       name: 'pocket-static-pages',
       buildStart() {
         validateCatalog(editions('en'), places)
+      },
+      async writeBundle(options) {
+        await writeManifest(resolve(options.dir))
       },
       transformIndexHtml(html, context) {
         const locale = context.path.startsWith('/it/') ? 'it' : 'en'
