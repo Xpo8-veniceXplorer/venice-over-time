@@ -35,5 +35,5 @@ export function createEngravingLayer({ eraId, grade, reading }) {
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
   const landmarks = [...earlyDucalLandmarks(eraId, reading), ...earlyAltinumLandmarks(features)]
-  return engraveLandmarks(landmarks, grades ? id => grades.get(id) ?? 'D' : undefined)
+  return engraveLandmarks(landmarks, grades ? id => grades.get(id) ?? 'D' : undefined, eraId)
 }

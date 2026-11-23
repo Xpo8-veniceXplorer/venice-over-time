@@ -1,3 +1,4 @@
+import { appearanceFor, periodMaterials } from './period-materials.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle } from './review-style.js'
@@ -5,11 +6,11 @@ import { releasePath } from './release-path.js'
 import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-const water = '#b5c5bc'
-const land = '#f1ddb5'
+const water = '#709b98'
+const land = '#c6bcab'
 const shore = '#637a6d'
-const road = '#d6c29a'
-const garden = '#b9b78c'
+const road = '#b1a99c'
+const garden = '#829264'
 const reclamation = '#d8c89a'
 
 /**
@@ -21,6 +22,8 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
   const id = typeof era === 'string' ? era : era.id
   const edition = Math.max(0, editions.indexOf(id))
   const { sources } = modernStyle()
+  const appearance = appearanceFor(id)
+  const roofColour = periodMaterials[appearance.roof.value].baseColor
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */
@@ -28,7 +31,6 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
     version: 8,
-    sprite: location.origin + releasePath('/engraving/sprite'),
     sources: {
       ...sources,
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
@@ -54,13 +56,6 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         source: 'venice',
         'source-layer': 'water',
         paint: { 'fill-color': water, 'fill-outline-color': shore },
-      },
-      {
-        id: 'city-water-ink',
-        type: 'fill',
-        source: 'venice',
-        'source-layer': 'water',
-        paint: { 'fill-pattern': 'engraving-water' },
       },
       {
         id: 'city-quays',
@@ -89,14 +84,6 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         source: 'revisions',
         filter: ['all', surfaces, ['==', ['get', 'kind'], 'water']],
         paint: { 'fill-color': water, 'fill-antialias': false },
-      },
-      // Paint old shoreline additions over the hatching, including small reclaimed islets.
-      {
-        id: 'city-historic-water-ink',
-        type: 'fill',
-        source: 'revisions',
-        filter: ['all', surfaces, ['==', ['get', 'kind'], 'water']],
-        paint: { 'fill-pattern': 'engraving-water' },
       },
       {
         id: 'city-raised-ground',
@@ -133,7 +120,7 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         source: 'revisions',
         filter: ['all', dated, ['==', ['get', 'kind'], 'street']],
         paint: {
-          'line-color': '#f9e8c6',
+          'line-color': '#c9c0af',
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1, 18, 7],
         },
       },
@@ -156,8 +143,7 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'wall']],
         paint: {
-          'fill-extrusion-pattern': ['match', ['get', 'tone'],
-            0, 'engraving-wall-ivory', 2, 'engraving-wall-ochre', 4, 'engraving-wall-ochre', 'engraving-wall'],
+          'fill-extrusion-color': appearance.colour.value,
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-vertical-gradient': false,
         },
@@ -169,7 +155,7 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'roof']],
         paint: {
-          'fill-extrusion-pattern': 'engraving-roof',
+          'fill-extrusion-color': roofColour,
           'fill-extrusion-height': ['step', ['zoom'], ['get', 'height'], 15, ['+', ['get', 'base'], 0.04]],
           'fill-extrusion-base': ['get', 'base'],
           'fill-extrusion-vertical-gradient': false,
@@ -184,7 +170,7 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         minzoom: 14.5,
         maxzoom: 15,
         paint: {
-          'fill-extrusion-color': '#a77b55',
+          'fill-extrusion-color': roofColour,
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['get', 'base'],
         },

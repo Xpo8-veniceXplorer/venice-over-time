@@ -2,12 +2,12 @@ import maplibregl from 'maplibre-gl'
 import {
   BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
+import { appearanceFor, periodMaterials } from './period-materials.js'
 import { evidenceEditionIds } from './city-evidence.js'
 import { releasePath } from './release-path.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
-const roofTones = ['#b78360', '#ad7657', '#c1906a', '#b3805b', '#bd865f', '#c49671'].map(hex => new Color(hex))
 
 /** @typedef {[string, number, number, number, number, number, number]} Chunk */
 /** @typedef {[number, number, number, number[], number[]]} RoofBatch */
@@ -49,9 +49,10 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const positions = []
   const colors = []
   const ridges = []
-  for (const [first, last, tone, vertices, lines] of batches) {
+  const roof = appearanceFor(evidenceEditionIds[edition]).roof.value
+  const color = new Color(periodMaterials[roof].baseColor)
+  for (const [first, last, , vertices, lines] of batches) {
     if (edition < first || edition > last) continue
-    const color = roofTones[tone]
     for (let i = 0; i < vertices.length; i += 9) {
       const ax = vertices[i + 3] - vertices[i]
       const ay = vertices[i + 4] - vertices[i + 1]
@@ -64,11 +65,8 @@ export function roofscapeBuffers(batches, edition, quantization) {
       const nz = ax * by - ay * bx
       const norm = Math.hypot(nx, ny, nz)
       if (!norm) continue
-      // Slopes facing the northwest key are left lighter, and fascia is ink-dark.
-      const facing = (-0.66 * nx + 0.53 * ny) / norm
-      const shadow = nz === 0 ? 0.55 : 0.79 + 0.40 * facing
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)
-      for (let j = 0; j < 3; j++) colors.push(color.r * shadow, color.g * shadow, color.b * shadow)
+      for (let j = 0; j < 3; j++) colors.push(color.r, color.g, color.b)
     }
     for (const coordinate of lines) ridges.push(coordinate / quantization)
   }
@@ -93,7 +91,7 @@ function chunkGroup(buffers, material, lineMaterial) {
 }
 
 /**
- * Add ordinary pitched roofs to the existing engraved Three scene.
+ * Add ordinary pitched roofs to the lit Three scene.
  * @param {import('maplibre-gl').Map} map
  * @param {import('three').Scene} scene
  * @param {string} eraId
@@ -106,7 +104,8 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
   const edition = evidenceEditionIds.indexOf(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
   engrave?.(material)
-  const ridgeMaterial = new LineBasicMaterial({ color: '#624632', opacity: 0.62, transparent: true })
+  const roofFinish = periodMaterials[appearanceFor(eraId).roof.value]
+  const ridgeMaterial = new LineBasicMaterial({ color: roofFinish.baseColor, opacity: 0.45, transparent: true })
   /** @type {Map<string, Group>} */
   const mounted = new Map()
   let sequence = 0

@@ -171,11 +171,15 @@ export function mountMap(
       const landscape = site ? undefined : features.find(feature => feature.properties.id)
       if (site) onInspect('early-site', { id: site.properties.id })
       else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
-    } else if (city && inspection) {
+    } else if (city) {
+      if (!inspection) {
+        const landmark = engravingLayer?.pickLandmark(event.point, primary.getCanvas())
+        if (landmark) return onInspect('city-landmark', { id: landmark })
+      }
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
-        : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
+        : !inspection ? ['city-buildings'] : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
       ).filter(id => primary.getLayer(id))
       if (!layers.length) return
       const feature = primary.queryRenderedFeatures(event.point, { layers })[0]
