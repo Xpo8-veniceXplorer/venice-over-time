@@ -1,3 +1,4 @@
+import { detailedSiteIds, featureEvidence } from './city-evidence.js'
 import { copy } from './copy.js'
 import { editions, places } from './catalog.js'
 
@@ -30,6 +31,18 @@ export function thumbnail(era) {
     return '<img alt="" loading="lazy" src="' + escape(era.thumbnail) + '">'
   return illustration(era.mode === 'today' ? 'th-today' : 'th-1729')
 }
+function datedForms(place, locale) {
+  if (!detailedSiteIds.includes(place.id)) return ''
+  const it = locale === 'it'
+  return `<details><summary>${it ? 'Forme ricostruite e gradi' : 'Reconstructed forms and grades'}</summary><ul>${editions(locale).map(era => {
+    const record = featureEvidence(era.id, place.id)
+    const attributes = Object.values(record.attributes)
+    const labels = it ? ['Posizione','Pianta','Altezza','Tetto','Aspetto','Data'] : ['Position','Footprint','Height','Roof','Appearance','Date']
+    const href = (it ? '/it/' : '/') + '?view=3d&amp;era=' + era.id + '&amp;place=' + place.id
+    return `<li><a href="${href}">${escape(era.label)}</a> · ${escape(record.form[locale])}<br><small>${attributes.map((a,i) => labels[i] + ' ' + a.grade).join(' · ')}</small></li>`
+  }).join('')}</ul></details>`
+}
+
 export function reader(locale) {
   const t = copy[locale]
   return `<section id="reader" tabindex="-1"><header><div><h1>${t.all}</h1><p>${t.indexNote}</p></div><a href="#app">${t.return}</a></header>
@@ -38,7 +51,7 @@ export function reader(locale) {
         (
           place,
         ) => `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
-    ${place.observations.map((o) => `<section><h3>${o.year} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a></section>`).join('')}</article>`,
+    ${place.observations.map((o) => `<section><h3>${o.year} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a></section>`).join('')}${datedForms(place, locale)}</article>`,
       )
       .join('')}</div>
     <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p></section>`
@@ -66,7 +79,7 @@ export function shell(locale) {
       <aside id="detail" class="card"><button id="peek" aria-expanded="false"></button><div id="story"></div></aside>
       <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
-      <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit"><span>${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></div>
+      <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit"><span id="regional-credit" hidden><a href="https://gaia.arpa.veneto.it/layers/geonode:v_edifici">CTRN · ARPA Veneto</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · </span><span>${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></div>
     </main>
     <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label></div>
       <div class="rail"><button id="prev" class="step" aria-label="${t.prev}">${icon('cl')}</button><div id="chips">${eras.map((era) => `<button class="chip" data-era="${escape(era.id)}"><span class="chip-image">${thumbnail(era)}</span><span class="chip-type"><b>${escape(era.label)}</b><small>${escape(era.title)}</small></span></button>`).join('')}</div>

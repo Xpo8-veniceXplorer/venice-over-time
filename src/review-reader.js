@@ -13,6 +13,7 @@ const words = {
     sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
     approvals: 'Specialist review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
     route: 'Follow the Grand Canal and lagoon', go: 'Go to view', record: 'Feature record',
+    measured: 'The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric. The survey date of this building and continuity to this edition remain uncertain.',
     inspector: 'Select a parcel to read its record. The 1808 survey is visible at zoom 14 and closer.',
     evidence: 'Inspect a building or water feature on the map for its record.',
     candidate: 'Sources awaiting verification', survey: 'Values from the regional survey in metres (base / eaves / height)',
@@ -28,6 +29,7 @@ const words = {
     sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
     approvals: 'Revisione specialistica', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
     route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
+    measured: 'L’atlante usa la pianta e la quota di gronda regionali dove coincidono con il tessuto cartografato moderno. Restano da verificare la data del rilievo del singolo edificio e la sua continuità fino a questa edizione.',
     inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
     evidence: 'Seleziona un edificio o un elemento idrografico sulla mappa per leggerne la scheda.',
     candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (base / gronda / altezza)',
@@ -60,20 +62,22 @@ export function cadastreCredit() {
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
   const t = words[locale]
-  const f = featureEvidence(eraId, featureId)
+  const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
+  const measured = Boolean(properties.height_source_id)
   if (!f) return ''
   return `<h3>${h(f.form[locale])}</h3>
-    <p>${h(f.note[locale])}</p>
-    <p class="record-id">${h(eraId)} / ${h(properties.id || f.id)}</p>
+    <p>${h(measured ? t.measured : f.note[locale])}</p>
+    <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const grade = attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade
-      const attrSources = properties.height_source_id && attr === 'height' ? [properties.height_source] : f.attributes[attr].sourceIds
-      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
+      const regional = measured && ['height','position','footprint'].includes(attr)
+      const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
     }).join('')}</dl>
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
       `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
-    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(f.sourceIds, locale)}</ul></details>`
+    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`
 }
 
 export function reviewPanel(era, place, places, inspection, locale) {

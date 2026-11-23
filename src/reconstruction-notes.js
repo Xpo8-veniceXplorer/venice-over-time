@@ -30,8 +30,8 @@ const editionNotes = {
     it: 'L’immagine Landsat documenta la forma della città e della laguna a 30 m per pixel. Il ponte in legno dell’Accademia era in uso e il ponte della Costituzione doveva ancora aprire.',
   },
   today: {
-    en: 'Today’s city follows OpenStreetMap footprints. The Constitution Bridge joins Piazzale Roma to the railway station.',
-    it: 'La città di oggi segue le sagome in pianta di OpenStreetMap. Il ponte della Costituzione collega Piazzale Roma alla stazione ferroviaria.',
+    en: 'Today’s city combines regional building surveys with OpenStreetMap. Survey outlines are clipped to the modeled area and the atlas reuses recorded eaves heights where supported. The Constitution Bridge joins Piazzale Roma to the railway station.',
+    it: 'La città odierna combina i rilievi edilizi regionali con OpenStreetMap. Le sagome rilevate sono ritagliate entro l’area modellata e si riutilizzano le quote di gronda documentate. Il ponte della Costituzione collega Piazzale Roma alla stazione ferroviaria.',
   },
 }
 
@@ -171,7 +171,7 @@ export function reconstructionNotes(eraId, placeId, locale) {
   const sourceEdition = landmark?.sourceYear === 1500 ? supportedEditions[0] : era
   return {
     edition: editionNotes[era.id][language],
-    place: landmark?.[language] ?? estimatedContext[language],
+    place: landmark?.[language] ?? (era.id === 'today' ? editionNotes.today[language] : estimatedContext[language]),
     url: source?.url ?? sourceEdition.url,
     credit: source?.source ?? sourceEdition.credit,
   }

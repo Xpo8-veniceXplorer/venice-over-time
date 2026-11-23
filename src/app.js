@@ -264,6 +264,7 @@ function refresh() {
   $('survey-credit').title =
     (locale === 'it' ? era.accuracyIt : era.accuracy) || era.title
   const inspect = city && state.inspection
+  $('regional-credit').hidden = !city || era.id !== 'today' || inspect === 'cadastre'
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
