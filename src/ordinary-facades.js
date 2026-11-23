@@ -322,17 +322,17 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let loadedTiles = ''
 
   function removeMesh() {
-    if (!mesh) return
+    if (!mesh) return false
     scene.remove(mesh)
     mesh.geometry.dispose()
     mesh = undefined
-    map.triggerRepaint()
+    return true
   }
 
   function update() {
     if (!fade.value || !map.getSource('buildings')) {
       loadedTiles = ''
-      removeMesh()
+      if (removeMesh()) map.triggerRepaint()
       return
     }
     const bounds = map.getBounds()
@@ -350,7 +350,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     const signature = [...new Set(canonical.map(({ tile }) => `${tile.x}/${tile.y}`))].sort().join(',')
     if (signature === loadedTiles) return
     loadedTiles = signature
-    removeMesh()
+    if (removeMesh()) map.triggerRepaint()
     const geometry = wallGeometry(canonical, eraId, period, origin, scale, appearanceFor)
     if (!geometry) return
     mesh = new Mesh(geometry, material)
@@ -378,6 +378,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     map.off('moveend', update)
     map.off('zoom', zoom)
     map.off('sourcedata', sourceData)
+    // Context loss invalidates the style after this cleanup runs.
     removeMesh()
     material.dispose()
   }
