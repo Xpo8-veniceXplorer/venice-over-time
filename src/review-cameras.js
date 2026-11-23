@@ -20,6 +20,10 @@ export function reviewCamera(place, approach) {
     'il-redentore': 16.9,
     'ponte-delle-guglie': 18,
   }[place.id] ?? 17.5
+  // From the piazza, the Campanile's plinth clears the foreground roofs.
+  if (place.id === 'campanile-di-san-marco' && approach === 'first') {
+    return {center: sceneLocation(place), zoom: closeZoom, pitch: 45, bearing: 65}
+  }
   return {
     center: reclamation ? [12.31625, 45.4269] : sceneLocation(place),
     zoom: approach === 'route' ? Number(route?.[1] ?? 16) : closeZoom,
