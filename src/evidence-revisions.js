@@ -156,9 +156,16 @@ for (const { properties } of fishMarket.features) {
   registry[id] = { area: fishMarket.area, first, last, label, sourceIds, note, grades, events: [] }
 }
 
+const rivaMosaic = addReference('aima-riva-mosaic', 'San Zaccaria · AIMA orthophoto mosaic', 'AIMA · MASE Geoportale Nazionale',
+  'https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&bbox=12.3414978%2C45.4289550%2C12.3493127%2C45.4339905&width=1221&height=1119&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32', {
+    title: bi('San Zaccaria · AIMA orthophoto mosaic', 'San Zaccaria · mosaico di ortofoto AIMA'),
+    record: 'OI.ORTOIMMAGINI.1994.32', acquisition: 'inspected',
+    rights: bi('WMS visual comparison. Frame redistribution terms remain unconfirmed.',
+      'Confronto visivo tramite WMS. Le condizioni per la ridistribuzione dei fotogrammi restano da verificare.'),
+  })
 for (const [id, { area, first, last, way, label, note }] of Object.entries(ferryPiers)) {
   const source = addReference('osm-way-' + way.split('/')[0], label.en, 'OpenStreetMap contributors',
     'https://www.openstreetmap.org/way/' + way, { title: label, rights: bi('ODbL 1.0', 'ODbL 1.0'), acquisition: 'inspected' })
-  const sourceIds = first === 6 ? ['mase-orthophoto-1994-1998', source] : [source, 'today']
+  const sourceIds = first === 6 ? [rivaMosaic, source] : [source, 'today']
   modeledVolumes[id] = revision(area, first, last, label.en, label.it, sourceIds, [], note)
 }

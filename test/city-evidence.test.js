@@ -152,3 +152,18 @@ test('sheet residuals use separate check points and report the nearest-rank p90 
   assert.equal(result.status, 'outside-target')
   assert.throws(() => sheetResiduals({ sheetId: 'synthetic test', fitIds, checkPoints: [{ ...checkPoints[0], id: fitIds[0] }] }), /non-independent/)
 })
+
+test('the two Riva piers cite their mosaic crop and distinguish nearby flight dates from site dates', () => {
+  for (const [id, distance] of [['osm-19269730-0d122d1c31d0507a', 78], ['osm-1388002230-a86c8f2c25ac6043', 10]]) {
+    const pier = featureEvidence('1997', id)
+    assert.ok(pier.note.en.includes(distance + ' m'))
+    assert.ok(pier.note.it.includes(distance + ' m'))
+    assert.match(pier.note.en, /frame at this pier is unverified/)
+    assert.match(pier.note.it, /fotogramma in corrispondenza del pontile resta da verificare/)
+    const urls = pier.attributes.date.sourceIds.map(key => new URL(evidenceSources[key].url))
+    const crop = urls.find(url => url.searchParams.get('request') === 'GetMap')
+    assert.equal(crop?.searchParams.get('layers'), 'OI.ORTOIMMAGINI.1994.32')
+    assert.equal(crop.searchParams.get('bbox'), '12.3414978,45.4289550,12.3493127,45.4339905')
+    assert.ok(urls.some(url => url.hostname === 'www.openstreetmap.org'))
+  }
+})
