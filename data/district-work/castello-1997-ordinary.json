@@ -1,0 +1,122 @@
+{
+  "area": "castello",
+  "sources": {
+    "aima-1996-local": {
+      "title": "MASE AIMA frame 128130w, August 1996",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&bbox=12.3541113%2C45.4285355%2C12.3625875%2C45.4343295&width=1324&height=1288&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+      "rights": "Visual corroboration. WMS image redistribution rights unresolved."
+    },
+    "mase-2012-local": {
+      "title": "MASE colour orthophoto 128130w, 30 May 2012",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&bbox=12.3541113%2C45.4285355%2C12.3625875%2C45.4343295&width=1324&height=1288&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
+      "rights": "Visual corroboration. WMS image redistribution rights unresolved."
+    },
+    "arpav-edifici-local": {
+      "title": "ARPAV Edifici (CTRN), cached Venice extract",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "Edifici (CTRN), ARPA Veneto, CC BY 3.0. Comparison only. The individual acquisition dates are unknown."
+    },
+    "osm-138802451-v4": {
+      "title": "OpenStreetMap way 138802451 v4",
+      "url": "https://www.openstreetmap.org/way/138802451/history/4",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors. Node coordinates from the pinned map response."
+    },
+    "osm-138802804-v4": {
+      "title": "OpenStreetMap way 138802804 v4",
+      "url": "https://www.openstreetmap.org/way/138802804/history/4",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors. Node coordinates from the pinned map response."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3569318,
+                45.4318053
+              ],
+              [
+                12.356948,
+                45.4315371
+              ],
+              [
+                12.3568218,
+                45.4315333
+              ],
+              [
+                12.3568042,
+                45.4318019
+              ],
+              [
+                12.3569318,
+                45.4318053
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3571188,
+                45.4318111
+              ],
+              [
+                12.3571349,
+                45.4315428
+              ],
+              [
+                12.3570075,
+                45.4315385
+              ],
+              [
+                12.3569911,
+                45.4318074
+              ],
+              [
+                12.3571188,
+                45.4318111
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-ramo-terzo-correr-ordinary-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Two rows north of Ramo Terzo Correr",
+          "it": "Due file di edifici a nord di Ramo Terzo Correr"
+        },
+        "note": {
+          "en": "Two rectangular rows flank Calle Giovanni Battista Tiepolo between Ramo Secondo Correra and Ramo Terzo Correr, north of Secco Marina. Their roof masses and the gap between them appear in August 1996 and May 2012. The two modern OpenStreetMap building rings approximate the 1997 ground footprints. Roof overhang, relief displacement and shadows limit the comparison. Heights, roof geometry and individual property lines are unassigned.",
+          "it": "Due file rettangolari di edifici ai lati di Calle Giovanni Battista Tiepolo, tra Ramo Secondo Correra e Ramo Terzo Correr, si trovano a nord di Secco Marina. Le coperture e la calle che le separa sono visibili nell’agosto 1996 e nel maggio 2012. I due perimetri odierni di OpenStreetMap approssimano le sagome a terra del 1997. Gli aggetti di gronda, lo spostamento apparente dovuto all’altezza degli edifici e le ombre limitano il confronto. Restano indeterminati l’altezza, la geometria delle coperture e i confini delle singole proprietà."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "osm-138802451-v4",
+          "osm-138802804-v4",
+          "aima-1996-local",
+          "mase-2012-local",
+          "arpav-edifici-local"
+        ],
+        "geometrySourceIds": [
+          "osm-138802451-v4",
+          "osm-138802804-v4"
+        ]
+      }
+    }
+  ]
+}
