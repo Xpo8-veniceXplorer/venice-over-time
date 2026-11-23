@@ -10,6 +10,7 @@ from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
 from landforms import BOUNDS, CHANNELS, LAND_FORMS, LEVELS
+from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
 EARTH_RADIUS_M = 6371008.8
 METRES_PER_DEGREE = math.pi * EARTH_RADIUS_M / 180
@@ -53,13 +54,17 @@ def classify(surface, water):
 def edition(era, index, levels):
     low, working, high = levels
     zones = []
-    for zone, en, it, refs, elevations, points in LAND_FORMS:
-        height = elevations[index] if isinstance(elevations, tuple) else elevations
+    reference = era == "1500"
+    landforms = LAND_FORMS + REFERENCE_LANDFORMS if reference else LAND_FORMS
+    for zone, en, it, refs, elevations, points in landforms:
+        if reference and zone in REFERENCE_REPLACEMENTS:
+            continue
+        height = elevations[min(index, len(elevations) - 1)] if isinstance(elevations, tuple) else elevations
         if height is not None:
             zones.append((zone, en, it, refs, height, Polygon(points)))
     zones.extend(
         (zone, en, it, refs, -1.35, channel_polygon(points, width))
-        for zone, en, it, refs, dates, width, points in CHANNELS
+        for zone, en, it, refs, dates, width, points in CHANNELS + REFERENCE_CHANNELS
         if era in dates.split()
     )
     clipped = []

@@ -8,6 +8,7 @@ LEVELS = {
     "c840": (-1.6, -1.35, -0.8),
     "c1200": (-1.1, -0.95, -0.6),
     "c1346": (-1.1, -0.8, -0.5),
+    "1500": (-0.8, -0.65, -0.45),
 }
 
 # Lower-priority zones are clipped where later entries overlap.
@@ -166,12 +167,12 @@ CHANNELS = [
      215, [(12.347,45.450),(12.346,45.443),(12.350,45.436),(12.359,45.43),(12.376,45.44)]),
     ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840",
      370, [(12.508,45.56),(12.504,45.545),(12.494,45.534),(12.489,45.515),(12.474,45.509),(12.463,45.507),(12.454,45.502)]),
-    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1200 c1346",
+    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1200 c1346 1500",
      290, [(12.424,45.545),(12.418,45.531),(12.417,45.520),(12.423,45.512),(12.429,45.503),(12.436,45.491)]),
     ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1200",
      420, [(12.24,45.435),(12.248,45.426),(12.254,45.417),(12.266,45.413),(12.28,45.418),(12.297,45.419)]),
     ("brenta-southern", "Redirected Brenta inflow", "Immissione della Brenta deviata", "works rivers", "c1346",
      400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.394),(12.253,45.38),(12.265,45.37)]),
-    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1200 c1346",
+    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1200 c1346 1500",
      190, [(12.445,45.492),(12.44,45.487),(12.435,45.484),(12.424,45.482),(12.414,45.474)]),
 ]

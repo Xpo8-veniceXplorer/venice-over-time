@@ -12,6 +12,7 @@ const waterSources = {
   c840: ['datum', 'central2017', 'north2017', 'north1983'],
   c1200: ['datum', 'central1999', 'north1983'],
   c1346: ['datum', 'central1999', 'north1983', 'stairs'],
+  '1500': ['datum', 'stairs'],
 }
 export const earlySeaLevels = Object.fromEntries(Object.entries(model.editions).map(([eraId, { levels }]) => [
   eraId,
@@ -57,7 +58,7 @@ export function earlyLandscape(eraId, water = 'working') {
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
-          grades,
+          grades: properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : grades,
           basis: 'schematic',
         },
       }

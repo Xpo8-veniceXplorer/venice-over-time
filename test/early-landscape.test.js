@@ -9,6 +9,7 @@ const editions = {
   c840: [-1.6, -1.35, -0.8],
   c1200: [-1.1, -0.95, -0.6],
   c1346: [-1.1, -0.8, -0.5],
+  '1500': [-0.8, -0.65, -0.45],
 }
 const scenarios = ['low', 'working', 'high']
 const gradeKeys = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -142,5 +143,53 @@ test('northern occupation anchors have local surfaces independently of the surro
       return match[0].properties.classification
     })
     assert.deepEqual(classifications, expected, zone)
+  }
+})
+
+
+test('the 1500 landscape reference joins its dated channels in the shared lagoon extent', () => {
+  const previous = earlyLandscape('c1346')
+  const reference = earlyLandscape('1500')
+  const zones = landscape => new Set(landscape.features.map(({ properties }) => properties.zone))
+  const previousZones = zones(previous)
+  const referenceZones = zones(reference)
+  for (const name of ['grand-canal-1500', 'san-nicolo-southern-bend', 'brenta-corbola-1500', 'fossetta-1500']) {
+    assert.ok(referenceZones.has(name), name)
+    assert.ok(!previousZones.has(name), name)
+  }
+  for (const name of ['rivoalto-channel', 'san-nicolo-inlet', 'brenta-southern']) {
+    assert.ok(previousZones.has(name), name)
+    assert.ok(!referenceZones.has(name), name)
+  }
+  assert.ok(referenceZones.has('sant-erasmo-inlet'))
+  assert.ok(!referenceZones.has('brenta-sant-ilario'))
+
+  const shore = (point, name) => {
+    const match = reference.features.filter(({ geometry }) => includesPoint(geometry, point))
+    assert.equal(match.length, 1, name)
+    assert.equal(match[0].properties.zone, name)
+    return match[0].properties
+  }
+  const grandCanal = shore([12.33594, 45.43805], 'grand-canal-1500')
+  assert.equal(grandCanal.classification, 'channel')
+  assert.equal(grandCanal.grades.date, 'B')
+  assert.equal(grandCanal.grades.footprint, 'D')
+  assert.ok(grandCanal.sourceIds.includes('woodcut1500'))
+  assert.equal(shore([12.3245, 45.4236], 'woodcut-giudecca').classification, 'land')
+  assert.equal(shore([12.300, 45.436], 'western-flats').classification, 'mudflat')
+  assert.equal(shore([12.317, 45.414], 'lagoon').classification, 'channel')
+
+  const edges = name => reference.features
+    .filter(({ properties }) => properties.zone === name)
+    .flatMap(({ geometry }) => geometry.coordinates.flatMap(ring => ring
+      .slice(1).map((point, i) => [String(point), String(ring[i])].sort().join('/'))))
+  for (const [a, b] of [
+    ['grand-canal-1500', 'giudecca-channel-1500'],
+    ['arsenale-entrance-1500', 'woodcut-arsenale'],
+    ['fossetta-1500', 'sile-inflow'],
+    ['san-nicolo-southern-bend', 'adriatic'],
+  ]) {
+    const incoming = new Set(edges(a))
+    assert.ok(edges(b).some(edge => incoming.has(edge)), `${a} meets ${b}`)
   }
 })
