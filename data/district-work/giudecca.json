@@ -70,6 +70,11 @@
       "title": "Conoscere Venezia, Società della Nettezza Urbana e cantieri dell’impresa Cav. G. Pastorino",
       "url": "https://www.conoscerevenezia.it/?p=45973",
       "rights": "Linked chronology reference. Site photographs carry CC BY-NC-SA 4.0."
+    },
+    "combatti-1846-west": {
+      "title": "Bernardo e Gaetano Combatti, Nuova planimetria della R. città di Venezia, rilievo del 1846, edizione del 1847 (BnF, GE D-25454)",
+      "url": "https://gallica.bnf.fr/ark:/12148/btv1b53075148q",
+      "rights": "Bibliothèque nationale de France, département Cartes et plans. Cited for visual comparison. The atlas reproduces no image or geometry from this survey."
     }
   },
   "features": [
@@ -208,8 +213,8 @@
           "it": "Estremità occidentale della Giudecca a San Biagio, 1846"
         },
         "note": {
-          "en": "The plan shows the end of Giudecca and Rio di San Biagio. A local history reports early deposits farther west in 1839–1840. Their extent is unresolved.",
-          "it": "La pianta mostra l’estremità della Giudecca e il Rio di San Biagio. Una storia locale segnala primi riporti più a ovest nel 1839–1840. La loro estensione resta incerta."
+          "en": "The plan shows the western shore of Giudecca and Rio di San Biagio. The Combatti brothers’ 1846 survey, published in 1847, places the core of the later northern Sacca Fisola patch offshore, across the Canale dei Ostregheri. A local history reports deposits farther west in 1839–1840. Their extent and exposure at low tide remain unresolved.",
+          "it": "La pianta mostra la riva occidentale della Giudecca e il Rio di San Biagio. Nel rilievo dei fratelli Combatti del 1846, pubblicato nel 1847, il nucleo del successivo isolotto settentrionale di Sacca Fisola è al largo, oltre il Canale dei Ostregheri. Una storia locale segnala riporti più a ovest nel 1839–1840. Restano incerti la loro estensione e l’eventuale emersione con la bassa marea."
         },
         "grades": {
           "position": "C",
@@ -222,7 +227,8 @@
         "sourceIds": [
           "bpl-1846",
           "asve-giudecca-correction-1841",
-          "sacca-fisola-history"
+          "sacca-fisola-history",
+          "combatti-1846-west"
         ]
       }
     },
