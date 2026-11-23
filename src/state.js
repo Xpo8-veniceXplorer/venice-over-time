@@ -17,6 +17,8 @@ export const defaultCamera = {
   bearing: -60,
 }
 export const homePlace = 'ponte-di-rialto'
+export const lidoMainlandArea = 'lido-mainland-edge'
+export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
 
 export function editionView(era, requested) {
   if (earlyEditionIds.includes(era.id)) return requested === 'flat' ? 'flat' : '3d'
@@ -41,6 +43,7 @@ export function readState(search, eras, places) {
   const comparing = era.id === 'today' && view === 'today' && earlyEditionIds.includes(compareFrom)
   const earlyOptions = early || comparing
   const requestedPlace = params.get('place')
+  const area = era.id === '421' && !requestedPlace && params.get('area') === lidoMainlandArea ? lidoMainlandArea : ''
   const place = earlyOptions
     ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
     : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
@@ -60,6 +63,7 @@ export function readState(search, eras, places) {
       Math.min(north, Math.max(south, center[1])),
     ]
   }
+  if (area) camera = { ...lidoMainlandOverview }
   if (
     raw?.length === 5 &&
     raw.every((value) => value.trim() && Number.isFinite(Number(value)))
@@ -91,7 +95,8 @@ export function readState(search, eras, places) {
   const reading = earlyOptions ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
   return {
     era: era.id,
-    place: place.id,
+    place: area ? '' : place.id,
+    area,
     view,
     camera,
     compareFrom: comparing ? compareFrom : '',
@@ -109,8 +114,15 @@ export function readState(search, eras, places) {
 export function stateURL(state, href) {
   const url = new URL(href)
   const { center, zoom, pitch, bearing } = state.camera
-  for (const key of ['era', 'place', 'view'])
-    url.searchParams.set(key, state[key])
+  url.searchParams.set('era', state.era)
+  if (state.era === '421' && !state.place && state.area === lidoMainlandArea) {
+    url.searchParams.set('area', state.area)
+    url.searchParams.delete('place')
+  } else {
+    url.searchParams.delete('area')
+    url.searchParams.set('place', state.place)
+  }
+  url.searchParams.set('view', state.view)
   const early = earlyEditionIds.includes(state.era)
   const comparing = state.era === 'today' && state.view === 'today' && earlyEditionIds.includes(state.compareFrom)
   if (comparing) {

@@ -9,7 +9,7 @@ import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evid
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { churchReadings, stateURL } from '../src/state.js'
+import { churchReadings, lidoMainlandArea, lidoMainlandOverview, stateURL } from '../src/state.js'
 
 const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
 const santaChiaraSources = {
@@ -95,13 +95,19 @@ function earlyRecord(row, era) {
   const anchors = placesForEra(era)
   const photos = []
   function add(approach, camera, caption, { place, water = 'working', reading = 'forlati', district = true } = {}) {
-    const anchor = anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
+    const area = eraId === '421' && areaId === lidoMainlandArea ? areaId : ''
+    const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
-      place:anchor.id, eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption})
+      place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption})
   }
   for (const approach of ['overview','boundary']) {
-    const camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
-    add(approach, camera, eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh, {place:lagoonAnchors[areaId]?.[approach]})
+    let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
+    const lido421 = eraId === '421' && areaId === lidoMainlandArea
+    if (lido421) camera = approach === 'overview' ? lidoMainlandOverview : { ...camera, zoom:13.75 }
+    if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview')
+      camera = { ...camera, center:[12.380,45.518], zoom:12.35 }
+    const caption = lido421 ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
+    add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach]})
   }
   if (areaId === 'rivoalto' && eraId === '421') {
     for (const water of ['low','high']) {
@@ -139,8 +145,8 @@ function earlyRecord(row, era) {
     state:row.review.independent.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
 }
 
-async function capture(page, base, root, era, {file, place, eraId, camera, approach, district, trace, source, caption, water, reading}) {
-  const link = stateURL({era:eraId,place,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading},base.href)
+async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, approach, district, trace, source, caption, water, reading}) {
+  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading},base.href)
   const modernRequests = []
   function watchRequests(request) {
     const path = new URL(request.url()).pathname
@@ -157,7 +163,7 @@ async function capture(page, base, root, era, {file, place, eraId, camera, appro
     const shown = new URL(page.url()).searchParams
     if (await page.locator('#date').inputValue() !== eraId ||
         await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
-        ['place', 'cam', 'trace'].some(key => shown.get(key) !== link.searchParams.get(key))) {
+        ['place', 'area', 'cam', 'trace'].some(key => shown.get(key) !== link.searchParams.get(key))) {
       throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
     }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()

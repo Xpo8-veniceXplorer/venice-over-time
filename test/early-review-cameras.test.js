@@ -31,7 +31,9 @@ test('early overview and boundary cameras repeat by area', () => {
   for (const row of early) {
     for (const approach of ['overview','boundary']) {
       const photo = row.photos.find(photo => photo.approach === approach)
-      const key = row.area + '/' + approach
+      const scope = row.eraId === '421' && (row.area === 'lido-mainland-edge'
+        || (row.area === 'northern-lagoon' && approach === 'overview')) ? '/421' : ''
+      const key = row.area + '/' + approach + scope
       if (cameras.has(key)) assert.deepEqual(photo.camera, cameras.get(key), key)
       else cameras.set(key, photo.camera)
       if (['cannaregio','castello','dorsoduro','san-marco','san-polo','santa-croce','giudecca'].includes(row.area))
@@ -42,14 +44,16 @@ test('early overview and boundary cameras repeat by area', () => {
 
 test('every gallery link reopens its dated camera and active place', () => {
   for (const photo of records.flatMap(row => row.photos)) {
-    assert.ok(placesForEra(photo.eraId).some(place => place.id === photo.place), photo.file)
-    const url = stateURL({era:photo.eraId, place:photo.place, view:'3d', camera:photo.camera,
+    if (photo.area) assert.deepEqual([photo.eraId, photo.area, photo.place], ['421', 'lido-mainland-edge', ''])
+    else assert.ok(placesForEra(photo.eraId).some(place => place.id === photo.place), photo.file)
+    const url = stateURL({era:photo.eraId, place:photo.place, area:photo.area, view:'3d', camera:photo.camera,
       inspection:photo.trace ? 'tracings' : '', trace:photo.trace, water:photo.water, reading:photo.reading}, 'https://example.org/')
     const state = readState(url.search, editions('en'), allPlaces)
     const savedCenter = photo.camera.center.map(coordinate => Number(coordinate.toFixed(5)))
     assert.deepEqual(state.camera, {...photo.camera, center:savedCenter}, photo.file)
     assert.equal(state.era, photo.eraId, photo.file)
     assert.equal(state.place, photo.place, photo.file)
+    assert.equal(state.area, photo.area ?? '', photo.file)
     assert.equal(state.view, '3d', photo.file)
     assert.equal(state.trace, photo.trace ?? '', photo.file)
     if (photo.water) {
@@ -101,4 +105,21 @@ test('the 421 marsh comparison distinguishes the foundation tradition from water
   }
   assert.deepEqual(new Set(photos.map(photo => photo.water)), new Set(['working','low','high']))
   assert.match(overview.caption, /low and high water models/)
+})
+
+test('421 Lido journeys select an area with no fabricated or reassigned place', () => {
+  const row = early.find(row => row.eraId === '421' && row.area === 'lido-mainland-edge')
+  for (const photo of row.photos) {
+    const { eraId:era, area, place, camera } = photo
+    for (const water of ['low', 'working', 'high']) {
+      const url = stateURL({ era, area, place, camera, view:'3d', water }, 'https://example.org/it/')
+      assert.equal(url.searchParams.has('place'), false)
+      const loaded = readState(url.search, editions('it'), allPlaces)
+      assert.deepEqual([loaded.area, loaded.place, loaded.water], ['lido-mainland-edge', '', water])
+    }
+  }
+  const legacy = readState('?era=421&place=piazza-san-marco&area=lido-mainland-edge', editions('en'), allPlaces)
+  assert.deepEqual([legacy.area, legacy.place], ['', 'piazza-san-marco'])
+  const later = readState('?era=c840&area=lido-mainland-edge&place=early-malamocco', editions('en'), allPlaces)
+  assert.deepEqual([later.area, later.place], ['', 'early-malamocco'])
 })

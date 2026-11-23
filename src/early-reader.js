@@ -78,7 +78,7 @@ const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
 function earlyControls(era, state, locale) {
   const t = copy[locale].early
   const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
-  const waterLabel = era.id === '421' && !state.terrainReference ? t.rivoalto421.water : t.water
+  const waterLabel = era.id === '421' && !state.terrainReference && !state.area ? t.rivoalto421.water : t.water
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   const showReading = era.id === 'c840' && !state.terrainReference
   const record = showReading ? earlySiteRecord(`ducal-first-${state.reading}`, era.id, state.reading) : undefined
@@ -130,7 +130,7 @@ export function earlyEditionNotes(era, locale) {
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
-export function earlyStory(era, place, observation, state, locale, terrainHref) {
+export function earlyStory(era, place, observation, state, locale, terrainHref, area = undefined) {
   const t = copy[locale]
   const terrainLink = `<a class="notes" data-early-reference href="${h(terrainHref)}">${icon('swap')}${
     h(state.terrainReference ? t.early.backFromTerrain + ' ' + era.label : t.early.terrainReference)
@@ -143,6 +143,17 @@ export function earlyStory(era, place, observation, state, locale, terrainHref) 
       <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
     </div></section>`
   const rt = reviewWords(locale)
+  if (area) return `<section class="story-card"><div class="story-copy">
+    <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
+    ${area.gaps.map(note => `<p>${h(note[locale])}</p>`).join('')}
+    ${sourceList(area.citations, locale)}
+    </div></section>
+    <section class="model-note">${earlyControls(era, state, locale)}
+      <div class="model-actions">
+        <button class="notes" data-review>${h(rt.title)}</button>
+        ${terrainLink}
+      </div>
+    </section>`
   const exact = observation.year === era.year
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''

@@ -3,13 +3,14 @@ import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
-import { churchReadings, earlyBounds, editionView, readState, stateURL, waterLevels } from './state.js'
+import { churchReadings, earlyBounds, editionView, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { loadTraceRecord } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
+import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 
@@ -120,15 +121,16 @@ function citations(observation) {
 function renderStory() {
   const p = findPlace(),
     era = findEra()
-  const closest = nearestObservation(p, era.year)
-  const title = state.terrainReference ? t.early.terrainReference : p.name
-  const context = state.terrainReference ? era.label : p.district
+  const area = state.area ? earlyCoverageRows.find(row => row.eraId === era.id && row.areaId === state.area) : undefined
+  const closest = p && nearestObservation(p, era.year)
+  const title = state.terrainReference ? t.early.terrainReference : area?.name[locale] ?? p.name
+  const context = state.terrainReference || area ? era.label : p.district
   $('peek').innerHTML =
-    `<span class="grab"></span><span class="place-icon">${icon(state.terrainReference ? 'swap' : placeIcon(p))}</span><span><b>${h(title)}</b><small>${h(context)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
+    `<span class="grab"></span><span class="place-icon">${icon(state.terrainReference ? 'swap' : area ? 'cols' : placeIcon(p))}</span><span><b>${h(title)}</b><small>${h(context)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
   const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2></header>`
   if (era.mode === 'early') {
     $('story').innerHTML = header + (earlyReader
-      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink())
+      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area)
       : earlyReader === null ? earlyReaderFallback() : '')
     if (!earlyReaderLoad) loadEarlyReader().then(() => {
       if (findEra().mode === 'early') renderStory()
@@ -402,6 +404,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   const nextView = prior === 'flat' && era.mode !== 'early' ? '3d' : prior === 'today' ? 'split' : prior
   const returningView = state.compareFrom === id ? state.compareView : ''
   state.era = id
+  if (id !== '421') state.area = ''
   state.compareFrom = compareFrom
   state.compareView = compareFrom ? prior : ''
   state.terrainReference = false
@@ -410,7 +413,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   if (compareFrom || (era.mode === 'early' && ['cadastre', 'tracings'].includes(state.inspection)))
     state.inspection = ''
   const list = placesForEra(era, locale)
-  if (!compareFrom && !list.some(place => place.id === state.place)) {
+  if (!state.area && !compareFrom && !list.some(place => place.id === state.place)) {
     state.place = nearestPlace(list, state.camera.center).id
   }
   state.view = editionView(era, compareFrom ? 'today' : returningView || nextView)
@@ -425,6 +428,7 @@ function selectPlace(id) {
     state.compareView = ''
   }
   state.place = id
+  state.area = ''
   state.trace = ''
   state.building = ''
   let center = ['3d', 'print'].includes(state.view) ? sceneLocation(p) : p.coordinate
@@ -526,8 +530,11 @@ document.addEventListener('click', (event) => {
     refresh()
     return
   }
-  if (button.dataset.camera === 'fit')
-    return map?.move({ center: state.view === '3d' ? sceneLocation(findPlace()) : findPlace().coordinate })
+  if (button.dataset.camera === 'fit') {
+    if (state.area) return map?.move(lidoMainlandOverview)
+    const place = findPlace()
+    return map?.move({ center: state.view === '3d' ? sceneLocation(place) : place.coordinate })
+  }
   if (button.dataset.camera) return map?.control(button.dataset.camera)
   if (button.dataset.district) {
     const camera = districtCamera(button.dataset.district, button.dataset.approach)
@@ -655,6 +662,7 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   state.trace = selection.trace
   infoControl.close()
   state.place = place.id
+  state.area = ''
   state.camera = fixedCamera
   ignoreMove = true
   map?.move(state.camera)
