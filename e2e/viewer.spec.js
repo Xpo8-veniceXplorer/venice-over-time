@@ -261,7 +261,10 @@ test('the Italian index preserves historic places, dates, and sources without Ja
       'href',
       'https://www.clevelandart.org/art/1949.565',
     )
-    await expect(torcello.locator('section h3')).toHaveText('421 · Torcello prima del quartiere portuale')
+    await expect(torcello.locator('section h3')).toHaveText([
+      '421 · Torcello prima del quartiere portuale',
+      '540 · Il primo quartiere portuale',
+    ])
     await expect(torcello.getByRole('link', { name: /Treccani/ })).toHaveAttribute(
       'href',
       'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/',
