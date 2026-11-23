@@ -8,6 +8,10 @@ const sources = {
   cassiodorus: citation('Cassiodorus · Variae XII.24', 'Cassiodoro · Variae XII.24', 'https://www.gutenberg.org/files/18590/18590-h/18590-h.htm'),
   foscari: citation('Meadows et al. · Early medieval structures at Ca’ Foscari', 'Meadows et al. · Strutture altomedievali a Ca’ Foscari', 'https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D'),
   sanMarco: citation('Ammerman et al. · Excavations beneath San Marco', 'Ammerman et al. · Scavi sotto San Marco', 'https://doi.org/10.15184/aqy.2017.164'),
+  pact: citation('Pactum Lotharii · 840', 'Pactum Lotharii · 840', 'https://fontesistrie.eu/840_PL'),
+  olivolo: citation('Gelichi, Ferri and Moine · Archaeology of early Venice', 'Gelichi, Ferri e Moine · Archeologia delle origini di Venezia', 'https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf'),
+  northSites: citation('Cadamuro, Cianciosi and Negrelli · Jesolo and Cittanova', 'Cadamuro, Cianciosi e Negrelli · Jesolo e Cittanova', 'https://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf'),
+  ilario: citation('Documenti Veneziani · 819 donation to Sant’Ilario', 'Documenti Veneziani · Donazione a Sant’Ilario del 819', 'https://saame.it/fonte/documenti-veneziani-venezia-2/'),
   torcello: citation('Gelichi and Moine · Northern lagoon archaeology', 'Gelichi e Moine · Archeologia della laguna settentrionale', 'https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf'),
   coast: citation('Beltrame et al. · Northern lagoon survey', 'Beltrame et al. · Indagini nella laguna settentrionale', 'https://doi.org/10.1002/arp.70004'),
   palaeogeography: citation('Fontana et al. · Lagoon palaeogeography', 'Fontana et al. · Paleogeografia lagunare', 'https://doi.org/10.1016/j.quaint.2016.12.038'),
@@ -45,10 +49,10 @@ const editionData = [
   },
   {
     id: 'c840', year: 840, label: bi('c. 840', '840 circa'),
-    title: bi('The ducal seat at Rivoalto', 'La sede ducale a Rivoalto'), source: sources.sanMarco,
-    depiction: bi('The first ducal complex and church of San Marco belong to the ninth-century centre. Their plans and elevations remain provisional.',
-      'Il primo complesso ducale e la prima chiesa di San Marco appartengono al centro del IX secolo. Piante e alzati restano provvisori.'),
-    accuracy: noPicture, citations: [sources.sanMarco, sources.foscari, sources.metamauco],
+    title: bi('The ducal seat at Rivoalto', 'La sede ducale a Rivoalto'), source: sources.pact,
+    depiction: bi('The 840 pact names Rivoalto and Olivolo. The plans and elevations of the first ducal complex and church of San Marco remain provisional.',
+      'Il patto dell’840 nomina Rivoalto e Olivolo. Piante e alzati del primo complesso ducale e della prima chiesa di San Marco restano provvisori.'),
+    accuracy: noPicture, citations: [sources.sanMarco, sources.pact, sources.foscari, sources.metamauco, sources.ilario],
   },
   {
     id: 'c1200', year: 1200, label: bi('c. 1200', '1200 circa'),
@@ -95,10 +99,11 @@ const areas = {
 const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
 
-/** @param {[number, number]} coordinate @param {'site' | 'edge'} type */
-function place(id, name, aliases, area, coordinate, coordinateSource, type, year, title, text, source) {
+// The grade covers the historical position implied by the locator.
+/** @param {[number, number]} coordinate @param {'site' | 'edge'} type @param {'C' | 'D'} positionGrade */
+function place(id, name, aliases, area, coordinate, coordinateSource, type, year, title, text, source, positionGrade = 'C') {
   return {
-    id: `early-${id}`, name, aliases, district: areas[area].it, coordinate, coordinateSource, type,
+    id: `early-${id}`, name, aliases, district: areas[area].it, coordinate, coordinateSource, type, positionGrade,
     observations: [{ year, title, text, source: source.title.en, url: source.url }],
   }
 }
@@ -112,9 +117,9 @@ export const earlyPlaces = [
   place('torcello', 'Torcello', ['Torcèlo'], north, [12.4173, 45.4966], 'https://en.wikipedia.org/wiki/Torcello', 'site', 540,
     bi('The early port quarter', 'Il primo quartiere portuale'),
     bi('The excavated bank and nearby structures document port activity. The extent of the settlement remains uncertain.', 'La riva e le strutture vicine rinvenute negli scavi documentano l’attività portuale. L’estensione dell’abitato resta incerta.'), sources.torcello),
-  place('olivolo', 'Olivolo', ['San Pietro di Castello', 'Isola di San Pietro', 'Rivoalto orientale'], 'rivoalto', [12.35782, 45.43205], 'https://www.openstreetmap.org/search?query=San%20Pietro%20di%20Castello', 'site', 700,
+  place('olivolo', 'Olivolo', ['San Pietro di Castello', 'Isola di San Pietro', 'Rivoalto orientale'], 'rivoalto', [12.35986, 45.43454], 'https://www.openstreetmap.org/way/138800730', 'site', 700,
     bi('Occupation at the eastern edge of Rivoalto', 'Occupazione al margine orientale di Rivoalto'),
-    bi('Excavations document early layers near San Pietro di Castello. Their sequence and the earliest settlement boundary remain under review.', 'Gli scavi presso San Pietro di Castello documentano livelli antichi. La loro sequenza e il primo limite dell’abitato restano da verificare.'), sources.citta),
+    bi('The marker uses the present church as an approximate locator. Excavations nearby found timber structures and early masonry. The trench limits and the position of the later documented castle remain unresolved here.', 'Il punto usa la chiesa attuale come riferimento approssimativo. Gli scavi vicini hanno individuato strutture lignee e prime murature. Restano incerti i limiti degli scavi e la posizione del castello documentato più tardi.'), sources.olivolo),
   place('ammiana', 'San Lorenzo di Ammiana', ['Ammiana', 'Motta di San Lorenzo'], north, [12.45, 45.51], 'https://en.wikipedia.org/wiki/Ammiana', 'site', 421,
     bi('Late antique occupation at Ammiana', 'Occupazione tardoantica ad Ammiana'),
     bi('Excavated remains document a villa. This point marks the district approximately.', 'I resti di scavo documentano una villa. Il punto indica la zona in modo approssimativo.'), sources.torcello),
@@ -128,31 +133,31 @@ export const earlyPlaces = [
     bi('Occupation in the northern lagoon', 'Occupazione nella laguna settentrionale'),
     bi('Local archaeological evidence helps situate early activity. The modern island outline is a locator.', 'I riscontri archeologici locali aiutano a situare le prime attività. Il profilo attuale dell’isola serve da riferimento.'), sources.citta),
   place('malamocco', 'Malamocco', ['Metamauco'], edge, [12.3383, 45.3717], 'https://en.wikipedia.org/wiki/Malamocco', 'site', 840,
-    bi('The former ducal seat at Metamauco', 'La precedente sede ducale di Metamauco'),
-    bi('The traditional location of the earlier seat remains disputed. The point labels present-day Malamocco.', 'L’ubicazione tradizionale della sede precedente resta discussa. Il punto indica l’odierna Malamocco.'), sources.metamauco),
+    bi('Metamauco remains unlocated', 'Metamauco resta da localizzare'),
+    bi('The point marks present-day Malamocco. The 840 pact names Madamauci without locating the older settlement. Calaon reports that excavations at the modern village reached twelfth-century deposits and proposes several sites along the old Brenta as one possible interpretation.', 'Il punto indica l’odierna Malamocco. Il patto dell’840 nomina Madamauci senza localizzare l’abitato più antico. Calaon riferisce che gli scavi nel borgo attuale hanno raggiunto depositi del XII secolo e propone come ipotesi più siti lungo l’antico Brenta.'), sources.metamauco, 'D'),
   place('fusina', 'Fusina', ['Medoacus', 'Brenta'], edge, [12.2567, 45.4192], 'https://it.wikipedia.org/wiki/Fusina', 'site', 840,
     bi('An early landing at the mainland margin', 'Un primo approdo al margine di terraferma'),
     bi('Excavated piles date local activity to the eighth century. The historical river mouth and landing extent remain uncertain.', 'I pali rinvenuti datano l’attività locale all’VIII secolo. La foce storica e l’estensione dell’approdo restano incerte.'), sources.metamauco),
   place('cittanova', 'Cittanova', ['Eraclea', 'Heracliana'], north, [12.6586, 45.6383], 'https://it.wikipedia.org/wiki/Cittanova_(Eraclea)', 'edge', 700,
     bi('Early settlement at the northeastern edge', 'Insediamento antico al margine nord-orientale'),
-    bi('Excavation distinguishes former fields from the island-like patterns visible in aerial photographs.', 'Gli scavi distinguono i campi antichi dalle forme simili a isole visibili nelle fotografie aeree.'), sources.citta),
+    bi('This edge label uses the modern village as a reference. Excavations distinguish former fields from the island-like patterns in aerial photographs. The point gives no position for a medieval centre or government building.', 'Questa etichetta marginale usa il borgo attuale come riferimento. Gli scavi distinguono i campi antichi dalle forme simili a isole nelle fotografie aeree. Il punto non localizza un centro medievale o un edificio di governo.'), sources.northSites),
   place('equilo', 'Equilo', ['Jesolo', 'Le Mure'], north, [12.6386, 45.5428], 'https://it.wikipedia.org/wiki/Antiche_Mura', 'edge', 421,
     bi('Late Roman remains at Le Mure', 'Resti tardoromani alle Mure'),
-    bi('The excavated site lies beyond the eastern scene edge. Its remains give local evidence of activity.', 'Il sito scavato si trova oltre il margine orientale della scena. I resti documentano attività locali.'), sources.citta),
-  place('sant-ilario', 'Sant’Ilario', ['Abbazia di Sant’Ilario', 'Sant Ilario'], edge, [12.198, 45.417], 'https://it.wikipedia.org/wiki/Abbazia_di_Sant%27Ilario', 'edge', 1200,
-    bi('An abbey beside the former delta', 'Un’abbazia presso l’antico delta'),
-    bi('Fish ponds and later river works document a changing marsh edge. The label marks the abbey area.', 'Peschiere e opere fluviali successive documentano un margine palustre mutevole. L’etichetta indica la zona dell’abbazia.'), sources.rivers),
+    bi('This edge label points approximately to the excavated district at Le Mure. Fifth-century structures document local activity. The point gives no surveyed position for the trench or the full extent of Equilo.', 'Questa etichetta marginale indica in modo approssimativo la zona degli scavi alle Mure. Le strutture del V secolo documentano attività locali. Il punto non fornisce la posizione rilevata della trincea né l’estensione di Equilo.'), sources.northSites),
+  place('sant-ilario', 'Sant’Ilario', ['Abbazia di Sant’Ilario', 'Sant Ilario'], edge, [12.198, 45.417], 'https://it.wikipedia.org/wiki/Abbazia_di_Sant%27Ilario', 'edge', 819,
+    bi('The documented chapel of Sant’Ilario', 'La cappella documentata di Sant’Ilario'),
+    bi('The May 819 donation names a chapel by the river Una. This edge label marks the approximate area of the later abbey. The chapel’s footprint and exact location remain unresolved.', 'La donazione del maggio 819 nomina una cappella presso il fiume Una. Questa etichetta marginale indica la zona approssimativa dell’abbazia successiva. La sagoma e la posizione esatta della cappella restano incerte.'), sources.ilario),
 ]
 
 const earlyAreaIds = ['rivoalto', north, edge]
 const medievalAreaIds = ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca', north, edge]
 const areaEvidence = {
-  rivoalto: [sources.foscari, sources.sanMarco],
-  [north]: [sources.altinum, sources.torcello, sources.coast],
-  [edge]: [sources.metamauco, sources.rivers],
+  rivoalto: [sources.foscari, sources.sanMarco, sources.olivolo],
+  [north]: [sources.altinum, sources.torcello, sources.coast, sources.northSites],
+  [edge]: [sources.metamauco, sources.rivers, sources.ilario],
 }
 const areaGaps = {
-  rivoalto: bi('Locate each dated trench. Early settlement extent and bank levels remain uncertain.', 'Localizzare ogni trincea datata. L’estensione dei primi abitati e le quote di sponda restano incerte.'),
+  rivoalto: bi('Rialto’s present bridge anchors the view. Locate the dated trenches individually. Early settlement extent and bank levels remain uncertain.', 'Il ponte attuale di Rialto orienta la veduta. Localizzare separatamente le trincee datate. L’estensione dei primi abitati e le quote di sponda restano incerte.'),
   [north]: bi('Check the prehistoric and medieval shore against local cores, excavations and different sea-level datums.', 'Verificare la riva preistorica e medievale con carotaggi locali, scavi e diversi riferimenti altimetrici marini.'),
   [edge]: bi('Confirm river mouths, lagoon inlets and the disputed location of Metamauco.', 'Verificare le foci fluviali, le bocche lagunari e l’ubicazione discussa di Metamauco.'),
   cannaregio: bi('Locate dated canals, parish margins and incomplete built frontages.', 'Localizzare canali datati, confini parrocchiali e fronti edilizi incompleti.'),
