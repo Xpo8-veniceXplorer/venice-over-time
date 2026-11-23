@@ -191,6 +191,10 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   await expect(record).toContainText('san-marco-rialto-fontego-side')
   await expect(record).toContainText('Rio del Fontego')
   await expect(record.getByRole('link', { name:/Ughi/ })).toHaveAttribute('href', 'https://www.loc.gov/item/2006629148/')
+  expect(new URL(page.url()).searchParams.get('trace')).toBe('san-marco-rialto-fontego-side')
+  await page.reload()
+  await page.locator('[data-open-trace]').click()
+  await expect(record).toContainText('Rio del Fontego')
   await page.keyboard.press('Escape')
   const camera = new URL(page.url()).searchParams.get('cam')
   await page.locator('#peek').click()
@@ -199,6 +203,7 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   const params = new URL(page.url()).searchParams
   expect(params.get('era')).toBe('today')
   expect(params.get('inspect')).toBeNull()
+  expect(params.get('trace')).toBeNull()
   expect(params.get('cam')).toBe(camera)
 })
 
