@@ -1,5 +1,16 @@
+import { earlyEditionIds, earlyPlaces } from './early-editions.js'
 import { modernBounds } from './modern.js'
 import { sceneLocation } from './scene-location.js'
+
+/** @type {[number, number, number, number]} */
+export const earlyBounds = [12.24, 45.33, 12.52, 45.56]
+export const earlyMinZoom = 9
+export const waterLevels = /** @type {const} */ (['low', 'working', 'high'])
+export const churchReadings = /** @type {const} */ (['cattaneo', 'forlati', 'dorigo', 'herzner'])
+
+const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
+const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+
 export const defaultCamera = {
   center: [12.3359, 45.438],
   zoom: 14.7,
@@ -9,6 +20,7 @@ export const defaultCamera = {
 export const homePlace = 'ponte-di-rialto'
 
 export function editionView(era, requested) {
+  if (earlyEditionIds.includes(era.id)) return requested === 'flat' ? 'flat' : '3d'
   if (requested === '3d') return '3d'
   if (era.mode !== 'survey') return era.mode
   return ['historic', 'today'].includes(requested) ? requested : 'split'
@@ -22,25 +34,37 @@ export function readState(search, eras, places) {
   const initialMode = city ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
   const era = eras.find((era) => era.id === params.get('era')) || fallback
+  const compareFrom = params.get('from')
+  const early = earlyEditionIds.includes(era.id)
+  const comparing = era.id === 'today' && earlyEditionIds.includes(compareFrom)
+  const lagoon = early || comparing
+  const bounds = lagoon ? earlyBounds : modernBounds
+  const requestedPlace = params.get('place')
   const place =
-    places.find((place) => place.id === params.get('place')) ||
+    places.find((place) => place.id === requestedPlace && (lagoon || !earlyPlaceIds.has(place.id))) ||
     places.find((place) => place.id === homePlace) ||
     places[0]
   const view = editionView(era, city ? '3d' : requested)
   const raw = params.get('cam')?.split(',')
-  let camera = { ...defaultCamera, center: place.coordinate }
-  if (city) camera = { center: sceneLocation(place), zoom: 17.7, pitch: 55, bearing: 22 }
+  const center = view === '3d' ? sceneLocation(place) : place.coordinate
+  let camera = { ...defaultCamera, center }
+  if (view === '3d') camera = { center, zoom: 17.7, pitch: 55, bearing: 22 }
+  else if (lagoon) camera = { ...camera, pitch: 0, bearing: 0 }
+  if (lagoon && !insideBounds(center, bounds)) {
+    const [west, south, east, north] = bounds
+    camera.center = [
+      Math.min(east, Math.max(west, center[0])),
+      Math.min(north, Math.max(south, center[1])),
+    ]
+  }
   if (
     raw?.length === 5 &&
     raw.every((value) => value.trim() && Number.isFinite(Number(value)))
   ) {
     const [lng, lat, zoom, pitch, bearing] = raw.map(Number)
     if (
-      lng >= modernBounds[0] &&
-      lng <= modernBounds[2] &&
-      lat >= modernBounds[1] &&
-      lat <= modernBounds[3] &&
-      zoom >= 11 &&
+      insideBounds([lng, lat], bounds) &&
+      zoom >= (lagoon ? earlyMinZoom : 11) &&
       zoom <= 18 &&
       pitch >= 0 &&
       pitch <= 60
@@ -53,16 +77,23 @@ export function readState(search, eras, places) {
       }
     }
   }
-  const inspection = view === '3d' && ['position', 'footprint', 'height', 'roof', 'appearance', 'date', 'cadastre', 'tracings'].includes(params.get('inspect'))
-    ? params.get('inspect') : ''
+  const requestedInspection = params.get('inspect')
+  const attributes = (early || view === '3d') && evidenceAttributes.includes(requestedInspection)
+  const legacyLayers = !early && view === '3d' && ['cadastre', 'tracings'].includes(requestedInspection)
+  const inspection = attributes || legacyLayers ? requestedInspection : ''
   const building = params.get('building') || ''
   const trace = params.get('trace') || ''
   const split = Number(params.get('split') || 52)
+  const water = lagoon ? waterLevels.find((level) => level === params.get('water')) : undefined
+  const reading = lagoon ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
   return {
     era: era.id,
     place: place.id,
     view,
     camera,
+    compareFrom: comparing ? compareFrom : '',
+    water: water ?? 'working',
+    reading: reading ?? 'forlati',
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -75,6 +106,17 @@ export function stateURL(state, href) {
   const { center, zoom, pitch, bearing } = state.camera
   for (const key of ['era', 'place', 'view'])
     url.searchParams.set(key, state[key])
+  const early = earlyEditionIds.includes(state.era)
+  const comparing = state.era === 'today' && earlyEditionIds.includes(state.compareFrom)
+  if (comparing) url.searchParams.set('from', state.compareFrom)
+  else url.searchParams.delete('from')
+  if (comparing || early) {
+    url.searchParams.set('water', waterLevels.includes(state.water) ? state.water : 'working')
+    url.searchParams.set('reading', churchReadings.includes(state.reading) ? state.reading : 'forlati')
+  } else {
+    url.searchParams.delete('water')
+    url.searchParams.delete('reading')
+  }
   url.searchParams.set(
     'cam',
     [
@@ -84,9 +126,10 @@ export function stateURL(state, href) {
       (((bearing % 360) + 360) % 360).toFixed(1),
     ].join(','),
   )
-  if (state.view === '3d' && state.inspection) url.searchParams.set('inspect', state.inspection)
+  const inspecting = (state.view === '3d' || early) && state.inspection
+  if (inspecting) url.searchParams.set('inspect', state.inspection)
   else url.searchParams.delete('inspect')
-  if (state.view === '3d' && state.inspection && state.building) url.searchParams.set('building', state.building)
+  if (inspecting && state.building) url.searchParams.set('building', state.building)
   else url.searchParams.delete('building')
   if (state.view === '3d' && state.inspection === 'tracings' && state.trace) url.searchParams.set('trace', state.trace)
   else url.searchParams.delete('trace')
@@ -94,6 +137,10 @@ export function stateURL(state, href) {
     url.searchParams.set('split', String(Math.round(state.split)))
   else url.searchParams.delete('split')
   return url
+}
+
+function insideBounds([lng, lat], [west, south, east, north]) {
+  return lng >= west && lng <= east && lat >= south && lat <= north
 }
 
 // Ray crossing on the small geographic footprint of a Venice sheet.
