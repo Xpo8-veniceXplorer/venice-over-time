@@ -13,6 +13,23 @@ addReference('basso-opening-1846', 'Felicitazioni a Venezia per l’apertura del
       'L’ode coeva di Luigi Basso celebra l’apertura. Non indica misure di progetto.'),
   })
 
+addReference('giorgio-palladio-church', 'Chiesa del monastero di San Giorgio Maggiore', 'Palladio Museum · opera 34',
+  'https://mediateca.palladiomuseum.org/palladio/opera.php?id=34', {
+    acquisition: 'inspected',
+    limits: bi('Dates the Palladian church and later façade. It leaves the footprint of the predecessor unresolved.', 'Data la chiesa palladiana e la facciata successiva. La sagoma della chiesa precedente resta incerta.'),
+  })
+addReference('giorgio-1841-correction', 'Giudecca e isole · Rettifica 1841', 'Archivio di Stato di Venezia · ASVE_MA_001974',
+  'https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7', {
+    depiction: bi('1841 correction, sheet 7.4', 'Rettifica del 1841, foglio 7.4'),
+    acquisition: 'inspected',
+    limits: bi('Shows the detached harbor wall. Survey fit and exact works dates remain unresolved.', 'Raffigura la diga foranea staccata. Restano incerti l’allineamento del rilievo e le date esatte dei lavori.'),
+  })
+addReference('giorgio-teatro-verde-osm', 'Teatro Verde', 'OpenStreetMap · way 813824921 v2',
+  'https://www.openstreetmap.org/way/813824921/history/2', {
+    acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+    limits: bi('Modern outline used to identify the theatre footprint. Its construction date comes from the island history.', 'La sagoma moderna identifica il teatro. La data di costruzione è tratta dalla storia dell’isola.'),
+  })
+
 const leonardo = datedEvent('leonardo-fill', 1818, 1818, 'Rio di San Leonardo filled', 'Interramento del Rio di San Leonardo',
   bi('The local history dates the fill to 1818. Ughi depicts the channel before the fill.', 'La storia locale data l’interramento al 1818. Ughi documenta il canale prima dell’interramento.'), ['c1729', 's-leonardo-history'])
 const railway = datedEvent('lagoon-railway-bridge', 1846, 1846, 'Railway crosses the lagoon', 'La ferrovia attraversa la laguna',
@@ -23,6 +40,25 @@ const docks = datedEvent('arsenale-north-docks', 1880, 1880, 'Completion of the 
   bi('These works ended in May 1880 and were separate from the joining of the Nuova and Novissima.', 'Questi lavori terminarono nel maggio del 1880 ed erano distinti dall’unione delle darsene Nuova e Novissima.'), ['arsenale-works', 'c1886'])
 const fisola = datedEvent('sacca-fisola-housing-construction', 1960, 1974, 'Construction of public housing', 'Costruzione delle abitazioni popolari',
   bi('The 1956 proposal precedes IACP construction reported between 1960 and 1974. Earlier reclamation footprints remain unresolved.', 'La proposta del 1956 precede gli interventi IACP segnalati tra il 1960 e il 1974. L’estensione delle prime bonifiche resta incerta.'), ['sacca-fisola-1956'])
+const giorgioHarbor = datedEvent('giorgio-harbor-wall-depictions', 1729, 1841,
+  'Open quay in Ughi and detached harbor wall by 1841', 'Riva aperta in Ughi e diga foranea staccata entro il 1841',
+  bi('The plans bracket the first appearance of the wall in the reviewed sources. Its construction date and exact earlier shoreline remain open.', 'Le piante delimitano la prima comparsa della diga nelle fonti esaminate. Restano incerte la data di costruzione e l’esatta linea di riva precedente.'),
+  ['c1729', 'giorgio-1841-correction', '1846'], 'period-depiction')
+
+placeEvents['san-giorgio-maggiore'].unshift(
+  datedEvent('giorgio-palladian-church', 1565, 1611,
+    'Palladian church and later façade', 'Chiesa palladiana e facciata successiva',
+    bi('The 1500 woodcut shows the preceding complex. Palladio’s project dates to 1565, and the present façade was built in 1607–11.', 'La xilografia del 1500 raffigura il complesso precedente. Il progetto di Palladio risale al 1565 e la facciata attuale fu realizzata tra il 1607 e il 1611.'),
+    ['1500', 'giorgio-palladio-church']),
+  giorgioHarbor,
+)
+placeEvents['san-giorgio-maggiore'].push(
+  datedEvent('giorgio-teatro-verde-1954', 1954, 1954,
+    'Construction of Teatro Verde', 'Costruzione del Teatro Verde',
+    bi('The open-air theatre dates to 1954. Its building proxy is excluded from the six scenes through 1913.', 'Il teatro all’aperto risale al 1954. Il suo volume schematico è escluso dalle sei scene fino al 1913.'),
+    ['san-giorgio-maggiore-1951', 'giorgio-teatro-verde-osm']),
+)
+
 const approximate = bi('The traced extent follows district-scale maps or the modern reference. Confirm exact edges on local sheets or aerials.', 'L’estensione tracciata segue piante a scala di quartiere o il riferimento moderno. Verificare i margini esatti su fogli locali o riprese aeree.')
 const western = [...placeEvents['santa-lucia'], railway]
 const giardini = placeEvents['giardini-della-biennale']
@@ -57,6 +93,10 @@ export const revisions = {
     'The 1880 and 1881 works plans show two dry docks with water to the east. The later Piemonte dock belongs to the 1903–1917 expansion. The guidebook inset obscures the local shore, so its displayed edge is approximate. Construction progress in 1913 remains uncertain.',
     'Le piante dei lavori del 1880 e del 1881 mostrano due bacini di carenaggio con acqua a est. Il bacino Piemonte appartiene all’ampliamento del 1903–1917. Il riquadro della guida nasconde la riva, qui approssimativa. Resta incerto lo stato dei lavori nel 1913.')),
   'arsenale-darsena-channels': revision('castello', 0, 3, 'Arsenale channels before the basin works', 'Canali dell’Arsenale prima dei lavori alle darsene', ['c1863', 'arsenale-works'], [basin]),
+  'san-giorgio-before-harbor-wall': revision('san-marco', 0, 1,
+    'Open water at San Giorgio Maggiore', 'Acqua libera presso San Giorgio Maggiore',
+    ['1500', 'c1729', 'giorgio-1841-correction', 'today'], [giorgioHarbor],
+    bi('The water revision covers the modern detached wall in 1500 and c. 1729. The earlier island shoreline remains approximate.', 'La revisione idrografica copre la diga foranea moderna nel 1500 e nel 1729 circa. La linea di riva precedente resta approssimativa.')),
   'rio-de-san-leonardo': revision('cannaregio', 0, 1, 'Open Rio di San Leonardo', 'Rio di San Leonardo aperto', ['c1729', 's-leonardo-history'], [leonardo]),
   'rio-de-castelo': revision('castello', 0, 1, 'Open canal along present Via Garibaldi', 'Canale aperto lungo l’attuale Via Garibaldi', ['c1729', '1846'], placeEvents['via-garibaldi']),
 }

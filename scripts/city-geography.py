@@ -163,6 +163,14 @@ surface('arsenale-before-dry-docks', 'water', 0, 3, polygon([
 surface('arsenale-darsena-channels', 'water', 0, 3,
         line([(51.37, 36.8), (51.75, 36.23), (51.67, 36.13)]).buffer(5))
 
+# Ughi shows open water in front of the island. The detached harbor wall is
+# present in the 1841 correction. Cover only the modern detached wall here.
+surface('san-giorgio-before-harbor-wall', 'water', 0, 1, polygon([
+    (46.248, 29.280), (43.183, 30.064), (43.095, 30.098), (43.110, 30.202),
+    (43.441, 30.330), (43.750, 30.323), (45.918, 29.749), (46.124, 29.653),
+    (46.268, 29.501), (46.334, 29.341),
+]))
+
 # Suppress the later Piemonte headland in the c. 1886 comparison. This is a
 # conservative display mask across the modern projection, with an approximate
 # landward closure. The 1881 works plan shows the two older docks and open water
@@ -203,6 +211,17 @@ build_masks.extend([
                     (20.13, 39.85), (17.6, 41.2)])),
     (0, 5, polygon([(8.5, 38.46), (14.9, 40.0), (17.35, 38.3),
                     (17.36, 34.54), (16.08, 32.75), (12.29, 30.81), (8.2, 31.2)])),
+    # Teatro Verde, inaugurated in 1954. The mask follows its mapped OSM
+    # footprint and clears the adjacent building.
+    (0, 5, polygon([
+        (44.7450, 26.7539), (44.7356, 26.7732), (44.7907, 26.8701),
+        (44.8569, 26.8615), (44.9081, 26.9581), (44.8545, 27.0102),
+        (44.9354, 27.1606), (45.0245, 27.1756), (45.0697, 27.2615),
+        (45.0227, 27.2852), (45.0738, 27.3864), (45.4176, 27.3046),
+        (45.3714, 27.1937), (45.3123, 27.1990), (45.2638, 27.1086),
+        (45.3144, 27.0561), (45.2335, 26.9059), (45.1470, 26.8904),
+        (45.0987, 26.7992), (45.1347, 26.7758), (45.0836, 26.6761),
+    ])),
     (0, 4, project(Point(12.31939, 45.42862)).buffer(100)),  # Molino Stucky
     (0, 0, project(Point(12.3528, 45.4343)).buffer(106)),  # post-1500 Corderie
 ])

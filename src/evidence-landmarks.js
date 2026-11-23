@@ -74,6 +74,10 @@ export const sites = {
     form(6, 'present', 'Depot with inferred courtyard roof', 'Fondaco con copertura del cortile ipotizzata', 'CCCCCC', ['mase-orthophoto-1994-1998']),
     form(7, 'present', 'Depot after conversion', 'Fondaco dopo il riuso', 'CCCCBB', ['fondaco-oma']),
   ], bi('The earlier depot is conjectural. Canaletto’s view supports the c. 1729 canal-front chimney caps. The courtyard is modeled open in the intervening editions. The 1997 roof is inferred from the August 1996 aerial image. Its first installation date and exact profile remain uncertain.', 'Il fondaco precedente è ipotetico. La veduta di Canaletto documenta i comignoli del prospetto sul canale per il 1729 circa. Nelle edizioni intermedie si ipotizza un cortile scoperto. La copertura del 1997 è dedotta dalla ripresa aerea dell’agosto 1996. Restano incerti la data della prima posa e il profilo esatto.')),
+  'san-giorgio-maggiore': civil('san-marco', [
+    form(0, 'proxy', 'Modern proxy for the earlier complex', 'Sagome moderne per il complesso precedente', 'CDDDDC', ['1500', 'giorgio-palladio-church']),
+    form(1, 'proxy', 'Schematic church and monastery massing', 'Volumi schematici della chiesa e del monastero', 'CCDDDC'),
+  ], bi('The 1500 woodcut shows the earlier church, tower and monastery. Their footprints and heights are unresolved. The ordinary modern outlines still stand in for the earlier complex in the 1500 scene. The later harbor wall and the twentieth-century theatre have separate dated changes.', 'La xilografia del 1500 raffigura la chiesa precedente, il campanile e il monastero. Le loro sagome e altezze restano incerte. Nella scena del 1500 il complesso precedente è ancora rappresentato da sagome edilizie moderne generiche. La diga foranea successiva e il teatro novecentesco hanno modifiche datate distinte.')),
   'ponte-della-costituzione': civil('santa-croce', [
     form(0, 'absent', 'Open channel before the fourth crossing', 'Canale aperto prima del quarto ponte', 'CCCCCC'),
     form(7, 'present', 'Fourth Grand Canal crossing', 'Quarto ponte sul Canal Grande', 'CCCCCC'),
