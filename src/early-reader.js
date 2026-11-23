@@ -8,6 +8,7 @@ import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from './early-l
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { churchReadings } from './state.js'
+import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
 import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
 import { escape as h, icon } from './template.js'
@@ -17,6 +18,12 @@ const sanGiacomoSource = {
   title: 'San Giacomo di Rialto · 1152',
   url: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto',
 }
+
+const campoRialto421 = {
+  en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
+  it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
+}
+const campoRialtoSource = north.sources['altinum-campo-rialto']
 
 const northernPlaceRecords = {
   'early-altinum': {
@@ -56,6 +63,8 @@ const northernPlaceRecords = {
 }
 
 const localized = (value, locale) => typeof value === 'string' ? value : value?.[locale] || ''
+const storyCitation = (url, title) =>
+  `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`
 const sourceLink = (source, locale) =>
   `<a href="${h(source.url)}" target="_blank" rel="noopener">${h(localized(source.title, locale))}</a>`
 const sourceList = (sources, locale) =>
@@ -140,12 +149,15 @@ export function earlyStory(era, place, observation, state, locale, terrainHref) 
   const id = northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading)
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
-    <a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>
+    ${storyCitation(observation.url, observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
+  const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
+    ? `<p>${h(campoRialto421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(exact ? t.evidence : t.nearest)}</p>${note}`}
+    ${campoRialtoNote}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
     </div></section>
     ${legend && !showScene ? `<section class="model-note">${legend}</section>` : ''}

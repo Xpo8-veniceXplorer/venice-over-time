@@ -4,7 +4,7 @@ import { allPlaces, editions, nearestObservation, placeForEra } from '../src/cat
 import { copy } from '../src/copy.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
-import { earlySiteRecord } from '../src/early-sites.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, readState } from '../src/state.js'
 import { escape } from '../src/template.js'
 
@@ -65,6 +65,40 @@ test('northern place notes open the edition’s archaeological record and retain
         for (const sourceId of properties.sourceIds) assert.ok(review.includes(`href="${escape(sources[sourceId].url)}"`))
       }
     }
+  }
+})
+
+test('the 421 Altinum place card shows the Campo Rialto evidence and excavation report', () => {
+  const report = 'https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf'
+  const notes = {
+    en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
+    it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
+  }
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const [eraId, placeId] of [['421', 'early-altinum'], ['c540', 'early-altinum'], ['421', 'early-torcello']]) {
+      const state = readState(`?era=${eraId}&place=${placeId}`, eras, allPlaces)
+      const era = eras.find(item => item.id === state.era)
+      const place = placeForEra(era, state.place, locale)
+      const markup = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
+      const showNote = eraId === '421' && placeId === 'early-altinum'
+      assert.equal(markup.includes(`<p>${escape(notes[locale])}</p>`), showNote)
+      assert.equal(markup.includes(`href="${report}"`), showNote)
+    }
+  }
+  assert.ok(!earlySiteFeatures('421').features.some(({ properties }) => properties.id.includes('campo-rialto')))
+})
+
+test('the c. 540 Campo Rialto card presents continued road use as an interpretation', () => {
+  const id = 'altinum-campo-rialto-late'
+  const { sources } = earlySiteRecord(id, 'c540')
+  for (const [locale, road] of [
+    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.'],
+    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.'],
+  ]) {
+    const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
+    assert.ok(markup.includes(road))
+    assert.ok(markup.includes(`href="${sources['altinum-campo-rialto'].url}"`))
   }
 })
 
