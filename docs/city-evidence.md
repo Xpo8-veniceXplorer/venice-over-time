@@ -1,0 +1,26 @@
+# Evidence and review records
+
+The coverage inventory lists seven production areas across eight editions. Its extent fields describe the areas to be reviewed. These descriptions include San Giorgio Maggiore and Sacca Fisola. The current ordinary geometry uses modern-outline proxies and selected historical changes. The inventory records outstanding parcel checks, uncertain water edges and missing measured dimensions. Sources in the candidate column still need acquisition, verification or reconciliation for that area and edition.
+
+Run from the repository root with the project’s Node version:
+
+```sh
+node scripts/evidence-audit.mjs inventory
+node scripts/evidence-audit.mjs evidence request.json
+node scripts/evidence-audit.mjs sample audit.json
+node scripts/evidence-audit.mjs score audit.json
+node scripts/evidence-audit.mjs residuals checks.json
+```
+
+An evidence request contains `eraId` and `id`, for example `{"eraId":"1846","id":"ponte-dell-accademia"}`. Detailed-site records carry the modeled state, six grades, bibliographic links and dated events. A grade for an absent site applies to the evidence supporting absence and the interpretation of the remaining site. Height and roof are inapplicable to the absent structure itself. Chronology from the existing place catalogue is a lead when the record still needs corroboration. A contemporary depiction dates what it shows. The publication date of a guidebook leaves the underlying survey date open. See the original [place observations](../data/places.json), [registration design](../scripts/surveys/README.md), [model notes](city-landmarks.md), [geography notes](city-sources.md) and [Austrian sheet register](austrian-cadastre-sheets.csv).
+
+## Assemble a review
+
+1. Name the production area and edition. Export the stable ordinary feature IDs and assign area ownership before sampling. Use one ID per building from 1846 onward and one per block group for the first two editions. Tile fragments and roof tiers share the parent ID. Record any unassigned extent separately. For each source, confirm the archive record, depiction or survey date, publication date, scale, rights, acquisition state and archive quote where relevant. Attach any later source corrections to the same area–edition record.
+2. Confirm the event interval with a primary record or two demonstrably independent sources. File a citation for each claim. Keep chronology leads, source date disputes and unresolved earlier forms visible until they can be resolved. Record the precision of each landmark dimension separately.
+3. For each cadastral sheet, preserve the fit point IDs and independent check point offsets. Supply `sheetId`, `fitIds` and `checkPoints`, where each check point has `id`, `eastMeters` and `northMeters` measured from the source fit to the chosen reference. The residual report calculates the magnitude and nearest-rank 90th percentile, with a 3 m target. The five existing district-scale registration results are published in the survey notes. They are distinct from local cadastral fit checks.
+4. After the artist traces all six attributes to their evidence, prepare the editor's sample. An audit input supplies `eraId`, `area`, `run` and `ordinaryIds`. Set `inventoryComplete: true` after ownership, extent and deduplication have been verified. Use the production revision and a run number as the run identifier. The draw samples 5%, rounded up, with a minimum of 30 or the whole population if smaller. It also lists the full detailed-site and dated-change review set. Preserve the inventory and draw with the audit.
+5. To score a draw, add `findings` to the same input. Each finding contains `id`, `attribute`, boolean `supportsGrade` and a traceable `record` with the citation and review reasoning. For a change whose other attributes do not apply, record that conclusion in the finding for each affected attribute. More than 2% failures require corrections and a fresh draw with a new run identifier. A partial inventory or missing findings leaves the audit pending.
+6. File the result and the external specialist’s independent review with the fixed-camera images and any unresolved interpretation. File the native-speaker historical review of the Italian notes. Publish the actual reviewers, dates and record references in [city-reviews.json](../data/city-reviews.json), using keys like `san-polo/1846`. Each stage (`research`, `artist`, `editor`, `specialist`, `italian`) has `status`, `reviewer`, `date` (ISO calendar date) and `record` (the traceable report or attestation). Use `passed` or `corrections-required` for documented decisions. An omitted stage is pending. A reviewed approximation is recorded with its accepted scope and its remaining uncertainty in the finding and coverage note.
+
+The district and building inventories awaiting archival checks remain open. The register includes only the evidence and review records available in the repository. [Citywide accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard)

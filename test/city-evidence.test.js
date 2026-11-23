@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import {
+  coverageFor, coverageRows, detailedSiteIds, evidenceAttributes, evidenceEditionIds,
+  evidenceGrade, evidenceSources, featureEvidence, revisionIds,
+} from '../src/city-evidence.js'
+import { auditPlan, auditResult, sheetResiduals } from '../scripts/evidence-audit.mjs'
+
+test('evidence inventory names 56 distinct area–editions and documents pending review', () => {
+  assert.equal(coverageRows.length, 56)
+  assert.equal(new Set(coverageRows.map((row) => `${row.areaId}/${row.eraId}`)).size, 56)
+  assert.match(coverageFor('1846', 'San Marco').extent.en, /San Giorgio Maggiore/)
+  assert.match(coverageFor('1997', 'giudecca').extent.it, /Sacca Fisola/)
+  for (const row of coverageRows) {
+    assert.ok(row.gaps.every(({ en, it }) => en && it && en !== it))
+    for (const id of [...row.sourceIds, ...row.candidateSourceIds]) assert.ok(evidenceSources[id], id)
+    for (const review of Object.values(row.review)) {
+      if (review.status === 'pending') assert.equal(review.record, null)
+      else assert.ok(review.reviewer && review.date && review.record)
+    }
+  }
+})
+
+test('eight detailed sites trace all six attributes and their dated events', () => {
+  assert.equal(detailedSiteIds.length, 8)
+  for (const era of evidenceEditionIds) {
+    for (const id of detailedSiteIds) {
+      const record = featureEvidence(era, id)
+      assert.ok(record.form.en && record.form.it && record.note.en && record.note.it)
+      assert.deepEqual(Object.keys(record.attributes), evidenceAttributes)
+      for (const attribute of evidenceAttributes) {
+        assert.match(evidenceGrade(era, id, attribute), /^[ABC]$/)
+        assert.ok(record.attributes[attribute].sourceIds.length)
+      }
+      for (const event of record.events) {
+        assert.ok(event.earliest <= event.latest)
+        assert.ok(event.sourceIds.length)
+      }
+      for (const sourceId of record.sourceIds) assert.ok(evidenceSources[sourceId]?.url, sourceId)
+    }
+  }
+  assert.equal(featureEvidence('1846', 'ponte-dell-accademia').state, 'absent')
+  assert.match(featureEvidence('c1863', 'ponte-dell-accademia').form.en, /iron/)
+  assert.match(featureEvidence('1997', 'ponte-dell-accademia').form.en, /Timber/)
+  assert.match(featureEvidence('1913', 'campanile-di-san-marco').form.en, /1912/)
+})
+
+test('revision evidence matches the published geometry and period windows', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  for (const [index, era] of evidenceEditionIds.entries()) {
+    const expected = features.filter(({ properties }) => properties.first <= index && index <= properties.last)
+    assert.deepEqual(revisionIds(era).sort(), expected.map(({ properties }) => properties.id).sort())
+    for (const { properties: { id } } of expected) {
+      const record = featureEvidence(era, id)
+      assert.ok(record.sourceIds.every((sourceId) => evidenceSources[sourceId]), id)
+      assert.ok(coverageFor(era, record.area).featureIds.includes(id))
+    }
+  }
+})
+
+test('audit draw is stable across inventory order, records required changes and samples afresh by run', () => {
+  const ordinaryIds = Array.from({ length: 700 }, (_, index) => `building-${index}`)
+  const settings = { area: 'Dorsoduro', eraId: '1846', run: 'candidate-1', ordinaryIds }
+  const plan = auditPlan(settings)
+  assert.equal(plan.ordinary.length, 35)
+  assert.deepEqual(plan, auditPlan({ ...settings, ordinaryIds: [...ordinaryIds].reverse() }))
+  assert.notDeepEqual(plan.ordinary, auditPlan({ ...settings, run: 'candidate-2' }).ordinary)
+  assert.ok(plan.mandatory.includes('ponte-dell-accademia'))
+  assert.ok(plan.mandatory.includes('ponte-dell-accademia-1854'))
+  assert.equal(auditPlan({ ...settings, ordinaryIds: ordinaryIds.slice(0, 10) }).ordinary.length, 10)
+  assert.equal(auditPlan({ ...settings, ordinaryIds: ordinaryIds.slice(0, 100) }).ordinary.length, 30)
+})
+
+test('audit status requires a complete inventory and traceable findings with at most 2% failures', () => {
+  const plan = auditPlan({ area: 'San Polo', eraId: '1500', run: 'test', ordinaryIds: ['a', 'b', 'c'], inventoryComplete: true })
+  const findings = [...plan.ordinary, ...plan.mandatory].flatMap((id) =>
+    evidenceAttributes.map((attribute) => ({ id, attribute, supportsGrade: true, record: 'Synthetic test record' })),
+  )
+  assert.equal(auditResult(plan, []).status, 'pending')
+  assert.equal(auditResult({ ...plan, inventoryComplete: false }, findings).status, 'pending')
+  assert.equal(auditResult(plan, findings).status, 'passed')
+  findings.slice(0, Math.floor(findings.length * 0.02) + 1).forEach((finding) => { finding.supportsGrade = false })
+  assert.equal(auditResult(plan, findings).status, 'corrections-required')
+  assert.throws(() => auditResult(plan, [findings[0], findings[0]]), /duplicate/)
+})
+
+test('sheet residuals use separate check points and report the nearest-rank p90 in metres', () => {
+  const fitIds = ['fit-a']
+  const checkPoints = Array.from({ length: 10 }, (_, index) => ({ id: `pt-${index}`, eastMeters: index, northMeters: 0 }))
+  const result = sheetResiduals({ sheetId: 'synthetic test', fitIds, checkPoints })
+  assert.equal(result.p90Meters, 8)
+  assert.equal(result.status, 'outside-target')
+  assert.throws(() => sheetResiduals({ sheetId: 'synthetic test', fitIds, checkPoints: [{ ...checkPoints[0], id: fitIds[0] }] }), /non-independent/)
+})

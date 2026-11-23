@@ -1,0 +1,67 @@
+import { addReference, bilingual as bi } from './evidence-sources.js'
+import { datedEvent, placeEvents } from './evidence-landmarks.js'
+
+addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–147', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
+addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
+addReference('railway-1846', 'Railway bridge chronology', 'Ferrovie.it', 'https://www.ferrovie.it/portale/leggi.php?id=4527')
+
+const leonardo = datedEvent('leonardo-fill', 1818, 1818, 'Rio di San Leonardo filled', 'Interramento del Rio di San Leonardo',
+  bi('The local history dates the fill to 1818. Ughi depicts the channel before the fill.', 'La storia locale data l’interramento al 1818. Ughi documenta il canale prima dell’interramento.'), ['c1729', 's-leonardo-history'])
+const railway = datedEvent('lagoon-railway-bridge', 1846, 1846, 'Railway crosses the lagoon', 'La ferrovia attraversa la laguna',
+  bi('The revised 1846 city plan omits the bridge. The railway history records the opening of the double-track crossing in 1846.', 'La pianta cittadina aggiornata al 1846 omette il ponte. La cronologia ferroviaria registra l’apertura del collegamento a doppio binario nel 1846.'), ['1846', 'railway-1846', 'c1863'])
+const basin = datedEvent('join-darsena-grande', 1874, 1880, 'Joining of the Nuova and Novissima basins', 'Unione delle darsene Nuova e Novissima',
+  bi('Work started in 1874, demolition on the divider followed in 1875, and dredging reached the project depth in 1880. The Vecchia basin remained separate.', 'I lavori iniziarono nel 1874, con le prime demolizioni sull’isola divisoria nel 1875. Il dragaggio raggiunse la profondità di progetto nel 1880. La darsena Vecchia rimase separata.'), ['c1863', 'c1886', 'arsenale-works'])
+const docks = datedEvent('arsenale-north-docks', 1880, 1880, 'Completion of the northern dry dock works', 'Completamento dei lavori ai bacini di carenaggio settentrionali',
+  bi('These works ended in May 1880 and were separate from the joining of the Nuova and Novissima.', 'Questi lavori terminarono nel maggio del 1880 ed erano distinti dall’unione delle darsene Nuova e Novissima.'), ['arsenale-works', 'c1886'])
+const fisola = datedEvent('sacca-fisola-housing-construction', 1960, 1974, 'Construction of public housing', 'Costruzione delle abitazioni popolari',
+  bi('The 1956 proposal precedes IACP construction reported between 1960 and 1974. Earlier reclamation footprints remain unresolved.', 'La proposta del 1956 precede gli interventi IACP segnalati tra il 1960 e il 1974. L’estensione delle prime bonifiche resta incerta.'), ['sacca-fisola-1956'])
+const approximate = bi('The traced extent follows district-scale maps or the modern reference. Confirm exact edges on local sheets or aerials.', 'L’estensione tracciata segue piante a scala di quartiere o il riferimento moderno. Verificare i margini esatti su fogli locali o riprese aeree.')
+const western = [...placeEvents['santa-lucia'], railway]
+const giardini = placeEvents['giardini-della-biennale']
+const sacca = [...placeEvents['sacca-fisola'], fisola]
+
+function revision(area, first, last, en, it, sourceIds, events = [], note = approximate) {
+  return { area, first, last, label: bi(en, it), sourceIds, events, note }
+}
+
+export const revisions = {
+  'western-lagoon-before-port': revision('santa-croce', 0, 3, 'Western lagoon before the port', 'Laguna occidentale prima del porto', ['1846', 'c1863', 'c1886'], western),
+  'pedestrian-terminal-before-road': revision('santa-croce', 0, 5, 'Water before the present road terminus', 'Acqua prima dell’attuale terminal stradale', ['1913', '1997'], [], bi('The shape compares earlier maps with the late-century extent. Establish the intervening works chronology.', 'La forma confronta le piante precedenti con l’estensione di fine secolo. Accertare la cronologia dei lavori intermedi.')),
+  'campo-di-marte-earlier-water': revision('dorsoduro', 0, 1, 'Earlier water at Campo di Marte', 'Acqua precedente al Campo di Marte', ['c1729', '1846']),
+  'santa-chiara': revision('santa-croce', 0, 3, 'Separate Santa Chiara island', 'Isola separata di Santa Chiara', ['c1729', '1846', 'c1863', 'c1886']),
+  'santa-lucia-before-rail-yards': revision('cannaregio', 0, 2, 'Santa Lucia before the rail yards', 'Santa Lucia prima degli scali ferroviari', ['1846', 'c1863'], western),
+  'early-rail-yard': revision('cannaregio', 3, 3, 'Early rail yard', 'Primo scalo ferroviario', ['c1863'], western),
+  'western-docks-before-twentieth-century-extensions': revision('santa-croce', 4, 5, 'Western docks before twentieth-century extensions', 'Moli occidentali prima degli ampliamenti del Novecento', ['c1886', '1913'], western),
+  'late-port-moorage': revision('santa-croce', 4, 5, 'Port moorage', 'Ormeggi del porto', ['c1886', '1913']),
+  'sacca-fisola-before-housing': revision('giudecca', 0, 5, 'Sacca Fisola before housing reclamation', 'Sacca Fisola prima della bonifica residenziale', ['1846', 'c1863', 'c1886', '1997'], sacca, bi('Small early reclamation is reported on 1839–1840 plans but remains unresolved in the published scans.', 'Piccole bonifiche precoci sono segnalate su piante del 1839–1840, ma restano incerte nelle scansioni pubblicate.')),
+  'sacca-fisola-north-patch': revision('giudecca', 4, 5, 'Northern Sacca Fisola reclamation patch', 'Lembo settentrionale della bonifica di Sacca Fisola', ['c1886', '1913'], sacca),
+  'san-biagio-unbroken-patch': revision('giudecca', 4, 4, 'Continuous Sacca San Biagio patch', 'Lembo continuo di Sacca San Biagio', ['c1886', '1913'], sacca),
+  'santelena-modern-reclamation': revision('castello', 0, 5, 'Water before modern Sant’Elena reclamation', 'Acqua prima della bonifica moderna di Sant’Elena', ['c1886', '1913', '1997']),
+  'historic-santelena-islet': revision('castello', 0, 5, 'Historic islet of Sant’Elena', 'Isolotto storico di Sant’Elena', ['c1729', '1846', '1913']),
+  'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
+  'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
+  giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),
+  'giardini-first-pavilions': revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
+    bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
+  'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
+  'arsenale-before-dry-docks': revision('castello', 0, 3, 'Arsenale before the northern dry docks', 'Arsenale prima dei bacini di carenaggio settentrionali', ['c1863', 'arsenale-works'], [docks]),
+  'arsenale-darsena-channels': revision('castello', 0, 3, 'Arsenale channels before the basin works', 'Canali dell’Arsenale prima dei lavori alle darsene', ['c1863', 'arsenale-works'], [basin]),
+  'rio-de-san-leonardo': revision('cannaregio', 0, 1, 'Open Rio di San Leonardo', 'Rio di San Leonardo aperto', ['c1729', 's-leonardo-history'], [leonardo]),
+  'rio-de-castelo': revision('castello', 0, 1, 'Open canal along present Via Garibaldi', 'Canale aperto lungo l’attuale Via Garibaldi', ['c1729', '1846'], placeEvents['via-garibaldi']),
+}
+
+for (const number of [1, 2, 3]) {
+  revisions[`san-biagio-patch-${number}`] = revision('giudecca', 5, 5, 'Sacca San Biagio patch', 'Lembo di Sacca San Biagio', ['1913'], sacca)
+}
+revisions['railway-1846'] = revision('cannaregio', 2, 5, 'Railway crossing', 'Collegamento ferroviario', ['1846', 'c1863'], [railway])
+for (const number of [0, 1]) {
+  revisions[`railway-track-${number}`] = revisions['railway-1846']
+  revisions[`rail-port-track-${number}`] = revision('santa-croce', 4, 5, 'Port railway track', 'Binario ferroviario del porto', ['c1886', '1913'], western)
+}
+for (const number of [0, 1, 2]) {
+  revisions[`rail-yard-track-${number}`] = revision('cannaregio', 3, 5, 'Rail yard track', 'Binario dello scalo ferroviario', ['c1863', 'c1886', '1913'], western)
+}
+revisions['rome-causeway'] = revision('santa-croce', 6, 7, 'Road causeway', 'Ponte stradale', ['1997', 'today'])
+revisions['rio-terra-san-leonardo'] = revision('cannaregio', 2, 7, 'Street over the former Rio di San Leonardo', 'Strada sopra l’ex Rio di San Leonardo', ['c1729', '1846', 'today'], [leonardo])
+revisions['via-eugenia'] = revision('castello', 2, 3, 'Via Eugenia', 'Via Eugenia', ['1846', 'c1863'], placeEvents['via-garibaldi'])
+revisions['via-garibaldi'] = revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi'])

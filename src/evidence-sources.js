@@ -1,0 +1,93 @@
+import surveys from '../data/surveys.json' with { type: 'json' }
+
+export const bilingual = (en, it) => ({ en, it })
+
+const unknown = bilingual('Unconfirmed', 'Da verificare')
+const referenceOnly = bilingual('Reference citation only. Reproduction rights unconfirmed.', 'Solo citazione bibliografica. Diritti di riproduzione da verificare.')
+
+/** @typedef {{title:ReturnType<typeof bilingual>,archive:string,record:string,url:string,depiction:ReturnType<typeof bilingual>,publication:ReturnType<typeof bilingual>,scale:ReturnType<typeof bilingual>,rights:ReturnType<typeof bilingual>,limits:ReturnType<typeof bilingual>,acquisition:string,cost:ReturnType<typeof bilingual>,leadTime:ReturnType<typeof bilingual>}} EvidenceSource */
+/** @returns {EvidenceSource} */
+function source(name, archive, record, url, details = {}) {
+  return {
+    title: bilingual(name, name), archive, record, url,
+    depiction: unknown, publication: unknown, scale: unknown, rights: referenceOnly,
+    limits: bilingual('Check the original record and supporting measurements before assigning grade A.', 'Controllare la fonte originale e le misure prima di assegnare il grado A.'),
+    acquisition: 'catalogued', cost: unknown, leadTime: unknown, ...details,
+  }
+}
+const editionScales = {
+  c1729: bilingual('City plan', 'Pianta urbana'),
+  '1846': bilingual('City plan', 'Pianta urbana'),
+  c1863: bilingual('City plan', 'Pianta urbana'),
+  c1886: bilingual('Guidebook plan', 'Pianta di guida'),
+  '1913': bilingual('Guidebook plan', 'Pianta di guida'),
+  '1997': bilingual('30 m pixels', 'Pixel di 30 m'),
+}
+const archives = {
+  c1729: ['Library of Congress', '2006629148 / ct001653'],
+  '1846': ['Boston Public Library', 'ht2509636'],
+  c1863: ['Boston Public Library', 'k643h212m'],
+  c1886: ['Library of Congress', '2001620482 / ct000630'],
+  '1913': ['University of Texas Libraries', 'venezia_italy_1913.jpg'],
+  '1997': ['USGS', 'LT05_L2SP_191029_19970917_02_T1'],
+}
+/** @type {Record<string, EvidenceSource>} */
+export const evidenceSources = {
+  '1500': source('Veduta di Venezia', 'Cleveland Museum of Art', '1949.565', 'https://www.clevelandart.org/art/1949.565', {
+    depiction: bilingual('Venice around 1500', 'Venezia intorno al 1500'),
+    publication: bilingual('1500, first state', '1500, primo stato'),
+    scale: bilingual('Composite bird’s-eye view', 'Veduta composita a volo d’uccello'),
+    rights: bilingual('CC0', 'CC0'), acquisition: 'atlas',
+    limits: bilingual('Multiple viewpoints and local distortion. Read adjacency and silhouettes from the print. Obscured roofs require inference.', 'Punti di vista multipli e deformazioni locali. La stampa documenta adiacenze e profili. I tetti nascosti richiedono inferenze.'),
+  }),
+  ...Object.fromEntries(surveys.map((era) => [era.id, source(era.title, ...archives[era.id], era.url, {
+    depiction: bilingual(era.depiction, era.depictionIt), publication: bilingual(era.publication, era.publicationIt),
+    rights: bilingual(era.rights, era.rightsIt), scale: editionScales[era.id], acquisition: 'atlas',
+    limits: bilingual(era.accuracy, era.accuracyIt),
+  })])),
+  today: source('OpenStreetMap / OpenFreeMap', 'OpenFreeMap', '20261115_080022_pt', 'https://www.openstreetmap.org/copyright', {
+    depiction: bilingual('Mapping dates vary by feature', 'Le date del rilievo variano per elemento'),
+    publication: bilingual('15 November 2026 extract', 'Estratto del 15 novembre 2026'),
+    scale: bilingual('Vector tile extract', 'Estratto di tasselli vettoriali'), acquisition: 'atlas',
+    rights: bilingual('ODbL 1.0', 'ODbL 1.0'),
+    limits: bilingual('Modern cartographic reference. OSM height tags have mixed provenance and coverage.', 'Riferimento cartografico contemporaneo. Provenienza e copertura delle altezze OSM sono variabili.'),
+  }),
+  'cadastre-1808': source('Catasto napoleonico', 'Archivio di Stato di Venezia / EPFL', '10.5281/zenodo.16761169', 'https://doi.org/10.5281/zenodo.16761169', {
+    depiction: bilingual('1808 cadastre', 'Catasto del 1808'),
+    publication: bilingual('EPFL dataset release, 2025', 'Pubblicazione dei dati EPFL, 2025'), acquisition: 'atlas',
+    rights: bilingual('EPFL vectors CC BY 4.0', 'Vettori EPFL CC BY 4.0'),
+    limits: bilingual('Bridges, canal banks and water align less closely. A parcel is not a dated building outline for another edition.', 'Ponti, rive e acque presentano una corrispondenza minore. La particella non identifica un edificio datato in un’altra edizione.'),
+  }),
+  'cadastre-austrian': source('Mappe del catasto austriaco', 'Archivio di Stato di Venezia', '006 Serie Mappe Austriache', 'https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache', {
+    depiction: bilingual('1838–1846 base, later corrections', 'Base 1838–1846, rettifiche successive'), scale: bilingual('1:1,000', '1:1.000'),
+    acquisition: 'indexed',
+    limits: bilingual('Updated Napoleonic sheets. Identify the exact local sheet and its correction date before assigning a parcel to an edition.', 'Fogli napoleonici aggiornati. Identificare il foglio locale e la data della rettifica prima di assegnare una particella a un’edizione.'),
+  }),
+  'cadastre-italian': source('Catasto austro-italiano', 'Sistema Archivistico Nazionale', 'SIAS 70436', 'http://dati.san.beniculturali.it/SAN/complarc_SIAS_san.cat.complArch.70436', {
+    depiction: bilingual('Updates to the series in 1903–1907', 'Aggiornamenti della serie nel 1903–1907'),
+    limits: bilingual('Confirm the last Venice correction date sheet by sheet.', 'Verificare l’ultima data di rettifica per ogni foglio veneziano.'),
+  }),
+  'catastici-1740': source('Catastici del 1740', 'Archivio di Stato di Venezia / EPFL', 'venice-1740-landregister', 'https://github.com/epfl-timemachine/venice-1740-landregister', {
+    depiction: bilingual('1740 tax survey', 'Rilevamento fiscale del 1740'),
+    limits: bilingual('Parish and tax records linked to many 1808 parcels. They do not establish roof shapes or parcel geometry in 1729.', 'Registri fiscali e parrocchiali, in parte collegati al catasto 1808. Non documentano tetti né geometrie particellari nel 1729.'),
+  }),
+  aerofototeca: source('Aerofototeca', 'Regione Veneto', 'Aerofototeca regionale', 'https://idt2.regione.veneto.it/portfolio/aereofototeca/', {
+    depiction: bilingual('Flights from 1929 to 2013', 'Voli dal 1929 al 2013'),
+    rights: bilingual('IODL 2.0 for Regione Veneto’s own frames from 1978. Check each frame.', 'IODL 2.0 per i fotogrammi regionali dal 1978. Verificare ogni fotogramma.'),
+    limits: bilingual('Identify the nearest bracketing frame IDs and check roof and canal visibility.', 'Identificare i fotogrammi più vicini prima e dopo la data e verificare la visibilità di tetti e canali.'),
+  }),
+  'arpav-ctrn-edifici': source('CTRN · Edifici', 'Regione Veneto / ARPA Veneto', 'v_edifici', 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', {
+    depiction: bilingual('2007 or earlier according to the delivery plan. Individual observation dates unresolved.', '2007 o precedente secondo il piano di consegna. Date delle singole osservazioni da verificare.'),
+    rights: bilingual('CC BY 3.0', 'CC BY 3.0'), acquisition: 'partial',
+    limits: bilingual('Check the capture date and the base and eaves fields before using a height.', 'Verificare la data di acquisizione e le quote di base e gronda prima di usare le altezze.'),
+  }),
+  lidar: source('Modello digitale delle superfici', 'Ministero dell’Ambiente / data.europa.eu', 'm_amte-299fn3-f451a878-27b3-43be-bc19-6eeb1362392a', 'https://data.europa.eu/data/datasets/m_amte-299fn3-f451a878-27b3-43be-bc19-6eeb1362392a?locale=en', {
+    depiction: bilingual('2008–2010 LiDAR campaign', 'Campagna LiDAR 2008–2010'),
+    limits: bilingual('First-return surface. Check ground elevations, acquisition date and later changes.', 'Modello delle superfici di primo ritorno. Verificare quota del suolo, data di acquisizione e modifiche successive.'),
+  }),
+}
+
+export function addReference(id, name, archive, url, details = {}) {
+  evidenceSources[id] ??= source(name, archive, url.split('/').filter(Boolean).at(-1), url, details)
+  return id
+}
