@@ -1,0 +1,562 @@
+{
+  "area": "castello",
+  "sources": {
+    "castello-1846-combatti": {
+      "title": "Pianta della R. città di Venezia, revised through 1846, Norman B. Leventhal Map & Education Center at Boston Public Library",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "No known restrictions on use. Georeferenced plan linework interpreted for these flat tracings.",
+      "rightsIt": "Nessuna restrizione d’uso nota. Tracciati planimetrici interpretati dalla pianta georeferenziata."
+    },
+    "castello-1846-menichelli": {
+      "title": "Claudio Menichelli, Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885), 2021",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+      "rights": "Chronology reference only. Reuse terms for the reproduced plans remain unconfirmed.",
+      "rightsIt": "Citato per la sola cronologia. Le condizioni di riuso delle piante riprodotte restano da confermare."
+    },
+    "castello-1846-santelena": {
+      "title": "Conoscere Venezia, Parco delle Rimembranze, Isola di Sant’Elena",
+      "url": "https://www.conoscerevenezia.it/?p=42372",
+      "rights": "Local history cited for comparison only.",
+      "rightsIt": "Storia locale citata per il solo riscontro."
+    },
+    "castello-1846-rio-castelo": {
+      "title": "Conoscere Venezia, Rio Terà Garibaldi o Via Garibaldi",
+      "url": "https://www.conoscerevenezia.it/?p=38818",
+      "rights": "Local history cited for the canal fill and street name only.",
+      "rightsIt": "Storia locale citata per il solo riscontro dell’interramento e del nome della strada."
+    },
+    "castello-1846-epfl": {
+      "title": "Venice Land Register, 1808",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL). CC BY 4.0. The original 1808 outline is used here for an inferred 1846 interpretation.",
+      "rightsIt": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso e Frédéric Kaplan (EPFL). CC BY 4.0. Il contorno originale del 1808 è ripreso per un’interpretazione ipotetica del 1846."
+    },
+    "castello-1846-austrian-vi": {
+      "title": "Archivio di Stato di Venezia, Mappe austriache, Castello VI, ASVE_MA_003240",
+      "url": "https://asve.arianna4.cloud/patrimonio/cc518569-ee76-45aa-9ffe-e56f566b7ecd",
+      "rights": "Comparison citation only. Archive permission for reproduction and reuse of derived coordinates remains open.",
+      "rightsIt": "Citazione per il solo riscontro. L’autorizzazione dell’Archivio per la riproduzione e il riuso delle coordinate derivate è ancora da ottenere."
+    },
+    "castello-1846-epfl-license": {
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights": "License terms for the EPFL 1808 dataset.",
+      "rightsIt": "Condizioni di licenza dei dati EPFL del 1808."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.350310402816746,
+              45.43880417502607
+            ],
+            [
+              12.352442359184835,
+              45.43848339781286
+            ],
+            [
+              12.35403048717032,
+              45.438237288376754
+            ],
+            [
+              12.356028160592587,
+              45.43782459751904
+            ],
+            [
+              12.357560297038276,
+              45.4374795650458
+            ],
+            [
+              12.35863531942573,
+              45.43725340484982
+            ],
+            [
+              12.35822529024,
+              45.43669249371497
+            ],
+            [
+              12.358901675249342,
+              45.436216198354494
+            ],
+            [
+              12.359264894634777,
+              45.43576793659835
+            ],
+            [
+              12.36017491129192,
+              45.435504574213205
+            ],
+            [
+              12.361429300106437,
+              45.43588596641578
+            ],
+            [
+              12.363145498187322,
+              45.43690158623886
+            ],
+            [
+              12.364798249307881,
+              45.43922200532598
+            ],
+            [
+              12.363748220603497,
+              45.441290636457616
+            ],
+            [
+              12.351738428956878,
+              45.44169024369999
+            ],
+            [
+              12.350310402816746,
+              45.43880417502607
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-arsenale-pre-dock-lagoon-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Lagoon shore before the Arsenale dry docks",
+          "it": "Riva lagunare dell’Arsenale prima dei bacini di carenaggio"
+        },
+        "note": {
+          "en": "Approximate water surface for comparing the pre-dock shoreline along the outer Arsenale enclosure. The offshore closure is a study boundary that crosses the edge of the printed map. The later dry docks and dockyard postdate the shore shown here. Use this outline in Period tracings for comparison. Combatti’s plan was revised through 1846. The survey date of this part of Castello is uncertain. The registration P90 is 36.83 m across Venice (16 held-out checks) and 35.32 m at four held-out checks in eastern Castello. Those four checks leave the Giardini, Sant’Elena and the outer dock shore untested. Elevation, water depth where applicable, and roof form are unresolved.",
+          "it": "Superficie d’acqua approssimativa per confrontare la riva lungo il recinto esterno dell’Arsenale prima dei bacini di carenaggio. La chiusura al largo delimita l’area di studio e oltrepassa il margine della carta. I bacini di carenaggio e il cantiere sono successivi alla riva qui raffigurata. Il contorno è consultabile per confronto nei Tracciati storici. La pianta di Combatti fu riveduta fino al 1846. La data del rilievo di questa parte di Castello è incerta. Il 90º percentile degli scarti di georeferenziazione (P90) è di 36,83 m per Venezia (16 punti di verifica esclusi dalla calibrazione) e di 35,32 m per quattro punti di verifica esclusi dalla calibrazione a Castello orientale. Questi quattro punti non coprono i Giardini, Sant’Elena né la riva esterna dell’Arsenale. Restano da accertare la quota, la profondità dell’acqua ove pertinente e la forma delle coperture."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "castello-1846-combatti",
+          "castello-1846-menichelli"
+        ],
+        "geometrySourceIds": [
+          "castello-1846-combatti"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.358916102341368,
+              45.43268099476817
+            ],
+            [
+              12.360294624864224,
+              45.432609540214244
+            ],
+            [
+              12.36189414465727,
+              45.43267421161498
+            ],
+            [
+              12.362833641528908,
+              45.432590094088425
+            ],
+            [
+              12.361848160073492,
+              45.42659740327619
+            ],
+            [
+              12.357385549933326,
+              45.42699700283509
+            ],
+            [
+              12.357060233680784,
+              45.427675830669635
+            ],
+            [
+              12.357070188460288,
+              45.427675869104164
+            ],
+            [
+              12.3570764,
+              45.4276724
+            ],
+            [
+              12.357100414898525,
+              45.427675985805784
+            ],
+            [
+              12.35761669644097,
+              45.427677979123466
+            ],
+            [
+              12.357731176476664,
+              45.42783275700377
+            ],
+            [
+              12.3579669,
+              45.427966
+            ],
+            [
+              12.3580635,
+              45.4287566
+            ],
+            [
+              12.3581815,
+              45.4294794
+            ],
+            [
+              12.3582673,
+              45.4302851
+            ],
+            [
+              12.3583531,
+              45.4308949
+            ],
+            [
+              12.35834153490107,
+              45.43096257680172
+            ],
+            [
+              12.358265261159488,
+              45.431621882829454
+            ],
+            [
+              12.35807422785274,
+              45.432392574463
+            ],
+            [
+              12.358916102341368,
+              45.43268099476817
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-gardens-offshore-water-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Lagoon east of the Giardini Pubblici",
+          "it": "Laguna a est dei Giardini Pubblici"
+        },
+        "note": {
+          "en": "Approximate water surface along the eastern garden bank, trimmed to meet the published Giardini tracing. The offshore closure marks the study boundary. The map coverage leaves the detached Sant’Elena islet beyond the sheet. Later reclamation postdates this water surface. Use this outline in Period tracings for comparison. Combatti’s plan was revised through 1846. The survey date of this part of Castello is uncertain. The registration P90 is 36.83 m across Venice (16 held-out checks) and 35.32 m at four held-out checks in eastern Castello. Those four checks leave the Giardini, Sant’Elena and the outer dock shore untested. Elevation, water depth where applicable, and roof form are unresolved.",
+          "it": "Superficie d’acqua approssimativa lungo la riva orientale dei Giardini, ritagliata per raccordarsi al tracciato già pubblicato. La chiusura al largo delimita l’area di studio. L’isolotto separato di Sant’Elena è oltre il margine del foglio. Le colmate sono successive alla superficie d’acqua qui raffigurata. Il contorno è consultabile per confronto nei Tracciati storici. La pianta di Combatti fu riveduta fino al 1846. La data del rilievo di questa parte di Castello è incerta. Il 90º percentile degli scarti di georeferenziazione (P90) è di 36,83 m per Venezia (16 punti di verifica esclusi dalla calibrazione) e di 35,32 m per quattro punti di verifica esclusi dalla calibrazione a Castello orientale. Questi quattro punti non coprono i Giardini, Sant’Elena né la riva esterna dell’Arsenale. Restano da accertare la quota, la profondità dell’acqua ove pertinente e la forma delle coperture."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "castello-1846-combatti",
+          "castello-1846-santelena"
+        ],
+        "geometrySourceIds": [
+          "castello-1846-combatti"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.359190330939072,
+              45.435073038934185
+            ],
+            [
+              12.359567911021202,
+              45.43519513991554
+            ],
+            [
+              12.360158065455096,
+              45.43540214568912
+            ],
+            [
+              12.360501953863519,
+              45.43531938879568
+            ],
+            [
+              12.361090381978357,
+              45.43503284766104
+            ],
+            [
+              12.361379521417007,
+              45.434617193572045
+            ],
+            [
+              12.36129950369201,
+              45.43413064877607
+            ],
+            [
+              12.361092383369567,
+              45.43383737445478
+            ],
+            [
+              12.360580520341642,
+              45.433623353270995
+            ],
+            [
+              12.36025596291023,
+              45.433340590873236
+            ],
+            [
+              12.360044631128545,
+              45.43302170421763
+            ],
+            [
+              12.359528556641408,
+              45.4327820716032
+            ],
+            [
+              12.358916102341368,
+              45.43268099476817
+            ],
+            [
+              12.358584848310556,
+              45.432840580532805
+            ],
+            [
+              12.358361365900237,
+              45.433172413544554
+            ],
+            [
+              12.358216174895858,
+              45.43349723491918
+            ],
+            [
+              12.358066772432238,
+              45.433796446547206
+            ],
+            [
+              12.358034807077615,
+              45.43408514216973
+            ],
+            [
+              12.358241927400059,
+              45.43437841520342
+            ],
+            [
+              12.358597207616072,
+              45.43460645262279
+            ],
+            [
+              12.359190330939072,
+              45.435073038934185
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-san-pietro-island-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Island of San Pietro di Castello",
+          "it": "Isola di San Pietro di Castello"
+        },
+        "note": {
+          "en": "District-scale outline of the detached island. The trace follows the inner edge of the bank hatching and omits the bridge crossings. The exact local bank position and the canal mouth remain uncertain. Combatti’s plan was revised through 1846. The survey date of this part of Castello is uncertain. The registration P90 is 36.83 m across Venice (16 held-out checks) and 35.32 m at four held-out checks in eastern Castello. Those four checks leave the Giardini, Sant’Elena and the outer dock shore untested. Elevation, water depth where applicable, and roof form are unresolved.",
+          "it": "Contorno alla scala del sestiere dell’isola separata. Il tracciato segue il margine interno del tratteggio della riva e lascia fuori gli attraversamenti dei ponti. La posizione esatta delle rive e lo sbocco del canale restano incerti. La pianta di Combatti fu riveduta fino al 1846. La data del rilievo di questa parte di Castello è incerta. Il 90º percentile degli scarti di georeferenziazione (P90) è di 36,83 m per Venezia (16 punti di verifica esclusi dalla calibrazione) e di 35,32 m per quattro punti di verifica esclusi dalla calibrazione a Castello orientale. Questi quattro punti non coprono i Giardini, Sant’Elena né la riva esterna dell’Arsenale. Restano da accertare la quota, la profondità dell’acqua ove pertinente e la forma delle coperture."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "castello-1846-combatti"
+        ],
+        "geometrySourceIds": [
+          "castello-1846-combatti"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.350132620427331,
+              45.43216814475245
+            ],
+            [
+              12.35096186053832,
+              45.432379740679686
+            ],
+            [
+              12.35264264062647,
+              45.43269699183369
+            ],
+            [
+              12.354141569147401,
+              45.43287461109755
+            ],
+            [
+              12.355232194801658,
+              45.43298484558842
+            ],
+            [
+              12.356361966158886,
+              45.43309157499567
+            ],
+            [
+              12.357248440379806,
+              45.43316811705509
+            ],
+            [
+              12.357414688680251,
+              45.43297133521783
+            ],
+            [
+              12.356163268754841,
+              45.432849511922974
+            ],
+            [
+              12.354994351694614,
+              45.43274628694792
+            ],
+            [
+              12.35402537460854,
+              45.4326511457084
+            ],
+            [
+              12.352678817440335,
+              45.43243389761698
+            ],
+            [
+              12.35112389737958,
+              45.43215734747271
+            ],
+            [
+              12.350455451539688,
+              45.43195733967486
+            ],
+            [
+              12.350132620427331,
+              45.43216814475245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-via-eugenia-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Strada Eugenia, route of the filled Rio de Castelo",
+          "it": "Strada Eugenia, percorso del Rio de Castelo interrato"
+        },
+        "note": {
+          "en": "Combatti labels the filled route Strada Eugenia. The generalized sides cross some of the mapped frontages. The flat strip indicates the approximate route and leaves the historic street width and individual building edges unresolved. Use it in Period tracings for route comparison only. Combatti’s plan was revised through 1846. The survey date of this part of Castello is uncertain. The registration P90 is 36.83 m across Venice (16 held-out checks) and 35.32 m at four held-out checks in eastern Castello. Those four checks leave the Giardini, Sant’Elena and the outer dock shore untested. Elevation, water depth where applicable, and roof form are unresolved.",
+          "it": "Combatti indica il percorso interrato con il nome Strada Eugenia. I margini semplificati attraversano alcuni fronti disegnati sulla carta. La fascia planimetrica indica il percorso approssimativo e lascia da accertare la larghezza storica e i limiti dei singoli edifici. È consultabile nei Tracciati storici per il solo confronto del percorso. La pianta di Combatti fu riveduta fino al 1846. La data del rilievo di questa parte di Castello è incerta. Il 90º percentile degli scarti di georeferenziazione (P90) è di 36,83 m per Venezia (16 punti di verifica esclusi dalla calibrazione) e di 35,32 m per quattro punti di verifica esclusi dalla calibrazione a Castello orientale. Questi quattro punti non coprono i Giardini, Sant’Elena né la riva esterna dell’Arsenale. Restano da accertare la quota, la profondità dell’acqua ove pertinente e la forma delle coperture."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "castello-1846-combatti",
+          "castello-1846-rio-castelo"
+        ],
+        "geometrySourceIds": [
+          "castello-1846-combatti"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3448258,
+              45.4350523
+            ],
+            [
+              12.34483,
+              45.4350032
+            ],
+            [
+              12.344926,
+              45.4350074
+            ],
+            [
+              12.3449279,
+              45.43504559999999
+            ],
+            [
+              12.3448258,
+              45.4350523
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-1846-epfl-way-3245",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Inferred courtyard at Campo dei Greci",
+          "it": "Corte ipotizzata a Campo dei Greci"
+        },
+        "note": {
+          "en": "This flat outline uses the EPFL 1808 cadastre, way/3245 in parcel 4183. Austrian Castello sheet VI (1838–46 series) shows an opening between lots 1720 and 1718. The centroids of the two outlines are 0.86 m apart in this comparison. Persistence of the outline in 1846 is inferred. Five held-out checks (three inside the local control hull and two just outside) give a local P90 of 2.34 m against EPFL 1808 linework only. The sources share Napoleonic linework. Absolute ground accuracy, the specific lots’ survey and revision dates, and accuracy elsewhere in Castello remain unknown. One existing model wall overlaps 14.38 m² of the court. Building heights, roofs and façades are unresolved.",
+          "it": "Il contorno planimetrico riprende il catasto EPFL del 1808, way/3245 nella particella 4183. Il foglio austriaco VI di Castello (serie 1838–46) mostra uno spazio scoperto tra le particelle 1720 e 1718. In questo confronto i centroidi dei due contorni distano 0,86 m. La permanenza del perimetro nel 1846 è ipotizzata. Cinque punti di verifica esclusi dalla calibrazione (tre all’interno del perimetro dei punti di controllo e due poco oltre) danno un P90 locale di 2,34 m rispetto al solo tracciato EPFL del 1808. Le due fonti riprendono il tracciato napoleonico. Restano da accertare la precisione assoluta sul terreno, le date di rilievo e di revisione di queste particelle e la precisione nel resto di Castello. Un muro del modello attuale si sovrappone a 14,38 m² della corte. Altezze, coperture e facciate degli edifici restano da accertare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "castello-1846-epfl",
+          "castello-1846-austrian-vi",
+          "castello-1846-epfl-license"
+        ],
+        "geometrySourceIds": [
+          "castello-1846-epfl"
+        ],
+        "sourceFeatureId": "epfl-1808:way/3245"
+      }
+    }
+  ]
+}
