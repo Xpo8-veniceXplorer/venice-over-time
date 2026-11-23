@@ -29,6 +29,9 @@ test('tracings publish searchable date ranges, local polygons and clickable sour
   const tiles = [...assets].filter(([file]) => file.startsWith('tiles/15/'))
   assert.ok(tiles.some(([,bytes]) => new VectorTile(new Pbf(bytes)).layers.traces?.feature(0).properties.id === shape.properties.id))
   assert.throws(() => traceAssets([sample,sample]), /Invalid district trace/)
+  const unmeasured = structuredClone(sample)
+  unmeasured.features[0].properties.height = 7.66
+  assert.throws(() => traceAssets([unmeasured]), /Unsupported tracing height/)
   globalThis.location ??= new URL('https://example.org')
   assert.deepEqual(validateStyleMin(addDistrictTraces(cityStyle('c1729'), 1)), [])
 })

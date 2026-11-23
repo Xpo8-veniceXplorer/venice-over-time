@@ -35,6 +35,8 @@ export function traceAssets(districts) {
           !p.sourceIds?.length || !p.sourceIds.every(id => sources[id]?.url?.startsWith('https://') && signed(sources[id].rights)) ||
           !evidenceAttributes.every(attr => /^[ABCD]$/.test(p.grades[attr])))
         throw new Error('Invalid district trace or evidence: ' + p.id)
+      if (p.grades.height === 'D' && p.height > 0)
+        throw new Error('Unsupported tracing height: ' + p.id)
       const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : geometry.type === 'Polygon' ? [geometry.coordinates] : []
       if (!polygons.length) throw new Error('Missing polygon: ' + p.id)
       for (const polygon of polygons) {
