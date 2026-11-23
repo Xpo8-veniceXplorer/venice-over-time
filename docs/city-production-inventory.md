@@ -1,0 +1,41 @@
+# Building inventory and remaining production
+
+The [production-area GeoJSON](../data/production-areas.geojson) contains nine OpenStreetMap polygons. Six define the mainland sestieri. Giudecca is its own production area, supplemented by the Sacca Fisola polygon. San Giorgio Maggiore is assigned to San Marco. These are modern ownership extents for audit sampling across all eight editions. Historical shorelines remain in the evidence inventory. OpenStreetMap contributors provide these data under ODbL 1.0. [OSM attribution](https://www.openstreetmap.org/copyright) · [Nominatim source records](https://nominatim.openstreetmap.org/lookup?osm_ids=W216882411%2CW216882423%2CW216882424%2CW216882429%2CW216882430%2CW216882432%2CR2683672%2CR5311604%2CW216882427&format=jsonv2&polygon_geojson=1)
+
+The inventory reads the highest-zoom local city tiles. It clips tile buffers to avoid repeated area at seams, groups wall footprints by stable building ID and edition, and assigns the district with the greatest mapped overlap. A tie uses alphabetical district slug order, and all intersected districts are recorded. Each ordinary building is counted once per active edition. The separately authored terminal and exhibition volumes are mandatory reviews in the evidence register. Reported unassigned IDs have footprints outside the mapped districts. The production team can review them separately when checking areas such as the docks. [Evidence and review records](city-evidence.md)
+
+Install the repository's Node dependencies and run these commands from the repository root:
+
+```sh
+set -o pipefail
+node scripts/city-audit-tiles.mjs \
+  | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py \
+  > city-inventory.json
+
+node scripts/city-forecast.mjs baseline city-inventory.json > city-baseline.json
+
+node scripts/city-audit-tiles.mjs \
+  | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py \
+      --area san-polo --era 1846 --run "$(git rev-parse --short HEAD)-1" \
+  | node scripts/evidence-audit.mjs sample -
+```
+
+The first command exports the 56 counts, unassigned IDs and cross-boundary IDs. To review a draw, keep the sampling input as a file and make the audit findings against that exact inventory and run identifier. The audit input produced from tiles leaves `inventoryComplete` false. It describes rendered proxies. The historian and artist still need to check which parcels or block groups belong in the complete edition inventory.
+
+The baseline counts those rendered ordinary features by area and edition, records dated work across areas, and distinguishes principal forms from their edition reviews. Rialto’s three-date and Accademia’s eight-date pilot forms have a record, including supported absence at Accademia. The Giudecca difficult case lists the Sacca Fisola and San Biagio revisions. The Castello case lists the separating island, channels and northern dry docks. Their distinct revisions can be used as identified units in time logs. These checks share source work when they concern the same dated event. The 1808 cadastre provides a separate reference population to reconcile against the Austrian sheets. [Cadastral reference counts and limits](cadastre.md)
+
+## Recalculate the remaining finish window
+
+Time each accepted unit through research, digitization, engineering and review. For each role, capture accepted units, hours by unit and available weekly hours. Time the interval between an archive request and delivery and identify which tasks actually wait for it. Record one-off tasks such as release verification separately. The delivery plan's provisional window remains 16–29 months from kickoff, with 22 months as the planning assumption. A forecast for remaining elapsed weeks requires measured rates and real staffing capacity. [Delivery plan](citywide-3d-delivery-plan.md#recalculate-the-finish-date-after-accademia)
+
+Save the current queue as JSON with `tasks` in intended production order and `capacity` keyed by role in hours per week:
+
+- A modeling, engineering, editorial or review task has `id`, `role`, `units`, optional `accepted`, and `hoursPerUnit` as a measured low and high value. Use a single unit for a one-off task and record its remaining hours as the range. Give release work a task with the necessary upstream dependencies.
+- An archive wait has `id` and `waitWeeks` as the current low and high values. Use `after` IDs on whichever task it blocks.
+- Either task can have `after`, listing IDs already defined earlier in the queue. Each role works through its own tasks in order. Different roles can work in parallel when their dependencies permit.
+
+```sh
+node scripts/city-forecast.mjs estimate current-queue.json
+```
+
+The estimator subtracts accepted units, computes remaining role-hours and schedules both bounds from the present date. It reports elapsed weeks and the dependency chain for each bound. If any working rates, staffing capacities or archive intervals are missing, it reports the missing inputs and leaves the estimate pending. Preserve the rate measurements and current inventory used to issue each forecast.

@@ -78,7 +78,7 @@ export function sheetResiduals({ sheetId, fitIds, checkPoints }) {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [action, file] = process.argv.slice(2)
-  const input = file ? JSON.parse(readFileSync(file, 'utf8')) : undefined
+  const input = file ? JSON.parse(readFileSync(file === '-' ? 0 : file, 'utf8')) : undefined
   const outputs = {
     inventory: () => ({ sources: evidenceSources, rows: coverageRows }),
     evidence: () => featureEvidence(input.eraId, input.id),

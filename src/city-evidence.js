@@ -1,7 +1,7 @@
 import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
-import { revisions } from './evidence-revisions.js'
+import { revisions, transportVolumes } from './evidence-revisions.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -23,7 +23,8 @@ export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
-  const revision = Object.hasOwn(revisions, id) ? revisions[id] : undefined
+  const transport = Object.hasOwn(transportVolumes, id)
+  const revision = transport ? transportVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
   if (site) {
     const current = site.forms.findLast(({ first }) => first <= edition)
     const events = placeEvents[id]
@@ -46,7 +47,7 @@ export function featureEvidence(eraId, id) {
     const { area, first, last, label, note, events } = revision
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
-    return entry(id, area, state, label, 'CCCCCC', sourceIds, note, events)
+    return entry(id, area, state, label, transport ? 'CCDDDC' : 'CCCCCC', sourceIds, note, events)
   }
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
@@ -92,7 +93,7 @@ export const productionAreas = {
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
-  ['aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
+  ['mase-orthophoto-1994-1998', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
 ]
 
 // Published attestations are empty until review records are supplied. Pending
@@ -104,6 +105,8 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const geometry = featureEvidence(eraId, 'ordinary-building')
     const detailed = Object.keys(sites).filter((id) => sites[id].area === areaId)
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
+    const activeVolumes = Object.keys(transportVolumes).filter((id) =>
+      transportVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const sourceIds = [...new Set([...geometry.sourceIds,
@@ -113,7 +116,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     return {
       area: name, areaId, eraId, extent, owner: name,
       status: Object.values(review).every(({ status }) => status === 'passed') ? 'reviewed' : 'open',
-      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions], sourceIds,
+      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
       candidateSourceIds: candidateIds[index],

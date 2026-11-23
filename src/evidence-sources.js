@@ -76,6 +76,11 @@ export const evidenceSources = {
     rights: bilingual('IODL 2.0 for Regione Veneto’s own frames from 1978. Check each frame.', 'IODL 2.0 per i fotogrammi regionali dal 1978. Verificare ogni fotogramma.'),
     limits: bilingual('Identify the nearest bracketing frame IDs and check roof and canal visibility.', 'Identificare i fotogrammi più vicini prima e dopo la data e verificare la visibilità di tetti e canali.'),
   }),
+  'mase-orthophoto-1994-1998': source('Ortofoto AIMA in bianco e nero', 'MASE Geoportale Nazionale', 'OI.ORTOIMMAGINI.1994.32 / OI.DATEVOLO.1994', 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities', {
+    depiction: bilingual('August 1996 at the nine sampled locations', 'Agosto 1996 nelle nove località campionate'),
+    acquisition: 'partial',
+    limits: bilingual('Frames 127160w and 128130w provide near-date planimetric context. Confirm reuse and compare each footprint with the 1997 edition.', 'I fotogrammi 127160w e 128130w documentano il contesto planimetrico in una data vicina. Verificare il riuso e confrontare ogni sagoma con l’edizione 1997.'),
+  }),
   'arpav-ctrn-edifici': source('CTRN · Edifici', 'Regione Veneto / ARPA Veneto', 'v_edifici', 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', {
     depiction: bilingual('2007 or earlier according to the delivery plan. Individual observation dates unresolved.', '2007 o precedente secondo il piano di consegna. Date delle singole osservazioni da verificare.'),
     rights: bilingual('CC BY 3.0', 'CC BY 3.0'), acquisition: 'partial',

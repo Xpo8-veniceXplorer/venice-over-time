@@ -2,7 +2,7 @@ import places from '../data/places.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 const civil = (area, forms, gap) => ({ area, forms, gap })
-const form = (first, state, en, it, grades, extra = []) => ({ first, state, label: bi(en, it), grades, extra })
+const form = (first, state, en, it, grades, extra = [], modeledForm = first) => ({ first, state, label: bi(en, it), grades, extra, modeledForm })
 
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
@@ -17,7 +17,7 @@ export const sites = {
   'campanile-di-san-marco': civil('san-marco', [
     form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
     form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
-    form(5, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912', 'CCCCCC'),
+    form(5, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912', 'CCCCCC', [], 1),
   ], bi('The earlier and rebuilt spired towers share a silhouette in this model. Verify belfry, relief and historic cap dimensions.', 'I campanili con cuspide, quello precedente e quello ricostruito, condividono qui il profilo. Verificare cella campanaria, rilievi e dimensioni della copertura storica.')),
   'santa-maria-della-salute': civil('dorsoduro', [
     form(0, 'absent', 'Waterfront before the votive church', 'Fronte d’acqua prima della chiesa votiva', 'CCCCBC', ['1500']),
@@ -31,7 +31,7 @@ export const sites = {
     form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier']),
     form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
     form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCCCC'),
-    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC'),
+    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC', [], 2),
   ], bi('The timber structure is inferred. Verify old approaches and the extent of the 1987 changes to steps and ramp.', 'La struttura lignea è ipotetica. Verificare gli accessi storici e l’estensione delle modifiche a gradini e rampa del 1987.')),
   arsenale: civil('castello', [
     form(0, 'present', 'Porta Magna and the two water-gate towers', 'Porta Magna e le due torri dell’ingresso d’acqua', 'CCCCBB', ['1500', 'arsenale-gates']),
