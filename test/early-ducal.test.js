@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Box3 } from 'three'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
+import { earlyFeatureCard } from '../src/early-reader.js'
 
 const { features, sources } = JSON.parse(readFileSync(new URL('../data/early-ducal.json', import.meta.url)))
 const readings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
@@ -67,10 +68,29 @@ test('the four church readings change the plan and its roof without moving the c
   assert.deepEqual(earlyDucalLandmarks('1500'), [])
 })
 
+test('the c. 840 church cards show inferred grades and cite the project and consecration separately', () => {
+  for (const reading of readings) {
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard('ducal-first-' + reading, 'c840', reading, locale)
+      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 6, reading + '/' + locale)
+      assert.ok(card.includes(sources.lorenzoni.url))
+      assert.ok(card.includes(sources['will-829'].url))
+      assert.ok(card.includes(sources['will-829'].note[locale]))
+      assert.ok(card.includes(sources['procuratoria-chronology'].url))
+    }
+  }
+})
+
 test('the Contarini roofs rise and the horses and Gothic basin works appear only in c. 1346', () => {
   const detail = era => new Map(earlyDucalLandmarks(era).map(item => [item.id, item.build(false)]))
   const low = detail('c1200')
   const high = detail('c1346')
+  const core = active('c1346').find(({ properties }) => properties.id === 'ducal-basilica').properties
+  const front = active('c1346').find(({ properties }) => properties.id === 'ducal-basilica-west-marble').properties
+  assert.equal(core.grades.roof, 'C')
+  assert.equal(front.grades.roof, 'C')
+  assert.equal(front.grades.appearance, 'B')
+  assert.ok(front.sourceIds.includes('sant-alipio') && front.sourceIds.includes('procuratoria-facade'))
   const lowDomes = low.get('ducal-basilica').children[0].geometry.attributes.position
   const raisedDomes = high.get('ducal-basilica').children.find(mesh => mesh.material.name === 'landmark-lead')
   for (const [x, y] of [[12, 2], [-8.5, 2], [34, 1], [12, 22], [12, -20.5]]) {

@@ -6,9 +6,13 @@
       "rights": "Treccani. Historical interpretations and documentation cited."
     },
     "will-829": {
-      "title": "Testament of Giustiniano Particiaco, 829, Documenti veneziani 4",
+      "title": "Testament of Giustiniano Particiaco, [829], Documenti veneziani 4",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
-      "rights": "SAAME edition record. Historical facts cited."
+      "rights": "SAAME edition record. Historical facts cited.",
+      "note": {
+        "en": "SAAME gives 31 August [829] and calls the dating very uncertain. The will survives in a 14th-century copy and directs Felicitas to build within the territory of San Zaccaria. It attests the project and gives no precise site or plan. The Procuratoria dates the consecration under Giovanni Particiaco to 832. A primary source for that year remains unidentified. The date of each modeled form is inferred (C).",
+        "it": "SAAME indica il 31 agosto [829] e definisce la datazione assai incerta. Il testamento, tramandato da una copia del XIV secolo, incarica Felicita di costruire nel territorio di San Zaccaria. Attesta il progetto e non specifica il luogo esatto né la pianta. La Procuratoria colloca la consacrazione nell’832, sotto Giovanni Particiaco. Resta da individuare una fonte primaria per quell’anno. La data di ciascuna forma ricostruita è dedotta (C)."
+      }
     },
     "translatio-marci": {
       "title": "Translatio Marci Evangelistae Venetias, Latin text",
@@ -29,6 +33,11 @@
       "title": "Procuratoria di San Marco, Essential Chronology",
       "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
       "rights": "Procuratoria di San Marco. Chronology cited."
+    },
+    "procuratoria-facade": {
+      "title": "Procuratoria di San Marco, La decorazione delle facciate",
+      "url": "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+      "rights": "Procuratoria di San Marco. Chronology and depiction cited."
     },
     "boston-plan": {
       "title": "Boston College Libraries, Byzantine Venice, Plan of San Marco, 1063–94",
@@ -256,8 +265,8 @@
           "it": "Prima San Marco, Cattaneo"
         },
         "note": {
-          "en": "Cattaneo proposed a Ravenna-type basilica with three aisles. The elongated nave, lower aisles and single eastern apse are a typological rendering; original dimensions and elevation are uncertain.",
-          "it": "Cattaneo propose una basilica a tre navate di tipo ravennate. La navata allungata, le navate laterali più basse e l’abside orientale unica sono una resa tipologica; dimensioni e alzato originari sono incerti."
+          "en": "Cattaneo proposed a three-aisled basilica of the Ravenna type. Lorenzoni reports that Forlati’s investigations failed to find the expected lateral wall foundations. The long nave, lower aisles and single eastern apse are schematic.",
+          "it": "Cattaneo propose una basilica a tre navate di tipo ravennate. Lorenzoni riferisce che nelle indagini di Forlati non furono trovate le fondazioni ipotizzate per i muri laterali. La navata allungata, le navate laterali più basse e l’abside orientale unica sono schematiche."
         },
         "grades": {
           "position": "C",
@@ -265,11 +274,12 @@
           "height": "C",
           "roof": "C",
           "appearance": "C",
-          "date": "B"
+          "date": "C"
         },
         "sourceIds": [
           "lorenzoni",
-          "will-829"
+          "will-829",
+          "procuratoria-chronology"
         ],
         "site": "ducal-centre",
         "reading": "cattaneo"
@@ -316,8 +326,8 @@
           "it": "Prima San Marco, Forlati"
         },
         "note": {
-          "en": "Forlati read reused ninth-century masonry in two southern pier foundations and proposed a cross with a central dome. The footprint follows his proportions approximately. The dome is schematic; the published reconstruction’s tall elevation is disputed.",
-          "it": "Forlati individuò materiale di reimpiego del IX secolo nelle fondazioni di due pilastri meridionali e propose una croce con cupola centrale. La pianta riprende le sue proporzioni per grandi linee. La cupola è schematica; l’altezza elevata della ricostruzione pubblicata è contestata."
+          "en": "Lorenzoni reports that Forlati identified stonework he judged to be ninth-century in two southern pier foundations and proposed a domed cross. Di Lenardo and colleagues question the tall elevation in their rendering of his proposal. The model approximates the cross plan and shows one schematic dome over the crossing.",
+          "it": "Lorenzoni riferisce che Forlati riconobbe nelle fondazioni di due pilastri meridionali murature che attribuì al IX secolo e propose una pianta a croce con cupole. Di Lenardo e colleghi giudicano poco plausibile l’altezza dell’alzato nella loro ricostruzione della proposta. Il modello riprende per grandi linee la pianta a croce e mostra una cupola schematica all’incrocio dei bracci."
         },
         "grades": {
           "position": "C",
@@ -325,12 +335,13 @@
           "height": "C",
           "roof": "C",
           "appearance": "C",
-          "date": "B"
+          "date": "C"
         },
         "sourceIds": [
           "lorenzoni",
+          "di-lenardo-2025",
           "will-829",
-          "di-lenardo-2025"
+          "procuratoria-chronology"
         ],
         "site": "ducal-centre",
         "reading": "forlati"
@@ -377,8 +388,8 @@
           "it": "Prima San Marco, Dorigo"
         },
         "note": {
-          "en": "Dorigo identified the first church with the footprint of the present crypt. The smaller domed chapel sits farther east. The low atrium is shown separately and the original floor level is uncertain.",
-          "it": "Dorigo identificò la prima chiesa con l’area dell’attuale cripta. La cappella più piccola e cupolata è spostata verso est. L’atrio basso è mostrato a parte e la quota pavimentale originaria è incerta."
+          "en": "Dorigo proposed a small cross-shaped church with one dome in the area of the present crypt. Di Lenardo and colleagues favour his plan with an atrium in their comparison with surviving fabric. Lorenzoni questions Dorigo’s low floor level relative to the putative San Teodoro wall. The model places the chapel at local grade and shows the west atrium separately.",
+          "it": "Dorigo propose una piccola chiesa a croce con una cupola nell’area dell’attuale cripta. Nel confronto con le strutture superstiti, Di Lenardo e colleghi ritengono più plausibile la sua pianta con atrio. Lorenzoni mette in dubbio la quota bassa del pavimento rispetto al presunto muro di San Teodoro. Il modello colloca la cappella alla quota del terreno e mostra a parte l’atrio occidentale."
         },
         "grades": {
           "position": "C",
@@ -386,12 +397,13 @@
           "height": "C",
           "roof": "C",
           "appearance": "C",
-          "date": "B"
+          "date": "C"
         },
         "sourceIds": [
           "lorenzoni",
+          "di-lenardo-2025",
           "will-829",
-          "di-lenardo-2025"
+          "procuratoria-chronology"
         ],
         "site": "ducal-centre",
         "reading": "dorigo"
@@ -501,8 +513,8 @@
           "it": "Prima San Marco, Herzner"
         },
         "note": {
-          "en": "Herzner links the west wall and stairways to a three-aisled church with galleries, a shorter transept, three apses and a broad crypt. The clerestory and roof massing express that reading at an approximate scale.",
-          "it": "Herzner collega il muro occidentale e le scale a una chiesa a tre navate con tribune, transetto più corto, tre absidi e ampia cripta. Il cleristorio e i volumi delle coperture rendono questa lettura a scala approssimativa."
+          "en": "As reported by Lorenzoni, Herzner inferred galleries from the stairs in the west wall and three apses from the crypt. His reconstruction joins these clues in a three-aisled church with a shorter transept and a large crypt. The link between east and west and the model’s roof and elevations are inferred.",
+          "it": "Secondo il resoconto di Lorenzoni, Herzner dedusse le tribune dalle scale nel muro occidentale e le tre absidi dalla cripta. La sua ricostruzione riunisce questi indizi in una chiesa a tre navate, con un transetto più corto e un’ampia cripta. Il raccordo tra est e ovest, le coperture e gli alzati del modello sono ipotetici."
         },
         "grades": {
           "position": "C",
@@ -510,11 +522,12 @@
           "height": "C",
           "roof": "C",
           "appearance": "C",
-          "date": "B"
+          "date": "C"
         },
         "sourceIds": [
           "lorenzoni",
-          "will-829"
+          "will-829",
+          "procuratoria-chronology"
         ],
         "site": "ducal-centre",
         "reading": "herzner"
@@ -580,8 +593,8 @@
           "it": "Basilica contariniana di San Marco"
         },
         "note": {
-          "en": "The church consecrated in 1094 keeps its Greek cross, five dome bays and three eastern apses. Boston College gives 76.5 m along the present axis with the later narthex and 28.5 m for the inner central dome. Roof heights and profiles are inferred.",
-          "it": "La chiesa consacrata nel 1094 conserva la croce greca, le cinque campate cupolate e le tre absidi orientali. Boston College indica 76,5 m lungo l’asse attuale con il nartece successivo e 28,5 m per la cupola centrale interna. Altezze e profili delle coperture sono dedotti."
+          "en": "The church consecrated in 1094 keeps its Greek cross, five dome bays and three eastern apses. Boston College gives 76.5 m along the present axis including the later narthex and 28.5 m for the inner central dome. The model shows low brick domes in c. 1200 and the 13th-century lead-covered timber shells in c. 1346. The Procuratoria dates the works to the century. Boston College gives 1231 without identifying a primary source in its exhibit. The modeled external profiles and dimensions are inferred.",
+          "it": "La chiesa consacrata nel 1094 conserva la croce greca, le cinque campate cupolate e le tre absidi orientali. Boston College indica 76,5 m lungo l’asse attuale, compreso il nartece successivo, e 28,5 m per la cupola centrale interna. Il modello mostra cupole basse in laterizio verso il 1200 e le sovracupole lignee rivestite di piombo del XIII secolo verso il 1346. La Procuratoria colloca i lavori nel XIII secolo. Boston College indica il 1231 senza citare una fonte primaria nella mostra. Profili esterni e dimensioni del modello sono dedotti."
         },
         "grades": {
           "position": "A",
@@ -676,8 +689,8 @@
           "it": "Fronte occidentale in marmo e cavalli"
         },
         "note": {
-          "en": "The Sant’Alipio mosaic shows the marble-clad arcades, four bronze horses and tall domes by c. 1265–1275. Its curved perspective gives appearance evidence. The heights and relief of this rendering are inferred.",
-          "it": "Il mosaico di Sant’Alipio mostra le arcate rivestite di marmo, quattro cavalli in bronzo e le cupole alte entro il 1265–1275 circa. La prospettiva curva documenta l’aspetto. Altezze e rilievi di questa ricostruzione sono dedotti."
+          "en": "The horses came from Constantinople after the conquest of 1204. The Procuratoria places their installation probably under Ranieri Zeno (1253–1268). The Sant’Alipio mosaic, dated to c. 1265 by the Procuratoria, shows the marble front, four golden horses above the main portal and the raised silhouette of three visible domes (B). Dome sections and dimensions, the parts of the roof out of view and the horse mounts are inferred (C).",
+          "it": "I cavalli giunsero da Costantinopoli dopo la conquista del 1204. La Procuratoria ne colloca la posa probabilmente sotto Ranieri Zeno (1253–1268). Il mosaico di Sant’Alipio, datato al 1265 circa dalla Procuratoria, mostra la facciata marmorea, quattro cavalli dorati sopra il portale maggiore e il profilo rialzato di tre cupole visibili (B). Sezioni e dimensioni delle cupole, le parti della copertura fuori vista e i sostegni dei cavalli sono dedotti (C)."
         },
         "grades": {
           "position": "C",
@@ -692,6 +705,7 @@
           "boston-plan",
           "di-lenardo-2025",
           "ctrn",
+          "procuratoria-facade",
           "sant-alipio"
         ],
         "site": "ducal-centre"
