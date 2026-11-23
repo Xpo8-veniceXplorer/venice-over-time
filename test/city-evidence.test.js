@@ -53,6 +53,23 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   assert.equal(featureEvidence('1500', 'san-stae').attributes.appearance.grade, 'C')
 })
 
+test('Fondaco appearance applies dated evidence to the corresponding editions', () => {
+  const fondaco = era => featureEvidence(era, 'fondaco-dei-tedeschi')
+  const ughi = fondaco('c1729')
+  assert.equal(ughi.attributes.appearance.grade, 'B')
+  assert.ok(ughi.attributes.appearance.sourceIds.includes('fondaco-canaletto'))
+  assert.equal(ughi.attributes.roof.grade, 'C')
+  for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
+    const { appearance } = fondaco(era).attributes
+    assert.equal(appearance.grade, 'C')
+    assert.ok(!appearance.sourceIds.includes('fondaco-oma'))
+  }
+  const aerial = fondaco('1997')
+  assert.match(aerial.form.it, /copertura del cortile ipotizzata/)
+  assert.deepEqual(aerial.attributes.roof.sourceIds, ['mase-orthophoto-1994-1998'])
+  assert.deepEqual(fondaco('today').attributes.appearance.sourceIds, ['fondaco-oma'])
+})
+
 test('revision evidence matches the published geometry and period windows', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
   for (const [index, era] of evidenceEditionIds.entries()) {

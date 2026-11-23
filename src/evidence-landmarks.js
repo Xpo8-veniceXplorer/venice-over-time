@@ -49,10 +49,11 @@ export const sites = {
   ], bi('The contemporary footprint informs the later church. Verify dimensions, historical roof details and the 1500 shoreline locally.', 'La pianta odierna guida la chiesa successiva. Verificare dimensioni, dettagli storici delle coperture e linea di riva del 1500.')),
   'fondaco-dei-tedeschi': civil('san-marco', [
     form(0, 'inferred', 'Earlier depot', 'Fondaco precedente', 'CCCCCC'),
-    form(1, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCBC', ['fondaco-oma']),
-    form(6, 'present', 'Depot with covered court', 'Fondaco con cortile coperto', 'CCCCBC', ['fondaco-oma']),
+    form(1, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCBC', ['fondaco-canaletto', 'c1729']),
+    form(2, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCCC', [], 1),
+    form(6, 'present', 'Depot with inferred courtyard roof', 'Fondaco con copertura del cortile ipotizzata', 'CCCCCC', ['mase-orthophoto-1994-1998']),
     form(7, 'present', 'Depot after conversion', 'Fondaco dopo il riuso', 'CCCCBB', ['fondaco-oma']),
-  ], bi('The earlier depot is conjectural. The date of the first glass roof is unresolved.', 'Il fondaco precedente è ipotetico. La data della prima copertura vetrata resta incerta.')),
+  ], bi('The earlier depot is conjectural. Canaletto’s view supports the c. 1729 canal-front chimney caps. The courtyard is modeled open in the intervening editions. The 1997 roof is inferred from the August 1996 aerial image. Its first installation date and exact profile remain uncertain.', 'Il fondaco precedente è ipotetico. La veduta di Canaletto documenta i comignoli del prospetto sul canale per il 1729 circa. Nelle edizioni intermedie si ipotizza un cortile scoperto. La copertura del 1997 è dedotta dalla ripresa aerea dell’agosto 1996. Restano incerti la data della prima posa e il profilo esatto.')),
   'ponte-della-costituzione': civil('santa-croce', [
     form(0, 'absent', 'Open channel before the fourth crossing', 'Canale aperto prima del quarto ponte', 'CCCCCC'),
     form(7, 'present', 'Fourth Grand Canal crossing', 'Quarto ponte sul Canal Grande', 'CCCCCC'),
@@ -101,7 +102,15 @@ addReference('arsenale-gates', 'Porta monumentale dell’Arsenale', 'Giuseppe Ta
   limits: bi('Dates additions around the land portal. The water-gate towers need separate works records.', 'Data le aggiunte attorno al portale di terra. Per le torri della porta d’acqua servono documenti di cantiere specifici.'),
 })
 addReference('arsenale-lions', 'Arsenale', 'Enciclopedia Italiana', 'https://www.treccani.it/enciclopedia/arsenale_(Enciclopedia-Italiana)/')
-addReference('fondaco-oma', 'Il Fondaco dei Tedeschi', 'OMA', 'https://www.oma.com/projects/il-fondaco-dei-tedeschi')
+addReference('fondaco-canaletto', 'Veduta di Rialto · dettaglio del Fondaco', 'Giovanni Antonio Canal, dettaglio riprodotto da OMA',
+  'https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg', {
+    depiction: bi('c. 1727, dated by the OMA dossier', '1727 circa, secondo il dossier OMA'), acquisition: 'inspected',
+    limits: bi('The cropped view shows the flared chimney caps above the canal front. The courtyard is outside the view.', 'Il dettaglio mostra i comignoli svasati sopra il prospetto sul canale. Il cortile è fuori campo.'),
+  })
+addReference('fondaco-oma', 'Il Fondaco dei Tedeschi', 'OMA', 'https://www.oma.com/projects/il-fondaco-dei-tedeschi', {
+  depiction: bi('2016 conversion', 'Riuso del 2016'),
+  limits: bi('Documents the converted building and roof terrace. The date of the earlier glazing is unresolved.', 'Documenta l’edificio dopo il riuso e la terrazza in copertura. La data della vetrata precedente resta incerta.'),
+})
 
 export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status = 'record-needed') {
   return { id, earliest, latest, title: bi(en, it), note, sourceIds, status }
