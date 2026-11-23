@@ -57,7 +57,7 @@ export function featureEvidence(eraId, id) {
     return entry(id, area, state, label, transport ? 'CCDDDC' : 'CCCCCC', sourceIds, note, events)
   }
   if (id === 'osm-19269730-c4878cc25064f2d5' && eraId === '1846') {
-    return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDCDD',
+    return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',
       ['today', 'cadastre-1808', 'dorsoduro-vi'], bi(
         'The 1808 parcel 14634 fixes the approximate courtyard opening. Austrian lot 1942 also shows an open court. The remaining wall and roof are schematic. The local alignment and 1846 height remain uncertain.',
         'Il mappale 14634 del 1808 indica la posizione approssimativa della corte. Anche il mappale austriaco 1942 mostra una corte aperta. I muri e il tetto circostanti sono schematici. Restano incerti l’allineamento locale e l’altezza nel 1846.'), [])
