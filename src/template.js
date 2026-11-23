@@ -38,7 +38,7 @@ function datedForms(place, locale, prefix) {
   return `<details><summary>${it ? 'Forme ricostruite e gradi' : 'Reconstructed forms and grades'}</summary><ul>${editions(locale).map(era => {
     const record = featureEvidence(era.id, place.id)
     const attributes = Object.values(record.attributes)
-    const labels = it ? ['Posizione','Pianta','Altezza','Tetto','Aspetto','Data'] : ['Position','Footprint','Height','Roof','Appearance','Date']
+    const labels = it ? ['Posizione','Sagoma in pianta','Altezza','Tetto','Aspetto','Data'] : ['Position','Footprint','Height','Roof','Appearance','Date']
     const href = prefix + (it ? '/it/' : '/') + '?view=3d&amp;era=' + era.id + '&amp;place=' + place.id
     return `<li><a href="${href}">${escape(era.label)}</a> · ${escape(record.form[locale])}<br><small>${attributes.map((a,i) => labels[i] + ' ' + a.grade).join(' · ')}</small></li>`
   }).join('')}</ul></details>`

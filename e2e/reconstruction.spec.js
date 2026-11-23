@@ -154,7 +154,7 @@ test('inspect grades, a cadastral source and a saved route across editions and l
   await page.getByRole('button', { name: 'Show on map' }).click()
   await expect(page.locator('#review-key')).toContainText('CC BY 4.0')
   await page.locator('#lang').click()
-  await expect(page.locator('#review-key')).toContainText('Catasto del 1808')
+  await expect(page.locator('#review-key')).toContainText('Catasto napoleonico del 1808')
   await expect(page.locator('#map-status')).toBeHidden()
 })
 

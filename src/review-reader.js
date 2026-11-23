@@ -15,7 +15,7 @@ const words = {
     noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
     title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
     attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
-    grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades',
+    grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades', gradingNote: 'A requires a measurement for the edition or its nearest bracketing dates. B applies to an attribute visible in a dated plan, view or photograph.',
     lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction', contemporary: 'Contemporary written record',
     sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
     approvals: 'Specialist review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
@@ -35,17 +35,17 @@ const words = {
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     inventory: 'Scarica le 56 schede zona–edizione',
     noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
-    title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
-    attrs: ['Posizione', 'Pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
-    grades: ['Misurato', 'Raffigurato', 'Dedotto', 'Provvisorio'], legend: 'Gradi di evidenza',
+    title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto napoleonico del 1808 (particelle)',
+    attrs: ['Posizione', 'Sagoma in pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
+    grades: ['Misurato', 'Raffigurato', 'Inferito', 'Segnaposto'], legend: 'Gradi di riscontro', gradingNote: 'A richiede una misura riferibile all’edizione o ai rilievi più vicini prima e dopo la sua data. B indica un attributo visibile in una pianta, una veduta o una fotografia datata.',
     lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
     sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
     approvals: 'Revisione specialistica', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
     route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
-    measured: 'L’atlante usa la pianta e la quota di gronda regionali dove coincidono con il tessuto cartografato moderno. Restano da verificare la data del rilievo del singolo edificio e la sua continuità fino a questa edizione.',
+    measured: 'L’atlante riusa sagome in pianta e quote di gronda del rilievo regionale dove coincidono con il costruito cartografato. Restano da verificare la data del rilievo del singolo edificio e la sua corrispondenza allo stato dell’edizione.',
     inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
     evidence: 'Seleziona un edificio o un elemento idrografico sulla mappa per leggerne la scheda.',
-    candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (base / gronda / altezza)',
+    candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (quota al piede / quota di gronda / altezza relativa)',
     parcel: 'Particella', benchmarks: 'Misura dell’orbita sui tetti', dense: 'Area monumentale · Rialto',
     boundary: 'Confine tra sestieri · Accademia', running: 'Misurazione dell’orbita…', interrupted: 'Misurazione interrotta.',
     reported: 'Fotogrammi al secondo', timings: 'Tempo per fotogramma in millisecondi (mediana / p95 / massimo)', raw: 'Dati della misurazione',
@@ -101,7 +101,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <form id="inspection-form"><label>${h(t.style)} <select name="inspection">
       ${choice('', t.engraved)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}${choice('tracings', t.tracings)}</select></label>
       <button class="notes">${h(t.apply)}</button></form>
-    <p class="grade-legend">${gradeLegend(locale)}</p>
+    <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale)}
     <details><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/district-tracings/coverage.json')}" download>${h(t.inventory)}</a></p>${rows.map(row =>
