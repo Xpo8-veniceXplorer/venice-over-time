@@ -17,10 +17,34 @@ node --test test/cadastre-1808.test.js
 
 The script checks the upstream SHA-256 before decoding. The pinned bytes also match Zenodo's recorded MD5 `e1b8ce39f7fd2c054ea918c4fd77c18e`. The deployed atlas loads local tiles on demand.
 
+## Catastici of 1740
+
+The pinned May 2026 export has 32,361 unique records with coordinates in EPSG:32633. There are 10,743 nonempty `id_napo` values and 10,734 rows with parseable numeric references. Of those, 10,732 rows reference one or more of 4,632 original 1808 map parcel numbers. The same number of rows happen to match the operational `geometry_id` values numerically. The spatial check distinguishes them. Using `parcel_number`, 10,322 records are within 1 m of at least one matched polygon and 10,584 are within 10 m. Using `geometry_id`, zero records are within 10 m. The count treats comma-, semicolon- and space-separated integers as candidate parcel references and normalizes decimal strings ending in zero. [Pinned transcription and data dictionary](https://github.com/epfl-timemachine/venice-1740-landregister/tree/6a01d71595738e168c9290b490c4b1bb408067a7)
+
+The 1740 study describes a textual register whose modern point locations were inferred partly by comparing it with 1808 parcels. The distance check identifies the compatible join field. It cannot establish independent positional accuracy, the configuration of a building’s footprint in 1740, or its presence in c. 1729. The standalone EPFL repository provides no explicit reuse terms. An earlier paper points to separate research extracts in its associated MIT-licensed software repository. Those terms leave reuse of the May 2026 export unresolved. This atlas cites the aggregate findings. [Study and data-availability statement](https://doi.org/10.1017/chr.2025.10014) · [Earlier study repository](https://github.com/dhlab-epfl/venice-agents)
+
+To reproduce the aggregate check against the pinned source files:
+
+```sh
+uv run --with 'pyproj==3.8.0' --with 'shapely==2.2.0' python scripts/check-catastici-linkage.py
+```
+
 ## Austrian city sheets, 1838–1846
 
 Archivio di Stato di Venezia's catalogue describes the Austrian series as updated copies of the Napoleonic sheets, alongside attachments and later correction sheets. The city plans assembled for publication are described at 1:1,000. The [sheet register](austrian-cadastre-sheets.csv) gives the archive records and available IIIF manifest links for 81 records across all eight city catalogue groups. The register includes 80 IIIF manifest links, including six sheets under Giudecca’s 1841 correction. The San Marco `F.U.` record exposes a 10,184 × 7,848-pixel scan, for example. The IIIF manifests can be opened through the linked archive records. [ASVe series](https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache) · [San Marco sample manifest](https://asvenezia.jarvis.memooria.org/meta/iiif/da309d4f-6b51-4b34-9323-75711b7b7a33/manifest) · [Printed sestiere assemblies](https://www.conoscerevenezia.it/?p=123238)
 
-The archive manifest for the San Marco sample has no reuse field. Conoscere Venezia labels its published reproductions CC BY-NC-SA 4.0. The project distributes catalogue pointers and links. Reuse terms for the archive scans, local sheet registration, and parcel-by-parcel reconciliation of the Austrian state remain open. An edition date or a year in the series title cannot establish each sheet's capture or correction date. The separately catalogued 1841 correction should be read on its own terms before any carry-forward to 1846. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+The archive manifests for the San Marco samples contain no reuse statement. The archive’s reuse page describes fee-exempt options including open-access publication, subject to a request and its written clearance. Other publication uses may require a concession and fee. Conoscere Venezia separately labels its reproductions CC BY-NC-SA 4.0. The project distributes catalogue pointers and links. Parcel-by-parcel reconciliation of the Austrian state remains open. The series date range is distinct from each sheet’s capture or correction date. [ASVe reproduction use terms](https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/) · [Published reproduction terms](https://www.conoscerevenezia.it/?p=123238)
 
 Refresh the catalogue pointers using `python3 scripts/index-austrian-cadastre.py`. It requests reference metadata from the archive's public catalogue.
+
+### San Marco IV registration pilot
+
+This exploratory check used the 1,273 × 981-pixel IIIF JPEG for ASVe sheet `ASVE_MA_003231`. The published [point table](austrian-san-marco-iv-pilot.csv) records manually estimated centers of recognizable outlines on the archive image. Pixel coordinates start at the image’s top left. The ground reference uses centroids of named OpenStreetMap ways projected to WGS84 / UTM zone 33N. The table records the way IDs and versions and freezes the projected values used in the fit. Four named features fit one affine transform. Four different features were held out. The [original record](https://asve.arianna4.cloud/patrimonio/63a398b6-1f67-4582-81ba-bf042b2e8fa7) links the [IIIF manifest](https://asvenezia.jarvis.memooria.org/meta/iiif/b54f8208-6a84-4235-a998-2aac8ffca950/manifest) and [pilot image](https://asvenezia.jarvis.memooria.org/images/iiif/db/41e8739a-30ea-44bd-be40-10b6980c8e7f/full/1273,/0/default.jpg).
+
+The held-out offsets were 5.34 m at San Moisè, 5.22 m at the basilica, 12.05 m at Palazzo Ducale, and 12.44 m at the Procuratie Nuovissime. The median was 8.70 m and the nearest-rank P90 was 12.44 m, above the delivery plan’s proposed 3 m footprint standard. The sample is small. Estimated outline centers, possible historical changes to the ground-reference outlines, and the source alignment all contribute to the offsets. The pilot does not apply the transform to public geography or establish historical parcel correspondences. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+The JPEG used for the point picks has SHA-256 `36a4a9bc8b62be051e8adde47bd308f60ab751a9cda259d70d3e29e211dba289`. Recalculate the fit and independent residuals from the fixed coordinates:
+
+```sh
+uv run --with 'numpy==2.4.4' python scripts/check-austrian-registration.py
+```
