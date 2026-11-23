@@ -1,4 +1,6 @@
 import { editions, places } from './catalog.js'
+import { arsenaleCrossings } from './evidence-landmarks.js'
+import { evidenceSources } from './evidence-sources.js'
 
 const editionNotes = {
   '1500': {
@@ -83,16 +85,6 @@ const landmarks = {
     { from: 1912, evidence: { source: 'Procuratoria di San Marco', url: 'https://www.basilicasanmarco.it/basilica/campanile-2/' },
       en: 'The rebuilt tower was inaugurated on 25 April 1912. The Procuratoria gives its height as 98.6 m and the brick shaft as 12 m square and 53.75 m high. The model follows these dimensions. The belfry, spire and angel are simplified.',
       it: 'Il campanile ricostruito fu inaugurato il 25 aprile 1912. La Procuratoria indica un’altezza complessiva di 98,6 m e una canna in laterizio a pianta quadrata di 12 m di lato, alta 53,75 m. Il modello segue queste misure e semplifica la cella campanaria, la cuspide e l’angelo.',
-    },
-  ],
-  arsenale: [
-    { from: 1500, sourceYear: 1500,
-      en: 'The woodcut shows the land portal beside the twin water-gate towers. The model estimates their proportions and early ornament.',
-      it: 'La xilografia mostra il portale di terra accanto alle torri gemelle della porta d’acqua. Il modello ne stima le proporzioni e la decorazione originaria.',
-    },
-    { from: 1729, evidence: { source: 'Luca Carlevarijs · Altra veduta delle porte dell’Arsenale, 1703', url: 'https://www.metmuseum.org/art/collection/search/397540' },
-      en: 'The separate land portal and two water-gate towers remain identifiable in Carlevarijs’s 1703 view. The model simplifies the later sculpture and tower details.',
-      it: 'Nella veduta di Carlevarijs del 1703 si riconoscono il portale di terra e le due torri della porta d’acqua. Il modello semplifica le aggiunte scultoree e i dettagli delle torri.',
     },
   ],
   'ponte-delle-guglie': [
@@ -193,6 +185,16 @@ export function reconstructionNotes(eraId, placeId, locale) {
   if (era.mode === 'early') {
     const description = language === 'it' ? era.depictionIt : era.depiction
     return { edition: description, place: description, credit: era.credit, url: era.url }
+  }
+  const crossings = placeId === 'arsenale' ? arsenaleCrossings[era.id] : undefined
+  if (crossings) {
+    const source = evidenceSources[crossings.sourceIds[0]]
+    return {
+      edition: editionNotes[era.id][language],
+      place: crossings.note[language],
+      url: source.url,
+      credit: `${source.title[language]} · ${source.archive}`,
+    }
   }
   const landmark = Object.hasOwn(landmarks, placeId)
     ? landmarks[placeId].findLast(({ from }) => from <= era.year)

@@ -1,5 +1,6 @@
 import places from '../data/places.json' with { type: 'json' }
-import { addReference, bilingual as bi } from './evidence-sources.js'
+import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
+import './landmark-references.js'
 
 const civil = (area, forms, gap) => ({ area, forms, gap })
 const form = (first, state, en, it, grades, extra = [], modeledForm = first) => ({ first, state, label: bi(en, it), grades, extra, modeledForm })
@@ -131,6 +132,57 @@ addReference('arsenale-gates', 'Porta monumentale dell’Arsenale', 'Giuseppe Ta
   limits: bi('Dates additions around the land portal. The water-gate towers need separate works records.', 'Data le aggiunte attorno al portale di terra. Per le torri della porta d’acqua servono documenti di cantiere specifici.'),
 })
 addReference('arsenale-lions', 'Arsenale', 'Enciclopedia Italiana', 'https://www.treccani.it/enciclopedia/arsenale_(Enciclopedia-Italiana)/')
+evidenceSources['arsenale-carlevarijs'].url = 'https://www.metmuseum.org/art/collection/search/397540'
+addReference('arsenale-carlevarijs-bridge', 'Luca Carlevarijs · Le porte dell’Arsenale', 'Getty Research Institute',
+  'https://archive.org/details/gri_33125008240109/page/n130/mode/1up', {
+    record: 'Plate 62', publication: bi('1703', '1703'), acquisition: 'inspected',
+    limits: bi('The frontal view shows the ramps and railings of the outer timber bridge. The diagonal bracing between the towers belongs to the water gate.', 'La veduta frontale mostra le rampe e i parapetti del ponte esterno in legno. Le controventature diagonali tra le torri appartengono alla porta d’acqua.'),
+  })
+addReference('arsenale-canaletto-painting', 'Canaletto · View of the entrance to the Arsenal', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg', {
+    depiction: bi('c. 1730–33', '1730–33 circa'), acquisition: 'inspected',
+  })
+addReference('arsenale-paoletti', 'Ermolao Paoletti · Il Fiore di Venezia, vol. II', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=22589', {
+    publication: bi('1839', '1839'),
+    limits: bi('The account places the marble bridge with statues at the land portal.', 'Il testo colloca il ponte marmoreo con statue presso il portale di terra.'),
+  })
+addReference('arsenale-ponti', 'Carlo Ponti · Portale dell’Arsenale', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Ponti,_Carlo_(ca._1823-1893)_-_Venezia_-_Portale_dell%27Arsenale.jpg', {
+    depiction: bi('c. 1860–70', '1860–70 circa'), acquisition: 'inspected',
+  })
+addReference('arsenale-naya', 'Carlo Naya · Venezia, Arsenale', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._10_-_Venezia_-_Arsenale.jpg', {
+    record: 'No. 10', depiction: bi('By 1882', 'Entro il 1882'), acquisition: 'inspected',
+  })
+addReference('arsenale-photochrom', 'The entrance to the Arsenal, Venice, Italy', 'Library of Congress',
+  'https://www.loc.gov/pictures/item/2001701052/', {
+    record: '2001701052', depiction: bi('c. 1890–1900', '1890–1900 circa'), acquisition: 'inspected',
+  })
+addReference('arsenale-cotterill', 'H. B. Cotterill · Italy from Dante to Tasso', 'Internet Archive',
+  'https://archive.org/details/italyfromdanteto1919cott/page/n407/mode/1up', {
+    publication: bi('1919', '1919'), acquisition: 'inspected',
+    limits: bi('The foreground iron bridge is outside the towers. The photograph’s exposure date and the bridge’s installation date are unknown.', 'Il ponte in ferro in primo piano è all’esterno delle torri. La data dello scatto e quella di posa del ponte sono ignote.'),
+  })
+addReference('arsenale-baedeker', 'Venezia · Baedeker’s Northern Italy', 'University of Texas Libraries',
+  'https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg', {
+    publication: bi('1913', '1913'), acquisition: 'inspected',
+    limits: bi('The guidebook linework is too coarse to date either bridge.', 'Il disegno della guida è troppo schematico per datare i due ponti.'),
+  })
+addReference('arsenale-outer-osm', 'Ponte de l’Arsenal / del Paradiso', 'OpenStreetMap',
+  'https://www.openstreetmap.org/way/555838876', { acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0') })
+addReference('arsenale-inner-osm', 'Ponte del Piazzale del Porto', 'OpenStreetMap',
+  'https://www.openstreetmap.org/way/555839483', { acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0') })
+addReference('arsenale-outer-photo', 'Ponte de l’Arsenal / del Paradiso', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Arsenale_4154.JPG', { acquisition: 'inspected' })
+addReference('arsenale-inner-photo', 'Ponte del Piazzale del Porto', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Arsenale_IMG_4157.JPG', { acquisition: 'inspected' })
+addReference('arsenale-inner-gate-photo', 'Ponte del Piazzale del Porto', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Venice_servitiu_91.jpg', { acquisition: 'inspected' })
+addReference('arsenale-miozzi', 'Ponte de l’Arsenal o del Paradiso', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=36411', {
+    limits: bi('Attributes the present outer design to Eugenio Miozzi in the 1930s.', 'Attribuisce il progetto attuale del ponte esterno a Eugenio Miozzi negli anni Trenta.'),
+  })
 addReference('fondaco-canaletto', 'Veduta di Rialto · dettaglio del Fondaco', 'Giovanni Antonio Canal, dettaglio riprodotto da OMA',
   'https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg', {
     depiction: bi('c. 1727, dated by the OMA dossier', '1727 circa, secondo il dossier OMA'), acquisition: 'inspected',
@@ -149,10 +201,45 @@ placeEvents['campanile-di-san-marco'].unshift(datedEvent('campanile-cap-replacem
   bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513.', 'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513.'), ['1500', 'campanile-cap']))
 placeEvents['ponte-delle-guglie'].unshift(datedEvent('guglie-stone-replacement', 1580, 1580, 'Stone and brick crossing', 'Ponte in pietra e laterizio',
   bi('The stone crossing replaced the documented timber predecessor. Confirm the original works record.', 'Il ponte in pietra sostituì il precedente in legno documentato. Verificare il documento originale di cantiere.'), ['guglie-earlier', 'ponte-delle-guglie-1823']))
-placeEvents.arsenale.unshift(datedEvent('arsenale-early-gateway', 1500, 1500, 'Gateway ensemble depicted', 'Complesso degli ingressi raffigurato',
-  bi('The woodcut depicts the land portal and two water-gate towers by 1500.', 'La xilografia raffigura il portale di terra e le due torri dell’ingresso d’acqua entro il 1500.'), ['1500'], 'period-depiction'),
-datedEvent('arsenale-later-monuments', 1571, 1688, 'Later portal decoration', 'Decorazione successiva del portale',
-  bi('Tassini distinguishes the existing Saint Mark emblem from the memorial additions after Lepanto and records a forecourt enclosure in 1682 and trophies in 1688. The Enciclopedia Italiana records several arrivals of the stone lions, especially after Morosini’s 1687 campaign.', 'Tassini distingue l’insegna di San Marco già presente dalle aggiunte celebrative successive a Lepanto e registra la barriera del 1682 e i trofei del 1688. L’Enciclopedia Italiana attesta più arrivi dei leoni in pietra, soprattutto dopo la campagna di Morosini del 1687.'), ['arsenale-gates', 'arsenale-lions']))
+export const arsenaleCrossings = {
+  '1500': datedEvent('arsenale-early-gateway', 1500, 1500, 'Gateway ensemble depicted', 'Complesso degli ingressi raffigurato',
+    bi('The woodcut shows the land portal and the twin water-gate towers. Rigging partly hides the outer canal, and structures between the towers are unclear. The model estimates the gates’ proportions and ornament and omits both crossings.',
+      'La xilografia mostra il portale di terra e le due torri della porta d’acqua. Il sartiame nasconde in parte il canale esterno e le strutture tra le torri restano indistinte. Il modello stima le proporzioni e le decorazioni degli ingressi e omette entrambi i ponti.'),
+    ['1500'], 'period-depiction'),
+  c1729: datedEvent('arsenale-outer-timber', 1703, 1733, 'Outer timber bridge in the engravings and views', 'Ponte esterno in legno nelle incisioni e nelle vedute',
+    bi('For c. 1729, Carlevarijs’s 1703 plate 62 and Canaletto’s c. 1730–33 views support the peaked timber predecessor of Ponte de l’Arsenal. The bracing between the towers belongs to the water gate. The model omits an inner crossing. Plate 63 chiefly shows the land portal and towers, whose sculpture and details are simplified.',
+      'Per il 1729 circa, la tavola 62 di Carlevarijs del 1703 e le vedute di Canaletto del 1730–33 circa documentano il predecessore in legno del ponte de l’Arsenal, con le rampe che salgono verso il centro. Le controventature tra le torri appartengono alla porta d’acqua. Il modello omette il ponte interno. La tavola 63 mostra soprattutto il portale di terra e le torri, di cui il modello semplifica sculture e dettagli.'),
+    ['arsenale-carlevarijs-bridge', 'arsenale-canaletto', 'arsenale-canaletto-painting', 'arsenale-carlevarijs'], 'period-depiction'),
+  '1846': datedEvent('arsenale-crossings-unresolved', 1846, 1846, 'Crossings unresolved on the plan', 'Attraversamenti incerti nella pianta',
+    bi('The 1846 plan and available views leave both water-gate crossings unresolved, so the model omits them. Paoletti’s 1839 account places the marble bridge with statues at the land portal.',
+      'La pianta del 1846 e le vedute disponibili lasciano incerti entrambi gli attraversamenti presso la porta d’acqua, perciò il modello li omette. Paoletti nel 1839 colloca il ponte marmoreo con statue presso il portale di terra.'),
+    ['1846', 'arsenale-paoletti']),
+  c1863: datedEvent('arsenale-inner-iron-ponti', 1860, 1870, 'Inner iron bridge in Ponti’s photograph', 'Ponte interno in ferro nella fotografia di Ponti',
+    bi('Ponti’s photograph from c. 1860–70 shows open water outside the towers and a low iron span with railings just inside them. The c. 1863 model shows the inner crossing and leaves the outer site open.',
+      'La fotografia di Ponti del 1860–70 circa mostra il canale libero davanti alle torri e un ponte ribassato in ferro con parapetti subito al loro interno. Il modello del 1863 circa mostra il ponte interno e lascia libero il tratto esterno.'),
+    ['arsenale-ponti'], 'period-depiction'),
+  c1886: datedEvent('arsenale-inner-iron-photochrom', 1890, 1900, 'Inner iron bridge in the later photochrom', 'Ponte interno in ferro nella fotocromia successiva',
+    bi('Naya’s photograph, taken by 1882, and the c. 1890–1900 photochrom bracket the c. 1886 edition. They show open water outside the towers and support the position and arched ironwork of the low inner bridge.',
+      'La fotografia di Naya, scattata entro il 1882, e la fotocromia del 1890–1900 circa precedono e seguono rispettivamente l’edizione del 1886 circa. Mostrano il canale libero davanti alle torri e documentano la posizione e la struttura ad arco del ponte ribassato interno in ferro.'),
+    ['arsenale-photochrom', 'arsenale-naya'], 'period-depiction'),
+  '1913': datedEvent('arsenale-outer-iron-publication', 1919, 1919, 'Photograph of the outer iron bridge published', 'Pubblicazione della fotografia del ponte esterno in ferro',
+    bi('The 1913 model carries forward the inner iron crossing. The finial beside the east tower appears in the c. 1890–1900 photochrom and in a photograph published in 1919 that shows a low outer iron bridge. Its exposure and installation dates are unknown, and the 1913 guidebook is too coarse to date either bridge. The model omits the outer crossing.',
+      'Il modello del 1913 mantiene il ponte interno in ferro. Il pinnacolo accanto alla torre orientale compare nella fotocromia del 1890–1900 circa e in una fotografia pubblicata nel 1919 che mostra un ponte esterno ribassato in ferro. La data dello scatto e quella di posa restano ignote, e la guida del 1913 è troppo schematica per datare i due ponti. Il modello omette il ponte esterno.'),
+    ['arsenale-cotterill', 'arsenale-photochrom', 'arsenale-baedeker']),
+  '1997': datedEvent('arsenale-both-crossings-aerial', 1996, 1996, 'Both crossings visible in the AIMA orthophoto', 'Entrambi i ponti visibili nell’ortofoto AIMA',
+    bi('The August 1996 AIMA orthophoto (frame 128130w) shows the position and approximate extent of both crossings. The 1997 model approximates their profiles from modern photographs, with a peaked outer timber deck and a level inner timber deck with short ramps.',
+      'L’ortofoto AIMA dell’agosto 1996 (fotogramma 128130w) mostra la posizione e l’estensione approssimativa dei due ponti. Il modello del 1997 ne approssima i profili sulla base di fotografie recenti, con un impalcato esterno in legno rialzato al centro e un impalcato interno in legno con tratto piano e brevi rampe.'),
+    ['mase-orthophoto-1994-1998', 'arsenale-outer-photo', 'arsenale-inner-photo'], 'period-depiction'),
+  today: datedEvent('arsenale-standing-crossings', 2026, 2026, 'Both standing crossings in the atlas map extract', 'Entrambi i ponti attuali nell’estratto cartografico dell’atlante',
+    bi('OpenStreetMap fixes the approximate alignments of Ponte de l’Arsenal (del Paradiso) outside the towers and Ponte del Piazzale del Porto inside. Photographs show the peaked outer timber deck on stone abutments and the level inner timber deck with short ramps. Conoscere Venezia attributes the outer design to Eugenio Miozzi in the 1930s. The inner bridge’s installation date is unknown.',
+      'OpenStreetMap documenta gli allineamenti approssimativi del ponte de l’Arsenal (del Paradiso), all’esterno delle torri, e del ponte del Piazzale del Porto, all’interno. Le fotografie mostrano l’impalcato esterno in legno rialzato al centro su spalle in pietra e l’impalcato interno in legno con tratto piano e brevi rampe. Conoscere Venezia attribuisce il progetto del ponte esterno a Eugenio Miozzi negli anni Trenta. La data di posa del ponte interno resta ignota.'),
+    ['arsenale-outer-osm', 'arsenale-inner-osm', 'arsenale-outer-photo', 'arsenale-inner-photo', 'arsenale-inner-gate-photo', 'arsenale-miozzi'], 'contemporary-record'),
+}
+
+placeEvents.arsenale.push(...Object.values(arsenaleCrossings),
+  datedEvent('arsenale-later-monuments', 1571, 1688, 'Later portal decoration', 'Decorazione successiva del portale',
+    bi('Tassini distinguishes the existing Saint Mark emblem from the memorial additions after Lepanto and records a forecourt enclosure in 1682 and trophies in 1688. The Enciclopedia Italiana records several arrivals of the stone lions, especially after Morosini’s 1687 campaign.', 'Tassini distingue l’insegna di San Marco già presente dalle aggiunte celebrative successive a Lepanto e registra la barriera del 1682 e i trofei del 1688. L’Enciclopedia Italiana attesta più arrivi dei leoni in pietra, soprattutto dopo la campagna di Morosini del 1687.'), ['arsenale-gates', 'arsenale-lions']))
+placeEvents.arsenale.sort((a, b) => a.earliest - b.earliest)
 
 positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm', 'Fondaco dei Tedeschi', 'OpenStreetMap', 'https://www.openstreetmap.org/way/138803475', {
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
