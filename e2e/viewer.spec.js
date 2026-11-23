@@ -58,7 +58,7 @@ const earlyPlaces = [
   ['early-altinum', 'Altinum', '421'],
   ['early-torcello', 'Torcello', '421'],
   ['early-olivolo', 'Olivolo', 'c700'],
-  ['early-ammiana', 'Ammiana', '421'],
+  ['early-ammiana', 'San Lorenzo di Ammiana', '421'],
   ['early-lio-piccolo', 'Lio Piccolo', '421'],
   ['early-san-francesco-del-deserto', 'Riva di marea a San Francesco del Deserto', '421'],
   ['early-murano', 'Murano', 'c700'],
@@ -109,7 +109,7 @@ test('mobile search, place sheet, print locator, and Italian deep links', async 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   await page.locator('#places-toggle').click()
   await page.locator('#query').fill('Arsenale')
   await page.locator('#place-list button').first().click()
@@ -168,7 +168,7 @@ test('WebGL failure leaves dated observations and citations readable', async ({
       return type.includes('webgl') ? null : original.call(this, type, ...args)
     }
   })
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   await expect(page.locator('#map-status')).toContainText('3D scene could not load')
   await page.locator('#map-status a').click()
   await expect(page.locator('#reader')).toBeVisible()
@@ -264,6 +264,8 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     await expect(torcello.locator('section h3')).toHaveText([
       '421 · Torcello prima del quartiere portuale',
       '540 · Il primo quartiere portuale',
+      '700 · Case sul canale e primo sito episcopale',
+      '1200 · Il complesso della cattedrale dopo il 1008',
     ])
     await expect(torcello.getByRole('link', { name: /Treccani/ })).toHaveAttribute(
       'href',
@@ -351,7 +353,7 @@ test('Historic shows only the historical sheet until a failed request triggers t
 test('keyboard place selection keeps focus in the desktop list and opens the mobile story', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const result = page.locator('#place-list [data-place="arsenale"]')
   await result.press('Enter')
   await expect(result).toBeFocused()

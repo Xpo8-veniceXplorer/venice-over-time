@@ -34,7 +34,9 @@ export function readState(search, eras, places) {
   const city = fresh || requested === '3d'
   const initialMode = city ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
-  const era = eras.find((era) => era.id === params.get('era')) || fallback
+  // Inspection-only links used the 1500 default even without an explicit view.
+  const openingLagoon = fresh && !params.has('inspect')
+  const era = eras.find((era) => era.id === (openingLagoon ? '421' : params.get('era'))) || fallback
   const compareFrom = params.get('from')
   const early = earlyEditionIds.includes(era.id)
   const view = editionView(era, city ? '3d' : requested)
@@ -49,8 +51,11 @@ export function readState(search, eras, places) {
   const raw = params.get('cam')?.split(',')
   const center = view === '3d' ? sceneLocation(place) : place.coordinate
   let camera = { ...defaultCamera, center }
-  if (view === '3d') camera = { center, zoom: 17.7, pitch: 55, bearing: 22 }
-  else if (lagoon) camera = { ...camera, pitch: 0, bearing: 0 }
+  if (view === '3d') {
+    camera = openingLagoon && era.id === '421'
+      ? { center, zoom: 16.25, pitch: 35, bearing: 22 }
+      : { center, zoom: 17.7, pitch: 55, bearing: 22 }
+  } else if (lagoon) camera = { ...camera, pitch: 0, bearing: 0 }
   if (lagoon && !insideBounds(center, bounds)) {
     const [west, south, east, north] = bounds
     camera.center = [

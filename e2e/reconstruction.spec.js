@@ -4,7 +4,7 @@ import surveys from '../data/surveys.json' with { type: 'json' }
 test('a missing city tile reports the failure and allows recovery', async ({ page }) => {
   const tiles = '**/city/tiles/**/*.pbf'
   await page.route(tiles, route => route.fulfill({ status: 503, body: 'unavailable' }))
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   await expect(page.locator('#map-status')).toContainText('3D scene could not load')
   await page.unroute(tiles)
   await page.getByRole('button', { name: 'Retry', exact: true }).click()
@@ -19,7 +19,7 @@ test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from 
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text())
   })
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const city = page.locator('#geography')
   await expect(page.locator('#date')).toHaveValue('1500')
   await expect(page.getByRole('button', { name: '3D city', exact: true })).toHaveAttribute('aria-pressed', 'true')
@@ -52,7 +52,7 @@ for (const asset of ['index.json', '*.json.gz']) {
   test(`a missing roof asset (${asset}) offers a working retry`, async ({ page }) => {
     const pattern = '**/roofscape/' + asset
     await page.route(pattern, route => route.fulfill({ status: 503 }))
-    await page.goto('/')
+    await page.goto('/?era=1500&view=3d')
     await expect(page.locator('#map-status')).toContainText('3D scene could not load')
     await page.unroute(pattern)
     const recovered = page.waitForResponse(r => r.url().includes('/roofscape/') && r.url().endsWith('.gz') && r.ok())
@@ -77,7 +77,7 @@ test('a survey source is accessible when WebGL is unavailable at startup', async
 test('a lost city context permits date changes, retry and the original woodcut', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const city = page.locator('#geography')
   const status = page.locator('#map-status')
   async function loseContext() {
@@ -105,7 +105,7 @@ test('a lost city context permits date changes, retry and the original woodcut',
 })
 
 test('context loss during an edition change restores the new city', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const city = page.locator('#geography')
   await expect(city).toHaveAttribute('aria-busy', 'false')
   const context = await page.evaluateHandle(() => {

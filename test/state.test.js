@@ -33,10 +33,7 @@ test('the woodcut cannot open in split mode', () => {
   assert.equal(readState('?era=1500&view=split', eras, places).view, 'print')
 })
 
-test('a fresh visit starts over the 1500 reconstruction and dated legacy links keep their source', () => {
-  const initial = readState('', eras, places)
-  assert.equal(initial.era, '1500')
-  assert.equal(initial.view, '3d')
+test('dated legacy links keep their original source views', () => {
   assert.equal(readState('?era=1500', eras, places).view, 'print')
   assert.equal(readState('?era=1729', eras, places).view, 'split')
   for (const { id } of eras) {
@@ -49,6 +46,16 @@ const en = editions('en')
 const it = editions('it')
 const altinumCamera = '12.395,45.537,10.75,40,-30'
 const reopen = (state) => readState(stateURL(state, 'https://example.org/it/').search, it, allPlaces)
+
+test('fresh visits in both languages open the legendary 421 edition over the Rialto tidal flats', () => {
+  for (const eras of [en, it]) {
+    const initial = readState('', eras, allPlaces)
+    assert.deepEqual([initial.era, initial.place, initial.view], ['421', 'ponte-di-rialto', '3d'])
+    assert.deepEqual(initial.camera, { center: [12.33593, 45.43804], zoom: 16.25, pitch: 35, bearing: 22 })
+    assert.deepEqual(readState('?utm_source=atlas', eras, allPlaces), initial)
+    assert.deepEqual(reopen(initial), initial)
+  }
+})
 
 test('every early edition shares its flat and 3D views with a lagoon camera', () => {
   for (const id of earlyEditionIds) {
@@ -163,8 +170,10 @@ test('invalid early options and cameras fall back to valid defaults', () => {
 })
 
 test('legacy links preserve their camera, edition and view across languages', () => {
-  const fallback = readState('', en, allPlaces)
+  const fallback = readState('?view=3d', en, allPlaces)
   assert.deepEqual([fallback.era, fallback.place, fallback.view], ['1500', 'ponte-di-rialto', '3d'])
+  const inspection = readState('?inspect=cadastre', en, allPlaces)
+  assert.deepEqual(inspection, { ...fallback, inspection: 'cadastre' })
   for (const era of en.filter(({ id }) => !earlyEditionIds.includes(id))) {
     const views = era.mode === 'survey' ? ['historic', 'split', 'today', '3d'] : [era.mode, '3d']
     for (const view of views) {

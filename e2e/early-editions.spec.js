@@ -11,6 +11,7 @@ const locales = {
   en: {
     path: '/', today: 'Today', flat: 'Flat', city: '3D city',
     legend: /421.*legendary/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 March 421.*1152/i,
+    rialto: 'Rialto tidal flats',
     water: 'Estimated sea level', reading: 'Reading of the ducal centre',
     compare: 'Compare with Today', back: 'Back to the historical edition',
     reader: 'Read the landmark index', mapFailed: /historical scene could not load/i,
@@ -19,6 +20,7 @@ const locales = {
   it: {
     path: '/it/', today: 'Oggi', flat: 'In piano', city: 'Città 3D',
     legend: /421.*leggendari[oa]/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 marzo 421.*1152/i,
+    rialto: 'Piane di marea di Rialto',
     water: 'Livello del mare stimato', reading: 'Interpretazione del centro ducale',
     compare: 'Confronta con oggi', back: 'Torna all’edizione storica',
     reader: 'Leggi l’indice dei luoghi', mapFailed: /scena storica non è disponibile/i,
@@ -98,9 +100,13 @@ for (const [locale, t] of Object.entries(locales)) {
         if (/\/(?:city\/tiles|roofscape)\//.test(path)) lateAssets.push(path)
       })
       page.on('pageerror', (error) => errors.push(error.message))
-      await page.goto(`${t.path}?era=421&view=3d&cam=12.33593,45.43804,16.25,35,22`)
+      await page.goto(t.path)
       await expect(page.locator('html')).toHaveAttribute('lang', locale)
       const date = page.locator('#date')
+      await expect(date).toHaveValue('421')
+      await expect(page.getByRole('button', { name: t.city, exact: true })).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('#geography .pin.selected')).toHaveAccessibleName(t.rialto)
+      await expectCamera(page, '12.33593,45.43804,16.25,35.0,22.0')
       expect(await date.locator('option').evaluateAll((options) =>
         options.map((option) => option.value))).toEqual(editionIds)
       await expect(date.locator('option[value="421"]')).toHaveText(t.legend)
