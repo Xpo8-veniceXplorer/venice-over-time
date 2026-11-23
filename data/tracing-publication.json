@@ -30,12 +30,12 @@
   "cannaregio.json": {
     "sha256": "3cc9d05f3705087706479e69849ccdc426e05d97e6acc7880a48468ed635f4ba",
     "geometrySources": {
-      "c1729": "No known restrictions",
       "1846": "No known restrictions",
-      "c1863": "No known restrictions",
-      "c1886": "No known restrictions",
       "1913": "Public domain",
       "1997": "Public domain",
+      "c1729": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
       "epfl-1808": "CC BY 4.0",
       "ctrn": "CC BY 3.0"
     }
@@ -72,12 +72,12 @@
     "sha256": "40a85dc898f022119f08d5d84884fdaec477aca9c3a4628e224599da6466e44c",
     "geometrySources": {
       "1500": "CC0 1.0",
-      "c1729": "No known restrictions",
       "1846": "No known restrictions",
-      "c1863": "No known restrictions",
-      "c1886": "No known restrictions",
       "1913": "Public domain",
       "1997": "Public domain",
+      "c1729": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
       "osm-2026": "ODbL 1.0",
       "ctrn-edifici": "CC BY 3.0"
     }
@@ -104,15 +104,15 @@
   "dorsoduro.json": {
     "sha256": "5f03c03dd743f0922cf10f42fab25b32402b459ab97cd57cc123aa8d6d6d5d82",
     "geometrySources": {
+      "1846": "No known restrictions",
+      "1913": "Public domain",
       "barbari-1500": "CC0 1.0",
       "epfl-1808": "CC BY 4.0",
       "landsat-1997": "Public domain",
       "ct-rn": "CC BY 3.0",
       "c1729": "No known restrictions",
-      "1846": "No known restrictions",
       "c1863": "No known restrictions",
-      "c1886": "No known restrictions",
-      "1913": "Public domain"
+      "c1886": "No known restrictions"
     }
   },
   "giudecca-1846-lot221-tracing.json": {
@@ -140,6 +140,13 @@
     "sha256": "d859e5664e0df1478cf4697dba034ca5b848c53b76fa9186e3b9e5adcc6b6351",
     "geometrySources": {
       "giudecca-ex-fregnan-ctrn": "CC BY 3.0"
+    }
+  },
+  "giudecca-today-junghans.json": {
+    "sha256": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "geometrySources": {
+      "giudecca-today-ctrn": "CC BY 3.0",
+      "giudecca-today-osm": "ODbL 1.0"
     }
   },
   "giudecca.json": {
@@ -255,11 +262,11 @@
   "san-polo.json": {
     "sha256": "2c6e83f94ff3b8fc895d0ec0bfa0731cd570de8dfbfbf70c54df54d055e58251",
     "geometrySources": {
-      "c1729": "No known restrictions",
       "1846": "No known restrictions",
+      "1913": "Public domain",
+      "c1729": "No known restrictions",
       "c1863": "No known restrictions",
       "c1886": "No known restrictions",
-      "1913": "Public domain",
       "wood": "CC0 1.0",
       "osm": "ODbL 1.0",
       "epfl": "CC BY 4.0",

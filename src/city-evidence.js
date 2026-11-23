@@ -1,3 +1,4 @@
+import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
@@ -76,7 +77,7 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
-  const giudecca = eraId === '1997' ? giudeccaEvidence(id) : undefined
+  const giudecca = eraId === '1997' ? giudeccaEvidence(id) : eraId === 'today' ? giudeccaTodayEvidence(id) : undefined
   if (giudecca) return giudecca
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
@@ -220,7 +221,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
-    const localSurfaces = areaId === 'giudecca' && eraId === '1997' ? giudecca1997FeatureIds : []
+    const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     return {

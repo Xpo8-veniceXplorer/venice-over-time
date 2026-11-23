@@ -116,6 +116,8 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
                     b1 = encode(world, x2, y2, eaves + rise(x2, y2))
                     faces.extend(a0 + b0 + a1 + b0 + b1 + a1)
 
+            if gable_across_rise == 0:
+                continue
             # The flat-frame line y=0 crosses the two principal pitched slopes.
             left, _, right, _ = panel.bounds
             line = panel.intersection(LineString([(left, 0), (right, 0)]))

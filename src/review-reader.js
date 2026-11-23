@@ -121,6 +121,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const t = words[locale]
   const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
   const measured = Boolean(properties.height_source_id)
+  const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
   let appearance = ''
   if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
@@ -137,13 +138,13 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const fitting = f.roofFitting
   return `<h3>${h(f.form[locale])}</h3>
-    <p>${h(measured ? t.measured : f.note[locale])}</p>
+    <p>${h(genericMeasured ? t.measured : f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const grade = attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
-      const regional = measured && ['height','position','footprint'].includes(attr)
+      const regional = genericMeasured && ['height','position','footprint'].includes(attr)
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
       return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
     }).join('')}</dl>

@@ -57,10 +57,12 @@ def catalog(stream, boundaries):
     market = json.loads((ROOT / 'data/district-work/san-polo-market-1886-1913.json').read_text())
     pier_ids = json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text())
     market_volumes = {item['properties']['id'] for item in market['features'] if item['properties']['height'] > 0}
+    junghans = json.loads((ROOT / 'data/district-work/giudecca-today-junghans.json').read_text())
+    today_mandatory_walls = {'osm-20223010-54bfc881731a438c', *(item['properties']['id'] for item in junghans['features'])}
     for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
-        # Authored volumes and the Today Dieci Savi chimney have mandatory reviews.
-        dieci_savi_today = edition == 'today' and feature_id == 'osm-20223010-54bfc881731a438c'
-        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids or dieci_savi_today:
+        # The surveyed Junghans walls and photographed Dieci Savi chimney have exact Today records.
+        reviewed_today = edition == 'today' and feature_id in today_mandatory_walls
+        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids or reviewed_today:
             continue
         if owner is None:
             unassigned[edition].append(feature_id)

@@ -335,12 +335,14 @@ ferry_platform_first_editions = {
 }
 
 
-def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, **evidence):
+def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, flat_cap=False, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
     body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
     buildings.append(feature(footprint, coordinate_decimals=wall_decimals, tier='wall', base=0, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
+    if flat_cap:
+        return
     # Inset raised terraces suggest the roof slope and leave crisp eaves.
     cap = footprint.buffer(-min(1.1, footprint.minimum_clearance / 2)).simplify(0.28)
     for roof in features(cap, 'Polygon'):
@@ -351,6 +353,25 @@ def building(first, last, footprint, height, tone, building_id, anchor, *, wall_
         for roof in features(ridge, 'Polygon'):
             buildings.append(feature(roof, tier='ridge', base=height + 0.95,
                                      height=height + 1.8, **body))
+
+
+def junghans_volumes():
+    packet = ROOT / 'data' / 'district-work' / 'giudecca-today-junghans.json'
+    data = json.loads(packet.read_text())
+    mask = data['cityMask']
+    build_masks.append((7, 7, project(shape(mask['geometry']))))
+    for item in data['features']:
+        props = item['properties']
+        footprint = project(shape(item['geometry']))
+        for part in features(footprint, 'Polygon'):
+            survey = props['survey']
+            # The city layer uses the eaves elevation above its zero plane.
+            # Keep the component's relative height available in the evidence.
+            building(7, 7, part, survey['grondaM'], 0, props['id'], part.representative_point(),
+                     wall_decimals=8, height_grade=props['grades']['height'], roof_grade='D',
+                     height_source='arpav-ctrn-edifici', height_source_id=props['idedi'],
+                     survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
+                     survey_height_m=survey['altezzaM'], gable_across_rise=0, flat_cap=True)
 
 
 def pescheria_volumes():
@@ -646,6 +667,7 @@ if __name__ == '__main__':
     extract = json.loads(check_output(['node', str(ROOT / 'scripts' / 'city-extract.mjs')]))
     transport()
     market_volumes = pescheria_volumes()
+    junghans_volumes()
     extract_buildings(extract)
     # Representative volumes reflect location and use on their documented date. Their
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
