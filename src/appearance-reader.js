@@ -1,0 +1,91 @@
+import { periodAppearanceSources } from './period-materials.js'
+import { escape as h } from './template.js'
+
+const words = {
+  en: {
+    title: 'Materials, colour and façade',
+    fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type' },
+    grades: { A: 'Measured', B: 'Depicted', C: 'Inferred' },
+    inferredColour: 'Illustrative colour inferred from period materials and finishes.',
+  },
+  it: {
+    title: 'Materiali, colore e facciata',
+    fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata' },
+    grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito' },
+    inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
+  },
+}
+
+/** @type {Record<keyof typeof import('./period-materials.js').periodMaterials, [string, string]>} */
+const materialNames = {
+  timber: ['Timber', 'Legno'],
+  'wattle-and-daub': ['Wattle and daub', 'Graticcio e terra'],
+  'reed-thatch': ['Reed thatch', 'Cannuccia di palude'],
+  shingle: ['Wood shingles', 'Scandole di legno'],
+  'reused-roman-brick': ['Reused Roman brick', 'Laterizi romani di reimpiego'],
+  'altinella-brick': ['Altinella brick', 'Mattoni altinelle'],
+  'gothic-brick': ['Gothic brick', 'Laterizi gotici'],
+  'clay-roof-tile': ['Clay roof tiles', 'Coppi in cotto'],
+  'euganean-stone': ['Euganean stone', 'Pietra euganea'],
+  marble: ['Marble', 'Marmo'],
+  lead: ['Lead', 'Piombo'],
+  'istrian-stone': ['Istrian stone', 'Pietra d’Istria'],
+  'verona-red-stone': ['Verona red stone', 'Rosso di Verona'],
+  regalzier: ['Regalzier', 'Regalzier'],
+  'lime-plaster': ['Lime plaster', 'Intonaco a calce'],
+  cocciopesto: ['Cocciopesto', 'Cocciopesto'],
+  marmorino: ['Marmorino', 'Marmorino'],
+  iron: ['Iron', 'Ferro'],
+}
+
+const facadeNames = {
+  none: ['No façade type assigned', 'Nessun tipo di facciata assegnato'],
+  'lagoon-house': ['Early lagoon house', 'Casa delle prime epoche lagunari'],
+  'romanesque-house': ['Romanesque house', 'Casa romanica'],
+  'gothic-house': ['Gothic house', 'Casa gotica'],
+  'early-modern-house': ['Early modern house', 'Casa di età moderna'],
+  'modern-house': ['Modern house', 'Casa contemporanea'],
+  'rialto-timber-bridge': ['Timber Rialto bridge', 'Ponte di Rialto in legno'],
+  'rialto-stone-bridge': ['Stone Rialto bridge', 'Ponte di Rialto in pietra'],
+}
+
+/** @typedef {ReturnType<typeof import('./period-materials.js').appearanceFor>} Appearance */
+/** @typedef {keyof Appearance} AppearanceField */
+
+/**
+ * @param {Appearance['wall']['sourceIds']} ids
+ * @param {'en' | 'it'} locale
+ */
+function sourceLinks(ids, locale) {
+  return ids.map(id => {
+    const { url, title } = periodAppearanceSources[id]
+    const label = h(title[locale])
+    return `<li>${url.startsWith('https://')
+      ? `<a href="${h(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label}</li>`
+  }).join('')
+}
+
+/**
+ * @param {Appearance} appearance
+ * @param {'en' | 'it'} locale
+ * @param {AppearanceField[]} [fields]
+ */
+export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 'roof', 'colour', 'facade']) {
+  if (!fields.length) return ''
+  const t = words[locale]
+  const language = locale === 'it' ? 1 : 0
+  return `<details data-appearance-evidence><summary>${h(t.title)}</summary>
+    <dl class="attribute-grades">${fields.map(field => {
+      const { value, grade, sourceIds } = appearance[field]
+      let label = h(value)
+      if (field === 'facade') label = h(facadeNames[value][language])
+      else if (field !== 'colour') label = h(materialNames[value][language])
+      else if (/^#[0-9a-f]{6}$/i.test(value)) {
+        label = `<span class="grade-key"><i style="background:${value}" aria-hidden="true"></i>${h(value)}</span>`
+      }
+      return `<div><dt>${h(t.fields[field])}</dt><dd><details>
+        <summary>${label} · ${h(grade)} · ${h(t.grades[grade])}</summary>
+        ${field === 'colour' && grade === 'C' ? `<p>${h(t.inferredColour)}</p>` : ''}
+        <ul>${sourceLinks(sourceIds, locale)}</ul></details></dd></div>`
+    }).join('')}</dl></details>`
+}

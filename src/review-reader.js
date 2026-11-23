@@ -1,7 +1,10 @@
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
+import { appearanceSection } from './appearance-reader.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
+import { sites } from './evidence-landmarks.js'
+import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { releasePath } from './release-path.js'
@@ -113,6 +116,14 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
   const measured = Boolean(properties.height_source_id)
   if (!f) return ''
+  let appearance = ''
+  if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
+      properties.building_id && (f.id === 'ordinary-building' || f.id.startsWith('osm-'))) {
+    appearance = appearanceSection(appearanceFor(eraId, properties.building_id), locale)
+  } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
+    const fields = appearanceFieldsFor(eraId, f.id)
+    if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)
+  }
   return `<h3>${h(f.form[locale])}</h3>
     <p>${h(measured ? t.measured : f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
@@ -123,6 +134,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
       return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
     }).join('')}</dl>
+    ${appearance}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
       `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`
