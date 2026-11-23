@@ -327,7 +327,7 @@ ferry_platform_first_editions = {
 
 def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
-    body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade='C',
+    body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
     buildings.append(feature(footprint, tier='wall', base=0, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
@@ -341,6 +341,26 @@ def building(first, last, footprint, height, tone, building_id, anchor, **eviden
         for roof in features(ridge, 'Polygon'):
             buildings.append(feature(roof, tier='ridge', base=height + 0.95,
                                      height=height + 1.8, **body))
+
+
+def pescheria_volumes():
+    packet = ROOT / 'data' / 'district-work' / 'san-polo-market-1886-1913.json'
+    volumes = []
+    for item in json.loads(packet.read_text())['features']:
+        props = item['properties']
+        identifier = props['id']
+        first, last = props['first'], props['last']
+        footprint = project(shape(item['geometry']))
+        if props['height'] == 0:
+            kind = 'canopy-projection' if props['kind'] == 'building' else 'land'
+            surface(identifier, kind, first, last, footprint, exclude_buildings=True)
+        else:
+            # The new wholesale hall postdates the c. 1886 view. Its earlier
+            # use is only drawn where the pre-removal canopy can be traced.
+            mask_first = 4 if identifier == 'san-polo-pescaria-wholesale-loggia-1913' else first
+            build_masks.append((mask_first, last, footprint))
+            volumes.append((first, last, footprint, props['height'], identifier, props['grades']))
+    return volumes
 
 
 def persist(path, collection, **metadata):
@@ -520,6 +540,7 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     extract = json.loads(check_output(['node', str(ROOT / 'scripts' / 'city-extract.mjs')]))
     transport()
+    market_volumes = pescheria_volumes()
     extract_buildings(extract)
     # Representative volumes reflect location and use on their documented date. Their
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
@@ -533,6 +554,9 @@ if __name__ == '__main__':
         footprint = polygon(points)
         building(first, last, footprint, height, 4, f'atlas-transport-{number}',
                  footprint.representative_point(), height_grade='D', height_source='atlas-transport')
+    for first, last, footprint, height, identifier, grades in market_volumes:
+        building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
+                 height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
     persist(OUT / 'revisions.geojson', periods)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)

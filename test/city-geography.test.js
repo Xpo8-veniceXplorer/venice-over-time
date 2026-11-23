@@ -332,3 +332,51 @@ test('the open Rio di San Leonardo joins the Cannaregio Canal only in the first 
     assert.ok(cut.every(point => !covers(point, geometry)), volume.properties.building_id)
   }
 })
+
+test('Pescheria uses a flat period projection and only introduces the two market volumes in 1913', () => {
+  const canopyId = 'san-polo-pescaria-iron-canopy-1886'
+  const campoId = 'san-polo-pescaria-cleared-campo-1913'
+  const loggiaId = 'san-polo-pescaria-wholesale-loggia-1913'
+  const stalonId = 'san-polo-pescaria-stalon-1913'
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const surfaces = features.filter(({ properties }) => [canopyId, campoId].includes(properties.id))
+  assert.deepEqual(surfaces.map(({ properties }) => properties), [
+    { id: canopyId, kind: 'canopy-projection', first: 4, last: 4 },
+    { id: campoId, kind: 'land', first: 5, last: 5 },
+  ])
+  const x = 35013
+  const y = 23461
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(
+    new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url),
+  )))).layers.buildings
+  const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+  const market = records.map(record => record.properties)
+    .filter(properties => properties.building_id.startsWith('san-polo-pescaria-'))
+  assert.deepEqual(new Set(market.map(({ building_id }) => building_id)), new Set([loggiaId, stalonId]))
+  for (const { tier, height, first, last, building_id, roof_grade } of market) {
+    assert.equal(first, 5)
+    assert.equal(last, 5)
+    if (tier === 'wall') assert.equal(height, 12)
+    assert.equal(roof_grade, building_id === loggiaId ? 'B' : 'C')
+  }
+
+  const wallsAt = (point, edition) => records.filter(record => {
+    const { tier, first, last } = record.properties
+    if (tier !== 'wall' || edition < first || edition > last) return false
+    const { geometry } = record.toGeoJSON(x, y, 16)
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    return polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
+      !holes.some(hole => insideRing(point, hole)))
+  }).map(record => record.properties.building_id)
+  const openGround = [12.33441, 45.43975]
+  const loggia = [12.33408, 45.43986]
+  const stalon = [12.33381, 45.43965]
+  const nearbyBuilding = [12.33345, 45.43948]
+  assert.deepEqual(wallsAt(openGround, 4), [])
+  assert.deepEqual(wallsAt(openGround, 5), [])
+  assert.deepEqual(wallsAt(loggia, 4), [])
+  assert.deepEqual(wallsAt(loggia, 5), [loggiaId])
+  assert.deepEqual(wallsAt(stalon, 4), ['osm-19269730-14165384c0729b4b'])
+  assert.deepEqual(wallsAt(stalon, 5), [stalonId])
+  for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['osm-18041640-00867737931da28c'])
+})

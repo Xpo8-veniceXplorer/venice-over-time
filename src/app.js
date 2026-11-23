@@ -293,6 +293,8 @@ async function renderMap() {
             reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
           )
           if (layer.startsWith('district-')) return showTrace(properties.id, properties.area)
+          const recordId = properties.building_id || properties.id
+          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-')) return showTrace(recordId, 'san-polo')
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
           $('dialog-content').innerHTML = layer === 'cadastre-fill'
