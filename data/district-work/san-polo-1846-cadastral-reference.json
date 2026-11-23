@@ -1,0 +1,209 @@
+{
+  "area": "san-polo",
+  "sources": {
+    "epfl-1808-san-polo-split": {
+      "title": "EPFL, The 1808 Napoleonic Land Registers of Venice",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan."
+    },
+    "austrian-san-polo-ii-split": {
+      "title": "Archivio di Stato di Venezia, San Polo II, ASVE_MA_003271",
+      "url": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864",
+      "rights": "Catalogue pointer. Used to compare the depicted layouts. This vector contains only licensed EPFL geometry."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3307961,
+              45.4366398
+            ],
+            [
+              12.3308587,
+              45.4366524
+            ],
+            [
+              12.3309002,
+              45.436582
+            ],
+            [
+              12.3309956,
+              45.4364284
+            ],
+            [
+              12.3309374,
+              45.4364068
+            ],
+            [
+              12.3309618,
+              45.4363629
+            ],
+            [
+              12.3311161,
+              45.4363953
+            ],
+            [
+              12.3309033,
+              45.4367386
+            ],
+            [
+              12.3307811,
+              45.436707
+            ],
+            [
+              12.3307555,
+              45.4367
+            ],
+            [
+              12.3307961,
+              45.4366398
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-10409-reference",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-split",
+          "austrian-san-polo-ii-split"
+        ],
+        "note": {
+          "en": "Reference only. The EPFL parcel 10409 outline fronts the rio beside Austrian lot 1299. The position differs from the surrounding walls and current bank. The small annex and courtyard are recorded separately in EPFL. Their 1846 extent remains unresolved.",
+          "it": "Solo riferimento. Il perimetro EPFL del mappale 10409 si affaccia sul rio presso il mappale austriaco 1299. La posizione differisce dai muri circostanti e dalla sponda attuale. L’annesso e la corte sono registrati separatamente in EPFL. La loro estensione nel 1846 resta incerta."
+        },
+        "label": {
+          "en": "Rio-side cadastral outline 10409",
+          "it": "Perimetro catastale 10409 sul rio"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3307988,
+              45.4365815
+            ],
+            [
+              12.3307193,
+              45.4365571
+            ],
+            [
+              12.3307143,
+              45.43656389999999
+            ],
+            [
+              12.3306532,
+              45.4365428
+            ],
+            [
+              12.3308018,
+              45.4363239
+            ],
+            [
+              12.3309618,
+              45.4363629
+            ],
+            [
+              12.3309374,
+              45.4364068
+            ],
+            [
+              12.3309956,
+              45.4364284
+            ],
+            [
+              12.3309002,
+              45.436582
+            ],
+            [
+              12.3308625,
+              45.4365718
+            ],
+            [
+              12.330843,
+              45.4365658
+            ],
+            [
+              12.3308184,
+              45.4365569
+            ],
+            [
+              12.3307988,
+              45.4365815
+            ]
+          ],
+          [
+            [
+              12.3308393,
+              45.4365197
+            ],
+            [
+              12.3308786,
+              45.4364536
+            ],
+            [
+              12.3307747,
+              45.4364224
+            ],
+            [
+              12.3307307,
+              45.4364909
+            ],
+            [
+              12.3308393,
+              45.4365197
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-10410-reference",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-split",
+          "austrian-san-polo-ii-split"
+        ],
+        "note": {
+          "en": "Reference only. EPFL parcel 10410 and Austrian lot 1300 show a quadrangular court. The Austrian sheet’s four held-out checks give an 8.73 m P90. This outline preserves the EPFL courtyard hole and gives no 1846 wall height.",
+          "it": "Solo riferimento. Il mappale EPFL 10410 e quello austriaco 1300 mostrano una corte quadrangolare. I quattro punti di controllo indipendenti della carta austriaca hanno uno scarto P90 di 8,73 m. Il perimetro conserva il vuoto della corte EPFL. L’altezza dei muri nel 1846 resta ignota."
+        },
+        "label": {
+          "en": "Courtyard cadastral outline 10410",
+          "it": "Perimetro catastale 10410 con corte"
+        }
+      }
+    }
+  ]
+}
