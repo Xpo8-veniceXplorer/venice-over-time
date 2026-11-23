@@ -1,6 +1,6 @@
 # Building inventory and remaining production
 
-The [production-area GeoJSON](../data/production-areas.geojson) contains nine OpenStreetMap polygons. Six define the mainland sestieri. Giudecca is its own production area, supplemented by the Sacca Fisola polygon. San Giorgio Maggiore is assigned to San Marco. These are modern ownership extents for audit sampling across all eight editions. Historical shorelines remain in the evidence inventory. OpenStreetMap contributors provide these data under ODbL 1.0. [OSM attribution](https://www.openstreetmap.org/copyright) · [Nominatim source records](https://nominatim.openstreetmap.org/lookup?osm_ids=W216882411%2CW216882423%2CW216882424%2CW216882429%2CW216882430%2CW216882432%2CR2683672%2CR5311604%2CW216882427&format=jsonv2&polygon_geojson=1)
+The [production-area GeoJSON](../data/production-areas.geojson) contains eleven attributed production features. Six define the core sestieri. Giudecca is its own production area, supplemented by the Sacca Fisola polygon. San Giorgio Maggiore is assigned to San Marco. The Castello work area includes the existing mapped Sant’Elena land tracing, taken from the November 2026 OpenFreeMap extract. The Santa Croce work area includes both moles and the terminal head of Stazione Marittima, from OSM way 306834563 version 21. These are modern ownership extents for audit sampling across all eight editions. Historical shorelines remain in the evidence inventory. OpenStreetMap contributors provide these data under ODbL 1.0. [Sant’Elena tracing](../data/district-work/castello.json) · [Port footprint](https://www.openstreetmap.org/way/306834563/history/21) · [OSM attribution](https://www.openstreetmap.org/copyright) · [Nominatim source records](https://nominatim.openstreetmap.org/lookup?osm_ids=W216882411%2CW216882423%2CW216882424%2CW216882429%2CW216882430%2CW216882432%2CR2683672%2CR5311604%2CW216882427&format=jsonv2&polygon_geojson=1)
 
 The inventory reads the highest-zoom local city tiles. It clips tile buffers to avoid repeated area at seams, groups wall footprints by stable building ID and edition, and assigns the district with the greatest mapped overlap. A tie uses alphabetical district slug order, and all intersected districts are recorded. Each ordinary building is counted once per active edition. The separately authored terminal and exhibition volumes are mandatory reviews in the evidence register. Reported unassigned IDs have footprints outside the mapped districts. The production team can review them separately when checking areas such as the docks. [Evidence and review records](city-evidence.md)
 
@@ -31,16 +31,16 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 | Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cannaregio | 1,679 | 1,679 | 1,679 | 1,679 | 1,687 | 1,687 | 1,731 | 3,200 |
-| Castello | 1,050 | 1,051 | 1,050 | 1,050 | 1,075 | 1,075 | 1,103 | 3,089 |
+| Castello | 1,051 | 1,052 | 1,051 | 1,051 | 1,076 | 1,076 | 1,252 | 3,334 |
 | Dorsoduro | 587 | 587 | 587 | 587 | 587 | 587 | 668 | 1,576 |
 | San Marco | 817 | 817 | 817 | 817 | 817 | 817 | 817 | 2,091 |
 | San Polo | 321 | 321 | 321 | 321 | 321 | 321 | 321 | 952 |
-| Santa Croce | 607 | 607 | 607 | 607 | 609 | 609 | 674 | 1,236 |
+| Santa Croce | 607 | 607 | 607 | 607 | 619 | 619 | 735 | 1,344 |
 | Giudecca | 369 | 369 | 369 | 369 | 369 | 371 | 462 | 843 |
-| Outside mapped areas | 291 | 291 | 296 | 296 | 306 | 306 | 540 | 710 |
+| Outside mapped areas | 290 | 290 | 295 | 295 | 295 | 295 | 330 | 357 |
 | Cross-boundary, included above | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 33 |
 
-The inventory contains 51,416 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 43 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+The inventory contains 52,005 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 43 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
 
 For San Polo in 1846, the published tiles provide 321 ordinary IDs. The editor’s audit generator draws 30 ordinary IDs and adds seven mandatory records. The source and field review of this inventory remains pending.
 

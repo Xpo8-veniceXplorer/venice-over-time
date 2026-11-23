@@ -1,6 +1,6 @@
 {
   "crs": "EPSG:32633",
-  "productionAreasSHA256": "0ff18133ac75c87431e0881876c3f689021b4cf00ebcda45efc6c4706d9ff89a",
+  "productionAreasSHA256": "e930b456f13b40349503cd4f9df4489758c04fde663f2159c3e30e46d0880ea5",
   "geometrySHA256": {
     "cannaregio.geojson": "4d1f86786c117c1372ea0da0575fc8f8b9e72f0f13d97da9ff3212f57cef94bf",
     "castello.geojson": "57a64dfadc03858d5b3465bff47debdc669bcfa742512b7ff140aaf60969ae05",
@@ -96,9 +96,9 @@
       "edition": "1500",
       "candidates": 1,
       "tracedM2": 46876,
-      "modernAreaM2": 1480622,
+      "modernAreaM2": 1808082,
       "tracedInsideModernAreaM2": 46876,
-      "modernAreaWithoutTracingsM2": 1433745,
+      "modernAreaWithoutTracingsM2": 1761206,
       "tracedOutsideModernAreaM2": 0
     },
     {
@@ -106,9 +106,9 @@
       "edition": "c1729",
       "candidates": 7,
       "tracedM2": 230218,
-      "modernAreaM2": 1480622,
+      "modernAreaM2": 1808082,
       "tracedInsideModernAreaM2": 222216,
-      "modernAreaWithoutTracingsM2": 1258405,
+      "modernAreaWithoutTracingsM2": 1585866,
       "tracedOutsideModernAreaM2": 8001
     },
     {
@@ -116,9 +116,9 @@
       "edition": "1846",
       "candidates": 5,
       "tracedM2": 200732,
-      "modernAreaM2": 1480622,
+      "modernAreaM2": 1808082,
       "tracedInsideModernAreaM2": 187536,
-      "modernAreaWithoutTracingsM2": 1293086,
+      "modernAreaWithoutTracingsM2": 1620546,
       "tracedOutsideModernAreaM2": 13196
     },
     {
@@ -126,9 +126,9 @@
       "edition": "c1863",
       "candidates": 5,
       "tracedM2": 185830,
-      "modernAreaM2": 1480622,
+      "modernAreaM2": 1808082,
       "tracedInsideModernAreaM2": 185484,
-      "modernAreaWithoutTracingsM2": 1295138,
+      "modernAreaWithoutTracingsM2": 1622598,
       "tracedOutsideModernAreaM2": 346
     },
     {
@@ -136,40 +136,40 @@
       "edition": "c1886",
       "candidates": 7,
       "tracedM2": 329027,
-      "modernAreaM2": 1480622,
-      "tracedInsideModernAreaM2": 236548,
-      "modernAreaWithoutTracingsM2": 1244074,
-      "tracedOutsideModernAreaM2": 92479
+      "modernAreaM2": 1808082,
+      "tracedInsideModernAreaM2": 325019,
+      "modernAreaWithoutTracingsM2": 1483063,
+      "tracedOutsideModernAreaM2": 4008
     },
     {
       "area": "castello",
       "edition": "1913",
       "candidates": 8,
       "tracedM2": 333790,
-      "modernAreaM2": 1480622,
-      "tracedInsideModernAreaM2": 243748,
-      "modernAreaWithoutTracingsM2": 1236873,
-      "tracedOutsideModernAreaM2": 90042
+      "modernAreaM2": 1808082,
+      "tracedInsideModernAreaM2": 329372,
+      "modernAreaWithoutTracingsM2": 1478710,
+      "tracedOutsideModernAreaM2": 4418
     },
     {
       "area": "castello",
       "edition": "1997",
       "candidates": 1,
       "tracedM2": 342658,
-      "modernAreaM2": 1480622,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1480622,
-      "tracedOutsideModernAreaM2": 342658
+      "modernAreaM2": 1808082,
+      "tracedInsideModernAreaM2": 302056,
+      "modernAreaWithoutTracingsM2": 1506026,
+      "tracedOutsideModernAreaM2": 40601
     },
     {
       "area": "castello",
       "edition": "today",
       "candidates": 8,
       "tracedM2": 538034,
-      "modernAreaM2": 1480622,
-      "tracedInsideModernAreaM2": 210556,
+      "modernAreaM2": 1808082,
+      "tracedInsideModernAreaM2": 538017,
       "modernAreaWithoutTracingsM2": 1270065,
-      "tracedOutsideModernAreaM2": 327478
+      "tracedOutsideModernAreaM2": 17
     },
     {
       "area": "dorsoduro",
@@ -416,9 +416,9 @@
       "edition": "1500",
       "candidates": 1,
       "tracedM2": 38,
-      "modernAreaM2": 532540,
+      "modernAreaM2": 964625,
       "tracedInsideModernAreaM2": 38,
-      "modernAreaWithoutTracingsM2": 532503,
+      "modernAreaWithoutTracingsM2": 964587,
       "tracedOutsideModernAreaM2": 0
     },
     {
@@ -426,69 +426,69 @@
       "edition": "c1729",
       "candidates": 2,
       "tracedM2": 9619,
-      "modernAreaM2": 532540,
-      "tracedInsideModernAreaM2": 2921,
-      "modernAreaWithoutTracingsM2": 529619,
-      "tracedOutsideModernAreaM2": 6698
+      "modernAreaM2": 964625,
+      "tracedInsideModernAreaM2": 9113,
+      "modernAreaWithoutTracingsM2": 955512,
+      "tracedOutsideModernAreaM2": 506
     },
     {
       "area": "santa-croce",
       "edition": "1846",
       "candidates": 2,
       "tracedM2": 17587,
-      "modernAreaM2": 532540,
-      "tracedInsideModernAreaM2": 6094,
-      "modernAreaWithoutTracingsM2": 526446,
-      "tracedOutsideModernAreaM2": 11493
+      "modernAreaM2": 964625,
+      "tracedInsideModernAreaM2": 16753,
+      "modernAreaWithoutTracingsM2": 947872,
+      "tracedOutsideModernAreaM2": 834
     },
     {
       "area": "santa-croce",
       "edition": "c1863",
       "candidates": 1,
       "tracedM2": 7551,
-      "modernAreaM2": 532540,
-      "tracedInsideModernAreaM2": 770,
-      "modernAreaWithoutTracingsM2": 531770,
-      "tracedOutsideModernAreaM2": 6781
+      "modernAreaM2": 964625,
+      "tracedInsideModernAreaM2": 7095,
+      "modernAreaWithoutTracingsM2": 957529,
+      "tracedOutsideModernAreaM2": 456
     },
     {
       "area": "santa-croce",
       "edition": "c1886",
       "candidates": 2,
       "tracedM2": 110757,
-      "modernAreaM2": 532540,
-      "tracedInsideModernAreaM2": 11548,
-      "modernAreaWithoutTracingsM2": 520992,
-      "tracedOutsideModernAreaM2": 99209
+      "modernAreaM2": 964625,
+      "tracedInsideModernAreaM2": 49471,
+      "modernAreaWithoutTracingsM2": 915154,
+      "tracedOutsideModernAreaM2": 61286
     },
     {
       "area": "santa-croce",
       "edition": "1913",
       "candidates": 2,
       "tracedM2": 118435,
-      "modernAreaM2": 532540,
-      "tracedInsideModernAreaM2": 10926,
-      "modernAreaWithoutTracingsM2": 521615,
-      "tracedOutsideModernAreaM2": 107509
+      "modernAreaM2": 964625,
+      "tracedInsideModernAreaM2": 58489,
+      "modernAreaWithoutTracingsM2": 906136,
+      "tracedOutsideModernAreaM2": 59946
     },
     {
       "area": "santa-croce",
       "edition": "1997",
       "candidates": 1,
       "tracedM2": 140750,
-      "modernAreaM2": 532540,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 532540,
-      "tracedOutsideModernAreaM2": 140750
+      "modernAreaM2": 964625,
+      "tracedInsideModernAreaM2": 127947,
+      "modernAreaWithoutTracingsM2": 836677,
+      "tracedOutsideModernAreaM2": 12802
     },
     {
       "area": "santa-croce",
       "edition": "today",
       "candidates": 6,
       "tracedM2": 185100,
-      "modernAreaM2": 532540,
+      "modernAreaM2": 964625,
       "tracedInsideModernAreaM2": 20205,
-      "modernAreaWithoutTracingsM2": 512335,
+      "modernAreaWithoutTracingsM2": 944419,
       "tracedOutsideModernAreaM2": 164894
     },
     {
