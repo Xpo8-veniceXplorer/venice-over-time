@@ -142,9 +142,9 @@ addReference('arsenale-canaletto-painting', 'Canaletto · View of the entrance t
   'https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg', {
     depiction: bi('c. 1730–33', '1730–33 circa'), acquisition: 'inspected',
   })
-addReference('arsenale-paoletti', 'Ermolao Paoletti · Il Fiore di Venezia, vol. II', 'Conoscere Venezia',
-  'https://www.conoscerevenezia.it/?p=22589', {
-    publication: bi('1839', '1839'),
+addReference('arsenale-paoletti', 'Ermolao Paoletti · Il Fiore di Venezia, vol. II (1839), p. 193', 'Getty Research Institute',
+  'https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg', {
+    record: 'p. 193', publication: bi('1839', '1839'),
     limits: bi('The account places the marble bridge with statues at the land portal.', 'Il testo colloca il ponte marmoreo con statue presso il portale di terra.'),
   })
 addReference('arsenale-ponti', 'Carlo Ponti · Portale dell’Arsenale', 'Wikimedia Commons',

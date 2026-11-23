@@ -7,6 +7,7 @@ import { featureCard } from '../src/review-reader.js'
 
 const plate62 = 'https://archive.org/details/gri_33125008240109/page/n130/mode/1up'
 const plate63 = 'https://www.metmuseum.org/art/collection/search/397540'
+const paolettiPage = 'https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg'
 const photochrom = 'https://www.loc.gov/pictures/item/2001701052/'
 const outerWay = 'https://www.openstreetmap.org/way/555838876'
 const outerPhoto = 'https://commons.wikimedia.org/wiki/File:Arsenale_4154.JPG'
@@ -22,7 +23,7 @@ const records = [
       'https://commons.wikimedia.org/wiki/File:View_of_the_entrance_to_the_Arsenal_by_Canaletto,_1732.jpg', plate63]],
   ['1846', 'arsenale-crossings-unresolved', [1846, 1846], 'record-needed',
     [/1846.*both water-gate crossings unresolved.*omits them.*1839.*land portal/, /1846.*incerti entrambi.*li omette.*1839.*portale di terra/],
-    ['https://ark.digitalcommonwealth.org/ark:/50959/ht2509636', 'https://www.conoscerevenezia.it/?p=22589']],
+    ['https://ark.digitalcommonwealth.org/ark:/50959/ht2509636', paolettiPage]],
   ['c1863', 'arsenale-inner-iron-ponti', [1860, 1870], 'period-depiction',
     [/1860–70.*open water.*iron span.*c\. 1863.*inner crossing/, /1860–70.*canale libero.*ponte ribassato in ferro.*1863.*ponte interno/],
     ['https://commons.wikimedia.org/wiki/File:Ponti,_Carlo_(ca._1823-1893)_-_Venezia_-_Portale_dell%27Arsenale.jpg']],
@@ -61,6 +62,7 @@ test('Arsenale notes and dated review records cite the crossing evidence for eac
       const card = featureCard(eraId, 'arsenale', locale)
       assert.ok(card.includes(event.title[locale]), eraId)
       for (const url of urls) assert.ok(card.includes(url.replaceAll('&', '&amp;')), url)
+      if (eraId === '1846') assert.ok(card.includes('>Ermolao Paoletti · Il Fiore di Venezia, vol. II (1839), p. 193</a>'), locale)
     }
   }
 })
