@@ -58,6 +58,29 @@ function campanile(year, overview = false) {
   return g.finish(rebuilt ? 'Campanile rebuilt in 1912' : 'Campanile before the 1902 collapse')
 }
 
+function arsenaleCrossing(g, y, width, deck, tone) {
+  const underside = deck.slice(1, -1).reverse().map(([x, z]) => [x, z - 0.35])
+  g.profile([...deck, ...underside], y, width, tone)
+  if (g.overview) return
+
+  for (const edge of [y - width / 2 + 0.08, y + width / 2 - 0.08]) {
+    for (let i = 1; i < deck.length; i++) {
+      const [startX, startZ] = deck[i - 1]
+      const [endX, endZ] = deck[i]
+      g.beam([startX, edge, startZ + 0.84], [endX, edge, endZ + 0.84], 0.11, 0.11, tone)
+      const bays = Math.ceil((endX - startX) / 2)
+      for (let bay = 0; bay < bays; bay++) {
+        const t = bay / bays
+        const x = startX + t * (endX - startX)
+        const z = startZ + t * (endZ - startZ)
+        g.box(x, edge, z, 0.11, 0.11, 0.84, tone)
+      }
+    }
+    const [x, z] = deck.at(-1)
+    g.box(x, edge, z, 0.11, 0.11, 0.84, tone)
+  }
+}
+
 function arsenale(year, overview = false) {
   const g = new LandmarkGeometry(overview)
   const victoryMonuments = year >= 1571
@@ -100,6 +123,29 @@ function arsenale(year, overview = false) {
       g.box(portalX + x, -3.9, 0, 1.38, 2.26, 0.84, 'stone')
       g.box(portalX + x, -3.85, 0.84, 0.97, 1.67, 0.72, 'trim')
       g.round(portalX + x, -4.47, 1.25, 0.44, 0.34, 0.79, 'trim', 8)
+    }
+  }
+  // Mapped bank-to-bank axes and dated views are documented in arsenale-crossings.md.
+  if (year === 1729 || year >= 1997) {
+    const y = -27.9
+    arsenaleCrossing(g, y, 2.7, [[-12.3, 0], [0, 2.75], [12.4, 0]], 'wood')
+    if (year >= 1997) {
+      // The Miozzi bridge has stone abutments below the timber approaches.
+      g.profile([[-9.7, 0], [-7.9, 0], [-7.9, 0.88], [-9.7, 0.53]], y, 2.6)
+      g.profile([[7, 0], [9.1, 0], [9.1, 0.66], [7, 1.07]], y, 2.6)
+    }
+  }
+  if (year >= 1863 && year <= 1913) {
+    arsenaleCrossing(g, 3.6, 2.5, [[-10.6, 0], [-7, 1.05], [-3.5, 1.55], [0, 1.75],
+      [3.5, 1.55], [7, 1.05], [10.8, 0]], 'iron')
+  }
+  if (year >= 1997) {
+    const y = 3.6
+    arsenaleCrossing(g, y, 2.5, [[-10.6, 0], [-6.4, 1.75], [6.4, 1.75], [10.8, 0]], 'wood')
+    if (!overview) {
+      for (const x of [-6.4, 6.4]) {
+        for (const edge of [y - 1, y + 1]) g.box(x, edge, 0, 0.45, 0.45, 1.4, 'wood')
+      }
     }
   }
   return g.finish('Arsenale water gate and Porta Magna')
