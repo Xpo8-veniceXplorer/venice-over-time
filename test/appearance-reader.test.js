@@ -7,7 +7,7 @@ import { appearanceFor, periodAppearanceSources } from '../src/period-materials.
 import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
 import { escape } from '../src/template.js'
 
-const wall = { tier: 'wall', height: 10, building_id: 'osm-813451654' }
+const wall = { tier: 'wall', height: 10, building_id: 'osm-ordinary-sample' }
 const section = /<details data-appearance-evidence>([\s\S]+)<\/dl><\/details>/
 const row = (markup, label) => markup.split(`<dt>${label}</dt>`)[1]?.split('</dd>')[0]
 
@@ -80,6 +80,8 @@ test('tracings, grade summaries, surface revisions and absent sites omit buildin
       featureCard('1500', 'santa-maria-della-salute', locale, { id: 'santa-maria-della-salute' }),
       featureCard('1500', 'ordinary-building', locale, { building_id: wall.building_id, appearance_grade: 'C' }),
       featureCard('1846', 'ordinary-building', locale, { ...wall, building_id: 'atlas-transport-1' }),
+      featureCard('today', 'ordinary-building', locale, { ...wall, building_id: 'osm-813451654' }),
+      featureCard('1997', 'ordinary-building', locale, { ...wall, building_id: 'osm-1388002230-a86c8f2c25ac6043' }),
     ]
     assert.equal(featureEvidence('1500', 'santa-maria-della-salute').state, 'absent')
     for (const card of excluded) {

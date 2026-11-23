@@ -19,7 +19,7 @@ const words = {
     buildingsTraced: 'Building outlines', blocksTraced: 'Block outlines',
     tracedArea: 'Provisional tracings within the modern district', uncoveredArea: 'Area without a period tracing',
     noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
-    title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
+    title: 'Inspect the reconstruction', style: 'Map layer', materials: 'Period materials', cadastre: '1808 parcel survey',
     attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
     grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades', gradingNote: 'A requires a measurement for the edition or its nearest bracketing dates. B applies to an attribute visible in a dated plan, view or photograph.',
     lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction', contemporary: 'Contemporary written record',
@@ -43,7 +43,7 @@ const words = {
     buildingsTraced: 'Sagome di edifici', blocksTraced: 'Sagome di isolati',
     tracedArea: 'Tracciati provvisori entro i confini attuali della zona', uncoveredArea: 'Area priva di tracciati storici',
     noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
-    title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto napoleonico del 1808 (particelle)',
+    title: 'Esamina la ricostruzione', style: 'Livello della mappa', materials: 'Materiali d’epoca', cadastre: 'Catasto napoleonico del 1808 (particelle)',
     attrs: ['Posizione', 'Sagoma in pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
     grades: ['Misurato', 'Raffigurato', 'Inferito', 'Segnaposto'], legend: 'Gradi di riscontro', gradingNote: 'A richiede una misura riferibile all’edizione o ai rilievi più vicini prima e dopo la sua data. B indica un attributo visibile in una pianta, una veduta o una fotografia datata.',
     lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
@@ -118,7 +118,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (!f) return ''
   let appearance = ''
   if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
-      properties.building_id && (f.id === 'ordinary-building' || f.id.startsWith('osm-'))) {
+      properties.building_id && f.id === 'ordinary-building') {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id), locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
@@ -146,7 +146,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
   const rows = coverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
     <form id="inspection-form"><label>${h(t.style)} <select name="inspection">
-      ${choice('', t.engraved)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}${choice('tracings', t.tracings)}</select></label>
+      ${choice('', t.materials)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}${choice('tracings', t.tracings)}</select></label>
       <button class="notes">${h(t.apply)}</button></form>
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>

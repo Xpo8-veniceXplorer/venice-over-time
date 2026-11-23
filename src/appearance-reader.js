@@ -36,6 +36,7 @@ const materialNames = {
   cocciopesto: ['Cocciopesto', 'Cocciopesto'],
   marmorino: ['Marmorino', 'Marmorino'],
   iron: ['Iron', 'Ferro'],
+  'sheet-metal': ['Sheet metal', 'Lamiera'],
 }
 
 const facadeNames = {
