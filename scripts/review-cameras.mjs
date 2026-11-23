@@ -9,7 +9,7 @@ import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evid
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { churchReadings, lidoMainlandArea, lidoMainlandOverview, stateURL } from '../src/state.js'
+import { churchReadings, lidoMainlandArea, lidoMainlandAreaEditions, lidoMainlandOverview, stateURL } from '../src/state.js'
 
 const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
 const santaChiaraSources = {
@@ -93,20 +93,19 @@ export function plannedReviewRecords() {
 function earlyRecord(row, era) {
   const { areaId, eraId } = row
   const anchors = placesForEra(era)
+  const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
   function add(approach, camera, caption, { place, water = 'working', reading = 'forlati', district = true } = {}) {
-    const area = eraId === '421' && areaId === lidoMainlandArea ? areaId : ''
     const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
       place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption})
   }
   for (const approach of ['overview','boundary']) {
     let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
-    const lido421 = eraId === '421' && areaId === lidoMainlandArea
-    if (lido421) camera = approach === 'overview' ? lidoMainlandOverview : { ...camera, zoom:13.75 }
+    if (area) camera = approach === 'overview' ? lidoMainlandOverview : { ...camera, zoom:13.75 }
     if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview')
       camera = { ...camera, center:[12.380,45.518], zoom:12.35 }
-    const caption = lido421 ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
+    const caption = area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
     add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach]})
   }
   if (areaId === 'rivoalto' && eraId === '421') {

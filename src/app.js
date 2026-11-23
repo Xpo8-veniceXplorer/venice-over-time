@@ -3,7 +3,7 @@ import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
-import { churchReadings, earlyBounds, editionView, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
+import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { loadTraceRecord } from './district-tracings.js'
@@ -406,7 +406,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   const nextView = prior === 'flat' && era.mode !== 'early' ? '3d' : prior === 'today' ? 'split' : prior
   const returningView = state.compareFrom === id ? state.compareView : ''
   state.era = id
-  if (id !== '421') state.area = ''
+  if (!lidoMainlandAreaEditions.includes(id)) state.area = ''
   state.compareFrom = compareFrom
   state.compareView = compareFrom ? prior : ''
   state.terrainReference = false

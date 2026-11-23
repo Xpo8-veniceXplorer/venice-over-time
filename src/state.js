@@ -18,6 +18,7 @@ export const defaultCamera = {
 }
 export const homePlace = 'ponte-di-rialto'
 export const lidoMainlandArea = 'lido-mainland-edge'
+export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840']
 export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
 
 export function editionView(era, requested) {
@@ -43,7 +44,7 @@ export function readState(search, eras, places) {
   const comparing = era.id === 'today' && view === 'today' && earlyEditionIds.includes(compareFrom)
   const earlyOptions = early || comparing
   const requestedPlace = params.get('place')
-  const area = era.id === '421' && !requestedPlace && params.get('area') === lidoMainlandArea ? lidoMainlandArea : ''
+  const area = lidoMainlandAreaEditions.includes(era.id) && !requestedPlace && params.get('area') === lidoMainlandArea ? lidoMainlandArea : ''
   const place = earlyOptions
     ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
     : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
@@ -115,7 +116,7 @@ export function stateURL(state, href) {
   const url = new URL(href)
   const { center, zoom, pitch, bearing } = state.camera
   url.searchParams.set('era', state.era)
-  if (state.era === '421' && !state.place && state.area === lidoMainlandArea) {
+  if (lidoMainlandAreaEditions.includes(state.era) && !state.place && state.area === lidoMainlandArea) {
     url.searchParams.set('area', state.area)
     url.searchParams.delete('place')
   } else {
