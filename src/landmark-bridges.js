@@ -129,11 +129,18 @@ export function accademia(iron) {
   const span = 52
   const width = iron ? 4 : 5.1
   if (iron) {
-    const deck = x => Math.min(4.2, 0.65 + (half - Math.abs(x)) * 0.33)
-    continuousDeck(g, half, width, 30, deck, x => deck(x) - 0.63, 'iron')
-    treads(g, half, width - 0.32, 38, deck, 'wood')
+    // Revellini documents two 23-step approaches and about 5 m clear
+    // beneath the central girder. The historic landing positions are inferred.
+    const top = 5.63
+    const approach = half - span / 2
+    const deck = x => Math.min(top, 0.65 + (half - Math.abs(x)) * (top - 0.65) / approach)
+    continuousDeck(g, half, width, 48, deck, x => deck(x) - 0.63, 'iron')
+    for (let step = 0; step < 23; step++) {
+      const x = half - (step + 0.5) * approach / 23
+      for (const side of [-1,1]) g.box(x * side, 0, deck(x) - 0.10, approach / 23, width - 0.32, 0.20, 'wood')
+    }
     rail(g, half, width, 26, deck, { tone: 'iron', height: 1.85, cross: true })
-    for (const x of [-27, 27]) g.box(x, 0, -0.35, 1.85, width + 0.75, 4, 'stone')
+    for (const x of [-27, 27]) g.box(x, 0, -0.35, 1.85, width + 0.75, deck(x) - 0.28, 'stone')
     return g.finish('Iron Ponte della Carità')
   }
 
@@ -154,7 +161,7 @@ export function accademia(iron) {
       g.beam([a, y, curve(a)], [a, -y, curve(a)], 0.33, 0.4, 'wood')
     }
   }
-  return g.finish('Timber Accademia')
+  return g.finish('Timber-clad Accademia with the replacement steel structure')
 }
 
 export function guglie(year) {
