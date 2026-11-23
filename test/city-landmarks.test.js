@@ -116,3 +116,34 @@ test('Accademia retains both arch ribs across the crown at both detail levels', 
     }
   }
 })
+
+test('Guglie shows four timber pile rows and a distinct central section in 1500', () => {
+  const bridge = models('1500')['ponte-delle-guglie']
+  const across = x => new Raycaster(new Vector3(x, -5, 0.15), new Vector3(0, 1, 0)).intersectObject(bridge)
+  const surface = x => new Raycaster(new Vector3(x, 0, 12), new Vector3(0, 0, -1)).intersectObject(bridge)[0].point.z
+
+  for (const x of [-10, -5.3, 5.3, 10]) {
+    const hits = across(x).map(({ point }) => point.y)
+    assert.ok(hits.some(y => y < -1) && hits.some(y => Math.abs(y) < 0.4) && hits.some(y => y > 1))
+  }
+  for (const x of [-7, 0, 7]) assert.deepEqual(across(x), [])
+  assert.ok(surface(0) > surface(-3) && surface(0) > surface(3))
+})
+
+test('the 1987 Guglie ramps exchange sides at the crown', () => {
+  const definition = era => landmarkDefinitions(era).find(({ id }) => id === 'ponte-delle-guglie')
+  const surface = (bridge, x, y) =>
+    new Raycaster(new Vector3(x, y, 12), new Vector3(0, 0, -1)).intersectObject(bridge)[0].point.z
+  for (const overview of [false, true]) {
+    const historical = definition('1913').build(overview)
+    assert.ok(Math.abs(surface(historical, -8, 1.8) - surface(historical, -8, -1.8)) < 1e-9)
+
+    for (const era of ['1997', 'today']) {
+      const bridge = definition(era).build(overview)
+      for (const x of [6.4, 8, 10]) {
+        assert.ok(surface(bridge, -x, 1.8) < surface(bridge, -x, -1.8))
+        assert.ok(surface(bridge, x, -1.8) < surface(bridge, x, 1.8))
+      }
+    }
+  }
+})

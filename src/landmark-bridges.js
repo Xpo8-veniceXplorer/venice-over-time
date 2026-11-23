@@ -170,13 +170,32 @@ export function guglie(year, overview = false) {
   const half = 14
   const width = 5.4
   if (year < 1580) {
-    const deck = x => 0.35 + 2.7 * (1 - (x / half) ** 2)
-    continuousDeck(g, half, width - 0.8, 18, deck, x => deck(x) - 0.44, 'wood')
-    rail(g, half, width - 0.8, 12, deck)
-    for (const x of [-10, -5, 5, 10]) for (const y of [-1.9, 1.9]) {
-      g.box(x, y, -0.2, 0.42, 0.44, deck(x) + 0.2, 'wood')
+    // The woodcut, as read in Tatano pp. 184–187, gives two timber ramps
+    // on four pile rows. Set the movable section level for the static view.
+    const pivot = 3
+    const deckWidth = width - 0.8
+    const deck = x => 0.42 + (half - Math.abs(x)) * 0.22
+    for (const side of [-1, 1]) {
+      g.profile([
+        [side * half, -0.12], [side * (pivot + 0.12), deck(pivot) - 0.45],
+        [side * (pivot + 0.12), deck(pivot)], [side * half, deck(half)],
+      ], 0, deckWidth, 'wood')
+      g.box(side * pivot, 0, deck(pivot) - 0.43, 0.25, deckWidth, 0.30, 'wood')
+      for (const distance of [5.3, 10]) {
+        for (const y of [-1.9, 0, 1.9]) {
+          g.box(side * distance, y, -0.24, 0.44, 0.44, deck(distance) + 0.24, 'wood')
+        }
+      }
+      for (const y of [-2.05, 2.05]) {
+        for (const x of [pivot + 0.45, 6.5, 10, 13.6]) {
+          g.box(side * x, y, deck(x) - 0.04, 0.22, 0.22, 1.04, 'wood')
+        }
+        g.beam([side * (pivot + 0.45), y, deck(pivot + 0.45) + 1],
+          [side * 13.6, y, deck(13.6) + 1], 0.24, 0.24)
+      }
     }
-    return g.finish('Inferred early timber crossing at Guglie')
+    g.box(0, 0, deck(pivot) - 0.43, 2 * (pivot - 0.12), deckWidth, 0.43, 'wood')
+    return g.finish('Inferred early timber crossing at Guglie with a movable span')
   }
 
   const span = 21.5
@@ -185,12 +204,57 @@ export function guglie(year, overview = false) {
     const angle = Math.PI * (24 - i) / 24
     return [Math.cos(angle) * span / 2, Math.sin(angle) * 3.35]
   })
+  const assistedSteps = year >= 1987
+  const landing = 1.5
   const top = Array.from({ length: 33 }, (_, i) => {
     const x = half * (1 - i / 16)
-    return [x, deck(x)]
+    return [x, deck(x) - (assistedSteps && Math.abs(x) > landing ? 0.15 : 0)]
   })
   g.profile([[-half, -0.3], [-span / 2, -0.3], ...intrados, [span / 2, -0.3], [half, -0.3], ...top], 0, width, 'brick')
-  treads(g, half, width - 0.6, 22, deck)
+  if (!assistedSteps) {
+    treads(g, half, width - 0.6, 22, deck)
+  } else {
+    // Tatano's plan shows offset assisted-step lanes on opposite sides of
+    // the crown, each alongside broader treads and a double handrail.
+    const clearWidth = width - 0.6
+    const rampWidth = 1.5
+    for (const side of [-1, 1]) {
+      const direction = -side
+      const divider = direction * (clearWidth / 2 - rampWidth)
+      for (const assisted of [false, true]) {
+        const count = assisted ? 28 : 14
+        const depth = assisted ? rampWidth : clearWidth - rampWidth
+        const y = divider + (assisted ? direction : -direction) * depth / 2
+        const tread = (half - landing) / count
+        const surface = []
+        const underside = []
+        for (let step = 0; step < count; step++) {
+          const outer = half - step * tread
+          const inner = outer - tread
+          const level = deck(inner) + 0.06
+          underside.push([side * outer, deck(outer) - 0.18])
+          if (assisted) {
+            surface.push([side * outer, deck(outer) + 0.06],
+              [side * (inner + tread * 0.17), (deck(outer) + level) / 2])
+          } else {
+            surface.push([side * outer, level])
+          }
+          surface.push([side * inner, level])
+        }
+        underside.push([side * landing, deck(landing) - 0.18])
+        g.profile([...underside, ...surface.reverse()], y, depth, 'trim')
+      }
+      const posts = [landing, 4.5, 7.5, 10.5, 13.5]
+      for (const x of posts) g.box(side * x, divider, deck(x), 0.12, 0.12, 1.02, 'iron')
+      for (const [i, x] of posts.slice(0, -1).entries()) {
+        const next = posts[i + 1]
+        for (const height of [0.7, 1]) {
+          g.beam([side * x, divider, deck(x) + height],
+            [side * next, divider, deck(next) + height], 0.09, 0.09, 'iron')
+        }
+      }
+    }
+  }
   for (const y of [-width / 2, width / 2]) {
     g.arch(0, y, 0, span, 3.35, 0.48, 0.28)
     for (let i = 0; i < 20; i++) {
