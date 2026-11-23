@@ -11,7 +11,6 @@ import { evidenceAttributes, evidenceEditionIds, productionAreas } from './city-
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { releasePath } from './release-path.js'
-import { modernBounds } from './modern.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -185,7 +184,7 @@ function mapStatus(code) {
   $('map-status').innerHTML = code
     ? h(era.mode === 'early' && ['baseFailed', 'cityFailed'].includes(code) ? t.early.mapFailed : t[code]) +
       sourceAction +
-      (code === 'outside'
+      (['outside', 'outsideModel'].includes(code)
         ? ''
         : ' <button data-retry>' +
           t.retry +
@@ -373,9 +372,12 @@ function refresh() {
   const city = state.view === '3d'
   $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
     ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
+  $('map-credit').hidden = state.terrainReference
+  $('modern-credit').hidden = era.mode === 'early'
+  $('map-credit').querySelector('.map-credit-label').textContent = era.mode === 'early' ? t.landmarkLocations : t.authors
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
-    icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainSources : era.credit) + '</span>'
+    icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainCredit : era.credit) + '</span>'
   if (era.mode !== 'early' && (city || era.mode === 'survey')) {
     const scale = document.createElement('strong')
     scale.textContent =
@@ -396,7 +398,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
   if (!era) return
   const prior = state.view
-  const fromLagoon = findEra().mode === 'early' || Boolean(state.compareFrom)
+  const nextView = prior === 'flat' && era.mode !== 'early' ? '3d' : prior === 'today' ? 'split' : prior
   const returningView = state.compareFrom === id ? state.compareView : ''
   state.era = id
   state.compareFrom = compareFrom
@@ -410,15 +412,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   if (!compareFrom && !list.some(place => place.id === state.place)) {
     state.place = nearestPlace(list, state.camera.center).id
   }
-  state.view = editionView(era, compareFrom ? 'today' : returningView || (prior === 'today' ? 'split' : prior))
-  if (fromLagoon && era.mode !== 'early' && !compareFrom) {
-    const [lng, lat] = state.camera.center
-    const [west, south, east, north] = modernBounds
-    if (lng < west || lng > east || lat < south || lat > north)
-      state.camera = { ...state.camera, center: sceneLocation(findPlace()) }
-    state.camera.zoom = Math.max(11, state.camera.zoom)
-  }
-  if (state.view === 'flat' && !returningView) state.camera = { ...state.camera, pitch: 0, bearing: 0 }
+  state.view = editionView(era, compareFrom ? 'today' : returningView || nextView)
   if (!preview) record(true)
   refresh()
 }

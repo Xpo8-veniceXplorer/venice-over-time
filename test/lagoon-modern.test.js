@@ -5,9 +5,12 @@ import { VectorTile } from '@mapbox/vector-tile'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
+import { cityStyle } from '../src/city-style.js'
 import { earlyPlaces } from '../src/early-editions.js'
+import { earlyLandscapeBounds } from '../src/early-landscape.js'
+import { cityModelBounds, lagoonBounds, lagoonReferenceStyle } from '../src/lagoon-coverage.js'
 import { modernBounds, modernStyle } from '../src/modern.js'
-import { earlyBounds } from '../src/state.js'
+import { earlyBounds, insideFootprint } from '../src/state.js'
 
 test('only the lagoon modern style expands the OpenFreeMap source', () => {
   globalThis.location ??= new URL('https://example.com')
@@ -57,4 +60,40 @@ test('the lagoon extract covers each source zoom and contains geometry at Altinu
       }
     }
   }
+})
+
+test('the early landscape already covers the widened map bounds', () => {
+  assert.deepEqual(earlyLandscapeBounds, lagoonBounds)
+})
+
+test('the survey context draws only muted land and water from the local lagoon extract', () => {
+  const style = lagoonReferenceStyle()
+  assert.deepEqual(validateStyleMin(style), [])
+  assert.deepEqual(Object.keys(style.sources), ['lagoon-context'])
+  assert.equal(style.sources['lagoon-context'].type, 'geojson')
+  assert.deepEqual(style.layers.map(({ id }) => id), ['outside-sheet', 'lagoon-water'])
+  assert.equal(style.glyphs, undefined)
+})
+
+test('the late city context covers the exterior and leaves the dated city rectangle open', () => {
+  globalThis.location ??= new URL('https://example.com')
+  const style = cityStyle('1500')
+  const layers = style.layers.map(({ id }) => id)
+  assert.ok(layers.indexOf('city-streets') < layers.indexOf('lagoon-context'))
+  assert.ok(layers.indexOf('lagoon-context') < layers.indexOf('city-buildings'))
+  assert.deepEqual(style.sources.buildings.bounds, cityModelBounds)
+
+  const { data } = style.sources['lagoon-context']
+  const { features } = JSON.parse(readFileSync(new URL('../public' + data, import.meta.url)))
+  assert.deepEqual(features.map(feature => feature.properties.kind), ['land', 'water', 'city-water'])
+  const [cover, water] = features.map(feature => feature.geometry)
+  const [west, south, east, north] = cityModelBounds
+  assert.deepEqual(new Set(cover.coordinates[1].map(String)), new Set([
+    [west, south], [west, north], [east, south], [east, north],
+  ].map(String)))
+  assert.equal(water.type, 'MultiPolygon')
+  const inWater = point => water.coordinates.some(([shell, ...holes]) =>
+    insideFootprint(point, shell) && !holes.some(hole => insideFootprint(point, hole)))
+  assert.ok(!inWater([12.3359, 45.438]))
+  assert.ok(inWater([12.413, 45.492]))
 })

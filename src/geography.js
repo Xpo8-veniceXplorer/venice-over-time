@@ -1,8 +1,9 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { measureOrbit } from './orbit-benchmark.js'
-import { insideFootprint, earlyBounds, earlyMinZoom } from './state.js'
-import { modernStyle, modernBounds } from './modern.js'
+import { insideFootprint } from './state.js'
+import { modernStyle } from './modern.js'
+import { cityModelBounds, insideBounds, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
@@ -22,18 +23,7 @@ maplibregl.addProtocol('survey', async ({ url }, { signal }) => {
 })
 
 function historicalStyle(era) {
-  /** @type {import('maplibre-gl').StyleSpecification} */
-  const style = {
-    version: 8,
-    sources: {},
-    layers: [
-      {
-        id: 'outside-sheet',
-        type: 'background',
-        paint: { 'background-color': '#e7e1d3' },
-      },
-    ],
-  }
+  const style = lagoonReferenceStyle()
   style.sources.survey = {
     type: 'raster',
     tiles: era.tiles.map((path) => 'survey://' + releasePath(path)),
@@ -51,14 +41,11 @@ function historicalStyle(era) {
   return style
 }
 
-function cameraLimits(lagoon) {
-  const [west, south, east, north] = lagoon ? earlyBounds : modernBounds
-  /** @type {Pick<import('maplibre-gl').MapOptions, 'minZoom'|'maxBounds'>} */
-  const limits = {
-    minZoom: lagoon ? earlyMinZoom : 11,
-    maxBounds: [[west, south], [east, north]],
-  }
-  return limits
+const [west, south, east, north] = lagoonBounds
+/** @type {Pick<import('maplibre-gl').MapOptions, 'minZoom'|'maxBounds'>} */
+const cameraLimits = {
+  minZoom: lagoonMinZoom,
+  maxBounds: [[west, south], [east, north]],
 }
 
 export function mountMap(
@@ -87,8 +74,6 @@ export function mountMap(
   let reading = state.reading
   let terrainReference = state.terrainReference
   pins.hidden = terrainReference
-  let lagoon = era.mode === 'early' || (era.id === 'today' && Boolean(state.compareFrom))
-  let updatingLimits = false
   let selected = state.place
   let comparison
   let comparisonContextLost = false
@@ -102,7 +87,7 @@ export function mountMap(
     if (renderers.earlyStyle) return renderers.earlyStyle(current.id, {
       water, reading, terrainReference, flat: view !== '3d', grade: earlyGrade(),
     })
-    if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon })
+    if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon: true })
     const reference = ['cadastre', 'tracings'].includes(inspection)
     const style = renderers.cityStyle(current, {
       cadastre: inspection === 'cadastre', grade: reference ? '' : inspection,
@@ -127,7 +112,7 @@ export function mountMap(
   }
   const primary = new maplibregl.Map({
     ...options,
-    ...cameraLimits(lagoon),
+    ...cameraLimits,
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -177,7 +162,7 @@ export function mountMap(
       const landscape = site ? undefined : features.find(feature => feature.properties.id)
       if (site) onInspect('early-site', { id: site.properties.id })
       else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
-    } else if (city && inspection) {
+    } else if (city && inspection && insideBounds(event.lngLat.toArray(), cityModelBounds)) {
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
         : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
@@ -204,25 +189,24 @@ export function mountMap(
     pitch: primary.getPitch(),
   })
   function status() {
-    const [lng, lat] = primary.getCenter().toArray()
-    const b = current.bounds
-    const outside = current.footprint
-      ? !insideFootprint([lng, lat], current.footprint)
-      : b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3])
-    onStatus(
-      baseFailed || primaryContextLost
-        ? (city || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
-        : failed
-          ? 'failed'
-          : !city && current.mode !== 'early' && view !== 'today' && outside
-            ? 'outside'
-            : '',
-    )
+    if (baseFailed || primaryContextLost)
+      return onStatus(city || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
+    if (failed) return onStatus('failed')
+    const center = primary.getCenter().toArray()
+    if (city && current.mode !== 'early' && !insideBounds(center, cityModelBounds))
+      return onStatus('outsideModel')
+    if (!city && current.mode === 'survey' && view !== 'today') {
+      const inside = current.footprint
+        ? insideFootprint(center, current.footprint)
+        : !current.bounds || insideBounds(center, current.bounds)
+      if (!inside) return onStatus('outside')
+    }
+    onStatus('')
   }
   function surveyFailure() {
     if (failed || view === 'today' || current.mode === 'early') return
     failed = true
-    if (view === 'historic') primary.setStyle(modernStyle(), { diff: false })
+    if (view === 'historic') primary.setStyle(modernStyle({ lagoon: true }), { diff: false })
     else overlay.hidden = true
     status()
   }
@@ -230,7 +214,7 @@ export function mountMap(
     map.on('error', (e) => {
       if (e.sourceId === 'survey') {
         surveyFailure()
-      } else if (city || current.mode === 'early' || e.sourceId === 'venice') {
+      } else if (city || current.mode === 'early' || ['venice', 'lagoon-context'].includes(e.sourceId)) {
         baseFailed = true
         if (!sceneLoading && (city || current.mode === 'early')) host.setAttribute('aria-busy', 'false')
         status()
@@ -327,7 +311,7 @@ export function mountMap(
       try {
         comparison = new maplibregl.Map({
           ...options,
-          ...cameraLimits(lagoon),
+          ...cameraLimits,
           ...camera(),
           container: overlay,
           style: historicalStyle(current),
@@ -348,10 +332,9 @@ export function mountMap(
   primary.on('move', () => {
     comparison?.jumpTo(camera())
     positionPins()
-    if (!updatingLimits) onCamera(camera(), false)
+    onCamera(camera(), false)
   })
   primary.on('moveend', () => {
-    if (updatingLimits) return
     onCamera(camera(), true)
     status()
   })
@@ -363,6 +346,7 @@ export function mountMap(
   })
   observer.observe(host)
   positionPins()
+  status()
   return {
     waitForScene() {
       sceneLoading = true
@@ -380,9 +364,6 @@ export function mountMap(
       const earlyOptionsChanged = early && (
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference
       )
-      const nextLagoon = early || (nextEra.id === 'today' && Boolean(next.compareFrom))
-      const limitsChanged = lagoon !== nextLagoon
-      lagoon = nextLagoon
       water = next.water
       reading = next.reading
       terrainReference = next.terrainReference
@@ -395,9 +376,9 @@ export function mountMap(
       if (eraChanged || markers.length !== nextPlaces.length || markers.some(({ place }, i) =>
         place.id !== nextPlaces[i].id || place.name !== nextPlaces[i].name))
         markers = createMarkers(nextPlaces)
-      if (previous !== view || eraChanged || inspectionChanged || earlyOptionsChanged || limitsChanged) {
+      if (previous !== view || eraChanged || inspectionChanged || earlyOptionsChanged) {
         failed = false
-        if (city || early || wasEarly || limitsChanged || view === 'historic' || previous === 'historic') {
+        if (city || early || wasEarly || view === 'historic' || previous === 'historic') {
           removeEngraving()
           roofsBusy = false
           styleStarted = performance.now()
@@ -408,14 +389,6 @@ export function mountMap(
           else primary.setStyle(style(), { diff: false })
         }
         configureComparison()
-      }
-      if (limitsChanged) {
-        const { maxBounds, minZoom } = cameraLimits(lagoon)
-        updatingLimits = true
-        primary.setMaxBounds(maxBounds)
-        primary.setMinZoom(minZoom)
-        updatingLimits = false
-        primary.jumpTo(next.camera)
       }
       applySplit(next.split)
       positionPins()

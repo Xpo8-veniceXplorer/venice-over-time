@@ -711,7 +711,8 @@ body:has(#reader:target) #app {
 .map-credit a {
   color: inherit;
 }
-.map-credit span {
+.map-credit-label,
+#regional-credit {
   font-weight: 700;
 }
 .pictorial .map-credit {
@@ -1097,7 +1098,7 @@ dialog input {
     border-radius: 4px;
     padding: 2px 4px;
   }
-  .map-credit span:not(#regional-credit) {
+  .map-credit-label {
     display: none;
   }
   #divider {

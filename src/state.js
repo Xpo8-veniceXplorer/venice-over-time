@@ -1,11 +1,9 @@
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { earlyPlaces } from './early-editions.js'
-import { modernBounds } from './modern.js'
+import { insideBounds, lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 import { sceneLocation } from './scene-location.js'
 
-/** @type {[number, number, number, number]} */
-export const earlyBounds = [12.24, 45.33, 12.52, 45.56]
-export const earlyMinZoom = 9
+export { lagoonBounds as earlyBounds } from './lagoon-coverage.js'
 export const waterLevels = /** @type {const} */ (['low', 'working', 'high'])
 export const churchReadings = /** @type {const} */ (['cattaneo', 'forlati', 'dorigo', 'herzner'])
 
@@ -41,10 +39,9 @@ export function readState(search, eras, places) {
   const early = earlyEditionIds.includes(era.id)
   const view = editionView(era, city ? '3d' : requested)
   const comparing = era.id === 'today' && view === 'today' && earlyEditionIds.includes(compareFrom)
-  const lagoon = early || comparing
-  const bounds = lagoon ? earlyBounds : modernBounds
+  const earlyOptions = early || comparing
   const requestedPlace = params.get('place')
-  const place = lagoon
+  const place = earlyOptions
     ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
     : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
       places.find((place) => place.id === homePlace) || places[0]
@@ -55,9 +52,9 @@ export function readState(search, eras, places) {
     camera = openingLagoon && era.id === '421'
       ? { center, zoom: 16.25, pitch: 35, bearing: 22 }
       : { center, zoom: 17.7, pitch: 55, bearing: 22 }
-  } else if (lagoon) camera = { ...camera, pitch: 0, bearing: 0 }
-  if (lagoon && !insideBounds(center, bounds)) {
-    const [west, south, east, north] = bounds
+  } else if (earlyOptions) camera = { ...camera, pitch: 0, bearing: 0 }
+  if (earlyOptions && !insideBounds(center, lagoonBounds)) {
+    const [west, south, east, north] = lagoonBounds
     camera.center = [
       Math.min(east, Math.max(west, center[0])),
       Math.min(north, Math.max(south, center[1])),
@@ -69,8 +66,8 @@ export function readState(search, eras, places) {
   ) {
     const [lng, lat, zoom, pitch, bearing] = raw.map(Number)
     if (
-      insideBounds([lng, lat], bounds) &&
-      zoom >= (lagoon ? earlyMinZoom : 11) &&
+      insideBounds([lng, lat], lagoonBounds) &&
+      zoom >= lagoonMinZoom &&
       zoom <= 18 &&
       pitch >= 0 &&
       pitch <= 60
@@ -90,8 +87,8 @@ export function readState(search, eras, places) {
   const building = params.get('building') || ''
   const trace = params.get('trace') || ''
   const split = Number(params.get('split') || 52)
-  const water = lagoon ? waterLevels.find((level) => level === params.get('water')) : undefined
-  const reading = lagoon ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
+  const water = earlyOptions ? waterLevels.find((level) => level === params.get('water')) : undefined
+  const reading = earlyOptions ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
   return {
     era: era.id,
     place: place.id,
@@ -152,10 +149,6 @@ export function stateURL(state, href) {
     url.searchParams.set('split', String(Math.round(state.split)))
   else url.searchParams.delete('split')
   return url
-}
-
-function insideBounds([lng, lat], [west, south, east, north]) {
-  return lng >= west && lng <= east && lat >= south && lat <= north
 }
 
 // Ray crossing on the small geographic footprint of a Venice sheet.

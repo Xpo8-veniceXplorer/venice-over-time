@@ -120,8 +120,8 @@ test('Today comparison URLs retain the edition view independently of pitch', () 
   assert.equal(readState(query, en, allPlaces).compareView, '3d')
 })
 
-test('Today city 3D ignores lagoon comparison parameters and cameras', () => {
-  const city = readState('?era=today&view=3d', en, allPlaces)
+test('Today city 3D keeps the lagoon camera and ignores comparison parameters', () => {
+  const city = readState('?era=today&view=3d&cam=' + altinumCamera, en, allPlaces)
   const conflicting = '?era=today&view=3d&from=c840&fromView=flat&place=early-torcello&cam=' + altinumCamera
   assert.deepEqual(readState(conflicting, en, allPlaces), city)
   assert.deepEqual(reopen({ ...city, compareFrom: 'c840', compareView: 'flat' }), city)
@@ -177,12 +177,17 @@ test('legacy links preserve their camera, edition and view across languages', ()
   for (const era of en.filter(({ id }) => !earlyEditionIds.includes(id))) {
     const views = era.mode === 'survey' ? ['historic', 'split', 'today', '3d'] : [era.mode, '3d']
     for (const view of views) {
-      const state = readState('?era=' + era.id + '&view=' + view + '&cam=12.345,45.434,15.75,42,315&split=52', en, allPlaces)
-      assert.equal(state.view, view)
-      assert.deepEqual(state.camera, { center: [12.345, 45.434], zoom: 15.75, pitch: 42, bearing: 315 })
-      assert.deepEqual(reopen(state), state)
+      for (const [camera, expected] of [
+        ['12.345,45.434,15.75,42,315', { center: [12.345, 45.434], zoom: 15.75, pitch: 42, bearing: 315 }],
+        [altinumCamera, { center: [12.395, 45.537], zoom: 10.75, pitch: 40, bearing: 330 }],
+      ]) {
+        const state = readState('?era=' + era.id + '&view=' + view + '&cam=' + camera + '&split=52', en, allPlaces)
+        assert.equal(state.view, view)
+        assert.deepEqual(state.camera, expected)
+        assert.deepEqual(reopen(state), state)
+      }
     }
   }
   const invalidComparison = readState('?era=today&view=3d&place=early-altinum&from=1500&water=high&reading=dorigo&cam=' + altinumCamera, en, allPlaces)
-  assert.deepEqual(invalidComparison, readState('?era=today&view=3d', en, allPlaces))
+  assert.deepEqual(invalidComparison, readState('?era=today&view=3d&cam=' + altinumCamera, en, allPlaces))
 })

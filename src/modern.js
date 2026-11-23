@@ -1,9 +1,8 @@
 import { releasePath } from './release-path.js'
+import { lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 
 /** @type {[number,number,number,number]} */
 export const modernBounds = [12.275, 45.407, 12.395, 45.462]
-/** @type {[number,number,number,number]} */
-const lagoonBounds = [12.24, 45.33, 12.52, 45.56]
 
 /**
  * @param {{ lagoon?: boolean }} [options]
@@ -26,7 +25,7 @@ export function modernStyle({ lagoon = false } = {}) {
         type: 'vector',
         tiles: [location.origin + releasePath('/modern/{z}/{x}/{y}.pbf')],
         bounds: lagoon ? lagoonBounds : modernBounds,
-        minzoom: lagoon ? 9 : 11,
+        minzoom: lagoon ? lagoonMinZoom : 11,
         maxzoom: 14,
         attribution:
           '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a>',
