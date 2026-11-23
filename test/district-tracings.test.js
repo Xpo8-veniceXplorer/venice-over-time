@@ -57,13 +57,18 @@ test('the measured areas use the same boundaries and district exports as the vie
   const digest = bytes => createHash('sha256').update(bytes).digest('hex')
   const report = JSON.parse(read('../public/reviews/traced-extents.json'))
   assert.equal(digest(read('../data/production-areas.geojson')), report.productionAreasSHA256)
-  const actual = {}
+  const actual = {}, kinds = new Map()
   let coverage
   districtTracingPlugin().generateBundle.call({emitFile({fileName, source}) {
-    if (fileName.endsWith('.geojson')) actual[fileName.split('/').at(-1)] = digest(source)
+    if (fileName.endsWith('.geojson')) {
+      actual[fileName.split('/').at(-1)] = digest(source)
+      for (const {properties} of JSON.parse(source).features) kinds.set(properties.id, properties.kind)
+    }
     if (fileName.endsWith('/coverage.json')) coverage = JSON.parse(source).rows
   }})
   assert.deepEqual(actual, report.geometrySHA256)
   assert.deepEqual(report.rows.map(row => [row.area, row.edition, row.candidates]),
     coverage.map(row => [row.areaId, row.eraId, row.tracedFeatures.length]))
+  assert.deepEqual(report.rows.map(row => [row.buildingCandidates, row.blockCandidates]),
+    coverage.map(row => ['building', 'block'].map(kind => row.tracedFeatures.filter(id => kinds.get(id) === kind).length)))
 })

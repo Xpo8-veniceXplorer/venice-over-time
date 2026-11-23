@@ -1,6 +1,7 @@
 """Measure candidate geometry from a built atlas against its present-day production areas."""
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -35,13 +36,17 @@ def measure(collection):
         filename = row["traceGeometry"]
         if filename and filename not in features:
             records = json.loads((archive / filename).read_text())["features"]
-            features[filename] = {item["properties"]["id"]: projected(item) for item in records}
+            features[filename] = {item["properties"]["id"]: (item["properties"]["kind"], projected(item))
+                                  for item in records}
         ids = row["tracedFeatures"]
-        traced = union_all([features[filename][id_] for id_ in ids])
+        active = [features[filename][id_] for id_ in ids]
+        counts = Counter(kind for kind, _ in active)
+        traced = union_all([geometry for _, geometry in active])
         extent = areas[area]
         overlap = extent.intersection(traced).area
         rows.append({
             "area": area, "edition": row["eraId"], "candidates": len(ids),
+            "buildingCandidates": counts["building"], "blockCandidates": counts["block"],
             "tracedM2": round(traced.area), "modernAreaM2": round(extent.area),
             "tracedInsideModernAreaM2": round(overlap),
             "modernAreaWithoutTracingsM2": round(extent.area - overlap),

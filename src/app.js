@@ -408,6 +408,9 @@ document.addEventListener('click', (event) => {
           if (!(host instanceof HTMLElement)) continue
           host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
             rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
+          if (Number.isInteger(row.buildingCandidates) && Number.isInteger(row.blockCandidates))
+            host.textContent += ' ' + rt.buildingsTraced + ' · ' + number.format(row.buildingCandidates) + '. ' +
+              rt.blocksTraced + ' · ' + number.format(row.blockCandidates) + '.'
           host.hidden = false
         }
       } catch { $('notice').textContent = rt.unavailable }
