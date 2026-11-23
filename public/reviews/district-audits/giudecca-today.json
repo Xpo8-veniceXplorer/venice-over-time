@@ -1,0 +1,129 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review 9094824b",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Of 258 checks on 43 sampled buildings, 150 were supported, 12 failed and 96 remain unverified. The survey supports two approximate ground-floor outlines at the former Junghans factory. The tested horizontal opening is about 2.54 m in the source and 2.50 m in the map tiles. Its overhead clearance and the link between the survey and map elevation datums remain unknown.",
+    "it": "Su 258 verifiche relative a 43 edifici del campione, 150 hanno trovato riscontro, 12 hanno dato esito negativo e 96 restano aperte. Il rilievo documenta in modo approssimativo le sagome a terra di due corpi dell’ex fabbrica Junghans. L’apertura orizzontale sulla sezione verificata misura circa 2,54 m nella fonte e 2,50 m nelle tessere della mappa. Restano da verificare l’altezza libera del passaggio e il raccordo tra i riferimenti altimetrici del rilievo e della mappa."
+  },
+  "scope": "Frozen Giudecca Today survey and ordinary-wall inventory",
+  "ordinaryPopulation": 843,
+  "sampleSize": 43,
+  "attributeChecks": 258,
+  "returnedAttributes": 12,
+  "unverifiedAttributes": 96,
+  "supportedAttributes": 150,
+  "sampleRun": "giudecca-today-2026-11-workpaper-v1",
+  "sampleIds": [
+    "osm-1388415380-c7e22a7c422e868a",
+    "osm-1388412270-e41d0b0cb6aeb89e",
+    "osm-23827960-c52645f0e9d6d07d",
+    "osm-1388412270-a3ed2607024c66fe",
+    "osm-19269850-adab7ad991b2cd32",
+    "ctrn-2813374-d6c696767da203ee",
+    "osm-23827960-96db11d217f2774b",
+    "ctrn-2811195-6e32527cbdf8da12",
+    "ctrn-2826066-20bcd9f7e6e58c7e",
+    "osm-23827960-3e27d3ff26829007",
+    "osm-7914047330-994086daba2e9261",
+    "ctrn-2811657-595267ca9f29db58",
+    "osm-23827960-d81fbf672239da6e",
+    "ctrn-2813212-3cdb00fcf0bbf13e",
+    "osm-1388415380-90da15f44e4744b1",
+    "osm-23827960-b753535e21b3e279",
+    "osm-490573610-e93a154c8f76d39a",
+    "osm-23828290-e5d7a6c83c9af12d",
+    "ctrn-2813534-bd69cd716daf0493",
+    "osm-19269850-588e86c818a0b8c4",
+    "osm-1388412270-3c346c280d2529fd",
+    "osm-1388413220-0077a76c94948a98",
+    "ctrn-2813214-e51c36ec45814f4e",
+    "osm-1388415380-0724fd3d875fd35e",
+    "osm-490573610-341881dec0fc4a14",
+    "ctrn-2811923-000071e0ba209798",
+    "osm-23827960-4c2c210c643fb77a",
+    "osm-23827960-b034838e25ad699a",
+    "osm-19269850-175f98d4d669b13d",
+    "osm-19269850-4a540762d5629f31",
+    "osm-20804210-d7d701e5b1083c14",
+    "osm-23827960-5880163fee413048",
+    "osm-23827960-6cf03b81a2c2c6ff",
+    "ctrn-2812753-1408ca2f5287d76f",
+    "ctrn-2813538-ba32ecbf062417cc",
+    "ctrn-2812069-0d0588a3c34c1f70",
+    "osm-23827960-2972fd9a38716d9a",
+    "osm-490573610-5d1c90bb0d3eeb81",
+    "osm-1388412270-afbac94f0d06d704",
+    "ctrn-2811264-e783285035f37948",
+    "osm-20804210-c8da60de148cee30",
+    "ctrn-2810580-3d5386f164457552",
+    "osm-1388413220-7b492172dead1320"
+  ],
+  "mandatoryIds": {
+    "il-redentore": "retain-existing-approximation",
+    "il-redentore-1577": "accept-start",
+    "il-redentore-1592": "accept-consecration",
+    "redentore-construction": "accept-chronology",
+    "sacca-housing-proposals": "retain-reported-date",
+    "sacca-iacp-build": "retain-reported-date",
+    "fregnan-lot-1-complete": "retain-reported-date",
+    "aima-layout": "accept-with-location-limit",
+    "junghans-plan": "accept-chronology-and-range",
+    "fregnan-lot-2-complete": "retain-reported-date",
+    "junghans-a2-a3-conversion": "accept-factual-chronology",
+    "stucky-hotel": "retain-reported-date",
+    "agea-colour-layout": "accept-with-location-limit",
+    "today-imagery": "accept-observed-state",
+    "today-snapshot": "accept-as-assembly-date",
+    "giudecca-ex-fregnan-lot-1-ctrn-2826073-today": "retain-existing-trace",
+    "giudecca-ex-fregnan-lot-1-ctrn-2826081-today": "retain-existing-trace",
+    "giudecca-ex-fregnan-lot-1-ctrn-2826083-today": "retain-existing-trace",
+    "giudecca-ex-fregnan-lot-1-ctrn-2826087-today": "retain-existing-trace-hold-lower-detail",
+    "giudecca-ex-fregnan-lot-1-ctrn-2826089-today": "retain-existing-trace-hold-lower-detail",
+    "giudecca-ex-fregnan-lot-2-ctrn-2826159-today": "retain-existing-trace",
+    "giudecca-ex-fregnan-lot-2-ctrn-2826201-today": "retain-existing-trace-hold-lower-detail",
+    "giudecca-ex-fregnan-lot-2-ctrn-2826202-today": "retain-existing-trace",
+    "giudecca-junghans-a2-a3-ctrn-2811377-today": "hold-detail",
+    "giudecca-junghans-a2-a3-ctrn-2812757-today": "hold-detail",
+    "giudecca-junghans-a2-a3-ctrn-2826137-today": "accept-ground-vector-return-public-integration",
+    "giudecca-junghans-a2-a3-ctrn-2826138-today": "hold-detail",
+    "giudecca-junghans-a2-a3-ctrn-2826139-today": "accept-ground-vector-return-public-integration"
+  },
+  "byAttribute": {
+    "position": {
+      "P": 37,
+      "U": 4,
+      "F": 2
+    },
+    "footprint": {
+      "P": 26,
+      "U": 15,
+      "F": 2
+    },
+    "height": {
+      "P": 41,
+      "U": 2
+    },
+    "roof": {
+      "U": 30,
+      "F": 4,
+      "P": 9
+    },
+    "appearance": {
+      "U": 41,
+      "F": 2
+    },
+    "date": {
+      "P": 37,
+      "U": 4,
+      "F": 2
+    }
+  },
+  "acceptedGroundVectors": [
+    "giudecca-junghans-a2-a3-ctrn-2826137-today",
+    "giudecca-junghans-a2-a3-ctrn-2826139-today"
+  ],
+  "scorecardSha256": "b1bf6abcf099d0637af8ae2d3d334413f3da27ac54107acac52a1f6c0d011ed2"
+}

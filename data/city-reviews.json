@@ -232,5 +232,17 @@
       },
       "record": "/reviews/district-audits/san-marco-1500.json"
     }
+  },
+  "giudecca/today": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 9094824b",
+      "date": "2026-11-24",
+      "note": {
+        "en": "Of 258 checks on 43 sampled buildings, 150 were supported, 12 failed and 96 remain unverified. The survey supports two approximate ground-floor outlines at the former Junghans factory. The tested horizontal opening is about 2.54 m in the source and 2.50 m in the map tiles. Its overhead clearance and the link between the survey and map elevation datums remain unknown.",
+        "it": "Su 258 verifiche relative a 43 edifici del campione, 150 hanno trovato riscontro, 12 hanno dato esito negativo e 96 restano aperte. Il rilievo documenta in modo approssimativo le sagome a terra di due corpi dell’ex fabbrica Junghans. L’apertura orizzontale sulla sezione verificata misura circa 2,54 m nella fonte e 2,50 m nelle tessere della mappa. Restano da verificare l’altezza libera del passaggio e il raccordo tra i riferimenti altimetrici del rilievo e della mappa."
+      },
+      "record": "/reviews/district-audits/giudecca-today.json"
+    }
   }
 }
