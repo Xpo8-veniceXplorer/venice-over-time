@@ -256,5 +256,53 @@
         "it": "La revisione ha riscontrato 110 verifiche con esito negativo su 204, per 34 muri campionati nell’atlante. A Santa Marta quattro tracciati in pianta sono ammessi come approssimazioni locali. Per le Case Nuove si usano sagome moderne, senza quote misurate per il 1997. Gli scarti sui punti locali di verifica raggiungono 3,08 m nel mosaico in bianco e nero e 3,27 m in quello a colori. La revisione del sestiere resta aperta."
       }
     }
+  },
+  "northern-lagoon/c540": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Atlas independent historical auditor NL540 (GPT-6.1 Sol)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The evidence supports approximate Roman-site markers at Altinum, a plausible early episcopal hall, and late antique activity at Torcello, Sparesera, Ammiana and San Francesco del Deserto. It does not establish exact c. 540 shorelines, ground elevations, monument survival or complete building dimensions. Torcello’s timber-house interpretation must name the alternative warehouse reading. Illustrative heights and roofs must remain explicit. Release requires the individually listed grade and wording corrections below.",
+        "it": "Le fonti sostengono indicatori approssimativi dei siti romani di Altino, una ricostruzione plausibile dell’aula episcopale e attività tardoantiche a Torcello, Sparesera, Ammiana e San Francesco del Deserto. Non definiscono con precisione le linee di riva, le quote del terreno, la conservazione dei monumenti o le dimensioni complete degli edifici attorno al 540. L’interpretazione delle case lignee di Torcello deve citare la lettura alternativa come magazzino. Altezze e coperture illustrative devono restare esplicite. Prima della pubblicazione occorrono le correzioni di grado e di testo elencate singolarmente nei documenti allegati."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-c540.json"
+    }
+  },
+  "lido-mainland-edge/c540": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "c540: retain only as a schematic research preview. 23 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
+        "it": "c540: mantenere soltanto come anteprima di ricerca schematica. 23 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540.json"
+    }
+  },
+  "lido-mainland-edge/c700": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "c700: retain only as a schematic research preview. 23 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
+        "it": "c700: mantenere soltanto come anteprima di ricerca schematica. 23 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700.json"
+    }
+  },
+  "lido-mainland-edge/c840": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "c840: retain only as a schematic research preview. 22 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
+        "it": "c840: mantenere soltanto come anteprima di ricerca schematica. 22 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840.json"
+    }
   }
 }

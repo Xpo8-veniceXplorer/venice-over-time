@@ -1,0 +1,3103 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c700",
+  "key": "lido-mainland-edge/c700",
+  "status": "corrections-required",
+  "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+  "date": "2026-11-24",
+  "reviewedRevision": "ed904ebd516d32662d822284d7d88e8b296f2f4b",
+  "note": {
+    "en": "c700: retain only as a schematic research preview. 23 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
+    "it": "c700: mantenere soltanto come anteprima di ricerca schematica. 23 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+  },
+  "scope": "Independent offline historical and engineering audit; not a human specialist endorsement",
+  "checks": {
+    "terrainPolygons": 23,
+    "sitePolygons": 0,
+    "attributeSlots": 138,
+    "gradeAlterations": 25,
+    "scenarioChecks": 69,
+    "sensitivePolygons": 10,
+    "cameraRoundTrips": 12,
+    "activePlaces": {
+      "en": [],
+      "it": []
+    },
+    "classificationCounts": {
+      "low": {
+        "land": 5,
+        "marsh": 4,
+        "mudflat": 6,
+        "channel": 8
+      },
+      "working": {
+        "land": 5,
+        "marsh": 0,
+        "mudflat": 10,
+        "channel": 8
+      },
+      "high": {
+        "land": 5,
+        "marsh": 0,
+        "mudflat": 0,
+        "channel": 18
+      }
+    }
+  },
+  "water": {
+    "low": -1.7,
+    "working": -1.5,
+    "high": -0.9,
+    "uncertaintyAreaM2": 145021080,
+    "datum": "m relative to 1897 Punta della Salute tide-gauge zero (ZMPS)",
+    "sourceIds": [
+      "landscape/datum",
+      "landscape/central2017",
+      "landscape/north2017",
+      "landscape/north1983"
+    ]
+  },
+  "terrainFeatureIds": [
+    "c700-adriatic-1",
+    "c700-east-barrier-1",
+    "c700-lagoon-1",
+    "c700-lagoon-2",
+    "c700-lagoon-3",
+    "c700-lagoon-4",
+    "c700-lagoon-5",
+    "c700-landward-marsh-1",
+    "c700-landward-marsh-2",
+    "c700-landward-marsh-3",
+    "c700-landward-marsh-4",
+    "c700-lido-barrier-1",
+    "c700-lido-barrier-2",
+    "c700-mainland-1",
+    "c700-mainland-2",
+    "c700-malamocco-inlet-1",
+    "c700-san-nicolo-inlet-1",
+    "c700-western-flats-1",
+    "c700-western-flats-2",
+    "c700-western-flats-3",
+    "c700-western-flats-4",
+    "c700-western-flats-5",
+    "c700-western-flats-6"
+  ],
+  "featureIds": [],
+  "features": [
+    {
+      "id": "c700-adriatic-1",
+      "label": {
+        "en": "Adriatic water",
+        "it": "Mare Adriatico"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 25,
+          "bounds": [
+            12.319,
+            45.33,
+            12.52,
+            45.482
+          ],
+          "areaM2": 167649619.931752,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "adriatic",
+      "basis": "schematic",
+      "surfaceM": -4.5,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -2.8,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -3,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -3.6,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-east-barrier-1",
+      "label": {
+        "en": "Eastern barrier",
+        "it": "Cordone litoraneo orientale"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 17,
+          "bounds": [
+            12.470222222222224,
+            45.468580645161296,
+            12.52,
+            45.497
+          ],
+          "areaM2": 4718790.1947160885,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "east-barrier",
+      "basis": "schematic",
+      "surfaceM": -0.25,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 1.45,
+          "classification": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": 1.25,
+          "classification": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": 0.65,
+          "classification": "land"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lagoon-1",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 31,
+          "bounds": [
+            12.24,
+            45.33,
+            12.395778097982712,
+            45.440365890756304
+          ],
+          "areaM2": 57146347.671969265,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lagoon",
+      "basis": "schematic",
+      "surfaceM": -3.1,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.4,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.6,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -2.2,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lagoon-2",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 6,
+          "bounds": [
+            12.34974906562961,
+            45.42961443693089,
+            12.35757784460367,
+            45.432
+          ],
+          "areaM2": 87080.55441260184,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lagoon",
+      "basis": "schematic",
+      "surfaceM": -3.1,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.4,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.6,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -2.2,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lagoon-3",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 4,
+          "bounds": [
+            12.357999701007408,
+            45.431295,
+            12.360255485073052,
+            45.432
+          ],
+          "areaM2": 6897.844781717611,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lagoon",
+      "basis": "schematic",
+      "surfaceM": -3.1,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.4,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.6,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -2.2,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lagoon-4",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 2,
+          "vertexCount": 41,
+          "bounds": [
+            12.361081395348837,
+            45.43641892960683,
+            12.463728395061722,
+            45.481
+          ],
+          "areaM2": 18307966.70423835,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lagoon",
+      "basis": "schematic",
+      "surfaceM": -3.1,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.4,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.6,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -2.2,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lagoon-5",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 4,
+          "bounds": [
+            12.513901234567902,
+            45.494753086419756,
+            12.52,
+            45.51
+          ],
+          "areaM2": 343884.0700844932,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lagoon",
+      "basis": "schematic",
+      "surfaceM": -3.1,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.4,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.6,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -2.2,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-landward-marsh-1",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 19,
+          "bounds": [
+            12.24,
+            45.4,
+            12.405509695290858,
+            45.5124
+          ],
+          "areaM2": 29552514.604070492,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "landward-marsh",
+      "basis": "schematic",
+      "surfaceM": -1.66,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 0.04,
+          "classification": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.16,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -0.76,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-landward-marsh-2",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 7,
+          "bounds": [
+            12.403,
+            45.527025,
+            12.4177725,
+            45.534997499999996
+          ],
+          "areaM2": 427632.07941001013,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "landward-marsh",
+      "basis": "schematic",
+      "surfaceM": -1.66,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 0.04,
+          "classification": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.16,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -0.76,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-landward-marsh-3",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 17,
+          "bounds": [
+            12.419419863952154,
+            45.51251851851852,
+            12.49925927547095,
+            45.542878879755186
+          ],
+          "areaM2": 11768780.791960217,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "landward-marsh",
+      "basis": "schematic",
+      "surfaceM": -1.66,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 0.04,
+          "classification": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.16,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -0.76,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-landward-marsh-4",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 7,
+          "bounds": [
+            12.493840970876033,
+            45.5242321914026,
+            12.52,
+            45.544
+          ],
+          "areaM2": 1979335.906028628,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "landward-marsh",
+      "basis": "schematic",
+      "surfaceM": -1.66,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 0.04,
+          "classification": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.16,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -0.76,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lido-barrier-1",
+      "label": {
+        "en": "Lido barrier",
+        "it": "Cordone litoraneo del Lido"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 10,
+          "bounds": [
+            12.3,
+            45.33,
+            12.345285714285714,
+            45.364
+          ],
+          "areaM2": 5116517.148545908,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lido-barrier",
+      "basis": "schematic",
+      "surfaceM": -0.05,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 1.65,
+          "classification": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": 1.45,
+          "classification": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": 0.85,
+          "classification": "land"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-lido-barrier-2",
+      "label": {
+        "en": "Lido barrier",
+        "it": "Cordone litoraneo del Lido"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 14,
+          "bounds": [
+            12.33526530612245,
+            45.3663552,
+            12.415730088495575,
+            45.43672910662824
+          ],
+          "areaM2": 10244193.38069434,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "lido-barrier",
+      "basis": "schematic",
+      "surfaceM": -0.05,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 1.65,
+          "classification": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": 1.45,
+          "classification": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": 0.85,
+          "classification": "land"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-mainland-1",
+      "label": {
+        "en": "Mainland rise",
+        "it": "Rialzo di terraferma"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 2,
+          "vertexCount": 35,
+          "bounds": [
+            12.24,
+            45.437,
+            12.505587,
+            45.56
+          ],
+          "areaM2": 130262704.0622955,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "mainland",
+      "basis": "schematic",
+      "surfaceM": 0.3,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 2,
+          "classification": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": 1.8,
+          "classification": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": 1.2,
+          "classification": "land"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-mainland-2",
+      "label": {
+        "en": "Mainland rise",
+        "it": "Rialzo di terraferma"
+      },
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 8,
+          "bounds": [
+            12.505175038432792,
+            45.5431986507261,
+            12.52,
+            45.56
+          ],
+          "areaM2": 1676653.305987538,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "mainland",
+      "basis": "schematic",
+      "surfaceM": 0.3,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": 2,
+          "classification": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": 1.8,
+          "classification": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": 1.2,
+          "classification": "land"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-malamocco-inlet-1",
+      "label": {
+        "en": "Conjectural Malamocco opening",
+        "it": "Bocca ipotetica di Malamocco"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 13,
+          "bounds": [
+            12.318,
+            45.359,
+            12.355,
+            45.372
+          ],
+          "areaM2": 1999528.972443137,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "malamocco-inlet",
+      "basis": "schematic",
+      "surfaceM": -2.75,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.05,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.25,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.85,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "Named inlet corridor is not securely located for this edition."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-san-nicolo-inlet-1",
+      "label": {
+        "en": "San Nicolò tidal opening",
+        "it": "Bocca di marea di San Nicolò"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 16,
+          "bounds": [
+            12.374,
+            45.434,
+            12.43,
+            45.45
+          ],
+          "areaM2": 3825727.302989246,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "san-nicolo-inlet",
+      "basis": "schematic",
+      "surfaceM": -2.8,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -1.1,
+          "classification": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -1.3,
+          "classification": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.9,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "Named inlet corridor is not securely located for this edition."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-western-flats-1",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 96,
+          "bounds": [
+            12.24,
+            45.36,
+            12.476673170731708,
+            45.514
+          ],
+          "areaM2": 55291089.87955925,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "western-flats",
+      "basis": "schematic",
+      "surfaceM": -1.93,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -0.23,
+          "classification": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.43,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.03,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-western-flats-2",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 4,
+          "bounds": [
+            12.348695285287368,
+            45.43013614516293,
+            12.350241935483874,
+            45.430850806451616
+          ],
+          "areaM2": 3416.579824836388,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "western-flats",
+      "basis": "schematic",
+      "surfaceM": -1.93,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -0.23,
+          "classification": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.43,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.03,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-western-flats-3",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 4,
+          "bounds": [
+            12.421596949689786,
+            45.478675,
+            12.422108333333332,
+            45.47908249166172
+          ],
+          "areaM2": 840.7829016583723,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "western-flats",
+      "basis": "schematic",
+      "surfaceM": -1.93,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -0.23,
+          "classification": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.43,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.03,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-western-flats-4",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 5,
+          "bounds": [
+            12.431503311258291,
+            45.47478630136987,
+            12.440999999999995,
+            45.477
+          ],
+          "areaM2": 49033.13067459483,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "western-flats",
+      "basis": "schematic",
+      "surfaceM": -1.93,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -0.23,
+          "classification": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.43,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.03,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-western-flats-5",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 7,
+          "bounds": [
+            12.491054054054054,
+            45.490498220640575,
+            12.52,
+            45.511
+          ],
+          "areaM2": 2845710.8486008397,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "western-flats",
+      "basis": "schematic",
+      "surfaceM": -1.93,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -0.23,
+          "classification": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.43,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.03,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    },
+    {
+      "id": "c700-western-flats-6",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "areaIds": [
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "placeholderAttributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "polygons": [
+        {
+          "part": 1,
+          "ringCount": 1,
+          "vertexCount": 5,
+          "bounds": [
+            12.496120879120898,
+            45.473406593406594,
+            12.506893617021275,
+            45.47723404255319
+          ],
+          "areaM2": 86083.21503030813,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "zone": "western-flats",
+      "basis": "schematic",
+      "surfaceM": -1.93,
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "states": {
+        "low": {
+          "waterM": -1.7,
+          "relativeM": -0.23,
+          "classification": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "relativeM": -0.43,
+          "classification": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "relativeM": -1.03,
+          "classification": "channel"
+        }
+      },
+      "attributeDecisions": {
+        "position": {
+          "stored": "C",
+          "reviewed": "C",
+          "decision": "retain",
+          "reason": "C applies to broad regional position only, not the drawn boundary."
+        },
+        "footprint": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "height": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "roof": {
+          "stored": "D",
+          "reviewed": "NA",
+          "decision": "inapplicable",
+          "reason": "Landscape has no roof; leave stored D unless schema supports NA."
+        },
+        "appearance": {
+          "stored": "D",
+          "reviewed": "D",
+          "decision": "retain",
+          "reason": "Retain D: authored geometry, elevation or visual treatment lacks measured phase-specific support."
+        },
+        "date": {
+          "stored": "C",
+          "reviewed": "D",
+          "decision": "alter",
+          "reason": "No cited source independently dates this authored cell boundary to this edition."
+        }
+      },
+      "decision": "alter-grades-retain-schematic-geometry",
+      "clearedAsModeled": false,
+      "geometryAction": "retain as explicitly schematic preview; no numerical relocation justified",
+      "finding": {
+        "en": "Broad landscape context is plausible. Exact phase boundary and altitude are unresolved; do not present this cell as a surveyed period surface.",
+        "it": "Il contesto paesaggistico generale è plausibile. Il limite di fase e la quota esatti restano incerti; non presentare questa cella come superficie storica rilevata."
+      }
+    }
+  ],
+  "sourceIds": [
+    "landscape/altinum",
+    "landscape/basins",
+    "landscape/north1983",
+    "landscape/north2017",
+    "landscape/rivers",
+    "landscape/works",
+    "landscape/datum",
+    "landscape/central2017"
+  ],
+  "sourceRegister": {
+    "landscape/altinum": {
+      "title": "Ninfo et al. (2009), The Map of Altinum, Ancestor of Venice",
+      "url": "https://doi.org/10.1126/science.1174206",
+      "note": {
+        "en": "Topography and location of Roman Altinum.",
+        "it": "Topografia e ubicazione di Altino in epoca romana."
+      }
+    },
+    "landscape/basins": {
+      "title": "Bondesan (2017), The Lagoon of Venice",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-319-26194-2_15",
+      "note": {
+        "en": "Lagoon landforms, barrier and tidal basins.",
+        "it": "Forme del paesaggio lagunare, cordone litoraneo e bacini di marea."
+      }
+    },
+    "landscape/north1983": {
+      "title": "Favero and Serandrei Barbero (1983), Oscillazioni del livello del mare ed evoluzione paleogeografica della laguna di Venezia",
+      "url": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+      "note": {
+        "en": "Northern lagoon palaeogeography and depositional settings.",
+        "it": "Paleogeografia e ambienti deposizionali della laguna nord."
+      }
+    },
+    "landscape/north2017": {
+      "title": "Fontana et al. (2017), Lagoonal settlements and relative sea level during Bronze Age in Northern Adriatic: Geoarchaeological evidence and paleogeographic constraints",
+      "url": "https://doi.org/10.1016/j.quaint.2016.12.038",
+      "note": {
+        "en": "Northern Adriatic geomorphology and relative sea-level constraints.",
+        "it": "Geomorfologia dell’Adriatico settentrionale e vincoli alla ricostruzione del livello relativo del mare."
+      }
+    },
+    "landscape/rivers": {
+      "title": "Bondesan and Furlanetto (2012), Rivers and the Venice Lagoon",
+      "url": "https://doi.org/10.4000/geomorphologie.9815",
+      "note": {
+        "en": "Regional fluvial chronology and approximate corridors.",
+        "it": "Cronologia dei corsi d’acqua della regione e tracciati approssimativi."
+      }
+    },
+    "landscape/works": {
+      "title": "D’Alpaos (2010), L’evoluzione morfologica della laguna di Venezia",
+      "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+      "note": {
+        "en": "Fluvial interventions and historical maps of later lagoon configurations.",
+        "it": "Interventi sui corsi d’acqua e carte storiche di assetti lagunari successivi."
+      }
+    },
+    "landscape/datum": {
+      "title": "Zanchettin et al. (2021), Sea-level rise in Venice",
+      "url": "https://doi.org/10.5194/nhess-21-2643-2021",
+      "note": {
+        "en": "Tide-gauge datum, relative sea level and subsidence.",
+        "it": "Zero mareografico, livello relativo del mare e subsidenza."
+      }
+    },
+    "landscape/central2017": {
+      "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "note": {
+        "en": "Central lagoon cores and the scale of early settlement and landforms.",
+        "it": "Carote di sedimento della laguna centrale e dimensioni dei primi insediamenti e delle forme del terreno."
+      }
+    }
+  },
+  "releaseDisposition": "schematic research preview",
+  "open": [
+    "fresh bilingual camera inspection",
+    "native Italian specialist review",
+    "phase-specific shoreline and altitude control",
+    "archive originals and excavation registrations not inspected"
+  ]
+}
