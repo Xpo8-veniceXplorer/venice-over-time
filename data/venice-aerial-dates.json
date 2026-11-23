@@ -1,0 +1,192 @@
+{
+  "service": "https://wms.pcn.minambiente.it/ogc",
+  "map": "/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map",
+  "layer": "OI.DATEVOLO.1994",
+  "orthophotoLayer": "OI.ORTOIMMAGINI.1994.32",
+  "samples": [
+    {
+      "area": "Cannaregio",
+      "point": [
+        12.3275,
+        45.4452
+      ],
+      "orthophotos": [
+        {
+          "frame": "127160w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "Castello",
+      "point": [
+        12.3522,
+        45.4342
+      ],
+      "orthophotos": [
+        {
+          "frame": "128130w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "Dorsoduro",
+      "point": [
+        12.3248,
+        45.4313
+      ],
+      "orthophotos": [
+        {
+          "frame": "127160w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "San Marco",
+      "point": [
+        12.3378,
+        45.4349
+      ],
+      "orthophotos": [
+        {
+          "frame": "128130w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "San Polo",
+      "point": [
+        12.3317,
+        45.4379
+      ],
+      "orthophotos": [
+        {
+          "frame": "127160w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "Santa Croce",
+      "point": [
+        12.324,
+        45.439
+      ],
+      "orthophotos": [
+        {
+          "frame": "127160w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "Giudecca",
+      "point": [
+        12.324,
+        45.4253
+      ],
+      "orthophotos": [
+        {
+          "frame": "127160w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "San Giorgio Maggiore",
+      "point": [
+        12.344,
+        45.4291
+      ],
+      "orthophotos": [
+        {
+          "frame": "128130w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    },
+    {
+      "area": "Sacca Fisola",
+      "point": [
+        12.312,
+        45.4261
+      ],
+      "orthophotos": [
+        {
+          "frame": "127160w",
+          "date": "8/1996",
+          "producer": "AIMA"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "map": "/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map",
+    "layer": "OI.DATEVOLO.2012",
+    "orthophotoLayer": "OI.ORTOIMMAGINI.2012.32",
+    "pilots": [
+      {
+        "site": "Rialto",
+        "bounds": [
+          12.3346,
+          45.4371,
+          12.3372,
+          45.4391
+        ],
+        "earlier": [
+          {
+            "frame": "128130w",
+            "date": "8/1996",
+            "producer": "AIMA"
+          }
+        ],
+        "later": [
+          {
+            "frame": "127160w",
+            "date": "20120530",
+            "producer": "AGEA"
+          },
+          {
+            "frame": "128130w",
+            "date": "20120530",
+            "producer": "AGEA"
+          }
+        ]
+      },
+      {
+        "site": "Accademia",
+        "bounds": [
+          12.3275,
+          45.4308,
+          12.3304,
+          45.4328
+        ],
+        "earlier": [
+          {
+            "frame": "127160w",
+            "date": "8/1996",
+            "producer": "AIMA"
+          }
+        ],
+        "later": [
+          {
+            "frame": "127160w",
+            "date": "20120530",
+            "producer": "AGEA"
+          }
+        ]
+      }
+    ]
+  }
+}

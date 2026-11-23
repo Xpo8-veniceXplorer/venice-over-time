@@ -1,13 +1,16 @@
 """Bake the dated city surfaces and modeled roof tiers from the local tile extract."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 from subprocess import check_call, check_output
 from sys import argv
 
-from shapely import affinity, make_valid, transform
+from shapely import STRtree, affinity, make_valid, transform
 from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
+
+from ctrn_survey import survey_records
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -179,19 +182,22 @@ build_masks.extend([
 ])
 
 
-def building(first, last, footprint, height, tone):
-    body = dict(first=first, last=last, height=height, tone=tone)
-    buildings.append(feature(footprint, tier='wall', base=0, **body))
+def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
+    lng, lat = geographic(anchor.x, anchor.y)
+    body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade='C',
+                height_grade=evidence.pop('height_grade'))
+    buildings.append(feature(footprint, tier='wall', base=0, height=height, **body,
+                             building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
     # Inset raised terraces suggest the roof slope and leave crisp eaves.
     cap = footprint.buffer(-min(1.1, footprint.minimum_clearance / 2)).simplify(0.28)
     for roof in features(cap, 'Polygon'):
-        buildings.append(feature(roof, tier='roof', first=first, last=last,
-                                 base=height, height=height + 0.95, tone=tone))
+        buildings.append(feature(roof, tier='roof', base=height,
+                                 height=height + 0.95, **body))
     ridge = footprint.buffer(-2.8).simplify(0.35)
     if ridge.area >= 14:
         for roof in features(ridge, 'Polygon'):
-            buildings.append(feature(roof, tier='ridge', first=first, last=last,
-                                     base=height + 0.95, height=height + 1.8, tone=tone))
+            buildings.append(feature(roof, tier='ridge', base=height + 0.95,
+                                     height=height + 1.8, **body))
 
 
 def persist(path, collection, **metadata):
@@ -211,6 +217,48 @@ def union_by_id(records):
 
 
 buildings = []
+
+
+def overlapping_geometry(tree, geometries, geometry, before=None):
+    indices = sorted(i for i in tree.query(geometry, predicate='intersects')
+                     if before is None or i < before)
+    return unary_union([geometries[i] for i in indices])
+
+
+def survey_footprints(modern, bounds, mask):
+    modern_tree = STRtree(modern)
+    candidates = []
+    for geometry, evidence in survey_records(project):
+        for footprint in features(geometry, 'Polygon'):
+            if footprint.area < 18:
+                continue
+            # Compare with local modern building fabric. The generalized upstream
+            # tiles often merge adjoining buildings, so use covered area per survey polygon.
+            overlap = footprint.intersection(overlapping_geometry(modern_tree, modern, footprint))
+            if overlap.area < 0.75 * footprint.area:
+                continue
+            visible = footprint.intersection(bounds).difference(mask)
+            if visible.area >= 18:
+                candidates.append((footprint, visible, evidence, overlap.area / footprint.area))
+    visible_geometries = [visible for _, visible, _, _ in candidates]
+    tree = STRtree(visible_geometries)
+    occupied = []
+    for index, (footprint, visible, evidence, support) in enumerate(candidates):
+        visible = visible.difference(overlapping_geometry(tree, visible_geometries, visible, before=index))
+        if visible.area < 18:
+            continue
+        source_id = evidence['height_source_id']
+        identifier = f'ctrn-{source_id}-{footprint_digest(footprint)}'
+        for part in features(visible, 'Polygon'):
+            if part.area >= 18:
+                building(7, 7, part, evidence['survey_eaves_m'], int(source_id) % 6, identifier,
+                         footprint.representative_point(), survey_cover=round(support, 3), **evidence)
+                occupied.append(part)
+    return occupied
+
+
+def footprint_digest(footprint):
+    return sha256(footprint.normalize().wkb).hexdigest()[:16]
 
 
 def extract_buildings(extract):
@@ -244,21 +292,28 @@ def extract_buildings(extract):
     masks = [unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
                         [geometry for first, geometry in cutouts if first <= index])
              for index in range(8)]
-    occupied = Polygon()
     # Building parts with credible heights take precedence over their parent outlines
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
                      key=lambda entry: entry[0].get('height', 0), reverse=True)
-    for index, (record, geometry) in enumerate(records):
-        geometry = geometry.intersection(bounds)
-        if not geometry.is_empty:
-            geometry = geometry.difference(occupied)
+    geometries = [geometry.intersection(bounds) for _, geometry in records]
+    tree = STRtree(geometries)
+    modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
+    surveyed = survey_footprints(modern, bounds, masks[7])
+    survey_tree = STRtree(surveyed)
+    for index, (record, _) in enumerate(records):
+        geometry = geometries[index]
         if geometry.is_empty:
             continue
-        occupied = occupied.union(geometry)
+        # Only preceding overlaps can reduce this record's visible footprint.
+        geometry = geometry.difference(overlapping_geometry(tree, geometries, geometry, before=index))
         for footprint in features(geometry, 'Polygon'):
             if footprint.area < 18:
                 continue
+            digest = footprint_digest(footprint)
+            identifier = record.get('id')
+            building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
+            anchor = footprint.representative_point()
             footprint = footprint.simplify(0.4)
             inferred = 7.2 + (index % 5) * 1.1
             listed = record.get('height', 0)
@@ -266,6 +321,8 @@ def extract_buildings(extract):
             runs = []
             for edition, mask in enumerate(masks):
                 fragment = footprint.difference(mask)
+                if edition == 7:
+                    fragment = fragment.difference(overlapping_geometry(survey_tree, surveyed, fragment))
                 if fragment.area <= 18:
                     continue
                 if runs and runs[-1][1] == edition - 1 and runs[-1][2].equals(fragment):
@@ -275,7 +332,8 @@ def extract_buildings(extract):
             for first, last, fragment in runs:
                 for part in features(fragment, 'Polygon'):
                     if part.area >= 18:
-                        building(first, last, part, height, index % 6)
+                        building(first, last, part, height, index % 6, building_id, anchor,
+                                 height_grade='D', height_source='atlas-modern-massing')
 
 
 def transport():
@@ -305,14 +363,16 @@ if __name__ == '__main__':
     extract_buildings(extract)
     # Representative volumes reflect location and use on their documented date. Their
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
-    for first, last, points, height in [
+    for number, (first, last, points, height) in enumerate([
         (2, 2, [(19.77, 42.08), (20.55, 41.71), (20.39, 41.55), (19.59, 41.91)], 7.2),
         (3, 5, [(19.47, 42.25), (20.71, 41.61), (20.49, 41.39), (19.24, 42.06)], 9),
         (3, 5, [(18.98, 42.05), (20.19, 41.42), (20.06, 41.3), (18.84, 41.91)], 7),
         (5, 5, [(56.45, 29.82), (56.65, 29.88), (56.94, 29.59), (56.79, 29.52)], 7.8),
         (5, 5, [(56.87, 29.23), (56.99, 29.26), (57.04, 29.17), (56.94, 29.14)], 4.8),
-    ]:
-        building(first, last, polygon(points), height, 4)
+    ], start=1):
+        footprint = polygon(points)
+        building(first, last, footprint, height, 4, f'atlas-transport-{number}',
+                 footprint.representative_point(), height_grade='D', height_source='atlas-transport')
     persist(OUT / 'revisions.geojson', periods)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)

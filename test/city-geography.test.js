@@ -63,3 +63,28 @@ test('early lagoon masks extend across the western ends of the reclaimed islands
     }
   }
 })
+
+test('survey eaves reach Today wall tiles with auditable measurements and edition bounds', () => {
+  const zoom = 16
+  const point = maplibregl.MercatorCoordinate.fromLngLat([12.339, 45.437])
+  const x = Math.floor(point.x * 2 ** zoom)
+  const y = Math.floor(point.y * 2 ** zoom)
+  const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+  const surveyIds = new Set()
+  for (let i = 0; i < layer.length; i++) {
+    const properties = layer.feature(i).properties
+    assert.equal(typeof properties.building_id, 'string')
+    assert.ok(['C', 'D'].includes(properties.height_grade))
+    if (properties.building_id.startsWith('ctrn-')) assert.equal(properties.height_grade, 'C')
+    if (properties.tier !== 'wall' || properties.height_source !== 'arpav-ctrn-edifici') continue
+    surveyIds.add(properties.height_source_id)
+    assert.equal(properties.first, 7)
+    assert.equal(properties.last, 7)
+    assert.equal(properties.height_grade, 'C')
+    assert.equal(properties.height, properties.survey_eaves_m)
+    assert.ok(Math.abs(properties.survey_eaves_m - properties.survey_foot_m - properties.survey_height_m) <= 0.15)
+    assert.ok(properties.survey_cover >= 0.75 && properties.survey_cover <= 1)
+  }
+  assert.ok(surveyIds.size >= 10)
+})
