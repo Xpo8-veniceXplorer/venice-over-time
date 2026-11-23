@@ -38,7 +38,7 @@ const lagoonAnchors = {
   'lido-mainland-edge': {overview:'early-malamocco', boundary:'early-fusina'},
 }
 const comparisonCameras = {
-  altinum: {center:[12.3989,45.5464], zoom:14.7, pitch:0, bearing:0},
+  altinum: {center:[12.3943,45.5488], zoom:14.7, pitch:0, bearing:0},
   torcello: {center:[12.41924,45.49854], zoom:17.7, pitch:45, bearing:0},
   ducal: {center:[12.3402,45.43367], zoom:16.8, pitch:45, bearing:345},
 }
@@ -203,9 +203,11 @@ export async function generateReviewGallery(address, directory, plan = plannedRe
   const root = join(directory, version)
   await mkdir(root, {recursive:true})
   const browser = await chromium.launch({channel:env.PLAYWRIGHT_CHROMIUM_CHANNEL || 'chrome', args:['--enable-unsafe-swiftshader']})
+  const browserVersion = browser.version()
+  const viewport = {width:1280,height:800}
   const records = []
   try {
-    const page = await browser.newPage({viewport:{width:1280,height:800}})
+    const page = await browser.newPage({viewport})
     for (const {photos, ...record} of plan) {
       const captures = []
       for (const photo of photos) captures.push(await capture(page, base, root, record.era, photo))
@@ -214,7 +216,7 @@ export async function generateReviewGallery(address, directory, plan = plannedRe
   } finally { await browser.close() }
   const current = await globalThis.fetch(manifest).then(r => r.json())
   if (current.version !== version) throw new Error('Release changed during review capture')
-  await writeFile(join(root,'records.json'),JSON.stringify({version,records},null,2))
+  await writeFile(join(root,'records.json'),JSON.stringify({version,browserVersion,viewport,records},null,2))
   await writeFile(join(root,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Venice district and landmark review</title>
 <style>body{font:1rem system-ui;margin:2rem}img{width:32%;height:auto}figure{display:inline-block;width:32%;margin:0;vertical-align:top}figure img{width:100%}figcaption{font-size:.9rem}article{break-inside:avoid}small{overflow-wrap:anywhere}</style><h1>Venice district and landmark review</h1><small>${h(version)}</small>
 ${records.map(r=>`<article><h2>${h(r.name)} · ${h(r.era)}</h2><p>${h(r.form)}</p>${r.photos.map(p=>photoMarkup(p,r.name)).join('')}</article>`).join('\n')}</html>`)
