@@ -2,12 +2,12 @@
   "area": "castello",
   "sources": {
     "aima-1996-local": {
-      "title": "MASE AIMA frame 128130w, August 1996",
+      "title": "AIMA mosaic, Giardini index point 128130w, August 1996",
       "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&bbox=12.3541113%2C45.4285355%2C12.3625875%2C45.4343295&width=1324&height=1288&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
       "rights": "Visual corroboration. WMS image redistribution rights unresolved."
     },
     "mase-2012-local": {
-      "title": "MASE colour orthophoto 128130w, 30 May 2012",
+      "title": "MASE colour mosaic, Giardini index point 128130w, 30 May 2012",
       "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&bbox=12.3541113%2C45.4285355%2C12.3625875%2C45.4343295&width=1324&height=1288&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32",
       "rights": "Visual corroboration. WMS image redistribution rights unresolved."
     },
@@ -94,8 +94,8 @@
           "it": "Due file di edifici a nord di Ramo Terzo Correr"
         },
         "note": {
-          "en": "Two rectangular rows flank Calle Giovanni Battista Tiepolo between Ramo Secondo Correra and Ramo Terzo Correr, north of Secco Marina. Their roof masses and the gap between them appear in August 1996 and May 2012. The two modern OpenStreetMap building rings approximate the 1997 ground footprints. Roof overhang, relief displacement and shadows limit the comparison. Heights, roof geometry and individual property lines are unassigned.",
-          "it": "Due file rettangolari di edifici ai lati di Calle Giovanni Battista Tiepolo, tra Ramo Secondo Correra e Ramo Terzo Correr, si trovano a nord di Secco Marina. Le coperture e la calle che le separa sono visibili nell’agosto 1996 e nel maggio 2012. I due perimetri odierni di OpenStreetMap approssimano le sagome a terra del 1997. Gli aggetti di gronda, lo spostamento apparente dovuto all’altezza degli edifici e le ombre limitano il confronto. Restano indeterminati l’altezza, la geometria delle coperture e i confini delle singole proprietà."
+          "en": "Two rectangular rows flank Calle Giovanni Battista Tiepolo between Ramo Secondo Correra and Ramo Terzo Correr, north of Secco Marina. Their roofs and the lane appear in both orthophoto mosaics. The flight index gives August 1996 and May 2012 at the nearby Giardini. The dates at these roofs remain unverified. The two modern OpenStreetMap building rings approximate the 1997 ground footprints. Roof overhang, relief displacement and shadows limit the comparison. Heights, roof geometry and individual property lines are unassigned.",
+          "it": "Due file rettangolari di edifici ai lati di Calle Giovanni Battista Tiepolo, tra Ramo Secondo Correra e Ramo Terzo Correr, si trovano a nord di Secco Marina. Le coperture e la calle che le separa sono visibili in entrambi i mosaici di ortofoto. Nei vicini Giardini l’indice dei voli riporta agosto 1996 e maggio 2012. Le date di ripresa in corrispondenza degli edifici restano da verificare. I due perimetri odierni di OpenStreetMap approssimano le sagome a terra del 1997. Gli aggetti di gronda, lo spostamento apparente dovuto all’altezza degli edifici e le ombre limitano il confronto. Restano indeterminati l’altezza, la geometria delle coperture e i confini delle singole proprietà."
         },
         "grades": {
           "position": "C",
