@@ -163,7 +163,8 @@ export function areaReviewNotes(review, locale) {
     const reference = typeof record === 'string' && /^\/reviews\/[a-z0-9/-]+\.json$/.test(record)
       ? `<a href="${h(releasePath(record))}">${it ? 'Rapporto' : 'Review report'}</a>` : h(record ?? '')
     const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
-    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>`
+    const note = decision.note?.[locale]
+    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>${note ? `<p>${h(note)}</p>` : ''}`
   }).join('')
 }
 
