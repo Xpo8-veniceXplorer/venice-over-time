@@ -1,0 +1,2390 @@
+{
+  "area": "dorsoduro",
+  "sources": {
+    "barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "CC0 digital image, Cleveland Museum of Art."
+    },
+    "trinity-history": {
+      "title": "Chiesa e Monastero della Santissima Trinità, Conoscere Venezia, citing the 1763 Notizie storiche",
+      "url": "https://www.conoscerevenezia.it/?p=24289",
+      "rights": "Text consulted for chronology, reuse terms unconfirmed."
+    },
+    "carita-history": {
+      "title": "Gallerie dell’Accademia, Il museo",
+      "url": "https://www.gallerieaccademia.it/il-museo",
+      "rights": "Text consulted for identification, reuse terms unconfirmed."
+    },
+    "dogana-history": {
+      "title": "Pinault Collection, Punta della Dogana",
+      "url": "https://www.pinaultcollection.com/palazzograssi/en/punta-della-dogana",
+      "rights": "Text consulted for chronology, reuse terms unconfirmed."
+    },
+    "agea-2012": {
+      "title": "MASE national orthophoto service, AGEA, 30 May 2012, frames 127160w and 128130w",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": "Public WMS. Redistribution and derived geometry rights unconfirmed."
+    },
+    "epfl-1808": {
+      "title": "Catasto napoleonico 1808, EPFL, Venice water outline and selected control nodes",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL)."
+    },
+    "landsat-1997": {
+      "title": "USGS Landsat 5 TM, LT05_L2SP_191029_19970917_02_T1, 17 September 1997",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "Public domain, image courtesy of the U.S. Geological Survey."
+    },
+    "ct-rn": {
+      "title": "Edifici (CTRN), ARPA Veneto (ARPAV), Venice extract",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0, Edifici (CTRN), ARPA Veneto (ARPAV)."
+    },
+    "c1729": {
+      "title": "Ughi, Iconografica rappresentatione, c. 1729",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "World Digital Library collection. No known restrictions on use or reuse."
+    },
+    "1846": {
+      "title": "Pianta della R. città di Venezia, revised through 1846",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "Boston Public Library identifies this scan as having no known restrictions on use."
+    },
+    "c1863": {
+      "title": "Theodor Ettling, Venice, Weekly Dispatch Atlas, c. 1863",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "Boston Public Library identifies this scan as having no known restrictions on use."
+    },
+    "c1886": {
+      "title": "Wagner & Debes, Venezia, c. 1886",
+      "url": "https://www.loc.gov/item/2001620482/",
+      "rights": "World Digital Library collection. No known restrictions on use or reuse."
+    },
+    "1913": {
+      "title": "Wagner & Debes, Venezia, Baedeker’s Northern Italy, 1913",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+      "rights": "Public domain. Source scan from the Perry-Castañeda Library Map Collection."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3281152, 45.4314748],
+            [12.3280818, 45.4312482],
+            [12.3281874, 45.4310325],
+            [12.3283311, 45.4310697],
+            [12.3284622, 45.4312045],
+            [12.3286686, 45.431243],
+            [12.3287367, 45.4313482],
+            [12.3285493, 45.4314291],
+            [12.3283121, 45.4314536],
+            [12.3281152, 45.4314748]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "block",
+        "height": 12,
+        "label": {
+          "en": "Santa Maria della Carità precinct",
+          "it": "Complesso di Santa Maria della Carità"
+        },
+        "note": {
+          "en": "The CARITA label identifies the church and attached ranges. The outline follows the wall bases and closes behind the visible roofs. Relative height and pitched roofs follow the print, with an estimated massing height.",
+          "it": "La scritta CARITA identifica chiesa e corpi annessi. Il perimetro segue le basi dei muri e si chiude dietro i tetti visibili. Altezze relative e falde seguono la stampa, con altezza volumetrica stimata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500",
+          "carita-history",
+          "ct-rn"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500",
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3279621, 45.431385],
+            [12.3278395, 45.4311969],
+            [12.3279186, 45.4310281],
+            [12.3280391, 45.4309832],
+            [12.3281338, 45.4310486],
+            [12.3280769, 45.4311937],
+            [12.3280561, 45.4313728],
+            [12.3279621, 45.431385]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-west-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "block",
+        "height": 9,
+        "label": {
+          "en": "Block west of Campo della Carità",
+          "it": "Isolato a ovest di Campo della Carità"
+        },
+        "note": {
+          "en": "The low ranges immediately behind the lettered Carità wall form a separate mass. Obscured ground edges and the metric height are estimated from the perspective.",
+          "it": "I corpi bassi subito dietro il muro con la scritta Carità formano una massa distinta. Bordi a terra nascosti e altezza metrica sono stimati dalla prospettiva."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500",
+          "ct-rn"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500",
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.33433, 45.4310153],
+            [12.3344144, 45.4307439],
+            [12.3345813, 45.430662],
+            [12.3348974, 45.4306297],
+            [12.3351942, 45.4306221],
+            [12.3353408, 45.4307776],
+            [12.3353018, 45.430937],
+            [12.3350366, 45.4309719],
+            [12.3345958, 45.4310231],
+            [12.33433, 45.4310153]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-trinity-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Santissima Trinità predecessor precinct",
+          "it": "Complesso preesistente della Santissima Trinità"
+        },
+        "note": {
+          "en": "The TRINITAS precinct in the woodcut supplies this grouped outline beside the old customs ranges. The church, convent and adjacent scuola were cleared for the votive church in 1631. Rear wall lines and height are estimated from the print.",
+          "it": "Il complesso TRINITAS nella xilografia fornisce il perimetro d’insieme presso i vecchi corpi doganali. Chiesa, convento e scuola adiacente furono demoliti nel 1631 per la chiesa votiva. Muri posteriori e altezza sono stimati dalla stampa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500",
+          "trinity-history",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3353721, 45.4307836],
+            [12.3355016, 45.4305242],
+            [12.3357312, 45.4304542],
+            [12.3359938, 45.4305253],
+            [12.3362687, 45.4306342],
+            [12.3366122, 45.4307597],
+            [12.3369232, 45.4309393],
+            [12.3368697, 45.4310285],
+            [12.3365397, 45.4310404],
+            [12.3360964, 45.4310522],
+            [12.3356527, 45.4310284],
+            [12.3353438, 45.4310124],
+            [12.3353721, 45.4307836]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-early-dogana-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "block",
+        "height": 9,
+        "label": {
+          "en": "Earlier maritime customs and warehouse ranges",
+          "it": "Dogana da mar e magazzini precedenti"
+        },
+        "note": {
+          "en": "Rows of pitched sheds terminate by the square tower below the DVANA DEM label. The approximate bases follow the drawn frontage above the ships. Shed height is estimated from the regular silhouettes.",
+          "it": "File di magazzini a falde terminano presso la torre quadrata sotto la scritta DVANA DEM. Le basi approssimate seguono il fronte disegnato sopra le imbarcazioni. L’altezza dei magazzini è stimata dai profili regolari."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500",
+          "dogana-history",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3342019, 45.4310762],
+            [12.3345819, 45.4301085],
+            [12.3351615, 45.4302113],
+            [12.3357396, 45.4303529],
+            [12.3361105, 45.4304836],
+            [12.3364603, 45.4306421],
+            [12.3367726, 45.4307759],
+            [12.3370106, 45.4308955],
+            [12.3370666, 45.4309984],
+            [12.3368821, 45.4310805],
+            [12.3364604, 45.4310999],
+            [12.335884, 45.4310935],
+            [12.335403, 45.431052],
+            [12.3349987, 45.4310569],
+            [12.3345671, 45.4310709],
+            [12.3342019, 45.4310762]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-tip-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Salute and Dogana waterfront",
+          "it": "Rive della Salute e della Dogana"
+        },
+        "note": {
+          "en": "Visible wall toes and wharf edges locate a pre-Salute waterfront. Masts and hulls interrupt the Giudecca-facing edge. The canal at the west and the tip anchor a perspective estimate.",
+          "it": "Le basi visibili dei muri e le rive collocano il fronte d’acqua anteriore alla Salute. Alberi e scafi interrompono il lato verso la Giudecca. Il rio a ovest e la punta ancorano la stima prospettica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500",
+          "trinity-history",
+          "dogana-history",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3280828, 45.4316216],
+            [12.3278828, 45.4313225],
+            [12.3276817, 45.4311178],
+            [12.3282838, 45.4308833],
+            [12.3286961, 45.4312746],
+            [12.328915, 45.4315102],
+            [12.3284502, 45.4317538],
+            [12.3280828, 45.4316216]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 12,
+        "label": {
+          "en": "Santa Maria della Carità precinct",
+          "it": "Complesso di Santa Maria della Carità"
+        },
+        "note": {
+          "en": "Ughi’s Carità range and court group is traced inside the canal and street edges. Heights are inferred from the institutional building type.",
+          "it": "Il complesso della Carità con corti in Ughi è tracciato entro rio e calli. Altezza dedotta dalla tipologia istituzionale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "carita-history",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.327474, 45.4323009],
+            [12.3271855, 45.4319821],
+            [12.3277489, 45.4317399],
+            [12.3279561, 45.4319579],
+            [12.327474, 45.4323009]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-west-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 10,
+        "label": {
+          "en": "Block west of Campo della Carità",
+          "it": "Isolato a ovest di Campo della Carità"
+        },
+        "note": {
+          "en": "Outline of the canal-side block between the printed rio and the lane leading to the Carità. The block perimeter supports an ordinary frontage mass with estimated height.",
+          "it": "Sagoma dell’isolato tra il rio rappresentato e la calle verso la Carità. Il perimetro consente una massa edilizia ordinaria con altezza stimata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3289823, 45.4314273],
+            [12.32871, 45.4311035],
+            [12.3292103, 45.4309172],
+            [12.3291492, 45.4307799],
+            [12.3297538, 45.4305992],
+            [12.3300379, 45.4310574],
+            [12.3297566, 45.4311291],
+            [12.3293845, 45.4312485],
+            [12.3289823, 45.4314273]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 10,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "Ughi depicts this block between the Carità approach and Campo San Vio. A street separates the inland ranges. Height is an ordinary frontage estimate.",
+          "it": "Ughi rappresenta questo isolato fra l’accesso alla Carità e Campo San Vio. Una calle separa i corpi interni. Altezza stimata per un fronte ordinario."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3342077, 45.4310761],
+            [12.3344357, 45.4304035],
+            [12.3346029, 45.4302632],
+            [12.3349325, 45.4298498],
+            [12.3351428, 45.4299164],
+            [12.3355317, 45.4301667],
+            [12.3357396, 45.4303529],
+            [12.3360922, 45.4305426],
+            [12.3364889, 45.4307158],
+            [12.3368589, 45.4308601],
+            [12.337064, 45.4309772],
+            [12.3369914, 45.4309967],
+            [12.3364319, 45.4310461],
+            [12.3358239, 45.4310775],
+            [12.3352832, 45.4310921],
+            [12.3347151, 45.4310725],
+            [12.3342077, 45.4310761]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-tip-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Salute and Dogana waterfront",
+          "it": "Rive della Salute e della Dogana"
+        },
+        "note": {
+          "en": "Shoreline of the Salute and triangular Dogana plot traced through the sheet join. Cut at the lower edge of the local source window.",
+          "it": "Linea di riva della Salute e lotto triangolare della Dogana tracciati attraverso la giunzione. Chiusura al margine inferiore della finestra locale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3347679, 45.4308938],
+            [12.3346476, 45.4308076],
+            [12.3346488, 45.4307252],
+            [12.3347437, 45.4306522],
+            [12.334728, 45.4305727],
+            [12.3348526, 45.4305074],
+            [12.3350213, 45.4305638],
+            [12.3350193, 45.4306409],
+            [12.3351326, 45.4307165],
+            [12.3350987, 45.4308153],
+            [12.3349748, 45.4308859],
+            [12.3347679, 45.4308938]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "building",
+        "height": 21,
+        "label": {
+          "en": "Santa Maria della Salute, church body",
+          "it": "Santa Maria della Salute, corpo della basilica"
+        },
+        "note": {
+          "en": "Church symbol with broader main body and narrower rear. Ughi gives the plan grouping. Height is an estimate for the body of the church.",
+          "it": "Simbolo della chiesa con corpo principale più largo e retro più stretto. Ughi documenta il gruppo in pianta. Altezza stimata per il corpo della chiesa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3357912, 45.431046],
+            [12.3356563, 45.4305187],
+            [12.3357938, 45.4304639],
+            [12.3360802, 45.4305853],
+            [12.3364275, 45.4307325],
+            [12.3368046, 45.4308873],
+            [12.3368972, 45.4309819],
+            [12.3363594, 45.4310204],
+            [12.3357912, 45.431046]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-dogana-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 9,
+        "label": {
+          "en": "Dogana da Mar warehouse range",
+          "it": "Corpo dei magazzini della Dogana da Mar"
+        },
+        "note": {
+          "en": "Triangular area lettered as the Dogana warehouses. The south quay and north bank bound the estimated massing. The height is estimated for the warehouse type.",
+          "it": "Area triangolare indicata come magazzini della Dogana. Riva sud e sponda nord delimitano la massa stimata. Altezza stimata dalla tipologia dei magazzini."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "dogana-history",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3334427, 45.431051],
+            [12.333422, 45.4307456],
+            [12.3336179, 45.4307432],
+            [12.3336183, 45.4303285],
+            [12.334315, 45.4304077],
+            [12.3342306, 45.4307968],
+            [12.3341673, 45.4310766],
+            [12.3334427, 45.431051]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-gregorio-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "San Gregorio block",
+          "it": "Isolato di San Gregorio"
+        },
+        "note": {
+          "en": "The abbey label and the dark church symbol anchor the street-bounded San Gregorio group. Height is an estimate for the mixed block.",
+          "it": "La scritta dell’abbazia e il simbolo scuro della chiesa ancorano il gruppo di San Gregorio delimitato dalle calli. Altezza stimata per l’isolato misto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1729",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3279916, 45.4319508],
+            [12.3278236, 45.4316905],
+            [12.327949, 45.4316299],
+            [12.3280806, 45.4315782],
+            [12.3282301, 45.4313644],
+            [12.3284748, 45.4312342],
+            [12.3287805, 45.4315394],
+            [12.3285013, 45.4317449],
+            [12.3281114, 45.431978],
+            [12.3279916, 45.4319508]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-quay-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Campo della Carità and canal bank",
+          "it": "Campo della Carità e riva del Canal Grande"
+        },
+        "note": {
+          "en": "Boundary of the canal-side Carità plot in the plan revised through 1846. The hatched canal margin and the inland edge of the campo bound this local surface.",
+          "it": "Limite del lotto della Carità sul canale nella pianta riveduta fino al 1846. Il margine tratteggiato e il lato interno del campo delimitano la superficie."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3274621, 45.4322867],
+            [12.327253, 45.4320881],
+            [12.3275027, 45.4319485],
+            [12.3277541, 45.4318364],
+            [12.3279562, 45.4320123],
+            [12.3276752, 45.4321901],
+            [12.3274621, 45.4322867]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-west-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Block west of Campo della Carità",
+          "it": "Isolato a ovest di Campo della Carità"
+        },
+        "note": {
+          "en": "Hatched frontage west of the open Carità plot on the printed plan revised through 1846. Internal walls merge at this scale. Height is an ordinary estimate.",
+          "it": "Fronte tratteggiato a ovest dell’area aperta della Carità nella pianta riveduta fino al 1846. I muri interni si confondono a questa scala. Altezza ordinaria stimata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3289234, 45.4314873],
+            [12.328673, 45.4309907],
+            [12.3291689, 45.4309236],
+            [12.3290596, 45.4307945],
+            [12.3296569, 45.4305526],
+            [12.3298291, 45.4307897],
+            [12.330037, 45.4310575],
+            [12.3295702, 45.4312294],
+            [12.3292252, 45.4313731],
+            [12.3289234, 45.4314873]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "Hatched frontage east of the Carità on the plan revised through 1846, bounded by canal and street lines. The grouping and estimated height express the scale of a block.",
+          "it": "Fronte tratteggiato a est della Carità nella pianta riveduta fino al 1846, delimitato da riva e calli. Il raggruppamento e l’altezza stimata seguono la scala di isolato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3342019, 45.4310762],
+            [12.3343384, 45.430703],
+            [12.3344796, 45.430501],
+            [12.3345469, 45.4303715],
+            [12.3346487, 45.4302119],
+            [12.3347991, 45.4299751],
+            [12.3351833, 45.4299748],
+            [12.3353888, 45.4300949],
+            [12.3355693, 45.4302251],
+            [12.3357396, 45.4303529],
+            [12.3358536, 45.4304563],
+            [12.336196, 45.4305903],
+            [12.3365333, 45.4307243],
+            [12.3368095, 45.4308414],
+            [12.3370603, 45.4309513],
+            [12.3370665, 45.4309959],
+            [12.336966, 45.431019],
+            [12.3364459, 45.4310426],
+            [12.33584, 45.4310718],
+            [12.3353496, 45.4310753],
+            [12.3347732, 45.4310745],
+            [12.3342019, 45.4310762]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-tip-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Salute and Dogana waterfront",
+          "it": "Rive della Salute e della Dogana"
+        },
+        "note": {
+          "en": "The inner line of water hatching sets out the Salute waterfront and customs point. The trace follows the Rio della Salute and closes at the source crop.",
+          "it": "Il limite interno del tratteggio d’acqua delinea la riva della Salute e la punta doganale. La sagoma segue il rio della Salute e si chiude sul ritaglio."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3348391, 45.4308929],
+            [12.3347314, 45.4308366],
+            [12.3346547, 45.4308049],
+            [12.3347295, 45.4307696],
+            [12.3347231, 45.4307176],
+            [12.334777, 45.4306552],
+            [12.3348617, 45.4306074],
+            [12.3348451, 45.4305554],
+            [12.33492, 45.4305201],
+            [12.3350219, 45.4305492],
+            [12.3350785, 45.430586],
+            [12.3350238, 45.4306186],
+            [12.335075, 45.4306431],
+            [12.3351474, 45.4307021],
+            [12.3351491, 45.4307641],
+            [12.3352105, 45.430791],
+            [12.3351612, 45.4308385],
+            [12.3350566, 45.4308963],
+            [12.3348391, 45.4308929]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 21,
+        "label": {
+          "en": "Santa Maria della Salute, church body",
+          "it": "Santa Maria della Salute, corpo della basilica"
+        },
+        "note": {
+          "en": "The darker church symbol stands apart within the pale campo. The rear shape is approximate where the hatching approaches it. Height is estimated for the church body below the domes.",
+          "it": "Il simbolo scuro della chiesa si distingue nel campo chiaro. La forma retrostante è approssimata presso il tratteggio. Altezza stimata per il corpo della basilica sotto le cupole."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3358444, 45.4310494],
+            [12.3357791, 45.4306926],
+            [12.335642, 45.4304826],
+            [12.3358032, 45.4304616],
+            [12.3360895, 45.4305762],
+            [12.3364114, 45.4307029],
+            [12.3366979, 45.4308249],
+            [12.3369279, 45.4309175],
+            [12.3370207, 45.4309838],
+            [12.3369404, 45.4310068],
+            [12.3364, 45.431028],
+            [12.3358444, 45.4310494]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-dogana-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "block",
+        "height": 9,
+        "label": {
+          "en": "Dogana da Mar warehouse range",
+          "it": "Corpo dei magazzini della Dogana da Mar"
+        },
+        "note": {
+          "en": "The hatched customs wedge has a distinct perimeter toward the water and a less distinct landward seam. The volume has an estimated warehouse height.",
+          "it": "Il cuneo doganale tratteggiato ha perimetro distinto verso l’acqua e raccordo meno distinto verso terra. Il volume ha altezza stimata da magazzino."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3335447, 45.4310785],
+            [12.3335903, 45.4308945],
+            [12.3336996, 45.4308242],
+            [12.3337962, 45.4308459],
+            [12.33387, 45.4307709],
+            [12.333968, 45.4304675],
+            [12.334383, 45.4304818],
+            [12.3343029, 45.4306983],
+            [12.3342357, 45.4308303],
+            [12.3341613, 45.431069],
+            [12.3335447, 45.4310785]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-gregorio-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "San Gregorio block",
+          "it": "Isolato di San Gregorio"
+        },
+        "note": {
+          "en": "The hatched block west of the Salute canal has a separate court and stepped street boundary. Height is estimated for mixed fabric.",
+          "it": "L’isolato tratteggiato a ovest del rio della Salute presenta una corte distinta e limite a gradini verso le calli. Altezza stimata per il tessuto misto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1846",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3280767, 45.4313603],
+            [12.3277686, 45.4309797],
+            [12.3279665, 45.4309127],
+            [12.3280873, 45.4310299],
+            [12.3282501, 45.4309429],
+            [12.3281685, 45.4307845],
+            [12.3278861, 45.4308482],
+            [12.327816, 45.430804],
+            [12.3283502, 45.4306158],
+            [12.3286058, 45.4311558],
+            [12.3287072, 45.4313099],
+            [12.3283397, 45.4313294],
+            [12.3280767, 45.4313603]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-courtyard-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "block",
+        "height": 13,
+        "label": {
+          "en": "Accademia courtyard range",
+          "it": "Corpo a corte dell’Accademia"
+        },
+        "note": {
+          "en": "Accademia range numbered 92 in Ettling. The outer hatch and partly obscured interior opening give a grouped range. Height is estimated for institutional fabric.",
+          "it": "Corpo dell’Accademia al numero 92 in Ettling. Campitura esterna e vuoto interno in parte coperto danno una sagoma d’insieme. Altezza stimata per il complesso istituzionale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3274478, 45.4322874],
+            [12.3272721, 45.4321584],
+            [12.3271751, 45.4319595],
+            [12.3270379, 45.4317283],
+            [12.3275567, 45.4314953],
+            [12.3276629, 45.4316371],
+            [12.3279188, 45.4318306],
+            [12.3276243, 45.4321105],
+            [12.3274478, 45.4322874]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-west-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Block west of Campo della Carità",
+          "it": "Isolato a ovest di Campo della Carità"
+        },
+        "note": {
+          "en": "Hatched block at the bend east of the San Trovaso mouth. Streets and the bold quay line bound the trace. Height is an estimate for a canal-front block.",
+          "it": "Isolato tratteggiato alla curva a est della foce di San Trovaso. Calli e linea marcata di riva delimitano la sagoma. Altezza stimata per un isolato sul canale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3288562, 45.4313086],
+            [12.3287147, 45.4311304],
+            [12.3289426, 45.4310713],
+            [12.3290807, 45.4309967],
+            [12.3292208, 45.4310648],
+            [12.3293587, 45.4309739],
+            [12.3292323, 45.4308037],
+            [12.3297973, 45.4306927],
+            [12.3300061, 45.4310742],
+            [12.3298574, 45.431104],
+            [12.329267, 45.4311826],
+            [12.3288562, 45.4313086]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "The printed hatch shows the upper canal-side block toward Campo San Vio. The inward openings are read from the broad white street lines. Height is an ordinary estimate.",
+          "it": "La campitura mostra l’isolato verso Campo San Vio sul canale. I rientri si leggono nelle ampie linee bianche delle calli. Altezza ordinaria stimata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3341956, 45.4310762],
+            [12.3348529, 45.4291508],
+            [12.3351384, 45.429459],
+            [12.3354555, 45.429759],
+            [12.3356429, 45.4300246],
+            [12.3357396, 45.4303529],
+            [12.3360681, 45.4305479],
+            [12.3366208, 45.4307692],
+            [12.3370576, 45.4309269],
+            [12.3370666, 45.4309984],
+            [12.336939, 45.4310482],
+            [12.3362477, 45.4311035],
+            [12.3355388, 45.4311335],
+            [12.335511, 45.4310619],
+            [12.3353103, 45.4310693],
+            [12.3352886, 45.431128],
+            [12.3349248, 45.4311429],
+            [12.3349283, 45.4310715],
+            [12.3345597, 45.431057],
+            [12.3345253, 45.4311199],
+            [12.3341956, 45.4310762]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-tip-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Salute and Dogana waterfront",
+          "it": "Rive della Salute e della Dogana"
+        },
+        "note": {
+          "en": "Outline of the basin-facing point and Grand Canal quay. The small white north-quay offsets are printed in the plan. The straight west closure follows the local canal and crop.",
+          "it": "Perimetro della punta verso il bacino e della riva sul Canal Grande. I piccoli scarti bianchi a nord sono stampati in pianta. La chiusura rettilinea a ovest segue rio e ritaglio."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3346839, 45.4309484],
+            [12.3346565, 45.4308684],
+            [12.334558, 45.4308343],
+            [12.3345425, 45.430767],
+            [12.3345684, 45.43062],
+            [12.3346155, 45.4305531],
+            [12.3346753, 45.4304819],
+            [12.334714, 45.4303308],
+            [12.3347944, 45.430222],
+            [12.3350006, 45.4302315],
+            [12.3351824, 45.4303543],
+            [12.3351514, 45.430476],
+            [12.3350397, 45.4305846],
+            [12.335119, 45.4306271],
+            [12.3351383, 45.4307448],
+            [12.335089, 45.430858],
+            [12.3350137, 45.4308618],
+            [12.3349835, 45.4309667],
+            [12.3346839, 45.4309484]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "building",
+        "height": 21,
+        "label": {
+          "en": "Santa Maria della Salute, church body",
+          "it": "Santa Maria della Salute, corpo della basilica"
+        },
+        "note": {
+          "en": "The church has a legible broader rotunda and smaller rear mass in the hatch. The east join with the adjoining range is approximate. Height is estimated for the church body.",
+          "it": "La chiesa ha una rotonda maggiore e un corpo posteriore minore leggibili nella campitura. Il raccordo orientale con il corpo attiguo è approssimato. Altezza stimata per il corpo della chiesa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3356236, 45.4310625],
+            [12.3357252, 45.4307772],
+            [12.3354931, 45.4306584],
+            [12.3357117, 45.4304116],
+            [12.3359311, 45.4305346],
+            [12.3363832, 45.4307638],
+            [12.3368952, 45.4309177],
+            [12.3369089, 45.4310228],
+            [12.3362061, 45.431057],
+            [12.3356236, 45.4310625]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-dogana-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "block",
+        "height": 9,
+        "label": {
+          "en": "Dogana da Mar warehouse range",
+          "it": "Corpo dei magazzini della Dogana da Mar"
+        },
+        "note": {
+          "en": "The hatched triangular customs range numbered 108 is legible. The west edge abuts the adjoining institutional range. Height is estimated for warehouses.",
+          "it": "Il corpo doganale triangolare tratteggiato al numero 108 è leggibile. Il limite ovest tocca il corpo istituzionale adiacente. Altezza stimata per i magazzini."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3331731, 45.4309911],
+            [12.3332038, 45.4307475],
+            [12.3335223, 45.4307618],
+            [12.3335509, 45.4306905],
+            [12.3332769, 45.4306597],
+            [12.3334042, 45.4299754],
+            [12.3337931, 45.4300866],
+            [12.3336742, 45.4304726],
+            [12.3338797, 45.4304947],
+            [12.3339622, 45.4299572],
+            [12.334458, 45.4300606],
+            [12.3341147, 45.4310673],
+            [12.3331731, 45.4309911]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-gregorio-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "San Gregorio block",
+          "it": "Isolato di San Gregorio"
+        },
+        "note": {
+          "en": "The marked southern-bank block west of the Salute includes the hatch around open court and street breaks. Height is estimated for the mixed fabric.",
+          "it": "L’isolato della sponda sud a ovest della Salute comprende la campitura attorno ai vuoti di corti e calli. Altezza stimata per il tessuto misto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1863",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3274475, 45.4323056],
+            [12.3271764, 45.4320483],
+            [12.3269452, 45.4318785],
+            [12.3271527, 45.4317994],
+            [12.3273884, 45.4317294],
+            [12.3276692, 45.4316962],
+            [12.3279553, 45.4315984],
+            [12.3280792, 45.4316533],
+            [12.3281475, 45.4318283],
+            [12.3277548, 45.4319587],
+            [12.3275986, 45.4321852],
+            [12.3274475, 45.4323056]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-west-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Block west of Campo della Carità",
+          "it": "Isolato a ovest di Campo della Carità"
+        },
+        "note": {
+          "en": "Canal-front block west of the printed Accademia label. The shoreline and street pattern fix the extent at guidebook scale. Height is inferred for ordinary fabric.",
+          "it": "Isolato sul canale a ovest della scritta Accademia. Riva e trama delle calli definiscono l’estensione alla scala della guida. Altezza dedotta per il tessuto ordinario."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1886",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3288872, 45.4314015],
+            [12.3287099, 45.4308027],
+            [12.3290973, 45.4307368],
+            [12.3292486, 45.4306441],
+            [12.3296247, 45.4305506],
+            [12.3299687, 45.430803],
+            [12.3300262, 45.4310564],
+            [12.3295716, 45.431164],
+            [12.3292462, 45.4312804],
+            [12.3288872, 45.4314015]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "The printed orange or red frontage east of the crossing is separated by the Carità approach and Campo San Vio. Ordinary height is estimated.",
+          "it": "Il fronte arancione o rosso a est del ponte è delimitato dall’accesso alla Carità e da Campo San Vio. Altezza ordinaria stimata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1886",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3342019, 45.4310762],
+            [12.3343443, 45.4303393],
+            [12.3344625, 45.4297058],
+            [12.3345627, 45.4295726],
+            [12.3351297, 45.429883],
+            [12.3355781, 45.430163],
+            [12.3357396, 45.4303529],
+            [12.3361531, 45.4305485],
+            [12.3367341, 45.4308003],
+            [12.3370313, 45.4309448],
+            [12.3370666, 45.4309984],
+            [12.3369901, 45.4310248],
+            [12.3363596, 45.4310415],
+            [12.3355352, 45.431061],
+            [12.3350332, 45.4310599],
+            [12.3342019, 45.4310762]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-tip-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Salute and Dogana waterfront",
+          "it": "Rive della Salute e della Dogana"
+        },
+        "note": {
+          "en": "Punta della Dogana and the two banks are legible. The west edge follows the printed Rio della Salute. The publication dates this depiction.",
+          "it": "Punta della Dogana e le due rive sono leggibili. Il bordo ovest segue il rio della Salute rappresentato. L’edizione data la rappresentazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1886",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.334286, 45.4310564],
+            [12.3344364, 45.4303945],
+            [12.3357267, 45.4303841],
+            [12.3361609, 45.4305893],
+            [12.3366111, 45.4307802],
+            [12.3368995, 45.4309113],
+            [12.3369793, 45.4310012],
+            [12.3363377, 45.4310251],
+            [12.3354079, 45.4310514],
+            [12.334286, 45.4310564]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-peninsula-built-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "block",
+        "height": 12,
+        "label": {
+          "en": "Built group on the Salute peninsula",
+          "it": "Gruppo edificato sulla punta della Salute"
+        },
+        "note": {
+          "en": "The guidebook groups the church, seminary and customs ranges as built fabric. Estimate height for the group. The same cartographic family appears in both guidebook editions.",
+          "it": "La guida raggruppa basilica, seminario e dogana come tessuto edificato. Altezza stimata per il gruppo. Le due edizioni appartengono alla stessa famiglia cartografica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1886",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3344106, 45.4303577],
+            [12.3344786, 45.4297908],
+            [12.3345766, 45.4296132],
+            [12.3351018, 45.429901],
+            [12.3355252, 45.4301818],
+            [12.3356297, 45.4303359],
+            [12.3344106, 45.4303577]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-peninsula-yard-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Open ground behind the Salute",
+          "it": "Area scoperta dietro la Salute"
+        },
+        "note": {
+          "en": "Light stippling behind the seminary shows an open area on the lagoon side. The trace follows the visible boundaries of the stipple.",
+          "it": "Il puntinato chiaro dietro il seminario mostra un’area scoperta verso la laguna. Il perimetro segue i limiti visibili del puntinato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "c1886",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3274586, 45.4323057],
+            [12.3271835, 45.4320691],
+            [12.3269588, 45.4318734],
+            [12.3270922, 45.4318086],
+            [12.3273539, 45.4317386],
+            [12.3277218, 45.4317001],
+            [12.3279221, 45.431635],
+            [12.3280786, 45.4316662],
+            [12.3281468, 45.4318398],
+            [12.3277741, 45.431979],
+            [12.3276138, 45.4321721],
+            [12.3274586, 45.4323057]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-west-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Block west of Campo della Carità",
+          "it": "Isolato a ovest di Campo della Carità"
+        },
+        "note": {
+          "en": "Canal-front block west of the printed Accademia label. The shoreline and street pattern fix the extent at guidebook scale. Height is inferred for ordinary fabric.",
+          "it": "Isolato sul canale a ovest della scritta Accademia. Riva e trama delle calli definiscono l’estensione alla scala della guida. Altezza dedotta per il tessuto ordinario."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1913",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3289245, 45.4314009],
+            [12.3287526, 45.4308022],
+            [12.3290812, 45.4307364],
+            [12.3292869, 45.4306346],
+            [12.329688, 45.4305639],
+            [12.3299801, 45.4308233],
+            [12.3300321, 45.4310565],
+            [12.3295977, 45.431164],
+            [12.3292917, 45.4312617],
+            [12.3289245, 45.4314009]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "block",
+        "height": 11,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "The printed orange or red frontage east of the crossing is separated by the Carità approach and Campo San Vio. Ordinary height is estimated.",
+          "it": "Il fronte arancione o rosso a est del ponte è delimitato dall’accesso alla Carità e da Campo San Vio. Altezza ordinaria stimata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1913",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3342019, 45.4310762],
+            [12.334389, 45.4303258],
+            [12.3344617, 45.4296681],
+            [12.3345355, 45.4295595],
+            [12.3350956, 45.4298477],
+            [12.3355992, 45.4301685],
+            [12.3357396, 45.4303529],
+            [12.3361551, 45.4305357],
+            [12.3367021, 45.4307866],
+            [12.337031, 45.4309412],
+            [12.3370666, 45.4309984],
+            [12.3369839, 45.431025],
+            [12.3363933, 45.4310466],
+            [12.3355904, 45.4310712],
+            [12.3350514, 45.4310672],
+            [12.3342019, 45.4310762]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-tip-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Salute and Dogana waterfront",
+          "it": "Rive della Salute e della Dogana"
+        },
+        "note": {
+          "en": "Punta della Dogana and the two banks are legible. The west edge follows the printed Rio della Salute. The publication dates this depiction.",
+          "it": "Punta della Dogana e le due rive sono leggibili. Il bordo ovest segue il rio della Salute rappresentato. L’edizione data la rappresentazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1913",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3343213, 45.4310451],
+            [12.3344781, 45.430402],
+            [12.3357204, 45.4303844],
+            [12.3361701, 45.4305833],
+            [12.336567, 45.4307667],
+            [12.3368872, 45.4309078],
+            [12.336967, 45.4310015],
+            [12.3364026, 45.4310291],
+            [12.3355051, 45.4310498],
+            [12.3343213, 45.4310451]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-peninsula-built-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "block",
+        "height": 12,
+        "label": {
+          "en": "Built group on the Salute peninsula",
+          "it": "Gruppo edificato sulla punta della Salute"
+        },
+        "note": {
+          "en": "The guidebook groups the church, seminary and customs ranges as built fabric. Estimate height for the group. The same cartographic family appears in both guidebook editions.",
+          "it": "La guida raggruppa basilica, seminario e dogana come tessuto edificato. Altezza stimata per il gruppo. Le due edizioni appartengono alla stessa famiglia cartografica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1913",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3344519, 45.4303616],
+            [12.3344663, 45.429795],
+            [12.3345686, 45.4296031],
+            [12.3351212, 45.4298846],
+            [12.3355295, 45.4301638],
+            [12.3356418, 45.4303319],
+            [12.3344519, 45.4303616]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-peninsula-yard-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Open ground behind the Salute",
+          "it": "Area scoperta dietro la Salute"
+        },
+        "note": {
+          "en": "Light stippling behind the seminary shows an open area on the lagoon side. The trace follows the visible boundaries of the stipple.",
+          "it": "Il puntinato chiaro dietro il seminario mostra un’area scoperta verso la laguna. Il perimetro segue i limiti visibili del puntinato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913",
+          "epfl-1808"
+        ],
+        "geometrySourceIds": [
+          "1913",
+          "epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.327216, 45.4320367],
+            [12.326917, 45.4311713],
+            [12.32654, 45.4304087],
+            [12.326254, 45.429558],
+            [12.327112, 45.4292793],
+            [12.3281, 45.4291253],
+            [12.329062, 45.4287733],
+            [12.334002, 45.4287807],
+            [12.334964, 45.429316],
+            [12.335588, 45.4298513],
+            [12.33629, 45.4304967],
+            [12.33668, 45.4308267],
+            [12.336316, 45.4309807],
+            [12.334977, 45.4310247],
+            [12.333287, 45.430988],
+            [12.331558, 45.4310173],
+            [12.330063, 45.4311933],
+            [12.328945, 45.4315087],
+            [12.328126, 45.4318827],
+            [12.327216, 45.4320367]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-bank-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Broad Dorsoduro bank from Accademia to Salute",
+          "it": "Riva generale di Dorsoduro dall’Accademia alla Salute"
+        },
+        "note": {
+          "en": "The broad colour boundary in the 17 September 1997 Landsat raster supports the district outline and its approach to the basin. Thirty-metre pixels merge the smaller canals and adjoining buildings. This local crop closes on approximate southwest and south edges.",
+          "it": "Il limite cromatico generale nel raster Landsat del 17 settembre 1997 sostiene la sagoma del sestiere verso il bacino. I pixel da trenta metri uniscono i rii minori agli edifici adiacenti. Il ritaglio si chiude su margini sud-ovest e sud approssimati."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "landsat-1997"
+        ],
+        "geometrySourceIds": [
+          "landsat-1997"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3285985, 45.4311722],
+            [12.3281892, 45.43073408],
+            [12.32755637, 45.43084255],
+            [12.32817862, 45.43055436],
+            [12.3285985, 45.4311722]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-courtyard-south-range-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 20.53,
+        "label": {
+          "en": "Accademia courtyard range",
+          "it": "Corpo a corte dell’Accademia"
+        },
+        "note": {
+          "en": "CTRN record 2833825 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2833825 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3287367, 45.4313482],
+            [12.32823149, 45.43145295],
+            [12.32873141, 45.43125834],
+            [12.3287367, 45.4313482]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-church-front-range-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 15.82,
+        "label": {
+          "en": "Santa Maria della Carità church range",
+          "it": "Corpo della chiesa di Santa Maria della Carità"
+        },
+        "note": {
+          "en": "CTRN record 2835646 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2835646 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.32974711, 45.43113869],
+            [12.32985886, 45.43086539],
+            [12.33000235, 45.43113124],
+            [12.32974711, 45.43113869]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-east-canal-range-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 15.19,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "CTRN record 2835615 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2835615 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3296089, 45.4309627],
+            [12.32934308, 45.43079043],
+            [12.32959833, 45.43078298],
+            [12.3296089, 45.4309627]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-east-inland-range-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 18.41,
+        "label": {
+          "en": "Grand Canal block east of the Carità",
+          "it": "Isolato sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "CTRN record 2835612 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2835612 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.33407038, 45.43074241],
+            [12.33367692, 45.43057388],
+            [12.33405978, 45.4305627],
+            [12.33407038, 45.43074241]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-gregorio-church-nave-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 14.88,
+        "label": {
+          "en": "San Gregorio church",
+          "it": "Chiesa di San Gregorio"
+        },
+        "note": {
+          "en": "CTRN record 2844915 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2844915 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.33572945, 45.43069393],
+            [12.33522426, 45.43079871],
+            [12.33521897, 45.43070885],
+            [12.33572945, 45.43069393]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-seminary-north-range-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 18.36,
+        "label": {
+          "en": "Seminary courtyard range",
+          "it": "Corpo a corte del Seminario"
+        },
+        "note": {
+          "en": "CTRN record 2839422 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2839422 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.33534659, 45.43070512],
+            [12.33559123, 45.43051794],
+            [12.33560183, 45.43069766],
+            [12.33534659, 45.43070512]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-seminary-east-range-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 18.84,
+        "label": {
+          "en": "Seminary courtyard range",
+          "it": "Corpo a corte del Seminario"
+        },
+        "note": {
+          "en": "CTRN record 2844945 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2844945 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3348414, 45.4308099],
+            [12.33457027, 45.43054778],
+            [12.33495843, 45.43062645],
+            [12.3348414, 45.4308099]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-lower-body-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 16.14,
+        "label": {
+          "en": "Santa Maria della Salute, church body",
+          "it": "Santa Maria della Salute, corpo della basilica"
+        },
+        "note": {
+          "en": "CTRN record 2844931 supplies the outline and the relative eaves height (gronda minus piede). The corresponding roof is visible in May 2012. Roof form and appearance are depicted from above. Persistence to Today and completeness of the survey outline are inferred.",
+          "it": "Il record CTRN 2844931 fornisce sagoma e altezza relativa in gronda (gronda meno piede). Il tetto corrispondente è visibile nel maggio 2012. Forma e aspetto del tetto sono documentati dall’alto. Persistenza fino a oggi e completezza della sagoma del rilievo sono dedotte."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ct-rn",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "ct-rn"
+        ]
+      }
+    }
+  ]
+}
