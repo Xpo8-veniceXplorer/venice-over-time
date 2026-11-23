@@ -1,19 +1,13 @@
 import OpenSeadragon from 'openseadragon'
+import woodcutControls from '../data/woodcut-controls.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
 import './print.css'
 
-// Fractions of the uncropped Cleveland impression, measured on its 3400 × 1637 proof.
-/** @type {Array<[string, string, number, number]>} */
-const measured = [
-  ['ponte-di-rialto', 'Ponte di Rialto', 1242, 628],
-  ['arsenale', 'Arsenale', 2313, 957],
-  ['piazza-san-marco', 'Piazza San Marco', 1250, 918],
-  ['campanile-di-san-marco', 'Campanile di San Marco', 1334, 934],
-  ['basilica-di-san-marco', 'Basilica di San Marco', 1448, 899],
-  ['palazzo-ducale', 'Palazzo Ducale', 1468, 945],
-  ['san-giorgio-maggiore', 'San Giorgio Maggiore', 1618, 1318],
-]
-const points = measured.map(([id, name, x, y]) => ({id, name, x: x / 3400, y: y / 1637}))
+// Fractions of the uncropped Cleveland impression.
+const { proof, points: controls } = woodcutControls
+const points = controls.filter(({ marker }) => marker).map(({ id, name, pixel: [x, y] }) => ({
+  id, name, x: x / proof.width, y: y / proof.height,
+}))
 
 const words = {
   en: {
