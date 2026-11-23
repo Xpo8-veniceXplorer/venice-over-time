@@ -90,6 +90,7 @@ export function mountMap(
   let updatingLimits = false
   let selected = state.place
   let comparison
+  let comparisonContextLost = false
   let split = state.split
   let failed = false
   let baseFailed = false
@@ -229,8 +230,10 @@ export function mountMap(
       }
     })
     map.on('webglcontextlost', () => {
-      if (map !== primary) surveyFailure()
-      else {
+      if (map !== primary) {
+        comparisonContextLost = true
+        surveyFailure()
+      } else {
         primaryContextLost = true
         status()
       }
@@ -244,6 +247,10 @@ export function mountMap(
           primary.setStyle(style(), { diff: false })
         }
         status()
+      })
+    } else {
+      map.on('webglcontextrestored', () => {
+        comparisonContextLost = false
       })
     }
   }
@@ -299,13 +306,15 @@ export function mountMap(
   }
   function configureComparison() {
     const showComparison = current.mode === 'survey' && view === 'split'
-    if (comparison && showComparison) {
+    // A lost map restores its pre-loss style, so replace it when the edition changes.
+    if (comparison && showComparison && !comparisonContextLost) {
       comparison.setStyle(historicalStyle(current), { diff: true })
       overlay.hidden = false
       return
     }
     if (comparison) comparison.remove()
     comparison = undefined
+    comparisonContextLost = false
     overlay.hidden = !showComparison
     if (showComparison) {
       try {
