@@ -1,0 +1,107 @@
+{
+  "area": "santa-croce",
+  "sources": {
+    "santa-croce-corte-canal-osm-495392834": {
+      "title": "OpenStreetMap building way 495392834, version 5, nodes 72–81 (zero-based)",
+      "url": "https://www.openstreetmap.org/way/495392834/history/5",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Selected exterior arc closed by a straight chord between the two end nodes."
+    },
+    "santa-croce-corte-canal-aima-1996": {
+      "title": "AIMA orthophoto mosaic, MASE – Geoportale Nazionale. Archived nearby Santa Croce sample: frame 127160w, August 1996.",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32&bbox=12.32320%2C45.43865%2C12.32525%2C45.44005&width=1000&height=975",
+      "rights": "Visual comparison via public WMS. Redistribution and reuse terms for derived geometry are unconfirmed."
+    },
+    "santa-croce-corte-canal-agea-2012": {
+      "title": "AGEA colour orthophoto mosaic, 2012 layer, MASE – Geoportale Nazionale",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&format=image%2Fpng&request=GetMap&layers=OI.ORTOIMMAGINI.2012.32&bbox=12.32320%2C45.43865%2C12.32525%2C45.44005&width=1000&height=975",
+      "rights": "Visual comparison via public WMS. Redistribution and reuse terms for derived geometry are unconfirmed."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "santa-croce-corte-canal-west-frontage-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Northwest frontage of Corte Canal",
+          "it": "Fronte nord-occidentale di Corte Canal"
+        },
+        "note": {
+          "en": "Two adjoining roof ranges on Corte Canal are visible in the AIMA and 2012 AGEA orthophotos. The nearby AIMA flight-index sample is dated August 1996. Continuity to 17 September 1997 is inferred. The OpenStreetMap outline approximates the ground footprint. A straight line closes the group at its northeast end. Wall heights, façade details and the exact ground outline in 1997 remain unverified.",
+          "it": "Due corpi di fabbrica contigui su Corte Canal sono visibili nelle ortofoto AIMA e nella ripresa AGEA del 2012. L’indice AIMA indica un volo dell’agosto 1996 in un punto vicino. La continuità fino al 17 settembre 1997 è dedotta dal confronto. Il perimetro di OpenStreetMap approssima l’impronta a terra. Un segmento rettilineo chiude il gruppo a nord-est. Le altezze dei muri, i dettagli delle facciate e il perimetro esatto a terra nel 1997 restano da verificare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "santa-croce-corte-canal-osm-495392834",
+          "santa-croce-corte-canal-aima-1996",
+          "santa-croce-corte-canal-agea-2012"
+        ],
+        "geometrySourceIds": [
+          "santa-croce-corte-canal-osm-495392834"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3239772,
+              45.4393179
+            ],
+            [
+              12.3239328,
+              45.4393544
+            ],
+            [
+              12.3238725,
+              45.439317
+            ],
+            [
+              12.3238503,
+              45.4393347
+            ],
+            [
+              12.3237407,
+              45.4392664
+            ],
+            [
+              12.3237601,
+              45.4392494
+            ],
+            [
+              12.3236804,
+              45.4391998
+            ],
+            [
+              12.3237227,
+              45.4391627
+            ],
+            [
+              12.3238063,
+              45.4392133
+            ],
+            [
+              12.3239168,
+              45.4392807
+            ],
+            [
+              12.3239772,
+              45.4393179
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

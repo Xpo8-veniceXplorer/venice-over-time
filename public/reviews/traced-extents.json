@@ -8,7 +8,7 @@
     "giudecca.geojson": "002d8c94bbf741084400121d2cc8159d15eaf6540b63c1c0a1d1ce5cf67cc6c0",
     "san-marco.geojson": "cb1c6dae7b8ac1184959ff0d08f504a9ba24d95b5ba226f8d8b17556a1498709",
     "san-polo.geojson": "fc250daa81876f9b74bf532777d8eb776903ef7cd3520b225de85969027f0b70",
-    "santa-croce.geojson": "5522775af22bbca05481587d1bab8f56613d2e1bd483c824fd120710bfb6f7a3"
+    "santa-croce.geojson": "c451a26b394a76b723c95777f86fbe3c6083289d59ea54f8f1c46247f1bf7541"
   },
   "rows": [
     {
@@ -566,13 +566,13 @@
     {
       "area": "santa-croce",
       "edition": "1997",
-      "candidates": 3,
+      "candidates": 4,
       "buildingCandidates": 2,
-      "blockCandidates": 0,
-      "tracedM2": 143600,
+      "blockCandidates": 1,
+      "tracedM2": 143769,
       "modernAreaM2": 964625,
-      "tracedInsideModernAreaM2": 130798,
-      "modernAreaWithoutTracingsM2": 833827,
+      "tracedInsideModernAreaM2": 130967,
+      "modernAreaWithoutTracingsM2": 833657,
       "tracedOutsideModernAreaM2": 12802
     },
     {
