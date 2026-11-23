@@ -36,6 +36,11 @@
       "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
       "rights": "Public domain according to the scan record."
     },
+    "fregnan-archive": {
+      "title": "Francesco Maranelli, Reading and Building Venice, 1984, figs. 2, 12–13 and 16 (IUAV Archivio Progetti)",
+      "url": "https://scindeks-clanci.ceon.rs/data/pdf/1821-3952/2023/1821-39522303370M.pdf",
+      "rights": "Linked scholarly comparison. Project drawings and photographs credited to Archivio Progetti IUAV."
+    },
     "landsat-1997": {
       "title": "USGS Landsat 5 TM, LT05_L2SP_191029_19970917_02_T1, 17 September 1997",
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
@@ -843,6 +848,7 @@
         },
         "sourceIds": [
           "landsat-1997",
+          "fregnan-archive",
           "sacca-fisola-history"
         ]
       }
