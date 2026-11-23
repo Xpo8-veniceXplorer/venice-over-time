@@ -42,6 +42,47 @@ const grades = {
   date: 'C',
 }
 
+// Record-level 421 corrections from the historical editor recheck.
+const terrain421Grades = {
+  '421-adriatic-1': { date: 'D' },
+  '421-ammiana-1': { date: 'D' },
+  '421-costanziaco-1': { date: 'D' },
+  '421-costanziaco-la-cura-1': { date: 'D' },
+  '421-east-barrier-1': { date: 'D' },
+  '421-lagoon-1': { date: 'D' },
+  '421-lagoon-2': { date: 'D' },
+  '421-lagoon-3': { date: 'D' },
+  '421-lagoon-4': { date: 'D' },
+  '421-lagoon-5': { date: 'D' },
+  '421-landward-marsh-1': { date: 'D' },
+  '421-landward-marsh-2': { date: 'D' },
+  '421-landward-marsh-3': { date: 'D' },
+  '421-lido-barrier-1': { date: 'D' },
+  '421-lido-barrier-2': { date: 'D' },
+  '421-mainland-1': { date: 'D' },
+  '421-malamocco-inlet-1': { position: 'D', date: 'D' },
+  '421-murano-flats-1': { date: 'D' },
+  '421-northern-margin-1': { date: 'D' },
+  '421-san-francesco-marsh-1': { date: 'D' },
+  '421-san-nicolo-inlet-1': { position: 'D', date: 'D' },
+  '421-sant-erasmo-1': { date: 'D' },
+  '421-sant-erasmo-2': { date: 'D' },
+  '421-sant-erasmo-inlet-1': { position: 'D', date: 'D' },
+  '421-sant-erasmo-inlet-2': { position: 'D', date: 'D' },
+  '421-sile-inflow-1': { position: 'D', date: 'D' },
+  '421-torcello-channel-1': { position: 'D', date: 'D' },
+  '421-torcello-delta-1': { date: 'D' },
+  '421-torcello-delta-2': { date: 'D' },
+  '421-torcello-shore-1': { date: 'D' },
+  '421-treporti-flats-1': { date: 'D' },
+  '421-western-flats-1': { date: 'D' },
+  '421-western-flats-2': { date: 'D' },
+  '421-western-flats-3': { date: 'D' },
+  '421-western-flats-4': { date: 'D' },
+  '421-western-flats-5': { date: 'D' },
+  '421-western-flats-6': { date: 'D' },
+}
+
 const rivoalto421Zones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
@@ -74,14 +115,16 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto421 && rivoalto421ChannelLabels[properties.zone]
       const olivolo421 = rivoalto421 && properties.zone === 'olivolo'
       const featureGrades = rivoalto421 ? { ...grades, position: channelLabel ? 'D' : 'C', date: 'D' }
-        : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : grades
+        : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : {}) }
       return {
         type: 'Feature',
         id: properties.id,
         geometry: { type: 'Polygon', coordinates: geometry.coordinates },
         properties: {
           ...properties,
-          label: channelLabel || properties.label,
+          label: eraId === '421' && properties.id === '421-san-nicolo-inlet-1'
+            ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
+            : channelLabel || properties.label,
           sourceIds: olivolo421 ? [...properties.sourceIds, 'fortiOlivolo'] : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
