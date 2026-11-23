@@ -208,16 +208,37 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   expect(params.get('cam')).toBe(camera)
 })
 
-test('the districts sharing Rialto can inspect both banks from the same camera', async ({page}) => {
+test('Accademia has two district approaches and Rialto has a shared landmark route', async ({page}) => {
   await page.goto('/?era=1846&view=3d')
+  const inspect = page.locator('[data-review]')
+  const city = page.locator('#geography')
   async function boundary(area) {
-    await page.locator('[data-review]').click()
-    await page.getByText('District coverage ·', {exact:false}).first().click()
+    await inspect.click()
+    await page.locator('#district-coverage summary').first().click()
     await page.locator('[data-district="' + area + '"][data-approach="boundary"]').click()
-    await expect(page.locator('#geography')).toHaveAttribute('aria-busy','false')
+    await expect(city).toHaveAttribute('aria-busy','false')
+    return new URL(page.url()).searchParams
+  }
+  async function rialtoRoute() {
+    await inspect.click()
+    await page.locator('#route-form select').selectOption('ponte-di-rialto')
+    await page.locator('#route-form button').click()
+    await expect(city).toHaveAttribute('aria-busy','false')
     return new URL(page.url()).searchParams.get('cam')
   }
-  const west = await boundary('san-polo')
-  await page.locator('#date').selectOption('c1729')
-  expect(await boundary('san-marco')).toBe(west)
+
+  const sanPolo = await boundary('san-polo')
+  expect(sanPolo.get('place')).toBe('ponte-di-rialto')
+  const sharedRialto = await rialtoRoute()
+  const sanMarco = await boundary('san-marco')
+  expect(sanMarco.get('place')).toBe('ponte-dell-accademia')
+  expect(await rialtoRoute()).toBe(sharedRialto)
+  const dorsoduro = await boundary('dorsoduro')
+  expect(dorsoduro.get('place')).toBe('ponte-dell-accademia')
+  expect(sanMarco.get('cam')).not.toBe(dorsoduro.get('cam'))
+
+  await page.locator('#date').selectOption('today')
+  expect((await boundary('san-marco')).get('cam')).toBe(sanMarco.get('cam'))
+  expect((await boundary('dorsoduro')).get('cam')).toBe(dorsoduro.get('cam'))
+  await expect(page.locator('#map-status')).toBeHidden()
 })
