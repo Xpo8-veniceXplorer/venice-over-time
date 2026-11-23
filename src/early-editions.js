@@ -18,7 +18,7 @@ const sources = {
   metamauco: citation('Calaon · Archaeology of Metamauco', 'Calaon · Archeologia di Metamauco', 'https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf'),
   rivers: citation('D’Alpaos · Evolution of the Venetian lagoon', 'D’Alpaos · Evoluzione della laguna di Venezia', 'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf'),
   dorigo: citation('Dorigo · Medieval buildings and documentary evidence', 'Dorigo · Edifici medievali e fonti documentarie', 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/'),
-  paolino: citation('Biblioteca Marciana · Fra Paolino’s plan', 'Biblioteca Marciana · Pianta di fra Paolino', 'https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro'),
+  paolino: citation('Biblioteca Marciana · Fra Paolino’s plan, fol. 7r', 'Biblioteca Marciana · Pianta di fra Paolino, c. 7r', 'https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.243.14917&mode=all&teca=marciana'),
   citta: citation('Schulz · The early topography of Venice', 'Schulz · La topografia delle origini di Venezia', 'https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf'),
 }
 
