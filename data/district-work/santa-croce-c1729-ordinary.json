@@ -1,0 +1,256 @@
+{
+  "area": "santa-croce",
+  "sources": {
+    "ughi-c1729-santa-croce-blocks": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729, Library of Congress 2006629148",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress, Geography and Map Division, World Digital Library. No known restrictions."
+    },
+    "epfl-1808-santa-croce-block-controls": {
+      "title": "Venice Napoleonic land register of 1808, EPFL vector geometries",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan. Used for control coordinates and later spatial comparison."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "santa-croce-salizada-ca-giusto-block-c1729",
+        "label": {
+          "en": "Block by Salizada di Ca Giusto",
+          "it": "Isolato presso la Salizada di Ca Giusto"
+        },
+        "note": {
+          "en": "Ughi depicts a discrete block between the western branch of Rio di San Giovanni Decollato, its main channel and the hatched lane to the south. Salizada di Ca Giusto runs along the west edge. The 1808 register supplies approximate registration controls and shows the site of the western branch as land. About 3% of the trace overlaps the main channel mapped in 1808. Part of the outline lies beyond the control points. Two nearby checks differ by 8–15 m and the western check at Rio Marin by 40 m.",
+          "it": "Ughi raffigura un isolato distinto tra il ramo occidentale del rio di San Giovanni Decollato, il suo corso principale e la calle tratteggiata a sud. La salizada di Ca Giusto segue il lato ovest. Il catasto del 1808 fornisce punti di riferimento per l’allineamento approssimativo e indica come terreno emerso l’area del ramo occidentale. Circa il 3% dell’area tracciata ricade nel corso principale cartografato nel 1808. Parte del contorno si estende oltre i punti di controllo. Gli scarti sono di 8–15 m nei due riscontri vicini e di 40 m presso il rio Marin, più a ovest."
+        },
+        "kind": "block",
+        "first": 1,
+        "last": 1,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729-santa-croce-blocks",
+          "epfl-1808-santa-croce-block-controls"
+        ],
+        "geometrySourceIds": [
+          "ughi-c1729-santa-croce-blocks",
+          "epfl-1808-santa-croce-block-controls"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32650108,
+              45.44091741
+            ],
+            [
+              12.32643986,
+              45.44060904
+            ],
+            [
+              12.32707052,
+              45.44057994
+            ],
+            [
+              12.32711113,
+              45.44073539
+            ],
+            [
+              12.32693555,
+              45.44076952
+            ],
+            [
+              12.3269544,
+              45.44082163
+            ],
+            [
+              12.32702378,
+              45.44081336
+            ],
+            [
+              12.32702025,
+              45.44077931
+            ],
+            [
+              12.32713967,
+              45.44076783
+            ],
+            [
+              12.32716469,
+              45.44087953
+            ],
+            [
+              12.32687358,
+              45.44091632
+            ],
+            [
+              12.32680358,
+              45.44094177
+            ],
+            [
+              12.32650108,
+              45.44091741
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "santa-croce-ruga-vecchia-block-c1729",
+        "label": {
+          "en": "Block north of Ruga Vecchia",
+          "it": "Isolato a nord di ruga Vecchia"
+        },
+        "note": {
+          "en": "Ughi depicts a discrete block on the north side of Ruga Vecchia and west of Rio di San Giovanni Decollato. About 5% of the outline overlaps water mapped in 1808. Part of the outline lies beyond the control points. Two nearby checks differ by 8–15 m and the western check at Rio Marin by 40 m.",
+          "it": "Ughi raffigura un isolato distinto sul lato nord di ruga Vecchia e a ovest del rio di San Giovanni Decollato. Circa il 5% dell’area tracciata si sovrappone ad acque cartografate nel 1808. Parte del contorno si estende oltre i punti di controllo. Gli scarti sono di 8–15 m nei due riscontri vicini e di 40 m presso il rio Marin, più a ovest."
+        },
+        "kind": "block",
+        "first": 1,
+        "last": 1,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729-santa-croce-blocks",
+          "epfl-1808-santa-croce-block-controls"
+        ],
+        "geometrySourceIds": [
+          "ughi-c1729-santa-croce-blocks",
+          "epfl-1808-santa-croce-block-controls"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32623098,
+              45.44061104
+            ],
+            [
+              12.32620549,
+              45.44032989
+            ],
+            [
+              12.32698866,
+              45.44029099
+            ],
+            [
+              12.32705847,
+              45.44054073
+            ],
+            [
+              12.32640279,
+              45.44057143
+            ],
+            [
+              12.32638486,
+              45.44060686
+            ],
+            [
+              12.32623098,
+              45.44061104
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "santa-croce-ruga-bella-block-c1729",
+        "label": {
+          "en": "Block between Ruga Vecchia and Ruga Bella",
+          "it": "Isolato fra ruga Vecchia e ruga Bella"
+        },
+        "note": {
+          "en": "Ughi depicts a separate block between Ruga Vecchia and Ruga Bella. Its western inset follows the engraved turn toward Campo dei Tedeschi. About 7% of the outline overlaps water mapped in 1808. Part of the outline lies beyond the control points. Two nearby checks differ by 8–15 m and the western check at Rio Marin by 40 m.",
+          "it": "Ughi raffigura un isolato distinto fra ruga Vecchia e ruga Bella. La rientranza a ovest segue la svolta incisa verso campo dei Tedeschi. Circa il 7% dell’area tracciata si sovrappone ad acque cartografate nel 1808. Parte del contorno si estende oltre i punti di controllo. Gli scarti sono di 8–15 m nei due riscontri vicini e di 40 m presso il rio Marin, più a ovest."
+        },
+        "kind": "block",
+        "first": 1,
+        "last": 1,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729-santa-croce-blocks",
+          "epfl-1808-santa-croce-block-controls"
+        ],
+        "geometrySourceIds": [
+          "ughi-c1729-santa-croce-blocks",
+          "epfl-1808-santa-croce-block-controls"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32622103,
+              45.44029462
+            ],
+            [
+              12.32619404,
+              45.44021923
+            ],
+            [
+              12.32615315,
+              45.44021043
+            ],
+            [
+              12.32614007,
+              45.44015224
+            ],
+            [
+              12.3262495,
+              45.44013949
+            ],
+            [
+              12.32624275,
+              45.44009232
+            ],
+            [
+              12.32693406,
+              45.44004409
+            ],
+            [
+              12.32698844,
+              45.44026054
+            ],
+            [
+              12.32622103,
+              45.44029462
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
