@@ -5,7 +5,7 @@
     "cannaregio.geojson": "3f3dfedda63f7865ca208ee9ad72d32e02a4cd2956b851cc3db619095232064d",
     "castello.geojson": "3422a915aa30d6db7972d5dec754e9fc5b41634d4ab2ab8ba424a26ec935c70d",
     "dorsoduro.geojson": "12976a0617dee881b8b3f21e035ae0b8c7c09f748724c689561b7f330f8d6832",
-    "giudecca.geojson": "45f313b4ecd067c78c7a40953e71e11e77f57cfccaa710daf1d6c563eed4855e",
+    "giudecca.geojson": "2f04bddfa434a71f5581deded38b7311813fc1c23bb00b96f8736b34f6a15085",
     "san-marco.geojson": "ac7f48b3f909ec2fe9cf334e82d4d8441f7db24213d1f251a35c7ce36aec8571",
     "san-polo.geojson": "ab9912e5ad15b1a430cc6a8d49f934b34d5c4c8f4186f83d2380724eaf2fb4c5",
     "santa-croce.geojson": "35de45304152a8516d8fc8a04ad030981aba0031ae5608192ff8c04b252c112e"
@@ -638,14 +638,14 @@
     {
       "area": "giudecca",
       "edition": "c1886",
-      "candidates": 4,
+      "candidates": 5,
       "buildingCandidates": 0,
-      "blockCandidates": 0,
-      "tracedM2": 152410,
+      "blockCandidates": 1,
+      "tracedM2": 152759,
       "modernAreaM2": 864650,
-      "tracedInsideModernAreaM2": 140839,
-      "modernAreaWithoutTracingsM2": 723811,
-      "tracedOutsideModernAreaM2": 11571
+      "tracedInsideModernAreaM2": 141148,
+      "modernAreaWithoutTracingsM2": 723502,
+      "tracedOutsideModernAreaM2": 11611
     },
     {
       "area": "giudecca",

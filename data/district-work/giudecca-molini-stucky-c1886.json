@@ -1,0 +1,139 @@
+{
+  "area": "giudecca",
+  "sources": {
+    "wagner-debes-c1886": {
+      "title": "Wagner & Debes, Venezia (c. 1886), Library of Congress 2001620482, grid B7",
+      "url": "https://www.loc.gov/item/2001620482/",
+      "rights": "World Digital Library. The Library of Congress records no known restrictions."
+    },
+    "osm-giudecca-controls": {
+      "title": "OpenStreetMap Giudecca bridge and church reference features",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "gazzetta-stucky-1883-01-20": {
+      "title": "Gazzetta di Venezia, 20 January 1883, no. 19, p. 2, “Molino a vapore alla Giudecca”",
+      "url": "https://archive.org/details/GV1883-01/page/n74/mode/1up",
+      "rights": "1883 newspaper text is public domain. Source-page scans used for inspection.",
+      "rightsIt": "Testo del giornale del 1883 di pubblico dominio. Scansioni delle pagine consultate per il confronto."
+    },
+    "gazzetta-stucky-1883-08-12": {
+      "title": "Gazzetta di Venezia, 12 August 1883, no. 214, p. 2, “Furto”",
+      "url": "https://archive.org/details/GV1883-08/page/n45/mode/1up",
+      "rights": "1883 newspaper text is public domain. Source-page scans used for inspection.",
+      "rightsIt": "Testo del giornale del 1883 di pubblico dominio. Scansioni delle pagine consultate per il confronto."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3194234,
+              45.4283806
+            ],
+            [
+              12.3199079,
+              45.4284141
+            ],
+            [
+              12.3205152,
+              45.4282725
+            ],
+            [
+              12.320088,
+              45.4274468
+            ],
+            [
+              12.3190426,
+              45.4276948
+            ],
+            [
+              12.319099,
+              45.4278274
+            ],
+            [
+              12.319507,
+              45.4277428
+            ],
+            [
+              12.3196768,
+              45.4281185
+            ],
+            [
+              12.319616,
+              45.4281841
+            ],
+            [
+              12.3195372,
+              45.4281614
+            ],
+            [
+              12.3193681,
+              45.4281967
+            ],
+            [
+              12.3194234,
+              45.4283806
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-molini-stucky-block-c1886",
+        "edition": "c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Molini Stucky, mapped block c. 1886",
+          "it": "Molini Stucky, isolato in pianta, 1886 circa"
+        },
+        "note": {
+          "en": "The guidebook labels this hatched range “Molini Stucky”. Two 1883 reports document construction of the steam mill at San Biagio. The mapped perimeter may include earlier ranges. Building divisions, materials, roof and heights remain uncertain. The ordinary scene’s walls and roofs overlap this tracing. Their shapes have yet to be identified with the early mill.",
+          "it": "La guida indica «Molini Stucky» sul tratteggio. Due notizie del 1883 documentano la costruzione del mulino a vapore a San Biagio. Il perimetro può includere corpi precedenti. Restano incerte la suddivisione in edifici, le finiture, le coperture e le altezze. I muri e i tetti della scena ordinaria si sovrappongono al tracciato. La loro corrispondenza con il primo mulino resta da verificare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-giudecca-controls",
+          "gazzetta-stucky-1883-01-20",
+          "gazzetta-stucky-1883-08-12"
+        ],
+        "geometrySourceIds": [
+          "wagner-debes-c1886",
+          "osm-giudecca-controls"
+        ],
+        "attributeSourceIds": {
+          "position": [
+            "wagner-debes-c1886",
+            "osm-giudecca-controls"
+          ],
+          "footprint": [
+            "wagner-debes-c1886"
+          ],
+          "height": [],
+          "roof": [],
+          "appearance": [],
+          "date": [
+            "wagner-debes-c1886",
+            "gazzetta-stucky-1883-01-20",
+            "gazzetta-stucky-1883-08-12"
+          ]
+        },
+        "recommendedUse": "flat-district-trace"
+      }
+    }
+  ]
+}
