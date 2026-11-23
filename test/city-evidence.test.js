@@ -167,3 +167,17 @@ test('the two Riva piers cite their mosaic crop and distinguish nearby flight da
     assert.ok(urls.some(url => url.hostname === 'www.openstreetmap.org'))
   }
 })
+
+test('district release requires the sample audit and a reviewer independent of the producers', async () => {
+  const { areaReview } = await import('../src/area-review.js')
+  const passed = (reviewer) => ({ reviewer, status: 'passed', date: '2026-11-23', record: 'district report' })
+  const batch = { research: passed('researcher'), artist: passed('artist'), editor: passed('editor') }
+  assert.equal(areaReview('san-polo', '1846', batch).status, 'open')
+  const independent = passed('other reviewer')
+  const checked = areaReview('san-polo', '1846', { ...batch, independent })
+  assert.equal(checked.status, 'reviewed')
+  assert.equal(checked.review.italian.status, 'pending')
+  assert.equal(checked.review.specialist.status, 'pending')
+  assert.throws(() => areaReview('san-polo', '1846', { ...batch, independent: passed('Artist') }), /independent reviewer/)
+  assert.equal(areaReview('san-polo', '1846', { research: batch.research, artist: batch.artist, independent }).status, 'open')
+})

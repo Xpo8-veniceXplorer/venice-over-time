@@ -1,4 +1,5 @@
-import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
+import { areaReview } from './area-review.js'
+export { reviewStages } from './area-review.js'
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
@@ -133,20 +134,6 @@ const candidateIds = [
   ['mase-orthophoto-1994-1998', 'veneto-1999-strip45', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
 ]
 
-// Published attestations are empty until review records are supplied. Pending
-// material remains visible in every row of the public inventory.
-export const reviewStages = ['research', 'artist', 'editor', 'specialist', 'italian']
-function documentedReview(record) {
-  if (!record) return pendingReview()
-  if (!['passed', 'corrections-required'].includes(record.status) ||
-    ![record.reviewer, record.record].every(field => typeof field === 'string' && field.trim()) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || !Number.isFinite(Date.parse(record.date)) ||
-    new Date(record.date).toISOString().slice(0,10) !== record.date) {
-    throw new Error('A review decision requires its reviewer, date and evidence record')
-  }
-  return record
-}
-const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
 export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
   evidenceEditionIds.map((eraId, index) => {
     const geometry = featureEvidence(eraId, 'ordinary-building')
@@ -159,11 +146,9 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
-    const recorded = reviewRecords[`${areaId}/${eraId}`]
-    const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
     return {
       area: name, areaId, eraId, extent, owner: name,
-      status: Object.values(review).every(({ status }) => status === 'passed') ? 'reviewed' : 'open',
+      ...areaReview(areaId, eraId),
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
@@ -173,7 +158,6 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
-      review,
     }
   }))
 
