@@ -49,7 +49,7 @@ function historicalStyle(era) {
 
 export function mountMap(
   host,
-  { state, era, places, onSelect, onCamera, onStatus, locale, cityLayers },
+  { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, cityLayers },
 ) {
   const base = document.createElement('div')
   const overlay = document.createElement('div')
@@ -59,6 +59,7 @@ export function mountMap(
   pins.className = 'pins'
   host.replaceChildren(base, overlay, pins)
   let view = state.view
+  let inspection = state.inspection
   let current = era
   let selected = state.place
   let comparison
@@ -67,7 +68,9 @@ export function mountMap(
   let baseFailed = false
   let primaryContextLost = false
   let pendingStyle = false
-  const style = () => cityLayers ? cityLayers.cityStyle(current) :
+  const style = () => cityLayers ? cityLayers.cityStyle(current, {
+    cadastre: inspection === 'cadastre', grade: inspection === 'cadastre' ? '' : inspection,
+  }) :
     view === 'historic' ? historicalStyle(current) : modernStyle()
   const options = {
     ...state.camera,
@@ -97,15 +100,24 @@ export function mountMap(
   if (cityLayers) {
     host.setAttribute('aria-busy', 'true')
     primary.on('style.load', () => {
-      if (!primary.getLayer('reconstruction-engraving')) {
+      if (inspection !== 'cadastre' && !primary.getLayer('reconstruction-engraving')) {
         try {
-          primary.addLayer(cityLayers.createEngravingLayer(current.id))
+          primary.addLayer(cityLayers.createEngravingLayer(current.id, inspection))
         } catch (error) {
           console.error(error)
           baseFailed = true
           status()
         }
       }
+    })
+    primary.on('click', event => {
+      if (!inspection || !primary.isStyleLoaded()) return
+      const layers = (inspection === 'cadastre'
+        ? ['cadastre-fill']
+        : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
+      ).filter(id => primary.getLayer(id))
+      const feature = primary.queryRenderedFeatures(event.point, { layers })[0]
+      if (feature) onInspect(feature.layer.id, feature.properties)
     })
     primary.on('idle', () => host.setAttribute('aria-busy', 'false'))
   }
@@ -264,10 +276,12 @@ export function mountMap(
     update(next, nextEra) {
       const previous = view
       const eraChanged = current.id !== nextEra.id
+      const inspectionChanged = inspection !== next.inspection
+      inspection = next.inspection
       view = next.view
       current = nextEra
       selected = next.place
-      if (previous !== view || eraChanged) {
+      if (previous !== view || eraChanged || inspectionChanged) {
         failed = false
         if (cityLayers || view === 'historic' || previous === 'historic') {
           removeEngraving()

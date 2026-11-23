@@ -1,5 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
+import { evidenceGrade } from './city-evidence.js'
+import { gradeColors } from './review-style.js'
 import { landmarkModels } from './city-landmarks.js'
 import { attachRoofscape } from './roofscape.js'
 
@@ -36,8 +38,8 @@ function engrave(/** @type {THREE.MeshStandardMaterial} */ material) {
   }
 }
 
-/** @param {string} eraId @returns {import('maplibre-gl').CustomLayerInterface} */
-export function createEngravingLayer(eraId) {
+/** @param {string} eraId @param {string} [grade] @returns {import('maplibre-gl').CustomLayerInterface} */
+export function createEngravingLayer(eraId, grade = '') {
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -64,7 +66,7 @@ export function createEngravingLayer(eraId) {
       const ink = new THREE.LineBasicMaterial({ color: '#46352b' })
       /** @type {Set<THREE.MeshStandardMaterial>} */
       const engravedMaterials = new Set()
-      for (const { coordinate, bearing, model } of landmarks) {
+      for (const { id, coordinate, bearing, model } of landmarks) {
         const anchor = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
         model.position.set((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale, 0)
         model.rotation.z = -THREE.MathUtils.degToRad(bearing)
@@ -79,7 +81,8 @@ export function createEngravingLayer(eraId) {
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
             if (material instanceof THREE.MeshStandardMaterial && !engravedMaterials.has(material)) {
-              engrave(material)
+              if (grade) material.color.set(gradeColors[evidenceGrade(eraId, id, grade)])
+              else engrave(material)
               engravedMaterials.add(material)
             }
           }
@@ -97,7 +100,7 @@ export function createEngravingLayer(eraId) {
 
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
-      disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave)
+      if (!grade) disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave)
       map.triggerRepaint()
     },
     render(gl, { defaultProjectionData, projectionMatrix }) {

@@ -64,6 +64,7 @@ export function shell(locale) {
         <div id="camera-menu">${tool('in', 'plus')}${tool('out', 'minus')}${tool('left', 'turnl')}${tool('right', 'turnr')}${tool('up', 'tiltu')}${tool('down', 'tiltd')}${tool('flat', 'flat')}${tool('fit', 'near')}</div>
         <button data-camera="north" class="compass" aria-label="${t.north}" title="${t.north}"><b>N</b><i></i></button><output id="angles"></output></div>
       <aside id="detail" class="card"><button id="peek" aria-expanded="false"></button><div id="story"></div></aside>
+      <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
       <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit"><span>${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></div>
     </main>

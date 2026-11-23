@@ -1,0 +1,96 @@
+import { escape as h } from './template.js'
+import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
+import { cadastre1808 } from './cadastre-1808.js'
+import { gradeColors } from './review-style.js'
+import { reviewRoute } from './review-cameras.js'
+
+const words = {
+  en: {
+    title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
+    attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
+    grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades',
+    lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction',
+    sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
+    approvals: 'Specialist review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
+    route: 'Follow the Grand Canal and lagoon', go: 'Go to view', record: 'Feature record',
+    inspector: 'Select a parcel to read its record. The 1808 survey is visible at zoom 14 and closer.',
+    evidence: 'Inspect a building or water feature on the map for its record.',
+    candidate: 'Sources awaiting verification', survey: 'Values from the regional survey in metres (base / eaves / height)',
+    parcel: 'Parcel', reviewOrbit: 'Measure a rooftop orbit', benchmarks: 'Performance',
+  },
+  it: {
+    title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
+    attrs: ['Posizione', 'Pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
+    grades: ['Misurato', 'Raffigurato', 'Dedotto', 'Provvisorio'], legend: 'Gradi di evidenza',
+    lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca',
+    sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
+    approvals: 'Revisione specialistica', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
+    route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
+    inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
+    evidence: 'Seleziona un edificio o un elemento idrografico sulla mappa per leggerne la scheda.',
+    candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (base / gronda / altezza)',
+    parcel: 'Particella', reviewOrbit: 'Misura un’orbita sui tetti', benchmarks: 'Prestazioni',
+  },
+}
+export const reviewWords = locale => words[locale]
+
+function sourceLinks(ids, locale) {
+  return ids.map(id => {
+    const s = evidenceSources[id]
+    return `<li><a href="${h(s.url)}" target="_blank" rel="noopener">${h(s.title[locale])}</a> · ${h(s.rights[locale])}</li>`
+  }).join('')
+}
+
+export function gradeLegend(locale) {
+  return Object.entries(gradeColors).map(([grade, color], index) =>
+    `<span class="grade-key"><i style="background:${color}" aria-hidden="true"></i>${grade} · ${h(words[locale].grades[index])}</span>`).join('')
+}
+
+export function attributeName(attribute, locale) {
+  return words[locale].attrs[evidenceAttributes.indexOf(attribute)]
+}
+
+export function cadastreCredit() {
+  return `<a href="${cadastre1808.doi}">${h(cadastre1808.credit)}</a> · <a href="${cadastre1808.license}">CC BY 4.0</a>`
+}
+
+export function featureCard(eraId, featureId, locale, properties = {}) {
+  const t = words[locale]
+  const f = featureEvidence(eraId, featureId)
+  if (!f) return ''
+  return `<h3>${h(f.form[locale])}</h3>
+    <p>${h(f.note[locale])}</p>
+    <p class="record-id">${h(eraId)} / ${h(properties.id || f.id)}</p>
+    ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
+    <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
+      const grade = attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade
+      const attrSources = properties.height_source_id && attr === 'height' ? [properties.height_source] : f.attributes[attr].sourceIds
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
+    }).join('')}</dl>
+    ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
+      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
+    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(f.sourceIds, locale)}</ul></details>`
+}
+
+export function reviewPanel(era, place, places, inspection, locale) {
+  const t = words[locale]
+  const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
+  const rows = coverageRows.filter(row => row.eraId === era.id)
+  return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
+    <form id="inspection-form"><label>${h(t.style)} <select name="inspection">
+      ${choice('', t.engraved)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}</select></label>
+      <button class="notes">${h(t.apply)}</button></form>
+    <p class="grade-legend">${gradeLegend(locale)}</p>
+    ${featureCard(era.id, place.id, locale)}
+    <details><summary>${h(t.coverage)} · ${h(era.label)}</summary>${rows.map(row =>
+      `<section><h4>${h(row.area)}</h4><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>
+        <p>${h(t.approvals)} · ${h(row.review.specialist.status === 'pending' ? t.pending : row.review.specialist.status)}</p>
+        <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
+        ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
+    <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
+      `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
+    <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {
+      const stop = places.find(p => p.id === id)
+      return `<option value="${h(id)}"${id === place.id ? ' selected' : ''}>${h(stop.name)}</option>`
+    }).join('')}</select></label><button class="notes">${h(t.go)}</button></form></div>`
+}

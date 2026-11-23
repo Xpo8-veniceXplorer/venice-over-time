@@ -59,6 +59,8 @@ export function readState(search, eras, places) {
     place: place.id,
     view,
     camera,
+    inspection: view === '3d' && ['position', 'footprint', 'height', 'roof', 'appearance', 'date', 'cadastre'].includes(params.get('inspect'))
+      ? params.get('inspect') : '',
     split: Number.isFinite(split) ? Math.min(95, Math.max(5, split)) : 52,
   }
 }
@@ -77,6 +79,8 @@ export function stateURL(state, href) {
       (((bearing % 360) + 360) % 360).toFixed(1),
     ].join(','),
   )
+  if (state.view === '3d' && state.inspection) url.searchParams.set('inspect', state.inspection)
+  else url.searchParams.delete('inspect')
   if (state.view === 'split')
     url.searchParams.set('split', String(Math.round(state.split)))
   else url.searchParams.delete('split')

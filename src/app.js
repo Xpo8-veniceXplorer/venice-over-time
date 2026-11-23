@@ -5,10 +5,13 @@ import { editions, places, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { editionView, readState, stateURL } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
+import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords } from './review-reader.js'
+import { reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 
 const locale = document.documentElement.lang
 const t = copy[locale]
+const rt = reviewWords(locale)
 const eras = editions(locale)
 const $ = (id) => document.getElementById(id)
 const nextControl = /** @type {HTMLButtonElement} */ ($('next'))
@@ -102,7 +105,7 @@ function renderStory() {
     <section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
-      <div class="model-actions"><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-era="today">${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
+      <div class="model-actions"><button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-era="today">${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }
@@ -189,6 +192,14 @@ async function renderMap() {
         cityLayers,
         onSelect: selectPlace,
         onStatus: mapStatus,
+        onInspect(layer, properties) {
+          const featureId = layer === 'city-buildings' ? 'ordinary-building' :
+            layer === 'city-water' ? 'modern-water' : properties.id
+          $('dialog-content').innerHTML = layer === 'cadastre-fill'
+            ? `<h2>${h(rt.cadastre)}</h2><p>${h(rt.parcel)} · ${h(properties.parcel || properties.id)}</p><p>${h(properties.parish || '')}</p><p>${cadastreCredit()}</p>`
+            : `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
+          infoControl.showModal()
+        },
         onCamera(camera, end) {
           if (ignoreMove) return
           state.camera = camera
@@ -244,6 +255,11 @@ function refresh() {
   }
   $('survey-credit').title =
     (locale === 'it' ? era.accuracyIt : era.accuracy) || era.title
+  const inspect = city && state.inspection
+  $('review-key').hidden = !inspect
+  if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
+    ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
+    : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>`
   divider(state.split)
   renderStory()
   placeList()
@@ -311,6 +327,15 @@ document.addEventListener('click', (event) => {
   if (button.dataset.camera === 'fit')
     return map?.move({ center: state.view === '3d' ? sceneLocation(findPlace()) : findPlace().coordinate })
   if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.hasAttribute('data-review')) {
+    $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+    infoControl.showModal()
+    return
+  }
+  if (button.dataset.approach) {
+    showApproach(findPlace(), button.dataset.approach)
+    return
+  }
   if (button.hasAttribute('data-info')) return info()
   if (button.hasAttribute('data-retry')) {
     if (map?.retrySurvey()) return
@@ -323,6 +348,34 @@ document.addEventListener('click', (event) => {
   if (button.classList.contains('mobile-close')) {
     setList(false)
     $('places-toggle').focus()
+  }
+})
+function showApproach(place, approach) {
+  infoControl.close()
+  state.place = place.id
+  state.camera = reviewCamera(place, approach)
+  ignoreMove = true
+  map?.move(state.camera)
+  ignoreMove = false
+  setSheet(false)
+  record(true)
+  refresh()
+}
+infoControl.addEventListener('submit', (event) => {
+  const form = event.target
+  if (!(form instanceof HTMLFormElement)) return
+  event.preventDefault()
+  const fields = new FormData(form)
+  if (form.id === 'route-form') {
+    const place = places.find(p => p.id === fields.get('stop'))
+    if (place) showApproach(place, 'route')
+  }
+  if (form.id === 'inspection-form') {
+    state.inspection = String(fields.get('inspection') || '')
+    infoControl.close()
+    setSheet(false)
+    record(true)
+    refresh()
   }
 })
 $('places-toggle').onclick = () => setList(!listOpen)
