@@ -47,3 +47,59 @@ test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from 
   await expect(city).toHaveAttribute('aria-busy', 'false')
   expect(errors).toEqual([])
 })
+
+for (const asset of ['index.json', '*.json.gz']) {
+  test(`a missing roof asset (${asset}) offers a working retry`, async ({ page }) => {
+    const pattern = '**/roofscape/' + asset
+    await page.route(pattern, route => route.fulfill({ status: 503 }))
+    await page.goto('/')
+    await expect(page.locator('#map-status')).toContainText('3D scene could not load')
+    await page.unroute(pattern)
+    const recovered = page.waitForResponse(r => r.url().includes('/roofscape/') && r.url().endsWith('.gz') && r.ok())
+    await page.getByRole('button', { name: 'Retry', exact: true }).click()
+    await recovered
+    await expect(page.locator('#map-status')).toBeHidden()
+  })
+}
+
+test('a survey source is accessible when WebGL is unavailable at startup', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.includes('webgl') ? null : original.call(this, type, ...args)
+    }
+  })
+  await page.goto('/?era=c1729&view=3d')
+  await expect(page.locator('#map-status').getByRole('link', { name: 'View original source' }))
+    .toHaveAttribute('href', surveys.find(era => era.id === 'c1729').url)
+})
+
+test('a lost city context permits date changes, retry and the original woodcut', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/')
+  const city = page.locator('#geography')
+  const status = page.locator('#map-status')
+  async function loseContext() {
+    await expect(city).toHaveAttribute('aria-busy', 'false')
+    const extension = await city.locator('canvas').evaluateHandle(el =>
+      el.getContext('webgl2').getExtension('WEBGL_lose_context'))
+    await extension.evaluate(ext => ext.loseContext())
+    await expect(status).toContainText('3D scene could not load')
+    return extension
+  }
+  const extension = await loseContext()
+  await page.locator('#date').selectOption('c1729')
+  await expect(status.getByRole('link', { name: 'View original source' })).toBeVisible()
+  await extension.evaluate(ext => ext.restoreContext())
+  await expect(status).toBeHidden()
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await loseContext()
+  await status.getByRole('button', { name: 'Retry' }).click()
+  await expect(status).toBeHidden()
+  await page.locator('#date').selectOption('1500')
+  await loseContext()
+  await status.getByRole('button', { name: 'View original source' }).click()
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
+  expect(errors).toEqual([])
+})

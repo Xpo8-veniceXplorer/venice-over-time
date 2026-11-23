@@ -127,7 +127,8 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
     let index
     try {
       index = await /** @type {Promise<RoofIndex>} */ (roofAsset('index'))
-    } catch {
+    } catch (error) {
+      if (current === sequence) map.fire('error', { error })
       return
     }
     if (current !== sequence) return
@@ -155,7 +156,8 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
       let data
       try {
         data = await /** @type {Promise<RoofBatch[]>} */ (roofAsset(id))
-      } catch {
+      } catch (error) {
+        if (current === sequence) map.fire('error', { error })
         return
       }
       if (current !== sequence) return

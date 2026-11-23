@@ -114,6 +114,15 @@ function divider(value) {
 }
 function mapStatus(code) {
   const fallback = code === 'failed'
+  let sourceAction = ''
+  if (code === 'cityFailed') {
+    const era = findEra()
+    const [lng, lat] = state.camera.center
+    const source = era.id === 'today' ? `https://www.openstreetmap.org/#map=16/${lat}/${lng}` : era.url
+    sourceAction = era.mode === 'print'
+      ? ' <button data-source>' + t.openSource + '</button>'
+      : ` <a href="${h(source)}" target="_blank" rel="noopener">${t.openSource}</a>`
+  }
   $('divider').hidden = state.view !== 'split' || fallback
   $('historic-tag').hidden =
     !['3d', 'split', 'historic'].includes(state.view) || fallback
@@ -121,7 +130,7 @@ function mapStatus(code) {
   $('map-status').hidden = !code
   $('map-status').innerHTML = code
     ? h(t[code]) +
-      (code === 'cityFailed' ? ' <button data-source>' + t.openSource + '</button>' : '') +
+      sourceAction +
       (code === 'outside'
         ? ''
         : ' <button data-retry>' +

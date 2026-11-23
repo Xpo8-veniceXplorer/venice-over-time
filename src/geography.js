@@ -66,6 +66,7 @@ export function mountMap(
   let failed = false
   let baseFailed = false
   let primaryContextLost = false
+  let pendingStyle = false
   const style = () => cityLayers ? cityLayers.cityStyle(current) :
     view === 'historic' ? historicalStyle(current) : modernStyle()
   const options = {
@@ -90,7 +91,7 @@ export function mountMap(
     canvasContextAttributes: { antialias: Boolean(cityLayers) },
   })
   function removeEngraving() {
-    if (cityLayers && primary.getLayer('reconstruction-engraving'))
+    if (cityLayers && !primaryContextLost && primary.getLayer('reconstruction-engraving'))
       primary.removeLayer('reconstruction-engraving')
   }
   if (cityLayers) {
@@ -157,6 +158,10 @@ export function mountMap(
     if (map === primary) {
       map.on('webglcontextrestored', () => {
         primaryContextLost = false
+        if (pendingStyle) {
+          pendingStyle = false
+          primary.setStyle(style(), { diff: false })
+        }
         status()
       })
     }
@@ -267,7 +272,8 @@ export function mountMap(
           removeEngraving()
           baseFailed = false
           if (cityLayers) host.setAttribute('aria-busy', 'true')
-          primary.setStyle(style(), { diff: false })
+          if (primaryContextLost) pendingStyle = true
+          else primary.setStyle(style(), { diff: false })
         }
         configureComparison()
       }
