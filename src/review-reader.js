@@ -3,6 +3,7 @@ import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } fr
 import { cadastre1808 } from './cadastre-1808.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
+import { releasePath } from './release-path.js'
 
 const words = {
   en: {
@@ -15,7 +16,7 @@ const words = {
     title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
     attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
     grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades',
-    lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction',
+    lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction', contemporary: 'Contemporary written record',
     sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
     approvals: 'Specialist review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
     route: 'Follow the Grand Canal and lagoon', go: 'Go to view', record: 'Feature record',
@@ -37,7 +38,7 @@ const words = {
     title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
     attrs: ['Posizione', 'Pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
     grades: ['Misurato', 'Raffigurato', 'Dedotto', 'Provvisorio'], legend: 'Gradi di evidenza',
-    lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca',
+    lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
     sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
     approvals: 'Revisione specialistica', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
     route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
@@ -88,7 +89,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
     }).join('')}</dl>
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
-      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
+      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`
 }
 
@@ -103,14 +104,14 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <p class="grade-legend">${gradeLegend(locale)}</p>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale)}
-    <details><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="/district-tracings/coverage.json" download>${h(t.inventory)}</a></p>${rows.map(row =>
+    <details><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/district-tracings/coverage.json')}" download>${h(t.inventory)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         <p>${h(t.approvals)} · ${h(row.review.specialist.status === 'pending' ? t.pending : row.review.specialist.status)}</p>
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p><a href="/reviews/building-draws.json" download>${h(t.draws)}</a></p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

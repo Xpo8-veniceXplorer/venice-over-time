@@ -5,10 +5,18 @@ addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Vene
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
 addReference('railway-1846', 'Railway bridge chronology', 'Ferrovie.it', 'https://www.ferrovie.it/portale/leggi.php?id=4527')
 
+addReference('basso-opening-1846', 'Felicitazioni a Venezia per l’apertura del ponte sulla laguna', 'Biblioteca Nazionale Centrale di Firenze · ark:/13960/t8x951t4g',
+  'https://archive.org/details/bub_gb_zz3e2wlZxi0C', {
+    publication: bi('1846, Tipografia Andrea Santini e figlio, Venice', '1846, Tipografia Andrea Santini e figlio, Venezia'),
+    acquisition: 'inspected', rights: bi('Public Domain Mark 1.0, Internet Archive record', 'Marchio di pubblico dominio 1.0, scheda Internet Archive'),
+    limits: bi('Luigi Basso’s contemporary ode celebrates the opening. It gives no engineering dimensions.',
+      'L’ode coeva di Luigi Basso celebra l’apertura. Non indica misure di progetto.'),
+  })
+
 const leonardo = datedEvent('leonardo-fill', 1818, 1818, 'Rio di San Leonardo filled', 'Interramento del Rio di San Leonardo',
   bi('The local history dates the fill to 1818. Ughi depicts the channel before the fill.', 'La storia locale data l’interramento al 1818. Ughi documenta il canale prima dell’interramento.'), ['c1729', 's-leonardo-history'])
 const railway = datedEvent('lagoon-railway-bridge', 1846, 1846, 'Railway crosses the lagoon', 'La ferrovia attraversa la laguna',
-  bi('The revised 1846 city plan omits the bridge. The railway history records the opening of the double-track crossing in 1846.', 'La pianta cittadina aggiornata al 1846 omette il ponte. La cronologia ferroviaria registra l’apertura del collegamento a doppio binario nel 1846.'), ['1846', 'railway-1846', 'c1863'])
+  bi('The city plan omits the bridge. Luigi Basso’s ode, printed in Venice in 1846 for its opening, corroborates the railway chronology. The alignment and terminal footprint remain inferred.', 'La pianta cittadina omette il ponte. L’ode di Luigi Basso, stampata a Venezia nel 1846 per l’apertura, conferma la cronologia ferroviaria. Tracciato e sagoma della stazione restano ipotetici.'), ['1846', 'basso-opening-1846', 'railway-1846', 'c1863'], 'contemporary-record')
 const basin = datedEvent('join-darsena-grande', 1874, 1880, 'Joining of the Nuova and Novissima basins', 'Unione delle darsene Nuova e Novissima',
   bi('Work started in 1874, demolition on the divider followed in 1875, and dredging reached the project depth in 1880. The Vecchia basin remained separate.', 'I lavori iniziarono nel 1874, con le prime demolizioni sull’isola divisoria nel 1875. Il dragaggio raggiunse la profondità di progetto nel 1880. La darsena Vecchia rimase separata.'), ['c1863', 'c1886', 'arsenale-works'])
 const docks = datedEvent('arsenale-north-docks', 1880, 1880, 'Completion of the northern dry dock works', 'Completamento dei lavori ai bacini di carenaggio settentrionali',
