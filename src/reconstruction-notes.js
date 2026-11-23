@@ -49,8 +49,8 @@ const cannaregioBridgeHistory = {
 const landmarks = {
   'ponte-di-rialto': [
     { from: 1500, sourceYear: 1500,
-      en: 'The woodcut shows sloped timber ramps and raised central leaves. The model estimates the deck and timber bracing.',
-      it: 'La xilografia mostra rampe di legno e le ante centrali sollevate. Il piano di calpestio e l’intelaiatura sono stimati.',
+      en: 'The woodcut shows sloped timber ramps and raised central leaves. Carpaccio’s 1496 painting shows enclosed shop ranges on the fixed ramps. Their depth, the deck and the timber bracing are estimated.',
+      it: 'La xilografia mostra rampe di legno e le ante centrali sollevate. Nel dipinto del 1496 di Carpaccio si vedono file di botteghe chiuse sulle rampe fisse. La loro profondità, il piano di calpestio e le controventature sono stimati.',
     },
     { from: 1729, sourceYear: 1729,
       en: 'Ughi’s plan records the stairs and passages between the shop blocks. The stone arch and shop fronts are simplified in the model.',

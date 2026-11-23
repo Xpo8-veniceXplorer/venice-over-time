@@ -4,9 +4,15 @@ import { addReference, bilingual as bi } from './evidence-sources.js'
 const civil = (area, forms, gap) => ({ area, forms, gap })
 const form = (first, state, en, it, grades, extra = [], modeledForm = first) => ({ first, state, label: bi(en, it), grades, extra, modeledForm })
 
+addReference('carpaccio-rialto', 'Miracolo della reliquia della Santa Croce al ponte di Rialto', 'Gallerie dell’Accademia di Venezia · cat. 566',
+  'https://www.gallerieaccademia.it/miracolo-della-reliquia-della-croce-al-ponte-di-rialto', {
+    depiction: bi('1496 · Vittore Carpaccio', '1496 · Vittore Carpaccio'),
+    limits: bi('The boarded shop range and piles are visible in perspective. Stall depth, structural spacing and deck height are estimated.', 'La prospettiva mostra le botteghe rivestite di tavole e le palificate. Profondità delle botteghe, interassi e altezza del piano di calpestio sono stimati.'),
+  })
+
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
-    form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500']),
+    form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
     form(1, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-size']),
   ], bi('The timber supports and span clearances are inferred. The stone arch uses published approximate dimensions; verify the survey or measured drawing.', 'Sostegni e luci del ponte ligneo sono ipotetici. Per l’arcata in pietra si usano dimensioni approssimative pubblicate. Verificare il rilievo o il disegno quotato.')),
   'ponte-dell-accademia': civil('dorsoduro', [

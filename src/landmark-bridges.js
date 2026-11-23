@@ -56,6 +56,20 @@ export function timberRialto() {
       g.box(side * x, 0, high - 0.3, 0.65, 7.6, 0.5, 'wood')
     }
 
+    // Carpaccio's 1496 painting shows boarded shops along the fixed ramps.
+    // Keep the movable leaves and the central pedestrian passage clear.
+    for (const bank of [-1, 1]) {
+      const start = side * 6.1, end = side * 20.5
+      const profile = (low, high) => [
+        [start, deck(start) + low], [end, deck(end) + low],
+        [end, deck(end) + high], [start, deck(start) + high],
+      ]
+      g.profile(profile(0, 2.65), bank * 3.32, 0.24, 'wood')
+      g.profile(profile(2.65, 2.91), bank * 2.58, 1.95, 'roof')
+      for (const x of [6.2, 11, 15.7, 20.4]) {
+        g.box(side * x, bank * 1.75, deck(x), 0.18, 0.18, 2.7, 'wood')
+      }
+    }
     for (const y of [-3.1, 3.1]) {
       g.beam([side * land, y, deck(land) + 1.24], [side * pivot, y, deck(pivot) + 1.24], 0.26, 0.26)
       g.beam([side * pivot, y, deck(pivot)], [side * 1.7, y, 9.5], 0.33, 0.38)
@@ -66,7 +80,7 @@ export function timberRialto() {
       [side * 1.7, 9.58], [side * pivot, deck(pivot)],
     ], 0, 6.5, 'wood')
   }
-  return g.finish('Timber Rialto with raised leaves')
+  return g.finish('Timber Rialto with raised leaves and boarded shop ranges')
 }
 
 export function stoneRialto() {

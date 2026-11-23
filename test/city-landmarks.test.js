@@ -77,3 +77,13 @@ test('Fondaco roof distinguishes an inferred predecessor, open court and later g
   const pier = new Raycaster(new Vector3(2.44, 30, 2), new Vector3(0, -1, 0))
   assert.ok(pier.intersectObject(rebuilt)[0].point.y > 23)
 })
+
+test('the early Rialto shops occupy the fixed ramps and leave the lifting span clear', () => {
+  const bridge = models('1500')['ponte-di-rialto']
+  const down = (x,y) => new Raycaster(new Vector3(x,y,16), new Vector3(0,0,-1)).intersectObject(bridge)
+  for (const x of [-12, 12]) for (const y of [-2.65,2.65]) {
+    const roof = down(x,y)[0].point.z
+    assert.ok(roof > down(x,0)[0].point.z + 2.6)
+  }
+  assert.deepEqual(down(0,0), [])
+})
