@@ -7,6 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 const palette = {
   stone: 0xddd0b7,
   trim: 0xeee0c5,
+  tread: 0x535658,
   brick: 0x9d846b,
   roof: 0x988572,
   lead: 0x81786c,
@@ -65,8 +66,8 @@ export class LandmarkGeometry {
     geometry.dispose()
   }
 
-  box(x, y, z, width, depth, height, tone = 'stone') {
-    this.add(new BoxGeometry(width, depth, height).translate(x, y, z + height / 2), tone)
+  box(x, y, z, width, depth, height, tone = 'stone', upperTone = tone) {
+    this.add(new BoxGeometry(width, depth, height).translate(x, y, z + height / 2), tone, upperTone)
   }
 
   round(x, y, z, bottom, top, height, tone = 'trim', sides = 16, angle = 0) {

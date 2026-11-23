@@ -25,7 +25,8 @@ test('Today separates Rialto crest roof slopes from the stone gable ends without
     const key = ({ vertices }) => JSON.stringify(vertices)
     assert.deepEqual(modern.map(key).sort(), historical.map(key).sort())
     const priorRoles = new Map(historical.map(row => [key(row), row.role]))
-    const reassigned = modern.filter(row => row.role !== priorRoles.get(key(row)))
+    const reassigned = modern.filter(row =>
+      row.role === 'landmark-roof' && row.role !== priorRoles.get(key(row)))
     assert.equal(reassigned.length, 8)
     assert.ok(reassigned.every(row => row.role === 'landmark-roof' &&
       priorRoles.get(key(row)) === 'landmark-trim' && row.up > 0.5))
@@ -34,5 +35,21 @@ test('Today separates Rialto crest roof slopes from the stone gable ends without
     assert.equal(crestEnds.length, 4)
     assert.ok(crestEnds.every(row => row.role === 'landmark-trim'))
     assert.ok(triangles('1500', overview).every(row => row.role === 'landmark-wood' || row.role === 'landmark-roof'))
+  }
+})
+
+test('Today colors Rialto stair tops charcoal and keeps the step faces pale', () => {
+  for (const overview of [false, true]) {
+    const historical = triangles('c1729', overview)
+    const modern = triangles('today', overview)
+    const priorRoles = new Map(historical.map(row => [JSON.stringify(row.vertices), row.role]))
+    const treads = modern.filter(row => row.role === 'landmark-tread')
+    assert.equal(treads.length, 112)
+    assert.ok(treads.every(row => row.up === 1 &&
+      priorRoles.get(JSON.stringify(row.vertices)) === 'landmark-trim'))
+    const retainedTrim = new Set(modern.filter(row => row.role === 'landmark-trim')
+      .map(row => JSON.stringify(row.vertices)))
+    assert.ok(historical.filter(row => row.role === 'landmark-trim' && row.up <= 0)
+      .every(row => retainedTrim.has(JSON.stringify(row.vertices))))
   }
 })

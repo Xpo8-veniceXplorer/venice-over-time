@@ -24,12 +24,12 @@ function continuousDeck(g, half, width, segments, top, bottom, tone) {
   g.profile([...xs.map(x => [x, bottom(x)]), ...xs.toReversed().map(x => [x, top(x)])], 0, width, tone)
 }
 
-function treads(g, half, width, count, deck, tone = 'trim') {
+function treads(g, half, width, count, deck, tone = 'trim', upperTone = tone) {
   const step = half / count
   for (let i = 0; i < count; i++) {
     const x = step * (i + 0.5)
     for (const sign of [-1, 1]) {
-      g.box(sign * x, 0, deck(x) - 0.19, step + 0.02, width, 0.19, tone)
+      g.box(sign * x, 0, deck(x) - 0.19, step + 0.02, width, 0.19, tone, upperTone)
     }
   }
 }
@@ -100,7 +100,7 @@ export function stoneRialto(overview = false, today = false) {
     return [x, deck(x)]
   })
   g.profile([[-half, underside(-half)], [-span / 2, -0.35], ...inner, [span / 2, -0.35], [half, -0.35], ...upper], 0, width)
-  treads(g, half, width - 0.5, 28, deck)
+  treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim')
   for (const y of [-10.82, 10.82]) g.arch(0, y, 0.36, span, 6.6, 0.75, 0.36, 'trim', 32)
   rail(g, half, width, 24, deck, { tone: 'trim', height: 1.15 })
 
