@@ -6,6 +6,7 @@ import {
   evidenceGrade, evidenceSources, featureEvidence, revisionIds,
 } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, sheetResiduals } from '../scripts/evidence-audit.mjs'
 
 test('evidence inventory names 56 distinct area–editions and documents pending review', () => {
@@ -95,6 +96,29 @@ test('ordinary La Fenice cards link the exact footprint and ridge evidence in bo
   }
 })
 
+test('the 1997 La Fenice footprint and place notes explain the fire damage in both languages', () => {
+  const id = 'fenice-fire-footprint'
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const { geometry, properties } = features.find(feature => feature.properties.id === id)
+  assert.equal(geometry.type, 'MultiPolygon')
+  assert.equal(geometry.coordinates.length, 2)
+  assert.deepEqual(properties, { id, kind: 'fire-damaged-footprint', first: 6, last: 6 })
+  const record = featureEvidence('1997', id)
+  assert.equal(record.state, 'present')
+  assert.equal(record.attributes.height.grade, 'D')
+  assert.equal(record.attributes.roof.grade, 'D')
+  for (const locale of ['en', 'it']) {
+    const card = featureCard('1997', id, locale)
+    assert.match(card, locale === 'en' ? /Fire-damaged, awaiting reconstruction/ : /Danneggiata dal rogo, in attesa di ricostruzione/)
+    assert.match(card, locale === 'en' ? /height of surviving masonry/ : /altezza delle murature superstiti/)
+    assert.match(card, /ODbL 1\.0/)
+    assert.match(card, /https:\/\/www\.teatrolafenice\.it\/fondazione-teatro-la-fenice\/storia\//)
+    for (const era of ['1913', '1997', 'today']) {
+      assert.equal(reconstructionNotes(era, 'teatro-la-fenice', locale).place === record.note[locale], era === '1997')
+    }
+  }
+})
+
 test('revision evidence matches the published geometry and period windows', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
   for (const [index, era] of evidenceEditionIds.entries()) {
@@ -178,7 +202,61 @@ test('sheet residuals use separate check points and report the nearest-rank p90 
   assert.throws(() => sheetResiduals({ sheetId: 'synthetic test', fitIds, checkPoints: [{ ...checkPoints[0], id: fitIds[0] }] }), /non-independent/)
 })
 
-test('the two Riva piers cite their mosaic crop and distinguish nearby flight dates from site dates', () => {
+test('the Riva shore approach and outer landing have separate Today cards and scoped sources', () => {
+  for (const [id, way, anchor, en, it] of [
+    ['osm-19269730-6e12ab3b56b3506c', '1561045445', '12.341484,45.433449', /shore approach/, /accesso dalla riva/],
+    ['osm-19269730-c6487c1d589c225d', '1561045446', '12.341549,45.433276', /outer landing/, /approdo esterno/],
+  ]) {
+    for (const eraId of evidenceEditionIds.slice(0, -1)) {
+      assert.equal(featureEvidence(eraId, id)?.state, 'outside-edition')
+      assert.ok(!coverageFor(eraId, 'castello').featureIds.includes(id))
+    }
+    const record = featureEvidence('today', id)
+    assert.equal(record.state, 'present')
+    assert.ok(coverageFor('today', 'castello').featureIds.includes(id))
+    const { position, footprint, height, roof, appearance, date } = record.attributes
+    const [osm] = position.sourceIds
+    assert.equal(position.sourceIds.length, 1)
+    assert.equal(evidenceSources[osm].url, `https://www.openstreetmap.org/way/${way}/history/1`)
+    assert.match(footprint.note.en, /mapped on 21 September 2026/)
+    assert.match(footprint.note.it, /cartografata il 21 settembre 2026/)
+    assert.ok(!date.sourceIds.includes(osm))
+    const [satellite] = footprint.sourceIds.filter(key => key !== osm)
+    assert.deepEqual(footprint.sourceIds, [osm, satellite])
+    assert.ok(date.sourceIds.includes(satellite))
+    assert.equal(evidenceSources[satellite].record, '2460883')
+    const imagery = new URL(evidenceSources[satellite].url)
+    assert.equal(imagery.pathname, '/ArcGIS/rest/services/World_Imagery/MapServer/identify')
+    assert.equal(imagery.searchParams.get('geometry'), anchor)
+    const mosaics = date.sourceIds.filter(key => key !== satellite).map(key => new URL(evidenceSources[key].url))
+    assert.deepEqual(mosaics.map(url => url.searchParams.get('layers')),
+      ['OI.ORTOIMMAGINI.1994.32', 'OI.ORTOIMMAGINI.2006.32', 'OI.ORTOIMMAGINI.2012.32'])
+    for (const url of mosaics) {
+      assert.equal(url.searchParams.get('request'), 'GetMap')
+      assert.equal(url.searchParams.get('bbox'), '12.34108,45.43304,12.34245,45.43381')
+    }
+    for (const attribute of [height, roof, appearance]) {
+      assert.equal(attribute.grade, 'D')
+      assert.deepEqual(attribute.sourceIds, [])
+    }
+    for (const locale of ['en', 'it']) {
+      const card = featureCard('today', 'ordinary-building', locale, { building_id: id, tier: 'wall', height: 5, height_grade: 'D' })
+      assert.match(card, locale === 'en' ? en : it)
+      assert.ok(card.includes(way))
+      assert.match(card, /ODbL 1\.0/)
+      assert.match(card, /AIMA.*1994–98/)
+      assert.match(card, /MASE.*2006/)
+      assert.match(card, /AGEA.*2012/)
+      assert.match(card, /Vantor.*Esri World Imagery.*2460883/)
+      assert.match(card, locale === 'en' ? /30 March 2025/ : /30 marzo 2025/)
+      assert.match(card, locale === 'en' ? /installation date remains unknown/ : /data di posa resta sconosciuta/)
+      assert.match(card, locale === 'en' ? /5 m.*schematic.*roof profile.*unverified/ : /5 m.*schematica.*profilo della copertura.*da verificare/)
+      assert.doesNotMatch(card, /Ordinary buildings|Edifici ordinari|ARPAV|128130w|August 1996|agosto 1996|30 May 2012|30 maggio 2012/)
+    }
+  }
+})
+
+test('the Danieli and Jolanda cards keep their own mosaic crop and nearby flight dates', () => {
   for (const [id, distance] of [['osm-19269730-0d122d1c31d0507a', 78], ['osm-1388002230-a86c8f2c25ac6043', 10]]) {
     const pier = featureEvidence('1997', id)
     assert.ok(pier.note.en.includes(distance + ' m'))
@@ -190,6 +268,27 @@ test('the two Riva piers cite their mosaic crop and distinguish nearby flight da
     assert.equal(crop?.searchParams.get('layers'), 'OI.ORTOIMMAGINI.1994.32')
     assert.equal(crop.searchParams.get('bbox'), '12.3414978,45.4289550,12.3493127,45.4339905')
     assert.ok(urls.some(url => url.hostname === 'www.openstreetmap.org'))
+    for (const locale of ['en', 'it']) {
+      const card = featureCard('1997', 'ordinary-building', locale, { building_id: id })
+      assert.ok(card.includes(distance + ' m'))
+      assert.match(card, /128130w/)
+      assert.doesNotMatch(card, /Vantor/)
+    }
+  }
+})
+
+test('the Scalzi ferry card keeps its own Today sources and unresolved 1997 layout', () => {
+  const id = 'osm-918676790-688a86f8f30d2e0f'
+  const record = featureEvidence('today', id)
+  assert.equal(record.state, 'present')
+  assert.equal(featureEvidence('1997', id).state, 'outside-edition')
+  assert.deepEqual(record.sourceIds, ['osm-way-175849763', 'today'])
+  for (const locale of ['en', 'it']) {
+    const card = featureCard('today', 'ordinary-building', locale, { building_id: id })
+    assert.match(card, /Ponte degli Scalzi/)
+    assert.match(card, /175849763\/history\/1/)
+    assert.match(card, locale === 'en' ? /configuration in 1997 remains unresolved/ : /configurazione nel 1997 resta incerta/)
+    assert.doesNotMatch(card, /Vantor|128130w/)
   }
 })
 

@@ -7,7 +7,7 @@ from subprocess import check_call, check_output
 from sys import argv
 
 from shapely import STRtree, affinity, make_valid, transform
-from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
@@ -314,6 +314,8 @@ ferry_platform_first_editions = {
     'osm-19269730-ec1bac521f76099f': 6,  # San Tomà "B", way 138843357
     'osm-19269730-e3e6531d08b1ad99': 6,  # San Zaccaria (Danieli) "E", way 138801183
     'osm-19269730-592515a92fd8c39b': 7,  # San Zaccaria (Danieli) "F", way 267114654
+    'osm-19269730-6e12ab3b56b3506c': 7,  # Riva ferry approach west of Danieli, way 1561045445
+    'osm-19269730-c6487c1d589c225d': 7,  # Riva outer ferry landing west of Danieli, way 1561045446
     'osm-19269730-97c03a65f91397e2': 6,  # San Zaccaria (Jolanda) "D", way 138803027
     'osm-19269730-3adc3aeb98caeb13': 6,  # San Zaccaria - (Jolanda) "C", way 138800792
     'osm-19269730-d5d3fcc20ce3df5a': 6,  # Sant'Angelo, way 232457459
@@ -478,6 +480,27 @@ def fenice_gable():
              height_grade='D', height_source='atlas-modern-massing', gable_across_rise=7.6)
 
 
+def fenice_fire():
+    # The auditorium and stage tower were awaiting reconstruction in September
+    # 1997. Use the modern OSM-derived outlines to locate them on the ground.
+    damaged = {'osm-1388013470-5134baa0d6344681', 'osm-8134516540-da53e793ec184949'}
+    revised = []
+    outlines = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] not in damaged or not props['first'] <= 6 <= props['last']:
+            revised.append(item)
+            continue
+        if props['tier'] == 'wall':
+            outlines.append(project(shape(item['geometry'])))
+        if props['first'] < 6:
+            revised.append(dict(item, properties=dict(props, last=5)))
+        if props['last'] > 6:
+            revised.append(dict(item, properties=dict(props, first=7)))
+    buildings[:] = revised
+    surface('fenice-fire-footprint', 'fire-damaged-footprint', 6, 6, MultiPolygon(outlines))
+
+
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
     cutouts = [
@@ -549,6 +572,10 @@ def extract_buildings(extract):
             digest = footprint_digest(footprint)
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
+            # OSM way 555624958 is Ferrari's equestrian monument. The city
+            # landmark layer draws the sculpture from 1913 onward.
+            if building_id == 'osm-19269730-7406b4fccb78317e':
+                continue
             anchor = footprint.representative_point()
             # Keep the restored Today part in its own run so earlier roof batches
             # retain their geometry and draw order.
@@ -582,6 +609,7 @@ def extract_buildings(extract):
                         building(first, last, part, height, index % 6, building_id, anchor,
                                  height_grade='D', height_source='atlas-modern-massing')
     fenice_gable()
+    fenice_fire()
 
 
 def transport():

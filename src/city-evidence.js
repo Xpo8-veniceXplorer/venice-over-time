@@ -56,7 +56,9 @@ export function featureEvidence(eraId, id) {
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCCCC'
-    return entry(id, area, state, label, grades, sourceIds, note, events)
+    const record = entry(id, area, state, label, grades, sourceIds, note, events)
+    Object.assign(record.attributes, revision.attributes)
+    return record
   }
   if (id === 'osm-19269730-c4878cc25064f2d5' && eraId === '1846') {
     return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',

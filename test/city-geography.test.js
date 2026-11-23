@@ -285,18 +285,25 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
   assert.ok(Math.abs(feniceControl.roofs[1] - 32.44) < 0.09)
 })
 
-test('La Fenice retires every Today proxy tier at the two closest tile zooms', () => {
-  const proxy = 'osm-8134516540-da53e793ec184949'
-  const replacement = 'osm-813451654'
+test('La Fenice omits the burned volumes in 1997 and keeps the Today stage-house gable', () => {
+  const tower = 'osm-8134516540-da53e793ec184949'
+  const auditorium = 'osm-1388013470-5134baa0d6344681'
+  const entrance = 'osm-1388025550-a5990fdd7724038e'
+  const gable = 'osm-813451654'
   for (const tile of ['15/17506/11731', '16/35013/23462']) {
     const path = new URL(`../public/city/tiles/${tile}.pbf`, import.meta.url)
     const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
     const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index).properties)
-    const old = records.filter(({ building_id }) => building_id === proxy)
-    assert.deepEqual(new Set(old.map(({ tier }) => tier)), new Set(['wall', 'roof', 'ridge']), tile)
-    assert.ok(old.every(({ first, last }) => first === 0 && last === 6), tile)
+    for (const id of [tower, auditorium]) {
+      const historical = records.filter(({ building_id, first }) => building_id === id && first < 7)
+      assert.deepEqual(new Set(historical.map(({ tier }) => tier)), new Set(['wall', 'roof', 'ridge']), tile)
+      assert.ok(historical.every(({ first, last }) => first === 0 && last === 5), tile)
+    }
+    assert.ok(records.every(({ building_id, last }) => building_id !== tower || last < 7), tile)
     assert.ok(records.some(({ building_id, tier, first, last }) =>
-      building_id === replacement && tier === 'wall' && first === 7 && last === 7), tile)
+      building_id === entrance && tier === 'wall' && first === 0 && last >= 6), tile)
+    assert.ok(records.some(({ building_id, tier, first, last }) =>
+      building_id === gable && tier === 'wall' && first === 7 && last === 7), tile)
   }
 })
 
@@ -368,6 +375,8 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
     ['osm-19269730-ec1bac521f76099f', 6, [12.3278583, 45.4351709]], // San Tomà "B"
     ['osm-19269730-e3e6531d08b1ad99', 6, [12.3423020, 45.4333652]], // San Zaccaria (Danieli) "E"
     ['osm-19269730-592515a92fd8c39b', 7, [12.3418642, 45.4332926]], // San Zaccaria (Danieli) "F"
+    ['osm-19269730-6e12ab3b56b3506c', 7, [12.341484, 45.433449]], // Riva ferry approach west of Danieli
+    ['osm-19269730-c6487c1d589c225d', 7, [12.341549, 45.433276]], // Riva outer ferry landing west of Danieli
     ['osm-19269730-0d122d1c31d0507a', 6, [12.3420700, 45.4334800]], // San Zaccaria (Danieli) access pier
     ['osm-1388002230-a86c8f2c25ac6043', 6, [12.3429000, 45.4336100]], // San Zaccaria (Jolanda) access pier
     ['osm-19269730-97c03a65f91397e2', 6, [12.3427618, 45.4334564]], // San Zaccaria (Jolanda) "D"
