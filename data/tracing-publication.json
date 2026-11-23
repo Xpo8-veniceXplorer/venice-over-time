@@ -74,6 +74,14 @@
       "1913": "Public domain"
     }
   },
+  "giudecca-early.json": {
+    "sha256": "dbf3b9d2f4caed3db62cae5b2ca68b4989a359c0f7fe592f561b8faaffcfb19d",
+    "geometrySources": {
+      "de-barbari-1500": "CC0 1.0",
+      "ughi-c1729": "No known restrictions",
+      "osm-giudecca-controls": "ODbL 1.0"
+    }
+  },
   "giudecca-mid.json": {
     "sha256": "2df9c3684d849a2b4a89b188d27dc174e52f1b25534115e18aa1e251ec5ec341",
     "geometrySources": {
@@ -123,6 +131,13 @@
     "sha256": "9a0606763496f6d766bac0fd8db627696dfbd266cdf9cd9ce1ed749157f09965",
     "geometrySources": {
       "rialto-ughi": "No known restrictions"
+    }
+  },
+  "san-marco-1500-1997.json": {
+    "sha256": "5b477ad663e04c82a202a0cc2c43653b25106832f0ac610b14a36b7572d6b7d5",
+    "geometrySources": {
+      "osm-clock-core-812556579": "ODbL 1.0",
+      "osm-giorgio-church-138804537": "ODbL 1.0"
     }
   },
   "san-marco.json": {
