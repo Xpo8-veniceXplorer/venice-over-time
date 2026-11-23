@@ -2,10 +2,10 @@
   "crs": "EPSG:32633",
   "productionAreasSHA256": "e930b456f13b40349503cd4f9df4489758c04fde663f2159c3e30e46d0880ea5",
   "geometrySHA256": {
-    "cannaregio.geojson": "4d1f86786c117c1372ea0da0575fc8f8b9e72f0f13d97da9ff3212f57cef94bf",
-    "castello.geojson": "57a64dfadc03858d5b3465bff47debdc669bcfa742512b7ff140aaf60969ae05",
-    "dorsoduro.geojson": "4705185899bd4aef4fd3efafd3360e9688ff42d8c8df6083ff1aa394948b49ad",
-    "giudecca.geojson": "8df252e90aee87102dac41b30e919ac1223d85b05521824764007adba64b8971",
+    "cannaregio.geojson": "dd7689480e0d4abaf214e9913874fe23e6a361954bd7d276c3020eed9b87fa2b",
+    "castello.geojson": "e42fac8817832b8c5daa83a920cd2aa0b9db8986d0161e53f509291ae849b8fa",
+    "dorsoduro.geojson": "430e1488af85939d83afa8cd21e6718ec6374b6dab19b7704d66ab527eada232",
+    "giudecca.geojson": "e27ec1d38b71615b1f40b2c238057b10ff0bf754d8404e3f798bcce159a2e565",
     "san-marco.geojson": "1ca92fe8c0b82bdf5e12fe95709226a9a5317cbdd0165c757166182cb3f73485",
     "san-polo.geojson": "b0507c4627bae42159c4c92a672048c44d06ce345baef15e414aea92a826edae",
     "santa-croce.geojson": "86c5e9e8ace1a229de5e783f9a9a57e553bb387d04c04f17a2d8ac0b3b22846d"
@@ -14,11 +14,11 @@
     {
       "area": "cannaregio",
       "edition": "1500",
-      "candidates": 1,
-      "tracedM2": 423,
+      "candidates": 2,
+      "tracedM2": 908,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 423,
-      "modernAreaWithoutTracingsM2": 1423701,
+      "tracedInsideModernAreaM2": 908,
+      "modernAreaWithoutTracingsM2": 1423216,
       "tracedOutsideModernAreaM2": 0
     },
     {
@@ -94,11 +94,11 @@
     {
       "area": "castello",
       "edition": "1500",
-      "candidates": 1,
-      "tracedM2": 46876,
+      "candidates": 2,
+      "tracedM2": 49918,
       "modernAreaM2": 1808082,
-      "tracedInsideModernAreaM2": 46876,
-      "modernAreaWithoutTracingsM2": 1761206,
+      "tracedInsideModernAreaM2": 49918,
+      "modernAreaWithoutTracingsM2": 1758164,
       "tracedOutsideModernAreaM2": 0
     },
     {
@@ -154,11 +154,11 @@
     {
       "area": "castello",
       "edition": "1997",
-      "candidates": 1,
-      "tracedM2": 342658,
+      "candidates": 3,
+      "tracedM2": 420716,
       "modernAreaM2": 1808082,
-      "tracedInsideModernAreaM2": 302056,
-      "modernAreaWithoutTracingsM2": 1506026,
+      "tracedInsideModernAreaM2": 380115,
+      "modernAreaWithoutTracingsM2": 1427967,
       "tracedOutsideModernAreaM2": 40601
     },
     {
@@ -234,11 +234,11 @@
     {
       "area": "dorsoduro",
       "edition": "1997",
-      "candidates": 1,
-      "tracedM2": 185717,
+      "candidates": 6,
+      "tracedM2": 186527,
       "modernAreaM2": 970944,
-      "tracedInsideModernAreaM2": 181627,
-      "modernAreaWithoutTracingsM2": 789317,
+      "tracedInsideModernAreaM2": 182436,
+      "modernAreaWithoutTracingsM2": 788507,
       "tracedOutsideModernAreaM2": 4091
     },
     {
@@ -514,22 +514,22 @@
     {
       "area": "giudecca",
       "edition": "1846",
-      "candidates": 1,
-      "tracedM2": 41541,
+      "candidates": 3,
+      "tracedM2": 58616,
       "modernAreaM2": 864650,
-      "tracedInsideModernAreaM2": 41541,
-      "modernAreaWithoutTracingsM2": 823109,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 56968,
+      "modernAreaWithoutTracingsM2": 807682,
+      "tracedOutsideModernAreaM2": 1648
     },
     {
       "area": "giudecca",
       "edition": "c1863",
-      "candidates": 1,
-      "tracedM2": 38224,
+      "candidates": 3,
+      "tracedM2": 47074,
       "modernAreaM2": 864650,
-      "tracedInsideModernAreaM2": 34299,
-      "modernAreaWithoutTracingsM2": 830352,
-      "tracedOutsideModernAreaM2": 3925
+      "tracedInsideModernAreaM2": 41683,
+      "modernAreaWithoutTracingsM2": 822968,
+      "tracedOutsideModernAreaM2": 5391
     },
     {
       "area": "giudecca",
@@ -554,7 +554,7 @@
     {
       "area": "giudecca",
       "edition": "1997",
-      "candidates": 1,
+      "candidates": 6,
       "tracedM2": 161002,
       "modernAreaM2": 864650,
       "tracedInsideModernAreaM2": 158795,
@@ -564,7 +564,7 @@
     {
       "area": "giudecca",
       "edition": "today",
-      "candidates": 1,
+      "candidates": 9,
       "tracedM2": 171198,
       "modernAreaM2": 864650,
       "tracedInsideModernAreaM2": 171041,

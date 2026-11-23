@@ -62,3 +62,11 @@ The contract requires height and roof grades on every feature. The flat land and
 Coordinate sources and reuse terms are Cleveland’s CC0 digital image, Library of Congress World Digital Library sheets with no known restrictions on use, the Boston Public Library scans with no known restrictions on use, the public-domain 1913 map, public-domain Landsat, OpenStreetMap ODbL 1.0, and ARPAV CC BY 3.0. OpenFreeMap attribution is to OpenStreetMap contributors. The CTRN attribution is “Edifici (CTRN), ARPA Veneto”. Menichelli’s reproductions and the AIMA/MASE orthophoto inform factual comparisons. Their image geometry is absent from the packet. [Source register](../../data/district-work/castello.json)
 
 The candidates still need parcel- or site-scale checks, a precise eastern reclamation chronology, late Arsenale works plans, pavilion drawings and heights, and whole-district coverage. The district audit, specialist review, Italian review and scene acceptance remain open.
+
+## Santi Giovanni e Paolo in 1500
+
+The woodcut shows the south flank, windows, dome and open campo. Ughi distinguishes the basilica from the adjoining Scuola Grande and Ospedaletto. The 3,037 m² candidate uses the overlap of an EPFL 1808 parcel and modern OpenStreetMap fabric to locate the church between its west front and eastern apse. Exact minor attachments, heights and 1500 walls remain open. [Packet, source IDs and geometry licences](../../data/district-work/castello-1500.json)
+
+## Palasport and Darsena Grande in 1997
+
+Reyer records the Palasport Gianquinto opening in 1977. The August 1996 and August 1999 photographs show its angular roof. Two ARPAV units, 2857102 and 2857187, overlap 2,198 m² of the 2,581 m² modern OSM hall. Their combined intersection-over-union score is 0.8073. The contemporary wall polygon is a grade C inference for 1997. Its height remains unresolved. For the Darsena Grande, a 12 m inset from the modern basin leaves 75,477 m² of open water supported by both flights and the September 1997 Landsat scene. The inset excludes uncertain quay details. [Candidate geometries and coordinate licences](../../data/district-work/castello-1997.json) · [Reyer history](https://www.reyer.it/storia/) · [Regional frame sources](../city-survey-evidence.md#regional-color-coverage-after-1997)

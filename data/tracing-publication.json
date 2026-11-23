@@ -1,4 +1,11 @@
 {
+  "cannaregio-1500.json": {
+    "sha256": "473c1c404027fad61337c4f2cb9a232ea5e6194fb344eb1c2b05288c59d38d6b",
+    "geometrySources": {
+      "epfl-1808-early-anchor": "CC BY 4.0",
+      "openfreemap-20261115-early-anchor": "ODbL 1.0"
+    }
+  },
   "cannaregio-ca-doro.json": {
     "sha256": "55135c754fd2bcf28194196914e3341b846dea6663de2f76a358b99076efb34e",
     "geometrySources": {
@@ -19,6 +26,20 @@
       "ctrn": "CC BY 3.0"
     }
   },
+  "castello-1500.json": {
+    "sha256": "3599236aaded93efa5f26d918d7810715b21425b331d87e06c4c2967316596f7",
+    "geometrySources": {
+      "epfl-1808-early-anchor": "CC BY 4.0",
+      "openfreemap-20261115-early-anchor": "ODbL 1.0"
+    }
+  },
+  "castello-1997.json": {
+    "sha256": "fbb2fa7bfa514574fa7d0848b495092a6aacae20ce548f858157d2ea8b81cd2b",
+    "geometrySources": {
+      "gianquinto-osm-v8": "ODbL 1.0",
+      "darsena-grande-osm-v23": "ODbL 1.0"
+    }
+  },
   "castello.json": {
     "sha256": "40a85dc898f022119f08d5d84884fdaec477aca9c3a4628e224599da6466e44c",
     "geometrySources": {
@@ -33,6 +54,12 @@
       "ctrn-edifici": "CC BY 3.0"
     }
   },
+  "dorsoduro-1997.json": {
+    "sha256": "eb76cd49def493a86dec25c40126f3270e2f3e840618c46ab57b3e29bd272174",
+    "geometrySources": {
+      "dorsoduro-osm-2026": "ODbL 1.0"
+    }
+  },
   "dorsoduro.json": {
     "sha256": "5f03c03dd743f0922cf10f42fab25b32402b459ab97cd57cc123aa8d6d6d5d82",
     "geometrySources": {
@@ -45,6 +72,19 @@
       "c1863": "No known restrictions",
       "c1886": "No known restrictions",
       "1913": "Public domain"
+    }
+  },
+  "giudecca-mid.json": {
+    "sha256": "2df9c3684d849a2b4a89b188d27dc174e52f1b25534115e18aa1e251ec5ec341",
+    "geometrySources": {
+      "bpl-1846": "No known restrictions",
+      "ettling-c1863": "No known restrictions"
+    }
+  },
+  "giudecca-modern.json": {
+    "sha256": "0b21962cbbbad9459b185e8bacd98e1978ad480386155898afcbb42a8345f490",
+    "geometrySources": {
+      "giudecca-ex-fregnan-ctrn": "CC BY 3.0"
     }
   },
   "giudecca.json": {

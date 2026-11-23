@@ -1,0 +1,585 @@
+{
+  "area": "dorsoduro",
+  "sources": {
+    "dorsoduro-osm-2026": {
+      "title": "OpenStreetMap buildings, OpenFreeMap Venice extract, 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. OpenMapTiles geometry via OpenFreeMap, planet 20261115_080022_pt. Selected unmodified polygon components from the building layer."
+    },
+    "aima-1996": {
+      "title": "MASE national orthophoto service, AIMA, August 1996 frames 127160w and 128130w",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "rights": "Public WMS. Redistribution and derived geometry rights unconfirmed."
+    },
+    "agea-2012": {
+      "title": "MASE national orthophoto service, AGEA, 30 May 2012, frames 127160w and 128130w",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": "Public WMS. Redistribution and derived geometry rights unconfirmed."
+    },
+    "dogana-history": {
+      "title": "Pinault Collection, Punta della Dogana",
+      "url": "https://www.pinaultcollection.com/palazzograssi/en/punta-della-dogana",
+      "rights": "Text consulted for chronology, reuse terms unconfirmed."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.328210473060608,
+              45.43133915702907
+            ],
+            [
+              12.328339219093323,
+              45.43148597439415
+            ],
+            [
+              12.328768372535706,
+              45.43129021782252
+            ],
+            [
+              12.328784465789795,
+              45.43126386592448
+            ],
+            [
+              12.328687906265259,
+              45.43113210624975
+            ],
+            [
+              12.328575253486633,
+              45.431181045593405
+            ],
+            [
+              12.328569889068604,
+              45.4311735164664
+            ],
+            [
+              12.328210473060608,
+              45.43133915702907
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-church-range-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Santa Maria della Carità church range",
+          "it": "Corpo della chiesa di Santa Maria della Carità"
+        },
+        "note": {
+          "en": "The long pitched roof immediately south of the Accademia bridge landing and its angle to the adjoining ranges are visible in August 1996 and May 2012. The OpenStreetMap outline is carried back to the 1997 edition. Roof projection and shadow leave the wall offsets and height unmeasured.",
+          "it": "Il lungo tetto a falde subito a sud della testata del ponte dell’Accademia e il suo orientamento rispetto ai corpi adiacenti sono visibili nell’agosto 1996 e nel maggio 2012. Il perimetro di OpenStreetMap è attribuito all’edizione 1997 per confronto. La proiezione del tetto e l’ombra lasciano incerti gli allineamenti dei muri. L’altezza non è misurata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-osm-2026",
+          "aima-1996",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.329202890396118,
+              45.43130151148932
+            ],
+            [
+              12.329047322273254,
+              45.431117047981644
+            ],
+            [
+              12.328972220420837,
+              45.431147164513874
+            ],
+            [
+              12.328956127166748,
+              45.43113210624975
+            ],
+            [
+              12.328832745552063,
+              45.431184810156566
+            ],
+            [
+              12.328993678092957,
+              45.43138056709378
+            ],
+            [
+              12.329202890396118,
+              45.43130151148932
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-carita-east-canal-front-range-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Canal-front range east of the Carità",
+          "it": "Corpo sul Canal Grande a est della Carità"
+        },
+        "note": {
+          "en": "A bounded roof between the canal and the inland roofs east of the bridge landing appears in August 1996 and May 2012. The joint with the adjoining east roof is clearer in 2012. The later OpenStreetMap outline is an inferred footprint for 1997. Height is unknown.",
+          "it": "Un tetto delimitato tra il canale e le coperture interne a est della testata del ponte compare nell’agosto 1996 e nel maggio 2012. La giunzione con il tetto adiacente a est si legge meglio nel 2012. Il perimetro successivo di OpenStreetMap è attribuito per confronto al 1997. L’altezza è ignota."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-osm-2026",
+          "aima-1996",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.333875298500061,
+              45.43075188374959
+            ],
+            [
+              12.334175705909729,
+              45.430755648341375
+            ],
+            [
+              12.334197163581848,
+              45.4307405899728
+            ],
+            [
+              12.334197163581848,
+              45.43071800241242
+            ],
+            [
+              12.334186434745789,
+              45.43071047322363
+            ],
+            [
+              12.334218621253967,
+              45.43070294403381
+            ],
+            [
+              12.334240078926086,
+              45.43068035645837
+            ],
+            [
+              12.334240078926086,
+              45.430657768873886
+            ],
+            [
+              12.334223985671997,
+              45.430638945879906
+            ],
+            [
+              12.334202527999878,
+              45.43062765208052
+            ],
+            [
+              12.334181070327759,
+              45.43062765208052
+            ],
+            [
+              12.334197163581848,
+              45.430620122879674
+            ],
+            [
+              12.334197163581848,
+              45.4306012998731
+            ],
+            [
+              12.334175705909729,
+              45.43058247686031
+            ],
+            [
+              12.333682179450989,
+              45.43057871225699
+            ],
+            [
+              12.333676815032959,
+              45.430748119157585
+            ],
+            [
+              12.333875298500061,
+              45.43075188374959
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-san-gregorio-church-range-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "San Gregorio church range",
+          "it": "Corpo della chiesa di San Gregorio"
+        },
+        "note": {
+          "en": "The broad east–west roof appears west of the Rio della Salute in August 1996 and May 2012. Shadow and adjoining roofs limit the reading of small projections and wall lines. The outline is the later OpenStreetMap polygon carried back to the 1997 edition. Height is unknown.",
+          "it": "L’ampio tetto orientato da est a ovest si riconosce sulla sponda occidentale del rio della Salute nell’agosto 1996 e nel maggio 2012. Le ombre e i tetti adiacenti limitano la lettura delle sporgenze minori e dei muri. Il perimetro successivo di OpenStreetMap è attribuito per confronto all’edizione 1997. L’altezza è ignota."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-osm-2026",
+          "aima-1996",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.335806488990784,
+              45.430382952538594
+            ],
+            [
+              12.335527539253235,
+              45.43025495543256
+            ],
+            [
+              12.335591912269592,
+              45.43017213362103
+            ],
+            [
+              12.335575819015503,
+              45.43015707509676
+            ],
+            [
+              12.335570454597473,
+              45.43016083972822
+            ],
+            [
+              12.335554361343384,
+              45.43015707509676
+            ],
+            [
+              12.335484623908997,
+              45.43023613230426
+            ],
+            [
+              12.335463166236877,
+              45.430281307801664
+            ],
+            [
+              12.335516810417175,
+              45.430285072424795
+            ],
+            [
+              12.335506081581116,
+              45.43038671715499
+            ],
+            [
+              12.33540952205658,
+              45.43037542330512
+            ],
+            [
+              12.33541488647461,
+              45.4303678940706
+            ],
+            [
+              12.335312962532043,
+              45.43036412945298
+            ],
+            [
+              12.334980368614197,
+              45.43031142477983
+            ],
+            [
+              12.335012555122375,
+              45.43016083972822
+            ],
+            [
+              12.334497570991516,
+              45.430108134865236
+            ],
+            [
+              12.334465384483337,
+              45.430209779914065
+            ],
+            [
+              12.334578037261963,
+              45.43022860305118
+            ],
+            [
+              12.334835529327393,
+              45.43025495543256
+            ],
+            [
+              12.334830164909363,
+              45.43034907097996
+            ],
+            [
+              12.33488917350769,
+              45.4303528355986
+            ],
+            [
+              12.33488380908966,
+              45.4303904817711
+            ],
+            [
+              12.335216403007507,
+              45.430439421757825
+            ],
+            [
+              12.335194945335388,
+              45.430785765066446
+            ],
+            [
+              12.335677742958069,
+              45.4307970588342
+            ],
+            [
+              12.335709929466248,
+              45.43069165024724
+            ],
+            [
+              12.335752844810486,
+              45.430672827264544
+            ],
+            [
+              12.335752844810486,
+              45.430514713962225
+            ],
+            [
+              12.335806488990784,
+              45.430382952538594
+            ]
+          ],
+          [
+            [
+              12.335361242294312,
+              45.430654004275596
+            ],
+            [
+              12.335371971130371,
+              45.430492126311464
+            ],
+            [
+              12.335602641105652,
+              45.43049965552939
+            ],
+            [
+              12.335586547851562,
+              45.43066153347195
+            ],
+            [
+              12.335361242294312,
+              45.430654004275596
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-salute-east-courtyard-ranges-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Courtyard ranges east of the Salute",
+          "it": "Corpi attorno alla corte a est della Salute"
+        },
+        "note": {
+          "en": "The rectangular court between the Salute and the Dogana, with the ranges around it, is identifiable in August 1996 and May 2012. The older image leaves some junctions and the smaller southern projections unclear. The later OpenStreetMap polygon represents the group in 1997 at the scale of the court. Height is unknown.",
+          "it": "La corte rettangolare tra la Salute e la Dogana, con i corpi che la circondano, si riconosce nell’agosto 1996 e nel maggio 2012. Nell’immagine più antica alcuni raccordi e le sporgenze minori a sud sono poco leggibili. Il poligono successivo di OpenStreetMap rappresenta il complesso nel 1997 alla scala della corte. L’altezza è ignota."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-osm-2026",
+          "aima-1996",
+          "agea-2012"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.335677742958069,
+              45.4307970588342
+            ],
+            [
+              12.335602641105652,
+              45.431053050297294
+            ],
+            [
+              12.336772084236145,
+              45.43097022965688
+            ],
+            [
+              12.336863279342651,
+              45.430981523387715
+            ],
+            [
+              12.33687937259674,
+              45.43095140676709
+            ],
+            [
+              12.336922287940979,
+              45.430955171345545
+            ],
+            [
+              12.336938381195068,
+              45.43088364431196
+            ],
+            [
+              12.33689546585083,
+              45.43087987972871
+            ],
+            [
+              12.3368901014328,
+              45.430872350561515
+            ],
+            [
+              12.33689546585083,
+              45.43084976305386
+            ],
+            [
+              12.336804270744324,
+              45.430838469296646
+            ],
+            [
+              12.335806488990784,
+              45.430382952538594
+            ],
+            [
+              12.335752844810486,
+              45.430514713962225
+            ],
+            [
+              12.335752844810486,
+              45.430672827264544
+            ],
+            [
+              12.335709929466248,
+              45.43069165024724
+            ],
+            [
+              12.335677742958069,
+              45.4307970588342
+            ]
+          ],
+          [
+            [
+              12.335833311080933,
+              45.430789529655954
+            ],
+            [
+              12.335876226425171,
+              45.43064271047919
+            ],
+            [
+              12.336004972457886,
+              45.43066153347195
+            ],
+            [
+              12.335962057113647,
+              45.43080835259971
+            ],
+            [
+              12.335833311080933,
+              45.430789529655954
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-dogana-warehouse-group-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Dogana da Mar warehouse group",
+          "it": "Complesso dei magazzini della Dogana da Mar"
+        },
+        "note": {
+          "en": "The tapering warehouse roof follows the two waterfronts in August 1996 and May 2012 and is distinct from the walk toward the tip. The later OpenStreetMap polygon represents the exterior group in 1997. The 2009 conversion limits claims about roof openings, interiors and height.",
+          "it": "La copertura dei magazzini si restringe lungo le due rive nell’agosto 1996 e nel maggio 2012 e si distingue dal percorso verso la punta. Il poligono successivo di OpenStreetMap rappresenta il perimetro esterno del complesso nel 1997. La trasformazione del 2009 limita le conclusioni sulle aperture di copertura, sugli interni e sull’altezza."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-osm-2026",
+          "aima-1996",
+          "agea-2012",
+          "dogana-history"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-osm-2026"
+        ]
+      }
+    }
+  ]
+}
