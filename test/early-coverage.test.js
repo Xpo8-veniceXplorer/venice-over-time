@@ -166,12 +166,19 @@ test('the built atlas stages coverage and report links under the pinned release 
 
 test('Vite development serves coverage and report links from the site root in both languages', async t => {
   const root = resolve(await mkdtemp('.coverage-dev-test-'))
-  t.after(() => rm(root, { recursive: true, force: true }))
-  const server = await createServer({
+  let server
+  t.after(async () => {
+    try {
+      await server?.close()
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+  server = await createServer({
     cacheDir: join(root, 'cache'), logLevel: 'silent',
+    optimizeDeps: { noDiscovery: true, include: [] },
     server: { host: '127.0.0.1', port: 0, watch: null, ws: false },
   })
-  t.after(() => server.close())
   await server.listen()
   await checkDownloads(new URL(server.resolvedUrls.local[0]).origin, '')
 })
