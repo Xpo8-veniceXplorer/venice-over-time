@@ -102,7 +102,15 @@ export const evidenceSources = {
   }),
   lidar: source('Modello digitale delle superfici', 'Ministero dell’Ambiente / data.europa.eu', 'm_amte-299fn3-f451a878-27b3-43be-bc19-6eeb1362392a', 'https://data.europa.eu/data/datasets/m_amte-299fn3-f451a878-27b3-43be-bc19-6eeb1362392a?locale=en', {
     depiction: bilingual('2008–2010 LiDAR campaign', 'Campagna LiDAR 2008–2010'),
-    limits: bilingual('First-return surface. Check ground elevations, acquisition date and later changes.', 'Modello delle superfici di primo ritorno. Verificare quota del suolo, data di acquisizione e modifiche successive.'),
+    rights: bilingual('MASE PST · CC BY 4.0', 'MASE PST · CC BY 4.0'), acquisition: 'index-checked',
+    limits: bilingual('The 1 m campaign covers river corridors. The 32 grid cells intersecting the atlas have no acquisition contract.', 'La campagna a 1 m copre i corridoi fluviali. Le 32 celle del reticolo che intersecano l’atlante sono prive di un contratto di acquisizione.'),
+  }),
+  'lidar-coast': source('Veneto, DSM First e DTM costieri a 2 m', 'MASE, Piano Straordinario di Telerilevamento', 'C45421236_0202 · contratto 140',
+    'https://gn.mase.gov.it/portale/distribuzione-dati-pst', {
+    depiction: bilingual('9 February 2008, eastern tile', '9 febbraio 2008, tassello orientale'),
+    rights: bilingual('MASE PST · CC BY 4.0', 'MASE PST · CC BY 4.0'), acquisition: 'raster-checked',
+    limits: bilingual('2,581 paired surface and terrain cells fall within the atlas. No surveyed footprint has sufficient valid roof samples. The bridge pilots lack a contracted tile.',
+      'Nell’atlante ricadono 2.581 celle con misure valide sia della superficie sia del terreno. Per nessuna sagoma rilevata sono disponibili campioni di copertura sufficienti. Per i due ponti pilota manca un tassello con contratto.'),
   }),
 }
 
