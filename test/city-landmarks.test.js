@@ -103,3 +103,16 @@ test('overview meshes retain every landmark silhouette with fewer triangles', ()
     assert.ok(totalOverview < totalDetail)
   }
 })
+
+test('Accademia retains both arch ribs across the crown at both detail levels', () => {
+  const bridge = landmarkDefinitions('today').find(site => site.id === 'ponte-dell-accademia')
+  for (const overview of [false,true]) {
+    const model = bridge.build(overview)
+    for (const x of [-8,1,8]) {
+      const z = 0.7 + 5.65 * (1 - (x / 26) ** 2)
+      const ray = new Raycaster(new Vector3(x,-10,z), new Vector3(0,1,0))
+      const hits = ray.intersectObject(model)
+      assert.ok(hits.some(hit => hit.point.y < -1.7) && hits.some(hit => hit.point.y > 1.7))
+    }
+  }
+})

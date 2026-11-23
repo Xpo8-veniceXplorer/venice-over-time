@@ -152,9 +152,10 @@ export function accademia(iron, overview = false) {
     const y = side * (width / 2 - 0.42)
     const curve = x => 0.7 + 5.65 * (1 - (x / (span / 2)) ** 2)
     g.box(side * (span / 2 + 1.2), 0, -0.35, 3.0, width + 0.4, 2.85)
-    for (let i = 0; i < 18; i++) {
-      const a = span * (i / 18 - 0.5)
-      const b = a + span / 18
+    const segments = overview ? 9 : 18
+    for (let i = 0; i < segments; i++) {
+      const a = span * (i / segments - 0.5)
+      const b = a + span / segments
       g.beam([a, y, curve(a)], [b, y, curve(b)], 0.66, 0.8, 'wood')
       g.beam([a, y, curve(a)], [b, y, deck(b) - 0.62], 0.32, 0.34, 'wood')
       g.beam([a, y, curve(a)], [a, y, deck(a) - 0.57], 0.42, 0.43, 'wood')
