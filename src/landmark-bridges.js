@@ -34,8 +34,8 @@ function treads(g, half, width, count, deck, tone = 'trim') {
   }
 }
 
-export function timberRialto() {
-  const g = new LandmarkGeometry()
+export function timberRialto(overview = false) {
+  const g = new LandmarkGeometry(overview)
   const land = 23
   const pivot = 5
   const deck = x => 0.45 + (land - Math.abs(x)) * 0.235
@@ -83,8 +83,8 @@ export function timberRialto() {
   return g.finish('Timber Rialto with raised leaves and boarded shop ranges')
 }
 
-export function stoneRialto() {
-  const g = new LandmarkGeometry()
+export function stoneRialto(overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 24
   const width = 21.5
   const span = 31.8
@@ -123,8 +123,8 @@ export function stoneRialto() {
   return g.finish('Stone Rialto with shop rows')
 }
 
-export function accademia(iron) {
-  const g = new LandmarkGeometry()
+export function accademia(iron, overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 37
   const span = 52
   const width = iron ? 4 : 5.1
@@ -164,8 +164,8 @@ export function accademia(iron) {
   return g.finish('Timber-clad Accademia with the replacement steel structure')
 }
 
-export function guglie(year) {
-  const g = new LandmarkGeometry()
+export function guglie(year, overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 14
   const width = 5.4
   if (year < 1580) {
@@ -207,8 +207,8 @@ export function guglie(year) {
   return g.finish(year >= 1823 ? 'Guglie with stone pinnacles' : 'Stone Guglie before the pinnacles')
 }
 
-export function costituzione() {
-  const g = new LandmarkGeometry()
+export function costituzione(overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 47
   const deck = x => 0.52 + 8.65 * (1 - (x / half) ** 2)
   continuousDeck(g, half, 6.9, 42, deck, x => deck(x) - 0.52, 'trim')

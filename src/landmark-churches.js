@@ -45,8 +45,8 @@ function cross(g, x, y, z, height) {
   g.box(x, y, z + height * 0.64, height * 0.64, 0.2, 0.2, 'ink')
 }
 
-export function salute() {
-  const g = new LandmarkGeometry()
+export function salute(overview = false) {
+  const g = new LandmarkGeometry(overview)
   plinth(g, 0, 33.7, 23, 8, 7, 0.24)
   g.round(0, 12, 0, 21.4, 21.4, 1.9, 'trim', 8, Math.PI / 8)
   g.round(0, 12, 1.9, 20.45, 20.45, 19.6, 'stone', 8, Math.PI / 8)
@@ -103,8 +103,8 @@ export function salute() {
   return g.finish('Santa Maria della Salute')
 }
 
-export function redentore() {
-  const g = new LandmarkGeometry()
+export function redentore(overview = false) {
+  const g = new LandmarkGeometry(overview)
   plinth(g, 0, 34, 27, 10, 8, 0.26)
   g.box(0, 12, 1.5, 28.8, 46, 17.0, 'brick')
   g.box(0, 12, 1.5, 18.2, 46.4, 21.4, 'stone')
@@ -134,8 +134,8 @@ export function redentore() {
   return g.finish('Il Redentore')
 }
 
-export function sanStae(earlier) {
-  const g = new LandmarkGeometry()
+export function sanStae(earlier, overview = false) {
+  const g = new LandmarkGeometry(overview)
   if (earlier) {
     g.box(0, -1.0, 0, 15, 30, 10.4, 'brick')
     g.gable(0, -1, 10.4, 15.8, 30.6, 5.3)

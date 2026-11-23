@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Box3, Raycaster, Vector3 } from 'three'
 import surveys from '../data/surveys.json' with { type: 'json' }
-import { landmarkModels } from '../src/city-landmarks.js'
+import { landmarkDefinitions, landmarkModels } from '../src/city-landmarks.js'
 
 function models(era) {
   return Object.fromEntries(landmarkModels(era).map(({ id, model }) => [id, model]))
@@ -86,4 +86,20 @@ test('the early Rialto shops occupy the fixed ramps and leave the lifting span c
     assert.ok(roof > down(x,0)[0].point.z + 2.6)
   }
   assert.deepEqual(down(0,0), [])
+})
+
+test('overview meshes retain every landmark silhouette with fewer triangles', () => {
+  for (const era of ['1500', 'today']) {
+    let totalDetail = 0, totalOverview = 0
+    for (const site of landmarkDefinitions(era)) {
+      const detailed = site.build(false), overview = site.build(true)
+      const vertices = model => model.children.reduce((sum, part) => sum + part.geometry.attributes.position.count, 0)
+      totalDetail += vertices(detailed)
+      totalOverview += vertices(overview)
+      assert.ok(vertices(overview) > 0 && vertices(overview) <= vertices(detailed), site.id)
+      const bounds = new Box3().setFromObject(overview)
+      assert.ok(bounds.max.z > 1 && bounds.min.z < 0.001, site.id)
+    }
+    assert.ok(totalOverview < totalDetail)
+  }
 })

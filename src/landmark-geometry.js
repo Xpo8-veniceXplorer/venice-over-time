@@ -21,7 +21,19 @@ export class LandmarkGeometry {
   /** @type {Map<keyof typeof palette, import('three').BufferGeometry[]>} */
   parts = new Map()
 
+  constructor(overview = false) {
+    this.overview = overview
+  }
+
   add(geometry, tone) {
+    if (this.overview) {
+      geometry.computeBoundingBox()
+      const lengths = geometry.boundingBox.getSize(new Vector3()).toArray().sort((a,b) => b-a)
+      if (lengths[0] < 3 || (lengths[0] < 14 && lengths[1] < 0.65)) {
+        geometry.dispose()
+        return
+      }
+    }
     if (!this.parts.has(tone)) this.parts.set(tone, [])
     if (geometry.index) {
       const indexed = geometry
@@ -36,7 +48,7 @@ export class LandmarkGeometry {
   }
 
   round(x, y, z, bottom, top, height, tone = 'trim', sides = 16, angle = 0) {
-    const shape = new CylinderGeometry(top, bottom, height, sides)
+    const shape = new CylinderGeometry(top, bottom, height, this.overview ? Math.min(12, sides) : sides)
     shape.rotateX(Math.PI / 2).rotateZ(angle).translate(x, y, z + height / 2)
     this.add(shape, tone)
   }
@@ -91,7 +103,7 @@ export class LandmarkGeometry {
       const angle = Math.PI * step / 24
       return new Vector2(radius * Math.cos(angle), height * Math.sin(angle))
     })
-    const geometry = new LatheGeometry(points, 32)
+    const geometry = new LatheGeometry(points, this.overview ? 12 : 32)
     // The lathe's top and wall use a vertical Y axis.
     this.add(geometry.rotateX(Math.PI / 2).translate(x, y, z), tone)
   }

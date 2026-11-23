@@ -1,7 +1,7 @@
 import { LandmarkGeometry } from './landmark-geometry.js'
 
-export function fondaco(year) {
-  const g = new LandmarkGeometry()
+export function fondaco(year, overview = false) {
+  const g = new LandmarkGeometry(overview)
   if (year < 1505) {
     // The predecessor occupied the site. Its exact perimeter and elevation are uncertain.
     g.box(0, 12, 0, 41, 20, 14, 'brick')
