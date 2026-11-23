@@ -65,7 +65,7 @@ export function shell(locale, prefix = '') {
   const tool = (id, symbol) =>
     `<button type="button" data-camera="${id}" aria-label="${t[id]}" title="${t[id]}">${shellIcon(symbol)}</button>`
   return `<div id="app"><a class="skip" href="#reader">${t.reader}</a>
-    <header class="mast"><div class="brand"><span class="brand-mark">${illustration('mini-1729', prefix)}</span><div><h1>${t.title}</h1><p><span class="subtitle">${t.subtitle} · </span>1500–${t.today}</p></div></div>
+    <header class="mast"><div class="brand"><span class="brand-mark">${illustration('mini-1729', prefix)}</span><div><h1>${t.title}</h1><p>${t.releaseStatus}<span class="subtitle"> · 1500–${t.today}</span></p></div></div>
     <div class="segments" role="group" aria-label="${t.mode}">${modes.map((mode) => `<button data-mode="${mode}">${t[mode]}</button>`).join('')}</div>
     <div class="mast-actions"><a id="lang" href="${prefix + (locale === 'en' ? '/it/' : '/')}" lang="${locale === 'en' ? 'it' : 'en'}" aria-label="${locale === 'en' ? 'Italiano' : 'English'}">${shellIcon('globe')}${locale === 'en' ? 'IT' : 'EN'}</a><button id="share">${shellIcon('share')}<span>${t.share}</span></button></div></header>
     <main class="stage"><div id="geography" aria-label="${t.map}"></div><div id="print" hidden></div><div class="map-wash"></div>

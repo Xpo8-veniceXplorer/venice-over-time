@@ -1,7 +1,7 @@
 export const copy = {
   en: {
     title: 'Venice Over Time',
-    subtitle: 'Historical maps of Venice',
+    releaseStatus: 'Research preview',
     mode: 'Map view',
     '3d': '3D city',
     print: 'Original print',
@@ -77,7 +77,7 @@ export const copy = {
   },
   it: {
     title: 'Venezia nel tempo',
-    subtitle: 'Mappe storiche di Venezia',
+    releaseStatus: 'Anteprima di ricerca',
     mode: 'Vista della mappa',
     '3d': 'Città 3D',
     print: 'Xilografia originale',
