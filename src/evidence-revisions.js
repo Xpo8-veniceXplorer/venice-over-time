@@ -1,3 +1,4 @@
+import accademiaConnections from '../data/accademia-platform-connections.json' with { type: 'json' }
 import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
@@ -70,7 +71,22 @@ function revision(area, first, last, en, it, sourceIds, events = [], note = appr
   return { area, first, last, label: bi(en, it), sourceIds, events, note }
 }
 
+const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
+  addReference(`accademia-deck-${id}`, 'Accademia · passerelle ACTV', `OpenStreetMap · way ${id} v${version}`,
+    `https://www.openstreetmap.org/way/${id}/history/${version}`, {
+      acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+      limits: bi('Maps the present wooden footway centreline. Width, level and construction date remain unverified.',
+        'Cartografa l’asse del passaggio pedonale odierno in legno. Larghezza, quota e data di costruzione restano da verificare.'),
+    }))
+
 export const revisions = {
+  'accademia-platform-connections': {
+    ...revision('dorsoduro', 7, 7, 'Accademia boarding platform connections', 'Passerelle degli approdi di Accademia',
+      accademiaConnectionSources, [], bi(
+        'The present wooden footways connect the Dorsoduro quay with both boarding platforms. The deck follows mapped centrelines with an estimated width and no measured elevation. The installation date and 1997 layout remain unresolved.',
+        'I passaggi pedonali in legno collegano oggi la riva di Dorsoduro ai due approdi. Il piano di calpestio segue gli assi cartografati con larghezza stimata e quota non rilevata. Restano da verificare la data di posa e la disposizione nel 1997.')),
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
+  },
   'western-lagoon-before-port': revision('santa-croce', 0, 3, 'Western lagoon before the port', 'Laguna occidentale prima del porto', ['1846', 'c1863', 'c1886'], western),
   'pedestrian-terminal-before-road': revision('santa-croce', 0, 5, 'Water before the present road terminus', 'Acqua prima dell’attuale terminal stradale', ['1913', '1997'], [], bi('The shape compares earlier maps with the late-century extent. Establish the intervening works chronology.', 'La forma confronta le piante precedenti con l’estensione di fine secolo. Accertare la cronologia dei lavori intermedi.')),
   'campo-di-marte-earlier-water': revision('dorsoduro', 0, 1, 'Earlier water at Campo di Marte', 'Acqua precedente al Campo di Marte', ['c1729', '1846']),

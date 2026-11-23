@@ -102,7 +102,7 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         id: 'city-raised-ground',
         type: 'fill',
         source: 'revisions',
-        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection']]]],
+        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck']]]],
         paint: {
           'fill-color': ['match', ['get', 'kind'],
             'garden', garden,
@@ -110,9 +110,10 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
             'rail', road,
             'road', road,
             'canopy-projection', '#dbcaae',
+            'deck', '#af8b63',
             land],
           'fill-outline-color': ['match', ['get', 'kind'],
-            'garden', '#92956e', 'reclaimed', '#aa956e', 'canopy-projection', '#ad9679', '#cfba93'],
+            'garden', '#92956e', 'reclaimed', '#aa956e', 'canopy-projection', '#ad9679', 'deck', '#826546', '#cfba93'],
         },
       },
       {

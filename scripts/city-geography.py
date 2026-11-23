@@ -541,6 +541,14 @@ def extract_buildings(extract):
 
 
 def transport():
+    connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
+    # OSM supplies the alignments. Buffer the centrelines for a schematic
+    # deck 1.8 m wide and overlap the ends where ways meet.
+    deck = unary_union([
+        project(LineString(way['coordinates'])).buffer(0.9, cap_style='square', join_style='mitre')
+        for way in connections
+    ])
+    surface('accademia-platform-connections', 'deck', 7, 7, deck)
     causeway = line([(-12.6, 60.4), (-2.6, 54.8), (6.35, 49.76), (15.93, 44.39), (20.89, 41.87)])
     surface('railway-1846', 'rail', 2, 5, causeway.buffer(5.2, cap_style='flat'))
     for index, offset in enumerate([-1.7, 1.7]):

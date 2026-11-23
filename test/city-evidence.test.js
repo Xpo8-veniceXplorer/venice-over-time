@@ -83,6 +83,28 @@ test('revision evidence matches the published geometry and period windows', () =
   }
 })
 
+test('Accademia platform decks are scoped and sourced as an approximate Today surface', () => {
+  const id = 'accademia-platform-connections'
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const { geometry, properties } = features.find(feature => feature.properties.id === id)
+  assert.equal(geometry.type, 'Polygon')
+  assert.deepEqual(properties, { id, kind: 'deck', first: 7, last: 7 })
+  for (const eraId of ['1913', '1997', 'today']) {
+    const record = featureEvidence(eraId, id)
+    const active = eraId === 'today'
+    assert.equal(record.state, active ? 'present' : 'outside-edition')
+    assert.equal(auditPlan({ eraId, area: 'dorsoduro', run: 'decks', ordinaryIds: [] }).mandatory.includes(id), active)
+  }
+  const evidence = featureEvidence('today', id)
+  assert.deepEqual(Object.values(evidence.attributes).map(attribute => attribute.grade), ['C', 'C', 'D', 'D', 'C', 'C'])
+  assert.deepEqual(evidence.sourceIds.map(sourceId => evidenceSources[sourceId].url), [
+    'https://www.openstreetmap.org/way/136340702/history/5',
+    'https://www.openstreetmap.org/way/352859826/history/4',
+    'https://www.openstreetmap.org/way/352859828/history/4',
+    'https://www.openstreetmap.org/way/1136290702/history/1',
+  ])
+})
+
 test('each modeled fish-market feature keeps its dated trace grades and mandatory review', () => {
   const packet = JSON.parse(readFileSync(new URL('../data/district-work/san-polo-market-1886-1913.json', import.meta.url), 'utf8'))
   for (const { properties: { id, first, grades, sourceIds } } of packet.features) {
