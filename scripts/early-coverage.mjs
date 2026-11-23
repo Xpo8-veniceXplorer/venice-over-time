@@ -78,6 +78,8 @@ const landscapeAreas = {
   'san-francesco-bank': [north],
   'san-francesco-marsh': [north],
   'san-marco-basin': ['san-marco'],
+  'san-marco-settlement-ground': ['san-marco'],
+  'san-marco-tidal-basin': ['san-marco'],
   'san-nicolo-inlet': [edge],
   'sant-erasmo': [north],
   'sant-erasmo-inlet': [north],

@@ -1,11 +1,11 @@
-"""Check the generated medieval waterfront with the site geometries it serves."""
+"""Check the generated early and medieval waterfront against the site geometry."""
 
 import json
 import math
 from pathlib import Path
 import unittest
 
-from shapely import affinity, box, union_all
+from shapely import affinity, box, get_parts, union_all
 from shapely.geometry import LineString, Point, shape
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -60,8 +60,49 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 zones = {feature["zone"] for feature, _ in terrain}
                 for zone in ("san-marco-basin", "medieval-grand-canal", "rialto-west-bank", "rialto-east-bank"):
                     self.assertEqual(zone in zones, era in FRONTAGES)
+                for zone in ("san-marco-tidal-basin", "san-marco-settlement-ground"):
+                    self.assertEqual(zone in zones, era == "c840")
                 self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840"))
                 self.assertEqual("grand-canal-1500" in zones, era == "1500")
+
+    def test_early_ducal_ground_faces_a_connected_tidal_basin(self):
+        terrain = self.terrain["c840"]
+        ducal_footprints = union_all([
+            project(geom) for site, geom in self.ducal.items()
+            if site.startswith(("ducal-castrum", "ducal-first-"))
+        ])
+        molo = project(Point(12.3405, 45.4332))
+        rivoalto_channel = project(Point(12.3404, 45.431))
+        open_lagoon = project(Point(12.348, 45.425))
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                settlement = union_all([
+                    geom for feature, geom in terrain
+                    if feature["zone"] == "san-marco-settlement-ground" and feature["classes"][scenario] == "land"
+                ])
+                water = surfaces(terrain, scenario, "channel")
+                basin = next(part for part in get_parts(water) if part.covers(molo))
+                self.assertTrue(settlement.covers(ducal_footprints))
+                self.assertTrue(basin.covers(rivoalto_channel) and basin.covers(open_lagoon))
+                self.assertGreater(settlement.intersection(basin).length, 0)
+                self.assertGreater(ducal_footprints.distance(basin), 0)
+
+    def test_early_ducal_island_is_separate_from_northern_rivoalto_and_olivolo(self):
+        terrain = self.terrain["c840"]
+        anchors = [project(Point(*point)) for point in (
+            (12.34, 45.434), (12.33, 45.443), (12.356, 45.438),
+        )]
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                islands = union_all([
+                    geom for feature, geom in terrain
+                    if feature["classes"][scenario] in ("land", "marsh")
+                ])
+                parts = [
+                    next(part for part in get_parts(islands) if part.covers(anchor))
+                    for anchor in anchors
+                ]
+                self.assertEqual(len(set(parts)), len(anchors))
 
     def test_basin_sits_seaward_of_the_palace_and_piazza(self):
         piazza = project(LineString([(12.33792, 45.43413), (12.33943, 45.43442)]))

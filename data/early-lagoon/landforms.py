@@ -108,7 +108,8 @@ LAND_FORMS = [
         (12.342,45.452),(12.349,45.447),(12.358,45.449),(12.363,45.456),(12.359,45.462),
         (12.348,45.464),(12.343,45.46),
     ]),
-    ("rivoalto-flats", "Rivoalto tidal flats", "Piane di marea di Rivoalto", "central1999 central2017 cassiodorus", (-.21,-.12,.04,.13,.38,.45), [
+    # Keep the shoals between the c. 840 islands below the low water plane.
+    ("rivoalto-flats", "Rivoalto tidal flats", "Piane di marea di Rivoalto", "central1999 central2017 cassiodorus", (-.21,-.12,.04,-.26,.38,.45), [
         (12.305,45.444),(12.309,45.432),(12.322,45.427),(12.341,45.427),(12.353,45.432),
         (12.366,45.432),(12.37,45.442),(12.357,45.449),(12.338,45.451),(12.321,45.451),
     ]),
@@ -166,6 +167,22 @@ LAND_FORMS = [
      "lio-villa north2025", (.61,.51,None,None,None,None), [
         (12.48258,45.49296),(12.48277,45.49288),(12.48302,45.49295),
         (12.48298,45.49318),(12.48268,45.49316),
+    ]),
+    # Local occupied ground and open water for the early ducal centre. The
+    # cores and palace interpretation guide the setting, leaving the bank,
+    # inlet and heights schematic.
+    ("san-marco-settlement-ground", "Early San Marco settlement ground", "Suolo dell’abitato di San Marco",
+     "central2017 san-marco-palace-origins", (None,None,None,.9,None,None,None), [
+        (12.33914,45.43351),(12.34010,45.43328),(12.34113,45.43351),(12.34123,45.43401),
+        (12.34069,45.43489),(12.33995,45.43503),(12.33927,45.43481),(12.33917,45.43419),
+    ]),
+    ("san-marco-tidal-basin", "Early San Marco tidal basin", "Bacino di marea di San Marco",
+     "central2017 san-marco-palace-origins san-marco-phases", (None,None,None,-1.35,None,None,None), [
+        (12.3354,45.4325),(12.3373,45.4330),(12.3383,45.43336),(12.33882,45.43404),
+        (12.33922,45.4341),(12.33949,45.43381),(12.33948,45.43349),(12.34007,45.43337),
+        (12.34096,45.43355),(12.3421,45.43345),(12.3452,45.43262),(12.3488,45.43232),
+        (12.3511,45.43202),(12.3524,45.4295),(12.3485,45.4276),(12.3449,45.4260),
+        (12.3417,45.4263),(12.3403,45.4290),(12.3395,45.4307),(12.3367,45.4317),
     ]),
     # Reuse the principal banks and canal in the dated Rialto packet.
     ("rialto-west-bank", "Rialto market bank", "Riva del mercato di Rialto", "med-dorigo med-paolino",
