@@ -1,0 +1,78 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "421",
+  "status": "corrections-required",
+  "reviewer": "Codex, artist metadata QA",
+  "date": "2026-11-23",
+  "note": {
+    "en": "All 21 terrain cells have recorded evidence grades and source links. The shore and inlet positions are schematic. The evidence card calls the open Adriatic a channel, and the saved edge views open the San Marco reader. The model shows no dated settlement or route at this edge.",
+    "it": "Tutte le 21 unità di terreno hanno gradi di evidenza e collegamenti alle fonti. La linea di riva e le posizioni delle bocche lagunari sono schematiche. La scheda indica come canale il mare aperto dell’Adriatico e le inquadrature salvate del margine aprono la scheda di San Marco. Il modello non rappresenta insediamenti o percorsi datati in quest’area."
+  },
+  "reviewedRevision": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "terrainIds": [
+    "421-adriatic-1",
+    "421-east-barrier-1",
+    "421-lagoon-1",
+    "421-lagoon-2",
+    "421-lagoon-3",
+    "421-lagoon-4",
+    "421-lagoon-5",
+    "421-landward-marsh-1",
+    "421-landward-marsh-2",
+    "421-landward-marsh-3",
+    "421-lido-barrier-1",
+    "421-lido-barrier-2",
+    "421-mainland-1",
+    "421-malamocco-inlet-1",
+    "421-san-nicolo-inlet-1",
+    "421-western-flats-1",
+    "421-western-flats-2",
+    "421-western-flats-3",
+    "421-western-flats-4",
+    "421-western-flats-5",
+    "421-western-flats-6"
+  ],
+  "siteIds": [],
+  "distinctFeatureSources": [
+    "landscape/altinum",
+    "landscape/basins",
+    "landscape/north1983",
+    "landscape/north2017",
+    "landscape/rivers",
+    "landscape/works"
+  ],
+  "gradeSlots": 126,
+  "scenarioClassifications": 63,
+  "sensitiveIds": [
+    "421-landward-marsh-1",
+    "421-landward-marsh-2",
+    "421-landward-marsh-3",
+    "421-western-flats-1",
+    "421-western-flats-2",
+    "421-western-flats-3",
+    "421-western-flats-4",
+    "421-western-flats-5",
+    "421-western-flats-6"
+  ],
+  "sensitiveAreaM2": 103292061.81,
+  "scenarioCounts": {
+    "low": {
+      "channel": 8,
+      "mudflat": 0,
+      "marsh": 6,
+      "land": 7
+    },
+    "working": {
+      "channel": 8,
+      "mudflat": 6,
+      "marsh": 0,
+      "land": 7
+    },
+    "high": {
+      "channel": 14,
+      "mudflat": 3,
+      "marsh": 0,
+      "land": 4
+    }
+  }
+}

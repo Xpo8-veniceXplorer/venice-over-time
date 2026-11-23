@@ -1,0 +1,2064 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Ground markers give approximate locations for Roman remains at Altinum and for late antique activity in the northern lagoon. At Torcello the evidence points to sparse activity, before the later port quarter. The shoreline and ground elevations remain uncertain. About 79.0 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios.",
+    "it": "I simboli a terra indicano la posizione approssimativa dei resti romani di Altino e delle attività tardoantiche nella laguna settentrionale. A Torcello le fonti attestano una frequentazione sporadica, precedente al quartiere portuale. La linea di riva e le quote del terreno restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 79,0 km² di superficie modellata assegnata a quest’area cambiano classe."
+  },
+  "reviewedRevision": "366be174a3c4d28d3c35622b1d21ca5a86e5c1eb",
+  "gradeScore": {
+    "storedSlots": 252,
+    "applicable": 215,
+    "notApplicable": 37,
+    "supported": 177,
+    "corrections": 38,
+    "correctionPct": 17.67,
+    "byAttribute": {
+      "position": {
+        "supported": 38,
+        "corrections": 4,
+        "notApplicable": 0
+      },
+      "footprint": {
+        "supported": 42,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "height": {
+        "supported": 42,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "roof": {
+        "supported": 5,
+        "corrections": 0,
+        "notApplicable": 37
+      },
+      "appearance": {
+        "supported": 41,
+        "corrections": 1,
+        "notApplicable": 0
+      },
+      "date": {
+        "supported": 9,
+        "corrections": 33,
+        "notApplicable": 0
+      }
+    }
+  },
+  "terrainScenarioChecksPassed": 90,
+  "sensitiveAreaM2": 79001916.9,
+  "measuredShorelineP90M": null,
+  "findings": [
+    {
+      "id": "421-altinum-1",
+      "sourceIds": [
+        "landscape/altinum",
+        "landscape/north2017"
+      ],
+      "supplementalSources": [
+        "altinumCores"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Ninfo’s aerial survey fixes Roman urban occupation on the mainland. Fontana is regional context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The Roman city and cored anthropogenic mound support an inferred late antique rise at urban scale. Gottardo fig. 3 and the 2012 cores give cultural thickness or relief, with no +0.65 m ZMPS tie for 421."
+        }
+      }
+    },
+    {
+      "id": "421-ammiana-1",
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north2017"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Gelichi and Moine figs. 1–2 locate Ammiana and the investigated motta. Fontana supplies regional environmental context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Local occupation does not date the surrounding low-islands polygon or its wet/dry class to 421."
+        }
+      }
+    },
+    {
+      "id": "421-ammiana-motta-1",
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north1983"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Gelichi and Moine fig. 1 locates the excavated motta at locality scale. Favero is regional context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Late antique occupation at the excavation supports an inferred local emergent landform around the period. Its outline, surface level and the villa’s stage in 421 remain unknown."
+        }
+      }
+    },
+    {
+      "id": "421-costanziaco-1",
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The Costanziaco survey places Sant’Ariano in the former archipelago. Favero supplies regional cores."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Former island and later archaeological context leave the 421 outline and phase of emergence unknown."
+        }
+      }
+    },
+    {
+      "id": "421-costanziaco-la-cura-1",
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The Costanziaco survey distinguishes La Cura from Sant’Ariano. The modern reference gives broad orientation."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The evidence for the former island and later occupation supplies no 421 land phase for the modeled cell."
+        }
+      }
+    },
+    {
+      "id": "421-east-barrier-1",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2017"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan’s regional morphology and Fontana’s palaeogeography support a broad coastal barrier setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The cited work does not locate or date this modeled continuation around 421."
+        }
+      }
+    },
+    {
+      "id": "421-lagoon-1",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan supports the basin at regional scale. These are residual parts of one authored basin proxy."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The citation supplies no independent fifth-century phase, bottom surface or cell partition."
+        }
+      }
+    },
+    {
+      "id": "421-lagoon-2",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan supports the basin at regional scale. These are residual parts of one authored basin proxy."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The citation supplies no independent fifth-century phase, bottom surface or cell partition."
+        }
+      }
+    },
+    {
+      "id": "421-lagoon-3",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan supports the basin at regional scale. These are residual parts of one authored basin proxy."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The citation supplies no independent fifth-century phase, bottom surface or cell partition."
+        }
+      }
+    },
+    {
+      "id": "421-lagoon-4",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan supports the basin at regional scale. These are residual parts of one authored basin proxy."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The citation supplies no independent fifth-century phase, bottom surface or cell partition."
+        }
+      }
+    },
+    {
+      "id": "421-lagoon-5",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan supports the basin at regional scale. These are residual parts of one authored basin proxy."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The citation supplies no independent fifth-century phase, bottom surface or cell partition."
+        }
+      }
+    },
+    {
+      "id": "421-landward-marsh-1",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero’s coastal facies, Fontana’s regional reconstruction and Bondesan and Furlanetto’s river evidence support a broad transitional margin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "No dated 421 alignment or historic wetland boundary fixes any of the three shared cells."
+        }
+      }
+    },
+    {
+      "id": "421-landward-marsh-2",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero’s coastal facies, Fontana’s regional reconstruction and Bondesan and Furlanetto’s river evidence support a broad transitional margin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "No dated 421 alignment or historic wetland boundary fixes any of the three shared cells."
+        }
+      }
+    },
+    {
+      "id": "421-landward-marsh-3",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero’s coastal facies, Fontana’s regional reconstruction and Bondesan and Furlanetto’s river evidence support a broad transitional margin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "No dated 421 alignment or historic wetland boundary fixes any of the three shared cells."
+        }
+      }
+    },
+    {
+      "id": "421-mainland-1",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto support the regional plain. Ninfo’s aerial survey is a northeastern archaeological control at Altinum."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Those records do not date the drawn lagoonward edge of this shared cell or a 0 m ZMPS plateau to 421."
+        }
+      }
+    },
+    {
+      "id": "421-murano-flats-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/basins"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan supports low tidal terrain in the broad area. Ammerman’s San Marco cores are a regional comparison here."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Those sources give no dated Murano outline or exposure at 421."
+        }
+      }
+    },
+    {
+      "id": "421-northern-margin-1",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "supplementalSources": [
+        "lio"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The cited northern core and field studies support a transitional coastal margin around Lio Piccolo and Lio Maggiore."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "A local transition around the fifth century in Cottica §§2.3–2.4 cannot date the shape or state of the full regional cell."
+        }
+      }
+    },
+    {
+      "id": "421-san-francesco-bank-1",
+      "sourceIds": [
+        "landscape/sfd-banks",
+        "landscape/north2025"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Housley fig. 4 places the excavated revetment sequence in the island’s north-bank vicinity. Beltrame is regional context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Late fourth–early sixth-century banks bracket the edition at locality scale. No unique line active in 421 or surveyed ZMPS height is established."
+        }
+      }
+    },
+    {
+      "id": "421-san-francesco-marsh-1",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/sfd-banks"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Housley pp. 147–149 describes a formerly smaller island and excavated north-bank evidence. Beltrame adds regional data."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The excavation chronology belongs to the revetments. It does not date this peripheral marsh cell or its surface."
+        }
+      }
+    },
+    {
+      "id": "421-sant-erasmo-1",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan identifies a relict barrier and D’Alpaos shows later alignments. Beltrame adds regional seabed context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Neither of the two pieces has a dated 421 split, emergence or surface."
+        }
+      }
+    },
+    {
+      "id": "421-sant-erasmo-2",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan identifies a relict barrier and D’Alpaos shows later alignments. Beltrame adds regional seabed context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Neither of the two pieces has a dated 421 split, emergence or surface."
+        }
+      }
+    },
+    {
+      "id": "421-sant-erasmo-inlet-1",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Bondesan and D’Alpaos describe later openings, closures and coastal change. The two modeled pieces share one conjectural opening."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Later openings and closures cannot assign the position or operation of this cut in 421."
+        }
+      }
+    },
+    {
+      "id": "421-sant-erasmo-inlet-2",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Bondesan and D’Alpaos describe later openings, closures and coastal change. The two modeled pieces share one conjectural opening."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Later openings and closures cannot assign the position or operation of this cut in 421."
+        }
+      }
+    },
+    {
+      "id": "421-sile-inflow-1",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Bondesan and Furlanetto’s river study and Fontana’s regional data support a role for fluvial sediment and inflow. The drawn Sile centreline lacks a local control."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The sources do not date the modeled course or mouth to 421. Keep the sixth-century Piave Vecchia avulsion out."
+        }
+      }
+    },
+    {
+      "id": "421-torcello-channel-1",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Favero’s cores and Fontana’s regional reconstruction support water beside Torcello, without fixing the drawn channel course."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The local stratigraphy does not fix a fifth-century channel centreline, dimensions or bed."
+        }
+      }
+    },
+    {
+      "id": "421-torcello-delta-1",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero’s cores and Bondesan and Furlanetto’s river evidence support the broad sedimentary setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "No dated fifth-century delta edge, wet/dry state or heights apply to either part."
+        }
+      }
+    },
+    {
+      "id": "421-torcello-delta-2",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero’s cores and Bondesan and Furlanetto’s river evidence support the broad sedimentary setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "No dated fifth-century delta edge, wet/dry state or heights apply to either part."
+        }
+      }
+    },
+    {
+      "id": "421-torcello-occupation-1",
+      "sourceIds": [
+        "landscape/torcello-occupation",
+        "landscape/torcello-excavations",
+        "landscape/north1983"
+      ],
+      "supplementalSources": [
+        "housley"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Housley p. 148 and Calaon et al. pp. 56–58 locate activity near the later cathedral. The revised label scopes the cell to the investigated vicinity."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Fifth-century walls and late fourth-century and later finds support an inferred occupation vicinity across the broad period. The sources leave the state in 421 and the extent, profile and wet/dry boundary unresolved."
+        }
+      }
+    },
+    {
+      "id": "421-torcello-shore-1",
+      "sourceIds": [
+        "landscape/north1983",
+        "landscape/torcello-excavations"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero’s cathedral cores and Calaon et al. support limited emergent ground at Torcello at locality scale."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The correlated walking horizon is probably later and lacks a secure ZMPS tie. The drawn 421 shore is a proxy."
+        }
+      }
+    },
+    {
+      "id": "421-treporti-flats-1",
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017"
+      ],
+      "supplementalSources": [
+        "treporti",
+        "treportiObjection"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Beltrame’s surveys support shoals and submerged archaeology around Treporti and Rigà. The Treporti proxy now also covers the small former named-bank footprint."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The present seabed cannot date a 421 surface. Its marsh/mudflat/channel classification around the offshore surveyed features or under the distinct onshore Sparesera marker is only regional model behaviour."
+        }
+      }
+    },
+    {
+      "id": "altinum-city-wall",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-campo-rialto"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Delpozzo and Balletti §4/fig. 5 and modern orientation place the northwestern Roman arc broadly."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Cropmarks locate the buried Roman perimeter. Campo Rialto is a different excavation. Which wall survived or remained in use in 421 is unknown."
+        }
+      }
+    },
+    {
+      "id": "altinum-forum",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-campo-rialto",
+        "site/altinum/altinum-survey-2018"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Delpozzo and Balletti fig. 5 and the survey identify the monumental quarter along Via Annia."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The forum plan and area have Roman evidence. The date of dismantling or continued use in 421 is unresolved. Campo Rialto dates different contexts."
+        }
+      }
+    },
+    {
+      "id": "altinum-theatre",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-campo-rialto"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Delpozzo and Balletti fig. 5 supports an approximate locator for the large open performance building north of the forum."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Cropmarks and a Roman identification do not date standing form or reuse in 421."
+        }
+      }
+    },
+    {
+      "id": "altinum-odeon",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-campo-rialto"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Delpozzo and Balletti fig. 5 marks a small semicircular building broadly east of the theatre. Identification as odeon is tentative."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The possible architecture has a relevant roof attribute. Its dated form is unknown and unmodeled."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The map and Campo Rialto leave its 421 phase unknown. A covered form is possible and its roof is unresolved."
+        }
+      }
+    },
+    {
+      "id": "altinum-amphitheatre",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino",
+        "site/altinum/altinum-campo-rialto"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Delpozzo and Balletti fig. 5 shows the eastern oval at broad locator scale."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The aerial outline dates neither late antique survival nor 421 use."
+        }
+      }
+    },
+    {
+      "id": "altinum-canal-alignment",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino",
+        "site/altinum/calaon-2019",
+        "site/altinum/altinum-gate"
+      ],
+      "supplementalSources": [
+        "altinumWaterways"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Delpozzo and Balletti fig. 5 supports approximate placement of the central buried alignment."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The date of infilling and whether this reach stayed open in 421 are unknown. Finds at other reaches, including the Porta-Approdo, cannot date it."
+        }
+      }
+    },
+    {
+      "id": "altinum-harbour-gate",
+      "sourceIds": [
+        "site/altinum/altca3d-2023",
+        "site/altinum/osm-altino-gate",
+        "site/altinum/altinum-gate",
+        "site/altinum/altinum-gate-survey",
+        "site/altinum/altinum-waterways"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The excavated Porta-Approdo and the 2020 survey locate the gate. The authored polygon is an approximate locator."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The possible architecture has a relevant roof attribute. Its dated form is unknown and unmodeled."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Excavated sandstone and piles are observations at the foundation, with no 421 finish or tower height. The 7.40 m tower measurement is distinct from the locator."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "The Roman gate and later remodelling are documented. The fifth-century bank dates a nearby channel reach. The gate’s condition in 421 remains unknown."
+        }
+      }
+    },
+    {
+      "id": "altinum-episcopal-church-site",
+      "sourceIds": [
+        "site/altinum/altinum-late-church",
+        "site/altinum/osm-altino"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The excavators’ preliminary report locates a roughly 30 × 20 m east-facing hall near Via Sant’Eliodoro. The marker is an approximate locator."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The possible architecture has a relevant roof attribute. Its dated form is unknown and unmodeled."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Reused trachyte paving was observed in foundations. There is no basis for rendering a 421 standing finish."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The late-fourth to first-half-fifth-century foundation interval is based on archaeological phasing and finds in robbed contexts. It brackets 421 and leaves construction and standing state uncertain."
+        }
+      }
+    },
+    {
+      "id": "torcello-late-roman-occupation",
+      "sourceIds": [
+        "site/torcello/housley-2004",
+        "site/torcello/calaon-2019",
+        "site/torcello/osm-torcello"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Housley pp. 148–150 and Calaon et al. pp. 56–58 establish approximate activity near the later cathedral."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Fifth-century walls and material from the second half of the fourth century onwards support sparse activity. The reported contraction is third to first half of the fourth century. The developed port phase belongs later."
+        }
+      }
+    },
+    {
+      "id": "lio-piccolo-timber-building",
+      "sourceIds": [
+        "site/lio-piccolo/lio-cottica-2026",
+        "site/lio-piccolo/osm-riga",
+        "site/lio-piccolo/lio-excavation-2022"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Cottica figs. 1–3 place the excavated landward Sparesera vicinity. The revised card explicitly scopes the strip to an approximate locator and distinguishes the regional water colours from its local raised archaeological ground."
+        },
+        "footprint": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "The strip infers a partial timber alignment from the trench and excavation drawing. Its exact bearing, length, endpoints and extension are unresolved. It bounds neither the full building nor a surveyed outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The possible architecture has a relevant roof attribute. Its dated form is unknown and unmodeled."
+        },
+        "appearance": {
+          "stored": "C",
+          "editor": "D",
+          "outcome": "correction",
+          "basis": "Oak is observed (A at the seven sampled posts). The public symbol has a generic fill and implies no reconstructed material or finish. The single appearance grade is D for the displayed proxy, with the oak observation retained separately."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Cottica pp. 201–203 date construction to late second/third century, fourth-century repair and persistence into the fifth. Post-by-post radiocarbon analysis was pending in that report."
+        }
+      }
+    },
+    {
+      "id": "ammiana-late-roman-villa",
+      "sourceIds": [
+        "site/san-lorenzo-di-ammiana/ammiana-excavations",
+        "site/san-lorenzo-di-ammiana/gelichi-2010",
+        "site/san-lorenzo-di-ammiana/ammiana-motta",
+        "site/san-lorenzo-di-ammiana/ammiana-wikidata"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Gelichi and Moine fig. 1 locates the motta. The marker is approximate and carries no registered villa plan."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The possible architecture has a relevant roof attribute. Its dated form is unknown and unmodeled."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neutral ground symbol, with no period finish or colour claimed or shown."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Late antique stratigraphy and finds support occupation and a possible villa, with the fourth century as a lower limit in the excavation summary. Its exact state in 421 remains open."
+        }
+      }
+    },
+    {
+      "id": "san-francesco-north-bank-palisades",
+      "sourceIds": [
+        "site/san-francesco-del-deserto/housley-2004",
+        "site/san-francesco-del-deserto/osm-sfd"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Housley pp. 147–149 and fig. 4 locate successive north-bank works near the later church."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Symbol footprint represents an approximate archaeological vicinity, with no registered 421 extent or outline."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Ground-marker render height is zero. Historical relief, ground level or standing height is unresolved."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Open-air, linear, water or general activity marker with no specific roof subject."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Excavated alder, oak and other timber identifications apply to observed parts only. The generic marker has no reconstructed finish."
+        },
+        "date": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Phases II–X date from late fourth to early sixth century. Radiocarbon supports the sequence. An individual physically dated timber might qualify for A. The 421 marker represents the multi-phase locality and cannot identify the active line."
+        }
+      }
+    }
+  ],
+  "sources": {
+    "landscape/altinum": "https://doi.org/10.1126/science.1174206",
+    "landscape/ammiana": "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+    "landscape/basins": "https://link.springer.com/chapter/10.1007/978-3-319-26194-2_15",
+    "landscape/central2017": "https://doi.org/10.15184/aqy.2017.164",
+    "landscape/costanziaco": "https://doi.org/10.4000/archeosciences.1262",
+    "landscape/north1983": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+    "landscape/north2017": "https://doi.org/10.1016/j.quaint.2016.12.038",
+    "landscape/north2025": "https://doi.org/10.1002/arp.70004",
+    "landscape/rivers": "https://doi.org/10.4000/geomorphologie.9815",
+    "landscape/sfd-banks": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "landscape/torcello-excavations": "https://iris.unive.it/handle/10278/3725838",
+    "landscape/torcello-occupation": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "landscape/works": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+    "site/altinum/altca3d-2023": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023",
+    "site/altinum/altinum-campo-rialto": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf",
+    "site/altinum/altinum-gate": "https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144",
+    "site/altinum/altinum-gate-survey": "https://hdl.handle.net/10278/5012301",
+    "site/altinum/altinum-late-church": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+    "site/altinum/altinum-survey-2018": "https://doi.org/10.30687/978-88-6969-284-0",
+    "site/altinum/altinum-waterways": "https://hdl.handle.net/10278/5118007",
+    "site/altinum/calaon-2019": "https://iris.unive.it/handle/10278/3725838",
+    "site/altinum/osm-altino": "https://www.openstreetmap.org/#map=15/45.5464/12.3989",
+    "site/altinum/osm-altino-gate": "https://www.openstreetmap.org/node/1322407187",
+    "site/lio-piccolo/lio-cottica-2026": "https://iris.unive.it/handle/10278/5101855",
+    "site/lio-piccolo/lio-excavation-2022": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=13348&cHash=d9504dbb10ee46b1bd065fdb116710c2",
+    "site/lio-piccolo/osm-riga": "https://www.openstreetmap.org/way/1527450632",
+    "site/san-francesco-del-deserto/housley-2004": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "site/san-francesco-del-deserto/osm-sfd": "https://www.openstreetmap.org/way/75935317",
+    "site/san-lorenzo-di-ammiana/ammiana-excavations": "https://iris.unive.it/handle/10278/40762",
+    "site/san-lorenzo-di-ammiana/ammiana-motta": "https://it.wikipedia.org/wiki/Motta_di_San_Lorenzo",
+    "site/san-lorenzo-di-ammiana/ammiana-wikidata": "https://www.wikidata.org/wiki/Q3860494",
+    "site/san-lorenzo-di-ammiana/gelichi-2010": "https://doi.org/10.6092/1593-2214/53",
+    "site/torcello/calaon-2019": "https://iris.unive.it/handle/10278/3725838",
+    "site/torcello/housley-2004": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "site/torcello/osm-torcello": "https://www.openstreetmap.org/way/132937433"
+  },
+  "supplementalSources": {
+    "altinumCores": "https://doi.org/10.30827/cpag.v32i0.24408",
+    "altinumWaterways": "https://hdl.handle.net/10278/5118007",
+    "housley": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "lio": "https://iris.unive.it/handle/10278/5101855",
+    "treporti": "https://doi.org/10.1038/s41598-021-92939-w",
+    "treportiObjection": "https://www.nature.com/articles/s41598-021-92939-w#comment-5823786689"
+  }
+}

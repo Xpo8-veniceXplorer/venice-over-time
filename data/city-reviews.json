@@ -94,6 +94,26 @@
       },
       "record": "/reviews/district-audits/rivoalto-421-research.json"
     },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Codex, artist metadata QA",
+      "date": "2026-11-23",
+      "note": {
+        "en": "All 14 Rivoalto and Olivolo terrain cells have evidence grades and linked sources. The two channel courses are illustrative and cell dates remain uncertain. The model shows no settlement structures here. Twelve cells change class between the low and high water scenarios, covering 9.82 km².",
+        "it": "Tutte le 14 unità di terreno di Rivoalto e Olivolo hanno gradi di evidenza e fonti consultabili tramite collegamento. I tracciati dei due canali sono schematici e la datazione delle singole unità resta incerta. Il modello non rappresenta strutture insediative. Tra lo scenario basso e quello alto cambiano classe 12 unità, per una superficie di 9,82 km²."
+      },
+      "record": "/reviews/district-audits/rivoalto-421-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "421 is a legendary date. The map shows schematic tidal ground around the future Rialto and Olivolo. The channel routes and the fifth-century shoreline are uncertain. About 9.8 km² of terrain changes class between the model’s low and high mean sea-level scenarios. No structures are shown for this date.",
+        "it": "Il 421 è una data leggendaria. La mappa mostra in modo schematico il paesaggio di marea attorno ai futuri siti di Rialto e Olivolo. Il tracciato dei canali e la linea di riva del V secolo restano incerti. Tra lo scenario basso e quello alto del livello medio del mare, circa 9,8 km² di superficie modellata cambiano classe. Per questa data non sono raffigurate strutture."
+      },
+      "record": "/reviews/district-audits/rivoalto-421-editor.json"
+    },
     "independent": {
       "status": "corrections-required",
       "reviewer": "Independent atlas review 7d8d76b2",
@@ -116,6 +136,26 @@
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-research.json"
     },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Codex, artist metadata QA",
+      "date": "2026-11-23",
+      "note": {
+        "en": "All 21 terrain cells have recorded evidence grades and source links. The shore and inlet positions are schematic. The evidence card calls the open Adriatic a channel, and the saved edge views open the San Marco reader. The model shows no dated settlement or route at this edge.",
+        "it": "Tutte le 21 unità di terreno hanno gradi di evidenza e collegamenti alle fonti. La linea di riva e le posizioni delle bocche lagunari sono schematiche. La scheda indica come canale il mare aperto dell’Adriatico e le inquadrature salvate del margine aprono la scheda di San Marco. Il modello non rappresenta insediamenti o percorsi datati in quest’area."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-421-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The Lido barrier, lagoon openings and mainland wetlands are schematic. The fifth-century shoreline and inlet positions remain uncertain. About 103.3 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios. No settlements or routes are shown here for 421.",
+        "it": "Il cordone litoraneo del Lido, le bocche lagunari e le zone umide di terraferma sono schematici. La linea di riva e l’ubicazione delle bocche nel V secolo restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 103,3 km² di superficie modellata assegnata a quest’area cambiano classe. In quest’area non sono raffigurati insediamenti o percorsi per il 421."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-421-editor.json"
+    },
     "independent": {
       "status": "corrections-required",
       "reviewer": "Independent atlas review bde08dea",
@@ -137,6 +177,26 @@
         "it": "Le fonti sostengono l’uso di indicatori approssimativi per i resti romani di Altino e per la frequentazione tardoantica in altri siti della laguna settentrionale. Occorrono punti di controllo rilevati e quote per la pianta di Altino, oltre a un riferimento di scavo comune per la struttura lignea e la sponda di Sparesera. Restano incerte la datazione delle singole fasi, l’estensione degli insediamenti e la linea di riva del V secolo."
       },
       "record": "/reviews/district-audits/northern-lagoon-421-research.json"
+    },
+    "artist": {
+      "status": "corrections-required",
+      "reviewer": "Codex, artist metadata QA",
+      "date": "2026-11-23",
+      "note": {
+        "en": "The revised model has 12 site markers and 30 terrain cells with grades and source links. At Sparesera the surrounding colours show regional water scenarios. At Torcello the marker shows sparse late Roman activity. The area review still displays the previous 31-cell census and describes a bank removed from this edition.",
+        "it": "Il modello aggiornato comprende 12 indicatori di sito e 30 unità di terreno con gradi di evidenza e collegamenti alle fonti. A Sparesera i colori circostanti mostrano gli scenari idrici regionali. A Torcello il simbolo indica una frequentazione tardoromana sporadica. Il riepilogo della revisione riporta ancora il censimento precedente di 31 unità e descrive una sponda rimossa da questa edizione."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-421-artist.json"
+    },
+    "editor": {
+      "status": "corrections-required",
+      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "Ground markers give approximate locations for Roman remains at Altinum and for late antique activity in the northern lagoon. At Torcello the evidence points to sparse activity, before the later port quarter. The shoreline and ground elevations remain uncertain. About 79.0 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios.",
+        "it": "I simboli a terra indicano la posizione approssimativa dei resti romani di Altino e delle attività tardoantiche nella laguna settentrionale. A Torcello le fonti attestano una frequentazione sporadica, precedente al quartiere portuale. La linea di riva e le quote del terreno restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 79,0 km² di superficie modellata assegnata a quest’area cambiano classe."
+      },
+      "record": "/reviews/district-audits/northern-lagoon-421-editor.json"
     },
     "independent": {
       "status": "corrections-required",
