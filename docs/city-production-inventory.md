@@ -40,7 +40,7 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 | Outside mapped areas | 291 | 291 | 296 | 296 | 306 | 306 | 540 | 710 |
 | Cross-boundary, included above | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 33 |
 
-The inventory contains 51,430 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 41 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+The inventory contains 51,430 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 43 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
 
 For San Polo in 1846, the published tiles provide 321 ordinary IDs. The editor’s audit generator draws 30 ordinary IDs and adds seven mandatory records. The source and field review of this inventory remains pending.
 

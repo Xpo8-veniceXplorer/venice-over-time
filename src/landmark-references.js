@@ -1,0 +1,101 @@
+import { addReference, bilingual as bi } from './evidence-sources.js'
+
+const iuav = (id, title, record, handle, year, limits, rights) => addReference(id, title, 'Università Iuav di Venezia',
+  `https://air.iuav.it/handle/11578/${handle}`, {
+    record, publication: bi(year, year), limits, ...(rights && { rights }),
+  })
+
+iuav('rialto-iuav-survey', 'Il rilievo dei monumenti come strumento di conoscenza. Il caso studio del Ponte di Rialto',
+  'Francesco Guerra and Giovanna Luisa Fanello · 11578/48288 · SIFET 3, pp. 43–59', '48288', '2011',
+  bi('The catalogue abstract documents topographically controlled pavement photogrammetry and laser scanning of the arch soffit. It reports slight deformation in the northeast section. Obtain the numerical survey and align it to the model before grading dimensions.',
+    'L’abstract documenta la fotogrammetria della pavimentazione con controllo topografico e il rilievo laser dell’intradosso. Segnala una lieve deformazione nella sezione nord-est. Acquisire il rilievo numerico e allinearlo al modello prima di valutare le dimensioni.'))
+iuav('accademia-revellini', 'Ponte dell’Accademia',
+  'Rosaria Revellini · Accessibilità urbana a Venezia, pp. 284–289', '275735', '2018',
+  bi('Documents the iron single-girder form and the timber successor. Reports a 48 m span and 6 m rise for Miozzi’s original arch, then replacement of the load-bearing structure with wood-clad steel in works completed in 1986.',
+    'Documenta la struttura in ferro a travata unica e il successivo ponte in legno. Riporta 48 m di luce e 6 m di freccia per l’arcata originale di Miozzi, poi la sostituzione della struttura portante con acciaio rivestito in legno nei lavori conclusi nel 1986.'),
+  bi('Repository copy CC BY-NC-ND 4.0. Cited only.', 'Copia del repertorio CC BY-NC-ND 4.0. Solo citazione.'))
+iuav('accademia-trovo', 'Il Ponte dell’Accademia nella storia della città',
+  'Francesco Trovò and Anna Chiarelli · pp. 48–51', '313477', '2018',
+  bi('Published history. The repository lists the full text as restricted.', 'Studio storico pubblicato. Il repertorio indica accesso riservato al testo integrale.'))
+iuav('guglie-iuav-analysis', 'Il ponte delle Guglie. Analisi dinamica e identificazione strutturale',
+  'Antonella Cecchi, Claudia Brito de Carvalho Bello, Anna Manzato and Sebastiano Trevisani · pp. 132–139', '281093', '2019',
+  bi('Structural study of the standing bridge. Its catalogue record supplies no survey drawing for the historical landings.',
+    'Studio strutturale del ponte esistente. La scheda non fornisce un disegno di rilievo degli approdi storici.'))
+iuav('redentore-iuav-survey', 'I rilievi delle facciate delle chiese di Palladio a Venezia',
+  'Maria Malvina Borgherini and Francesco Guerra · pp. 184–190', '13651', '2011',
+  bi('Catalogue record for façade surveys. Check the drawings and reuse terms before using their dimensions.',
+    'Scheda dei rilievi delle facciate. Verificare disegni e diritti prima di usarne le misure.'))
+iuav('redentore-iuav-models', 'Una collezione di architetture digitali. I modelli tridimensionali delle chiese di Andrea Palladio a Venezia',
+  'Maria Malvina Borgherini, Emanuele Garbin and Camillo Trevisan · Quaderni del Museo Palladio 11, pp. 49–56', '43889', '2012',
+  bi('Catalogue record for the measured-model research. The repository lists access to the paper as restricted.', 'Scheda della ricerca sui modelli di rilievo. Il repertorio indica accesso riservato all’articolo.'))
+
+addReference('salute-hopkins', 'Plans and Planning for S. Maria della Salute, Venice', 'The Art Bulletin (College Art Association)', 'https://doi.org/10.2307/3046261', {
+  record: 'Andrew Hopkins · The Art Bulletin 79, p. 440 ff.', publication: bi('1997', '1997'),
+  limits: bi('Study of Longhena’s plans and design process. Verify which drawings represent the executed church before comparing dimensions.',
+    'Studio dei progetti e del processo progettuale di Longhena. Verificare quali disegni documentino la chiesa realizzata prima del confronto dimensionale.'),
+})
+
+const art = (id, title, archive, record, url, date, rights, note, publication) => addReference(id, title, archive, url, {
+  record, depiction: date, rights, limits: note, acquisition: 'inspected', ...(publication && { publication }),
+})
+const publicDomain = bi('Public domain digital reference on Wikimedia Commons', 'Riferimento digitale di pubblico dominio su Wikimedia Commons')
+art('rialto-canaletto', 'The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge', 'Wallace Collection', 'P511',
+  'https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_Venice,_the_Grand_Canal_from_the_Palazzo_Dolfin-Manin_to_the_Rialto_Bridge_-_P511_-_The_Wallace_Collection.jpg',
+  bi('Canaletto, 1740s', 'Canaletto, anni 1740'), publicDomain,
+  bi('The single arch and roofed shop rows are visible. The perspective is pictorial.', 'L’arcata unica e le file di botteghe coperte sono visibili. La prospettiva è pittorica.'))
+art('campanile-canaletto', 'Piazza San Marco looking East towards the Basilica and the Campanile', 'Royal Collection', 'RCIN 405934',
+  'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg',
+  bi('Canaletto, 1720s', 'Canaletto, anni 1720'), publicDomain,
+  bi('Shows the earlier spired tower and belfry from the piazza. The proportions are pictorial.', 'Mostra dalla piazza il campanile precedente con cuspide e cella campanaria. Le proporzioni sono pittoriche.'))
+art('salute-canaletto', 'The Molo towards the Dogana and S. Maria della Salute', 'Royal Collection', 'RCIN 400977',
+  'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Venice,_The_Molo_towards_the_Dogana_and_S._Maria_della_Salute_-_RCIN_400977_-_Royal_Collection.jpg',
+  bi('Canaletto, 1730s', 'Canaletto, anni 1730'), publicDomain,
+  bi('Both domes are visible. The Dogana and waterfront conceal parts of the church’s ground-level outline.', 'Entrambe le cupole sono visibili. La Dogana e la riva nascondono parte della sagoma al suolo della chiesa.'))
+art('san-stae-photo', 'Chiesa di San Stae, facciata', 'Wikimedia Commons · Didier Descouens', 'Chiesa di San Stae Venezia Facciata.jpg',
+  'https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Stae_Venezia_Facciata.jpg',
+  bi('15 May 2012', '15 maggio 2012'), bi('CC BY-SA 4.0', 'CC BY-SA 4.0'),
+  bi('Photograph of the standing Rossi façade from the campo. It cannot identify the earlier church’s form.', 'Fotografia dal campo della facciata di Rossi esistente. Non identifica la forma della chiesa precedente.'))
+art('guglie-sayer', 'A View of the Bridge on the Canal Reggio', 'Rijksmuseum', 'RP-P-1932-467',
+  'https://www.rijksmuseum.nl/en/collection/RP-P-1932-467',
+  bi('Arch before the pinnacles. Original view date uncertain.', 'Arcata prima delle guglie. Data della veduta originale incerta.'), bi('CC0 digital image', 'Immagine digitale CC0'),
+  bi('The dated print shows the single arch without pinnacles. The publication date does not date the construction.', 'La stampa datata mostra l’arcata unica senza guglie. La data di pubblicazione non data la costruzione.'), bi('7 May 1750', '7 maggio 1750'))
+art('arsenale-canaletto', 'The Arsenal, the Water Entrance', 'Web Gallery of Art / Wikimedia Commons', 'WGA03979',
+  'https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal,_il_Canaletto_-_The_Arsenal_-_the_Water_Entrance_-_WGA03979.jpg',
+  bi('Canaletto, 1730–1733', 'Canaletto, 1730–1733'), publicDomain,
+  bi('The drawing shows the land portal, water-gate towers and bridge. Verify the tower crowns and portal dimensions separately.',
+    'Il disegno mostra il portale di terra, le torri dell’ingresso d’acqua e il ponte. Verificare separatamente coronamenti e dimensioni del portale.'))
+art('arsenale-carlevarijs', 'Altra veduta delle porte dell’Arsenale', 'Metropolitan Museum of Art', 'Plate 63, DP832218',
+  'https://commons.wikimedia.org/wiki/File:Plate_63-_View_of_the_gate_of_the_shipyard_and_armory_complex_(Arsenale),_Venice,_1703,_from_the_series_%27The_buildings_and_views_of_Venice%27_(Le_fabriche_e_vedute_di_Venezia)_MET_DP832218.jpg',
+  bi('Luca Carlevarijs, early eighteenth century', 'Luca Carlevarijs, primo Settecento'), bi('CC0 digital image', 'Immagine digitale CC0'),
+  bi('Shows the gateway, its sculpture and the two water-gate towers from the campo.',
+    'Mostra dal campo il portale con la decorazione scultorea e le due torri dell’ingresso d’acqua.'), bi('1703', '1703'))
+art('redentore-berardi', 'Veduta del prospetto della chiesa del SS. Redentore', 'National Gallery of Art', 'NGA 104630',
+  'https://commons.wikimedia.org/wiki/File:Fabio_Berardi_after_Canaletto,_Veduta_del_Prospetto_della_Chiesa_del_SS._Redentore,_1742,_NGA_104630.jpg',
+  bi('Fabio Berardi after Canaletto, 1742', 'Fabio Berardi da Canaletto, 1742'), bi('CC0 digital image', 'Immagine digitale CC0'),
+  bi('The print names its surroundings as imaginary. Use its principal pediments as a visual comparison and verify the waterfront against other sources.',
+    'La stampa dichiara immaginario il contesto. Usare i frontoni principali come confronto visivo e verificare la riva su altre fonti.'), bi('1742', '1742'))
+art('accademia-2015-photo', 'Accademia Bridge, south-east view', 'Wikimedia Commons · Didier Descouens', 'Accademia bridge in Venice (South East exposure).jpg',
+  'https://commons.wikimedia.org/wiki/File:Accademia_bridge_in_Venice_(South_East_exposure).jpg',
+  bi('9 May 2015', '9 maggio 2015'), bi('CC BY-SA 4.0', 'CC BY-SA 4.0'),
+  bi('Shows the wood-clad arch before the 2017–2018 restoration. The bridge’s supporting material and dimensions require engineering records.',
+    'Mostra l’arcata rivestita in legno prima del restauro 2017–2018. Il materiale portante e le dimensioni richiedono documentazione tecnica.'))
+
+export const landmarkResearch = {
+  'ponte-di-rialto': ['rialto-iuav-survey'],
+  'ponte-dell-accademia': ['accademia-revellini', 'accademia-trovo'],
+  'santa-maria-della-salute': ['salute-hopkins'],
+  'ponte-delle-guglie': ['guglie-iuav-analysis'],
+  arsenale: ['arsenale-carlevarijs'],
+  'il-redentore': ['redentore-iuav-survey', 'redentore-iuav-models'],
+}
+
+export const landmarkDepictions = {
+  'ponte-di-rialto': { c1729: { appearance: 'rialto-canaletto' } },
+  'ponte-dell-accademia': { today: { appearance: 'accademia-2015-photo' } },
+  'campanile-di-san-marco': { c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' } },
+  'santa-maria-della-salute': { c1729: { roof: 'salute-canaletto', appearance: 'salute-canaletto' } },
+  'san-stae': { today: { appearance: 'san-stae-photo' } },
+  'ponte-delle-guglie': { c1729: { appearance: 'guglie-sayer' } },
+  arsenale: { c1729: { appearance: 'arsenale-canaletto' } },
+  'il-redentore': { c1729: { appearance: 'redentore-berardi' } },
+}

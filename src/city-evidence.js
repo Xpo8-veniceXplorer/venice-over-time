@@ -2,6 +2,7 @@ import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, transportVolumes } from './evidence-revisions.js'
+import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -40,7 +41,13 @@ export function featureEvidence(eraId, id) {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
       for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
     }
-    record.sourceIds = [...new Set(Object.values(record.attributes).flatMap(({ sourceIds }) => sourceIds))]
+    for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
+      record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
+    }
+    record.sourceIds = [...new Set([
+      ...Object.values(record.attributes).flatMap(({ sourceIds }) => sourceIds),
+      ...(landmarkResearch[id] ?? []),
+    ])]
     return record
   }
   if (revision) {

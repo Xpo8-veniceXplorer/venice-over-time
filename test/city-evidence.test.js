@@ -42,8 +42,15 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   }
   assert.equal(featureEvidence('1846', 'ponte-dell-accademia').state, 'absent')
   assert.match(featureEvidence('c1863', 'ponte-dell-accademia').form.en, /iron/)
-  assert.match(featureEvidence('1997', 'ponte-dell-accademia').form.en, /Timber/)
+  assert.match(featureEvidence('1997', 'ponte-dell-accademia').form.en, /Wood-clad/)
   assert.match(featureEvidence('1913', 'campanile-di-san-marco').form.en, /1912/)
+  const rialto = featureEvidence('c1729', 'ponte-di-rialto')
+  assert.deepEqual(rialto.attributes.appearance.sourceIds, ['rialto-canaletto'])
+  assert.equal(rialto.attributes.appearance.grade, 'B')
+  assert.equal(rialto.attributes.height.grade, 'C')
+  assert.ok(rialto.sourceIds.includes('rialto-iuav-survey'))
+  assert.ok(featureEvidence('1997', 'ponte-dell-accademia').events.some(({ id }) => id === 'accademia-1986-structure'))
+  assert.equal(featureEvidence('1500', 'san-stae').attributes.appearance.grade, 'C')
 })
 
 test('revision evidence matches the published geometry and period windows', () => {

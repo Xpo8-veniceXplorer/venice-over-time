@@ -2,7 +2,7 @@
 
 The coverage inventory lists seven production areas across eight editions. Its extent fields describe the areas to be reviewed. These descriptions include San Giorgio Maggiore and Sacca Fisola. The current ordinary geometry uses modern-outline proxies and selected historical changes. The inventory records outstanding parcel checks, uncertain water edges and missing measured dimensions. Sources in the candidate column still need acquisition, verification or reconciliation for that area and edition.
 
-Run from the repository root with the project’s Node version:
+Run the audit commands from the repository root with the project’s Node version.
 
 ```sh
 node scripts/evidence-audit.mjs inventory
@@ -12,7 +12,7 @@ node scripts/evidence-audit.mjs score audit.json
 node scripts/evidence-audit.mjs residuals checks.json
 ```
 
-An evidence request contains `eraId` and `id`, for example `{"eraId":"1846","id":"ponte-dell-accademia"}`. Detailed-site records carry the modeled state, six grades, bibliographic links and dated events. A grade for an absent site applies to the evidence supporting absence and the interpretation of the remaining site. Height and roof are inapplicable to the absent structure itself. Chronology from the existing place catalogue is a lead when the record still needs corroboration. A contemporary depiction dates what it shows. The publication date of a guidebook leaves the underlying survey date open. See the original [place observations](../data/places.json), [registration design](../scripts/surveys/README.md), [model notes](city-landmarks.md), [geography notes](city-sources.md) and [Austrian sheet register](austrian-cadastre-sheets.csv).
+An evidence request contains `eraId` and `id`, for example `{"eraId":"1846","id":"ponte-dell-accademia"}`. Detailed-site records carry the modeled state, six grades, bibliographic links and dated events. A grade for an absent site applies to the evidence supporting absence and the interpretation of the remaining site. Height and roof are inapplicable to the absent structure itself. Chronology from the existing place catalogue is a lead when the record still needs corroboration. A contemporary depiction dates what it shows. The publication date of a guidebook leaves the underlying survey date open. See the original [place observations](../data/places.json), [registration design](../scripts/surveys/README.md), [model notes](city-landmarks.md), [geography notes](city-sources.md) and [Austrian sheet register](austrian-cadastre-sheets.csv) and [landmark source comparisons](landmark-source-comparisons.md).
 
 ## Assemble a review
 

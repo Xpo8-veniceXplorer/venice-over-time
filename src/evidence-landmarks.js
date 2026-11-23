@@ -14,12 +14,12 @@ export const sites = {
   'ponte-di-rialto': civil('san-polo', [
     form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
     form(1, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-size']),
-  ], bi('The timber supports and span clearances are inferred. The stone arch uses published approximate dimensions; verify the survey or measured drawing.', 'Sostegni e luci del ponte ligneo sono ipotetici. Per l’arcata in pietra si usano dimensioni approssimative pubblicate. Verificare il rilievo o il disegno quotato.')),
+  ], bi('The timber supports and span clearances are inferred. The stone arch uses published approximate dimensions. Verify the survey or measured drawing.', 'Sostegni e luci del ponte ligneo sono ipotetici. Per l’arcata in pietra si usano dimensioni approssimative pubblicate. Verificare il rilievo o il disegno quotato.')),
   'ponte-dell-accademia': civil('dorsoduro', [
     form(0, 'absent', 'Open channel before the first bridge', 'Canale aperto prima del primo ponte', 'CCCCBB'),
     form(3, 'present', 'Neville’s iron crossing', 'Ponte in ferro di Neville', 'CCCCCC'),
-    form(6, 'present', 'Timber arch after Miozzi', 'Arcata lignea dopo Miozzi', 'CCCCCC'),
-  ], bi('Historic landing positions follow the modern banks approximately. Deck and metalwork details require dated drawings or views.', 'Gli approdi storici seguono approssimativamente le rive odierne. Servono disegni o vedute datate per impalcato e opere metalliche.')),
+    form(6, 'present', 'Wood-clad arch following Miozzi’s design', 'Arcata rivestita in legno secondo il progetto di Miozzi', 'CCCCCC'),
+  ], bi('Historic landing positions follow the modern banks approximately. The 1986 works replaced the original timber load-bearing structure with wood-clad steel. The modeled deck and metalwork need dated drawings.', 'Gli approdi storici seguono approssimativamente le rive odierne. Nel 1986 la struttura portante lignea fu sostituita con acciaio rivestito in legno. Impalcato e opere metalliche del modello richiedono disegni datati.')),
   'campanile-di-san-marco': civil('san-marco', [
     form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
     form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
@@ -102,7 +102,7 @@ export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status
 }
 
 placeEvents['campanile-di-san-marco'].unshift(datedEvent('campanile-cap-replacement', 1489, 1513, 'Timber cap and subsequent spire', 'Copertura lignea e cuspide successiva',
-  bi('Lightning destroyed the preceding spire in 1489; the replacement crown and angel were completed in 1513.', 'Un fulmine distrusse la cuspide precedente nel 1489. La nuova cuspide e l’angelo furono ultimati nel 1513.'), ['1500', 'campanile-cap']))
+  bi('Lightning destroyed the preceding spire in 1489. The replacement crown and angel were completed in 1513.', 'Un fulmine distrusse la cuspide precedente nel 1489. La nuova cuspide e l’angelo furono ultimati nel 1513.'), ['1500', 'campanile-cap']))
 placeEvents['ponte-delle-guglie'].unshift(datedEvent('guglie-stone-replacement', 1580, 1580, 'Stone and brick crossing', 'Ponte in pietra e laterizio',
   bi('The stone crossing replaced the documented timber predecessor. Confirm the original works record.', 'Il ponte in pietra sostituì il precedente in legno documentato. Verificare il documento originale di cantiere.'), ['guglie-earlier', 'ponte-delle-guglie-1823']))
 placeEvents.arsenale.unshift(datedEvent('arsenale-early-gateway', 1500, 1500, 'Gateway ensemble depicted', 'Complesso degli ingressi raffigurato',
@@ -120,3 +120,10 @@ placeEvents['fondaco-dei-tedeschi'] = [
   datedEvent('fondaco-2016-intervention', 2016, 2016, 'Conversion and roof terrace', 'Riuso e terrazza in copertura',
     bi('The conservation dossier shows the terrace and renovated Grand Canal façade.', 'La documentazione del restauro mostra terrazza e facciata rinnovata sul Canal Grande.'), ['fondaco-oma']),
 ]
+
+placeEvents['ponte-dell-accademia'].push(
+  datedEvent('accademia-1986-structure', 1986, 1986, 'Wood-clad steel replaces the timber structure', 'L’acciaio rivestito in legno sostituisce la struttura lignea',
+    bi('The works retained the earlier profile. The 1997 edition presents the wood-clad successor.', 'I lavori conservarono il profilo precedente. L’edizione 1997 mostra il ponte successivo rivestito in legno.'), ['accademia-revellini']),
+  datedEvent('accademia-2017-2018-restoration', 2017, 2018, 'Recent restoration', 'Restauro recente',
+    bi('The recorded restoration began in October 2017 and ended in September 2018.', 'Il restauro documentato iniziò nell’ottobre 2017 e terminò nel settembre 2018.'), ['accademia-revellini']),
+)
