@@ -9,6 +9,17 @@ import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
+import { giudeccaWaterURL } from './giudecca-water.js'
+
+maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
+  const response = await fetch(giudeccaWaterURL(url), { signal })
+  if (!response.ok) throw new Error('City water tile request failed: ' + response.status)
+  return {
+    data: await response.arrayBuffer(),
+    cacheControl: response.headers.get('Cache-Control'),
+    expires: response.headers.get('Expires'),
+  }
+})
 
 // Every tile within a survey's declared bounds is published, including transparent
 // edge tiles. A 404 here is a missing release asset, so report it like other failures.
@@ -93,7 +104,7 @@ export function mountMap(
     if (!city) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon: true })
     const reference = ['cadastre', 'tracings'].includes(inspection)
     const style = renderers.cityStyle(current, {
-      cadastre: inspection === 'cadastre', grade: reference ? '' : inspection,
+      cadastre: inspection === 'cadastre', tracings: inspection === 'tracings', grade: reference ? '' : inspection,
     })
     if (building && inspection && !reference) {
       const wall = style.layers.find(layer => layer.id === 'city-buildings')
@@ -177,11 +188,12 @@ export function mountMap(
         if (landmark) return onInspect('city-landmark', { id: landmark })
       }
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
+      const normalLayers = ['city-buildings', 'city-fire-damaged-footprint',
+        'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
-        : !inspection ? ['city-buildings', 'city-fire-damaged-footprint']
-        : ['city-buildings', 'city-fire-damaged-footprint', 'city-raised-ground', 'city-historic-ground',
-            'city-streets', 'city-track-beds', 'city-water']
+        : !inspection ? normalLayers
+        : [...normalLayers, 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
       ).filter(id => primary.getLayer(id))
       if (!layers.length) return
       const feature = primary.queryRenderedFeatures(event.point, { layers })[0]

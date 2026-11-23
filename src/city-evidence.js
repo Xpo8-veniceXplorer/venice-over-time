@@ -4,6 +4,7 @@ import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 
 export { evidenceSources, detailedSiteIds }
@@ -75,6 +76,8 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const giudecca = eraId === '1997' ? giudeccaEvidence(id) : undefined
+  if (giudecca) return giudecca
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
   const revision = volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
@@ -158,7 +161,7 @@ export function evidenceGrade(eraId, id, attribute) {
   const record = featureEvidence(eraId, id)
   if (!record) return 'D'
   if (attribute) return record.attributes[attribute]?.grade ?? 'D'
-  return Object.values(record.attributes).reduce((weakest, { grade }) => grade > weakest ? grade : weakest, 'A')
+  return Object.values(record.attributes).reduce((weakest, { grade }) => grade !== 'N' && grade > weakest ? grade : weakest, 'A')
 }
 
 export function revisionIds(eraId) {
@@ -193,8 +196,8 @@ const datedCoverageGaps = {
     sources: ['1500'],
   },
   'giudecca/1997': {
-    note: bi('The architect’s pre-conversion plan shows a continuous range at the Junghans factory. The passage through buildings A2–A3 dates to the 1998–2002 conversion. The 1997 south wall and eastern junction remain unresolved.',
-      'La pianta dello stato di fatto mostra un corpo continuo alla fabbrica Junghans. Il passaggio attraverso gli edifici A2–A3 risale al recupero del 1998–2002. Restano da verificare il muro meridionale e il raccordo orientale nel 1997.'),
+    note: bi('The architect’s pre-conversion plan shows a continuous range at the Junghans factory. The passage through buildings A2–A3 dates to the 1998–2002 conversion. The 1997 south wall and eastern junction remain unresolved. In the modern comparison, 66 shortlisted building ways remain on hold and 376 are outside the shortlist.',
+      'La pianta dello stato di fatto mostra un corpo continuo alla fabbrica Junghans. Il passaggio attraverso gli edifici A2–A3 risale al recupero del 1998–2002. Restano da verificare il muro meridionale e il raccordo orientale nel 1997. Nel confronto con la cartografia moderna, 66 elementi edilizi selezionati restano in sospeso e 376 sono fuori dalla selezione.'),
     sources: ['junghans-existing-plan', 'junghans-a2-a3'],
   },
 }
@@ -217,12 +220,13 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
+    const localSurfaces = areaId === 'giudecca' && eraId === '1997' ? giudecca1997FeatureIds : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     return {
       area: name, areaId, eraId, extent, owner: name,
       ...areaReview(areaId, eraId),
-      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls], sourceIds,
+      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
       candidateSourceIds: [...candidateIds[index],

@@ -1,3 +1,4 @@
+import { giudeccaSources } from './giudecca-evidence.js'
 import surveys from '../data/surveys.json' with { type: 'json' }
 
 export const bilingual = (en, it) => ({ en, it })
@@ -33,6 +34,9 @@ const archives = {
 }
 /** @type {Record<string, EvidenceSource>} */
 export const evidenceSources = {
+  ...Object.fromEntries(Object.entries(giudeccaSources).map(([id, details]) => [
+    id, source(details.title.en, '', '', details.url, details),
+  ])),
   '1500': source('Veduta di Venezia', 'Cleveland Museum of Art', '1949.565', 'https://www.clevelandart.org/art/1949.565', {
     depiction: bilingual('Venice around 1500', 'Venezia intorno al 1500'),
     publication: bilingual('1500, first state', '1500, primo stato'),

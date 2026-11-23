@@ -1,7 +1,7 @@
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
-import { applyReviewStyle } from './review-style.js'
+import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
 import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 
@@ -15,13 +15,16 @@ const reclamation = '#d8c89a'
 
 /**
  * @param {string | { id: string }} era
- * @param {{ cadastre?: boolean, grade?: string }} [options]
+ * @param {{ cadastre?: boolean, grade?: string, tracings?: boolean }} [options]
  * @returns {import('maplibre-gl').StyleSpecification}
  */
-export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
+export function cityStyle(era, { cadastre = false, grade = '', tracings = false } = {}) {
   const id = typeof era === 'string' ? era : era.id
   const edition = Math.max(0, editions.indexOf(id))
   const { sources } = modernStyle()
+  const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
+  const giudecca = id === '1997' && !cadastre && !tracings
+  const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
   const roofColour = periodMaterials[appearance.roof.value].baseColor
   /** @type {import('maplibre-gl').FilterSpecification} */
@@ -33,6 +36,19 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
     version: 8,
     sources: {
       ...sources,
+      ...(giudecca ? {
+        'giudecca-water': {
+          ...modern,
+          tiles: modern.tiles.map(url => 'giudecca-water://' + url),
+        },
+        'giudecca-surfaces': {
+          type: 'geojson',
+          data: location.origin + releasePath('/city/giudecca-1997.geojson'),
+          attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ' +
+            '<a href="https://gaia.arpa.veneto.it/layers/geonode:v_edifici">Edifici (CTRN), ARPA Veneto (ARPAV)</a> · ' +
+            '<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>',
+        },
+      } : {}),
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
       'lagoon-context': lagoonContextSource(),
       buildings: {
@@ -53,15 +69,16 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
       {
         id: 'city-water',
         type: 'fill',
-        source: 'venice',
+        source: baseWater,
         'source-layer': 'water',
-        paint: { 'fill-color': water, 'fill-outline-color': shore },
+        paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': shore },
       },
       {
         id: 'city-quays',
         type: 'line',
-        source: 'venice',
+        source: baseWater,
         'source-layer': 'water',
+        ...(giudecca ? { filter: ['!=', ['get', 'dated'], true] } : {}),
         minzoom: 13,
         paint: {
           'line-color': shore,
@@ -197,6 +214,33 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
     style.layers.push(cadastreLayer)
   } else if (grade) {
     applyReviewStyle(style, id, grade)
+  }
+  if (giudecca) {
+    const quays = style.layers.find(layer => layer.id === 'city-quays')
+    if (quays?.type === 'line') {
+      style.layers.splice(style.layers.indexOf(quays) + 1, 0, {
+        type: 'line', id: 'city-giudecca-quays', source: baseWater, 'source-layer': 'quays',
+        minzoom: quays.minzoom, paint: quays.paint,
+      })
+    }
+    const insertAt = style.layers.findIndex(layer => layer.id === 'city-buildings')
+    for (const [offset, [kind, colour]] of [
+      ['land', land], ['water', water], ['square', '#d1c7b7'], ['building', '#9f8e7f'],
+    ].entries()) {
+      style.layers.splice(insertAt + offset, 0, {
+        id: 'city-giudecca-' + kind,
+        type: 'fill',
+        source: 'giudecca-surfaces',
+        filter: ['all', dated, ['==', ['get', 'kind'], 'giudecca-' + kind]],
+        paint: {
+          'fill-color': grade
+            ? ['match', ['get', 'grade_' + grade], 'A', gradeColors.A, 'B', gradeColors.B,
+              'C', gradeColors.C, 'D', gradeColors.D, colour]
+            : colour,
+          'fill-antialias': kind === 'square' || kind === 'building',
+        },
+      })
+    }
   }
   return style
 }

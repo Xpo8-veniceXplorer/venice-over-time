@@ -11,6 +11,7 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapp
 from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
+from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -661,7 +662,14 @@ if __name__ == '__main__':
     for first, last, footprint, height, identifier, grades in market_volumes:
         building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
+    bake_base_water(project, geographic, features)
     persist(OUT / 'revisions.geojson', periods)
+    persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
+        {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
+        {'credit': 'Edifici (CTRN), ARPA Veneto (ARPAV)', 'licence': 'https://creativecommons.org/licenses/by/3.0/',
+         'changes': 'Vertex normalization and inferred 1997 edition assignment'},
+    ])
+    trim_stock(buildings, project, geographic, features)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:
