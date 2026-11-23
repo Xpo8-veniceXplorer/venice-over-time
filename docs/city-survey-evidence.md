@@ -12,6 +12,12 @@ A source footprint must cover at least 18 m² and have at least 75% of its area 
 
 Each wall and roof tier carries a `building_id` specific to its source footprint component. A survey wall also carries `height_source_id` (the original `idedi`), `survey_foot_m`, `survey_eaves_m`, `survey_height_m` and `survey_cover` (fraction of source area overlapping the modern fabric). Buildings using schematic heights outside the survey selection carry grade D. [Tile verification](../test/city-geography.test.js)
 
+### Sampled wall heights
+
+The fixed audit draw `b288752-1` includes 652 ordinary buildings in Today. For 375, the rendered wall height equals the eaves elevation in the original ARPAV record to the centimetre. The remaining 277 have no linked ARPAV measurement. The matches include 78 buildings in Cannaregio, 100 in Castello, 45 in Dorsoduro, 68 in San Marco, 36 in San Polo, 30 in Santa Croce and 18 on Giudecca. None of the 312 sampled walls in 1997 links a carried-back survey measurement. Survey age, frontage persistence and independent vertical accuracy remain open for historical review.
+
+Run `node scripts/check-sampled-eaves.mjs dist` to export the 964 results from a built collection. The check opens each sampled wall’s tile at zoom 16, verifies its edition interval and compares its rendered height directly with the original `gronda` value in the pinned snapshot. Each measured result includes the original source ID and signed difference in metres.
+
 ## 1997
 
 The Italian national orthophoto service returned imagery for central Venice. At nine reference points covering the seven production areas, San Giorgio Maggiore and Sacca Fisola, its flight index identifies AIMA orthophotos `127160w` or `128130w` dated August 1996. Each query checks one point. Whole-area coverage and 1997 acquisition dates require further confirmation. The service lists no access restrictions, and the catalogue supplies no redistribution licence for the imagery. The repository includes the flight metadata and service links. [MASE orthophotos and flight index](https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0) · [Recorded point queries](../data/venice-aerial-dates.json)
