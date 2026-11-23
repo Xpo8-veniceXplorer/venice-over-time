@@ -35,13 +35,21 @@ function activePlaces() {
 let state = readState(location.search, eras, allPlaces)
 let earlyReader, earlyReaderLoad
 function loadEarlyReader() {
-  return earlyReaderLoad ??= import('./early-reader.js').then(module => (earlyReader = module))
+  return earlyReaderLoad ??= import('./early-reader.js').then(
+    module => (earlyReader = module),
+    () => (earlyReader = null),
+  )
+}
+function earlyReaderFallback() {
+  return `<p><a href="#reader" data-reader-fallback>${h(t.reader)}</a>
+    <button class="notes" data-retry-reader>${h(t.retry)}</button></p>`
 }
 let map,
   print,
   mapIsCity = false,
   revision = 0,
   ignoreMove = false
+let earlyReaderAction = 0
 let measuring
 let listOpen = false,
   expanded = false,
@@ -118,11 +126,11 @@ function renderStory() {
     `<span class="grab"></span><span class="place-icon">${icon(state.terrainReference ? 'swap' : placeIcon(p))}</span><span><b>${h(title)}</b><small>${h(context)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
   const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2></header>`
   if (era.mode === 'early') {
-    $('story').innerHTML = header + (earlyReader?.earlyStory(era, p, closest, state, locale, terrainLink()) || '')
-    if (!earlyReader) loadEarlyReader().then(() => {
+    $('story').innerHTML = header + (earlyReader
+      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink())
+      : earlyReader === null ? earlyReaderFallback() : '')
+    if (!earlyReaderLoad) loadEarlyReader().then(() => {
       if (findEra().mode === 'early') renderStory()
-    }).catch(() => {
-      if (findEra().mode === 'early') $('story').insertAdjacentHTML('beforeend', `<p><a href="#reader">${h(t.reader)}</a></p>`)
     })
     return
   }
@@ -261,17 +269,11 @@ async function renderMap() {
         cityLayers,
         onSelect: selectPlace,
         onStatus: mapStatus,
-        async onInspect(layer, properties) {
+        onInspect(layer, properties) {
           if (layer === 'early-site') return openEarlyReview(properties.id)
-          if (layer === 'early-landscape') {
-            const token = revision
-            const reader = await loadEarlyReader()
-            if (token === revision) {
-              $('dialog-content').innerHTML = reader.earlyLandscapeCard(properties.id, findEra(), state, locale)
-              if (!infoControl.open) infoControl.showModal()
-            }
-            return
-          }
+          if (layer === 'early-landscape') return showEarlyReader(
+            reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
+          )
           if (layer.startsWith('district-')) return showTrace(properties.id, properties.area)
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
@@ -418,16 +420,21 @@ function selectPlace(id) {
   setSheet(false)
   refresh()
 }
-async function info() {
+async function showEarlyReader(render) {
+  if (findEra().mode !== 'early') return
+  const currentRevision = revision
+  const action = ++earlyReaderAction
+  const reader = await loadEarlyReader()
+  if (currentRevision !== revision || action !== earlyReaderAction) return
+  $('dialog-content').innerHTML = reader ? render(reader) : earlyReaderFallback()
+  if (!infoControl.open) infoControl.showModal()
+}
+function info() {
   const era = findEra()
   if (era.mode === 'early') {
-    const token = revision
-    const reader = await loadEarlyReader()
-    if (token !== revision) return
-    $('dialog-content').innerHTML = state.terrainReference
-      ? reader.earlyLandscapeCard('', era, state, locale) : reader.earlyEditionNotes(era, locale)
-    if (!infoControl.open) infoControl.showModal()
-    return
+    return showEarlyReader(reader =>
+      state.terrainReference ? reader.earlyLandscapeCard('', era, state, locale) : reader.earlyEditionNotes(era, locale),
+    )
   }
   const model = state.view === '3d' ? reconstructionNotes(era.id, state.place, locale) : null
   $('dialog-content').innerHTML =
@@ -439,12 +446,9 @@ async function info() {
     <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
   infoControl.showModal()
 }
-async function openEarlyReview(featureId = '') {
-  const token = revision
-  const reader = await loadEarlyReader()
-  if (token !== revision || state.terrainReference) return
-  $('dialog-content').innerHTML = reader.earlyReview(findEra(), state, locale, featureId)
-  if (!infoControl.open) infoControl.showModal()
+function openEarlyReview(featureId = '') {
+  if (state.terrainReference) return
+  return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId))
 }
 document.addEventListener('change', (event) => {
   const field = event.target
@@ -462,6 +466,7 @@ document.addEventListener('change', (event) => {
 })
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return
+  if (event.target.closest('#info [data-reader-fallback]')) infoControl.close()
   const terrain = event.target.closest('[data-early-reference]')
   if (terrain && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault()
@@ -577,6 +582,12 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.hasAttribute('data-info')) return info()
+  if (button.hasAttribute('data-retry-reader')) {
+    record(false)
+    // A fresh document can fetch a module whose earlier import failed.
+    location.reload()
+    return
+  }
   if (button.hasAttribute('data-retry')) {
     if (map?.retrySurvey()) return
     map?.destroy()
