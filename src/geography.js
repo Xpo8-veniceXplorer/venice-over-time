@@ -152,7 +152,7 @@ export function mountMap(
     })
   }
   primary.on('click', event => {
-    if (primaryContextLost || !primary.isStyleLoaded()) return
+    if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
       const layers = ['early-site-volume', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
@@ -350,6 +350,7 @@ export function mountMap(
   return {
     waitForScene() {
       sceneLoading = true
+      pins.inert = true
       host.setAttribute('aria-busy', 'true')
     },
     update(next, nextEra, nextPlaces, nextRenderers) {
@@ -394,6 +395,7 @@ export function mountMap(
       positionPins()
       status()
       if (wasLoadingScene) {
+        pins.inert = false
         if (city || early) primary.triggerRepaint()
         else host.removeAttribute('aria-busy')
       }
@@ -432,7 +434,7 @@ export function mountMap(
       return true
     },
     inspectBuilding() {
-      if (!building || !primary.getSource('buildings')) return false
+      if (sceneLoading || !building || !primary.getSource('buildings')) return false
       const edition = evidenceEditionIds.indexOf(current.id)
       const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
         ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
