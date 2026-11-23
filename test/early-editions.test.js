@@ -39,7 +39,7 @@ test('the early place catalog reuses the existing Rialto anchor and distinguishe
     const [longitude, latitude] = place.coordinate
     assert.ok(Number.isFinite(longitude) && Number.isFinite(latitude))
     const inside = longitude >= 12.24 && longitude <= 12.52 && latitude >= 45.33 && latitude <= 45.56
-    assert.equal(inside, place.type === 'site')
+    assert.equal(inside, place.type !== 'edge')
     for (const { year, title, text, source, url } of place.observations) {
       assert.ok(year < 1500 && title.en && title.it && text.en && text.it && source)
       assert.match(url, /^https:/)

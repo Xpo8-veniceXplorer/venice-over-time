@@ -99,42 +99,101 @@ const areas = {
 const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
 
+const observation = (year, title, text, source) => ({ year, title, text, source: source.title.en, url: source.url })
+
 // The grade covers the historical position implied by the locator.
-/** @param {[number, number]} coordinate @param {'site' | 'edge'} type @param {'C' | 'D'} positionGrade */
-function place(id, name, aliases, area, coordinate, coordinateSource, type, year, title, text, source, positionGrade = 'C') {
+/** @param {[number, number]} coordinate @param {'site' | 'edge' | 'locator'} type @param {'C' | 'D'} positionGrade */
+function place(id, name, aliases, area, coordinate, coordinateSource, type, year, title, text, source, positionGrade = 'C', ...laterObservations) {
   return {
     id: `early-${id}`, name, aliases, district: areas[area].it, coordinate, coordinateSource, type, positionGrade,
-    observations: [{ year, title, text, source: source.title.en, url: source.url }],
+    observations: [observation(year, title, text, source), ...laterObservations],
   }
 }
+
+const altinumChurch = citation('Calaon and Possenti · Excavations at Altino', 'Calaon e Possenti · Scavi ad Altino', 'https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/')
+const torcelloEarlyActivity = citation('Lellia Cracco Ruggini · Treccani', 'Lellia Cracco Ruggini · Treccani', 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/')
+const torcelloInscription = citation('Locus Globus · Readings of the 639 inscription', 'Locus Globus · Letture dell’epigrafe del 639', 'https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello')
+const torcelloCathedral = citation('Lorenzoni · Medieval monuments', 'Lorenzoni · Monumenti medievali', 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/')
+const ammianaExcavations = citation('Gelichi and Moine · Excavations at San Lorenzo di Ammiana', 'Gelichi e Moine · Scavi a San Lorenzo di Ammiana', 'https://iris.unive.it/handle/10278/40762')
+const sparesera = citation('Cottica et al. · Excavations at Sparesera', 'Cottica et al. · Scavi a Sparesera', 'https://iris.unive.it/handle/10278/5101855')
+const desertPalisades = citation('Housley, Ammerman and McClennen · That Sinking Feeling', 'Housley, Ammerman e McClennen · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-b586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
+const desertChapel = citation('Friars Minor · History of San Francesco del Deserto', 'Frati Minori · Storia di San Francesco del Deserto', 'https://www.sanfrancescodeldeserto.it/storia.html')
 
 // The existing ponte-di-rialto place anchors the city centre. Edge labels carry
 // their geographic locations, which may fall outside the shared scene extent.
 export const earlyPlaces = [
   place('altinum', 'Altinum', ['Altino', 'Roman Altinum'], north, [12.3989, 45.5464], 'https://en.wikipedia.org/wiki/Altinum', 'site', 421,
     bi('The Roman city on the mainland edge', 'La città romana sul margine di terraferma'),
-    bi('Aerial survey locates streets, walls, canals and public buildings. Their condition in the fifth century is only partly known.', 'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. Il loro stato nel V secolo è noto solo in parte.'), sources.altinum),
-  place('torcello', 'Torcello', ['Torcèlo'], north, [12.4173, 45.4966], 'https://en.wikipedia.org/wiki/Torcello', 'site', 540,
-    bi('The early port quarter', 'Il primo quartiere portuale'),
-    bi('The excavated bank and nearby structures document port activity. The extent of the settlement remains uncertain.', 'La riva e le strutture vicine rinvenute negli scavi documentano l’attività portuale. L’estensione dell’abitato resta incerta.'), sources.torcello),
+    bi('Aerial survey locates streets, walls, canals and public buildings. The seven Roman monument markers give approximate positions. Near Via Sant’Eliodoro, excavators identified an early episcopal church that may still have been under construction around 421. Its ground marker indicates the approximate site.',
+      'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. I sette simboli dei monumenti romani indicano posizioni approssimative. Presso via Sant’Eliodoro, gli scavi hanno individuato una prima chiesa episcopale, forse ancora in costruzione intorno al 421. Il simbolo a terra ne indica la posizione approssimativa.'), altinumChurch, 'C',
+    observation(540, bi('The episcopal church', 'La chiesa episcopale'),
+      bi('The hall near Via Sant’Eliodoro uses the excavated dimensions of 30 × 20 m and an approximate center. Its modeled height of 7 m is interpretive, and the roof remains unresolved. The Campo Rialto marker gives an approximate location.',
+        'L’aula presso via Sant’Eliodoro riprende le dimensioni di scavo di 30 × 20 m e ha una posizione approssimativa. L’altezza di 7 m nel modello è ipotetica e la forma del tetto resta incerta. Il simbolo di Campo Rialto indica una posizione approssimativa.'), altinumChurch),
+    observation(700, bi('Former episcopal church site', 'Sito dell’antica chiesa episcopale'),
+      bi('Excavators place the dismantling of the church by the mid-seventh century. A ground marker near Via Sant’Eliodoro indicates the approximate former site.',
+        'Gli scavi indicano che la chiesa fu smantellata entro la metà del VII secolo. Un simbolo a terra presso via Sant’Eliodoro ne indica la posizione approssimativa.'), altinumChurch),
+    observation(840, bi('Location of Altinum', 'Posizione di Altino'),
+      bi('The point locates Altinum. The atlas stops showing archaeological features here after the c. 700 edition.',
+        'Il punto indica Altino. Dopo l’edizione del 700 circa, l’atlante non mostra strutture archeologiche in questo sito.'), sources.altinum)),
+  place('torcello', 'Torcello', ['Torcèlo'], north, [12.4173, 45.4966], 'https://en.wikipedia.org/wiki/Torcello', 'site', 421,
+    bi('Torcello before the port quarter', 'Torcello prima del quartiere portuale'),
+    bi('Evidence for activity around 421 is sparse. The ground marker shows the area of finds around the later cathedral. The excavated port quarter belongs to a later phase.',
+      'Le testimonianze di attività intorno al 421 sono scarse. Il simbolo a terra indica l’area dei ritrovamenti attorno alla futura cattedrale. Il quartiere portuale rinvenuto negli scavi appartiene a una fase successiva.'), torcelloEarlyActivity, 'C',
+    observation(540, bi('The early port quarter', 'Il primo quartiere portuale'),
+      bi('The excavated bank, warehouse foundations and nearby timber houses document port activity. Excavators found about 3 m of the warehouse foundation and a plinth about 0.8 × 0.8 m. The displayed warehouse plan of 25 × 11 m is inferred.',
+        'La sponda, le fondazioni del magazzino e le vicine case lignee rinvenute negli scavi documentano l’attività portuale. Sono emersi circa 3 m di fondazione e un plinto di circa 0,8 × 0,8 m. La pianta di 25 × 11 m del magazzino è ipotetica.'), sources.torcello),
+    observation(700, bi('Canal houses and the early episcopal site', 'Case sul canale e primo sito episcopale'),
+      bi('Timber houses along the canal followed the warehouse phase. The excavated baptistery dates to the late seventh or early eighth century. The church is proposed, and the attribution of the 639 inscription to Torcello remains disputed.',
+        'Le case lignee lungo il canale seguono la fase del magazzino. Il battistero rinvenuto negli scavi risale alla fine del VII o all’inizio dell’VIII secolo. La chiesa è ipotetica e l’attribuzione a Torcello dell’epigrafe del 639 resta discussa.'), torcelloInscription),
+    observation(1200, bi('The cathedral complex after 1008', 'Il complesso della cattedrale dopo il 1008'),
+      bi('Orso Orseolo began rebuilding Santa Maria Assunta in 1008. The scene shows the cathedral complex with the baptistery, campanile and Santa Fosca. The outlines based on surviving buildings are approximate for the medieval period.',
+        'Orso Orseolo avviò la ricostruzione di Santa Maria Assunta nel 1008. La scena mostra il complesso della cattedrale con il battistero, il campanile e Santa Fosca. Le sagome basate sugli edifici superstiti sono approssimative per il periodo medievale.'), torcelloCathedral)),
   place('olivolo', 'Olivolo', ['San Pietro di Castello', 'Isola di San Pietro', 'Rivoalto orientale'], 'rivoalto', [12.35986, 45.43454], 'https://www.openstreetmap.org/way/138800730', 'site', 700,
     bi('Occupation at the eastern edge of Rivoalto', 'Occupazione al margine orientale di Rivoalto'),
     bi('The marker uses the present church as an approximate locator. Excavations nearby found timber structures and early masonry. The trench limits and the position of the later documented castle remain unresolved here.', 'Il punto usa la chiesa attuale come riferimento approssimativo. Gli scavi vicini hanno individuato strutture lignee e prime murature. Restano incerti i limiti degli scavi e la posizione del castello documentato più tardi.'), sources.olivolo),
-  place('ammiana', 'San Lorenzo di Ammiana', ['Ammiana', 'Motta di San Lorenzo'], north, [12.45, 45.51], 'https://en.wikipedia.org/wiki/Ammiana', 'site', 421,
-    bi('Late antique occupation at Ammiana', 'Occupazione tardoantica ad Ammiana'),
-    bi('Excavated remains document a villa. This point marks the district approximately.', 'I resti di scavo documentano una villa. Il punto indica la zona in modo approssimativo.'), sources.torcello),
+  place('ammiana', 'San Lorenzo di Ammiana', ['Ammiana', 'Motta di San Lorenzo'], north, [12.46167, 45.50336], 'https://www.wikidata.org/wiki/Q3860494', 'site', 421,
+    bi('Possible villa at Motta di San Lorenzo', 'Possibile villa alla Motta di San Lorenzo'),
+    bi('Excavation identified a late antique residence often interpreted as a villa. The ground marker indicates the islet. The building’s plan and its condition around 421 remain uncertain.',
+      'Gli scavi hanno individuato una residenza tardoantica spesso interpretata come villa. Il simbolo a terra indica l’isolotto. La pianta dell’edificio e il suo stato intorno al 421 restano incerti.'), ammianaExcavations, 'C',
+    observation(540, bi('Reclamation after flooding', 'Colmate dopo le inondazioni'),
+      bi('Sixth-century reclamation followed flooding. The marker indicates the site of this sequence on the islet. The extent of the filled ground around 540 remains uncertain.',
+        'Nel VI secolo le inondazioni furono seguite da colmate. Il simbolo indica il sito di questa successione sull’isolotto. L’estensione delle colmate intorno al 540 resta incerta.'), ammianaExcavations),
+    observation(700, bi('Early medieval burials', 'Sepolture altomedievali'),
+      bi('Burials followed the late antique occupation. Their broad dating covers the c. 700 and c. 840 editions. The marker locates the islet, and the layout of the burial ground remains uncertain.',
+        'Le sepolture seguirono l’occupazione tardoantica. L’ampio intervallo di datazione comprende le edizioni del 700 e dell’840 circa. Il simbolo indica l’isolotto e la disposizione delle sepolture resta incerta.'), ammianaExcavations),
+    observation(1200, bi('Benedictine nunnery site', 'Sito del monastero benedettino femminile'),
+      bi('From 1185 the church belonged to a Benedictine nunnery. The ground marker indicates the site. The perimeter and height of the buildings remain uncertain.',
+        'Dal 1185 la chiesa faceva parte di un monastero benedettino femminile. Il simbolo a terra ne indica il sito. Il perimetro e l’altezza degli edifici restano incerti.'), ammianaExcavations)),
   place('lio-piccolo', 'Lio Piccolo', ['Canale Rigà'], north, [12.4825, 45.4935], sources.coast.url, 'site', 421,
-    bi('Working sites along the northern shore', 'Siti di lavoro lungo la riva settentrionale'),
-    bi('Survey and excavations document Roman and late antique activity. The locator is approximate and the period shore remains inferred.', 'Indagini e scavi documentano attività romane e tardoantiche. Il punto è approssimativo e la riva dell’epoca è ipotetica.'), sources.coast),
+    bi('Timber foundation at Sparesera', 'Fondazione lignea a Sparesera'),
+    bi('A short ground strip represents seven oak posts excavated in the productive wing of the villa at Sparesera. The strip is approximate, and the full plan remains uncertain.',
+      'Una breve fascia a terra rappresenta sette pali di quercia rinvenuti nel settore produttivo della villa di Sparesera. La fascia è approssimativa e la pianta complessiva resta incerta.'), sparesera, 'C',
+    observation(540, bi('Brick courtyard walls at Sparesera', 'Muri in laterizio del cortile di Sparesera'),
+      bi('Excavators interpret two later brick walls as part of an open courtyard that followed the timber building. The diagram places the walls approximately at Sparesera.',
+        'Gli archeologi interpretano due muri in laterizio di una fase successiva come parte di un cortile aperto, realizzato dopo l’edificio ligneo. Lo schema colloca i muri in modo approssimativo a Sparesera.'), sparesera),
+    observation(700, bi('Location of Lio Piccolo', 'Posizione di Lio Piccolo'),
+      bi('The point locates Lio Piccolo. The evidence used here illustrates the site up to c. 540. From c. 700 onward the atlas gives a geographic reference only.',
+        'Il punto indica Lio Piccolo. Le testimonianze qui utilizzate illustrano il sito fino al 540 circa. Dal 700 circa l’atlante offre solo un riferimento geografico.'), sparesera)),
   place('san-francesco-del-deserto', 'San Francesco del Deserto', ['S. Francesco del Deserto'], north, [12.4169, 45.4731], 'https://en.wikipedia.org/wiki/San_Francesco_del_Deserto', 'site', 421,
-    bi('Timber bank structures', 'Strutture lignee di sponda'),
-    bi('Late antique palisades anchor a local stretch of bank. The evidence leaves the rest of the shore open.', 'Le palizzate tardoantiche localizzano un tratto di sponda. Il resto della riva rimane incerto.'), sources.coast),
+    bi('North-bank palisade site', 'Sito delle palizzate sulla sponda nord'),
+    bi('Excavation north of the present church found successive late antique timber revetments. The ground marker locates the excavation vicinity. The plan of the revetment around 421 remains uncertain.',
+      'Gli scavi a nord della chiesa attuale hanno individuato più fasi di protezione spondale in legno di epoca tardoantica. Il simbolo a terra indica l’area degli scavi. La pianta delle strutture intorno al 421 resta incerta.'), desertPalisades, 'C',
+    observation(540, bi('Palisade survival uncertain', 'Sopravvivenza incerta delle palizzate'),
+      bi('The north-bank marker locates the excavated timber revetments. Radiocarbon dating places the sequence between the late fourth and early sixth centuries. Whether they survived around 540 remains uncertain.',
+        'Il simbolo sulla sponda nord indica le strutture lignee rinvenute negli scavi. Le datazioni al radiocarbonio collocano la sequenza tra la fine del IV e l’inizio del VI secolo. Resta incerto se le strutture fossero ancora in uso intorno al 540.'), desertPalisades),
+    observation(700, bi('Location of San Francesco del Deserto', 'Posizione di San Francesco del Deserto'),
+      bi('The point locates the island. The atlas shows no dated structures here between the early north-bank evidence and the later documented chapel.',
+        'Il punto indica l’isola. Tra le testimonianze più antiche sulla sponda nord e quelle sulla cappella documentata più tardi, l’atlante non mostra strutture per questo periodo.'), desertPalisades),
+    observation(1346, bi('Franciscan chapel site', 'Sito della cappella francescana'),
+      bi('The 1233 donation to the Friars Minor records a chapel. The marker gives its approximate site at the present church. The medieval chapel’s plan and height remain uncertain.',
+        'La donazione del 1233 ai Frati Minori attesta una cappella. Il simbolo ne indica il sito approssimativo presso la chiesa attuale. La pianta e l’altezza della cappella medievale restano incerte.'), desertChapel)),
   place('murano', 'Murano', ['Muran'], north, [12.3536, 45.4575], 'https://en.wikipedia.org/wiki/Murano', 'site', 700,
     bi('Occupation in the northern lagoon', 'Occupazione nella laguna settentrionale'),
     bi('Local archaeological evidence helps situate early activity. The modern island outline is a locator.', 'I riscontri archeologici locali aiutano a situare le prime attività. Il profilo attuale dell’isola serve da riferimento.'), sources.citta),
-  place('malamocco', 'Malamocco', ['Metamauco'], edge, [12.3383, 45.3717], 'https://en.wikipedia.org/wiki/Malamocco', 'site', 840,
-    bi('Metamauco remains unlocated', 'Metamauco resta da localizzare'),
-    bi('The point marks present-day Malamocco. The 840 pact names Madamauci without locating the older settlement. Calaon reports that excavations at the modern village reached twelfth-century deposits and proposes several sites along the old Brenta as one possible interpretation.', 'Il punto indica l’odierna Malamocco. Il patto dell’840 nomina Madamauci senza localizzare l’abitato più antico. Calaon riferisce che gli scavi nel borgo attuale hanno raggiunto depositi del XII secolo e propone come ipotesi più siti lungo l’antico Brenta.'), sources.metamauco, 'D'),
+  place('malamocco', 'Malamocco attuale', ['Malamocco'], edge, [12.3383, 45.3717], 'https://en.wikipedia.org/wiki/Malamocco', 'locator', 840,
+    bi('Present-day Malamocco', 'Malamocco attuale'),
+    bi('The pin marks the present-day village on the Lido. Excavations there reached twelfth-century deposits. The older settlement, Metamauco, appears as Madamauci in the 840 pact. Its location remains unknown, and the pact register lists it as unlocated.',
+      'Il punto indica il borgo attuale sul Lido. Gli scavi nel borgo hanno raggiunto depositi del XII secolo. L’abitato più antico, Metamauco, compare come Madamauci nel patto dell’840. La sua ubicazione resta ignota e il registro del patto lo elenca tra i luoghi non localizzati.'), sources.metamauco, 'D'),
   place('fusina', 'Fusina', ['Medoacus', 'Brenta'], edge, [12.2567, 45.4192], 'https://it.wikipedia.org/wiki/Fusina', 'site', 840,
     bi('An early landing at the mainland margin', 'Un primo approdo al margine di terraferma'),
     bi('Excavated piles date local activity to the eighth century. The historical river mouth and landing extent remain uncertain.', 'I pali rinvenuti datano l’attività locale all’VIII secolo. La foce storica e l’estensione dell’approdo restano incerte.'), sources.metamauco),

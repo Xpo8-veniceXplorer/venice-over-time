@@ -69,22 +69,15 @@ const medievalCityPlaces = ['arsenale', 'piazza-san-marco', 'palazzo-ducale', 'b
   'campanile-di-san-marco', 'santi-apostoli', 'san-pietro-di-castello', 'san-stae', 'san-giovanni-decollato']
 const gothicCityPlaces = ['basilica-dei-frari', 'fondaco-dei-turchi', 'santi-giovanni-e-paolo']
 
-// These names identify the geographic or archaeological reference carried by the record.
-const lagoonLabels = {
-  'early-ammiana': { en: 'Ammiana', it: 'Ammiana' },
-  'early-san-francesco-del-deserto': { en: 'Tidal bank at San Francesco del Deserto', it: 'Riva di marea a San Francesco del Deserto' },
-  'early-malamocco': { en: 'Present-day Malamocco', it: 'Malamocco attuale' },
+/** @type {[number, number]} */
+const torcelloArchaeology = [12.41924, 45.49854]
+const tidalBank = {
+  en: 'Tidal bank at San Francesco del Deserto',
+  it: 'Riva di marea a San Francesco del Deserto',
 }
-
-const torcelloBeforePort = {
-  year: 421,
-  title: { en: 'Torcello before the port quarter', it: 'Torcello prima del quartiere portuale' },
-  text: {
-    en: 'The marker locates the island. The evidence for activity around 421 is sparse. The excavated port quarter belongs to a later phase.',
-    it: 'Il punto indica l’isola. Le testimonianze di attività intorno al 421 sono scarse. Il quartiere portuale rinvenuto negli scavi appartiene a una fase successiva.',
-  },
-  source: 'Lellia Cracco Ruggini · Treccani',
-  url: 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/',
+const franciscanChapel = {
+  en: 'Franciscan chapel at San Francesco del Deserto',
+  it: 'Cappella francescana a San Francesco del Deserto',
 }
 
 function buildPlaceLists(locale) {
@@ -107,18 +100,29 @@ function buildPlaceLists(locale) {
       }]
     })
     const lagoon = earlyPlaces.flatMap((place) => {
-      if (era.id === '421' && place.id === 'early-torcello') {
-        return [{ ...place, type: 'locator', observations: [torcelloBeforePort] }]
-      }
       // The medieval atlas uses its own cathedral record at this coordinate.
       if (medieval && place.id === 'early-olivolo') return []
-      if (!place.observations.some(({ year }) => year <= era.year)) return []
+      const observation = place.observations.findLast(({ year }) => year <= era.year)
+      if (!observation) return []
 
-      const name = lagoonLabels[place.id]
-      const locator = (era.year > 540 && ['early-altinum', 'early-lio-piccolo', 'early-san-francesco-del-deserto'].includes(place.id)) ||
-        place.id === 'early-malamocco'
-      if (!name && !locator) return [place]
-      return [{ ...place, name: name?.[locale] ?? place.name, type: locator ? 'locator' : place.type }]
+      const entry = { ...place, observations: [observation] }
+      if (place.id === 'early-torcello' && era.year <= 540) {
+        return [{
+          ...entry, coordinate: torcelloArchaeology,
+          coordinateSource: 'https://www.openstreetmap.org/way/132937433',
+          type: era.year === 421 ? 'locator' : 'site',
+        }]
+      }
+      if (place.id === 'early-malamocco') return [{ ...entry, name: observation.title[locale] }]
+      if (place.id === 'early-san-francesco-del-deserto') {
+        if (era.year <= 540) return [{ ...entry, name: tidalBank[locale] }]
+        if (era.id === 'c1346') return [{ ...entry, name: franciscanChapel[locale] }]
+        return [{ ...entry, type: 'locator' }]
+      }
+      if (era.year > 540 && ['early-altinum', 'early-lio-piccolo'].includes(place.id)) {
+        return [{ ...entry, type: 'locator' }]
+      }
+      return [entry]
     })
     return [era.id, [...lagoon, ...city]]
   }))
