@@ -1,6 +1,74 @@
 import { expect, test } from '@playwright/test'
 import surveys from '../data/surveys.json' with { type: 'json' }
 
+const originalPlaceIds = [
+  'ponte-di-rialto',
+  'arsenale',
+  'piazza-san-marco',
+  'palazzo-ducale',
+  'basilica-di-san-marco',
+  'campanile-di-san-marco',
+  'san-giorgio-maggiore',
+  'il-redentore',
+  'le-zitelle',
+  'santa-maria-della-salute',
+  'ponte-dell-accademia',
+  'ca-rezzonico',
+  'san-sebastiano',
+  'santa-maria-dei-carmini',
+  'campo-san-polo',
+  'basilica-dei-frari',
+  'scuola-grande-di-san-rocco',
+  'san-rocco',
+  'ca-pesaro',
+  'fondaco-dei-turchi',
+  'san-stae',
+  'palazzo-mocenigo',
+  'ponte-della-costituzione',
+  'santa-lucia',
+  'ghetto-novo',
+  'ponte-delle-guglie',
+  'ca-d-oro',
+  'madonna-dell-orto',
+  'gli-scalzi',
+  'san-giobbe',
+  'sant-alvise',
+  'teatro-malibran',
+  'santi-apostoli',
+  'san-pietro-di-castello',
+  'santi-giovanni-e-paolo',
+  'san-francesco-della-vigna',
+  'scuola-grande-di-san-marco',
+  'giardini-della-biennale',
+  'teatro-la-fenice',
+  'teatro-goldoni',
+  'biblioteca-marciana',
+  'palazzo-fortuny',
+  'giardini-reali',
+  'via-garibaldi',
+  'rio-tera-san-leonardo',
+  'palazzo-venier-dei-leoni',
+  'palazzo-grassi',
+  'punta-della-dogana',
+  'san-giovanni-decollato',
+  'sacca-fisola',
+]
+
+const earlyPlaces = [
+  ['early-altinum', 'Altinum', '421'],
+  ['early-torcello', 'Torcello', '421'],
+  ['early-olivolo', 'Olivolo', 'c700'],
+  ['early-ammiana', 'Ammiana', '421'],
+  ['early-lio-piccolo', 'Lio Piccolo', '421'],
+  ['early-san-francesco-del-deserto', 'Riva di marea a San Francesco del Deserto', '421'],
+  ['early-murano', 'Murano', 'c700'],
+  ['early-malamocco', 'Malamocco attuale', 'c840'],
+  ['early-fusina', 'Fusina', 'c840'],
+  ['early-cittanova', 'Cittanova', 'c700'],
+  ['early-equilo', 'Equilo', '421'],
+  ['early-sant-ilario', 'Sant’Ilario', 'c840'],
+]
+
 test('compare registered maps, change dates, reopen a shared camera, and use Back', async ({
   page,
   context,
@@ -110,19 +178,84 @@ test('WebGL failure leaves dated observations and citations readable', async ({
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
 })
 
-test('the Italian index and source links work with JavaScript disabled', async ({
+test('the Italian index preserves historic places, dates, and sources without JavaScript', async ({
   browser,
+  baseURL,
 }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false })
-  const page = await context.newPage()
-  await page.goto('http://127.0.0.1:4187/it/')
-  await expect(page.locator('#reader')).toBeVisible()
-  await expect(page.locator('#reader article')).toHaveCount(50)
-  await expect(page.locator('#read-ponte-di-rialto a').first()).toHaveAttribute(
-    'href',
-    /^https:\/\//,
-  )
-  await context.close()
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto('/it/')
+    const reader = page.locator('#reader')
+    const place = (id) => reader.locator(`#read-${id}`)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it')
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', '/')
+    await expect(page.locator('link[rel="alternate"][hreflang="it"]')).toHaveAttribute('href', '/it/')
+    await expect(page.locator('#app')).toBeHidden()
+    await expect(reader.getByRole('heading', { level: 1 })).toHaveText('Indice dei luoghi')
+
+    const expectedIds = [...originalPlaceIds, 'ponte-degli-scalzi', ...earlyPlaces.map(([id]) => id)]
+    const articles = reader.getByRole('article')
+    await expect(articles).toHaveCount(expectedIds.length)
+    expect(await articles.evaluateAll((nodes) =>
+      nodes.map((node) => node.id.replace(/^read-/, '')).sort(),
+    )).toEqual(expectedIds.sort())
+
+    for (const id of originalPlaceIds) {
+      const article = place(id)
+      await expect(article.getByRole('heading', { level: 2 })).toHaveText(/\S/)
+      await expect(article.locator('section a').first()).toHaveAttribute('href', /^https:\/\//)
+    }
+
+    for (const [id, name, era] of earlyPlaces) {
+      const article = place(id)
+      await expect(article.getByRole('heading', { level: 2 })).toHaveText(name)
+      await expect(article.getByRole('link', { name: /^Mappa · / })).toHaveAttribute(
+        'href',
+        `../it/?view=flat&era=${era}&place=${id}`,
+      )
+      await expect(article.locator('section a').first()).toHaveAttribute('href', /^https:\/\//)
+    }
+
+    const rialto = place('ponte-di-rialto')
+    const torcello = place('early-torcello')
+    await expect(rialto.locator('section h3')).toHaveText([
+      /^1500 · /, /^1588 · /, /^1590 · /, /^1592 · /, /^1729 · /, /^2016 · /,
+    ])
+    await expect(rialto.locator('section a').first()).toHaveAttribute(
+      'href',
+      'https://www.clevelandart.org/art/1949.565',
+    )
+    await expect(torcello.locator('section h3')).toHaveText('421 · Torcello prima del quartiere portuale')
+    await expect(torcello.getByRole('link', { name: /Treccani/ })).toHaveAttribute(
+      'href',
+      'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/',
+    )
+
+    const scalzi = place('ponte-degli-scalzi')
+    await expect(scalzi.getByRole('heading', { level: 2 })).toHaveText('Ponte degli Scalzi')
+    await expect(scalzi.locator('section h3')).toHaveText([
+      '1858 · Il primo ponte della stazione',
+      '1934 · Apre l’arcata in pietra di Miozzi',
+    ])
+    await expect(scalzi.locator('section').first().getByRole('link')).toHaveAttribute(
+      'href',
+      'https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi',
+    )
+
+    const earlyMap = torcello.getByRole('link', { name: 'Mappa · 421 · leggendario' })
+    await earlyMap.click()
+    await expect(page).toHaveURL('/it/?view=flat&era=421&place=early-torcello')
+    await expect(torcello).toBeVisible()
+    const dates = page.locator('#date option')
+    expect(await dates.evaluateAll((options) => options.map((option) => option.value))).toEqual([
+      '421', 'c540', 'c700', 'c840', 'c1200', 'c1346', '1500',
+      'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
+    ])
+    await expect(dates.first()).toHaveText('421 · leggendario · La laguna prima di Venezia')
+  } finally {
+    await context.close()
+  }
 })
 
 test('a failed second WebGL context can retry while the modern map stays interactive', async ({
