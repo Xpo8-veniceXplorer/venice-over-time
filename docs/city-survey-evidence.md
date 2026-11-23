@@ -14,7 +14,7 @@ Each wall and roof tier carries a `building_id` specific to its source footprint
 
 ### Sampled wall heights
 
-The fixed audit draw `b288752-1` includes 652 ordinary buildings in Today. For 375, the rendered wall height equals the eaves elevation in the original ARPAV record to the centimetre. The remaining 277 have no linked ARPAV measurement. The matches include 78 buildings in Cannaregio, 100 in Castello, 45 in Dorsoduro, 68 in San Marco, 36 in San Polo, 30 in Santa Croce and 18 on Giudecca. None of the 312 sampled walls in 1997 links a carried-back survey measurement. Survey age, frontage persistence and independent vertical accuracy remain open for historical review.
+The fixed audit draw `accademia-platforms-2` includes 652 ordinary buildings in Today. For 378, the rendered wall height equals the eaves elevation in the original ARPAV record to the centimetre. The remaining 274 have no linked ARPAV measurement. The matches include 79 buildings in Cannaregio, 113 in Castello, 48 in Dorsoduro, 66 in San Marco, 27 in San Polo, 28 in Santa Croce and 17 on Giudecca. None of the 312 sampled walls in 1997 links a carried-back survey measurement. Survey age, frontage persistence and independent vertical accuracy remain open for historical review.
 
 Run `node scripts/check-sampled-eaves.mjs dist` to export the 964 results from a built collection. The check opens each sampled wall’s tile at zoom 16, verifies its edition interval and compares its rendered height directly with the original `gronda` value in the pinned snapshot. Each measured result includes the original source ID and signed difference in metres.
 

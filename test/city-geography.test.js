@@ -88,3 +88,24 @@ test('survey eaves reach Today wall tiles with auditable measurements and editio
   }
   assert.ok(surveyIds.size >= 10)
 })
+
+test('the present Accademia boarding platforms are absent from historical building volumes', () => {
+  for (const coordinate of [[12.328693,45.431624], [12.328513,45.431723]]) {
+    const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
+    const x = Math.floor(point.x * 65536)
+    const y = Math.floor(point.y * 65536)
+    const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+    const editions = new Set()
+    for (let i = 0; i < layer.length; i++) {
+      const feature = layer.feature(i)
+      if (feature.properties.tier !== 'wall') continue
+      const {geometry} = feature.toGeoJSON(x,y,16)
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+      if (polygons.some(([ring,...holes]) => insideRing(coordinate,ring) && !holes.some(h => insideRing(coordinate,h)))) {
+        for (let n=feature.properties.first; n<=feature.properties.last; n++) editions.add(n)
+      }
+    }
+    assert.deepEqual([...editions], [7])
+  }
+})

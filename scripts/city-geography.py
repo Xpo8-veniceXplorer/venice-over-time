@@ -173,6 +173,12 @@ surface('rio-de-castelo', 'water', 0, 1,
 # Physical landings and vehicles are suppressed in earlier footprints where today's
 # building extract otherwise reveals later neighborhoods.
 build_masks.extend([
+    # Present ACTV boarding platforms, OSM ways 138842420 and 138842534.
+    # Their roof footprints must not become houses in the historical canal.
+    (0, 6, project(Polygon([(12.3286455, 45.4316724), (12.3287760, 45.4316053),
+                            (12.3287432, 45.4315737), (12.3286123, 45.4316408)])).buffer(1)),
+    (0, 6, project(Polygon([(12.3284765, 45.4317767), (12.3285938, 45.4316961),
+                            (12.3285534, 45.4316669), (12.3284360, 45.4317480)])).buffer(1)),
     (0, 5, polygon([(15.55, 44.28), (18.31, 44.37), (22.23, 41.48),
                     (20.13, 39.85), (17.6, 41.2)])),
     (0, 5, polygon([(8.5, 38.46), (14.9, 40.0), (17.35, 38.3),

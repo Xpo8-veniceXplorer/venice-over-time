@@ -2,7 +2,7 @@
 
 The atlas currently publishes a research preview. The [coverage inventory](city-evidence.md) records research, artist, editor, specialist and Italian-language decisions for all 56 area–editions. The [production inventory](city-production-inventory.md) counts the modeled forms, identifies unassigned buildings and distinguishes the planning window from measured production rates.
 
-## Verified research preview
+## Staging review of the first candidate
 
 Collection `44708c952a6085471d817a9d43d88c956e0bb97bc324e9fba3656751954c04da` contains 1,327 manifested files. Its 232 distinct period tracings make 250 appearances across 56 area–edition records. Some records consist of a single courtyard, waterfront fragment or broad Landsat envelope. The ordinary-city inventory separately counts 51,430 building–edition entries assigned to production areas, including modern-outline proxies. The [measured extents](../public/reviews/traced-extents.json) report dated candidate geometry inside and outside each modern district boundary in square metres.
 
@@ -18,7 +18,7 @@ Collection `44708c952a6085471d817a9d43d88c956e0bb97bc324e9fba3656751954c04da` co
 
 The modern allocation polygons cover 6.25 km² across the seven districts. The 1997 port-mole and Sant’Elena study areas lie outside the mapped Santa Croce and Castello polygons. Both features remain visible in the historical research layer, with their measured areas reported separately. These production boundaries and the dated shoreline inventory need reconciliation. The machine-drawn samples, interpreted studies and engineer’s visual review leave all 56 specialist decisions open.
 
-The final automated gate passed 50 Node tests, two Python tests, lint, typecheck, the production build and all 21 Playwright journeys. Staging served both languages and fresh map tiles after publication, rollback to `631a0c39429e88b9b8494579fe2a3ed5ca4d78d1d3782cf9b08225019bda5a4f`, and restoration of the candidate. The capture run generated 304 images in 120 records. The Accademia 1846 view exposed two present-day floating vaporetto platforms carried back as ordinary masonry. The OSM records identify the specific structures to correct. [Western platform](https://www.openstreetmap.org/way/138842534) · [Eastern platform](https://www.openstreetmap.org/way/138842420)
+The final automated gate passed 50 Node tests, two Python tests, lint, typecheck, the production build and all 21 Playwright journeys. Staging served both languages and fresh map tiles after publication, rollback to `631a0c39429e88b9b8494579fe2a3ed5ca4d78d1d3782cf9b08225019bda5a4f`, and restoration of the candidate. The capture run generated 304 images in 120 records. The Accademia 1846 view exposed two present-day floating vaporetto platforms carried back as ordinary masonry. The subsequent geographic correction excludes both current platform footprints from historical masonry. The new sample run covers 51,416 assigned ordinary building–edition entries. [Western platform](https://www.openstreetmap.org/way/138842534) · [Eastern platform](https://www.openstreetmap.org/way/138842420)
 
 | Desktop Chrome, mobile emulation | FPS | Frame p95 | Worst frame | Cold scene | Switch | Bytes through orbit | Peak sampled JS heap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
