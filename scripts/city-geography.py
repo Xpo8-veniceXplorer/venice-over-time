@@ -156,8 +156,13 @@ surface('arsenale-basin-divider', 'land', 0, 3, polygon([
     (51.43, 36.7), (51.59, 37.04), (54.34, 36.4), (56.74, 35.67),
     (56.43, 35.39), (54.22, 35.94), (52.5, 36.37),
 ]))
+# Extend the pre-dock water into the lagoon around the later Piemonte headland.
+# Ughi, the 1846 plan and Ettling show water beyond the old Arsenale enclosure.
+# The outer vertices sit in modern water so the mask removes the surviving strip.
 surface('arsenale-before-dry-docks', 'water', 0, 3, polygon([
-    (55.4, 38.06), (55.71, 38.61), (62, 39.86), (62, 37.1),
+    (55.4, 38.06), (55.71, 38.61), (56.968, 38.86), (56.968, 39.16),
+    (59.0, 40.4), (62.53, 41.13), (63.49, 39.86), (63.49, 37.94),
+    (62, 37.76), (62, 37.1),
     (59.97, 36.95), (58.8, 37.08), (58.31, 37.06),
 ]), True)
 surface('arsenale-darsena-channels', 'water', 0, 3,

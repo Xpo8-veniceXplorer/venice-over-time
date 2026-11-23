@@ -65,6 +65,45 @@ test('early lagoon masks extend across the western ends of the reclaimed islands
   }
 })
 
+test('the pre-dock Arsenale editions replace the Piemonte remnant with water', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const water = features.find(({ properties }) => properties.id === 'arsenale-before-dry-docks')
+  assert.deepEqual(water.properties, { id: 'arsenale-before-dry-docks', kind: 'water', first: 0, last: 3 })
+  const ring = water.geometry.coordinates[0]
+  // West shoulder, outer tip, east bank and the surviving part of the modern dock slot.
+  for (const point of [[12.358, 45.4392], [12.3625, 45.4404], [12.3629, 45.4386], [12.3622, 45.4385]]) {
+    assert.ok(insideRing(point, ring), String(point))
+  }
+  // Retain the older enclosure and the opposite lagoon bank.
+  for (const point of [[12.3565, 45.4374], [12.356, 45.4405]]) {
+    assert.ok(!insideRing(point, ring), String(point))
+  }
+
+  const tilePath = new URL('../public/city/tiles/16/35018/23461.pbf', import.meta.url)
+  const volumes = new VectorTile(new Pbf(Uint8Array.from(readFileSync(tilePath)))).layers.buildings
+  for (const [point, start] of [
+    [[12.3600109, 45.4398026], 4],
+    [[12.3600027, 45.440375], 4],
+    [[12.3630708, 45.4381695], 5],
+    [[12.3628218, 45.4381735], 5],
+    [[12.3614269, 45.4405725], 5],
+  ]) {
+    const editions = new Set()
+    for (let index = 0; index < volumes.length; index += 1) {
+      const volume = volumes.feature(index)
+      const { first, last, tier } = volume.properties
+      if (tier !== 'wall') continue
+      const { geometry } = volume.toGeoJSON(35018, 23461, 16)
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+      if (polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
+          !holes.some(hole => insideRing(point, hole)))) {
+        for (let edition = first; edition <= last; edition += 1) editions.add(edition)
+      }
+    }
+    assert.deepEqual(editions, new Set(Array.from({ length: 8 - start }, (_, index) => start + index)), String(point))
+  }
+})
+
 test('survey eaves reach Today wall tiles with auditable measurements and edition bounds', () => {
   const zoom = 16
   const point = maplibregl.MercatorCoordinate.fromLngLat([12.339, 45.437])
