@@ -1,0 +1,48 @@
+# Citywide release handoff
+
+The atlas currently publishes a research preview. The [coverage inventory](city-evidence.md) records research, artist, editor, specialist and Italian-language decisions for all 56 area–editions. The [production inventory](city-production-inventory.md) counts the modeled forms, identifies unassigned buildings and distinguishes the planning window from measured production rates.
+
+## Inspect a release
+
+1. Open a place in the 3D viewer and select **Inspect the reconstruction**. Choose an attribute to color the scene by evidence grade, or select the 1808 parcel survey. **Period tracings** displays dated source outlines and lets the reviewer jump to a documented feature. The parcel survey and tracings serve different dates. Each retains its source date when compared with a later edition.
+2. Use the three saved approaches at each landmark, then visit the station, Grand Canal, San Marco basin, Giudecca and Arsenale from the route menu. Inspect Sacca Fisola in c. 1886 and the Accademia crossing before and after 1854. The 192-image review export records the collection version, every camera and the cited dated interpretation.
+3. In **Building audit sample**, choose a district’s building and open its feature record. Share the view to preserve the edition, camera and building ID. The artist can use the record to locate the wall across tile seams. Editorial findings belong to the same sample run, building ID and attribute.
+4. In **Rooftop orbit benchmark**, measure both scenarios on the same device and network. Each uses a five-second, 180-degree orbit at a fixed pitch of 55 degrees. The dense case centers on Rialto at zoom 17.5. The boundary case centers on Accademia at zoom 16.2. The record includes frame-time percentiles, main-thread transfer bytes and peak sampled JavaScript heap when the browser exposes it. Use device profiling to record total process or GPU memory.
+
+To repeat the browser preflight on a local build:
+
+```sh
+npm run build
+npm run preview -- --port 4188 --strictPort
+```
+
+From another terminal at the repository root:
+
+```sh
+node scripts/measure-city.mjs http://127.0.0.1:4188
+node scripts/review-cameras.mjs http://127.0.0.1:4188 review-images
+```
+
+The automated mobile profile uses desktop Chromium with a 390 × 844 viewport, DPR 2, fourfold CPU slowdown, 40 ms network latency and 10 Mbit/s download throughput. Each case starts with a fresh context in 1997, waits for tiles and roofs, switches to Today at the same camera, then measures the orbit. The device acceptance target is 30 fps on a physical midrange phone. A first physical run is needed to establish the cold-load and date-switch budgets on that device.
+
+## Publish and restore
+
+The build writes a SHA-256 manifest for every file in the static collection, including the two entry points, all JavaScript, dated assets and evidence records. Stage complete builds under an immutable version directory. The staging tool validates the bytes before changing the `current` symlink. Serve the symlink as the staging document root.
+
+```sh
+node scripts/release/stage.mjs dist atlas-staging
+node scripts/release/stage.mjs <previous-manifest-version> atlas-staging
+```
+
+## Archival material and independent review
+
+The Archivio di Stato di Venezia publishes two different forms covering fee-exempt use and use by concession. It requests an application and confirms clearance in writing. The group and sheet URLs in the register identify the originals. The San Marco IV pilot gives one worked example of intended use and measured uncertainty. [Archive policy](https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/) · [Fee-exempt form](https://archiviodistatovenezia.it//wp-content/uploads/2026/11/richiesta_utilizzo_in_esenzione.pdf) · [Concession form](https://archiviodistatovenezia.it//wp-content/uploads/2026/11/richiesta_utilizzo_in_concessione.pdf) · [Sheet register](austrian-cadastre-sheets.csv)
+
+Proposed enquiry for the archive’s published contact, **as-ve@cultura.gov.it**:
+
+> Oggetto — Catasto austriaco, mappe di Venezia e rettifiche. Condizioni d’uso per un atlante storico digitale  
+> Stiamo preparando un atlante bilingue della città di Venezia. Per confrontare le particelle napoleoniche con le mappe austriache vorremmo consultare i fogli dei sestieri e le rettifiche per la Giudecca. Il registro allegato identifica le schede e i manifesti IIIF. Potete indicarci le condizioni applicabili separatamente alla pubblicazione di ritagli delle immagini, di coordinate di controllo e di geometrie vettoriali ottenute dal confronto? Chiediamo anche la dicitura di credito, l’eventuale canone, i tempi per il rilascio del nulla osta e le date di rilevamento e rettifica disponibili per i singoli fogli. La richiesta riguarda informazioni e preventivo.
+
+This enquiry is prepared for the project’s rights holder to submit with the applicable publication details. Record the archive’s actual reply, permitted uses and costs against each affected area. Attribute-level checks and residuals may proceed on reference material as its terms allow.
+
+The scholarly comparisons include museum catalogues, dated depictions and published studies by specialists in Venetian architecture and surveying. The project-specific decisions still need reviewers who have actually examined this release, its held-out residuals, sample findings and competing interpretations. The review records preserve the reviewer’s name, date and report. The Italian text also needs the native-speaking historian’s review. [Landmark source comparisons](landmark-source-comparisons.md) · [Review records](../data/city-reviews.json)

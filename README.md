@@ -19,6 +19,8 @@ The 1500 woodcut has seven identified positions and a modern locator. Five regis
 
 The 3D scenes use local map data for the city fabric and dated geometry for selected waterways, shorelines and landmarks. Ordinary building heights, roofs and historical footprints are approximate. At Rialto, compare the wooden drawbridge with the later stone arch and the changing Fondaco frontage. At Accademia, follow an open channel through the iron and timber crossings. Each edition and landmark has reconstruction notes. [Landmark models](docs/city-landmarks.md) · [Historical sources](docs/city-sources.md) · [Geography and asset rebuild](docs/city-geography.md) · [Citywide plan by edition](docs/citywide-3d-delivery-plan.md)
 
+Open **Inspect the reconstruction** for six evidence grades, source-linked period tracings, the 1808 parcel reference and shareable building audit samples. The Today edition includes ARPAV surveyed footprints and eaves where they overlap the modern mapped city. The inventory tracks all 56 area–edition reviews and identifies the work awaiting historical verification. [Evidence and audit](docs/city-evidence.md) · [Cadastral sources](docs/cadastre.md) · [Regional building survey](docs/city-survey-evidence.md) · [Release and rollback](docs/city-release-handoff.md)
+
 Historic comparisons are appropriate at district scale. The five plan registrations have 90th-percentile held-out errors of 37–92 m. The Landsat scene has 30 m pixels. Each edition provides its own coverage, credit, rights, and accuracy notes. Place markers locate the modern site. When an observation comes from a different year, the card gives its date. The stories and translations have not received independent specialist signoff.
 
 ## Verify and publish
