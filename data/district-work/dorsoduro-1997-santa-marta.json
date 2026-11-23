@@ -1,0 +1,392 @@
+{
+  "area": "dorsoduro",
+  "sources": {
+    "dorsoduro-1997-iuav-1994": {
+      "title": "Volo Venezia 1994, frame 08_282",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72524?f=pjson",
+      "rights": "Public catalogue citation. The commissioner is Zollet; the regional own-flight licence has not been confirmed for this frame. Preview retained for internal comparison.",
+      "titleIt": "Volo Venezia 1994, fotogramma 08_282",
+      "rightsIt": "Citazione del catalogo pubblico. Il committente è Zollet; la licenza regionale dei propri voli resta da confermare per questo fotogramma. Anteprima per confronto interno."
+    },
+    "dorsoduro-1997-iuav-1999": {
+      "title": "Veneto central flight, frame 45_1284",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86991?f=pjson",
+      "rights": "Public catalogue citation. The Region’s own flight originals are catalogued under IODL 2.0. The IUAV preview terms and scope for the specific proposed derivative require confirmation.",
+      "titleIt": "Volo Veneto Centrale, fotogramma 45_1284",
+      "rightsIt": "Citazione del catalogo pubblico. Gli originali dei voli propri della Regione sono catalogati con licenza IODL 2.0. Per questa anteprima IUAV e per il derivato occorre verificare i termini."
+    },
+    "dorsoduro-1997-aima-series": {
+      "title": "AIMA national monochrome orthophoto series, 1994–98",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "rights": "Cite MASE and AIMA. Public WMS viewing. Raster redistribution and reuse of traced geometry are unresolved.",
+      "titleIt": "Mosaico nazionale delle ortofoto in bianco e nero AIMA, 1994–98",
+      "rightsIt": "Citare MASE e AIMA. Consultazione WMS pubblica. Ridistribuzione dei raster e riuso dei tracciati da verificare."
+    },
+    "dorsoduro-1997-national-colour": {
+      "title": "National colour orthophoto mosaic, 2000 series",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": "Cite MASE. Public WMS viewing. Raster redistribution and reuse of traced geometry are unresolved.",
+      "titleIt": "Mosaico nazionale delle ortofoto a colori, serie 2000",
+      "rightsIt": "Citare MASE. Consultazione WMS pubblica. Ridistribuzione dei raster e riuso dei tracciati da verificare."
+    },
+    "dorsoduro-1997-agea-2012": {
+      "title": "AGEA national colour orthophoto mosaic, 2012 series",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": "Cite MASE and AGEA. Public WMS viewing. Raster redistribution and reuse of traced geometry are unresolved.",
+      "titleIt": "Mosaico nazionale delle ortofoto a colori AGEA, serie 2012",
+      "rightsIt": "Citare MASE e AGEA. Consultazione WMS pubblica. Ridistribuzione dei raster e riuso dei tracciati da verificare."
+    },
+    "dorsoduro-1997-landsat": {
+      "title": "Landsat 5 TM, Venice, 17 September 1997",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS public domain; cite USGS and scene ID.",
+      "titleIt": "Landsat 5 TM, Venezia, 17 settembre 1997",
+      "rightsIt": "Dati USGS di pubblico dominio; citare USGS e identificativo della scena."
+    },
+    "dorsoduro-1997-west-osm": {
+      "title": "OpenStreetMap, Santa Marta and Canale della Giudecca extract",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Public geometry requires attribution and applicable database share-alike.",
+      "titleIt": "OpenStreetMap, estratto di Santa Marta e del Canale della Giudecca",
+      "rightsIt": "© Contributori OpenStreetMap, ODbL 1.0. Attribuzione e condivisione allo stesso modo della banca dati se applicabile."
+    },
+    "dorsoduro-1997-osm-2022-storeys": {
+      "title": "OpenStreetMap changeset 125101711, StreetComplete field observation",
+      "titleIt": "Modifica OpenStreetMap 125101711, osservazione sul posto con StreetComplete",
+      "url": "https://www.openstreetmap.org/changeset/125101711",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Cited for the 19 August 2022 field observation.",
+      "rightsIt": "© Contributori OpenStreetMap, ODbL 1.0. Citazione per l’osservazione sul posto del 19 agosto 2022."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-1997-santa-marta-giudecca-water",
+        "kind": "water",
+        "first": 6,
+        "last": 6,
+        "label": {
+          "en": "Canale della Giudecca beside Santa Marta",
+          "it": "Canale della Giudecca presso Santa Marta"
+        },
+        "note": {
+          "en": "Landsat shows open water beside Santa Marta on 17 September 1997. Aerial photographs from 1994 and 1999 show the adjoining port edge at neighbourhood scale. The flat outline uses the modern OpenStreetMap bank as an approximation. The offshore lines mark the limits of the study area.",
+          "it": "Landsat mostra un tratto d’acqua aperto presso Santa Marta il 17 settembre 1997. Le fotografie aeree del 1994 e del 1999 mostrano la riva portuale adiacente alla scala del quartiere. La sagoma in pianta usa come approssimazione la riva moderna di OpenStreetMap. Le linee in acqua delimitano l’area di studio."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "A"
+        },
+        "sourceIds": [
+          "dorsoduro-1997-west-osm",
+          "dorsoduro-1997-landsat",
+          "dorsoduro-1997-iuav-1994",
+          "dorsoduro-1997-iuav-1999",
+          "dorsoduro-1997-aima-series",
+          "dorsoduro-1997-national-colour"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-1997-west-osm"
+        ],
+        "height": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3119265,
+              45.430897
+            ],
+            [
+              12.3118,
+              45.4308922835281
+            ],
+            [
+              12.3118,
+              45.43065
+            ],
+            [
+              12.31405,
+              45.43065
+            ],
+            [
+              12.31405,
+              45.43119691770285
+            ],
+            [
+              12.3130845,
+              45.4311554
+            ],
+            [
+              12.311903,
+              45.4311126
+            ],
+            [
+              12.3119265,
+              45.430897
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-1997-case-nuove-formenti-south",
+        "kind": "building",
+        "first": 6,
+        "last": 6,
+        "label": {
+          "en": "Case Nuove range south of the lane",
+          "it": "Case Nuove, edificio a sud della calle"
+        },
+        "note": {
+          "en": "Two regional aerial photographs show the Case Nuove rows in 1994 and 1999. National orthophoto mosaics show this detached roof south of the lane. Its presence on 17 September 1997 is inferred. The flat outline comes from modern OpenStreetMap and approximates the building footprint. The 1997 walls, storey count, eaves height, roof pitch and façades remain unverified.",
+          "it": "Due fotografie aeree regionali mostrano le file di edifici delle Case Nuove nel 1994 e nel 1999. Nei mosaici nazionali di ortofoto si riconosce questa copertura isolata a sud della calle. La presenza dell’edificio il 17 settembre 1997 è dedotta dal confronto. La sagoma in pianta proviene da OpenStreetMap e approssima l’impronta dell’edificio. Restano da verificare i muri, il numero di piani, la quota di gronda, la pendenza del tetto e le facciate nel 1997."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-1997-west-osm",
+          "dorsoduro-1997-iuav-1994",
+          "dorsoduro-1997-iuav-1999",
+          "dorsoduro-1997-aima-series",
+          "dorsoduro-1997-national-colour",
+          "dorsoduro-1997-agea-2012"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-1997-west-osm"
+        ],
+        "appearanceGrades": {
+          "walls": {
+            "material": "D",
+            "colour": "D"
+          },
+          "trim": {
+            "material": "D",
+            "colour": "D"
+          },
+          "roof": {
+            "material": "D",
+            "colour": "D"
+          }
+        },
+        "osmWay": "138843404",
+        "osmVersion": 4,
+        "wallBaseM": null,
+        "eavesM": null,
+        "ridgeM": null,
+        "storeys": null,
+        "height": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3129619,
+              45.4322781
+            ],
+            [
+              12.3129729,
+              45.4320765
+            ],
+            [
+              12.313102,
+              45.43208
+            ],
+            [
+              12.313091,
+              45.4322815
+            ],
+            [
+              12.3129619,
+              45.4322781
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-1997-case-nuove-formenti-riosa",
+        "kind": "building",
+        "first": 6,
+        "last": 6,
+        "label": {
+          "en": "Case Nuove between Calle Formenti and Calle Larga Riosa",
+          "it": "Case Nuove tra Calle Formenti e Calle Larga Riosa"
+        },
+        "note": {
+          "en": "This roof bar recurs between Calle Formenti and Calle Larga Riosa in the national mosaics. The 1994 and 1999 regional photographs bracket the 1997 edition at neighbourhood scale. The flat OpenStreetMap outline approximates the building footprint. A 2022 field observation records four storeys. The 1997 storey count, eaves height, roof pitch and façades remain unverified.",
+          "it": "Nei mosaici nazionali di ortofoto si riconosce lo stesso corpo di copertura tra Calle Formenti e Calle Larga Riosa. Le fotografie aeree regionali del 1994 e del 1999 inquadrano l’edizione del 1997 alla scala del quartiere. La sagoma in pianta di OpenStreetMap approssima l’impronta dell’edificio. Un’osservazione sul posto del 2022 registra quattro piani. Restano da verificare il numero di piani, la quota di gronda, la pendenza del tetto e le facciate nel 1997."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-1997-west-osm",
+          "dorsoduro-1997-iuav-1994",
+          "dorsoduro-1997-iuav-1999",
+          "dorsoduro-1997-aima-series",
+          "dorsoduro-1997-national-colour",
+          "dorsoduro-1997-agea-2012",
+          "dorsoduro-1997-osm-2022-storeys"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-1997-west-osm"
+        ],
+        "appearanceGrades": {
+          "walls": {
+            "material": "D",
+            "colour": "D"
+          },
+          "trim": {
+            "material": "D",
+            "colour": "D"
+          },
+          "roof": {
+            "material": "D",
+            "colour": "D"
+          }
+        },
+        "osmWay": "138842565",
+        "osmVersion": 3,
+        "wallBaseM": null,
+        "eavesM": null,
+        "ridgeM": null,
+        "storeys": null,
+        "height": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3128033,
+              45.4325551
+            ],
+            [
+              12.312814,
+              45.432357
+            ],
+            [
+              12.3129417,
+              45.4323602
+            ],
+            [
+              12.3129322,
+              45.4325592
+            ],
+            [
+              12.3128033,
+              45.4325551
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-1997-case-nuove-boldine-formenti",
+        "kind": "building",
+        "first": 6,
+        "last": 6,
+        "label": {
+          "en": "Case Nuove between Calle de le Boldine and Calle Formenti",
+          "it": "Case Nuove tra Calle de le Boldine e Calle Formenti"
+        },
+        "note": {
+          "en": "The roof bar between Calle de le Boldine and Calle Formenti recurs in the national mosaics. The 1994 and 1999 regional photographs support persistence of the row through the 1997 edition. The flat OpenStreetMap outline approximates the building footprint. Shadow and roof displacement limit the reading of wall lines. The 1997 storey count, eaves height, roof pitch and façades remain unverified.",
+          "it": "Il corpo di copertura tra Calle de le Boldine e Calle Formenti ricorre nei mosaici nazionali di ortofoto. Le fotografie aeree regionali del 1994 e del 1999 fanno ritenere che la fila di edifici fosse ancora presente nel 1997. La sagoma in pianta di OpenStreetMap approssima l’impronta dell’edificio. Ombre e spostamento apparente della copertura rendono incerta la lettura dei muri. Restano da verificare il numero di piani, la quota di gronda, la pendenza del tetto e le facciate nel 1997."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorsoduro-1997-west-osm",
+          "dorsoduro-1997-iuav-1994",
+          "dorsoduro-1997-iuav-1999",
+          "dorsoduro-1997-aima-series",
+          "dorsoduro-1997-national-colour",
+          "dorsoduro-1997-agea-2012"
+        ],
+        "geometrySourceIds": [
+          "dorsoduro-1997-west-osm"
+        ],
+        "appearanceGrades": {
+          "walls": {
+            "material": "D",
+            "colour": "D"
+          },
+          "trim": {
+            "material": "D",
+            "colour": "D"
+          },
+          "roof": {
+            "material": "D",
+            "colour": "D"
+          }
+        },
+        "osmWay": "138842229",
+        "osmVersion": 3,
+        "wallBaseM": null,
+        "eavesM": null,
+        "ridgeM": null,
+        "storeys": null,
+        "height": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3125217,
+              45.4325484
+            ],
+            [
+              12.3125324,
+              45.4323492
+            ],
+            [
+              12.3126563,
+              45.4323526
+            ],
+            [
+              12.3126468,
+              45.4325513
+            ],
+            [
+              12.3125217,
+              45.4325484
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,979 @@
+{
+  "area": "dorsoduro",
+  "edition": "1997",
+  "editionDate": "1997-09-17",
+  "status": "corrections-required",
+  "reviewer": "Independent Dorsoduro 1997 packet review",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The review returned 110 of 204 attribute checks on 34 sampled atlas walls. Four flat tracings at Santa Marta are supported as local approximations. The Case Nuove ranges use modern mapped outlines, with no measured height for 1997. Local held-out offsets reached 3.08 m in the monochrome mosaic and 3.27 m in the colour mosaic. The district review remains open.",
+    "it": "La revisione ha riscontrato 110 verifiche con esito negativo su 204, per 34 muri campionati nell’atlante. A Santa Marta quattro tracciati in pianta sono ammessi come approssimazioni locali. Per le Case Nuove si usano sagome moderne, senza quote misurate per il 1997. Gli scarti sui punti locali di verifica raggiungono 3,08 m nel mosaico in bianco e nero e 3,27 m in quello a colori. La revisione del sestiere resta aperta."
+  },
+  "scope": {
+    "en": "Independent review of the frozen atlas proxy sample and the Santa Marta candidate. The screened land window is 30,927 m², about 3.2% of the district’s land.",
+    "it": "Revisione indipendente del campione di sagome dell’atlante e della proposta per Santa Marta. L’area esaminata comprende 30.927 m² di superficie emersa, circa il 3,2% del sestiere."
+  },
+  "ordinaryPopulation": 668,
+  "inventoryComplete": false,
+  "sampleSize": 34,
+  "attributeChecks": 204,
+  "returnedAttributes": 110,
+  "returnedByAttribute": {
+    "position": 10,
+    "footprint": 33,
+    "roof": 34,
+    "date": 33
+  },
+  "failureFraction": 0.539216,
+  "thresholdFailedAttributeFraction": 0.02,
+  "sampling": "Random 5%, rounded up, minimum 30; retain original frozen draw before integration. Rebuild and draw again if the integrated population changes.",
+  "sampleRun": "source-verification-8058ed684a30-1",
+  "scorecardSha256": "9f63a556af6d2b73b34b9c947418ae929a42635bd1aec52ed0f0916c52f700ab",
+  "sampleIds": [
+    "osm-1388417330-29882b6e1467be47",
+    "osm-19269730-c2048e57cbb75f68",
+    "osm-19269730-e08018287eab2384",
+    "osm-18047380-4c0604d67c7babba",
+    "osm-18047380-ecccfb632eafb8e8",
+    "osm-1388437500-251656516714aac4",
+    "osm-20901570-f32912c86af472f4",
+    "osm-18047380-30acb77f76b7abb8",
+    "osm-19269730-f84b955786ac1f67",
+    "osm-918676790-20960c3e38ad75ac",
+    "osm-1388410800-f745280d7d06e3c8",
+    "osm-18047380-735acd48e3150d96",
+    "osm-18047380-bc1878d60ffff131",
+    "osm-20804400-33c3f168f391cf50",
+    "osm-23758150-867a540c736ded68",
+    "osm-19269730-a8a3e1ec5a5c7093",
+    "osm-20804300-347eea43897e1723",
+    "osm-18047380-a60c8ae33a4f6db9",
+    "osm-20804300-3bd3709dd8cb5681",
+    "osm-20804300-16cd6fba9e7834f1",
+    "osm-18047380-106617b51a1d9bcf",
+    "osm-19269730-be9e763b154c552c",
+    "osm-18047380-1030afd779f82839",
+    "osm-18047380-ebbf4962c9caaf92",
+    "osm-19269850-0a07795fedcb82a4",
+    "osm-918676790-9601a1e66e521c82",
+    "osm-18047380-4fbc7abf35efefea",
+    "osm-176512910-fc945a958ad8ede7",
+    "osm-18047380-9172f72aa51e61f8",
+    "osm-18047380-930e2388cf90e67b",
+    "osm-18047380-248cd46484ce87a9",
+    "osm-18047380-5988ac609532b1c4",
+    "osm-18047380-28a7a3eb55b794b2",
+    "osm-20804300-62792691441160bf"
+  ],
+  "sampleOutcomes": [
+    {
+      "id": "osm-1388417330-29882b6e1467be47",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-c2048e57cbb75f68",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-e08018287eab2384",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-4c0604d67c7babba",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-ecccfb632eafb8e8",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388437500-251656516714aac4",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20901570-f32912c86af472f4",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-30acb77f76b7abb8",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-f84b955786ac1f67",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-918676790-20960c3e38ad75ac",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388410800-f745280d7d06e3c8",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-735acd48e3150d96",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-bc1878d60ffff131",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804400-33c3f168f391cf50",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-23758150-867a540c736ded68",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-a8a3e1ec5a5c7093",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804300-347eea43897e1723",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-a60c8ae33a4f6db9",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804300-3bd3709dd8cb5681",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804300-16cd6fba9e7834f1",
+      "returned": [
+        "roof"
+      ]
+    },
+    {
+      "id": "osm-18047380-106617b51a1d9bcf",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-be9e763b154c552c",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-1030afd779f82839",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-ebbf4962c9caaf92",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269850-0a07795fedcb82a4",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-918676790-9601a1e66e521c82",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-4fbc7abf35efefea",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-176512910-fc945a958ad8ede7",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-9172f72aa51e61f8",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-930e2388cf90e67b",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-248cd46484ce87a9",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-5988ac609532b1c4",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-28a7a3eb55b794b2",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804300-62792691441160bf",
+      "returned": [
+        "footprint",
+        "roof",
+        "date"
+      ]
+    }
+  ],
+  "artistCheck": {
+    "en": "The four flat shapes have source IDs, reuse terms and separate grades. The district’s schematic walls and generated roofs still require source-backed attribute records.",
+    "it": "Le quattro sagome in pianta hanno fonti identificate, condizioni di riuso e gradi distinti. Per i muri schematici e i tetti generati del sestiere occorre ancora documentare gli attributi con fonti."
+  },
+  "editorSampleStatus": "corrections-required",
+  "approvedFeatures": 4,
+  "approvedTraceIds": [
+    "dorsoduro-1997-santa-marta-giudecca-water",
+    "dorsoduro-1997-case-nuove-formenti-south",
+    "dorsoduro-1997-case-nuove-formenti-riosa",
+    "dorsoduro-1997-case-nuove-boldine-formenti"
+  ],
+  "approvedNormalSceneIds": [],
+  "registration": {
+    "aima-series": {
+      "fit": {
+        "count": 3,
+        "rmsM": 1.9,
+        "p90LinearM": 2.45,
+        "p90NearestRankM": 2.66,
+        "maxM": 2.66
+      },
+      "heldOut": {
+        "count": 3,
+        "rmsM": 2.39,
+        "p90LinearM": 3.0,
+        "p90NearestRankM": 3.08,
+        "maxM": 3.08
+      }
+    },
+    "national-colour": {
+      "fit": {
+        "count": 3,
+        "rmsM": 2.06,
+        "p90LinearM": 2.67,
+        "p90NearestRankM": 2.88,
+        "maxM": 2.88
+      },
+      "heldOut": {
+        "count": 3,
+        "rmsM": 2.68,
+        "p90LinearM": 3.23,
+        "p90NearestRankM": 3.27,
+        "maxM": 3.27
+      }
+    },
+    "iuav-1994": {
+      "fit": {
+        "count": 4,
+        "rmsM": 16.56,
+        "p90LinearM": 20.15,
+        "p90NearestRankM": 21.04,
+        "maxM": 21.04
+      },
+      "heldOut": {
+        "count": 3,
+        "rmsM": 22.94,
+        "p90LinearM": 31.0,
+        "p90NearestRankM": 34.61,
+        "maxM": 34.61
+      }
+    },
+    "iuav-1999": {
+      "fit": {
+        "count": 4,
+        "rmsM": 13.25,
+        "p90LinearM": 15.75,
+        "p90NearestRankM": 15.75,
+        "maxM": 15.75
+      },
+      "heldOut": {
+        "count": 3,
+        "rmsM": 21.86,
+        "p90LinearM": 22.99,
+        "p90NearestRankM": 23.36,
+        "maxM": 23.36
+      }
+    }
+  },
+  "chronologicalBracket": {
+    "iuav-1994": {
+      "date": "1994-04-29",
+      "dayOffset": -1237
+    },
+    "iuav-1999": {
+      "date": "1999-08-31",
+      "dayOffset": 713
+    },
+    "landsat": {
+      "date": "1997-09-17",
+      "dayOffset": 0
+    }
+  },
+  "heightHold": {
+    "ctrnId": 2826467,
+    "ctrnFootM": 1.64,
+    "ctrnEavesM": 16.22,
+    "ctrnRelativeM": 14.58,
+    "modernFieldStoreys": 4,
+    "modernMappedRoofStoreys": 0,
+    "caseBakedHeightM": 15,
+    "schematicVsSurveyEavesM": 1.22,
+    "ctrnVsBakedWallIoU": 0.6288,
+    "ctrnVsBakedCentroidOffsetM": 2.83,
+    "osmVsBakedWallIoU": 0.9815,
+    "matched1997GroundRing": false,
+    "commonVerticalDatumVerified": false,
+    "periodStoreys": null,
+    "storeyDifference": null,
+    "oneStoreyTest": null,
+    "heightTransferAccepted": false
+  },
+  "mandatoryEventDecisions": {
+    "santa-marta-secchi-reclamation": {
+      "status": "open",
+      "grades": {
+        "date": "C",
+        "position": "C",
+        "footprint": "D"
+      },
+      "sourceIds": [
+        "combatti",
+        "iuav-1994",
+        "iuav-1999",
+        "landsat"
+      ],
+      "note": {
+        "en": "The plan revised through 1846 and the developed shore visible in April 1994 bound the broad change. The closure of Rio dei Secchi and individual fills still need dates and surveyed extents.",
+        "it": "La pianta aggiornata fino al 1846 e la riva portuale visibile nell’aprile 1994 delimitano il cambiamento generale. Restano da datare e delimitare con rilievi la chiusura del Rio dei Secchi e le singole colmate."
+      }
+    },
+    "case-nuove-in-service": {
+      "status": "accepted-approximation",
+      "grades": {
+        "date": "C",
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D"
+      },
+      "sourceIds": [
+        "iuav-1994",
+        "iuav-1999",
+        "aima-series",
+        "national-colour",
+        "west-osm",
+        "ctrn"
+      ],
+      "note": {
+        "en": "Three recurring roof bars support inferred presence and three flat modern plan proxies. The source for the actual construction date, the 1997 storey count and ground-to-eaves heights is still open.",
+        "it": "La ricorrenza di tre corpi di copertura sostiene la presenza dedotta degli edifici e tre sagome indicative in pianta. Restano da documentare la data di costruzione, il numero di piani nel 1997 e l’altezza da terra alla gronda."
+      }
+    },
+    "santa-marta-port-sheds-and-return": {
+      "status": "partial",
+      "grades": {
+        "date": "C",
+        "position": "C",
+        "footprint": "D"
+      },
+      "sourceIds": [
+        "iuav-1994",
+        "iuav-1999",
+        "aima-series",
+        "national-colour"
+      ],
+      "note": {
+        "en": "The quay and warehouse rows are visible by April 1994. Publish the water study outline only. Shed divisions, gates, elevations and the distinction between fixed and floating structures remain open.",
+        "it": "La banchina e le file di magazzini sono visibili già nell’aprile 1994. Il tracciato pubblicabile riguarda il tratto d’acqua studiato. Restano da verificare le divisioni dei magazzini, gli accessi, le quote e la distinzione fra strutture fisse e galleggianti."
+      }
+    },
+    "san-basilio-terese-mouth": {
+      "status": "held",
+      "grades": {
+        "date": "D",
+        "position": "C",
+        "footprint": "D"
+      },
+      "sourceIds": [
+        "iuav-1994",
+        "iuav-1999",
+        "aima-series"
+      ],
+      "note": {
+        "en": "The Rio delle Terese mouth lies east of the local registration. Verify the 1997 crossing, quay ends and turning basin before replacing the general scene geography.",
+        "it": "La foce del Rio delle Terese si trova a est dell’area registrata localmente. Occorre verificare l’attraversamento, le estremità delle banchine e il bacino di manovra nel 1997."
+      }
+    },
+    "zattere-squero-frontages": {
+      "status": "held",
+      "grades": {
+        "date": "D",
+        "position": "C",
+        "footprint": "D",
+        "appearance": "D"
+      },
+      "sourceIds": [
+        "iuav-1994",
+        "iuav-1999",
+        "landsat",
+        "agea-2012"
+      ],
+      "note": {
+        "en": "The broad Zattere bank is visible. Individual squero slips, timber structures, bridge replacements and façades need dated, identified sources.",
+        "it": "Si riconosce la riva generale delle Zattere. Per i singoli scali degli squeri, le strutture lignee, le sostituzioni dei ponti e le facciate servono fonti datate e localizzate."
+      }
+    },
+    "carmini-san-barnaba-interior": {
+      "status": "held",
+      "grades": {
+        "date": "D",
+        "position": "C",
+        "footprint": "D"
+      },
+      "sourceIds": [
+        "iuav-1994",
+        "iuav-1999"
+      ],
+      "note": {
+        "en": "The national mosaic comparisons are an initial screen. Date changes to courts, additions and building divisions around Carmini, San Barnaba and Ca’ Foscari before grading individual walls.",
+        "it": "Il confronto fra mosaici nazionali è preliminare. Occorre datare le modifiche alle corti, gli ampliamenti e le divisioni degli edifici intorno ai Carmini, a San Barnaba e a Ca’ Foscari."
+      }
+    },
+    "accademia-timber-successor": {
+      "status": "retain-existing",
+      "grades": {
+        "date": "B",
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "B"
+      },
+      "sourceIds": [
+        "revellini",
+        "accademia-photo-2004"
+      ],
+      "note": {
+        "en": "The 1997 bridge is the wood-clad steel successor completed in 1986, retaining Miozzi’s timber-arch profile. The 2004 photograph corroborates that visible form. The 1997 deck details and approaches still need works drawings.",
+        "it": "Nel 1997 il ponte aveva la struttura in acciaio rivestito in legno completata nel 1986, con il profilo dell’arcata lignea di Miozzi. La fotografia del 2004 conferma la forma visibile. Per i dettagli dell’impalcato e degli accessi nel 1997 servono ancora i disegni dei lavori."
+      }
+    },
+    "accademia-restoration-and-platforms": {
+      "status": "restoration-post-edition-platform-dates-open",
+      "grades": {
+        "date": "B",
+        "platformDate": "D",
+        "platformFootprint": "D"
+      },
+      "sourceIds": [
+        "revellini",
+        "accademia-photo-2004",
+        "agea-2012"
+      ],
+      "note": {
+        "en": "The October 2017 to September 2018 interval applies to the bridge restoration. Today’s boarding geometry is edition 7 only. Each platform and gangway still needs independent installation evidence.",
+        "it": "Il periodo fra ottobre 2017 e settembre 2018 riguarda il restauro del ponte. La geometria degli approdi attuali compare soltanto nell’edizione odierna. Per ogni pontile e passerella resta da documentare la data di posa."
+      }
+    },
+    "carita-calbo-and-gambara": {
+      "status": "retain-existing-more-evidence-needed",
+      "grades": {
+        "date": "C",
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "appearance": "D"
+      },
+      "sourceIds": [
+        "aima-series",
+        "agea-2012",
+        "accademia-photo-2004"
+      ],
+      "note": {
+        "en": "Keep the existing flat roof-group proxies at the Carità and Campiello Calbo. August 1996 and May 2012 are records at nearby index points. The Gambara court outline and individual walls require local period control.",
+        "it": "Restano le sagome indicative in pianta della Carità e di Campiello Calbo. Agosto 1996 e maggio 2012 sono le date di punti vicini dell’indice dei voli. Il perimetro della corte di Calle Gambara e i singoli muri richiedono riscontri locali dell’epoca."
+      }
+    },
+    "salute-quays-and-water-objects": {
+      "status": "held",
+      "grades": {
+        "date": "D",
+        "position": "C",
+        "footprint": "D"
+      },
+      "sourceIds": [
+        "aima-series",
+        "agea-2012",
+        "landsat",
+        "salute-history"
+      ],
+      "note": {
+        "en": "The broad bank, church and roof groups have existing representations. Hold separate water-side masonry and floating stages pending dated identification. The modern shapes do not establish the 1997 works.",
+        "it": "La riva generale, la basilica e i gruppi di coperture sono già rappresentati. Le singole strutture murarie in riva e gli approdi galleggianti attendono un’identificazione datata per il 1997."
+      }
+    },
+    "dogana-dated-conversion": {
+      "status": "retain-existing-conversion-post-edition",
+      "grades": {
+        "date": "B",
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "appearance": "D"
+      },
+      "sourceIds": [
+        "dogana",
+        "aima-series",
+        "agea-2012"
+      ],
+      "note": {
+        "en": "The former warehouse complex predates the municipal tender of 2007 and the restoration completed in 2009. The flat exterior group is a grade-C plan proxy. The 1997 roof openings and use remain open.",
+        "it": "Il complesso degli ex magazzini precede il bando comunale del 2007 e il restauro concluso nel 2009. La sagoma esterna in pianta è un’approssimazione di grado C. Restano da verificare le aperture delle coperture e gli usi nel 1997."
+      }
+    },
+    "dorsoduro-seams": {
+      "status": "partially-checked",
+      "grades": {
+        "date": "C",
+        "position": "C",
+        "footprint": "C"
+      },
+      "sourceIds": [
+        "landsat",
+        "iuav-1994",
+        "iuav-1999",
+        "west-osm"
+      ],
+      "note": {
+        "en": "The Santa Marta study shape occupies shared water and crosses no other district ownership polygon. Its offshore cutline marks the study extent. Bank continuity and landing ownership at the other seams remain open.",
+        "it": "La sagoma di studio di Santa Marta ricade nell’acqua condivisa e non interseca le aree attribuite agli altri sestieri. Il limite in acqua delimita lo studio. Continuità delle rive e attribuzione degli approdi negli altri raccordi restano da verificare."
+      }
+    }
+  },
+  "publishedSaluteWaterSideProxies": {
+    "osm-19269730-97040a654017b1be": {
+      "heightM": 5,
+      "heightGrade": "D"
+    },
+    "osm-19269730-571e5c7308f66c6e": {
+      "heightM": 5,
+      "heightGrade": "D"
+    }
+  },
+  "existingAtlasDecisions": {
+    "accademia-1986-structure": {
+      "status": "accepted",
+      "dateGrade": "B",
+      "sourceIds": [
+        "revellini"
+      ],
+      "note": {
+        "en": "The load-bearing wood-clad steel successor was in place by 1997.",
+        "it": "Nel 1997 era già presente la struttura portante in acciaio rivestito in legno."
+      }
+    },
+    "accademia-2017-2018-restoration": {
+      "status": "post-edition",
+      "dateGrade": "B",
+      "sourceIds": [
+        "revellini"
+      ],
+      "note": {
+        "en": "The work window is October 2017 to September 2018. Platform installation dates are independent.",
+        "it": "Il restauro si svolse fra ottobre 2017 e settembre 2018. La data di posa dei singoli pontili è indipendente."
+      }
+    },
+    "ponte-dell-accademia": {
+      "status": "retain-existing-normal",
+      "dateGrade": "B",
+      "sourceIds": [
+        "revellini",
+        "accademia-photo-2004"
+      ],
+      "note": {
+        "en": "Keep the existing wood-clad arch, with approximate deck and shore approaches.",
+        "it": "Resta l’arcata rivestita in legno già rappresentata, con impalcato e accessi dalla riva approssimativi."
+      }
+    },
+    "ponte-dell-accademia-1854": {
+      "status": "predecessor-only",
+      "dateGrade": "B",
+      "sourceIds": [
+        "revellini"
+      ],
+      "note": {
+        "en": "Neville’s 1854 single girder is an earlier bridge state.",
+        "it": "Il ponte a travata unica di Neville del 1854 rappresenta una fase precedente."
+      }
+    },
+    "ponte-dell-accademia-1933": {
+      "status": "predecessor-profile",
+      "dateGrade": "B",
+      "sourceIds": [
+        "revellini"
+      ],
+      "note": {
+        "en": "Miozzi’s 1933 timber crossing supplies the inherited profile of the successor.",
+        "it": "Il ponte ligneo di Miozzi del 1933 fornisce il profilo ripreso dalla struttura successiva."
+      }
+    },
+    "santa-maria-della-salute": {
+      "status": "retain-existing-normal",
+      "dateGrade": "B",
+      "sourceIds": [
+        "salute-history"
+      ],
+      "note": {
+        "en": "The church stands in 1997. Its existing detailed scene has separate sources and approximate dimensions.",
+        "it": "La basilica è presente nel 1997. Il modello esistente ha fonti proprie e dimensioni approssimative."
+      }
+    },
+    "santa-maria-della-salute-1630": {
+      "status": "pre-edition-context",
+      "dateGrade": "B",
+      "sourceIds": [
+        "salute-history"
+      ],
+      "note": {
+        "en": "The plague and 1630 vow give the context for the church. Construction followed in 1631.",
+        "it": "La peste e il voto del 1630 danno il contesto della basilica. Il cantiere iniziò nel 1631."
+      }
+    },
+    "santa-maria-della-salute-1687": {
+      "status": "pre-edition-context",
+      "dateGrade": "B",
+      "sourceIds": [
+        "salute-history"
+      ],
+      "note": {
+        "en": "The consecration in 1687 predates the edition. It does not date adjacent quays or water-side objects.",
+        "it": "La consacrazione del 1687 precede l’edizione e non data le banchine adiacenti o le strutture in riva."
+      }
+    }
+  },
+  "cameraScope": {
+    "en": "Reviewed retained English baseline views and compared the encoded camera state and layer configuration for both languages. The local shapes use the Tracings view and are offscreen at the district’s saved overview and boundary cameras.",
+    "it": "Sono state esaminate le viste di riferimento salvate in inglese e confrontati lo stato delle inquadrature e i livelli per entrambe le lingue. Le sagome locali si vedono nella modalità Tracciati e restano fuori campo nelle viste d’insieme e di confine salvate per il sestiere."
+  },
+  "sources": {
+    "iuav-1994": {
+      "title": {
+        "en": "Volo Venezia 1994, frame 08_282",
+        "it": "Volo Venezia 1994, fotogramma 08_282"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72524?f=pjson",
+      "rights": {
+        "en": "Public catalogue citation. The commissioner is Zollet; the regional own-flight licence has not been confirmed for this frame. Preview retained for internal comparison.",
+        "it": "Citazione del catalogo pubblico. Il committente è Zollet; la licenza regionale dei propri voli resta da confermare per questo fotogramma. Anteprima per confronto interno."
+      }
+    },
+    "iuav-1999": {
+      "title": {
+        "en": "Veneto central flight, frame 45_1284",
+        "it": "Volo Veneto Centrale, fotogramma 45_1284"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86991?f=pjson",
+      "rights": {
+        "en": "Public catalogue citation. The Region’s own flight originals are catalogued under IODL 2.0. The IUAV preview terms and scope for the specific proposed derivative require confirmation.",
+        "it": "Citazione del catalogo pubblico. Gli originali dei voli propri della Regione sono catalogati con licenza IODL 2.0. Per questa anteprima IUAV e per il derivato occorre verificare i termini."
+      }
+    },
+    "aima-series": {
+      "title": {
+        "en": "AIMA national monochrome orthophoto series, 1994–98",
+        "it": "Mosaico nazionale delle ortofoto in bianco e nero AIMA, 1994–98"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "rights": {
+        "en": "Cite MASE and AIMA. Public WMS viewing. Raster redistribution and reuse of traced geometry are unresolved.",
+        "it": "Citare MASE e AIMA. Consultazione WMS pubblica. Ridistribuzione dei raster e riuso dei tracciati da verificare."
+      }
+    },
+    "national-colour": {
+      "title": {
+        "en": "National colour orthophoto mosaic, 2000 series",
+        "it": "Mosaico nazionale delle ortofoto a colori, serie 2000"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": {
+        "en": "Cite MASE. Public WMS viewing. Raster redistribution and reuse of traced geometry are unresolved.",
+        "it": "Citare MASE. Consultazione WMS pubblica. Ridistribuzione dei raster e riuso dei tracciati da verificare."
+      }
+    },
+    "agea-2012": {
+      "title": {
+        "en": "AGEA national colour orthophoto mosaic, 2012 series",
+        "it": "Mosaico nazionale delle ortofoto a colori AGEA, serie 2012"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": {
+        "en": "Cite MASE and AGEA. Public WMS viewing. Raster redistribution and reuse of traced geometry are unresolved.",
+        "it": "Citare MASE e AGEA. Consultazione WMS pubblica. Ridistribuzione dei raster e riuso dei tracciati da verificare."
+      }
+    },
+    "landsat": {
+      "title": {
+        "en": "Landsat 5 TM, Venice, 17 September 1997",
+        "it": "Landsat 5 TM, Venezia, 17 settembre 1997"
+      },
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": {
+        "en": "USGS public domain; cite USGS and scene ID.",
+        "it": "Dati USGS di pubblico dominio; citare USGS e identificativo della scena."
+      }
+    },
+    "west-osm": {
+      "title": {
+        "en": "OpenStreetMap, Santa Marta and Canale della Giudecca extract",
+        "it": "OpenStreetMap, estratto di Santa Marta e del Canale della Giudecca"
+      },
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Public geometry requires attribution and applicable database share-alike.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Attribuzione e condivisione allo stesso modo della banca dati se applicabile."
+      }
+    },
+    "ctrn": {
+      "title": {
+        "en": "ARPAV Edifici, CTRN building 2826467",
+        "it": "ARPAV Edifici, fabbricato CTRN 2826467"
+      },
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": {
+        "en": "Edifici (CTRN), ARPA Veneto (ARPAV), CC BY 3.0.",
+        "it": "Edifici (CTRN), ARPA Veneto (ARPAV), CC BY 3.0."
+      }
+    },
+    "canal-photo-1997": {
+      "title": {
+        "en": "Venice 1997, canal frontage photograph",
+        "it": "Venice 1997, fotografia di un fronte sul rio"
+      },
+      "url": "https://commons.wikimedia.org/?curid=128008693",
+      "rights": {
+        "en": "cogito ergo imago, CC BY-SA 2.0. Cited for comparison.",
+        "it": "cogito ergo imago, CC BY-SA 2.0. Citata per confronto."
+      }
+    },
+    "ferrovia-photo-1997": {
+      "title": {
+        "en": "Jerome Bon, A woman in Venice, August 1997",
+        "it": "Jerome Bon, A woman in Venice, agosto 1997"
+      },
+      "url": "https://commons.wikimedia.org/?curid=47054925",
+      "rights": {
+        "en": "Jerome Bon, CC BY 2.0. Cited for comparison.",
+        "it": "Jerome Bon, CC BY 2.0. Citata per confronto."
+      }
+    },
+    "accademia-photo-2004": {
+      "title": {
+        "en": "Accademia bridge and Grand Canal frontages, 2004",
+        "it": "Ponte dell’Accademia e fronti sul Canal Grande, 2004"
+      },
+      "url": "https://commons.wikimedia.org/?curid=236717",
+      "rights": {
+        "en": "Reinhard Jahn, CC BY 2.0 Germany. Cited for comparison.",
+        "it": "Reinhard Jahn, CC BY 2.0 Germania. Citata per confronto."
+      }
+    },
+    "revellini": {
+      "title": {
+        "en": "Rosaria Revellini, Ponte dell’Accademia, pp. 284–289",
+        "it": "Rosaria Revellini, Ponte dell’Accademia, pp. 284–289"
+      },
+      "url": "https://air.iuav.it/handle/11578/275735",
+      "rights": {
+        "en": "Repository copy CC BY-NC-ND 4.0. Citation and independent summary.",
+        "it": "Copia del repertorio CC BY-NC-ND 4.0. Citazione e sintesi autonoma."
+      }
+    },
+    "dogana": {
+      "title": {
+        "en": "Punta della Dogana, customs warehouse and conversion",
+        "it": "Punta della Dogana, magazzini doganali e riconversione"
+      },
+      "url": "https://www.pinaultcollection.com/palazzograssi/en/punta-della-dogana",
+      "rights": {
+        "en": "Institutional text for citation. Reuse of text and imagery unconfirmed.",
+        "it": "Testo istituzionale citato. Riuso di testo e immagini da verificare."
+      }
+    },
+    "combatti": {
+      "title": {
+        "en": "Combatti plan revised through 1846, western Dorsoduro",
+        "it": "Pianta Combatti aggiornata al 1846, Dorsoduro occidentale"
+      },
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": {
+        "en": "Scan catalogued with no known restrictions. Cited for chronology only.",
+        "it": "Scansione catalogata senza restrizioni note. Citata a fini cronologici."
+      }
+    },
+    "salute-history": {
+      "title": {
+        "en": "Basilica della Salute, church history",
+        "it": "Basilica della Salute, storia della chiesa"
+      },
+      "url": "https://basilicasalutevenezia.it/la-basilica/",
+      "rights": {
+        "en": "Citation only.",
+        "it": "Solo citazione."
+      }
+    },
+    "mase-terms": {
+      "title": {
+        "en": "MASE national geoportal terms",
+        "it": "Note legali del Geoportale nazionale MASE"
+      },
+      "url": "https://gn.mase.gov.it/portale/note-legali",
+      "rights": {
+        "en": "CC BY 4.0 applies to the Geoportal Download service. Reuse terms for the specific WMS imagery and derived geometry remain open.",
+        "it": "La licenza CC BY 4.0 riguarda il servizio Download del Geoportale. Per le immagini WMS consultate e i tracciati derivati restano da verificare le condizioni di riuso."
+      }
+    },
+    "veneto-archive-terms": {
+      "title": {
+        "en": "Regione Veneto aerial archive terms",
+        "it": "Condizioni dell’Aerofototeca della Regione del Veneto"
+      },
+      "url": "https://web.archive.org/web/20260218213502/https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "rights": {
+        "en": "Regional flight originals are described under IODL 2.0 with the regional credit. Confirm the specific original and derivative before use.",
+        "it": "Per gli originali dei voli regionali è indicata la licenza IODL 2.0 con attribuzione alla Regione. Verificare l’originale specifico e il derivato prima del riuso."
+      }
+    }
+  }
+}

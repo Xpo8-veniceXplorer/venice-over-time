@@ -4,7 +4,7 @@
   "geometrySHA256": {
     "cannaregio.geojson": "3f3dfedda63f7865ca208ee9ad72d32e02a4cd2956b851cc3db619095232064d",
     "castello.geojson": "5505141ee3eccb902004096ceecd5fe24447023ca6aba7c66e3bd34f8b90ce0d",
-    "dorsoduro.geojson": "7c87ca9339fe68f0abf3951dfcbd14b374a4c53b9d733474ec72806c39dc20aa",
+    "dorsoduro.geojson": "12976a0617dee881b8b3f21e035ae0b8c7c09f748724c689561b7f330f8d6832",
     "giudecca.geojson": "45f313b4ecd067c78c7a40953e71e11e77f57cfccaa710daf1d6c563eed4855e",
     "san-marco.geojson": "3a89175f4c69a3c14a9d5b596790f7772e5f9529b179be891f8c2172e1e5f730",
     "san-polo.geojson": "ac30fcdb6723705976b749450891d3611c1687a4a28828b4e9ce0c1c4e7a44b5",
@@ -278,14 +278,14 @@
     {
       "area": "dorsoduro",
       "edition": "1997",
-      "candidates": 7,
-      "buildingCandidates": 6,
+      "candidates": 11,
+      "buildingCandidates": 9,
       "blockCandidates": 0,
-      "tracedM2": 186527,
+      "tracedM2": 196783,
       "modernAreaM2": 970944,
-      "tracedInsideModernAreaM2": 182436,
-      "modernAreaWithoutTracingsM2": 788507,
-      "tracedOutsideModernAreaM2": 4091
+      "tracedInsideModernAreaM2": 183101,
+      "modernAreaWithoutTracingsM2": 787843,
+      "tracedOutsideModernAreaM2": 13682
     },
     {
       "area": "dorsoduro",
