@@ -26,12 +26,15 @@ function insideRing([x, y], ring) {
   return inside
 }
 
-test('the Rialto arch and its quarter spans have no background masonry inside', () => {
+test('the Rialto arch, its outer edge and the Redentore entrance are clear of generic masonry', () => {
   const zoom = 16
   const angle = -42 * Math.PI / 180
-  for (const distance of [-12, 0, 12]) {
-    const coordinate = [12.335939 + distance * Math.cos(angle) / 78100,
-      45.438053 + distance * Math.sin(angle) / 111100]
+  const spans = [-12, 0, 12].map(distance => [
+    12.335939 + distance * Math.cos(angle) / 78100,
+    45.438053 + distance * Math.sin(angle) / 111100,
+  ])
+  const stairs = [12.33258, 45.425275]
+  for (const coordinate of [...spans, [12.335707, 45.438055], stairs]) {
     const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
     const x = Math.floor(point.x * 2 ** zoom)
     const y = Math.floor(point.y * 2 ** zoom)
@@ -39,10 +42,11 @@ test('the Rialto arch and its quarter spans have no background masonry inside', 
     const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
     for (let i = 0; i < layer.length; i++) {
       const tileFeature = layer.feature(i)
+      if (coordinate === stairs && tileFeature.properties.last < 1) continue
       const { geometry } = tileFeature.toGeoJSON(x, y, zoom)
       const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
       assert.ok(!polygons.some(([outline, ...holes]) => insideRing(coordinate, outline) &&
-        !holes.some(hole => insideRing(coordinate, hole))), `unexpected volume at ${distance} m`)
+        !holes.some(hole => insideRing(coordinate, hole))), `unexpected volume at ${coordinate}`)
     }
   }
 })

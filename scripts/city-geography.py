@@ -223,6 +223,12 @@ def extract_buildings(extract):
                      (36.3145, 38.1057)])),  # Fondaco dei Tedeschi
         (0, project(Point(12.33472, 45.43063)).buffer(39)),   # Salute site
         (0, project(Point(12.33238, 45.42495)).buffer(34)),   # Redentore site
+        # The entrance and stairs extend north of the main church volume.
+        (1, affinity.translate(affinity.rotate(box(-15, 20, 15, 40), -9, origin=(0, 0)),
+                               *metric(12.33238, 45.42495))),
+        # Actual outer edge of the OSM Rialto parts, including projecting corners.
+        (0, project(Polygon([(12.335603, 45.438111), (12.335790, 45.438269),
+                             (12.336257, 45.437994), (12.336075, 45.437836)])).buffer(0.6)),
     ]
     # These bridge footprints occupy water and are modeled independently. The narrow
     # masks extend only to the immediate approaches and are active during absences.
