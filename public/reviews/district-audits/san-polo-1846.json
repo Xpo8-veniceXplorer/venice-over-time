@@ -115,5 +115,59 @@
     "san-polo-1846-epfl-geometry-711",
     "san-polo-1846-epfl-geometry-15254"
   ],
-  "scorecardSha256": "8f0f96bc0f118d763fe6ba8538c2b900a15b10f607b5faba1e8c03d67d713dcb"
+  "scorecardSha256": "8f0f96bc0f118d763fe6ba8538c2b900a15b10f607b5faba1e8c03d67d713dcb",
+  "sheetIIReview": {
+    "reviewer": "Independent atlas review ccbb24ee",
+    "date": "2026-11-24",
+    "ordinaryPopulation": 82,
+    "sampleSize": 30,
+    "sampleIds": [
+      "san-polo-1846-epfl-geometry-2057",
+      "san-polo-1846-epfl-geometry-2054",
+      "san-polo-1846-epfl-geometry-571",
+      "san-polo-1846-epfl-geometry-554",
+      "san-polo-1846-epfl-geometry-2040",
+      "san-polo-1846-epfl-geometry-755",
+      "san-polo-1846-epfl-geometry-579",
+      "san-polo-1846-epfl-geometry-440",
+      "san-polo-1846-epfl-geometry-566",
+      "san-polo-1846-epfl-geometry-547",
+      "san-polo-1846-epfl-geometry-581",
+      "san-polo-1846-epfl-geometry-537",
+      "san-polo-1846-epfl-geometry-567",
+      "san-polo-1846-epfl-geometry-544",
+      "san-polo-1846-epfl-geometry-574",
+      "san-polo-1846-epfl-geometry-747",
+      "san-polo-1846-epfl-geometry-582",
+      "san-polo-1846-epfl-geometry-2043",
+      "san-polo-1846-epfl-geometry-563",
+      "san-polo-1846-epfl-geometry-2056",
+      "san-polo-1846-epfl-geometry-743",
+      "san-polo-1846-epfl-geometry-744",
+      "san-polo-1846-epfl-geometry-2053",
+      "san-polo-1846-epfl-geometry-675",
+      "san-polo-1846-epfl-geometry-696",
+      "san-polo-1846-epfl-geometry-534",
+      "san-polo-1846-epfl-geometry-688",
+      "san-polo-1846-epfl-geometry-750",
+      "san-polo-1846-epfl-geometry-759",
+      "san-polo-1846-epfl-geometry-673"
+    ],
+    "flatTracingIds": [
+      "san-polo-1846-epfl-geometry-2041",
+      "san-polo-1846-epfl-geometry-532",
+      "san-polo-1846-epfl-geometry-750",
+      "san-polo-1846-epfl-geometry-758"
+    ],
+    "parcelNumbers": [
+      10673,
+      10680,
+      10477,
+      11834
+    ],
+    "note": {
+      "en": "Four complete 1808 parcel outlines have grade C evidence for continuity into 1846. Model walls and roofs overlap all four. Period eaves and roof shapes remain unresolved.",
+      "it": "Per quattro particelle del 1808 la continuità della sagoma fino al 1846 è desunta con grado C. In tutti e quattro i casi i muri e i tetti del modello si sovrappongono al tracciato. Le quote di gronda e le forme delle coperture dell’epoca restano incerte."
+    }
+  }
 }

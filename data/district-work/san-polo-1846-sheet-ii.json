@@ -1,0 +1,372 @@
+{
+  "area": "san-polo",
+  "sources": {
+    "epfl-1808-san-polo-sheet-ii": {
+      "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL), The 1808 Napoleonic Land Registers of Venice (2025)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "rights": "CC BY 4.0. Source of coordinates. Four intact vectors selected from the 1808 release. The atlas assigns inferred continuity to the 1846 edition.",
+      "rightsIt": "CC BY 4.0. Fonte delle coordinate. Quattro vettori ripresi integralmente dal catasto del 1808. L’atlante ne ipotizza la continuità fino al 1846."
+    },
+    "asve-san-polo-ii-1846-parcels": {
+      "title": "Archivio di Stato di Venezia, Mappe austriache, San Polo II, ASVE_MA_003271",
+      "url": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864",
+      "rightsUrl": "https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/",
+      "rights": "Catalogue citation for lot, frontage and court comparison. The archive’s terms apply to reproductions. Reuse of scans and derived coordinates awaits written clearance.",
+      "rightsIt": "Riferimento di catalogo per il confronto di particelle, fronti e corti. Le riproduzioni sono soggette alle condizioni dell’Archivio. Il riuso di scansioni e coordinate derivate è in attesa del nulla osta scritto."
+    },
+    "asve-san-polo-fu-1846-parcels": {
+      "title": "Archivio di Stato di Venezia, Mappe austriache, San Polo F.U., ASVE_MA_003269",
+      "url": "https://asve.arianna4.cloud/patrimonio/591122e1-84c2-4de2-be4a-da16c629dd30",
+      "rightsUrl": "https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/",
+      "rights": "Catalogue citation for the district’s 1839–40 correction campaign and March 1841 review. The archive’s terms apply to reproductions. Reuse of scans and derived coordinates awaits written clearance.",
+      "rightsIt": "Riferimento di catalogo per la campagna di rettifica del sestiere del 1839–40 e la verifica del marzo 1841. Le riproduzioni sono soggette alle condizioni dell’Archivio. Il riuso di scansioni e coordinate derivate è in attesa del nulla osta scritto."
+    },
+    "bpl-combatti-1846-san-polo-ii-blocks": {
+      "title": "Combatti, Pianta della R. città di Venezia, print revised through 1846. Norman B. Leventhal Map & Education Center, Boston Public Library.",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "No known restrictions on use according to the Boston Public Library. The print corroborates the surrounding block. Survey date unresolved.",
+      "rightsIt": "La Boston Public Library indica che non sono note restrizioni all’uso. La stampa offre un riscontro a scala di isolato. La data del rilievo resta da accertare."
+    },
+    "bpl-ettling-c1863-san-polo-ii-blocks": {
+      "title": "Theodor Ettling, Venice (Venezia), Weekly Dispatch Atlas, c. 1863. Norman B. Leventhal Map & Education Center, Boston Public Library.",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "No known restrictions on use according to the Boston Public Library. The later print corroborates the surrounding block. Survey date unresolved.",
+      "rightsIt": "La Boston Public Library indica che non sono note restrizioni all’uso. La stampa successiva offre un riscontro a scala di isolato. La data del rilievo resta da accertare."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3268062,
+              45.4367346
+            ],
+            [
+              12.326722,
+              45.4367771
+            ],
+            [
+              12.326687,
+              45.43673729999998
+            ],
+            [
+              12.3267722,
+              45.436697
+            ],
+            [
+              12.326781,
+              45.43670859999999
+            ],
+            [
+              12.3268062,
+              45.4367346
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-geometry-2041",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Campo dei Frari · parcel 11834",
+          "it": "Campo dei Frari · particella 11834"
+        },
+        "note": {
+          "en": "Outline from the EPFL 1808 cadastre, parcel 11834 (way/15293, geometry 2041). Lot number 1846 marks the corresponding strip facing the Frari, beside corner lot 1845. The approximate Austrian outline covers about 76% of the EPFL footprint. The side-line discrepancy is visible. The Austrian sheet and district correction record support an inference of continuity to 1846. Combatti and Ettling corroborate the block. The correction date of this lot is unknown. The whole outline lies within the local fit. The Austrian–EPFL P90 is 2.50 m from 5 checks. The nearest check is inside the fit area and differs by 0.31 m at 15.59 m from the parcel reference point. The absolute positional error, eaves height, roof and finishes remain unknown.",
+          "it": "Sagoma dal catasto EPFL del 1808, particella 11834 (way/15293, geometria 2041). La particella austriaca numero 1846 individua la fascia corrispondente di fronte ai Frari, accanto alla particella d’angolo 1845. La sagoma austriaca approssimativa copre circa il 76% della sagoma EPFL. Lo scarto lungo un lato è visibile. Il foglio austriaco e la rettifica del sestiere sostengono l’ipotesi di continuità fino al 1846. Combatti ed Ettling offrono un riscontro a scala di isolato. La data di rettifica della singola particella resta ignota. L’intera sagoma ricade nell’area di calibrazione. Il P90 degli scarti tra il foglio austriaco e i vettori EPFL è di 2,50 m su 5 punti di verifica. Il punto di verifica più vicino ricade nell’area di calibrazione e presenta uno scarto di 0,31 m a 15,59 m dal punto di riferimento della particella. L’errore di posizione assoluto, l’altezza di gronda, la copertura e le finiture restano ignoti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-sheet-ii",
+          "asve-san-polo-ii-1846-parcels",
+          "asve-san-polo-fu-1846-parcels",
+          "bpl-combatti-1846-san-polo-ii-blocks",
+          "bpl-ettling-c1863-san-polo-ii-blocks"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-san-polo-sheet-ii"
+        ],
+        "sourceWay": "way/15293",
+        "sourceGeometryId": "2041",
+        "sourceParcel": "11834",
+        "sourceSurveyYear": 1808,
+        "austrianLot": "1846",
+        "registration": {
+          "section": "frari",
+          "heldOutN": 5,
+          "p90M": 2.5,
+          "interiorHeldOutN": 3,
+          "interiorHeldOutMaxM": 0.5,
+          "fitOmissionMaxM": 1.53,
+          "nearestHeldOutM": 15.59,
+          "nearestHeldOutResidualM": 0.31,
+          "nearestHeldOutInsideFitHull": true,
+          "whollyInsideFitHull": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3288578,
+              45.4379346
+            ],
+            [
+              12.3288035,
+              45.437969399999986
+            ],
+            [
+              12.3287449,
+              45.4379273
+            ],
+            [
+              12.3287545,
+              45.4379182
+            ],
+            [
+              12.3287979,
+              45.4378914
+            ],
+            [
+              12.3288578,
+              45.4379346
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-geometry-532",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Calle Larga · parcel 10477",
+          "it": "Calle Larga · particella 10477"
+        },
+        "note": {
+          "en": "Outline from the EPFL 1808 cadastre, parcel 10477 (way/16636, geometry 532). The short frontage of lot 1377 aligns with this position between the adjoining lots on Calle Larga. The street and rear limits are approximate. The Austrian sheet and district correction record support an inference of continuity to 1846. Combatti and Ettling corroborate the block. The correction date of this lot is unknown. The whole outline lies within the local fit. The Austrian–EPFL P90 is 1.15 m from 5 checks. The nearest check is inside the fit area and differs by 0.88 m at 19.20 m from the parcel reference point. The absolute positional error, eaves height, roof and finishes remain unknown.",
+          "it": "Sagoma dal catasto EPFL del 1808, particella 10477 (way/16636, geometria 532). Il breve fronte della particella 1377 corrisponde a questa posizione tra i mappali contigui in Calle Larga. I limiti sul lato della calle e sul retro sono approssimativi. Il foglio austriaco e la rettifica del sestiere sostengono l’ipotesi di continuità fino al 1846. Combatti ed Ettling offrono un riscontro a scala di isolato. La data di rettifica della singola particella resta ignota. L’intera sagoma ricade nell’area di calibrazione. Il P90 degli scarti tra il foglio austriaco e i vettori EPFL è di 1,15 m su 5 punti di verifica. Il punto di verifica più vicino ricade nell’area di calibrazione e presenta uno scarto di 0,88 m a 19,20 m dal punto di riferimento della particella. L’errore di posizione assoluto, l’altezza di gronda, la copertura e le finiture restano ignoti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-sheet-ii",
+          "asve-san-polo-ii-1846-parcels",
+          "asve-san-polo-fu-1846-parcels",
+          "bpl-combatti-1846-san-polo-ii-blocks",
+          "bpl-ettling-c1863-san-polo-ii-blocks"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-san-polo-sheet-ii"
+        ],
+        "sourceWay": "way/16636",
+        "sourceGeometryId": "532",
+        "sourceParcel": "10477",
+        "sourceSurveyYear": 1808,
+        "austrianLot": "1377",
+        "registration": {
+          "section": "campo-san-polo",
+          "heldOutN": 5,
+          "p90M": 1.15,
+          "interiorHeldOutN": 2,
+          "interiorHeldOutMaxM": 0.88,
+          "fitOmissionMaxM": 1.17,
+          "nearestHeldOutM": 19.2,
+          "nearestHeldOutResidualM": 0.88,
+          "nearestHeldOutInsideFitHull": true,
+          "whollyInsideFitHull": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3274797,
+              45.438231
+            ],
+            [
+              12.3272945,
+              45.4381715
+            ],
+            [
+              12.3273085,
+              45.43815
+            ],
+            [
+              12.3273656,
+              45.4380609
+            ],
+            [
+              12.3275512,
+              45.4381162
+            ],
+            [
+              12.3274797,
+              45.438231
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-geometry-750",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Calle Donà dello Spezier · parcel 10673",
+          "it": "Calle Donà dello Spezier · particella 10673"
+        },
+        "note": {
+          "en": "Outline from the EPFL 1808 cadastre, parcel 10673 (way/15639, geometry 750). Lot 1494 on Calle Donà dello Spezier has the corresponding principal frontage. The drawing of the rear recess by the open ground differs from the EPFL outline. The Austrian sheet and district correction record support an inference of continuity to 1846. Combatti and Ettling corroborate the block. The correction date of this lot is unknown. The whole outline lies within the local fit. The Austrian–EPFL P90 is 1.06 m from 4 checks. The nearest check is inside the fit area and differs by 0.76 m at 34.57 m from the parcel reference point. The absolute positional error, eaves height, roof and finishes remain unknown.",
+          "it": "Sagoma dal catasto EPFL del 1808, particella 10673 (way/15639, geometria 750). Il fronte principale della particella 1494 su Calle Donà dello Spezier corrisponde. Il disegno della rientranza posteriore presso lo spazio aperto differisce dalla sagoma EPFL. Il foglio austriaco e la rettifica del sestiere sostengono l’ipotesi di continuità fino al 1846. Combatti ed Ettling offrono un riscontro a scala di isolato. La data di rettifica della singola particella resta ignota. L’intera sagoma ricade nell’area di calibrazione. Il P90 degli scarti tra il foglio austriaco e i vettori EPFL è di 1,06 m su 4 punti di verifica. Il punto di verifica più vicino ricade nell’area di calibrazione e presenta uno scarto di 0,76 m a 34,57 m dal punto di riferimento della particella. L’errore di posizione assoluto, l’altezza di gronda, la copertura e le finiture restano ignoti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-sheet-ii",
+          "asve-san-polo-ii-1846-parcels",
+          "asve-san-polo-fu-1846-parcels",
+          "bpl-combatti-1846-san-polo-ii-blocks",
+          "bpl-ettling-c1863-san-polo-ii-blocks"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-san-polo-sheet-ii"
+        ],
+        "sourceWay": "way/15639",
+        "sourceGeometryId": "750",
+        "sourceParcel": "10673",
+        "sourceSurveyYear": 1808,
+        "austrianLot": "1494",
+        "registration": {
+          "section": "san-stin",
+          "heldOutN": 4,
+          "p90M": 1.06,
+          "interiorHeldOutN": 1,
+          "interiorHeldOutMaxM": 0.76,
+          "fitOmissionMaxM": 1.58,
+          "nearestHeldOutM": 34.57,
+          "nearestHeldOutResidualM": 0.76,
+          "nearestHeldOutInsideFitHull": true,
+          "whollyInsideFitHull": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3272939,
+              45.4378333
+            ],
+            [
+              12.3272532,
+              45.4379013
+            ],
+            [
+              12.3271261,
+              45.4378644
+            ],
+            [
+              12.3271648,
+              45.4377967
+            ],
+            [
+              12.3272939,
+              45.4378333
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-geometry-758",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Calle della Chiesa · parcel 10680",
+          "it": "Calle della Chiesa · particella 10680"
+        },
+        "note": {
+          "en": "Outline from the EPFL 1808 cadastre, parcel 10680 (way/15578, geometry 758). Lot 1486 fronts Calle della Chiesa beside court 1489. The placement of the party lines varies with the fit, with a minimum comparison overlap of 0.603 IoU when one fit point is omitted. The Austrian sheet and district correction record support an inference of continuity to 1846. Combatti and Ettling corroborate the block. The correction date of this lot is unknown. The whole outline lies within the local fit. The Austrian–EPFL P90 is 1.06 m from 4 checks. The nearest check is inside the fit area and differs by 0.76 m at 14.94 m from the parcel reference point. The absolute positional error, eaves height, roof and finishes remain unknown.",
+          "it": "Sagoma dal catasto EPFL del 1808, particella 10680 (way/15578, geometria 758). La particella 1486 si affaccia su Calle della Chiesa, accanto alla corte 1489. La posizione dei confini laterali risente della georeferenziazione. Omettendo a turno un punto di calibrazione, l’indice minimo di sovrapposizione tra le sagome (IoU) è 0,603. Il foglio austriaco e la rettifica del sestiere sostengono l’ipotesi di continuità fino al 1846. Combatti ed Ettling offrono un riscontro a scala di isolato. La data di rettifica della singola particella resta ignota. L’intera sagoma ricade nell’area di calibrazione. Il P90 degli scarti tra il foglio austriaco e i vettori EPFL è di 1,06 m su 4 punti di verifica. Il punto di verifica più vicino ricade nell’area di calibrazione e presenta uno scarto di 0,76 m a 14,94 m dal punto di riferimento della particella. L’errore di posizione assoluto, l’altezza di gronda, la copertura e le finiture restano ignoti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-sheet-ii",
+          "asve-san-polo-ii-1846-parcels",
+          "asve-san-polo-fu-1846-parcels",
+          "bpl-combatti-1846-san-polo-ii-blocks",
+          "bpl-ettling-c1863-san-polo-ii-blocks"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-san-polo-sheet-ii"
+        ],
+        "sourceWay": "way/15578",
+        "sourceGeometryId": "758",
+        "sourceParcel": "10680",
+        "sourceSurveyYear": 1808,
+        "austrianLot": "1486",
+        "registration": {
+          "section": "san-stin",
+          "heldOutN": 4,
+          "p90M": 1.06,
+          "interiorHeldOutN": 1,
+          "interiorHeldOutMaxM": 0.76,
+          "fitOmissionMaxM": 1.58,
+          "nearestHeldOutM": 14.94,
+          "nearestHeldOutResidualM": 0.76,
+          "nearestHeldOutInsideFitHull": true,
+          "whollyInsideFitHull": true
+        }
+      }
+    }
+  ]
+}
