@@ -100,7 +100,7 @@ export const productionAreas = {
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
-  ['mase-orthophoto-1994-1998', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
+  ['mase-orthophoto-1994-1998', 'veneto-1999-strip45', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
 ]
 
 // Published attestations are empty until review records are supplied. Pending

@@ -90,6 +90,13 @@ export const evidenceSources = {
     rights: bilingual('IODL 2.0 for Regione Veneto’s own frames from 1978. Check each frame.', 'IODL 2.0 per i fotogrammi regionali dal 1978. Verificare ogni fotogramma.'),
     limits: bilingual('Identify the nearest bracketing frame IDs and check roof and canal visibility.', 'Identificare i fotogrammi più vicini prima e dopo la data e verificare la visibilità di tetti e canali.'),
   }),
+  'veneto-1999-strip45': source('Veneto Centrale · strisciata 45', 'Regione Veneto / IUAV CIRCE', '1999venetocent · 45_1284, 45_1285, 45_1286', 'https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/query?objectIds=86991,86992,86993&outFields=ID_FOTOG,DATA_FOTO&returnGeometry=false&f=pjson', {
+    depiction: bilingual('31 August 1999', '31 agosto 1999'),
+    scale: bilingual('1:16,000 on film, about 6 m per preview pixel', '1:16.000 su pellicola, circa 6 m per pixel nelle anteprime'),
+    rights: bilingual('The Region lists IODL 2.0 for its own JPEGs. IUAV gives no separate terms for these previews.', 'La Regione indica la licenza IODL 2.0 per i propri JPEG. Lo IUAV non indica condizioni distinte per queste anteprime.'),
+    acquisition: 'partial',
+    limits: bilingual('The three color previews show the port, canals and roof groups two years after the edition. Individual wall lines and heights remain unresolved.', 'Le tre anteprime a colori mostrano porto, canali e gruppi di tetti due anni dopo la data dell’edizione. I perimetri dei singoli edifici e le altezze restano da verificare.'),
+  }),
   'mase-orthophoto-1994-1998': source('Ortofoto AIMA in bianco e nero', 'MASE Geoportale Nazionale', 'OI.ORTOIMMAGINI.1994.32 / OI.DATEVOLO.1994', 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities', {
     depiction: bilingual('August 1996 at the nine sampled locations', 'Agosto 1996 nelle nove località campionate'),
     acquisition: 'partial',
