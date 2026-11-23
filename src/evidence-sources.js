@@ -58,6 +58,9 @@ export const evidenceSources = {
     rights: bilingual('EPFL vectors CC BY 4.0', 'Vettori EPFL CC BY 4.0'),
     limits: bilingual('Bridges, canal banks and water align less closely. A parcel is not a dated building outline for another edition.', 'Ponti, rive e acque presentano una corrispondenza minore. La particella non identifica un edificio datato in un’altra edizione.'),
   }),
+  'dorsoduro-vi': source('Dorsoduro, foglio VI', 'Archivio di Stato di Venezia', 'ASVE_MA_003280', 'https://asve.arianna4.cloud/patrimonio/431c6268-a0f1-40a1-8b1a-2d690bab8100', {
+    depiction: bilingual('Austrian series, 1838–1846', 'Serie austriaca, 1838–1846'), acquisition: 'inspected',
+  }),
   'cadastre-austrian': source('Mappe del catasto austriaco', 'Archivio di Stato di Venezia', '006 Serie Mappe Austriache', 'https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache', {
     depiction: bilingual('1838–1846 base, later corrections', 'Base 1838–1846, rettifiche successive'), scale: bilingual('1:1,000', '1:1.000'),
     acquisition: 'indexed',

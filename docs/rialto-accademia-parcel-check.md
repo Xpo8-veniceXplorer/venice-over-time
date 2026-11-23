@@ -31,3 +31,5 @@ uv run --with 'numpy==2.4.4' --with 'pyproj==3.8.0' python scripts/reconcile-aus
 ```
 
 The two matched cases supply building-level review candidates in the 1846 tracing layer. Each uses the original CC BY 4.0 vector geometry and carries uncertainty for its position and date. Heights, roof and appearance remain unknown. The check publishes archive citations and measured comparisons, with no Austrian raster or redigitized footprint. [Archive reproduction use terms](https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/)
+
+In the 1846 reconstruction, the opening at Calle Gambara uses the 1808 courtyard ring from EPFL way 6605. Sheet VI corroborates the open court. Clipping the ordinary wall at this location clears about 38 m² of courtyard at close zoom. A 0.15 m export allowance keeps the inner edge clear in the pitched roof and the zoom 15–16 tiles. At lower zoom, quantization leaves up to 4.7 m² along the court edge. Local registration of the Austrian sheet remains unresolved.

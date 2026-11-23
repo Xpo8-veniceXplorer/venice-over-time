@@ -170,6 +170,16 @@ surface('rio-de-castelo', 'water', 0, 1,
         line([(50.63, 31.952), (52.7, 32.218), (54.18, 32.389),
               (55.52, 32.487)]).buffer(9.2, cap_style='flat'), True)
 
+# Calle Gambara: EPFL 1808 courtyard way/6605, the hole of parcel 14634
+# (relation/158, CC BY 4.0, doi:10.5281/zenodo.16761169). Dorsoduro VI,
+# ASVE_MA_003280 parcel 1942, corroborates an open court in the Austrian series.
+# Keep the EPFL alignment and allow 15 cm for close-view export quantization.
+build_masks.append((2, 2, project(Polygon([
+    (12.327585, 45.4318556), (12.3274574, 45.43175569999999),
+    (12.3275527, 45.4317052), (12.3276837, 45.4317877),
+])).buffer(0.15, join_style='mitre')))
+
+
 # Physical landings and vehicles are suppressed in earlier footprints where today's
 # building extract otherwise reveals later neighborhoods.
 build_masks.extend([
