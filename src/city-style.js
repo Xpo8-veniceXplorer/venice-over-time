@@ -1,4 +1,6 @@
+import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
+import { applyReviewStyle } from './review-style.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const water = '#b5c5bc'
@@ -10,9 +12,10 @@ const reclamation = '#d8c89a'
 
 /**
  * @param {string | { id: string }} era
+ * @param {{ cadastre?: boolean, grade?: string }} [options]
  * @returns {import('maplibre-gl').StyleSpecification}
  */
-export function cityStyle(era) {
+export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
   const id = typeof era === 'string' ? era : era.id
   const edition = Math.max(0, editions.indexOf(id))
   const { sources } = modernStyle()
@@ -170,6 +173,13 @@ export function cityStyle(era) {
         },
       },
     ],
+  }
+  if (cadastre) {
+    style.sources.cadastre = cadastreSource()
+    style.layers = style.layers.filter(layer => layer.type !== 'fill-extrusion')
+    style.layers.push(cadastreLayer)
+  } else if (grade) {
+    applyReviewStyle(style, id, grade)
   }
   return style
 }

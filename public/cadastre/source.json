@@ -1,0 +1,29 @@
+{
+  "id": "epfl-1808",
+  "doi": "https://doi.org/10.5281/zenodo.16761169",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso & Frédéric Kaplan (EPFL)",
+  "bounds": [
+    12.3065061,
+    45.4241568,
+    12.3698376,
+    45.4522034
+  ],
+  "minzoom": 14,
+  "maxzoom": 16,
+  "source": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_geometries.geojson",
+  "sha256": "144775c748b0bac22b7388ad603f8c5d0dc9513f31e99f2b46a4215fb5aacc8d",
+  "crs": "OGC:CRS84",
+  "survey": 1808,
+  "features": 24430,
+  "counts": {
+    "water": 264,
+    "building": 15246,
+    "courtyard": 7887,
+    "street": 327,
+    "sottoportico": 704,
+    "unclassified": 2
+  },
+  "tiles": 129,
+  "tileBytes": 5294550
+}
