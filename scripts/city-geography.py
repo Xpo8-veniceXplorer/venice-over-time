@@ -309,6 +309,8 @@ ferry_platform_first_editions = {
     'osm-19269730-ec1bac521f76099f': 6,  # San Tomà "B", way 138843357
     'osm-19269730-e3e6531d08b1ad99': 6,  # San Zaccaria (Danieli) "E", way 138801183
     'osm-19269730-592515a92fd8c39b': 7,  # San Zaccaria (Danieli) "F", way 267114654
+    'osm-19269730-0d122d1c31d0507a': 6,  # San Zaccaria (Danieli) access pier, way 267114651
+    'osm-1388002230-a86c8f2c25ac6043': 6,  # San Zaccaria (Jolanda) access pier, way 222465069
     'osm-19269730-97c03a65f91397e2': 6,  # San Zaccaria (Jolanda) "D", way 138803027
     'osm-19269730-3adc3aeb98caeb13': 6,  # San Zaccaria - (Jolanda) "C", way 138800792
     'osm-19269730-d5d3fcc20ce3df5a': 6,  # Sant'Angelo, way 232457459

@@ -217,6 +217,8 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
     ['osm-19269730-ec1bac521f76099f', 6, [12.3278583, 45.4351709]], // San Tomà "B"
     ['osm-19269730-e3e6531d08b1ad99', 6, [12.3423020, 45.4333652]], // San Zaccaria (Danieli) "E"
     ['osm-19269730-592515a92fd8c39b', 7, [12.3418642, 45.4332926]], // San Zaccaria (Danieli) "F"
+    ['osm-19269730-0d122d1c31d0507a', 6, [12.3420700, 45.4334800]], // San Zaccaria (Danieli) access pier
+    ['osm-1388002230-a86c8f2c25ac6043', 6, [12.3429000, 45.4336100]], // San Zaccaria (Jolanda) access pier
     ['osm-19269730-97c03a65f91397e2', 6, [12.3427618, 45.4334564]], // San Zaccaria (Jolanda) "D"
     ['osm-19269730-3adc3aeb98caeb13', 6, [12.3429919, 45.4334813]], // San Zaccaria - (Jolanda) "C"
     ['osm-19269730-d5d3fcc20ce3df5a', 6, [12.3303295, 45.4355658]], // Sant'Angelo
