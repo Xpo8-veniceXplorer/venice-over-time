@@ -58,5 +58,17 @@
       },
       "record": "/reviews/district-audits/san-marco-1846.json"
     }
+  },
+  "cannaregio/1846": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 7dc37cd5",
+      "date": "2026-11-23",
+      "note": {
+        "en": "The 1846 evidence leaves the outline and continuity of all 181 sampled parcels unresolved. The corrected city fit gives a P90 of 23.0 m. Three neighbourhood checks give 7.74 m, with a 3.86 m offset at the only check inside the control area. The San Leonardo infill and the open campo at Ghetto Nuovo are supported. The station and railway geometry remain under review.",
+        "it": "Per tutte le 181 particelle campionate restano da verificare la sagoma e la continuità nel 1846. La registrazione corretta della pianta della città dà un P90 di 23,0 m. Tre riscontri di quartiere danno un P90 di 7,74 m, con uno scarto di 3,86 m nell’unico punto interno all’area di controllo. Le fonti attestano l’interramento a San Leonardo e lo spazio aperto del Campo di Ghetto Nuovo. Restano da verificare le geometrie della stazione e della ferrovia."
+      },
+      "record": "/reviews/district-audits/cannaregio-1846.json"
+    }
   }
 }
