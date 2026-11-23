@@ -1,9 +1,10 @@
-"""Compare sampled 1997 walls from the tile exporter on stdin with ARPAV footprints."""
+"""Compare sampled 1997 walls from a verified release with ARPAV footprints."""
 
+import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
-import sys
+from subprocess import Popen, PIPE
 
 from pyproj import Transformer
 from shapely import make_valid, transform, union_all
@@ -14,25 +15,31 @@ from ctrn_survey import survey_records
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DRAW = ROOT / 'public/reviews/building-draws.json'
 
 
 def main():
-    draw = json.loads(DRAW.read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('collection', type=Path, help='Built atlas directory with its collection manifest')
+    collection = parser.parse_args().collection.resolve()
+    draw = json.loads((collection / 'reviews/building-draws.json').read_text())
     areas = {wall_id: packet['area'] for packet in draw['packets'] if packet['eraId'] == '1997'
              for wall_id, _, _ in packet['ordinary']}
     walls = defaultdict(list)
     heights = {}
-    for line in sys.stdin:
-        fragment = json.loads(line)
-        wall_id = fragment['id']
-        if wall_id not in areas or not fragment['first'] <= 6 <= fragment['last']:
-            continue
-        core = make_valid(shape(fragment['geometry'])).intersection(box(*fragment['bounds']))
-        if core.area > 0:
-            walls[wall_id].append(core)
-            if heights.setdefault(wall_id, fragment['height']) != fragment['height']:
-                raise ValueError(f'Conflicting 1997 wall heights for {wall_id}')
+    command = ['node', str(ROOT / 'scripts/city-audit-tiles.mjs'), '--collection', str(collection)]
+    with Popen(command, stdout=PIPE, text=True) as decoder:
+        for line in decoder.stdout:
+            fragment = json.loads(line)
+            wall_id = fragment['id']
+            if wall_id not in areas or not fragment['first'] <= 6 <= fragment['last']:
+                continue
+            core = make_valid(shape(fragment['geometry'])).intersection(box(*fragment['bounds']))
+            if core.area > 0:
+                walls[wall_id].append(core)
+                if heights.setdefault(wall_id, fragment['height']) != fragment['height']:
+                    raise ValueError(f'Conflicting 1997 wall heights for {wall_id}')
+        if decoder.wait() != 0:
+            raise ValueError('Could not read the verified collection of wall tiles')
     if not areas or walls.keys() != areas.keys():
         raise ValueError('The published wall tiles must cover the complete 1997 sample')
 
@@ -40,7 +47,7 @@ def main():
     def project(geometry):
         return transform(geometry, projection.transform, interleaved=False)
 
-    # The city bake also requires at least 18 square metres and consistent elevations.
+    # Filter whole survey records here; the city bake applies its area cutoff to individual polygons.
     records = [(geom, props) for geom, props in survey_records(project) if geom.area >= 18]
     index = STRtree([geom for geom, _ in records])
     results = []

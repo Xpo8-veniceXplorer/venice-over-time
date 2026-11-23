@@ -18,18 +18,17 @@ The fixed audit draw `accademia-platforms-2` includes 652 ordinary buildings in 
 
 Run `node scripts/check-sampled-eaves.mjs dist` to export the 964 results from a built collection. The check opens each sampled wall’s tile at zoom 16, verifies its edition interval and compares its rendered height directly with the original `gronda` value in the pinned snapshot. Each measured result includes the original source ID and signed difference in metres.
 
-### Does the later survey match the sampled 1997 outlines?
+### Does the ARPAV snapshot match the sampled 1997 outlines?
 
-The 312 sampled 1997 walls were compared with individual ARPAV survey footprints in UTM zone 33N. The check clips each zoom-16 wall to its tile core, joins fragments with the same stable ID, and measures the area of intersection divided by the area of union for each intersecting survey record. It uses the city generator’s checks for consistent eaves, foot and relative height, plus its minimum survey footprint of 18 m². A score of one means coincident outlines. Differences in source generalization, subdivisions, shape and alignment affect this score.
+The 312 sampled 1997 walls were compared with individual ARPAV survey footprints in UTM zone 33N. The check clips each zoom-16 wall to its tile core, joins fragments with the same stable ID, and measures the area of intersection divided by the area of union for each intersecting survey record. It reuses the city generator’s elevation consistency checks and applies an 18 m² cutoff to each survey record in UTM 33N. The generator applies its area cutoff to polygon components in its local metre projection. Individual survey dates remain unresolved. A score of one means coincident outlines. Differences in source generalization, subdivisions, shape and alignment affect this score.
 
-Of 312 published walls, 241 intersect an eligible survey footprint over a positive area. For 18 walls the best individual match reaches 0.50, and the largest match is 0.6712. Two of those 18 walls have a rendered height within 1 m of the associated survey eaves. The median absolute discrepancy among the 18 is 5.12 m. At the strongest match, San Marco wall `osm-1388003532-eb887f1b7c9bbaba` is rendered at 29 m and record `2844679` gives 22.77 m eaves. A comparison against the full-precision pre-tiling geometry gives 18 matches at 0.50 and a maximum of 0.6717. These comparisons identify proxies that need subdivision or local inspection. Confirming the 1997 perimeter and storeys still requires dated imagery.
+Of 312 published walls, 241 intersect an eligible survey footprint over a positive area. For 18 walls the best individual match reaches 0.50, and the largest match is 0.6712. Two of those 18 walls have a rendered height within 1 m of the associated survey eaves. The median absolute discrepancy among the 18 is 5.12 m. At the strongest match, San Marco wall `osm-1388003532-eb887f1b7c9bbaba` is rendered at 29 m and record `2844679` gives 22.77 m eaves. A comparison against the full-precision pre-tiling geometry gives 18 matches at 0.50 and a maximum of 0.6716. These comparisons identify proxies that need subdivision or local inspection. Confirming the 1997 perimeter and storeys still requires dated imagery.
 
 Reproduce the comparison from the shipped wall tiles and survey snapshot. The JSON gives the selected survey ID, score and height difference for each positive match.
 
 ```sh
-set -o pipefail
-node scripts/city-audit-tiles.mjs \
-  | uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' python scripts/check-1997-footprints.py
+npm run build
+uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' python scripts/check-1997-footprints.py dist
 ```
 
 ## 1997
