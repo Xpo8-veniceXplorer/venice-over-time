@@ -37,7 +37,8 @@ export function readState(search, eras, places) {
   const era = eras.find((era) => era.id === params.get('era')) || fallback
   const compareFrom = params.get('from')
   const early = earlyEditionIds.includes(era.id)
-  const comparing = era.id === 'today' && earlyEditionIds.includes(compareFrom)
+  const view = editionView(era, city ? '3d' : requested)
+  const comparing = era.id === 'today' && view === 'today' && earlyEditionIds.includes(compareFrom)
   const lagoon = early || comparing
   const bounds = lagoon ? earlyBounds : modernBounds
   const requestedPlace = params.get('place')
@@ -45,7 +46,6 @@ export function readState(search, eras, places) {
     ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
     : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
       places.find((place) => place.id === homePlace) || places[0]
-  const view = editionView(era, city ? '3d' : requested)
   const raw = params.get('cam')?.split(',')
   const center = view === '3d' ? sceneLocation(place) : place.coordinate
   let camera = { ...defaultCamera, center }
@@ -93,6 +93,7 @@ export function readState(search, eras, places) {
     view,
     camera,
     compareFrom: comparing ? compareFrom : '',
+    compareView: comparing ? (params.get('fromView') === 'flat' ? 'flat' : '3d') : '',
     terrainReference: early && params.get('terrain') === '1500',
     water: water ?? 'working',
     reading: reading ?? 'forlati',
@@ -109,9 +110,14 @@ export function stateURL(state, href) {
   for (const key of ['era', 'place', 'view'])
     url.searchParams.set(key, state[key])
   const early = earlyEditionIds.includes(state.era)
-  const comparing = state.era === 'today' && earlyEditionIds.includes(state.compareFrom)
-  if (comparing) url.searchParams.set('from', state.compareFrom)
-  else url.searchParams.delete('from')
+  const comparing = state.era === 'today' && state.view === 'today' && earlyEditionIds.includes(state.compareFrom)
+  if (comparing) {
+    url.searchParams.set('from', state.compareFrom)
+    url.searchParams.set('fromView', state.compareView === 'flat' ? 'flat' : '3d')
+  } else {
+    url.searchParams.delete('from')
+    url.searchParams.delete('fromView')
+  }
   if (early && state.terrainReference) url.searchParams.set('terrain', '1500')
   else url.searchParams.delete('terrain')
   if (comparing || early) {

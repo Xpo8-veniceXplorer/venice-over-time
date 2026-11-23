@@ -318,7 +318,7 @@ function refresh() {
     i = eras.indexOf(era)
   for (const button of document.querySelectorAll('[data-mode]')) {
     const mode = button.getAttribute('data-mode')
-    const visible = mode === '3d' || (era.mode === 'early' ? mode === 'flat'
+    const visible = (mode === '3d' && !state.compareFrom) || (era.mode === 'early' ? mode === 'flat'
       : era.mode === 'survey' ? ['historic', 'split', 'today'].includes(mode) : mode === era.mode)
     button.toggleAttribute('hidden', !visible)
     button.setAttribute(
@@ -369,9 +369,10 @@ function chooseEra(id, preview = false, compareFrom = '') {
   if (!era) return
   const prior = state.view
   const fromLagoon = findEra().mode === 'early' || Boolean(state.compareFrom)
-  const returningFlat = state.compareFrom === id && prior === 'today' && state.camera.pitch === 0
+  const returningView = state.compareFrom === id ? state.compareView : ''
   state.era = id
   state.compareFrom = compareFrom
+  state.compareView = compareFrom ? prior : ''
   state.terrainReference = false
   state.trace = ''
   state.building = ''
@@ -381,7 +382,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   if (!compareFrom && !list.some(place => place.id === state.place)) {
     state.place = nearestPlace(list, state.camera.center).id
   }
-  state.view = editionView(era, compareFrom ? 'today' : returningFlat ? 'flat' : prior === 'today' ? 'split' : prior)
+  state.view = editionView(era, compareFrom ? 'today' : returningView || (prior === 'today' ? 'split' : prior))
   if (fromLagoon && era.mode !== 'early' && !compareFrom) {
     const [lng, lat] = state.camera.center
     const [west, south, east, north] = modernBounds
@@ -389,14 +390,17 @@ function chooseEra(id, preview = false, compareFrom = '') {
       state.camera = { ...state.camera, center: sceneLocation(findPlace()) }
     state.camera.zoom = Math.max(11, state.camera.zoom)
   }
-  if (state.view === 'flat' && !returningFlat) state.camera = { ...state.camera, pitch: 0, bearing: 0 }
+  if (state.view === 'flat' && !returningView) state.camera = { ...state.camera, pitch: 0, bearing: 0 }
   if (!preview) record(true)
   refresh()
 }
 function selectPlace(id) {
   const p = placeForEra(state.era, id, locale, state.compareFrom)
   if (!p) return
-  if (state.compareFrom && id !== state.place) state.compareFrom = ''
+  if (state.compareFrom && id !== state.place) {
+    state.compareFrom = ''
+    state.compareView = ''
+  }
   state.place = id
   state.trace = ''
   state.building = ''
@@ -488,6 +492,7 @@ document.addEventListener('click', (event) => {
   }
   if (button.dataset.era) return chooseEra(button.dataset.era)
   if (button.dataset.mode || button.hasAttribute('data-source')) {
+    if (state.compareFrom && button.dataset.mode === '3d') return
     const era = findEra()
     state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode)
     if (state.view === 'flat') state.camera = { ...state.camera, pitch: 0, bearing: 0 }

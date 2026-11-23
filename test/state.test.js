@@ -88,7 +88,7 @@ test('Torcello remains selected at the same camera across the first two editions
   }
 })
 
-test('all water levels and church readings survive a shared Today comparison and return', () => {
+test('all water levels and church readings survive a shared Today comparison', () => {
   for (const water of ['low', 'working', 'high']) {
     for (const reading of ['cattaneo', 'forlati', 'dorigo', 'herzner']) {
       const early = readState('?era=c840&place=early-altinum&cam=' + altinumCamera + '&water=' + water + '&reading=' + reading, en, allPlaces)
@@ -96,12 +96,29 @@ test('all water levels and church readings survive a shared Today comparison and
       assert.equal(early.water, water)
       assert.equal(early.reading, reading)
       assert.deepEqual(reopen(early), early)
-      const today = { ...early, era: 'today', compareFrom: early.era }
+      const today = { ...early, era: 'today', view: 'today', compareFrom: early.era, compareView: early.view }
       assert.deepEqual(reopen(today), today)
-      assert.deepEqual(reopen({ ...today, view: 'today' }), { ...today, view: 'today' })
-      assert.deepEqual(reopen({ ...today, era: today.compareFrom, compareFrom: '' }), early)
     }
   }
+})
+
+test('Today comparison URLs retain the edition view independently of pitch', () => {
+  const query = '?era=today&view=today&from=c840&place=early-torcello'
+  for (const [mode, pitch] of [['3d', 0], ['flat', 35]]) {
+    const state = readState(`${query}&fromView=${mode}&cam=12.41870,45.49621,13.25,${pitch},15`, en, allPlaces)
+    assert.equal(state.compareView, mode)
+    assert.equal(state.camera.pitch, pitch)
+    assert.deepEqual(reopen(state), state)
+  }
+  assert.equal(readState(query, en, allPlaces).compareView, '3d')
+})
+
+test('Today city 3D ignores lagoon comparison parameters and cameras', () => {
+  const city = readState('?era=today&view=3d', en, allPlaces)
+  const conflicting = '?era=today&view=3d&from=c840&fromView=flat&place=early-torcello&cam=' + altinumCamera
+  assert.deepEqual(readState(conflicting, en, allPlaces), city)
+  assert.deepEqual(reopen({ ...city, compareFrom: 'c840', compareView: 'flat' }), city)
+  assert.equal(stateURL(city, 'https://example.org/' + conflicting).searchParams.has('fromView'), false)
 })
 
 test('Today preserves an early-only selection when it is active in the source edition', () => {
