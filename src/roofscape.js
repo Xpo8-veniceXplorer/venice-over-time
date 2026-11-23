@@ -1,10 +1,11 @@
 import maplibregl from 'maplibre-gl'
 import {
-  BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
+  BufferAttribute, BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
 import { appearanceFor, periodMaterials } from './period-materials.js'
 import { evidenceEditionIds } from './city-evidence.js'
 import { releasePath } from './release-path.js'
+import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
@@ -109,9 +110,20 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
   /** @type {Map<string, Group>} */
   const mounted = new Map()
   let sequence = 0
+  const coppi = !engrave && hasRialtoCoppi(eraId) ? rialtoCoppiMaterial(material) : undefined
+  /** @type {Mesh | undefined} */
+  let coppiSurface
+
+  function updateCoppiZoom() {
+    if (!coppiSurface || !coppi) return
+    const progress = Math.min(1, Math.max(0, (map.getZoom() - 16.85) / 0.70))
+    coppi.fade.value = progress * progress * (3 - 2 * progress)
+    coppiSurface.material = progress ? coppi.material : material
+  }
 
   function detachChunk(id, group) {
     for (const part of group.children) {
+      if (part === coppiSurface) coppiSurface = undefined
       if (part instanceof Mesh || part instanceof LineSegments) part.geometry.dispose()
     }
     scene.remove(group)
@@ -171,16 +183,31 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       group.position.set(x * ratio + dx, y * ratio + dy, 0)
       mounted.set(id, group)
       scene.add(group)
+      const surface = group.children[0]
+      if (coppi && id === rialtoCoppiChunk && surface instanceof Mesh) {
+        const positions = /** @type {Float32Array} */ (surface.geometry.getAttribute('position').array)
+        const coordinates = rialtoCoppiCoordinates(positions, data, eraId, edition, index.quantization)
+        if (coordinates) {
+          surface.geometry.setAttribute('coppi', new BufferAttribute(coordinates, 3))
+          coppiSurface = surface
+          updateCoppiZoom()
+        }
+      }
       map.triggerRepaint()
     }))
     if (current === sequence) onBusy?.(false)
   }
 
   map.on('moveend', update)
+  if (coppi) map.on('zoom', updateCoppiZoom)
   update()
   return () => {
     sequence++
     map.off('moveend', update)
+    if (coppi) {
+      map.off('zoom', updateCoppiZoom)
+      coppi.material.dispose()
+    }
     for (const [id, group] of mounted) detachChunk(id, group)
     material.dispose()
     ridgeMaterial.dispose()
