@@ -74,6 +74,10 @@ export const copy = {
     fit: 'Centre on selected place',
     early: {
       landscape: 'Historical landscape',
+      terrainReference: '1500 terrain reference',
+      terrainNote: 'This schematic view uses the 1500 woodcut and later evidence to estimate lagoon landforms. The shoreline and channel boundaries are approximate. Dashed outlines mark areas sensitive to the sea-level estimate.',
+      terrainSources: 'Terrain sources',
+      backFromTerrain: 'Return to',
       mapFailed: 'The historical scene could not load. You can still read the places and their sources.',
       water: 'Estimated sea level',
       waterOptions: { low: 'Low', working: 'Working estimate', high: 'High' },
@@ -181,6 +185,10 @@ export const copy = {
     fit: 'Centra sul luogo selezionato',
     early: {
       landscape: 'Paesaggio storico',
+      terrainReference: 'Terreno di riferimento del 1500',
+      terrainNote: 'Questa vista schematica usa la xilografia del 1500 e testimonianze successive per stimare le forme della laguna. La linea di costa e i margini dei canali sono approssimativi. I contorni tratteggiati indicano le aree sensibili alla stima del livello del mare.',
+      terrainSources: 'Fonti del terreno',
+      backFromTerrain: 'Torna a',
       mapFailed: 'La scena storica non è disponibile. Puoi comunque consultare le schede dei luoghi e le fonti.',
       water: 'Livello del mare stimato',
       waterOptions: { low: 'Basso', working: 'Stima di riferimento', high: 'Alto' },

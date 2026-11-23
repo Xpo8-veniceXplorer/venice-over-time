@@ -25,18 +25,20 @@ function gradeColor(property) {
 
 /**
  * @param {string} eraId
- * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string}} [options]
+ * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string, terrainReference?: boolean}} [options]
  * @returns {import('maplibre-gl').StyleSpecification}
  */
-export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat = false, grade = '' } = {}) {
-  const landscape = earlyLandscape(eraId, water)
+export function earlyStyle(eraId, {
+  water = 'working', reading = 'forlati', flat = false, grade = '', terrainReference = false,
+} = {}) {
+  const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
     version: 8,
     sources: {
       'early-landscape': {
         type: 'geojson',
-        data: grade ? {
+        data: grade && !terrainReference ? {
           ...landscape,
           features: landscape.features.map(feature => ({
             ...feature,
@@ -44,7 +46,6 @@ export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat
           })),
         } : landscape,
       },
-      'early-sites': { type: 'geojson', data: earlySiteFeatures(eraId, reading) },
     },
     light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
     layers: [
@@ -53,7 +54,7 @@ export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat
         id: 'early-landscape', type: 'fill', source: 'early-landscape',
         filter: ['==', ['geometry-type'], 'Polygon'],
         paint: {
-          'fill-color': grade ? gradeColor('review_grade') : ['match', ['get', 'classification'],
+          'fill-color': grade && !terrainReference ? gradeColor('review_grade') : ['match', ['get', 'classification'],
             'land', '#eeddb6', 'marsh', '#abb590', 'mudflat', '#cdbd9f',
             'channel', '#98b6ae', waterColor],
           'fill-antialias': false,
@@ -76,6 +77,8 @@ export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat
       },
     ],
   }
+  if (terrainReference) return style
+  style.sources['early-sites'] = { type: 'geojson', data: earlySiteFeatures(eraId, reading) }
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteColor = grade ? gradeColor(grade + '_grade') : ['match', ['get', 'material'],
     ['timber', 'wood'], '#a57b56', 'brick', '#b27154', ['masonry', 'stone'], '#d9c5a6',

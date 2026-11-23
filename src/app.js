@@ -68,12 +68,17 @@ function cameraReadout() {
 function url() {
   return stateURL(state, location.href)
 }
+function terrainLink() {
+  return stateURL({ ...state, terrainReference: !state.terrainReference }, location.href).href
+}
 function record(push) {
   const link = url()
   if (link.href !== location.href)
     history[push ? 'pushState' : 'replaceState'](null, '', link)
   link.pathname = releasePath(locale === 'en' ? '/it/' : '/')
   $('lang').setAttribute('href', link.href)
+  const terrain = $('story').querySelector('[data-early-reference]')
+  if (terrain) terrain.setAttribute('href', terrainLink())
 }
 function setList(open) {
   listOpen = open
@@ -107,11 +112,13 @@ function renderStory() {
   const p = findPlace(),
     era = findEra()
   const closest = nearestObservation(p, era.year)
+  const title = state.terrainReference ? t.early.terrainReference : p.name
+  const context = state.terrainReference ? era.label : p.district
   $('peek').innerHTML =
-    `<span class="grab"></span><span class="place-icon">${icon(placeIcon(p))}</span><span><b>${h(p.name)}</b><small>${h(p.district)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
-  const header = `<header><p>${h(p.district)}</p><h2>${h(p.name)}</h2></header>`
+    `<span class="grab"></span><span class="place-icon">${icon(state.terrainReference ? 'swap' : placeIcon(p))}</span><span><b>${h(title)}</b><small>${h(context)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
+  const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2></header>`
   if (era.mode === 'early') {
-    $('story').innerHTML = header + (earlyReader?.earlyStory(era, p, closest, state, locale) || '')
+    $('story').innerHTML = header + (earlyReader?.earlyStory(era, p, closest, state, locale, terrainLink()) || '')
     if (!earlyReader) loadEarlyReader().then(() => {
       if (findEra().mode === 'early') renderStory()
     }).catch(() => {
@@ -257,10 +264,10 @@ async function renderMap() {
         async onInspect(layer, properties) {
           if (layer === 'early-site') return openEarlyReview(properties.id)
           if (layer === 'early-landscape') {
-            const activeEra = findEra()
+            const token = revision
             const reader = await loadEarlyReader()
-            if (activeEra === findEra()) {
-              $('dialog-content').innerHTML = reader.earlyLandscapeCard(properties.id, activeEra, state.water, locale)
+            if (token === revision) {
+              $('dialog-content').innerHTML = reader.earlyLandscapeCard(properties.id, findEra(), state, locale)
               if (!infoControl.open) infoControl.showModal()
             }
             return
@@ -289,7 +296,7 @@ async function renderMap() {
 function renderReviewKey() {
   const city = state.view === '3d'
   const early = findEra().mode === 'early'
-  const inspect = (city || early) && state.inspection
+  const inspect = (city || early) && !state.terrainReference && state.inspection
   $('regional-credit').hidden = !city || state.era !== 'today' || inspect === 'cadastre'
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
@@ -336,11 +343,11 @@ function refresh() {
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
   const city = state.view === '3d'
-  $('historic-tag').textContent = city && state.inspection === 'cadastre'
+  $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
     ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
-    icon('info') + '<span>' + h(era.credit) + '</span>'
+    icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainSources : era.credit) + '</span>'
   if (era.mode !== 'early' && (city || era.mode === 'survey')) {
     const scale = document.createElement('strong')
     scale.textContent =
@@ -348,7 +355,7 @@ function refresh() {
     $('survey-credit').prepend(scale)
   }
   $('survey-credit').title =
-    (locale === 'it' ? era.accuracyIt : era.accuracy) || era.title
+    state.terrainReference ? t.early.terrainNote : (locale === 'it' ? era.accuracyIt : era.accuracy) || era.title
   renderReviewKey()
   divider(state.split)
   renderStory()
@@ -365,6 +372,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   const returningFlat = state.compareFrom === id && prior === 'today' && state.camera.pitch === 0
   state.era = id
   state.compareFrom = compareFrom
+  state.terrainReference = false
   state.trace = ''
   state.building = ''
   if (compareFrom || (era.mode === 'early' && ['cadastre', 'tracings'].includes(state.inspection)))
@@ -409,9 +417,11 @@ function selectPlace(id) {
 async function info() {
   const era = findEra()
   if (era.mode === 'early') {
+    const token = revision
     const reader = await loadEarlyReader()
-    if (era !== findEra()) return
-    $('dialog-content').innerHTML = reader.earlyEditionNotes(era, locale)
+    if (token !== revision) return
+    $('dialog-content').innerHTML = state.terrainReference
+      ? reader.earlyLandscapeCard('', era, state, locale) : reader.earlyEditionNotes(era, locale)
     if (!infoControl.open) infoControl.showModal()
     return
   }
@@ -426,10 +436,10 @@ async function info() {
   infoControl.showModal()
 }
 async function openEarlyReview(featureId = '') {
-  const era = findEra()
+  const token = revision
   const reader = await loadEarlyReader()
-  if (era !== findEra()) return
-  $('dialog-content').innerHTML = reader.earlyReview(era, state, locale, featureId)
+  if (token !== revision || state.terrainReference) return
+  $('dialog-content').innerHTML = reader.earlyReview(findEra(), state, locale, featureId)
   if (!infoControl.open) infoControl.showModal()
 }
 document.addEventListener('change', (event) => {
@@ -448,6 +458,16 @@ document.addEventListener('change', (event) => {
 })
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return
+  const terrain = event.target.closest('[data-early-reference]')
+  if (terrain && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault()
+    state.terrainReference = !state.terrainReference
+    record(true)
+    refresh()
+    const link = $('story').querySelector('[data-early-reference]')
+    if (link instanceof HTMLElement) link.focus({ preventScroll: true })
+    return
+  }
   const button = event.target.closest('button')
   if (!button) return
   if (button.dataset.place && button.closest('#place-list')) {
@@ -726,7 +746,9 @@ $('share').onclick = async () => {
   }
 }
 window.addEventListener('popstate', () => {
+  const terrainReference = state.terrainReference
   state = readState(location.search, eras, allPlaces)
+  if (terrainReference !== state.terrainReference && infoControl.open) infoControl.close()
   ignoreMove = true
   map?.move(state.camera)
   ignoreMove = false

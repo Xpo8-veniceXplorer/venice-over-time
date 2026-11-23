@@ -84,6 +84,8 @@ export function mountMap(
   let current = era
   let water = state.water
   let reading = state.reading
+  let terrainReference = state.terrainReference
+  pins.hidden = terrainReference
   let lagoon = era.mode === 'early' || (era.id === 'today' && Boolean(state.compareFrom))
   let updatingLimits = false
   let selected = state.place
@@ -96,7 +98,7 @@ export function mountMap(
   const earlyGrade = () => evidenceAttributes.includes(inspection) ? inspection : ''
   const style = () => {
     if (current.mode === 'early') return earlyStyle(current.id, {
-      water, reading, flat: view !== '3d', grade: earlyGrade(),
+      water, reading, terrainReference, flat: view !== '3d', grade: earlyGrade(),
     })
     if (!cityLayers) return view === 'historic' ? historicalStyle(current) : modernStyle({ lagoon })
     const reference = ['cadastre', 'tracings'].includes(inspection)
@@ -140,7 +142,7 @@ export function mountMap(
     primary.on('style.load', () => {
       if (primaryContextLost || pendingStyle || primary.getLayer('reconstruction-engraving')) return
       const early = current.mode === 'early'
-      if (early ? view === '3d' : !['cadastre','tracings'].includes(inspection)) {
+      if (early ? view === '3d' && !terrainReference : !['cadastre','tracings'].includes(inspection)) {
         try {
           primary.addLayer(cityLayers.createEngravingLayer(current.id, early ? earlyGrade() : inspection, busy => {
             roofsBusy = busy
@@ -352,12 +354,16 @@ export function mountMap(
       const early = nextEra.mode === 'early'
       const eraChanged = current.id !== nextEra.id
       const inspectionChanged = inspection !== next.inspection || building !== next.building
-      const earlyOptionsChanged = early && (water !== next.water || reading !== next.reading)
+      const earlyOptionsChanged = early && (
+        water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference
+      )
       const nextLagoon = early || (nextEra.id === 'today' && Boolean(next.compareFrom))
       const limitsChanged = lagoon !== nextLagoon
       lagoon = nextLagoon
       water = next.water
       reading = next.reading
+      terrainReference = next.terrainReference
+      pins.hidden = terrainReference
       building = next.building
       inspection = next.inspection
       view = next.view

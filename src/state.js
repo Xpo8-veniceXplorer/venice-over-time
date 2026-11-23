@@ -93,6 +93,7 @@ export function readState(search, eras, places) {
     view,
     camera,
     compareFrom: comparing ? compareFrom : '',
+    terrainReference: early && params.get('terrain') === '1500',
     water: water ?? 'working',
     reading: reading ?? 'forlati',
     inspection,
@@ -111,6 +112,8 @@ export function stateURL(state, href) {
   const comparing = state.era === 'today' && earlyEditionIds.includes(state.compareFrom)
   if (comparing) url.searchParams.set('from', state.compareFrom)
   else url.searchParams.delete('from')
+  if (early && state.terrainReference) url.searchParams.set('terrain', '1500')
+  else url.searchParams.delete('terrain')
   if (comparing || early) {
     url.searchParams.set('water', waterLevels.includes(state.water) ? state.water : 'working')
     url.searchParams.set('reading', churchReadings.includes(state.reading) ? state.reading : 'forlati')

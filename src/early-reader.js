@@ -25,12 +25,12 @@ const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
 
 function earlyControls(era, state, locale) {
   const t = copy[locale].early
-  const level = earlySeaLevels[era.id]
+  const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   return `<div class="early-controls">
     <label>${h(t.water)}<select id="early-water" data-early-water>${Object.entries(t.waterOptions).map(([key, label]) =>
       option(key, `${label} · ${number.format(level[key])} m`, state.water)).join('')}</select></label>
-    ${era.id === 'c840' ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading>${churchReadings.map(reading =>
+    ${era.id === 'c840' && !state.terrainReference ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading>${churchReadings.map(reading =>
       option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}</div>`
 }
 
@@ -67,8 +67,18 @@ export function earlyEditionNotes(era, locale) {
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
-export function earlyStory(era, place, observation, state, locale) {
+export function earlyStory(era, place, observation, state, locale, terrainHref) {
   const t = copy[locale]
+  const terrainLink = `<a class="notes" data-early-reference href="${h(terrainHref)}">${icon('swap')}${
+    h(state.terrainReference ? t.early.backFromTerrain + ' ' + era.label : t.early.terrainReference)
+  }</a>`
+  if (state.terrainReference) return `<section class="model-note">
+    <p>${h(t.early.terrainNote)}</p>
+    ${earlyControls(era, state, locale)}
+    <div class="model-actions">
+      ${terrainLink}
+      <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
+    </div></section>`
   const rt = reviewWords(locale)
   const exact = observation.year === era.year
   const oldAnchor = !place.id.startsWith('early-') && !exact
@@ -88,6 +98,7 @@ export function earlyStory(era, place, observation, state, locale) {
         <button class="notes" data-review>${h(rt.title)}</button>
         <button class="notes" data-info>${icon('info')}${h(t.notes)}</button>
         <a class="notes" href="${h(era.url)}" target="_blank" rel="noopener">${icon('book')}${h(t.openSource)}</a>
+        ${terrainLink}
         <button class="notes" data-compare-today>${icon('swap')}${h(t.compareToday)}</button>
       </div>
     </section>
@@ -112,14 +123,20 @@ export function earlyFeatureCard(id, eraId, reading, locale) {
     <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
 }
 
-export function earlyLandscapeCard(id, era, water, locale) {
+export function earlyLandscapeCard(id, era, { water, terrainReference }, locale) {
   const t = copy[locale].early
-  const feature = earlyLandscape(era.id, water).features.find(f => f.properties.id === id)?.properties
+  const terrainId = terrainReference ? '1500' : era.id
+  const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
   const sources = feature?.sourceIds.map(key => earlyLandscapeSources[key]).filter(Boolean) || []
-  return `<div class="review-panel"><h2>${h(feature?.label[locale] || t.landscape)}</h2>
-    <p>${h(era.label)} · ${h(t.waterOptions[water])}</p>
+  return `<div class="review-panel"><h2>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
+    <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
+    ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
+    ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(t.landscapeKinds[feature.kind])}</p>${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
-    ${waterEvidence(era.id, locale)}</div>`
+    ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
+      ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
+        .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
+    ${waterEvidence(terrainId, locale)}</div>`
 }
 
 export function earlyReview(era, state, locale, featureId = '') {
