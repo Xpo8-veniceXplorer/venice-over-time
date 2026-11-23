@@ -116,7 +116,7 @@ const torcelloInscription = citation('Locus Globus · Readings of the 639 inscri
 const torcelloCathedral = citation('Lorenzoni · Medieval monuments', 'Lorenzoni · Monumenti medievali', 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/')
 const ammianaExcavations = citation('Gelichi and Moine · Excavations at San Lorenzo di Ammiana', 'Gelichi e Moine · Scavi a San Lorenzo di Ammiana', 'https://iris.unive.it/handle/10278/40762')
 const sparesera = citation('Cottica et al. · Excavations at Sparesera', 'Cottica et al. · Scavi a Sparesera', 'https://iris.unive.it/handle/10278/5101855')
-const desertPalisades = citation('Housley, Ammerman and McClennen · That Sinking Feeling', 'Housley, Ammerman e McClennen · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-b586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
+const desertPalisades = citation('Housley, Ammerman and McClennen · That Sinking Feeling', 'Housley, Ammerman e McClennen · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
 const desertChapel = citation('Friars Minor · History of San Francesco del Deserto', 'Frati Minori · Storia di San Francesco del Deserto', 'https://www.sanfrancescodeldeserto.it/storia.html')
 
 // The existing ponte-di-rialto place anchors the city centre. Edge labels carry
@@ -127,8 +127,8 @@ export const earlyPlaces = [
     bi('Aerial survey locates streets, walls, canals and public buildings. The seven Roman monument markers give approximate positions. Near Via Sant’Eliodoro, excavators identified an early episcopal church that may still have been under construction around 421. Its ground marker indicates the approximate site.',
       'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. I sette simboli dei monumenti romani indicano posizioni approssimative. Presso via Sant’Eliodoro, gli scavi hanno individuato una prima chiesa episcopale, forse ancora in costruzione intorno al 421. Il simbolo a terra ne indica la posizione approssimativa.'), altinumChurch, 'C',
     observation(540, bi('The episcopal church', 'La chiesa episcopale'),
-      bi('The hall near Via Sant’Eliodoro uses the excavated dimensions of 30 × 20 m and an approximate center. Its modeled height of 7 m is interpretive, and the roof remains unresolved. The Campo Rialto marker gives an approximate location.',
-        'L’aula presso via Sant’Eliodoro riprende le dimensioni di scavo di 30 × 20 m e ha una posizione approssimativa. L’altezza di 7 m nel modello è ipotetica e la forma del tetto resta incerta. Il simbolo di Campo Rialto indica una posizione approssimativa.'), altinumChurch),
+      bi('The hall near Via Sant’Eliodoro uses the excavated dimensions of 30 × 20 m and an approximate center. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise to the ridge are estimates. The Campo Rialto marker gives an approximate location.',
+        'L’aula presso via Sant’Eliodoro riprende le dimensioni di scavo di 30 × 20 m e ha una posizione approssimativa. Il tetto a due falde si ispira ad aule analoghe di Aquileia e Parenzo. La quota di gronda di 7 m e il dislivello di 3 m fino al colmo sono ipotetici. Il simbolo di Campo Rialto indica una posizione approssimativa.'), altinumChurch),
     observation(700, bi('Former episcopal church site', 'Sito dell’antica chiesa episcopale'),
       bi('Excavators place the dismantling of the church by the mid-seventh century. A ground marker near Via Sant’Eliodoro indicates the approximate former site.',
         'Gli scavi indicano che la chiesa fu smantellata entro la metà del VII secolo. Un simbolo a terra presso via Sant’Eliodoro ne indica la posizione approssimativa.'), altinumChurch),
