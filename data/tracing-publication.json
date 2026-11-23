@@ -65,6 +65,25 @@
       "rialto-ughi": "No known restrictions"
     }
   },
+  "san-marco.json": {
+    "sha256": "e65c3e242bd5fc6dcdbd60d6f9ab6792bcf0bd94feb9ff485bd1595f408d8b82",
+    "geometrySources": {
+      "barbari-1500": "CC0 1.0",
+      "ughi-1729": "No known restrictions",
+      "pianta-1846": "No known restrictions",
+      "ettling-1863": "No known restrictions",
+      "wagner-debes-1886": "No known restrictions",
+      "baedeker-1913": "Public domain",
+      "arpa-ctrn": "CC BY 3.0",
+      "osm-control": "ODbL 1.0",
+      "landsat-1997": "Public domain",
+      "osm-island": "ODbL 1.0",
+      "osm-piazza": "ODbL 1.0",
+      "osm-molo": "ODbL 1.0",
+      "osm-piazzetta": "ODbL 1.0",
+      "osm-church": "ODbL 1.0"
+    }
+  },
   "san-polo.json": {
     "sha256": "2c6e83f94ff3b8fc895d0ec0bfa0731cd570de8dfbfbf70c54df54d055e58251",
     "geometrySources": {

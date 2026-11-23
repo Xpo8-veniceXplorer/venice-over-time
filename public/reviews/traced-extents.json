@@ -5,7 +5,7 @@
     "castello.geojson": "57a64dfadc03858d5b3465bff47debdc669bcfa742512b7ff140aaf60969ae05",
     "dorsoduro.geojson": "4705185899bd4aef4fd3efafd3360e9688ff42d8c8df6083ff1aa394948b49ad",
     "giudecca.geojson": "8df252e90aee87102dac41b30e919ac1223d85b05521824764007adba64b8971",
-    "san-marco.geojson": "381833bc0cfe2cde9b32b0b41861942593c16a5c70d124323d057808f7013f95",
+    "san-marco.geojson": "1ca92fe8c0b82bdf5e12fe95709226a9a5317cbdd0165c757166182cb3f73485",
     "san-polo.geojson": "b0507c4627bae42159c4c92a672048c44d06ce345baef15e414aea92a826edae",
     "santa-croce.geojson": "33fdfb6666805f0d6f4f1cf0c0d05e5305c4b4d50f43d8127de9f94da83964a0"
   },
@@ -253,81 +253,81 @@
     {
       "area": "san-marco",
       "edition": "1500",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 1,
+      "tracedM2": 2266,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 638959,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 1843,
+      "modernAreaWithoutTracingsM2": 637115,
+      "tracedOutsideModernAreaM2": 423
     },
     {
       "area": "san-marco",
       "edition": "c1729",
-      "candidates": 3,
-      "tracedM2": 2123,
+      "candidates": 9,
+      "tracedM2": 100749,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 1998,
-      "modernAreaWithoutTracingsM2": 636961,
-      "tracedOutsideModernAreaM2": 126
+      "tracedInsideModernAreaM2": 97730,
+      "modernAreaWithoutTracingsM2": 541228,
+      "tracedOutsideModernAreaM2": 3019
     },
     {
       "area": "san-marco",
       "edition": "1846",
-      "candidates": 1,
-      "tracedM2": 1050,
+      "candidates": 9,
+      "tracedM2": 138675,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 1050,
-      "modernAreaWithoutTracingsM2": 637909,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 105214,
+      "modernAreaWithoutTracingsM2": 533745,
+      "tracedOutsideModernAreaM2": 33462
     },
     {
       "area": "san-marco",
       "edition": "c1863",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 7,
+      "tracedM2": 108659,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 638959,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 100347,
+      "modernAreaWithoutTracingsM2": 538611,
+      "tracedOutsideModernAreaM2": 8311
     },
     {
       "area": "san-marco",
       "edition": "c1886",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 6,
+      "tracedM2": 114911,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 638959,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 98263,
+      "modernAreaWithoutTracingsM2": 540696,
+      "tracedOutsideModernAreaM2": 16648
     },
     {
       "area": "san-marco",
       "edition": "1913",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 6,
+      "tracedM2": 109228,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 638959,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 97744,
+      "modernAreaWithoutTracingsM2": 541215,
+      "tracedOutsideModernAreaM2": 11485
     },
     {
       "area": "san-marco",
       "edition": "1997",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 1,
+      "tracedM2": 113976,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 638959,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 90839,
+      "modernAreaWithoutTracingsM2": 548119,
+      "tracedOutsideModernAreaM2": 23137
     },
     {
       "area": "san-marco",
       "edition": "today",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 5,
+      "tracedM2": 120215,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 638959,
+      "tracedInsideModernAreaM2": 120215,
+      "modernAreaWithoutTracingsM2": 518744,
       "tracedOutsideModernAreaM2": 0
     },
     {
