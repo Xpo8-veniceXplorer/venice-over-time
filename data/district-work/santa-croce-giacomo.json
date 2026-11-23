@@ -1,0 +1,289 @@
+{
+  "area": "santa-croce",
+  "sources": {
+    "giacomo-osm-apsidi": {
+      "title": "OpenStreetMap contributors, San Giacomo dall’Orio, way 138843481 v10",
+      "url": "https://www.openstreetmap.org/way/138843481/history/10",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Three arcs selected from the mapped outline and closed across their bases."
+    },
+    "giacomo-chorus": {
+      "title": "Chorus Venezia, Chiesa di San Giacomo dall’Orio",
+      "url": "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/",
+      "rights": "Architectural chronology cited. No source illustrations or text reproduced."
+    },
+    "giacomo-epfl-check": {
+      "title": "Di Lenardo et al., Venice 1808 land register, way/17044, geometry ID 15926",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Used to compare the form and orientation of the three projections."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "santa-croce-giacomo-apsidal-tips-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "San Giacomo dall’Orio · three projecting apses",
+          "it": "San Giacomo dall’Orio · le sporgenze delle tre absidi"
+        },
+        "note": {
+          "en": "Chorus Venezia dates the apses facing the campo to the 15th century. The three projecting tips follow the standing outline, closed across their bases for comparison. The 1808 plan shows three projections along this wall. Their exact 1500 coordinates and dimensions remain inferred. Later alterations elsewhere in the church and the heights of the apses are unresolved.",
+          "it": "Chorus Venezia data al XV secolo il sistema di absidi rivolte verso il campo. I tre contorni seguono le sporgenze odierne e sono chiusi alla base per il confronto. Nella pianta del 1808 si distinguono tre sporgenze lungo questo lato. Le posizioni e le dimensioni esatte nel 1500 sono inferite. Restano da verificare le modifiche successive nelle altre parti della chiesa e le altezze delle absidi."
+        },
+        "sourceIds": [
+          "giacomo-osm-apsidi",
+          "giacomo-chorus",
+          "giacomo-epfl-check"
+        ],
+        "geometrySourceIds": [
+          "giacomo-osm-apsidi"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3275714,
+                45.440012
+              ],
+              [
+                12.3275806,
+                45.4400118
+              ],
+              [
+                12.3275885,
+                45.440012
+              ],
+              [
+                12.3275959,
+                45.4400135
+              ],
+              [
+                12.3276028,
+                45.4400159
+              ],
+              [
+                12.327609,
+                45.4400195
+              ],
+              [
+                12.3276137,
+                45.4400236
+              ],
+              [
+                12.3276175,
+                45.4400284
+              ],
+              [
+                12.3276195,
+                45.4400337
+              ],
+              [
+                12.3276198,
+                45.4400393
+              ],
+              [
+                12.3276187,
+                45.4400446
+              ],
+              [
+                12.3276158,
+                45.4400497
+              ],
+              [
+                12.3276119,
+                45.4400544
+              ],
+              [
+                12.3276062,
+                45.4400582
+              ],
+              [
+                12.3276026,
+                45.4400598
+              ],
+              [
+                12.3275714,
+                45.440012
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3276044,
+                45.4400649
+              ],
+              [
+                12.3276131,
+                45.4400655
+              ],
+              [
+                12.3276217,
+                45.4400675
+              ],
+              [
+                12.3276261,
+                45.4400692
+              ],
+              [
+                12.3276307,
+                45.4400715
+              ],
+              [
+                12.3276348,
+                45.4400748
+              ],
+              [
+                12.3276392,
+                45.440078
+              ],
+              [
+                12.3276441,
+                45.4400826
+              ],
+              [
+                12.3276477,
+                45.4400876
+              ],
+              [
+                12.3276494,
+                45.4400908
+              ],
+              [
+                12.3276517,
+                45.4400968
+              ],
+              [
+                12.3276521,
+                45.4401017
+              ],
+              [
+                12.3276512,
+                45.4401075
+              ],
+              [
+                12.327649,
+                45.4401129
+              ],
+              [
+                12.3276463,
+                45.4401177
+              ],
+              [
+                12.3276402,
+                45.4401239
+              ],
+              [
+                12.3276324,
+                45.4401282
+              ],
+              [
+                12.3276044,
+                45.4400649
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3276335,
+                45.4401332
+              ],
+              [
+                12.3276391,
+                45.4401332
+              ],
+              [
+                12.3276455,
+                45.4401345
+              ],
+              [
+                12.3276531,
+                45.4401373
+              ],
+              [
+                12.3276598,
+                45.4401415
+              ],
+              [
+                12.3276642,
+                45.4401457
+              ],
+              [
+                12.327668,
+                45.4401521
+              ],
+              [
+                12.3276692,
+                45.4401566
+              ],
+              [
+                12.3276688,
+                45.4401634
+              ],
+              [
+                12.3276667,
+                45.4401687
+              ],
+              [
+                12.3276631,
+                45.4401736
+              ],
+              [
+                12.3276578,
+                45.4401779
+              ],
+              [
+                12.3276539,
+                45.440181
+              ],
+              [
+                12.3276467,
+                45.4401836
+              ],
+              [
+                12.3276403,
+                45.4401852
+              ],
+              [
+                12.3276408,
+                45.440187
+              ],
+              [
+                12.327637,
+                45.4401878
+              ],
+              [
+                12.3276364,
+                45.4401856
+              ],
+              [
+                12.3276313,
+                45.4401868
+              ],
+              [
+                12.3276335,
+                45.4401332
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
