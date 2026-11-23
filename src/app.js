@@ -166,7 +166,8 @@ async function showTrace(id, area = '') {
       <p class="record-id">${h(eraId)} / ${h(f.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(f.grades[attr])}</dd></div>`).join('')}</dl>
       <p class="grade-legend">${gradeLegend(locale)}</p><h3>${h(rt.sources)}</h3><ul>${f.sourceIds.map(key =>
-        `<li><a href="${h(sources[key].url)}">${h(sources[key].title)}</a> · ${h(sources[key].rights)}</li>`).join('')}</ul></div>`
+        `<li><a href="${h(sources[key].url)}">${h(sources[key].title)}</a>
+          ${f.geometrySourceIds.includes(key) ? `<span> · ${h(rt.coordinateSource)} · ${h(sources[key].geometryLicense)}</span>` : ''}<br>${h(sources[key].rights)}</li>`).join('')}</ul></div>`
   } catch {
     if (token !== revision) return
     $('dialog-content').innerHTML = '<p>' + h(rt.unavailable) + '</p>'
