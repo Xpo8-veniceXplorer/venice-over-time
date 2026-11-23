@@ -1,0 +1,93 @@
+{
+  "area": "san-polo",
+  "sources": {
+    "epfl-1808-san-polo-10410-court": {
+      "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan, The 1808 Napoleonic Land Registers of Venice",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. EPFL, 2025. Exact courtyard coordinates from way/15014, geometry 459, parcel 10410. The atlas assigns an inferred 1846 date.",
+      "rightsIt": "CC BY 4.0. EPFL, 2025. Coordinate della corte riprese integralmente da way/15014, geometria 459, mappale 10410. L’attribuzione al 1846 è inferita."
+    },
+    "asve-san-polo-ii-10410-court": {
+      "title": "Archivio di Stato di Venezia, Mappe austriache, San Polo II, ASVE_MA_003271",
+      "url": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864",
+      "rights": "Catalogue link for visual comparison of lots 1299 and 1300. Reuse of reproductions and derived coordinates awaits written archive clearance.",
+      "rightsIt": "Scheda di catalogo per il confronto visivo dei mappali 1299 e 1300. Il riuso delle riproduzioni e delle coordinate derivate è in attesa del nulla osta scritto dell’Archivio."
+    },
+    "bpl-combatti-1846-10410-court": {
+      "title": "Combatti, Pianta della R. città di Venezia, revised through 1846. Norman B. Leventhal Map & Education Center, Boston Public Library.",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "No known restrictions on use. The print shows the surrounding built block at a generalized scale.",
+      "rightsIt": "Nessuna restrizione nota all’uso. La stampa mostra in forma semplificata l’isolato circostante."
+    },
+    "bpl-ettling-c1863-10410-court": {
+      "title": "Theodor Ettling, Venice (Venezia), Weekly Dispatch Atlas, c. 1863. Norman B. Leventhal Map & Education Center, Boston Public Library.",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "No known restrictions on use. The later print corroborates the surrounding built block.",
+      "rightsIt": "Nessuna restrizione nota all’uso. La stampa successiva offre un riscontro per l’isolato circostante."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3308393,
+              45.4365197
+            ],
+            [
+              12.3307307,
+              45.4364909
+            ],
+            [
+              12.3307747,
+              45.4364224
+            ],
+            [
+              12.3308786,
+              45.4364536
+            ],
+            [
+              12.3308393,
+              45.4365197
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-way-15014",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Courtyard of parcel 10410",
+          "it": "Corte del mappale 10410"
+        },
+        "note": {
+          "en": "Flat outline of the open court recorded in the EPFL 1808 cadastre (way/15014, parcel 10410). Its persistence to 1846 is inferred from the quadrangular court on Austrian San Polo II lot 1300, beside lot 1299 and the passage. Combatti and Ettling show the surrounding block at a broader scale. The Austrian sheet’s four held-out checks give a local P90 of 8.73 m for the Frari–San Stin–Campo San Polo fit. This court lies outside the fit area, and its positional error is unknown. Surface level and finish are unknown.",
+          "it": "Perimetro in pianta della corte aperta rilevata nel catasto EPFL del 1808 (way/15014, mappale 10410). La sua permanenza fino al 1846 è inferita dalla corte quadrangolare del mappale 1300 nel foglio austriaco San Polo II, accanto al mappale 1299 e al passaggio. Combatti ed Ettling raffigurano l’isolato circostante a scala più ampia. I quattro punti di verifica indipendenti del foglio austriaco danno un P90 locale di 8,73 m per la georeferenziazione tra Frari, San Stin e Campo San Polo. La corte si trova fuori dall’area di calibrazione e il suo errore di posizione è ignoto. Quota e finitura della superficie restano da accertare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-10410-court",
+          "asve-san-polo-ii-10410-court",
+          "bpl-combatti-1846-10410-court",
+          "bpl-ettling-c1863-10410-court"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-san-polo-10410-court"
+        ]
+      }
+    }
+  ]
+}
