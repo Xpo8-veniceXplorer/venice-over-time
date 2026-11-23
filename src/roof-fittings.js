@@ -3,6 +3,7 @@ import {
   BoxGeometry, InstancedMesh, LatheGeometry, MathUtils, MeshStandardMaterial, Object3D, Vector2,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { dieciSaviChimney } from './dieci-savi-chimney.js'
 
 const { LngLat, MercatorCoordinate } = maplibregl
 
@@ -24,13 +25,7 @@ export const roofFittingsMinZoom = 16.5
 export const roofFittingsMaxDistance = 350
 
 /** @type {readonly RoofFittingPlacement[]} */
-export const rialtoRoofFittings = [
-  // Palazzo dei Dieci Savi, canal slope nearest the bridge. Gerda Arendt and
-  // kallerna show the flared stack in their 2024 photographs. Its horizontal
-  // position is registered against the AGEA 2012 aerial and the city wall tile.
-  { featureId: 'osm-20223010-54bfc881731a438c', kind: 'chimney', coordinate: [12.3355716, 45.4382119],
-    roofZ: 15.833, width: 1.15, depth: 0.96, height: 2.6, bearing: 46, editions: ['today'] },
-]
+export const rialtoRoofFittings = [dieciSaviChimney]
 
 function chimneyGeometry() {
   // The Dieci Savi fumaioli have square shafts and flared caps.

@@ -125,6 +125,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)
   }
+  const fitting = f.roofFitting
   return `<h3>${h(f.form[locale])}</h3>
     <p>${h(measured ? t.measured : f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
@@ -136,6 +137,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
     }).join('')}</dl>
     ${appearance}
+    ${fitting ? `<details data-roof-fitting-evidence><summary>${h(fitting.title[locale])}</summary>
+      <dl class="attribute-grades">${fitting.attributes.map(({ label, grade, note, sourceIds }) =>
+        `<div><dt>${h(label[locale])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary>
+        <p>${h(note[locale])}</p>${sourceIds.length ? `<ul>${sourceLinks(sourceIds, locale)}</ul>` : ''}</details></dd></div>`
+      ).join('')}</dl></details>` : ''}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
       `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`

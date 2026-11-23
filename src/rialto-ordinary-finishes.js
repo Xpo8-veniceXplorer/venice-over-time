@@ -1,3 +1,5 @@
+import { dieciSaviChimney } from './dieci-savi-chimney.js'
+
 // Same Rialto extent and dated house types as the close façade trial.
 export const rialtoFacadeBounds = { west: 12.3340, south: 45.4367, east: 12.3379, north: 45.4394 }
 export const rialtoFacadeEditions = { '1500': 0, c1729: 1, today: 7 }
@@ -15,6 +17,7 @@ const rialtoPiers = new Set([
 // Named forms in the massing extract. Use exact footprint IDs because an OSM
 // tile's numeric ID can also group unrelated buildings.
 const nonHouseWalls = new Set([
+  dieciSaviChimney.featureId,
   // San Giacomo di Rialto and San Giovanni Elemosinario
   'ctrn-2850018-d32e793499ca2ef0', 'osm-20223010-e052f24780c30191',
   'ctrn-2848329-510007c64ce778f7', 'osm-19269730-88496c0519f0da8e',

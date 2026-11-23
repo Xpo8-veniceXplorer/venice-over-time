@@ -58,8 +58,9 @@ def catalog(stream, boundaries):
     pier_ids = json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text())
     market_volumes = {item['properties']['id'] for item in market['features'] if item['properties']['height'] > 0}
     for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
-        # Authored volumes have mandatory reviews in the evidence register.
-        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids:
+        # Authored volumes and the Today Dieci Savi chimney have mandatory reviews.
+        dieci_savi_today = edition == 'today' and feature_id == 'osm-20223010-54bfc881731a438c'
+        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids or dieci_savi_today:
             continue
         if owner is None:
             unassigned[edition].append(feature_id)

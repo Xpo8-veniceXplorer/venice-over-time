@@ -4,6 +4,7 @@ import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+import { dieciSaviChimney } from './dieci-savi-chimney.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -20,7 +21,57 @@ const ordinaryNotes = [
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
 
-/** @param {string} eraId @param {string} id */
+const dieciSaviArea = 'san-polo'
+
+function dieciSaviEvidence() {
+  const { featureId, coordinate: [lon, lat], width, depth, height, bearing, roofZ } = dieciSaviChimney
+  const en = new Intl.NumberFormat('en', { maximumFractionDigits: 7 }).format
+  const it = new Intl.NumberFormat('it', { maximumFractionDigits: 7 }).format
+  const photos = ['dieci-savi-arendt-2024', 'dieci-savi-kallerna-2024']
+  const aerial = 'dieci-savi-agea-2012'
+  const record = entry(featureId, dieciSaviArea, 'present', bi('Palazzo dei Dieci Savi', 'Palazzo dei Dieci Savi'),
+    'CCDCDC', ['today'], bi(
+      'The supporting wall and roof use the atlas’s modern massing. The documented chimney stands on the canal-facing slope nearest the Rialto Bridge.',
+      'Il muro e il tetto di sostegno riprendono i volumi moderni dell’atlante. Il camino documentato si trova sulla falda verso il Canal Grande, vicino al ponte di Rialto.'), [])
+  record.attributes.appearance.note = bi('The finish and façade details of the supporting wall remain unresolved.',
+    'La finitura e i dettagli della facciata del muro di sostegno restano da verificare.')
+  return {
+    ...record,
+    sourceIds: [...record.sourceIds, ...photos, aerial],
+    roofFitting: {
+      title: bi('Bridge-end chimney evidence', 'Riscontri sul camino più vicino al ponte'),
+      attributes: [
+        {
+          label: bi('Visible form, colour and date', 'Forma, colore visibile e data'),
+          grade: 'B', sourceIds: photos,
+          note: bi(
+            'The September and December 2024 photographs show the same chimney with a square shaft, flared square head, narrow relief band and reddish buff finish.',
+            'Le fotografie di settembre e dicembre 2024 mostrano lo stesso camino con fusto quadrato, testa quadrata svasata, sottile fascia in rilievo e finitura ocra rossastra.'),
+        },
+        {
+          label: bi('Placement, dimensions and bearing', 'Posizione, dimensioni e orientamento'),
+          grade: 'C', sourceIds: [aerial, ...photos],
+          note: bi(
+            `The 2012 AGEA aerial and roof edge give an approximate centre at ${en(lon)}° E, ${en(lat)}° N. Model estimates are ${en(width)} m wide, ${en(depth)} m deep and ${en(height)} m high, with a bearing of ${bearing}° clockwise from north. The photos also inform estimates of the finish composition and flue interior.`,
+            `L’ortofoto AGEA del 2012 e il bordo del tetto indicano un centro approssimativo a ${it(lon)}° E, ${it(lat)}° N. Il modello stima ${it(width)} m di larghezza, ${it(depth)} m di profondità e ${it(height)} m di altezza, con un orientamento di ${bearing}° in senso orario da nord. Anche la composizione della finitura e l’interno della canna fumaria sono dedotti dalle immagini.`),
+        },
+        {
+          label: bi('Mounting elevation', 'Quota di appoggio'),
+          grade: 'D', sourceIds: [],
+          note: bi(
+            `Interpolation on the Today roof mesh in chunk 0_0 gives a mounting elevation of ${en(roofZ)} local m. The supporting atlas massing has a D wall-height grade.`,
+            `L’interpolazione sulla maglia del tetto dell’edizione Oggi nel settore 0_0 dà una quota di appoggio di ${it(roofZ)} m locali. L’altezza dei muri del volume dell’atlante è di grado D.`),
+        },
+      ],
+    },
+  }
+}
+
+/**
+ * @param {string} eraId
+ * @param {string} id
+ * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>>) | undefined}
+ */
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
@@ -66,6 +117,7 @@ export function featureEvidence(eraId, id) {
         'The 1808 parcel 14634 fixes the approximate courtyard opening. Austrian lot 1942 also shows an open court. The remaining wall and roof are schematic. The local alignment and 1846 height remain uncertain.',
         'Il mappale 14634 del 1808 indica la posizione approssimativa della corte. Anche il mappale austriaco 1942 mostra una corte aperta. I muri e il tetto circostanti sono schematici. Restano incerti l’allineamento locale e l’altezza nel 1846.'), [])
   }
+  if (id === dieciSaviChimney.featureId && dieciSaviChimney.editions.includes(eraId)) return dieciSaviEvidence()
   if (eraId === 'today' && id === 'osm-813451654') {
     const osm = 'fenice-osm-way'
     const agea = 'fenice-agea-2012'
@@ -160,15 +212,17 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
+      ? [dieciSaviChimney.featureId] : []
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
-      ...[...detailed, ...relatedRevisions, ...activeVolumes].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+      ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     return {
       area: name, areaId, eraId, extent, owner: name,
       ...areaReview(areaId, eraId),
-      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes], sourceIds,
+      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
       candidateSourceIds: [...candidateIds[index],
