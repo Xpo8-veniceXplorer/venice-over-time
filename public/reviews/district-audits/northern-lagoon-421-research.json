@@ -1,0 +1,136 @@
+{
+  "status": "corrections-required",
+  "note": {
+    "en": "The records support approximate markers for Roman remains at Altinum and late antique activity elsewhere in the northern lagoon. The research needs surveyed controls and elevations for the Altinum plan and a common excavation reference for the Sparesera timber structure and bank. The dates of individual phases, the extent of occupation and the fifth-century shoreline remain uncertain.",
+    "it": "Le fonti sostengono l’uso di indicatori approssimativi per i resti romani di Altino e per la frequentazione tardoantica in altri siti della laguna settentrionale. Occorrono punti di controllo rilevati e quote per la pianta di Altino, oltre a un riferimento di scavo comune per la struttura lignea e la sponda di Sparesera. Restano incerte la datazione delle singole fasi, l’estensione degli insediamenti e la linea di riva del V secolo."
+  },
+  "verifiedSources": [
+    {
+      "id": "site/altinum/altca3d-2023",
+      "record": "Delpozzo and Balletti, fig. 5",
+      "scope": "Geophysical Roman plan and integration method. The survey’s precision is separate from the atlas’s placement of approximate markers.",
+      "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023"
+    },
+    {
+      "id": "site/altinum/altinum-campo-rialto",
+      "record": "Campo Rialto excavation, discussion of levelling layers",
+      "scope": "At least 70 cm of levelling fill in exposed sections under two Roman houses. The authors tentatively assign it to the early Imperial period. This is a layer thickness.",
+      "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf"
+    },
+    {
+      "id": "site/altinum/altinum-waterways",
+      "record": "Paiano and Delpozzo, Altinum waterways",
+      "scope": "Roman waterways and reach-specific infilling. Evidence from one reach does not date the central alignment.",
+      "url": "https://hdl.handle.net/10278/5118007"
+    },
+    {
+      "id": "site/lio-piccolo/lio-cottica-2026",
+      "record": "Cottica et al., fig. 2 and §§2.3–2.4",
+      "scope": "Excavation orthophotoplans and cores. The local coastal ridge was emergent before a fourth- to fifth-century reorganization. The pins and proxy bank need a shared geographic reference.",
+      "url": "https://iris.unive.it/handle/10278/5101855"
+    },
+    {
+      "id": "site/torcello/housley-2004",
+      "record": "Housley et al., pp. 148–150",
+      "scope": "Roman tile walkway and fifth-century walls, with houses later. Supports sparse activity at area scale.",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf"
+    },
+    {
+      "id": "site/san-francesco-del-deserto/housley-2004",
+      "record": "Housley et al., pp. 144–148",
+      "scope": "Fourth- to sixth-century palisades and sondages. Site and timber levels are local finds with uncertain operating water elevation.",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf"
+    },
+    {
+      "id": "site/san-lorenzo-di-ammiana/ammiana-excavations",
+      "record": "Gelichi and Moine, fig. 1 and pp. 9–11; fuller phase account cited in Calaon, Torcello Scavata 2, p. 212",
+      "scope": "Excavated area and possible Roman villa. The full phase report was unavailable in the retained preview.",
+      "url": "https://iris.unive.it/handle/10278/40762"
+    },
+    {
+      "id": "landscape/north2025",
+      "record": "Beltrame et al., p. 2, §§2.1–2.2 and n. 3",
+      "scope": "Regional submerged evidence and local settings with differing vertical references. No quantitative north–central offset for 421 follows.",
+      "url": "https://doi.org/10.1002/arp.70004"
+    }
+  ],
+  "gaps": [
+    "The Altinum plan registration trial has a 58.2 m held-out residual on a modern ditch bend and no accepted surveyed archaeological controls. The atlas has eight approximate Altinum locators and no accepted grade C elevations for them.",
+    "The separate Sparesera schematic bank and timber marker are 33.51 m apart at the pin. The timber marker lies on the working scenario’s mudflat cell. The Roman timber activity, subsequent transgression and Rigà submerged features require distinct records.",
+    "Altinum’s late church phase needs the excavation plan and report. The possible Ammiana villa and Torcello walls support period activity, with exact 421 occupation unresolved. The palaeoshore and site elevations remain provisional."
+  ],
+  "acquisitions": [
+    {
+      "action": "Ask the AltCA3D team and Soprintendenza for reference vectors, CRS, section elevations and redistribution terms. Obtain independent gate, church and trench controls and report held-out residuals. Ask Ca’ Foscari for the 2025–2026 church phasing and surveyed plan.",
+      "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023"
+    },
+    {
+      "action": "Register Sparesera’s published fig. 2 orthophotoplan and fig. 3 sections on shared survey control with the excavators. Compare its cores and benchmark with the San Francesco sections and independently dated local index points before moving the bank or assigning a height.",
+      "url": "https://iris.unive.it/handle/10278/5101855"
+    },
+    {
+      "action": "Acquire the complete Gelichi and Moine excavation report and Torcello trench plans and sections. Check the early walls against the later port sequence before dating individual outlines.",
+      "url": "https://iris.unive.it/handle/10278/40762"
+    }
+  ],
+  "stage": "research",
+  "areaId": "northern-lagoon",
+  "eraId": "421",
+  "sourceCommit": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "reviewer": "Atlas research review R421",
+  "date": "2026-11-23",
+  "scopeInventory": {
+    "siteFeatureIds": [
+      "altinum-city-wall",
+      "altinum-forum",
+      "altinum-theatre",
+      "altinum-odeon",
+      "altinum-amphitheatre",
+      "altinum-canal-alignment",
+      "altinum-harbour-gate",
+      "altinum-episcopal-church-site",
+      "torcello-late-roman-occupation",
+      "lio-piccolo-timber-building",
+      "ammiana-late-roman-villa",
+      "san-francesco-north-bank-palisades"
+    ],
+    "terrainFeatureIds": [
+      "421-altinum-1",
+      "421-ammiana-1",
+      "421-ammiana-motta-1",
+      "421-costanziaco-1",
+      "421-costanziaco-la-cura-1",
+      "421-east-barrier-1",
+      "421-lagoon-1",
+      "421-lagoon-2",
+      "421-lagoon-3",
+      "421-lagoon-4",
+      "421-lagoon-5",
+      "421-landward-marsh-1",
+      "421-landward-marsh-2",
+      "421-landward-marsh-3",
+      "421-lio-piccolo-bank-1",
+      "421-mainland-1",
+      "421-murano-flats-1",
+      "421-northern-margin-1",
+      "421-san-francesco-bank-1",
+      "421-san-francesco-marsh-1",
+      "421-sant-erasmo-1",
+      "421-sant-erasmo-2",
+      "421-sant-erasmo-inlet-1",
+      "421-sant-erasmo-inlet-2",
+      "421-sile-inflow-1",
+      "421-torcello-channel-1",
+      "421-torcello-delta-1",
+      "421-torcello-delta-2",
+      "421-torcello-port-1",
+      "421-torcello-shore-1",
+      "421-treporti-flats-1"
+    ],
+    "seaLevelScenariosMZMPS": {
+      "low": -2.2,
+      "working": -1.8,
+      "high": -1.3
+    }
+  }
+}
