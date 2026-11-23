@@ -26,6 +26,22 @@
       "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
       "rights": "Excavation team findings cited in a published report. Used for location description, dimensions and chronology."
     },
+    "aquileia-early-halls": {
+      "title": "Sergio Tavano, La basilica patriarcale, pp. 195–196",
+      "url": "https://openstarts.units.it/server/api/core/bitstreams/3ddaefb4-3cc5-43f8-b2b1-89afdc36c453/content",
+      "rights": "Cited for the stated dimensions and roof supports of the Aquileia halls."
+    },
+    "aquileia-timber-roof": {
+      "title": "Sara Favero, I mosaici teodoriani della Basilica di Aquileia, p. 19, citing Novello et al. 2013, p. 146",
+      "url": "https://thesis.unipd.it/handle/20.500.12608/90695",
+      "rights": "Cited for the published timber-truss interpretation and reconstructed height range."
+    },
+    "porec-exterior-gable": {
+      "title": "Aquamunda, Exterior gable of the Euphrasian Basilica, Poreč (2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Atrium_Euphrasius-Basilika.jpg",
+      "rights": "CC BY 4.0 photograph. Cited as a comparison for the visible gable form. The atlas uses independently authored geometry.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
     "altinum-campo-rialto": {
       "title": "Delpozzo, Paiano and Sperti, Excavation of a residential quarter at Campo Rialto (2023)",
       "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf",
@@ -633,24 +649,28 @@
         ],
         "kind": "building",
         "height": 7,
+        "roofRise": 3,
         "label": {
           "en": "Altinum · Episcopal church",
           "it": "Altino · Chiesa episcopale"
         },
         "note": {
-          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall. The c. 540 model uses these dimensions and an approximate centre at the Via Sant’Eliodoro crossing. The height is interpretive and the roof form is unresolved.",
-          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est. Il modello del 540 circa usa queste dimensioni e un centro approssimativo nel punto in cui passa via Sant’Eliodoro. L’altezza è ipotetica e la forma della copertura resta incerta."
+          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall. The c. 540 model uses these dimensions and an approximate centre at the Via Sant’Eliodoro crossing. The excavators compare its apse-less plan to Aquileia. Comparable timber-roofed halls at Aquileia and the exterior gable at Poreč inform the inferred two-pitched roof. The 7 m eaves and 3 m roof rise are illustrative.",
+          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est. Il modello del 540 circa usa queste dimensioni e un centro approssimativo nel punto in cui passa via Sant’Eliodoro. Gli scavatori accostano la pianta senza abside a quelle di Aquileia. Le aule con copertura lignea di Aquileia e il frontone della basilica di Parenzo suggeriscono un tetto a due falde. I 7 m alla gronda e i 3 m dalla gronda al colmo sono indicativi."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "C",
-          "roof": "D",
+          "roof": "C",
           "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
           "altinum-late-church",
+          "aquileia-early-halls",
+          "aquileia-timber-roof",
+          "porec-exterior-gable",
           "osm-altino"
         ],
         "site": "altinum"

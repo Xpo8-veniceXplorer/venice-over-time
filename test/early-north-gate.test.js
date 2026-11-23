@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { Box3 } from 'three'
 import north from '../data/early-north.json' with { type: 'json' }
+import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 
 function visibleFeature(id, era) {
@@ -64,6 +66,30 @@ test('the episcopal hall is a volume only in c. 540', () => {
   const former = visibleFeature('altinum-episcopal-spoliation', 'c700')
   assert.deepEqual(former.geometry, first.geometry)
   assert.deepEqual(former.properties.eras, ['c700'])
+})
+
+test('the inferred episcopal gable fits the c. 540 hall and appears only in that edition', () => {
+  for (const era of ['421', 'c700', 'c840', 'c1200', 'c1346']) {
+    assert.deepEqual(earlyAltinumLandmarks(earlySiteFeatures(era).features), [])
+  }
+  const { properties, sources } = earlySiteRecord('altinum-episcopal-church', 'c540')
+  assert.equal(properties.grades.roof, 'C')
+  assert.ok(properties.sourceIds.includes('aquileia-early-halls'))
+  assert.ok(properties.sourceIds.includes('aquileia-timber-roof'))
+  assert.equal(sources['porec-exterior-gable'].licenseUrl, 'https://creativecommons.org/licenses/by/4.0/')
+  const [gable] = earlyAltinumLandmarks(earlySiteFeatures('c540').features)
+  assert.equal(gable.id, properties.id)
+  assert.equal(gable.bearing, 90)
+  assert.ok(Math.abs(gable.coordinate[0] - 12.39982) < 1e-8)
+  assert.ok(Math.abs(gable.coordinate[1] - 45.54632) < 1e-8)
+  for (const overview of [true, false]) {
+    const model = gable.build(overview)
+    const bounds = new Box3().setFromObject(model)
+    assert.ok(Math.abs(bounds.max.x - bounds.min.x - 20) < 0.1)
+    assert.ok(Math.abs(bounds.max.y - bounds.min.y - 30) < 0.1)
+    assert.equal(bounds.min.z, 7)
+    assert.equal(bounds.max.z, 10)
+  }
 })
 
 test('the north packet uses generalized locations for Campo Rialto and Sparesera', () => {

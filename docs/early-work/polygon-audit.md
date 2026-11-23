@@ -11,7 +11,7 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | Edition | Site records / polygon parts | Alternative site records | Site records with D | Terrain polygons | Working channel / mudflat / marsh / land | Scenario-sensitive cells / area |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | 421 · legendary | 12 / 12 | 0 | 12 | 56 | 14 / 18 / 8 / 16 | 37 / 147.46 km² |
-| c. 540 | 15 / 17 | 0 | 14 | 60 | 15 / 18 / 16 / 11 | 39 / 145.02 km² |
+| c. 540 | 15 / 17 | 0 | 13 | 60 | 15 / 18 / 16 / 11 | 39 / 145.02 km² |
 | c. 700 | 10 / 12 | 0 | 8 | 59 | 15 / 14 / 13 / 17 | 38 / 145.02 km² |
 | c. 840 | 17 / 21 | 5 | 7 | 61 | 17 / 17 / 6 / 21 | 34 / 143.90 km² |
 

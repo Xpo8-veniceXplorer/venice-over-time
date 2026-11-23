@@ -256,15 +256,15 @@ async function renderMap() {
       }
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
-      const ducal = city && !state.terrainReference && ['c840', 'c1200', 'c1346'].includes(era.id)
-      if (!geography || (early && !earlyRenderer) || (legacyCity && !reconstruction) || (ducal && !earlyReconstruction)) {
+      const earlyDetails = city && !state.terrainReference && ['c540', 'c840', 'c1200', 'c1346'].includes(era.id)
+      if (!geography || (early && !earlyRenderer) || (legacyCity && !reconstruction) || (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([
           geography ?? import('./geography.js').then(module => (geography = module)),
           early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
           legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
-          ducal && (earlyReconstruction ?? import('./early-reconstruction.js').then(module => (earlyReconstruction = module))),
+          earlyDetails && (earlyReconstruction ?? import('./early-reconstruction.js').then(module => (earlyReconstruction = module))),
         ])
         if (currentRevision !== revision) return
       }
@@ -272,7 +272,7 @@ async function renderMap() {
         earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
         createEngravingLayer: legacyCity ? reconstruction.createEngravingLayer
-          : ducal ? earlyReconstruction.createEngravingLayer : undefined,
+          : earlyDetails ? earlyReconstruction.createEngravingLayer : undefined,
       }
       if (map) {
         map.update(state, era, visiblePlaces, renderers)
