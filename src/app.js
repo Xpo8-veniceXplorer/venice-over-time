@@ -474,13 +474,10 @@ infoControl.addEventListener('submit', async (event) => {
   if (form.id === 'trace-form') {
     const feature = (await loadTraceRecord()).find(f => f.id === fields.get('feature'))
     if (!feature) return
-    const [w,s,e,n] = feature.bounds
-    const center = [(w + e) / 2, (s + n) / 2]
-    const place = nearestPlace(center)
+    const camera = map?.traceCamera(feature.bounds)
+    if (!camera) return
     state.inspection = 'tracings'
-    const span = Math.max(e - w, (n - s) / 0.7, .001)
-    const zoom = Math.max(13, Math.min(17.4, Math.log2(240 / span)))
-    showApproach(place, 'route', {center, pitch:40, bearing:0, zoom})
+    showApproach(nearestPlace(camera.center), 'route', camera)
     return
   }
   if (form.id === 'route-form') {

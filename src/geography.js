@@ -118,6 +118,7 @@ export function mountMap(
   }
   if (cityLayers) {
     host.setAttribute('aria-busy', 'true')
+    primary.on('movestart', () => host.setAttribute('aria-busy', 'true'))
     primary.on('style.load', () => {
       if (!['cadastre','tracings'].includes(inspection) && !primary.getLayer('reconstruction-engraving')) {
         try {
@@ -332,6 +333,11 @@ export function mountMap(
       status()
     },
     move: (next) => primary.jumpTo(next),
+    traceCamera(bounds) {
+      const padding = Math.min(48, Math.min(host.clientWidth, host.clientHeight) * 0.1)
+      const fit = primary.cameraForBounds(bounds, { padding, maxZoom: 17.4 })
+      if (fit) return { center: maplibregl.LngLat.convert(fit.center).toArray(), zoom: fit.zoom, pitch: 0, bearing: 0 }
+    },
     control(action) {
       const c = camera()
       const changes = {

@@ -6,7 +6,7 @@ import { reviewRoute } from './review-cameras.js'
 
 const words = {
   en: {
-    tracings: 'Period tracings', traceNote: 'Preliminary outlines traced from dated sources. Select a shape to inspect it.',
+    tracings: 'Period tracings', traceNote: 'Select a traced outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
     sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     inventory: 'Download the 56 area–edition records',
@@ -27,7 +27,7 @@ const words = {
     reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
   },
   it: {
-    tracings: 'Tracciati storici', traceNote: 'Sagome preliminari ricavate da fonti datate. Seleziona una forma per esaminarla.',
+    tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
     sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     inventory: 'Scarica le 56 schede zona–edizione',
