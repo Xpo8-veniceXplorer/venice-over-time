@@ -1,4 +1,18 @@
 {
+  "giudecca.json": {
+    "sha256": "3ba23ba4ce7851709efa816d0a40330aa0415250160f3c412b7adce329932089",
+    "geometrySources": {
+      "de-barbari-1500": "CC0 1.0",
+      "ughi-c1729": "No known restrictions",
+      "bpl-1846": "No known restrictions",
+      "ettling-c1863": "No known restrictions",
+      "wagner-debes-c1886": "No known restrictions",
+      "baedeker-1913": "Public domain",
+      "landsat-1997": "Public domain",
+      "osm-giudecca-controls": "ODbL 1.0",
+      "osm-sacca-fisola": "ODbL 1.0"
+    }
+  },
   "rialto-san-marco.json": {
     "sha256": "cecde4d43818059d29d7cdcf413195f2cf4bb6e10f43ee51e242b430d2da1c8d",
     "geometrySources": {
