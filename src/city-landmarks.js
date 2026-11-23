@@ -2,6 +2,7 @@ import { editions } from './catalog.js'
 import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
 import { redentore, salute, sanStae } from './landmark-churches.js'
 import { fondaco } from './landmark-fondaco.js'
+import { scalziDefinition } from './landmark-scalzi.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
 
@@ -171,6 +172,8 @@ export function landmarkDefinitions(eraId) {
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, build: overview => redentore(overview) })
   if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview) })
   if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })
+  const scalzi = scalziDefinition(year)
+  if (scalzi) landmarks.push(scalzi)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   return landmarks
 }

@@ -10,6 +10,26 @@ addReference('carpaccio-rialto', 'Miracolo della reliquia della Santa Croce al p
     limits: bi('The boarded shop range and piles are visible in perspective. Stall depth, structural spacing and deck height are estimated.', 'La prospettiva mostra le botteghe rivestite di tavole e le palificate. Profondità delle botteghe, interassi e altezza del piano di calpestio sono stimati.'),
   })
 
+addReference('scalzi-iron-photo', 'Ponte degli Scalzi · Neville’s bridge', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Scalzi_Neville_1858.jpg', {
+    acquisition: 'inspected', limits: bi('The photograph shows a flat lattice-sided span, masonry supports and stairs. The exposure date and structural dimensions are uncertain.', 'La fotografia mostra una campata rettilinea con fiancate a traliccio, sostegni in muratura e scale. Data dello scatto e dimensioni strutturali incerte.'),
+  })
+addReference('scalzi-both-bridges', 'I due ponti degli Scalzi', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Scalzi_1934.jpg', {
+    acquisition: 'inspected', depiction: bi('Both crossings in 1934', 'Entrambi gli attraversamenti nel 1934'),
+    limits: bi('The iron bridge is on the station side of the stone replacement. The oblique view gives a relative position, with the exact offset and landing coordinates estimated.', 'Il ponte in ferro è sul lato della stazione rispetto al ponte in pietra. La veduta obliqua documenta la posizione relativa. Distanza esatta e coordinate degli approdi sono stimate.'),
+  })
+addReference('scalzi-stone-span', 'Arch bridges: Design, construction, perception', 'Università di Trento',
+  'https://hdl.handle.net/11572/367845', {
+    acquisition: 'inspected', record: 'Stefania Palaoro · p. 130, fig. 3.45c',
+    limits: bi('The caption gives a 40 m span. The model estimates the arch rise, section and heights above the waterline.', 'La didascalia indica una luce di 40 m. Freccia, sezione e quote sopra il livello dell’acqua sono stimate nel modello.'),
+  })
+addReference('scalzi-stone-photo', 'Ponte degli Scalzi · balaustra e gradini', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Ponte_degli_Scalzi_Venezia_07_2017_4297.jpg', {
+    acquisition: 'inspected', depiction: bi('2017', '2017'),
+    limits: bi('Shows the Istrian-stone arch, open balustrade and widened quay stairs. The model simplifies the masonry joints, balusters and lower steps.', 'Mostra l’arcata in pietra d’Istria, la balaustra traforata e le scale allargate in riva. Il modello semplifica giunti della pietra, balaustri e gradini inferiori.'),
+  })
+
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
     form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
@@ -58,6 +78,11 @@ export const sites = {
     form(0, 'absent', 'Open channel before the fourth crossing', 'Canale aperto prima del quarto ponte', 'CCCCCC'),
     form(7, 'present', 'Fourth Grand Canal crossing', 'Quarto ponte sul Canal Grande', 'CCCCCC'),
   ], bi('The modern deck width and surface treatment are simplified.', 'La larghezza dell’impalcato e il trattamento delle superfici moderne sono semplificati.')),
+  'ponte-degli-scalzi': civil('cannaregio', [
+    form(0, 'absent', 'Open canal before the first crossing', 'Canale aperto prima del primo attraversamento', 'CCCCBB', ['1846']),
+    form(3, 'present', 'Neville’s low iron lattice bridge', 'Ponte ribassato in ferro a traliccio di Neville', 'CCCCBB', ['scalzi-iron-photo', 'scalzi-both-bridges', 'c1886', '1913']),
+    form(6, 'present', 'Miozzi’s single Istrian-stone arch', 'Arcata unica in pietra d’Istria di Miozzi', 'BBCCBB', ['scalzi-stone-span', 'scalzi-both-bridges', 'scalzi-stone-photo']),
+  ], bi('The 1858 opening supports the c. 1863 edition. The crossing mark in Ettling is unclear. The 1934 photograph places Neville’s bridge closer to the station. Its offset, deck width, supports and stair details are estimated. Miozzi’s 40 m span and mapped plan guide the stone model. Its arch rise, quay levels, steps and ornament are approximate.', 'L’apertura del 1858 attesta la presenza nell’edizione del 1863 circa. Il segno del passaggio nella pianta di Ettling è ambiguo. La foto del 1934 colloca il ponte di Neville più vicino alla stazione. Distanza tra gli assi, larghezza dell’impalcato, sostegni e dettagli delle scale sono stimati. La luce di 40 m e la pianta attuale guidano il modello di Miozzi. Freccia, quote delle rive, gradini e ornamenti sono approssimativi.')),
 }
 
 export const detailedSiteIds = Object.keys(sites).slice(0, 8)

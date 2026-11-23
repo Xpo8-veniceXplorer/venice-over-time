@@ -1020,6 +1020,49 @@
     ]
   },
   {
+    "id": "ponte-degli-scalzi",
+    "name": "Ponte degli Scalzi",
+    "aliases": [
+      "Ponte della Ferrovia",
+      "Ponte della Stazione",
+      "Scalzi Bridge"
+    ],
+    "district": "Cannaregio / Santa Croce",
+    "coordinate": [
+      12.32273,
+      45.441146
+    ],
+    "coordinateSource": "https://www.openstreetmap.org/way/556558558/history/14",
+    "observations": [
+      {
+        "year": 1858,
+        "title": {
+          "en": "The first station crossing",
+          "it": "Il primo ponte della stazione"
+        },
+        "text": {
+          "en": "Alfred Neville’s low cast-iron bridge opened to link the railway station bank with Santa Croce.",
+          "it": "Il ponte ribassato in ghisa di Alfred Neville aprì per collegare la riva della stazione ferroviaria a Santa Croce."
+        },
+        "source": "Alessia Rosada and Carlos Travaini · Canal Grande di Venezia",
+        "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"
+      },
+      {
+        "year": 1934,
+        "title": {
+          "en": "Miozzi’s stone arch opens",
+          "it": "Apre l’arcata in pietra di Miozzi"
+        },
+        "text": {
+          "en": "Eugenio Miozzi’s single Istrian-stone arch opened on 28 October, replacing the iron bridge.",
+          "it": "Il 28 ottobre fu inaugurata l’arcata unica in pietra d’Istria di Eugenio Miozzi, che sostituì il ponte in ferro."
+        },
+        "source": "Alessia Rosada and Carlos Travaini · Canal Grande di Venezia",
+        "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"
+      }
+    ]
+  },
+  {
     "id": "santa-lucia",
     "name": "Stazione di Venezia Santa Lucia",
     "aliases": [
