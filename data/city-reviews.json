@@ -46,5 +46,17 @@
       },
       "record": "/reviews/district-audits/castello-1846.json"
     }
+  },
+  "san-marco/1846": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 6799dc14",
+      "date": "2026-11-23",
+      "note": {
+        "en": "All 117 sampled parcels lack evidence for their full outline and continuity in 1846. At Riva del Ferro, three local checks give a P90 of 3.94 m. On San Marco IV, four checks outside the control area give 12.44 m. The Colonne tracing follows two reaches of the former canal, with a gap between them. Both mouths are approximate.",
+        "it": "Per tutte le 117 particelle campionate restano da verificare la sagoma completa e la continuità nel 1846. A Riva del Ferro tre riscontri locali danno un P90 di 3,94 m. Sul foglio San Marco IV quattro punti di verifica esterni all’area di controllo danno un P90 di 12,44 m. Il tracciato delle Colonne segue due tratti dell’ex rio, separati da un’interruzione. Entrambi gli sbocchi sono approssimativi."
+      },
+      "record": "/reviews/district-audits/san-marco-1846.json"
+    }
   }
 }
