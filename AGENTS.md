@@ -8,4 +8,5 @@ When working through a plan or backlog, such as [the citywide plan](docs/citywid
 - No two agents edit the same file. Give each agent its own files or its own worktree. Only the coordinating thread edits shared registries such as `data/tracing-publication.json`, and it does the merging.
 - Split verification and review work by district and hand it to agents too, instead of running it in the coordinating thread.
 - Put the running count in every progress update.
-- Specialist approvals, native Italian sign-off, archive permissions and physical device runs need people. Record them as open and keep the agents on everything else.
+- No work waits for a human specialist. Build each district–edition once its research is adequate (see the plan's Research before modeling), and have an agent that did not produce it run the independent review. Record any human specialist's review alongside when one exists.
+- Archive permissions and physical device runs still need people. Record them as open and keep the agents on everything else.
