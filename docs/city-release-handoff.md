@@ -8,6 +8,22 @@ The fixed draw `source-verification-8058ed684a30-1` contains **2,788 ordinary sa
 
 The fixed-camera plan calls for **384 images**. The city portion has 192 landmark approaches, 112 district views and three Santa Chiara trace details. The 77 early views include area overviews and boundaries, the 421 water scenarios, and matched Altinum, Torcello and ducal basin comparisons, including the four c. 840 San Marco readings. Record the completed capture count and manifest version from the actual dossier run. [Capture plan and generator](../scripts/review-cameras.mjs) · [Camera tests](../test/early-review-cameras.test.js)
 
+### Period tracing coverage
+
+At revision `547b5b9`, the seven district layers contain 294 distinct tracings. A feature spanning two editions counts in each edition column, giving 312 appearances across the 56 rows. A single outline can represent a whole island or a single roof range. The measured extent report gives the area covered by each district’s tracings and the area still without any tracing. [Publication registry](../data/tracing-publication.json) · [Measured extents](../public/reviews/traced-extents.json)
+
+| District | Distinct tracings | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cannaregio | 19 | 3 | 5 | 3 | 3 | 2 | 2 | 2 | 4 |
+| Castello | 46 | 2 | 7 | 5 | 5 | 7 | 8 | 4 | 8 |
+| Dorsoduro | 62 | 15 | 7 | 8 | 7 | 5 | 5 | 7 | 8 |
+| San Marco | 35 | 2 | 9 | 9 | 7 | 6 | 6 | 4 | 5 |
+| San Polo | 69 | 4 | 11 | 9 | 8 | 5 | 7 | 8 | 17 |
+| Santa Croce | 26 | 2 | 5 | 2 | 3 | 2 | 2 | 4 | 6 |
+| Giudecca | 37 | 3 | 3 | 3 | 3 | 4 | 6 | 6 | 9 |
+
+In c. 1863 the Santa Croce layer locates the western Rio di Sant’Andrea from Ettling’s plan. Its three held-out checks differ by 6–14 m, comparable to the depicted canal width. In 1997 the new Castello, Dorsoduro, San Marco and Santa Croce records compare roof groups across aerial mosaics. Their modern footprints are approximate and their historical heights remain unresolved. [Rio di Sant’Andrea](../data/district-work/santa-croce-rio-sant-andrea-c1863.json) · [Dorsoduro roof group](../data/district-work/dorsoduro-1997-ordinary.json)
+
 ### Fourteen-edition mobile emulation — 23 November 2026
 
 The production build at Git revision `842f2d8195487f9ea25842e8e0d9a0e77c89906c` and collection `900fa93b257c1b3bd3fa049b461e3b4bfe7b79f2d47e4fee37b0adc27bd1c9e6` completed 21 checks across seven scenes, with three fresh browser contexts per scene. Headless Chrome 157.0.8103.79 ran on an Apple M4 Pro with a 390 × 844 touch viewport, DPR 2, 4× CPU slowdown, 40 ms latency, 10 Mbit/s down and 2 Mbit/s up. Every run exceeded 30 fps in emulation. The report and raw measurements are retained in the workpapers at `wave2/fourteen-performance/report.md` and `measurements.json`.
