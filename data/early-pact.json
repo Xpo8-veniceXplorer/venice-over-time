@@ -1,0 +1,369 @@
+{
+  "era": "c840",
+  "sources": {
+    "pactum-lotharii-840": {
+      "title": "Josip Banić (ed.) · Pactum Lotharii (840), Fontes Istrie medievalis 2, 840_PL",
+      "url": "https://fontesistrie.eu/840_PL",
+      "rights": "Citation and historical place names only. The edition site is CC BY-NC 4.0."
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti · Insediamenti e «populi» (1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "gelichi-ferri-moine-2017": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine · Venezia e la laguna tra IX e X secolo (2017), pp. 95–96 and 100–106",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "rights": "Citation only. The publisher restricts redistribution of the PDF."
+    },
+    "history-walks-pact-localities": {
+      "title": "History Walks Venice · Pactum Lotharii (840), translation and locality map",
+      "url": "https://historywalksvenice.com/translation/pactum-lotharii-840/",
+      "rights": "Citation and generalized locality anchors only."
+    }
+  },
+  "places": [
+    {
+      "id": "rivoalto",
+      "latin": "Rivoalti",
+      "status": "placed",
+      "coordinates": [12.3359, 45.438],
+      "label": {
+        "en": "Rivoalto",
+        "it": "Rivoalto"
+      },
+      "note": {
+        "en": "The name refers to the inhabited islands of Rivoalto. The label is anchored near the modern Rialto crossing.",
+        "it": "Il nome indica le isole abitate di Rivoalto. L’etichetta si colloca nei pressi dell’attuale attraversamento di Rialto."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992"
+      ]
+    },
+    {
+      "id": "olivolo",
+      "latin": "castri Olivoli",
+      "status": "placed",
+      "coordinates": [12.3592, 45.4344],
+      "label": {
+        "en": "Castle of Olivolo",
+        "it": "Castello di Olivolo"
+      },
+      "note": {
+        "en": "The pact names the castle’s inhabitants. The label marks the known island of San Pietro di Castello. The castle’s position within the island is unresolved.",
+        "it": "Il patto nomina gli abitanti del castello. L’etichetta indica l’isola di San Pietro di Castello. La posizione del castello sull’isola resta incerta."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "gelichi-ferri-moine-2017"
+      ]
+    },
+    {
+      "id": "murano",
+      "latin": "Amorianis",
+      "status": "placed",
+      "coordinates": [12.3536, 45.4575],
+      "label": {
+        "en": "Murano",
+        "it": "Murano"
+      },
+      "note": {
+        "en": "The historic community corresponds to the islands of Murano. The label marks the island group.",
+        "it": "La comunità storica corrisponde alle isole di Murano. L’etichetta indica il gruppo di isole."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "metamauco",
+      "latin": "Madamauci",
+      "status": "unlocated",
+      "coordinates": null,
+      "label": {
+        "en": "Metamauco",
+        "it": "Metamauco"
+      },
+      "note": {
+        "en": "The pact names old Metamauco. Later accounts place the ducal seat there before its transfer to Rivoalto around 811. Proposed locations include the Lido shore and several sites along the old Medoacus. The settlement has yet to be securely located.",
+        "it": "Il patto nomina l’antica Metamauco. Le cronache successive vi collocano la sede ducale prima del trasferimento a Rivoalto intorno all’811. Tra le ipotesi figurano la costa del Lido e più siti lungo l’antico Medoacus. L’ubicazione dell’abitato resta incerta."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "gelichi-ferri-moine-2017"
+      ]
+    },
+    {
+      "id": "albiola",
+      "latin": "Albiole",
+      "status": "unlocated",
+      "coordinates": null,
+      "label": {
+        "en": "Albiola",
+        "it": "Albiola"
+      },
+      "note": {
+        "en": "Alberoni and the Pellestrina area have both been proposed. The exact site is unresolved.",
+        "it": "Sono stati proposti sia Alberoni sia la zona di Pellestrina. Il sito esatto resta incerto."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "gelichi-ferri-moine-2017",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "chioggia",
+      "latin": "Clugie",
+      "status": "placed",
+      "coordinates": [12.2791, 45.2201],
+      "label": {
+        "en": "Chioggia",
+        "it": "Chioggia"
+      },
+      "note": {
+        "en": "The label marks the modern town, south of the c. 840 scene.",
+        "it": "L’etichetta indica la città attuale, a sud della scena del c. 840."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "brondolo",
+      "latin": "Brunduli",
+      "status": "placed",
+      "coordinates": [12.2843, 45.1948],
+      "label": {
+        "en": "Brondolo",
+        "it": "Brondolo"
+      },
+      "note": {
+        "en": "The label marks the modern locality south of Chioggia. The extent of the early settlement is unknown.",
+        "it": "L’etichetta indica la località attuale a sud di Chioggia. L’estensione dell’abitato altomedievale è ignota."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "fossone",
+      "latin": "Fossiones",
+      "status": "unlocated",
+      "coordinates": null,
+      "label": {
+        "en": "Fossone",
+        "it": "Fossone"
+      },
+      "note": {
+        "en": "The former settlement is associated with the Adige estuary. Its precise site is unresolved.",
+        "it": "L’antico abitato è associato alla foce dell’Adige. La sua posizione esatta resta incerta."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "loreo",
+      "latin": "Laureti",
+      "status": "placed",
+      "coordinates": [12.1894, 45.0619],
+      "label": {
+        "en": "Loreo",
+        "it": "Loreo"
+      },
+      "note": {
+        "en": "The label uses the modern locality in the Po delta, south of the c. 840 scene.",
+        "it": "L’etichetta indica la località attuale nel delta del Po, a sud della scena del c. 840."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "torcello",
+      "latin": "Torcelli",
+      "status": "placed",
+      "coordinates": [12.4193, 45.4982],
+      "label": {
+        "en": "Torcello",
+        "it": "Torcello"
+      },
+      "note": {
+        "en": "The label is anchored at the cathedral area on the known island.",
+        "it": "L’etichetta si colloca presso la cattedrale, sull’isola identificata."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "ammiana",
+      "latin": "Amianarum",
+      "status": "placed",
+      "coordinates": [12.45, 45.51],
+      "label": {
+        "en": "Ammiana",
+        "it": "Ammiana"
+      },
+      "note": {
+        "en": "Excavation identifies San Lorenzo di Ammiana in the northern lagoon. The label marks the wider area of the former settlement group.",
+        "it": "Gli scavi individuano San Lorenzo di Ammiana nella laguna nord. L’etichetta indica l’area più ampia dell’antico gruppo di insediamenti."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "gelichi-ferri-moine-2017",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "burano",
+      "latin": "Buriani",
+      "status": "placed",
+      "coordinates": [12.4175, 45.4858],
+      "label": {
+        "en": "Burano",
+        "it": "Burano"
+      },
+      "note": {
+        "en": "The label marks the modern island south of Torcello.",
+        "it": "L’etichetta indica l’isola attuale a sud di Torcello."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "cittanova",
+      "latin": "Civitatis Nove",
+      "status": "placed",
+      "coordinates": [12.6586, 45.6383],
+      "label": {
+        "en": "Civitas Nova · Cittanova",
+        "it": "Civitas Nova · Cittanova"
+      },
+      "note": {
+        "en": "The historical centre is associated with the Cittanova area in Eraclea. The label is anchored near the modern hamlet, beyond the c. 840 scene.",
+        "it": "Il centro storico è associato alla zona di Cittanova, nel comune di Eraclea. L’etichetta si colloca presso la frazione attuale, oltre i limiti della scena del c. 840."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "gelichi-ferri-moine-2017"
+      ]
+    },
+    {
+      "id": "fines",
+      "latin": "Fines",
+      "status": "unlocated",
+      "coordinates": null,
+      "label": {
+        "en": "Fines",
+        "it": "Fine"
+      },
+      "note": {
+        "en": "Castagnetti places Fine in the Eraclea marshes. Its precise site remains unresolved.",
+        "it": "Castagnetti colloca Fine nella palude eracleese. La posizione esatta resta incerta."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992"
+      ]
+    },
+    {
+      "id": "equilo",
+      "latin": "Equili",
+      "status": "placed",
+      "coordinates": [12.6383, 45.5367],
+      "label": {
+        "en": "Equilo · Jesolo",
+        "it": "Equilo · Jesolo"
+      },
+      "note": {
+        "en": "Equilo is identified with Jesolo. The label uses modern Jesolo as an approximate anchor beyond the scene.",
+        "it": "Equilo è identificata con Jesolo. L’etichetta usa la Jesolo attuale come riferimento approssimativo oltre i limiti della scena."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "gelichi-ferri-moine-2017"
+      ]
+    },
+    {
+      "id": "caorle",
+      "latin": "Caprularum",
+      "status": "placed",
+      "coordinates": [12.8893, 45.5992],
+      "label": {
+        "en": "Caorle",
+        "it": "Caorle"
+      },
+      "note": {
+        "en": "The label marks the modern town beyond the eastern edge of the scene.",
+        "it": "L’etichetta indica la città attuale oltre il limite orientale della scena."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "grado",
+      "latin": "Gradus",
+      "status": "placed",
+      "coordinates": [13.3853, 45.6763],
+      "label": {
+        "en": "Grado",
+        "it": "Grado"
+      },
+      "note": {
+        "en": "The label marks the modern town beyond the eastern edge of the scene.",
+        "it": "L’etichetta indica la città attuale oltre il limite orientale della scena."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    },
+    {
+      "id": "cavarzere",
+      "latin": "Caput Argelis",
+      "status": "placed",
+      "coordinates": [12.0837, 45.1367],
+      "label": {
+        "en": "Cavarzere",
+        "it": "Cavarzere"
+      },
+      "note": {
+        "en": "Castagnetti identifies the pact’s Caput Argelis with Cavarzere. The label marks the modern town on the Adige.",
+        "it": "Castagnetti identifica il Caput Argelis del patto con Cavarzere. L’etichetta indica la città attuale sull’Adige."
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "history-walks-pact-localities"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "sources": {
+    "meadows-2012-ca-foscari": {
+      "title": "Meadows et al. · Keeping the Sea Out (2012), figs. 1–2 and 5",
+      "url": "https://doi.org/10.1017/S0033822200047251",
+      "rights": "Citation only."
+    },
+    "meadows-2018-supplement": {
+      "title": "Meadows, Martinelli and Fozzati · Early settlement chronology, supplementary models (2020 update)",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "rights": "Citation only."
+    },
+    "fozzati-bortoletto-2022": {
+      "title": "Luigi Fozzati and Marco Bortoletto · Le più antiche strutture urbanistiche veneziane (2022), pp. 114–119",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
+      "rights": "Citation only."
+    },
+    "gelichi-ferri-moine-2017": {
+      "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine · Venezia e la laguna tra IX e X secolo (2017), pp. 95–96 and 100–106",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "rights": "Citation only. The publisher restricts redistribution of the PDF."
+    },
+    "lorenzoni-1992": {
+      "title": "Giovanni Lorenzoni · Espressioni d’arte. I principali monumenti architettonici (1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "justinian-will": {
+      "title": "Will of Giustiniano Particiaco ([829]), 14th-century copy · SAAME, Venezia 4",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "rights": "Citation only."
+    },
+    "orso-will": {
+      "title": "Will of Bishop Orso (853), 11th-century copy · SAAME, Venezia 5",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "rights": "Citation only."
+    },
+    "pactum-lotharii-840": {
+      "title": "Josip Banić (ed.) · Pactum Lotharii (840), Fontes Istrie medievalis 2, 840_PL",
+      "url": "https://fontesistrie.eu/840_PL",
+      "rights": "Citation and historical place names only. The edition site is CC BY-NC 4.0."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.326287, 45.434496],
+            [12.3265548, 45.434557],
+            [12.326533, 45.434604],
+            [12.3262652, 45.434543],
+            [12.326287, 45.434496]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ca-foscari-reclamation",
+        "eras": [
+          "c700"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Ca’ Foscari · wattle reclamation",
+          "it": "Ca’ Foscari · bonifica in graticciato"
+        },
+        "note": {
+          "en": "The excavation found successive banks of posts and woven branches behind which sediment was laid. The first excavated structure is modelled to cal AD 610–665 and the latest to cal AD 690–770 (95% probability). The flat patch uses the 22 × 5.5 m courtyard trench as a guide. Its placement and orientation are approximate and the full reclaimed area is unknown.",
+          "it": "Lo scavo ha individuato più sponde di pali e rami intrecciati, dietro le quali fu accumulato sedimento. Il modello data la prima struttura scavata al 610–665 d.C. e la più tarda al 690–770 d.C. (date calibrate, probabilità del 95%). L’area piana riprende le dimensioni della trincea del cortile, 22 × 5,5 m. Posizione e orientamento sono approssimativi e l’intera estensione della bonifica è ignota."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2012-ca-foscari",
+          "meadows-2018-supplement",
+          "fozzati-bortoletto-2022"
+        ],
+        "site": "ca-foscari"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3380412, 45.4389654],
+            [12.3381908, 45.4389142],
+            [12.3382188, 45.4389546],
+            [12.3380692, 45.4390058],
+            [12.3380412, 45.4389654]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "malibran-reclamation",
+        "eras": [
+          "c700"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Teatro Malibran · dated timbers",
+          "it": "Teatro Malibran · legni datati"
+        },
+        "note": {
+          "en": "Structure E cross-matches to year 212 of the floating eastern Veneto oak chronology. Radiocarbon calibration puts it roughly in the mid to later 7th century. The ground patch marks the theatre site approximately. The trench plan and the length and survival of the bank at exactly AD 700 are unresolved.",
+          "it": "La struttura E corrisponde all’anno 212 della cronologia fluttuante del rovere dell’area veneta orientale. La calibrazione radiocarbonica la colloca all’incirca tra la metà e la seconda parte del VII secolo. L’area piana indica la posizione approssimativa del sito del teatro. La planimetria dello scavo, la lunghezza della sponda e la sua persistenza esattamente nel 700 restano da chiarire."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "meadows-2012-ca-foscari"
+        ],
+        "site": "malibran"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3363266, 45.4332549],
+            [12.3364971, 45.4332938],
+            [12.3364734, 45.4333451],
+            [12.3363029, 45.4333062],
+            [12.3363266, 45.4332549]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ex-cinema-reclamation",
+        "eras": [
+          "c700"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Former Cinema San Marco · bank works",
+          "it": "Ex Cinema San Marco · opere di sponda"
+        },
+        "note": {
+          "en": "Behind the former cinema near San Moisè, excavators recorded piles and bank works. The estimated felling of post US1282 falls in years 202–231 of the floating oak chronology, broadly in the 7th century. The patch is a site marker placed from the published vicinity map. The exact trench and extent of the works are unresolved.",
+          "it": "Dietro l’ex cinema, presso San Moisè, lo scavo ha documentato pali e opere di sponda. La stima dell’abbattimento del palo US1282 ricade negli anni 202–231 della cronologia fluttuante del rovere, indicativamente nel VII secolo. L’area piana indica il sito come localizzato nella mappa d’insieme pubblicata. La posizione esatta della trincea e l’estensione delle opere restano da chiarire."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "meadows-2012-ca-foscari",
+          "fozzati-bortoletto-2022"
+        ],
+        "site": "ex-cinema"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3453449, 45.4372233],
+            [12.3454082, 45.43736],
+            [12.3453351, 45.4373767],
+            [12.3452718, 45.43724],
+            [12.3453449, 45.4372233]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-lorenzo-reclamation",
+        "eras": [
+          "c700"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Castello · reclaimed bank",
+          "it": "San Lorenzo di Castello · bonifica di sponda"
+        },
+        "note": {
+          "en": "Radiocarbon and stratigraphy support 7th-century activity. Excavators found a reed structure, a stake in a canal bank and a layer of twigs and canes from reclamation west of the first church. This reconstructed patch sits west of the modern church. A proposed late-7th-century church remains disputed.",
+          "it": "Radiocarbonio e stratigrafia indicano attività nel VII secolo. Lo scavo ha individuato un’opera in canne, un paletto in una sponda di canale e uno strato di rametti e canne di una bonifica a ovest della prima chiesa. L’area ricostruita è a ovest della chiesa attuale. Resta discussa l’ipotesi di una chiesa alla fine del VII secolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "gelichi-ferri-moine-2017"
+        ],
+        "site": "san-lorenzo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3453499, 45.4372667],
+            [12.3456281, 45.4372357],
+            [12.3456501, 45.4373333],
+            [12.3453719, 45.4373643],
+            [12.3453499, 45.4372667]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-lorenzo-early-church",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Lorenzo di Castello · early church",
+          "it": "San Lorenzo di Castello · prima chiesa"
+        },
+        "note": {
+          "en": "Excavation recovered walls, floors, timbers and burials. The timbers and burials are attributed to the early 9th century in the published dating model. Bishop Orso names the basilica in his will of 853, preserved in an 11th-century copy. The model uses an inferred volume and approximate site. The complete plan, wall height and roof are unknown.",
+          "it": "Lo scavo ha restituito muri, pavimenti, legni e sepolture. Il modello cronologico pubblicato attribuisce i legni e le sepolture all’inizio del IX secolo. Il vescovo Orso cita la basilica nel testamento dell’853, conservato in una copia dell’XI secolo. Il volume è ipotetico e la posizione approssimativa. Pianta completa, altezza dei muri e copertura sono ignote."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "gelichi-ferri-moine-2017",
+          "orso-will"
+        ],
+        "site": "san-lorenzo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3454396, 45.4374596],
+            [12.3457304, 45.4374273],
+            [12.3457604, 45.4375604],
+            [12.3454696, 45.4375927],
+            [12.3454396, 45.4374596]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-lorenzo-vineyards",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Castello · walled vineyards",
+          "it": "San Lorenzo di Castello · vigne cinte da mura"
+        },
+        "note": {
+          "en": "Orso’s 853 will, preserved in an 11th-century copy, mentions vineyards enclosed by walls with the property of San Lorenzo. Their presence here at c. 840 is inferred from that later record, whose complete authenticity has been questioned. The ground patch marks the relationship to the church. The parcel boundaries and the line and height of the walls are unknown.",
+          "it": "Il testamento di Orso dell’853, conservato in una copia dell’XI secolo, menziona vigne cinte da mura tra i beni di San Lorenzo. La presenza delle vigne intorno all’840 è dedotta da quel documento successivo, la cui piena autenticità è discussa. L’area piana indica il rapporto con la chiesa. I confini delle vigne, il tracciato delle mura e la loro altezza sono ignoti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "orso-will"
+        ],
+        "site": "san-lorenzo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3596946, 45.4344622],
+            [12.3600285, 45.434525],
+            [12.3599854, 45.4346378],
+            [12.3596515, 45.434575],
+            [12.3596946, 45.4344622]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "olivolo-early-cathedral",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 8,
+        "label": {
+          "en": "Olivolo · cathedral of San Pietro",
+          "it": "Olivolo · cattedrale di San Pietro"
+        },
+        "note": {
+          "en": "Orso’s will of 853, preserved in an 11th-century copy, says he built the cathedral from its foundations. Lorenzoni infers construction c. 822–823 and consecration c. 831–832. Excavation about 20 m from the church shows a gap extending from the 7th century into the late Middle Ages. The early cathedral’s plan and elevation are unknown. The model is an inferred volume at the modern church site.",
+          "it": "Il testamento di Orso dell’853, conservato in una copia dell’XI secolo, ricorda che costruì la cattedrale dalle fondamenta. Lorenzoni propone una costruzione intorno all’822–823 e una consacrazione intorno all’831–832. A circa 20 m dalla chiesa lo scavo mostra una lacuna fra il VII secolo e il tardo Medioevo. Pianta e alzato della prima cattedrale sono ignoti. Il modello propone un volume indicativo sul sito della chiesa attuale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "orso-will",
+          "lorenzoni-1992",
+          "gelichi-ferri-moine-2017"
+        ],
+        "site": "olivolo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3593224, 45.4341659],
+            [12.3595573, 45.43421],
+            [12.3595176, 45.4343141],
+            [12.3592827, 45.43427],
+            [12.3593224, 45.4341659]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "olivolo-castle",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Olivolo · documented castle",
+          "it": "Olivolo · castello documentato"
+        },
+        "note": {
+          "en": "The Pactum Lotharii of 840 names the inhabitants of the castle of Olivolo. The original is lost. The surviving witnesses are the mid-14th-century Liber Blancus and the Codex Trevisaneus of around 1500. The flat marker sits on the identified island and carries no claim about the castle’s location within it, plan or height.",
+          "it": "Il Pactum Lotharii dell’840 nomina gli abitanti del castello di Olivolo. L’originale è perduto. Restano il Liber Blancus di metà Trecento e il Codex Trevisaneus del 1500 circa. Il segno a terra indica l’isola identificata. Il punto preciso del castello, la pianta e l’altezza sono ignoti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "A"
+        },
+        "sourceIds": [
+          "pactum-lotharii-840",
+          "gelichi-ferri-moine-2017"
+        ],
+        "site": "olivolo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.343163, 45.4346917],
+            [12.3434624, 45.4346432],
+            [12.343497, 45.4347483],
+            [12.3431976, 45.4347968],
+            [12.343163, 45.4346917]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-zaccaria-early-church",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Zaccaria · monastery church",
+          "it": "San Zaccaria · chiesa del monastero"
+        },
+        "note": {
+          "en": "Giustiniano Particiaco’s will, dated c. 829 and preserved in a 14th-century copy, attests the monastery. A mosaic fragment under the later San Tarasio chapel gives evidence of early fabric. A plain volume marks the vicinity of the present church. The original church plan, wall height and roof are unknown.",
+          "it": "Il testamento di Giustiniano Particiaco, datato intorno all’829 e conservato in una copia del XIV secolo, attesta il monastero. Un frammento di mosaico sotto la successiva cappella di San Tarasio testimonia una fase antica. Un volume semplice indica l’area della chiesa attuale. Pianta, altezza dei muri e copertura della prima chiesa sono ignote."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "justinian-will",
+          "lorenzoni-1992",
+          "gelichi-ferri-moine-2017"
+        ],
+        "site": "san-zaccaria"
+      }
+    }
+  ]
+}
