@@ -60,12 +60,17 @@ export function traceAssets(districts) {
     }
     catalogs.set(area, catalog)
   }
-  for (const [area, catalog] of catalogs) assets.set(area + '.json', JSON.stringify(catalog))
+  for (const [area, catalog] of catalogs) {
+    assets.set(area + '.json', JSON.stringify(catalog))
+    const local = features.filter(f => f.properties.area === area)
+    assets.set(area + '.geojson', JSON.stringify({type:'FeatureCollection', sources:catalog.sources,
+      features:local.map(f => ({type:'Feature', properties:catalog.records[f.properties.id], geometry:f.geometry}))}))
+  }
   assets.set('index.json', JSON.stringify(index))
   const rows = coverageRows.map(row => {
     const edition = evidenceEditionIds.indexOf(row.eraId)
     const traces = index.filter(f => f.area === row.areaId && f.first <= edition && edition <= f.last)
-    return { ...row, traceRecord: traces.length ? row.areaId + '.json' : null, tracedFeatures: traces.map(f => f.id) }
+    return { ...row, traceRecord: traces.length ? row.areaId + '.json' : null, traceGeometry: traces.length ? row.areaId + '.geojson' : null, tracedFeatures: traces.map(f => f.id) }
   })
   assets.set('coverage.json', JSON.stringify({sources:evidenceSources, rows}))
   const tiles = new GeoJSONVT({type: 'FeatureCollection', features}, { maxZoom: 15, extent: 4096, tolerance: 0.5 })
@@ -126,7 +131,7 @@ export function districtTracingPlugin() {
         assets ??= traceAssets(loadDistricts())
         const name = req.url.slice(1).split('?')[0]
         if (!assets.has(name)) return next()
-        res.setHeader('Content-Type', name.endsWith('.json') ? 'application/json' : 'application/x-protobuf')
+        res.setHeader('Content-Type', name.endsWith('.geojson') ? 'application/geo+json' : name.endsWith('.json') ? 'application/json' : 'application/x-protobuf')
         res.end(assets.get(name))
       })
     },

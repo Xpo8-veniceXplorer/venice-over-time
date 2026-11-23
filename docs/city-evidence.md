@@ -43,3 +43,9 @@ Compare the result to [the published draws](../public/reviews/building-draws.jso
 ```sh
 node scripts/review-cameras.mjs http://127.0.0.1:4188 review-images
 ```
+
+## Period tracing downloads
+
+Each row in the downloadable coverage inventory names its district’s full-precision GeoJSON when tracings exist for that edition. Resolve `traceGeometry` beside the inventory URL. Each feature retains its source IDs, date range, six grades and bilingual note. The file’s `sources` object carries the attribution and reuse terms. Source OpenStreetMap data and derivatives carry ODbL 1.0. [OpenStreetMap copyright and licence](https://www.openstreetmap.org/copyright)
+
+The public build reads the [publication register](../data/tracing-publication.json). Each entry records the SHA-256 of the checked research packet and the sources permitted for its geometry. Recheck the provenance and terms against the district study whenever coordinates, sources or notes change. Linked contextual consultations can have different terms from the source of the coordinates. The historical review decisions are recorded separately in the coverage inventory.
