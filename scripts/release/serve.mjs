@@ -14,6 +14,7 @@ const documents = new Map([
   ['/it/index.html', '/it/'],
 ])
 const manifest = '/collection-manifest.json'
+const lagoon = '/modern/lagoon-context.geojson'
 const types = {
   '.css': 'text/css; charset=utf-8',
   '.geojson': 'application/geo+json',
@@ -31,6 +32,19 @@ const immutable = 'public, max-age=31536000, immutable'
 
 function reply(response, status, headers = {}) {
   response.writeHead(status, { 'Cache-Control': 'no-store', ...headers }).end()
+}
+
+function acceptsGzip(header = '') {
+  let wildcard = false
+  for (const entry of header.split(',')) {
+    const match = entry.trim().match(/^(gzip|\*)\s*(?:;\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i)
+    if (!match) continue
+    const [, coding, quality = '1'] = match
+    const accepted = Number(quality) > 0
+    if (coding !== '*') return accepted
+    wildcard = accepted
+  }
+  return wildcard
 }
 
 export function createStageServer(directory) {
@@ -69,15 +83,21 @@ export function createStageServer(directory) {
       const file = join(stage, 'releases', version, document ? document + 'index.html' : asset)
       const info = await stat(file)
       if (!info.isFile()) return reply(response, 404)
-      const gzipped = file.endsWith('.json.gz')
+      const sidecar = asset === lagoon && await stat(file + '.gz').catch(error => {
+        if (error.code !== 'ENOENT') throw error
+      })
+      const varies = sidecar && sidecar.isFile()
+      const compressed = varies && acceptsGzip(request.headers['accept-encoding'])
+      const explicitGzip = file.endsWith('.json.gz')
       response.writeHead(200, {
         'Cache-Control': immutable,
-        'Content-Length': info.size,
-        'Content-Type': types[gzipped ? '.json' : extname(file)] || 'application/octet-stream',
-        ...(gzipped ? { 'Content-Encoding': 'gzip' } : {}),
+        'Content-Length': compressed ? sidecar.size : info.size,
+        'Content-Type': types[explicitGzip ? '.json' : extname(file)] || 'application/octet-stream',
+        ...(compressed || explicitGzip ? { 'Content-Encoding': 'gzip' } : {}),
+        ...(varies ? { Vary: 'Accept-Encoding' } : {}),
       })
       if (request.method === 'HEAD') return response.end()
-      await pipeline(createReadStream(file), response)
+      await pipeline(createReadStream(compressed ? file + '.gz' : file), response)
     } catch (error) {
       if (response.headersSent) response.destroy(error)
       else reply(response, ['ENOENT', 'ENOTDIR'].includes(error.code) ? 404 : 500)

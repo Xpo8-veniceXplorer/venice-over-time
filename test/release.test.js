@@ -1,9 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { once } from 'node:events'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { request } from 'node:http'
 import { join } from 'node:path'
-import { gzipSync } from 'node:zlib'
+import { gzipSync, gunzipSync } from 'node:zlib'
 import { writeManifest } from '../scripts/release/collection.mjs'
 import { createStageServer } from '../scripts/release/serve.mjs'
 import { stageCollection } from '../scripts/release/stage.mjs'
@@ -37,9 +39,11 @@ test('serve verified release bytes and keep only entry point redirects mutable',
   const server = createStageServer(stage)
   try {
     await mkdir(join(build, 'it'), { recursive: true })
+    await mkdir(join(build, 'roofscape'))
     await writeFile(join(build, 'index.html'), 'English')
     await writeFile(join(build, 'it/index.html'), 'Italiano')
-    await writeFile(join(build, 'chunk.json.gz'), gzipSync('{"release":"first"}'))
+    await writeFile(join(build, 'roofscape/index.json'), '{"release":"first"}')
+    await writeFile(join(build, 'roofscape/chunk.json.gz'), gzipSync('{"release":"first"}'))
     server.listen(0, '127.0.0.1')
     await once(server, 'listening')
     const origin = 'http://127.0.0.1:' + server.address().port
@@ -57,15 +61,107 @@ test('serve verified release bytes and keep only entry point redirects mutable',
     assert.equal(manifest.url, origin + prefix + '/collection-manifest.json')
     assert.equal(await manifest.text(), await readFile(join(build, 'collection-manifest.json'), 'utf8'))
 
-    const chunkPath = prefix + '/chunk.json.gz'
-    const head = await fetch(origin + chunkPath, { method: 'HEAD' })
+    const roofIndex = await fetch(origin + prefix + '/roofscape/index.json')
+    assert.equal(roofIndex.headers.get('content-encoding'), null)
+    assert.deepEqual(await roofIndex.json(), { release: 'first' })
+    const chunkPath = prefix + '/roofscape/chunk.json.gz'
+    const headers = { 'Accept-Encoding': 'identity' }
+    const head = await fetch(origin + chunkPath, { method: 'HEAD', headers })
     assert.equal(head.headers.get('cache-control'), 'public, max-age=31536000, immutable')
     assert.equal(head.headers.get('content-type'), 'application/json')
     assert.equal(head.headers.get('content-encoding'), 'gzip')
     assert.equal(await head.text(), '')
-    assert.deepEqual(await (await fetch(origin + chunkPath)).json(), { release: 'first' })
-    for (const path of ['/chunk.json.gz', '/current/index.html', prefix + '/absent.js'])
+    assert.equal(head.headers.get('vary'), null)
+    assert.deepEqual(await (await fetch(origin + chunkPath, { headers })).json(), { release: 'first' })
+    for (const path of ['/roofscape/chunk.json.gz', '/current/index.html', prefix + '/absent.js'])
       assert.equal((await fetch(origin + path)).status, 404)
+  } finally {
+    await new Promise(resolve => {
+      server.close(resolve)
+      server.closeAllConnections()
+    })
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+async function transfer(url, method, acceptEncoding) {
+  const headers = acceptEncoding === undefined ? {} : { 'Accept-Encoding': acceptEncoding }
+  const response = await new Promise((resolve, reject) => {
+    request(url, { method, headers }, resolve).once('error', reject).end()
+  })
+  const chunks = []
+  for await (const chunk of response) chunks.push(chunk)
+  return { status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks) }
+}
+
+test('negotiate manifested lagoon gzip on GET and HEAD while older releases still serve identity', async () => {
+  const root = await mkdtemp('.release-test-')
+  const build = join(root, 'build')
+  const stage = join(root, 'staging')
+  const server = createStageServer(stage)
+  const lagoon = 'modern/lagoon-context.geojson'
+  const source = Buffer.from('{"type":"FeatureCollection","features":[]}\n')
+  const gzip = gzipSync(source, { level: 9 })
+  try {
+    await mkdir(join(build, 'it'), { recursive: true })
+    await mkdir(join(build, 'modern'))
+    await writeFile(join(build, 'index.html'), 'English')
+    await writeFile(join(build, 'it/index.html'), 'Italiano')
+    await writeFile(join(build, lagoon), source)
+    const prior = await writeManifest(build)
+    await stageCollection(build, stage)
+
+    const sidecarPath = join(build, lagoon + '.gz')
+    await writeFile(sidecarPath, gzip)
+    await assert.rejects(stageCollection(build, stage), /differ/)
+    const version = await writeManifest(build)
+    assert.notEqual(version, prior)
+    const { files } = JSON.parse(await readFile(join(build, 'collection-manifest.json'), 'utf8'))
+    const expectedHashes = [source, gzip].map(bytes => createHash('sha256').update(bytes).digest('hex'))
+    const inventory = new Map(files)
+    assert.deepEqual([inventory.get(lagoon), inventory.get(lagoon + '.gz')], expectedHashes)
+    await writeFile(sidecarPath, 'damaged')
+    await assert.rejects(stageCollection(build, stage), /differ/)
+    await writeFile(sidecarPath, gzip)
+    assert.equal(await stageCollection(build, stage), version)
+
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const releases = 'http://127.0.0.1:' + server.address().port + '/releases/'
+    const url = releases + version + '/' + lagoon
+    const encoded = await transfer(url, 'GET', 'gzip, deflate, br, zstd')
+    assert.equal(encoded.status, 200)
+    assert.equal(encoded.headers['cache-control'], 'public, max-age=31536000, immutable')
+    assert.equal(encoded.headers['content-type'], 'application/geo+json')
+    assert.equal(encoded.headers['content-encoding'], 'gzip')
+    assert.equal(encoded.headers['content-length'], String(gzip.length))
+    assert.equal(encoded.headers.vary, 'Accept-Encoding')
+    assert.deepEqual(encoded.body, gzip)
+    assert.deepEqual(gunzipSync(encoded.body), source)
+
+    for (const acceptEncoding of ['GZip; q=0.5', 'br, *;q=0.25']) {
+      const head = await transfer(url, 'HEAD', acceptEncoding)
+      assert.equal(head.status, 200)
+      for (const header of ['content-type', 'content-encoding', 'content-length', 'vary'])
+        assert.equal(head.headers[header], encoded.headers[header])
+      assert.equal(head.body.length, 0)
+    }
+
+    for (const acceptEncoding of [undefined, '', 'identity', 'br', 'gzip;q=0, *;q=1', '*;q=0.0']) {
+      const identity = await transfer(url, 'GET', acceptEncoding)
+      assert.equal(identity.status, 200)
+      assert.equal(identity.headers['content-type'], 'application/geo+json')
+      assert.equal(identity.headers['content-encoding'], undefined)
+      assert.equal(identity.headers['content-length'], String(source.length))
+      assert.equal(identity.headers.vary, 'Accept-Encoding')
+      assert.deepEqual(identity.body, source)
+    }
+
+    const older = await transfer(releases + prior + '/' + lagoon, 'GET', 'gzip')
+    assert.equal(older.status, 200)
+    assert.equal(older.headers['content-encoding'], undefined)
+    assert.equal(older.headers.vary, undefined)
+    assert.deepEqual(older.body, source)
   } finally {
     await new Promise(resolve => {
       server.close(resolve)
