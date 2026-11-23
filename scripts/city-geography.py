@@ -188,6 +188,91 @@ build_masks.extend([
 ])
 
 
+# Present ACTV platform roofs in the pinned OSM extract. Match each footprint
+# digest because a vector tile source ID can group platforms with other buildings.
+today_platforms = {
+    'osm-19269730-ac5ce62d3d4976ef',  # Arsenale "A", way 175653199
+    'osm-19269730-c992c2096dbeea14',  # Arsenale "B", way 138802643
+    'osm-20716090-611b8babe086db07',  # Bacini, way 232364940
+    'osm-19269730-48ae8023ad15e254',  # Ca' D' Oro, way 138802455
+    'osm-19269730-54316cffcc368e92',  # Ca' Rezzonico, tile POI 35863680911
+    'osm-20716090-5fc6baac89981480',  # Celestia, way 138803116
+    'osm-20716090-f40828225465ef98',  # Certosa, tile POI 19961931191
+    'osm-19225260-5199182861099c94',  # Cimitero, tile POI 19961931171
+    'osm-22910980-db358d748f80a2f5',  # Crea, tile POI 6435842931
+    'osm-918676790-4e696f00f801e18e',  # Ferrovia "A", tile POI 42122930051
+    'osm-918676790-43f988531c6efa10',  # Ferrovia "B", tile POI 5655638111
+    'osm-918676790-72dbd811a44a2ebd',  # Ferrovia "C", way 352872851
+    'osm-918676790-85db291adb0ec20b',  # Ferrovia "D", tile POI 15223262801
+    'osm-918676790-dd28f27516383c93',  # Ferrovia "E", tile POI 53954481871
+    'osm-1388002230-77fc8165eceb099f',  # Fondamente Nove "A", tile POI 47358329391
+    'osm-19269730-a8dc30af692ce83f',  # Fondamente Nove "B", tile POI 35867367551
+    'osm-19269730-9ee052fbe0a9558d',  # Fondamente Nove "C", tile POI 6435843111
+    'osm-19269730-58adc034d8ca2506',  # Fondamente Nove "D", tile POI 35867367481
+    'osm-20716090-35181364347ddcfd',  # Giardini "B", way 176243910
+    'osm-19222710-320fe9e1d7dc0eb4',  # Giardini della Biennale "A", way 176243916
+    'osm-19222710-b3a268d8d2907bd3',  # Giardini della Biennale "B", way 138802696
+    'osm-19269730-f99ad71f74d48bb7',  # Giglio, tile POI 7626516421
+    'osm-23827960-9db2732c76a08c44',  # Giudecca Palanca "A", way 175509449
+    'osm-23827960-4294914177c46fc2',  # Giudecca Palanca "B", way 175509450
+    'osm-918676790-74ec9716aa85253c',  # Guglie "A", tile POI 47453158311
+    'osm-918676790-3716b6b4227c9cbe',  # Guglie "B", tile POI 5655638231
+    'osm-19225260-0d67609cb08e084f',  # Murano Colonna, tile POI 2477905441
+    'osm-19225260-2e872513ea92c1ca',  # Orto, tile POI 18436194681
+    'osm-19269730-da7c00dda217060a',  # Ospedale, tile POI 19961930601
+    'osm-18047380-053d8b18236d521c',  # Piazzale Roma Parisi "D", way 138842279
+    'osm-18047380-1fd599518957227c',  # Piazzale Roma Parisi "E", way 138842732
+    'osm-18047380-ad47e796ae963e38',  # Piazzale Roma Sant'Andrea "B", way 332735613
+    'osm-18047380-5ee1779c5fd62e1f',  # Piazzale Roma Santa Chiara "F", tile POI 42122930101
+    'osm-18047380-f1c09b9a43a2c45f',  # Piazzale Roma Santa Chiara "G", tile POI 26839460351
+    'osm-18047380-d79ff2c968a5cc5c',  # Piazzale Roma Scomenzera "C", way 332735618
+    'osm-19269850-21fa3d14d91a908a',  # Redentore, way 175509465
+    'osm-19269730-b195092f8da1b1e1',  # Rialto "A", way 485132597
+    'osm-19269730-cb867f47dd06c397',  # Rialto "B", way 138803124
+    'osm-1388002230-18500f85a49267fe',  # Rialto "C", way 138802314
+    'osm-1388002230-e809a20713e6e9e8',  # Rialto "D", way 138802331
+    'osm-19269730-52b0d120540ce444',  # Rialto Mercato, way 232379806
+    'osm-1388002230-1ad4bd46c53b8ff5',  # Rialto ticket point, way 138802996
+    'osm-18047380-22eef814e6b0ac6e',  # Riva di Biasio "A", tile POI 47303876021
+    'osm-18047380-81bb8c9187260bf3',  # Riva di Biasio "B", tile POI 6435842791
+    'osm-19222710-33f2a1e9c4cb098d',  # S.Elena-Stadio Penzo "B", way 138995571
+    'osm-19222710-76b2797e5d23c63a',  # S.Elena-Stadio Penzo "C", way 265937517
+    'osm-23827960-1b85285a31ba89c6',  # Sacca Fisola "A", tile POI 26836303151
+    'osm-23827960-786a83cffcb4c262',  # Sacca Fisola "B", tile POI 78423571551
+    'osm-19269730-97040a654017b1be',  # Salute, tile POI 18593658121
+    'osm-19225260-9fba280c8d54c3e6',  # San Alvise, way 138842339
+    'osm-18047380-0b8fb623795ceaca',  # San Basilio, tile POI 2458109511
+    'osm-19269730-cdfbaca74544d944',  # San Giorgio, way 138801355
+    'osm-19269730-18ae0a04ff4a1722',  # San Marco Giardinetti, way 138802381
+    'osm-19269730-2e3c94326f759486',  # San Marco Giardinetti "A", way 292751158
+    'osm-19269730-bc37e3aadb151c3d',  # San Marco Vallaresso "A", tile POI 42122930171
+    'osm-19269730-5a30e85193724998',  # San Marco Vallaresso "B", tile POI 27144174101
+    'osm-19269730-9e6f2407cc49ab07',  # San Marcuola "A", tile POI 6957417901
+    'osm-19269730-976e78b122991dfc',  # San Marcuola "B", tile POI 47358650141
+    'osm-20716090-7cc6becf022615dc',  # San Pietro di Castello, tile POI 27259127481
+    'osm-19269730-85282d2dc06cfd9d',  # San Samuele, tile POI 6957417361
+    'osm-19269730-db407b8b675e7dde',  # San Silvestro, way 138802634
+    'osm-19269730-4e070eaacc71335a',  # San Stae, way 352870520
+    'osm-19269730-ba89a3c334406f4f',  # San Tomà "A", tile POI 42122930331
+    'osm-19269730-ec1bac521f76099f',  # San Tomà "B", tile POI 6957417531
+    'osm-19269730-e3e6531d08b1ad99',  # San Zaccaria (Danieli) "E", tile POI 68607209401
+    'osm-19269730-592515a92fd8c39b',  # San Zaccaria (Danieli) "F", tile POI 35863766201
+    'osm-19269730-97c03a65f91397e2',  # San Zaccaria (Jolanda) "D", tile POI 27144174131
+    'osm-19269730-3adc3aeb98caeb13',  # San Zaccaria - (Jolanda) "C", tile POI 42122930271
+    'osm-19269730-d5d3fcc20ce3df5a',  # Sant'Angelo, way 232457459
+    'osm-18047380-fd8be5511c68bb91',  # Santa Marta, way 232457935
+    'osm-19269850-4c43f80704b33017',  # Spirito Santo, tile POI 42122930141
+    'osm-22910980-8c126e10c68bff0f',  # Tre Archi, tile POI 5655638291
+    'osm-18047380-3b9027e42e9a3221',  # Tronchetto, way 232379800
+    'osm-18047380-ec5ea6dad2154865',  # Tronchetto, way 232379801
+    'osm-18047380-48ac382ff9f5bcdf',  # Tronchetto Mercato, way 352877768
+    'osm-18047380-b17e17e64829ee0f',  # Zattere "A", way 138842627
+    'osm-18047380-2abcfedace54a67b',  # Zattere "B", way 489933386
+    'osm-19269850-7718ffdf64bc9440',  # Zitelle "A", tile POI 27144533851
+    'osm-19269850-377b481b294f77da',  # Zitelle "B", tile POI 32692122351
+}
+
+
 def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
     body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade='C',
@@ -325,7 +410,8 @@ def extract_buildings(extract):
             listed = record.get('height', 0)
             height = round(min(38, listed if listed >= 5 else inferred), 1)
             runs = []
-            for edition, mask in enumerate(masks):
+            first_edition = 7 if building_id in today_platforms else 0
+            for edition, mask in enumerate(masks[first_edition:], start=first_edition):
                 fragment = footprint.difference(mask)
                 if edition == 7:
                     fragment = fragment.difference(overlapping_geometry(survey_tree, surveyed, fragment))

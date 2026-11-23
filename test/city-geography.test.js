@@ -89,8 +89,23 @@ test('survey eaves reach Today wall tiles with auditable measurements and editio
   assert.ok(surveyIds.size >= 10)
 })
 
-test('the present Accademia boarding platforms are absent from historical building volumes', () => {
-  for (const coordinate of [[12.328693,45.431624], [12.328513,45.431723]]) {
+test('present ACTV boarding platform roofs only appear as building volumes in Today', () => {
+  const platforms = [
+    [12.328693, 45.431624], [12.328513, 45.431723], // Accademia
+    [12.334562, 45.436971], [12.334756, 45.437057], // Rialto A and B
+    [12.335404, 45.437413], [12.335568, 45.437573], // Rialto C and D
+    [12.335555, 45.437443], // Rialto ticket point
+    [12.335290, 45.439431], // Rialto Mercato
+    [12.333912, 45.440560], // Ca’ d’Oro
+    [12.333188, 45.436811], // San Silvestro
+    [12.325447, 45.426867], [12.325604, 45.426859], // Palanca
+    [12.332060, 45.425564], // Redentore
+    [12.326800, 45.429148], [12.326274, 45.429259], // Zattere
+    [12.329504, 45.448689], // Sant’Alvise
+    [12.321233, 45.440221], // Ferrovia D
+    [12.318454, 45.439386], // Piazzale Roma Parisi E
+  ]
+  for (const coordinate of platforms) {
     const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
     const x = Math.floor(point.x * 65536)
     const y = Math.floor(point.y * 65536)
@@ -106,6 +121,6 @@ test('the present Accademia boarding platforms are absent from historical buildi
         for (let n=feature.properties.first; n<=feature.properties.last; n++) editions.add(n)
       }
     }
-    assert.deepEqual([...editions], [7])
+    assert.deepEqual([...editions], [7], String(coordinate))
   }
 })
