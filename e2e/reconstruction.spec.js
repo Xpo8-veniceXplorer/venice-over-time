@@ -191,6 +191,15 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   await expect(record).toContainText('giudecca-redentore-waterfront-c1729')
   await expect(record).toContainText('Ughi raffigura')
   await expect(record.getByRole('link', { name:/Ughi/ })).toHaveAttribute('href', 'https://www.loc.gov/item/2006629148/')
+  await page.keyboard.press('Escape')
+  const camera = new URL(page.url()).searchParams.get('cam')
+  await page.locator('#peek').click()
+  await page.locator('[data-compare-today]').click()
+  await expect(city).toHaveAttribute('aria-busy','false')
+  const params = new URL(page.url()).searchParams
+  expect(params.get('era')).toBe('today')
+  expect(params.get('inspect')).toBeNull()
+  expect(params.get('cam')).toBe(camera)
 })
 
 test('the districts sharing Rialto can inspect both banks from the same camera', async ({page}) => {
