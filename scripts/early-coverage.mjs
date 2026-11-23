@@ -5,7 +5,7 @@ import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, waterLevels } from '../src/state.js'
-import { readPublishedTracings, traceAssets } from './district-tracings.mjs'
+import { readPublishedTracings, reviewWithReportLinks, traceAssets } from './district-tracings.mjs'
 
 const earlyPath = 'reviews/early-coverage.json'
 const combinedPath = 'reviews/coverage.json'
@@ -142,6 +142,7 @@ export function earlyInventory() {
   const sources = {}
   const rows = earlyCoverageRows.map(row => ({
     ...row,
+    review: reviewWithReportLinks(row.review, './'),
     featureIds: [],
     landscapeFeatureIds: [],
     alternatives: {},
@@ -202,6 +203,7 @@ export function combinedInventory(early, late) {
     },
     rows: [...early.rows, ...late.rows.map(row => ({
       ...row,
+      review: reviewWithReportLinks(row.review, './'),
       assets: {
         traceRecord: row.traceRecord ? '../district-tracings/' + row.traceRecord : null,
         traceGeometry: row.traceGeometry ? '../district-tracings/' + row.traceGeometry : null,

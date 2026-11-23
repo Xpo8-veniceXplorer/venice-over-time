@@ -15,6 +15,14 @@ const project = (lng, lat, z) => [
   Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 2 ** (z - 1)),
 ]
 
+export function reviewWithReportLinks(review, reviewsDirectory) {
+  // Keep the original citation and add a link relative to the coverage file.
+  return Object.fromEntries(Object.entries(review).map(([stage, decision]) => {
+    const report = decision.record?.match(/^\/reviews\/([a-z0-9/-]+\.json)$/)?.[1]
+    return [stage, report ? { ...decision, recordHref: reviewsDirectory + report } : decision]
+  }))
+}
+
 export function traceAssets(districts) {
   const assets = new Map(), ids = new Set(), index = [], features = []
   const catalogs = new Map()
@@ -72,7 +80,13 @@ export function traceAssets(districts) {
   const rows = coverageRows.map(row => {
     const edition = evidenceEditionIds.indexOf(row.eraId)
     const traces = index.filter(f => f.area === row.areaId && f.first <= edition && edition <= f.last)
-    return { ...row, traceRecord: traces.length ? row.areaId + '.json' : null, traceGeometry: traces.length ? row.areaId + '.geojson' : null, tracedFeatures: traces.map(f => f.id) }
+    return {
+      ...row,
+      review: reviewWithReportLinks(row.review, '../reviews/'),
+      traceRecord: traces.length ? row.areaId + '.json' : null,
+      traceGeometry: traces.length ? row.areaId + '.geojson' : null,
+      tracedFeatures: traces.map(f => f.id),
+    }
   })
   assets.set('coverage.json', JSON.stringify({sources:evidenceSources, rows}))
   const tiles = new GeoJSONVT({type: 'FeatureCollection', features}, { maxZoom: 15, extent: 4096, tolerance: 0.5 })
