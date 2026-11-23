@@ -1,0 +1,2330 @@
+{
+  "area": "santa-croce",
+  "sources": {
+    "de-barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland Museum of Art digital image, CC0 1.0. Context only."
+    },
+    "ughi-c1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia (c. 1729), Library of Congress 2006629148",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress World Digital Library, no known restrictions."
+    },
+    "bpl-1846": {
+      "title": "Pianta della R. città di Venezia, revised through 1846, Boston Public Library ht2509636",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "Boston Public Library records no known restrictions on use."
+    },
+    "ettling-c1863": {
+      "title": "Theodor Ettling, Venice (Venezia), Dispatch Atlas (c. 1863), Boston Public Library k643h212m",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "Boston Public Library records no known restrictions on use."
+    },
+    "wagner-debes-c1886": {
+      "title": "Wagner & Debes, Venezia (c. 1886), Library of Congress 2001620482",
+      "url": "https://www.loc.gov/item/2001620482/",
+      "rights": "Library of Congress World Digital Library, no known restrictions."
+    },
+    "baedeker-1913": {
+      "title": "Wagner & Debes, Venezia, Baedeker’s Northern Italy (1913), University of Texas Libraries scan",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+      "rights": "Public domain according to the scan record."
+    },
+    "asve-santa-croce-3": {
+      "title": "Archivio di Stato di Venezia, Santa Croce sheet III, ASVE_MA_003263",
+      "url": "https://asve.arianna4.cloud/patrimonio/32a7bf2b-82da-40b5-a223-45dcb1af7450",
+      "rights": "Visual comparison only. No derivative redistribution licence was identified in the IIIF manifest."
+    },
+    "bellotto-san-stae": {
+      "title": "Bernardo Bellotto, View of the Grand Canal at San Stae (1738–1740)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bernardo_Bellotto,_il_Canaletto_-_View_of_the_Grand_Canal_at_San_Stae_-_WGA01812.jpg",
+      "rights": "Public domain according to the image record. Context only."
+    },
+    "san-stae-chronology": {
+      "title": "Venice Tourism, San Stae Church",
+      "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-stae-church",
+      "rights": "Linked chronology reference only."
+    },
+    "landsat-1997": {
+      "title": "USGS Landsat 5 TM, LT05_L2SP_191029_19970917_02_T1, 17 September 1997",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS Landsat data are public domain."
+    },
+    "aima-1996": {
+      "title": "MASE national orthophoto service, AIMA frame 127160w (August 1996)",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Visual comparison only. Public service access. Imagery and derived geometry redistribution rights unconfirmed."
+    },
+    "agea-2012": {
+      "title": "MASE national orthophoto service, AGEA colour comparison (30 May 2012 index at the pilots)",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Visual comparison only. Imagery and derived geometry redistribution rights unconfirmed."
+    },
+    "bridge-chronology": {
+      "title": "Venice Tourism, Constitution Bridge",
+      "url": "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge",
+      "rights": "Linked chronology reference only."
+    },
+    "osm-santa-croce": {
+      "title": "OpenStreetMap water areas, road terminal, Campo San Stae and registration controls",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3166834,
+              45.4404717
+            ],
+            [
+              12.3162986,
+              45.4402925
+            ],
+            [
+              12.3160911,
+              45.4401945
+            ],
+            [
+              12.3161256,
+              45.4400668
+            ],
+            [
+              12.3163749,
+              45.4398251
+            ],
+            [
+              12.3166152,
+              45.4396129
+            ],
+            [
+              12.316857,
+              45.4393239
+            ],
+            [
+              12.31706,
+              45.4394798
+            ],
+            [
+              12.3170945,
+              45.4394385
+            ],
+            [
+              12.31732,
+              45.4395638
+            ],
+            [
+              12.3176387,
+              45.4397582
+            ],
+            [
+              12.3172947,
+              45.4400942
+            ],
+            [
+              12.3173609,
+              45.4401655
+            ],
+            [
+              12.3171702,
+              45.4403447
+            ],
+            [
+              12.3169073,
+              45.4405875
+            ],
+            [
+              12.3166834,
+              45.4404717
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-santa-chiara-island-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Santa Chiara island",
+          "it": "Isola di Santa Chiara"
+        },
+        "note": {
+          "en": "Ughi draws the convent enclosure as a distinct island. The narrow approach is outside the land ring. OpenStreetMap aligns the plan at San Simeon Piccolo.",
+          "it": "Ughi raffigura il recinto del convento su un’isola distinta. Lo stretto accesso è esterno al perimetro. OpenStreetMap serve per allineare la pianta presso San Simeon Piccolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3162589,
+              45.4403655
+            ],
+            [
+              12.3157889,
+              45.4402249
+            ],
+            [
+              12.3156472,
+              45.4400427
+            ],
+            [
+              12.3159569,
+              45.4396618
+            ],
+            [
+              12.3163355,
+              45.4393599
+            ],
+            [
+              12.3165563,
+              45.4392306
+            ],
+            [
+              12.3169162,
+              45.439381
+            ],
+            [
+              12.3172067,
+              45.4395621
+            ],
+            [
+              12.3174415,
+              45.4398577
+            ],
+            [
+              12.3176035,
+              45.4400503
+            ],
+            [
+              12.3171574,
+              45.4403947
+            ],
+            [
+              12.3169013,
+              45.440649
+            ],
+            [
+              12.3162589,
+              45.4403655
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-santa-chiara-island-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Santa Chiara island",
+          "it": "Isola di Santa Chiara"
+        },
+        "note": {
+          "en": "The BPL plan revised through 1846 retains the island and a narrow crossing. OpenStreetMap aligns the plan at San Simeon Piccolo.",
+          "it": "La pianta BPL riveduta fino al 1846 conserva l’isola e uno stretto attraversamento. OpenStreetMap serve per allineare la pianta presso San Simeon Piccolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "bpl-1846",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3167238,
+              45.4406063
+            ],
+            [
+              12.31654,
+              45.4404625
+            ],
+            [
+              12.3162996,
+              45.4403192
+            ],
+            [
+              12.3166884,
+              45.4399734
+            ],
+            [
+              12.3171527,
+              45.4396272
+            ],
+            [
+              12.3174857,
+              45.4398227
+            ],
+            [
+              12.3178187,
+              45.4400181
+            ],
+            [
+              12.3176054,
+              45.4401911
+            ],
+            [
+              12.3173895,
+              45.4404433
+            ],
+            [
+              12.3169818,
+              45.4407891
+            ],
+            [
+              12.3167238,
+              45.4406063
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-santa-chiara-island-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Santa Chiara island",
+          "it": "Isola di Santa Chiara"
+        },
+        "note": {
+          "en": "Ettling labels the island beside the later rail approach. OpenStreetMap aligns the scan. The atlas publication date is approximate.",
+          "it": "Ettling indica l’isola accanto al nuovo accesso ferroviario. OpenStreetMap serve per l’allineamento. La data di pubblicazione dell’atlante è approssimativa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ettling-c1863",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3237941,
+              45.4408966
+            ],
+            [
+              12.3243114,
+              45.4401927
+            ],
+            [
+              12.3244673,
+              45.4400082
+            ],
+            [
+              12.325596,
+              45.439286
+            ],
+            [
+              12.3258253,
+              45.439095
+            ],
+            [
+              12.3259472,
+              45.4391571
+            ],
+            [
+              12.3257199,
+              45.4393602
+            ],
+            [
+              12.3245912,
+              45.4400824
+            ],
+            [
+              12.3244497,
+              45.4402412
+            ],
+            [
+              12.3239141,
+              45.4409468
+            ],
+            [
+              12.3234635,
+              45.4413769
+            ],
+            [
+              12.3233252,
+              45.4413283
+            ],
+            [
+              12.3237941,
+              45.4408966
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-rio-marin-mouth-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio Marin, reach at the Grand Canal",
+          "it": "Rio Marin, tratto verso il Canal Grande"
+        },
+        "note": {
+          "en": "The revised BPL plan shows both banks of the upper reach. The inland end is a cut across the channel. OpenStreetMap supplies the alignment reference.",
+          "it": "La pianta BPL riveduta mostra entrambe le sponde del tratto superiore. Il limite interno è un taglio trasversale del rio. OpenStreetMap fornisce il riferimento per l’allineamento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "bpl-1846",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3304629,
+              45.4414858
+            ],
+            [
+              12.330837,
+              45.4413394
+            ],
+            [
+              12.3310129,
+              45.4414977
+            ],
+            [
+              12.3305712,
+              45.4416497
+            ],
+            [
+              12.3304629,
+              45.4414858
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-san-stae-forecourt-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Stae waterfront forecourt",
+          "it": "Campo sul Canal Grande a San Stae"
+        },
+        "note": {
+          "en": "The opening between quay and church is traced from Ughi, locally aligned at the OpenStreetMap church. Bellotto depicts the stepped frontage around 1738–1740.",
+          "it": "Lo spazio fra sponda e chiesa è tracciato dalla pianta di Ughi, allineata sulla chiesa in OpenStreetMap. Bellotto raffigura il fronte con gradinata intorno al 1738–1740."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729",
+          "osm-santa-croce",
+          "bellotto-san-stae",
+          "san-stae-chronology"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3101336,
+              45.4364537
+            ],
+            [
+              12.307932,
+              45.4338949
+            ],
+            [
+              12.3098734,
+              45.4330304
+            ],
+            [
+              12.3127351,
+              45.4370778
+            ],
+            [
+              12.312535,
+              45.4371642
+            ],
+            [
+              12.312823,
+              45.4375777
+            ],
+            [
+              12.3126826,
+              45.43765
+            ],
+            [
+              12.3129706,
+              45.4380635
+            ],
+            [
+              12.3119903,
+              45.4384809
+            ],
+            [
+              12.3101336,
+              45.4364537
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-maritime-basin-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Stazione Marittima basin and inner quays",
+          "it": "Bacino e sponde interne della Stazione Marittima"
+        },
+        "note": {
+          "en": "The guidebook delineates the basin between the port moles. A straight section closes the polygon before the scan margin. OpenStreetMap aligns the scan at San Simeon Piccolo.",
+          "it": "La guida delimita il bacino fra i moli portuali. Una sezione rettilinea chiude il poligono prima del margine della carta. OpenStreetMap serve per l’allineamento presso San Simeon Piccolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3094921,
+              45.4355603
+            ],
+            [
+              12.3080314,
+              45.4337653
+            ],
+            [
+              12.3105325,
+              45.4332506
+            ],
+            [
+              12.3128936,
+              45.4370087
+            ],
+            [
+              12.3126794,
+              45.4371031
+            ],
+            [
+              12.3129876,
+              45.4374545
+            ],
+            [
+              12.3127739,
+              45.4375296
+            ],
+            [
+              12.3131304,
+              45.4380556
+            ],
+            [
+              12.31198,
+              45.4385267
+            ],
+            [
+              12.3094921,
+              45.4355603
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-maritime-basin-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Stazione Marittima basin and inner quays",
+          "it": "Bacino e sponde interne della Stazione Marittima"
+        },
+        "note": {
+          "en": "Baedeker shows the basin and rail-served quays. A straight section closes the polygon before the scan margin. OpenStreetMap supplies the alignment.",
+          "it": "Baedeker mostra il bacino e i moli serviti dalla ferrovia. Una sezione rettilinea chiude il poligono prima del margine della carta. OpenStreetMap fornisce il riferimento per l’allineamento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3163357,
+              45.4408669
+            ],
+            [
+              12.316576,
+              45.4407515
+            ],
+            [
+              12.3168725,
+              45.4407833
+            ],
+            [
+              12.3171512,
+              45.440727
+            ],
+            [
+              12.3173338,
+              45.4405377
+            ],
+            [
+              12.3176187,
+              45.4402024
+            ],
+            [
+              12.317824,
+              45.4398812
+            ],
+            [
+              12.3177484,
+              45.439719
+            ],
+            [
+              12.3171025,
+              45.4393612
+            ],
+            [
+              12.3173039,
+              45.4392161
+            ],
+            [
+              12.3175579,
+              45.4393798
+            ],
+            [
+              12.3177768,
+              45.4393376
+            ],
+            [
+              12.3182802,
+              45.4389748
+            ],
+            [
+              12.3186659,
+              45.438567
+            ],
+            [
+              12.3188759,
+              45.4389211
+            ],
+            [
+              12.3191463,
+              45.4392317
+            ],
+            [
+              12.3185564,
+              45.4399168
+            ],
+            [
+              12.317865,
+              45.4407037
+            ],
+            [
+              12.317317,
+              45.4412863
+            ],
+            [
+              12.316936,
+              45.4414886
+            ],
+            [
+              12.3163357,
+              45.4408669
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-canale-santa-chiara-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Canale di Santa Chiara, inner arm",
+          "it": "Canale di Santa Chiara, ramo interno"
+        },
+        "note": {
+          "en": "The guidebook’s blue-green arm lies between the former convent and the railway side. The south end is clipped at the Grand Canal bend. OpenStreetMap aligns the scan.",
+          "it": "Il ramo azzurro-verde della guida è fra l’ex convento e l’area ferroviaria. Il limite sud è tagliato presso la curva del Canal Grande. OpenStreetMap serve per l’allineamento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3166028,
+              45.4408196
+            ],
+            [
+              12.3167651,
+              45.440686
+            ],
+            [
+              12.317082,
+              45.4407088
+            ],
+            [
+              12.3173211,
+              45.4406727
+            ],
+            [
+              12.3175399,
+              45.4404043
+            ],
+            [
+              12.3179247,
+              45.4398669
+            ],
+            [
+              12.3177701,
+              45.4397105
+            ],
+            [
+              12.3172497,
+              45.4393762
+            ],
+            [
+              12.317383,
+              45.4393389
+            ],
+            [
+              12.3175392,
+              45.4394373
+            ],
+            [
+              12.3178058,
+              45.4393628
+            ],
+            [
+              12.3181314,
+              45.4390569
+            ],
+            [
+              12.3184332,
+              45.438654
+            ],
+            [
+              12.3191117,
+              45.4390094
+            ],
+            [
+              12.3192623,
+              45.4393204
+            ],
+            [
+              12.3188256,
+              45.4398186
+            ],
+            [
+              12.3181163,
+              45.4406232
+            ],
+            [
+              12.3174644,
+              45.4412543
+            ],
+            [
+              12.3171159,
+              45.4414246
+            ],
+            [
+              12.3166028,
+              45.4408196
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-canale-santa-chiara-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Canale di Santa Chiara, inner arm",
+          "it": "Canale di Santa Chiara, ramo interno"
+        },
+        "note": {
+          "en": "Baedeker draws the arm alongside the military hospital. The polygon stops at the Grand Canal bend. OpenStreetMap aligns the scan.",
+          "it": "Baedeker disegna il ramo accanto all’ospedale militare. Il poligono termina presso la curva del Canal Grande. OpenStreetMap serve per l’allineamento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3069191,
+              45.4376106
+            ],
+            [
+              12.3055458,
+              45.4362856
+            ],
+            [
+              12.3043442,
+              45.4347196
+            ],
+            [
+              12.3048592,
+              45.4339969
+            ],
+            [
+              12.3065758,
+              45.4337559
+            ],
+            [
+              12.3074341,
+              45.4343582
+            ],
+            [
+              12.3091507,
+              45.4360447
+            ],
+            [
+              12.3108673,
+              45.4382128
+            ],
+            [
+              12.3086357,
+              45.439056
+            ],
+            [
+              12.3069191,
+              45.4376106
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-maritime-west-mole-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Western maritime mole, broad extent",
+          "it": "Molo occidentale della Marittima, ingombro a grande scala"
+        },
+        "note": {
+          "en": "The trace follows the broad land signal in the September 1997 Landsat scan. Native 30 m samples blur the quay; the north edge is a cross-section. The August 1996 aerial is contextual.",
+          "it": "Il contorno segue il segnale di terra a grande scala nell’immagine Landsat di settembre 1997. I pixel nativi da 30 m sfumano la banchina; il limite settentrionale è una sezione. L’ortofoto di agosto 1996 offre un confronto."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "A"
+        },
+        "sourceIds": [
+          "landsat-1997",
+          "aima-1996"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.308023,
+              45.432361
+            ],
+            [
+              12.3121875,
+              45.4372051
+            ],
+            [
+              12.3119585,
+              45.4373019
+            ],
+            [
+              12.3122934,
+              45.437689
+            ],
+            [
+              12.312668,
+              45.4381221
+            ],
+            [
+              12.3126984,
+              45.4381572
+            ],
+            [
+              12.3115252,
+              45.4386414
+            ],
+            [
+              12.3110583,
+              45.4388341
+            ],
+            [
+              12.3062841,
+              45.4332268
+            ],
+            [
+              12.308023,
+              45.432361
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-maritime-basin-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Stazione Marittima basin",
+          "it": "Bacino della Stazione Marittima"
+        },
+        "note": {
+          "en": "OpenStreetMap water area 306834561 gives the generalized dock basin. The 1996 and 2012 aerials compare quay configuration.",
+          "it": "Lo specchio d’acqua 306834561 di OpenStreetMap indica il bacino portuale in forma generalizzata. Le ortofoto del 1996 e del 2012 consentono di confrontare la disposizione delle banchine."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-santa-croce",
+          "aima-1996",
+          "agea-2012"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3171739,
+              45.4396388
+            ],
+            [
+              12.3176221,
+              45.4397667
+            ],
+            [
+              12.3176935,
+              45.4397732
+            ],
+            [
+              12.3176886,
+              45.4399547
+            ],
+            [
+              12.3176845,
+              45.4401114
+            ],
+            [
+              12.3175442,
+              45.4400239
+            ],
+            [
+              12.3173709,
+              45.4399493
+            ],
+            [
+              12.3170631,
+              45.4398332
+            ],
+            [
+              12.3170276,
+              45.4398212
+            ],
+            [
+              12.3168082,
+              45.4397307
+            ],
+            [
+              12.3165569,
+              45.439598
+            ],
+            [
+              12.3164129,
+              45.4395251
+            ],
+            [
+              12.3164441,
+              45.4394993
+            ],
+            [
+              12.3162904,
+              45.4393927
+            ],
+            [
+              12.3161988,
+              45.4394557
+            ],
+            [
+              12.3161151,
+              45.4394019
+            ],
+            [
+              12.3161971,
+              45.4393289
+            ],
+            [
+              12.3160927,
+              45.4392442
+            ],
+            [
+              12.3160008,
+              45.4393027
+            ],
+            [
+              12.3156936,
+              45.4389793
+            ],
+            [
+              12.3155639,
+              45.4388483
+            ],
+            [
+              12.3155447,
+              45.4388296
+            ],
+            [
+              12.3155237,
+              45.4388091
+            ],
+            [
+              12.3154013,
+              45.4387482
+            ],
+            [
+              12.3152501,
+              45.4386893
+            ],
+            [
+              12.3150474,
+              45.4385243
+            ],
+            [
+              12.3150386,
+              45.4384653
+            ],
+            [
+              12.3150668,
+              45.4384438
+            ],
+            [
+              12.3150451,
+              45.4383969
+            ],
+            [
+              12.3149747,
+              45.4383607
+            ],
+            [
+              12.3148794,
+              45.4383615
+            ],
+            [
+              12.3148275,
+              45.4383341
+            ],
+            [
+              12.3147842,
+              45.4382418
+            ],
+            [
+              12.3147821,
+              45.4381943
+            ],
+            [
+              12.3147727,
+              45.4381859
+            ],
+            [
+              12.31464,
+              45.4380641
+            ],
+            [
+              12.3145006,
+              45.4379396
+            ],
+            [
+              12.3144279,
+              45.4379826
+            ],
+            [
+              12.3143939,
+              45.437974
+            ],
+            [
+              12.3108045,
+              45.4337922
+            ],
+            [
+              12.3091786,
+              45.4318833
+            ],
+            [
+              12.3094798,
+              45.4317872
+            ],
+            [
+              12.3098007,
+              45.4317326
+            ],
+            [
+              12.3098225,
+              45.4317578
+            ],
+            [
+              12.3102456,
+              45.4322381
+            ],
+            [
+              12.3102642,
+              45.432231
+            ],
+            [
+              12.3106001,
+              45.4326094
+            ],
+            [
+              12.3108085,
+              45.4328601
+            ],
+            [
+              12.3107678,
+              45.4328784
+            ],
+            [
+              12.3112441,
+              45.4334375
+            ],
+            [
+              12.3112589,
+              45.4334549
+            ],
+            [
+              12.311759,
+              45.4340163
+            ],
+            [
+              12.3120862,
+              45.4343585
+            ],
+            [
+              12.3120264,
+              45.4344067
+            ],
+            [
+              12.3123858,
+              45.4348494
+            ],
+            [
+              12.312792,
+              45.4352362
+            ],
+            [
+              12.3127179,
+              45.43528
+            ],
+            [
+              12.312826,
+              45.4353962
+            ],
+            [
+              12.3130744,
+              45.4356941
+            ],
+            [
+              12.3143806,
+              45.437029
+            ],
+            [
+              12.3144218,
+              45.4372105
+            ],
+            [
+              12.3144521,
+              45.4373905
+            ],
+            [
+              12.3144728,
+              45.4373954
+            ],
+            [
+              12.3147042,
+              45.4376058
+            ],
+            [
+              12.3147506,
+              45.4376509
+            ],
+            [
+              12.3148715,
+              45.4377224
+            ],
+            [
+              12.315048,
+              45.4378269
+            ],
+            [
+              12.315352,
+              45.4381845
+            ],
+            [
+              12.3154126,
+              45.4382552
+            ],
+            [
+              12.3154372,
+              45.4382843
+            ],
+            [
+              12.3154856,
+              45.438342
+            ],
+            [
+              12.3155676,
+              45.4384302
+            ],
+            [
+              12.3156052,
+              45.4384609
+            ],
+            [
+              12.3156679,
+              45.4384865
+            ],
+            [
+              12.3157276,
+              45.4384922
+            ],
+            [
+              12.315763,
+              45.4385263
+            ],
+            [
+              12.315802,
+              45.4385639
+            ],
+            [
+              12.315792,
+              45.4385779
+            ],
+            [
+              12.3164403,
+              45.439241
+            ],
+            [
+              12.3167702,
+              45.4394306
+            ],
+            [
+              12.3169852,
+              45.4395594
+            ],
+            [
+              12.3171739,
+              45.4396388
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-canale-scomenzera-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Canale di Scomenzera",
+          "it": "Canale di Scomenzera"
+        },
+        "note": {
+          "en": "OpenStreetMap water area 24283320 follows the port-side canal. The aerials provide context for its connection to the western approach.",
+          "it": "L’area d’acqua 24283320 di OpenStreetMap segue il canale sul lato del porto. Le ortofoto offrono un confronto per la connessione con l’accesso occidentale."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-santa-croce",
+          "aima-1996",
+          "agea-2012"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3233153,
+              45.4411661
+            ],
+            [
+              12.3236304,
+              45.4407995
+            ],
+            [
+              12.3236081,
+              45.4407881
+            ],
+            [
+              12.3236955,
+              45.4406856
+            ],
+            [
+              12.3237185,
+              45.4406949
+            ],
+            [
+              12.3239268,
+              45.4404556
+            ],
+            [
+              12.3241902,
+              45.4401763
+            ],
+            [
+              12.3242792,
+              45.4400806
+            ],
+            [
+              12.3247632,
+              45.4396751
+            ],
+            [
+              12.3251004,
+              45.4394482
+            ],
+            [
+              12.3253058,
+              45.4393328
+            ],
+            [
+              12.3256991,
+              45.4390729
+            ],
+            [
+              12.3259,
+              45.4389599
+            ],
+            [
+              12.3260598,
+              45.4388584
+            ],
+            [
+              12.3258043,
+              45.4386721
+            ],
+            [
+              12.3256877,
+              45.4385829
+            ],
+            [
+              12.3256233,
+              45.438531
+            ],
+            [
+              12.3256043,
+              45.4385159
+            ],
+            [
+              12.3255486,
+              45.4384748
+            ],
+            [
+              12.3253667,
+              45.4384997
+            ],
+            [
+              12.3250183,
+              45.4385536
+            ],
+            [
+              12.3248196,
+              45.4385898
+            ],
+            [
+              12.3245317,
+              45.4386807
+            ],
+            [
+              12.3243193,
+              45.4387613
+            ],
+            [
+              12.3236659,
+              45.4389167
+            ],
+            [
+              12.3237256,
+              45.4388706
+            ],
+            [
+              12.3240597,
+              45.4387755
+            ],
+            [
+              12.3244463,
+              45.4386586
+            ],
+            [
+              12.3247653,
+              45.4385631
+            ],
+            [
+              12.324902,
+              45.438531
+            ],
+            [
+              12.3251793,
+              45.4384928
+            ],
+            [
+              12.3256614,
+              45.4384313
+            ],
+            [
+              12.3256674,
+              45.4384594
+            ],
+            [
+              12.3257283,
+              45.4385008
+            ],
+            [
+              12.3258462,
+              45.4386212
+            ],
+            [
+              12.3258657,
+              45.4386187
+            ],
+            [
+              12.3261321,
+              45.4388318
+            ],
+            [
+              12.3261705,
+              45.4388317
+            ],
+            [
+              12.3261637,
+              45.4389206
+            ],
+            [
+              12.3259701,
+              45.4390134
+            ],
+            [
+              12.3259565,
+              45.4390019
+            ],
+            [
+              12.3257743,
+              45.4391014
+            ],
+            [
+              12.3255688,
+              45.4392723
+            ],
+            [
+              12.3249017,
+              45.4396694
+            ],
+            [
+              12.3246915,
+              45.4398346
+            ],
+            [
+              12.3244596,
+              45.4400191
+            ],
+            [
+              12.3241519,
+              45.4403075
+            ],
+            [
+              12.3240738,
+              45.4404026
+            ],
+            [
+              12.3240353,
+              45.4404804
+            ],
+            [
+              12.3234495,
+              45.441194
+            ],
+            [
+              12.3233153,
+              45.4411661
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-rio-marin-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio Marin",
+          "it": "Rio Marin"
+        },
+        "note": {
+          "en": "OpenStreetMap water area 1232060429 supplies the mapped reach, including more of the canal than the historical mouth traces.",
+          "it": "L’area d’acqua 1232060429 di OpenStreetMap fornisce il tratto rilevato, più esteso dei tracciati storici della foce."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-santa-croce"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3199675,
+              45.4386414
+            ],
+            [
+              12.319844,
+              45.4386387
+            ],
+            [
+              12.319737,
+              45.4386323
+            ],
+            [
+              12.3197949,
+              45.4382666
+            ],
+            [
+              12.3196617,
+              45.4382564
+            ],
+            [
+              12.3196766,
+              45.4381465
+            ],
+            [
+              12.3198096,
+              45.4381556
+            ],
+            [
+              12.3198421,
+              45.4379561
+            ],
+            [
+              12.3199045,
+              45.4377053
+            ],
+            [
+              12.3199639,
+              45.4375032
+            ],
+            [
+              12.3198385,
+              45.437499
+            ],
+            [
+              12.3198466,
+              45.4373804
+            ],
+            [
+              12.3199727,
+              45.4373848
+            ],
+            [
+              12.3199793,
+              45.437329
+            ],
+            [
+              12.3199649,
+              45.4372163
+            ],
+            [
+              12.3199612,
+              45.437187
+            ],
+            [
+              12.3199487,
+              45.4370896
+            ],
+            [
+              12.3199444,
+              45.4370558
+            ],
+            [
+              12.3199403,
+              45.4370233
+            ],
+            [
+              12.3199366,
+              45.4369943
+            ],
+            [
+              12.3199348,
+              45.4369805
+            ],
+            [
+              12.3199472,
+              45.4369379
+            ],
+            [
+              12.3199494,
+              45.43693
+            ],
+            [
+              12.3202072,
+              45.43693
+            ],
+            [
+              12.3202024,
+              45.4369419
+            ],
+            [
+              12.3202033,
+              45.4369533
+            ],
+            [
+              12.3201841,
+              45.4370111
+            ],
+            [
+              12.3201902,
+              45.4370628
+            ],
+            [
+              12.320199,
+              45.4371016
+            ],
+            [
+              12.3202121,
+              45.4371485
+            ],
+            [
+              12.320214,
+              45.4371674
+            ],
+            [
+              12.3202255,
+              45.4372802
+            ],
+            [
+              12.3202361,
+              45.4372783
+            ],
+            [
+              12.3202415,
+              45.4373376
+            ],
+            [
+              12.3202277,
+              45.4373391
+            ],
+            [
+              12.3202304,
+              45.4373604
+            ],
+            [
+              12.3202469,
+              45.4373597
+            ],
+            [
+              12.3202537,
+              45.4374158
+            ],
+            [
+              12.3202389,
+              45.4374146
+            ],
+            [
+              12.3202432,
+              45.4374335
+            ],
+            [
+              12.3202305,
+              45.437481
+            ],
+            [
+              12.3201242,
+              45.4378391
+            ],
+            [
+              12.3200639,
+              45.4380456
+            ],
+            [
+              12.3200828,
+              45.4380491
+            ],
+            [
+              12.3200698,
+              45.4380996
+            ],
+            [
+              12.3200481,
+              45.4380987
+            ],
+            [
+              12.3200094,
+              45.4383271
+            ],
+            [
+              12.3200418,
+              45.4383302
+            ],
+            [
+              12.3200316,
+              45.4383712
+            ],
+            [
+              12.3200043,
+              45.4383677
+            ],
+            [
+              12.3199734,
+              45.4385975
+            ],
+            [
+              12.3199694,
+              45.4386275
+            ],
+            [
+              12.3199675,
+              45.4386414
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-rio-novo-west-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio Novo, western reach",
+          "it": "Rio Novo, tratto occidentale"
+        },
+        "note": {
+          "en": "OpenStreetMap water area 35535596 is clipped before the eastward turn. The aerials compare the channel beside Piazzale Roma.",
+          "it": "L’area d’acqua 35535596 di OpenStreetMap è ritagliata prima della curva verso est. Le ortofoto offrono un confronto per il rio presso Piazzale Roma."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-santa-croce",
+          "aima-1996",
+          "agea-2012"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3187707,
+              45.4384163
+            ],
+            [
+              12.3184666,
+              45.438135
+            ],
+            [
+              12.3181782,
+              45.437879
+            ],
+            [
+              12.318164,
+              45.4378292
+            ],
+            [
+              12.3181795,
+              45.4377711
+            ],
+            [
+              12.3181992,
+              45.4377428
+            ],
+            [
+              12.3182368,
+              45.4377058
+            ],
+            [
+              12.3191219,
+              45.4374766
+            ],
+            [
+              12.3193647,
+              45.4374629
+            ],
+            [
+              12.3193748,
+              45.4375162
+            ],
+            [
+              12.3193802,
+              45.4375868
+            ],
+            [
+              12.3193811,
+              45.4377653
+            ],
+            [
+              12.3193782,
+              45.4382078
+            ],
+            [
+              12.3193716,
+              45.4382514
+            ],
+            [
+              12.3193148,
+              45.4383053
+            ],
+            [
+              12.3192736,
+              45.4383394
+            ],
+            [
+              12.3191606,
+              45.4383619
+            ],
+            [
+              12.3189377,
+              45.4384082
+            ],
+            [
+              12.3188517,
+              45.4383963
+            ],
+            [
+              12.318811,
+              45.4384096
+            ],
+            [
+              12.3187707,
+              45.4384163
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-piazzale-roma-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazzale Roma bus terminal",
+          "it": "Autostazione di Piazzale Roma"
+        },
+        "note": {
+          "en": "OpenStreetMap way 174463835 gives the bus terminal area. The earlier aerial confirms a road terminus in 1996.",
+          "it": "Il poligono 174463835 di OpenStreetMap delimita l’autostazione. L’ortofoto precedente conferma il terminale stradale nel 1996."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-santa-croce",
+          "aima-1996"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.330609,
+              45.4415145
+            ],
+            [
+              12.3306398,
+              45.4414975
+            ],
+            [
+              12.3306489,
+              45.4414931
+            ],
+            [
+              12.330644,
+              45.441488
+            ],
+            [
+              12.3306464,
+              45.4414868
+            ],
+            [
+              12.3306443,
+              45.4414847
+            ],
+            [
+              12.3306505,
+              45.4414818
+            ],
+            [
+              12.3306545,
+              45.441486
+            ],
+            [
+              12.3306514,
+              45.4414874
+            ],
+            [
+              12.3306656,
+              45.4415023
+            ],
+            [
+              12.3306888,
+              45.4414913
+            ],
+            [
+              12.3306832,
+              45.4414854
+            ],
+            [
+              12.3307067,
+              45.4414743
+            ],
+            [
+              12.3307119,
+              45.4414797
+            ],
+            [
+              12.3307355,
+              45.4414685
+            ],
+            [
+              12.3307307,
+              45.4414634
+            ],
+            [
+              12.3307342,
+              45.4414617
+            ],
+            [
+              12.330736,
+              45.4414636
+            ],
+            [
+              12.3307512,
+              45.4414565
+            ],
+            [
+              12.3307459,
+              45.441451
+            ],
+            [
+              12.3307498,
+              45.4414492
+            ],
+            [
+              12.3307443,
+              45.4414433
+            ],
+            [
+              12.330776,
+              45.4414285
+            ],
+            [
+              12.3307809,
+              45.4414337
+            ],
+            [
+              12.3307842,
+              45.4414321
+            ],
+            [
+              12.3307896,
+              45.4414378
+            ],
+            [
+              12.3308041,
+              45.441431
+            ],
+            [
+              12.3308021,
+              45.4414289
+            ],
+            [
+              12.3308046,
+              45.4414277
+            ],
+            [
+              12.3308092,
+              45.4414326
+            ],
+            [
+              12.3308312,
+              45.4414224
+            ],
+            [
+              12.3308264,
+              45.4414173
+            ],
+            [
+              12.330853,
+              45.4414044
+            ],
+            [
+              12.3308582,
+              45.4414098
+            ],
+            [
+              12.3308819,
+              45.4413988
+            ],
+            [
+              12.3308674,
+              45.4413834
+            ],
+            [
+              12.330862,
+              45.4413859
+            ],
+            [
+              12.3308579,
+              45.4413815
+            ],
+            [
+              12.3308649,
+              45.4413782
+            ],
+            [
+              12.3308678,
+              45.4413812
+            ],
+            [
+              12.33087,
+              45.4413802
+            ],
+            [
+              12.3308733,
+              45.4413837
+            ],
+            [
+              12.3308858,
+              45.4413779
+            ],
+            [
+              12.3308822,
+              45.441374
+            ],
+            [
+              12.3308852,
+              45.4413727
+            ],
+            [
+              12.3308835,
+              45.4413709
+            ],
+            [
+              12.330887,
+              45.4413692
+            ],
+            [
+              12.3308822,
+              45.4413641
+            ],
+            [
+              12.3308788,
+              45.4413656
+            ],
+            [
+              12.3308766,
+              45.4413633
+            ],
+            [
+              12.3308728,
+              45.4413651
+            ],
+            [
+              12.3308694,
+              45.4413615
+            ],
+            [
+              12.3309386,
+              45.4413274
+            ],
+            [
+              12.3309516,
+              45.4413407
+            ],
+            [
+              12.3309585,
+              45.4413482
+            ],
+            [
+              12.3310166,
+              45.4414124
+            ],
+            [
+              12.3310066,
+              45.4414169
+            ],
+            [
+              12.3310351,
+              45.4414476
+            ],
+            [
+              12.3310444,
+              45.4414433
+            ],
+            [
+              12.3310951,
+              45.4415016
+            ],
+            [
+              12.3309927,
+              45.4415411
+            ],
+            [
+              12.3309721,
+              45.4415224
+            ],
+            [
+              12.3308028,
+              45.4415901
+            ],
+            [
+              12.3308148,
+              45.4416061
+            ],
+            [
+              12.3307193,
+              45.4416464
+            ],
+            [
+              12.330701,
+              45.4416556
+            ],
+            [
+              12.3305775,
+              45.4415284
+            ],
+            [
+              12.330609,
+              45.4415145
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-san-stae-forecourt-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Campo San Stae",
+          "it": "Campo San Stae"
+        },
+        "note": {
+          "en": "OpenStreetMap way 175023384 follows the pedestrian campo and its connection to the waterfront. The cadastral sheet and Bellotto provide historical context.",
+          "it": "Il poligono 175023384 di OpenStreetMap segue il campo pedonale e il collegamento con la riva. La mappa catastale e Bellotto offrono un confronto storico."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-santa-croce",
+          "asve-santa-croce-3",
+          "bellotto-san-stae"
+        ]
+      }
+    }
+  ]
+}
