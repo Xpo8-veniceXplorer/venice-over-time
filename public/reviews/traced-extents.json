@@ -2,7 +2,7 @@
   "crs": "EPSG:32633",
   "productionAreasSHA256": "0ff18133ac75c87431e0881876c3f689021b4cf00ebcda45efc6c4706d9ff89a",
   "geometrySHA256": {
-    "cannaregio.geojson": "8c5c72885cd921dbd348c7d1cf6ae3b8e7da3219d69c4e80e9299dea33c6a696",
+    "cannaregio.geojson": "2f763b5fbce83a221be93eaf4343c738b73220503cfaebbba831827615dea32e",
     "castello.geojson": "57a64dfadc03858d5b3465bff47debdc669bcfa742512b7ff140aaf60969ae05",
     "dorsoduro.geojson": "4705185899bd4aef4fd3efafd3360e9688ff42d8c8df6083ff1aa394948b49ad",
     "giudecca.geojson": "8df252e90aee87102dac41b30e919ac1223d85b05521824764007adba64b8971",
@@ -24,71 +24,71 @@
     {
       "area": "cannaregio",
       "edition": "c1729",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 5,
+      "tracedM2": 7277,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
+      "tracedInsideModernAreaM2": 7277,
+      "modernAreaWithoutTracingsM2": 1416847,
       "tracedOutsideModernAreaM2": 0
     },
     {
       "area": "cannaregio",
       "edition": "1846",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 3,
+      "tracedM2": 72144,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 70047,
+      "modernAreaWithoutTracingsM2": 1354076,
+      "tracedOutsideModernAreaM2": 2097
     },
     {
       "area": "cannaregio",
       "edition": "c1863",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 3,
+      "tracedM2": 66483,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 65061,
+      "modernAreaWithoutTracingsM2": 1359063,
+      "tracedOutsideModernAreaM2": 1422
     },
     {
       "area": "cannaregio",
       "edition": "c1886",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 2,
+      "tracedM2": 119786,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 119728,
+      "modernAreaWithoutTracingsM2": 1304396,
+      "tracedOutsideModernAreaM2": 58
     },
     {
       "area": "cannaregio",
       "edition": "1913",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 2,
+      "tracedM2": 143677,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
-      "tracedOutsideModernAreaM2": 0
+      "tracedInsideModernAreaM2": 135889,
+      "modernAreaWithoutTracingsM2": 1288235,
+      "tracedOutsideModernAreaM2": 7788
     },
     {
       "area": "cannaregio",
       "edition": "1997",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 2,
+      "tracedM2": 112835,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
+      "tracedInsideModernAreaM2": 112835,
+      "modernAreaWithoutTracingsM2": 1311289,
       "tracedOutsideModernAreaM2": 0
     },
     {
       "area": "cannaregio",
       "edition": "today",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 4,
+      "tracedM2": 5859,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
+      "tracedInsideModernAreaM2": 5859,
+      "modernAreaWithoutTracingsM2": 1418265,
       "tracedOutsideModernAreaM2": 0
     },
     {
