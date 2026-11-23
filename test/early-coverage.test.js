@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { areaReview } from '../src/area-review.js'
 import { editions, places } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
+import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { reviewPanel } from '../src/review-reader.js'
@@ -35,12 +36,8 @@ function checkInventories(early, late, combined) {
   for (const [index, row] of early.rows.entries()) {
     const registry = earlyCoverageRows[index]
     assert.equal(row.status, registry.status)
-    assert.deepEqual(row.review, registry.review)
-    assert.equal(row.status, 'open')
-    assert.deepEqual(row.review, {
-      research: pending, artist: pending, editor: pending, independent: pending,
-      specialist: pending, italian: pending, archaeology: pending,
-    })
+    assert.deepEqual(row.review, reviewWithReportLinks(registry.review, './'))
+    assert.equal(Object.hasOwn(row.review, 'archaeology'), true)
     assert.ok(row.citations.length && row.gaps.length)
     const geometryIds = [...row.featureIds, ...row.landscapeFeatureIds]
     assert.equal(new Set(geometryIds).size, geometryIds.length)
@@ -93,7 +90,7 @@ async function checkDownloads(origin, prefix) {
   checkInventories(early, late, combined)
   const reports = new Map()
   for (const [path, inventory, relativePrefix] of [
-    [combinedPath, combined, './'], [latePath, late, '../reviews/'],
+    [earlyPath, early, './'], [combinedPath, combined, './'], [latePath, late, '../reviews/'],
   ]) {
     for (const row of inventory.rows) {
       const { record, recordHref, reviewer, date, status, note } = row.review.independent
@@ -105,7 +102,7 @@ async function checkDownloads(origin, prefix) {
       assert.deepEqual({ reviewer, date, status, note }, {
         reviewer: report.reviewer, date: report.date, status: report.status, note: report.note,
       })
-      reports.set(url.pathname, note)
+      reports.set(url.pathname, { eraId: row.eraId, note })
     }
   }
   assert.ok(reports.has(prefix + '/reviews/district-audits/san-polo-1846.json'))
@@ -117,10 +114,13 @@ async function checkDownloads(origin, prefix) {
       assert.equal(new URL(page.url).pathname, prefix + entry)
       assert.ok((await page.text()).includes(`<html lang="${locale}">`))
       globalThis.location = new URL(page.url)
-      const markup = reviewPanel(editions(locale).find(era => era.id === '1846'), places[0], places, '', locale)
-      const download = markup.match(/href="([^"]+\/coverage\.json)" download/)[1]
-      assert.equal(download, prefix + combinedPath)
-      for (const [report, note] of reports) {
+      for (const [report, { eraId, note }] of reports) {
+        const era = editions(locale).find(edition => edition.id === eraId)
+        const markup = earlyEditionIds.includes(eraId)
+          ? earlyReview(era, { water: 'working', reading: 'forlati', inspection: '' }, locale)
+          : reviewPanel(era, places[0], places, '', locale)
+        const download = markup.match(/href="([^"]+\/coverage\.json)" download/)[1]
+        assert.equal(download, prefix + combinedPath)
         assert.ok(markup.includes(`href="${report}">${reportLabel}</a>`))
         assert.ok(markup.includes(note[locale]))
       }

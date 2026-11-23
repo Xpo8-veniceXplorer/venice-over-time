@@ -70,5 +70,17 @@
       },
       "record": "/reviews/district-audits/cannaregio-1846.json"
     }
+  },
+  "giudecca/1997": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 58088618",
+      "date": "2026-11-23",
+      "note": {
+        "en": "In the 1997 Giudecca candidate, 16 of 180 checks failed across 30 sampled building outlines. Local P90 offsets of 4.00–8.33 m were measured at bridges and banks. Building-wall error is unknown. The review clears 118 individual flat features, including Rio Morto and four parts of ex-Fregnan Lot 1. The state of Lot 2 on 17 September remains uncertain.",
+        "it": "Per il lotto proposto per la Giudecca nel 1997, 16 verifiche su 180 hanno avuto esito negativo su un campione di 30 sagome di edifici. Gli scarti locali al 90º percentile, misurati su ponti e rive, vanno da 4,00 a 8,33 m. Lo scarto dei muri degli edifici resta ignoto. La revisione ammette 118 elementi in pianta, fra cui il Rio Morto e quattro parti del lotto 1 dell’area ex Fregnan. Lo stato del lotto 2 al 17 settembre resta incerto."
+      },
+      "record": "/reviews/district-audits/giudecca-1997.json"
+    }
   }
 }
