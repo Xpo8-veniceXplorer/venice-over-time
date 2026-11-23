@@ -1,0 +1,920 @@
+{
+  "area": "giudecca",
+  "sources": {
+    "de-barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice (1500), Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland Museum of Art digital image, CC0."
+    },
+    "ughi-c1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia (c. 1729), Library of Congress 2006629148",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "World Digital Library. The Library of Congress records no known restrictions."
+    },
+    "bpl-1846": {
+      "title": "Boston Public Library plan of Venice revised through 1846, ht2509636",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "Boston Public Library records no known restrictions on use of the scan."
+    },
+    "asve-giudecca-correction-1841": {
+      "title": "Archivio di Stato di Venezia, Giudecca e isole, Rettifica 1841, sheet 1, ASVE_MA_001971",
+      "url": "https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b",
+      "rights": "Linked visual comparison. The manifest gives no reuse licence. The archive describes written clearance for publication."
+    },
+    "ettling-c1863": {
+      "title": "Theodor Ettling, Venice, Dispatch Atlas (c. 1863), Boston Public Library k643h212m",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "Boston Public Library records no known restrictions on use of the scan."
+    },
+    "wagner-debes-c1886": {
+      "title": "Wagner & Debes, Venezia (c. 1886), Library of Congress 2001620482, grid B7",
+      "url": "https://www.loc.gov/item/2001620482/",
+      "rights": "World Digital Library. The Library of Congress records no known restrictions."
+    },
+    "baedeker-1913": {
+      "title": "Baedeker, Northern Italy, Venezia (1913), Perry-Castañeda Library Map Collection scan",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+      "rights": "Public domain according to the scan record."
+    },
+    "landsat-1997": {
+      "title": "USGS Landsat 5 TM, LT05_L2SP_191029_19970917_02_T1, 17 September 1997",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS Landsat data are public domain."
+    },
+    "osm-giudecca-controls": {
+      "title": "OpenStreetMap Giudecca bridge and church reference features",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "osm-sacca-fisola": {
+      "title": "OpenStreetMap Sacca Fisola island, way 216882427, repository extract",
+      "url": "https://www.openstreetmap.org/way/216882427",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "redentore-chronology": {
+      "title": "Venice Tourism, The Redentore’s Church",
+      "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/redentores-church",
+      "rights": "Linked chronology reference."
+    },
+    "sacca-fisola-history": {
+      "title": "Conoscere Venezia, Case dello IACP e del Comune di Venezia a Sacca Fisola",
+      "url": "https://www.conoscerevenezia.it/?p=42565",
+      "rights": "Linked chronology reference. Site photographs carry CC BY-NC-SA 4.0."
+    },
+    "san-biagio-history": {
+      "title": "Conoscere Venezia, Società della Nettezza Urbana e cantieri dell’impresa Cav. G. Pastorino",
+      "url": "https://www.conoscerevenezia.it/?p=45973",
+      "rights": "Linked chronology reference. Site photographs carry CC BY-NC-SA 4.0."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3290318, 45.4257982],
+            [12.3289473, 45.4252673],
+            [12.3306823, 45.425033],
+            [12.3321268, 45.4249254],
+            [12.3335433, 45.4248714],
+            [12.3336198, 45.4253519],
+            [12.3324257, 45.4254257],
+            [12.3311274, 45.4255339],
+            [12.3301056, 45.4256575],
+            [12.3290318, 45.4257982]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-redentore-waterfront-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Giudecca waterfront before Il Redentore",
+          "it": "Riva della Giudecca prima del Redentore"
+        },
+        "note": {
+          "en": "The woodcut shows a built waterfront with gardens inland. The strip is placed approximately using Ughi’s later plan. Palladio’s church dates from 1577–1592.",
+          "it": "La xilografia mostra una riva edificata con orti all’interno. La fascia è collocata in modo approssimativo sulla base della pianta più tarda di Ughi. La chiesa palladiana risale al 1577–1592."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "de-barbari-1500",
+          "ughi-c1729",
+          "osm-giudecca-controls",
+          "redentore-chronology"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3290318, 45.4257982],
+            [12.3289051, 45.4250018],
+            [12.3295622, 45.424883],
+            [12.3305479, 45.4247624],
+            [12.3317179, 45.4246521],
+            [12.3327137, 45.4245947],
+            [12.3335612, 45.4245241],
+            [12.3337338, 45.4250349],
+            [12.333764, 45.4253398],
+            [12.3324257, 45.4254257],
+            [12.3311274, 45.4255339],
+            [12.3301056, 45.4256575],
+            [12.3290318, 45.4257982]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-redentore-waterfront-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Il Redentore waterfront on Ughi’s plan",
+          "it": "Riva del Redentore nella pianta di Ughi"
+        },
+        "note": {
+          "en": "Ughi depicts the church site on the bank between Ponte Longo and Rio de la Croce. The inland cut bounds the area of this study.",
+          "it": "Ughi raffigura il sito della chiesa sulla riva fra il Ponte Longo e il Rio de la Croce. Il limite interno delimita l’area di studio."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729",
+          "osm-giudecca-controls",
+          "redentore-chronology"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3187719, 45.4281741],
+            [12.3183993, 45.4277202],
+            [12.3180621, 45.4271413],
+            [12.3176966, 45.4265041],
+            [12.3175036, 45.4260097],
+            [12.3181411, 45.4256968],
+            [12.3189561, 45.4253314],
+            [12.3195203, 45.426158],
+            [12.3198968, 45.426636],
+            [12.3203278, 45.4272186],
+            [12.3206046, 45.4276568],
+            [12.3197515, 45.4279037],
+            [12.319186, 45.4280883],
+            [12.3187719, 45.4281741]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-quay-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Western Giudecca at San Biagio, 1846",
+          "it": "Estremità occidentale della Giudecca a San Biagio, 1846"
+        },
+        "note": {
+          "en": "The plan shows the end of Giudecca and Rio di San Biagio. A local history reports early deposits farther west in 1839–1840. Their extent is unresolved.",
+          "it": "La pianta mostra l’estremità della Giudecca e il Rio di San Biagio. Una storia locale segnala primi riporti più a ovest nel 1839–1840. La loro estensione resta incerta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "bpl-1846",
+          "asve-giudecca-correction-1841",
+          "sacca-fisola-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3198772, 45.4287244],
+            [12.3195487, 45.428397],
+            [12.3192087, 45.4278453],
+            [12.3188662, 45.4273728],
+            [12.3185675, 45.4267153],
+            [12.3182991, 45.4262819],
+            [12.3187077, 45.4259096],
+            [12.319447, 45.4257987],
+            [12.3198546, 45.4260201],
+            [12.3201616, 45.4264269],
+            [12.3203708, 45.4269399],
+            [12.3206194, 45.4273999],
+            [12.3208264, 45.4279789],
+            [12.3210724, 45.428518],
+            [12.3204463, 45.428628],
+            [12.3198772, 45.4287244]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-quay-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Western Giudecca at San Biagio, c. 1863",
+          "it": "Estremità occidentale della Giudecca a San Biagio, c. 1863"
+        },
+        "note": {
+          "en": "The plan shows the end of Giudecca and Rio di San Biagio. A local history reports early deposits farther west in 1839–1840. Their extent is unresolved.",
+          "it": "La pianta mostra l’estremità della Giudecca e il Rio di San Biagio. Una storia locale segnala primi riporti più a ovest nel 1839–1840. La loro estensione resta incerta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ettling-c1863",
+          "sacca-fisola-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3191989, 45.428877],
+            [12.3187867, 45.4278162],
+            [12.3183739, 45.4267848],
+            [12.3180001, 45.4257831],
+            [12.3190596, 45.4253662],
+            [12.3194416, 45.4260009],
+            [12.3197081, 45.4264878],
+            [12.3200113, 45.4271071],
+            [12.3202349, 45.4277404],
+            [12.320436, 45.4284911],
+            [12.3197783, 45.4286617],
+            [12.3191989, 45.428877]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-quay-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Western Giudecca at San Biagio, c. 1886",
+          "it": "Estremità occidentale della Giudecca a San Biagio, c. 1886"
+        },
+        "note": {
+          "en": "The plan draws the western shore of Giudecca along the Lavraneri channel and the Rio di San Biagio on the other side of the tip.",
+          "it": "La pianta raffigura la sponda occidentale della Giudecca lungo il canale dei Lavraneri e il Rio di San Biagio sul lato opposto dell’estremità."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3190649, 45.4286463],
+            [12.3187731, 45.4276761],
+            [12.3183511, 45.426627],
+            [12.3180054, 45.4256948],
+            [12.3190438, 45.4254545],
+            [12.3194216, 45.4261743],
+            [12.3198253, 45.4269136],
+            [12.3201233, 45.4276519],
+            [12.3204217, 45.4283708],
+            [12.3198087, 45.4285383],
+            [12.3190649, 45.4286463]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-quay-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Western Giudecca at San Biagio, 1913",
+          "it": "Estremità occidentale della Giudecca a San Biagio, 1913"
+        },
+        "note": {
+          "en": "The plan draws the western shore of Giudecca along the Lavraneri channel and the Rio di San Biagio on the other side of the tip.",
+          "it": "La pianta raffigura la sponda occidentale della Giudecca lungo il canale dei Lavraneri e il Rio di San Biagio sul lato opposto dell’estremità."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3144024, 45.4289391],
+            [12.3141712, 45.4286434],
+            [12.3139655, 45.4280984],
+            [12.3137796, 45.4275535],
+            [12.3137644, 45.4273477],
+            [12.3138281, 45.4271574],
+            [12.31401, 45.4269974],
+            [12.3142701, 45.4268821],
+            [12.314948, 45.426697],
+            [12.3156258, 45.4265118],
+            [12.3162838, 45.4263265],
+            [12.3168217, 45.4261989],
+            [12.3170987, 45.4262159],
+            [12.3172747, 45.4263202],
+            [12.3175234, 45.4267188],
+            [12.3179015, 45.4275297],
+            [12.3182225, 45.4282373],
+            [12.3182965, 45.4284729],
+            [12.3182136, 45.4286337],
+            [12.3179138, 45.4287486],
+            [12.3172779, 45.4288313],
+            [12.3161461, 45.4289392],
+            [12.3150347, 45.4290179],
+            [12.3146576, 45.429044],
+            [12.3144024, 45.4289391]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sacca-fisola-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sacca San Biagio detta Fisola, c. 1886",
+          "it": "Sacca San Biagio detta Fisola, c. 1886"
+        },
+        "note": {
+          "en": "Wagner & Debes draw the named northern sacca as a separate patch. The original survey date is unknown.",
+          "it": "Wagner e Debes raffigurano la sacca settentrionale come un lembo separato. La data del rilievo originale è sconosciuta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-giudecca-controls",
+          "sacca-fisola-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3135853, 45.4264945],
+            [12.3135302, 45.4263031],
+            [12.3135562, 45.4260243],
+            [12.313545, 45.4256424],
+            [12.313611, 45.4253493],
+            [12.3137136, 45.4251886],
+            [12.3139134, 45.4251169],
+            [12.3142109, 45.4251047],
+            [12.3147448, 45.4251533],
+            [12.3157901, 45.4253678],
+            [12.3165, 45.4255207],
+            [12.3167549, 45.4256403],
+            [12.3168316, 45.4257584],
+            [12.3166906, 45.42586],
+            [12.3162118, 45.4260028],
+            [12.3151751, 45.4262877],
+            [12.3142381, 45.4265441],
+            [12.3139594, 45.4266005],
+            [12.3137415, 45.4265986],
+            [12.3135853, 45.4264945]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Southern Sacca San Biagio, c. 1886",
+          "it": "Sacca San Biagio meridionale, c. 1886"
+        },
+        "note": {
+          "en": "One continuous hatched shape south of the larger sacca on the guidebook plan.",
+          "it": "Un unico lembo tratteggiato a sud della sacca maggiore nella pianta della guida."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3142318, 45.4268231],
+            [12.3141767, 45.4266317],
+            [12.3149942, 45.4264037],
+            [12.3159513, 45.4261328],
+            [12.3165298, 45.4259615],
+            [12.316685, 45.4261096],
+            [12.3162462, 45.4262381],
+            [12.3152293, 45.4265231],
+            [12.3142318, 45.4268231]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sacca-fisola-gap-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Water between the sacche, c. 1886",
+          "it": "Acqua fra le sacche, c. 1886"
+        },
+        "note": {
+          "en": "A strip inside the water band drawn between the two land patches. Its ends bound the portion traced here.",
+          "it": "Una fascia interna allo specchio d’acqua raffigurato fra i due lembi di terra. Le estremità delimitano il tratto qui tracciato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "wagner-debes-c1886",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3144298, 45.4288093],
+            [12.3142482, 45.428672],
+            [12.3140733, 45.4282833],
+            [12.3137759, 45.4275257],
+            [12.3137561, 45.427274],
+            [12.3138152, 45.4270425],
+            [12.314004, 45.4269092],
+            [12.3147778, 45.426666],
+            [12.3157368, 45.4264248],
+            [12.3166424, 45.4262024],
+            [12.3169609, 45.4261672],
+            [12.3172218, 45.4263054],
+            [12.3174003, 45.4265588],
+            [12.3177522, 45.4272589],
+            [12.3180781, 45.4279394],
+            [12.318253, 45.4283281],
+            [12.3182484, 45.4285022],
+            [12.3180846, 45.4286938],
+            [12.3175789, 45.4288045],
+            [12.3164652, 45.4288892],
+            [12.3155373, 45.4289566],
+            [12.3149273, 45.4290081],
+            [12.3146638, 45.4289666],
+            [12.3144298, 45.4288093]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sacca-fisola-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sacca Fisola, 1913",
+          "it": "Sacca Fisola, 1913"
+        },
+        "note": {
+          "en": "Baedeker retains a single hatched northern patch across the water from three southern forms.",
+          "it": "Baedeker conserva un solo lembo settentrionale tratteggiato, separato dall’acqua da tre forme meridionali."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3135157, 45.4263623],
+            [12.3135088, 45.4256272],
+            [12.3135424, 45.4253567],
+            [12.3136793, 45.4251841],
+            [12.3138935, 45.4250897],
+            [12.3141311, 45.4251116],
+            [12.3142867, 45.4252293],
+            [12.3143055, 45.4255197],
+            [12.3143217, 45.4259067],
+            [12.3143104, 45.4263321],
+            [12.3142539, 45.4264669],
+            [12.3140661, 45.4265616],
+            [12.3138275, 45.4265784],
+            [12.3136174, 45.4265181],
+            [12.3135157, 45.4263623]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-west-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sacca San Biagio west patch, 1913",
+          "it": "Lembo occidentale di Sacca San Biagio, 1913"
+        },
+        "note": {
+          "en": "One of three forms drawn on the 1913 plan. A local history records use of one southern islet in 1909. The exact outline and the dates of the cuts remain uncertain.",
+          "it": "Una delle tre forme raffigurate nella pianta del 1913. Una storia locale documenta l’uso di uno degli isolotti meridionali nel 1909. Il contorno esatto e le date dei tagli restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-giudecca-controls",
+          "san-biagio-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.314521, 45.4263731],
+            [12.3144968, 45.4252896],
+            [12.3145523, 45.4251935],
+            [12.3150274, 45.4252373],
+            [12.3151571, 45.4253354],
+            [12.3151702, 45.4258384],
+            [12.3151356, 45.4261476],
+            [12.3150262, 45.4262818],
+            [12.3147326, 45.4263754],
+            [12.314521, 45.4263731]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-centre-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sacca San Biagio centre patch, 1913",
+          "it": "Lembo centrale di Sacca San Biagio, 1913"
+        },
+        "note": {
+          "en": "One of three forms drawn on the 1913 plan. A local history records use of one southern islet in 1909. The exact outline and the dates of the cuts remain uncertain.",
+          "it": "Una delle tre forme raffigurate nella pianta del 1913. Una storia locale documenta l’uso di uno degli isolotti meridionali nel 1909. Il contorno esatto e le date dei tagli restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-giudecca-controls",
+          "san-biagio-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3153487, 45.4260918],
+            [12.3153148, 45.4253757],
+            [12.3153693, 45.4253183],
+            [12.3158968, 45.425382],
+            [12.3164757, 45.4255043],
+            [12.3167641, 45.4256041],
+            [12.3169198, 45.4257218],
+            [12.3168379, 45.4258177],
+            [12.3164909, 45.42593],
+            [12.3158244, 45.4261163],
+            [12.315479, 45.4261706],
+            [12.3153487, 45.4260918]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-east-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sacca San Biagio east patch, 1913",
+          "it": "Lembo orientale di Sacca San Biagio, 1913"
+        },
+        "note": {
+          "en": "One of three forms drawn on the 1913 plan. A local history records use of one southern islet in 1909. The exact outline and the dates of the cuts remain uncertain.",
+          "it": "Una delle tre forme raffigurate nella pianta del 1913. Una storia locale documenta l’uso di uno degli isolotti meridionali nel 1909. Il contorno esatto e le date dei tagli restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-giudecca-controls",
+          "san-biagio-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3140325, 45.4268321],
+            [12.3140376, 45.4266387],
+            [12.3148639, 45.4264155],
+            [12.3154769, 45.426248],
+            [12.3166226, 45.4259508],
+            [12.3168037, 45.4261075],
+            [12.3161917, 45.4262363],
+            [12.3152057, 45.4264965],
+            [12.3140325, 45.4268321]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sacca-fisola-gap-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Water between the sacche, 1913",
+          "it": "Acqua fra le sacche, 1913"
+        },
+        "note": {
+          "en": "The blue band between the northern patch and the southern islets. Its ends bound the portion traced here.",
+          "it": "La fascia azzurra fra il lembo settentrionale e gli isolotti meridionali. Le estremità delimitano il tratto qui tracciato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3124214, 45.4275287],
+            [12.3120571, 45.4265025],
+            [12.3116929, 45.4257328],
+            [12.3127857, 45.4252196],
+            [12.3142429, 45.4252196],
+            [12.3157, 45.4257328],
+            [12.3167929, 45.4259893],
+            [12.3178857, 45.4265025],
+            [12.31825, 45.4275287],
+            [12.3178857, 45.428555],
+            [12.3167929, 45.4288115],
+            [12.3149714, 45.4290681],
+            [12.3135143, 45.4288115],
+            [12.3124214, 45.4282984],
+            [12.3124214, 45.4275287]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sacca-fisola-developed-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Developed Sacca Fisola, 1997",
+          "it": "Sacca Fisola urbanizzata, 1997"
+        },
+        "note": {
+          "en": "Landsat shows the broad developed island extent. The 30 m pixels mix land and water at the edges. Housing history dates the proposal to 1956 and IACP construction to 1960–1974.",
+          "it": "Landsat mostra l’estensione generale dell’isola urbanizzata. I pixel di 30 m mescolano terra e acqua lungo i bordi. La storia dell’edilizia locale data la proposta al 1956 e i lavori IACP al 1960–1974."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "A"
+        },
+        "sourceIds": [
+          "landsat-1997",
+          "sacca-fisola-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.310418, 45.4256463],
+            [12.3105262, 45.4255811],
+            [12.311557, 45.4253178],
+            [12.3116395, 45.4252379],
+            [12.3116932, 45.4250752],
+            [12.3124784, 45.4249774],
+            [12.3126416, 45.4250081],
+            [12.3126335, 45.4250291],
+            [12.3130457, 45.4250673],
+            [12.3130681, 45.4251822],
+            [12.3137299, 45.4252461],
+            [12.314629, 45.4254144],
+            [12.3163957, 45.4258543],
+            [12.3169869, 45.4257951],
+            [12.3184634, 45.428671],
+            [12.3176587, 45.4287732],
+            [12.3149898, 45.4289685],
+            [12.3149965, 45.4289933],
+            [12.3147303, 45.4290126],
+            [12.3145235, 45.4289849],
+            [12.314535, 45.4289469],
+            [12.3144317, 45.428932],
+            [12.3144168, 45.4289706],
+            [12.3142914, 45.4289888],
+            [12.3142544, 45.4289488],
+            [12.314155, 45.4289354],
+            [12.3141626, 45.4289029],
+            [12.3131266, 45.4287729],
+            [12.3126955, 45.4283871],
+            [12.3118813, 45.4268802],
+            [12.3117238, 45.4264903],
+            [12.3112009, 45.4255991],
+            [12.3104683, 45.4257494],
+            [12.310418, 45.4256463]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sacca-fisola-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sacca Fisola, Today",
+          "it": "Sacca Fisola, oggi"
+        },
+        "note": {
+          "en": "The island outline from OpenStreetMap, simplified at 2 m for this comparison.",
+          "it": "Contorno dell’isola da OpenStreetMap, semplificato con tolleranza di 2 m per il confronto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-sacca-fisola"
+        ]
+      }
+    }
+  ]
+}
