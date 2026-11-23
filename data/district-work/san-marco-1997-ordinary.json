@@ -1,0 +1,184 @@
+{
+  "area": "san-marco",
+  "sources": {
+    "san-marco-ordinary-osm-2026": {
+      "title": "OpenStreetMap buildings, OpenFreeMap Venice extract, 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. OpenMapTiles geometry via OpenFreeMap, planet 20261115_080022_pt. Selected unmodified components from the building layer."
+    },
+    "san-marco-ordinary-aima-1996": {
+      "title": "AIMA, August 1996 orthophoto at Accademia, MASE – Geoportale Nazionale",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public WMS view for comparison. Imagery redistribution and imagery-derived geometry rights unconfirmed."
+    },
+    "san-marco-ordinary-agea-2012": {
+      "title": "AGEA, 2012 orthophoto at Accademia, MASE – Geoportale Nazionale",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public WMS view for comparison. Imagery redistribution and imagery-derived geometry rights unconfirmed."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-accademia-upstream-west-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Western canal-front range upstream of Accademia",
+          "it": "Corpo di fabbrica occidentale sul Canal Grande, a monte dell’Accademia"
+        },
+        "note": {
+          "en": "Both orthophoto mosaics show the stepped canal frontage and a dark inset in the roof on the San Marco bank. The flight index dates a nearby point at Accademia to August 1996 and May 2012. The flight dates at this roof remain unverified. Continuity to 17 September 1997 is inferred. The ground outline is an estimate from OpenStreetMap. Wall height and façade detail remain unverified for this date.",
+          "it": "Entrambi i mosaici di ortofoto mostrano il fronte a gradoni sul canale e una rientranza scura nella copertura, sulla sponda di San Marco. Per un punto vicino, all’Accademia, l’indice dei voli riporta agosto 1996 e maggio 2012. Le date di ripresa in corrispondenza del tetto restano da verificare. La continuità fino al 17 settembre 1997 è dedotta dal confronto. Il perimetro a terra è stimato a partire da OpenStreetMap. L’altezza dei muri e i dettagli delle facciate restano da verificare per questa data."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "san-marco-ordinary-osm-2026",
+          "san-marco-ordinary-aima-1996",
+          "san-marco-ordinary-agea-2012"
+        ],
+        "geometrySourceIds": [
+          "san-marco-ordinary-osm-2026"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.328521609306335,
+              45.43244216019738
+            ],
+            [
+              12.328280210494995,
+              45.432314167761234
+            ],
+            [
+              12.328237295150757,
+              45.43235181262554
+            ],
+            [
+              12.328285574913025,
+              45.43237439953205
+            ],
+            [
+              12.328221201896667,
+              45.43243463123858
+            ],
+            [
+              12.32817828655243,
+              45.43241204435617
+            ],
+            [
+              12.328135371208191,
+              45.432453453633684
+            ],
+            [
+              12.328382134437561,
+              45.432581445753925
+            ],
+            [
+              12.328521609306335,
+              45.43244216019738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-accademia-upstream-east-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Eastern canal-front range upstream of Accademia",
+          "it": "Corpo di fabbrica orientale sul Canal Grande, a monte dell’Accademia"
+        },
+        "note": {
+          "en": "The broad pitched roof beside the diagonal gap on the San Marco bank is visible in both orthophoto mosaics. The flight index dates a nearby point at Accademia to August 1996 and May 2012. The flight dates at this roof remain unverified. Continuity to 17 September 1997 is inferred. The OpenStreetMap outline approximates the ground footprint. The adjoining wall lines, wall height and façade detail remain unverified for this date.",
+          "it": "L’ampio tetto a falde accanto al varco obliquo, sulla sponda di San Marco, è visibile in entrambi i mosaici di ortofoto. Per un punto vicino, all’Accademia, l’indice dei voli riporta agosto 1996 e maggio 2012. Le date di ripresa in corrispondenza del tetto restano da verificare. La continuità fino al 17 settembre 1997 è dedotta dal confronto. Il perimetro di OpenStreetMap approssima l’impronta a terra. I muri in aderenza, l’altezza dei muri e i dettagli delle facciate restano da verificare per questa data."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "san-marco-ordinary-osm-2026",
+          "san-marco-ordinary-aima-1996",
+          "san-marco-ordinary-agea-2012"
+        ],
+        "geometrySourceIds": [
+          "san-marco-ordinary-osm-2026"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.328596711158752,
+              45.43226899389094
+            ],
+            [
+              12.328553795814514,
+              45.43223887795733
+            ],
+            [
+              12.328564524650574,
+              45.43222005549069
+            ],
+            [
+              12.328500151634216,
+              45.43217488154505
+            ],
+            [
+              12.328484058380127,
+              45.43218617503484
+            ],
+            [
+              12.328473329544067,
+              45.4321824105385
+            ],
+            [
+              12.328301668167114,
+              45.43230287429705
+            ],
+            [
+              12.328569889068604,
+              45.43244592467639
+            ],
+            [
+              12.32864499092102,
+              45.43237439953205
+            ],
+            [
+              12.328537702560425,
+              45.43231040327342
+            ],
+            [
+              12.328596711158752,
+              45.43226899389094
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

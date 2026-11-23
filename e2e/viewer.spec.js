@@ -1,6 +1,74 @@
 import { expect, test } from '@playwright/test'
 import surveys from '../data/surveys.json' with { type: 'json' }
 
+const originalPlaceIds = [
+  'ponte-di-rialto',
+  'arsenale',
+  'piazza-san-marco',
+  'palazzo-ducale',
+  'basilica-di-san-marco',
+  'campanile-di-san-marco',
+  'san-giorgio-maggiore',
+  'il-redentore',
+  'le-zitelle',
+  'santa-maria-della-salute',
+  'ponte-dell-accademia',
+  'ca-rezzonico',
+  'san-sebastiano',
+  'santa-maria-dei-carmini',
+  'campo-san-polo',
+  'basilica-dei-frari',
+  'scuola-grande-di-san-rocco',
+  'san-rocco',
+  'ca-pesaro',
+  'fondaco-dei-turchi',
+  'san-stae',
+  'palazzo-mocenigo',
+  'ponte-della-costituzione',
+  'santa-lucia',
+  'ghetto-novo',
+  'ponte-delle-guglie',
+  'ca-d-oro',
+  'madonna-dell-orto',
+  'gli-scalzi',
+  'san-giobbe',
+  'sant-alvise',
+  'teatro-malibran',
+  'santi-apostoli',
+  'san-pietro-di-castello',
+  'santi-giovanni-e-paolo',
+  'san-francesco-della-vigna',
+  'scuola-grande-di-san-marco',
+  'giardini-della-biennale',
+  'teatro-la-fenice',
+  'teatro-goldoni',
+  'biblioteca-marciana',
+  'palazzo-fortuny',
+  'giardini-reali',
+  'via-garibaldi',
+  'rio-tera-san-leonardo',
+  'palazzo-venier-dei-leoni',
+  'palazzo-grassi',
+  'punta-della-dogana',
+  'san-giovanni-decollato',
+  'sacca-fisola',
+]
+
+const earlyPlaces = [
+  ['early-altinum', 'Altinum', '421'],
+  ['early-torcello', 'Torcello', '421'],
+  ['early-olivolo', 'Olivolo', 'c700'],
+  ['early-ammiana', 'San Lorenzo di Ammiana', '421'],
+  ['early-lio-piccolo', 'Lio Piccolo', '421'],
+  ['early-san-francesco-del-deserto', 'Riva di marea a San Francesco del Deserto', '421'],
+  ['early-murano', 'Murano', 'c700'],
+  ['early-malamocco', 'Malamocco attuale', 'c840'],
+  ['early-fusina', 'Fusina', 'c840'],
+  ['early-cittanova', 'Cittanova', 'c700'],
+  ['early-equilo', 'Equilo', '421'],
+  ['early-sant-ilario', 'Sant’Ilario', 'c840'],
+]
+
 test('compare registered maps, change dates, reopen a shared camera, and use Back', async ({
   page,
   context,
@@ -41,7 +109,7 @@ test('mobile search, place sheet, print locator, and Italian deep links', async 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   await page.locator('#places-toggle').click()
   await page.locator('#query').fill('Arsenale')
   await page.locator('#place-list button').first().click()
@@ -100,7 +168,7 @@ test('WebGL failure leaves dated observations and citations readable', async ({
       return type.includes('webgl') ? null : original.call(this, type, ...args)
     }
   })
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   await expect(page.locator('#map-status')).toContainText('3D scene could not load')
   await page.locator('#map-status a').click()
   await expect(page.locator('#reader')).toBeVisible()
@@ -110,19 +178,118 @@ test('WebGL failure leaves dated observations and citations readable', async ({
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
 })
 
-test('the Italian index and source links work with JavaScript disabled', async ({
+for (const { path, heading, firstEdition, lastEdition, source } of [
+  { path: '/', heading: 'Timeline', firstEdition: '421 · legendary · The lagoon before Venice', lastEdition: 'Today · Modern map', source: 'Source' },
+  { path: '/it/', heading: 'Cronologia', firstEdition: '421 · data leggendaria · La laguna prima di Venezia', lastEdition: 'Oggi · Mappa moderna', source: 'Fonte' },
+]) {
+  test(`${heading} links all fourteen editions without JavaScript`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+    try {
+      const page = await context.newPage()
+      await page.goto(path)
+      await expect(page.locator('#app')).toBeHidden()
+      const timeline = page.locator('#reader').getByRole('navigation', { name: heading })
+      await expect(timeline.getByRole('heading', { level: 2 })).toBeVisible()
+      const ids = [
+        '421', 'c540', 'c700', 'c840', 'c1200', 'c1346', '1500',
+        'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today',
+      ]
+      const entries = timeline.getByRole('listitem')
+      await expect(entries).toHaveCount(ids.length)
+      for (const [index, id] of ids.entries()) {
+        const entry = entries.nth(index)
+        const edition = entry.getByRole('link').first()
+        await expect(edition).toBeVisible()
+        await expect(edition).toHaveJSProperty('href', new URL(`${path}?era=${id}`, baseURL).href)
+        await expect(entry.getByRole('link', { name: new RegExp(`^${source} · `) })).toHaveAttribute('href', /^https:\/\//)
+      }
+      await expect(timeline.getByRole('link', { name: lastEdition })).toBeVisible()
+      await timeline.getByRole('link', { name: firstEdition }).click()
+      await expect(page).toHaveURL(`${path}?era=421`)
+      await expect(timeline).toBeVisible()
+    } finally {
+      await context.close()
+    }
+  })
+}
+
+test('the Italian index preserves historic places, dates, and sources without JavaScript', async ({
   browser,
+  baseURL,
 }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false })
-  const page = await context.newPage()
-  await page.goto('http://127.0.0.1:4187/it/')
-  await expect(page.locator('#reader')).toBeVisible()
-  await expect(page.locator('#reader article')).toHaveCount(50)
-  await expect(page.locator('#read-ponte-di-rialto a').first()).toHaveAttribute(
-    'href',
-    /^https:\/\//,
-  )
-  await context.close()
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto('/it/')
+    const reader = page.locator('#reader')
+    const place = (id) => reader.locator(`#read-${id}`)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it')
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', '/')
+    await expect(page.locator('link[rel="alternate"][hreflang="it"]')).toHaveAttribute('href', '/it/')
+    await expect(page.locator('#app')).toBeHidden()
+    await expect(reader.getByRole('heading', { level: 1 })).toHaveText('Indice dei luoghi')
+
+    const expectedIds = [...originalPlaceIds, 'ponte-degli-scalzi', ...earlyPlaces.map(([id]) => id)]
+    const articles = reader.getByRole('article')
+    await expect(articles).toHaveCount(expectedIds.length)
+    expect(await articles.evaluateAll((nodes) =>
+      nodes.map((node) => node.id.replace(/^read-/, '')).sort(),
+    )).toEqual(expectedIds.sort())
+
+    for (const id of originalPlaceIds) {
+      const article = place(id)
+      await expect(article.getByRole('heading', { level: 2 })).toHaveText(/\S/)
+      await expect(article.locator('section a').first()).toHaveAttribute('href', /^https:\/\//)
+    }
+
+    for (const [id, name, era] of earlyPlaces) {
+      const article = place(id)
+      await expect(article.getByRole('heading', { level: 2 })).toHaveText(name)
+      await expect(article.getByRole('link', { name: /^Mappa · / })).toHaveAttribute(
+        'href',
+        `../it/?view=flat&era=${era}&place=${id}`,
+      )
+      await expect(article.locator('section a').first()).toHaveAttribute('href', /^https:\/\//)
+    }
+
+    const rialto = place('ponte-di-rialto')
+    const torcello = place('early-torcello')
+    await expect(rialto.locator('section h3')).toHaveText([
+      /^1500 · /, /^1588 · /, /^1590 · /, /^1592 · /, /^1729 · /, /^2016 · /,
+    ])
+    await expect(rialto.locator('section a').first()).toHaveAttribute(
+      'href',
+      'https://www.clevelandart.org/art/1949.565',
+    )
+    await expect(torcello.locator('section h3')).toHaveText([
+      '421 · Torcello prima del quartiere portuale',
+      '540 · Il primo quartiere portuale',
+      '700 · Case sul canale e primo sito episcopale',
+      '1200 · Il complesso della cattedrale dopo il 1008',
+    ])
+    await expect(torcello.getByRole('link', { name: /Treccani/ })).toHaveAttribute(
+      'href',
+      'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/',
+    )
+
+    const scalzi = place('ponte-degli-scalzi')
+    await expect(scalzi.getByRole('heading', { level: 2 })).toHaveText('Ponte degli Scalzi')
+    await expect(scalzi.locator('section h3')).toHaveText([
+      '1858 · Il primo ponte della stazione',
+      '1934 · Apre l’arcata in pietra di Miozzi',
+    ])
+    await expect(scalzi.locator('section').first().getByRole('link')).toHaveAttribute(
+      'href',
+      'https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi',
+    )
+
+    const earlyMap = torcello.getByRole('link', { name: 'Mappa · 421 · data leggendaria' })
+    await earlyMap.click()
+    await expect(page).toHaveURL('/it/?view=flat&era=421&place=early-torcello')
+    await expect(torcello).toBeVisible()
+  } finally {
+    await context.close()
+  }
 })
 
 test('a failed second WebGL context can retry while the modern map stays interactive', async ({
@@ -186,7 +353,7 @@ test('Historic shows only the historical sheet until a failed request triggers t
 test('keyboard place selection keeps focus in the desktop list and opens the mobile story', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const result = page.locator('#place-list [data-place="arsenale"]')
   await result.press('Enter')
   await expect(result).toBeFocused()

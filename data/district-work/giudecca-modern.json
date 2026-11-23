@@ -1,0 +1,1209 @@
+{
+  "area": "giudecca",
+  "sources": {
+    "giudecca-ex-fregnan-ctrn": {
+      "title": "Edifici (CTRN), ARPA Veneto (ARPAV), close-scale Sacca Fisola extraction",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0. Credit Edifici (CTRN), ARPA Veneto (ARPAV), https://creativecommons.org/licenses/by/3.0/. Selected WMS records by idedi, normalized ring winding and duplicate vertices, and assigned inferred edition intervals."
+    },
+    "giudecca-ex-fregnan-history": {
+      "title": "Conoscere Venezia, Case di residenza sociale del Comune di Venezia nell’area ex Fregnan",
+      "url": "https://www.conoscerevenezia.it/?p=42609",
+      "rights": "Text consulted for dates and identification. Text reuse terms unconfirmed. Gallery photos by Alfonso Bussolin credited CC BY-NC-SA 4.0 and excluded from the packet."
+    },
+    "giudecca-ex-fregnan-maranelli": {
+      "title": "Francesco Maranelli, Reading and Building Venice, 1984, Serbian Architectural Journal 15.3 (2023), pp. 370–398",
+      "url": "https://scindeks-clanci.ceon.rs/data/pdf/1821-3952/2023/1821-39522303370M.pdf",
+      "rights": "Article and archival figures consulted for first-lot identification and chronology. Figure reuse terms unconfirmed."
+    },
+    "giudecca-ex-fregnan-aima-1996": {
+      "title": "MASE Geoportale Nazionale, AIMA orthophoto 127160w, August 1996",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public WMS with source credit required. Imagery and derived-geometry reuse unconfirmed. Visual comparison only."
+    },
+    "giudecca-ex-fregnan-cgr-1999": {
+      "title": "IUAV CIRCE, Regione del Veneto / CGR–Parma, 1999venetocent frame 45_1284, 31 August 1999",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86991?f=pjson",
+      "rights": "Visual comparison of the public IUAV catalog preview. Veneto own-flight download terms specify IODL 2.0 and the credit Regione del Veneto – L.R. n. 28/76 Formazione della Carta Tecnica Regionale. Applicability to the IUAV preview is unconfirmed."
+    },
+    "giudecca-ex-fregnan-agea-2012": {
+      "title": "MASE Geoportale Nazionale, AGEA orthophoto 127160w, 30 May 2012",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public WMS. Imagery and derived-geometry reuse unconfirmed. Visual comparison only."
+    },
+    "giudecca-ex-fregnan-osm-2026": {
+      "title": "OpenStreetMap contributors, OpenFreeMap Venice tiled extract, 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "ODbL 1.0. Used for a spatial comparison with surveyed components. No OpenStreetMap geometry is transferred to the packet."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31668911,
+              45.42712276
+            ],
+            [
+              12.31660236,
+              45.42697315
+            ],
+            [
+              12.3167218,
+              45.42693908
+            ],
+            [
+              12.31676032,
+              45.42700727
+            ],
+            [
+              12.31679552,
+              45.42699724
+            ],
+            [
+              12.31679829,
+              45.42700076
+            ],
+            [
+              12.31671532,
+              45.42702478
+            ],
+            [
+              12.31672669,
+              45.42704425
+            ],
+            [
+              12.31681088,
+              45.4270193
+            ],
+            [
+              12.31684503,
+              45.42707862
+            ],
+            [
+              12.31668911,
+              45.42712276
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Ex-Fregnan lot 1, northwest corner",
+          "it": "Ex Fregnan, lotto 1, angolo nord-ovest"
+        },
+        "note": {
+          "en": "CTRN component 2826083 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The 1996 and 1999 views bracket 1997 and support persistence of the main ranges. The footprint is inferred from the later survey, which records 10.66 m from base to eaves. The 1997 eaves height is unknown, so the viewer shows a flat footprint.",
+          "it": "Il componente CTRN 2826083 rappresenta questa parte delle residenze sociali ex Fregnan. Il primo lotto fu ultimato nel 1989. Le viste del 1996 e del 1999 sostengono l’ipotesi di persistenza dei corpi principali nel 1997. La pianta è desunta dal rilievo successivo, che misura 10,66 m dal piede alla gronda. L’altezza di gronda nel 1997 resta da accertare. La sagoma è quindi mostrata in piano."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-aima-1996",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31668911,
+              45.42712276
+            ],
+            [
+              12.31660236,
+              45.42697315
+            ],
+            [
+              12.3167218,
+              45.42693908
+            ],
+            [
+              12.31676032,
+              45.42700727
+            ],
+            [
+              12.31679552,
+              45.42699724
+            ],
+            [
+              12.31679829,
+              45.42700076
+            ],
+            [
+              12.31671532,
+              45.42702478
+            ],
+            [
+              12.31672669,
+              45.42704425
+            ],
+            [
+              12.31681088,
+              45.4270193
+            ],
+            [
+              12.31684503,
+              45.42707862
+            ],
+            [
+              12.31668911,
+              45.42712276
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 10.66,
+        "label": {
+          "en": "Ex-Fregnan lot 1, northwest corner",
+          "it": "Ex Fregnan, lotto 1, angolo nord-ovest"
+        },
+        "note": {
+          "en": "CTRN component 2826083 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today.",
+          "it": "Il componente CTRN 2826083 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 1 fu ultimato nel 1989. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31687269,
+              45.42707061
+            ],
+            [
+              12.3168244,
+              45.4269883
+            ],
+            [
+              12.31707844,
+              45.42691701
+            ],
+            [
+              12.31712413,
+              45.42699849
+            ],
+            [
+              12.31687269,
+              45.42707061
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Ex-Fregnan lot 1, north range",
+          "it": "Ex Fregnan, lotto 1, corpo nord"
+        },
+        "note": {
+          "en": "CTRN component 2826073 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The 1996 and 1999 views bracket 1997 and support persistence of the main ranges. The footprint is inferred from the later survey, which records 10.66 m from base to eaves. The 1997 eaves height is unknown, so the viewer shows a flat footprint.",
+          "it": "Il componente CTRN 2826073 rappresenta questa parte delle residenze sociali ex Fregnan. Il primo lotto fu ultimato nel 1989. Le viste del 1996 e del 1999 sostengono l’ipotesi di persistenza dei corpi principali nel 1997. La pianta è desunta dal rilievo successivo, che misura 10,66 m dal piede alla gronda. L’altezza di gronda nel 1997 resta da accertare. La sagoma è quindi mostrata in piano."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-aima-1996",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31687269,
+              45.42707061
+            ],
+            [
+              12.3168244,
+              45.4269883
+            ],
+            [
+              12.31707844,
+              45.42691701
+            ],
+            [
+              12.31712413,
+              45.42699849
+            ],
+            [
+              12.31687269,
+              45.42707061
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826073-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 10.66,
+        "label": {
+          "en": "Ex-Fregnan lot 1, north range",
+          "it": "Ex Fregnan, lotto 1, corpo nord"
+        },
+        "note": {
+          "en": "CTRN component 2826073 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today.",
+          "it": "Il componente CTRN 2826073 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 1 fu ultimato nel 1989. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31713789,
+              45.42681897
+            ],
+            [
+              12.31726738,
+              45.4267819
+            ],
+            [
+              12.31735418,
+              45.4269324
+            ],
+            [
+              12.31719576,
+              45.42697751
+            ],
+            [
+              12.31713887,
+              45.42687925
+            ],
+            [
+              12.31716774,
+              45.42687031
+            ],
+            [
+              12.31713789,
+              45.42681897
+            ]
+          ],
+          [
+            [
+              12.31722958,
+              45.42687841
+            ],
+            [
+              12.31718182,
+              45.4268924
+            ],
+            [
+              12.31719314,
+              45.42691098
+            ],
+            [
+              12.31724089,
+              45.42689699
+            ],
+            [
+              12.31722958,
+              45.42687841
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826087-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Ex-Fregnan lot 1, northeast corner",
+          "it": "Ex Fregnan, lotto 1, angolo nord-est"
+        },
+        "note": {
+          "en": "CTRN component 2826087 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The 1996 and 1999 views bracket 1997 and support persistence of the main ranges. The footprint is inferred from the later survey, which records 7.66 m from base to eaves. The 1997 eaves height is unknown, so the viewer shows a flat footprint.",
+          "it": "Il componente CTRN 2826087 rappresenta questa parte delle residenze sociali ex Fregnan. Il primo lotto fu ultimato nel 1989. Le viste del 1996 e del 1999 sostengono l’ipotesi di persistenza dei corpi principali nel 1997. La pianta è desunta dal rilievo successivo, che misura 7,66 m dal piede alla gronda. L’altezza di gronda nel 1997 resta da accertare. La sagoma è quindi mostrata in piano."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-aima-1996",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31713789,
+              45.42681897
+            ],
+            [
+              12.31726738,
+              45.4267819
+            ],
+            [
+              12.31735418,
+              45.4269324
+            ],
+            [
+              12.31719576,
+              45.42697751
+            ],
+            [
+              12.31713887,
+              45.42687925
+            ],
+            [
+              12.31716774,
+              45.42687031
+            ],
+            [
+              12.31713789,
+              45.42681897
+            ]
+          ],
+          [
+            [
+              12.31722958,
+              45.42687841
+            ],
+            [
+              12.31718182,
+              45.4268924
+            ],
+            [
+              12.31719314,
+              45.42691098
+            ],
+            [
+              12.31724089,
+              45.42689699
+            ],
+            [
+              12.31722958,
+              45.42687841
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826087-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 7.66,
+        "label": {
+          "en": "Ex-Fregnan lot 1, northeast corner",
+          "it": "Ex Fregnan, lotto 1, angolo nord-est"
+        },
+        "note": {
+          "en": "CTRN component 2826087 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today. The relative height describes the raised surveyed component. The display simplifies its lower structure.",
+          "it": "Il componente CTRN 2826087 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 1 fu ultimato nel 1989. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi. L’altezza relativa si riferisce al componente sopraelevato rilevato. La rappresentazione semplifica la struttura sottostante."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31657384,
+              45.42692268
+            ],
+            [
+              12.31647997,
+              45.42676068
+            ],
+            [
+              12.31686085,
+              45.4266506
+            ],
+            [
+              12.31690924,
+              45.4267347
+            ],
+            [
+              12.31664775,
+              45.42680981
+            ],
+            [
+              12.31669328,
+              45.4268886
+            ],
+            [
+              12.31657384,
+              45.42692268
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Ex-Fregnan lot 1, southwest range",
+          "it": "Ex Fregnan, lotto 1, corpo sud-ovest"
+        },
+        "note": {
+          "en": "CTRN component 2826081 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The 1996 and 1999 views bracket 1997 and support persistence of the main ranges. The footprint is inferred from the later survey, which records 10.66 m from base to eaves. The 1997 eaves height is unknown, so the viewer shows a flat footprint.",
+          "it": "Il componente CTRN 2826081 rappresenta questa parte delle residenze sociali ex Fregnan. Il primo lotto fu ultimato nel 1989. Le viste del 1996 e del 1999 sostengono l’ipotesi di persistenza dei corpi principali nel 1997. La pianta è desunta dal rilievo successivo, che misura 10,66 m dal piede alla gronda. L’altezza di gronda nel 1997 resta da accertare. La sagoma è quindi mostrata in piano."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-aima-1996",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31657384,
+              45.42692268
+            ],
+            [
+              12.31647997,
+              45.42676068
+            ],
+            [
+              12.31686085,
+              45.4266506
+            ],
+            [
+              12.31690924,
+              45.4267347
+            ],
+            [
+              12.31664775,
+              45.42680981
+            ],
+            [
+              12.31669328,
+              45.4268886
+            ],
+            [
+              12.31657384,
+              45.42692268
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 10.66,
+        "label": {
+          "en": "Ex-Fregnan lot 1, southwest range",
+          "it": "Ex Fregnan, lotto 1, corpo sud-ovest"
+        },
+        "note": {
+          "en": "CTRN component 2826081 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today.",
+          "it": "Il componente CTRN 2826081 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 1 fu ultimato nel 1989. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31710941,
+              45.42676939
+            ],
+            [
+              12.31709088,
+              45.42673662
+            ],
+            [
+              12.31713858,
+              45.42672173
+            ],
+            [
+              12.31712726,
+              45.42670316
+            ],
+            [
+              12.31707956,
+              45.42671805
+            ],
+            [
+              12.31701698,
+              45.42661005
+            ],
+            [
+              12.31706596,
+              45.42659513
+            ],
+            [
+              12.31705465,
+              45.42657655
+            ],
+            [
+              12.31700694,
+              45.42659144
+            ],
+            [
+              12.31694585,
+              45.426487
+            ],
+            [
+              12.31699483,
+              45.42647208
+            ],
+            [
+              12.31698219,
+              45.42645264
+            ],
+            [
+              12.31693448,
+              45.42646753
+            ],
+            [
+              12.31690043,
+              45.42641001
+            ],
+            [
+              12.31702987,
+              45.42637204
+            ],
+            [
+              12.31723763,
+              45.42673236
+            ],
+            [
+              12.31710941,
+              45.42676939
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Ex-Fregnan lot 1, Lavraneri range",
+          "it": "Ex Fregnan, lotto 1, corpo sul canale dei Lavraneri"
+        },
+        "note": {
+          "en": "CTRN component 2826089 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The 1996 and 1999 views bracket 1997 and support persistence of the main ranges. The footprint is inferred from the later survey, which records 7.66 m from base to eaves. The 1997 eaves height is unknown, so the viewer shows a flat footprint.",
+          "it": "Il componente CTRN 2826089 rappresenta questa parte delle residenze sociali ex Fregnan. Il primo lotto fu ultimato nel 1989. Le viste del 1996 e del 1999 sostengono l’ipotesi di persistenza dei corpi principali nel 1997. La pianta è desunta dal rilievo successivo, che misura 7,66 m dal piede alla gronda. L’altezza di gronda nel 1997 resta da accertare. La sagoma è quindi mostrata in piano."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-aima-1996",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31710941,
+              45.42676939
+            ],
+            [
+              12.31709088,
+              45.42673662
+            ],
+            [
+              12.31713858,
+              45.42672173
+            ],
+            [
+              12.31712726,
+              45.42670316
+            ],
+            [
+              12.31707956,
+              45.42671805
+            ],
+            [
+              12.31701698,
+              45.42661005
+            ],
+            [
+              12.31706596,
+              45.42659513
+            ],
+            [
+              12.31705465,
+              45.42657655
+            ],
+            [
+              12.31700694,
+              45.42659144
+            ],
+            [
+              12.31694585,
+              45.426487
+            ],
+            [
+              12.31699483,
+              45.42647208
+            ],
+            [
+              12.31698219,
+              45.42645264
+            ],
+            [
+              12.31693448,
+              45.42646753
+            ],
+            [
+              12.31690043,
+              45.42641001
+            ],
+            [
+              12.31702987,
+              45.42637204
+            ],
+            [
+              12.31723763,
+              45.42673236
+            ],
+            [
+              12.31710941,
+              45.42676939
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 7.66,
+        "label": {
+          "en": "Ex-Fregnan lot 1, Lavraneri range",
+          "it": "Ex Fregnan, lotto 1, corpo sul canale dei Lavraneri"
+        },
+        "note": {
+          "en": "CTRN component 2826089 represents this part of the ex-Fregnan social housing. Lot 1 was completed in 1989. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today. The relative height describes the raised surveyed component. The display simplifies its lower structure.",
+          "it": "Il componente CTRN 2826089 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 1 fu ultimato nel 1989. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi. L’altezza relativa si riferisce al componente sopraelevato rilevato. La rappresentazione semplifica la struttura sottostante."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-maranelli",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3156488,
+              45.42664712
+            ],
+            [
+              12.31574048,
+              45.42661925
+            ],
+            [
+              12.31579493,
+              45.42671938
+            ],
+            [
+              12.31551802,
+              45.42679314
+            ],
+            [
+              12.31548647,
+              45.42673464
+            ],
+            [
+              12.31550912,
+              45.42672859
+            ],
+            [
+              12.31549627,
+              45.42670556
+            ],
+            [
+              12.3155328,
+              45.42669639
+            ],
+            [
+              12.31551846,
+              45.42666981
+            ],
+            [
+              12.31548326,
+              45.42667983
+            ],
+            [
+              12.31546886,
+              45.42665234
+            ],
+            [
+              12.31550162,
+              45.42664419
+            ],
+            [
+              12.31548861,
+              45.42661847
+            ],
+            [
+              12.31545463,
+              45.42662755
+            ],
+            [
+              12.31544018,
+              45.42659917
+            ],
+            [
+              12.31547416,
+              45.42659008
+            ],
+            [
+              12.31545839,
+              45.42656084
+            ],
+            [
+              12.31554273,
+              45.42653858
+            ],
+            [
+              12.31560716,
+              45.42665643
+            ],
+            [
+              12.31560216,
+              45.42665837
+            ],
+            [
+              12.31561225,
+              45.42667788
+            ],
+            [
+              12.31565884,
+              45.42666573
+            ],
+            [
+              12.3156488,
+              45.42664712
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-2-ctrn-2826202-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 9.42,
+        "label": {
+          "en": "Ex-Fregnan lot 2, northwest range",
+          "it": "Ex Fregnan, lotto 2, corpo nord-ovest"
+        },
+        "note": {
+          "en": "CTRN component 2826202 represents this part of the ex-Fregnan social housing. Lot 2 was completed in 1998. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today. Its construction state on 17 September 1997 is unresolved.",
+          "it": "Il componente CTRN 2826202 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 2 fu ultimato nel 1998. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi. Lo stato di avanzamento del cantiere al 17 settembre 1997 resta da accertare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31585406,
+              45.42670326
+            ],
+            [
+              12.31579962,
+              45.42660313
+            ],
+            [
+              12.31584493,
+              45.42659101
+            ],
+            [
+              12.31578316,
+              45.42647489
+            ],
+            [
+              12.3158651,
+              45.4264554
+            ],
+            [
+              12.31587939,
+              45.42648109
+            ],
+            [
+              12.31591465,
+              45.42647197
+            ],
+            [
+              12.31595491,
+              45.42654821
+            ],
+            [
+              12.31597879,
+              45.42654121
+            ],
+            [
+              12.31603908,
+              45.42665378
+            ],
+            [
+              12.31585406,
+              45.42670326
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-2-ctrn-2826159-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 9.42,
+        "label": {
+          "en": "Ex-Fregnan lot 2, northeast range",
+          "it": "Ex Fregnan, lotto 2, corpo nord-est"
+        },
+        "note": {
+          "en": "CTRN component 2826159 represents this part of the ex-Fregnan social housing. Lot 2 was completed in 1998. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today. Its construction state on 17 September 1997 is unresolved.",
+          "it": "Il componente CTRN 2826159 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 2 fu ultimato nel 1998. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi. Lo stato di avanzamento del cantiere al 17 settembre 1997 resta da accertare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3158832,
+              45.42641527
+            ],
+            [
+              12.31579392,
+              45.42644037
+            ],
+            [
+              12.3157638,
+              45.42638454
+            ],
+            [
+              12.3152478,
+              45.42652285
+            ],
+            [
+              12.31518613,
+              45.42640852
+            ],
+            [
+              12.31581663,
+              45.42623898
+            ],
+            [
+              12.31587814,
+              45.42635061
+            ],
+            [
+              12.3158341,
+              45.42636269
+            ],
+            [
+              12.31584568,
+              45.42638576
+            ],
+            [
+              12.31583186,
+              45.42638976
+            ],
+            [
+              12.31584482,
+              45.42641459
+            ],
+            [
+              12.3158788,
+              45.4264055
+            ],
+            [
+              12.3158832,
+              45.42641527
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ex-fregnan-lot-2-ctrn-2826201-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 9.42,
+        "label": {
+          "en": "Ex-Fregnan lot 2, San Biagio range",
+          "it": "Ex Fregnan, lotto 2, corpo sul canale di Sacca San Biagio"
+        },
+        "note": {
+          "en": "CTRN component 2826201 represents this part of the ex-Fregnan social housing. Lot 2 was completed in 1998. The outline and relative eaves height come from the CTRN. The 2012 aerial and 2026 map coverage support persistence into Today. Its construction state on 17 September 1997 is unresolved.",
+          "it": "Il componente CTRN 2826201 rappresenta questa parte delle residenze sociali ex Fregnan. Il lotto 2 fu ultimato nel 1998. Il perimetro e l’altezza relativa di gronda derivano dal CTRN. La foto aerea del 2012 e la cartografia del 2026 sostengono l’ipotesi di persistenza a oggi. Lo stato di avanzamento del cantiere al 17 settembre 1997 resta da accertare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "giudecca-ex-fregnan-ctrn",
+          "giudecca-ex-fregnan-history",
+          "giudecca-ex-fregnan-agea-2012",
+          "giudecca-ex-fregnan-osm-2026",
+          "giudecca-ex-fregnan-cgr-1999"
+        ],
+        "geometrySourceIds": [
+          "giudecca-ex-fregnan-ctrn"
+        ]
+      }
+    }
+  ]
+}

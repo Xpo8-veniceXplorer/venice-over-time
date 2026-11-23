@@ -1,0 +1,344 @@
+{
+  "area": "san-polo",
+  "sources": {
+    "pescaria-beltrami-1901": {
+      "title": "Luca Beltrami, La nuova Pescheria sul Canal Grande di Venezia, L’Edilizia Moderna X(IV), April 1901, pp. 13–14, plan and plates XVI–XVIII",
+      "url": "https://archive.org/details/lediliziamoderna10unse/page/n22/mode/1up",
+      "rights": "Public domain."
+    },
+    "pescaria-wisinger-1892": {
+      "title": "Olga Wisinger-Florian, The Fish Market in Venice, signed and dated 1892",
+      "url": "https://commons.wikimedia.org/wiki/File:Olga_Wisinger-Florian_-_The_fish_market_in_Venice.jpg",
+      "rights": "Public domain."
+    },
+    "pescaria-breda-1908": {
+      "title": "A. Breda, La nuova Pescheria di Venezia, L’Edilizia Moderna XVII(II), February 1908, pp. 7–10, with P. Salviati photograph, plate XI",
+      "url": "https://archive.org/details/lediliziamoderna17unse/page/n14/mode/1up",
+      "rights": "Public domain."
+    },
+    "pescaria-baedeker-text-1913": {
+      "title": "Karl Baedeker, Northern Italy, 14th revised edition, 1913, p. 382",
+      "url": "https://archive.org/details/northernitalyi00karl/page/382/mode/1up",
+      "rights": "Public domain."
+    },
+    "pescaria-loc-builder-1915": {
+      "title": "The Builder, The Fish market, view from the Grand Canal, 1915, held by the Library of Congress, LC-DIG-ppmsca-12665",
+      "url": "https://www.loc.gov/pictures/item/2006686185/",
+      "rights": "No known restrictions."
+    },
+    "pescaria-osm-controls": {
+      "title": "OpenStreetMap contributors, held Rialto extract and control nodes",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=12.331,45.435,12.340,45.441",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors."
+    },
+    "pescaria-osm-square": {
+      "title": "OpenStreetMap contributors, Campo della Pescaria, way 175025541 v15",
+      "url": "https://www.openstreetmap.org/way/175025541/history/15",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors."
+    },
+    "pescaria-osm-loggia": {
+      "title": "OpenStreetMap contributors, Loggia della Pescaria, way 489951057 v7",
+      "url": "https://www.openstreetmap.org/way/489951057/history/7",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors."
+    },
+    "pescaria-osm-stalon": {
+      "title": "OpenStreetMap contributors, Mercato del Pesce al Minuto, way 138801085 v9",
+      "url": "https://www.openstreetmap.org/way/138801085/history/9",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3345615,
+              45.4395685
+            ],
+            [
+              12.3346955,
+              45.4396946
+            ],
+            [
+              12.3342442,
+              45.4399354
+            ],
+            [
+              12.334107,
+              45.4398111
+            ],
+            [
+              12.3345615,
+              45.4395685
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-pescaria-iron-canopy-1886",
+        "first": 4,
+        "last": 4,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Rialto fish market, sampled iron canopy",
+          "it": "Pescheria di Rialto, tratto della tettoia in ferro"
+        },
+        "note": {
+          "en": "The 1901 plan outlines this part of the iron canopy, which Beltrami dates to 1884. The 1892 painting depicts its open sides and slender supports. The tracing shows the roof projection as a flat footprint. Its estimated height is about 6 m. Where the 1901 design overlaps the older roof, only the legible band is traced.",
+          "it": "La planimetria del 1901 delimita questo tratto della tettoia in ferro, che Beltrami data al 1884. Nel dipinto del 1892 si vedono i lati aperti e i sostegni esili. Il tracciato mostra in pianta la proiezione della copertura, la cui altezza è stimata a circa 6 m. Dove il progetto del 1901 si sovrappone alla tettoia precedente è tracciata solo la fascia leggibile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "pescaria-beltrami-1901",
+          "pescaria-osm-controls"
+        ],
+        "sourceIds": [
+          "pescaria-beltrami-1901",
+          "pescaria-osm-controls",
+          "pescaria-wisinger-1892"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3341266,
+              45.4398007
+            ],
+            [
+              12.3345615,
+              45.4395685
+            ],
+            [
+              12.3346927,
+              45.4396919
+            ],
+            [
+              12.3346244,
+              45.4397314
+            ],
+            [
+              12.3345703,
+              45.4397614
+            ],
+            [
+              12.3342525,
+              45.439931
+            ],
+            [
+              12.3341266,
+              45.4398007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-pescaria-cleared-campo-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Campo della Pescaria, cleared market ground",
+          "it": "Campo della Pescaria, spazio liberato dalla tettoia"
+        },
+        "note": {
+          "en": "Part of the ground freed by removal of the iron canopy. The trace uses the earlier canopy band within the mapped extent of the present square. The publication of 1908 describes the removal and the 1915 canal view shows the resulting open frontage. The square is displayed flat. Building height and roof are inapplicable.",
+          "it": "Parte dello spazio liberato con la rimozione della tettoia in ferro. Il tracciato segue la fascia della vecchia tettoia entro il perimetro della piazza attuale. La pubblicazione del 1908 descrive la demolizione e la veduta dal canale del 1915 mostra la riva rimasta aperta. Il campo è rappresentato in piano. Altezza edilizia e copertura non sono applicabili."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "pescaria-beltrami-1901",
+          "pescaria-osm-controls",
+          "pescaria-osm-square"
+        ],
+        "sourceIds": [
+          "pescaria-beltrami-1901",
+          "pescaria-osm-controls",
+          "pescaria-osm-square",
+          "pescaria-breda-1908",
+          "pescaria-loc-builder-1915"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3341025,
+              45.4397947
+            ],
+            [
+              12.3342369,
+              45.4399261
+            ],
+            [
+              12.3340255,
+              45.4400332
+            ],
+            [
+              12.3340104,
+              45.4400413
+            ],
+            [
+              12.3338911,
+              45.4399257
+            ],
+            [
+              12.3341025,
+              45.4397947
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-pescaria-wholesale-loggia-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "building",
+        "height": 12,
+        "label": {
+          "en": "New Pescheria, wholesale loggia",
+          "it": "Pescheria nuova, loggia per la vendita all’ingrosso"
+        },
+        "note": {
+          "en": "The 1908 photograph shows the five pointed arches, upper loggia and hipped roof. The principal envelope carries the mapped outline back from today. The approximate eaves height is based on the 1901 elevation and the mapped span of the canal front.",
+          "it": "La fotografia del 1908 mostra le cinque arcate ogivali, la loggia superiore e il tetto a padiglione. Il perimetro del corpo principale è ricavato dalla pianta attuale. L’altezza indicativa della gronda è stimata dal prospetto del 1901 e dalla larghezza del fronte sul canale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "pescaria-osm-loggia"
+        ],
+        "sourceIds": [
+          "pescaria-osm-loggia",
+          "pescaria-beltrami-1901",
+          "pescaria-breda-1908",
+          "pescaria-baedeker-text-1913",
+          "pescaria-loc-builder-1915"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33388,
+              45.4398293
+            ],
+            [
+              12.3338653,
+              45.4397997
+            ],
+            [
+              12.3337762,
+              45.4397175
+            ],
+            [
+              12.3336349,
+              45.43959
+            ],
+            [
+              12.3336212,
+              45.4395776
+            ],
+            [
+              12.3335517,
+              45.4395262
+            ],
+            [
+              12.333569,
+              45.4395167
+            ],
+            [
+              12.3336332,
+              45.4394813
+            ],
+            [
+              12.3336961,
+              45.4394466
+            ],
+            [
+              12.3340286,
+              45.4397484
+            ],
+            [
+              12.333961,
+              45.4397852
+            ],
+            [
+              12.33388,
+              45.4398293
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-pescaria-stalon-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "building",
+        "height": 12,
+        "label": {
+          "en": "Rebuilt Stalon, retail fish market",
+          "it": "Stalon ricostruito, mercato del pesce al minuto"
+        },
+        "note": {
+          "en": "The 1908 report documents the near-total rebuilding of the two-storey Stalon for retail sales. The mapped main roof approximates the covered extent. The roof form and eaves height are inferred from the design and the visible parts of the built market.",
+          "it": "La relazione del 1908 documenta la ricostruzione quasi integrale dello Stalon a due piani per la vendita al minuto. Il tetto principale cartografato approssima l’area coperta. La forma del tetto e l’altezza della gronda sono dedotte dal progetto e dalle parti visibili del mercato costruito."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "pescaria-osm-stalon"
+        ],
+        "sourceIds": [
+          "pescaria-osm-stalon",
+          "pescaria-beltrami-1901",
+          "pescaria-breda-1908",
+          "pescaria-baedeker-text-1913"
+        ]
+      }
+    }
+  ]
+}

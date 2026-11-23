@@ -1,0 +1,1058 @@
+{
+  "sources": {
+    "lorenzoni": {
+      "title": "Giovanni Lorenzoni, I principali monumenti architettonici, Storia di Venezia (1992), sections Il palatium and San Marco",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "rights": "Treccani. Historical interpretations and documentation cited."
+    },
+    "will-829": {
+      "title": "Testament of Giustiniano Particiaco, [829], Documenti veneziani 4",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "rights": "SAAME edition record. Historical facts cited.",
+      "note": {
+        "en": "SAAME gives 31 August [829] and calls the dating very uncertain. The will survives in a 14th-century copy and directs Felicitas to build within the territory of San Zaccaria. It attests the project and gives no precise site or plan. The Procuratoria dates the consecration under Giovanni Particiaco to 832. A primary source for that year remains unidentified. The date of each modeled form is inferred (C).",
+        "it": "SAAME indica il 31 agosto [829] e definisce la datazione assai incerta. Il testamento, tramandato da una copia del XIV secolo, incarica Felicita di costruire nel territorio di San Zaccaria. Attesta il progetto e non specifica il luogo esatto né la pianta. La Procuratoria colloca la consacrazione nell’832, sotto Giovanni Particiaco. Resta da individuare una fonte primaria per quell’anno. La data di ciascuna forma ricostruita è dedotta (C)."
+      }
+    },
+    "translatio-marci": {
+      "title": "Translatio Marci Evangelistae Venetias, Latin text",
+      "url": "https://historywalksvenice.com/translation/translatio-marci-evangelistae-venetias-latin/",
+      "rights": "Medieval text. Modern edition is cited for the stairs and upper room."
+    },
+    "di-lenardo-2025": {
+      "title": "di Lenardo et al., Reconstructing Saint Mark’s Square in Venice, Heritage 8 (2025), §3.2.4 and figs. 2, 4–5",
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "rights": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Original schematic geometry informed by figure comparisons."
+    },
+    "ctrn": {
+      "title": "ARPAV Edifici, CTRN building survey, San Marco vicinity",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "ARPAV, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Modern alignment and size controls."
+    },
+    "procuratoria-chronology": {
+      "title": "Procuratoria di San Marco, Essential Chronology",
+      "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
+      "rights": "Procuratoria di San Marco. Chronology cited."
+    },
+    "procuratoria-facade": {
+      "title": "Procuratoria di San Marco, La decorazione delle facciate",
+      "url": "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+      "rights": "Procuratoria di San Marco. Chronology and depiction cited."
+    },
+    "boston-plan": {
+      "title": "Boston College Libraries, Byzantine Venice, Plan of San Marco, 1063–94",
+      "url": "https://library.bc.edu/venetianart/exhibits/show/byzantine-venice--basilica-of-/plan",
+      "rights": "Boston College. Architectural facts and dimensions cited."
+    },
+    "sant-alipio": {
+      "title": "Translation of Saint Mark, Sant’Alipio portal mosaic, c. 1265–1275, photographed by Romanceor",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Alipio_facade_door_of_Saint_Mark%27s_Basilica_of_Venice_01.jpg",
+      "rights": "Photo by Romanceor, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Depiction consulted."
+    },
+    "campanile": {
+      "title": "Procuratoria di San Marco, Il Campanile",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "rights": "Procuratoria di San Marco. Chronology and dimensions cited."
+    },
+    "reuwich": {
+      "title": "Erhard Reuwich, View of Venice, sketched 1483 and published in 1486, ULB Düsseldorf copy",
+      "url": "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg",
+      "rights": "ULB Düsseldorf. Historic print cited as a later analogue; digital reproduction terms vary."
+    },
+    "palazzo-muve": {
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale Guide, pp. 3 and 24",
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+      "rights": "MUVE. Architectural description, chronology and measurements cited."
+    },
+    "poggibonsi": {
+      "title": "Deborah Howard, Niccolò da Poggibonsi’s Venice, BNCF II.IV.101, fol. 1v, interpreted in Apollo (2020)",
+      "url": "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
+      "rights": "BNCF and Ministero della Cultura. Depiction consulted."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3400093, 45.4335799],
+            [12.3408101, 45.433741],
+            [12.3405345, 45.4344153],
+            [12.3397338, 45.4342542],
+            [12.3400093, 45.4335799]
+          ],
+          [
+            [12.3397972, 45.4342295],
+            [12.3404994, 45.4343708],
+            [12.3407467, 45.4337657],
+            [12.3400445, 45.4336244],
+            [12.3397972, 45.4342295]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-castrum",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Ducal castrum, enclosure",
+          "it": "Castrum ducale, cinta"
+        },
+        "note": {
+          "en": "The quadrangular enclosure follows Lorenzoni’s interpretation of early masonry near the Molo and treasury. Its perimeter and wall height are schematic. MUVE places the fortification in the 10th–11th centuries.",
+          "it": "La cinta quadrangolare segue la lettura di Lorenzoni delle murature antiche presso il Molo e il Tesoro. Il perimetro e l’altezza delle mura sono schematici. MUVE colloca la fortificazione nei secoli X–XI."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "palazzo-muve"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.3399742, 45.4335354],
+              [12.3400974, 45.4335602],
+              [12.340062, 45.4336466],
+              [12.3399388, 45.4336219],
+              [12.3399742, 45.4335354]
+            ]
+          ],
+          [
+            [
+              [12.3397057, 45.4341924],
+              [12.3398289, 45.4342172],
+              [12.3397936, 45.4343036],
+              [12.3396704, 45.4342789],
+              [12.3397057, 45.4341924]
+            ]
+          ],
+          [
+            [
+              [12.3406248, 45.4340312],
+              [12.340748, 45.434056],
+              [12.3407092, 45.4341511],
+              [12.340586, 45.4341263],
+              [12.3406248, 45.4340312]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-castrum-towers",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 13,
+        "label": {
+          "en": "Castrum towers",
+          "it": "Torri del castrum"
+        },
+        "note": {
+          "en": "Three schematic tower volumes mark the proposed treasury and Molo corners and an eastern tower. Their exact sites and elevations are uncertain.",
+          "it": "Tre volumi schematici segnano le torri ipotizzate presso il Tesoro e il Molo e una torre orientale. Ubicazioni e alzati restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "palazzo-muve"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3401518, 45.4336553],
+            [12.3407062, 45.4337669],
+            [12.3406532, 45.4338966],
+            [12.3400988, 45.433785],
+            [12.3401518, 45.4336553]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-castrum-hall",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 9,
+        "label": {
+          "en": "Ducal residence",
+          "it": "Residenza ducale"
+        },
+        "note": {
+          "en": "The relic translation describes a stair to an upper room. The residence is placed provisionally inside the enclosure; its footprint and height are approximations.",
+          "it": "La traslazione delle reliquie descrive una scala che sale a un vano superiore. La residenza è collocata in via ipotetica all’interno della cinta; pianta e altezza sono approssimative."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "translatio-marci",
+          "lorenzoni"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3395048, 45.4343578],
+            [12.34017, 45.4344917],
+            [12.3401506, 45.4345392],
+            [12.3401751, 45.4345481],
+            [12.3401928, 45.4345628],
+            [12.3402012, 45.4345812],
+            [12.3401989, 45.4346004],
+            [12.3401863, 45.4346176],
+            [12.3401654, 45.43463],
+            [12.3401392, 45.4346359],
+            [12.3401118, 45.4346343],
+            [12.3400923, 45.4346819],
+            [12.3394271, 45.434548],
+            [12.3395048, 45.4343578]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-first-cattaneo",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 8,
+        "label": {
+          "en": "First San Marco, Cattaneo",
+          "it": "Prima San Marco, Cattaneo"
+        },
+        "note": {
+          "en": "Cattaneo proposed a three-aisled basilica of the Ravenna type. Lorenzoni reports that Forlati’s investigations failed to find the expected lateral wall foundations. The long nave, lower aisles and single eastern apse are schematic.",
+          "it": "Cattaneo propose una basilica a tre navate di tipo ravennate. Lorenzoni riferisce che nelle indagini di Forlati non furono trovate le fondazioni ipotizzate per i muri laterali. La navata allungata, le navate laterali più basse e l’abside orientale unica sono schematiche."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "will-829",
+          "procuratoria-chronology"
+        ],
+        "site": "ducal-centre",
+        "reading": "cattaneo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3395541, 45.4343677],
+            [12.3398128, 45.4344198],
+            [12.3398304, 45.4343766],
+            [12.3401138, 45.4344336],
+            [12.3400926, 45.4344854],
+            [12.3401647, 45.4345374],
+            [12.3401911, 45.4345477],
+            [12.3402097, 45.4345656],
+            [12.3402177, 45.4345885],
+            [12.3402139, 45.4346128],
+            [12.3401988, 45.4346348],
+            [12.3401747, 45.4346512],
+            [12.3401454, 45.4346595],
+            [12.3401152, 45.4346584],
+            [12.3400149, 45.4346756],
+            [12.3399725, 45.4347794],
+            [12.3396891, 45.4347223],
+            [12.3397174, 45.4346532],
+            [12.3394587, 45.4346011],
+            [12.3395541, 45.4343677]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-first-forlati",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 10,
+        "label": {
+          "en": "First San Marco, Forlati",
+          "it": "Prima San Marco, Forlati"
+        },
+        "note": {
+          "en": "Lorenzoni reports that Forlati identified stonework he judged to be ninth-century in two southern pier foundations and proposed a domed cross. Di Lenardo and colleagues question the tall elevation in their rendering of his proposal. The model approximates the cross plan and shows one schematic dome over the crossing.",
+          "it": "Lorenzoni riferisce che Forlati riconobbe nelle fondazioni di due pilastri meridionali murature che attribuì al IX secolo e propose una pianta a croce con cupole. Di Lenardo e colleghi giudicano poco plausibile l’altezza dell’alzato nella loro ricostruzione della proposta. Il modello riprende per grandi linee la pianta a croce e mostra una cupola schematica all’incrocio dei bracci."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "di-lenardo-2025",
+          "will-829",
+          "procuratoria-chronology"
+        ],
+        "site": "ducal-centre",
+        "reading": "forlati"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3398972, 45.4344742],
+            [12.3399958, 45.434494],
+            [12.3400099, 45.4344594],
+            [12.3401454, 45.4344867],
+            [12.3401313, 45.4345213],
+            [12.3402228, 45.4345584],
+            [12.3402494, 45.434568],
+            [12.3402688, 45.4345841],
+            [12.340278, 45.4346042],
+            [12.3402755, 45.4346252],
+            [12.3402617, 45.4346439],
+            [12.3402388, 45.4346575],
+            [12.3402103, 45.4346639],
+            [12.3401804, 45.4346621],
+            [12.3400747, 45.4346596],
+            [12.3400571, 45.4347028],
+            [12.3399216, 45.4346756],
+            [12.3399392, 45.4346323],
+            [12.3398407, 45.4346125],
+            [12.3398972, 45.4344742]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-first-dorigo",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "First San Marco, Dorigo",
+          "it": "Prima San Marco, Dorigo"
+        },
+        "note": {
+          "en": "Dorigo proposed a small cross-shaped church with one dome in the area of the present crypt. Di Lenardo and colleagues favour his plan with an atrium in their comparison with surviving fabric. Lorenzoni questions Dorigo’s low floor level relative to the putative San Teodoro wall. The model places the chapel at local grade and shows the west atrium separately.",
+          "it": "Dorigo propose una piccola chiesa a croce con una cupola nell’area dell’attuale cripta. Nel confronto con le strutture superstiti, Di Lenardo e colleghi ritengono più plausibile la sua pianta con atrio. Lorenzoni mette in dubbio la quota bassa del pavimento rispetto al presunto muro di San Teodoro. Il modello colloca la cappella alla quota del terreno e mostra a parte l’atrio occidentale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "di-lenardo-2025",
+          "will-829",
+          "procuratoria-chronology"
+        ],
+        "site": "ducal-centre",
+        "reading": "dorigo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.339818, 45.4344395],
+            [12.3399043, 45.4344569],
+            [12.3398336, 45.4346298],
+            [12.3397474, 45.4346124],
+            [12.339818, 45.4344395]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-first-dorigo-atrium",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 4,
+        "label": {
+          "en": "Atrium of the first San Marco, Dorigo",
+          "it": "Atrio della prima San Marco, Dorigo"
+        },
+        "note": {
+          "en": "A low western atrium follows the published comparison of Dorigo’s reading. The height is schematic.",
+          "it": "Un atrio basso a ovest segue il confronto pubblicato della lettura di Dorigo. L’altezza è schematica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "di-lenardo-2025"
+        ],
+        "site": "ducal-centre",
+        "reading": "dorigo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3394925, 45.4343553],
+            [12.3398621, 45.4344297],
+            [12.3398797, 45.4343865],
+            [12.3400768, 45.4344261],
+            [12.3400627, 45.4344607],
+            [12.3401827, 45.4344933],
+            [12.340196, 45.4344982],
+            [12.3402056, 45.4345064],
+            [12.3402101, 45.4345167],
+            [12.3402087, 45.4345275],
+            [12.3402017, 45.4345372],
+            [12.3401901, 45.4345443],
+            [12.3401758, 45.4345477],
+            [12.3401608, 45.4345469],
+            [12.3401833, 45.434557],
+            [12.3402103, 45.4345659],
+            [12.3402306, 45.4345797],
+            [12.3402411, 45.4345964],
+            [12.3402403, 45.4346134],
+            [12.3402282, 45.4346281],
+            [12.3402066, 45.4346384],
+            [12.340179, 45.4346425],
+            [12.3401494, 45.43464],
+            [12.3401209, 45.4346446],
+            [12.3401342, 45.4346495],
+            [12.3401438, 45.4346577],
+            [12.3401483, 45.434668],
+            [12.3401469, 45.4346788],
+            [12.3401399, 45.4346885],
+            [12.3401283, 45.4346956],
+            [12.340114, 45.434699],
+            [12.340099, 45.4346982],
+            [12.3399708, 45.4346855],
+            [12.3399497, 45.4347373],
+            [12.3397525, 45.4346977],
+            [12.3397773, 45.4346372],
+            [12.3394077, 45.4345628],
+            [12.3394925, 45.4343553]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-first-herzner",
+        "eras": [
+          "c840"
+        ],
+        "kind": "building",
+        "height": 10,
+        "label": {
+          "en": "First San Marco, Herzner",
+          "it": "Prima San Marco, Herzner"
+        },
+        "note": {
+          "en": "As reported by Lorenzoni, Herzner inferred galleries from the stairs in the west wall and three apses from the crypt. His reconstruction joins these clues in a three-aisled church with a shorter transept and a large crypt. The link between east and west and the model’s roof and elevations are inferred.",
+          "it": "Secondo il resoconto di Lorenzoni, Herzner dedusse le tribune dalle scale nel muro occidentale e le tre absidi dalla cripta. La sua ricostruzione riunisce questi indizi in una chiesa a tre navate, con un transetto più corto e un’ampia cripta. Il raccordo tra est e ovest, le coperture e gli alzati del modello sono ipotetici."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni",
+          "will-829",
+          "procuratoria-chronology"
+        ],
+        "site": "ducal-centre",
+        "reading": "herzner"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3395101, 45.4343121],
+            [12.3397565, 45.4343617],
+            [12.3398024, 45.4342493],
+            [12.3401227, 45.4343138],
+            [12.3400698, 45.4344434],
+            [12.340244, 45.4344738],
+            [12.3402596, 45.4344794],
+            [12.3402709, 45.4344888],
+            [12.3402762, 45.4345005],
+            [12.3402748, 45.4345127],
+            [12.3402667, 45.4345237],
+            [12.3402534, 45.4345316],
+            [12.3402367, 45.4345353],
+            [12.3402193, 45.4345343],
+            [12.3402615, 45.4345615],
+            [12.3402952, 45.4345726],
+            [12.3403206, 45.4345899],
+            [12.3403338, 45.4346107],
+            [12.3403327, 45.434632],
+            [12.3403175, 45.4346504],
+            [12.3402906, 45.4346632],
+            [12.3402561, 45.4346684],
+            [12.3402191, 45.4346653],
+            [12.3401627, 45.4346726],
+            [12.3401783, 45.4346783],
+            [12.3401896, 45.4346876],
+            [12.340195, 45.4346993],
+            [12.3401935, 45.4347116],
+            [12.3401855, 45.4347225],
+            [12.3401721, 45.4347304],
+            [12.3401555, 45.4347342],
+            [12.340138, 45.4347331],
+            [12.3399603, 45.4347114],
+            [12.3399037, 45.4348497],
+            [12.3395834, 45.4347853],
+            [12.3396293, 45.4346729],
+            [12.339383, 45.4346233],
+            [12.3395101, 45.4343121]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-basilica",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 19,
+        "label": {
+          "en": "Contarini basilica of San Marco",
+          "it": "Basilica contariniana di San Marco"
+        },
+        "note": {
+          "en": "The church consecrated in 1094 keeps its Greek cross, five dome bays and three eastern apses. Boston College gives 76.5 m along the present axis including the later narthex and 28.5 m for the inner central dome. The model shows low brick domes in c. 1200 and the 13th-century lead-covered timber shells in c. 1346. The Procuratoria dates the works to the century. Boston College gives 1231 without identifying a primary source in its exhibit. The modeled external profiles and dimensions are inferred.",
+          "it": "La chiesa consacrata nel 1094 conserva la croce greca, le cinque campate cupolate e le tre absidi orientali. Boston College indica 76,5 m lungo l’asse attuale, compreso il nartece successivo, e 28,5 m per la cupola centrale interna. Il modello mostra cupole basse in laterizio verso il 1200 e le sovracupole lignee rivestite di piombo del XIII secolo verso il 1346. La Procuratoria colloca i lavori nel XIII secolo. Boston College indica il 1231 senza citare una fonte primaria nella mostra. Profili esterni e dimensioni del modello sono dedotti."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "procuratoria-chronology",
+          "boston-plan",
+          "di-lenardo-2025",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.339451, 45.4343002],
+            [12.3395101, 45.4343121],
+            [12.339383, 45.4346233],
+            [12.3393238, 45.4346114],
+            [12.3393223, 45.4345924],
+            [12.3394353, 45.4343158],
+            [12.339451, 45.4343002]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-basilica-west",
+        "eras": [
+          "c1200"
+        ],
+        "kind": "building",
+        "height": 10,
+        "label": {
+          "en": "West entrance of San Marco",
+          "it": "Ingresso occidentale di San Marco"
+        },
+        "note": {
+          "en": "The west narthex sits below the nave. Its openings and upper masonry are simplified. The later marble and bronze programme dates from the 13th century.",
+          "it": "Il nartece occidentale è più basso della navata. Aperture e muratura superiore sono semplificate. Il successivo programma in marmo e bronzo risale al XIII secolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "procuratoria-chronology",
+          "boston-plan",
+          "di-lenardo-2025",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.339451, 45.4343002],
+            [12.3395101, 45.4343121],
+            [12.339383, 45.4346233],
+            [12.3393238, 45.4346114],
+            [12.3393223, 45.4345924],
+            [12.3394353, 45.4343158],
+            [12.339451, 45.4343002]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-basilica-west-marble",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 10,
+        "label": {
+          "en": "Marble west front and horses",
+          "it": "Fronte occidentale in marmo e cavalli"
+        },
+        "note": {
+          "en": "The horses came from Constantinople after the conquest of 1204. The Procuratoria places their installation probably under Ranieri Zeno (1253–1268). The Sant’Alipio mosaic, dated to c. 1265 by the Procuratoria, shows the marble front, four golden horses above the main portal and the raised silhouette of three visible domes (B). Dome sections and dimensions, the parts of the roof out of view and the horse mounts are inferred (C).",
+          "it": "I cavalli giunsero da Costantinopoli dopo la conquista del 1204. La Procuratoria ne colloca la posa probabilmente sotto Ranieri Zeno (1253–1268). Il mosaico di Sant’Alipio, datato al 1265 circa dalla Procuratoria, mostra la facciata marmorea, quattro cavalli dorati sopra il portale maggiore e il profilo rialzato di tre cupole visibili (B). Sezioni e dimensioni delle cupole, le parti della copertura fuori vista e i sostegni dei cavalli sono dedotti (C)."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "procuratoria-chronology",
+          "boston-plan",
+          "di-lenardo-2025",
+          "ctrn",
+          "procuratoria-facade",
+          "sant-alipio"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.339346, 45.4346159],
+              [12.3396293, 45.4346729],
+              [12.3396117, 45.4347161],
+              [12.3393283, 45.4346591],
+              [12.339346, 45.4346159]
+            ]
+          ],
+          [
+            [
+              [12.3394944, 45.4342528],
+              [12.3395683, 45.4342677],
+              [12.3395612, 45.434285],
+              [12.3397707, 45.4343271],
+              [12.3397565, 45.4343617],
+              [12.3394732, 45.4343047],
+              [12.3394944, 45.4342528]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-basilica-narthex-turns",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 9,
+        "label": {
+          "en": "Side returns of the narthex",
+          "it": "Risvolti laterali del nartece"
+        },
+        "note": {
+          "en": "Schematic portions of the porch wrap the west arm by c. 1346. The chapter and the modern plan establish the general arrangement.",
+          "it": "Verso il 1346 il portico avvolge il braccio occidentale. Lo studio e la pianta attuale attestano la disposizione generale, resa qui in forma schematica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "procuratoria-chronology",
+          "boston-plan",
+          "di-lenardo-2025",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.339593, 45.4342072],
+            [12.3398024, 45.4342493],
+            [12.3397707, 45.4343271],
+            [12.3395612, 45.434285],
+            [12.339593, 45.4342072]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-baptistery-works",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 6,
+        "label": {
+          "en": "Baptistery works",
+          "it": "Cantiere del Battistero"
+        },
+        "note": {
+          "en": "The Procuratoria dates construction to 1343–1354. The south flank shows a low unfinished volume. Its attained height in c. 1346 is unknown.",
+          "it": "La Procuratoria data la costruzione al 1343–1354. Sul fianco sud il cantiere è reso con un volume basso, incompiuto. Non è nota l’altezza raggiunta intorno al 1346."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "procuratoria-chronology",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3389973, 45.4339733],
+            [12.3391451, 45.434003],
+            [12.3391027, 45.4341067],
+            [12.3389549, 45.434077],
+            [12.3389973, 45.4339733]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-campanile",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 60,
+        "label": {
+          "en": "Campanile di San Marco",
+          "it": "Campanile di San Marco"
+        },
+        "note": {
+          "en": "The Procuratoria records a rise to 60 m in 1148–1156 before the belfry and gilt copper-clad spire of 1156–1172. The rebuilt tower’s 12 m square supplies the shaft width. The medieval spire profile and total height are inferred.",
+          "it": "La Procuratoria registra un innalzamento a 60 m nel 1148–1156 prima della cella e della cuspide in legno rivestita di rame dorato del 1156–1172. La pianta quadrata di 12 m del campanile ricostruito fornisce la larghezza della canna. Profilo della cuspide e altezza totale medievale sono dedotti."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "campanile",
+          "ctrn",
+          "reuwich"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3399194, 45.4337021],
+            [12.3401042, 45.4337393],
+            [12.3398887, 45.4342667],
+            [12.3397039, 45.4342295],
+            [12.3399194, 45.4337021]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-ziani-piazzetta",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 14,
+        "label": {
+          "en": "Ziani palace, Piazzetta wing",
+          "it": "Palazzo di Ziani, ala della Piazzetta"
+        },
+        "note": {
+          "en": "Ziani’s court wing faced the Piazzetta. The simplified Romanesque volume and arcade follow the museum’s Venetian-Byzantine palace analogy. The Gothic Piazzetta wing dates from 1424.",
+          "it": "L’ala giudiziaria di Ziani prospettava sulla Piazzetta. Il volume e l’arcata romanici semplificati seguono il confronto del museo con i palazzi veneto-bizantini. L’ala gotica della Piazzetta risale al 1424."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "palazzo-muve",
+          "poggibonsi",
+          "di-lenardo-2025",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3399971, 45.4335119],
+            [12.3408841, 45.4336904],
+            [12.3408064, 45.4338806],
+            [12.3399194, 45.4337021],
+            [12.3399971, 45.4335119]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-ziani-basin",
+        "eras": [
+          "c1200"
+        ],
+        "kind": "building",
+        "height": 15,
+        "label": {
+          "en": "Ziani palace, basin wing",
+          "it": "Palazzo di Ziani, ala del bacino"
+        },
+        "note": {
+          "en": "The government wing faced the basin. Its position follows the documented waterfront frontage. Its extent, arched front and roof use Venetian-Byzantine palace forms as analogues.",
+          "it": "L’ala di governo prospettava sul bacino. La posizione segue l’affaccio documentato sul bacino. Estensione, fronte ad archi e copertura si ispirano ai palazzi veneto-bizantini."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "palazzo-muve",
+          "di-lenardo-2025",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.3397357, 45.4341517],
+              [12.3398712, 45.4341789],
+              [12.3398323, 45.434274],
+              [12.3396968, 45.4342468],
+              [12.3397357, 45.4341517]
+            ]
+          ],
+          [
+            [
+              [12.3406038, 45.4339521],
+              [12.3407517, 45.4339819],
+              [12.3407057, 45.4340943],
+              [12.3405579, 45.4340645],
+              [12.3406038, 45.4339521]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-ziani-towers",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 20,
+        "label": {
+          "en": "Older palace towers",
+          "it": "Torri del palazzo precedente"
+        },
+        "note": {
+          "en": "Howard reads the crenellated towers in Poggibonsi’s drawing as possible remnants of the older palace. Locations, count on this frontage and dimensions remain inferred.",
+          "it": "Howard legge le torri merlate nel disegno di Poggibonsi come possibili resti del palazzo precedente. Ubicazioni, numero su questo fronte e dimensioni restano dedotti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "poggibonsi",
+          "palazzo-muve",
+          "lorenzoni"
+        ],
+        "site": "ducal-centre"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3399971, 45.4335119],
+            [12.3408841, 45.4336904],
+            [12.3407922, 45.4339152],
+            [12.3399052, 45.4337367],
+            [12.3399971, 45.4335119]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-gothic-basin-works",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 1.2,
+        "label": {
+          "en": "Gothic palace, basin wing under construction",
+          "it": "Palazzo gotico, cantiere dell’ala del bacino"
+        },
+        "note": {
+          "en": "Rebuilding began around 1340. The new waterfront range follows the surviving footprint. A short run of pointed arches illustrates the works. The order of construction and the amount completed by c. 1346 are unknown.",
+          "it": "La ricostruzione iniziò intorno al 1340. L’ala verso il bacino segue l’ingombro superstite. Una breve sequenza di archi acuti rappresenta il cantiere. Sequenza dei lavori e avanzamento verso il 1346 restano ignoti."
+        },
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "palazzo-muve",
+          "poggibonsi",
+          "ctrn"
+        ],
+        "site": "ducal-centre"
+      }
+    }
+  ]
+}

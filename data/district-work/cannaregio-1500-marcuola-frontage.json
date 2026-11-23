@@ -1,0 +1,138 @@
+{
+  "area": "cannaregio",
+  "sources": {
+    "barbari-1500-marcuola-frontage": {
+      "title": "Jacopo de’ Barbari, View of Venice, 1500, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "CC0 1.0. The image of the original edition supplies the frontage linework and depicted forms."
+    },
+    "epfl-1808-marcuola-frontage-control": {
+      "title": "Di Lenardo, Viaccoz, Guhennec, Musso and Kaplan, The 1808 Napoleonic Land Registers of Venice",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Four selected later survey vertices are inputs to the affine registration. Later cadastral polygons also supply independent check points and overlap comparisons."
+    },
+    "ughi-1729-marcuola-topology": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, 1729, Library of Congress ct001653",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "No known restrictions on use or reuse. The plan supplies corroborating place names and canal order."
+    },
+    "san-leonardo-infill-history": {
+      "title": "Conoscere Venezia, Rio Terà San Leonardo, sul Rio de San Leonardo",
+      "url": "https://www.conoscerevenezia.it/?p=37830",
+      "rights": "Historical facts cited for identification and infill chronology."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cannaregio-marcuola-west-grand-canal-frontage-1500",
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "label": {
+          "en": "Grand Canal frontage west of Campo San Marcuola",
+          "it": "Fronte edilizio sul Canal Grande a ovest di Campo San Marcuola"
+        },
+        "note": {
+          "en": "The 1500 woodcut shows a row of canal-facing walls and pitched roofs between the Cannaregio Canal mouth and the west side of Campo San Marcuola. This outline groups the visible frontage nearest the campo. The inland closure is inferred. Ughi’s 1729 plan confirms the order of the canals and the church square. Four points from the 1808 land register place the engraving approximately, with held-out differences of 14–30 m. The depiction establishes the frontage in 1500. A small overlap with the church parcel mapped in 1808 reflects the limits of the placement. The individual parcels, historic bank line and heights remain uncertain.",
+          "it": "La xilografia del 1500 raffigura una fila di edifici con tetti a falde affacciati sul Canal Grande, tra lo sbocco del Canale di Cannaregio e il lato occidentale di Campo San Marcuola. Il perimetro raggruppa il tratto del fronte più vicino al campo. Il limite verso l’interno è ipotetico. La pianta di Ughi del 1729 conferma la successione dei rii e la posizione del campo. Quattro punti del catasto del 1808 servono a collocare la veduta in modo approssimativo, con scarti di 14–30 m nei punti di verifica esclusi dall’adattamento. La veduta documenta la presenza del fronte nel 1500. Una lieve sovrapposizione con la particella della chiesa rilevata nel 1808 riflette l’incertezza della collocazione. Restano incerti i confini delle singole particelle, la linea di riva storica e le altezze."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-marcuola-frontage",
+          "epfl-1808-marcuola-frontage-control",
+          "ughi-1729-marcuola-topology",
+          "san-leonardo-infill-history"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-marcuola-frontage",
+          "epfl-1808-marcuola-frontage-control"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32717601,
+              45.44278177
+            ],
+            [
+              12.32753656,
+              45.44277242
+            ],
+            [
+              12.32772011,
+              45.44274373
+            ],
+            [
+              12.32796359,
+              45.44274597
+            ],
+            [
+              12.32821925,
+              45.44273734
+            ],
+            [
+              12.32839437,
+              45.44270773
+            ],
+            [
+              12.32857043,
+              45.4427026
+            ],
+            [
+              12.32852825,
+              45.44302702
+            ],
+            [
+              12.32834,
+              45.44315268
+            ],
+            [
+              12.32815083,
+              45.4431442
+            ],
+            [
+              12.32798507,
+              45.44319921
+            ],
+            [
+              12.32778373,
+              45.44320158
+            ],
+            [
+              12.32759924,
+              45.44320579
+            ],
+            [
+              12.32737355,
+              45.44322987
+            ],
+            [
+              12.32716659,
+              45.44319507
+            ],
+            [
+              12.32707108,
+              45.44311152
+            ],
+            [
+              12.32717601,
+              45.44278177
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

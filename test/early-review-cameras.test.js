@@ -1,0 +1,104 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
+import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalog.js'
+import { coverageRows } from '../src/city-evidence.js'
+import { earlyCoverageRows } from '../src/early-editions.js'
+import { districtCamera } from '../src/review-cameras.js'
+import { churchReadings, readState, stateURL } from '../src/state.js'
+
+const records = plannedReviewRecords()
+const early = records.filter(row => row.eraId)
+const photos = early.flatMap(row => row.photos)
+
+test('gallery adds the 30 early coverage rows and retains the 307 legacy photos', () => {
+  assert.equal(early.length, 30)
+  assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyCoverageRows.map(row => [row.areaId,row.eraId]))
+  const legacyRows = records.filter(row => !row.eraId)
+  const legacy = legacyRows.flatMap(row => row.photos)
+  const districts = legacyRows.filter(row => row.area)
+  assert.equal(districts.length, 56)
+  assert.deepEqual(districts.map(row => [row.area,row.photos[0].eraId]), coverageRows.map(row => [row.areaId,row.eraId]))
+  assert.equal(legacy.length, 307)
+  assert.equal(legacy.length + photos.length, 384)
+  assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
+  assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
+  assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.archaeology.status))
+})
+
+test('early overview and boundary cameras repeat by area', () => {
+  const cameras = new Map()
+  for (const row of early) {
+    for (const approach of ['overview','boundary']) {
+      const photo = row.photos.find(photo => photo.approach === approach)
+      const key = row.area + '/' + approach
+      if (cameras.has(key)) assert.deepEqual(photo.camera, cameras.get(key), key)
+      else cameras.set(key, photo.camera)
+      if (['cannaregio','castello','dorsoduro','san-marco','san-polo','santa-croce','giudecca'].includes(row.area))
+        assert.deepEqual(photo.camera, districtCamera(row.area, approach))
+    }
+  }
+})
+
+test('every gallery link reopens its dated camera and active place', () => {
+  for (const photo of records.flatMap(row => row.photos)) {
+    assert.ok(placesForEra(photo.eraId).some(place => place.id === photo.place), photo.file)
+    const url = stateURL({era:photo.eraId, place:photo.place, view:'3d', camera:photo.camera,
+      inspection:photo.trace ? 'tracings' : '', trace:photo.trace, water:photo.water, reading:photo.reading}, 'https://example.org/')
+    const state = readState(url.search, editions('en'), allPlaces)
+    const savedCenter = photo.camera.center.map(coordinate => Number(coordinate.toFixed(5)))
+    assert.deepEqual(state.camera, {...photo.camera, center:savedCenter}, photo.file)
+    assert.equal(state.era, photo.eraId, photo.file)
+    assert.equal(state.place, photo.place, photo.file)
+    assert.equal(state.view, '3d', photo.file)
+    assert.equal(state.trace, photo.trace ?? '', photo.file)
+    if (photo.water) {
+      assert.equal(state.water, photo.water, photo.file)
+      assert.equal(state.reading, photo.reading, photo.file)
+    }
+  }
+})
+
+test('Altinum, Torcello and the ducal basin keep one camera across their comparison dates', () => {
+  for (const [approach, eraIds] of [
+    ['altinum', ['421','c540']],
+    ['torcello', ['421','c540','c700','c840','c1200','c1346']],
+    ['ducal', ['c700','c840','c1200','c1346']],
+  ]) {
+    const matching = photos.filter(photo => photo.approach.split(' ')[0] === approach)
+    assert.deepEqual([...new Set(matching.map(photo => photo.eraId))], eraIds)
+    for (const photo of matching) assert.deepEqual(photo.camera, matching[0].camera, photo.file)
+  }
+  const readings = photos.filter(photo => photo.approach.startsWith('ducal ') && photo.eraId === 'c840')
+  assert.deepEqual(readings.map(photo => photo.reading), churchReadings)
+})
+
+test('northern review frames follow the published sites and describe the dated evidence', () => {
+  for (const row of early.filter(row => row.area === 'northern-lagoon')) {
+    const [boundary, altinum, torcello] = ['boundary', 'altinum', 'torcello'].map(approach =>
+      row.photos.find(photo => photo.approach === approach))
+    const places = placesForEra(row.eraId)
+    assert.equal(boundary.place, 'early-ammiana')
+    assert.deepEqual(boundary.camera.center, places.find(place => place.id === boundary.place).coordinate)
+    if (altinum) {
+      assert.equal(altinum.camera.pitch, 0)
+      assert.match(altinum.caption, /Seven overview markers.*approximately/)
+      assert.match(altinum.caption, row.eraId === '421' ? /possible episcopal church/ : /excavated dimensions.*Campo Rialto/)
+      assert.doesNotMatch(altinum.caption, /height|roof|elevation/)
+      assert.deepEqual(torcello.camera.center, places.find(place => place.id === torcello.place).coordinate)
+    }
+    if (row.eraId === 'c700' || row.eraId === 'c840') assert.match(torcello.caption, /church is proposed.*inscription is disputed/)
+  }
+})
+
+test('the 421 marsh comparison distinguishes the foundation tradition from water uncertainty', () => {
+  const { era, photos } = early.find(row => row.area === 'rivoalto' && row.eraId === '421')
+  assert.match(era, /legendary/)
+  const overview = photos.find(photo => photo.approach === 'overview')
+  for (const photo of photos.filter(photo => photo.water !== 'working')) {
+    assert.deepEqual(photo.camera, overview.camera)
+    assert.match(photo.caption, /later chronicles.*uncertain marsh/)
+  }
+  assert.deepEqual(new Set(photos.map(photo => photo.water)), new Set(['working','low','high']))
+  assert.match(overview.caption, /low and high water models/)
+})

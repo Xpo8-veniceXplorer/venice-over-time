@@ -156,19 +156,52 @@ surface('arsenale-basin-divider', 'land', 0, 3, polygon([
     (51.43, 36.7), (51.59, 37.04), (54.34, 36.4), (56.74, 35.67),
     (56.43, 35.39), (54.22, 35.94), (52.5, 36.37),
 ]))
+# Extend the pre-dock water into the lagoon around the later Piemonte headland.
+# Ughi, the 1846 plan and Ettling show water beyond the old Arsenale enclosure.
+# The outer vertices sit in modern water so the mask removes the surviving strip.
 surface('arsenale-before-dry-docks', 'water', 0, 3, polygon([
-    (55.4, 38.06), (55.71, 38.61), (62, 39.86), (62, 37.1),
+    (55.4, 38.06), (55.71, 38.61), (56.968, 38.86), (56.968, 39.16),
+    (59.0, 40.4), (62.53, 41.13), (63.49, 39.86), (63.49, 37.94),
+    (62, 37.76), (62, 37.1),
     (59.97, 36.95), (58.8, 37.08), (58.31, 37.06),
 ]), True)
 surface('arsenale-darsena-channels', 'water', 0, 3,
         line([(51.37, 36.8), (51.75, 36.23), (51.67, 36.13)]).buffer(5))
 
+# Ughi shows open water in front of the island. The detached harbor wall is
+# present in the 1841 correction. Cover only the modern detached wall here.
+surface('san-giorgio-before-harbor-wall', 'water', 0, 1, polygon([
+    (46.248, 29.280), (43.183, 30.064), (43.095, 30.098), (43.110, 30.202),
+    (43.441, 30.330), (43.750, 30.323), (45.918, 29.749), (46.124, 29.653),
+    (46.268, 29.501), (46.334, 29.341),
+]))
+
+# Suppress the later Piemonte headland in the c. 1886 comparison. This is a
+# conservative display mask across the modern projection, with an approximate
+# landward closure. The 1881 works plan shows the two older docks and open water
+# farther east. The guidebook does not cover the entire site of the later dock.
+surface('arsenale-piemonte-before-expansion', 'water', 4, 4, polygon([
+    (61.15, 37.77), (63.4, 37.77), (63.4, 41.25), (61.15, 41.25),
+]), True)
+# Carry the existing banks into the rendered Cannaregio Canal (water feature
+# 1773621192). Its bank crosses the rio obliquely, so the full 10 m opening
+# needs more overlap than the shortest gap between the original polygons.
 surface('rio-de-san-leonardo', 'water', 0, 1,
-        line([(25.76, 43.71), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
+        line([(25.460172, 43.757341), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
               (28.5, 43.98)]).buffer(5.0, cap_style='flat'), True)
 surface('rio-de-castelo', 'water', 0, 1,
         line([(50.63, 31.952), (52.7, 32.218), (54.18, 32.389),
               (55.52, 32.487)]).buffer(9.2, cap_style='flat'), True)
+
+# Calle Gambara: EPFL 1808 courtyard way/6605, the hole of parcel 14634
+# (relation/158, CC BY 4.0, doi:10.5281/zenodo.16761169). Dorsoduro VI,
+# ASVE_MA_003280 parcel 1942, corroborates an open court in the Austrian series.
+# Keep the EPFL alignment and allow 15 cm for close-view export quantization.
+build_masks.append((2, 2, project(Polygon([
+    (12.327585, 45.4318556), (12.3274574, 45.43175569999999),
+    (12.3275527, 45.4317052), (12.3276837, 45.4317877),
+])).buffer(0.15, join_style='mitre')))
+
 
 # Physical landings and vehicles are suppressed in earlier footprints where today's
 # building extract otherwise reveals later neighborhoods.
@@ -183,14 +216,125 @@ build_masks.extend([
                     (20.13, 39.85), (17.6, 41.2)])),
     (0, 5, polygon([(8.5, 38.46), (14.9, 40.0), (17.35, 38.3),
                     (17.36, 34.54), (16.08, 32.75), (12.29, 30.81), (8.2, 31.2)])),
+    # Teatro Verde, inaugurated in 1954. The mask follows its mapped OSM
+    # footprint and clears the adjacent building.
+    (0, 5, polygon([
+        (44.7450, 26.7539), (44.7356, 26.7732), (44.7907, 26.8701),
+        (44.8569, 26.8615), (44.9081, 26.9581), (44.8545, 27.0102),
+        (44.9354, 27.1606), (45.0245, 27.1756), (45.0697, 27.2615),
+        (45.0227, 27.2852), (45.0738, 27.3864), (45.4176, 27.3046),
+        (45.3714, 27.1937), (45.3123, 27.1990), (45.2638, 27.1086),
+        (45.3144, 27.0561), (45.2335, 26.9059), (45.1470, 26.8904),
+        (45.0987, 26.7992), (45.1347, 26.7758), (45.0836, 26.6761),
+    ])),
     (0, 4, project(Point(12.31939, 45.42862)).buffer(100)),  # Molino Stucky
     (0, 0, project(Point(12.3528, 45.4343)).buffer(106)),  # post-1500 Corderie
 ])
 
 
+# Roof footprints matched to OSM ferry platforms and the Rialto ticket pier.
+# The pinned extract can group multiple buildings under a vector tile source ID.
+# Match the exact footprint digest. Edition 6 keeps schematic 1997 structures
+# where near-period imagery supports them or the placement remains uncertain.
+# The Libreria Sansoviniana was begun in 1537. The earlier shops and inns at
+# this site are documented, but their individual outlines are unresolved.
+marciana_footprints = {
+    'osm-2063332422-12c3c1843ab03ac1',
+    'osm-2063332422-cf0164ae50bc9d32',
+    'osm-19270230-aaa9b8a3e0f98a0f',
+    'osm-23733090-6e7ebeb90ce0b4c2',
+    'osm-4310036220-7d6cd0d7228a44fc',
+    'osm-4316137040-7f2229aeb077a9ba',
+    'osm-8108088212-fff9be87f88c691c',
+}
+
+ferry_platform_first_editions = {
+    'osm-19269730-ac5ce62d3d4976ef': 6,  # Arsenale "A", way 175653199
+    'osm-19269730-c992c2096dbeea14': 7,  # Arsenale "B", way 138802643
+    'osm-20716090-611b8babe086db07': 7,  # Bacini, way 232364940
+    'osm-19269730-48ae8023ad15e254': 6,  # Ca' D' Oro, way 138802455
+    'osm-19269730-54316cffcc368e92': 6,  # Ca' Rezzonico, way 138843293
+    'osm-20716090-5fc6baac89981480': 6,  # Celestia, way 138803116
+    'osm-19225260-5199182861099c94': 7,  # Cimitero, way 232475244
+    'osm-22910980-db358d748f80a2f5': 6,  # Crea, way 292300764
+    'osm-918676790-4e696f00f801e18e': 6,  # Ferrovia "A", way 138842206
+    'osm-918676790-43f988531c6efa10': 6,  # Ferrovia "B", way 138842379
+    'osm-918676790-72dbd811a44a2ebd': 6,  # Ferrovia "C", way 352872851
+    'osm-918676790-85db291adb0ec20b': 6,  # Ferrovia "D", way 138843571
+    'osm-918676790-dd28f27516383c93': 7,  # Ferrovia "E", way 559401306
+    'osm-1388002230-77fc8165eceb099f': 7,  # Fondamente Nove "A", way 480605686
+    'osm-19269730-a8dc30af692ce83f': 6,  # Fondamente Nove "B", way 138802249
+    'osm-19269730-9ee052fbe0a9558d': 6,  # Fondamente Nove "C", way 138802582
+    'osm-19269730-58adc034d8ca2506': 6,  # Fondamente Nove "D", way 138802880
+    'osm-20716090-35181364347ddcfd': 7,  # Giardini "B", way 176243910
+    'osm-19222710-320fe9e1d7dc0eb4': 7,  # Giardini della Biennale "A", way 176243916
+    'osm-19222710-b3a268d8d2907bd3': 6,  # Giardini della Biennale "B", way 138802696
+    'osm-19269730-f99ad71f74d48bb7': 6,  # Giglio, way 138803094
+    'osm-23827960-9db2732c76a08c44': 7,  # Giudecca Palanca "A", way 175509449
+    'osm-23827960-4294914177c46fc2': 7,  # Giudecca Palanca "B", way 175509450
+    'osm-918676790-74ec9716aa85253c': 7,  # Guglie "A", way 481618906
+    'osm-918676790-3716b6b4227c9cbe': 7,  # Guglie "B", way 292300426
+    'osm-19225260-0d67609cb08e084f': 6,  # Murano Colonna, way 142022579
+    'osm-19225260-2e872513ea92c1ca': 6,  # Orto, way 138800215
+    'osm-19269730-da7c00dda217060a': 6,  # Ospedale, way 138800739
+    'osm-18047380-053d8b18236d521c': 6,  # Piazzale Roma Parisi "D", way 138842279
+    'osm-18047380-1fd599518957227c': 6,  # Piazzale Roma Parisi "E", way 138842732
+    'osm-18047380-ad47e796ae963e38': 7,  # Piazzale Roma Sant'Andrea "B", way 332735613
+    'osm-18047380-5ee1779c5fd62e1f': 6,  # Piazzale Roma Santa Chiara "F", way 138842657
+    'osm-18047380-f1c09b9a43a2c45f': 6,  # Piazzale Roma Santa Chiara "G", way 332735609
+    'osm-18047380-d79ff2c968a5cc5c': 6,  # Piazzale Roma Scomenzera "C", way 332735618
+    'osm-19269850-21fa3d14d91a908a': 6,  # Redentore, way 175509465
+    'osm-19269730-b195092f8da1b1e1': 7,  # Rialto "A", way 485132597
+    'osm-19269730-cb867f47dd06c397': 6,  # Rialto "B", way 138803124
+    'osm-1388002230-18500f85a49267fe': 6,  # Rialto "C", way 138802314
+    'osm-1388002230-e809a20713e6e9e8': 6,  # Rialto "D", way 138802331
+    'osm-19269730-52b0d120540ce444': 7,  # Rialto Mercato, way 232379806
+    'osm-1388002230-1ad4bd46c53b8ff5': 6,  # Rialto ticket point, way 138802996
+    'osm-18047380-22eef814e6b0ac6e': 6,  # Riva di Biasio "A", way 480012003
+    'osm-18047380-81bb8c9187260bf3': 7,  # Riva di Biasio "B", way 171137028
+    'osm-19222710-33f2a1e9c4cb098d': 6,  # S.Elena-Stadio Penzo "B", way 138995571
+    'osm-19222710-76b2797e5d23c63a': 6,  # S.Elena-Stadio Penzo "C", way 265937517
+    'osm-23827960-1b85285a31ba89c6': 6,  # Sacca Fisola "A", way 138842143
+    'osm-23827960-786a83cffcb4c262': 7,  # Sacca Fisola "B", way 840434874
+    'osm-19269730-97040a654017b1be': 6,  # Salute, way 232457681
+    'osm-19225260-9fba280c8d54c3e6': 6,  # San Alvise, way 138842339
+    'osm-18047380-0b8fb623795ceaca': 6,  # San Basilio, way 138842533
+    'osm-19269730-cdfbaca74544d944': 6,  # San Giorgio, way 138801355
+    'osm-19269730-18ae0a04ff4a1722': 7,  # San Marco Giardinetti, way 138802381
+    'osm-19269730-2e3c94326f759486': 7,  # San Marco Giardinetti "A", way 292751158
+    'osm-19269730-bc37e3aadb151c3d': 6,  # San Marco Vallaresso "A", way 292750092
+    'osm-19269730-5a30e85193724998': 6,  # San Marco Vallaresso "B", way 138801172
+    'osm-19269730-9e6f2407cc49ab07': 6,  # San Marcuola "A", way 232456033
+    'osm-19269730-976e78b122991dfc': 7,  # San Marcuola "B", way 480610258
+    'osm-20716090-7cc6becf022615dc': 7,  # San Pietro di Castello, way 232364939
+    'osm-19269730-85282d2dc06cfd9d': 6,  # San Samuele, way 138842847
+    'osm-19269730-db407b8b675e7dde': 6,  # San Silvestro, way 138802634
+    'osm-19269730-4e070eaacc71335a': 6,  # San Stae, way 352870520
+    'osm-19269730-ba89a3c334406f4f': 6,  # San Tomà "A", way 138842224
+    'osm-19269730-ec1bac521f76099f': 6,  # San Tomà "B", way 138843357
+    'osm-19269730-e3e6531d08b1ad99': 6,  # San Zaccaria (Danieli) "E", way 138801183
+    'osm-19269730-592515a92fd8c39b': 7,  # San Zaccaria (Danieli) "F", way 267114654
+    'osm-19269730-97c03a65f91397e2': 6,  # San Zaccaria (Jolanda) "D", way 138803027
+    'osm-19269730-3adc3aeb98caeb13': 6,  # San Zaccaria - (Jolanda) "C", way 138800792
+    'osm-19269730-d5d3fcc20ce3df5a': 6,  # Sant'Angelo, way 232457459
+    'osm-18047380-fd8be5511c68bb91': 6,  # Santa Marta, way 232457935
+    'osm-19269850-4c43f80704b33017': 7,  # Spirito Santo, way 352878428
+    'osm-22910980-8c126e10c68bff0f': 6,  # Tre Archi, way 232379807
+    'osm-18047380-3b9027e42e9a3221': 6,  # Tronchetto, way 232379800
+    'osm-18047380-ec5ea6dad2154865': 6,  # Tronchetto, way 232379801
+    'osm-18047380-48ac382ff9f5bcdf': 7,  # Tronchetto Mercato, way 352877768
+    'osm-18047380-b17e17e64829ee0f': 6,  # Zattere "A", way 138842627
+    'osm-18047380-2abcfedace54a67b': 7,  # Zattere "B", way 489933386
+    'osm-19269850-7718ffdf64bc9440': 7,  # Zitelle "A", way 138802647
+    'osm-19269850-377b481b294f77da': 6,  # Zitelle "B", way 138802480
+    **{key: record['first'] for key, record in
+       json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()).items()},
+}
+
+
 def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
-    body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade='C',
+    body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
     buildings.append(feature(footprint, tier='wall', base=0, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
@@ -204,6 +348,26 @@ def building(first, last, footprint, height, tone, building_id, anchor, **eviden
         for roof in features(ridge, 'Polygon'):
             buildings.append(feature(roof, tier='ridge', base=height + 0.95,
                                      height=height + 1.8, **body))
+
+
+def pescheria_volumes():
+    packet = ROOT / 'data' / 'district-work' / 'san-polo-market-1886-1913.json'
+    volumes = []
+    for item in json.loads(packet.read_text())['features']:
+        props = item['properties']
+        identifier = props['id']
+        first, last = props['first'], props['last']
+        footprint = project(shape(item['geometry']))
+        if props['height'] == 0:
+            kind = 'canopy-projection' if props['kind'] == 'building' else 'land'
+            surface(identifier, kind, first, last, footprint, exclude_buildings=True)
+        else:
+            # The new wholesale hall postdates the c. 1886 view. Its earlier
+            # use is only drawn where the pre-removal canopy can be traced.
+            mask_first = 4 if identifier == 'san-polo-pescaria-wholesale-loggia-1913' else first
+            build_masks.append((mask_first, last, footprint))
+            volumes.append((first, last, footprint, props['height'], identifier, props['grades']))
+    return volumes
 
 
 def persist(path, collection, **metadata):
@@ -257,9 +421,13 @@ def survey_footprints(modern, bounds, mask):
         identifier = f'ctrn-{source_id}-{footprint_digest(footprint)}'
         for part in features(visible, 'Polygon'):
             if part.area >= 18:
+                occupied.append(part)
+                # This survey footprint represents the separately modeled Fondaco.
+                # Keep it occupied so the OSM fallback cannot fill the same strip.
+                if identifier == 'ctrn-2848960-9fb03bdf3b7a56b3':
+                    continue
                 building(7, 7, part, evidence['survey_eaves_m'], int(source_id) % 6, identifier,
                          footprint.representative_point(), survey_cover=round(support, 3), **evidence)
-                occupied.append(part)
     return occupied
 
 
@@ -302,10 +470,29 @@ def extract_buildings(extract):
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
                      key=lambda entry: entry[0].get('height', 0), reverse=True)
+    # Keep the OSM massing inside verified dome and bell cap footprints in Today.
+    # Tile IDs can group other buildings. San Marco's drums are contained by the
+    # basilica outline; match the other parts by their pinned polygon digests.
+    silhouette_parts = {
+        3978244582: '5bb7762113419a14',  # San Giorgio Maggiore dome, way 397824458
+        8158546642: 'a66c05b76ae4040c',  # Santi Geremia e Lucia dome, way 815854664
+        8146217882: '70ec87b2794fd875',  # San Giorgio dei Greci dome, way 814621788
+        8149364012: '4cd85f7c9b5846cf',  # San Pietro di Castello dome, way 814936401
+        8201732402: '19e65abfd80be860',  # San Giuseppe di Castello bell cap, way 820173240
+    }
+    landmark_parts = {record['id']: geometry for record, geometry in records
+                      if record.get('id') in silhouette_parts or record.get('id') in (1388009322, 4310035210)}
+    basilica = landmark_parts.get(1388009322, Polygon())  # OSM way 138800932
+    drums = features(landmark_parts.get(4310035210, Polygon()), 'Polygon')
+    dome_mask = unary_union([drum for drum in drums if basilica.covers(drum)])
+    silhouettes = {tile_id: part for tile_id, digest in silhouette_parts.items()
+                   for part in features(landmark_parts.get(tile_id, Polygon()), 'Polygon')
+                   if footprint_digest(part) == digest}
+    survey_mask = unary_union([masks[7], dome_mask, *silhouettes.values()])
     geometries = [geometry.intersection(bounds) for _, geometry in records]
     tree = STRtree(geometries)
     modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
-    surveyed = survey_footprints(modern, bounds, masks[7])
+    surveyed = survey_footprints(modern, bounds, survey_mask)
     survey_tree = STRtree(surveyed)
     for index, (record, _) in enumerate(records):
         geometry = geometries[index]
@@ -320,18 +507,29 @@ def extract_buildings(extract):
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
             anchor = footprint.representative_point()
+            # Keep the restored Today part in its own run so earlier roof batches
+            # retain their geometry and draw order.
+            today_silhouette = identifier in silhouettes and silhouettes[identifier].covers(anchor)
             footprint = footprint.simplify(0.4)
             inferred = 7.2 + (index % 5) * 1.1
             listed = record.get('height', 0)
             height = round(min(38, listed if listed >= 5 else inferred), 1)
             runs = []
-            for edition, mask in enumerate(masks):
+            first_edition = 1 if building_id in marciana_footprints else ferry_platform_first_editions.get(building_id, 0)
+            for edition, mask in enumerate(masks[first_edition:], start=first_edition):
                 fragment = footprint.difference(mask)
                 if edition == 7:
                     fragment = fragment.difference(overlapping_geometry(survey_tree, surveyed, fragment))
                 if fragment.area <= 18:
                     continue
+                if edition == 7 and today_silhouette:
+                    runs.append((7, 7, fragment))
+                    continue
                 if runs and runs[-1][1] == edition - 1 and runs[-1][2].equals(fragment):
+                    # Keep the earlier ring order when extending a dome run. GEOS may
+                    # reorder equal rings, which can alter tile and roof simplification.
+                    if edition == 7 and dome_mask.intersects(footprint):
+                        fragment = runs[-1][2]
                     runs[-1] = (runs[-1][0], edition, fragment)
                 else:
                     runs.append((edition, edition, fragment))
@@ -343,6 +541,14 @@ def extract_buildings(extract):
 
 
 def transport():
+    connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
+    # OSM supplies the alignments. Buffer the centrelines for a schematic
+    # deck 1.8 m wide and overlap the ends where ways meet.
+    deck = unary_union([
+        project(LineString(way['coordinates'])).buffer(0.9, cap_style='square', join_style='mitre')
+        for way in connections
+    ])
+    surface('accademia-platform-connections', 'deck', 7, 7, deck)
     causeway = line([(-12.6, 60.4), (-2.6, 54.8), (6.35, 49.76), (15.93, 44.39), (20.89, 41.87)])
     surface('railway-1846', 'rail', 2, 5, causeway.buffer(5.2, cap_style='flat'))
     for index, offset in enumerate([-1.7, 1.7]):
@@ -366,6 +572,7 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     extract = json.loads(check_output(['node', str(ROOT / 'scripts' / 'city-extract.mjs')]))
     transport()
+    market_volumes = pescheria_volumes()
     extract_buildings(extract)
     # Representative volumes reflect location and use on their documented date. Their
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
@@ -379,6 +586,9 @@ if __name__ == '__main__':
         footprint = polygon(points)
         building(first, last, footprint, height, 4, f'atlas-transport-{number}',
                  footprint.representative_point(), height_grade='D', height_source='atlas-transport')
+    for first, last, footprint, height, identifier, grades in market_volumes:
+        building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
+                 height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
     persist(OUT / 'revisions.geojson', periods)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)

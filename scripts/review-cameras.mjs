@@ -1,52 +1,71 @@
-// Capture district boundaries, overviews and the three approaches to each landmark on a release build.
-import { mkdir, writeFile } from 'node:fs/promises'
+// Capture district views, landmark approaches and selected source-trace details on a release build.
+import { mkdir, realpath, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { argv, env, stdout } from 'node:process'
-import { URL } from 'node:url'
+import { pathToFileURL, URL } from 'node:url'
 import { chromium } from '@playwright/test'
-import { places, editions } from '../src/catalog.js'
+import { editions, legacyEditions, places, placesForEra } from '../src/catalog.js'
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
+import { earlyCoverageRows } from '../src/early-editions.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { stateURL } from '../src/state.js'
+import { churchReadings, stateURL } from '../src/state.js'
 
-const [, , address, directory] = argv
-if (!address || !directory) throw new Error('Usage: node scripts/review-cameras.mjs <atlas-url> <output-directory>')
-const entry = await globalThis.fetch(address, {method:'HEAD'})
-if (!entry.ok) throw new Error('Atlas entry point unavailable')
-const base = new URL(entry.url)
-const manifest = new URL(base.pathname.endsWith('/it/') ? '../collection-manifest.json' : './collection-manifest.json',base)
-const response = await globalThis.fetch(manifest)
-if (!response.ok) throw new Error('Collection manifest required')
-const { version } = await response.json()
-const root = join(directory, version)
-await mkdir(root, {recursive:true})
-const browser = await chromium.launch({channel:env.PLAYWRIGHT_CHROMIUM_CHANNEL || 'chrome', args:['--enable-unsafe-swiftshader']})
-const records = []
-try {
-  const page = await browser.newPage({viewport:{width:1280,height:800}})
-  async function capture(file, place, era, camera, approach, district = false) {
-    const link = stateURL({era,place,view:'3d',camera},base.href)
-    await page.goto(link.href, {waitUntil:'domcontentloaded'})
-    await page.locator('#geography[aria-busy="false"]').waitFor({timeout:30000})
-    if (await page.locator('#map-status').isVisible()) throw new Error(await page.locator('#map-status').innerText())
-    const area = await page.locator('#geography').boundingBox()
-    const tall = ['campanile-di-san-marco','santa-maria-della-salute','il-redentore'].includes(place)
-    await page.screenshot({
-      path:join(root,file), type:'jpeg', quality:85,
-      clip:district ? area : {x:area.x + area.width / 2 - 225, y:area.y + area.height / 2 - (tall ? 205 : 150),width:450,height:300},
-      style:'.pins, .map-tags, #tools, #places, #detail, .survey-credit, .map-credit { visibility:hidden }',
-    })
-    return {approach, file, camera, url:link.href}
-  }
+const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
+const santaChiaraSources = {
+  c1729: {title:'Ughi plan', url:'https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/2423,5924,996,1077/640,/0/default.jpg'},
+  '1846': {title:'BPL plan revised through 1846', url:'https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:ht250964g/747,1608,304,304/full/0/default.jpg'},
+  c1863: {title:'Ettling plan', url:'https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g359h94w/1171,1700,285,295/full/0/default.jpg'},
+}
+
+const lagoonCameras = {
+  rivoalto: {
+    overview: {center:[12.3433,45.4348], zoom:14.5, pitch:29, bearing:0},
+    boundary: {center:[12.33594,45.43805], zoom:16.4, pitch:35, bearing:42},
+  },
+  'northern-lagoon': {
+    overview: {center:[12.380,45.510], zoom:11.7, pitch:0, bearing:0},
+    boundary: {center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0},
+  },
+  'lido-mainland-edge': {
+    overview: {center:[12.380,45.410], zoom:11.7, pitch:0, bearing:0},
+    boundary: {center:[12.293,45.418], zoom:13.1, pitch:22, bearing:0},
+  },
+}
+const lagoonAnchors = {
+  rivoalto: {overview:'ponte-di-rialto', boundary:'ponte-di-rialto'},
+  'northern-lagoon': {overview:'early-torcello', boundary:'early-ammiana'},
+  'lido-mainland-edge': {overview:'early-malamocco', boundary:'early-fusina'},
+}
+const comparisonCameras = {
+  altinum: {center:[12.3943,45.5488], zoom:14.7, pitch:0, bearing:0},
+  torcello: {center:[12.41924,45.49854], zoom:17.7, pitch:45, bearing:0},
+  ducal: {center:[12.3402,45.43367], zoom:16.8, pitch:45, bearing:345},
+}
+const altinumMarkers = 'Seven overview markers locate evidence of Roman features approximately. Their shapes are schematic.'
+const marsh = 'Dashed outlines mark areas where the low and high water models give different land or water classifications.'
+const legendaryMarsh = 'The 421 founding date comes from later chronicles. The tidal channels and uncertain marsh are a schematic reconstruction from physical evidence.'
+
+function photoMarkup(photo, name) {
+  const image = `<a href="${h(photo.url)}"><img loading="lazy" src="${h(photo.file)}" alt="${h(name)}, ${h(photo.approach)} at ${photo.camera.bearing} degrees"></a>`
+  if (!photo.caption) return image
+  const settings = photo.settings ? `<b>${h(photo.settings)}</b><br>` : ''
+  const source = photo.source ? ` <a href="${h(photo.source.url)}">See the narrow crossing in the ${h(photo.source.title)}</a>.` : ''
+  return `<figure>${image}<figcaption>${settings}${h(photo.caption)}${source}</figcaption></figure>`
+}
+
+export function plannedReviewRecords() {
+  const legacy = legacyEditions('en')
+  const eras = new Map(editions('en').map(era => [era.id, era]))
+  const records = []
   for (const id of detailedSiteIds) {
     const place = places.find(p => p.id === id)
-    for (const era of editions('en')) {
+    for (const era of legacy) {
       const photos = []
       const evidence = featureEvidence(era.id,id)
       for (const approach of ['first','second','third']) {
         const file = [id,era.id,approach].join('-') + '.jpg'
-        photos.push(await capture(file, id, era.id, reviewCamera(place,approach), approach))
+        photos.push({file, place:id, eraId:era.id, camera:reviewCamera(place,approach), approach})
       }
       records.push({place:id,name:place.name,era:era.label,state:evidence.state,form:evidence.form.en,photos})
     }
@@ -56,16 +75,159 @@ try {
     for (const approach of ['overview','boundary']) {
       const camera = districtCamera(row.areaId,approach)
       const file = [row.areaId,row.eraId,approach].join('-') + '.jpg'
-      photos.push(await capture(file, nearestPlace(places, camera.center).id, row.eraId, camera, approach, true))
+      photos.push({file, place:nearestPlace(places, camera.center).id, eraId:row.eraId, camera, approach, district:true})
     }
-    records.push({area:row.areaId,name:row.area,era:editions('en').find(e => e.id === row.eraId).label,
+    const source = row.areaId === 'santa-croce' && santaChiaraSources[row.eraId]
+    if (source) {
+      const trace = 'santa-croce-santa-chiara-island-' + row.eraId
+      photos.push({file:trace + '.jpg', place:'ponte-della-costituzione', eraId:row.eraId, camera:santaChiaraCamera,
+        approach:'Santa Chiara source trace detail', district:true, trace, source,
+        caption:'The outlined tan polygon near the center traces Santa Chiara island for this edition. The surrounding basemap is contemporary.'})
+    }
+    records.push({area:row.areaId,name:row.area,era:eras.get(row.eraId).label,
       state:row.status,form:row.gaps[0].en,photos})
   }
-} finally { await browser.close() }
-const current = await globalThis.fetch(manifest).then(r => r.json())
-if (current.version !== version) throw new Error('Release changed during review capture')
-await writeFile(join(root,'records.json'),JSON.stringify({version,records},null,2))
-await writeFile(join(root,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Venice district and landmark review</title>
-<style>body{font:1rem system-ui;margin:2rem}img{width:32%;height:auto}article{break-inside:avoid}small{overflow-wrap:anywhere}</style><h1>Venice district and landmark review</h1><small>${h(version)}</small>
-${records.map(r=>`<article><h2>${h(r.name)} · ${h(r.era)}</h2><p>${h(r.form)}</p>${r.photos.map(p=>`<a href="${h(p.url)}"><img loading="lazy" src="${h(p.file)}" alt="${h(r.name)}, ${h(p.approach)} at ${p.camera.bearing} degrees"></a>`).join('')}</article>`).join('\n')}</html>`)
-stdout.write(`${records.length} records, ${records.reduce((n, row) => n + row.photos.length, 0)} images in ${root}\n`)
+  return records.concat(earlyCoverageRows.map(row => earlyRecord(row, eras.get(row.eraId))))
+}
+
+function earlyRecord(row, era) {
+  const { areaId, eraId } = row
+  const anchors = placesForEra(era)
+  const photos = []
+  function add(approach, camera, caption, { place, water = 'working', reading = 'forlati', district = true } = {}) {
+    const anchor = anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
+    photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
+      place:anchor.id, eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption})
+  }
+  for (const approach of ['overview','boundary']) {
+    const camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
+    add(approach, camera, eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh, {place:lagoonAnchors[areaId]?.[approach]})
+  }
+  if (areaId === 'rivoalto' && eraId === '421') {
+    for (const water of ['low','high']) {
+      add(water + '-water', lagoonCameras.rivoalto.overview,
+        `${legendaryMarsh} This water scenario shows one possible marsh extent.`, { place:'ponte-di-rialto', water })
+    }
+  }
+  if (areaId === 'northern-lagoon') {
+    if (era.year <= 540) {
+      const church = eraId === '421'
+        ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
+        : 'The episcopal hall uses excavated dimensions at an approximate location. A separate marker locates Campo Rialto.'
+      add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
+    }
+    add('torcello', comparisonCameras.torcello, {
+      421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
+      c540: 'Bank, warehouse and timber house remains indicate port activity. The modeled warehouse plan is inferred.',
+      c700: 'Canal houses follow the warehouse phase. The baptistery dates to the late seventh or early eighth century. The church is proposed and the attribution of the 639 inscription is disputed.',
+      c840: 'The fixed view shows the early episcopal site and canal houses. The church is proposed and the attribution of the 639 inscription is disputed.',
+    }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
+  }
+  if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {
+    const caption = {
+      c700: 'This view shows the basin and reclamation before the ducal palace and first San Marco.',
+      c840: 'The basin view shows the provisional ducal complex beside one proposed plan for the first San Marco.',
+      c1200: 'The same basin view shows the basilica and the ducal precinct after Ziani’s works.',
+      c1346: 'The same basin view shows the Gothic works alongside earlier elements of the ducal precinct.',
+    }[eraId]
+    for (const reading of eraId === 'c840' ? churchReadings : ['forlati']) {
+      const approach = eraId === 'c840' ? 'ducal-' + reading : 'ducal'
+      add(approach, comparisonCameras.ducal, caption, { place:'basilica-di-san-marco', reading })
+    }
+  }
+  return {area:areaId,name:row.name.en,era:era.label,eraId,
+    state:row.review.archaeology.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
+}
+
+async function capture(page, base, root, era, {file, place, eraId, camera, approach, district, trace, source, caption, water, reading}) {
+  const link = stateURL({era:eraId,place,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading},base.href)
+  const modernRequests = []
+  function watchRequests(request) {
+    const path = new URL(request.url()).pathname
+    if (/\/(modern\/|city\/(tiles\/|revisions\.geojson$)|roofscape\/)/.test(path)) modernRequests.push(path)
+  }
+  if (water) page.on('request', watchRequests)
+  try {
+    const response = await page.goto(link.href, {waitUntil:'domcontentloaded'})
+    if (!response?.ok()) throw new Error(`Saved view unavailable: ${link.href}`)
+    const geography = page.locator('#geography[aria-busy="false"]')
+    await geography.waitFor({timeout:30000})
+    await geography.locator('canvas.maplibregl-canvas').waitFor()
+    if (await page.locator('#map-status').isVisible()) throw new Error(await page.locator('#map-status').innerText())
+    const shown = new URL(page.url()).searchParams
+    if (await page.locator('#date').inputValue() !== eraId ||
+        await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
+        ['place', 'cam', 'trace'].some(key => shown.get(key) !== link.searchParams.get(key))) {
+      throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
+    }
+    if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
+    const area = await geography.boundingBox()
+    const tall = ['campanile-di-san-marco','santa-maria-della-salute','il-redentore'].includes(place)
+    const clip = district ? area : water
+      ? {x:area.x + area.width / 2 - 320, y:area.y + area.height / 2 - 210, width:640, height:420}
+      : {x:area.x + area.width / 2 - 225, y:area.y + area.height / 2 - (tall ? 205 : 150),width:450,height:300}
+    let style = '.pins, .map-tags, #tools, #places, #detail, .survey-credit, .map-credit { visibility:hidden }'
+    let early
+    if (water) {
+      const waterSelect = page.locator('#early-water')
+      if (await waterSelect.inputValue() !== water ||
+          (eraId === 'c840' && await page.locator('#early-reading').inputValue() !== reading)) {
+        throw new Error('Early edition controls disagree with the saved view: ' + link.href)
+      }
+      const waterLabel = await waterSelect.locator('option:checked').textContent()
+      const readingLabel = eraId === 'c840' ? await page.locator('#early-reading option:checked').textContent() : ''
+      const settings = [waterLabel, readingLabel && `San Marco after ${readingLabel}`, 'Modern basemap absent'].filter(Boolean).join(' · ')
+      const vertical = approach === 'torcello'
+        ? `top:${clip.y - area.y + 12}px`
+        : `bottom:${area.y + area.height - clip.y - clip.height + 12}px`
+      const left = clip.x - area.x + 12
+      style += ` #geography::after { content:${JSON.stringify(era + ' · ' + settings)}; position:absolute; ${vertical}; left:${left}px;
+        z-index:10; padding:6px 10px; border-radius:3px; background:#fff9eb; color:#283037; font:600 14px system-ui; }`
+      early = {water, waterLabel, ...(readingLabel && {reading}), modernBasemap:false, settings}
+    }
+    const image = await page.screenshot({type:'jpeg', quality:85, clip, style})
+    if (modernRequests.length) throw new Error(`Modern scene assets requested in ${eraId}: ${[...new Set(modernRequests)].join(', ')}`)
+    await writeFile(join(root,file), image)
+    return {approach, file, camera, url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
+  } finally {
+    if (water) page.off('request', watchRequests)
+  }
+}
+
+export async function generateReviewGallery(address, directory, plan = plannedReviewRecords()) {
+  const entry = await globalThis.fetch(address, {method:'HEAD'})
+  if (!entry.ok) throw new Error('Atlas entry point unavailable')
+  const base = new URL(entry.url)
+  const manifest = new URL(base.pathname.endsWith('/it/') ? '../collection-manifest.json' : './collection-manifest.json',base)
+  const response = await globalThis.fetch(manifest)
+  if (!response.ok) throw new Error('Collection manifest required')
+  const { version } = await response.json()
+  const root = join(directory, version)
+  await mkdir(root, {recursive:true})
+  const browser = await chromium.launch({channel:env.PLAYWRIGHT_CHROMIUM_CHANNEL || 'chrome', args:['--enable-unsafe-swiftshader']})
+  const browserVersion = browser.version()
+  const viewport = {width:1280,height:800}
+  const records = []
+  try {
+    const page = await browser.newPage({viewport})
+    for (const {photos, ...record} of plan) {
+      const captures = []
+      for (const photo of photos) captures.push(await capture(page, base, root, record.era, photo))
+      records.push({...record,photos:captures})
+    }
+  } finally { await browser.close() }
+  const current = await globalThis.fetch(manifest).then(r => r.json())
+  if (current.version !== version) throw new Error('Release changed during review capture')
+  await writeFile(join(root,'records.json'),JSON.stringify({version,browserVersion,viewport,records},null,2))
+  await writeFile(join(root,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Venice district and landmark review</title>
+<style>body{font:1rem system-ui;margin:2rem}img{width:32%;height:auto}figure{display:inline-block;width:32%;margin:0;vertical-align:top}figure img{width:100%}figcaption{font-size:.9rem}article{break-inside:avoid}small{overflow-wrap:anywhere}</style><h1>Venice district and landmark review</h1><small>${h(version)}</small>
+${records.map(r=>`<article><h2>${h(r.name)} · ${h(r.era)}</h2><p>${h(r.form)}</p>${r.photos.map(p=>photoMarkup(p,r.name)).join('')}</article>`).join('\n')}</html>`)
+  stdout.write(`${records.length} records, ${records.reduce((n, row) => n + row.photos.length, 0)} images in ${root}\n`)
+}
+
+const entryPath = argv[1] && await realpath(argv[1]).catch(() => argv[1])
+if (entryPath && import.meta.url === pathToFileURL(entryPath).href) {
+  const [, , address, directory] = argv
+  if (!address || !directory) throw new Error('Usage: node scripts/review-cameras.mjs <atlas-url> <output-directory>')
+  await generateReviewGallery(address, directory)
+}

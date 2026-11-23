@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { editions } from '../src/catalog.js'
+import { editions, legacyEditions } from '../src/catalog.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 
 const landmarks = [
@@ -49,7 +49,7 @@ test('landmark descriptions and sources follow documented changes', () => {
 })
 
 test('ordinary locations describe their edition’s building sources and cite the edition', () => {
-  for (const era of editions('en')) {
+  for (const era of legacyEditions('en')) {
     const notes = reconstructionNotes(era.id, 'campo-san-polo', 'en')
     assert.match(notes.place, era.id === 'today' ? /regional building surveys.*recorded eaves heights/ : /present-day footprints.*estimated heights and roofs/)
     assert.equal(notes.url, era.url)

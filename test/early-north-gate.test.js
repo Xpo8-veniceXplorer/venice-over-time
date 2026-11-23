@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { Box3 } from 'three'
+import north from '../data/early-north.json' with { type: 'json' }
+import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+
+function visibleFeature(id, era) {
+  const feature = earlySiteFeatures(era).features.find(({ properties }) => properties.id === id)
+  assert.ok(feature, id + ' must appear in ' + era)
+  return feature
+}
+
+function assertLocator(feature, [lon, lat], radius) {
+  const { properties, geometry } = feature
+  assert.equal(properties.kind, 'block', properties.id)
+  assert.equal(properties.height, 0, properties.id)
+  assert.equal(properties.grades.footprint, 'D', properties.id)
+  assert.equal(properties.grades.height, 'D', properties.id)
+  assert.equal(geometry.type, 'Polygon', properties.id)
+  assert.equal(geometry.coordinates.length, 1, properties.id)
+  const [ring] = geometry.coordinates
+  assert.equal(ring.length, 9, properties.id)
+  assert.deepEqual(ring.at(-1), ring[0], properties.id)
+  for (const [x, y] of ring.slice(0, -1)) {
+    const east = (x - lon) * 111319.5 * Math.cos(lat * Math.PI / 180)
+    const north = (y - lat) * 111132
+    assert.ok(Math.abs(Math.hypot(east, north) - radius) < 0.1, properties.id)
+  }
+}
+
+test('the northern packet publishes one overview marker per Roman site in 421 and c. 540', () => {
+  const centres = {
+    'altinum-city-wall': [12.390, 45.550],
+    'altinum-forum': [12.392, 45.550],
+    'altinum-theatre': [12.392, 45.551],
+    'altinum-odeon': [12.394, 45.551],
+    'altinum-amphitheatre': [12.400, 45.549],
+    'altinum-canal-alignment': [12.391, 45.548],
+    'altinum-harbour-gate': [12.3998, 45.5472],
+  }
+  const altinum = north.features.filter(({ properties }) => properties.site === 'altinum')
+  assert.equal(altinum.length, Object.keys(centres).length + 4)
+  assert.equal(altinum.filter(({ properties }) => properties.height > 0).length, 1)
+  for (const [id, centre] of Object.entries(centres)) {
+    const feature = visibleFeature(id, '421')
+    assert.deepEqual(feature.properties.eras, ['421', 'c540'], id)
+    assertLocator(feature, centre, 32)
+  }
+  const { properties, sources } = earlySiteRecord('altinum-odeon', '421')
+  assert.match(properties.label.en, /possible odeon/i)
+  assert.match(properties.label.it, /possibile odeon/i)
+  assert.ok(properties.sourceIds.includes('altca3d-2023'))
+  assert.equal(sources['altca3d-2023'].licenseUrl, 'https://creativecommons.org/licenses/by/4.0/')
+})
+
+test('the episcopal hall is a volume only in c. 540', () => {
+  const centre = [12.39982, 45.54632]
+  const first = visibleFeature('altinum-episcopal-church-site', '421')
+  assertLocator(first, centre, 16)
+  assert.deepEqual(first.properties.eras, ['421'])
+  const hall = visibleFeature('altinum-episcopal-church', 'c540')
+  assert.equal(hall.properties.height, 7)
+  assert.equal(hall.properties.grades.footprint, 'C')
+  assert.deepEqual(hall.properties.eras, ['c540'])
+  const former = visibleFeature('altinum-episcopal-spoliation', 'c700')
+  assert.deepEqual(former.geometry, first.geometry)
+  assert.deepEqual(former.properties.eras, ['c700'])
+})
+
+test('the inferred episcopal gable fits the c. 540 hall and appears only in that edition', () => {
+  for (const era of ['421', 'c700', 'c840', 'c1200', 'c1346']) {
+    assert.deepEqual(earlyAltinumLandmarks(earlySiteFeatures(era).features), [])
+  }
+  const { properties, sources } = earlySiteRecord('altinum-episcopal-church', 'c540')
+  assert.equal(properties.grades.roof, 'C')
+  assert.ok(properties.sourceIds.includes('aquileia-early-halls'))
+  assert.ok(properties.sourceIds.includes('aquileia-timber-roof'))
+  assert.equal(sources['porec-exterior-gable'].licenseUrl, 'https://creativecommons.org/licenses/by/4.0/')
+  const [gable] = earlyAltinumLandmarks(earlySiteFeatures('c540').features)
+  assert.equal(gable.id, properties.id)
+  assert.equal(gable.bearing, 90)
+  assert.ok(Math.abs(gable.coordinate[0] - 12.39982) < 1e-8)
+  assert.ok(Math.abs(gable.coordinate[1] - 45.54632) < 1e-8)
+  for (const overview of [true, false]) {
+    const model = gable.build(overview)
+    const bounds = new Box3().setFromObject(model)
+    assert.ok(Math.abs(bounds.max.x - bounds.min.x - 20) < 0.1)
+    assert.ok(Math.abs(bounds.max.y - bounds.min.y - 30) < 0.1)
+    assert.equal(bounds.min.z, 7)
+    assert.equal(bounds.max.z, 10)
+  }
+})
+
+test('the north packet uses generalized locations for Campo Rialto and Sparesera', () => {
+  assert.equal(north.sources['gna-excavations'], undefined)
+  const campo = visibleFeature('altinum-campo-rialto-late', 'c540')
+  assertLocator(campo, [12.397, 45.548], 32)
+  assert.deepEqual(campo.properties.eras, ['c540'])
+  const strip = visibleFeature('lio-piccolo-timber-building', '421')
+  const walls = visibleFeature('lio-piccolo-brick-courtyard', 'c540')
+  assert.deepEqual(strip.properties.eras, ['421'])
+  assert.deepEqual(walls.properties.eras, ['c540'])
+  assert.equal(walls.geometry.type, 'MultiPolygon')
+  assert.equal(walls.geometry.coordinates.length, 2)
+  const vertices = [...strip.geometry.coordinates.flat(), ...walls.geometry.coordinates.flat(2)]
+  assert.ok(vertices.every(([lon, lat]) =>
+    Math.abs(lon - 12.4830) < 0.0002 && Math.abs(lat - 45.4935) < 0.0002))
+})
+
+test('the c. 540 palisade marker names the uncertainty in both languages', () => {
+  const first = visibleFeature('san-francesco-north-bank-palisades', '421')
+  const late = visibleFeature('san-francesco-north-bank-palisades-uncertain', 'c540')
+  assertLocator(first, [12.4172, 45.4738], 14)
+  assert.deepEqual(first.geometry, late.geometry)
+  assert.deepEqual(first.properties.eras, ['421'])
+  assert.deepEqual(late.properties.eras, ['c540'])
+  assert.equal(late.properties.grades.date, 'C')
+  assert.match(late.properties.label.en, /uncertain/i)
+  assert.match(late.properties.label.it, /incerta/i)
+})
+
+test('the Torcello outlines link to their respective ODbL geometry sources', () => {
+  for (const [id, way] of [
+    ['torcello-cathedral-orseolo', 132937433],
+    ['torcello-campanile', 176657543],
+    ['torcello-santa-fosca', 175718783],
+  ]) {
+    const { properties, sources } = earlySiteRecord(id, 'c1200')
+    assert.deepEqual(properties.eras, ['c1200', 'c1346'])
+    const source = properties.sourceIds.map(key => sources[key])
+      .find(source => source.url === 'https://www.openstreetmap.org/way/' + way)
+    assert.ok(source, id)
+    assert.match(source.rights, /© OpenStreetMap contributors/)
+    assert.equal(source.licenseUrl, 'https://opendatacommons.org/licenses/odbl/1-0/')
+  }
+})

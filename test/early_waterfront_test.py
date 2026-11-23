@@ -1,0 +1,172 @@
+"""Check the generated early and medieval waterfront against the site geometry."""
+
+import json
+import math
+from pathlib import Path
+import unittest
+
+from shapely import affinity, box, get_parts, union_all
+from shapely.geometry import LineString, Point, shape
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+METRES_PER_DEGREE = math.pi * 6371008.8 / 180
+METRES_PER_LONGITUDE = METRES_PER_DEGREE * math.cos(math.radians(45.445))
+SCENARIOS = ("low", "working", "high")
+FRONTAGES = {"c1200": "ducal-ziani-basin", "c1346": "ducal-gothic-basin-works"}
+CROSSINGS = {"c1200": "medieval-rialto-boats", "c1346": "medieval-rialto-timber-decks"}
+
+
+def load(path):
+    return json.loads((DATA / path).read_text(encoding="utf-8"))
+
+
+def project(geometry):
+    return affinity.scale(geometry, METRES_PER_LONGITUDE, METRES_PER_DEGREE, origin=(12.24, 45.33))
+
+
+def site_shapes(path):
+    return {f["properties"]["id"]: shape(f["geometry"]) for f in load(path)["features"]}
+
+
+def surfaces(terrain, scenario, kind):
+    return union_all([geom for feature, geom in terrain if feature["classes"][scenario] == kind])
+
+
+class MedievalWaterfrontTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        model = load("early-lagoon/geometry.json")
+        cls.extent = project(box(*model["bounds"]))
+        cls.terrain = {
+            era: [(f, project(shape(f["geometry"]))) for f in edition["features"]]
+            for era, edition in model["editions"].items()
+        }
+        cls.ducal = site_shapes("early-ducal.json")
+        cls.medieval = site_shapes("early-medieval.json")
+
+    def test_terrain_partitions_the_shared_extent(self):
+        # The generated partition is shared by the three scenarios of each edition.
+        for era, terrain in self.terrain.items():
+            with self.subTest(era=era):
+                polygons = [geom for _, geom in terrain]
+                self.assertTrue(all(geom.is_valid and geom.area > 0 for geom in polygons))
+                extent = union_all(polygons)
+                self.assertLess(abs(sum(p.area for p in polygons) - extent.area), .01)
+                self.assertLess(extent.symmetric_difference(self.extent).area, .01)
+
+    def test_waterfront_chronology(self):
+        for era, terrain in self.terrain.items():
+            with self.subTest(era=era):
+                zones = {feature["zone"] for feature, _ in terrain}
+                for zone in ("san-marco-basin", "medieval-grand-canal", "rialto-west-bank", "rialto-east-bank"):
+                    self.assertEqual(zone in zones, era in FRONTAGES)
+                for zone in ("san-marco-tidal-basin", "san-marco-settlement-ground"):
+                    self.assertEqual(zone in zones, era == "c840")
+                self.assertEqual("rivoalto-channel" in zones, era in ("421", "c540", "c700", "c840"))
+                self.assertEqual("grand-canal-1500" in zones, era == "1500")
+
+    def test_early_ducal_ground_faces_a_connected_tidal_basin(self):
+        terrain = self.terrain["c840"]
+        ducal_footprints = union_all([
+            project(geom) for site, geom in self.ducal.items()
+            if site.startswith(("ducal-castrum", "ducal-first-"))
+        ])
+        molo = project(Point(12.3405, 45.4332))
+        rivoalto_channel = project(Point(12.3404, 45.431))
+        open_lagoon = project(Point(12.348, 45.425))
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                settlement = union_all([
+                    geom for feature, geom in terrain
+                    if feature["zone"] == "san-marco-settlement-ground" and feature["classes"][scenario] == "land"
+                ])
+                water = surfaces(terrain, scenario, "channel")
+                basin = next(part for part in get_parts(water) if part.covers(molo))
+                self.assertTrue(settlement.covers(ducal_footprints))
+                self.assertTrue(basin.covers(rivoalto_channel) and basin.covers(open_lagoon))
+                self.assertGreater(settlement.intersection(basin).length, 0)
+                self.assertGreater(ducal_footprints.distance(basin), 0)
+
+    def test_early_ducal_island_is_separate_from_northern_rivoalto_and_olivolo(self):
+        terrain = self.terrain["c840"]
+        anchors = [project(Point(*point)) for point in (
+            (12.34, 45.434), (12.33, 45.443), (12.356, 45.438),
+        )]
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                islands = union_all([
+                    geom for feature, geom in terrain
+                    if feature["classes"][scenario] in ("land", "marsh")
+                ])
+                parts = [
+                    next(part for part in get_parts(islands) if part.covers(anchor))
+                    for anchor in anchors
+                ]
+                self.assertEqual(len(set(parts)), len(anchors))
+
+    def test_basin_sits_seaward_of_the_palace_and_piazza(self):
+        piazza = project(LineString([(12.33792, 45.43413), (12.33943, 45.43442)]))
+        molo_water = project(Point(12.3405, 45.43325))
+        for era, frontage_id in FRONTAGES.items():
+            terrain = self.terrain[era]
+            # Both palace footprints start with the lagoon-facing edge.
+            front = project(LineString(self.ducal[frontage_id].exterior.coords[:2]))
+            for scenario, water_level in enumerate(SCENARIOS):
+                with self.subTest(era=era, water=water_level):
+                    land = surfaces(terrain, scenario, "land")
+                    water = surfaces(terrain, scenario, "channel")
+                    self.assertTrue(land.covers(front) and land.covers(piazza))
+                    self.assertTrue(water.covers(molo_water))
+                    for fraction in (0, .25, .5, .75, 1):
+                        distance = front.interpolate(fraction, normalized=True).distance(water)
+                        self.assertTrue(5 <= distance <= 25, f"frontage setback {distance:.1f} m")
+
+    def test_grand_canal_and_banks_follow_the_dated_site_packet(self):
+        dated_canal = project(self.medieval["medieval-grand-canal"])
+        market = project(self.medieval["medieval-rialto-market-open"])
+        for era, crossing_id in CROSSINGS.items():
+            terrain = self.terrain[era]
+            zones = {
+                zone: union_all([geom for feature, geom in terrain if feature["zone"] == zone])
+                for zone in ("medieval-grand-canal", "san-marco-basin", "lagoon")
+            }
+            canal = zones["medieval-grand-canal"]
+            basin = zones["san-marco-basin"]
+            self.assertLess(canal.symmetric_difference(dated_canal).area, .01)
+            self.assertGreater(canal.intersection(basin).length, 10)
+            self.assertGreater(basin.intersection(zones["lagoon"]).length, 10)
+            crossing = project(self.medieval[crossing_id])
+            expected_water_share = crossing.intersection(dated_canal).area / crossing.area
+            self.assertTrue(.6 < expected_water_share < .9)
+            for scenario, water_level in enumerate(SCENARIOS):
+                with self.subTest(era=era, water=water_level):
+                    land = surfaces(terrain, scenario, "land")
+                    water = surfaces(terrain, scenario, "channel")
+                    self.assertTrue(land.covers(market) and water.covers(canal))
+                    for bank in ("west", "east"):
+                        footprint = project(self.medieval[f"medieval-rialto-{bank}-bank"])
+                        self.assertGreater(land.intersection(footprint).area / footprint.area, .999)
+                        self.assertGreater(land.intersection(footprint).intersection(crossing).area, 0)
+                    self.assertAlmostEqual(water.intersection(crossing).area / crossing.area, expected_water_share)
+
+    def test_rendered_waterway_banks_end_at_the_basin(self):
+        model = load("early-lagoon/geometry.json")
+        banks = load("early-lagoon/waterway-banks.json")
+        giudecca = self.medieval["medieval-giudecca-channel"].boundary
+        self.assertEqual(set(banks), set(CROSSINGS))
+        for era, bank_features in banks.items():
+            with self.subTest(era=era):
+                zones = {
+                    zone: union_all([shape(f["geometry"]) for f in model["editions"][era]["features"]
+                                     if f["zone"] == zone])
+                    for zone in ("medieval-grand-canal", "san-marco-basin")
+                }
+                canal = zones["medieval-grand-canal"]
+                basin = zones["san-marco-basin"]
+                strokes = {f["properties"]["kind"]: shape(f["geometry"]) for f in bank_features["features"]}
+                shared = canal.boundary.intersection(basin.boundary)
+                self.assertGreater(shared.length, 0)
+                self.assertEqual(strokes["channel"].intersection(shared).length, 0)
+                self.assertTrue(strokes["channel"].equals(canal.boundary.union(basin.boundary).difference(shared)))
+                self.assertGreater(giudecca.intersection(basin).length, 0)
+                self.assertTrue(strokes["water"].equals(giudecca.difference(basin)))

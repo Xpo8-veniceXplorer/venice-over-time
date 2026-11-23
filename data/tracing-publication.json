@@ -1,4 +1,18 @@
 {
+  "cannaregio-1500-marcuola-frontage.json": {
+    "sha256": "c95c9934ad95090c4c1333ecae3d2365b3bb7328f3c484350cf472c1cd0089d9",
+    "geometrySources": {
+      "barbari-1500-marcuola-frontage": "CC0 1.0",
+      "epfl-1808-marcuola-frontage-control": "CC BY 4.0"
+    }
+  },
+  "cannaregio-1500.json": {
+    "sha256": "473c1c404027fad61337c4f2cb9a232ea5e6194fb344eb1c2b05288c59d38d6b",
+    "geometrySources": {
+      "epfl-1808-early-anchor": "CC BY 4.0",
+      "openfreemap-20261115-early-anchor": "ODbL 1.0"
+    }
+  },
   "cannaregio-ca-doro.json": {
     "sha256": "55135c754fd2bcf28194196914e3341b846dea6663de2f76a358b99076efb34e",
     "geometrySources": {
@@ -19,6 +33,27 @@
       "ctrn": "CC BY 3.0"
     }
   },
+  "castello-1500.json": {
+    "sha256": "3599236aaded93efa5f26d918d7810715b21425b331d87e06c4c2967316596f7",
+    "geometrySources": {
+      "epfl-1808-early-anchor": "CC BY 4.0",
+      "openfreemap-20261115-early-anchor": "ODbL 1.0"
+    }
+  },
+  "castello-1997-ordinary.json": {
+    "sha256": "589f3396c9d6ba0b0f247b6f2cdb74d116a74f0d758bf9eb2b9344c1ab324bcd",
+    "geometrySources": {
+      "osm-138802451-v4": "ODbL 1.0",
+      "osm-138802804-v4": "ODbL 1.0"
+    }
+  },
+  "castello-1997.json": {
+    "sha256": "fbb2fa7bfa514574fa7d0848b495092a6aacae20ce548f858157d2ea8b81cd2b",
+    "geometrySources": {
+      "gianquinto-osm-v8": "ODbL 1.0",
+      "darsena-grande-osm-v23": "ODbL 1.0"
+    }
+  },
   "castello.json": {
     "sha256": "40a85dc898f022119f08d5d84884fdaec477aca9c3a4628e224599da6466e44c",
     "geometrySources": {
@@ -31,6 +66,25 @@
       "1997": "Public domain",
       "osm-2026": "ODbL 1.0",
       "ctrn-edifici": "CC BY 3.0"
+    }
+  },
+  "dorsoduro-1500-ordinary.json": {
+    "sha256": "79821fcf4d1c0e86a9743eb0632af1a4eafcb47b2cad3662019e57de05fda42b",
+    "geometrySources": {
+      "barbari-1500-dorsoduro-blocks": "CC0 1.0",
+      "epfl-1808-dorsoduro-block-controls": "CC BY 4.0"
+    }
+  },
+  "dorsoduro-1997-ordinary.json": {
+    "sha256": "2ae793017ad6b056101db8d58403be41cb897e9785cda2becea6d196f1e17780",
+    "geometrySources": {
+      "dorsoduro-ordinary-osm-2026": "ODbL 1.0"
+    }
+  },
+  "dorsoduro-1997.json": {
+    "sha256": "eb76cd49def493a86dec25c40126f3270e2f3e840618c46ab57b3e29bd272174",
+    "geometrySources": {
+      "dorsoduro-osm-2026": "ODbL 1.0"
     }
   },
   "dorsoduro.json": {
@@ -47,8 +101,29 @@
       "1913": "Public domain"
     }
   },
+  "giudecca-early.json": {
+    "sha256": "dbf3b9d2f4caed3db62cae5b2ca68b4989a359c0f7fe592f561b8faaffcfb19d",
+    "geometrySources": {
+      "de-barbari-1500": "CC0 1.0",
+      "ughi-c1729": "No known restrictions",
+      "osm-giudecca-controls": "ODbL 1.0"
+    }
+  },
+  "giudecca-mid.json": {
+    "sha256": "2df9c3684d849a2b4a89b188d27dc174e52f1b25534115e18aa1e251ec5ec341",
+    "geometrySources": {
+      "bpl-1846": "No known restrictions",
+      "ettling-c1863": "No known restrictions"
+    }
+  },
+  "giudecca-modern.json": {
+    "sha256": "d859e5664e0df1478cf4697dba034ca5b848c53b76fa9186e3b9e5adcc6b6351",
+    "geometrySources": {
+      "giudecca-ex-fregnan-ctrn": "CC BY 3.0"
+    }
+  },
   "giudecca.json": {
-    "sha256": "f359f6e4f182f1f9a18feb4c30bf83797598de5c0663ff863f50ebde3be767ad",
+    "sha256": "5a74478045870ce248d0270cfa05bc5ba369026e35fa186f1d5606da25305d63",
     "geometrySources": {
       "de-barbari-1500": "CC0 1.0",
       "ughi-c1729": "No known restrictions",
@@ -85,6 +160,19 @@
       "rialto-ughi": "No known restrictions"
     }
   },
+  "san-marco-1500-1997.json": {
+    "sha256": "e304f7b97ded2c25a7a7b629125aaa310e54862c636d09eb994598439a8b7c2a",
+    "geometrySources": {
+      "osm-clock-core-812556579": "ODbL 1.0",
+      "osm-giorgio-church-138804537": "ODbL 1.0"
+    }
+  },
+  "san-marco-1997-ordinary.json": {
+    "sha256": "4badb61e21c1277044b7d3547bd291430e39b9f6f30c4339f62b9aaf4d8f1c75",
+    "geometrySources": {
+      "san-marco-ordinary-osm-2026": "ODbL 1.0"
+    }
+  },
   "san-marco.json": {
     "sha256": "e65c3e242bd5fc6dcdbd60d6f9ab6792bcf0bd94feb9ff485bd1595f408d8b82",
     "geometrySources": {
@@ -104,6 +192,22 @@
       "osm-church": "ODbL 1.0"
     }
   },
+  "san-polo-1846-cadastral-reference.json": {
+    "sha256": "76090e968e889ee0d460a79626c31901e231dbc074ee3a8b227b00530dd99078",
+    "geometrySources": {
+      "epfl-1808-san-polo-split": "CC BY 4.0"
+    }
+  },
+  "san-polo-market-1886-1913.json": {
+    "sha256": "a30b00ef484e2bf0aafb764c28f31a55cdd1fb1e1569cb12e015e163f576671b",
+    "geometrySources": {
+      "pescaria-beltrami-1901": "Public domain",
+      "pescaria-osm-controls": "ODbL 1.0",
+      "pescaria-osm-square": "ODbL 1.0",
+      "pescaria-osm-loggia": "ODbL 1.0",
+      "pescaria-osm-stalon": "ODbL 1.0"
+    }
+  },
   "san-polo.json": {
     "sha256": "2c6e83f94ff3b8fc895d0ec0bfa0731cd570de8dfbfbf70c54df54d055e58251",
     "geometrySources": {
@@ -118,11 +222,40 @@
       "ctrn": "CC BY 3.0"
     }
   },
+  "santa-croce-1997-ordinary.json": {
+    "sha256": "4d6ec31f83f2ee6558df333a008525aa147186d79df14886205393cd636afdb1",
+    "geometrySources": {
+      "santa-croce-corte-canal-osm-495392834": "ODbL 1.0"
+    }
+  },
+  "santa-croce-c1729-ordinary.json": {
+    "sha256": "9c54046bcff3ccec2230df66e92bb7a235900ff2bb1169ff29642798188f10b7",
+    "geometrySources": {
+      "ughi-c1729-santa-croce-blocks": "No known restrictions",
+      "epfl-1808-santa-croce-block-controls": "CC BY 4.0"
+    }
+  },
   "santa-croce-giacomo.json": {
     "sha256": "28a3e66a3ef62aba6dace60faa46882d57c73f53f95a87fe3076329ee7720698",
     "geometrySources": {
       "giacomo-osm-apsidi": "ODbL 1.0",
       "giacomo-epfl-check": "CC BY 4.0"
+    }
+  },
+  "santa-croce-periods.json": {
+    "sha256": "d10d4cf545af472b290bc00604357e87dc9b849a17e63c6ef9f9e64bdd11d064",
+    "geometrySources": {
+      "sc-epfl-1808": "CC BY 4.0",
+      "sc-ettling-c1863": "No known restrictions",
+      "sc-osm-fondaco": "ODbL 1.0",
+      "sc-osm-stae": "ODbL 1.0"
+    }
+  },
+  "santa-croce-rio-sant-andrea-c1863.json": {
+    "sha256": "603f7d30bb74c9341576f289574a0b3a298fa219913d3583fc83c20d39a23f2f",
+    "geometrySources": {
+      "ettling-sant-andrea": "No known restrictions",
+      "epfl-sant-andrea-control": "CC BY 4.0"
     }
   },
   "santa-croce.json": {

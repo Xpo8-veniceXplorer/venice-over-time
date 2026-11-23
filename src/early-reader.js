@@ -1,0 +1,230 @@
+import { evidenceAttributes } from './city-evidence.js'
+import { places } from './catalog.js'
+import { copy } from './copy.js'
+import { earlyCoverageRows } from './early-editions.js'
+import { earlyLandmarksForEra } from './early-landmark-history.js'
+import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from './early-landscape.js'
+import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
+import { churchReadings } from './state.js'
+import pact from '../data/early-pact.json' with { type: 'json' }
+import { attributeName, gradeLegend, reviewWords } from './review-reader.js'
+import { escape as h, icon } from './template.js'
+import { releasePath } from './release-path.js'
+
+const sanGiacomoSource = {
+  title: 'San Giacomo di Rialto · 1152',
+  url: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto',
+}
+
+const northernPlaceRecords = {
+  'early-altinum': {
+    '421': 'altinum-episcopal-church-site',
+    c540: 'altinum-episcopal-church',
+    c700: 'altinum-episcopal-spoliation',
+  },
+  'early-torcello': {
+    '421': 'torcello-late-roman-occupation',
+    c540: 'torcello-port-warehouse',
+    c700: 'torcello-cathedral-first',
+    c840: 'torcello-cathedral-first',
+    c1200: 'torcello-cathedral-orseolo',
+    c1346: 'torcello-cathedral-orseolo',
+  },
+  'early-ammiana': {
+    '421': 'ammiana-late-roman-villa',
+    c540: 'ammiana-reclamation',
+    c700: 'ammiana-cemetery',
+    c840: 'ammiana-cemetery',
+    c1200: 'ammiana-benedictine-site',
+    c1346: 'ammiana-benedictine-site',
+  },
+  'early-lio-piccolo': {
+    '421': 'lio-piccolo-timber-building',
+    c540: 'lio-piccolo-brick-courtyard',
+  },
+  'early-san-francesco-del-deserto': {
+    '421': 'san-francesco-north-bank-palisades',
+    c540: 'san-francesco-north-bank-palisades-uncertain',
+    c1346: 'san-francesco-minorite-site',
+  },
+  'early-murano': {
+    c1200: 'medieval-murano-donato-ground',
+    c1346: 'medieval-murano-donato-ground',
+  },
+}
+
+const localized = (value, locale) => typeof value === 'string' ? value : value?.[locale] || ''
+const sourceLink = (source, locale) =>
+  `<a href="${h(source.url)}" target="_blank" rel="noopener">${h(localized(source.title, locale))}</a>`
+const sourceList = (sources, locale) =>
+  `<ul>${sources.map(source => {
+    const license = source.licenseUrl && sourceLink({
+      title: locale === 'it' ? 'Licenza' : 'License', url: source.licenseUrl,
+    }, locale)
+    const rights = [h(localized(source.rights, locale)), license].filter(Boolean).join(' · ')
+    return `<li>${sourceLink(source, locale)}${source.note ? `<p>${h(localized(source.note, locale))}</p>` : ''}
+      ${rights ? `<small>${rights}</small>` : ''}</li>`
+  }).join('')}</ul>`
+const option = (key, label, current) =>
+  `<option value="${h(key)}"${key === current ? ' selected' : ''}>${h(label)}</option>`
+const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
+
+function earlyControls(era, state, locale) {
+  const t = copy[locale].early
+  const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const showReading = era.id === 'c840' && !state.terrainReference
+  const record = showReading ? earlySiteRecord(`ducal-first-${state.reading}`, era.id, state.reading) : undefined
+  return `<div class="early-controls">
+    <label>${h(t.water)}<select id="early-water" data-early-water>${Object.entries(t.waterOptions).map(([key, label]) =>
+      option(key, `${label} · ${number.format(level[key])} m`, state.water)).join('')}</select></label>
+    ${showReading ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading${record ? ' aria-describedby="early-reading-note"' : ''}>${churchReadings.map(reading =>
+      option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}
+    ${record ? `<div><p id="early-reading-note">${h(record.properties.note[locale])}</p>
+      <small>${record.properties.sourceIds.map(key => record.sources[key]).filter(Boolean)
+        .map(source => sourceLink(source, locale)).join(' · ')}</small></div>` : ''}</div>`
+}
+
+function waterEvidence(eraId, locale) {
+  const t = copy[locale].early
+  const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  return `<p>${h(t.waterDatum)}</p>
+    <p>${h(t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    ${sourceList(sourceIds.map(id => earlyLandscapeSources[id]).filter(Boolean), locale)}`
+}
+
+function pactRegister(locale) {
+  const t = copy[locale].early
+  return `<details data-early-pact><summary>${h(t.pact)}</summary><p>${h(t.pactNote)}</p>
+    ${sourceList(Object.values(pact.sources), locale)}
+    <ul>${pact.places.map(place => `<li><b>${h(place.label[locale])}</b> · <i lang="la">${h(place.latin)}</i>
+      ${place.status === 'unlocated' ? `<small> · ${h(t.unlocated)}</small>` : ''}
+      <p>${h(place.note[locale])}</p>${place.sourceIds.map(id => sourceLink(pact.sources[id], locale)).join(' · ')}</li>`).join('')}</ul></details>`
+}
+
+export function earlyEditionNotes(era, locale) {
+  const t = copy[locale]
+  const limits = (locale === 'it' && era.accuracyIt) || era.accuracy
+  const depiction = (locale === 'it' && era.depictionIt) || era.depiction
+  const legendary = era.id === '421'
+  const sources = legendary ? [...era.citations, sanGiacomoSource] : era.citations
+  return `<div class="review-panel"><h2>${h(t.notes)}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
+    ${legendary ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : `<p>${h(depiction)}</p>`}
+    ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
+    <h3>${h(t.early.sources)}</h3>${sourceList(sources, locale)}
+    <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
+    ${era.id === pact.era ? pactRegister(locale) : ''}
+    <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
+}
+
+export function earlyStory(era, place, observation, state, locale, terrainHref) {
+  const t = copy[locale]
+  const terrainLink = `<a class="notes" data-early-reference href="${h(terrainHref)}">${icon('swap')}${
+    h(state.terrainReference ? t.early.backFromTerrain + ' ' + era.label : t.early.terrainReference)
+  }</a>`
+  if (state.terrainReference) return `<section class="model-note">
+    <p>${h(t.early.terrainNote)}</p>
+    ${earlyControls(era, state, locale)}
+    <div class="model-actions">
+      ${terrainLink}
+      <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
+    </div></section>`
+  const rt = reviewWords(locale)
+  const exact = observation.year === era.year
+  const oldAnchor = !place.id.startsWith('early-') && !exact
+  const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
+  const showScene = oldAnchor || (legend && place.id === 'ponte-di-rialto')
+  const id = northernPlaceRecords[place.id]?.[era.id]
+  const record = id && earlySiteRecord(id, era.id, state.reading)
+  const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
+    <a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>
+    ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
+  const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
+    ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
+  return `<section class="story-card"><div class="story-copy">
+    ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(exact ? t.evidence : t.nearest)}</p>${note}`}
+    ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
+    </div></section>
+    ${legend && !showScene ? `<section class="model-note">${legend}</section>` : ''}
+    <section class="model-note">${earlyControls(era, state, locale)}
+      <div class="model-actions">
+        <button class="notes" data-review>${h(rt.title)}</button>
+        <button class="notes" data-info>${icon('info')}${h(t.notes)}</button>
+        <a class="notes" href="${h(era.url)}" target="_blank" rel="noopener">${icon('book')}${h(t.openSource)}</a>
+        ${terrainLink}
+        <button class="notes" data-compare-today>${icon('swap')}${h(t.compareToday)}</button>
+      </div>
+    </section>
+    ${oldAnchor ? `<section class="across"><details>
+      <summary><b>${h(observation.year)}</b> ${h(t.nearest)}</summary>${note}</details></section>` : ''}`
+}
+
+function gradesList(grades, locale) {
+  return `<dl class="attribute-grades">${evidenceAttributes.map(attr =>
+    `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr])}</dd></div>`).join('')}</dl>`
+}
+
+export function earlyFeatureCard(id, eraId, reading, locale) {
+  const t = copy[locale].early
+  const rt = reviewWords(locale)
+  const record = id && earlySiteRecord(id, eraId, reading)
+  if (!record) return `<p>${h(t.noFeature)}</p>`
+  const { properties: f, sources } = record
+  return `<section><h3>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
+    <p class="record-id">${h(eraId)} / ${h(id)}</p>
+    ${gradesList(f.grades, locale)}
+    <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
+}
+
+export function earlyLandscapeCard(id, era, { water, terrainReference }, locale) {
+  const t = copy[locale].early
+  const terrainId = terrainReference ? '1500' : era.id
+  const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
+  const sources = feature?.sourceIds.map(key => earlyLandscapeSources[key]).filter(Boolean) || []
+  const terrainClass = feature && [t.landscapeKinds[feature.classification], feature.uncertain && t.landscapeKinds.uncertain]
+    .filter(Boolean).join(' · ')
+  return `<div class="review-panel"><h2>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
+    <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
+    ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
+    ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
+    ${feature ? `<p>${h(terrainClass)}</p>${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
+    ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
+      ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
+        .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
+    ${waterEvidence(terrainId, locale)}</div>`
+}
+
+export function earlyReview(era, state, locale, featureId = '') {
+  const t = copy[locale].early
+  const rt = reviewWords(locale)
+  const features = earlySiteFeatures(era.id, state.reading).features
+  const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
+  return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
+    <form id="inspection-form"><label>${h(rt.style)} <select name="inspection">
+      ${option('', t.landscape, state.inspection)}
+      ${evidenceAttributes.map(attr => option(attr, attributeName(attr, locale), state.inspection)).join('')}</select></label>
+      <button class="notes">${h(rt.apply)}</button></form>
+    <details><summary>${h(rt.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(rt.gradingNote)}</p></details>
+    ${era.id === 'c840' ? `<p>${h(t.readingNote)} <b>${h(readingLabel(state.reading))}</b></p>` : ''}
+    <h3>${h(t.features)}</h3>
+    <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
+      ${option('', '—', featureId)}
+      ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
+    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale)}</div>
+    <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
+      ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">
+        <h4>${h(places.find(place => place.id === row.siteId).name)}</h4>
+        <p><b>${h(row.label[locale])}</b></p><p>${h(row.note[locale])}</p>
+        ${sourceList(row.sources, locale)}</section>`).join('')}</details>
+    <details data-early-coverage><summary>${h(t.coverage)} · ${h(era.label)}</summary>
+      <p><a href="${h(releasePath('/reviews/coverage.json'))}" download>${h(t.inventory)}</a></p>
+      <p><a href="${h(releasePath('/reviews/early-coverage.json'))}" download>${h(t.earlyInventory)}</a></p>
+      ${era.year <= 840 ? `<p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(t.polygonAudit)}</a></p>` : ''}
+      ${rows.map(row => `<section data-area-id="${h(row.areaId)}"><h4>${h(row.name[locale])}</h4>
+        <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
+        <p>${h(t.archaeology)} · ${h(row.review.archaeology.status === 'pending' ? rt.pending : row.review.archaeology.status)}</p>
+        <details><summary>${h(rt.sources)}</summary>${sourceList(row.citations, locale)}</details></section>`).join('')}</details>
+    ${era.id === pact.era ? pactRegister(locale) : ''}
+  </div>`
+}

@@ -4,4 +4,9 @@ https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
 OpenMapTiles schema and cartography: https://openmaptiles.org/
 Tiles distributed by OpenFreeMap: https://openfreemap.org/
-The unmodified vector tile extract is available in this directory. Rebuild with scripts/modern.py.
+The unmodified city and lagoon vector tiles share this directory.
+Rebuild the city extract with python3 scripts/modern.py.
+Fetch the additional lagoon tiles (12.24, 45.33, 12.52, 45.56; zooms 9–14)
+with python3 scripts/modern.py --lagoon.
+The muted lagoon context derives from the zoom 13 water tiles of this extract.
+Rebuild with uv run --with 'shapely==2.2.0' --with 'mapbox-vector-tile==2.2.0' python scripts/lagoon-context.py.

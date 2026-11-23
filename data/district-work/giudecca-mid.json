@@ -1,0 +1,361 @@
+{
+  "area": "giudecca",
+  "sources": {
+    "bpl-1846": {
+      "title": "Boston Public Library plan of Venice revised through 1846, ht2509636",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "Boston Public Library records no known restrictions on use of the scan."
+    },
+    "ettling-c1863": {
+      "title": "Theodor Ettling, Venice, Dispatch Atlas (c. 1863), Boston Public Library k643h212m",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "Boston Public Library records no known restrictions on use of the scan."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.340032,
+              45.4275861
+            ],
+            [
+              12.3416003,
+              45.4265929
+            ],
+            [
+              12.3416706,
+              45.4267937
+            ],
+            [
+              12.3417422,
+              45.4271162
+            ],
+            [
+              12.3417732,
+              45.427418
+            ],
+            [
+              12.341719,
+              45.4276543
+            ],
+            [
+              12.3416137,
+              45.4279196
+            ],
+            [
+              12.341488,
+              45.4281744
+            ],
+            [
+              12.3413917,
+              45.4282683
+            ],
+            [
+              12.3410948,
+              45.4281609
+            ],
+            [
+              12.3410056,
+              45.4280715
+            ],
+            [
+              12.3407027,
+              45.427928
+            ],
+            [
+              12.3406332,
+              45.4279586
+            ],
+            [
+              12.3401127,
+              45.4277372
+            ],
+            [
+              12.3401926,
+              45.427657
+            ],
+            [
+              12.340032,
+              45.4275861
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-eastern-tip-1846",
+        "geometrySourceIds": [
+          "bpl-1846"
+        ],
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Eastern tip of Giudecca, 1846",
+          "it": "Estremità orientale della Giudecca, 1846"
+        },
+        "note": {
+          "en": "The plan shows the tip of Giudecca and its bank facing San Giorgio. The polygon follows the inner edge of the water hatching. A straight study cut closes the polygon inland.",
+          "it": "La pianta raffigura l’estremità della Giudecca e la riva di fronte a San Giorgio. Il poligono segue il margine interno del tratteggio dell’acqua. Una linea retta delimita l’area di studio verso l’interno."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "bpl-1846"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3285485,
+              45.4256907
+            ],
+            [
+              12.328332,
+              45.4253933
+            ],
+            [
+              12.3281285,
+              45.4249486
+            ],
+            [
+              12.3279166,
+              45.4245656
+            ],
+            [
+              12.32799,
+              45.424559
+            ],
+            [
+              12.3280569,
+              45.4246261
+            ],
+            [
+              12.3282791,
+              45.4246184
+            ],
+            [
+              12.3284995,
+              45.4249398
+            ],
+            [
+              12.3287055,
+              45.4252868
+            ],
+            [
+              12.3288932,
+              45.4256355
+            ],
+            [
+              12.3285485,
+              45.4256907
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-ponte-lungo-west-range-1846",
+        "geometrySourceIds": [
+          "bpl-1846"
+        ],
+        "first": 2,
+        "last": 2,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Built range west of Ponte Longo, 1846",
+          "it": "Corpo di fabbrica a ovest del Ponte Longo, 1846"
+        },
+        "note": {
+          "en": "The plan shows a narrow hatched range on the west bank of Rio del Ponte Longo. The trace follows the mapped mass. Individual building divisions, use, heights and roofs remain unresolved.",
+          "it": "La pianta raffigura uno stretto corpo di fabbrica tratteggiato sulla sponda occidentale del rio del Ponte Longo. Il tracciato segue l’ingombro disegnato. Restano incerti le suddivisioni tra edifici, l’uso, le altezze e le coperture."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "bpl-1846"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3404636,
+              45.4279308
+            ],
+            [
+              12.3416072,
+              45.4270124
+            ],
+            [
+              12.3416541,
+              45.4273023
+            ],
+            [
+              12.3416821,
+              45.4275923
+            ],
+            [
+              12.341689,
+              45.4279485
+            ],
+            [
+              12.3416433,
+              45.4281862
+            ],
+            [
+              12.3415788,
+              45.4284242
+            ],
+            [
+              12.3413191,
+              45.4282941
+            ],
+            [
+              12.3410221,
+              45.4281511
+            ],
+            [
+              12.3407246,
+              45.4280213
+            ],
+            [
+              12.3404636,
+              45.4279308
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-eastern-tip-c1863",
+        "geometrySourceIds": [
+          "ettling-c1863"
+        ],
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Eastern tip of Giudecca, c. 1863",
+          "it": "Estremità orientale della Giudecca, ca. 1863"
+        },
+        "note": {
+          "en": "Ettling depicts the tip of Giudecca and its bank facing San Giorgio. A straight study cut joins the two traced banks inland. The approximate publication date dates the depiction.",
+          "it": "Ettling raffigura l’estremità della Giudecca e la riva di fronte a San Giorgio. Una linea retta unisce all’interno le due sponde tracciate e delimita l’area di studio. La data approssimativa di pubblicazione si riferisce alla raffigurazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ettling-c1863"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3378857,
+              45.4266168
+            ],
+            [
+              12.3381819,
+              45.4262189
+            ],
+            [
+              12.33835,
+              45.4262705
+            ],
+            [
+              12.3381713,
+              45.4265356
+            ],
+            [
+              12.3382644,
+              45.4265745
+            ],
+            [
+              12.338443,
+              45.4263094
+            ],
+            [
+              12.3385553,
+              45.426335
+            ],
+            [
+              12.3382586,
+              45.4267461
+            ],
+            [
+              12.3378857,
+              45.4266168
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-zitelle-frontage-range-c1863",
+        "geometrySourceIds": [
+          "ettling-c1863"
+        ],
+        "first": 3,
+        "last": 3,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "U-shaped waterfront range west of the Zitelle, c. 1863",
+          "it": "Corpo di fabbrica a U sulla riva a ovest delle Zitelle, ca. 1863"
+        },
+        "note": {
+          "en": "Ettling draws a distinct U-shaped hatched range with a recess open toward the interior of the island. Its use, individual building divisions, heights and roofs remain unresolved.",
+          "it": "Ettling raffigura un corpo di fabbrica a U, distinguibile dal tratteggio e con un rientro aperto verso l’interno dell’isola. Restano incerti l’uso, le suddivisioni tra edifici, le altezze e le coperture."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ettling-c1863"
+        ]
+      }
+    }
+  ]
+}

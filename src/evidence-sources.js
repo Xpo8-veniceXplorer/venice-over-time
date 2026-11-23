@@ -58,6 +58,9 @@ export const evidenceSources = {
     rights: bilingual('EPFL vectors CC BY 4.0', 'Vettori EPFL CC BY 4.0'),
     limits: bilingual('Bridges, canal banks and water align less closely. A parcel is not a dated building outline for another edition.', 'Ponti, rive e acque presentano una corrispondenza minore. La particella non identifica un edificio datato in un’altra edizione.'),
   }),
+  'dorsoduro-vi': source('Dorsoduro, foglio VI', 'Archivio di Stato di Venezia', 'ASVE_MA_003280', 'https://asve.arianna4.cloud/patrimonio/431c6268-a0f1-40a1-8b1a-2d690bab8100', {
+    depiction: bilingual('Austrian series, 1838–1846', 'Serie austriaca, 1838–1846'), acquisition: 'inspected',
+  }),
   'cadastre-austrian': source('Mappe del catasto austriaco', 'Archivio di Stato di Venezia', '006 Serie Mappe Austriache', 'https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache', {
     depiction: bilingual('1838–1846 base, later corrections', 'Base 1838–1846, rettifiche successive'), scale: bilingual('1:1,000', '1:1.000'),
     acquisition: 'indexed',
@@ -90,10 +93,27 @@ export const evidenceSources = {
     rights: bilingual('IODL 2.0 for Regione Veneto’s own frames from 1978. Check each frame.', 'IODL 2.0 per i fotogrammi regionali dal 1978. Verificare ogni fotogramma.'),
     limits: bilingual('Identify the nearest bracketing frame IDs and check roof and canal visibility.', 'Identificare i fotogrammi più vicini prima e dopo la data e verificare la visibilità di tetti e canali.'),
   }),
+  'veneto-1999-strip45': source('Veneto Centrale · strisciata 45', 'Regione Veneto / IUAV CIRCE', '1999venetocent · 45_1284, 45_1285, 45_1286', 'https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/query?objectIds=86991,86992,86993&outFields=ID_FOTOG,DATA_FOTO&returnGeometry=false&f=pjson', {
+    depiction: bilingual('31 August 1999', '31 agosto 1999'),
+    scale: bilingual('1:16,000 on film, about 6 m per preview pixel', '1:16.000 su pellicola, circa 6 m per pixel nelle anteprime'),
+    rights: bilingual('The Region lists IODL 2.0 for its own JPEGs. IUAV gives no separate terms for these previews.', 'La Regione indica la licenza IODL 2.0 per i propri JPEG. Lo IUAV non indica condizioni distinte per queste anteprime.'),
+    acquisition: 'partial',
+    limits: bilingual('The three color previews show the port, canals and roof groups two years after the edition. Individual wall lines and heights remain unresolved.', 'Le tre anteprime a colori mostrano porto, canali e gruppi di tetti due anni dopo la data dell’edizione. I perimetri dei singoli edifici e le altezze restano da verificare.'),
+  }),
   'mase-orthophoto-1994-1998': source('Ortofoto AIMA in bianco e nero', 'MASE Geoportale Nazionale', 'OI.ORTOIMMAGINI.1994.32 / OI.DATEVOLO.1994', 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities', {
     depiction: bilingual('August 1996 at the nine sampled locations', 'Agosto 1996 nelle nove località campionate'),
     acquisition: 'partial',
     limits: bilingual('Frames 127160w and 128130w provide near-date planimetric context. Confirm reuse and compare each footprint with the 1997 edition.', 'I fotogrammi 127160w e 128130w documentano il contesto planimetrico in una data vicina. Verificare il riuso e confrontare ogni sagoma con l’edizione 1997.'),
+  }),
+  'junghans-existing-plan': source('Ex Junghans · stato di fatto', 'Cino Zucchi Architetti', 'PU002', 'https://www.zucchiarchitetti.com/projects/urban-design/pu002/', {
+    depiction: bilingual('Pre-conversion site plan', 'Planimetria precedente al recupero'),
+    acquisition: 'inspected',
+    limits: bilingual('Identifies the continuous industrial range. Its individual wall positions need survey controls.', 'Individua il corpo industriale continuo. La posizione dei singoli muri richiede punti di controllo topografici.'),
+  }),
+  'junghans-a2-a3': source('Ex Junghans · A2–A3', 'Cino Zucchi Architetti', 'ER007', 'https://www.zucchiarchitetti.com/projects/residential/er007/', {
+    depiction: bilingual('1998–2002 conversion', 'Recupero del 1998–2002'),
+    acquisition: 'inspected',
+    limits: bilingual('The project identifies the new passage through the former factory. The 1997 wall lines remain unresolved.', 'Il progetto documenta il nuovo passaggio aperto nella fabbrica. Il tracciato dei muri nel 1997 resta da verificare.'),
   }),
   'arpav-ctrn-edifici': source('CTRN · Edifici', 'Regione Veneto / ARPA Veneto', 'v_edifici', 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', {
     depiction: bilingual('2007 or earlier according to the delivery plan. Individual observation dates unresolved.', '2007 o precedente secondo il piano di consegna. Date delle singole osservazioni da verificare.'),

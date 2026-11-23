@@ -9,7 +9,17 @@ test('district ownership data includes both boundary islands under the named are
   assert.deepEqual(new Set(data.features.map((f) => f.properties.areaId)), new Set(Object.keys(productionAreas)))
   assert.equal(data.features.find((f) => f.properties.name === 'Isola di San Giorgio Maggiore').properties.areaId, 'san-marco')
   assert.equal(data.features.find((f) => f.properties.name === 'Sacca Fisola').properties.areaId, 'giudecca')
-  assert.ok(data.features.every(({ properties, geometry }) =>
+  const district = JSON.parse(readFileSync(new URL('../data/district-work/castello.json', import.meta.url), 'utf8'))
+  const santElena = data.features.find((f) => f.properties.name === 'Sant’Elena')
+  const trace = district.features.find((f) => f.properties.id === santElena.properties.sourceTrace)
+  assert.equal(santElena.properties.areaId, 'castello')
+  assert.deepEqual(santElena.geometry, trace.geometry)
+  assert.equal(santElena.properties.source, district.sources[trace.properties.sourceIds[0]].url)
+  const port = data.features.find((f) => f.properties.name === 'Stazione Marittima')
+  assert.equal(port.properties.areaId, 'santa-croce')
+  assert.equal(port.properties.source, 'https://www.openstreetmap.org/way/306834563')
+  assert.equal(port.properties.sourceVersion, 21)
+  assert.ok(data.features.filter((f) => f !== santElena).every(({ properties, geometry }) =>
     /^https:\/\/www.openstreetmap.org\/(way|relation)\/\d+$/.test(properties.source)
       && geometry.type === 'Polygon'))
 })

@@ -1,0 +1,405 @@
+{
+  "area": "santa-croce",
+  "sources": {
+    "sc-epfl-1808": {
+      "title": "Di Lenardo, Viaccoz, Guhennec, Musso and Kaplan (EPFL), Venice 1808 land register",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. The main quadrilateral selects four vertices of building way/21199 (geometry ID 1198, parcel 11076). The historic forecourt registration uses two mouth vertices of water relation/1098."
+    },
+    "sc-degola-chronology": {
+      "title": "Venice Tourism, San Zan Degolà",
+      "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-zan-degol%C3%A0-st-johan-beheaded",
+      "rights": "Architectural chronology and fabric cited as evidence."
+    },
+    "sc-degola-historical-check": {
+      "title": "Giovanni Malgarotto, Il Gazzettino, 30 May 1930, transcribed by Conoscere Venezia",
+      "url": "https://www.conoscerevenezia.it/?p=47164",
+      "rights": "Architectural chronology and references to the medieval church cited as evidence."
+    },
+    "sc-ettling-c1863": {
+      "title": "Theodor Ettling, Venice (Venezia), c. 1863. Boston Public Library, Leventhal Map & Education Center",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "No known copyright or use restrictions per the catalogue."
+    },
+    "sc-ughi-c1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729. Library of Congress",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "No known restrictions per the catalogue. Visual comparison."
+    },
+    "sc-stae-chronology": {
+      "title": "Venice Tourism, San Stae Church",
+      "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-stae-church",
+      "rights": "Façade chronology cited as evidence."
+    },
+    "sc-aima-1996-context": {
+      "title": "AIMA, August 1996 orthophoto 127160w. MASE Geoportale Nazionale",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public WMS viewing with producer and provider credit. Visual roof and site comparison only. Reuse terms for derived geometry remain unresolved."
+    },
+    "sc-osm-stae": {
+      "title": "OpenStreetMap contributors, San Stae church, way 138843762 v12",
+      "url": "https://www.openstreetmap.org/way/138843762/history/12",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern footprint simplified at 1 m and used as a proxy for 1997."
+    },
+    "sc-osm-fondaco": {
+      "title": "OpenStreetMap contributors, Fondaco dei Turchi, relation 2375803 v4 with outer way 138841379 v9 and inner way 138842617 v2",
+      "url": "https://www.openstreetmap.org/relation/2375803/history/4",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern footprint simplified at 1 m and used as a proxy for 1997."
+    },
+    "sc-fondaco-chronology": {
+      "title": "Fondazione Musei Civici di Venezia, Museo di Storia Naturale, Building and history",
+      "url": "https://msn.visitmuve.it/en/building-and-history/",
+      "rights": "Building chronology and restoration starting in 1865 cited as evidence."
+    },
+    "sc-baedeker-1913": {
+      "title": "Baedeker, Venice, 1913. Perry-Castañeda Library Map Collection",
+      "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+      "rights": "Public-domain scan. Visual comparison."
+    },
+    "sc-osm-degola": {
+      "title": "OpenStreetMap contributors, San Zan Degolà, way 138842007 v5",
+      "url": "https://www.openstreetmap.org/way/138842007/history/5",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern footprint comparison."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3280841,
+              45.441613
+            ],
+            [
+              12.3278009,
+              45.4416488
+            ],
+            [
+              12.3277758,
+              45.4415339
+            ],
+            [
+              12.3280438,
+              45.4414982
+            ],
+            [
+              12.3280841,
+              45.441613
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-san-zan-degola-core-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "San Zan Degolà, inferred medieval church core",
+          "it": "San Zan Degolà, ipotesi sul corpo medievale della chiesa"
+        },
+        "note": {
+          "en": "The church is documented before 1500. The main quadrilateral of the 1808 building polygon approximates the medieval core. The chronology records later work and the 1500 outline remains inferred. Exact wall edges, the east appendages, roof and height remain unresolved. In the 1808 register, geometry 1198 is shared by the suppressed church and a rented first-floor dwelling.",
+          "it": "La chiesa è documentata prima del 1500. Il quadrilatero principale del poligono catastale del 1808 approssima il corpo medievale. Sono attestati interventi successivi e il perimetro del 1500 è ipotetico. Restano da chiarire i margini murari, le aggiunte orientali, la copertura e l’altezza. Nel registro del 1808 la geometria 1198 è associata sia alla chiesa soppressa sia a una porzione di casa in affitto al primo piano."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sc-epfl-1808",
+          "sc-degola-chronology",
+          "sc-degola-historical-check",
+          "sc-ughi-c1729",
+          "sc-ettling-c1863",
+          "sc-osm-degola"
+        ],
+        "geometrySourceIds": [
+          "sc-epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.330733,
+              45.4416525
+            ],
+            [
+              12.3305533,
+              45.4414441
+            ],
+            [
+              12.3308877,
+              45.4413299
+            ],
+            [
+              12.3310851,
+              45.4415114
+            ],
+            [
+              12.330733,
+              45.4416525
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-san-stae-forecourt-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Campo San Stae, canal-side forecourt",
+          "it": "Campo San Stae, spiazzo sul Canal Grande"
+        },
+        "note": {
+          "en": "Ettling labels San Stae as chapel 55. The quadrilateral samples the open frontage between the mapped canal bank and the first transverse line. It uses the western canal mouth corners of Rio del Megio and Rio di San Stae from the 1808 cadastre for registration. Exact paving limits and the survey date remain unresolved. The plan was published around 1863. Held-out points differ by 4.9–13.3 m. About 67 m² of the tracing overlaps water on the modern orientation map.",
+          "it": "Ettling indica San Stae con il numero 55, fra le cappelle. Il quadrilatero campiona lo spazio aperto tra la riva disegnata e la prima linea trasversale. Per l’allineamento si usano gli spigoli occidentali delle foci del Rio del Megio e del Rio di San Stae nel catasto del 1808. Restano da chiarire il limite esatto della pavimentazione e la data del rilievo. La carta fu pubblicata intorno al 1863. Gli scarti sui punti esclusi dall’allineamento vanno da 4,9 a 13,3 m. Circa 67 m² del tracciato ricadono in acqua sulla carta odierna di riferimento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sc-ettling-c1863",
+          "sc-epfl-1808",
+          "sc-ughi-c1729",
+          "sc-stae-chronology",
+          "sc-baedeker-1913"
+        ],
+        "geometrySourceIds": [
+          "sc-ettling-c1863",
+          "sc-epfl-1808"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3308858,
+              45.4413779
+            ],
+            [
+              12.3308579,
+              45.4413815
+            ],
+            [
+              12.3308819,
+              45.4413988
+            ],
+            [
+              12.3308092,
+              45.4414326
+            ],
+            [
+              12.330776,
+              45.4414285
+            ],
+            [
+              12.3307443,
+              45.4414433
+            ],
+            [
+              12.3307355,
+              45.4414685
+            ],
+            [
+              12.3306656,
+              45.4415023
+            ],
+            [
+              12.3306505,
+              45.4414818
+            ],
+            [
+              12.3306244,
+              45.4414964
+            ],
+            [
+              12.3303847,
+              45.4412257
+            ],
+            [
+              12.3304586,
+              45.4411918
+            ],
+            [
+              12.3304726,
+              45.4412069
+            ],
+            [
+              12.3305812,
+              45.4411555
+            ],
+            [
+              12.3306068,
+              45.4411821
+            ],
+            [
+              12.3307085,
+              45.441134
+            ],
+            [
+              12.3307545,
+              45.4411815
+            ],
+            [
+              12.3307146,
+              45.4412004
+            ],
+            [
+              12.3308858,
+              45.4413779
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-san-stae-church-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "San Stae church",
+          "it": "Chiesa di San Stae"
+        },
+        "note": {
+          "en": "The August 1996 AIMA frame shows the main pitched roof behind the canal-side campo. The simplified modern mapped footprint approximates the 1997 ground perimeter. Wall breaks, eaves and measured height for that edition remain unresolved.",
+          "it": "Nel fotogramma AIMA dell’agosto 1996 si distingue la copertura a falde dietro il campo sul Canal Grande. Il perimetro moderno semplificato approssima la pianta al suolo del 1997. Restano da verificare le articolazioni murarie, le gronde e l’altezza per quell’edizione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "sc-osm-stae",
+          "sc-aima-1996-context",
+          "sc-stae-chronology",
+          "sc-baedeker-1913"
+        ],
+        "geometrySourceIds": [
+          "sc-osm-stae"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3282943,
+              45.4416797
+            ],
+            [
+              12.3285435,
+              45.4416204
+            ],
+            [
+              12.328474,
+              45.4415023
+            ],
+            [
+              12.328669,
+              45.4414463
+            ],
+            [
+              12.3290068,
+              45.4420451
+            ],
+            [
+              12.3284797,
+              45.4421413
+            ],
+            [
+              12.3282943,
+              45.4416797
+            ]
+          ],
+          [
+            [
+              12.3285993,
+              45.4419845
+            ],
+            [
+              12.3287764,
+              45.441949
+            ],
+            [
+              12.3286297,
+              45.4416859
+            ],
+            [
+              12.3284876,
+              45.441709
+            ],
+            [
+              12.3285993,
+              45.4419845
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-fondaco-dei-turchi-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Fondaco dei Turchi, courtyard ranges",
+          "it": "Fondaco dei Turchi, corpi intorno alla corte"
+        },
+        "note": {
+          "en": "The enclosed rectangular court and canal-front roof ranges are recognizable in the August 1996 AIMA frame. The simplified modern outlines approximate the 1997 ground perimeter and retain the courtyard opening. The historic elevation and smaller roof breaks remain unresolved.",
+          "it": "Nel fotogramma AIMA dell’agosto 1996 si riconoscono la corte rettangolare chiusa e le coperture dei corpi sul Canal Grande. I perimetri moderni semplificati approssimano la pianta al suolo del 1997 e mantengono il vuoto della corte. Restano da verificare le altezze e le articolazioni minori della copertura."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "sc-osm-fondaco",
+          "sc-aima-1996-context",
+          "sc-fondaco-chronology",
+          "sc-baedeker-1913"
+        ],
+        "geometrySourceIds": [
+          "sc-osm-fondaco"
+        ]
+      }
+    }
+  ]
+}

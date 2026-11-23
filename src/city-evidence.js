@@ -1,7 +1,7 @@
 import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
-import { revisions, transportVolumes } from './evidence-revisions.js'
+import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 
 export { evidenceSources, detailedSiteIds }
@@ -24,8 +24,8 @@ export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
-  const transport = Object.hasOwn(transportVolumes, id)
-  const revision = transport ? transportVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
+  const volume = Object.hasOwn(modeledVolumes, id)
+  const revision = volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
   if (site) {
     const current = site.forms.findLast(({ first }) => first <= edition)
     const events = placeEvents[id]
@@ -54,7 +54,14 @@ export function featureEvidence(eraId, id) {
     const { area, first, last, label, note, events } = revision
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
-    return entry(id, area, state, label, transport ? 'CCDDDC' : 'CCCCCC', sourceIds, note, events)
+    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCCCC'
+    return entry(id, area, state, label, grades, sourceIds, note, events)
+  }
+  if (id === 'osm-19269730-c4878cc25064f2d5' && eraId === '1846') {
+    return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',
+      ['today', 'cadastre-1808', 'dorsoduro-vi'], bi(
+        'The 1808 parcel 14634 fixes the approximate courtyard opening. Austrian lot 1942 also shows an open court. The remaining wall and roof are schematic. The local alignment and 1846 height remain uncertain.',
+        'Il mappale 14634 del 1808 indica la posizione approssimativa della corte. Anche il mappale austriaco 1942 mostra una corte aperta. I muri e il tetto circostanti sono schematici. Restano incerti l’allineamento locale e l’altezza nel 1846.'), [])
   }
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
@@ -97,10 +104,33 @@ export const productionAreas = {
   giudecca: { name: 'Giudecca', extent: bi('Giudecca, including Sacca Fisola and Sacca San Biagio where present.', 'Giudecca, comprese Sacca Fisola e Sacca San Biagio dove presenti.'), check: bi('Check early reclamation at Sacca Fisola and separate the small historical patches from the later housing island.', 'Verificare le prime bonifiche a Sacca Fisola e distinguere i lembi storici dalla successiva isola residenziale.') },
 }
 
+const datedCoverageGaps = {
+  'dorsoduro/1500': {
+    note: bi('The woodcut shows pitched roofs at Santissima Trinità, on the future Salute site. Their individual wall lines remain unresolved.',
+      'La xilografia mostra tetti a falde alla Santissima Trinità, sul futuro sito della Salute. Il tracciato dei muri dei singoli edifici resta da verificare.'),
+    sources: ['1500'],
+  },
+  'dorsoduro/c1729': {
+    note: bi('Ughi shows about 148 m of the north bank at Santa Marta. The ends of this reach leave the later Campo di Marte reclamation perimeter open.',
+      'Ughi raffigura circa 148 m della riva settentrionale di Santa Marta. Gli estremi del tratto lasciano incerto il perimetro della successiva bonifica del Campo di Marte.'),
+    sources: ['c1729', 'cadastre-1808'],
+  },
+  'santa-croce/1500': {
+    note: bi('At the mouth of Rio Marin the woodcut shows a built frontage. The hatching obscures the eastern edge of the canal at water level.',
+      'Alla foce del Rio Marin la xilografia mostra un fronte edificato. Il tratteggio rende incerto il limite orientale del rio al livello dell’acqua.'),
+    sources: ['1500'],
+  },
+  'giudecca/1997': {
+    note: bi('The architect’s pre-conversion plan shows a continuous range at the Junghans factory. The passage through buildings A2–A3 dates to the 1998–2002 conversion. The 1997 south wall and eastern junction remain unresolved.',
+      'La pianta dello stato di fatto mostra un corpo continuo alla fabbrica Junghans. Il passaggio attraverso gli edifici A2–A3 risale al recupero del 1998–2002. Restano da verificare il muro meridionale e il raccordo orientale nel 1997.'),
+    sources: ['junghans-existing-plan', 'junghans-a2-a3'],
+  },
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
-  ['mase-orthophoto-1994-1998', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
+  ['mase-orthophoto-1994-1998', 'veneto-1999-strip45', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
 ]
 
 // Published attestations are empty until review records are supplied. Pending
@@ -122,12 +152,13 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const geometry = featureEvidence(eraId, 'ordinary-building')
     const detailed = Object.keys(sites).filter((id) => sites[id].area === areaId)
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
-    const activeVolumes = Object.keys(transportVolumes).filter((id) =>
-      transportVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
+      modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
-    const sourceIds = [...new Set([...geometry.sourceIds,
-      ...[...detailed, ...relatedRevisions].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+    const datedGap = datedCoverageGaps[areaId + '/' + eraId]
+    const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
+      ...[...detailed, ...relatedRevisions, ...activeVolumes].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     const recorded = reviewRecords[`${areaId}/${eraId}`]
     const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
     return {
@@ -141,7 +172,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
-      gaps: [check, ordinaryNotes[index]],
+      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       review,
     }
   }))

@@ -1,4 +1,6 @@
 import { editions, places } from './catalog.js'
+import { arsenaleCrossings } from './evidence-landmarks.js'
+import { evidenceSources } from './evidence-sources.js'
 
 const editionNotes = {
   '1500': {
@@ -85,16 +87,6 @@ const landmarks = {
       it: 'Il campanile ricostruito fu inaugurato il 25 aprile 1912. La Procuratoria indica un’altezza complessiva di 98,6 m e una canna in laterizio a pianta quadrata di 12 m di lato, alta 53,75 m. Il modello segue queste misure e semplifica la cella campanaria, la cuspide e l’angelo.',
     },
   ],
-  arsenale: [
-    { from: 1500, sourceYear: 1500,
-      en: 'The woodcut shows the land portal beside the twin water-gate towers. The model estimates their proportions and early ornament.',
-      it: 'La xilografia mostra il portale di terra accanto alle torri gemelle della porta d’acqua. Il modello ne stima le proporzioni e la decorazione originaria.',
-    },
-    { from: 1729, evidence: { source: 'Luca Carlevarijs · Altra veduta delle porte dell’Arsenale, 1703', url: 'https://www.metmuseum.org/art/collection/search/397540' },
-      en: 'The separate land portal and two water-gate towers remain identifiable in Carlevarijs’s 1703 view. The model simplifies the later sculpture and tower details.',
-      it: 'Nella veduta di Carlevarijs del 1703 si riconoscono il portale di terra e le due torri della porta d’acqua. Il modello semplifica le aggiunte scultoree e i dettagli delle torri.',
-    },
-  ],
   'ponte-delle-guglie': [
     { from: 1500, evidence: cannaregioBridgeHistory,
       en: 'A chronicle dates the first timber bridge to 1285. The model estimates the form of the wooden span.',
@@ -157,6 +149,20 @@ const landmarks = {
       it: 'L’arco ligneo di Eugenio Miozzi sostituì il ponte in ferro nel 1933. I lavori conclusi nel 1986 conservarono il profilo e sostituirono la struttura portante con una in acciaio rivestita in legno. Il modello rappresenta il rivestimento visibile e stima i controventi.',
     },
   ],
+  'ponte-degli-scalzi': [
+    { from: 1500, sourceYear: 1858,
+      en: 'The canal is open at this site. Neville’s first crossing opened in 1858.',
+      it: 'Il canale è aperto in questo punto. Il primo ponte di Neville fu inaugurato nel 1858.',
+    },
+    { from: 1858, evidence: { source: 'Photograph of both bridges, 1934 · Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Scalzi_1934.jpg' },
+      en: 'Neville’s low cast-iron lattice span stood closer to the station. The 1858 opening supports its presence c. 1863, when the mark on Ettling’s map is unclear. The exact axis, width, landings and stair details are estimated.',
+      it: 'La campata ribassata a traliccio in ghisa di Neville sorgeva più vicino alla stazione. L’apertura nel 1858 ne attesta la presenza nel 1863 circa, quando il segno sulla pianta di Ettling è ambiguo. Asse esatto, larghezza, approdi e dettagli delle scale sono stimati.',
+    },
+    { from: 1934, evidence: { source: 'Stefania Palaoro · Arch bridges, fig. 3.45c', url: 'https://hdl.handle.net/11572/367845' },
+      en: 'Miozzi’s Istrian-stone arch opened in 1934. The model uses the published 40 m span and the mapped landings. Its rise, quay heights and balustrade details are approximate.',
+      it: 'L’arcata in pietra d’Istria di Miozzi fu inaugurata nel 1934. Il modello segue la luce pubblicata di 40 m e gli approdi cartografati. Freccia, quote delle rive e dettagli della balaustra sono approssimativi.',
+    },
+  ],
   'ponte-della-costituzione': [
     { from: 1500, sourceYear: 2008,
       en: 'This stretch of the canal has no Constitution Bridge. That pedestrian crossing opened in 2008.',
@@ -176,13 +182,27 @@ const placesById = new Map(places.map((place) => [place.id, place]))
 export function reconstructionNotes(eraId, placeId, locale) {
   const language = locale === 'it' ? 'it' : 'en'
   const era = supportedEditions.find(({ id }) => id === eraId) ?? supportedEditions.at(-1)
+  if (era.mode === 'early') {
+    const description = language === 'it' ? era.depictionIt : era.depiction
+    return { edition: description, place: description, credit: era.credit, url: era.url }
+  }
+  const crossings = placeId === 'arsenale' ? arsenaleCrossings[era.id] : undefined
+  if (crossings) {
+    const source = evidenceSources[crossings.sourceIds[0]]
+    return {
+      edition: editionNotes[era.id][language],
+      place: crossings.note[language],
+      url: source.url,
+      credit: `${source.title[language]} · ${source.archive}`,
+    }
+  }
   const landmark = Object.hasOwn(landmarks, placeId)
     ? landmarks[placeId].findLast(({ from }) => from <= era.year)
     : undefined
   const source = landmark?.evidence ?? placesById.get(placeId)?.observations.find(
     ({ year }) => year === landmark?.sourceYear,
   )
-  const sourceEdition = landmark?.sourceYear === 1500 ? supportedEditions[0] : era
+  const sourceEdition = landmark?.sourceYear === 1500 ? supportedEditions.find(item => item.id === '1500') : era
   return {
     edition: editionNotes[era.id][language],
     place: landmark?.[language] ?? (era.id === 'today' ? editionNotes.today[language] : estimatedContext[language]),

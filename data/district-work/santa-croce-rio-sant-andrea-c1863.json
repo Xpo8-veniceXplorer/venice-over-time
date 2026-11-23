@@ -1,0 +1,110 @@
+{
+  "area": "santa-croce",
+  "sources": {
+    "ettling-sant-andrea": {
+      "title": "Theodor Ettling, Venice (Venezia), c. 1863. Norman B. Leventhal Map & Education Center, Boston Public Library",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "No known copyright or use restrictions per the BPL catalogue. Native IIIF detail supplies the traced banks.",
+      "rightsIt": "Il catalogo BPL non indica restrizioni note sul diritto d’autore o sul riutilizzo. Le sponde sono tracciate dal dettaglio IIIF alla risoluzione nativa."
+    },
+    "epfl-sant-andrea-control": {
+      "title": "Venice 1808 Land Registers, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. EPFL 1808 vector coordinates supply the fit and check references.",
+      "rightsIt": "CC BY 4.0. Le coordinate del catasto vettoriale EPFL del 1808 servono alla georeferenziazione e alle verifiche."
+    },
+    "bpl-sant-andrea-1846": {
+      "title": "Pianta della R. città di Venezia, revised through 1846. Norman B. Leventhal Map & Education Center, Boston Public Library",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "No known copyright or use restrictions per the BPL catalogue. Visual comparison.",
+      "rightsIt": "Il catalogo BPL non indica restrizioni note sul diritto d’autore o sul riutilizzo. Confronto visivo."
+    },
+    "wagner-sant-andrea-c1886": {
+      "title": "Wagner & Debes, Venezia, c. 1886. Library of Congress, Geography and Map Division, World Digital Library",
+      "url": "https://www.loc.gov/item/2001620482/",
+      "rights": "The atlas source register records no known restrictions on use or reuse. Visual comparison.",
+      "rightsIt": "Il registro delle fonti dell’atlante non indica restrizioni note sul riutilizzo. Confronto visivo."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3156891,
+              45.4368616
+            ],
+            [
+              12.3157613,
+              45.4367867
+            ],
+            [
+              12.3162931,
+              45.4370341
+            ],
+            [
+              12.3174823,
+              45.437586
+            ],
+            [
+              12.3176561,
+              45.4376619
+            ],
+            [
+              12.3175842,
+              45.4377435
+            ],
+            [
+              12.3174101,
+              45.437661
+            ],
+            [
+              12.3162209,
+              45.437109
+            ],
+            [
+              12.3156891,
+              45.4368616
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-rio-sant-andrea-west-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio di Sant’Andrea, western reach",
+          "it": "Rio di Sant’Andrea, tratto occidentale"
+        },
+        "note": {
+          "en": "Ettling shows a canal between the western waterfront and Campo Sant’Andrea, beside the tobacco works. The 1846 and c. 1886 plans show the same reach. The later plan shows it entering Rio di Santa Marta. The c. 1863 date refers to publication, and the date of the underlying survey is unknown. Checks on nearby features differ by up to 14 m. The outline locates the depicted reach at map scale, with approximate banks and study endpoints.",
+          "it": "Ettling rappresenta un canale tra la riva occidentale e Campo Sant’Andrea, accanto alla manifattura dei tabacchi. Lo stesso tratto è visibile nelle piante del 1846 e del 1886 circa. Nella pianta più tarda sfocia nel Rio di Santa Marta. La data del 1863 circa si riferisce alla pubblicazione e la data del rilievo è sconosciuta. Le verifiche su elementi vicini mostrano scarti fino a 14 m. Il poligono localizza il tratto alla scala della pianta, con sponde ed estremi di studio approssimativi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ettling-sant-andrea",
+          "epfl-sant-andrea-control",
+          "bpl-sant-andrea-1846",
+          "wagner-sant-andrea-c1886"
+        ],
+        "geometrySourceIds": [
+          "ettling-sant-andrea",
+          "epfl-sant-andrea-control"
+        ]
+      }
+    }
+  ]
+}

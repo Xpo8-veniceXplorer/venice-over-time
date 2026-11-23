@@ -1,0 +1,390 @@
+{
+  "area": "giudecca",
+  "sources": {
+    "de-barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice (1500), Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland Museum of Art digital image, CC0."
+    },
+    "ughi-c1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia (c. 1729), Library of Congress 2006629148",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "World Digital Library. The Library of Congress records no known restrictions."
+    },
+    "osm-giudecca-controls": {
+      "title": "OpenStreetMap Giudecca bridge and church reference features",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3206814,
+              45.4280015
+            ],
+            [
+              12.3205416,
+              45.4277885
+            ],
+            [
+              12.3206303,
+              45.4277547
+            ],
+            [
+              12.3207556,
+              45.4277188
+            ],
+            [
+              12.3208536,
+              45.4277078
+            ],
+            [
+              12.3209222,
+              45.4276416
+            ],
+            [
+              12.3210482,
+              45.4275748
+            ],
+            [
+              12.3212034,
+              45.427811
+            ],
+            [
+              12.3209953,
+              45.4278811
+            ],
+            [
+              12.3209714,
+              45.4279768
+            ],
+            [
+              12.3208233,
+              45.4280509
+            ],
+            [
+              12.3206814,
+              45.4280015
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-san-biagio-east-frontage-block-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Frontage east of the San Biagio crossing",
+          "it": "Fronte edilizio a est del ponte di San Biagio"
+        },
+        "note": {
+          "en": "The woodcut depicts a group of large roofed ranges immediately east of the western crossing. The outline approximates their collective ground reach and uses Ughi’s later canal mouths to place the group.",
+          "it": "La xilografia raffigura un gruppo di grandi corpi coperti subito a est del ponte occidentale. Il contorno approssima l’estensione a terra del gruppo e usa gli sbocchi dei rii nella pianta più tarda di Ughi per collocarlo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "de-barbari-1500",
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ],
+        "geometrySourceIds": [
+          "de-barbari-1500",
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3223797,
+              45.4271158
+            ],
+            [
+              12.3223259,
+              45.4269396
+            ],
+            [
+              12.3224547,
+              45.4268996
+            ],
+            [
+              12.3225424,
+              45.4268259
+            ],
+            [
+              12.3227028,
+              45.4267747
+            ],
+            [
+              12.3228746,
+              45.4268261
+            ],
+            [
+              12.3230229,
+              45.4269955
+            ],
+            [
+              12.3228805,
+              45.4270478
+            ],
+            [
+              12.3227218,
+              45.4270858
+            ],
+            [
+              12.3226594,
+              45.4271745
+            ],
+            [
+              12.3225361,
+              45.4272193
+            ],
+            [
+              12.3223797,
+              45.4271158
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-sant-eufemia-west-frontage-block-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Frontage west of the Sant’Eufemia canal",
+          "it": "Fronte edilizio a ovest del rio di Sant’Eufemia"
+        },
+        "note": {
+          "en": "The woodcut shows a cluster of adjoining roofed ranges before the canal opening west of Sant’Eufemia. The inferred ground outline excludes the garden rows and uses Ughi’s later canal framework for placement.",
+          "it": "La xilografia mostra un gruppo di corpi coperti contigui prima dello sbocco del rio a ovest di Sant’Eufemia. Il contorno a terra, ricostruito in via approssimativa, esclude i filari degli orti e usa la rete dei rii della pianta più tarda di Ughi per la collocazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "de-barbari-1500",
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ],
+        "geometrySourceIds": [
+          "de-barbari-1500",
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3246557,
+              45.4268109
+            ],
+            [
+              12.3245747,
+              45.426565
+            ],
+            [
+              12.3244154,
+              45.4266084
+            ],
+            [
+              12.3242853,
+              45.4264047
+            ],
+            [
+              12.3242416,
+              45.4262916
+            ],
+            [
+              12.3244009,
+              45.4262482
+            ],
+            [
+              12.3247358,
+              45.4267924
+            ],
+            [
+              12.3246557,
+              45.4268109
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-calle-del-mortorio-block-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Block at Calle del Mortorio",
+          "it": "Isolato presso la Calle del Mortorio"
+        },
+        "note": {
+          "en": "Ughi hatches a group on the west side of the named calle east of Sant’Eufemia. The ring follows that patch to the inland edge of the quay and leaves the church symbol and garden open.",
+          "it": "Ughi tratteggia un gruppo sul lato occidentale della calle indicata a est di Sant’Eufemia. Il contorno segue il tratteggio fino al margine interno della riva e lascia fuori il simbolo della chiesa e il giardino."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ],
+        "geometrySourceIds": [
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.325795,
+              45.4258407
+            ],
+            [
+              12.3256358,
+              45.4254971
+            ],
+            [
+              12.3254892,
+              45.4251784
+            ],
+            [
+              12.3253473,
+              45.4248916
+            ],
+            [
+              12.3255102,
+              45.4248737
+            ],
+            [
+              12.3255593,
+              45.4249606
+            ],
+            [
+              12.3256758,
+              45.4249395
+            ],
+            [
+              12.3257586,
+              45.4251336
+            ],
+            [
+              12.3258205,
+              45.4251164
+            ],
+            [
+              12.3259024,
+              45.4251107
+            ],
+            [
+              12.3261518,
+              45.4255705
+            ],
+            [
+              12.3262664,
+              45.4258592
+            ],
+            [
+              12.3261691,
+              45.4258854
+            ],
+            [
+              12.326079,
+              45.4258982
+            ],
+            [
+              12.3261309,
+              45.4260042
+            ],
+            [
+              12.3260116,
+              45.4260061
+            ],
+            [
+              12.3258933,
+              45.4258209
+            ],
+            [
+              12.325795,
+              45.4258407
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-corte-grande-block-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Corte Grande block group",
+          "it": "Gruppo edilizio della Corte Grande"
+        },
+        "note": {
+          "en": "The polygon follows the core of Ughi’s hatched Corte Grande group west of Rio del Ponte Piccolo. Short cuts at the northern narrow arms delimit the portion traced.",
+          "it": "Il poligono segue il nucleo del gruppo tratteggiato da Ughi presso la Corte Grande, a ovest del Rio del Ponte Piccolo. Brevi tagli in corrispondenza dei bracci stretti verso nord delimitano la parte tracciata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ],
+        "geometrySourceIds": [
+          "ughi-c1729",
+          "osm-giudecca-controls"
+        ]
+      }
+    }
+  ]
+}

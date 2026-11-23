@@ -196,3 +196,7 @@ IDs below omit the `san-polo-` prefix. Vertices are before common-edge clipping,
 | `scuola-today` | [138843143](https://www.openstreetmap.org/way/138843143) v33 | 2840217 | 20.04 |
 | `square-1997` | [8706530](https://www.openstreetmap.org/way/8706530) v45 | — | 0 |
 | `square-today` | [8706530](https://www.openstreetmap.org/way/8706530) v45 | — | 0 |
+
+## The 1846 rio-front parcels
+
+The 1808 outlines of parcels 10409 and 10410 meet along 29 m of wall. Austrian sheet II shows the corresponding lots 1299 and 1300 and a four-sided court in lot 1300. The two source outlines appear flat in Period tracings. The local registration has a held-out P90 of 8.73 m, about the width of the court. Applying those outlines directly to the ordinary 3D scene would place roughly 94 m² inside neighbouring walls and 46 m² in mapped water. The exact 1846 waterfront alignment remains open. [Cadastral comparison](../../data/district-work/san-polo-1846-cadastral-reference.json) · [Austrian sheet II](https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864) · [EPFL parcel data](https://doi.org/10.5281/zenodo.16761169)

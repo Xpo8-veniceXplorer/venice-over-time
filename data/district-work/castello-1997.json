@@ -1,0 +1,613 @@
+{
+  "area": "castello",
+  "sources": {
+    "gianquinto-osm-v8": {
+      "title": "Palasport Giobatta Gianquinto, OpenStreetMap way 138803198 v8",
+      "url": "https://www.openstreetmap.org/way/138803198/history/8",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors. Exact way version 8."
+    },
+    "darsena-grande-osm-v23": {
+      "title": "Darsena Grande, OpenStreetMap way 173629659 v23",
+      "url": "https://www.openstreetmap.org/way/173629659/history/23",
+      "rights": "ODbL 1.0. © OpenStreetMap contributors. Exact way version 23. Geometry inset 12 m in UTM zone 33N."
+    },
+    "palasport-ctrn": {
+      "title": "ARPAV Edifici, topographic units 2857102 and 2857187",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0. Edifici (CTRN), ARPA Veneto. Independent later footprint corroboration, with no established acquisition date for either component."
+    },
+    "reyer-arsenale-1977": {
+      "title": "Reyer Venezia club history, 1977 opening of PalArsenale",
+      "url": "https://www.reyer.it/storia/",
+      "rights": "Historical text cited for the opening date."
+    },
+    "aima-castello-1996-128130w": {
+      "title": "MASE national orthophoto service, AIMA frame 128130w, August 1996",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Visual corroboration only. No image or coordinate extraction for the packet."
+    },
+    "reven-castello-1999-45-1286": {
+      "title": "Regione Veneto / CGR frame 1999venetocent_45_1286, 31 August 1999, IUAV preview",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86993?f=pjson",
+      "rights": "Visual corroboration only. The preview has no separate licence declaration. No image or coordinate extraction for the packet."
+    },
+    "landsat-castello-1997": {
+      "title": "USGS Landsat 5 TM Collection 2 Level 2, 17 September 1997",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "Public domain. Landsat imagery courtesy of the U.S. Geological Survey. District-scale visual check only."
+    },
+    "menichelli-darsena-works": {
+      "title": "Claudio Menichelli, Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885), pp. 145–147",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+      "rights": "Scholarly source cited for documented joining and dredging of the basin."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3506226,
+              45.4325379
+            ],
+            [
+              12.3506463,
+              45.4325335
+            ],
+            [
+              12.3506874,
+              45.4325101
+            ],
+            [
+              12.3507027,
+              45.4325228
+            ],
+            [
+              12.3507285,
+              45.4325438
+            ],
+            [
+              12.3508103,
+              45.4324912
+            ],
+            [
+              12.3508595,
+              45.4324902
+            ],
+            [
+              12.3509088,
+              45.4325253
+            ],
+            [
+              12.3509623,
+              45.4325274
+            ],
+            [
+              12.3510069,
+              45.4325598
+            ],
+            [
+              12.3510495,
+              45.4325621
+            ],
+            [
+              12.3510956,
+              45.4325979
+            ],
+            [
+              12.3511302,
+              45.432597
+            ],
+            [
+              12.3511742,
+              45.4326336
+            ],
+            [
+              12.3512258,
+              45.4326347
+            ],
+            [
+              12.351256,
+              45.4326652
+            ],
+            [
+              12.3513102,
+              45.432671
+            ],
+            [
+              12.35141,
+              45.4327596
+            ],
+            [
+              12.3514065,
+              45.4327928
+            ],
+            [
+              12.3514276,
+              45.4328099
+            ],
+            [
+              12.3514232,
+              45.432821
+            ],
+            [
+              12.351386,
+              45.4328522
+            ],
+            [
+              12.3510277,
+              45.4330687
+            ],
+            [
+              12.3509724,
+              45.4330899
+            ],
+            [
+              12.3509609,
+              45.4330893
+            ],
+            [
+              12.3509426,
+              45.4330717
+            ],
+            [
+              12.3508979,
+              45.4330699
+            ],
+            [
+              12.3507919,
+              45.4329845
+            ],
+            [
+              12.3507961,
+              45.4329512
+            ],
+            [
+              12.3507561,
+              45.4329188
+            ],
+            [
+              12.3507603,
+              45.4328842
+            ],
+            [
+              12.3507186,
+              45.4328513
+            ],
+            [
+              12.3507229,
+              45.4328176
+            ],
+            [
+              12.3506809,
+              45.4327843
+            ],
+            [
+              12.3506855,
+              45.432753
+            ],
+            [
+              12.3506431,
+              45.4327177
+            ],
+            [
+              12.3506484,
+              45.4326858
+            ],
+            [
+              12.3506301,
+              45.4326713
+            ],
+            [
+              12.3506065,
+              45.4326525
+            ],
+            [
+              12.3506093,
+              45.4326202
+            ],
+            [
+              12.3505634,
+              45.4325825
+            ],
+            [
+              12.350567,
+              45.4325486
+            ],
+            [
+              12.3506226,
+              45.4325379
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-palasport-gianquinto-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Palasport Giobatta Gianquinto, estimated 1997 footprint",
+          "it": "Palasport Giobatta Gianquinto, sagoma in pianta stimata per il 1997"
+        },
+        "note": {
+          "en": "The light, angular hall roof beside the Arsenale is recognizable in August 1996 and the regional 31 August 1999 frame. Reyer records the venue’s opening in 1977. Modern OSM way 138803198 v8 supplies the outline. Its geographic agreement with the combined later CTRN units is IoU 0.807. The 1997 wall outline is inferred. Height and roof geometry are unassigned.",
+          "it": "Il tetto chiaro ad angoli del palasport accanto all’Arsenale è riconoscibile nelle riprese dell’agosto 1996 e nel volo regionale del 31 agosto 1999. Reyer documenta l’apertura nel 1977. La sagoma è ripresa da OpenStreetMap, way 138803198 v8. La sovrapposizione con le due unità CTRN successive ha un rapporto intersezione-unione di 0,807. La sagoma muraria del 1997 è dedotta. Altezza e geometria della copertura non sono assegnate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "gianquinto-osm-v8",
+          "palasport-ctrn",
+          "reyer-arsenale-1977",
+          "aima-castello-1996-128130w",
+          "reven-castello-1999-45-1286"
+        ],
+        "geometrySourceIds": [
+          "gianquinto-osm-v8"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3514466,
+              45.4348394
+            ],
+            [
+              12.3515412,
+              45.4351758
+            ],
+            [
+              12.3515345,
+              45.4351902
+            ],
+            [
+              12.3515596,
+              45.4352435
+            ],
+            [
+              12.3515985,
+              45.4352499
+            ],
+            [
+              12.3517058,
+              45.4354624
+            ],
+            [
+              12.3517845,
+              45.4355952
+            ],
+            [
+              12.3517882,
+              45.4356012
+            ],
+            [
+              12.3522662,
+              45.4354789
+            ],
+            [
+              12.3523832,
+              45.4354789
+            ],
+            [
+              12.352488,
+              45.435514
+            ],
+            [
+              12.3525512,
+              45.4355808
+            ],
+            [
+              12.3527822,
+              45.4360066
+            ],
+            [
+              12.3529498,
+              45.4363105
+            ],
+            [
+              12.3531759,
+              45.4367203
+            ],
+            [
+              12.3533042,
+              45.4369329
+            ],
+            [
+              12.3531872,
+              45.4369883
+            ],
+            [
+              12.353189,
+              45.4369958
+            ],
+            [
+              12.3533271,
+              45.4369801
+            ],
+            [
+              12.3534513,
+              45.4371997
+            ],
+            [
+              12.3534653,
+              45.4372232
+            ],
+            [
+              12.3535683,
+              45.4373945
+            ],
+            [
+              12.3535641,
+              45.4373959
+            ],
+            [
+              12.3536212,
+              45.4374939
+            ],
+            [
+              12.3536529,
+              45.4375481
+            ],
+            [
+              12.3542646,
+              45.4374176
+            ],
+            [
+              12.3545764,
+              45.437351
+            ],
+            [
+              12.3550714,
+              45.4372549
+            ],
+            [
+              12.3554477,
+              45.4371763
+            ],
+            [
+              12.3557557,
+              45.4371074
+            ],
+            [
+              12.3564943,
+              45.4369495
+            ],
+            [
+              12.3566571,
+              45.4369176
+            ],
+            [
+              12.3570695,
+              45.4368302
+            ],
+            [
+              12.3571627,
+              45.4368095
+            ],
+            [
+              12.3571104,
+              45.4366809
+            ],
+            [
+              12.3578891,
+              45.4365018
+            ],
+            [
+              12.3579896,
+              45.436593
+            ],
+            [
+              12.3590644,
+              45.4364285
+            ],
+            [
+              12.3589774,
+              45.4361702
+            ],
+            [
+              12.357915,
+              45.4363512
+            ],
+            [
+              12.3578949,
+              45.4364527
+            ],
+            [
+              12.3573167,
+              45.4365638
+            ],
+            [
+              12.3572419,
+              45.4364196
+            ],
+            [
+              12.3565948,
+              45.4365723
+            ],
+            [
+              12.3564223,
+              45.4364031
+            ],
+            [
+              12.3563688,
+              45.4364155
+            ],
+            [
+              12.3562891,
+              45.4363337
+            ],
+            [
+              12.3562189,
+              45.4362498
+            ],
+            [
+              12.35623,
+              45.436233
+            ],
+            [
+              12.3560513,
+              45.4361324
+            ],
+            [
+              12.3555555,
+              45.4362501
+            ],
+            [
+              12.3554354,
+              45.4362346
+            ],
+            [
+              12.3553438,
+              45.4361768
+            ],
+            [
+              12.3552206,
+              45.435952
+            ],
+            [
+              12.3552047,
+              45.4359559
+            ],
+            [
+              12.3550302,
+              45.4358963
+            ],
+            [
+              12.354935,
+              45.4357104
+            ],
+            [
+              12.3550217,
+              45.4355888
+            ],
+            [
+              12.355032,
+              45.4355862
+            ],
+            [
+              12.3547624,
+              45.4350443
+            ],
+            [
+              12.3547562,
+              45.4350318
+            ],
+            [
+              12.3545647,
+              45.4346476
+            ],
+            [
+              12.3544967,
+              45.434513
+            ],
+            [
+              12.3544756,
+              45.4344637
+            ],
+            [
+              12.35445,
+              45.4344437
+            ],
+            [
+              12.3544197,
+              45.4344287
+            ],
+            [
+              12.3543756,
+              45.4344191
+            ],
+            [
+              12.3541984,
+              45.4344308
+            ],
+            [
+              12.3523795,
+              45.4346932
+            ],
+            [
+              12.3522685,
+              45.4347022
+            ],
+            [
+              12.3521296,
+              45.434638
+            ],
+            [
+              12.3521188,
+              45.4346027
+            ],
+            [
+              12.3519246,
+              45.4346262
+            ],
+            [
+              12.351937,
+              45.4346681
+            ],
+            [
+              12.3518717,
+              45.4347495
+            ],
+            [
+              12.3517752,
+              45.434795
+            ],
+            [
+              12.3514466,
+              45.4348394
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "castello-darsena-grande-water-interior-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Grande, open-water interior",
+          "it": "Darsena Grande, specchio d’acqua interno"
+        },
+        "note": {
+          "en": "The two bracketing flights and the 30 m 17 September 1997 Landsat scene show the broad joined water basin. The geometry is a 12 m inset of OSM way 173629659 v23, limited to its interior. The association with the 1997 edition is inferred. Edges, pontoons, movable objects and individual berths are outside this candidate.",
+          "it": "I due voli prima e dopo il 1997 e la scena Landsat del 17 settembre 1997 a 30 m mostrano l’ampio specchio d’acqua unificato. La geometria arretra di 12 m rispetto a OpenStreetMap, way 173629659 v23, ed è limitata all’interno. L’attribuzione all’edizione 1997 è dedotta. Margini, pontili, oggetti mobili e singoli ormeggi restano fuori da questa proposta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "darsena-grande-osm-v23",
+          "landsat-castello-1997",
+          "menichelli-darsena-works",
+          "aima-castello-1996-128130w",
+          "reven-castello-1999-45-1286"
+        ],
+        "geometrySourceIds": [
+          "darsena-grande-osm-v23"
+        ]
+      }
+    }
+  ]
+}

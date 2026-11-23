@@ -1,15 +1,165 @@
 import surveys from '../data/surveys.json' with { type: 'json' }
 import places from '../data/places.json' with { type: 'json' }
 import { copy } from './copy.js'
+import { earlyEditionIds, earlyEditions, earlyPlaces } from './early-editions.js'
 
-export { places }
+export { earlyEditionIds, places }
+export const allPlaces = [...places, ...earlyPlaces]
+
+/** @typedef {'site' | 'edge' | 'locator' | 'future-site' | 'structure'} PlaceType */
+/** @typedef {(typeof places)[number] & {type?: PlaceType, positionGrade?: 'C' | 'D'}} Place */
+
+/** @param {PlaceType} type */
+function anchor(en, it, type, observation = undefined) {
+  return { name: { en, it }, type, observation }
+}
+
+const tidalRialto = anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'locator')
+const rivoalto = anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator')
+const futurePiazza = anchor('Future site of Piazza San Marco', 'Sito della futura Piazza San Marco', 'future-site', {
+  text: {
+    en: 'The marker locates the area of the later square on the lagoon shore. The local shoreline is approximate.',
+    it: 'Il punto indica l’area della futura piazza sulla riva lagunare. La linea di riva è approssimativa.',
+  },
+})
+const medievalBridge = {
+  source: 'Giovanni Malgarotto · Conoscere Venezia',
+  url: 'https://www.conoscerevenezia.it/?p=22584',
+}
+const earlyCityAnchors = {
+  421: { 'ponte-di-rialto': tidalRialto, 'piazza-san-marco': futurePiazza },
+  c540: { 'ponte-di-rialto': tidalRialto, 'piazza-san-marco': futurePiazza },
+  c700: {
+    'ponte-di-rialto': rivoalto,
+    'teatro-malibran': anchor('Timber remains at Rialto', 'Resti lignei a Rialto', 'site', {
+      text: {
+        en: 'Excavation beneath the present theatre identified a timber structure associated with reclamation. Its date comes from comparison with a floating regional oak chronology.',
+        it: 'Lo scavo sotto il teatro attuale ha individuato una struttura lignea legata alle colmate. La datazione deriva dal confronto con una cronologia regionale fluttuante delle querce.',
+      },
+      source: 'Meadows, Martinelli and Fozzati · Supplement',
+      url: 'https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf',
+    }),
+  },
+  c840: {
+    'ponte-di-rialto': rivoalto,
+    'palazzo-ducale': anchor('Ducal enclosure', 'Recinto ducale', 'structure'),
+    'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure'),
+  },
+  c1200: {
+    'ponte-di-rialto': anchor('Rialto crossing on boats', 'Passaggio di Rialto su barche', 'structure', {
+      ...medievalBridge,
+      text: {
+        en: 'The early crossing is shown as a low deck on boats. Accounts differ on its date and the use of piles.',
+        it: 'Il primo passaggio è rappresentato come un impalcato basso su barche. Le fonti divergono sulla data e sull’uso di pali.',
+      },
+    }),
+  },
+  c1346: {
+    'ponte-delle-guglie': anchor('Timber bridge at the Guglie crossing', 'Ponte ligneo al sito delle Guglie', 'structure', {
+      text: {
+        en: 'Tassini dates a timber crossing of the Cannaregio Canal to 1285. The model estimates its span, deck height and approaches.',
+        it: 'Tassini data al 1285 un ponte di legno sul canale di Cannaregio. Nel modello la luce, la quota dell’impalcato e gli accessi sono ipotetici.',
+      },
+      source: 'Giuseppe Tassini · Ponte di Cannaregio',
+      url: 'https://www.conoscerevenezia.it/?p=37190',
+    }),
+    'ponte-di-rialto': anchor('Rialto bridge on piles', 'Ponte di Rialto su pali', 'structure', {
+      ...medievalBridge,
+      text: {
+        en: 'The 1255 rebuild stood on piles. The bridge was broken in 1310 and subsequently rebuilt.',
+        it: 'La ricostruzione del 1255 poggiava su pali. Il ponte fu interrotto nel 1310 e poi ricostruito.',
+      },
+    }),
+  },
+}
+
+const medievalCityPlaces = ['arsenale', 'piazza-san-marco', 'palazzo-ducale', 'basilica-di-san-marco',
+  'campanile-di-san-marco', 'santi-apostoli', 'san-pietro-di-castello', 'san-stae', 'san-giovanni-decollato']
+const gothicCityPlaces = ['basilica-dei-frari', 'fondaco-dei-turchi', 'santi-giovanni-e-paolo']
+
+/** @type {[number, number]} */
+const torcelloArchaeology = [12.41924, 45.49854]
+const tidalBank = {
+  en: 'Tidal bank at San Francesco del Deserto',
+  it: 'Riva di marea a San Francesco del Deserto',
+}
+const franciscanChapel = {
+  en: 'Franciscan chapel at San Francesco del Deserto',
+  it: 'Cappella francescana a San Francesco del Deserto',
+}
+
+function buildPlaceLists(locale) {
+  return Object.fromEntries(earlyEditions('en').map((era) => {
+    const anchors = earlyCityAnchors[era.id]
+    const medieval = era.year >= 1200
+    const city = places.flatMap((place) => {
+      const entry = anchors[place.id]
+      if (!entry) return medieval && (medievalCityPlaces.includes(place.id) ||
+        (era.id === 'c1346' && gothicCityPlaces.includes(place.id))) ? [place] : []
+
+      const { name, type, observation } = entry
+      return [{
+        ...place, name: name[locale], type, aliases: [],
+        district: medieval ? place.district : 'Rivoalto',
+        observations: [{
+          year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },
+          source: era.credit, url: era.url, ...observation,
+        }],
+      }]
+    })
+    const lagoon = earlyPlaces.flatMap((place) => {
+      // The medieval atlas uses its own cathedral record at this coordinate.
+      if (medieval && place.id === 'early-olivolo') return []
+      const observation = place.observations.findLast(({ year }) => year <= era.year)
+      if (!observation) return []
+
+      const entry = { ...place, observations: [observation] }
+      if (place.id === 'early-torcello' && era.year <= 540) {
+        return [{
+          ...entry, coordinate: torcelloArchaeology,
+          coordinateSource: 'https://www.openstreetmap.org/way/132937433',
+          type: era.year === 421 ? 'locator' : 'site',
+        }]
+      }
+      if (place.id === 'early-malamocco') return [{ ...entry, name: observation.title[locale] }]
+      if (place.id === 'early-san-francesco-del-deserto') {
+        if (era.year <= 540) return [{ ...entry, name: tidalBank[locale] }]
+        if (era.id === 'c1346') return [{ ...entry, name: franciscanChapel[locale] }]
+        return [{ ...entry, type: 'locator' }]
+      }
+      if (era.year > 540 && ['early-altinum', 'early-lio-piccolo'].includes(place.id)) {
+        return [{ ...entry, type: 'locator' }]
+      }
+      return [entry]
+    })
+    return [era.id, [...lagoon, ...city]]
+  }))
+}
+
+const earlyPlaceLists = { en: buildPlaceLists('en'), it: buildPlaceLists('it') }
+
+/** @param {string | {id: string}} era @returns {Place[]} */
+export function placesForEra(era, locale = 'en') {
+  const id = typeof era === 'string' ? era : era.id
+  return earlyEditionIds.includes(id) ? earlyPlaceLists[locale][id] : places
+}
+
+/** @param {string | {id: string}} era @returns {Place | undefined} */
+export function placeForEra(era, placeId, locale = 'en', compareFrom = '') {
+  const id = typeof era === 'string' ? era : era.id
+  const active = placesForEra(id, locale).find((place) => place.id === placeId)
+  if (active || id !== 'today' || !earlyEditionIds.includes(compareFrom)) return active
+  return placesForEra(compareFrom, locale).find((place) => place.id === placeId)
+}
+
 /** @typedef {{id:string, year:number, mode:string, label:string, title:string,
  * credit:string, url:string, rights:string, thumbnail?:string,
  * accuracy?:string, accuracyIt?:string, depiction?:string, depictionIt?:string,
  * publication?:string, publicationIt?:string, rightsIt?:string,
  * registration?:{checkpoints:number, p90Meters:number}}} Edition */
+// Tile and tracing feature ranges use the index in this list.
 /** @returns {Edition[]} */
-export function editions(locale) {
+export function legacyEditions(locale) {
   const t = copy[locale]
   return [
     {
@@ -35,6 +185,11 @@ export function editions(locale) {
       url: 'https://www.openstreetmap.org/copyright',
     },
   ]
+}
+
+/** @returns {Edition[]} */
+export function editions(locale) {
+  return [...earlyEditions(locale), ...legacyEditions(locale)]
 }
 
 export function nearestObservation(place, year) {

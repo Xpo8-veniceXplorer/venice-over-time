@@ -1,0 +1,1698 @@
+{
+  "sources": {
+    "altca3d-2023": {
+      "title": "E. Delpozzo and C. Balletti, Bridging the Gap: An Open-Source GIS+BIM System for Archaeological Data. The Case Study of Altinum, Italy (2023), fig. 5",
+      "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023",
+      "rights": "CC BY 4.0. The atlas generalizes the relative layout in fig. 5 into hand-placed overview markers near modern landmarks. Figure 4 is cited for archaeological context.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "altinum-survey-2018": {
+      "title": "Cipriano and Sperti (eds.), Prima dello scavo: Il survey 2012 ad Altino (2018)",
+      "url": "https://doi.org/10.30687/978-88-6969-284-0",
+      "rights": "CC BY-NC-SA 4.0. Used for stated dimensions and archaeological interpretation."
+    },
+    "altinum-waterways": {
+      "title": "Paiano and Delpozzo, Altino è un pesce? Archaeology of Altinum’s waterways (2024), pp. 25–27",
+      "url": "https://hdl.handle.net/10278/5118007",
+      "rights": "Aquileia Nostra. Used for interpretation of the gate district and waterways."
+    },
+    "altinum-gate": {
+      "title": "ArcheoVeneto, Area archeologica della Porta-Approdo",
+      "url": "https://archeoveneto.beniculturali.unipd.it/stampe/stampa_scheda_estesa.php?recid=144",
+      "rights": "ArcheoVeneto catalogue. Used for stated dimensions, materials and chronology."
+    },
+    "altinum-late-church": {
+      "title": "Calaon and Possenti, 2025–2026 Altino excavation findings reported by Archeomedia",
+      "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+      "rights": {
+        "en": "Excavation team findings cited in a published report. Used for location description, dimensions and chronology.",
+        "it": "Risultati del gruppo di scavo citati in un resoconto pubblicato. Fonte per la descrizione del luogo, le dimensioni e la cronologia."
+      }
+    },
+    "aquileia-early-halls": {
+      "title": "Sergio Tavano, La basilica patriarcale, pp. 195–196",
+      "url": "https://openstarts.units.it/server/api/core/bitstreams/3ddaefb4-3cc5-43f8-b2b1-89afdc36c453/content",
+      "rights": {
+        "en": "Cited for the stated dimensions and roof supports of the Aquileia halls.",
+        "it": "Fonte per le dimensioni riportate e per i sostegni della copertura delle aule di Aquileia."
+      }
+    },
+    "aquileia-timber-roof": {
+      "title": "Sara Favero, I mosaici teodoriani della Basilica di Aquileia, p. 19, citing Novello et al. 2013, p. 146",
+      "url": "https://thesis.unipd.it/handle/20.500.12608/90695",
+      "rights": {
+        "en": "Cited for the published timber-truss interpretation and reconstructed height range.",
+        "it": "Fonte per l’interpretazione pubblicata della copertura a capriate lignee e per l’intervallo di altezze ricostruito."
+      }
+    },
+    "porec-exterior-gable": {
+      "title": "Aquamunda, Exterior gable of the Euphrasian Basilica, Poreč (2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Atrium_Euphrasius-Basilika.jpg",
+      "rights": {
+        "en": "CC BY 4.0 photograph. Cited as a comparison for the visible gable form. The atlas uses independently authored geometry.",
+        "it": "Fotografia con licenza CC BY 4.0, citata come confronto per la forma visibile del frontone. La geometria dell’atlante è stata realizzata autonomamente."
+      },
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "altinum-campo-rialto": {
+      "title": "Delpozzo, Paiano and Sperti, Excavation of a residential quarter at Campo Rialto (2023)",
+      "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf",
+      "rights": "Fasti Online excavation report. Used for the locality description and the late occupation and road chronology."
+    },
+    "osm-altino": {
+      "title": "OpenStreetMap, waterways and roads at Altino",
+      "url": "https://www.openstreetmap.org/#map=15/45.5464/12.3989",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern orientation for the Altinum overview and an approximate road tie at Via Sant’Eliodoro (way 1518645681).",
+        "it": "© OpenStreetMap contributors, ODbL 1.0. Riferimenti attuali per orientarsi nella vista d’insieme di Altino e per localizzare approssimativamente via Sant’Eliodoro (way 1518645681)."
+      },
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "housley-2004": {
+      "title": "Housley, Ammerman and McClennen, That Sinking Feeling (2004), pp. 147–150",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "rights": "Excavation observations and radiocarbon chronology cited. Figures remain under their publication rights."
+    },
+    "calaon-2019": {
+      "title": "Calaon, Cipolato, Bergamo and Paiano, Torcello tra Tardoantico e Medioevo (2019), pp. 55–59",
+      "url": "https://iris.unive.it/handle/10278/3725838",
+      "rights": "Antiga Edizioni. Excavation findings cited. The illustrated excavation plan was consulted for context."
+    },
+    "torcello-scavata-area-5000": {
+      "title": "Torcello Scavata. Patrimonio Condiviso 2 (2014), §§ 2.3.2.4–5, pp. 57–60",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": "Regione Veneto excavation report. Used for observed dimensions and stratigraphic phasing."
+    },
+    "torcello-classe-warehouse-comparison": {
+      "title": "Calaon, Torcello Scavata 2 (2014), § 4.1, pp. 214–215 and fig. 2.2, p. 221",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Cited for the comparison with Warehouse 17 at Classe. Reconstruction by G. Albertini, credited to Augenti and Cirelli (2010), p. 613. Figure reuse rights unverified.",
+        "it": "Citato per il confronto con il magazzino 17 di Classe. Ricostruzione di G. Albertini, attribuita ad Augenti e Cirelli (2010), p. 613. Diritti di riuso della figura da verificare."
+      }
+    },
+    "torcello-warehouse-context": {
+      "title": "Maltauro, Venetian Epigraphic Landscape (2022), pp. 22–24 and fig. 11",
+      "url": "https://unitesi.unive.it/retrieve/75a088a8-ebf2-4898-a4cd-5b7633e7667e/864115-1263880.pdf",
+      "rights": "Ca’ Foscari thesis. Used for the location at the fourth nave and the warehouse-to-houses sequence."
+    },
+    "calaon-2021": {
+      "title": "Calaon, Le origini di Venezia, Ateneo Veneto lecture (2021), pp. 12–16",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "rights": "Ateneo Veneto lecture transcript. Excavation and interpretation cited."
+    },
+    "gelichi-2010": {
+      "title": "Gelichi, L’archeologia nella laguna veneziana e la nascita di una nuova città (2010)",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "rights": "CC BY 4.0. Used for the Torcello foundation debate and the Ammiana excavation reassessment."
+    },
+    "lorenzoni-1992": {
+      "title": "Lorenzoni, Le espressioni d’arte: i principali monumenti architettonici (1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "rights": "Istituto della Enciclopedia Italiana. Architectural interpretation cited."
+    },
+    "torcello-inscription-readings": {
+      "title": "Torcello’s 639 inscription, transcription and interpretations",
+      "url": "https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello",
+      "rights": "Transcription and historiographical references cited. No reproduction used."
+    },
+    "torcello-cathedral-phases": {
+      "title": "Venturi, Opus sectile pavimentale, medieval building phases of Santa Maria Assunta (2018), pp. 6–9",
+      "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
+      "rights": "Ca’ Foscari thesis. Archaeological phasing and qualitative plan descriptions cited."
+    },
+    "osm-torcello": {
+      "title": "OpenStreetMap, cathedral and baptistery references at Torcello",
+      "url": "https://www.openstreetmap.org/way/132937433",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern cathedral and baptistery anchors, ways 132937433 and 1563057420.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "lio-cottica-2026": {
+      "title": "Cottica, Calaon et al., Lio Piccolo – località Sparesera: una villa romana sul litorale altinate (2026), pp. 193–205",
+      "url": "https://iris.unive.it/handle/10278/5101855",
+      "rights": "Antichità Altoadriatiche 98. Excavated dimensions, relative orientation and phase interpretations cited."
+    },
+    "lio-excavation-2022": {
+      "title": "Ca’ Foscari, 2022 excavation at Lio Piccolo",
+      "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=13348&cHash=d9504dbb10ee46b1bd065fdb116710c2",
+      "rights": "Ca’ Foscari excavation report. Used for the stated 1.5 m foundation-trench width."
+    },
+    "osm-riga": {
+      "title": "OpenStreetMap, Canale Riga near the Sparesera excavation",
+      "url": "https://www.openstreetmap.org/way/1527450632",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern canal reference for the authored locality anchor.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "ammiana-excavations": {
+      "title": "Gelichi and Moine (eds.), Isole fortunate? Scavo di San Lorenzo di Ammiana (2012)",
+      "url": "https://iris.unive.it/handle/10278/40762",
+      "rights": "Archeologia Medievale 39, pp. 9–56. Bibliographic reference for the excavation sequence."
+    },
+    "ammiana-motta": {
+      "title": "Motta di San Lorenzo, synthesis of the island’s archaeology and monastery",
+      "url": "https://it.wikipedia.org/wiki/Motta_di_San_Lorenzo",
+      "rights": "Wikipedia text, CC BY-SA 4.0. Used for the reported cemetery range and the 1185 monastic transition."
+    },
+    "ammiana-wikidata": {
+      "title": "Wikidata, San Lorenzo di Ammiana location (Q3860494)",
+      "url": "https://www.wikidata.org/wiki/Q3860494",
+      "rights": "CC0 1.0 structured data. Rounded site coordinate checked against the mapped Motta di San Lorenzo.",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "sfd-franciscans": {
+      "title": "Frati Minori, San Francesco del Deserto island history and 1233 donation",
+      "url": "https://www.sanfrancescodeldeserto.it/storia.html",
+      "rights": "Frati Minori island history. Used for the documented chapel and donation date."
+    },
+    "osm-sfd": {
+      "title": "OpenStreetMap, present church of San Francesco del Deserto",
+      "url": "https://www.openstreetmap.org/way/75935317",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. The present church provides the modern anchor for the two site locations.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "osm-altino-gate": {
+      "title": "OpenStreetMap, Altino ruins at the Porta-Approdo (node 1322407187)",
+      "url": "https://www.openstreetmap.org/node/1322407187",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Rounded modern site anchor for the Porta-Approdo locator.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "altinum-gate-survey": {
+      "title": "Balletti and Delpozzo, The Roman harbour gate of Altinum (2021), 2020 survey",
+      "url": "https://hdl.handle.net/10278/5012301",
+      "rights": "CC BY-NC-ND 4.0. Cited for the measured western tower side and the local survey comparison."
+    },
+    "osm-torcello-cathedral": {
+      "title": "OpenStreetMap, Santa Maria Assunta, Torcello (way 132937433)",
+      "url": "https://www.openstreetmap.org/way/132937433",
+      "rights": "© OpenStreetMap contributors. The adapted modern outline is distributed in this packet under ODbL 1.0.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "osm-torcello-campanile": {
+      "title": "OpenStreetMap, Cathedral bell tower, Torcello (way 176657543)",
+      "url": "https://www.openstreetmap.org/way/176657543",
+      "rights": "© OpenStreetMap contributors. The adapted modern outline is distributed in this packet under ODbL 1.0.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "osm-torcello-santa-fosca": {
+      "title": "OpenStreetMap, Santa Fosca, Torcello (way 175718783)",
+      "url": "https://www.openstreetmap.org/way/175718783",
+      "rights": "© OpenStreetMap contributors. The adapted modern outline is distributed in this packet under ODbL 1.0.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.39041, 45.55],
+            [12.39029, 45.550204],
+            [12.39, 45.550288],
+            [12.38971, 45.550204],
+            [12.38959, 45.55],
+            [12.38971, 45.549796],
+            [12.39, 45.549712],
+            [12.39029, 45.549796],
+            [12.39041, 45.55]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-city-wall",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Roman wall evidence",
+          "it": "Altino · Testimonianze della cinta romana"
+        },
+        "note": {
+          "en": "The marker locates evidence for the northwestern arc of the Roman wall at overview scale. How much of the wall still stood in either edition is uncertain.",
+          "it": "Il simbolo localizza a grandi linee le testimonianze del tratto nord-occidentale della cinta romana. Quanto della cinta fosse ancora in piedi nelle due edizioni resta incerto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino",
+          "altinum-campo-rialto"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.39241, 45.55],
+            [12.39229, 45.550204],
+            [12.392, 45.550288],
+            [12.39171, 45.550204],
+            [12.39159, 45.55],
+            [12.39171, 45.549796],
+            [12.392, 45.549712],
+            [12.39229, 45.549796],
+            [12.39241, 45.55]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-forum",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Forum area",
+          "it": "Altino · Area del foro"
+        },
+        "note": {
+          "en": "The marker gives the approximate location of the forum in the monumental quarter crossed by the Via Annia. The forum’s extent and the sequence of dismantling remain uncertain.",
+          "it": "Il simbolo indica la posizione approssimativa del foro nel quartiere monumentale attraversato dalla via Annia. Estensione del foro e sequenza delle spoliazioni restano incerte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino",
+          "altinum-campo-rialto",
+          "altinum-survey-2018"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.39241, 45.551],
+            [12.39229, 45.551204],
+            [12.392, 45.551288],
+            [12.39171, 45.551204],
+            [12.39159, 45.551],
+            [12.39171, 45.550796],
+            [12.392, 45.550712],
+            [12.39229, 45.550796],
+            [12.39241, 45.551]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-theatre",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Theatre site",
+          "it": "Altino · Sito del teatro"
+        },
+        "note": {
+          "en": "Remote sensing and the archaeological GIS identify the larger Roman theatre. The marker gives its approximate location. Its standing form and survival in these editions are uncertain.",
+          "it": "Il telerilevamento e il GIS archeologico individuano il teatro romano più grande. Il simbolo ne indica la posizione approssimativa. L’alzato e la conservazione in queste edizioni restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino",
+          "altinum-campo-rialto"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.39441, 45.551],
+            [12.39429, 45.551204],
+            [12.394, 45.551288],
+            [12.39371, 45.551204],
+            [12.39359, 45.551],
+            [12.39371, 45.550796],
+            [12.394, 45.550712],
+            [12.39429, 45.550796],
+            [12.39441, 45.551]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-odeon",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Possible odeon site",
+          "it": "Altino · Sito del possibile odeon"
+        },
+        "note": {
+          "en": "Remote sensing and the archaeological GIS locate a smaller performance building, tentatively identified as an odeon. The marker gives its approximate location. Its standing form and survival in these editions are uncertain.",
+          "it": "Il telerilevamento e il GIS archeologico localizzano un edificio per spettacoli più piccolo, interpretato in via ipotetica come odeon. Il simbolo ne indica la posizione approssimativa. L’alzato e la conservazione in queste edizioni restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino",
+          "altinum-campo-rialto"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.40041, 45.549],
+            [12.40029, 45.549204],
+            [12.4, 45.549288],
+            [12.39971, 45.549204],
+            [12.39959, 45.549],
+            [12.39971, 45.548796],
+            [12.4, 45.548712],
+            [12.40029, 45.548796],
+            [12.40041, 45.549]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-amphitheatre",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Amphitheatre site",
+          "it": "Altino · Sito dell’anfiteatro"
+        },
+        "note": {
+          "en": "Remote sensing and the archaeological GIS identify the Roman amphitheatre. The marker gives its approximate location. Its standing form and survival in these editions are uncertain.",
+          "it": "Il telerilevamento e il GIS archeologico individuano l’anfiteatro romano. Il simbolo ne indica la posizione approssimativa. L’alzato e la conservazione in queste edizioni restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino",
+          "altinum-campo-rialto"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.39141, 45.548],
+            [12.39129, 45.548204],
+            [12.391, 45.548288],
+            [12.39071, 45.548204],
+            [12.39059, 45.548],
+            [12.39071, 45.547796],
+            [12.391, 45.547712],
+            [12.39129, 45.547796],
+            [12.39141, 45.548]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-canal-alignment",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Evidence of the Roman canal",
+          "it": "Altino · Testimonianze del canale romano"
+        },
+        "note": {
+          "en": "The marker locates buried evidence of the central Roman canal. Late antique infilling is documented for several Altinum channels, including the gate reach. When this central stretch filled and whether it was open in either edition remain uncertain.",
+          "it": "Il simbolo localizza le testimonianze sepolte del canale romano centrale. Il riempimento tardoantico è documentato per diversi canali di Altino, compreso quello della porta-approdo. Restano incerti il momento del riempimento di questo tratto e la sua eventuale apertura nelle due edizioni."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino",
+          "calaon-2019",
+          "altinum-gate"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.40021, 45.5472],
+            [12.40009, 45.547404],
+            [12.3998, 45.547488],
+            [12.39951, 45.547404],
+            [12.39939, 45.5472],
+            [12.39951, 45.546996],
+            [12.3998, 45.546912],
+            [12.40009, 45.546996],
+            [12.40021, 45.5472]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-harbour-gate",
+        "eras": [
+          "421",
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Porta-Approdo site",
+          "it": "Altino · Sito della porta-approdo"
+        },
+        "note": {
+          "en": "The marker locates the former Roman harbour gate. The preserved western tower measures 7.4 m on a side. The port district was remodelled in late antiquity, and a fifth-century bank suggests continued use of a nearby canal reach. The towers’ height and state of survival are uncertain.",
+          "it": "Il simbolo localizza l’antica porta-approdo romana. Il torrione occidentale conservato misura 7,4 m di lato. Il quartiere portuale fu riorganizzato in età tardoantica e una banchina del V secolo suggerisce l’uso prolungato di un tratto di canale vicino. Altezza e conservazione dei torrioni restano incerte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altca3d-2023",
+          "osm-altino-gate",
+          "altinum-gate",
+          "altinum-gate-survey",
+          "altinum-waterways"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.39741, 45.548],
+            [12.39729, 45.548204],
+            [12.397, 45.548288],
+            [12.39671, 45.548204],
+            [12.39659, 45.548],
+            [12.39671, 45.547796],
+            [12.397, 45.547712],
+            [12.39729, 45.547796],
+            [12.39741, 45.548]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-campo-rialto-late",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Late occupation at Campo Rialto",
+          "it": "Altino · Frequentazione tarda a Campo Rialto"
+        },
+        "note": {
+          "en": "The marker locates the general Ghiacciaia/Campo Rialto area east of the monumental quarter. Excavation documents a phase from the late fifth to the early sixth century. The road remained in use into the sixth century.",
+          "it": "Il simbolo indica l’area generale di Ghiacciaia/Campo Rialto, a est del quartiere monumentale. Gli scavi documentano una fase tra la fine del V e la prima metà del VI secolo. La strada rimase in uso nel VI secolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altinum-campo-rialto",
+          "osm-altino"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.400025, 45.54632],
+            [12.399965, 45.546422],
+            [12.39982, 45.546464],
+            [12.399675, 45.546422],
+            [12.399615, 45.54632],
+            [12.399675, 45.546218],
+            [12.39982, 45.546176],
+            [12.399965, 45.546218],
+            [12.400025, 45.54632]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-episcopal-church-site",
+        "eras": [
+          "421"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Possible episcopal church site in 421",
+          "it": "Altino · Possibile sito della chiesa episcopale nel 421"
+        },
+        "note": {
+          "en": "The 2025–26 excavations near Via Sant’Eliodoro identified a 30 × 20 m east-facing hall. Its foundation interval spans 421, when the church may still have been under construction. The marker gives the approximate site.",
+          "it": "Gli scavi del 2025–26 presso via Sant’Eliodoro hanno individuato un’aula di 30 × 20 m orientata a est. L’intervallo proposto per la sua fondazione comprende il 421, quando la chiesa poteva essere ancora in costruzione. Il simbolo indica la posizione approssimativa del sito."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altinum-late-church",
+          "osm-altino"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.399628, 45.54641],
+            [12.399628, 45.54623],
+            [12.400012, 45.54623],
+            [12.400012, 45.54641],
+            [12.399628, 45.54641]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-episcopal-church",
+        "eras": [
+          "c540"
+        ],
+        "kind": "building",
+        "height": 7,
+        "roofRise": 3,
+        "label": {
+          "en": "Altinum · Episcopal church",
+          "it": "Altino · Chiesa episcopale"
+        },
+        "note": {
+          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall. The c. 540 model uses these dimensions and an approximate centre at the Via Sant’Eliodoro crossing. The excavators compare its apse-less plan to Aquileia. Comparable timber-roofed halls at Aquileia and the exterior gable at Poreč inform the inferred two-pitched roof. The 7 m eaves and 3 m roof rise are illustrative.",
+          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est. Il modello del 540 circa usa queste dimensioni e un centro approssimativo nel punto in cui passa via Sant’Eliodoro. Gli scavatori accostano la pianta senza abside a quelle di Aquileia. Le aule con copertura lignea di Aquileia e il frontone della basilica di Parenzo suggeriscono un tetto a due falde. I 7 m alla gronda e i 3 m dalla gronda al colmo sono indicativi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altinum-late-church",
+          "aquileia-early-halls",
+          "aquileia-timber-roof",
+          "porec-exterior-gable",
+          "osm-altino"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.400025, 45.54632],
+            [12.399965, 45.546422],
+            [12.39982, 45.546464],
+            [12.399675, 45.546422],
+            [12.399615, 45.54632],
+            [12.399675, 45.546218],
+            [12.39982, 45.546176],
+            [12.399965, 45.546218],
+            [12.400025, 45.54632]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "altinum-episcopal-spoliation",
+        "eras": [
+          "c700"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Altinum · Former episcopal church site",
+          "it": "Altino · Sito dell’antica chiesa episcopale"
+        },
+        "note": {
+          "en": "The excavators place dismantling by the mid-seventh century. The marker gives the approximate former site of the church.",
+          "it": "Gli scavatori collocano la spoliazione entro la metà del VII secolo. Il simbolo indica la posizione approssimativa dell’antica chiesa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "altinum-late-church",
+          "osm-altino",
+          "calaon-2019"
+        ],
+        "site": "altinum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.419106, 45.498674],
+            [12.419, 45.49852],
+            [12.419334, 45.498406],
+            [12.41944, 45.49856],
+            [12.419106, 45.498674]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-late-roman-occupation",
+        "eras": [
+          "421"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Late Roman activity",
+          "it": "Torcello · Frequentazione tardoromana"
+        },
+        "note": {
+          "en": "Finds around the later cathedral indicate activity again after a third- and fourth-century contraction. The pad marks the excavation vicinity. Built forms at 421 remain uncertain.",
+          "it": "I reperti presso la futura cattedrale indicano una ripresa della frequentazione dopo la contrazione del III e IV secolo. Il riquadro indica la zona indagata. Le forme edilizie nel 421 restano incerte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "housley-2004",
+          "calaon-2019",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41919, 45.498629],
+            [12.41919, 45.498531],
+            [12.41951, 45.498531],
+            [12.41951, 45.498629],
+            [12.41919, 45.498629]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-port-warehouse",
+        "eras": [
+          "c540"
+        ],
+        "kind": "building",
+        "height": 4,
+        "label": {
+          "en": "Torcello · Port warehouse",
+          "it": "Torcello · Magazzino portuale"
+        },
+        "note": {
+          "en": "Excavation exposed about 3 m of foundation and a plinth with a base about 0.8 × 0.8 m. The reused-brick warehouse may date from the sixth century and was used into the later seventh. The 25 × 11 m plan and position are inferred. The model uses an illustrative single-storey height of 4 m. Calaon compares the warehouse with Warehouse 17 at Classe, whose published reconstruction shows a two-pitched main roof and a lower covered loading frontage. The form and dimensions of the Torcello roof remain unresolved.",
+          "it": "Lo scavo ha messo in luce circa 3 m di fondazione e un plinto con base di circa 0,8 × 0,8 m. Il magazzino in laterizi di reimpiego potrebbe risalire al VI secolo e fu usato fino alla seconda metà del VII. La pianta di 25 × 11 m e la posizione sono ipotetiche. Il modello rappresenta un solo piano con un’altezza indicativa di 4 m. Calaon propone un confronto con il magazzino 17 di Classe, la cui ricostruzione pubblicata mostra un tetto principale a due falde e una copertura più bassa sul fronte di carico. La forma e le dimensioni della copertura a Torcello restano incerte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-scavata-area-5000",
+          "torcello-classe-warehouse-comparison",
+          "calaon-2019",
+          "calaon-2021",
+          "torcello-warehouse-context",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.419184, 45.498793],
+            [12.419163, 45.49876],
+            [12.419592, 45.498619],
+            [12.419614, 45.498652],
+            [12.419184, 45.498793]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-port-bank",
+        "eras": [
+          "c540",
+          "c700"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Reinforced port bank",
+          "it": "Torcello · Riva portuale rinforzata"
+        },
+        "note": {
+          "en": "A short schematic reach identifies the late antique quay. Excavations found stone, reused brick and imported clay fill. Its full historic line and its condition around 700 are uncertain.",
+          "it": "Un breve tratto schematico indica la banchina tardoantica. Gli scavi hanno restituito pietra, laterizi di reimpiego e riporti di argilla. Il tracciato completo e il suo stato attorno al 700 restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-scavata-area-5000",
+          "calaon-2019",
+          "calaon-2021",
+          "torcello-warehouse-context",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.419101, 45.498603],
+              [12.419076, 45.498562],
+              [12.419159, 45.498537],
+              [12.419184, 45.498578],
+              [12.419101, 45.498603]
+            ]
+          ],
+          [
+            [
+              [12.419001, 45.498643],
+              [12.418976, 45.498602],
+              [12.419059, 45.498577],
+              [12.419084, 45.498618],
+              [12.419001, 45.498643]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-north-timber-houses",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 3,
+        "label": {
+          "en": "Torcello · Timber houses north of the basilica",
+          "it": "Torcello · Case lignee a nord della basilica"
+        },
+        "note": {
+          "en": "Excavations found small timber houses with hearths and stone and tile footings. These volumes represent the documented type. Their count, exact plans and heights are uncertain.",
+          "it": "Gli scavi hanno individuato piccole case lignee con focolari e basamenti in pietra e laterizi. I volumi rappresentano il tipo documentato. Numero, piante esatte e altezze restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "housley-2004",
+          "calaon-2019",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.419157, 45.498694],
+              [12.419125, 45.498645],
+              [12.419229, 45.49861],
+              [12.419262, 45.498659],
+              [12.419157, 45.498694]
+            ]
+          ],
+          [
+            [
+              [12.419324, 45.49864],
+              [12.419291, 45.498591],
+              [12.419396, 45.498556],
+              [12.419429, 45.498605],
+              [12.419324, 45.49864]
+            ]
+          ],
+          [
+            [
+              [12.419491, 45.498586],
+              [12.419458, 45.498537],
+              [12.419563, 45.498502],
+              [12.419595, 45.498551],
+              [12.419491, 45.498586]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-canal-timber-houses",
+        "eras": [
+          "c700",
+          "c840"
+        ],
+        "kind": "block",
+        "height": 4,
+        "label": {
+          "en": "Torcello · Early medieval canal houses",
+          "it": "Torcello · Case altomedievali sul canale"
+        },
+        "note": {
+          "en": "Post-built houses followed the warehouse phase. Around 700 the transition may still have been under way, and activities could have overlapped in nearby areas. One later excavated house was slightly under 3 m across. The wider displayed row gives an inferred number, layout and height.",
+          "it": "Case su pali seguirono la fase del magazzino. Intorno al 700 il passaggio poteva essere ancora in corso e le attività potevano sovrapporsi in zone vicine. Una delle abitazioni più tarde rinvenute era larga poco meno di 3 m. La fila più ampia rappresentata propone un numero, una disposizione e un’altezza ipotetici."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-scavata-area-5000",
+          "calaon-2019",
+          "calaon-2021",
+          "torcello-warehouse-context",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.419139, 45.49847],
+            [12.419044, 45.498332],
+            [12.419401, 45.49821],
+            [12.419496, 45.498348],
+            [12.419139, 45.49847]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-cathedral-first",
+        "eras": [
+          "c700",
+          "c840"
+        ],
+        "kind": "building",
+        "height": 8,
+        "label": {
+          "en": "Torcello · Early episcopal church",
+          "it": "Torcello · Prima chiesa episcopale"
+        },
+        "note": {
+          "en": "A smaller early basilica is inferred within the later church site. Lazzarini and Pertusi read the inscription as a local foundation in 639, Cessi proposed reuse from Cittanova, and Gelichi questioned its origin and authenticity. The same schematic core is used around 840 while later ninth-century alterations remain unresolved.",
+          "it": "Si ipotizza una basilica più piccola nell’area della chiesa successiva. Lazzarini e Pertusi lessero l’iscrizione come prova di una fondazione locale nel 639, Cessi propose un reimpiego da Cittanova e Gelichi ne mise in dubbio l’origine e l’autenticità. Si mantiene lo stesso nucleo schematico intorno all’840 e restano incerte le modifiche della seconda parte del IX secolo."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-inscription-readings",
+          "gelichi-2010",
+          "torcello-cathedral-phases",
+          "lorenzoni-1992",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41901, 45.498471],
+            [12.418976, 45.498494],
+            [12.418929, 45.498494],
+            [12.418896, 45.498471],
+            [12.418896, 45.498438],
+            [12.418929, 45.498414],
+            [12.418976, 45.498414],
+            [12.41901, 45.498438],
+            [12.41901, 45.498471]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-baptistery",
+        "eras": [
+          "c700",
+          "c840",
+          "c1200",
+          "c1346"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Baptistery of San Giovanni",
+          "it": "Torcello · Battistero di San Giovanni"
+        },
+        "note": {
+          "en": "The suggested construction range, late seventh to early eighth century, straddles the c. 700 edition. The proposed octagon is centred on the mapped remains. The exact plan, dimensions and height remain unresolved.",
+          "it": "L’intervallo di costruzione proposto, tra fine VII e inizio VIII secolo, comprende il 700 circa. L’ottagono proposto è centrato sui resti cartografati. Pianta esatta, dimensioni e altezza restano incerte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-cathedral-phases",
+          "gelichi-2010",
+          "osm-torcello"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.419509, 45.498211],
+            [12.419532, 45.498217],
+            [12.419551, 45.498224],
+            [12.419565, 45.498236],
+            [12.419573, 45.498251],
+            [12.419575, 45.498264],
+            [12.41956, 45.498281],
+            [12.419623, 45.498363],
+            [12.419175, 45.498525],
+            [12.419017, 45.49831],
+            [12.419452, 45.498144],
+            [12.419509, 45.498211]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-cathedral-orseolo",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 14,
+        "label": {
+          "en": "Torcello · Santa Maria Assunta after 1008",
+          "it": "Torcello · Santa Maria Assunta dopo il 1008"
+        },
+        "note": {
+          "en": "Orso Orseolo began the rebuilding in 1008. The outline carries back the surviving church as an approximation. Upper walls, roof and height are generalized.",
+          "it": "Orso Orseolo avviò la ricostruzione nel 1008. Il perimetro attuale è usato come approssimazione della chiesa medievale. Parti alte, copertura e altezza sono semplificate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni-1992",
+          "torcello-cathedral-phases",
+          "osm-torcello-cathedral"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41973, 45.498121],
+            [12.419681, 45.498138],
+            [12.419632, 45.498155],
+            [12.419583, 45.498085],
+            [12.41968, 45.498051],
+            [12.41973, 45.498121]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-campanile",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 55,
+        "label": {
+          "en": "Torcello · Cathedral bell tower",
+          "it": "Torcello · Campanile della cattedrale"
+        },
+        "note": {
+          "en": "The standing bell tower marks the medieval complex. The modern outline is carried back provisionally. The 55 m model height is approximate.",
+          "it": "Il campanile visibile oggi individua il complesso medievale. Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-cathedral-phases",
+          "osm-torcello-campanile"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41886, 45.49824],
+            [12.418726, 45.498289],
+            [12.418632, 45.498263],
+            [12.418557, 45.498173],
+            [12.418584, 45.498111],
+            [12.41871, 45.49806],
+            [12.418686, 45.498032],
+            [12.418758, 45.498009],
+            [12.418839, 45.498097],
+            [12.418874, 45.498101],
+            [12.418887, 45.498116],
+            [12.418893, 45.498131],
+            [12.418887, 45.498152],
+            [12.418932, 45.498206],
+            [12.41886, 45.49824]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-santa-fosca",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "building",
+        "height": 9,
+        "label": {
+          "en": "Torcello · Santa Fosca",
+          "it": "Torcello · Santa Fosca"
+        },
+        "note": {
+          "en": "The church beside the cathedral was rebuilt in the medieval period. The standing outline is carried back at schematic height.",
+          "it": "La chiesa accanto alla cattedrale fu ricostruita in età medievale. Il perimetro attuale è riportato alle due edizioni con un’altezza schematica."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lorenzoni-1992",
+          "torcello-cathedral-phases",
+          "osm-torcello-santa-fosca"
+        ],
+        "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.483043, 45.493482],
+            [12.483061, 45.493476],
+            [12.483136, 45.49359],
+            [12.483119, 45.493596],
+            [12.483043, 45.493482]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lio-piccolo-timber-building",
+        "eras": [
+          "421"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Lio Piccolo · Timber foundation at Sparesera",
+          "it": "Lio Piccolo · Fondazione lignea a Sparesera"
+        },
+        "note": {
+          "en": "A short strip represents the excavated alignment of seven oak posts in the villa’s productive wing. The building remained in use into the fifth century. The strip’s placement and length are approximate. The full building plan is unresolved.",
+          "it": "Un breve tratto rappresenta l’allineamento scavato di sette pali di quercia nel settore produttivo della villa. L’edificio rimase in uso fino al V secolo. Collocazione e lunghezza del tratto sono approssimative. La pianta completa resta da ricostruire."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lio-cottica-2026",
+          "osm-riga",
+          "lio-excavation-2022"
+        ],
+        "site": "lio-piccolo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [12.483076, 45.493473],
+              [12.48308, 45.493468],
+              [12.483166, 45.493511],
+              [12.483162, 45.493515],
+              [12.483076, 45.493473]
+            ]
+          ],
+          [
+            [
+              [12.482963, 45.49355],
+              [12.482968, 45.493545],
+              [12.483102, 45.493611],
+              [12.483098, 45.493616],
+              [12.482963, 45.49355]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lio-piccolo-brick-courtyard",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Lio Piccolo · Brick courtyard walls",
+          "it": "Lio Piccolo · Muri del cortile in laterizi"
+        },
+        "note": {
+          "en": "Two parallel walls measured 8.2 and 12.8 m, roughly 12 m apart. The excavators interpret them as part of an open courtyard after the timber warehouse was removed. The relative turn is schematic.",
+          "it": "Due muri paralleli misuravano 8,2 e 12,8 m ed erano distanti circa 12 m. Gli scavatori li interpretano come parte di un cortile aperto dopo lo smantellamento del magazzino ligneo. Il cambio di orientamento è schematico."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "lio-cottica-2026",
+          "osm-riga"
+        ],
+        "site": "lio-piccolo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.461381, 45.503471],
+            [12.461381, 45.503229],
+            [12.461919, 45.503229],
+            [12.461919, 45.503471],
+            [12.461381, 45.503471]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ammiana-late-roman-villa",
+        "eras": [
+          "421"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Ammiana · Possible villa site",
+          "it": "San Lorenzo di Ammiana · Sito della possibile villa"
+        },
+        "note": {
+          "en": "Excavation identified a late antique residence often interpreted as a villa. The pad indicates the islet’s position. The plan and its exact state in 421 remain uncertain.",
+          "it": "Gli scavi hanno individuato una residenza tardoantica, spesso interpretata come villa. Il riquadro indica la posizione dell’isolotto. La pianta e il suo stato nel 421 restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ammiana-excavations",
+          "gelichi-2010",
+          "ammiana-motta",
+          "ammiana-wikidata"
+        ],
+        "site": "san-lorenzo-di-ammiana"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.461381, 45.503471],
+            [12.461381, 45.503229],
+            [12.461919, 45.503229],
+            [12.461919, 45.503471],
+            [12.461381, 45.503471]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ammiana-reclamation",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Ammiana · Reclaimed ground",
+          "it": "San Lorenzo di Ammiana · Bonifica del suolo"
+        },
+        "note": {
+          "en": "Sixth-century reclamation followed flooding. The marker shows the location of the archaeological sequence. The extent and progress of reclamation in 540 are uncertain.",
+          "it": "Una bonifica del VI secolo seguì una fase di allagamento. Il riquadro localizza la sequenza archeologica. Estensione e avanzamento della bonifica attorno al 540 restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ammiana-excavations",
+          "gelichi-2010",
+          "ammiana-motta",
+          "ammiana-wikidata"
+        ],
+        "site": "san-lorenzo-di-ammiana"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.461445, 45.503458],
+            [12.461445, 45.503242],
+            [12.461855, 45.503242],
+            [12.461855, 45.503458],
+            [12.461445, 45.503458]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ammiana-cemetery",
+        "eras": [
+          "c700",
+          "c840"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Ammiana · Early medieval burials",
+          "it": "San Lorenzo di Ammiana · Sepolture altomedievali"
+        },
+        "note": {
+          "en": "Burials followed the late antique phase. The broad published chronology can include both editions. The pad gives the islet location. Church or fortification plans are unresolved for these dates.",
+          "it": "Le sepolture seguirono la fase tardoantica. L’ampia cronologia pubblicata può comprendere entrambe le edizioni. Il riquadro localizza l’isolotto. Piante di chiese o fortificazioni restano incerte per queste date."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ammiana-excavations",
+          "gelichi-2010",
+          "ammiana-motta",
+          "ammiana-wikidata"
+        ],
+        "site": "san-lorenzo-di-ammiana"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.461381, 45.503471],
+            [12.461381, 45.503229],
+            [12.461919, 45.503229],
+            [12.461919, 45.503471],
+            [12.461381, 45.503471]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ammiana-benedictine-site",
+        "eras": [
+          "c1200",
+          "c1346"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Ammiana · Benedictine monastery site",
+          "it": "San Lorenzo di Ammiana · Sito del monastero benedettino"
+        },
+        "note": {
+          "en": "The church became part of a Benedictine nunnery from 1185. The perimeter and elevation of the medieval buildings are uncertain. The pad identifies the site.",
+          "it": "Dal 1185 la chiesa entrò a far parte di un monastero femminile benedettino. Perimetro e alzato degli edifici medievali restano incerti. Il riquadro identifica il sito."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ammiana-excavations",
+          "gelichi-2010",
+          "ammiana-motta",
+          "ammiana-wikidata"
+        ],
+        "site": "san-lorenzo-di-ammiana"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.417379, 45.4738],
+            [12.417327, 45.473889],
+            [12.4172, 45.473926],
+            [12.417073, 45.473889],
+            [12.417021, 45.4738],
+            [12.417073, 45.473711],
+            [12.4172, 45.473674],
+            [12.417327, 45.473711],
+            [12.417379, 45.4738]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-francesco-north-bank-palisades",
+        "eras": [
+          "421"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Francesco del Deserto · North-bank palisade site",
+          "it": "San Francesco del Deserto · Sito delle palizzate della sponda nord"
+        },
+        "note": {
+          "en": "Excavation north of the church found successive timber revetments from the late fourth to early sixth centuries. Radiocarbon dates support the sequence. The marker locates the excavation vicinity. The plan of the revetment in 421 is uncertain.",
+          "it": "Lo scavo a nord della chiesa ha individuato rinforzi lignei successivi tra la fine del IV e l’inizio del VI secolo. Le datazioni al radiocarbonio sostengono la sequenza. Il simbolo indica la zona dello scavo. Il tracciato del rinforzo nel 421 resta incerto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "housley-2004",
+          "osm-sfd"
+        ],
+        "site": "san-francesco-del-deserto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.417379, 45.4738],
+            [12.417327, 45.473889],
+            [12.4172, 45.473926],
+            [12.417073, 45.473889],
+            [12.417021, 45.4738],
+            [12.417073, 45.473711],
+            [12.4172, 45.473674],
+            [12.417327, 45.473711],
+            [12.417379, 45.4738]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-francesco-north-bank-palisades-uncertain",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Francesco del Deserto · Palisade survival uncertain",
+          "it": "San Francesco del Deserto · Conservazione incerta delle palizzate"
+        },
+        "note": {
+          "en": "Excavation north of the church found successive timber revetments from the late fourth to early sixth centuries. Radiocarbon dates support that sequence. The marker locates the excavated area. Survival around 540 is uncertain.",
+          "it": "Lo scavo a nord della chiesa ha individuato rinforzi lignei successivi tra la fine del IV e l’inizio del VI secolo. Le datazioni al radiocarbonio sostengono la sequenza. Il simbolo indica la zona dello scavo. La conservazione attorno al 540 resta incerta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "housley-2004",
+          "osm-sfd"
+        ],
+        "site": "san-francesco-del-deserto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.417021, 45.473643],
+            [12.417021, 45.473517],
+            [12.417329, 45.473517],
+            [12.417329, 45.473643],
+            [12.417021, 45.473643]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-francesco-minorite-site",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Francesco del Deserto · Franciscan chapel site",
+          "it": "San Francesco del Deserto · Sito della cappella francescana"
+        },
+        "note": {
+          "en": "The 1233 donation to the Friars Minor records a chapel. The shape marks the site at the standing church. The medieval chapel’s footprint and height are unresolved.",
+          "it": "La donazione del 1233 ai Frati minori menziona una cappella. Il riquadro ne localizza il sito presso la chiesa attuale. Pianta e altezza della cappella medievale restano incerte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sfd-franciscans",
+          "osm-sfd"
+        ],
+        "site": "san-francesco-del-deserto"
+      }
+    }
+  ]
+}

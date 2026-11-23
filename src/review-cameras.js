@@ -6,22 +6,32 @@ export const reviewRoute = [
   ['ponte-di-rialto', 17, 22], ['ponte-dell-accademia', 16.7, 298],
   ['santa-maria-della-salute', 16.1, 80], ['campanile-di-san-marco', 15.7, 340],
   ['san-giorgio-maggiore', 15.7, 160], ['il-redentore', 16, 180],
-  ['sacca-fisola', 15.7, 238], ['arsenale', 16.5, 10],
+  ['sacca-fisola', 15.45, 0], ['arsenale', 16.5, 10],
 ]
 
 export function reviewCamera(place, approach) {
   const route = reviewRoute.find(([id]) => id === place.id)
   const bearing = Number(route?.[2] ?? 25)
+  // Center the route stop between the c. 1886 patches so both fit on a phone.
+  const reclamation = place.id === 'sacca-fisola' && approach === 'route'
   const closeZoom = {
     'campanile-di-san-marco': 16.25,
     'santa-maria-della-salute': 16.9,
     'il-redentore': 16.9,
     'ponte-delle-guglie': 18,
   }[place.id] ?? 17.5
+  // A lower pitch clears the roofs in front of the Guglie crossing.
+  if (place.id === 'ponte-delle-guglie' && approach === 'first') {
+    return {center: sceneLocation(place), zoom: closeZoom, pitch: 20, bearing}
+  }
+  // From the piazza, the Campanile's plinth clears the foreground roofs.
+  if (place.id === 'campanile-di-san-marco' && approach === 'first') {
+    return {center: sceneLocation(place), zoom: closeZoom, pitch: 45, bearing: 65}
+  }
   return {
-    center: sceneLocation(place),
+    center: reclamation ? [12.31625, 45.4269] : sceneLocation(place),
     zoom: approach === 'route' ? Number(route?.[1] ?? 16) : closeZoom,
-    pitch: 55,
+    pitch: reclamation ? 35 : 55,
     bearing: (bearing + ({ first: 0, second: 120, third: 240 }[approach] ?? 0)) % 360,
   }
 }
@@ -32,15 +42,16 @@ const districtViews = {
   cannaregio: [[12.3289,45.4447,14.6,118], [12.32179,45.44093,16.5,132]],
   castello: [[12.3528,45.4355,14.3,88], [12.3414,45.43433,16.6,5]],
   dorsoduro: [[12.3244,45.4316,14.5,100], [12.32894,45.43169,16.4,305]],
-  'san-marco': [[12.3345,45.4345,14.6,78], [12.33594,45.43805,16.4,42]],
+  'san-marco': [[12.3345,45.4345,14.6,78], [12.32894,45.43169,17.05,238]],
   'san-polo': [[12.3300,45.4375,15,70], [12.33594,45.43805,16.4,42]],
   'santa-croce': [[12.3213,45.4381,14.6,80], [12.32179,45.44093,16.5,132]],
-  giudecca: [[12.3278,45.4259,14.3,86], [12.3269,45.4279,15.7,10]],
+  giudecca: [[12.3258,45.4270,14.3,0,32], [12.3269,45.4279,15.7,10]],
 }
 
 export function districtCamera(area, approach) {
-  const [lng,lat,zoom,bearing] = districtViews[area][approach === 'boundary' ? 1 : 0]
-  return {center:[lng,lat],zoom,bearing,pitch:approach === 'boundary' ? 52 : 35}
+  const boundary = approach === 'boundary'
+  const [lng,lat,zoom,bearing,pitch = boundary ? 52 : 35] = districtViews[area][boundary ? 1 : 0]
+  return {center:[lng,lat],zoom,bearing,pitch}
 }
 
 export function nearestPlace(places, center) {

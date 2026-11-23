@@ -1,8 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import maplibregl from 'maplibre-gl'
+import { Box3 } from 'three'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
-import { places, editions } from '../src/catalog.js'
+import { places, legacyEditions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
+import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { gradeColors } from '../src/review-style.js'
 import { evidenceAttributes } from '../src/city-evidence.js'
 import { readState, stateURL } from '../src/state.js'
@@ -10,7 +14,7 @@ import { reviewCamera, reviewRoute } from '../src/review-cameras.js'
 import { featureCard, reviewPanel } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.org')
-const eras = editions('en')
+const eras = legacyEditions('en')
 test('every attribute inspection is a valid style and survives an edition link', () => {
   for (const era of eras) for (const grade of evidenceAttributes) {
     assert.deepEqual(validateStyleMin(cityStyle(era, {grade})), [], era.id + grade)
@@ -40,4 +44,65 @@ test('schematic transport volumes use the evidence grades in their individual fe
   const colors = walls.paint['fill-extrusion-color']
   assert.equal(colors[1][2][1]['atlas-transport-1'], gradeColors.C)
   assert.equal(colors.at(-1), gradeColors.D)
+})
+
+function projectAtAltitude(camera, width, height, coordinate, altitude = 0) {
+  const mercator = maplibregl.MercatorCoordinate.fromLngLat
+  const center = mercator(camera.center)
+  const world = mercator(coordinate, altitude)
+  const worldSize = 512 * 2 ** camera.zoom
+  const bearing = camera.bearing * Math.PI / 180
+  const pitch = camera.pitch * Math.PI / 180
+  const x = (world.x - center.x) * worldSize
+  const y = (world.y - center.y) * worldSize
+  const z = world.z * worldSize
+  const along = x * Math.cos(bearing) + y * Math.sin(bearing)
+  const depth = y * Math.cos(bearing) - x * Math.sin(bearing)
+  // MapLibre's default vertical field of view gives a camera distance of 1.5 viewport heights.
+  const distance = height * 1.5
+  const perspective = distance / (distance - depth * Math.sin(pitch) - z * Math.cos(pitch))
+  return [width / 2 + along * perspective,
+    height / 2 + (depth * Math.cos(pitch) - z * Math.sin(pitch)) * perspective]
+}
+
+test('the Sacca Fisola route stop frames both c. 1886 patches and their channel', () => {
+  const place = places.find(({id}) => id === 'sacca-fisola')
+  const camera = reviewCamera(place, 'route')
+  const geography = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const ids = ['sacca-fisola-north-patch', 'san-biagio-unbroken-patch']
+  const patches = ids.map(id => geography.features.find(({properties}) =>
+    properties.id === id && properties.first <= 4 && properties.last >= 4).geometry.coordinates[0])
+
+  for (const [width, height] of [[1280, 588], [390, 640], [360, 560]]) {
+    const project = point => projectAtAltitude(camera, width, height, point)
+    for (const patch of patches) {
+      for (const vertex of patch) {
+        const [x, y] = project(vertex)
+        assert.ok(x >= 16 && x <= width - 16 && y >= 16 && y <= height - 16,
+          `A patch is clipped in the ${width} × ${height} map viewport`)
+      }
+    }
+    // Two points just inside the opposing banks at the channel's central transect.
+    const [south, north] = [[12.3158, 45.42609], [12.3158, 45.42650]].map(project)
+    assert.ok(Math.hypot(north[0] - south[0], north[1] - south[1]) >= 24)
+  }
+})
+
+test('the Campanile first approach faces the piazza and frames both tower forms', () => {
+  const id = 'campanile-di-san-marco'
+  const place = places.find(p => p.id === id)
+  const camera = reviewCamera(place, 'first')
+  assert.equal(camera.bearing, 65)
+  assert.equal(reviewCamera(place, 'second').bearing, 100)
+  assert.equal(reviewCamera(place, 'third').bearing, 220)
+  for (const era of ['1500', 'today']) {
+    const tower = landmarkDefinitions(era).find(site => site.id === id)
+    const { min, max } = new Box3().setFromObject(tower.build(false))
+    for (const [width, height] of [[1280, 589], [360, 388]]) {
+      const [, foot] = projectAtAltitude(camera, width, height, tower.coordinate, min.z)
+      const [, finial] = projectAtAltitude(camera, width, height, tower.coordinate, max.z)
+      assert.ok(finial >= 40 && foot <= height - 40, `${era} tower clips the map viewport`)
+      assert.ok(foot - finial >= 64, `${era} tower is too small at this approach`)
+    }
+  }
 })

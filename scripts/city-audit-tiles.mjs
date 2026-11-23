@@ -6,7 +6,16 @@ import { fileURLToPath, URL } from 'node:url'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 
-const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../public/city/tiles', import.meta.url))
+import { verifyCollection } from './release/collection.mjs'
+
+let root = fileURLToPath(new URL('../public/city/tiles', import.meta.url))
+if (process.argv[2] === '--collection') {
+  const directory = resolve(process.argv[3])
+  await verifyCollection(directory)
+  root = join(directory, 'city/tiles')
+} else if (process.argv[2]) {
+  root = resolve(process.argv[2])
+}
 const zoom = Math.max(...readdirSync(root).filter((dir) => /^\d+$/.test(dir)).map(Number))
 if (!Number.isFinite(zoom)) throw new Error('No numeric city tile directories')
 const zoomPath = join(root, String(zoom))
@@ -28,7 +37,7 @@ for (const column of readdirSync(zoomPath)) {
       if (typeof id !== 'string' || !id) throw new Error(`Stable building ID missing at ${zoom}/${x}/${y}:${index}`)
       const { geometry } = feature.toGeoJSON(x, y, zoom)
       const anchor = [feature.properties.building_lon, feature.properties.building_lat]
-      const fragment = { id, first, last, bounds, geometry, anchor }
+      const fragment = { id, first, last, bounds, geometry, anchor, height: feature.properties.height }
       if (!process.stdout.write(JSON.stringify(fragment) + '\n')) await once(process.stdout, 'drain')
     }
   }

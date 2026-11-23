@@ -2,6 +2,7 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle } from './review-style.js'
 import { releasePath } from './release-path.js'
+import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const water = '#b5c5bc'
@@ -31,12 +32,13 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
     sources: {
       ...sources,
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
+      'lagoon-context': lagoonContextSource(),
       buildings: {
         type: 'vector',
         tiles: [location.origin + releasePath('/city/tiles/{z}/{x}/{y}.pbf')],
         minzoom: 12,
         maxzoom: 16,
-        bounds: [12.306, 45.421, 12.374, 45.4512],
+        bounds: cityModelBounds,
       },
     },
     light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
@@ -100,16 +102,18 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         id: 'city-raised-ground',
         type: 'fill',
         source: 'revisions',
-        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road']]]],
+        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck']]]],
         paint: {
           'fill-color': ['match', ['get', 'kind'],
             'garden', garden,
             'reclaimed', reclamation,
             'rail', road,
             'road', road,
+            'canopy-projection', '#dbcaae',
+            'deck', '#af8b63',
             land],
           'fill-outline-color': ['match', ['get', 'kind'],
-            'garden', '#92956e', 'reclaimed', '#aa956e', '#cfba93'],
+            'garden', '#92956e', 'reclaimed', '#aa956e', 'canopy-projection', '#ad9679', 'deck', '#826546', '#cfba93'],
         },
       },
       {
@@ -131,6 +135,18 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         paint: {
           'line-color': '#f9e8c6',
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1, 18, 7],
+        },
+      },
+      // Keep the existing city surfaces visible through the clipped rectangle.
+      {
+        id: 'lagoon-context',
+        type: 'fill',
+        source: 'lagoon-context',
+        filter: ['!=', ['get', 'kind'], 'city-water'],
+        layout: { 'fill-sort-key': ['match', ['get', 'kind'], 'water', 1, 0] },
+        paint: {
+          'fill-color': ['match', ['get', 'kind'], 'water', contextWater, contextLand],
+          'fill-antialias': false,
         },
       },
       {

@@ -1,6 +1,6 @@
 # Building inventory and remaining production
 
-The [production-area GeoJSON](../data/production-areas.geojson) contains nine OpenStreetMap polygons. Six define the mainland sestieri. Giudecca is its own production area, supplemented by the Sacca Fisola polygon. San Giorgio Maggiore is assigned to San Marco. These are modern ownership extents for audit sampling across all eight editions. Historical shorelines remain in the evidence inventory. OpenStreetMap contributors provide these data under ODbL 1.0. [OSM attribution](https://www.openstreetmap.org/copyright) · [Nominatim source records](https://nominatim.openstreetmap.org/lookup?osm_ids=W216882411%2CW216882423%2CW216882424%2CW216882429%2CW216882430%2CW216882432%2CR2683672%2CR5311604%2CW216882427&format=jsonv2&polygon_geojson=1)
+The [production-area GeoJSON](../data/production-areas.geojson) contains eleven attributed production features. Six define the core sestieri. Giudecca is its own production area, supplemented by the Sacca Fisola polygon. San Giorgio Maggiore is assigned to San Marco. The Castello work area includes the existing mapped Sant’Elena land tracing, taken from the November 2026 OpenFreeMap extract. The Santa Croce work area includes both moles and the terminal head of Stazione Marittima, from OSM way 306834563 version 21. These are modern ownership extents for audit sampling across all eight editions. Historical shorelines remain in the evidence inventory. OpenStreetMap contributors provide these data under ODbL 1.0. [Sant’Elena tracing](../data/district-work/castello.json) · [Port footprint](https://www.openstreetmap.org/way/306834563/history/21) · [OSM attribution](https://www.openstreetmap.org/copyright) · [Nominatim source records](https://nominatim.openstreetmap.org/lookup?osm_ids=W216882411%2CW216882423%2CW216882424%2CW216882429%2CW216882430%2CW216882432%2CR2683672%2CR5311604%2CW216882427&format=jsonv2&polygon_geojson=1)
 
 The inventory reads the highest-zoom local city tiles. It clips tile buffers to avoid repeated area at seams, groups wall footprints by stable building ID and edition, and assigns the district with the greatest mapped overlap. A tie uses alphabetical district slug order, and all intersected districts are recorded. Each ordinary building is counted once per active edition. The separately authored terminal and exhibition volumes are mandatory reviews in the evidence register. Reported unassigned IDs have footprints outside the mapped districts. The production team can review them separately when checking areas such as the docks. [Evidence and review records](city-evidence.md)
 
@@ -30,6 +30,26 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 
 | Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cannaregio | 1,666 | 1,666 | 1,666 | 1,666 | 1,674 | 1,674 | 1,726 | 3,200 |
+| Castello | 1,046 | 1,047 | 1,046 | 1,046 | 1,073 | 1,076 | 1,252 | 3,336 |
+| Dorsoduro | 585 | 585 | 585 | 585 | 585 | 585 | 668 | 1,576 |
+| San Marco | 801 | 808 | 808 | 808 | 808 | 808 | 816 | 2,097 |
+| San Polo | 317 | 317 | 317 | 317 | 317 | 317 | 320 | 952 |
+| Santa Croce | 604 | 604 | 604 | 604 | 616 | 616 | 733 | 1,344 |
+| Giudecca | 369 | 369 | 369 | 369 | 369 | 371 | 462 | 843 |
+| Outside mapped areas | 256 | 256 | 258 | 258 | 258 | 258 | 311 | 355 |
+| Cross-boundary, included above | 19 | 19 | 19 | 19 | 19 | 19 | 20 | 33 |
+
+The inventory contains 51,788 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 57 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+
+The fixed draw `source-verification-8058ed684a30-1` covers 2,788 ordinary samples and 690 mandatory record appearances in 56 packets. The draw retains the ordinary sample locations from the dated wall tiles. Today’s Dorsoduro packet adds the mapped Accademia boarding connections to its mandatory review. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
+
+### Frozen release baseline
+
+Collection `42e9572cb73282229b3b063a14b4a36b1870325717d1d2669017c32c92097275` used the following populations. Its fixed draw `accademia-platforms-2` sampled 2,762 ordinary entries from 51,416 assigned feature–edition entries and recorded 550 mandatory appearances. The intervening `port-santelena-1` draw sampled 2,790 ordinary entries from 52,005 assigned entries after the production-area expansion. Findings recorded against those draws retain their original sample membership. [Frozen release draw](https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/3cf3d7a2dbd4fb83cd54f14c936d1cafa8953980/public/reviews/building-draws.json) · [Frozen release handoff](city-release-handoff.md)
+
+| Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cannaregio | 1,679 | 1,679 | 1,679 | 1,679 | 1,687 | 1,687 | 1,731 | 3,200 |
 | Castello | 1,050 | 1,051 | 1,050 | 1,050 | 1,075 | 1,075 | 1,103 | 3,089 |
 | Dorsoduro | 587 | 587 | 587 | 587 | 587 | 587 | 668 | 1,576 |
@@ -40,9 +60,13 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 | Outside mapped areas | 291 | 291 | 296 | 296 | 306 | 306 | 540 | 710 |
 | Cross-boundary, included above | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 33 |
 
-The inventory contains 51,416 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 43 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+### Census cross-check at Sant’Elena and Stazione Marittima
 
-For San Polo in 1846, the published tiles provide 321 ordinary IDs. The editor’s audit generator draws 30 ordinary IDs and adds seven mandatory records. The source and field review of this inventory remains pending.
+The 2021 ISTAT sections place both 1997 study outlines in municipality `027042` and submunicipal area `27042001`, Venezia–Murano–Burano. The western mole lies inside section `270420001000`, classified as port infrastructure. That section covers 547,584 m², about 3.89 times the traced mole. At Sant’Elena, 43 sections intersect the tracing by at least one square metre. The largest intersection occupies 102,720 m² of sports section `270420000439`. Another 19,263 m² lies in water section `270420000766`. These areas were measured in the census files’ WGS84 / UTM 32N projection. ISTAT supplies its data under CC BY 4.0. [2021 submunicipal boundaries](https://www.istat.it/wp-content/uploads/2025/04/ASC_21.zip) · [2021 Veneto census sections](https://www.istat.it/storage/cartografia/basi_territoriali/2021/R05_21.zip) · [ISTAT definitions and licence](https://www.istat.it/wp-content/uploads/2024/07/Descrizione-dei-dati-Basi-territoriali.pdf)
+
+The census geography establishes the municipal area and the 2021 census land-use classifications. It supplies no finer sestiere field for these sections. The Port Authority identifies Stazione Marittima, while La Biennale gives a Castello address for the nearby Giardini. The historical waterline in each edition requires its own evidence. [Port Authority](https://www.port.venice.it/in-evidenza/commissario-crociere-venezia-aggiudicato-il-contratto-per-la-progettazione-dellintervento-di-dragaggio-di-accesso-alla-stazione-marittima/) · [La Biennale](https://www.labiennale.org/it/sedi/giardini-della-biennale)
+
+The 1997 Landsat outlines use 30 m pixels. In UTM zone 33N, Castello contains 302,056 m² of the 342,658 m² Sant’Elena trace. Of the 40,601 m² outside the district, 40,599 m² coincides with mapped modern water. Santa Croce contains 127,947 m² of the 140,750 m² western mole trace. Modern water accounts for 12,697 m² of the 12,802 m² outside Santa Croce. Neither trace intersects another production district. The remaining 2 m² and 105 m² are below what these images can resolve along the quay. [Production boundaries](../data/production-areas.geojson) · [District extents](../public/reviews/traced-extents.json) · [17 September 1997 Landsat acquisition](https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1)
 
 ## Recalculate the remaining finish window
 

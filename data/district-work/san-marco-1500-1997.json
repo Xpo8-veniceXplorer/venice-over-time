@@ -1,0 +1,467 @@
+{
+  "area": "san-marco",
+  "sources": {
+    "osm-clock-core-812556579": {
+      "title": "OpenStreetMap, Clock Tower central building part, way 812556579 v3",
+      "url": "https://www.openstreetmap.org/way/812556579/history/3",
+      "rights": "© OpenStreetMap contributors, Open Database License 1.0 (https://www.openstreetmap.org/copyright). The mapped outline is carried back as an inferred historical envelope.",
+      "geometryLicense": "ODbL 1.0"
+    },
+    "sm-bellini-procession-1496": {
+      "title": "Gentile Bellini, Processione in piazza San Marco, signed and dated 1496, Gallerie dell’Accademia inv. 567",
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Procession_in_piazza_San_Marco_by_Gentile_Bellini.jpg",
+      "rights": "Wikimedia Commons marks this reproduction public domain. Visual comparison."
+    },
+    "sm-muve-clock-history": {
+      "title": "Fondazione Musei Civici di Venezia, Clock Tower: Building and history, citing Marin Sanudo’s diary",
+      "url": "https://torreorologio.visitmuve.it/en/il-museo/building-and-history/",
+      "rights": "Museum record cited for historical facts. Reuse clearance for its text and images was not established."
+    },
+    "sm-barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice, original 1500 edition, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland Museum of Art Open Access, CC0 1.0. Visual comparison."
+    },
+    "sm-epfl-cadastre-1808": {
+      "title": "Di Lenardo et al., Venice 1808 Land Register, San Basso parcel 2294, geometry 7157, way/5949",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Positional cross-check."
+    },
+    "osm-giorgio-church-138804537": {
+      "title": "OpenStreetMap, Basilica di San Giorgio Maggiore, way 138804537 v45",
+      "url": "https://www.openstreetmap.org/way/138804537/history/45",
+      "rights": "© OpenStreetMap contributors, Open Database License 1.0 (https://www.openstreetmap.org/copyright). The mapped outline is carried back as an inferred historical envelope.",
+      "geometryLicense": "ODbL 1.0"
+    },
+    "sm-bon-1997": {
+      "title": "Jerome Bon, Venice, August 1997 (Wikimedia Commons, from Flickr 178278658)",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg",
+      "rights": "Wikimedia Commons records the photographer and month and verified the original CC BY 2.0 licence on 19 February 2016 (https://creativecommons.org/licenses/by/2.0/). The Piazzetta columns identify the viewpoint. The imported Flickr camera coordinates were excluded."
+    },
+    "sm-aima-1996": {
+      "title": "AIMA, frame 128130w, August 1996, MASE Geoportale Nazionale WMS",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public WMS view. Redistribution and derived tracing clearance remain unconfirmed. Visual comparison."
+    },
+    "sm-regione-veneto-1999": {
+      "title": "Regione Veneto / CGR–Parma, frame 45_1285 of 1999venetocent, 31 August 1999",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86992?f=pjson",
+      "rights": "The Region applies IODL 2.0 to its own flight downloads. The IUAV preview has no explicit file-level licence. Visual comparison."
+    },
+    "sm-usgs-landsat-1997": {
+      "title": "USGS Landsat 5 TM, 17 September 1997, LT05_L2SP_191029_19970917_02_T1",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS Landsat data, public domain. Used for island-scale context."
+    },
+    "sm-arpav-church-2813553": {
+      "title": "ARPAV Edifici (CTRN), record 2813553, church-body height",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "Edifici (CTRN), ARPA Veneto, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Later height analogue."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-clock-tower-core-1500",
+        "kind": "building",
+        "first": 0,
+        "last": 0,
+        "height": 24,
+        "label": {
+          "en": "Clock Tower, central body",
+          "it": "Torre dell’Orologio, corpo centrale"
+        },
+        "note": {
+          "en": "The clock opened in 1499. The 1500 print shows the dial and the Merceria arch. The modern mapped central outline and 24 m height are proxies. The envelope spans the passage and excludes the later wings.",
+          "it": "L’orologio fu inaugurato nel 1499. La stampa del 1500 mostra il quadrante e l’arco delle Mercerie. Il perimetro odierno del corpo centrale e l’altezza di 24 m sono approssimazioni. L’ingombro comprende il passaggio coperto ed esclude le ali successive."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-clock-core-812556579",
+          "sm-bellini-procession-1496",
+          "sm-muve-clock-history",
+          "sm-barbari-1500",
+          "sm-epfl-cadastre-1808"
+        ],
+        "geometrySourceIds": [
+          "osm-clock-core-812556579"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3388781,
+              45.4347577
+            ],
+            [
+              12.3389447,
+              45.4347864
+            ],
+            [
+              12.3390009,
+              45.4347222
+            ],
+            [
+              12.3389664,
+              45.4347073
+            ],
+            [
+              12.3389344,
+              45.4346935
+            ],
+            [
+              12.3388781,
+              45.4347577
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-giorgio-church-1997",
+        "kind": "building",
+        "first": 6,
+        "last": 6,
+        "height": 20.49,
+        "label": {
+          "en": "San Giorgio Maggiore, church envelope",
+          "it": "San Giorgio Maggiore, ingombro della chiesa"
+        },
+        "note": {
+          "en": "The August 1997 photograph shows the façade, dome and bell tower. The 1996 and 1999 aerials support continuity of the main roof group. The modern mapped envelope, including the bell tower base, is inferred for 1997. The 20.49 m is a later church-body height. The massing omits separate roof and bell tower heights.",
+          "it": "La fotografia dell’agosto 1997 mostra facciata, cupola e campanile. Le riprese aeree del 1996 e del 1999 sostengono la continuità del corpo principale. Il perimetro odierno, che comprende la base del campanile, è riportato per inferenza al 1997. I 20,49 m sono una misura posteriore del corpo della chiesa. La volumetria non distingue le altezze del tetto e del campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-giorgio-church-138804537",
+          "sm-bon-1997",
+          "sm-aima-1996",
+          "sm-regione-veneto-1999",
+          "sm-usgs-landsat-1997",
+          "sm-arpav-church-2813553"
+        ],
+        "geometrySourceIds": [
+          "osm-giorgio-church-138804537"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3431813,
+              45.4295853
+            ],
+            [
+              12.3431864,
+              45.4295947
+            ],
+            [
+              12.3431968,
+              45.4295921
+            ],
+            [
+              12.3432066,
+              45.4296064
+            ],
+            [
+              12.3432283,
+              45.4296219
+            ],
+            [
+              12.3432561,
+              45.4296316
+            ],
+            [
+              12.3432869,
+              45.4296345
+            ],
+            [
+              12.3433173,
+              45.4296302
+            ],
+            [
+              12.343344,
+              45.4296192
+            ],
+            [
+              12.3433642,
+              45.4296027
+            ],
+            [
+              12.3433757,
+              45.4295825
+            ],
+            [
+              12.3433772,
+              45.4295607
+            ],
+            [
+              12.3433721,
+              45.4295481
+            ],
+            [
+              12.343383,
+              45.4295454
+            ],
+            [
+              12.3433784,
+              45.4295354
+            ],
+            [
+              12.3434914,
+              45.4295063
+            ],
+            [
+              12.3434565,
+              45.4294357
+            ],
+            [
+              12.3435571,
+              45.4294107
+            ],
+            [
+              12.3436522,
+              45.4296007
+            ],
+            [
+              12.3438044,
+              45.4295634
+            ],
+            [
+              12.3437884,
+              45.4295312
+            ],
+            [
+              12.343885,
+              45.4295123
+            ],
+            [
+              12.3438508,
+              45.4294268
+            ],
+            [
+              12.3438373,
+              45.4294289
+            ],
+            [
+              12.3437975,
+              45.4293491
+            ],
+            [
+              12.34379,
+              45.4293344
+            ],
+            [
+              12.3437983,
+              45.429333
+            ],
+            [
+              12.343818,
+              45.4293236
+            ],
+            [
+              12.3438348,
+              45.4293099
+            ],
+            [
+              12.3438463,
+              45.429292
+            ],
+            [
+              12.3438494,
+              45.4292798
+            ],
+            [
+              12.3438493,
+              45.4292675
+            ],
+            [
+              12.3438414,
+              45.4292469
+            ],
+            [
+              12.3438278,
+              45.4292318
+            ],
+            [
+              12.3438084,
+              45.4292196
+            ],
+            [
+              12.343784,
+              45.4292113
+            ],
+            [
+              12.3437555,
+              45.4292083
+            ],
+            [
+              12.3437274,
+              45.4292116
+            ],
+            [
+              12.3437189,
+              45.429195
+            ],
+            [
+              12.3435391,
+              45.4292401
+            ],
+            [
+              12.343528,
+              45.429216
+            ],
+            [
+              12.3435819,
+              45.4292022
+            ],
+            [
+              12.3436525,
+              45.4291841
+            ],
+            [
+              12.343606,
+              45.4290891
+            ],
+            [
+              12.343599,
+              45.4290909
+            ],
+            [
+              12.3435891,
+              45.4290722
+            ],
+            [
+              12.3432742,
+              45.4291532
+            ],
+            [
+              12.3432828,
+              45.4291696
+            ],
+            [
+              12.3432895,
+              45.4291675
+            ],
+            [
+              12.3433165,
+              45.4292181
+            ],
+            [
+              12.34323,
+              45.4292402
+            ],
+            [
+              12.3432243,
+              45.4292288
+            ],
+            [
+              12.3432146,
+              45.429231
+            ],
+            [
+              12.3432123,
+              45.4292263
+            ],
+            [
+              12.3431943,
+              45.4292084
+            ],
+            [
+              12.3431692,
+              45.4291958
+            ],
+            [
+              12.3431395,
+              45.4291894
+            ],
+            [
+              12.3431085,
+              45.4291901
+            ],
+            [
+              12.3430793,
+              45.429198
+            ],
+            [
+              12.3430557,
+              45.4292118
+            ],
+            [
+              12.3430396,
+              45.4292304
+            ],
+            [
+              12.343033,
+              45.4292517
+            ],
+            [
+              12.3430367,
+              45.4292733
+            ],
+            [
+              12.3430381,
+              45.4292754
+            ],
+            [
+              12.3430277,
+              45.429278
+            ],
+            [
+              12.3430337,
+              45.42929
+            ],
+            [
+              12.3427299,
+              45.4293671
+            ],
+            [
+              12.3427624,
+              45.429431
+            ],
+            [
+              12.3427379,
+              45.4294372
+            ],
+            [
+              12.3428169,
+              45.4295945
+            ],
+            [
+              12.3428405,
+              45.4295884
+            ],
+            [
+              12.3428775,
+              45.4296621
+            ],
+            [
+              12.3431813,
+              45.4295853
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

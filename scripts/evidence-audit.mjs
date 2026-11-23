@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { coverageFor, coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from '../src/city-evidence.js'
+import { earlyEditionIds } from '../src/early-editions.js'
+import { combinedInventory, earlyEvidence, earlyInventory, publishedLateInventory } from './early-coverage.mjs'
 
 function requireRow(eraId, area) {
   const row = coverageFor(eraId, area)
@@ -79,14 +81,24 @@ export function sheetResiduals({ sheetId, fitIds, checkPoints }) {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [action, file] = process.argv.slice(2)
-  const input = file ? JSON.parse(file === '-' ? await text(process.stdin) : readFileSync(file, 'utf8')) : undefined
-  const outputs = {
-    inventory: () => ({ sources: evidenceSources, rows: coverageRows }),
-    evidence: () => featureEvidence(input.eraId, input.id),
-    sample: () => auditPlan(input),
-    score: () => auditResult(auditPlan(input), input.findings),
-    residuals: () => sheetResiduals(input),
+  if (action === 'inventory') {
+    const inventories = {
+      late: () => ({ sources: evidenceSources, rows: coverageRows }),
+      '--early': earlyInventory,
+      '--all': () => combinedInventory(earlyInventory(), publishedLateInventory()),
+    }
+    const family = file ?? 'late'
+    if (!Object.hasOwn(inventories, family)) throw new Error('Use inventory [--early|--all]')
+    process.stdout.write(JSON.stringify(inventories[family](), null, 2) + '\n')
+  } else {
+    const input = file ? JSON.parse(file === '-' ? await text(process.stdin) : readFileSync(file, 'utf8')) : undefined
+    const outputs = {
+      evidence: () => earlyEditionIds.includes(input.eraId) ? earlyEvidence(input) : featureEvidence(input.eraId, input.id),
+      sample: () => auditPlan(input),
+      score: () => auditResult(auditPlan(input), input.findings),
+      residuals: () => sheetResiduals(input),
+    }
+    if (!Object.hasOwn(outputs, action)) throw new Error('Use inventory [--early|--all], evidence, sample, score, or residuals')
+    process.stdout.write(JSON.stringify(outputs[action](), null, 2) + '\n')
   }
-  if (!Object.hasOwn(outputs, action)) throw new Error('Use inventory, evidence, sample, score, or residuals')
-  process.stdout.write(JSON.stringify(outputs[action](), null, 2) + '\n')
 }

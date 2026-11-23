@@ -1,0 +1,67 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import places from '../data/places.json' with { type: 'json' }
+import { earlyCoverageRows, earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
+
+test('the six early editions have localized reader metadata and source links', () => {
+  assert.deepEqual(earlyEditionIds, ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346'])
+  for (const locale of ['en', 'it']) {
+    const editions = earlyEditions(locale)
+    assert.deepEqual(editions.map(({ id }) => id), earlyEditionIds)
+    assert.deepEqual(editions.map(({ year }) => year), [421, 540, 700, 840, 1200, 1346])
+    assert.equal(editions[0].label, locale === 'en' ? '421 · legendary' : '421 · data leggendaria')
+    assert.ok(editions[0].citations.some(({ url }) => url === 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up'))
+    assert.equal(editions[1].url, 'https://fontesistrie.eu/537_CV3')
+    for (const edition of editions) {
+      assert.equal(edition.mode, 'early')
+      for (const key of ['label', 'title', 'credit', 'rights', 'accuracy', 'depiction']) assert.ok(edition[key])
+      assert.match(edition.url, /^https:/)
+      assert.ok(edition.citations.some(({ url }) => url === edition.url))
+    }
+    for (const edition of editions.slice(0, 4)) {
+      assert.match(edition.accuracy, locale === 'en' ? /No picture survives/ : /Non si conserva alcuna veduta/)
+    }
+    for (const edition of editions.slice(4)) {
+      assert.match(edition.accuracy, locale === 'en' ? /No survey survives/ : /Non si conserva alcun rilievo/)
+    }
+  }
+})
+
+test('the early place catalog reuses the existing Rialto anchor and distinguishes outer labels', () => {
+  const ids = new Set(places.map(({ id }) => id))
+  assert.ok(ids.has('ponte-di-rialto'))
+  for (const place of earlyPlaces) {
+    assert.match(place.id, /^early-/)
+    assert.ok(!ids.has(place.id), place.id)
+    ids.add(place.id)
+    assert.ok(place.name && place.district && place.aliases.length)
+    assert.match(place.coordinateSource, /^https:/)
+    const [longitude, latitude] = place.coordinate
+    assert.ok(Number.isFinite(longitude) && Number.isFinite(latitude))
+    const inside = longitude >= 12.24 && longitude <= 12.52 && latitude >= 45.33 && latitude <= 45.56
+    assert.equal(inside, place.type !== 'edge')
+    for (const { year, title, text, source, url } of place.observations) {
+      assert.ok(year < 1500 && title.en && title.it && text.en && text.it && source)
+      assert.match(url, /^https:/)
+    }
+  }
+  assert.deepEqual(earlyPlaces.filter(({ type }) => type === 'edge').map(({ id }) => id),
+    ['early-cittanova', 'early-equilo', 'early-sant-ilario'])
+  for (const id of ['early-altinum', 'early-torcello', 'early-olivolo', 'early-malamocco']) assert.ok(ids.has(id))
+})
+
+test('coverage keeps the 30 area–edition combinations and pending archaeology review', () => {
+  assert.equal(earlyCoverageRows.length, 30)
+  assert.equal(new Set(earlyCoverageRows.map(({ eraId, areaId }) => `${eraId}/${areaId}`)).size, 30)
+  for (const [index, eraId] of earlyEditionIds.entries()) {
+    const rows = earlyCoverageRows.filter(row => row.eraId === eraId)
+    assert.deepEqual(rows.map(row => row.areaId), index < 4
+      ? ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']
+      : ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca', 'northern-lagoon', 'lido-mainland-edge'])
+    for (const { name, gaps, citations, review } of rows) {
+      assert.ok(name.en && name.it && gaps.every(({ en, it }) => en && it))
+      assert.ok(citations.length > 1 && citations.every(({ title, url }) => title.en && title.it && url.startsWith('https:')))
+      assert.deepEqual(review.archaeology, { status: 'pending', reviewer: null, date: null, record: null })
+    }
+  }
+})

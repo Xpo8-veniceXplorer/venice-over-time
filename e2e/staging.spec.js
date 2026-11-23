@@ -77,7 +77,9 @@ test('a running atlas keeps its own imports and assets across publish and restor
       const index = await indexContext.newPage()
       await index.goto(origin + prefixA + '/it/')
       await expect(index.locator('#reader')).toBeVisible()
-      await expect(index.locator('#read-ponte-di-rialto a').first()).toHaveAttribute('href', /^https:\/\//)
+      await expect(index.locator('#read-ponte-di-rialto section a').first()).toHaveAttribute(
+        'href', 'https://www.clevelandart.org/art/1949.565',
+      )
       expect(await index.locator('#lang').evaluate(link => link.pathname)).toBe(prefixA + '/')
       expect(await index.locator('#read-ponte-di-rialto a[href*="view=3d"]').first().evaluate(link => link.pathname))
         .toBe(prefixA + '/it/')

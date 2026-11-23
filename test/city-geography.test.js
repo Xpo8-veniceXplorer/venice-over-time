@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
@@ -64,6 +65,45 @@ test('early lagoon masks extend across the western ends of the reclaimed islands
   }
 })
 
+test('the pre-dock Arsenale editions replace the Piemonte remnant with water', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const water = features.find(({ properties }) => properties.id === 'arsenale-before-dry-docks')
+  assert.deepEqual(water.properties, { id: 'arsenale-before-dry-docks', kind: 'water', first: 0, last: 3 })
+  const ring = water.geometry.coordinates[0]
+  // West shoulder, outer tip, east bank and the surviving part of the modern dock slot.
+  for (const point of [[12.358, 45.4392], [12.3625, 45.4404], [12.3629, 45.4386], [12.3622, 45.4385]]) {
+    assert.ok(insideRing(point, ring), String(point))
+  }
+  // Retain the older enclosure and the opposite lagoon bank.
+  for (const point of [[12.3565, 45.4374], [12.356, 45.4405]]) {
+    assert.ok(!insideRing(point, ring), String(point))
+  }
+
+  const tilePath = new URL('../public/city/tiles/16/35018/23461.pbf', import.meta.url)
+  const volumes = new VectorTile(new Pbf(Uint8Array.from(readFileSync(tilePath)))).layers.buildings
+  for (const [point, start] of [
+    [[12.3600109, 45.4398026], 4],
+    [[12.3600027, 45.440375], 4],
+    [[12.3630708, 45.4381695], 5],
+    [[12.3628218, 45.4381735], 5],
+    [[12.3614269, 45.4405725], 5],
+  ]) {
+    const editions = new Set()
+    for (let index = 0; index < volumes.length; index += 1) {
+      const volume = volumes.feature(index)
+      const { first, last, tier } = volume.properties
+      if (tier !== 'wall') continue
+      const { geometry } = volume.toGeoJSON(35018, 23461, 16)
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+      if (polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
+          !holes.some(hole => insideRing(point, hole)))) {
+        for (let edition = first; edition <= last; edition += 1) editions.add(edition)
+      }
+    }
+    assert.deepEqual(editions, new Set(Array.from({ length: 8 - start }, (_, index) => start + index)), String(point))
+  }
+})
+
 test('survey eaves reach Today wall tiles with auditable measurements and edition bounds', () => {
   const zoom = 16
   const point = maplibregl.MercatorCoordinate.fromLngLat([12.339, 45.437])
@@ -89,23 +129,374 @@ test('survey eaves reach Today wall tiles with auditable measurements and editio
   assert.ok(surveyIds.size >= 10)
 })
 
-test('the present Accademia boarding platforms are absent from historical building volumes', () => {
-  for (const coordinate of [[12.328693,45.431624], [12.328513,45.431723]]) {
-    const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
-    const x = Math.floor(point.x * 65536)
-    const y = Math.floor(point.y * 65536)
-    const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
-    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
-    const editions = new Set()
-    for (let i = 0; i < layer.length; i++) {
-      const feature = layer.feature(i)
-      if (feature.properties.tier !== 'wall') continue
-      const {geometry} = feature.toGeoJSON(x,y,16)
+test('Today leaves the five Fondaco canal bays clear and keeps the adjoining surveyed walls', () => {
+  // One sample at each bay centre, inside the duplicate survey strip canalward of the mesh.
+  const bays = [
+    [12.3363460, 45.4382309], [12.3363622, 45.4382733], [12.3363783, 45.4383157],
+    [12.3363945, 45.4383581], [12.3364107, 45.4384006],
+  ]
+  const x = 35013
+  const y = 23461
+  const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+  const surveyWalls = new Set()
+  for (let i = 0; i < layer.length; i++) {
+    const feature = layer.feature(i)
+    const properties = feature.properties
+    if (properties.last !== 7 || properties.tier !== 'wall') continue
+    surveyWalls.add(properties.height_source_id)
+    const { geometry } = feature.toGeoJSON(x, y, 16)
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    for (const bay of bays) {
+      assert.ok(!polygons.some(([outline, ...holes]) => insideRing(bay, outline) &&
+        !holes.some(hole => insideRing(bay, hole))), `${properties.building_id} in front of Fondaco bay at ${bay}`)
+    }
+  }
+  assert.ok(!surveyWalls.has('2848960'))
+  assert.ok(surveyWalls.has('2847782'))
+  assert.ok(surveyWalls.has('2848963'))
+})
+
+test('Today retains the five San Marco dome masses and adjacent surveyed eaves', () => {
+  // Sample the mapped roof surfaces just east of the lantern footprints.
+  const domePoints = [
+    [12.33995, 45.434566], [12.340029, 45.434392], [12.339722, 45.434516],
+    [12.340173, 45.434605], [12.339879, 45.434737],
+  ]
+  const path = new URL('../public/city/tiles/16/35014/23462.pbf', import.meta.url)
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+  const today = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+    .filter(feature => feature.properties.last === 7)
+  for (const point of domePoints) {
+    const tiers = today.filter(feature => {
+      const { geometry } = feature.toGeoJSON(35014, 23462, 16)
       const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
-      if (polygons.some(([ring,...holes]) => insideRing(coordinate,ring) && !holes.some(h => insideRing(coordinate,h)))) {
-        for (let n=feature.properties.first; n<=feature.properties.last; n++) editions.add(n)
+      return polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
+        !holes.some(hole => insideRing(point, hole)))
+    }).map(({ properties }) => properties)
+    const wall = tiers.find(({ tier }) => tier === 'wall')
+    assert.equal(wall?.height_source, 'atlas-modern-massing', String(point))
+    assert.ok(wall.first <= 6 && wall.height === 38, String(point))
+    assert.ok(tiers.some(({ tier, building_id }) => tier === 'roof' && building_id === wall.building_id), String(point))
+  }
+  // Keep the survey provenance for the lower west front and the adjoining Doge’s Palace.
+  for (const id of ['2848191', '2848375']) {
+    const wall = today.map(({ properties }) => properties)
+      .find(({ tier, height_source_id }) => tier === 'wall' && height_source_id === id)
+    assert.equal(wall?.height_source, 'arpav-ctrn-edifici', id)
+    assert.equal(wall.height, wall.survey_eaves_m, id)
+  }
+})
+
+test('Today preserves the four mapped dome proxies and San Giuseppe bell cap with adjacent survey eaves', () => {
+  const landmarks = [
+    ['osm-3978244582-ff984173b2dd1d17', 38, [12.343204, 45.429437], '2813553', 22.11, [12.3432514, 45.4295475]],
+    ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], '2832823', 25.2, [12.325162, 45.4426521]],
+    ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], '2852014', 18.73, [12.3446606, 45.4354556]],
+    ['osm-8149364012-4a716921fac5b7ba', 35, [12.359965, 45.434547], '2859379', 24.5, [12.360099, 45.434568]],
+    ['osm-8201732402-19e65abfd80be860', 34, [12.357677, 45.430615], '2857770', 17.36, [12.3576114, 45.4306493]],
+  ]
+  const roofRoot = new URL('../public/roofscape/', import.meta.url)
+  const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('index.json', roofRoot), 'utf8'))
+  const mercatorOrigin = maplibregl.MercatorCoordinate.fromLngLat(origin)
+  const scale = mercatorOrigin.meterInMercatorCoordinateUnits()
+
+  function sample(coordinate) {
+    const zoom = 16
+    const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
+    const x = Math.floor(point.x * 2 ** zoom)
+    const y = Math.floor(point.y * 2 ** zoom)
+    const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+    const walls = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+      .filter(({ properties }) => properties.tier === 'wall' && properties.last >= 6)
+      .filter(feature => {
+        const { geometry } = feature.toGeoJSON(x, y, zoom)
+        const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+        return polygons.some(([outline, ...holes]) => insideRing(coordinate, outline) &&
+          !holes.some(hole => insideRing(coordinate, hole)))
+      }).map(({ properties }) => properties)
+
+    const roofX = (point.x - mercatorOrigin.x) / scale
+    const roofY = (mercatorOrigin.y - point.y) / scale
+    const roofs = [0, 0]
+    for (const [chunk, cx, cy, west, south, east, north] of chunks) {
+      if (roofX < west || roofX > east || roofY < south || roofY > north) continue
+      const batches = JSON.parse(gunzipSync(readFileSync(new URL(chunk + '.json.gz', roofRoot))))
+      const px = (roofX - cx) * quantization
+      const py = (roofY - cy) * quantization
+      for (const [first, last, , faces] of batches) {
+        if (last < 6) continue
+        for (let i = 0; i < faces.length; i += 9) {
+          const [ax, ay, az, bx, by, bz, dx, dy, dz] = faces.slice(i, i + 9)
+          const area = (by - dy) * (ax - dx) + (dx - bx) * (ay - dy)
+          if (!area) continue
+          const a = ((by - dy) * (px - dx) + (dx - bx) * (py - dy)) / area
+          const b = ((dy - ay) * (px - dx) + (ax - dx) * (py - dy)) / area
+          const d = 1 - a - b
+          if (Math.min(a, b, d) < -1e-9) continue
+          const height = (az * a + bz * b + dz * d) / quantization
+          if (first <= 6) roofs[0] = Math.max(roofs[0], height)
+          if (last === 7) roofs[1] = Math.max(roofs[1], height)
+        }
       }
     }
-    assert.deepEqual([...editions], [7])
+    return { walls, roofs }
   }
+
+  for (const [id, height, point, surveyId, eaves, adjacent] of landmarks) {
+    const { walls, roofs } = sample(point)
+    for (const edition of [6, 7]) {
+      const wall = walls.find(wall => wall.first <= edition && edition <= wall.last)
+      assert.equal(wall?.building_id, id, `${id} on edition ${edition}`)
+      assert.equal(wall.height, height)
+      assert.equal(wall.height_source, 'atlas-modern-massing')
+      assert.equal(wall.height_grade, 'D')
+      assert.ok(roofs[edition - 6] > height && roofs[edition - 6] <= height + 4.6, id)
+    }
+    assert.ok(Math.abs(roofs[0] - roofs[1]) < 0.08, id)
+
+    const control = sample(adjacent)
+    const survey = control.walls.find(({ last }) => last === 7)
+    assert.equal(survey?.height_source_id, surveyId)
+    assert.equal(survey.height_source, 'arpav-ctrn-edifici')
+    assert.equal(survey.height_grade, 'C')
+    assert.equal(survey.survey_eaves_m, eaves)
+    assert.equal(survey.height, eaves)
+    assert.ok(control.roofs[1] > eaves && control.roofs[1] <= eaves + 4.6, surveyId)
+  }
+})
+
+test('verified ACTV walls and roofs follow their edition cutoffs', () => {
+  const platforms = [
+    ['osm-19269730-ac5ce62d3d4976ef', 6, [12.3485975, 45.4327480]], // Arsenale "A"
+    ['osm-19269730-c992c2096dbeea14', 7, [12.3483090, 45.4329182]], // Arsenale "B"
+    ['osm-20716090-611b8babe086db07', 7, [12.3572528, 45.4391654]], // Bacini
+    ['osm-19269730-48ae8023ad15e254', 6, [12.3339506, 45.4405388]], // Ca' D' Oro
+    ['osm-19269730-54316cffcc368e92', 6, [12.3271270, 45.4332264]], // Ca' Rezzonico
+    ['osm-20716090-5fc6baac89981480', 6, [12.3496169, 45.4390811]], // Celestia
+    ['osm-20716090-f40828225465ef98', 6, [12.3675253, 45.4304156]], // Certosa
+    ['osm-19225260-5199182861099c94', 7, [12.3459520, 45.4486404]], // Cimitero
+    ['osm-22910980-db358d748f80a2f5', 6, [12.3210641, 45.4452917]], // Crea
+    ['osm-918676790-4e696f00f801e18e', 6, [12.3221802, 45.4409992]], // Ferrovia "A"
+    ['osm-918676790-43f988531c6efa10', 6, [12.3220190, 45.4409153]], // Ferrovia "B"
+    ['osm-918676790-72dbd811a44a2ebd', 6, [12.3213708, 45.4403424]], // Ferrovia "C"
+    ['osm-918676790-85db291adb0ec20b', 6, [12.3212651, 45.4402525]], // Ferrovia "D"
+    ['osm-918676790-dd28f27516383c93', 7, [12.3209645, 45.4399738]], // Ferrovia "E"
+    ['osm-1388002230-77fc8165eceb099f', 7, [12.3391875, 45.4439203]], // Fondamente Nove "A"
+    ['osm-19269730-a8dc30af692ce83f', 6, [12.3406393, 45.4431510]], // Fondamente Nove "B"
+    ['osm-19269730-9ee052fbe0a9558d', 6, [12.3408484, 45.4430305]], // Fondamente Nove "C"
+    ['osm-19269730-58adc034d8ca2506', 6, [12.3411824, 45.4428359]], // Fondamente Nove "D"
+    ['osm-20716090-35181364347ddcfd', 7, [12.3548202, 45.4298718]], // Giardini "B"
+    ['osm-19222710-320fe9e1d7dc0eb4', 7, [12.3560941, 45.4289111]], // Giardini della Biennale "A"
+    ['osm-19222710-b3a268d8d2907bd3', 6, [12.3559919, 45.4290192]], // Giardini della Biennale "B"
+    ['osm-19269730-f99ad71f74d48bb7', 6, [12.3326951, 45.4314507]], // Giglio
+    ['osm-23827960-9db2732c76a08c44', 7, [12.3254646, 45.4268747]], // Giudecca Palanca "A"
+    ['osm-23827960-4294914177c46fc2', 7, [12.3255864, 45.4268513]], // Giudecca Palanca "B"
+    ['osm-918676790-74ec9716aa85253c', 7, [12.3244909, 45.4442712]], // Guglie "A"
+    ['osm-918676790-3716b6b4227c9cbe', 7, [12.3242083, 45.4444120]], // Guglie "B"
+    ['osm-19225260-0d67609cb08e084f', 6, [12.3488872, 45.4511099]], // Murano Colonna
+    ['osm-19225260-2e872513ea92c1ca', 6, [12.3329362, 45.4476492]], // Orto
+    ['osm-19269730-da7c00dda217060a', 6, [12.3447258, 45.4408834]], // Ospedale
+    ['osm-18047380-053d8b18236d521c', 6, [12.3182925, 45.4395809]], // Piazzale Roma Parisi "D"
+    ['osm-18047380-1fd599518957227c', 6, [12.3184280, 45.4394196]], // Piazzale Roma Parisi "E"
+    ['osm-18047380-ad47e796ae963e38', 7, [12.3159659, 45.4388505]], // Piazzale Roma Sant'Andrea "B"
+    ['osm-18047380-5ee1779c5fd62e1f', 6, [12.3187777, 45.4389342]], // Piazzale Roma Santa Chiara "F"
+    ['osm-18047380-f1c09b9a43a2c45f', 6, [12.3189953, 45.4388310]], // Piazzale Roma Santa Chiara "G"
+    ['osm-18047380-d79ff2c968a5cc5c', 6, [12.3178040, 45.4398350]], // Piazzale Roma Scomenzera "C"
+    ['osm-19269850-21fa3d14d91a908a', 6, [12.3320006, 45.4255667]], // Redentore
+    ['osm-19269730-b195092f8da1b1e1', 7, [12.3345222, 45.4369530]], // Rialto "A"
+    ['osm-19269730-cb867f47dd06c397', 6, [12.3347155, 45.4370398]], // Rialto "B"
+    ['osm-1388002230-18500f85a49267fe', 6, [12.3354584, 45.4374485]], // Rialto "C"
+    ['osm-1388002230-e809a20713e6e9e8', 6, [12.3356002, 45.4376052]], // Rialto "D"
+    ['osm-19269730-52b0d120540ce444', 7, [12.3353222, 45.4394048]], // Rialto Mercato
+    ['osm-1388002230-1ad4bd46c53b8ff5', 6, [12.3355573, 45.4374520]], // Rialto ticket point
+    ['osm-18047380-22eef814e6b0ac6e', 6, [12.3251270, 45.4418291]], // Riva di Biasio "A"
+    ['osm-18047380-81bb8c9187260bf3', 7, [12.3257276, 45.4419922]], // Riva di Biasio "B"
+    ['osm-19222710-33f2a1e9c4cb098d', 6, [12.3607775, 45.4253269]], // S.Elena-Stadio Penzo "B"
+    ['osm-19222710-76b2797e5d23c63a', 6, [12.3606388, 45.4254057]], // S.Elena-Stadio Penzo "C"
+    ['osm-23827960-1b85285a31ba89c6', 6, [12.3156817, 45.4289883]], // Sacca Fisola "A"
+    ['osm-23827960-786a83cffcb4c262', 7, [12.3162806, 45.4289426]], // Sacca Fisola "B"
+    ['osm-19269730-97040a654017b1be', 6, [12.3343335, 45.4311554]], // Salute
+    ['osm-19225260-9fba280c8d54c3e6', 6, [12.3295438, 45.4486779]], // San Alvise
+    ['osm-18047380-0b8fb623795ceaca', 6, [12.3207826, 45.4305537]], // San Basilio
+    ['osm-19269730-cdfbaca74544d944', 6, [12.3422268, 45.4294204]], // San Giorgio
+    ['osm-19269730-18ae0a04ff4a1722', 7, [12.3379356, 45.4323080]], // San Marco Giardinetti
+    ['osm-19269730-2e3c94326f759486', 7, [12.3383451, 45.4324223]], // San Marco Giardinetti "A"
+    ['osm-19269730-bc37e3aadb151c3d', 6, [12.3375442, 45.4321849]], // San Marco Vallaresso "A"
+    ['osm-19269730-5a30e85193724998', 6, [12.3373205, 45.4321170]], // San Marco Vallaresso "B"
+    ['osm-19269730-9e6f2407cc49ab07', 6, [12.3288881, 45.4424402]], // San Marcuola "A"
+    ['osm-19269730-976e78b122991dfc', 7, [12.3282753, 45.4424978]], // San Marcuola "B"
+    ['osm-20716090-7cc6becf022615dc', 7, [12.3618375, 45.4337997]], // San Pietro di Castello
+    ['osm-19269730-85282d2dc06cfd9d', 6, [12.3276364, 45.4334434]], // San Samuele
+    ['osm-19269730-db407b8b675e7dde', 6, [12.3332385, 45.4368272]], // San Silvestro
+    ['osm-19269730-4e070eaacc71335a', 6, [12.3307564, 45.4417573]], // San Stae
+    ['osm-19269730-ba89a3c334406f4f', 6, [12.3280779, 45.4352463]], // San Tomà "A"
+    ['osm-19269730-ec1bac521f76099f', 6, [12.3278583, 45.4351709]], // San Tomà "B"
+    ['osm-19269730-e3e6531d08b1ad99', 6, [12.3423020, 45.4333652]], // San Zaccaria (Danieli) "E"
+    ['osm-19269730-592515a92fd8c39b', 7, [12.3418642, 45.4332926]], // San Zaccaria (Danieli) "F"
+    ['osm-19269730-0d122d1c31d0507a', 6, [12.3420700, 45.4334800]], // San Zaccaria (Danieli) access pier
+    ['osm-1388002230-a86c8f2c25ac6043', 6, [12.3429000, 45.4336100]], // San Zaccaria (Jolanda) access pier
+    ['osm-19269730-97c03a65f91397e2', 6, [12.3427618, 45.4334564]], // San Zaccaria (Jolanda) "D"
+    ['osm-19269730-3adc3aeb98caeb13', 6, [12.3429919, 45.4334813]], // San Zaccaria - (Jolanda) "C"
+    ['osm-19269730-d5d3fcc20ce3df5a', 6, [12.3303295, 45.4355658]], // Sant'Angelo
+    ['osm-18047380-fd8be5511c68bb91', 6, [12.3112791, 45.4335582]], // Santa Marta
+    ['osm-19269850-4c43f80704b33017', 7, [12.3319145, 45.4283063]], // Spirito Santo
+    ['osm-22910980-8c126e10c68bff0f', 6, [12.3197458, 45.4463136]], // Tre Archi
+    ['osm-18047380-3b9027e42e9a3221', 6, [12.3064957, 45.4402715]], // Tronchetto
+    ['osm-18047380-ec5ea6dad2154865', 6, [12.3063582, 45.4401082]], // Tronchetto
+    ['osm-18047380-48ac382ff9f5bcdf', 7, [12.3093708, 45.4413866]], // Tronchetto Mercato
+    ['osm-18047380-b17e17e64829ee0f', 6, [12.3267439, 45.4291581]], // Zattere "A"
+    ['osm-18047380-2abcfedace54a67b', 7, [12.3262254, 45.4292718]], // Zattere "B"
+    ['osm-19269850-7718ffdf64bc9440', 7, [12.3376287, 45.4266045]], // Zitelle "A"
+    ['osm-19269850-377b481b294f77da', 6, [12.3378628, 45.4266920]], // Zitelle "B"
+    ['osm-19269730-f1e68ac6040f8e90', 0, [12.3355832, 45.4390890]], // Unverified Rialto waterfront footprint
+    ['osm-918676790-688a86f8f30d2e0f', 7, [12.322854, 45.441301]], // Ferrovia by Scalzi
+    ['osm-19269730-d1f9d46499b7d838', 7, [12.3286522, 45.4316449]], // Accademia east
+    ['osm-19269730-a80af33be9cb7afb', 7, [12.3284779, 45.4317483]], // Accademia west
+  ]
+  const tiles = new Map()
+  const roofChunks = new Map()
+  const roofRoot = new URL('../public/roofscape/', import.meta.url)
+  const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('index.json', roofRoot), 'utf8'))
+  const mercatorOrigin = maplibregl.MercatorCoordinate.fromLngLat(origin)
+  const scale = mercatorOrigin.meterInMercatorCoordinateUnits()
+
+  for (const [id, first, coordinate] of platforms) {
+    const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
+    const zoom = 16
+    const x = Math.floor(point.x * 2 ** zoom)
+    const y = Math.floor(point.y * 2 ** zoom)
+    const path = `../public/city/tiles/${zoom}/${x}/${y}.pbf`
+    if (!tiles.has(path)) {
+      const bytes = readFileSync(new URL(path, import.meta.url))
+      tiles.set(path, new VectorTile(new Pbf(Uint8Array.from(bytes))).layers.buildings)
+    }
+    const layer = tiles.get(path)
+    const walls = new Set()
+    for (let i = 0; i < layer.length; i++) {
+      const feature = layer.feature(i)
+      const props = feature.properties
+      if (props.building_id !== id || props.tier !== 'wall') continue
+      const { geometry } = feature.toGeoJSON(x, y, zoom)
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+      if (polygons.some(([outline, ...holes]) => insideRing(coordinate, outline) &&
+          !holes.some(hole => insideRing(coordinate, hole)))) {
+        for (let n = props.first; n <= props.last; n++) walls.add(n)
+      }
+    }
+
+    // Roof chunks group quantized triangles by edition and tone, with no footprint IDs.
+    const roofX = (point.x - mercatorOrigin.x) / scale
+    const roofY = (mercatorOrigin.y - point.y) / scale
+    const roofs = new Set()
+    for (const [chunk, cx, cy, west, south, east, north] of chunks) {
+      if (roofX < west || roofX > east || roofY < south || roofY > north) continue
+      if (!roofChunks.has(chunk)) {
+        const bytes = readFileSync(new URL(chunk + '.json.gz', roofRoot))
+        roofChunks.set(chunk, JSON.parse(gunzipSync(bytes)))
+      }
+      const px = (roofX - cx) * quantization
+      const py = (roofY - cy) * quantization
+      for (const [roofFirst, roofLast, , faces] of roofChunks.get(chunk)) {
+        for (let i = 0; i < faces.length; i += 9) {
+          const [ax, ay, , bx, by, , dx, dy] = faces.slice(i, i + 8)
+          if (px < Math.min(ax, bx, dx) || px > Math.max(ax, bx, dx) ||
+              py < Math.min(ay, by, dy) || py > Math.max(ay, by, dy)) continue
+          const a = [ax, ay]
+          if (!insideRing([px, py], [a, [bx, by], [dx, dy], a])) continue
+          for (let n = roofFirst; n <= roofLast; n++) roofs.add(n)
+          break
+        }
+      }
+    }
+    const expected = new Set(Array.from({ length: 8 - first }, (_, n) => first + n))
+    assert.deepEqual(walls, expected, `Wall editions for ${id}`)
+    assert.deepEqual(roofs, expected, `Roof editions for ${id}`)
+  }
+})
+
+test('the open Rio di San Leonardo joins the Cannaregio Canal only in the first two editions', () => {
+  const cityPath = new URL('../public/city/revisions.geojson', import.meta.url)
+  const { features: revisions } = JSON.parse(readFileSync(cityPath, 'utf8'))
+  const rio = revisions.find(feature => feature.properties.id === 'rio-de-san-leonardo')
+  const street = revisions.find(feature => feature.properties.id === 'rio-terra-san-leonardo')
+  assert.deepEqual(rio.properties, { id: 'rio-de-san-leonardo', kind: 'water', first: 0, last: 1 })
+  assert.deepEqual([street.properties.first, street.properties.last], [2, 7])
+
+  const modernPath = new URL('../public/modern/14/8752/5865.pbf', import.meta.url)
+  const water = new VectorTile(new Pbf(Uint8Array.from(readFileSync(modernPath)))).layers.water
+  const canal = Array.from({ length: water.length }, (_, index) => water.feature(index))
+    .find(feature => feature.id === 1773621192)
+  const canalGeometry = canal.toGeoJSON(8752, 5865, 14).geometry
+  const covers = (point, geometry) => {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    return polygons.some(([outline, ...holes]) => insideRing(point, outline) && !holes.some(hole => insideRing(point, hole)))
+  }
+
+  // Check across the width of the open cap in the larger canal, and across
+  // the former land strip on the way to the main canal.
+  const join = [[12.3255214, 45.4437846], [12.3255101, 45.4437495], [12.3254989, 45.4437143]]
+  const cut = [[12.3257088, 45.443755], [12.3256975, 45.4437199], [12.3256863, 45.4436847]]
+  assert.ok(join.every(point => covers(point, canalGeometry) && covers(point, rio.geometry)))
+  assert.ok(cut.every(point => covers(point, rio.geometry) && !covers(point, canalGeometry)))
+  const banks = [[12.3257158, 45.443777], [12.3256793, 45.4436627]]
+  assert.ok(banks.every(point => !covers(point, rio.geometry)))
+
+  const tilePath = new URL('../public/city/tiles/16/35011/23460.pbf', import.meta.url)
+  const volumes = new VectorTile(new Pbf(Uint8Array.from(readFileSync(tilePath)))).layers.buildings
+  for (let index = 0; index < volumes.length; index += 1) {
+    const volume = volumes.feature(index)
+    if (volume.properties.first > 1) continue
+    const { geometry } = volume.toGeoJSON(35011, 23460, 16)
+    assert.ok(cut.every(point => !covers(point, geometry)), volume.properties.building_id)
+  }
+})
+
+test('Pescheria uses a flat period projection and only introduces the two market volumes in 1913', () => {
+  const canopyId = 'san-polo-pescaria-iron-canopy-1886'
+  const campoId = 'san-polo-pescaria-cleared-campo-1913'
+  const loggiaId = 'san-polo-pescaria-wholesale-loggia-1913'
+  const stalonId = 'san-polo-pescaria-stalon-1913'
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const surfaces = features.filter(({ properties }) => [canopyId, campoId].includes(properties.id))
+  assert.deepEqual(surfaces.map(({ properties }) => properties), [
+    { id: canopyId, kind: 'canopy-projection', first: 4, last: 4 },
+    { id: campoId, kind: 'land', first: 5, last: 5 },
+  ])
+  const x = 35013
+  const y = 23461
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(
+    new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url),
+  )))).layers.buildings
+  const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+  const market = records.map(record => record.properties)
+    .filter(properties => properties.building_id.startsWith('san-polo-pescaria-'))
+  assert.deepEqual(new Set(market.map(({ building_id }) => building_id)), new Set([loggiaId, stalonId]))
+  for (const { tier, height, first, last, building_id, roof_grade } of market) {
+    assert.equal(first, 5)
+    assert.equal(last, 5)
+    if (tier === 'wall') assert.equal(height, 12)
+    assert.equal(roof_grade, building_id === loggiaId ? 'B' : 'C')
+  }
+
+  const wallsAt = (point, edition) => records.filter(record => {
+    const { tier, first, last } = record.properties
+    if (tier !== 'wall' || edition < first || edition > last) return false
+    const { geometry } = record.toGeoJSON(x, y, 16)
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    return polygons.some(([outline, ...holes]) => insideRing(point, outline) &&
+      !holes.some(hole => insideRing(point, hole)))
+  }).map(record => record.properties.building_id)
+  const openGround = [12.33441, 45.43975]
+  const loggia = [12.33408, 45.43986]
+  const stalon = [12.33381, 45.43965]
+  const nearbyBuilding = [12.33345, 45.43948]
+  assert.deepEqual(wallsAt(openGround, 4), [])
+  assert.deepEqual(wallsAt(openGround, 5), [])
+  assert.deepEqual(wallsAt(loggia, 4), [])
+  assert.deepEqual(wallsAt(loggia, 5), [loggiaId])
+  assert.deepEqual(wallsAt(stalon, 4), ['osm-19269730-14165384c0729b4b'])
+  assert.deepEqual(wallsAt(stalon, 5), [stalonId])
+  for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['osm-18041640-00867737931da28c'])
 })

@@ -4,7 +4,7 @@ import surveys from '../data/surveys.json' with { type: 'json' }
 test('a missing city tile reports the failure and allows recovery', async ({ page }) => {
   const tiles = '**/city/tiles/**/*.pbf'
   await page.route(tiles, route => route.fulfill({ status: 503, body: 'unavailable' }))
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   await expect(page.locator('#map-status')).toContainText('3D scene could not load')
   await page.unroute(tiles)
   await page.getByRole('button', { name: 'Retry', exact: true }).click()
@@ -19,7 +19,7 @@ test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from 
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text())
   })
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const city = page.locator('#geography')
   await expect(page.locator('#date')).toHaveValue('1500')
   await expect(page.getByRole('button', { name: '3D city', exact: true })).toHaveAttribute('aria-pressed', 'true')
@@ -52,7 +52,7 @@ for (const asset of ['index.json', '*.json.gz']) {
   test(`a missing roof asset (${asset}) offers a working retry`, async ({ page }) => {
     const pattern = '**/roofscape/' + asset
     await page.route(pattern, route => route.fulfill({ status: 503 }))
-    await page.goto('/')
+    await page.goto('/?era=1500&view=3d')
     await expect(page.locator('#map-status')).toContainText('3D scene could not load')
     await page.unroute(pattern)
     const recovered = page.waitForResponse(r => r.url().includes('/roofscape/') && r.url().endsWith('.gz') && r.ok())
@@ -77,7 +77,7 @@ test('a survey source is accessible when WebGL is unavailable at startup', async
 test('a lost city context permits date changes, retry and the original woodcut', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const city = page.locator('#geography')
   const status = page.locator('#map-status')
   async function loseContext() {
@@ -105,7 +105,7 @@ test('a lost city context permits date changes, retry and the original woodcut',
 })
 
 test('context loss during an edition change restores the new city', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?era=1500&view=3d')
   const city = page.locator('#geography')
   await expect(city).toHaveAttribute('aria-busy', 'false')
   const context = await page.evaluateHandle(() => {
@@ -208,16 +208,51 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   expect(params.get('cam')).toBe(camera)
 })
 
-test('the districts sharing Rialto can inspect both banks from the same camera', async ({page}) => {
+test('opens the published 1997 west port mole tracing on either side of the model boundary', async ({ page }) => {
+  const map = page.locator('#geography')
+  const canvas = map.locator('canvas').first()
+  for (const lng of ['12.30601', '12.30590']) {
+    await test.step(lng, async () => {
+      await page.goto('/?era=1997&view=3d&inspect=tracings&cam=' + lng + ',45.43610,17.4,0,0')
+      await expect(map).toHaveAttribute('aria-busy', 'false')
+      const { width, height } = await canvas.boundingBox()
+      await canvas.click({ position: { x: width / 2, y: height / 2 } })
+      await expect(page.getByRole('dialog')).toContainText('1997 / santa-croce-maritime-west-mole-1997')
+    })
+  }
+})
+
+test('Accademia has two district approaches and Rialto has a shared landmark route', async ({page}) => {
   await page.goto('/?era=1846&view=3d')
+  const inspect = page.locator('[data-review]')
+  const city = page.locator('#geography')
   async function boundary(area) {
-    await page.locator('[data-review]').click()
-    await page.getByText('District coverage ·', {exact:false}).first().click()
+    await inspect.click()
+    await page.locator('#district-coverage summary').first().click()
     await page.locator('[data-district="' + area + '"][data-approach="boundary"]').click()
-    await expect(page.locator('#geography')).toHaveAttribute('aria-busy','false')
+    await expect(city).toHaveAttribute('aria-busy','false')
+    return new URL(page.url()).searchParams
+  }
+  async function rialtoRoute() {
+    await inspect.click()
+    await page.locator('#route-form select').selectOption('ponte-di-rialto')
+    await page.locator('#route-form button').click()
+    await expect(city).toHaveAttribute('aria-busy','false')
     return new URL(page.url()).searchParams.get('cam')
   }
-  const west = await boundary('san-polo')
-  await page.locator('#date').selectOption('c1729')
-  expect(await boundary('san-marco')).toBe(west)
+
+  const sanPolo = await boundary('san-polo')
+  expect(sanPolo.get('place')).toBe('ponte-di-rialto')
+  const sharedRialto = await rialtoRoute()
+  const sanMarco = await boundary('san-marco')
+  expect(sanMarco.get('place')).toBe('ponte-dell-accademia')
+  expect(await rialtoRoute()).toBe(sharedRialto)
+  const dorsoduro = await boundary('dorsoduro')
+  expect(dorsoduro.get('place')).toBe('ponte-dell-accademia')
+  expect(sanMarco.get('cam')).not.toBe(dorsoduro.get('cam'))
+
+  await page.locator('#date').selectOption('today')
+  expect((await boundary('san-marco')).get('cam')).toBe(sanMarco.get('cam'))
+  expect((await boundary('dorsoduro')).get('cam')).toBe(dorsoduro.get('cam'))
+  await expect(page.locator('#map-status')).toBeHidden()
 })

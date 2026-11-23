@@ -83,6 +83,41 @@ test('revision evidence matches the published geometry and period windows', () =
   }
 })
 
+test('Accademia platform decks are scoped and sourced as an approximate Today surface', () => {
+  const id = 'accademia-platform-connections'
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const { geometry, properties } = features.find(feature => feature.properties.id === id)
+  assert.equal(geometry.type, 'Polygon')
+  assert.deepEqual(properties, { id, kind: 'deck', first: 7, last: 7 })
+  for (const eraId of ['1913', '1997', 'today']) {
+    const record = featureEvidence(eraId, id)
+    const active = eraId === 'today'
+    assert.equal(record.state, active ? 'present' : 'outside-edition')
+    assert.equal(auditPlan({ eraId, area: 'dorsoduro', run: 'decks', ordinaryIds: [] }).mandatory.includes(id), active)
+  }
+  const evidence = featureEvidence('today', id)
+  assert.deepEqual(Object.values(evidence.attributes).map(attribute => attribute.grade), ['C', 'C', 'D', 'D', 'C', 'C'])
+  assert.deepEqual(evidence.sourceIds.map(sourceId => evidenceSources[sourceId].url), [
+    'https://www.openstreetmap.org/way/136340702/history/5',
+    'https://www.openstreetmap.org/way/352859826/history/4',
+    'https://www.openstreetmap.org/way/352859828/history/4',
+    'https://www.openstreetmap.org/way/1136290702/history/1',
+  ])
+})
+
+test('each modeled fish-market feature keeps its dated trace grades and mandatory review', () => {
+  const packet = JSON.parse(readFileSync(new URL('../data/district-work/san-polo-market-1886-1913.json', import.meta.url), 'utf8'))
+  for (const { properties: { id, first, grades, sourceIds } } of packet.features) {
+    for (const [index, era] of evidenceEditionIds.entries()) {
+      const plan = auditPlan({ eraId: era, area: packet.area, run: 'market', ordinaryIds: [] })
+      assert.equal(plan.mandatory.includes(id), index === first, id)
+    }
+    const record = featureEvidence(evidenceEditionIds[first], id)
+    assert.deepEqual(record.sourceIds, sourceIds)
+    for (const attribute of evidenceAttributes) assert.equal(record.attributes[attribute].grade, grades[attribute])
+  }
+})
+
 test('audit draw is stable across inventory order, records required changes and samples afresh by run', () => {
   const ordinaryIds = Array.from({ length: 700 }, (_, index) => `building-${index}`)
   const settings = { area: 'Dorsoduro', eraId: '1846', run: 'candidate-1', ordinaryIds }
@@ -116,4 +151,19 @@ test('sheet residuals use separate check points and report the nearest-rank p90 
   assert.equal(result.p90Meters, 8)
   assert.equal(result.status, 'outside-target')
   assert.throws(() => sheetResiduals({ sheetId: 'synthetic test', fitIds, checkPoints: [{ ...checkPoints[0], id: fitIds[0] }] }), /non-independent/)
+})
+
+test('the two Riva piers cite their mosaic crop and distinguish nearby flight dates from site dates', () => {
+  for (const [id, distance] of [['osm-19269730-0d122d1c31d0507a', 78], ['osm-1388002230-a86c8f2c25ac6043', 10]]) {
+    const pier = featureEvidence('1997', id)
+    assert.ok(pier.note.en.includes(distance + ' m'))
+    assert.ok(pier.note.it.includes(distance + ' m'))
+    assert.match(pier.note.en, /frame at this pier is unverified/)
+    assert.match(pier.note.it, /fotogramma in corrispondenza del pontile resta da verificare/)
+    const urls = pier.attributes.date.sourceIds.map(key => new URL(evidenceSources[key].url))
+    const crop = urls.find(url => url.searchParams.get('request') === 'GetMap')
+    assert.equal(crop?.searchParams.get('layers'), 'OI.ORTOIMMAGINI.1994.32')
+    assert.equal(crop.searchParams.get('bbox'), '12.3414978,45.4289550,12.3493127,45.4339905')
+    assert.ok(urls.some(url => url.hostname === 'www.openstreetmap.org'))
+  }
 })

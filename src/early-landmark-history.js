@@ -1,0 +1,105 @@
+import { earlyEditionIds } from './early-editions.js'
+
+const bi = (en, it) => Object.freeze({ en, it })
+const reference = (en, it, url) => Object.freeze({ title: bi(en, it), url })
+const rialto = reference('Giovanni Malgarotto · The Rialto bridge', 'Giovanni Malgarotto · Il ponte di Rialto', 'https://www.conoscerevenezia.it/?p=22584')
+const dorigo = reference('Wladimiro Dorigo · Medieval buildings', 'Wladimiro Dorigo · Gli edifici medievali', 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/')
+const accademia = reference('Rosaria Revellini · Accademia bridge', 'Rosaria Revellini · Ponte dell’Accademia', 'https://air.iuav.it/handle/11578/275735')
+const campanile = reference('Procuratoria di San Marco · The bell tower', 'Procuratoria di San Marco · Il campanile', 'https://www.basilicasanmarco.it/basilica/campanile-2/')
+const salute = reference('Basilica della Salute · History of the basilica', 'Basilica della Salute · La storia della basilica', 'https://basilicasalutevenezia.it/la-basilica/')
+const sanStae = reference('Canal Grande di Venezia · San Stae church', 'Canal Grande di Venezia · Chiesa di San Stae', 'https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/71-chiesa-di-san-stae')
+const guglie = reference('Giuseppe Tassini · Cannaregio bridge', 'Giuseppe Tassini · Ponte di Cannaregio', 'https://www.conoscerevenezia.it/?p=37190')
+const arsenalRecords = reference('Archivio di Stato di Venezia · Commemoriali II, acts 1, 454, 462–463', 'Archivio di Stato di Venezia · Commemoriali II, atti 1, 454, 462–463', 'https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i')
+const arsenalGate = reference('Giuseppe Tassini · The Arsenale land portal', 'Giuseppe Tassini · Porta monumentale dell’Arsenale', 'https://www.conoscerevenezia.it/?p=36418')
+const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
+
+const before1200 = ['421', 'c540', 'c700', 'c840']
+const medieval = ['c1200', 'c1346']
+
+/** @param {'absent' | 'present' | 'unresolved'} state */
+function phase(eraIds, state, label, note, ...sources) {
+  return { eraIds, state, label, note, sources: Object.freeze(sources) }
+}
+
+const histories = {
+  'ponte-di-rialto': [
+    phase(before1200, 'absent', bi('Before the first documented crossing', 'Prima del primo attraversamento documentato'),
+      bi('The accounts place the first bridge in the late twelfth century. The early anchor locates the future crossing in a changing tidal landscape. The chronology leaves the width and form of the earlier channel uncertain.',
+        'Le fonti collocano il primo ponte alla fine del XII secolo. Il punto individua il sito del futuro attraversamento in un paesaggio soggetto alle maree. Larghezza e forma del canale precedente restano incerte.'), rialto, dorigo),
+    phase(['c1200'], 'present', bi('Early crossing on boats', 'Primo passaggio su barche'),
+      bi('Malgarotto dates the first crossing to 1173, while Dorigo places it around 1180. The use of piles and the deck’s dimensions remain uncertain. The scene shows a schematic low deck.',
+        'Malgarotto data il primo passaggio al 1173, mentre Dorigo lo colloca intorno al 1180. Restano incerti l’uso di pali e le dimensioni dell’impalcato. La scena mostra un impalcato basso e schematico.'), rialto, dorigo),
+    phase(['c1346'], 'present', bi('Timber bridge on piles', 'Ponte di legno su pali'),
+      bi('Malgarotto cites the 1255 rebuild on piles and records damage in 1310. The scene estimates the deck and movable centre. The bridge’s width, height and condition around 1346 remain uncertain.',
+        'Malgarotto cita la ricostruzione su pali del 1255 e ricorda i danni del 1310. La scena propone impalcati e parte mobile. Larghezza, altezza e stato del ponte intorno al 1346 restano incerti.'), rialto, dorigo),
+  ],
+  'ponte-dell-accademia': [
+    phase(earlyEditionIds, 'absent', bi('Before the Accademia bridge', 'Prima del ponte dell’Accademia'),
+      bi('Revellini dates the first bridge here, Neville’s iron Ponte della Carità, to 1854. The historical location marks the later crossing. Earlier bank lines and any local landing structures are uncertain.',
+        'Revellini data al 1854 il primo ponte in questo punto, il ponte in ferro della Carità di Neville. Il punto indica il sito dell’attraversamento successivo. Restano incerte le rive precedenti e le eventuali strutture di approdo.'), accademia),
+  ],
+  'campanile-di-san-marco': [
+    phase(before1200, 'absent', bi('Before the documented watchtower', 'Prima della torre di guardia documentata'),
+      bi('The Procuratoria dates the order for a watchtower to 888 and the start of work above the foundations to 939–942. The earlier editions predate that tower. The c. 840 ducal complex has its own evidence and disputed layout.',
+        'La Procuratoria data all’888 l’ordine di costruire una torre di guardia e al 939–942 l’avvio dei lavori in elevazione. Le edizioni precedono quella torre. Per il complesso ducale dell’840 circa valgono altre testimonianze e la sua pianta è discussa.'), campanile),
+    phase(medieval, 'present', bi('Medieval campanile with a spire', 'Campanile medievale con cuspide'),
+      bi('The Procuratoria dates the raising of the shaft to 1148–1156 and the belfry and spire to 1156–1172. These dates support the spired tower in both medieval editions. Its total medieval height and the precise profile of the spire remain uncertain.',
+        'La Procuratoria data il rialzo della canna al 1148–1156 e la cella campanaria e la cuspide al 1156–1172. Queste date attestano il campanile con cuspide in entrambe le edizioni medievali. Restano incerti l’altezza complessiva e il profilo preciso della cuspide medievale.'), campanile),
+  ],
+  'santa-maria-della-salute': [
+    phase(before1200, 'absent', bi('Before the votive church', 'Prima della chiesa votiva'),
+      bi('The basilica records the 1630 plague vow and the laying of the first stone in 1631. The early scenes predate the church. The reconstructed lagoon margin gives an approximate setting for its future site.',
+        'La basilica ricorda il voto del 1630 durante la peste e la posa della prima pietra nel 1631. Le scene precedono la chiesa. Il margine lagunare ricostruito indica il contesto approssimativo del suo futuro sito.'), salute),
+    phase(medieval, 'absent', bi('Waterfront before the Salute', 'Fronte d’acqua prima della Salute'),
+      bi('The votive church belongs to the seventeenth century. The medieval scene treats the nearby Punta della Trinità as waterfront context. The outlines of individual medieval buildings at the church site are unresolved.',
+        'La chiesa votiva risale al XVII secolo. La scena medievale mostra il contesto della riva presso Punta della Trinità. Restano ignote le sagome dei singoli edifici medievali sul sito della chiesa.'), salute, dorigo),
+  ],
+  'san-stae': [
+    phase(before1200, 'unresolved', bi('Church site before the first certain record', 'Sito della chiesa prima della prima attestazione certa'),
+      bi('The published account gives 1127 as the first certain mention of the church. Its foundation date and what occupied the site in this edition remain unresolved.',
+        'La storia pubblicata indica il 1127 come prima attestazione certa della chiesa. Restano ignoti la data di fondazione e l’assetto del sito al tempo di questa edizione.'), sanStae),
+    phase(['c1200'], 'present', bi('Earlier church of San Stae', 'Chiesa precedente di San Stae'),
+      bi('San Stae is attested in 1127 as a church dependent on San Pietro. The medieval church’s plan, elevations and tower position remain uncertain.',
+        'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Restano incerti la pianta, gli alzati e la posizione del campanile medievale.'), sanStae),
+    phase(['c1346'], 'present', bi('Medieval collegiate church', 'Collegiata medievale'),
+      bi('San Stae is recorded as a collegiate church in 1331. Its medieval form remains uncertain. The present canal façade follows Rossi’s design of 1709.',
+        'San Stae è ricordata come collegiata nel 1331. La sua forma medievale resta incerta. La facciata odierna sul canale segue il progetto di Rossi del 1709.'), sanStae),
+  ],
+  'ponte-delle-guglie': [
+    phase([...before1200, 'c1200'], 'absent', bi('Before the recorded timber crossing', 'Prima del ponte ligneo attestato'),
+      bi('Tassini cites a chronicler for the timber bridge in 1285. This edition predates that recorded crossing. The earlier bank lines and landing positions are uncertain.',
+        'Tassini cita un cronista per il ponte di legno del 1285. L’edizione precede quell’attraversamento attestato. Restano incerte le rive precedenti e la posizione degli approdi.'), guglie),
+    phase(['c1346'], 'present', bi('Timber predecessor of the Guglie', 'Ponte ligneo precedente alle Guglie'),
+      bi('The timber crossing is dated to 1285 in the published account. The medieval scene uses a schematic narrow deck. Its span, clearances and approach details remain uncertain.',
+        'La fonte pubblicata data l’attraversamento ligneo al 1285. La scena medievale mostra un impalcato stretto e schematico. Restano incerte la luce, l’altezza libera e la forma degli accessi.'), guglie),
+  ],
+  arsenale: [
+    phase(before1200, 'absent', bi('Before the documented state shipyard', 'Prima del cantiere di Stato documentato'),
+      bi('Dorigo places the early state shipyard in the twelfth century. The earlier editions predate that yard and the later monumental gateways. The local shore and any earlier uses remain uncertain.',
+        'Dorigo colloca il primo cantiere di Stato nel XII secolo. Le edizioni precedono quel cantiere e gli ingressi monumentali successivi. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),
+    phase(['c1200'], 'present', bi('Early state shipyard and water entrance', 'Primo cantiere di Stato e ingresso d’acqua'),
+      bi('An act of 1220 names the adjacent arsena. The scene follows Dorigo in placing the old yard and its water access around 1200. Their outlines are schematic. The Porta Magna dates to about 1460.',
+        'Un atto del 1220 cita l’arsena confinante. Seguendo Dorigo, la scena colloca il cantiere antico e il suo ingresso d’acqua intorno al 1200. Le sagome sono schematiche. La Porta Magna risale al 1460 circa.'), arsenalRecords, dorigo, arsenalGate),
+    phase(['c1346'], 'present', bi('Expanded shipyard before the Porta Magna', 'Cantiere ampliato prima della Porta Magna'),
+      bi('Acts of 1325–1326 document acquisition for the Arsenale Nuovo. The scene shows the two basins schematically. The medieval gateway elevations remain uncertain, and the monumental land portal dates to about 1460.',
+        'Gli atti del 1325–1326 documentano le acquisizioni per l’Arsenale Nuovo. La scena mostra i due bacini in forma schematica. Restano incerti gli alzati medievali degli ingressi. Il portale monumentale di terra risale al 1460 circa.'), arsenalRecords, dorigo, arsenalGate),
+  ],
+  'il-redentore': [
+    phase(before1200, 'absent', bi('Before the Palladian church', 'Prima della chiesa palladiana'),
+      bi('The Palladio Museum dates the design to 1576 and the first stone to May 1577. The earlier scene shows the estimated lagoon and island margin at the future church site.',
+        'Il Palladio Museum data il progetto al 1576 e la prima pietra al maggio 1577. La scena precedente mostra la laguna e il margine ipotetico dell’isola presso il futuro sito della chiesa.'), redentore),
+    phase(medieval, 'absent', bi('Giudecca waterfront before the Redentore', 'Riva della Giudecca prima del Redentore'),
+      bi('The Palladian church was begun in 1577. The medieval scene shows schematic settlement along the Giudecca ridge. The exact medieval shoreline and fabric at the future church are uncertain.',
+        'La chiesa palladiana fu iniziata nel 1577. La scena medievale mostra in forma schematica l’abitato sul dosso della Giudecca. Restano incerti la linea di riva e il tessuto edilizio medievale sul futuro sito della chiesa.'), redentore, dorigo),
+  ],
+}
+
+export const earlyLandmarkHistory = Object.freeze(Object.entries(histories).flatMap(([siteId, phases]) =>
+  phases.flatMap(({ eraIds, state, label, note, sources }) =>
+    eraIds.map(eraId => Object.freeze({ eraId, siteId, state, label, note, sources })),
+  ),
+))
+
+export function earlyLandmarksForEra(eraId) {
+  return Object.freeze(earlyLandmarkHistory.filter(record => record.eraId === eraId))
+}
