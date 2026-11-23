@@ -231,6 +231,18 @@ build_masks.extend([
 # The pinned extract can group multiple buildings under a vector tile source ID.
 # Match the exact footprint digest. Edition 6 keeps schematic 1997 structures
 # where near-period imagery supports them or the placement remains uncertain.
+# The Libreria Sansoviniana was begun in 1537. The earlier shops and inns at
+# this site are documented, but their individual outlines are unresolved.
+marciana_footprints = {
+    'osm-2063332422-12c3c1843ab03ac1',
+    'osm-2063332422-cf0164ae50bc9d32',
+    'osm-19270230-aaa9b8a3e0f98a0f',
+    'osm-23733090-6e7ebeb90ce0b4c2',
+    'osm-4310036220-7d6cd0d7228a44fc',
+    'osm-4316137040-7f2229aeb077a9ba',
+    'osm-8108088212-fff9be87f88c691c',
+}
+
 ferry_platform_first_editions = {
     'osm-19269730-ac5ce62d3d4976ef': 6,  # Arsenale "A", way 175653199
     'osm-19269730-c992c2096dbeea14': 7,  # Arsenale "B", way 138802643
@@ -454,7 +466,7 @@ def extract_buildings(extract):
             listed = record.get('height', 0)
             height = round(min(38, listed if listed >= 5 else inferred), 1)
             runs = []
-            first_edition = ferry_platform_first_editions.get(building_id, 0)
+            first_edition = 1 if building_id in marciana_footprints else ferry_platform_first_editions.get(building_id, 0)
             for edition, mask in enumerate(masks[first_edition:], start=first_edition):
                 fragment = footprint.difference(mask)
                 if edition == 7:
