@@ -223,6 +223,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}
+    ${feature?.note ? `<p>${h(feature.note[locale])}</p>` : ''}
     ${rivoalto421 ? `<p>${h(t.rivoalto421.terrainDate)}</p>
       ${feature.grades.position === 'D' ? `<p>${h(t.rivoalto421.channel)}</p>` : ''}
       ${rivoalto421Notes(locale)}` : ''}
