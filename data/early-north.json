@@ -24,22 +24,34 @@
     "altinum-late-church": {
       "title": "Calaon and Possenti, 2025–2026 Altino excavation findings reported by Archeomedia",
       "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
-      "rights": "Excavation team findings cited in a published report. Used for location description, dimensions and chronology."
+      "rights": {
+        "en": "Excavation team findings cited in a published report. Used for location description, dimensions and chronology.",
+        "it": "Risultati del gruppo di scavo citati in un resoconto pubblicato. Fonte per la descrizione del luogo, le dimensioni e la cronologia."
+      }
     },
     "aquileia-early-halls": {
       "title": "Sergio Tavano, La basilica patriarcale, pp. 195–196",
       "url": "https://openstarts.units.it/server/api/core/bitstreams/3ddaefb4-3cc5-43f8-b2b1-89afdc36c453/content",
-      "rights": "Cited for the stated dimensions and roof supports of the Aquileia halls."
+      "rights": {
+        "en": "Cited for the stated dimensions and roof supports of the Aquileia halls.",
+        "it": "Fonte per le dimensioni riportate e per i sostegni della copertura delle aule di Aquileia."
+      }
     },
     "aquileia-timber-roof": {
       "title": "Sara Favero, I mosaici teodoriani della Basilica di Aquileia, p. 19, citing Novello et al. 2013, p. 146",
       "url": "https://thesis.unipd.it/handle/20.500.12608/90695",
-      "rights": "Cited for the published timber-truss interpretation and reconstructed height range."
+      "rights": {
+        "en": "Cited for the published timber-truss interpretation and reconstructed height range.",
+        "it": "Fonte per l’interpretazione pubblicata della copertura a capriate lignee e per l’intervallo di altezze ricostruito."
+      }
     },
     "porec-exterior-gable": {
       "title": "Aquamunda, Exterior gable of the Euphrasian Basilica, Poreč (2025)",
       "url": "https://commons.wikimedia.org/wiki/File:2025_Atrium_Euphrasius-Basilika.jpg",
-      "rights": "CC BY 4.0 photograph. Cited as a comparison for the visible gable form. The atlas uses independently authored geometry.",
+      "rights": {
+        "en": "CC BY 4.0 photograph. Cited as a comparison for the visible gable form. The atlas uses independently authored geometry.",
+        "it": "Fotografia con licenza CC BY 4.0, citata come confronto per la forma visibile del frontone. La geometria dell’atlante è stata realizzata autonomamente."
+      },
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     "altinum-campo-rialto": {
@@ -50,7 +62,10 @@
     "osm-altino": {
       "title": "OpenStreetMap, waterways and roads at Altino",
       "url": "https://www.openstreetmap.org/#map=15/45.5464/12.3989",
-      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern orientation for the Altinum overview and an approximate road tie at Via Sant’Eliodoro (way 1518645681).",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern orientation for the Altinum overview and an approximate road tie at Via Sant’Eliodoro (way 1518645681).",
+        "it": "© OpenStreetMap contributors, ODbL 1.0. Riferimenti attuali per orientarsi nella vista d’insieme di Altino e per localizzare approssimativamente via Sant’Eliodoro (way 1518645681)."
+      },
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "housley-2004": {
@@ -67,6 +82,14 @@
       "title": "Torcello Scavata. Patrimonio Condiviso 2 (2014), §§ 2.3.2.4–5, pp. 57–60",
       "url": "https://iris.unive.it/handle/10278/43962",
       "rights": "Regione Veneto excavation report. Used for observed dimensions and stratigraphic phasing."
+    },
+    "torcello-classe-warehouse-comparison": {
+      "title": "Calaon, Torcello Scavata 2 (2014), § 4.1, pp. 214–215 and fig. 2.2, p. 221",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Cited for the comparison with Warehouse 17 at Classe. Reconstruction by G. Albertini, credited to Augenti and Cirelli (2010), p. 613. Figure reuse rights unverified.",
+        "it": "Citato per il confronto con il magazzino 17 di Classe. Ricostruzione di G. Albertini, attribuita ad Augenti e Cirelli (2010), p. 613. Diritti di riuso della figura da verificare."
+      }
     },
     "torcello-warehouse-context": {
       "title": "Maltauro, Venetian Epigraphic Landscape (2022), pp. 22–24 and fig. 11",
@@ -796,8 +819,8 @@
           "it": "Torcello · Magazzino portuale"
         },
         "note": {
-          "en": "Excavation exposed about 3 m of foundation and a plinth with a base about 0.8 × 0.8 m. The reused-brick warehouse may date from the sixth century and was used into the later seventh. The 25 × 11 m plan, position and height are inferred.",
-          "it": "Lo scavo ha messo in luce circa 3 m di fondazione e un plinto con base di circa 0,8 × 0,8 m. Il magazzino in laterizi di reimpiego potrebbe risalire al VI secolo e fu usato fino alla seconda metà del VII. Pianta di 25 × 11 m, collocazione e altezza sono ipotetiche."
+          "en": "Excavation exposed about 3 m of foundation and a plinth with a base about 0.8 × 0.8 m. The reused-brick warehouse may date from the sixth century and was used into the later seventh. The 25 × 11 m plan and position are inferred. The model uses an illustrative single-storey height of 4 m. Calaon compares the warehouse with Warehouse 17 at Classe, whose published reconstruction shows a two-pitched main roof and a lower covered loading frontage. The form and dimensions of the Torcello roof remain unresolved.",
+          "it": "Lo scavo ha messo in luce circa 3 m di fondazione e un plinto con base di circa 0,8 × 0,8 m. Il magazzino in laterizi di reimpiego potrebbe risalire al VI secolo e fu usato fino alla seconda metà del VII. La pianta di 25 × 11 m e la posizione sono ipotetiche. Il modello rappresenta un solo piano con un’altezza indicativa di 4 m. Calaon propone un confronto con il magazzino 17 di Classe, la cui ricostruzione pubblicata mostra un tetto principale a due falde e una copertura più bassa sul fronte di carico. La forma e le dimensioni della copertura a Torcello restano incerte."
         },
         "grades": {
           "position": "C",
@@ -809,6 +832,7 @@
         },
         "sourceIds": [
           "torcello-scavata-area-5000",
+          "torcello-classe-warehouse-comparison",
           "calaon-2019",
           "calaon-2021",
           "torcello-warehouse-context",
