@@ -104,6 +104,29 @@ export const productionAreas = {
   giudecca: { name: 'Giudecca', extent: bi('Giudecca, including Sacca Fisola and Sacca San Biagio where present.', 'Giudecca, comprese Sacca Fisola e Sacca San Biagio dove presenti.'), check: bi('Check early reclamation at Sacca Fisola and separate the small historical patches from the later housing island.', 'Verificare le prime bonifiche a Sacca Fisola e distinguere i lembi storici dalla successiva isola residenziale.') },
 }
 
+const datedCoverageGaps = {
+  'dorsoduro/1500': {
+    note: bi('The woodcut shows pitched roofs at Santissima Trinità, on the future Salute site. Their individual wall lines remain unresolved.',
+      'La xilografia mostra tetti a falde alla Santissima Trinità, sul futuro sito della Salute. Il tracciato dei muri dei singoli edifici resta da verificare.'),
+    sources: ['1500'],
+  },
+  'dorsoduro/c1729': {
+    note: bi('Ughi shows about 148 m of the north bank at Santa Marta. The ends of this reach leave the later Campo di Marte reclamation perimeter open.',
+      'Ughi raffigura circa 148 m della riva settentrionale di Santa Marta. Gli estremi del tratto lasciano incerto il perimetro della successiva bonifica del Campo di Marte.'),
+    sources: ['c1729', 'cadastre-1808'],
+  },
+  'santa-croce/1500': {
+    note: bi('At the mouth of Rio Marin the woodcut shows a built frontage. The hatching obscures the eastern edge of the canal at water level.',
+      'Alla foce del Rio Marin la xilografia mostra un fronte edificato. Il tratteggio rende incerto il limite orientale del rio al livello dell’acqua.'),
+    sources: ['1500'],
+  },
+  'giudecca/1997': {
+    note: bi('The architect’s pre-conversion plan shows a continuous range at the Junghans factory. The passage through buildings A2–A3 dates to the 1998–2002 conversion. The 1997 south wall and eastern junction remain unresolved.',
+      'La pianta dello stato di fatto mostra un corpo continuo alla fabbrica Junghans. Il passaggio attraverso gli edifici A2–A3 risale al recupero del 1998–2002. Restano da verificare il muro meridionale e il raccordo orientale nel 1997.'),
+    sources: ['junghans-existing-plan', 'junghans-a2-a3'],
+  },
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
@@ -133,7 +156,8 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
-    const sourceIds = [...new Set([...geometry.sourceIds,
+    const datedGap = datedCoverageGaps[areaId + '/' + eraId]
+    const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     const recorded = reviewRecords[`${areaId}/${eraId}`]
     const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
@@ -148,7 +172,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
-      gaps: [check, ordinaryNotes[index]],
+      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       review,
     }
   }))

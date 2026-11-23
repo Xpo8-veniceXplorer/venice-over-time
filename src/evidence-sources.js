@@ -105,6 +105,16 @@ export const evidenceSources = {
     acquisition: 'partial',
     limits: bilingual('Frames 127160w and 128130w provide near-date planimetric context. Confirm reuse and compare each footprint with the 1997 edition.', 'I fotogrammi 127160w e 128130w documentano il contesto planimetrico in una data vicina. Verificare il riuso e confrontare ogni sagoma con l’edizione 1997.'),
   }),
+  'junghans-existing-plan': source('Ex Junghans · stato di fatto', 'Cino Zucchi Architetti', 'PU002', 'https://www.zucchiarchitetti.com/projects/urban-design/pu002/', {
+    depiction: bilingual('Pre-conversion site plan', 'Planimetria precedente al recupero'),
+    acquisition: 'inspected',
+    limits: bilingual('Identifies the continuous industrial range. Its individual wall positions need survey controls.', 'Individua il corpo industriale continuo. La posizione dei singoli muri richiede punti di controllo topografici.'),
+  }),
+  'junghans-a2-a3': source('Ex Junghans · A2–A3', 'Cino Zucchi Architetti', 'ER007', 'https://www.zucchiarchitetti.com/projects/residential/er007/', {
+    depiction: bilingual('1998–2002 conversion', 'Recupero del 1998–2002'),
+    acquisition: 'inspected',
+    limits: bilingual('The project identifies the new passage through the former factory. The 1997 wall lines remain unresolved.', 'Il progetto documenta il nuovo passaggio aperto nella fabbrica. Il tracciato dei muri nel 1997 resta da verificare.'),
+  }),
   'arpav-ctrn-edifici': source('CTRN · Edifici', 'Regione Veneto / ARPA Veneto', 'v_edifici', 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', {
     depiction: bilingual('2007 or earlier according to the delivery plan. Individual observation dates unresolved.', '2007 o precedente secondo il piano di consegna. Date delle singole osservazioni da verificare.'),
     rights: bilingual('CC BY 3.0', 'CC BY 3.0'), acquisition: 'partial',
