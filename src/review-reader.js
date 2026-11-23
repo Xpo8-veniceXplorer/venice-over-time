@@ -7,7 +7,7 @@ import { releasePath } from './release-path.js'
 
 const words = {
   en: {
-    tracings: 'Period tracings', traceNote: 'Select a traced outline to read its dated source. The background shows modern waterways.',
+    tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
     sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
@@ -29,7 +29,7 @@ const words = {
     reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
   },
   it: {
-    tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
+    tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
     sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',

@@ -204,6 +204,7 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   expect(params.get('era')).toBe('today')
   expect(params.get('inspect')).toBeNull()
   expect(params.get('trace')).toBeNull()
+  await expect(page.locator('#regional-credit').getByRole('link', {name:'CTRN · ARPA Veneto'})).toBeVisible()
   expect(params.get('cam')).toBe(camera)
 })
 
