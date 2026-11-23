@@ -51,9 +51,9 @@ def line(points):
     return project(LineString(coords(points)))
 
 
-def feature(geometry, **properties):
+def feature(geometry, *, coordinate_decimals=6, **properties):
     geometry = mapping(transform(geometry, geographic, interleaved=False))
-    geometry = json.loads(json.dumps(geometry), parse_float=lambda value: round(float(value), 6))
+    geometry = json.loads(json.dumps(geometry), parse_float=lambda value: round(float(value), coordinate_decimals))
     return dict(type='Feature', geometry=geometry, properties=properties)
 
 
@@ -332,11 +332,11 @@ ferry_platform_first_editions = {
 }
 
 
-def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
+def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
     body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
-    buildings.append(feature(footprint, tier='wall', base=0, height=height, **body,
+    buildings.append(feature(footprint, coordinate_decimals=wall_decimals, tier='wall', base=0, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
     # Inset raised terraces suggest the roof slope and leave crisp eaves.
     cap = footprint.buffer(-min(1.1, footprint.minimum_clearance / 2)).simplify(0.28)
@@ -433,6 +433,49 @@ def survey_footprints(modern, bounds, mask):
 
 def footprint_digest(footprint):
     return sha256(footprint.normalize().wkb).hexdigest()[:16]
+
+
+def fenice_gable():
+    # La Fenice stage house: way 813451654 v1, © OpenStreetMap contributors (ODbL).
+    # Keep the four source corners. The generalized tile ID groups several parts.
+    outline = Polygon([
+        (12.3332215, 45.4335468), (12.3333804, 45.4333094),
+        (12.3331662, 45.4332539), (12.3330181, 45.4334775),
+    ])
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['last'] != 7:
+            revised.append(item)
+            continue
+        # Retire every Today tier of this local proxy. The other footprints
+        # grouped under extract ID 8134516540 still use their original geometry.
+        if props['building_id'] == 'osm-8134516540-da53e793ec184949':
+            if props['first'] < 7:
+                revised.append(dict(item, properties=dict(props, last=6)))
+            continue
+        geometry = shape(item['geometry'])
+        if not geometry.intersects(outline):
+            revised.append(item)
+            continue
+        geometry = make_valid(geometry)
+        visible = geometry.difference(outline)
+        if visible.equals(geometry):
+            revised.append(item)
+            continue
+        if props['first'] < 7:
+            revised.append(dict(item, properties=dict(props, last=6)))
+        for part in features(visible, 'Polygon'):
+            clipped = dict(item, geometry=mapping(part), properties=dict(props, first=7))
+            if props['tier'] == 'wall':
+                # Retain the original roof planes above the neighboring walls.
+                clipped['roof_outline'] = item['geometry']
+            revised.append(clipped)
+    buildings[:] = revised
+    # The mapped total is 35.6 m, including a 7.6 m rise above the eaves.
+    footprint = project(outline)
+    building(7, 7, footprint, 28, 0, 'osm-813451654', footprint.representative_point(), wall_decimals=7,
+             height_grade='D', height_source='atlas-modern-massing', gable_across_rise=7.6)
 
 
 def extract_buildings(extract):
@@ -538,6 +581,7 @@ def extract_buildings(extract):
                     if part.area >= 18:
                         building(first, last, part, height, index % 6, building_id, anchor,
                                  height_grade='D', height_source='atlas-modern-massing')
+    fenice_gable()
 
 
 def transport():

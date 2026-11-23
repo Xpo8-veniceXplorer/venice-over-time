@@ -52,6 +52,21 @@ export const evidenceSources = {
     rights: bilingual('ODbL 1.0', 'ODbL 1.0'),
     limits: bilingual('Modern cartographic reference. OSM height tags have mixed provenance and coverage.', 'Riferimento cartografico contemporaneo. Provenienza e copertura delle altezze OSM sono variabili.'),
   }),
+  'fenice-osm-way': source('OpenStreetMap · way 813451654 v1', 'OpenStreetMap contributors', '813451654 v1',
+    'https://api.openstreetmap.org/api/0.6/way/813451654/1', {
+      title: bilingual('OpenStreetMap · way 813451654 v1', 'OpenStreetMap · elemento lineare 813451654 v1'),
+      publication: bilingual('6 June 2020', '6 giugno 2020'),
+      rights: bilingual('ODbL 1.0', 'ODbL 1.0'), acquisition: 'atlas',
+      limits: bilingual('The way supplies the footprint and gable tags. The mapped heights give schematic dimensions. The height datum and independent measurements remain unverified.',
+        'L’elemento fornisce la sagoma e i tag del tetto a due falde. Le altezze cartografate forniscono dimensioni schematiche. Restano da verificare il riferimento altimetrico e le misure indipendenti.'),
+    }),
+  'fenice-agea-2012': source('AGEA 2012 orthophoto', 'MASE Geoportale Nazionale', 'OI.ORTOIMMAGINI.2012.32',
+    'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities', {
+      title: bilingual('AGEA 2012 orthophoto', 'Ortofoto AGEA 2012'),
+      depiction: bilingual('2012 campaign. The acquisition day at La Fenice remains unverified.', 'Campagna 2012. Il giorno della ripresa alla Fenice resta da verificare.'),
+      acquisition: 'inspected',
+      limits: bilingual('The image corroborates the direction of the ridge across the short axis.', 'L’immagine conferma la direzione del colmo lungo l’asse corto.'),
+    }),
   'cadastre-1808': source('Catasto napoleonico', 'Archivio di Stato di Venezia / EPFL', '10.5281/zenodo.16761169', 'https://doi.org/10.5281/zenodo.16761169', {
     depiction: bilingual('1808 cadastre', 'Catasto del 1808'),
     publication: bilingual('EPFL dataset release, 2025', 'Pubblicazione dei dati EPFL, 2025'), acquisition: 'atlas',

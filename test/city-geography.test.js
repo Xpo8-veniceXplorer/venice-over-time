@@ -188,7 +188,7 @@ test('Today retains the five San Marco dome masses and adjacent surveyed eaves',
   }
 })
 
-test('Today preserves the four mapped dome proxies and San Giuseppe bell cap with adjacent survey eaves', () => {
+test('Today preserves mapped landmark silhouettes with adjacent survey eaves', () => {
   const landmarks = [
     ['osm-3978244582-ff984173b2dd1d17', 38, [12.343204, 45.429437], '2813553', 22.11, [12.3432514, 45.4295475]],
     ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], '2832823', 25.2, [12.325162, 45.4426521]],
@@ -264,6 +264,39 @@ test('Today preserves the four mapped dome proxies and San Giuseppe bell cap wit
     assert.equal(survey.survey_eaves_m, eaves)
     assert.equal(survey.height, eaves)
     assert.ok(control.roofs[1] > eaves && control.roofs[1] <= eaves + 4.6, surveyId)
+  }
+
+  const feniceId = 'osm-813451654'
+  const ridge = sample([12.3331986, 45.4333941])
+  const wall = ridge.walls.find(({ building_id }) => building_id === feniceId)
+  assert.equal(wall?.first, 7)
+  assert.equal(wall.last, 7)
+  assert.equal(wall.height, 28)
+  assert.ok(Math.abs(ridge.roofs[1] - 35.75) < 0.07)
+  for (const slope of [[12.3332529, 45.4333127], [12.3331442, 45.4334756]]) {
+    const shoulder = sample(slope)
+    assert.ok(shoulder.walls.some(({ building_id }) => building_id === feniceId), String(slope))
+    assert.ok(Math.abs(shoulder.roofs[1] - 30.52) < 0.09, String(slope))
+  }
+  const feniceControl = sample([12.3330470, 45.4333819])
+  const feniceSurvey = feniceControl.walls.find(({ last }) => last === 7)
+  assert.equal(feniceSurvey?.height_source_id, '2845128')
+  assert.equal(feniceSurvey.height, 28.63)
+  assert.ok(Math.abs(feniceControl.roofs[1] - 32.44) < 0.09)
+})
+
+test('La Fenice retires every Today proxy tier at the two closest tile zooms', () => {
+  const proxy = 'osm-8134516540-da53e793ec184949'
+  const replacement = 'osm-813451654'
+  for (const tile of ['15/17506/11731', '16/35013/23462']) {
+    const path = new URL(`../public/city/tiles/${tile}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+    const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index).properties)
+    const old = records.filter(({ building_id }) => building_id === proxy)
+    assert.deepEqual(new Set(old.map(({ tier }) => tier)), new Set(['wall', 'roof', 'ridge']), tile)
+    assert.ok(old.every(({ first, last }) => first === 0 && last === 6), tile)
+    assert.ok(records.some(({ building_id, tier, first, last }) =>
+      building_id === replacement && tier === 'wall' && first === 7 && last === 7), tile)
   }
 })
 

@@ -64,6 +64,23 @@ export function featureEvidence(eraId, id) {
         'The 1808 parcel 14634 fixes the approximate courtyard opening. Austrian lot 1942 also shows an open court. The remaining wall and roof are schematic. The local alignment and 1846 height remain uncertain.',
         'Il mappale 14634 del 1808 indica la posizione approssimativa della corte. Anche il mappale austriaco 1942 mostra una corte aperta. I muri e il tetto circostanti sono schematici. Restano incerti l’allineamento locale e l’altezza nel 1846.'), [])
   }
+  if (eraId === 'today' && id === 'osm-813451654') {
+    const osm = 'fenice-osm-way'
+    const agea = 'fenice-agea-2012'
+    const height = bi(
+      'The 28.0 m eaves and 7.6 m rise are schematic, based on the heights mapped in OpenStreetMap. The height datum and independent measurements remain unverified.',
+      'La gronda a 28,0 m e il rialzo al colmo di 7,6 m sono schematici e derivano dalle altezze cartografate in OpenStreetMap. Restano da verificare il riferimento altimetrico e le misure indipendenti.')
+    const roof = bi(
+      'OpenStreetMap tags a gable with its ridge along the short axis. The AGEA 2012 orthophoto corroborates the ridge direction. The acquisition day at La Fenice remains unverified.',
+      'I tag di OpenStreetMap indicano un tetto a due falde con il colmo lungo l’asse corto. L’ortofoto AGEA 2012 conferma la direzione del colmo. Il giorno della ripresa alla Fenice resta da verificare.')
+    const record = entry(id, 'san-marco', 'present', bi('La Fenice stage house', 'Torre scenica della Fenice'), 'BBDBDD', [osm, agea], bi(
+      'OpenStreetMap way 813451654 v1 (ODbL 1.0) supplies the footprint and gable tags. The AGEA 2012 orthophoto corroborates the ridge direction. The 28.0 m eaves and 7.6 m rise are schematic values derived from the OSM tags.',
+      'L’elemento lineare 813451654 v1 di OpenStreetMap (ODbL 1.0) fornisce la sagoma e i tag del tetto a due falde. L’ortofoto AGEA 2012 conferma la direzione del colmo. La gronda a 28,0 m e il rialzo al colmo di 7,6 m sono valori schematici ricavati dai tag OSM.'), [])
+    for (const attribute of ['position', 'footprint', 'height']) record.attributes[attribute].sourceIds = [osm]
+    record.attributes.height.note = height
+    record.attributes.roof.note = roof
+    return record
+  }
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
       edition === 7 ? ['today', 'arpav-ctrn-edifici'] : ['today', eraId], ordinaryNotes[edition], [])

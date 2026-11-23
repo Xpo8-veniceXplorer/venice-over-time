@@ -5,6 +5,7 @@ import {
   coverageFor, coverageRows, detailedSiteIds, evidenceAttributes, evidenceEditionIds,
   evidenceGrade, evidenceSources, featureEvidence, revisionIds,
 } from '../src/city-evidence.js'
+import { featureCard } from '../src/review-reader.js'
 import { auditPlan, auditResult, sheetResiduals } from '../scripts/evidence-audit.mjs'
 
 test('evidence inventory names 56 distinct area–editions and documents pending review', () => {
@@ -68,6 +69,30 @@ test('Fondaco appearance applies dated evidence to the corresponding editions', 
   assert.match(aerial.form.it, /copertura del cortile ipotizzata/)
   assert.deepEqual(aerial.attributes.roof.sourceIds, ['mase-orthophoto-1994-1998'])
   assert.deepEqual(fondaco('today').attributes.appearance.sourceIds, ['fondaco-oma'])
+})
+
+test('ordinary La Fenice cards link the exact footprint and ridge evidence in both languages', () => {
+  const id = 'osm-813451654'
+  const osm = 'fenice-osm-way'
+  const agea = 'fenice-agea-2012'
+  const record = featureEvidence('today', id)
+  assert.equal(record?.state, 'present')
+  assert.deepEqual(record.attributes.footprint.sourceIds, [osm])
+  assert.deepEqual(record.attributes.height.sourceIds, [osm])
+  assert.equal(record.attributes.height.grade, 'D')
+  assert.deepEqual(record.attributes.roof.sourceIds, [osm, agea])
+  for (const era of evidenceEditionIds.slice(0, -1)) assert.equal(featureEvidence(era, id), undefined)
+
+  for (const locale of ['en', 'it']) {
+    const card = featureCard('today', 'ordinary-building', locale, { building_id: id, height_grade: 'D' })
+    assert.match(card, locale === 'en' ? /La Fenice stage house/ : /Torre scenica della Fenice/)
+    assert.match(card, /813451654 v1.*ODbL 1\.0/)
+    assert.match(card, /api\.openstreetmap\.org\/api\/0\.6\/way\/813451654\/1/)
+    assert.match(card, /AGEA 2012/)
+    assert.match(card, locale === 'en' ? /28\.0 m.*7\.6 m.*schematic/ : /28,0 m.*7,6 m.*schematici/)
+    assert.match(card, locale === 'en' ? /height datum.*independent measurements/ : /riferimento altimetrico.*misure indipendenti/)
+    assert.match(card, locale === 'en' ? /acquisition day at La Fenice remains unverified/ : /giorno della ripresa alla Fenice resta da verificare/)
+  }
 })
 
 test('revision evidence matches the published geometry and period windows', () => {
