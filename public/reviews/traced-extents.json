@@ -2,6 +2,7 @@
   "crs": "EPSG:32633",
   "productionAreasSHA256": "0ff18133ac75c87431e0881876c3f689021b4cf00ebcda45efc6c4706d9ff89a",
   "geometrySHA256": {
+    "cannaregio.geojson": "8c5c72885cd921dbd348c7d1cf6ae3b8e7da3219d69c4e80e9299dea33c6a696",
     "castello.geojson": "57a64dfadc03858d5b3465bff47debdc669bcfa742512b7ff140aaf60969ae05",
     "dorsoduro.geojson": "4705185899bd4aef4fd3efafd3360e9688ff42d8c8df6083ff1aa394948b49ad",
     "giudecca.geojson": "8df252e90aee87102dac41b30e919ac1223d85b05521824764007adba64b8971",
@@ -13,11 +14,11 @@
     {
       "area": "cannaregio",
       "edition": "1500",
-      "candidates": 0,
-      "tracedM2": 0,
+      "candidates": 1,
+      "tracedM2": 423,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 0,
-      "modernAreaWithoutTracingsM2": 1424123,
+      "tracedInsideModernAreaM2": 423,
+      "modernAreaWithoutTracingsM2": 1423701,
       "tracedOutsideModernAreaM2": 0
     },
     {
