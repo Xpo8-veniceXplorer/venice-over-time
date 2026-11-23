@@ -134,3 +134,25 @@ test('early coverage distinguishes required independent review from optional arc
     assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${pending}<`))
   }
 })
+
+test('early appearance evidence follows exact dated volumes and modeled finishes', () => {
+  for (const [locale, wall, trim, roof, colour] of [
+    ['en', 'Wall material', 'Trim material', 'Roof material', 'Wall colour'],
+    ['it', 'Materiale dei muri', 'Materiale delle cornici', 'Materiale della copertura', 'Colore dei muri'],
+  ]) {
+    const fields = (id, era, reading = 'forlati') => {
+      const markup = earlyFeatureCard(id, era, reading, locale)
+      const evidence = markup.split('<details data-appearance-evidence>')[1]
+      return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
+    }
+    assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, colour])
+    assert.deepEqual(fields('torcello-north-timber-houses', 'c540'), [wall, colour])
+    assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
+    assert.deepEqual(fields('ducal-basilica', 'c1346'), [wall, trim, roof, colour])
+    assert.deepEqual(fields('ducal-basilica-west-marble', 'c1346'), [wall, trim, colour])
+    assert.deepEqual(fields('ducal-first-forlati', 'c840', 'dorigo'), [])
+    assert.deepEqual(fields('lio-piccolo-brick-courtyard', 'c540'), [])
+    assert.deepEqual(fields('ducal-gothic-basin-works', 'c1346'), [])
+    assert.deepEqual(fields('ducal-basilica-west-marble', 'c1200'), [])
+  }
+})

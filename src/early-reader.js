@@ -1,3 +1,4 @@
+import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './city-evidence.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
@@ -5,6 +6,7 @@ import { earlyCoverageRows } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from './early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
+import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { churchReadings } from './state.js'
 import pact from '../data/early-pact.json' with { type: 'json' }
 import { attributeName, gradeLegend, reviewWords } from './review-reader.js'
@@ -171,8 +173,18 @@ export function earlyFeatureCard(id, eraId, reading, locale) {
   const record = id && earlySiteRecord(id, eraId, reading)
   if (!record) return `<p>${h(t.noFeature)}</p>`
   const { properties: f, sources } = record
+  const base = 'base' in f ? f.base : 0
+  const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
+  const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
+    if (field === 'wall' || field === 'colour') return true
+    // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
+    if (field === 'roof') return id === 'ducal-basilica'
+    if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
+    return false
+  }) : []
   return `<section><h3>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
+    ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
     ${gradesList(f.grades, locale)}
     <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
 }
