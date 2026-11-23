@@ -4,7 +4,7 @@ The [production-area GeoJSON](../data/production-areas.geojson) contains nine Op
 
 The inventory reads the highest-zoom local city tiles. It clips tile buffers to avoid repeated area at seams, groups wall footprints by stable building ID and edition, and assigns the district with the greatest mapped overlap. A tie uses alphabetical district slug order, and all intersected districts are recorded. Each ordinary building is counted once per active edition. The separately authored terminal and exhibition volumes are mandatory reviews in the evidence register. Reported unassigned IDs have footprints outside the mapped districts. The production team can review them separately when checking areas such as the docks. [Evidence and review records](city-evidence.md)
 
-Install the repository's Node dependencies and run these commands from the repository root:
+Install the repository's Node dependencies before running the inventory from the repository root.
 
 ```sh
 set -o pipefail
@@ -20,15 +20,35 @@ node scripts/city-audit-tiles.mjs \
   | node scripts/evidence-audit.mjs sample -
 ```
 
-The first command exports the 56 counts, unassigned IDs and cross-boundary IDs. To review a draw, keep the sampling input as a file and make the audit findings against that exact inventory and run identifier. The audit input produced from tiles leaves `inventoryComplete` false. It describes rendered proxies. The historian and artist still need to check which parcels or block groups belong in the complete edition inventory.
+The first command exports the 56 counts, unassigned IDs and cross-boundary IDs. To review a draw, keep the sampling input as a file and make the audit findings against that exact inventory and run identifier. The audit input produced from tiles leaves `inventoryComplete` false. It describes the rendered features, including proxies. The historian and artist still need to check which parcels or block groups belong in the complete edition inventory.
 
 The baseline counts those rendered ordinary features by area and edition, records dated work across areas, and distinguishes principal forms from their edition reviews. Rialto’s three-date and Accademia’s eight-date pilot forms have a record, including supported absence at Accademia. The Giudecca difficult case lists the Sacca Fisola and San Biagio revisions. The Castello case lists the separating island, channels and northern dry docks. Their distinct revisions can be used as identified units in time logs. These checks share source work when they concern the same dated event. The 1808 cadastre provides a separate reference population to reconcile against the Austrian sheets. [Cadastral reference counts and limits](cadastre.md)
+
+## Published tile inventory
+
+These are counts of distinct ordinary IDs in each edition. Historical totals describe the rendered geometry, including proxies. Today includes both source-backed and inferred geometry.
+
+| Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cannaregio | 1,679 | 1,679 | 1,679 | 1,679 | 1,687 | 1,687 | 1,731 | 3,200 |
+| Castello | 1,050 | 1,051 | 1,050 | 1,050 | 1,075 | 1,075 | 1,103 | 3,089 |
+| Dorsoduro | 589 | 589 | 589 | 589 | 589 | 589 | 670 | 1,576 |
+| San Marco | 817 | 817 | 817 | 817 | 817 | 817 | 817 | 2,091 |
+| San Polo | 321 | 321 | 321 | 321 | 321 | 321 | 321 | 952 |
+| Santa Croce | 607 | 607 | 607 | 607 | 609 | 609 | 674 | 1,236 |
+| Giudecca | 369 | 369 | 369 | 369 | 369 | 371 | 462 | 843 |
+| Outside mapped areas | 291 | 291 | 296 | 296 | 306 | 306 | 540 | 710 |
+| Cross-boundary, included above | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 33 |
+
+The inventory contains 51,430 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 41 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+
+For San Polo in 1846, the published tiles provide 321 ordinary IDs. The editor’s audit generator draws 30 ordinary IDs and adds seven mandatory records. The source and field review of this inventory remains pending.
 
 ## Recalculate the remaining finish window
 
 Time each accepted unit through research, digitization, engineering and review. For each role, capture accepted units, hours by unit and available weekly hours. Time the interval between an archive request and delivery and identify which tasks actually wait for it. Record one-off tasks such as release verification separately. The delivery plan's provisional window remains 16–29 months from kickoff, with 22 months as the planning assumption. A forecast for remaining elapsed weeks requires measured rates and real staffing capacity. [Delivery plan](citywide-3d-delivery-plan.md#recalculate-the-finish-date-after-accademia)
 
-Save the current queue as JSON with `tasks` in intended production order and `capacity` keyed by role in hours per week:
+Save the current queue as JSON with `tasks` in intended production order and `capacity` keyed by role in hours per week.
 
 - A modeling, engineering, editorial or review task has `id`, `role`, `units`, optional `accepted`, and `hoursPerUnit` as a measured low and high value. Use a single unit for a one-off task and record its remaining hours as the range. Give release work a task with the necessary upstream dependencies.
 - An archive wait has `id` and `waitWeeks` as the current low and high values. Use `after` IDs on whichever task it blocks.

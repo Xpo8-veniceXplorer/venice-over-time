@@ -21,7 +21,7 @@ test('baseline separates candidate work volumes from the pilot and difficult sit
   const unassigned = Object.fromEntries(evidenceEditionIds.map((edition) => [edition, []]))
   const crossBoundary = Object.fromEntries(evidenceEditionIds.map((edition) => [edition, {}]))
   const baseline = productionBaseline({ editionCounts, unassigned, crossBoundary })
-  assert.equal(baseline.ordinaryProxyEditionReviews, 56)
+  assert.equal(baseline.ordinaryFeatureEditionEntries, 56)
   assert.equal(baseline.rows.length, 56)
   assert.equal(baseline.principalSiteEditionReviews, 64)
   assert.equal(baseline.principalSiteForms, 15)

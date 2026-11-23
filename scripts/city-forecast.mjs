@@ -11,7 +11,7 @@ export function productionBaseline(inventory) {
     return value
   }
   const rows = coverageRows.map(({ areaId, eraId, featureIds, eventIds, status }) => ({
-    areaId, eraId, ordinaryProxies: count(eraId, areaId), features: featureIds.length,
+    areaId, eraId, ordinaryFeatures: count(eraId, areaId), features: featureIds.length,
     eventRecords: eventIds.length, reviewed: status === 'reviewed',
   }))
   const forms = (id, editions) => new Set(editions.flatMap((eraId) => {
@@ -30,7 +30,7 @@ export function productionBaseline(inventory) {
     eventIds: [...new Set(ids.flatMap((id) => featureEvidence(eraId, id).events.map(({ id }) => id)))],
   })
   return {
-    ordinaryProxyEditionReviews: rows.reduce((sum, { ordinaryProxies }) => sum + ordinaryProxies, 0),
+    ordinaryFeatureEditionEntries: rows.reduce((sum, { ordinaryFeatures }) => sum + ordinaryFeatures, 0),
     openAreaEditionReviews: rows.filter(({ reviewed }) => !reviewed).length,
     principalSiteForms: detailedSiteIds.reduce((count, id) => count + forms(id, evidenceEditionIds), 0),
     principalSiteEditionReviews: detailedSiteIds.length * evidenceEditionIds.length,
