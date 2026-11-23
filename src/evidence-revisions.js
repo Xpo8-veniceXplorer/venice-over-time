@@ -1,3 +1,4 @@
+import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
@@ -137,4 +138,11 @@ for (const { properties } of fishMarket.features) {
   const { id, first, last, label, sourceIds, note, grades, height } = properties
   const registry = height > 0 ? modeledVolumes : revisions
   registry[id] = { area: fishMarket.area, first, last, label, sourceIds, note, grades, events: [] }
+}
+
+for (const [id, { area, first, last, way, label, note }] of Object.entries(ferryPiers)) {
+  const source = addReference('osm-way-' + way.split('/')[0], label.en, 'OpenStreetMap contributors',
+    'https://www.openstreetmap.org/way/' + way, { title: label, rights: bi('ODbL 1.0', 'ODbL 1.0'), acquisition: 'inspected' })
+  const sourceIds = first === 6 ? ['mase-orthophoto-1994-1998', source] : [source, 'today']
+  modeledVolumes[id] = revision(area, first, last, label.en, label.it, sourceIds, [], note)
 }

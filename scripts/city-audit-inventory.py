@@ -55,10 +55,11 @@ def catalog(stream, boundaries):
     unassigned = {edition: [] for edition in EDITIONS}
     shared = {edition: {} for edition in EDITIONS}
     market = json.loads((ROOT / 'data/district-work/san-polo-market-1886-1913.json').read_text())
+    pier_ids = json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text())
     market_volumes = {item['properties']['id'] for item in market['features'] if item['properties']['height'] > 0}
     for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
         # Authored volumes have mandatory reviews in the evidence register.
-        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes:
+        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids:
             continue
         if owner is None:
             unassigned[edition].append(feature_id)

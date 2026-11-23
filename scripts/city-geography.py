@@ -261,7 +261,6 @@ ferry_platform_first_editions = {
     'osm-918676790-43f988531c6efa10': 6,  # Ferrovia "B", way 138842379
     'osm-918676790-72dbd811a44a2ebd': 6,  # Ferrovia "C", way 352872851
     'osm-918676790-85db291adb0ec20b': 6,  # Ferrovia "D", way 138843571
-    'osm-918676790-688a86f8f30d2e0f': 7,  # Ferrovia by Scalzi, way 175849763 (mapped from 2012)
     'osm-918676790-dd28f27516383c93': 7,  # Ferrovia "E", way 559401306
     'osm-1388002230-77fc8165eceb099f': 7,  # Fondamente Nove "A", way 480605686
     'osm-19269730-a8dc30af692ce83f': 6,  # Fondamente Nove "B", way 138802249
@@ -315,8 +314,6 @@ ferry_platform_first_editions = {
     'osm-19269730-ec1bac521f76099f': 6,  # San Tomà "B", way 138843357
     'osm-19269730-e3e6531d08b1ad99': 6,  # San Zaccaria (Danieli) "E", way 138801183
     'osm-19269730-592515a92fd8c39b': 7,  # San Zaccaria (Danieli) "F", way 267114654
-    'osm-19269730-0d122d1c31d0507a': 6,  # San Zaccaria (Danieli) access pier, way 267114651
-    'osm-1388002230-a86c8f2c25ac6043': 6,  # San Zaccaria (Jolanda) access pier, way 222465069
     'osm-19269730-97c03a65f91397e2': 6,  # San Zaccaria (Jolanda) "D", way 138803027
     'osm-19269730-3adc3aeb98caeb13': 6,  # San Zaccaria - (Jolanda) "C", way 138800792
     'osm-19269730-d5d3fcc20ce3df5a': 6,  # Sant'Angelo, way 232457459
@@ -330,6 +327,8 @@ ferry_platform_first_editions = {
     'osm-18047380-2abcfedace54a67b': 7,  # Zattere "B", way 489933386
     'osm-19269850-7718ffdf64bc9440': 7,  # Zitelle "A", way 138802647
     'osm-19269850-377b481b294f77da': 6,  # Zitelle "B", way 138802480
+    **{key: record['first'] for key, record in
+       json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()).items()},
 }
 
 
