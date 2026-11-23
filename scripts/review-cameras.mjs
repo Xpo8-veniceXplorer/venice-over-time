@@ -12,8 +12,11 @@ import { stateURL } from '../src/state.js'
 
 const [, , address, directory] = argv
 if (!address || !directory) throw new Error('Usage: node scripts/review-cameras.mjs <atlas-url> <output-directory>')
-const base = new URL(address)
-const response = await globalThis.fetch(new URL('/collection-manifest.json',base))
+const entry = await globalThis.fetch(address, {method:'HEAD'})
+if (!entry.ok) throw new Error('Atlas entry point unavailable')
+const base = new URL(entry.url)
+const manifest = new URL(base.pathname.endsWith('/it/') ? '../collection-manifest.json' : './collection-manifest.json',base)
+const response = await globalThis.fetch(manifest)
 if (!response.ok) throw new Error('Collection manifest required')
 const { version } = await response.json()
 const root = join(directory, version)
@@ -59,7 +62,7 @@ try {
       state:row.status,form:row.gaps[0].en,photos})
   }
 } finally { await browser.close() }
-const current = await globalThis.fetch(new URL('/collection-manifest.json',base)).then(r => r.json())
+const current = await globalThis.fetch(manifest).then(r => r.json())
 if (current.version !== version) throw new Error('Release changed during review capture')
 await writeFile(join(root,'records.json'),JSON.stringify({version,records},null,2))
 await writeFile(join(root,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Venice district and landmark review</title>

@@ -17,7 +17,7 @@ try {
     let bytes = 0
     session.on('Network.loadingFinished', ({encodedDataLength}) => { bytes += encodedDataLength })
     const point = scenario === 'dense' ? [12.33593,45.43804] : [12.32891,45.43166]
-    const url = new URL('/',base)
+    const url = new URL(base.href)
     url.search = new URLSearchParams({view:'3d',place,era:'1997',cam:[...point,zoom,55,-80].join(',')}).toString()
     await page.goto(url.href, {waitUntil:'domcontentloaded'})
     const ready = async () => {
