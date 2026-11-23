@@ -4,6 +4,19 @@ import { gradeColors } from './review-style.js'
 
 const waterColor = '#afc5bc'
 
+/** @type {import('maplibre-gl').ExpressionSpecification} */
+const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
+
+// These Rivoalto polygons mark the locations of trenches and documentary evidence.
+/** @type {import('maplibre-gl').ExpressionSpecification} */
+const siteMarker = ['all', ['!', hasVolume], ['any',
+  ['==', ['get', 'kind'], 'block'],
+  ['in', ['get', 'id'], ['literal', [
+    'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
+    'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle',
+  ]]],
+]]
+
 /** @param {string} property @returns {import('maplibre-gl').ExpressionSpecification} */
 function gradeColor(property) {
   return ['match', ['get', property], 'A', gradeColors.A, 'B', gradeColors.B,
@@ -40,9 +53,9 @@ export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat
         id: 'early-landscape', type: 'fill', source: 'early-landscape',
         filter: ['==', ['geometry-type'], 'Polygon'],
         paint: {
-          'fill-color': grade ? gradeColor('review_grade') : ['match', ['get', 'kind'],
+          'fill-color': grade ? gradeColor('review_grade') : ['match', ['get', 'classification'],
             'land', '#eeddb6', 'marsh', '#abb590', 'mudflat', '#cdbd9f',
-            'channel', '#98b6ae', 'uncertain', '#d8caac', waterColor],
+            'channel', '#98b6ae', waterColor],
           'fill-antialias': false,
         },
       },
@@ -72,12 +85,18 @@ export function earlyStyle(eraId, { water = 'working', reading = 'forlati', flat
   style.layers.push({
     id: 'early-site', type: 'fill', source: 'early-sites',
     filter: ['==', ['geometry-type'], 'Polygon'],
-    paint: { 'fill-color': siteColor, 'fill-outline-color': '#665141' },
+    layout: {
+      // Dated waterways cut local ground. Site evidence and structures sit above both.
+      'fill-sort-key': ['case', hasVolume, 3, siteMarker, 2, ['==', ['get', 'kind'], 'water'], 1, 0],
+    },
+    paint: {
+      'fill-color': grade ? siteColor : ['case', siteMarker, 'rgba(121, 94, 80, 0.16)', siteColor],
+      'fill-outline-color': ['match', ['get', 'kind'], 'water', '#6e928a', 'marsh', '#687754', '#665141'],
+    },
   })
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
-    filter: ['all', ['==', ['geometry-type'], 'Polygon'],
-      ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]],
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'height'], 0],

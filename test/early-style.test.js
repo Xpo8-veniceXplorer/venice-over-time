@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
@@ -39,6 +39,42 @@ test('changing water level and church reading replaces the corresponding evidenc
   assert.ok(ids(dorigo).includes('ducal-first-dorigo'))
   assert.ok(!ids(dorigo).includes('ducal-first-forlati'))
   assert.ok(!ids(earlyStyle('c1200', { reading: 'dorigo' })).includes('ducal-first-dorigo'))
+})
+
+test('working water shows the class of sensitive terrain inside its dashed outline', () => {
+  const style = earlyStyle('421', { water: 'working' })
+  const landscape = style.layers.find(layer => layer.id === 'early-landscape')
+  const outline = style.layers.find(layer => layer.id === 'early-landscape-uncertainty')
+  const paint = createExpression(landscape.paint['fill-color']).value
+  const dashed = featureFilter(outline.filter)
+  const { features } = style.sources['early-landscape'].data
+  const sensitive = features.filter(feature => feature.properties.uncertain)
+  const evaluate = properties => paint.evaluate({ zoom: 15 }, { type: 3, properties })
+  assert.ok(sensitive.length > 0)
+  assert.ok(new Set(sensitive.map(({ properties }) => evaluate(properties))).size > 1)
+  for (const { properties } of sensitive) {
+    assert.equal(evaluate(properties), evaluate({ classification: properties.classification }))
+    assert.ok(dashed.filter({ zoom: 15 }, { type: 3, properties }))
+  }
+})
+
+test('dated waterways draw over ground and below structures, with translucent evidence markers', () => {
+  const evaluate = (era, id, group, key) => {
+    const style = earlyStyle(era, { flat: true })
+    const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+    const layer = style.layers.find(layer => layer.id === 'early-site')
+    return createExpression(layer[group][key]).value.evaluate({ zoom: 15 }, { type: 3, properties })
+  }
+  const order = id => evaluate('c1346', id, 'layout', 'fill-sort-key')
+  assert.ok(order('medieval-rialto-west-bank') < order('medieval-grand-canal'))
+  assert.ok(order('medieval-grand-canal') < order('medieval-rialto-timber-decks'))
+  assert.notEqual(evaluate('c1346', 'medieval-grand-canal', 'paint', 'fill-outline-color'),
+    evaluate('c1346', 'medieval-rialto-west-bank', 'paint', 'fill-outline-color'))
+  const alpha = (era, id) => Color.parse(evaluate(era, id, 'paint', 'fill-color')).a
+  assert.equal(alpha('c700', 'ca-foscari-reclamation'), 0.16)
+  assert.equal(alpha('c700', 'ammiana-cemetery'), 0.16)
+  assert.equal(alpha('c1346', 'medieval-rialto-west-bank'), 1)
+  assert.equal(alpha('c1346', 'medieval-rialto-timber-decks'), 1)
 })
 
 test('site volumes use the supplied top and base and can show an attribute grade', () => {
