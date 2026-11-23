@@ -1,5 +1,8 @@
 """Authoring inputs. Coordinates are schematic WGS84 polygon vertices."""
 
+import json
+from pathlib import Path
+
 BOUNDS = (12.24, 45.33, 12.52, 45.56)
 LEVELS = {
     "421": (-2.2, -1.8, -1.3),
@@ -9,6 +12,15 @@ LEVELS = {
     "c1200": (-1.1, -0.95, -0.6),
     "c1346": (-1.1, -0.8, -0.5),
     "1500": (-0.8, -0.65, -0.45),
+}
+
+MEDIEVAL_PACKET = Path(__file__).resolve().parents[1] / "early-medieval.json"
+MEDIEVAL_RIALTO = {
+    feature["properties"]["id"]: feature["geometry"]["coordinates"]
+    for feature in json.loads(MEDIEVAL_PACKET.read_text(encoding="utf-8"))["features"]
+    if feature["properties"]["id"] in {
+        "medieval-rialto-west-bank", "medieval-rialto-east-bank", "medieval-grand-canal",
+    }
 }
 
 # Lower-priority zones are clipped where later entries overlap.
@@ -155,12 +167,28 @@ LAND_FORMS = [
         (12.48258,45.49296),(12.48277,45.49288),(12.48302,45.49295),
         (12.48298,45.49318),(12.48268,45.49316),
     ]),
+    # Reuse the principal banks and canal in the dated Rialto packet.
+    ("rialto-west-bank", "Rialto market bank", "Riva del mercato di Rialto", "med-dorigo med-paolino",
+     (None,None,None,None,.8,.8,None), MEDIEVAL_RIALTO["medieval-rialto-west-bank"][0]),
+    ("rialto-east-bank", "Rialto east bank", "Riva orientale di Rialto", "med-dorigo med-paolino",
+     (None,None,None,None,.8,.8,None), MEDIEVAL_RIALTO["medieval-rialto-east-bank"][0][0]),
+    # The post-Ziani basin widens seaward of the Molo and joins the canal mouth.
+    ("san-marco-basin", "San Marco basin", "Bacino di San Marco", "palazzo-muve san-marco-phases central2017",
+     (None,None,None,None,-1.35,-1.35,None), [
+        (12.3387,45.43138),(12.3386,45.43225),(12.33905,45.43320),(12.33972,45.43334),
+        (12.34093,45.43358),(12.34165,45.43336),(12.34245,45.43302),(12.3446,45.43279),
+        (12.3475,45.43270),(12.3522,45.43190),(12.3535,45.4294),(12.3495,45.4276),
+        (12.3430,45.4264),(12.3412,45.4267),(12.3401,45.4287),(12.3407,45.43066),
+        (12.34022,45.43125),
+    ]),
+    ("medieval-grand-canal", "Grand Canal · rivus altus", "Canal Grande · rivus altus", "med-dorigo med-paolino",
+     (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_RIALTO["medieval-grand-canal"][0]),
 ]
 
 # Widths are full widths in metres. River paths reflect approximate entry
 # directions rather than surveyed historical courses.
 CHANNELS = [
-    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels", "421 c540 c700 c840 c1200 c1346",
+    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels", "421 c540 c700 c840",
      115, [(12.307,45.443),(12.318,45.439),(12.328,45.44),(12.33594,45.43805),
            (12.331,45.435),(12.334,45.433),(12.344,45.43),(12.359,45.429)]),
     ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1200 c1346",

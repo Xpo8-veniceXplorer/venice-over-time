@@ -157,7 +157,7 @@ test('the 1500 landscape reference joins its dated channels in the shared lagoon
     assert.ok(referenceZones.has(name), name)
     assert.ok(!previousZones.has(name), name)
   }
-  for (const name of ['rivoalto-channel', 'san-nicolo-inlet', 'brenta-southern']) {
+  for (const name of ['medieval-grand-canal', 'san-nicolo-inlet', 'brenta-southern']) {
     assert.ok(previousZones.has(name), name)
     assert.ok(!referenceZones.has(name), name)
   }
