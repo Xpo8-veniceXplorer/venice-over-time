@@ -83,6 +83,19 @@ test('revision evidence matches the published geometry and period windows', () =
   }
 })
 
+test('each modeled fish-market feature keeps its dated trace grades and mandatory review', () => {
+  const packet = JSON.parse(readFileSync(new URL('../data/district-work/san-polo-market-1886-1913.json', import.meta.url), 'utf8'))
+  for (const { properties: { id, first, grades, sourceIds } } of packet.features) {
+    for (const [index, era] of evidenceEditionIds.entries()) {
+      const plan = auditPlan({ eraId: era, area: packet.area, run: 'market', ordinaryIds: [] })
+      assert.equal(plan.mandatory.includes(id), index === first, id)
+    }
+    const record = featureEvidence(evidenceEditionIds[first], id)
+    assert.deepEqual(record.sourceIds, sourceIds)
+    for (const attribute of evidenceAttributes) assert.equal(record.attributes[attribute].grade, grades[attribute])
+  }
+})
+
 test('audit draw is stable across inventory order, records required changes and samples afresh by run', () => {
   const ordinaryIds = Array.from({ length: 700 }, (_, index) => `building-${index}`)
   const settings = { area: 'Dorsoduro', eraId: '1846', run: 'candidate-1', ordinaryIds }

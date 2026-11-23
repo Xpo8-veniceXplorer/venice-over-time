@@ -1,3 +1,4 @@
+import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 
@@ -119,10 +120,21 @@ revisions['rio-terra-san-leonardo'] = revision('cannaregio', 2, 7, 'Street over 
 revisions['via-eugenia'] = revision('castello', 2, 3, 'Via Eugenia', 'Via Eugenia', ['1846', 'c1863'], placeEvents['via-garibaldi'])
 revisions['via-garibaldi'] = revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi'])
 
-export const transportVolumes = {
+export const modeledVolumes = {
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
   'atlas-transport-2': revision('cannaregio', 3, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
   'atlas-transport-3': revision('cannaregio', 3, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),
   'atlas-transport-4': revision('castello', 5, 5, 'Schematic exhibition building', 'Edificio espositivo schematico', ['1913'], giardini),
   'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
+}
+
+for (const [id, source] of Object.entries(fishMarket.sources)) {
+  addReference(id, source.title, new URL(source.url).hostname, source.url, {
+    rights: bi(source.rights, source.rights), acquisition: 'inspected',
+  })
+}
+for (const { properties } of fishMarket.features) {
+  const { id, first, last, label, sourceIds, note, grades, height } = properties
+  const registry = height > 0 ? modeledVolumes : revisions
+  registry[id] = { area: fishMarket.area, first, last, label, sourceIds, note, grades, events: [] }
 }

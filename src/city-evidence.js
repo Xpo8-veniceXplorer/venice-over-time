@@ -1,7 +1,7 @@
 import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
-import { revisions, transportVolumes } from './evidence-revisions.js'
+import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 
 export { evidenceSources, detailedSiteIds }
@@ -24,8 +24,8 @@ export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
-  const transport = Object.hasOwn(transportVolumes, id)
-  const revision = transport ? transportVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
+  const volume = Object.hasOwn(modeledVolumes, id)
+  const revision = volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
   if (site) {
     const current = site.forms.findLast(({ first }) => first <= edition)
     const events = placeEvents[id]
@@ -54,7 +54,8 @@ export function featureEvidence(eraId, id) {
     const { area, first, last, label, note, events } = revision
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
-    return entry(id, area, state, label, transport ? 'CCDDDC' : 'CCCCCC', sourceIds, note, events)
+    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCCCC'
+    return entry(id, area, state, label, grades, sourceIds, note, events)
   }
   if (id === 'osm-19269730-c4878cc25064f2d5' && eraId === '1846') {
     return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',
@@ -128,12 +129,12 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const geometry = featureEvidence(eraId, 'ordinary-building')
     const detailed = Object.keys(sites).filter((id) => sites[id].area === areaId)
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
-    const activeVolumes = Object.keys(transportVolumes).filter((id) =>
-      transportVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
+      modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const sourceIds = [...new Set([...geometry.sourceIds,
-      ...[...detailed, ...relatedRevisions].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+      ...[...detailed, ...relatedRevisions, ...activeVolumes].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     const recorded = reviewRecords[`${areaId}/${eraId}`]
     const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
     return {
