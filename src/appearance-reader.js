@@ -39,6 +39,7 @@ const materialNames = {
   cocciopesto: ['Cocciopesto', 'Cocciopesto'],
   marmorino: ['Marmorino', 'Marmorino'],
   iron: ['Iron', 'Ferro'],
+  'patinated-bronze': ['Patinated bronze', 'Bronzo patinato'],
   'sheet-metal': ['Sheet metal', 'Lamiera'],
 }
 

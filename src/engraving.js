@@ -20,7 +20,7 @@ function landmarkFinish(material, eraId, id) {
   const trim = exact.includes('trim') || appearance.trim.value !== 'timber' ? appearance.trim.value : undefined
   const stoneWall = exact.includes('wall') && ['istrian-stone', 'euganean-stone', 'marble', 'verona-red-stone'].includes(wall)
   const materialId = {
-    wood: 'timber', iron: 'iron', lead: 'lead',
+    wood: 'timber', iron: 'iron', lead: 'lead', bronze: 'patinated-bronze',
     brick: exact.includes('wall') && wall.endsWith('-brick') ? wall : brick,
     roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
   }[part]

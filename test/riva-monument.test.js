@@ -65,9 +65,9 @@ test('Ferrari’s roofless monument uses the 1887 inauguration and qualified evi
     for (const overview of [false, true]) {
       const model = landmark.build(overview)
       assert.deepEqual(model.children.map(child => child.material.name).sort(),
-        ['landmark-iron', 'landmark-stone', 'landmark-trim'])
+        ['landmark-bronze', 'landmark-stone', 'landmark-trim'])
       const top = tone => new Box3().setFromObject(model.children.find(child => child.material.name === 'landmark-' + tone)).max.z
-      assert.ok(top('iron') > top('trim') + 2)
+      assert.ok(top('bronze') > top('trim') + 2)
     }
     assert.match(record.note.en, /Ettore Ferrari/)
     assert.match(record.note.it, /1887/)

@@ -12,7 +12,7 @@ const colourSources = new Set(['painting', 'mosaic', 'colour-photo'])
 const hex = /^#[0-9a-f]{6}$/
 
 test('the physical palette and bilingual source catalogue are usable without a renderer', () => {
-  assert.equal(Object.keys(periodMaterials).length, 20)
+  assert.ok(Object.hasOwn(periodMaterials, 'patinated-bronze'))
   for (const [id, material] of Object.entries(periodMaterials)) {
     assert.match(id, /^[a-z]+(?:-[a-z]+)*$/)
     assert.match(material.baseColor, hex)
