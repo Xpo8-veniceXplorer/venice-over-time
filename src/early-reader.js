@@ -1,6 +1,8 @@
 import { evidenceAttributes } from './city-evidence.js'
+import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { earlyCoverageRows } from './early-editions.js'
+import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from './early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { churchReadings } from './state.js'
@@ -170,6 +172,11 @@ export function earlyReview(era, state, locale, featureId = '') {
       ${option('', '—', featureId)}
       ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
     <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale)}</div>
+    <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
+      ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">
+        <h4>${h(places.find(place => place.id === row.siteId).name)}</h4>
+        <p><b>${h(row.label[locale])}</b></p><p>${h(row.note[locale])}</p>
+        ${sourceList(row.sources, locale)}</section>`).join('')}</details>
     <details data-early-coverage><summary>${h(t.coverage)} · ${h(era.label)}</summary>
       <p><a href="${h(releasePath('/reviews/coverage.json'))}" download>${h(t.inventory)}</a></p>
       <p><a href="${h(releasePath('/reviews/early-coverage.json'))}" download>${h(t.earlyInventory)}</a></p>
