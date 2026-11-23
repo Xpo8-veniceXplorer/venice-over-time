@@ -271,7 +271,7 @@ export const isRivoalto421Terrain = (eraId, zone) => eraId === '421' && rivoalto
  * @returns {import('geojson').FeatureCollection<import('geojson').Polygon, {
  *   id: string, zone: string, label: {en: string, it: string}, sourceIds: string[],
  *   surfaceM: number, kind: string, classification: string, uncertain: boolean,
- *   grades: typeof grades, basis: string
+ *   grades: typeof grades, basis: string, note?: {en: string, it: string}
  * }>}
  */
 export function earlyLandscape(eraId, water = 'working') {
