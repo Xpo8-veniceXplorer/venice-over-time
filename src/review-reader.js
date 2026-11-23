@@ -15,7 +15,7 @@ const words = {
   en: {
     tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
-    sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. This chooser selects buildings already visible in the working model.', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
     inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
     buildingsTraced: 'Building outlines', blocksTraced: 'Block outlines',
@@ -40,7 +40,7 @@ const words = {
   it: {
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
-    sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. Questo elenco permette di selezionare edifici già visibili nel modello.', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
     buildingsTraced: 'Sagome di edifici', blocksTraced: 'Sagome di isolati',
@@ -202,7 +202,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
         ${areaReviewNotes(row.review, locale)}
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {
