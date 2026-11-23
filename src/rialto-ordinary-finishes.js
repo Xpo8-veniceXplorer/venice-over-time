@@ -68,6 +68,10 @@ const finishes = {
   today: [limeToday('#e1dacb'), limeToday('#d6b681'), limeToday('#cc9080'), limeToday('#b56a51')],
 }
 
+export function isRialtoNonHouse(id) {
+  return rialtoPiers.has(id) || nonHouseWalls.has(id)
+}
+
 /** @param {WallProperties} properties @param {number} edition */
 export function isRialtoFacadeWall(properties, edition) {
   const { building_id: id, building_lon: lon, building_lat: lat, tier, base, height, first, last, height_source: source } = properties
@@ -76,14 +80,14 @@ export function isRialtoFacadeWall(properties, edition) {
     typeof lon === 'number' && lon >= west && lon <= east && typeof lat === 'number' && lat >= south && lat <= north &&
     typeof first === 'number' && Number.isInteger(first) && first <= edition &&
     typeof last === 'number' && Number.isInteger(last) && last >= edition &&
-    typeof id === 'string' && !rialtoPiers.has(id) &&
+    typeof id === 'string' && !isRialtoNonHouse(id) &&
     ((source === osmMassing && id.startsWith('osm-')) || (source === surveyMassing && id.startsWith('ctrn-')))
 }
 
 /** @param {string} eraId @param {string | undefined} id @param {WallProperties} [properties] */
 export function rialtoWallFinish(eraId, id, properties) {
   if (!id || !properties || properties.building_id !== id || !Object.hasOwn(finishes, eraId) ||
-      !isRialtoFacadeWall(properties, rialtoFacadeEditions[eraId]) || nonHouseWalls.has(id)) return undefined
+      !isRialtoFacadeWall(properties, rialtoFacadeEditions[eraId])) return undefined
   return finishes[eraId][finishDigits.findIndex(digits => digits.includes(id.at(-1)))]
 }
 

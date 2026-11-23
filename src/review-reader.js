@@ -1,4 +1,5 @@
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
+import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
@@ -118,7 +119,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (!f) return ''
   let appearance = ''
   if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
-      properties.building_id && f.id === 'ordinary-building') {
+      properties.building_id && !isRialtoNonHouse(properties.building_id) && f.id === 'ordinary-building') {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)

@@ -379,6 +379,13 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
     assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
     assert.equal(paintFor(era)(properties, 17.5), periodAppearance(era).colour.value)
   }
+  for (const [era, feature] of [['1500', sanBartolomeo], ['today', camerlenghi], ['today', rialtoFerry]]) {
+    const scene = new Scene()
+    const remove = attachOrdinaryFacades(mapWith([feature], 18), scene, era, origin, scale, periodAppearance)
+    assert.equal(scene.children.length, 0)
+    assert.doesNotMatch(featureCard(era, 'ordinary-building', 'en', feature.properties), /data-appearance-evidence/)
+    remove()
+  }
   assert.notEqual(paintFor('1500', { grade: 'appearance' })(ordinary.properties, 17.5), '#ddd0b3')
   assert.equal(periodAppearance('1500', 'ponte-di-rialto', ordinary.properties).colour.grade, 'B')
 })
