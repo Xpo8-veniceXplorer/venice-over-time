@@ -1,11 +1,15 @@
 import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { earlyLandscape } from './early-landscape.js'
 import { earlySiteFeatures } from './early-sites.js'
-import { gradeColors } from './review-style.js'
+import { gradeColors } from './grade-colors.js'
+import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 
-const waterColor = '#afc5bc'
-const channelColor = '#98b6ae'
-const bankColor = '#6e928a'
+const waterColor = '#84a8a3'
+const channelColor = '#6a9691'
+const bankColor = '#597f79'
+const landColor = '#b8b48f'
+const marshColor = '#889b75'
+const mudflatColor = '#b39e84'
 
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const basinWaterway = ['in', ['get', 'id'], ['literal', ['medieval-grand-canal', 'medieval-giudecca-channel']]]
@@ -39,14 +43,16 @@ export function earlyStyle(eraId, {
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
   const banks = !terrainReference && Object.hasOwn(medievalWaterwayBanks, eraId) ? medievalWaterwayBanks[eraId] : null
+  const materialOrColourGrade = grade === 'material' || grade === 'colour'
+  const landscapeGrade = grade && !terrainReference && !materialOrColourGrade
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const definiteLandscape = ['!=', ['get', 'uncertain'], true]
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
-  const landscapeInk = {
-    'line-color': ['match', ['get', 'kind'], 'land', '#887858', 'marsh', '#687754',
-      'mudflat', '#978265', 'channel', bankColor, '#78877d'],
-    'line-opacity': 0.76,
-    'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.65, 17, 1.6],
+  const landscapeEdge = {
+    'line-color': ['match', ['get', 'kind'], 'land', '#7c815f', 'marsh', '#5c7555',
+      'mudflat', '#8c7965', 'channel', bankColor, '#6b8880'],
+    'line-opacity': 0.5,
+    'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 17, 1.2],
   }
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
@@ -54,7 +60,7 @@ export function earlyStyle(eraId, {
     sources: {
       'early-landscape': {
         type: 'geojson',
-        data: grade && !terrainReference ? {
+        data: landscapeGrade ? {
           ...landscape,
           features: landscape.features.map(feature => ({
             ...feature,
@@ -71,8 +77,8 @@ export function earlyStyle(eraId, {
         id: 'early-landscape', type: 'fill', source: 'early-landscape',
         filter: ['==', ['geometry-type'], 'Polygon'],
         paint: {
-          'fill-color': grade && !terrainReference ? gradeColor('review_grade') : ['match', ['get', 'classification'],
-            'land', '#eeddb6', 'marsh', '#abb590', 'mudflat', '#cdbd9f',
+          'fill-color': landscapeGrade ? gradeColor('review_grade') : ['match', ['get', 'classification'],
+            'land', landColor, 'marsh', marshColor, 'mudflat', mudflatColor,
             'channel', channelColor, waterColor],
           'fill-antialias': false,
         },
@@ -81,11 +87,11 @@ export function earlyStyle(eraId, {
         id: 'early-landscape-ink', type: 'line', source: 'early-landscape',
         filter: banks ? ['all', definiteLandscape, ['!', ['in', ['get', 'zone'],
           ['literal', ['medieval-grand-canal', 'san-marco-basin']]]]] : definiteLandscape,
-        paint: landscapeInk,
+        paint: landscapeEdge,
       },
       ...(banks ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
         id: 'early-landscape-waterway-banks', type: 'line', source: 'early-waterway-banks',
-        filter: ['==', ['get', 'kind'], 'channel'], paint: landscapeInk,
+        filter: ['==', ['get', 'kind'], 'channel'], paint: landscapeEdge,
       })] : []),
       {
         id: 'early-landscape-uncertainty', type: 'line', source: 'early-landscape',
@@ -95,13 +101,41 @@ export function earlyStyle(eraId, {
     ],
   }
   if (terrainReference) return style
-  style.sources['early-sites'] = { type: 'geojson', data: earlySiteFeatures(eraId, reading) }
+  const sites = earlySiteFeatures(eraId, reading)
+  style.sources['early-sites'] = {
+    type: 'geojson',
+    data: {
+      ...sites,
+      features: sites.features.map(feature => {
+        const { properties } = feature
+        const volume = properties.height > (properties.base ?? 0)
+        const exactColour = appearanceFieldsFor(eraId, properties.id).includes('colour')
+        if (!volume && !exactColour) return feature
+
+        const { wall, colour } = appearanceFor(eraId, properties.id)
+        // The medieval massing already identifies representative timber and brick structures.
+        const material = properties.material === 'timber' ? 'timber' :
+          properties.material === 'brick' ? (eraId === 'c1346' ? 'gothic-brick' : 'altinella-brick') : undefined
+        return {
+          ...feature,
+          properties: {
+            ...properties,
+            wall_colour: material && !exactColour ? periodMaterials[material].baseColor : colour.value,
+            material_grade: wall.grade,
+            colour_grade: colour.grade,
+          },
+        }
+      }),
+    },
+  }
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const siteColor = grade ? gradeColor(grade + '_grade') : ['match', ['get', 'material'],
-    ['timber', 'wood'], '#a57b56', 'brick', '#b27154', ['masonry', 'stone'], '#d9c5a6',
-    ['earth', 'wattle', 'reed'], '#bd9c68',
-    ['match', ['get', 'kind'], 'water', '#93b1a9', 'marsh', '#a0ad81',
-      'land', '#d9c79e', 'block', '#c09b78', '#c2a17e']]
+  const naturalSiteColor = ['case', hasVolume, ['get', 'wall_colour'],
+    siteMarker, 'rgba(121, 94, 80, 0.16)',
+    ['match', ['get', 'kind'], 'water', channelColor, 'marsh', marshColor, landColor]]
+  const gradeProperty = grade + '_grade'
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const siteColor = materialOrColourGrade ? ['case', ['has', gradeProperty], gradeColor(gradeProperty), naturalSiteColor]
+    : grade ? gradeColor(gradeProperty) : naturalSiteColor
   style.layers.push({
     id: 'early-site', type: 'fill', source: 'early-sites',
     filter: ['==', ['geometry-type'], 'Polygon'],
@@ -110,10 +144,10 @@ export function earlyStyle(eraId, {
       'fill-sort-key': ['case', hasVolume, 3, siteMarker, 2, ['==', ['get', 'kind'], 'water'], 1, 0],
     },
     paint: {
-      'fill-color': grade ? siteColor : ['case', siteMarker, 'rgba(121, 94, 80, 0.16)',
-        basinWaterway, channelColor, siteColor],
-      'fill-outline-color': ['case', basinWaterway, 'transparent',
-        ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#687754', '#665141']],
+      'fill-color': siteColor,
+      'fill-outline-color': ['case', basinWaterway, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
+        ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
+          'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
     },
   })
   if (banks) style.layers.push({
@@ -127,7 +161,7 @@ export function earlyStyle(eraId, {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'height'], 0],
       'fill-extrusion-base': ['number', ['get', 'base'], 0],
-      'fill-extrusion-vertical-gradient': false,
+      'fill-extrusion-vertical-gradient': !grade,
     },
   })
   return style

@@ -1,7 +1,8 @@
 import { evidenceGrade, revisionIds } from './city-evidence.js'
 import { modeledVolumes } from './evidence-revisions.js'
 
-export const gradeColors = { A: '#167d75', B: '#5477ad', C: '#c69338', D: '#a74661' }
+import { gradeColors } from './grade-colors.js'
+export { gradeColors }
 
 /** @param {import('maplibre-gl').StyleSpecification} style */
 export function applyReviewStyle(style, eraId, grade) {

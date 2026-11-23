@@ -5,7 +5,8 @@ import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
-import { gradeColors } from '../src/review-style.js'
+import { gradeColors } from '../src/grade-colors.js'
+import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 
 test('all early editions load only landscape and dated sites in both views', () => {
   for (const id of earlyEditionIds) {
@@ -19,7 +20,15 @@ test('all early editions load only landscape and dated sites in both views', () 
       assert.equal(style.sprite, undefined)
       assert.equal(style.glyphs, undefined)
       assert.deepEqual(style.sources['early-landscape'].data, earlyLandscape(id))
-      assert.deepEqual(style.sources['early-sites'].data, earlySiteFeatures(id, 'forlati'))
+      const sites = style.sources['early-sites'].data.features
+      const original = earlySiteFeatures(id, 'forlati').features
+      assert.equal(sites.length, original.length)
+      for (const [index, feature] of original.entries()) {
+        assert.deepEqual(sites[index].geometry, feature.geometry)
+        for (const [key, value] of Object.entries(feature.properties)) {
+          assert.deepEqual(sites[index].properties[key], value, key)
+        }
+      }
     }
     assert.deepEqual(scene.layers.filter(layer => layer.type !== 'fill-extrusion'), flat.layers)
     assert.ok(scene.layers.some(layer => layer.type === 'fill-extrusion'))
@@ -118,8 +127,8 @@ test('site volumes use the supplied top and base and can show an attribute grade
   const review = earlyStyle('c840', { grade: 'date' })
   assert.deepEqual(validateStyleMin(review), [])
   const grade = volume(review)
-  const timber = { type: 3, properties: { height: 4, base: 1, material: 'timber', date_grade: 'B' } }
-  const masonry = { type: 3, properties: { height: 7, material: 'masonry', date_grade: 'C' } }
+  const timber = { type: 3, properties: { height: 4, base: 1, date_grade: 'B' } }
+  const masonry = { type: 3, properties: { height: 7, date_grade: 'C' } }
   const ground = { type: 3, properties: { kind: 'land', height: 0 } }
   const evaluate = (layer, key, feature) => createExpression(layer.paint['fill-extrusion-' + key])
     .value.evaluate({ zoom: 15 }, feature)
@@ -129,9 +138,57 @@ test('site volumes use the supplied top and base and can show an attribute grade
   assert.equal(evaluate(normal, 'height', timber), 4)
   assert.equal(evaluate(normal, 'base', timber), 1)
   assert.equal(evaluate(normal, 'base', masonry), 0)
-  assert.notEqual(evaluate(normal, 'color', timber), evaluate(normal, 'color', masonry))
   assert.equal(evaluate(grade, 'color', timber), gradeColors.B)
   assert.equal(evaluate(grade, 'color', masonry), gradeColors.C)
   assert.ok(review.sources['early-landscape'].data.features.every(({ properties }) =>
     properties.review_grade === properties.grades.date))
+})
+
+test('rendered walls follow dated materials and site evidence in plan and volume', () => {
+  const cases = [
+    ['c540', 'torcello-north-timber-houses', 'timber'],
+    ['c540', 'torcello-port-warehouse', 'reused-roman-brick'],
+    ['c840', 'ducal-castrum', 'euganean-stone'],
+    ['c1200', 'ducal-basilica-west', 'altinella-brick'],
+    ['c1200', 'medieval-rialto-market-early', 'timber'],
+    ['c1346', 'medieval-rialto-market-late', 'gothic-brick'],
+    ['c1346', 'medieval-rialto-timber-decks', 'timber'],
+  ]
+  for (const [eraId, id, material] of cases) {
+    const style = earlyStyle(eraId)
+    const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+    for (const layer of style.layers.filter(layer => ['early-site', 'early-site-volume'].includes(layer.id))) {
+      const feature = { type: 3, properties }
+      assert.ok(featureFilter(layer.filter).filter({ zoom: 17 }, feature), id)
+      const { value } = createExpression(layer.paint[layer.type + '-color'])
+      assert.equal(value.evaluate({ zoom: 17 }, feature), periodMaterials[material].baseColor, id)
+    }
+  }
+})
+
+test('excavated material and inferred colour are independently inspectable', () => {
+  const evaluate = (eraId, grade, id, layerId = 'early-site') => {
+    const style = earlyStyle(eraId, { grade })
+    assert.deepEqual(validateStyleMin(style), [])
+    const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+    const layer = style.layers.find(layer => layer.id === layerId)
+    return createExpression(layer.paint[layer.type + '-color']).value.evaluate({ zoom: 17 }, { type: 3, properties })
+  }
+  const excavatedWalls = 'lio-piccolo-brick-courtyard'
+  assert.equal(evaluate('c540', 'material', excavatedWalls), gradeColors.A)
+  assert.equal(evaluate('c540', 'colour', excavatedWalls), gradeColors.C)
+  assert.equal(evaluate('c540', 'roof', excavatedWalls), gradeColors.D)
+  const warehouse = 'torcello-port-warehouse'
+  assert.equal(evaluate('c540', 'material', warehouse, 'early-site-volume'), gradeColors.C)
+  assert.equal(evaluate('c540', 'colour', warehouse, 'early-site-volume'), gradeColors.C)
+
+  const brickFront = 'ducal-basilica-west'
+  const marbleFront = 'ducal-basilica-west-marble'
+  assert.equal(evaluate('c1200', 'colour', brickFront), gradeColors.C)
+  assert.equal(evaluate('c1346', 'colour', marbleFront), gradeColors.B)
+  assert.equal(evaluate('c1346', '', marbleFront), appearanceFor('c1346', marbleFront).colour.value)
+
+  const canal = 'medieval-grand-canal'
+  assert.equal(evaluate('c1346', 'material', canal), evaluate('c1346', '', canal))
+  assert.equal(evaluate('c1346', 'colour', canal), evaluate('c1346', '', canal))
 })
