@@ -67,6 +67,20 @@ export const evidenceSources = {
     depiction: bilingual('Updates to the series in 1903–1907', 'Aggiornamenti della serie nel 1903–1907'),
     limits: bilingual('Confirm the last Venice correction date sheet by sheet.', 'Verificare l’ultima data di rettifica per ogni foglio veneziano.'),
   }),
+  'trincanato-housing': source('Venezia minore / A guide to Venetian domestic architecture', 'Internet Archive / Open Library', 'ISBN 8886502109', 'https://archive.org/details/guidetovenetiand0000trin', {
+    depiction: bilingual('Domestic architecture in Castello and Dorsoduro, 12th–18th centuries', 'Edilizia domestica a Castello e Dorsoduro, XII–XVIII secolo'),
+    publication: bilingual('1948 original, 1995 English guide based on it', 'Originale del 1948, guida inglese del 1995 tratta dal volume'),
+    limits: bilingual('The catalogue identifies 160 drawings. Identify the house and corresponding plate before using a roof section or storey count.', 'Il catalogo indica 160 disegni. Identificare la casa e la tavola corrispondente prima di usare una sezione del tetto o il numero di piani.'),
+  }),
+  'gianighian-pavanini-housing': source('Dietro i palazzi. Tre secoli di architettura minore a Venezia, 1492–1803', 'Arsenale / Open Library', 'OCLC 11990772', 'https://openlibrary.org/books/OL43748883M', {
+    depiction: bilingual('Venetian domestic architecture, 1492–1803', 'Architettura domestica veneziana, 1492–1803'),
+    publication: bilingual('1984, Venice exhibition catalogue', '1984, catalogo della mostra a Venezia'),
+    limits: bilingual('Compare the dated housing example and its tenure with the block under study. The catalogue listing gives no dimensions for this block.', 'Confrontare la data e il regime di proprietà dell’esempio abitativo con l’isolato in esame. La scheda bibliografica non fornisce misure dell’isolato.'),
+  }),
+  'morse-calle-rielo': source('The Arts of Domestic Devotion in Renaissance Italy', 'University of Maryland · Margaret Anne Morse', 'hdl:1903/4127 · p. 48, fig. 12', 'https://hdl.handle.net/1903/4127', {
+    publication: bilingual('2006 dissertation', 'Tesi di dottorato, 2006'), acquisition: 'inspected',
+    limits: bilingual('Calle Rielo exemplifies attached rental houses. The comparison concerns arrangement along a street or common court. It gives no height for another row.', 'Calle Rielo esemplifica le case in affitto a schiera. Il confronto riguarda la disposizione lungo una calle o attorno a una corte comune. Non fornisce altezze per altre schiere.'),
+  }),
   'catastici-1740': source('Catastici del 1740', 'Archivio di Stato di Venezia / EPFL', 'venice-1740-landregister', 'https://github.com/epfl-timemachine/venice-1740-landregister', {
     depiction: bilingual('1740 tax survey', 'Rilevamento fiscale del 1740'),
     limits: bilingual('Parish and tax records linked to many 1808 parcels. They do not establish roof shapes or parcel geometry in 1729.', 'Registri fiscali e parrocchiali, in parte collegati al catasto 1808. Non documentano tetti né geometrie particellari nel 1729.'),

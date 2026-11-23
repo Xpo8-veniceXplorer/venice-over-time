@@ -136,7 +136,9 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
-      candidateSourceIds: candidateIds[index],
+      candidateSourceIds: [...candidateIds[index],
+        ...(index <= 1 ? ['gianighian-pavanini-housing','morse-calle-rielo'] : []),
+        ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
       gaps: [check, ordinaryNotes[index]],
       review,
