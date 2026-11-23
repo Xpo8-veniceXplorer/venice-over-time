@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
+import { earlyPlaces } from '../src/early-editions.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
 
-const { features, sources } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
+const { features, sources, modernAnchors } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
 const byId = new Map(features.map(feature => [feature.properties.id, feature]))
 const get = id => byId.get('medieval-' + id)
 const appears = (id, era) => get(id).properties.eras.includes(era)
 const types = ['building', 'block', 'land', 'water', 'marsh']
 const attributes = ['appearance', 'date', 'footprint', 'height', 'position', 'roof']
+const inScene = ([lon, lat]) => lon > 12.24 && lon < 12.52 && lat > 45.33 && lat < 45.56
 const polygons = ({ type, coordinates }) => type === 'Polygon' ? [coordinates] : coordinates
 
 function area(ring) {
@@ -49,6 +54,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(types.includes(kind), id)
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
     assert.ok(Object.values(grades).every(grade => /^[A-D]$/.test(grade)), id)
+    assert.equal(grades.date, 'C', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)
     if (grades.height === 'D' || ['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
     assert.ok(label.en.trim() && label.it.trim() && note.en.trim() && note.it.trim(), id)
@@ -67,11 +73,77 @@ test('medieval features have closed local geometry and bilingual evidence', () =
         assert.ok(ring.length >= 4, id)
         assert.deepEqual(ring[0], ring.at(-1), id)
         assert.ok((index ? -1 : 1) * area(ring) > 0, id)
-        for (const [lon, lat] of ring) assert.ok(lon > 12.24 && lon < 12.52 && lat > 45.33 && lat < 45.56, id)
+        for (const point of ring) assert.ok(inScene(point), id)
       }
     }
   }
   assert.deepEqual([...cited].sort(), Object.keys(sources).sort())
+})
+
+test('every medieval site has a local anchor and carries the modern extract credit', () => {
+  const { edition, dataset, credits, sourceId, coordinateOrder, sites } = modernAnchors
+  assert.equal(edition, 'today')
+  assert.equal(coordinateOrder, 'WGS84 longitude, latitude')
+  const creditText = readFileSync(new URL('../' + credits, import.meta.url), 'utf8')
+  const snapshot = creditText.match(/planet (\S+)/)[1]
+  assert.ok(dataset.includes(snapshot))
+  assert.ok(sources[sourceId].rights.includes(snapshot))
+  assert.match(sources[sourceId].rights, /Open Database License 1\.0/)
+  assert.deepEqual(Object.keys(sites).sort(), [...new Set(features.map(({ properties }) => properties.site))].sort())
+  const places = JSON.parse(readFileSync(new URL('../data/places.json', import.meta.url)))
+  const placeCoordinates = new Map([...places, ...earlyPlaces].map(({ id, coordinate }) => [id, coordinate]))
+  for (const [site, anchors] of Object.entries(sites)) {
+    assert.ok(Object.keys(anchors).length, site)
+    for (const [name, point] of Object.entries(anchors)) {
+      assert.ok(point.length === 2 && inScene(point), name)
+      const placeId = name.match(/atlas place ([a-z-]+)$/)?.[1]
+      if (placeId) assert.deepEqual(point, placeCoordinates.get(placeId), name)
+    }
+  }
+  for (const { properties } of features) assert.ok(properties.sourceIds.includes(sourceId), properties.id)
+})
+
+test('dated records support inferred phases in the bilingual evidence notes', () => {
+  const records = [
+    ['san-daniele-lake', 'med-commemoriali', ['1220', '1200']],
+    ['arsenale-nuovo', 'med-commemoriali', ['1325', '1326', '1346']],
+    ['rialto-timber-decks', 'med-rialto', ['1255', '1310', '1346']],
+    ['brenta-north-course', 'med-brenta', ['1143', '1200']],
+    ['brenta-south-course', 'med-brenta', ['1324', '1346']],
+    ['fusina-embankment', 'med-dalpaos', ['1330', '1346']],
+    ['zanipolo-gothic-works', 'med-zanipolo', ['1333', '1368', '1346']],
+    ['frari-rio', 'med-frari', ['1250', '1346']],
+    ['frari-older-church', 'med-frari', ['1250', '1346']],
+    ['murano-furnace-workshops', 'med-occari', ['1291']],
+  ]
+  for (const [id, sourceId, years] of records) {
+    const { sourceIds, note } = get(id).properties
+    assert.ok(sourceIds.includes(sourceId), id)
+    for (const year of years) {
+      assert.ok(note.en.includes(year) && note.it.includes(year), id + ' ' + year)
+    }
+  }
+})
+
+test('Murano glassmaking appears as one translucent island locator in c. 1346', () => {
+  const id = 'medieval-murano-furnace-workshops'
+  const anchor = modernAnchors.sites['medieval-murano-glass']['Murano island locator, atlas place early-murano']
+  assert.ok(!byId.has('medieval-murano-glass-workgrounds'))
+  assert.equal(earlySiteRecord(id, 'c1200'), undefined)
+  const { geometry, properties } = earlySiteFeatures('c1346').features.find(feature => feature.properties.id === id)
+  assert.equal(geometry.type, 'Polygon')
+  assert.ok(covers('murano-furnace-workshops', anchor))
+  assert.deepEqual(properties.grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+  assert.equal(properties.height, 0)
+
+  const layers = earlyStyle('c1346').layers
+  const fill = layers.find(layer => layer.id === 'early-site')
+  const extrusion = layers.find(layer => layer.id === 'early-site-volume')
+  const feature = { type: 3, properties }
+  const context = { zoom: 17 }
+  assert.ok(featureFilter(fill.filter).filter(context, feature))
+  assert.ok(!featureFilter(extrusion.filter).filter(context, feature))
+  assert.ok(Color.parse(createExpression(fill.paint['fill-color']).value.evaluate(context, feature)).a < 1)
 })
 
 test('both medieval editions contribute representative groups to all nine areas', () => {
@@ -94,7 +166,7 @@ test('both medieval editions contribute representative groups to all nine areas'
 })
 
 test('Rialto changes from a bank-to-bank boat crossing to an open movable centre', () => {
-  const center = [12.33594, 45.43805]
+  const center = modernAnchors.sites['medieval-rialto']['Rialto crossing centre used by the model']
   const westLanding = [12.335739, 45.438191]
   const eastLanding = [12.336141, 45.437909]
   assert.ok(appears('rialto-boats', 'c1200') && !appears('rialto-boats', 'c1346'))
@@ -122,12 +194,15 @@ test('reclamation, construction and storage features use the correct edition', (
   const lateOnly = [
     'badoer-remnant', 'misericordia-land', 'frari-older-church', 'frari-gothic-works', 'zanipolo-gothic-works',
     'arsenale-nuovo', 'fondaco-tedeschi', 'santa-croce-public-store', 'punta-trinita-warehouses',
-    'giudecca-west-convent', 'murano-furnace-workshops', 'brenta-south-course',
+    'giudecca-west-convent', 'murano-furnace-workshops', 'brenta-south-course', 'fusina-embankment',
   ]
   for (const id of earlyOnly) assert.deepEqual(get(id).properties.eras, ['c1200'], id)
   for (const id of lateOnly) assert.deepEqual(get(id).properties.eras, ['c1346'], id)
 
-  const sanDaniele = [12.3533, 45.4358]
+  const persistent = ['arsenale-vecchio', 'grand-canal', 'cannaregio-channel', 'giudecca-channel', 'murano-donato-channel']
+  for (const id of persistent) assert.deepEqual(get(id).properties.eras, ['c1200', 'c1346'], id)
+
+  const sanDaniele = modernAnchors.sites['medieval-arsenale']['San Daniele basin, model reference']
   const connectingCut = [12.35225, 45.43525]
   assert.ok(covers('san-daniele-lake', sanDaniele) && covers('arsenale-nuovo', sanDaniele))
   assert.ok(!covers('arsenale-vecchio', sanDaniele))

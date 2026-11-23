@@ -1,5 +1,10 @@
 {
   "sources": {
+    "med-modern-map": {
+      "title": "© OpenStreetMap contributors · Venice and lagoon extract",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "Open Database License 1.0. OpenMapTiles schema, OpenFreeMap planet 20261115_080022_pt extract. Modern positional reference for the schematic medieval geometry."
+    },
     "med-dorigo": {
       "title": "Wladimiro Dorigo, Le espressioni d’arte: gli edifici, Storia di Venezia (1995)",
       "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
@@ -126,6 +131,89 @@
       "rights": "Text CC BY-SA. Citation only."
     }
   },
+  "modernAnchors": {
+    "edition": "today",
+    "dataset": "OpenFreeMap Venice and lagoon extract, planet 20261115_080022_pt (2026-11-15)",
+    "credits": "public/modern/CREDITS.txt",
+    "sourceId": "med-modern-map",
+    "coordinateOrder": "WGS84 longitude, latitude",
+    "sites": {
+      "medieval-rialto": {
+        "Rialto crossing centre used by the model": [12.33594, 45.43805],
+        "Canal Grande": [12.333655, 45.436805],
+        "San Bartolomeo": [12.336461, 45.43755],
+        "Fondaco dei Tedeschi bank, model centre": [12.33668, 45.43823]
+      },
+      "medieval-rialto-market": {
+        "Campo Rialto Novo, within the market area": [12.335109, 45.438774],
+        "Rialto market": [12.334524, 45.439636]
+      },
+      "medieval-santa-croce": {
+        "San Giacomo dall’Orio": [12.327422, 45.440121],
+        "Fondaco dei Turchi, atlas place fondaco-dei-turchi": [12.32865, 45.44179],
+        "Ponte del Megio": [12.328495, 45.440908]
+      },
+      "medieval-castello": {
+        "San Giovanni in Bragora": [12.346986, 45.434339],
+        "Campo Santa Ternita": [12.348778, 45.437404],
+        "San Pietro di Castello, atlas place san-pietro-di-castello": [12.35986, 45.43454],
+        "Former church of San Biagio": [12.35028, 45.432506],
+        "Riva degli Schiavoni, San Zaccaria landing": [12.341927, 45.433282]
+      },
+      "medieval-arsenale": {
+        "Rio dell’Arsenale": [12.349293, 45.434848],
+        "Darsena Arsenale Vecchio": [12.350376, 45.435676],
+        "San Daniele basin, model reference": [12.3533, 45.4358],
+        "Arsenale, atlas place arsenale": [12.35334, 45.43543]
+      },
+      "medieval-cannaregio": {
+        "Ponte delle Guglie": [12.325582, 45.443663],
+        "Canale di Cannaregio": [12.323951, 45.444476],
+        "San Marziale": [12.332937, 45.443821],
+        "Abbazia della Misericordia": [12.335206, 45.443938],
+        "Ca’ da Mosto, model centre": [12.3365, 45.43907]
+      },
+      "medieval-frari": {
+        "Frari, atlas place basilica-dei-frari": [12.32636, 45.43687],
+        "Rio dei Frari, by the former convent": [12.32776, 45.436974]
+      },
+      "medieval-zanipolo": {
+        "Santi Giovanni e Paolo, atlas place santi-giovanni-e-paolo": [12.3422, 45.43925]
+      },
+      "medieval-dorsoduro": {
+        "San Nicolò dei Mendicoli": [12.315899, 45.432525],
+        "Carità, Gallerie dell’Accademia": [12.328092, 45.431366],
+        "San Gregorio": [12.333956, 45.430665],
+        "Zattere ai Gesuati": [12.327352, 45.429238],
+        "Punta della Dogana, atlas place punta-della-dogana": [12.33627, 45.43072]
+      },
+      "medieval-giudecca": {
+        "Sant’Eufemia": [12.323656, 45.426874],
+        "Western convent vicinity, model reference": [12.31989, 45.42783],
+        "Canale della Giudecca": [12.32453, 45.428576]
+      },
+      "medieval-san-marco-mercatoria": {
+        "San Bartolomeo": [12.336461, 45.43755],
+        "Ca’ Farsetti": [12.334036, 45.436225],
+        "Ca’ Loredan": [12.334449, 45.436301],
+        "San Giorgio Maggiore, atlas place san-giorgio-maggiore": [12.34331, 45.42937]
+      },
+      "medieval-murano-glass": {
+        "Murano island locator, atlas place early-murano": [12.3536, 45.4575],
+        "Santi Maria e Donato": [12.357178, 45.457497],
+        "Canale di San Donato": [12.355193, 45.45989]
+      },
+      "medieval-lido-mainland": {
+        "San Nicolò al Lido": [12.380852, 45.427925],
+        "Present Malamocco, atlas place early-malamocco": [12.3383, 45.3717],
+        "Fusina, atlas place early-fusina": [12.2567, 45.4192]
+      },
+      "medieval-san-polo": {
+        "Campo San Polo, atlas place campo-san-polo": [12.32989, 45.43757],
+        "San Silvestro": [12.333403, 45.437426]
+      }
+    }
+  },
   "features": [
     {
       "type": "Feature",
@@ -143,7 +231,7 @@
         "label": {"en": "Rialto market bank", "it": "Riva del mercato di Rialto"},
         "note": {"en": "This local ground patch supports the market and San Silvestro approach. The bank edge follows the schematic Grand Canal corridor.", "it": "Questa zona locale raccorda il mercato e l’accesso da San Silvestro. Il margine segue il corridoio indicativo del Canal Grande."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
     },
@@ -168,7 +256,7 @@
         "label": {"en": "Rialto bank by San Bartolomeo", "it": "Riva di Rialto verso San Bartolomeo"},
         "note": {"en": "The bank links San Bartolomeo and the Rialto approach to the canal-front houses. Its overall outline is schematic.", "it": "La riva collega San Bartolomeo e l’accesso a Rialto alle case sul canale. Il contorno generale è indicativo."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
     },
@@ -188,7 +276,7 @@
         "label": {"en": "Ground at Luprio and San Giacomo", "it": "Suolo a Luprio e San Giacomo"},
         "note": {"en": "An indicative area of habitable ground links parish groups and the Grand Canal frontage. Its landward edge leaves room for low and wet ground.", "it": "Un’area abitabile indicativa collega i gruppi di contrada alla riva del Canal Grande. Il margine interno lascia spazio alle bassure."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-giacomo"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
     },
@@ -208,7 +296,7 @@
         "label": {"en": "Bragora and Santa Ternita settled ground", "it": "Suolo abitato della Bragora e di Santa Ternita"},
         "note": {"en": "A patch around the documented parish cores joins the modeled houses to the shore above the basin.", "it": "Una zona attorno ai nuclei parrocchiali documentati raccorda le case rappresentate alla riva verso il bacino."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
     },
@@ -228,7 +316,7 @@
         "label": {"en": "Castello bank facing Olivolo", "it": "Riva di Castello verso Olivolo"},
         "note": {"en": "Local dry ground links the western Olivolo approach to the parish waterfront. The low medieval shore remains uncertain.", "it": "Il terreno asciutto raccorda l’accesso occidentale di Olivolo alla riva di contrada. La bassa riva medievale rimane incerta."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
     },
@@ -248,7 +336,7 @@
         "label": {"en": "Arsenale working ground", "it": "Terreni di lavoro dell’Arsenale"},
         "note": {"en": "The working ground supports the modeled yard ranges around the dated basin configuration. Its edges are schematic.", "it": "Il terreno di lavoro raccorda le fabbriche rappresentate alla configurazione dei bacini per questa data. I margini sono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-barbari"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -268,7 +356,7 @@
         "label": {"en": "Arsenale working ground", "it": "Terreni di lavoro dell’Arsenale"},
         "note": {"en": "The working ground supports the modeled yard ranges around the dated basin configuration. Its edges are schematic.", "it": "Il terreno di lavoro raccorda le fabbriche rappresentate alla configurazione dei bacini per questa data. I margini sono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-barbari"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -288,7 +376,7 @@
         "label": {"en": "Grand Canal · rivus altus", "it": "Canal Grande · rivus altus"},
         "note": {"en": "The principal bends link the two Rialto banks, the Cannaregio mouth and the south entrance. The ribbon gives connectivity and an illustrative width.", "it": "Le anse principali collegano le due rive di Rialto, lo sbocco di Cannaregio e l’imbocco meridionale. La fascia indica la continuità del corso e una larghezza indicativa."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
     },
@@ -308,7 +396,7 @@
         "label": {"en": "Canaleclo", "it": "Canaleclo"},
         "note": {"en": "This approach met the Grand Canal at San Geremia. Its bends and width are generalized.", "it": "Il canale si immetteva nel Canal Grande presso San Geremia. Anse e larghezza sono indicative."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
     },
@@ -328,7 +416,7 @@
         "label": {"en": "Rialto market ground", "it": "Suolo del mercato di Rialto"},
         "note": {"en": "The market grew around San Giacomo and the old ruga. The polygon suggests an open trading area between covered stalls.", "it": "Il mercato crebbe attorno a San Giacomo e alla ruga vecchia. Il poligono indica uno spazio di scambio all’aperto fra le botteghe coperte."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-modern-map"],
         "site": "medieval-rialto"
       }
     },
@@ -348,7 +436,7 @@
         "label": {"en": "Badoer low ground", "it": "Bassure dei Badoer"},
         "note": {"en": "The Badoer lake and low ground occupied part of the belt between San Giacomo and the future Frari. The boundary and waterlogged fraction are approximate.", "it": "Il lago dei Badoer e le bassure occupavano una parte della fascia fra San Giacomo e il futuro sito dei Frari. Il perimetro e la parte soggetta a ristagno sono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-frari", "med-paolino"],
+        "sourceIds": ["med-dorigo", "med-frari", "med-paolino", "med-modern-map"],
         "site": "medieval-frari"
       }
     },
@@ -368,7 +456,7 @@
         "label": {"en": "Badoer wetland remnant", "it": "Residuo della zona umida dei Badoer"},
         "note": {"en": "Dorigo reads a remnant on Paolino’s plan. Its reduced outline illustrates the loss of wet ground around the developing Frari precinct. The amount and timing of individual fills are uncertain.", "it": "Dorigo legge un residuo nella pianta di Paolino. Il perimetro ridotto illustra la contrazione delle zone umide attorno al complesso dei Frari. L’entità e la data delle singole bonifiche restano incerte."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-frari", "med-paolino"],
+        "sourceIds": ["med-dorigo", "med-frari", "med-paolino", "med-modern-map"],
         "site": "medieval-frari"
       }
     },
@@ -386,9 +474,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Rio by the Frari", "it": "Rio presso i Frari"},
-        "note": {"en": "The older church’s apses faced the rio. The reach shows their water-facing relation at district scale.", "it": "Le absidi della chiesa più antica guardavano il rio. Il tratto indica tale rapporto a scala di contrada."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-frari", "med-dorigo", "med-barbari"],
+        "note": {"en": "The friars describe three chapels facing the rio in the church begun in 1250. The water ribbon infers that relationship around 1346. Its alignment and width are schematic.", "it": "I frati descrivono tre cappelle rivolte verso il rio nella chiesa iniziata nel 1250. La fascia d’acqua propone tale rapporto intorno al 1346. Tracciato e larghezza sono indicativi."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-frari", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-frari"
       }
     },
@@ -408,7 +496,7 @@
         "label": {"en": "Northern Cannaregio marsh fringe", "it": "Margine paludoso di Cannaregio settentrionale"},
         "note": {"en": "Paolino’s northern fringe was broken by marsh and scattered occupation. The approximate band locates that transition away from the settled canal edge.", "it": "Sul margine settentrionale di Paolino si alternano paludi e insediamenti sparsi. La fascia indicativa colloca questa transizione oltre le rive abitate del canale."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
     },
@@ -428,7 +516,7 @@
         "label": {"en": "Misericordia wet ground", "it": "Bassure della Misericordia"},
         "note": {"en": "Low ground beside the later Misericordia fill. The extent is an approximation.", "it": "Bassure presso il successivo interramento della Misericordia. L’estensione è indicativa."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
     },
@@ -448,7 +536,7 @@
         "label": {"en": "Misericordia reclaimed ground", "it": "Terreni bonificati della Misericordia"},
         "note": {"en": "A 1926 account places a 1332 filling near San Marziale and Misericordia. The edges and the duration of the work are uncertain.", "it": "Un resoconto del 1926 colloca nel 1332 un interramento presso San Marziale e la Misericordia. Margini e durata dei lavori sono incerti."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
     },
@@ -468,7 +556,7 @@
         "label": {"en": "Wet ground at the future Santi Giovanni e Paolo", "it": "Bassure sul futuro sito dei Santi Giovanni e Paolo"},
         "note": {"en": "The Dominican tradition places the 1234 grant on marsh. The zone illustrates the setting before that grant.", "it": "La tradizione domenicana colloca la donazione del 1234 in un’area paludosa. La zona illustra il contesto precedente alla concessione."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-zanipolo"],
+        "sourceIds": ["med-dorigo", "med-zanipolo", "med-modern-map"],
         "site": "medieval-zanipolo"
       }
     },
@@ -488,7 +576,7 @@
         "label": {"en": "Dominican reclaimed precinct", "it": "Terreno bonificato dei domenicani"},
         "note": {"en": "The precinct marks the site of the medieval Dominican grant and later church. The reclaimed boundary is schematic.", "it": "L’area indica il sito della concessione medievale ai domenicani e della chiesa successiva. Il margine della bonifica è indicativo."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-zanipolo"],
+        "sourceIds": ["med-dorigo", "med-zanipolo", "med-modern-map"],
         "site": "medieval-zanipolo"
       }
     },
@@ -508,7 +596,7 @@
         "label": {"en": "Arsenale Vecchio and water entrance", "it": "Arsenale Vecchio e ingresso d’acqua"},
         "note": {"en": "The 1220 act names the adjacent arsena. The older yard and its rio are carried back to c. 1200 on Dorigo’s dating. The proportions are a district-scale rendering of an inner dock and its entry.", "it": "L’atto del 1220 cita l’arsena confinante. Su proposta di Dorigo, il cantiere più antico e il suo rio sono rappresentati già intorno al 1200. Il disegno a scala di contrada rende un bacino interno e il suo accesso."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-dante", "med-barbari"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-dante", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -526,9 +614,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Lake of San Daniele", "it": "Lago di San Daniele"},
-        "note": {"en": "The 1220 grant records a lake beside the arsena. Its suggested shape is smaller and visibly separate from the working dock.", "it": "La concessione del 1220 documenta un lago accanto all’arsena. Il perimetro indicativo è minore e distinto dal bacino di lavoro."},
+        "note": {"en": "The act of 11 April 1220 records a lake with banks beside the arsena. Its separate basin around 1200 is inferred from that later record. The shape and area shown are schematic.", "it": "L’atto dell’11 aprile 1220 documenta un lago con sponde accanto all’arsena. La presenza di un bacino distinto intorno al 1200 è dedotta da quell’atto successivo. Forma e superficie sono indicative."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -546,9 +634,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Arsenale Nuovo", "it": "Arsenale Nuovo"},
-        "note": {"en": "The commune took over the lake in December 1325, with ratification in April 1326. An illustrative cut connects the converted basin to the older working dock. The basin edges and connector dimensions are conjectural.", "it": "Il comune acquisì il lago nel dicembre 1325, con ratifica nell’aprile 1326. Un varco indicativo collega il bacino trasformato al cantiere più antico. Sponde e dimensioni del collegamento sono ipotetiche."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-barbari"],
+        "note": {"en": "The Commemoriali record the acquisition in December 1325 and approvals in April 1326. The extent of the converted basin and its connection to the older dock around 1346 are inferred. Its banks and the width of the cut are schematic.", "it": "I Commemoriali registrano l’acquisizione nel dicembre 1325 e le approvazioni nell’aprile 1326. L’estensione del bacino trasformato e il collegamento con la darsena più antica intorno al 1346 sono ipotetici. Sponde e larghezza del varco sono indicative."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -568,7 +656,7 @@
         "label": {"en": "Olivolo channel", "it": "Canale di Olivolo"},
         "note": {"en": "The channel separates the episcopal island from the adjoining Castello shore. Its local course and width are generalized.", "it": "Il canale separa l’isola episcopale dalla riva contigua di Castello. Tracciato locale e larghezza sono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
     },
@@ -586,9 +674,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "Olivolo episcopal ground", "it": "Area episcopale di Olivolo"},
-        "note": {"en": "The documented episcopal site occupies the island beyond the channel. This patch locates its core. The medieval church outline is unresolved.", "it": "La sede episcopale documentata occupa l’isola al di là del canale. L’area ne indica il nucleo. La pianta della chiesa medievale rimane incerta."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari"],
+        "note": {"en": "The documented episcopal site occupies Olivolo, by today’s San Pietro di Castello. The patch suggests the core of the precinct in both editions. Its medieval extent is uncertain.", "it": "La sede episcopale documentata occupa Olivolo, presso l’odierno San Pietro di Castello. L’area suggerisce il nucleo del complesso in entrambe le edizioni. La sua estensione medievale è incerta."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-olivolo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
     },
@@ -606,9 +694,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "Early Riva access", "it": "Primo passaggio sulla Riva"},
-        "note": {"en": "The 1247 concession allowed a public waterfront way ten feet wide. This short schematic alignment illustrates the early access toward Bragora.", "it": "La concessione del 1247 autorizzava un passaggio pubblico sulla riva largo dieci piedi. Il breve tracciato indicativo illustra l’accesso verso la Bragora."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-barbari"],
+        "note": {"en": "The 1247 concession allowed a public waterfront way ten feet wide. The short alignment toward Bragora is an inference for c. 1346. Its extent and completion by then are uncertain.", "it": "La concessione del 1247 autorizzava un passaggio pubblico sulla riva largo dieci piedi. Il breve tracciato verso la Bragora è ipotetico intorno al 1346. Estensione e grado di completamento a quella data sono incerti."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
     },
@@ -628,7 +716,7 @@
         "label": {"en": "Zattere timber landing", "it": "Approdo del legname alle Zattere"},
         "note": {"en": "Cadore timber was kept at the Zattere by 1325. This dry strip illustrates a working landing and storage ground.", "it": "Il legname del Cadore era depositato alle Zattere entro il 1325. La fascia asciutta illustra un approdo di lavoro e un piazzale di deposito."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo"],
+        "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-dorsoduro"
       }
     },
@@ -648,7 +736,7 @@
         "label": {"en": "Giudecca channel · rivus vicanus", "it": "Canale della Giudecca · rivus vicanus"},
         "note": {"en": "The corridor separates Spinale and the southern edge of Dorsoduro. Its modeled width is illustrative.", "it": "Il corridoio separa Spinale dal margine meridionale di Dorsoduro. La larghezza rappresentata è indicativa."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
     },
@@ -668,7 +756,7 @@
         "label": {"en": "Spinale · Sant’Eufemia ground", "it": "Spinale · terreni di Sant’Eufemia"},
         "note": {"en": "The church of Sant’Eufemia marks a long-standing inhabited core on Spinale. This polygon is a settled-ground proxy around the church and its waterfront.", "it": "La chiesa di Sant’Eufemia identifica un nucleo abitato di lunga durata a Spinale. Il poligono indica a grandi linee il terreno abitato attorno alla chiesa e alla sua riva."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
     },
@@ -688,7 +776,7 @@
         "label": {"en": "Western Giudecca monastic ground", "it": "Terreno monastico alla Giudecca occidentale"},
         "note": {"en": "The convent adjoining Santi Biagio e Cataldo is dated to 1222 in the secondary account. Its 1346 setting is a small patch. The medieval shoreline is uncertain.", "it": "La fonte secondaria data al 1222 il monastero contiguo ai Santi Biagio e Cataldo. Una piccola area indica il contesto nel 1346. La riva medievale rimane incerta."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-giudecca-west", "med-barbari"],
+        "sourceIds": ["med-giudecca-west", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
     },
@@ -708,7 +796,7 @@
         "label": {"en": "Low ground behind Spinale", "it": "Bassure alle spalle di Spinale"},
         "note": {"en": "Gardens and low ground extended behind the small occupied waterfront. The marsh patch illustrates the landward transition.", "it": "Orti e bassure si estendevano dietro la piccola riva abitata. La zona paludosa illustra la transizione verso l’interno."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-modern-map"],
         "site": "medieval-giudecca"
       }
     },
@@ -728,7 +816,7 @@
         "label": {"en": "Garden and reclaimed plots behind Spinale", "it": "Orti e bonifiche alle spalle di Spinale"},
         "note": {"en": "The increasingly inhabited shore retained garden ground. This small land patch illustrates an early fourteenth-century reclamation scenario.", "it": "La riva più abitata conservava terreni a orto. La piccola zona asciutta illustra un’ipotesi di bonifica del primo Trecento."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
     },
@@ -746,9 +834,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "San Giorgio Maggiore abbey site", "it": "Sito abbaziale di San Giorgio Maggiore"},
-        "note": {"en": "The abbey’s 982 grant names a church, a vineyard and reclaimable ground. This patch locates the medieval precinct across the basin. Its detailed outline and pre-Palladian buildings remain unresolved here.", "it": "La donazione del 982 cita una chiesa, una vigna e terre bonificabili. L’area localizza il complesso medievale oltre il bacino. Il perimetro dettagliato e gli edifici precedenti a Palladio rimangono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-san-giorgio", "med-dorigo", "med-barbari"],
+        "note": {"en": "The abbey’s 982 grant names a church, a vineyard and reclaimable ground. The patch suggests the extent of the precinct in the two later editions. Its boundaries and pre-Palladian buildings are unresolved.", "it": "La donazione del 982 cita una chiesa, una vigna e terre bonificabili. L’area suggerisce l’estensione del complesso nelle due edizioni successive. I confini e gli edifici precedenti a Palladio rimangono incerti."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-san-giorgio", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-san-marco-mercatoria"
       }
     },
@@ -766,9 +854,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "Murano church and settled bank", "it": "Chiesa e riva abitata di Murano"},
-        "note": {"en": "The twelfth-century basilica and mosaic floor anchor the community at Santi Maria e Donato. The polygon shows a small settled core on one bank of the channel.", "it": "La basilica e il mosaico pavimentale del XII secolo attestano la comunità dei Santi Maria e Donato. Il poligono indica un piccolo nucleo su una riva del canale."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-donato", "med-dorigo", "med-occari"],
+        "note": {"en": "The twelfth-century basilica and mosaic floor attest to the community at Santi Maria e Donato. The settled core shown in both editions is inferred. Its extent along the bank is schematic.", "it": "La basilica e il mosaico pavimentale del XII secolo attestano la comunità dei Santi Maria e Donato. Il nucleo abitato rappresentato nelle due edizioni è ipotetico. La sua estensione lungo la riva è indicativa."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-donato", "med-dorigo", "med-occari", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -788,27 +876,7 @@
         "label": {"en": "Murano · San Donato channel", "it": "Murano · canale di San Donato"},
         "note": {"en": "The broad alignment places the medieval church beside its waterway. The ribbon width is illustrative.", "it": "L’andamento generale colloca la chiesa medievale accanto al suo canale. La larghezza della fascia è indicativa."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-donato", "med-dorigo", "med-barbari"],
-        "site": "medieval-murano-glass"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [[12.354039, 45.455241], [12.355226, 45.455018], [12.355401, 45.455479], [12.354214, 45.455702], [12.354039, 45.455241]]
-        ]
-      },
-      "properties": {
-        "id": "medieval-murano-glass-workgrounds",
-        "eras": ["c1346"],
-        "kind": "land",
-        "height": 0,
-        "label": {"en": "Murano glassmaking workground", "it": "Area di lavoro vetrario a Murano"},
-        "note": {"en": "The 1291 rule concentrated Venetian glassmaking on Murano. This representative workground marks the island-level change. Individual workshop locations are unknown here.", "it": "Il provvedimento del 1291 concentrò la produzione vetraria veneziana a Murano. L’area esemplificativa indica il cambiamento a scala d’isola. L’ubicazione delle singole officine rimane ignota."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-occari", "med-glass"],
+        "sourceIds": ["med-donato", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -828,7 +896,7 @@
         "label": {"en": "San Nicolò al Lido monastery ground", "it": "Terreno del monastero di San Nicolò al Lido"},
         "note": {"en": "The Romanesque monastery occupied the lagoon-facing side of the Lido. This patch locates its core beside the inlet. The medieval plot and building plan remain approximate.", "it": "Il monastero romanico occupava il lato lagunare del Lido. La zona indica il nucleo presso la bocca. Terreno e pianta medievali rimangono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-lido", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-lido", "med-barbari", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -848,7 +916,7 @@
         "label": {"en": "New Malamocco village ground", "it": "Terreno del nuovo borgo di Malamocco"},
         "note": {"en": "The replacement village grew on the sheltered side of the Lido after the old settlement was lost. The polygon only indicates the later village site. The original Metamauco remains unlocated.", "it": "Il nuovo borgo crebbe sul lato riparato del Lido dopo la perdita dell’abitato antico. Il poligono indica soltanto la sede successiva. L’antica Metamauco rimane senza localizzazione certa."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-malamocco"],
+        "sourceIds": ["med-malamocco", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -866,9 +934,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta toward the Sant’Ilario delta", "it": "Brenta verso il delta di Sant’Ilario"},
-        "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. The ribbon illustrates direction near Fusina. The mouth shifted and was reopened repeatedly.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. La fascia indica la direzione presso Fusina. La foce si spostò e fu riaperta più volte."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-brenta", "med-dalpaos"],
+        "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. The mouth shifted and was reopened repeatedly. The ribbon suggests the direction near Fusina around 1200. The exact reach and banks are uncertain.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. La foce si spostò e fu riaperta più volte. La fascia suggerisce la direzione presso Fusina intorno al 1200. Il tracciato e le sponde esatti sono incerti."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -886,9 +954,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Brenta turned to the south", "it": "Brenta deviato verso sud"},
-        "note": {"en": "The 1324 works turned the mouth south through the Volpadego and Resta d’aio. This schematic ribbon indicates the change in direction near the mainland edge.", "it": "I lavori del 1324 volsero la foce a sud per il Volpadego e la Resta d’aio. La fascia indicativa mostra il cambio di direzione presso il margine di terraferma."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-brenta", "med-dalpaos"],
+        "note": {"en": "The 1324 works redirected the Brenta south via the Volpadego and Resta d’aio. The ribbon infers the direction around 1346. The exact course and banks are uncertain.", "it": "I lavori del 1324 deviarono il Brenta a sud per il Volpadego e la Resta d’aio. La fascia suggerisce la direzione intorno al 1346. Il corso e le sponde esatti sono incerti."},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -906,9 +974,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "Early Fusina embankment", "it": "Primo argine presso Fusina"},
-        "note": {"en": "The argine di intestadura was begun in 1330. A short reach illustrates the early works. The sequence and extent of completed sections in 1346 are unresolved.", "it": "L’argine di intestadura fu avviato nel 1330. Un breve tratto illustra i primi lavori. Sequenza ed estensione dei tratti completati nel 1346 restano incerte."},
+        "note": {"en": "D’Alpaos dates the start of the argine di intestadura to 1330. The short reach is a schematic location for the works. Their extent and stage of completion around 1346 are inferred.", "it": "D’Alpaos data al 1330 l’avvio dell’argine di intestadura. Il breve tratto indica la zona dei lavori. Estensione e grado di completamento intorno al 1346 sono ipotetici."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dalpaos", "med-brenta"],
+        "sourceIds": ["med-dalpaos", "med-brenta", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     },
@@ -928,7 +996,7 @@
         "label": {"en": "Rialto crossing on boats", "it": "Passaggio di Rialto su barche"},
         "note": {"en": "The early crossing is drawn as a low narrow deck with boat-like projections. The sources disagree on its date and the use of piles. The plan dimensions are indicative.", "it": "Il primo passaggio è rappresentato da un impalcato basso e stretto con sporgenze che evocano le barche. Le fonti divergono sulla data e sull’uso di pali. Le dimensioni sono indicative."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto", "med-dorigo"],
+        "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber"
       }
@@ -952,9 +1020,9 @@
         "kind": "building",
         "height": 2.7,
         "label": {"en": "Rialto bridge on piles", "it": "Ponte di Rialto su pali"},
-        "note": {"en": "The 1255 rebuild was wider and stood on piles. It was broken in 1310 and rebuilt. The fixed deck masses use an illustrative width and height.", "it": "La ricostruzione del 1255 fu più larga e poggiava su pali. Il ponte fu interrotto nel 1310 e poi ricostruito. Larghezza e altezza degli impalcati fissi sono indicative."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-rialto", "med-dorigo"],
+        "note": {"en": "Malgarotto cites the chronicle for the rebuild on piles in 1255 and recounts the interruption in 1310. The fixed decks infer the rebuilt crossing around 1346. Its completion, width and height at that date are uncertain.", "it": "Malgarotto cita la cronaca per la ricostruzione su pali del 1255 e ricorda l’interruzione del 1310. Gli impalcati fissi propongono l’aspetto del ponte ricostruito intorno al 1346. A quella data sono incerti il grado di completamento, la larghezza e l’altezza."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber",
         "base": 1.9
@@ -981,7 +1049,7 @@
         "label": {"en": "Rialto movable centre, open", "it": "Parte mobile di Rialto, aperta"},
         "note": {"en": "Two short raised volumes mark the movable centre in its open position. The gap denotes navigation. The profile, hinge and deck clearance are unknown.", "it": "Due brevi volumi rialzati indicano la parte mobile in posizione aperta. Il varco indica il passaggio delle imbarcazioni. Profilo, cerniere e luce libera restano ignoti."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto"],
+        "sourceIds": ["med-rialto", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber",
         "base": 2.3
@@ -1026,7 +1094,7 @@
         "label": {"en": "Timber piles of the Rialto crossing", "it": "Pali in legno del ponte di Rialto"},
         "note": {"en": "The chronicle specifies piles. The model spaces pairs beneath the fixed deck to keep water visible. Their number and spacing are schematic.", "it": "La cronaca specifica l’uso di pali. Il modello dispone coppie sotto gli impalcati fissi per lasciare visibile l’acqua. Numero e distanza sono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-rialto"],
+        "sourceIds": ["med-rialto", "med-modern-map"],
         "site": "medieval-rialto",
         "material": "timber"
       }
@@ -1055,7 +1123,7 @@
         "label": {"en": "Rialto market rows", "it": "File di botteghe a Rialto"},
         "note": {"en": "Deeds describe small stationes and wooden stalls around the old ruga. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Gli atti descrivono piccole stationes e banchi di legno attorno alla ruga vecchia. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-rialto-market",
         "material": "timber"
       }
@@ -1087,7 +1155,7 @@
         "label": {"en": "Rialto market rows", "it": "File di botteghe a Rialto"},
         "note": {"en": "Larger covered rows represent the market’s documented consolidation. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "File coperte più ampie rappresentano il consolidamento documentato del mercato. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-rialto-market",
         "material": "brick"
       }
@@ -1119,7 +1187,7 @@
         "label": {"en": "San Polo parish blocks", "it": "Isolati parrocchiali di San Polo"},
         "note": {"en": "The 1121 San Tomà deed includes a house, a well, an oven and a fishpond. This is a parish-scale impression. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "L’atto del 1121 di San Tomà comprende una casa, un pozzo, un forno e una peschiera. La rappresentazione è a scala di contrada. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-polo",
         "material": "timber"
       }
@@ -1157,7 +1225,7 @@
         "label": {"en": "San Polo parish blocks", "it": "Isolati parrocchiali di San Polo"},
         "note": {"en": "The thirteenth- and fourteenth-century housing record supports grouping shorter properties into denser rows. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "La documentazione edilizia del Duecento e del Trecento consente di rappresentare le proprietà minori in file più dense. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-polo",
         "material": "brick"
       }
@@ -1176,9 +1244,9 @@
         "kind": "building",
         "height": 11,
         "label": {"en": "Patriarch’s palace at San Silvestro", "it": "Palazzo del patriarca a San Silvestro"},
-        "note": {"en": "The Grado patriarch’s palace and the trading rooms below it occupied this bank by the later twelfth century. The footprint and height are a reduced single volume after Dorigo’s description and the 1500 view.", "it": "Il palazzo del patriarca di Grado e gli spazi commerciali sottostanti occupavano questa riva già nel tardo XII secolo. Pianta e altezza sono riassunte in un unico volume sulla base di Dorigo e della veduta del 1500."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-barbari"],
+        "note": {"en": "Dorigo places the Grado patriarch’s palace and the trading rooms below it on this bank by the later twelfth century. The single volume infers its form in both editions with the 1500 view as later context.", "it": "Dorigo colloca su questa riva il palazzo del patriarca di Grado e gli spazi commerciali sottostanti già nel tardo XII secolo. Il volume unico propone la sua forma nelle due edizioni, con la veduta del 1500 come confronto successivo."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-san-polo"
       }
     },
@@ -1209,7 +1277,7 @@
         "label": {"en": "San Bartolomeo and Merceria blocks", "it": "Isolati di San Bartolomeo e delle Mercerie"},
         "note": {"en": "The older market bank and San Giuliano properties provide anchors away from the ducal square. Gardens and service yards separate the volumes. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "La riva del mercato più antico e le proprietà di San Zulian offrono riferimenti fuori dalla piazza ducale. Orti e corti di servizio separano i volumi. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-marco-mercatoria",
         "material": "timber"
       }
@@ -1244,7 +1312,7 @@
         "label": {"en": "San Bartolomeo and Merceria blocks", "it": "Isolati di San Bartolomeo e delle Mercerie"},
         "note": {"en": "The brick paving of the Merceria is documented in 1269–1272. The simplified blocks illustrate its more urban surroundings. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "La pavimentazione in mattoni delle Mercerie è documentata nel 1269–1272. I gruppi semplificati evocano un contesto più urbanizzato. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-marco-mercatoria",
         "material": "brick"
       }
@@ -1263,9 +1331,9 @@
         "kind": "block",
         "height": 10,
         "label": {"en": "German merchants’ fondaco", "it": "Fondaco dei mercanti tedeschi"},
-        "note": {"en": "The German merchants’ fondaco dates from the thirteenth century. The 1346 silhouette is a generic house-warehouse mass at the known bank.", "it": "Il fondaco dei mercanti tedeschi risale al XIII secolo. La sagoma del 1346 è un volume generico di casa-fondaco sulla riva documentata."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-tedeschi", "med-dorigo", "med-barbari"],
+        "note": {"en": "OMA dates the first German merchants’ fondaco to 1228. A generic house-warehouse marks the documented bank. The form of the fondaco around 1346 is inferred.", "it": "OMA data al 1228 il primo fondaco dei mercanti tedeschi. Un volume generico di casa-fondaco indica la riva documentata. La forma del fondaco intorno al 1346 è ipotetica."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-tedeschi", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
     },
@@ -1283,9 +1351,9 @@
         "kind": "building",
         "height": 10,
         "label": {"en": "Ca’ Farsetti", "it": "Ca’ Farsetti"},
-        "note": {"en": "Dorigo gives 79 by 100 Roman feet for the plan after the 1147 rebuild. The simple rectangle and 10 m two-storey volume express those proportions at the palazzo site.", "it": "Dorigo indica 79 per 100 piedi romani per la pianta dopo la ricostruzione del 1147. Il rettangolo e il volume a due piani di 10 m rendono queste proporzioni sul sito del palazzo."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo"],
+        "note": {"en": "Dorigo gives 79 by 100 Roman feet for the plan after the 1147 rebuild. The two-storey volume uses those proportions to suggest the palace in both editions. Its medieval elevation is inferred.", "it": "Dorigo indica 79 per 100 piedi romani per la pianta dopo la ricostruzione del 1147. Il volume a due piani usa tali proporzioni per evocare il palazzo in entrambe le edizioni. Il suo alzato medievale è ipotetico."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-san-marco-mercatoria"
       }
     },
@@ -1305,7 +1373,7 @@
         "label": {"en": "Ca’ Loredan", "it": "Ca’ Loredan"},
         "note": {"en": "The late twelfth- or early thirteenth-century house is placed in both editions. Dorigo reports 70 by 100 Roman feet. The rectangle gives overall proportions and omits later floors.", "it": "La casa, di fine XII o inizio XIII secolo, compare in entrambe le edizioni. Dorigo riporta 70 per 100 piedi romani. Il rettangolo conserva le proporzioni generali e omette i piani aggiunti."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo"],
+        "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-san-marco-mercatoria"
       }
     },
@@ -1323,9 +1391,9 @@
         "kind": "building",
         "height": 10,
         "label": {"en": "Earlier Frari church", "it": "Chiesa precedente dei Frari"},
-        "note": {"en": "The friars give about 50 by 25 m and three chapels facing the rio for the church begun in 1250. The earlier church remains legible beside the Gothic work. The rectangle and elevation simplify its form.", "it": "I frati indicano circa 50 per 25 m e tre cappelle verso il rio per la chiesa iniziata nel 1250. La chiesa precedente rimane leggibile accanto al cantiere gotico. Rettangolo e altezza ne semplificano la forma."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-frari"],
+        "note": {"en": "The friars give about 50 by 25 m and three chapels facing the rio for the church begun in 1250. Its retention beside the Gothic works around 1346 is inferred. The rectangle and elevation simplify its form.", "it": "I frati indicano circa 50 per 25 m e tre cappelle verso il rio per la chiesa iniziata nel 1250. La sua permanenza accanto al cantiere gotico intorno al 1346 è ipotetica. Rettangolo e altezza ne semplificano la forma."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-frari", "med-modern-map"],
         "site": "medieval-frari"
       }
     },
@@ -1345,7 +1413,7 @@
         "label": {"en": "Frari · Gothic apses and crossing", "it": "Frari · cantiere gotico delle absidi"},
         "note": {"en": "The Gothic church reversed the preceding orientation. The friars report that the apses and crossing were already covered a few years after work began around 1330. The cross-shaped volume marks that phase beside the predecessor.", "it": "Il cantiere gotico invertì l’orientamento precedente. Secondo i frati, absidi e crociera furono coperte pochi anni dopo l’avvio dei lavori intorno al 1330. Il volume cruciforme indica questa fase accanto alla chiesa precedente."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-frari", "med-barbari"],
+        "sourceIds": ["med-frari", "med-barbari", "med-modern-map"],
         "site": "medieval-frari",
         "material": "brick"
       }
@@ -1374,7 +1442,7 @@
         "label": {"en": "Luprio and San Giacomo blocks", "it": "Isolati di Luprio e San Giacomo"},
         "note": {"en": "Luprio developed from cultivated settlements. Low groups locate the San Giacomo parish core. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Luprio si sviluppò da insediamenti agricoli. I gruppi bassi localizzano il nucleo della contrada di San Giacomo. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero", "med-giacomo"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce",
         "material": "timber"
       }
@@ -1409,7 +1477,7 @@
         "label": {"en": "Luprio and San Giacomo blocks", "it": "Isolati di Luprio e San Giacomo"},
         "note": {"en": "The parish church was rebuilt in 1225. The nearby low ground remained an uneven limit on the housing. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "La chiesa parrocchiale fu ricostruita nel 1225. Le bassure vicine continuarono a condizionare l’espansione delle case. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero", "med-giacomo"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce",
         "material": "brick"
       }
@@ -1428,9 +1496,9 @@
         "kind": "building",
         "height": 11,
         "label": {"en": "Ca’ Palmieri-Pesaro", "it": "Ca’ Palmieri-Pesaro"},
-        "note": {"en": "Dorigo reconstructs a frontage of about 43 m with a portico, loggia and end towers. This model uses the frontage width and an inferred depth at the palace site. The house predates its later use as the Fondaco dei Turchi.", "it": "Dorigo ricostruisce un fronte di circa 43 m con portico, loggia e torri d’angolo. Il modello usa tale larghezza e una profondità ipotetica sul sito del palazzo. La casa è anteriore al successivo Fondaco dei Turchi."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-turchi", "med-barbari"],
+        "note": {"en": "Dorigo reconstructs a frontage of about 43 m with a portico, loggia and end towers. This mass uses the frontage width and an inferred depth. The extent and silhouette of the house around 1346 remain uncertain.", "it": "Dorigo ricostruisce un fronte di circa 43 m con portico, loggia e torri d’angolo. Il volume usa tale larghezza e una profondità ipotetica. L’estensione e il profilo della casa intorno al 1346 restano incerti."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-turchi", "med-barbari", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
     },
@@ -1453,9 +1521,9 @@
         "kind": "building",
         "height": 15,
         "label": {"en": "Ca’ Palmieri-Pesaro corner towers", "it": "Torri d’angolo di Ca’ Palmieri-Pesaro"},
-        "note": {"en": "Two raised squares mark the documented towered frontage. The tower dimensions and height are illustrative.", "it": "Due quadrati rialzati indicano il fronte turrito documentato. Dimensioni e altezza delle torri sono indicative."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-turchi", "med-barbari"],
+        "note": {"en": "Dorigo’s frontage reconstruction includes end towers. The model infers their presence on the c. 1346 house. The squares and their height are illustrative.", "it": "La ricostruzione del fronte proposta da Dorigo comprende torri alle estremità. Il modello ne ipotizza la presenza sulla casa intorno al 1346. Le basi quadrate e l’altezza sono indicative."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-turchi", "med-barbari", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
     },
@@ -1473,9 +1541,9 @@
         "kind": "block",
         "height": 8,
         "label": {"en": "Public salt storage near the Megio", "it": "Deposito del sale presso il Megio"},
-        "note": {"en": "Dorigo relates the later Megio site to public salt houses attested before 1321. An ordinary warehouse mass marks that activity near the canal.", "it": "Dorigo collega il successivo Megio alle case pubbliche del sale attestate prima del 1321. Un volume di deposito indica tale attività presso il canale."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-barbari"],
+        "note": {"en": "Dorigo relates the later Megio site to public salt houses attested before 1321. The generic warehouse volume infers the form of this activity near the canal around 1346.", "it": "Dorigo collega il successivo Megio alle case pubbliche del sale attestate prima del 1321. Il volume generico propone la forma del deposito vicino al canale intorno al 1346."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
     },
@@ -1506,7 +1574,7 @@
         "label": {"en": "Cannaregio canal-side blocks", "it": "Isolati lungo il canale di Cannaregio"},
         "note": {"en": "Groups gather around San Geremia and the Santi Apostoli approaches, with open ground behind them. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Gruppi di case si addensano presso San Geremia e gli accessi ai Santi Apostoli, con spazi aperti alle spalle. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-cannaregio",
         "material": "timber"
       }
@@ -1544,7 +1612,7 @@
         "label": {"en": "Cannaregio canal-side blocks", "it": "Isolati lungo il canale di Cannaregio"},
         "note": {"en": "The canal and parish centres anchor growth while much of the northern margin remains open. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "Il canale e i nuclei parrocchiali guidano l’espansione, mentre gran parte del margine settentrionale rimane aperto. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-cannaregio",
         "material": "brick"
       }
@@ -1565,7 +1633,7 @@
         "label": {"en": "Timber crossing at the future Guglie", "it": "Ponte di legno sul sito delle future Guglie"},
         "note": {"en": "A timber predecessor is dated to 1285 in the city visitor record. The narrow deck and its height are schematic.", "it": "La scheda turistica cittadina data al 1285 il predecessore in legno. Impalcato stretto e altezza sono indicativi."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-guglie", "med-barbari"],
+        "sourceIds": ["med-guglie", "med-barbari", "med-modern-map"],
         "site": "medieval-cannaregio",
         "material": "timber"
       }
@@ -1584,9 +1652,9 @@
         "kind": "building",
         "height": 10,
         "label": {"en": "Ca’ da Mosto", "it": "Ca’ da Mosto"},
-        "note": {"en": "Dorigo describes a mid-thirteenth-century frontage with later medieval reworking. The 48 by 30 Venetian-foot proportions set a compact illustrative mass.", "it": "Dorigo descrive un fronte di metà Duecento con rimaneggiamenti medievali posteriori. Le proporzioni di 48 per 30 piedi veneziani definiscono un volume compatto indicativo."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo"],
+        "note": {"en": "Dorigo describes a mid-thirteenth-century frontage with later medieval reworking. The 48 by 30 Venetian-foot proportions guide the illustrative mass. Its state around 1346 is inferred.", "it": "Dorigo descrive un fronte di metà Duecento con rimaneggiamenti medievali posteriori. Le proporzioni di 48 per 30 piedi veneziani guidano il volume indicativo. Il suo stato intorno al 1346 è ipotetico."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
     },
@@ -1609,9 +1677,9 @@
         "kind": "building",
         "height": 5,
         "label": {"en": "Santi Giovanni e Paolo · Gothic works", "it": "Santi Giovanni e Paolo · cantiere gotico"},
-        "note": {"en": "The 1333 rebuilding date is reported in a secondary account. The basilica cites a 1368 inscription for the expansion. Three low masonry volumes illustrate work in progress. The date and height of individual walls are unresolved.", "it": "Una fonte secondaria riporta la ricostruzione dal 1333. La basilica cita un’iscrizione del 1368 per l’ampliamento. Tre volumi bassi in muratura illustrano il cantiere. Data e altezza dei singoli muri restano incerte."},
+        "note": {"en": "A secondary account reports work beginning in 1333. The basilica cites a 1368 inscription for the expansion. The low volumes infer a worksite around 1346. The extent and height of the walls already built are uncertain.", "it": "Una fonte secondaria riporta l’avvio dei lavori nel 1333. La basilica cita un’iscrizione del 1368 per l’ampliamento. I volumi bassi indicano un cantiere ipotetico intorno al 1346. L’estensione e l’altezza delle murature già costruite sono incerte."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-zanipolo", "med-zanipolo-1333", "med-barbari"],
+        "sourceIds": ["med-zanipolo", "med-zanipolo-1333", "med-barbari", "med-modern-map"],
         "site": "medieval-zanipolo",
         "material": "brick"
       }
@@ -1640,7 +1708,7 @@
         "label": {"en": "Arsenale Vecchio covered slips", "it": "Scali coperti dell’Arsenale Vecchio"},
         "note": {"en": "Dorigo describes covered slips flanking the inner basin. Dante attests repair work in the early fourteenth century. These low sheds suggest the type and spacing.", "it": "Dorigo descrive scali coperti ai lati del bacino interno. Dante attesta lavori di riparazione all’inizio del Trecento. I volumi bassi ne suggeriscono la tipologia e il ritmo."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-dante", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-dante", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "timber"
       }
@@ -1669,7 +1737,7 @@
         "label": {"en": "Arsenale Nuovo yard ranges", "it": "Fabbriche dell’Arsenale Nuovo"},
         "note": {"en": "Early rope works and fourteenth-century masonry are recorded around the expanded yard. The volumes suggest covered working ranges along one side of the basin.", "it": "Le prime corderie e le murature trecentesche sono documentate attorno al bacino ampliato. I volumi indicano fabbriche coperte lungo un lato del bacino."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-commemoriali", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-commemoriali", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "brick"
       }
@@ -1688,9 +1756,9 @@
         "kind": "building",
         "height": 4,
         "label": {"en": "Arsenale wall by the Gorne", "it": "Muro dell’Arsenale alle Gorne"},
-        "note": {"en": "The Piovego judgment of 1329, cited by Dorigo, dates a stretch of the western wall. The model marks a short, generalized alignment.", "it": "La sentenza del Piovego del 1329, citata da Dorigo, data un tratto del muro occidentale. Il modello ne indica un breve allineamento semplificato."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "D", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-barbari"],
+        "note": {"en": "The Piovego judgment of 1329, cited by Dorigo, concerns a stretch of the western wall. The short alignment and the wall’s extent and height around 1346 are inferred.", "it": "La sentenza del Piovego del 1329, citata da Dorigo, riguarda un tratto del muro occidentale. Il breve tracciato, l’estensione e l’altezza del muro intorno al 1346 sono ipotetici."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "D", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -1721,7 +1789,7 @@
         "label": {"en": "Bragora and Santa Ternita parish blocks", "it": "Isolati della Bragora e di Santa Ternita"},
         "note": {"en": "A Santa Ternita deed of 1130 mentions a stone house, a vineyard, a garden and a fishpond in one holding. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Un atto del 1130 di Santa Ternita riunisce in una proprietà una casa in pietra, una vigna, un orto e una peschiera. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-castello",
         "material": "timber"
       }
@@ -1759,7 +1827,7 @@
         "label": {"en": "Bragora and Santa Ternita parish blocks", "it": "Isolati della Bragora e di Santa Ternita"},
         "note": {"en": "Denser groups illustrate the settled link from the Bragora shore toward the Arsenale. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "Gruppi più densi illustrano il tratto insediato dalla riva della Bragora verso l’Arsenale. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-castello",
         "material": "brick"
       }
@@ -1778,9 +1846,9 @@
         "kind": "block",
         "height": 8,
         "label": {"en": "San Biagio grain store", "it": "Granaio di San Biagio"},
-        "note": {"en": "The public salt houses by San Biagio precede 1323. Dorigo identifies their later grain-storage use. A simple warehouse mass marks the site.", "it": "Le case pubbliche del sale presso San Biagio sono anteriori al 1323. Dorigo ne identifica il riuso come granai. Un semplice volume di deposito indica il sito."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-barbari"],
+        "note": {"en": "Dorigo describes public salt houses by San Biagio before 1323 and their later reuse for grain. The simple volume infers the form and extent of the store around 1346.", "it": "Dorigo descrive le case pubbliche del sale presso San Biagio prima del 1323 e il loro successivo riuso come granai. Il volume semplice propone la forma e l’estensione del deposito intorno al 1346."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-castello"
       }
     },
@@ -1811,7 +1879,7 @@
         "label": {"en": "Dorsoduro parish and lagoon-edge blocks", "it": "Isolati di contrada e di riva a Dorsoduro"},
         "note": {"en": "Mendicoli, Carità and San Gregorio anchor separated cores. The San Gregorio tile kiln appears in a 1197 rent. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Mendicoli, Carità e San Gregorio individuano nuclei distinti. La fornace di tegole di San Gregorio compare in una rendita del 1197. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-dorsoduro",
         "material": "timber"
       }
@@ -1849,7 +1917,7 @@
         "label": {"en": "Dorsoduro parish and lagoon-edge blocks", "it": "Isolati di contrada e di riva a Dorsoduro"},
         "note": {"en": "Denser parish rows remain separated, with land set aside for service and storage. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "File parrocchiali più dense restano separate, con spazi destinati ai servizi e ai depositi. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-dorsoduro",
         "material": "brick"
       }
@@ -1876,9 +1944,9 @@
         "kind": "block",
         "height": 9,
         "label": {"en": "Store ranges at Punta della Trinità", "it": "Depositi alla Punta della Trinità"},
-        "note": {"en": "The maritime customs site dates from after 1324. Grain and salt storage are shown with simple ranges away from the future monumental tip.", "it": "La sede della dogana da mar è successiva al 1324. Granai e depositi del sale sono rappresentati da semplici volumi arretrati rispetto alla futura punta monumentale."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "B"},
-        "sourceIds": ["med-dorigo", "med-barbari"],
+        "note": {"en": "Dorigo places the maritime customs site here after 1324. The simple ranges suggest grain and salt storage around 1346. Their arrangement and construction stage are inferred.", "it": "Dorigo colloca qui la dogana da mar dopo il 1324. I volumi semplici evocano i depositi di grano e di sale intorno al 1346. Disposizione e stato dei lavori sono ipotetici."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-dorsoduro"
       }
     },
@@ -1903,7 +1971,7 @@
         "label": {"en": "Santi Biagio e Cataldo convent ranges", "it": "Fabbriche del monastero dei Santi Biagio e Cataldo"},
         "note": {"en": "Two modest ranges mark the added convent. An account puts a predecessor church at the site by 1188. Its early plan is unresolved.", "it": "Due volumi modesti indicano il monastero aggiunto. Una fonte colloca una chiesa precedente sul sito entro il 1188. La sua pianta rimane incerta."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-giudecca-west", "med-barbari"],
+        "sourceIds": ["med-giudecca-west", "med-barbari", "med-modern-map"],
         "site": "medieval-giudecca"
       }
     },
@@ -1928,7 +1996,7 @@
         "label": {"en": "Sant’Eufemia settlement blocks", "it": "Isolati dell’insediamento di Sant’Eufemia"},
         "note": {"en": "Low houses gather around Sant’Eufemia on Spinale. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Case basse si raccolgono intorno a Sant’Eufemia a Spinale. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-giudecca",
         "material": "timber"
       }
@@ -1960,7 +2028,7 @@
         "label": {"en": "Sant’Eufemia settlement blocks", "it": "Isolati dell’insediamento di Sant’Eufemia"},
         "note": {"en": "More substantial groups extend eastward along the settled ridge on the island now called Giudecca. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "Gruppi più consistenti si estendono verso est sul dosso abitato dell’isola ormai chiamata Giudecca. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero"],
+        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-giudecca",
         "material": "brick"
       }
@@ -1968,28 +2036,20 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "MultiPolygon",
+        "type": "Polygon",
         "coordinates": [
-          [
-            [[12.354945, 45.455304], [12.354912, 45.455217], [12.355135, 45.455176], [12.355168, 45.455263], [12.354945, 45.455304]]
-          ],
-          [
-            [[12.354557, 45.45536], [12.35426, 45.455416], [12.354223, 45.45532], [12.35452, 45.455264], [12.354557, 45.45536]]
-          ],
-          [
-            [[12.355058, 45.455452], [12.354749, 45.45551], [12.354702, 45.455388], [12.355011, 45.45533], [12.355058, 45.455452]]
-          ]
+          [[12.3536, 45.45739], [12.35376, 45.4575], [12.3536, 45.45761], [12.35344, 45.4575], [12.3536, 45.45739]]
         ]
       },
       "properties": {
         "id": "medieval-murano-furnace-workshops",
         "eras": ["c1346"],
         "kind": "block",
-        "height": 6,
-        "label": {"en": "Murano glass furnace workshops", "it": "Officine delle fornaci vetrarie di Murano"},
-        "note": {"en": "Three generic work sheds illustrate glass production after the 1291 ruling. Their siting, footprint and height are schematic, and the decree does not establish where each furnace stood.", "it": "Tre fabbriche generiche illustrano la produzione vetraria dopo il provvedimento del 1291. Posizione, pianta e altezza sono indicative. Il decreto non individua l’ubicazione delle singole fornaci."},
-        "grades": {"position": "D", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-occari", "med-glass"],
+        "height": 0,
+        "label": {"en": "Glassmaking on Murano · island locator", "it": "Produzione vetraria a Murano · riferimento a scala d’isola"},
+        "note": {"en": "Occari and colleagues cite the 1291 ruling on the relocation of glass furnaces and describe medieval glass excavated near Santi Maria e Donato. The marker refers to activity across Murano. The positions and extent of individual workshops remain unknown.", "it": "Occari e colleghi citano il provvedimento del 1291 sul trasferimento delle fornaci vetrarie e descrivono i vetri medievali rinvenuti presso i Santi Maria e Donato. Il segno indica un’attività a scala d’isola. Ubicazione ed estensione delle singole officine restano ignote."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-occari", "med-glass", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2014,7 +2074,7 @@
         "label": {"en": "Small settlement groups by San Donato", "it": "Piccoli gruppi di case presso San Donato"},
         "note": {"en": "Dorigo describes houses on the Murano banks. Two low volumes suggest settlement beside the attested church. Their dimensions and continuity are schematic.", "it": "Dorigo descrive abitazioni sulle rive di Murano. Due volumi bassi evocano l’abitato presso la chiesa attestata. Dimensioni e continuità sono indicative."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-donato", "med-barbari"],
+        "sourceIds": ["med-dorigo", "med-donato", "med-barbari", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
     },
@@ -2039,7 +2099,7 @@
         "label": {"en": "New Malamocco village groups", "it": "Gruppi di case del nuovo borgo di Malamocco"},
         "note": {"en": "Two low volumes suggest the small replacement settlement on the lagoon side. Its medieval streets, roofscape and growth rate are unresolved.", "it": "Due volumi bassi evocano il piccolo abitato sorto sulla riva lagunare. Vie, coperture e ritmo di crescita medievali rimangono incerti."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-malamocco"],
+        "sourceIds": ["med-malamocco", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
     }
