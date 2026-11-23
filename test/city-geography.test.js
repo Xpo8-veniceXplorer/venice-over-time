@@ -188,6 +188,85 @@ test('Today retains the five San Marco dome masses and adjacent surveyed eaves',
   }
 })
 
+test('Today preserves the four mapped dome proxies and San Giuseppe bell cap with adjacent survey eaves', () => {
+  const landmarks = [
+    ['osm-3978244582-ff984173b2dd1d17', 38, [12.343204, 45.429437], '2813553', 22.11, [12.3432514, 45.4295475]],
+    ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], '2832823', 25.2, [12.325162, 45.4426521]],
+    ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], '2852014', 18.73, [12.3446606, 45.4354556]],
+    ['osm-8149364012-4a716921fac5b7ba', 35, [12.359965, 45.434547], '2859379', 24.5, [12.360099, 45.434568]],
+    ['osm-8201732402-19e65abfd80be860', 34, [12.357677, 45.430615], '2857770', 17.36, [12.3576114, 45.4306493]],
+  ]
+  const roofRoot = new URL('../public/roofscape/', import.meta.url)
+  const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('index.json', roofRoot), 'utf8'))
+  const mercatorOrigin = maplibregl.MercatorCoordinate.fromLngLat(origin)
+  const scale = mercatorOrigin.meterInMercatorCoordinateUnits()
+
+  function sample(coordinate) {
+    const zoom = 16
+    const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
+    const x = Math.floor(point.x * 2 ** zoom)
+    const y = Math.floor(point.y * 2 ** zoom)
+    const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+    const walls = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+      .filter(({ properties }) => properties.tier === 'wall' && properties.last >= 6)
+      .filter(feature => {
+        const { geometry } = feature.toGeoJSON(x, y, zoom)
+        const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+        return polygons.some(([outline, ...holes]) => insideRing(coordinate, outline) &&
+          !holes.some(hole => insideRing(coordinate, hole)))
+      }).map(({ properties }) => properties)
+
+    const roofX = (point.x - mercatorOrigin.x) / scale
+    const roofY = (mercatorOrigin.y - point.y) / scale
+    const roofs = [0, 0]
+    for (const [chunk, cx, cy, west, south, east, north] of chunks) {
+      if (roofX < west || roofX > east || roofY < south || roofY > north) continue
+      const batches = JSON.parse(gunzipSync(readFileSync(new URL(chunk + '.json.gz', roofRoot))))
+      const px = (roofX - cx) * quantization
+      const py = (roofY - cy) * quantization
+      for (const [first, last, , faces] of batches) {
+        if (last < 6) continue
+        for (let i = 0; i < faces.length; i += 9) {
+          const [ax, ay, az, bx, by, bz, dx, dy, dz] = faces.slice(i, i + 9)
+          const area = (by - dy) * (ax - dx) + (dx - bx) * (ay - dy)
+          if (!area) continue
+          const a = ((by - dy) * (px - dx) + (dx - bx) * (py - dy)) / area
+          const b = ((dy - ay) * (px - dx) + (ax - dx) * (py - dy)) / area
+          const d = 1 - a - b
+          if (Math.min(a, b, d) < -1e-9) continue
+          const height = (az * a + bz * b + dz * d) / quantization
+          if (first <= 6) roofs[0] = Math.max(roofs[0], height)
+          if (last === 7) roofs[1] = Math.max(roofs[1], height)
+        }
+      }
+    }
+    return { walls, roofs }
+  }
+
+  for (const [id, height, point, surveyId, eaves, adjacent] of landmarks) {
+    const { walls, roofs } = sample(point)
+    for (const edition of [6, 7]) {
+      const wall = walls.find(wall => wall.first <= edition && edition <= wall.last)
+      assert.equal(wall?.building_id, id, `${id} on edition ${edition}`)
+      assert.equal(wall.height, height)
+      assert.equal(wall.height_source, 'atlas-modern-massing')
+      assert.equal(wall.height_grade, 'D')
+      assert.ok(roofs[edition - 6] > height && roofs[edition - 6] <= height + 4.6, id)
+    }
+    assert.ok(Math.abs(roofs[0] - roofs[1]) < 0.08, id)
+
+    const control = sample(adjacent)
+    const survey = control.walls.find(({ last }) => last === 7)
+    assert.equal(survey?.height_source_id, surveyId)
+    assert.equal(survey.height_source, 'arpav-ctrn-edifici')
+    assert.equal(survey.height_grade, 'C')
+    assert.equal(survey.survey_eaves_m, eaves)
+    assert.equal(survey.height, eaves)
+    assert.ok(control.roofs[1] > eaves && control.roofs[1] <= eaves + 4.6, surveyId)
+  }
+})
+
 test('verified ACTV walls and roofs follow their edition cutoffs', () => {
   const platforms = [
     ['osm-19269730-ac5ce62d3d4976ef', 6, [12.3485975, 45.4327480]], // Arsenale "A"

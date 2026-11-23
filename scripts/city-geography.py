@@ -470,18 +470,29 @@ def extract_buildings(extract):
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
                      key=lambda entry: entry[0].get('height', 0), reverse=True)
-    # The CTRN eave survey does not describe the five raised domes of San Marco.
-    # Keep the OSM massing inside the mapped drum footprints in Today as well.
-    # The tile ID groups other buildings, so select only drums within the basilica outline.
+    # Keep the OSM massing inside verified dome and bell cap footprints in Today.
+    # Tile IDs can group other buildings. San Marco's drums are contained by the
+    # basilica outline; match the other parts by their pinned polygon digests.
+    silhouette_parts = {
+        3978244582: '5bb7762113419a14',  # San Giorgio Maggiore dome, way 397824458
+        8158546642: 'a66c05b76ae4040c',  # Santi Geremia e Lucia dome, way 815854664
+        8146217882: '70ec87b2794fd875',  # San Giorgio dei Greci dome, way 814621788
+        8149364012: '4cd85f7c9b5846cf',  # San Pietro di Castello dome, way 814936401
+        8201732402: '19e65abfd80be860',  # San Giuseppe di Castello bell cap, way 820173240
+    }
     landmark_parts = {record['id']: geometry for record, geometry in records
-                      if record.get('id') in (1388009322, 4310035210)}
+                      if record.get('id') in silhouette_parts or record.get('id') in (1388009322, 4310035210)}
     basilica = landmark_parts.get(1388009322, Polygon())  # OSM way 138800932
     drums = features(landmark_parts.get(4310035210, Polygon()), 'Polygon')
     dome_mask = unary_union([drum for drum in drums if basilica.covers(drum)])
+    silhouettes = {tile_id: part for tile_id, digest in silhouette_parts.items()
+                   for part in features(landmark_parts.get(tile_id, Polygon()), 'Polygon')
+                   if footprint_digest(part) == digest}
+    survey_mask = unary_union([masks[7], dome_mask, *silhouettes.values()])
     geometries = [geometry.intersection(bounds) for _, geometry in records]
     tree = STRtree(geometries)
     modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
-    surveyed = survey_footprints(modern, bounds, masks[7].union(dome_mask))
+    surveyed = survey_footprints(modern, bounds, survey_mask)
     survey_tree = STRtree(surveyed)
     for index, (record, _) in enumerate(records):
         geometry = geometries[index]
@@ -496,6 +507,9 @@ def extract_buildings(extract):
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
             anchor = footprint.representative_point()
+            # Keep the restored Today part in its own run so earlier roof batches
+            # retain their geometry and draw order.
+            today_silhouette = identifier in silhouettes and silhouettes[identifier].covers(anchor)
             footprint = footprint.simplify(0.4)
             inferred = 7.2 + (index % 5) * 1.1
             listed = record.get('height', 0)
@@ -507,6 +521,9 @@ def extract_buildings(extract):
                 if edition == 7:
                     fragment = fragment.difference(overlapping_geometry(survey_tree, surveyed, fragment))
                 if fragment.area <= 18:
+                    continue
+                if edition == 7 and today_silhouette:
+                    runs.append((7, 7, fragment))
                     continue
                 if runs and runs[-1][1] == edition - 1 and runs[-1][2].equals(fragment):
                     # Keep the earlier ring order when extending a dome run. GEOS may
