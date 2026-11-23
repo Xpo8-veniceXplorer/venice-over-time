@@ -1,0 +1,967 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review 282ff208",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Five canal reaches and two open spaces can be traced approximately from the 1500 woodcut and later cadastral outlines. The three proposed building groups still lack support for their full footprint. Local checks of the woodcut reach 31 m at the Piazzetta and 77 m at Rialto.",
+    "it": "Cinque tratti di canale e due spazi aperti sono tracciabili in modo approssimativo confrontando la xilografia del 1500 con le sagome catastali successive. Per i tre gruppi di edifici proposti manca un riscontro del perimetro completo. Gli scarti locali della xilografia raggiungono 31 m alla Piazzetta e 77 m a Rialto."
+  },
+  "candidateSha256": "758ec249d834d8edda9837ffbd01217dfeb85017bc60a3933c5c9021d3fe4c65",
+  "baseline": "e01c4368265e014a506c87fecbcbf45b7438cdef",
+  "scope": "isolated flat tracing only; no normal-scene clearance",
+  "features": [
+    {
+      "id": "san-marco-grand-canal-mouth-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Land-register water along the open approach and within the production boundary. The basin fit is an eastern diagnostic and its residuals cannot be transferred west."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "This is a clipped strip of 1808 water inside the reach that the woodcut and Ughi show as open. Its exterior closing lines are work limits and it omits the later Royal Gardens shore. Keep the largest connected part after clipping."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open water is visible in the print; no roof applies."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open navigable water is depicted, with no historical colour assigned."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari",
+            "sm1500-accademia"
+          ],
+          "reason": "The reach is visibly open in the original edition. Revellini dates the Accademia crossing much later. The strip is a conservative carry-back."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 12877.8365,
+      "priorWallOverlapM2": 1867.96,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-rio-san-moise-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Named in Ughi beside San Moisè and compared with the historic embankment site. The held-out church site in the Ughi Piazza fit is 16.52 m away. Neither fit supplies the width."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Short reach of later canal water. It ends before the outer Grand Canal join and its covers are omitted from the surface. The exact 1500 sides are unresolved."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open water is visible in the print; no roof applies."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open navigable water is depicted, with no historical colour assigned."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari",
+            "sm1500-moise"
+          ],
+          "reason": "Water and bank works are attested around San Moisè well before the edition. Identifying this specific branch in de’ Barbari remains approximate."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 961.0598,
+      "priorWallOverlapM2": 164.23,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-grand-canal-rialto-reach-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Conservative inside-bank strip of the main cadastral water reach controlled by the two mouths and the landing. Landside built edges lie outside its nominal crop."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Canal continuity and turn are depicted. Exact bank widths and the clipped district-side limits are inferred."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open water is visible in the print; no roof applies."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open navigable water is depicted, with no historical colour assigned."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari",
+            "sm1500-carpaccio"
+          ],
+          "reason": "Large open-water reach visible below the timber bridge in both late-fifteenth-century views."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 3618.8174,
+      "priorWallOverlapM2": 0,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-rio-san-luca-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "The strip matches the first clear eastward mouth after labelled S. Beneto, the named Ughi channel, and the cadastral water at that site."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Clipped cadastral mouth and reach. The upper and lower clipped ends are work limits. Edge-level continuity to 1500 remains inferred."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open water is visible in the print; no roof applies."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open navigable water is depicted, with no historical colour assigned."
+        },
+        "date": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "The mouth is visible in the print and the 1500 identification is supported by the 1729 and 1808 geography."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 1396.2159,
+      "priorWallOverlapM2": 288.43,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-rio-san-salvador-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "The mouth is the last main inlet on the San Marco bank before the depicted bridge. Ughi locates the nearby Riva del Carbon. The EPFL way retains the reach."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "The later survey separates adjacent water at crossings. The inland polygon is a constrained proxy for the strip below the crossing."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open water is visible in the print; no roof applies."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open navigable water is depicted, with no historical colour assigned."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "Period presence inferred from the second clear opening on this bank and the later channel identification."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 371.9824,
+      "priorWallOverlapM2": 83.2,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-piazza-open-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "An interior carried back from the later square between the basilica, belfry and northern range, beyond the area of exact woodcut agreement."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-bellini",
+            "sm1500-ughi"
+          ],
+          "reason": "Clipped interior of the cadastral open space. The earlier outer pavement lines and the closure by San Geminiano are outside the cut."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-bellini"
+          ],
+          "reason": "Review surface at zero for open paving, without an elevation measurement."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-bellini",
+            "sm1500-barbari"
+          ],
+          "reason": "Both contemporary images depict open sky above the square."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-bellini",
+            "sm1500-barbari"
+          ],
+          "reason": "Both depict paving and open ground; Bellini supplies the approximate painted paving hue."
+        },
+        "date": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-bellini",
+            "sm1500-barbari"
+          ],
+          "reason": "Open square in both 1496 painting and original edition of the woodcut."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 4900.9846,
+      "priorWallOverlapM2": 0,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-campo-san-beneto-1500",
+      "decision": "flat-tracing",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-fortuny"
+          ],
+          "reason": "The labelled church and open space establish adjacency. The palace and campo retained a recognizable position even after the church rebuild."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari"
+          ],
+          "reason": "Clipped later street interior around the documented site, with historical margins unresolved."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "surface-convention-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Review surface at zero without a measured period paving level."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "not-applicable-open-surface",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open campo next to the church volume."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Open space depicted. Paving material and colour unresolved."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "accept-qualified",
+          "sources": [
+            "sm1500-barbari",
+            "sm1500-fortuny"
+          ],
+          "reason": "Open space inferred by the labelled church and the recorded late Gothic palace precinct."
+        }
+      },
+      "note": {
+        "en": "Flat tracing only: approximate extent adapted from the 1808 cadastre; the 1500 boundary and surface level are unmeasured.",
+        "it": "Solo tracciato piano: estensione approssimativa adattata dal catasto del 1808; confine e quota del 1500 non misurati."
+      },
+      "areaM2": 75.4487,
+      "priorWallOverlapM2": 0,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-pesaro-degli-orfei-1500",
+      "decision": "hold",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-fortuny",
+            "sm1500-barbari"
+          ],
+          "reason": "Late Gothic palace attested between Campo San Beneto and Rio di Ca’ Michiel. The woodcut identifies the church precinct, rather than the exact palace edges."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-fortuny"
+          ],
+          "reason": "The 1808 building parcel preserves the deep through-block form. The historical phase of the rear wall and courts is uncertain."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "withhold-numeric",
+          "sources": [
+            "sm1500-fortuny"
+          ],
+          "reason": "Museum describes two noble levels. A schematic 12 m review mass allows a ground level and two taller floors, with four metres per level used only as a render convention."
+        },
+        "roof": {
+          "producerGrade": "D",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-barbari",
+            "sm1500-fortuny"
+          ],
+          "reason": "The roofs beside the labelled church cannot be associated securely with the palace. Roof form, pitch and ridge omitted."
+        },
+        "appearance": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-fortuny"
+          ],
+          "reason": "Late Gothic form and multi-light windows are documented by the custodian. No specific façade colour is established."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-fortuny",
+            "sm1500-barbari"
+          ],
+          "reason": "Museum proposes the start in 1460–1480 by stylistic comparison. The 1500 extent of the works remains uncertain."
+        }
+      },
+      "note": {
+        "en": "Held: the later parcel does not establish the 1500 building envelope, height or roof.",
+        "it": "Sospeso: la particella successiva non documenta la sagoma, l’altezza o il tetto dell’edificio nel 1500."
+      },
+      "areaM2": 964.8365,
+      "priorWallOverlapM2": 892.97,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-ca-farsetti-loredan-range-1500",
+      "decision": "hold",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-dorigo",
+            "sm1500-barbari"
+          ],
+          "reason": "The documented palaces face the same bank between the two depicted inlets. Individual backs cannot be identified in the woodcut."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-dorigo"
+          ],
+          "reason": "Group envelope of the two later parcels, following the known palace sites. Dorigo records the Roman-foot proportions of the early homes, without fixing the enlarged 1500 walls."
+        },
+        "height": {
+          "producerGrade": "C",
+          "decision": "withhold-numeric",
+          "sources": [
+            "sm1500-dorigo"
+          ],
+          "reason": "Low, two-storey massing follows the district’s documented medieval palace comparison. Ten metres is schematic, shared across the group and not an eaves measurement."
+        },
+        "roof": {
+          "producerGrade": "D",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "The print’s north-facing back view gives no secure ridge-to-palace match."
+        },
+        "appearance": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-dorigo",
+            "sm1500-barbari"
+          ],
+          "reason": "Veneto-Byzantine palaces and a continuous frontage with exact 1500 surface treatments unresolved."
+        },
+        "date": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-dorigo",
+            "sm1500-barbari"
+          ],
+          "reason": "Both palaces are documented before 1500. Retention of the broader envelope and modest height is an inference."
+        }
+      },
+      "note": {
+        "en": "Held: the later parcel does not establish the 1500 building envelope, height or roof.",
+        "it": "Sospeso: la particella successiva non documenta la sagoma, l’altezza o il tetto dell’edificio nel 1500."
+      },
+      "areaM2": 2042.3364,
+      "priorWallOverlapM2": 1871.47,
+      "publishedNeighborOverlapM2": {}
+    },
+    {
+      "id": "san-marco-san-beneto-bank-range-1500",
+      "decision": "hold",
+      "normalMap": "hold",
+      "attributes": {
+        "position": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari",
+            "sm1500-ughi"
+          ],
+          "reason": "The group is placed between S. Beneto and the next clear canal break in all three sources. It is landward of the later quay."
+        },
+        "footprint": {
+          "producerGrade": "C",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-epfl",
+            "sm1500-barbari"
+          ],
+          "reason": "A group of later envelopes within the depicted range. Voids from the later polygons remain voids in the geometry, with their 1500 arrangement unresolved."
+        },
+        "height": {
+          "producerGrade": "D",
+          "decision": "withhold-numeric",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Occlusion and differing water/ground levels prevent matched local eaves heights. This group is a flat trace."
+        },
+        "roof": {
+          "producerGrade": "B",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Dominant pitched roof ridges approximately parallel to the depicted bank in the group behind the church. Individual ridges are unresolved."
+        },
+        "appearance": {
+          "producerGrade": "B",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "The print shows pitched roofs and a continuous built row. Materials and colours remain unresolved."
+        },
+        "date": {
+          "producerGrade": "B",
+          "decision": "context-only",
+          "sources": [
+            "sm1500-barbari"
+          ],
+          "reason": "Built range depicted between the two local landmarks. Applies to the group rather than individual later parcel boundaries."
+        }
+      },
+      "note": {
+        "en": "Held: the later parcel does not establish the 1500 building envelope, height or roof.",
+        "it": "Sospeso: la particella successiva non documenta la sagoma, l’altezza o il tetto dell’edificio nel 1500."
+      },
+      "areaM2": 1790.7056,
+      "priorWallOverlapM2": 1478.07,
+      "publishedNeighborOverlapM2": {}
+    }
+  ],
+  "events": [
+    {
+      "id": "temporary-campanile-cap",
+      "supportedYears": [
+        1489,
+        1513
+      ],
+      "target": "Campanile San Marco",
+      "stateAt1500": "temporary plank cover",
+      "effect": "Reserve the existing tower cut and existing 1500 detailed asset.",
+      "sourceIds": [
+        "sm1500-campanile",
+        "sm1500-barbari"
+      ],
+      "open": "Intermediate repairs and exact height of the 1500 cap",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "clock-core",
+      "supportedYears": [
+        1495,
+        1499
+      ],
+      "target": "Clock Tower",
+      "stateAt1500": "central body above Merceria",
+      "effect": "Retain the published core geometry and preserve its east Piazza anchor.",
+      "sourceIds": [
+        "sm1500-muve-clock",
+        "sm1500-bellini",
+        "sm1500-barbari"
+      ],
+      "open": "Exact width of the passage and construction status of wings after the 1500 and 1503 decisions",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "rialto-timber",
+      "supportedYears": [
+        1496,
+        1500
+      ],
+      "target": "Ponte di Rialto",
+      "stateAt1500": "timber lift-span crossing",
+      "effect": "Leave the landing relief and bridge cut to the dated bridge asset.",
+      "sourceIds": [
+        "sm1500-carpaccio",
+        "sm1500-barbari"
+      ],
+      "open": "Exact abutment dimensions and bridge height",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "fondaco-pre-fire",
+      "supportedYears": [
+        1228,
+        1505
+      ],
+      "target": "Fondaco dei Tedeschi",
+      "stateAt1500": "older compound identified by inscription",
+      "effect": "Reserve the parcel. Exclude the later reconstruction and frescoes from the candidate.",
+      "sourceIds": [
+        "sm1500-fondaco",
+        "sm1500-barbari"
+      ],
+      "open": "Primary fire and works records, and dimensions of the earlier riverfront",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "western-piazzetta-clearing",
+      "supportedYears": [
+        1537,
+        1588
+      ],
+      "target": "Libreria Marciana site",
+      "stateAt1500": "built frontage of inns, stalls and shops",
+      "effect": "Reserve the site of the existing bake cut and withhold precursor geometry.",
+      "sourceIds": [
+        "sm1500-marciana",
+        "sm1500-barbari"
+      ],
+      "open": "Original demolition and compensation records and identifiable ground edges",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "zecca-rebuild",
+      "supportedYears": [
+        1532,
+        1537
+      ],
+      "target": "Zecca site",
+      "stateAt1500": "earlier mint",
+      "effect": "No reuse of the later stone mint footprint.",
+      "sourceIds": [
+        "sm1500-zecca",
+        "sm1500-barbari"
+      ],
+      "open": "Footprint and construction sequence of the predecessor from primary records",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "san-giorgio-palladio",
+      "supportedYears": [
+        1565,
+        1611
+      ],
+      "target": "San Giorgio Maggiore",
+      "stateAt1500": "earlier church and monastery",
+      "effect": "Retain site presence from the print. Withhold modern island and present churches.",
+      "sourceIds": [
+        "sm1500-cisa",
+        "sm1500-barbari",
+        "sm1500-reuwich"
+      ],
+      "open": "Local control for medieval island and church, cells and shoreline",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "accademia-first-crossing",
+      "supportedYears": [
+        1854,
+        1854
+      ],
+      "target": "Accademia",
+      "stateAt1500": "open water",
+      "effect": "Keep the crossing clear of decks and the San Marco-side strip free of bridge volumes.",
+      "sourceIds": [
+        "sm1500-accademia",
+        "sm1500-barbari"
+      ],
+      "open": "Exact 1500 banks on both sides",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "palazzo-pesaro-start",
+      "supportedYears": [
+        1460,
+        1480
+      ],
+      "target": "Pesaro palace",
+      "stateAt1500": "late Gothic works likely standing",
+      "effect": "C-grade late building envelope and coarse volume.",
+      "sourceIds": [
+        "sm1500-fortuny",
+        "sm1500-barbari"
+      ],
+      "open": "Construction phase at the back and exact occupancy in 1500",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "grassi-palace",
+      "supportedYears": [
+        1748,
+        1772
+      ],
+      "target": "San Samuele and Palazzo Grassi",
+      "stateAt1500": "prior district built fabric",
+      "effect": "Later palace footprint withheld.",
+      "sourceIds": [
+        "sm1500-grassi",
+        "sm1500-barbari"
+      ],
+      "open": "Disentangle earlier bank groups around the site",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "fenice-opening",
+      "supportedYears": [
+        1792,
+        1792
+      ],
+      "target": "Campo San Fantin and La Fenice",
+      "stateAt1500": "pre-theatre fabric",
+      "effect": "Theatre and later service wings excluded.",
+      "sourceIds": [
+        "sm1500-fenice",
+        "sm1500-barbari"
+      ],
+      "open": "Pre-theatre courtyard splits and canal-side frontage",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "royal-gardens",
+      "supportedYears": [
+        1807,
+        1846
+      ],
+      "target": "Giardini Reali and rebuilt quay",
+      "stateAt1500": "Earlier built frontage, land and water partition unresolved.",
+      "effect": "Keep this shoreline out of the Grand Canal approach strip.",
+      "sourceIds": [
+        "sm1500-gardens",
+        "sm1500-ughi",
+        "sm1500-epfl",
+        "sm1500-barbari"
+      ],
+      "open": "1807 records an intervention decision and 1846 is an outside mapped bound. Successive bank lines and precise works dates remain open.",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "ducal-gothic-fronts",
+      "supportedYears": [
+        1340,
+        1424
+      ],
+      "target": "Palazzo Ducale",
+      "stateAt1500": "Gothic basin and Piazzetta wings stand in the period depictions.",
+      "effect": "Keep new open surfaces clear of the separately modeled landmark walls.",
+      "sourceIds": [
+        "sm1500-ducal",
+        "sm1500-barbari",
+        "sm1500-bellini"
+      ],
+      "open": "The years are separate documented starts. Completion of individual portions and coverage of the interior remain open.",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    },
+    {
+      "id": "rio-del-palazzo-crossings",
+      "supportedYears": [
+        1500,
+        1699
+      ],
+      "target": "Rio del Palazzo mouth",
+      "stateAt1500": "Open canal aperture and arched waterfront crossing visible. The enclosed Bridge of Sighs belongs to the later New Prisons.",
+      "effect": "Reserve the district edge, preserve the aperture reading and withhold exact banks.",
+      "sourceIds": [
+        "sm1500-ducal",
+        "sm1500-barbari"
+      ],
+      "open": "The museum gives a seventeenth-century phase. The interval brackets the two source states, with construction dates of the 1500 waterfront crossing unresolved.",
+      "auditDecision": "retain exclusion/context; no geometry clearance",
+      "intervalMeaning": "source-event bracket, not a continuous measured building lifespan"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "district-overview",
+      "center": [
+        12.3345,
+        45.4345
+      ],
+      "zoom": 14.6,
+      "bearing": 78,
+      "pitch": 35,
+      "check": "Separate lower Grand Canal and Rialto water reaches. Mark the unmapped western turn and interior.",
+      "auditDecision": "specification reviewed; integrated rendered approach unverified"
+    },
+    {
+      "id": "basin-to-piazza",
+      "center": [
+        12.3391,
+        45.43345
+      ],
+      "zoom": 16.3,
+      "bearing": 340,
+      "pitch": 50,
+      "check": "Compare Bellini, the woodcut and the open Piazza interior. Review the tower, palace and Molo exclusions.",
+      "auditDecision": "specification reviewed; integrated rendered approach unverified"
+    },
+    {
+      "id": "rialto-boundary",
+      "center": [
+        12.3352,
+        45.43702
+      ],
+      "zoom": 16.2,
+      "bearing": 42,
+      "pitch": 47,
+      "check": "Control view for the retained bridge and both candidate canal mouths. Compare the marked print also from the opposite bank.",
+      "auditDecision": "specification reviewed; integrated rendered approach unverified"
+    }
+  ]
+}
