@@ -25,7 +25,7 @@ const lagoonCameras = {
   },
   'northern-lagoon': {
     overview: {center:[12.380,45.510], zoom:11.7, pitch:0, bearing:0},
-    boundary: {center:[12.455,45.515], zoom:13.2, pitch:22, bearing:0},
+    boundary: {center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0},
   },
   'lido-mainland-edge': {
     overview: {center:[12.380,45.410], zoom:11.7, pitch:0, bearing:0},
@@ -38,10 +38,11 @@ const lagoonAnchors = {
   'lido-mainland-edge': {overview:'early-malamocco', boundary:'early-fusina'},
 }
 const comparisonCameras = {
-  altinum: {center:[12.3948,45.5490], zoom:15.6, pitch:38, bearing:0},
-  torcello: {center:[12.41915,45.49843], zoom:17.7, pitch:45, bearing:0},
+  altinum: {center:[12.3989,45.5464], zoom:14.7, pitch:0, bearing:0},
+  torcello: {center:[12.41924,45.49854], zoom:17.7, pitch:45, bearing:0},
   ducal: {center:[12.3402,45.43367], zoom:16.8, pitch:45, bearing:345},
 }
+const altinumMarkers = 'Seven overview markers locate evidence of Roman features approximately. Their shapes are schematic.'
 const marsh = 'Dashed outlines mark areas where the low and high water models give different land or water classifications.'
 const legendaryMarsh = 'The 421 founding date comes from later chronicles. The tidal channels and uncertain marsh are a schematic reconstruction from physical evidence.'
 
@@ -110,14 +111,17 @@ function earlyRecord(row, era) {
   }
   if (areaId === 'northern-lagoon') {
     if (era.year <= 540) {
-      add('altinum', comparisonCameras.altinum,
-        'Aerial and geophysical evidence locate Altinum’s Roman plan. The visible heights and state of the buildings are inferred.', { place:'early-altinum' })
+      const church = eraId === '421'
+        ? 'A separate marker locates the possible episcopal church near Via Sant’Eliodoro.'
+        : 'The episcopal hall uses excavated dimensions at an approximate location. A separate marker locates Campo Rialto.'
+      add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
     }
     add('torcello', comparisonCameras.torcello, {
-      421: 'The sparse activity shown here precedes the warehouse and bank in the next edition.',
-      c540: 'The warehouse and port bank appear from the same view as 421.',
-      c700: 'The church dedication and local archaeology support a settlement around the earlier port.',
-    }[eraId] ?? 'The fixed view follows the earlier port site and the changing island settlement.', { place:'early-torcello', district:false })
+      421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
+      c540: 'Bank, warehouse and timber house remains indicate port activity. The modeled warehouse plan is inferred.',
+      c700: 'Canal houses follow the warehouse phase. The baptistery dates to the late seventh or early eighth century. The church is proposed and the attribution of the 639 inscription is disputed.',
+      c840: 'The fixed view shows the early episcopal site and canal houses. The church is proposed and the attribution of the 639 inscription is disputed.',
+    }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
   }
   if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {
     const caption = {
@@ -144,10 +148,18 @@ async function capture(page, base, root, era, {file, place, eraId, camera, appro
   }
   if (water) page.on('request', watchRequests)
   try {
-    await page.goto(link.href, {waitUntil:'domcontentloaded'})
+    const response = await page.goto(link.href, {waitUntil:'domcontentloaded'})
+    if (!response?.ok()) throw new Error(`Saved view unavailable: ${link.href}`)
     const geography = page.locator('#geography[aria-busy="false"]')
     await geography.waitFor({timeout:30000})
+    await geography.locator('canvas.maplibregl-canvas').waitFor()
     if (await page.locator('#map-status').isVisible()) throw new Error(await page.locator('#map-status').innerText())
+    const shown = new URL(page.url()).searchParams
+    if (await page.locator('#date').inputValue() !== eraId ||
+        await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
+        ['place', 'cam', 'trace'].some(key => shown.get(key) !== link.searchParams.get(key))) {
+      throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
+    }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
     const area = await geography.boundingBox()
     const tall = ['campanile-di-san-marco','santa-maria-della-salute','il-redentore'].includes(place)
@@ -158,7 +170,7 @@ async function capture(page, base, root, era, {file, place, eraId, camera, appro
     let early
     if (water) {
       const waterSelect = page.locator('#early-water')
-      if (await page.locator('#date').inputValue() !== eraId || await waterSelect.inputValue() !== water ||
+      if (await waterSelect.inputValue() !== water ||
           (eraId === 'c840' && await page.locator('#early-reading').inputValue() !== reading)) {
         throw new Error('Early edition controls disagree with the saved view: ' + link.href)
       }
