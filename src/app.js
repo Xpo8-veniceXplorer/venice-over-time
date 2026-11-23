@@ -12,7 +12,7 @@ import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
-import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
+import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -59,6 +59,8 @@ let listOpen = false,
 const small = matchMedia('(max-width: 760px)')
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
+  $('app').classList.toggle('canaletto-comparison', state.view === '3d' && !state.inspection &&
+    hasGrandCanalMouthView(state.era, state.place) && isGrandCanalMouthCamera(state.camera))
   $('angles').textContent =
     Math.round(state.camera.pitch) + '° / ' + heading() + '°'
   $('angles').setAttribute(
