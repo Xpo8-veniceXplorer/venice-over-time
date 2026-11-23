@@ -42,6 +42,12 @@ test('only registered, byte-checked tracing packets with geometry reuse terms ca
   assert.throws(() => readPublishedTracings(publication, () => bytes + ' '), /changed/)
   publication[file].geometrySources['rialto-ughi'] = 'Reference citation only'
   assert.throws(() => readPublishedTracings(publication, () => bytes), /reuse terms/)
+  const draft = JSON.parse(bytes)
+  draft.sources.uncleared = { title:'Draft geometry', url:'https://example.org', rights:'Reference only' }
+  draft.features[0].properties.sourceIds.unshift('uncleared')
+  const changed = JSON.stringify(draft)
+  const mixed = {[file]:{sha256:createHash('sha256').update(changed).digest('hex'), geometrySources:{'rialto-ughi':'No known restrictions'}}}
+  assert.throws(() => readPublishedTracings(mixed, () => changed), /cited geometry source/)
   publication[file].geometrySources = {}
   assert.throws(() => readPublishedTracings(publication, () => bytes), /cited geometry source/)
 })

@@ -101,8 +101,11 @@ export function readPublishedTracings(publication, readPacket) {
       packet.sources[id].geometryLicense = terms
     }
     for (const feature of packet.features) {
-      if (!feature.properties.sourceIds.some(id => Object.hasOwn(geometrySources, id)))
-        throw new Error('Missing cited geometry source: ' + feature.properties.id)
+      const record = feature.properties
+      const primary = record.geometrySourceIds ?? [record.sourceIds[0]]
+      if (!primary.length || !primary.every(id => record.sourceIds.includes(id) && Object.hasOwn(geometrySources, id)))
+        throw new Error('Missing cited geometry source: ' + record.id)
+      record.geometrySourceIds = primary
     }
     return packet
   })
