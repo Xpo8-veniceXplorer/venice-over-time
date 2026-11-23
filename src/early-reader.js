@@ -18,7 +18,14 @@ const localized = (value, locale) => typeof value === 'string' ? value : value?.
 const sourceLink = (source, locale) =>
   `<a href="${h(source.url)}" target="_blank" rel="noopener">${h(localized(source.title, locale))}</a>`
 const sourceList = (sources, locale) =>
-  `<ul>${sources.map(s => `<li>${sourceLink(s, locale)}${s.note ? `<p>${h(localized(s.note, locale))}</p>` : ''}${s.rights ? `<small>${h(localized(s.rights, locale))}</small>` : ''}</li>`).join('')}</ul>`
+  `<ul>${sources.map(source => {
+    const license = source.licenseUrl && sourceLink({
+      title: locale === 'it' ? 'Licenza' : 'License', url: source.licenseUrl,
+    }, locale)
+    const rights = [h(localized(source.rights, locale)), license].filter(Boolean).join(' · ')
+    return `<li>${sourceLink(source, locale)}${source.note ? `<p>${h(localized(source.note, locale))}</p>` : ''}
+      ${rights ? `<small>${rights}</small>` : ''}</li>`
+  }).join('')}</ul>`
 const option = (key, label, current) =>
   `<option value="${h(key)}"${key === current ? ' selected' : ''}>${h(label)}</option>`
 const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
@@ -27,18 +34,23 @@ function earlyControls(era, state, locale) {
   const t = copy[locale].early
   const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const showReading = era.id === 'c840' && !state.terrainReference
+  const record = showReading ? earlySiteRecord(`ducal-first-${state.reading}`, era.id, state.reading) : undefined
   return `<div class="early-controls">
     <label>${h(t.water)}<select id="early-water" data-early-water>${Object.entries(t.waterOptions).map(([key, label]) =>
       option(key, `${label} · ${number.format(level[key])} m`, state.water)).join('')}</select></label>
-    ${era.id === 'c840' && !state.terrainReference ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading>${churchReadings.map(reading =>
-      option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}</div>`
+    ${showReading ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading${record ? ' aria-describedby="early-reading-note"' : ''}>${churchReadings.map(reading =>
+      option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}
+    ${record ? `<div><p id="early-reading-note">${h(record.properties.note[locale])}</p>
+      <small>${record.properties.sourceIds.map(key => record.sources[key]).filter(Boolean)
+        .map(source => sourceLink(source, locale)).join(' · ')}</small></div>` : ''}</div>`
 }
 
 function waterEvidence(eraId, locale) {
   const t = copy[locale].early
-  const { datum, uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
+  const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
-  return `<p>${h(locale === 'it' ? t.waterDatum : localized(datum, locale) || t.waterDatum)}</p>
+  return `<p>${h(t.waterDatum)}</p>
     <p>${h(t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
     ${sourceList(sourceIds.map(id => earlyLandscapeSources[id]).filter(Boolean), locale)}`
 }
@@ -128,11 +140,13 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const terrainId = terrainReference ? '1500' : era.id
   const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
   const sources = feature?.sourceIds.map(key => earlyLandscapeSources[key]).filter(Boolean) || []
+  const terrainClass = feature && [t.landscapeKinds[feature.classification], feature.uncertain && t.landscapeKinds.uncertain]
+    .filter(Boolean).join(' · ')
   return `<div class="review-panel"><h2>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
     <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
-    ${feature ? `<p>${h(t.landscapeKinds[feature.kind])}</p>${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
+    ${feature ? `<p>${h(terrainClass)}</p>${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
     ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
       ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
