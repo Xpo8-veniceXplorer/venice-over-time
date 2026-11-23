@@ -100,8 +100,9 @@ function chunkGroup(buffers, material, lineMaterial) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {(material: import('three').MeshStandardMaterial) => void} [engrave]
+ * @param {(busy:boolean) => void} [onBusy]
  */
-export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
+export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy) {
   const edition = editions.indexOf(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
   engrave?.(material)
@@ -122,13 +123,18 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
     const current = ++sequence
     if (map.getZoom() < roofscapeMinZoom) {
       for (const [id, group] of mounted) detachChunk(id, group)
+      onBusy?.(false)
       return
     }
+    onBusy?.(true)
     let index
     try {
       index = await /** @type {Promise<RoofIndex>} */ (roofAsset('index'))
     } catch (error) {
-      if (current === sequence) map.fire('error', { error })
+      if (current === sequence) {
+        onBusy?.(false)
+        map.fire('error', { error })
+      }
       return
     }
     if (current !== sequence) return
@@ -168,6 +174,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
       scene.add(group)
       map.triggerRepaint()
     }))
+    if (current === sequence) onBusy?.(false)
   }
 
   map.on('moveend', update)

@@ -38,8 +38,8 @@ function engrave(/** @type {THREE.MeshStandardMaterial} */ material) {
   }
 }
 
-/** @param {string} eraId @param {string} [grade] @returns {import('maplibre-gl').CustomLayerInterface} */
-export function createEngravingLayer(eraId, grade = '') {
+/** @param {string} eraId @param {string} [grade] @param {(busy:boolean)=>void} [onBusy] @returns {import('maplibre-gl').CustomLayerInterface} */
+export function createEngravingLayer(eraId, grade = '', onBusy) {
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -100,7 +100,7 @@ export function createEngravingLayer(eraId, grade = '') {
 
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
-      if (!grade) disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave)
+      if (!grade) disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy)
       map.triggerRepaint()
     },
     render(gl, { defaultProjectionData, projectionMatrix }) {

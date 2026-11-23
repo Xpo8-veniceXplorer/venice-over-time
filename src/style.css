@@ -1429,3 +1429,7 @@ dialog input {
 }
 .attribute-grades dd { margin: 0; max-width: 75%; }
 .attribute-grades dd details { border: 0; padding: 0; }
+#orbit-result { font-size: .76rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  #review-key { left: 50%; transform: translateX(-50%); }
+}

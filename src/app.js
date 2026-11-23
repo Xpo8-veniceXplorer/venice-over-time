@@ -9,6 +9,7 @@ import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, r
 import { reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 
+performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
 const t = copy[locale]
 const rt = reviewWords(locale)
@@ -28,6 +29,7 @@ let map,
   mapIsCity = false,
   revision = 0,
   ignoreMove = false
+let measuring
 let listOpen = false,
   expanded = false,
   scrubbing = false
@@ -214,6 +216,11 @@ async function renderMap() {
   }
 }
 function refresh() {
+  if (measuring) {
+    measuring.abort()
+    measuring = undefined
+    $('notice').textContent = ''
+  }
   const era = findEra(),
     i = eras.indexOf(era)
   for (const button of document.querySelectorAll('[data-mode]')) {
@@ -243,7 +250,8 @@ function refresh() {
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
   const city = state.view === '3d'
-  $('historic-tag').textContent = era.label + ' · ' + (city ? t.reconstruction : era.title)
+  $('historic-tag').textContent = city && state.inspection === 'cadastre'
+    ? rt.cadastre : era.label + ' · ' + (city ? t.reconstruction : era.title)
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(era.credit) + '</span>'
@@ -332,6 +340,7 @@ document.addEventListener('click', (event) => {
     infoControl.showModal()
     return
   }
+  if (button.dataset.orbit) return benchmark(button.dataset.orbit)
   if (button.dataset.approach) {
     showApproach(findPlace(), button.dataset.approach)
     return
@@ -350,10 +359,36 @@ document.addEventListener('click', (event) => {
     $('places-toggle').focus()
   }
 })
-function showApproach(place, approach) {
+async function benchmark(kind) {
+  if (!map || !mapIsCity) return
+  const place = places.find(p => p.id === (kind === 'dense' ? 'ponte-di-rialto' : 'ponte-dell-accademia'))
+  state.inspection = ''
+  showApproach(place, 'first', {
+    center: sceneLocation(place), zoom: kind === 'dense' ? 17.5 : 16.2, pitch: 55, bearing: -80,
+  })
+  const controller = new AbortController()
+  measuring = controller
+  $('notice').textContent = rt.running
+  try {
+    const report = await map.benchmark(controller.signal)
+    if (controller.signal.aborted) return
+    const result = { ...report, scenario: kind, place: place.id }
+    $('dialog-content').innerHTML = `<h2>${h(rt.benchmarks)}</h2><p>${h(rt[kind])} · ${h(findEra().label)}</p>
+      <h3>${h(result.fps)} FPS</h3><p>${h(rt.timings)} · ${h(result.medianMs)} / ${h(result.p95Ms)} / ${h(result.worstMs)}</p>
+      <details><summary>${h(rt.raw)}</summary><pre id="orbit-result"></pre></details>`
+    $('orbit-result').textContent = JSON.stringify(result, null, 2)
+    $('notice').textContent = ''
+    if (!infoControl.open) infoControl.showModal()
+  } catch {
+    if (!controller.signal.aborted) $('notice').textContent = rt.interrupted
+  } finally {
+    if (measuring === controller) measuring = undefined
+  }
+}
+function showApproach(place, approach, fixedCamera = reviewCamera(place, approach)) {
   infoControl.close()
   state.place = place.id
-  state.camera = reviewCamera(place, approach)
+  state.camera = fixedCamera
   ignoreMove = true
   map?.move(state.camera)
   ignoreMove = false

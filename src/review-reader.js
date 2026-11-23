@@ -16,7 +16,9 @@ const words = {
     inspector: 'Select a parcel to read its record. The 1808 survey is visible at zoom 14 and closer.',
     evidence: 'Inspect a building or water feature on the map for its record.',
     candidate: 'Sources awaiting verification', survey: 'Values from the regional survey in metres (base / eaves / height)',
-    parcel: 'Parcel', reviewOrbit: 'Measure a rooftop orbit', benchmarks: 'Performance',
+    parcel: 'Parcel', benchmarks: 'Rooftop orbit benchmark', dense: 'Dense landmark · Rialto',
+    boundary: 'District boundary · Accademia', running: 'Measuring the orbit…', interrupted: 'The orbit was interrupted.',
+    reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
   },
   it: {
     title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
@@ -29,7 +31,9 @@ const words = {
     inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
     evidence: 'Seleziona un edificio o un elemento idrografico sulla mappa per leggerne la scheda.',
     candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (base / gronda / altezza)',
-    parcel: 'Particella', reviewOrbit: 'Misura un’orbita sui tetti', benchmarks: 'Prestazioni',
+    parcel: 'Particella', benchmarks: 'Misura dell’orbita sui tetti', dense: 'Area monumentale · Rialto',
+    boundary: 'Confine tra sestieri · Accademia', running: 'Misurazione dell’orbita…', interrupted: 'Misurazione interrotta.',
+    reported: 'Fotogrammi al secondo', timings: 'Tempo per fotogramma in millisecondi (mediana / p95 / massimo)', raw: 'Dati della misurazione',
   },
 }
 export const reviewWords = locale => words[locale]
@@ -92,5 +96,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {
       const stop = places.find(p => p.id === id)
       return `<option value="${h(id)}"${id === place.id ? ' selected' : ''}>${h(stop.name)}</option>`
-    }).join('')}</select></label><button class="notes">${h(t.go)}</button></form></div>`
+    }).join('')}</select></label><button class="notes">${h(t.go)}</button></form>
+    <details><summary>${h(t.benchmarks)}</summary><div class="model-actions"><button class="notes" data-orbit="dense">${h(t.dense)}</button>
+      <button class="notes" data-orbit="boundary">${h(t.boundary)}</button></div></details></div>`
 }

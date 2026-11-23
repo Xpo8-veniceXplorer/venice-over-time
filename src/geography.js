@@ -1,5 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
 import { sceneLocation } from './scene-location.js'
@@ -51,6 +52,11 @@ export function mountMap(
   host,
   { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, cityLayers },
 ) {
+  let styleStarted = performance.now()
+  let firstLoadMs
+  let lastSwitchMs
+  let roofsBusy = false
+  const lifetime = new AbortController()
   const base = document.createElement('div')
   const overlay = document.createElement('div')
   const pins = document.createElement('div')
@@ -102,7 +108,11 @@ export function mountMap(
     primary.on('style.load', () => {
       if (inspection !== 'cadastre' && !primary.getLayer('reconstruction-engraving')) {
         try {
-          primary.addLayer(cityLayers.createEngravingLayer(current.id, inspection))
+          primary.addLayer(cityLayers.createEngravingLayer(current.id, inspection, busy => {
+            roofsBusy = busy
+            if (busy) host.setAttribute('aria-busy', 'true')
+            else primary.triggerRepaint()
+          }))
         } catch (error) {
           console.error(error)
           baseFailed = true
@@ -119,7 +129,16 @@ export function mountMap(
       const feature = primary.queryRenderedFeatures(event.point, { layers })[0]
       if (feature) onInspect(feature.layer.id, feature.properties)
     })
-    primary.on('idle', () => host.setAttribute('aria-busy', 'false'))
+    primary.on('idle', () => {
+      if (roofsBusy) return
+      host.setAttribute('aria-busy', 'false')
+      if (styleStarted !== undefined && !baseFailed && !primaryContextLost) {
+        const ms = Math.round(performance.now() - styleStarted)
+        if (firstLoadMs === undefined) firstLoadMs = ms
+        else lastSwitchMs = ms
+        styleStarted = undefined
+      }
+    })
   }
   const camera = () => ({
     center: primary.getCenter().toArray(),
@@ -285,6 +304,8 @@ export function mountMap(
         failed = false
         if (cityLayers || view === 'historic' || previous === 'historic') {
           removeEngraving()
+          roofsBusy = false
+          styleStarted = performance.now()
           baseFailed = false
           if (cityLayers) host.setAttribute('aria-busy', 'true')
           if (primaryContextLost) pendingStyle = true
@@ -324,8 +345,26 @@ export function mountMap(
       status()
       return true
     },
+    async benchmark(request) {
+      const signal = AbortSignal.any([request, lifetime.signal])
+      const deadline = performance.now() + 45000
+      while (host.getAttribute('aria-busy') === 'true' || !primary.loaded() || roofsBusy) {
+        if (baseFailed || primaryContextLost || signal.aborted || performance.now() >= deadline)
+          throw new Error('Scene unavailable')
+        await new Promise(resolve => setTimeout(resolve, 100))
+      }
+      if (baseFailed || primaryContextLost || signal.aborted) throw new Error('Scene unavailable')
+      const report = await measureOrbit(primary, signal)
+      const entries = /** @type {PerformanceResourceTiming[]} */ (performance.getEntriesByType('resource'))
+      const bytes = entries.filter(entry => entry.name.startsWith(location.origin + '/'))
+        .reduce((sum, item) => sum + item.transferSize, 0)
+      return { edition: current.id, ...report, firstSceneMs: firstLoadMs, lastStyleSwitchMs: lastSwitchMs ?? null,
+        mainThreadTransferBytes: bytes, viewport: [host.clientWidth, host.clientHeight], pixelRatio: devicePixelRatio,
+        userAgent: navigator.userAgent }
+    },
     applySplit,
     destroy() {
+      lifetime.abort()
       observer.disconnect()
       comparison?.remove()
       removeEngraving()
