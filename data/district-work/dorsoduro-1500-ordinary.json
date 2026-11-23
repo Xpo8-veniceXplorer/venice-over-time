@@ -1,0 +1,908 @@
+{
+  "area": "dorsoduro",
+  "sources": {
+    "barbari-1500-dorsoduro-blocks": {
+      "title": "Jacopo de’ Barbari, View of Venice, 1500, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "CC0 1.0 digital image. Cleveland Museum of Art, Purchase from the J. H. Wade Fund."
+    },
+    "epfl-1808-dorsoduro-block-controls": {
+      "title": "Venice Napoleonic land register of 1808, EPFL vector geometries",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL). Used for approximate control positions and later spatial comparison."
+    },
+    "ughi-c1729-dorsoduro-canal-names": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress, Geography and Map Division, World Digital Library. No known restrictions. Used for identification and historical canal order."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-mendicoli-canal-ranges-1500",
+        "label": {
+          "en": "Ranges beside San Nicolò dei Mendicoli",
+          "it": "Corpi edilizi presso San Nicolò dei Mendicoli"
+        },
+        "note": {
+          "en": "A group of pitched roofs and wall feet lies east of the tower beside the San Nicolò inscription. The approximate rear edge follows the visible change in roof alignment. In 1808 the placement overlaps building parcel 13470 and reaches slightly into the mapped water edge. Both the bank and the projection are uncertain.",
+          "it": "Un gruppo di tetti a falde e basi murarie si trova a est del campanile presso la scritta di San Nicolò. Il limite posteriore approssimativo segue il cambio di allineamento dei tetti. Nella pianta del 1808 la posizione si sovrappone al fabbricato della particella 13470 e sconfina lievemente nello specchio d’acqua cartografato. Sia la riva sia la proiezione sono incerte."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "western"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31663988,
+              45.43229709
+            ],
+            [
+              12.31687707,
+              45.43214019
+            ],
+            [
+              12.31719229,
+              45.43201525
+            ],
+            [
+              12.31747942,
+              45.43204819
+            ],
+            [
+              12.31769447,
+              45.4320972
+            ],
+            [
+              12.31750986,
+              45.43223004
+            ],
+            [
+              12.31735951,
+              45.43223359
+            ],
+            [
+              12.31685398,
+              45.43242389
+            ],
+            [
+              12.31663845,
+              45.43241377
+            ],
+            [
+              12.31663988,
+              45.43229709
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-sebastiano-west-bank-ranges-1500",
+        "label": {
+          "en": "Built strip west of Rio di San Sebastiano",
+          "it": "Fronte edificato a ovest del rio di San Sebastiano"
+        },
+        "note": {
+          "en": "The print shows a run of gabled and hipped roofs along the angled Giudecca bank west of the canal opening in front of the labelled San Sebastiano and San Basegio sites. The quay-side outlines are clearer than the landward closure. Later parcels include 13590 and 13583.",
+          "it": "La stampa mostra una fila di tetti a capanna e a padiglione lungo la riva obliqua della Giudecca, a ovest dello sbocco del rio di fronte ai siti indicati di San Sebastiano e San Basegio. I contorni verso la riva sono più leggibili del limite a monte. Tra le particelle successive vi sono la 13590 e la 13583."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "western"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.31805775,
+              45.43178348
+            ],
+            [
+              12.31871458,
+              45.43151183
+            ],
+            [
+              12.31939043,
+              45.43128707
+            ],
+            [
+              12.32024992,
+              45.43100724
+            ],
+            [
+              12.32022256,
+              45.43110678
+            ],
+            [
+              12.32018807,
+              45.43125552
+            ],
+            [
+              12.31967518,
+              45.43151446
+            ],
+            [
+              12.31907188,
+              45.43168426
+            ],
+            [
+              12.31889704,
+              45.43155401
+            ],
+            [
+              12.31831895,
+              45.43179927
+            ],
+            [
+              12.31805775,
+              45.43178348
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-agnese-south-frontage-1500",
+        "label": {
+          "en": "Waterfront group south of Sant’Agnese",
+          "it": "Gruppo edilizio sulla riva a sud di Sant’Agnese"
+        },
+        "note": {
+          "en": "Tall wall faces above the moored boats distinguish a compact group south of the labelled Sant’Agnese church. The trace follows the main group and estimates the concealed base. The placement falls mostly on open land in the 1808 vector, with a small overlap on parcel 14715. Both the landward edge and the degree of later change remain uncertain.",
+          "it": "Alti fronti murari sopra le barche ormeggiate distinguono un gruppo compatto a sud della chiesa indicata di Sant’Agnese. La traccia segue il gruppo principale e stima la base nascosta. La posizione ricade soprattutto su terreno scoperto nel vettore del 1808, con una piccola sovrapposizione alla particella 14715. Il limite interno e l’entità delle trasformazioni successive rimangono incerti."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "gesuati"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32770726,
+              45.42967637
+            ],
+            [
+              12.32795153,
+              45.42952919
+            ],
+            [
+              12.32819376,
+              45.42943705
+            ],
+            [
+              12.32832429,
+              45.42940549
+            ],
+            [
+              12.32833383,
+              45.4294447
+            ],
+            [
+              12.3282083,
+              45.4295391
+            ],
+            [
+              12.3281062,
+              45.42965124
+            ],
+            [
+              12.3279945,
+              45.42971181
+            ],
+            [
+              12.32781493,
+              45.42973822
+            ],
+            [
+              12.32770726,
+              45.42967637
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-agnese-east-ranges-1500",
+        "label": {
+          "en": "Ranges east of Sant’Agnese",
+          "it": "Corpi edilizi a est di Sant’Agnese"
+        },
+        "note": {
+          "en": "Two compact roof groups east of the Sant’Agnese tower sit behind a continuous canal-side wall. The tower and church lie beyond the trace. Later parcels 14673, 14672 and 14674 support a built strip in this vicinity. The rear closure is inferred from the roof grouping.",
+          "it": "Due gruppi compatti di tetti a est del campanile di Sant’Agnese si trovano dietro un fronte murario continuo lungo il rio. Il campanile e la chiesa restano oltre il perimetro. Le particelle successive 14673, 14672 e 14674 attestano un fronte edificato in questa zona. Il limite sul retro è dedotto dal raggruppamento dei tetti."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "san-vio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32833091,
+              45.42997682
+            ],
+            [
+              12.32854198,
+              45.42980884
+            ],
+            [
+              12.32865367,
+              45.42976503
+            ],
+            [
+              12.3287667,
+              45.42988802
+            ],
+            [
+              12.32879998,
+              45.43009566
+            ],
+            [
+              12.32875771,
+              45.43022464
+            ],
+            [
+              12.32861285,
+              45.43024759
+            ],
+            [
+              12.32846246,
+              45.43026705
+            ],
+            [
+              12.32839547,
+              45.43014192
+            ],
+            [
+              12.32833091,
+              45.42997682
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-san-vio-giudecca-frontage-1500",
+        "label": {
+          "en": "Giudecca frontage between San Vio and Torreselle",
+          "it": "Fronte sulla Giudecca tra San Vio e le Torreselle"
+        },
+        "note": {
+          "en": "The oblique waterfront wall and the pitched roofs behind it form one group between two depicted canal openings. Ughi’s map names the corresponding outlets San Vio and Torreselle. The placement overlaps several later buildings, chiefly parcel 14822, and touches the 1808 edge of the San Vio canal. End walls and the rear limit are approximate.",
+          "it": "Il fronte murario obliquo sulla riva e i tetti a falde retrostanti formano un gruppo tra due sbocchi raffigurati. La pianta di Ughi indica gli sbocchi corrispondenti di San Vio e delle Torreselle. La posizione si sovrappone a vari fabbricati successivi, soprattutto alla particella 14822, e tocca il margine del rio di San Vio del 1808. Le testate e il limite posteriore sono approssimativi."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "san-vio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32877843,
+              45.4290345
+            ],
+            [
+              12.32898646,
+              45.42891647
+            ],
+            [
+              12.32921355,
+              45.4288623
+            ],
+            [
+              12.32940997,
+              45.42884069
+            ],
+            [
+              12.32954134,
+              45.42885075
+            ],
+            [
+              12.32952178,
+              45.42898365
+            ],
+            [
+              12.32948078,
+              45.42918604
+            ],
+            [
+              12.32937097,
+              45.42929327
+            ],
+            [
+              12.32919539,
+              45.42925539
+            ],
+            [
+              12.32900692,
+              45.42924052
+            ],
+            [
+              12.32884421,
+              45.42917962
+            ],
+            [
+              12.32877843,
+              45.4290345
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-spirito-santo-west-ranges-1500",
+        "label": {
+          "en": "Ranges west of Spirito Santo",
+          "it": "Corpi edilizi a ovest dello Spirito Santo"
+        },
+        "note": {
+          "en": "Low pitched ranges stand above the working waterfront east of the Torreselle opening and west of the Spirito Santo inscription. Boats and ramps obscure parts of the frontage. The placement meets the later VY and VZ compounds and the edge of the mapped Torreselle canal. The later parcel layout dates a separate state.",
+          "it": "Bassi corpi a falde sorgono sopra la riva di lavoro a est dello sbocco delle Torreselle e a ovest della scritta Spirito Santo. Barche e scivoli nascondono parte del fronte. La posizione incontra i complessi catastali successivi VY e VZ e il margine del rio delle Torreselle cartografato. L’assetto delle particelle documenta una fase successiva."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "san-vio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.32994851,
+              45.42913808
+            ],
+            [
+              12.3303142,
+              45.4288807
+            ],
+            [
+              12.33048177,
+              45.42886167
+            ],
+            [
+              12.33065554,
+              45.42892952
+            ],
+            [
+              12.33074835,
+              45.42910201
+            ],
+            [
+              12.33076505,
+              45.42929922
+            ],
+            [
+              12.33052387,
+              45.42939639
+            ],
+            [
+              12.33032988,
+              45.42937805
+            ],
+            [
+              12.33011627,
+              45.42939922
+            ],
+            [
+              12.32999285,
+              45.42935268
+            ],
+            [
+              12.32994851,
+              45.42913808
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-fornase-spirito-santo-frontage-1500",
+        "label": {
+          "en": "Waterfront group between Spirito Santo and the Fornase",
+          "it": "Gruppo edilizio sulla riva tra lo Spirito Santo e le Fornase"
+        },
+        "note": {
+          "en": "A short run of pitched roofs and wall faces sits between the labelled Spirito Santo precinct and the canal identified by its sequence as the Fornase. The trace follows the visible cluster inland of the quay edge. The 1808 parcels 14921, 14915 and 14919 give a later built location. The group lies just beyond the eastern control triangle near the Spirito Santo check.",
+          "it": "Una breve fila di tetti a falde e fronti murari si trova fra il complesso indicato dello Spirito Santo e il rio identificato, per la sua posizione nella sequenza, con quello delle Fornase. La traccia segue il gruppo visibile all’interno del margine di riva. Le particelle 14921, 14915 e 14919 attestano un sito edificato in una fase successiva. Il gruppo è appena oltre l’area dei punti di appoggio orientali, presso il riscontro dello Spirito Santo."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "eastern"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33203035,
+              45.42873609
+            ],
+            [
+              12.3320958,
+              45.4286672
+            ],
+            [
+              12.33222192,
+              45.42865151
+            ],
+            [
+              12.33237554,
+              45.42867139
+            ],
+            [
+              12.33248932,
+              45.42870555
+            ],
+            [
+              12.33249017,
+              45.42880972
+            ],
+            [
+              12.33239816,
+              45.42888813
+            ],
+            [
+              12.33225573,
+              45.4288915
+            ],
+            [
+              12.33214802,
+              45.4288915
+            ],
+            [
+              12.33206948,
+              45.42884698
+            ],
+            [
+              12.33203035,
+              45.42873609
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-fornase-saloni-sheds-1500",
+        "label": {
+          "en": "Shed group between the Fornase and Saloni",
+          "it": "Gruppo di capannoni tra le Fornase e i Saloni"
+        },
+        "note": {
+          "en": "A row of repeated pitched shed roofs sits immediately east of the broad Fornase opening and west of the next narrow outlet, identified as the Saloni on the later plan. The near fronts are clearer than the back line and parts are obscured by boats. The 1808 placement overlaps much of building parcel 15141 and a narrow portion of canal.",
+          "it": "Una fila di capannoni dai tetti a falde ripetute si trova subito a est dell’ampio sbocco delle Fornase e a ovest dello sbocco più stretto successivo, indicato come rio dei Saloni nella pianta più tarda. I fronti vicini sono più leggibili del limite posteriore e alcune parti sono nascoste dalle barche. La posizione si sovrappone in gran parte al fabbricato della particella 15141 del 1808 e interessa una stretta porzione di rio."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "eastern"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33274814,
+              45.42933729
+            ],
+            [
+              12.3328117,
+              45.42917823
+            ],
+            [
+              12.33284305,
+              45.42904661
+            ],
+            [
+              12.3329066,
+              45.42888755
+            ],
+            [
+              12.33299696,
+              45.42888922
+            ],
+            [
+              12.33322158,
+              45.42888137
+            ],
+            [
+              12.33342624,
+              45.4289102
+            ],
+            [
+              12.33358645,
+              45.42895724
+            ],
+            [
+              12.33352091,
+              45.42908522
+            ],
+            [
+              12.3334834,
+              45.42924176
+            ],
+            [
+              12.33342852,
+              45.42939998
+            ],
+            [
+              12.33335795,
+              45.42947979
+            ],
+            [
+              12.33319712,
+              45.42949885
+            ],
+            [
+              12.3330231,
+              45.42946357
+            ],
+            [
+              12.33289864,
+              45.42939917
+            ],
+            [
+              12.33274814,
+              45.42933729
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-saloni-east-frontage-1500",
+        "label": {
+          "en": "Giudecca-facing ranges east of the Saloni",
+          "it": "Corpi edilizi sulla Giudecca a est dei Saloni"
+        },
+        "note": {
+          "en": "A compact pitched-roof group stands along the east side of the narrow Saloni outlet. It is separated from the sheds across the water and from the San Gregorio precinct behind it. The closure uses the visible roof groups where walls are hidden. The later comparison overlaps compound XB and parcels 15156 and 15153.",
+          "it": "Un gruppo compatto di tetti a falde sorge lungo il lato orientale dello stretto sbocco dei Saloni. È separato dai capannoni sull’altra sponda e dal complesso di San Gregorio alle sue spalle. Dove i muri sono nascosti, il perimetro segue i gruppi di tetti visibili. Il confronto successivo mostra sovrapposizioni con il complesso XB e le particelle 15156 e 15153."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "eastern"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33366127,
+              45.42974581
+            ],
+            [
+              12.33375902,
+              45.42959038
+            ],
+            [
+              12.33384581,
+              45.42958198
+            ],
+            [
+              12.33394589,
+              45.42956881
+            ],
+            [
+              12.33413779,
+              45.4295954
+            ],
+            [
+              12.33425106,
+              45.42963656
+            ],
+            [
+              12.33421198,
+              45.4298141
+            ],
+            [
+              12.33415919,
+              45.42994432
+            ],
+            [
+              12.33408506,
+              45.43001406
+            ],
+            [
+              12.33391208,
+              45.42996478
+            ],
+            [
+              12.33376818,
+              45.42993007
+            ],
+            [
+              12.33366412,
+              45.42988107
+            ],
+            [
+              12.33366127,
+              45.42974581
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dorsoduro-san-vio-inland-ranges-1500",
+        "label": {
+          "en": "Inland ranges beside San Vio",
+          "it": "Corpi edilizi interni presso San Vio"
+        },
+        "note": {
+          "en": "Pitched roofs grouped around a narrow passage appear behind the labelled San Vio site. The street-facing base is partly concealed and its line is inferred. Later parcels 14753 and 14754 occupy part of the same approximate position. The placement extrapolates eastward from the San Vio observation.",
+          "it": "Tetti a falde raggruppati attorno a un passaggio stretto compaiono dietro il sito indicato di San Vio. La base sul lato della calle è in parte nascosta e il suo tracciato è dedotto. Le particelle successive 14753 e 14754 occupano parte della stessa posizione approssimativa. La posizione è estrapolata verso est a partire dal riscontro di San Vio."
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls",
+          "ughi-c1729-dorsoduro-canal-names"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-dorsoduro-blocks",
+          "epfl-1808-dorsoduro-block-controls"
+        ],
+        "traceFrame": "san-vio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33079909,
+              45.43062752
+            ],
+            [
+              12.33094577,
+              45.4305746
+            ],
+            [
+              12.33109003,
+              45.43056165
+            ],
+            [
+              12.33117421,
+              45.43068722
+            ],
+            [
+              12.33116079,
+              45.43081362
+            ],
+            [
+              12.3311099,
+              45.43089568
+            ],
+            [
+              12.33094171,
+              45.4309247
+            ],
+            [
+              12.33083979,
+              45.43090206
+            ],
+            [
+              12.33079369,
+              45.43081082
+            ],
+            [
+              12.33079909,
+              45.43062752
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
