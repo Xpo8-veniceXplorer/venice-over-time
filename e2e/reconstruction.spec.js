@@ -208,6 +208,20 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   expect(params.get('cam')).toBe(camera)
 })
 
+test('opens the published 1997 west port mole tracing on either side of the model boundary', async ({ page }) => {
+  const map = page.locator('#geography')
+  const canvas = map.locator('canvas').first()
+  for (const lng of ['12.30601', '12.30590']) {
+    await test.step(lng, async () => {
+      await page.goto('/?era=1997&view=3d&inspect=tracings&cam=' + lng + ',45.43610,17.4,0,0')
+      await expect(map).toHaveAttribute('aria-busy', 'false')
+      const { width, height } = await canvas.boundingBox()
+      await canvas.click({ position: { x: width / 2, y: height / 2 } })
+      await expect(page.getByRole('dialog')).toContainText('1997 / santa-croce-maritime-west-mole-1997')
+    })
+  }
+})
+
 test('Accademia has two district approaches and Rialto has a shared landmark route', async ({page}) => {
   await page.goto('/?era=1846&view=3d')
   const inspect = page.locator('[data-review]')
