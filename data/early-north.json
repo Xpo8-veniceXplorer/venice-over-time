@@ -1,5 +1,10 @@
 {
   "sources": {
+    "torcello-house-reinterpretation-2014": {
+      "title": "Calaon, Torcello Scavata 2 (2014), pp. 36–37 and 217–218",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": "Interpretive discussion cited; no figure reuse permission asserted."
+    },
     "altca3d-2023": {
       "title": "E. Delpozzo and C. Balletti, Bridging the Gap: An Open-Source GIS+BIM System for Archaeological Data. The Case Study of Altinum, Italy (2023), fig. 5",
       "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023",
@@ -935,8 +940,8 @@
           "it": "Torcello · Case lignee a nord della basilica"
         },
         "note": {
-          "en": "Excavations found small timber houses with hearths and stone and tile footings. These volumes represent the documented type. Their count, exact plans and heights are uncertain.",
-          "it": "Gli scavi hanno individuato piccole case lignee con focolari e basamenti in pietra e laterizi. I volumi rappresentano il tipo documentato. Numero, piante esatte e altezze restano incerti."
+          "en": "These illustrative volumes follow the earlier interpretation of sixth-century timber houses north of the basilica. Calaon later proposed identifying the earlier reused-brick structures with the warehouse, pending wider excavation. The number, exact plans, heights and simultaneous existence of these houses and the warehouse remain uncertain.",
+          "it": "Questi volumi illustrativi seguono la precedente interpretazione di case lignee del VI secolo a nord della basilica. Calaon ha successivamente proposto di identificare le strutture più antiche in laterizi di reimpiego con il magazzino, in attesa di scavi più estesi. Numero, piante esatte, altezze e contemporaneità delle case e del magazzino restano incerti."
         },
         "grades": {
           "position": "C",
@@ -947,6 +952,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "torcello-house-reinterpretation-2014",
           "housley-2004",
           "calaon-2019",
           "osm-torcello"

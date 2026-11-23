@@ -83,6 +83,105 @@ const terrain421Grades = {
   '421-western-flats-6': { date: 'D' },
 }
 
+// Individually reviewed c540 cells; no other edition changes.
+const terrain540Grades = {
+  "c540-ammiana-1": {
+    "date": "D"
+  },
+  "c540-costanziaco-1": {
+    "date": "D"
+  },
+  "c540-costanziaco-la-cura-1": {
+    "date": "D"
+  },
+  "c540-east-barrier-1": {
+    "date": "D"
+  },
+  "c540-lagoon-1": {
+    "date": "D"
+  },
+  "c540-lagoon-2": {
+    "date": "D"
+  },
+  "c540-lagoon-3": {
+    "date": "D"
+  },
+  "c540-lagoon-4": {
+    "date": "D"
+  },
+  "c540-lagoon-5": {
+    "date": "D"
+  },
+  "c540-landward-marsh-1": {
+    "date": "D"
+  },
+  "c540-landward-marsh-2": {
+    "date": "D"
+  },
+  "c540-landward-marsh-3": {
+    "date": "D"
+  },
+  "c540-landward-marsh-4": {
+    "date": "D"
+  },
+  "c540-mainland-1": {
+    "date": "D"
+  },
+  "c540-mainland-2": {
+    "date": "D"
+  },
+  "c540-murano-flats-1": {
+    "date": "D"
+  },
+  "c540-northern-margin-1": {
+    "date": "D"
+  },
+  "c540-northern-margin-2": {
+    "date": "D"
+  },
+  "c540-piave-vecchia-1": {
+    "position": "D",
+    "date": "D"
+  },
+  "c540-san-francesco-marsh-1": {
+    "date": "D"
+  },
+  "c540-sant-erasmo-1": {
+    "date": "D"
+  },
+  "c540-sant-erasmo-2": {
+    "date": "D"
+  },
+  "c540-sant-erasmo-inlet-1": {
+    "position": "D",
+    "date": "D"
+  },
+  "c540-sant-erasmo-inlet-2": {
+    "position": "D",
+    "date": "D"
+  },
+  "c540-sile-inflow-1": {
+    "position": "D",
+    "date": "D"
+  },
+  "c540-torcello-channel-1": {
+    "position": "D",
+    "date": "D"
+  },
+  "c540-torcello-delta-1": {
+    "date": "D"
+  },
+  "c540-torcello-delta-2": {
+    "date": "D"
+  },
+  "c540-torcello-shore-1": {
+    "date": "D"
+  },
+  "c540-treporti-flats-1": {
+    "date": "D"
+  }
+}
+
 const rivoalto421Zones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
@@ -115,7 +214,7 @@ export function earlyLandscape(eraId, water = 'working') {
       const channelLabel = rivoalto421 && rivoalto421ChannelLabels[properties.zone]
       const olivolo421 = rivoalto421 && properties.zone === 'olivolo'
       const featureGrades = rivoalto421 ? { ...grades, position: channelLabel ? 'D' : 'C', date: 'D' }
-        : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : {}) }
+        : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
         type: 'Feature',
         id: properties.id,

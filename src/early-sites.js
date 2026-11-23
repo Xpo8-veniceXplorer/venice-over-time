@@ -17,8 +17,33 @@ const site421Grades = {
   'lio-piccolo-timber-building': { appearance: 'D' },
 }
 
+// Roman identification does not establish monument survival in c540.
+const site540Grades = {
+  "altinum-city-wall": {
+    "date": "D"
+  },
+  "altinum-forum": {
+    "date": "D"
+  },
+  "altinum-theatre": {
+    "date": "D"
+  },
+  "altinum-odeon": {
+    "date": "D"
+  },
+  "altinum-amphitheatre": {
+    "date": "D"
+  },
+  "altinum-canal-alignment": {
+    "date": "D"
+  },
+  "altinum-harbour-gate": {
+    "date": "D"
+  }
+}
+
 function propertiesForEra(properties, era) {
-  const correction = era === '421' && site421Grades[properties.id]
+  const correction = era === '421' ? site421Grades[properties.id] : era === 'c540' ? site540Grades[properties.id] : null
   return correction ? { ...properties, grades: { ...properties.grades, ...correction } } : properties
 }
 
