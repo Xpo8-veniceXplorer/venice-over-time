@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { districtTracingPlugin } from './scripts/district-tracings.mjs'
+import { earlyCoveragePlugin } from './scripts/early-coverage.mjs'
 import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
@@ -10,6 +11,7 @@ export default defineConfig({
   base: './',
   plugins: [
     districtTracingPlugin(),
+    earlyCoveragePlugin(),
     {
       name: 'pocket-static-pages',
       buildStart() {
