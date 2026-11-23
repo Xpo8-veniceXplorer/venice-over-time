@@ -49,7 +49,7 @@ test('only the displayed edition can open map evidence and select pins', async (
   await expect(dialog).toContainText('421')
   await page.keyboard.press('Escape')
 
-  const pin = map(page).getByRole('button', { name: 'Rialto tidal flats', exact: true })
+  const pin = map(page).getByRole('button', { name: 'Rialto tidal area', exact: true })
   const bounds = await pin.boundingBox()
   expect(bounds).not.toBeNull()
   await date(page).selectOption('c840')
@@ -93,7 +93,7 @@ for (const fail of [false, true]) {
     await outcome
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
     await expect(page.locator('#map-status')).toBeHidden()
-    await expect(map(page).getByRole('button', { name: 'Rialto tidal flats', exact: true })).toBeVisible()
+    await expect(map(page).getByRole('button', { name: 'Rialto tidal area', exact: true })).toBeVisible()
     await clickMapCenter(page)
     await expect(page.getByRole('dialog')).toContainText('421')
   })

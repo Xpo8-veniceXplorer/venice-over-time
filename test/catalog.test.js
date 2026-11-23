@@ -172,9 +172,9 @@ test('Malamocco is a modern reference and Metamauco appears as an unlocated pact
 })
 test('the stable Rialto link resolves to a landscape or the correct bridge in both languages', () => {
   const expected = {
-    en: ['Rialto tidal flats', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks',
+    en: ['Rialto tidal area', 'Rialto tidal flats', 'Rivoalto banks', 'Rivoalto banks',
       'Rialto crossing on boats', 'Rialto bridge on piles'],
-    it: ['Piane di marea di Rialto', 'Piane di marea di Rialto', 'Rive di Rivoalto', 'Rive di Rivoalto',
+    it: ['Zona di marea di Rialto', 'Piane di marea di Rialto', 'Rive di Rivoalto', 'Rive di Rivoalto',
       'Passaggio di Rialto su barche', 'Ponte di Rialto su pali'],
   }
   for (const [locale, names] of Object.entries(expected)) {

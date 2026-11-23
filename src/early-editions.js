@@ -1,4 +1,5 @@
 import { areaReview } from './area-review.js'
+import { copy } from './copy.js'
 
 const bi = (en, it) => ({ en, it })
 const citation = (en, it, url) => ({ title: bi(en, it), url })
@@ -6,6 +7,16 @@ const sources = {
   legend: citation('Treccani · The foundation tradition', 'Treccani · La tradizione della fondazione', 'https://www.treccani.it/enciclopedia/le-rappresentazioni-della-comunita_(Storia-di-Venezia)/'),
   daCanal: citation('Martino da Canal · Les Estoires de Venise · Polidori, p. 274', 'Martino da Canal · Les Estoires de Venise · Polidori, p. 274', 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up'),
   dondi: citation('Treccani · Jacopo Dondi’s account', 'Treccani · Il racconto di Jacopo Dondi', 'https://www.treccani.it/enciclopedia/iacopo-dondi-dall-orologio_(Dizionario-Biografico)/'),
+  annals: {
+    ...citation('Simonsfeld · Venetian annals', 'Simonsfeld · Annali veneziani', 'https://www.dmgh.de/mgh_ss_14/index.htm#page/1/mode/1up'),
+    note: bi('The Metz Annales Veneti and the Annales Venetici breves are reported as earlier witnesses to the tradition. Which account came first remains open. A fifth-century witness has yet to be established.',
+      'Gli Annales Veneti di Metz e gli Annales Venetici breves sono segnalati come attestazioni precedenti della tradizione. Resta da stabilire quale racconto sia il più antico. Manca un’attestazione accertata del V secolo.'),
+  },
+  sanGiacomo: {
+    ...citation('Veneziamuseo · Marin Sanudo and the reported 1152 testament', 'Veneziamuseo · Marin Sanudo e la menzione del testamento del 1152', 'https://www.veneziamuseo.it/terra/San_Polo/Zuane/zuane_cie_giacometo.htm'),
+    note: bi('Marin Sanudo, Diarii, vol. 17, col. 461, January 1514. The same account cites Piero Zusto’s testament of 1152, which names Enrico Navigaioso as parish priest of San Giovanni and San Giacomo at Rialto. The primary testament record awaits verification. Its reported reference concerns the parish. The dates of construction and consecration remain open.',
+      'Marin Sanudo, Diarii, vol. 17, col. 461, gennaio 1514. La stessa fonte cita il testamento di Piero Zusto del 1152, che nomina Enrico Navigaioso come parroco di San Giovanni e San Giacomo a Rialto. Il documento originale è ancora da verificare. La menzione riportata riguarda la parrocchia. Le date di costruzione e consacrazione restano incerte.'),
+  },
   altinum: citation('Ninfo et al. · Aerial survey of Altinum', 'Ninfo et al. · Rilievo aereo di Altino', 'https://doi.org/10.1126/science.1174206'),
   cassiodorus: citation('Cassiodorus · Variae XII.24', 'Cassiodoro · Variae XII.24', 'https://fontesistrie.eu/537_CV3'),
   foscari: citation('Meadows et al. · Early medieval structures at Ca’ Foscari', 'Meadows et al. · Strutture altomedievali a Ca’ Foscari', 'https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D'),
@@ -31,9 +42,9 @@ const editionData = [
   {
     id: '421', year: 421, label: bi('421 · legendary', '421 · data leggendaria'),
     title: bi('The lagoon before Venice', 'La laguna prima di Venezia'), source: sources.legend,
-    depiction: bi('The scene depicts Altinum, working sites in the northern lagoon and tidal ground at Rialto in the early fifth century. The foundation passage in Martino da Canal’s 13th-century chronicle gives only the year 421. Jacopo Dondi’s 14th-century account attributes the founding to three Paduan consuls at Rialto on 25 March 421. A later tradition names San Giacomo di Rialto as the first church. The earliest certain reference to the church dates to 1152.',
-      'La scena mostra Altino, i siti di lavoro nella laguna settentrionale e i terreni soggetti alle maree a Rialto all’inizio del V secolo. Nel passo sulla fondazione della sua cronaca duecentesca, Martino da Canal indica soltanto l’anno 421. Nel Trecento Jacopo Dondi attribuisce la fondazione a tre consoli padovani a Rialto il 25 marzo 421. Una tradizione successiva indica San Giacomo di Rialto come prima chiesa. La prima attestazione certa della chiesa risale al 1152.'),
-    accuracy: noPicture, citations: [sources.legend, sources.daCanal, sources.dondi, sources.altinum, sources.coast, sources.palaeogeography],
+    depiction: bi(copy.en.early.legendNote, copy.it.early.legendNote),
+    accuracy: noPicture, citations: [sources.legend, sources.daCanal, sources.dondi, sources.annals, sources.sanGiacomo,
+      sources.altinum, sources.coast, sources.palaeogeography],
   },
   {
     id: 'c540', year: 540, label: bi('c. 540', '540 circa'),
@@ -229,6 +240,8 @@ const areaGaps = {
   'santa-croce': bi('Resolve the western settlement edge, canal routes and marsh boundaries.', 'Precisare il margine occidentale dell’abitato, i percorsi dei canali e i limiti palustri.'),
   giudecca: bi('Identify dated settlement and gardens along the medieval bank.', 'Identificare abitati e orti datati lungo la riva medievale.'),
 }
+const rivoalto421Gaps = ['area', 'sensitivity', 'outlines'].map(key =>
+  bi(copy.en.early.rivoalto421[key], copy.it.early.rivoalto421[key]))
 
 const edge421Gap = bi(
   'The coast, inlets and western flats are schematic. The water scenarios show how the modelled terrain changes class. The position of older Metamauco remains unresolved. The Fusina piles and the Sant’Ilario chapel belong to later centuries.',
@@ -238,7 +251,8 @@ const edge421Gap = bi(
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
-    gaps: [eraId === '421' && areaId === edge ? edge421Gap : areaGaps[areaId], accuracy],
+    gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
+      : [eraId === '421' && areaId === edge ? edge421Gap : areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations])],
     ...areaReview(areaId, eraId, undefined, true),
   })))
