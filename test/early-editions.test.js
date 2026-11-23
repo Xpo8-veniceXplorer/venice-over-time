@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import places from '../data/places.json' with { type: 'json' }
 import { earlyCoverageRows, earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
 
@@ -58,13 +59,15 @@ test('coverage keeps the 30 area–edition combinations and separates required a
     assert.deepEqual(rows.map(row => row.areaId), index < 4
       ? ['rivoalto', 'northern-lagoon', 'lido-mainland-edge']
       : ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca', 'northern-lagoon', 'lido-mainland-edge'])
-    for (const { name, gaps, citations, review, status } of rows) {
+    for (const { areaId, name, gaps, citations, review, status } of rows) {
       assert.ok(name.en && name.it && gaps.every(({ en, it }) => en && it))
       assert.ok(citations.length > 1 && citations.every(({ title, url }) => title.en && title.it && url.startsWith('https:')))
-      assert.equal(status, 'open')
+      const required = ['research', 'artist', 'editor', 'independent']
+      assert.equal(status, required.every(stage => review[stage].status === 'passed') ? 'reviewed' : 'open')
       const pending = { status: 'pending', reviewer: null, date: null, record: null }
-      assert.deepEqual(review.independent, pending)
-      assert.deepEqual(review.archaeology, pending)
+      for (const stage of [...required, 'specialist', 'italian', 'archaeology']) {
+        assert.deepEqual(review[stage], reviewRecords[`${areaId}/${eraId}`]?.[stage] ?? pending)
+      }
     }
   }
 })
