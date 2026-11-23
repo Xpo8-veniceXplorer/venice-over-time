@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
@@ -117,38 +118,149 @@ test('Today leaves the five Fondaco canal bays clear and keeps the adjoining sur
   assert.ok(surveyWalls.has('2848963'))
 })
 
-test('present ACTV boarding platform roofs only appear as building volumes in Today', () => {
+test('verified ACTV walls and roofs follow their edition cutoffs', () => {
   const platforms = [
-    [12.328693, 45.431624], [12.328513, 45.431723], // Accademia
-    [12.334562, 45.436971], [12.334756, 45.437057], // Rialto A and B
-    [12.335404, 45.437413], [12.335568, 45.437573], // Rialto C and D
-    [12.335555, 45.437443], // Rialto ticket point
-    [12.335290, 45.439431], // Rialto Mercato
-    [12.333912, 45.440560], // Ca’ d’Oro
-    [12.333188, 45.436811], // San Silvestro
-    [12.325447, 45.426867], [12.325604, 45.426859], // Palanca
-    [12.332060, 45.425564], // Redentore
-    [12.326800, 45.429148], [12.326274, 45.429259], // Zattere
-    [12.329504, 45.448689], // Sant’Alvise
-    [12.321233, 45.440221], // Ferrovia D
-    [12.318454, 45.439386], // Piazzale Roma Parisi E
+    ['osm-19269730-ac5ce62d3d4976ef', 6, [12.3485975, 45.4327480]], // Arsenale "A"
+    ['osm-19269730-c992c2096dbeea14', 7, [12.3483090, 45.4329182]], // Arsenale "B"
+    ['osm-20716090-611b8babe086db07', 7, [12.3572528, 45.4391654]], // Bacini
+    ['osm-19269730-48ae8023ad15e254', 6, [12.3339506, 45.4405388]], // Ca' D' Oro
+    ['osm-19269730-54316cffcc368e92', 6, [12.3271270, 45.4332264]], // Ca' Rezzonico
+    ['osm-20716090-5fc6baac89981480', 6, [12.3496169, 45.4390811]], // Celestia
+    ['osm-20716090-f40828225465ef98', 6, [12.3675253, 45.4304156]], // Certosa
+    ['osm-19225260-5199182861099c94', 7, [12.3459520, 45.4486404]], // Cimitero
+    ['osm-22910980-db358d748f80a2f5', 6, [12.3210641, 45.4452917]], // Crea
+    ['osm-918676790-4e696f00f801e18e', 6, [12.3221802, 45.4409992]], // Ferrovia "A"
+    ['osm-918676790-43f988531c6efa10', 6, [12.3220190, 45.4409153]], // Ferrovia "B"
+    ['osm-918676790-72dbd811a44a2ebd', 6, [12.3213708, 45.4403424]], // Ferrovia "C"
+    ['osm-918676790-85db291adb0ec20b', 6, [12.3212651, 45.4402525]], // Ferrovia "D"
+    ['osm-918676790-dd28f27516383c93', 7, [12.3209645, 45.4399738]], // Ferrovia "E"
+    ['osm-1388002230-77fc8165eceb099f', 7, [12.3391875, 45.4439203]], // Fondamente Nove "A"
+    ['osm-19269730-a8dc30af692ce83f', 6, [12.3406393, 45.4431510]], // Fondamente Nove "B"
+    ['osm-19269730-9ee052fbe0a9558d', 6, [12.3408484, 45.4430305]], // Fondamente Nove "C"
+    ['osm-19269730-58adc034d8ca2506', 6, [12.3411824, 45.4428359]], // Fondamente Nove "D"
+    ['osm-20716090-35181364347ddcfd', 7, [12.3548202, 45.4298718]], // Giardini "B"
+    ['osm-19222710-320fe9e1d7dc0eb4', 7, [12.3560941, 45.4289111]], // Giardini della Biennale "A"
+    ['osm-19222710-b3a268d8d2907bd3', 6, [12.3559919, 45.4290192]], // Giardini della Biennale "B"
+    ['osm-19269730-f99ad71f74d48bb7', 6, [12.3326951, 45.4314507]], // Giglio
+    ['osm-23827960-9db2732c76a08c44', 7, [12.3254646, 45.4268747]], // Giudecca Palanca "A"
+    ['osm-23827960-4294914177c46fc2', 7, [12.3255864, 45.4268513]], // Giudecca Palanca "B"
+    ['osm-918676790-74ec9716aa85253c', 7, [12.3244909, 45.4442712]], // Guglie "A"
+    ['osm-918676790-3716b6b4227c9cbe', 7, [12.3242083, 45.4444120]], // Guglie "B"
+    ['osm-19225260-0d67609cb08e084f', 6, [12.3488872, 45.4511099]], // Murano Colonna
+    ['osm-19225260-2e872513ea92c1ca', 6, [12.3329362, 45.4476492]], // Orto
+    ['osm-19269730-da7c00dda217060a', 6, [12.3447258, 45.4408834]], // Ospedale
+    ['osm-18047380-053d8b18236d521c', 6, [12.3182925, 45.4395809]], // Piazzale Roma Parisi "D"
+    ['osm-18047380-1fd599518957227c', 6, [12.3184280, 45.4394196]], // Piazzale Roma Parisi "E"
+    ['osm-18047380-ad47e796ae963e38', 7, [12.3159659, 45.4388505]], // Piazzale Roma Sant'Andrea "B"
+    ['osm-18047380-5ee1779c5fd62e1f', 6, [12.3187777, 45.4389342]], // Piazzale Roma Santa Chiara "F"
+    ['osm-18047380-f1c09b9a43a2c45f', 6, [12.3189953, 45.4388310]], // Piazzale Roma Santa Chiara "G"
+    ['osm-18047380-d79ff2c968a5cc5c', 6, [12.3178040, 45.4398350]], // Piazzale Roma Scomenzera "C"
+    ['osm-19269850-21fa3d14d91a908a', 6, [12.3320006, 45.4255667]], // Redentore
+    ['osm-19269730-b195092f8da1b1e1', 7, [12.3345222, 45.4369530]], // Rialto "A"
+    ['osm-19269730-cb867f47dd06c397', 6, [12.3347155, 45.4370398]], // Rialto "B"
+    ['osm-1388002230-18500f85a49267fe', 6, [12.3354584, 45.4374485]], // Rialto "C"
+    ['osm-1388002230-e809a20713e6e9e8', 6, [12.3356002, 45.4376052]], // Rialto "D"
+    ['osm-19269730-52b0d120540ce444', 7, [12.3353222, 45.4394048]], // Rialto Mercato
+    ['osm-1388002230-1ad4bd46c53b8ff5', 6, [12.3355573, 45.4374520]], // Rialto ticket point
+    ['osm-18047380-22eef814e6b0ac6e', 6, [12.3251270, 45.4418291]], // Riva di Biasio "A"
+    ['osm-18047380-81bb8c9187260bf3', 7, [12.3257276, 45.4419922]], // Riva di Biasio "B"
+    ['osm-19222710-33f2a1e9c4cb098d', 6, [12.3607775, 45.4253269]], // S.Elena-Stadio Penzo "B"
+    ['osm-19222710-76b2797e5d23c63a', 6, [12.3606388, 45.4254057]], // S.Elena-Stadio Penzo "C"
+    ['osm-23827960-1b85285a31ba89c6', 6, [12.3156817, 45.4289883]], // Sacca Fisola "A"
+    ['osm-23827960-786a83cffcb4c262', 7, [12.3162806, 45.4289426]], // Sacca Fisola "B"
+    ['osm-19269730-97040a654017b1be', 6, [12.3343335, 45.4311554]], // Salute
+    ['osm-19225260-9fba280c8d54c3e6', 6, [12.3295438, 45.4486779]], // San Alvise
+    ['osm-18047380-0b8fb623795ceaca', 6, [12.3207826, 45.4305537]], // San Basilio
+    ['osm-19269730-cdfbaca74544d944', 6, [12.3422268, 45.4294204]], // San Giorgio
+    ['osm-19269730-18ae0a04ff4a1722', 7, [12.3379356, 45.4323080]], // San Marco Giardinetti
+    ['osm-19269730-2e3c94326f759486', 7, [12.3383451, 45.4324223]], // San Marco Giardinetti "A"
+    ['osm-19269730-bc37e3aadb151c3d', 6, [12.3375442, 45.4321849]], // San Marco Vallaresso "A"
+    ['osm-19269730-5a30e85193724998', 6, [12.3373205, 45.4321170]], // San Marco Vallaresso "B"
+    ['osm-19269730-9e6f2407cc49ab07', 6, [12.3288881, 45.4424402]], // San Marcuola "A"
+    ['osm-19269730-976e78b122991dfc', 7, [12.3282753, 45.4424978]], // San Marcuola "B"
+    ['osm-20716090-7cc6becf022615dc', 7, [12.3618375, 45.4337997]], // San Pietro di Castello
+    ['osm-19269730-85282d2dc06cfd9d', 6, [12.3276364, 45.4334434]], // San Samuele
+    ['osm-19269730-db407b8b675e7dde', 6, [12.3332385, 45.4368272]], // San Silvestro
+    ['osm-19269730-4e070eaacc71335a', 6, [12.3307564, 45.4417573]], // San Stae
+    ['osm-19269730-ba89a3c334406f4f', 6, [12.3280779, 45.4352463]], // San Tomà "A"
+    ['osm-19269730-ec1bac521f76099f', 6, [12.3278583, 45.4351709]], // San Tomà "B"
+    ['osm-19269730-e3e6531d08b1ad99', 6, [12.3423020, 45.4333652]], // San Zaccaria (Danieli) "E"
+    ['osm-19269730-592515a92fd8c39b', 7, [12.3418642, 45.4332926]], // San Zaccaria (Danieli) "F"
+    ['osm-19269730-97c03a65f91397e2', 6, [12.3427618, 45.4334564]], // San Zaccaria (Jolanda) "D"
+    ['osm-19269730-3adc3aeb98caeb13', 6, [12.3429919, 45.4334813]], // San Zaccaria - (Jolanda) "C"
+    ['osm-19269730-d5d3fcc20ce3df5a', 6, [12.3303295, 45.4355658]], // Sant'Angelo
+    ['osm-18047380-fd8be5511c68bb91', 6, [12.3112791, 45.4335582]], // Santa Marta
+    ['osm-19269850-4c43f80704b33017', 7, [12.3319145, 45.4283063]], // Spirito Santo
+    ['osm-22910980-8c126e10c68bff0f', 6, [12.3197458, 45.4463136]], // Tre Archi
+    ['osm-18047380-3b9027e42e9a3221', 6, [12.3064957, 45.4402715]], // Tronchetto
+    ['osm-18047380-ec5ea6dad2154865', 6, [12.3063582, 45.4401082]], // Tronchetto
+    ['osm-18047380-48ac382ff9f5bcdf', 7, [12.3093708, 45.4413866]], // Tronchetto Mercato
+    ['osm-18047380-b17e17e64829ee0f', 6, [12.3267439, 45.4291581]], // Zattere "A"
+    ['osm-18047380-2abcfedace54a67b', 7, [12.3262254, 45.4292718]], // Zattere "B"
+    ['osm-19269850-7718ffdf64bc9440', 7, [12.3376287, 45.4266045]], // Zitelle "A"
+    ['osm-19269850-377b481b294f77da', 6, [12.3378628, 45.4266920]], // Zitelle "B"
+    ['osm-19269730-f1e68ac6040f8e90', 0, [12.3355832, 45.4390890]], // Unverified Rialto waterfront footprint
+    ['osm-918676790-688a86f8f30d2e0f', 0, [12.3228118, 45.4412856]], // Ferrovia Bar Roma
+    ['osm-19269730-d1f9d46499b7d838', 7, [12.3286522, 45.4316449]], // Accademia east
+    ['osm-19269730-a80af33be9cb7afb', 7, [12.3284779, 45.4317483]], // Accademia west
   ]
-  for (const coordinate of platforms) {
+  const tiles = new Map()
+  const roofChunks = new Map()
+  const roofRoot = new URL('../public/roofscape/', import.meta.url)
+  const { origin, quantization, chunks } = JSON.parse(readFileSync(new URL('index.json', roofRoot), 'utf8'))
+  const mercatorOrigin = maplibregl.MercatorCoordinate.fromLngLat(origin)
+  const scale = mercatorOrigin.meterInMercatorCoordinateUnits()
+
+  for (const [id, first, coordinate] of platforms) {
     const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
-    const x = Math.floor(point.x * 65536)
-    const y = Math.floor(point.y * 65536)
-    const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
-    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
-    const editions = new Set()
+    const zoom = 16
+    const x = Math.floor(point.x * 2 ** zoom)
+    const y = Math.floor(point.y * 2 ** zoom)
+    const path = `../public/city/tiles/${zoom}/${x}/${y}.pbf`
+    if (!tiles.has(path)) {
+      const bytes = readFileSync(new URL(path, import.meta.url))
+      tiles.set(path, new VectorTile(new Pbf(Uint8Array.from(bytes))).layers.buildings)
+    }
+    const layer = tiles.get(path)
+    const walls = new Set()
     for (let i = 0; i < layer.length; i++) {
       const feature = layer.feature(i)
-      if (feature.properties.tier !== 'wall') continue
-      const {geometry} = feature.toGeoJSON(x,y,16)
+      const props = feature.properties
+      if (props.building_id !== id || props.tier !== 'wall') continue
+      const { geometry } = feature.toGeoJSON(x, y, zoom)
       const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
-      if (polygons.some(([ring,...holes]) => insideRing(coordinate,ring) && !holes.some(h => insideRing(coordinate,h)))) {
-        for (let n=feature.properties.first; n<=feature.properties.last; n++) editions.add(n)
+      if (polygons.some(([outline, ...holes]) => insideRing(coordinate, outline) &&
+          !holes.some(hole => insideRing(coordinate, hole)))) {
+        for (let n = props.first; n <= props.last; n++) walls.add(n)
       }
     }
-    assert.deepEqual([...editions], [7], String(coordinate))
+
+    // Roof chunks group quantized triangles by edition and tone, with no footprint IDs.
+    const roofX = (point.x - mercatorOrigin.x) / scale
+    const roofY = (mercatorOrigin.y - point.y) / scale
+    const roofs = new Set()
+    for (const [chunk, cx, cy, west, south, east, north] of chunks) {
+      if (roofX < west || roofX > east || roofY < south || roofY > north) continue
+      if (!roofChunks.has(chunk)) {
+        const bytes = readFileSync(new URL(chunk + '.json.gz', roofRoot))
+        roofChunks.set(chunk, JSON.parse(gunzipSync(bytes)))
+      }
+      const px = (roofX - cx) * quantization
+      const py = (roofY - cy) * quantization
+      for (const [roofFirst, roofLast, , faces] of roofChunks.get(chunk)) {
+        for (let i = 0; i < faces.length; i += 9) {
+          const [ax, ay, , bx, by, , dx, dy] = faces.slice(i, i + 8)
+          if (px < Math.min(ax, bx, dx) || px > Math.max(ax, bx, dx) ||
+              py < Math.min(ay, by, dy) || py > Math.max(ay, by, dy)) continue
+          const a = [ax, ay]
+          if (!insideRing([px, py], [a, [bx, by], [dx, dy], a])) continue
+          for (let n = roofFirst; n <= roofLast; n++) roofs.add(n)
+          break
+        }
+      }
+    }
+    const expected = new Set(Array.from({ length: 8 - first }, (_, n) => first + n))
+    assert.deepEqual(walls, expected, `Wall editions for ${id}`)
+    assert.deepEqual(roofs, expected, `Roof editions for ${id}`)
   }
 })
