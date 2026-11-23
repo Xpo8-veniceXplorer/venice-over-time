@@ -1,6 +1,8 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
-import { landmarkModels } from './city-landmarks.js'
+import { evidenceGrade } from './city-evidence.js'
+import { gradeColors } from './review-style.js'
+import { landmarkDefinitions } from './city-landmarks.js'
 import { attachRoofscape } from './roofscape.js'
 
 // Compute the hatch phase in the city's local meter grid. Derivatives soften
@@ -36,8 +38,8 @@ function engrave(/** @type {THREE.MeshStandardMaterial} */ material) {
   }
 }
 
-/** @param {string} eraId @returns {import('maplibre-gl').CustomLayerInterface} */
-export function createEngravingLayer(eraId) {
+/** @param {string} eraId @param {string} [grade] @param {(busy:boolean)=>void} [onBusy] @returns {import('maplibre-gl').CustomLayerInterface} */
+export function createEngravingLayer(eraId, grade = '', onBusy) {
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -46,6 +48,8 @@ export function createEngravingLayer(eraId) {
   const mapProjection = new THREE.Matrix4()
   /** @type {THREE.WebGLRenderer | undefined} */
   let renderer
+  let edgeInk
+  let disposeLandmarks
   let disposeRoofs
 
   return {
@@ -53,7 +57,7 @@ export function createEngravingLayer(eraId) {
     type: 'custom',
     renderingMode: '3d',
     onAdd(map, gl) {
-      const landmarks = landmarkModels(eraId)
+      const landmarks = landmarkDefinitions(eraId)
       if (!landmarks.length) return
 
       const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
@@ -61,10 +65,9 @@ export function createEngravingLayer(eraId) {
       // Model space is east/north/up, whereas Mercator y increases southward.
       localToMercator.makeScale(scale, -scale, scale)
       localToMercator.setPosition(origin.x, origin.y, 0)
-      const ink = new THREE.LineBasicMaterial({ color: '#46352b' })
-      /** @type {Set<THREE.MeshStandardMaterial>} */
-      const engravedMaterials = new Set()
-      for (const { coordinate, bearing, model } of landmarks) {
+      edgeInk = new THREE.LineBasicMaterial({ color: '#46352b' })
+      function buildLandmark({ id, coordinate, bearing, build }, overview) {
+        const model = build(overview)
         const anchor = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
         model.position.set((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale, 0)
         model.rotation.z = -THREE.MathUtils.degToRad(bearing)
@@ -78,17 +81,38 @@ export function createEngravingLayer(eraId) {
         for (const mesh of meshes) {
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
-            if (material instanceof THREE.MeshStandardMaterial && !engravedMaterials.has(material)) {
-              engrave(material)
-              engravedMaterials.add(material)
+            if (material instanceof THREE.MeshStandardMaterial) {
+              if (grade) material.color.set(gradeColors[evidenceGrade(eraId, id, grade)])
+              else if (!overview) engrave(material)
             }
           }
-          const contour = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 27), ink)
+          if (overview) continue
+          const contour = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 27), edgeInk)
           contour.renderOrder = 1
           mesh.add(contour)
         }
         scene.add(model)
+        return model
       }
+      // Keep visited levels available during this edition. Landmark geometry
+      // is generated on first entry into the padded viewport.
+      const models = new Map()
+      function updateLandmarks() {
+        const bounds = map.getBounds()
+        const overview = map.getZoom() < 15.5
+        for (const model of models.values()) model.visible = false
+        for (const item of landmarks) {
+          const [lng,lat] = item.coordinate
+          if (lng < bounds.getWest() - .002 || lng > bounds.getEast() + .002 ||
+              lat < bounds.getSouth() - .0014 || lat > bounds.getNorth() + .0014) continue
+          const level = item.id + (overview ? '/overview' : '/detail')
+          if (!models.has(level)) models.set(level, buildLandmark(item, overview))
+          models.get(level).visible = true
+        }
+      }
+      updateLandmarks()
+      map.on('move', updateLandmarks)
+      disposeLandmarks = () => map.off('move', updateLandmarks)
       const key = new THREE.DirectionalLight('#fff1d7', 1.48)
       key.position.set(-0.5, -0.4, 0.8)
       const ambient = new THREE.HemisphereLight('#fff6e6', '#aa8872', 1.62)
@@ -97,7 +121,7 @@ export function createEngravingLayer(eraId) {
 
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
-      disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave)
+      if (!grade) disposeRoofs = attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy)
       map.triggerRepaint()
     },
     render(gl, { defaultProjectionData, projectionMatrix }) {
@@ -115,10 +139,13 @@ export function createEngravingLayer(eraId) {
       renderer.render(scene, camera)
     },
     onRemove() {
+      disposeLandmarks?.()
+      disposeLandmarks = undefined
       disposeRoofs?.()
       disposeRoofs = undefined
       /** @type {Set<THREE.Material>} */
       const materials = new Set()
+      if (edgeInk) materials.add(edgeInk)
       /** @type {Set<THREE.BufferGeometry>} */
       const geometries = new Set()
       scene.traverse((part) => {

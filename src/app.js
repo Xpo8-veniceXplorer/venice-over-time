@@ -5,10 +5,17 @@ import { editions, places, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { editionView, readState, stateURL } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
+import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords } from './review-reader.js'
+import { loadTraceRecord } from './district-tracings.js'
+import { evidenceAttributes, productionAreas } from './city-evidence.js'
+import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
+import { releasePath } from './release-path.js'
 
+performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
 const t = copy[locale]
+const rt = reviewWords(locale)
 const eras = editions(locale)
 const $ = (id) => document.getElementById(id)
 const nextControl = /** @type {HTMLButtonElement} */ ($('next'))
@@ -25,6 +32,7 @@ let map,
   mapIsCity = false,
   revision = 0,
   ignoreMove = false
+let measuring
 let listOpen = false,
   expanded = false,
   scrubbing = false
@@ -54,7 +62,7 @@ function record(push) {
   const link = url()
   if (link.href !== location.href)
     history[push ? 'pushState' : 'replaceState'](null, '', link)
-  link.pathname = locale === 'en' ? '/it/' : '/'
+  link.pathname = releasePath(locale === 'en' ? '/it/' : '/')
   $('lang').setAttribute('href', link.href)
 }
 function setList(open) {
@@ -102,7 +110,7 @@ function renderStory() {
     <section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
-      <div class="model-actions"><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-era="today">${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
+      <div class="model-actions"><button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }
@@ -139,6 +147,32 @@ function mapStatus(code) {
           t.reader +
           '</a>')
     : ''
+}
+async function showTrace(id, area = '') {
+  const eraId = state.era
+  const token = revision
+  try {
+    if (!area) area = (await loadTraceRecord()).find(feature => feature.id === id)?.area
+    if (!area) throw new Error('Unknown tracing')
+    const { records, sources } = await loadTraceRecord(area)
+    if (token !== revision) return
+    const f = records[id]
+    const edition = eras.indexOf(findEra())
+    if (!f || f.first > edition || f.last < edition) throw new Error('Tracing outside edition')
+    state.trace = id
+    renderReviewKey()
+    record(false)
+    $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(f.label[locale])}</h2><p>${h(f.note[locale])}</p>
+      <p class="record-id">${h(eraId)} / ${h(f.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
+        `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(f.grades[attr])}</dd></div>`).join('')}</dl>
+      <p class="grade-legend">${gradeLegend(locale)}</p><h3>${h(rt.sources)}</h3><ul>${f.sourceIds.map(key =>
+        `<li><a href="${h(sources[key].url)}">${h(sources[key].title)}</a>
+          ${f.geometrySourceIds?.includes(key) ? `<span> · ${h(rt.coordinateSource)} · ${h(sources[key].geometryLicense)}</span>` : ''}<br>${h(sources[key].rights)}</li>`).join('')}</ul></div>`
+  } catch {
+    if (token !== revision) return
+    $('dialog-content').innerHTML = '<p>' + h(rt.unavailable) + '</p>'
+  }
+  if (!infoControl.open) infoControl.showModal()
 }
 async function renderMap() {
   const currentRevision = ++revision
@@ -189,6 +223,15 @@ async function renderMap() {
         cityLayers,
         onSelect: selectPlace,
         onStatus: mapStatus,
+        async onInspect(layer, properties) {
+          if (layer.startsWith('district-')) return showTrace(properties.id, properties.area)
+          const featureId = layer === 'city-buildings' ? 'ordinary-building' :
+            layer === 'city-water' ? 'modern-water' : properties.id
+          $('dialog-content').innerHTML = layer === 'cadastre-fill'
+            ? `<h2>${h(rt.cadastre)}</h2><p>${h(rt.parcel)} · ${h(properties.parcel || properties.id)}</p><p>${h(properties.parish || '')}</p><p>${cadastreCredit()}</p>`
+            : `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
+          infoControl.showModal()
+        },
         onCamera(camera, end) {
           if (ignoreMove) return
           state.camera = camera
@@ -202,7 +245,26 @@ async function renderMap() {
     if (currentRevision === revision) mapStatus(city ? 'cityFailed' : 'baseFailed')
   }
 }
+function renderReviewKey() {
+  const city = state.view === '3d'
+  const inspect = city && state.inspection
+  $('regional-credit').hidden = !city || state.era !== 'today' || inspect === 'cadastre'
+  $('review-key').hidden = !inspect
+  if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
+    ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
+    : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
+    : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>`
+  if (inspect && state.building) $('review-key').insertAdjacentHTML('beforeend',
+    `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
+  if (inspect === 'tracings' && state.trace) $('review-key').insertAdjacentHTML('beforeend',
+    `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
+}
 function refresh() {
+  if (measuring) {
+    measuring.abort()
+    measuring = undefined
+    $('notice').textContent = ''
+  }
   const era = findEra(),
     i = eras.indexOf(era)
   for (const button of document.querySelectorAll('[data-mode]')) {
@@ -232,7 +294,8 @@ function refresh() {
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
   const city = state.view === '3d'
-  $('historic-tag').textContent = era.label + ' · ' + (city ? t.reconstruction : era.title)
+  $('historic-tag').textContent = city && state.inspection === 'cadastre'
+    ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(era.credit) + '</span>'
@@ -244,6 +307,7 @@ function refresh() {
   }
   $('survey-credit').title =
     (locale === 'it' ? era.accuracyIt : era.accuracy) || era.title
+  renderReviewKey()
   divider(state.split)
   renderStory()
   placeList()
@@ -255,6 +319,8 @@ function chooseEra(id, preview = false) {
   if (!eras.some((era) => era.id === id)) return
   const prior = state.view
   state.era = id
+  state.trace = ''
+  state.building = ''
   const era = findEra()
   state.view = editionView(era, prior === 'today' ? 'split' : prior)
   if (!preview) record(true)
@@ -264,6 +330,8 @@ function selectPlace(id) {
   const p = places.find((place) => place.id === id)
   if (!p) return
   state.place = id
+  state.trace = ''
+  state.building = ''
   state.camera = { ...state.camera, center: ['3d', 'print'].includes(state.view) ? sceneLocation(p) : p.coordinate }
   record(true)
   ignoreMove = true
@@ -300,6 +368,10 @@ document.addEventListener('click', (event) => {
     }
     return
   }
+  if (button.hasAttribute('data-compare-today')) {
+    if (['cadastre','tracings'].includes(state.inspection)) state.inspection = ''
+    return chooseEra('today')
+  }
   if (button.dataset.era) return chooseEra(button.dataset.era)
   if (button.dataset.mode || button.hasAttribute('data-source')) {
     const era = findEra()
@@ -311,6 +383,75 @@ document.addEventListener('click', (event) => {
   if (button.dataset.camera === 'fit')
     return map?.move({ center: state.view === '3d' ? sceneLocation(findPlace()) : findPlace().coordinate })
   if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.dataset.district) {
+    const camera = districtCamera(button.dataset.district, button.dataset.approach)
+    showApproach(nearestPlace(places, camera.center), 'route', camera)
+    return
+  }
+  if (button.hasAttribute('data-open-trace')) return showTrace(state.trace)
+  if (button.hasAttribute('data-open-building')) {
+    if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
+    return
+  }
+  if (button.hasAttribute('data-review')) {
+    $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+    const coverage = /** @type {HTMLDetailsElement} */ ($('district-coverage'))
+    coverage.addEventListener('toggle', async () => {
+      if (!coverage.open) return
+      try {
+        const response = await fetch(releasePath('/reviews/traced-extents.json'))
+        if (!response.ok) throw new Error()
+        const report = await response.json()
+        const number = new Intl.NumberFormat(locale)
+        for (const row of report.rows.filter(row => row.edition === state.era)) {
+          const host = coverage.querySelector('[data-area-extent="' + CSS.escape(row.area) + '"]')
+          if (!(host instanceof HTMLElement)) continue
+          host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
+            rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
+          host.hidden = false
+        }
+      } catch { $('notice').textContent = rt.unavailable }
+    })
+    const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
+    samples.addEventListener('toggle', async () => {
+      if (!samples.open) return
+      const host = samples.querySelector('div')
+      try {
+        const response = await fetch(releasePath('/reviews/building-draws.json'))
+        if (!response.ok) throw new Error()
+        const { packets } = await response.json()
+        const groups = packets.filter(p => p.eraId === state.era).map(p =>
+          `<optgroup label="${h(p.area)}">${p.ordinary.map(([id,lng,lat]) =>
+            `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(id)}</option>`).join('')}</optgroup>`).join('')
+        host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
+          <button class="notes">${h(rt.go)}</button></form>`
+      } catch { host.textContent = rt.unavailable }
+    })
+    const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
+    chooser.addEventListener('toggle', async () => {
+      if (!chooser.open) return
+      const host = chooser.querySelector('div')
+      try {
+        const index = eras.indexOf(findEra())
+        const available = (await loadTraceRecord()).filter(f => f.first <= index && index <= f.last)
+        const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
+        const groups = districts.map(([area, district]) =>
+          `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
+            `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</optgroup>`).join('')
+        const downloads = districts.map(([area, district]) =>
+          `<a href="${h(releasePath('/district-tracings/' + area + '.geojson'))}" download>${h(district.name)}</a>`).join(' · ')
+        host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${groups}</select></label>
+          <button class="notes">${h(rt.go)}</button></form><p>${h(rt.districtData)}<br>${downloads}</p>` : '<p>' + h(rt.noTraces) + '</p>'
+      } catch { host.textContent = rt.unavailable }
+    })
+    infoControl.showModal()
+    return
+  }
+  if (button.dataset.orbit) return benchmark(button.dataset.orbit)
+  if (button.dataset.approach) {
+    showApproach(findPlace(), button.dataset.approach)
+    return
+  }
   if (button.hasAttribute('data-info')) return info()
   if (button.hasAttribute('data-retry')) {
     if (map?.retrySurvey()) return
@@ -323,6 +464,81 @@ document.addEventListener('click', (event) => {
   if (button.classList.contains('mobile-close')) {
     setList(false)
     $('places-toggle').focus()
+  }
+})
+async function benchmark(kind) {
+  if (!map || !mapIsCity) return
+  const place = places.find(p => p.id === (kind === 'dense' ? 'ponte-di-rialto' : 'ponte-dell-accademia'))
+  state.inspection = ''
+  showApproach(place, 'first', {
+    center: sceneLocation(place), zoom: kind === 'dense' ? 17.5 : 16.2, pitch: 55, bearing: -80,
+  })
+  const controller = new AbortController()
+  measuring = controller
+  $('notice').textContent = rt.running
+  try {
+    const report = await map.benchmark(controller.signal)
+    if (controller.signal.aborted) return
+    const result = { ...report, scenario: kind, place: place.id }
+    $('dialog-content').innerHTML = `<h2>${h(rt.benchmarks)}</h2><p>${h(rt[kind])} · ${h(findEra().label)}</p>
+      <h3>${h(result.fps)} FPS</h3><p>${h(rt.timings)} · ${h(result.medianMs)} / ${h(result.p95Ms)} / ${h(result.worstMs)}</p>
+      <details><summary>${h(rt.raw)}</summary><pre id="orbit-result"></pre></details>`
+    $('orbit-result').textContent = JSON.stringify(result, null, 2)
+    $('notice').textContent = ''
+    if (!infoControl.open) infoControl.showModal()
+  } catch {
+    if (!controller.signal.aborted) $('notice').textContent = rt.interrupted
+  } finally {
+    if (measuring === controller) measuring = undefined
+  }
+}
+function showApproach(place, approach, fixedCamera = reviewCamera(place, approach), selection = {building:'', trace:''}) {
+  state.building = selection.building
+  state.trace = selection.trace
+  infoControl.close()
+  state.place = place.id
+  state.camera = fixedCamera
+  ignoreMove = true
+  map?.move(state.camera)
+  ignoreMove = false
+  setSheet(false)
+  record(true)
+  refresh()
+}
+infoControl.addEventListener('submit', async (event) => {
+  const form = event.target
+  if (!(form instanceof HTMLFormElement)) return
+  event.preventDefault()
+  const fields = new FormData(form)
+  if (form.id === 'sample-form') {
+    const option = form.querySelector('option:checked')
+    if (!(option instanceof HTMLOptionElement)) return
+    state.inspection = 'height'
+    const center = [Number(option.dataset.lng),Number(option.dataset.lat)]
+    showApproach(nearestPlace(places, center), 'first', {center, zoom:18, pitch:42, bearing:15}, {building:option.value, trace:''})
+    return
+  }
+  if (form.id === 'trace-form') {
+    const feature = (await loadTraceRecord()).find(f => f.id === fields.get('feature'))
+    if (!feature) return
+    const camera = map?.traceCamera(feature.bounds)
+    if (!camera) return
+    state.inspection = 'tracings'
+    showApproach(nearestPlace(places, camera.center), 'route', camera, {building:'', trace:feature.id})
+    return
+  }
+  if (form.id === 'route-form') {
+    const place = places.find(p => p.id === fields.get('stop'))
+    if (place) showApproach(place, 'route')
+  }
+  if (form.id === 'inspection-form') {
+    state.inspection = String(fields.get('inspection') || '')
+    state.trace = ''
+    state.building = ''
+    infoControl.close()
+    setSheet(false)
+    record(true)
+    refresh()
   }
 })
 $('places-toggle').onclick = () => setList(!listOpen)

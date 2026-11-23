@@ -1,0 +1,140 @@
+{
+  "area": "san-polo",
+  "sources": {
+    "rialto-ughi": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress, Geography and Map Division, World Digital Library. No known restrictions on use or reuse."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3350447,
+              45.4382354
+            ],
+            [
+              12.3351574,
+              45.4381752
+            ],
+            [
+              12.3350608,
+              45.4380886
+            ],
+            [
+              12.3353183,
+              45.4379154
+            ],
+            [
+              12.3356509,
+              45.4381488
+            ],
+            [
+              12.3356134,
+              45.4382053
+            ],
+            [
+              12.3354793,
+              45.4381526
+            ],
+            [
+              12.3351413,
+              45.4383257
+            ],
+            [
+              12.3350447,
+              45.4382354
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-rialto-bridgehead",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "San Polo bridgehead block",
+          "it": "Isolato presso l’imbocco di San Polo"
+        },
+        "note": {
+          "en": "The stepped outline turns in toward the open approach west of the bridge. The candidate follows the depicted outer edges of the built group. Ughi’s c. 1729 sheet places this block approximately. Across 13 held-out checks, the sheet’s P90 offset is 68 m. No local registration or building heights were established.",
+          "it": "Il perimetro a gradini svolta verso lo spazio aperto a ovest del ponte. La traccia riprende i margini esterni del gruppo edificato raffigurato. La carta di Ughi del 1729 circa colloca questo isolato in modo approssimativo. Su 13 punti di controllo indipendenti, il 90% degli scarti è entro 68 m. Mancano una registrazione locale e dati sulle altezze degli edifici."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "rialto-ughi"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3339128,
+              45.4381639
+            ],
+            [
+              12.3350072,
+              45.4376595
+            ],
+            [
+              12.3351038,
+              45.4377536
+            ],
+            [
+              12.3340201,
+              45.4382279
+            ],
+            [
+              12.3339128,
+              45.4381639
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-rialto-diagonal-frontage",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Diagonal row southwest of the bridge",
+          "it": "Fila obliqua a sud-ovest del ponte"
+        },
+        "note": {
+          "en": "Two parallel drawn boundaries define a narrow group behind the San Polo waterfront. The narrow lane between this row and the bridgehead group remains open. Ughi’s c. 1729 sheet places this block approximately. Across 13 held-out checks, the sheet’s P90 offset is 68 m. No local registration or building heights were established.",
+          "it": "Due margini paralleli sulla carta delimitano un gruppo stretto alle spalle della riva di San Polo. La calle tra la fila e l’isolato d’imbocco resta libera. La carta di Ughi del 1729 circa colloca questo isolato in modo approssimativo. Su 13 punti di controllo indipendenti, il 90% degli scarti è entro 68 m. Mancano una registrazione locale e dati sulle altezze degli edifici."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "rialto-ughi"
+        ]
+      }
+    }
+  ]
+}

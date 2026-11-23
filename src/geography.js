@@ -1,8 +1,12 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
+import { addDistrictTraces } from './district-tracings.js'
+import { evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
+import { releasePath } from './release-path.js'
 
 // Every tile within a survey's declared bounds is published, including transparent
 // edge tiles. A 404 here is a missing release asset, so report it like other failures.
@@ -32,7 +36,7 @@ function historicalStyle(era) {
   }
   style.sources.survey = {
     type: 'raster',
-    tiles: era.tiles.map((path) => 'survey://' + path),
+    tiles: era.tiles.map((path) => 'survey://' + releasePath(path)),
     tileSize: 256,
     bounds: era.bounds,
     minzoom: era.minzoom,
@@ -49,8 +53,13 @@ function historicalStyle(era) {
 
 export function mountMap(
   host,
-  { state, era, places, onSelect, onCamera, onStatus, locale, cityLayers },
+  { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, cityLayers },
 ) {
+  let styleStarted = performance.now()
+  let firstLoadMs
+  let lastSwitchMs
+  let roofsBusy = false
+  const lifetime = new AbortController()
   const base = document.createElement('div')
   const overlay = document.createElement('div')
   const pins = document.createElement('div')
@@ -59,6 +68,8 @@ export function mountMap(
   pins.className = 'pins'
   host.replaceChildren(base, overlay, pins)
   let view = state.view
+  let inspection = state.inspection
+  let building = state.building
   let current = era
   let selected = state.place
   let comparison
@@ -67,8 +78,20 @@ export function mountMap(
   let baseFailed = false
   let primaryContextLost = false
   let pendingStyle = false
-  const style = () => cityLayers ? cityLayers.cityStyle(current) :
-    view === 'historic' ? historicalStyle(current) : modernStyle()
+  const style = () => {
+    if (!cityLayers) return view === 'historic' ? historicalStyle(current) : modernStyle()
+    const reference = ['cadastre', 'tracings'].includes(inspection)
+    const style = cityLayers.cityStyle(current, {
+      cadastre: inspection === 'cadastre', grade: reference ? '' : inspection,
+    })
+    if (building && inspection && !reference) {
+      const wall = style.layers.find(layer => layer.id === 'city-buildings')
+      style.layers.push({type:'line',id:'audit-building-outline',source:'buildings','source-layer':'buildings',
+        filter:['all', wall.filter, ['==',['get','building_id'],building]],
+        paint:{'line-color':'#283037','line-width':4,'line-offset':2}})
+    }
+    return inspection === 'tracings' ? addDistrictTraces(style, evidenceEditionIds.indexOf(current.id)) : style
+  }
   const options = {
     ...state.camera,
     minZoom: 11,
@@ -96,10 +119,15 @@ export function mountMap(
   }
   if (cityLayers) {
     host.setAttribute('aria-busy', 'true')
+    primary.on('movestart', () => host.setAttribute('aria-busy', 'true'))
     primary.on('style.load', () => {
-      if (!primary.getLayer('reconstruction-engraving')) {
+      if (!['cadastre','tracings'].includes(inspection) && !primary.getLayer('reconstruction-engraving')) {
         try {
-          primary.addLayer(cityLayers.createEngravingLayer(current.id))
+          primary.addLayer(cityLayers.createEngravingLayer(current.id, inspection, busy => {
+            roofsBusy = busy
+            if (busy) host.setAttribute('aria-busy', 'true')
+            else primary.triggerRepaint()
+          }))
         } catch (error) {
           console.error(error)
           baseFailed = true
@@ -107,7 +135,25 @@ export function mountMap(
         }
       }
     })
-    primary.on('idle', () => host.setAttribute('aria-busy', 'false'))
+    primary.on('click', event => {
+      if (!inspection || !primary.isStyleLoaded()) return
+      const layers = (inspection === 'cadastre'
+        ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
+        : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
+      ).filter(id => primary.getLayer(id))
+      const feature = primary.queryRenderedFeatures(event.point, { layers })[0]
+      if (feature) onInspect(feature.layer.id, feature.properties)
+    })
+    primary.on('idle', () => {
+      if (roofsBusy) return
+      host.setAttribute('aria-busy', 'false')
+      if (styleStarted !== undefined && !baseFailed && !primaryContextLost) {
+        const ms = Math.round(performance.now() - styleStarted)
+        if (firstLoadMs === undefined) firstLoadMs = ms
+        else lastSwitchMs = ms
+        styleStarted = undefined
+      }
+    })
   }
   const camera = () => ({
     center: primary.getCenter().toArray(),
@@ -264,13 +310,18 @@ export function mountMap(
     update(next, nextEra) {
       const previous = view
       const eraChanged = current.id !== nextEra.id
+      const inspectionChanged = inspection !== next.inspection || building !== next.building
+      building = next.building
+      inspection = next.inspection
       view = next.view
       current = nextEra
       selected = next.place
-      if (previous !== view || eraChanged) {
+      if (previous !== view || eraChanged || inspectionChanged) {
         failed = false
         if (cityLayers || view === 'historic' || previous === 'historic') {
           removeEngraving()
+          roofsBusy = false
+          styleStarted = performance.now()
           baseFailed = false
           if (cityLayers) host.setAttribute('aria-busy', 'true')
           if (primaryContextLost) pendingStyle = true
@@ -283,6 +334,11 @@ export function mountMap(
       status()
     },
     move: (next) => primary.jumpTo(next),
+    traceCamera(bounds) {
+      const padding = Math.min(48, Math.min(host.clientWidth, host.clientHeight) * 0.1)
+      const fit = primary.cameraForBounds(bounds, { padding, maxZoom: 17.4 })
+      if (fit) return { center: maplibregl.LngLat.convert(fit.center).toArray(), zoom: fit.zoom, pitch: 0, bearing: 0 }
+    },
     control(action) {
       const c = camera()
       const changes = {
@@ -310,8 +366,35 @@ export function mountMap(
       status()
       return true
     },
+    inspectBuilding() {
+      if (!building || !primary.getSource('buildings')) return false
+      const edition = evidenceEditionIds.indexOf(current.id)
+      const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
+        ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
+        ['<=',['get','first'],edition], ['>=',['get','last'],edition]]})
+      if (feature) onInspect('city-buildings',feature.properties)
+      return Boolean(feature)
+    },
+    async benchmark(request) {
+      const signal = AbortSignal.any([request, lifetime.signal])
+      const deadline = performance.now() + 45000
+      while (host.getAttribute('aria-busy') === 'true' || !primary.loaded() || roofsBusy) {
+        if (baseFailed || primaryContextLost || signal.aborted || performance.now() >= deadline)
+          throw new Error('Scene unavailable')
+        await new Promise(resolve => setTimeout(resolve, 100))
+      }
+      if (baseFailed || primaryContextLost || signal.aborted) throw new Error('Scene unavailable')
+      const report = await measureOrbit(primary, signal)
+      const entries = /** @type {PerformanceResourceTiming[]} */ (performance.getEntriesByType('resource'))
+      const bytes = entries.filter(entry => entry.name.startsWith(location.origin + '/'))
+        .reduce((sum, item) => sum + item.transferSize, 0)
+      return { edition: current.id, ...report, firstSceneMs: firstLoadMs, lastStyleSwitchMs: lastSwitchMs ?? null,
+        mainThreadTransferBytes: bytes, viewport: [host.clientWidth, host.clientHeight], pixelRatio: devicePixelRatio,
+        userAgent: navigator.userAgent }
+    },
     applySplit,
     destroy() {
+      lifetime.abort()
       observer.disconnect()
       comparison?.remove()
       removeEngraving()

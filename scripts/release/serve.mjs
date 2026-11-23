@@ -1,0 +1,95 @@
+import { createReadStream } from 'node:fs'
+import { readlink, stat } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { extname, join, resolve } from 'node:path'
+import { argv, stdout } from 'node:process'
+import { pipeline } from 'node:stream/promises'
+import { pathToFileURL, URL } from 'node:url'
+
+const documents = new Map([
+  ['/', '/'],
+  ['/index.html', '/'],
+  ['/it', '/it/'],
+  ['/it/', '/it/'],
+  ['/it/index.html', '/it/'],
+])
+const manifest = '/collection-manifest.json'
+const types = {
+  '.css': 'text/css; charset=utf-8',
+  '.geojson': 'application/geo+json',
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json',
+  '.pbf': 'application/x-protobuf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+}
+const immutable = 'public, max-age=31536000, immutable'
+
+function reply(response, status, headers = {}) {
+  response.writeHead(status, { 'Cache-Control': 'no-store', ...headers }).end()
+}
+
+export function createStageServer(directory) {
+  const stage = resolve(directory)
+  return createServer(async (request, response) => {
+    if (!['GET', 'HEAD'].includes(request.method))
+      return reply(response, 405, { Allow: 'GET, HEAD' })
+    let path, search
+    try {
+      const url = new URL(request.url, 'http://localhost')
+      path = decodeURIComponent(url.pathname)
+      search = url.search
+      if (/[\\\0]/.test(path) || path.split('/').some(part => part === '.' || part === '..'))
+        return reply(response, 400)
+    } catch {
+      return reply(response, 400)
+    }
+
+    try {
+      const current = documents.get(path) || (path === manifest && manifest)
+      if (current) {
+        const target = await readlink(join(stage, 'current')).catch(error => {
+          if (error.code !== 'ENOENT') throw error
+          return ''
+        })
+        if (!/^releases\/[a-f0-9]{64}$/.test(target)) return reply(response, 503)
+        return reply(response, 307, { Location: '/' + target + current + search })
+      }
+
+      const release = path.match(/^\/releases\/([a-f0-9]{64})(\/.*)?$/)
+      if (!release) return reply(response, 404)
+      const [, version, asset = ''] = release
+      const document = documents.get(asset || '/')
+      if (document && asset !== document)
+        return reply(response, 308, { Location: '/releases/' + version + document + search, 'Cache-Control': immutable })
+      const file = join(stage, 'releases', version, document ? document + 'index.html' : asset)
+      const info = await stat(file)
+      if (!info.isFile()) return reply(response, 404)
+      const gzipped = file.endsWith('.json.gz')
+      response.writeHead(200, {
+        'Cache-Control': immutable,
+        'Content-Length': info.size,
+        'Content-Type': types[gzipped ? '.json' : extname(file)] || 'application/octet-stream',
+        ...(gzipped ? { 'Content-Encoding': 'gzip' } : {}),
+      })
+      if (request.method === 'HEAD') return response.end()
+      await pipeline(createReadStream(file), response)
+    } catch (error) {
+      if (response.headersSent) response.destroy(error)
+      else reply(response, ['ENOENT', 'ENOTDIR'].includes(error.code) ? 404 : 500)
+    }
+  })
+}
+
+if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
+  const port = Number(argv[3] || 4189)
+  if (!argv[2] || argv.length > 4 || !Number.isInteger(port) || port < 1 || port > 65535)
+    throw new Error('Usage: node scripts/release/serve.mjs <staging-dir> [port]')
+  createStageServer(argv[2]).listen(port, '127.0.0.1', () => {
+    stdout.write(`Atlas staging is listening at http://127.0.0.1:${port}/\n`)
+  })
+}

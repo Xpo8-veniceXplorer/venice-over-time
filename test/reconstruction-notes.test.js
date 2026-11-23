@@ -48,10 +48,10 @@ test('landmark descriptions and sources follow documented changes', () => {
   assert.match(note('today', 'ponte-della-costituzione').place, /Opened in 2008/)
 })
 
-test('ordinary locations describe estimated footprints and cite the edition', () => {
+test('ordinary locations describe their edition’s building sources and cite the edition', () => {
   for (const era of editions('en')) {
     const notes = reconstructionNotes(era.id, 'campo-san-polo', 'en')
-    assert.match(notes.place, /present-day footprints.*estimated heights and roofs/)
+    assert.match(notes.place, era.id === 'today' ? /regional building surveys.*recorded eaves heights/ : /present-day footprints.*estimated heights and roofs/)
     assert.equal(notes.url, era.url)
     assert.equal(notes.credit, era.credit)
   }

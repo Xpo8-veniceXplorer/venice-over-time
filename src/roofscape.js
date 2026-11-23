@@ -3,6 +3,7 @@ import {
   BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
 import { editions as atlasEditions } from './catalog.js'
+import { releasePath } from './release-path.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
@@ -21,7 +22,7 @@ function roofAsset(id) {
   if (request) requests.delete(id)
   else {
     const isIndex = id === 'index'
-    request = fetch('/roofscape/' + id + (isIndex ? '.json' : '.json.gz')).then(response => {
+    request = fetch(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
       if (!response.ok) throw new Error('Roofscape asset unavailable')
       // Vite serves .json.gz with Content-Encoding so fetch has already
       // decoded it. Static hosts may serve the identical file as raw bytes.
@@ -100,8 +101,9 @@ function chunkGroup(buffers, material, lineMaterial) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {(material: import('three').MeshStandardMaterial) => void} [engrave]
+ * @param {(busy:boolean) => void} [onBusy]
  */
-export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
+export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy) {
   const edition = editions.indexOf(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
   engrave?.(material)
@@ -122,13 +124,18 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
     const current = ++sequence
     if (map.getZoom() < roofscapeMinZoom) {
       for (const [id, group] of mounted) detachChunk(id, group)
+      onBusy?.(false)
       return
     }
+    onBusy?.(true)
     let index
     try {
       index = await /** @type {Promise<RoofIndex>} */ (roofAsset('index'))
     } catch (error) {
-      if (current === sequence) map.fire('error', { error })
+      if (current === sequence) {
+        onBusy?.(false)
+        map.fire('error', { error })
+      }
       return
     }
     if (current !== sequence) return
@@ -168,6 +175,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave) {
       scene.add(group)
       map.triggerRepaint()
     }))
+    if (current === sequence) onBusy?.(false)
   }
 
   map.on('moveend', update)

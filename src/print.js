@@ -1,19 +1,14 @@
 import OpenSeadragon from 'openseadragon'
+import woodcutControls from '../data/woodcut-controls.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
+import { releasePath } from './release-path.js'
 import './print.css'
 
-// Fractions of the uncropped Cleveland impression, measured on its 3400 × 1637 proof.
-/** @type {Array<[string, string, number, number]>} */
-const measured = [
-  ['ponte-di-rialto', 'Ponte di Rialto', 1242, 628],
-  ['arsenale', 'Arsenale', 2313, 957],
-  ['piazza-san-marco', 'Piazza San Marco', 1250, 918],
-  ['campanile-di-san-marco', 'Campanile di San Marco', 1334, 934],
-  ['basilica-di-san-marco', 'Basilica di San Marco', 1448, 899],
-  ['palazzo-ducale', 'Palazzo Ducale', 1468, 945],
-  ['san-giorgio-maggiore', 'San Giorgio Maggiore', 1618, 1318],
-]
-const points = measured.map(([id, name, x, y]) => ({id, name, x: x / 3400, y: y / 1637}))
+// Fractions of the uncropped Cleveland impression.
+const { proof, points: controls } = woodcutControls
+const points = controls.filter(({ marker }) => marker).map(({ id, name, pixel: [x, y] }) => ({
+  id, name, x: x / proof.width, y: y / proof.height,
+}))
 
 const words = {
   en: {
@@ -37,7 +32,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const root = document.createElement('section')
   root.className = 'woodcut'
   root.innerHTML = `
-    <img class="woodcut-overview" src="/prints/1500-v1/9/0_0.webp" alt="${t.alt}">
+    <img class="woodcut-overview" src="${releasePath('/prints/1500-v1/9/0_0.webp')}" alt="${t.alt}">
     <div class="woodcut-plane"></div>
     <div class="woodcut-tools">
       <button type="button" disabled data-zoom="1.6" aria-label="${t.zoomIn}">+</button>
@@ -75,7 +70,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     minZoomImageRatio: 0.9, maxZoomPixelRatio: 2,
     tileSources: {
       width: 8192, height: 3943, tileSize: 1024, tileOverlap: 0, minLevel: 9, maxLevel: 13,
-      getTileUrl: (z, x, y) => `/prints/1500-v1/${z}/${x}_${y}.webp`,
+      getTileUrl: (z, x, y) => releasePath(`/prints/1500-v1/${z}/${x}_${y}.webp`),
     },
   })
   viewer.canvas.setAttribute('aria-label', t.print)

@@ -34,8 +34,8 @@ function treads(g, half, width, count, deck, tone = 'trim') {
   }
 }
 
-export function timberRialto() {
-  const g = new LandmarkGeometry()
+export function timberRialto(overview = false) {
+  const g = new LandmarkGeometry(overview)
   const land = 23
   const pivot = 5
   const deck = x => 0.45 + (land - Math.abs(x)) * 0.235
@@ -56,6 +56,20 @@ export function timberRialto() {
       g.box(side * x, 0, high - 0.3, 0.65, 7.6, 0.5, 'wood')
     }
 
+    // Carpaccio's 1496 painting shows boarded shops along the fixed ramps.
+    // Keep the movable leaves and the central pedestrian passage clear.
+    for (const bank of [-1, 1]) {
+      const start = side * 6.1, end = side * 20.5
+      const profile = (low, high) => [
+        [start, deck(start) + low], [end, deck(end) + low],
+        [end, deck(end) + high], [start, deck(start) + high],
+      ]
+      g.profile(profile(0, 2.65), bank * 3.32, 0.24, 'wood')
+      g.profile(profile(2.65, 2.91), bank * 2.58, 1.95, 'roof')
+      for (const x of [6.2, 11, 15.7, 20.4]) {
+        g.box(side * x, bank * 1.75, deck(x), 0.18, 0.18, 2.7, 'wood')
+      }
+    }
     for (const y of [-3.1, 3.1]) {
       g.beam([side * land, y, deck(land) + 1.24], [side * pivot, y, deck(pivot) + 1.24], 0.26, 0.26)
       g.beam([side * pivot, y, deck(pivot)], [side * 1.7, y, 9.5], 0.33, 0.38)
@@ -66,11 +80,11 @@ export function timberRialto() {
       [side * 1.7, 9.58], [side * pivot, deck(pivot)],
     ], 0, 6.5, 'wood')
   }
-  return g.finish('Timber Rialto with raised leaves')
+  return g.finish('Timber Rialto with raised leaves and boarded shop ranges')
 }
 
-export function stoneRialto() {
-  const g = new LandmarkGeometry()
+export function stoneRialto(overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 24
   const width = 21.5
   const span = 31.8
@@ -109,17 +123,24 @@ export function stoneRialto() {
   return g.finish('Stone Rialto with shop rows')
 }
 
-export function accademia(iron) {
-  const g = new LandmarkGeometry()
+export function accademia(iron, overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 37
   const span = 52
   const width = iron ? 4 : 5.1
   if (iron) {
-    const deck = x => Math.min(4.2, 0.65 + (half - Math.abs(x)) * 0.33)
-    continuousDeck(g, half, width, 30, deck, x => deck(x) - 0.63, 'iron')
-    treads(g, half, width - 0.32, 38, deck, 'wood')
+    // Revellini documents two 23-step approaches and about 5 m clear
+    // beneath the central girder. The historic landing positions are inferred.
+    const top = 5.63
+    const approach = half - span / 2
+    const deck = x => Math.min(top, 0.65 + (half - Math.abs(x)) * (top - 0.65) / approach)
+    continuousDeck(g, half, width, 48, deck, x => deck(x) - 0.63, 'iron')
+    for (let step = 0; step < 23; step++) {
+      const x = half - (step + 0.5) * approach / 23
+      for (const side of [-1,1]) g.box(x * side, 0, deck(x) - 0.10, approach / 23, width - 0.32, 0.20, 'wood')
+    }
     rail(g, half, width, 26, deck, { tone: 'iron', height: 1.85, cross: true })
-    for (const x of [-27, 27]) g.box(x, 0, -0.35, 1.85, width + 0.75, 4, 'stone')
+    for (const x of [-27, 27]) g.box(x, 0, -0.35, 1.85, width + 0.75, deck(x) - 0.28, 'stone')
     return g.finish('Iron Ponte della Carità')
   }
 
@@ -131,30 +152,50 @@ export function accademia(iron) {
     const y = side * (width / 2 - 0.42)
     const curve = x => 0.7 + 5.65 * (1 - (x / (span / 2)) ** 2)
     g.box(side * (span / 2 + 1.2), 0, -0.35, 3.0, width + 0.4, 2.85)
-    for (let i = 0; i < 18; i++) {
-      const a = span * (i / 18 - 0.5)
-      const b = a + span / 18
+    const segments = overview ? 9 : 18
+    for (let i = 0; i < segments; i++) {
+      const a = span * (i / segments - 0.5)
+      const b = a + span / segments
       g.beam([a, y, curve(a)], [b, y, curve(b)], 0.66, 0.8, 'wood')
       g.beam([a, y, curve(a)], [b, y, deck(b) - 0.62], 0.32, 0.34, 'wood')
       g.beam([a, y, curve(a)], [a, y, deck(a) - 0.57], 0.42, 0.43, 'wood')
       g.beam([a, y, curve(a)], [a, -y, curve(a)], 0.33, 0.4, 'wood')
     }
   }
-  return g.finish('Timber Accademia')
+  return g.finish('Timber-clad Accademia with the replacement steel structure')
 }
 
-export function guglie(year) {
-  const g = new LandmarkGeometry()
+export function guglie(year, overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 14
   const width = 5.4
   if (year < 1580) {
-    const deck = x => 0.35 + 2.7 * (1 - (x / half) ** 2)
-    continuousDeck(g, half, width - 0.8, 18, deck, x => deck(x) - 0.44, 'wood')
-    rail(g, half, width - 0.8, 12, deck)
-    for (const x of [-10, -5, 5, 10]) for (const y of [-1.9, 1.9]) {
-      g.box(x, y, -0.2, 0.42, 0.44, deck(x) + 0.2, 'wood')
+    // The woodcut, as read in Tatano pp. 184–187, gives two timber ramps
+    // on four pile rows. Set the movable section level for the static view.
+    const pivot = 3
+    const deckWidth = width - 0.8
+    const deck = x => 0.42 + (half - Math.abs(x)) * 0.22
+    for (const side of [-1, 1]) {
+      g.profile([
+        [side * half, -0.12], [side * (pivot + 0.12), deck(pivot) - 0.45],
+        [side * (pivot + 0.12), deck(pivot)], [side * half, deck(half)],
+      ], 0, deckWidth, 'wood')
+      g.box(side * pivot, 0, deck(pivot) - 0.43, 0.25, deckWidth, 0.30, 'wood')
+      for (const distance of [5.3, 10]) {
+        for (const y of [-1.9, 0, 1.9]) {
+          g.box(side * distance, y, -0.24, 0.44, 0.44, deck(distance) + 0.24, 'wood')
+        }
+      }
+      for (const y of [-2.05, 2.05]) {
+        for (const x of [pivot + 0.45, 6.5, 10, 13.6]) {
+          g.box(side * x, y, deck(x) - 0.04, 0.22, 0.22, 1.04, 'wood')
+        }
+        g.beam([side * (pivot + 0.45), y, deck(pivot + 0.45) + 1],
+          [side * 13.6, y, deck(13.6) + 1], 0.24, 0.24)
+      }
     }
-    return g.finish('Inferred early timber crossing at Guglie')
+    g.box(0, 0, deck(pivot) - 0.43, 2 * (pivot - 0.12), deckWidth, 0.43, 'wood')
+    return g.finish('Inferred early timber crossing at Guglie with a movable span')
   }
 
   const span = 21.5
@@ -163,12 +204,57 @@ export function guglie(year) {
     const angle = Math.PI * (24 - i) / 24
     return [Math.cos(angle) * span / 2, Math.sin(angle) * 3.35]
   })
+  const assistedSteps = year >= 1987
+  const landing = 1.5
   const top = Array.from({ length: 33 }, (_, i) => {
     const x = half * (1 - i / 16)
-    return [x, deck(x)]
+    return [x, deck(x) - (assistedSteps && Math.abs(x) > landing ? 0.15 : 0)]
   })
   g.profile([[-half, -0.3], [-span / 2, -0.3], ...intrados, [span / 2, -0.3], [half, -0.3], ...top], 0, width, 'brick')
-  treads(g, half, width - 0.6, 22, deck)
+  if (!assistedSteps) {
+    treads(g, half, width - 0.6, 22, deck)
+  } else {
+    // Tatano's plan shows offset assisted-step lanes on opposite sides of
+    // the crown, each alongside broader treads and a double handrail.
+    const clearWidth = width - 0.6
+    const rampWidth = 1.5
+    for (const side of [-1, 1]) {
+      const direction = -side
+      const divider = direction * (clearWidth / 2 - rampWidth)
+      for (const assisted of [false, true]) {
+        const count = assisted ? 28 : 14
+        const depth = assisted ? rampWidth : clearWidth - rampWidth
+        const y = divider + (assisted ? direction : -direction) * depth / 2
+        const tread = (half - landing) / count
+        const surface = []
+        const underside = []
+        for (let step = 0; step < count; step++) {
+          const outer = half - step * tread
+          const inner = outer - tread
+          const level = deck(inner) + 0.06
+          underside.push([side * outer, deck(outer) - 0.18])
+          if (assisted) {
+            surface.push([side * outer, deck(outer) + 0.06],
+              [side * (inner + tread * 0.17), (deck(outer) + level) / 2])
+          } else {
+            surface.push([side * outer, level])
+          }
+          surface.push([side * inner, level])
+        }
+        underside.push([side * landing, deck(landing) - 0.18])
+        g.profile([...underside, ...surface.reverse()], y, depth, 'trim')
+      }
+      const posts = [landing, 4.5, 7.5, 10.5, 13.5]
+      for (const x of posts) g.box(side * x, divider, deck(x), 0.12, 0.12, 1.02, 'iron')
+      for (const [i, x] of posts.slice(0, -1).entries()) {
+        const next = posts[i + 1]
+        for (const height of [0.7, 1]) {
+          g.beam([side * x, divider, deck(x) + height],
+            [side * next, divider, deck(next) + height], 0.09, 0.09, 'iron')
+        }
+      }
+    }
+  }
   for (const y of [-width / 2, width / 2]) {
     g.arch(0, y, 0, span, 3.35, 0.48, 0.28)
     for (let i = 0; i < 20; i++) {
@@ -186,8 +272,8 @@ export function guglie(year) {
   return g.finish(year >= 1823 ? 'Guglie with stone pinnacles' : 'Stone Guglie before the pinnacles')
 }
 
-export function costituzione() {
-  const g = new LandmarkGeometry()
+export function costituzione(overview = false) {
+  const g = new LandmarkGeometry(overview)
   const half = 47
   const deck = x => 0.52 + 8.65 * (1 - (x / half) ** 2)
   continuousDeck(g, half, 6.9, 42, deck, x => deck(x) - 0.52, 'trim')

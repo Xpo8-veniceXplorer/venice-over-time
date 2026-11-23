@@ -1,0 +1,140 @@
+{
+  "cannaregio-ca-doro.json": {
+    "sha256": "55135c754fd2bcf28194196914e3341b846dea6663de2f76a358b99076efb34e",
+    "geometrySources": {
+      "cadoro-epfl": "CC BY 4.0",
+      "cadoro-osm": "ODbL 1.0"
+    }
+  },
+  "cannaregio.json": {
+    "sha256": "3cc9d05f3705087706479e69849ccdc426e05d97e6acc7880a48468ed635f4ba",
+    "geometrySources": {
+      "c1729": "No known restrictions",
+      "1846": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
+      "1913": "Public domain",
+      "1997": "Public domain",
+      "epfl-1808": "CC BY 4.0",
+      "ctrn": "CC BY 3.0"
+    }
+  },
+  "castello.json": {
+    "sha256": "40a85dc898f022119f08d5d84884fdaec477aca9c3a4628e224599da6466e44c",
+    "geometrySources": {
+      "1500": "CC0 1.0",
+      "c1729": "No known restrictions",
+      "1846": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
+      "1913": "Public domain",
+      "1997": "Public domain",
+      "osm-2026": "ODbL 1.0",
+      "ctrn-edifici": "CC BY 3.0"
+    }
+  },
+  "dorsoduro.json": {
+    "sha256": "5f03c03dd743f0922cf10f42fab25b32402b459ab97cd57cc123aa8d6d6d5d82",
+    "geometrySources": {
+      "barbari-1500": "CC0 1.0",
+      "epfl-1808": "CC BY 4.0",
+      "landsat-1997": "Public domain",
+      "ct-rn": "CC BY 3.0",
+      "c1729": "No known restrictions",
+      "1846": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
+      "1913": "Public domain"
+    }
+  },
+  "giudecca.json": {
+    "sha256": "f359f6e4f182f1f9a18feb4c30bf83797598de5c0663ff863f50ebde3be767ad",
+    "geometrySources": {
+      "de-barbari-1500": "CC0 1.0",
+      "ughi-c1729": "No known restrictions",
+      "bpl-1846": "No known restrictions",
+      "ettling-c1863": "No known restrictions",
+      "wagner-debes-c1886": "No known restrictions",
+      "baedeker-1913": "Public domain",
+      "landsat-1997": "Public domain",
+      "osm-giudecca-controls": "ODbL 1.0",
+      "osm-sacca-fisola": "ODbL 1.0"
+    }
+  },
+  "rialto-accademia-dorsoduro-parcel-check.json": {
+    "sha256": "57a9f0fb0c125275c1087d201303cadb7566f1837462dd9b2dcf481ee11432e9",
+    "geometrySources": {
+      "epfl-1808-parcel-check": "CC BY 4.0"
+    }
+  },
+  "rialto-accademia-san-marco-parcel-check.json": {
+    "sha256": "f875d7075681e48ace48cfe6ed08a44559064aa63dbd93dd71abebf57871ae03",
+    "geometrySources": {
+      "epfl-1808-parcel-check": "CC BY 4.0"
+    }
+  },
+  "rialto-san-marco.json": {
+    "sha256": "cecde4d43818059d29d7cdcf413195f2cf4bb6e10f43ee51e242b430d2da1c8d",
+    "geometrySources": {
+      "rialto-ughi": "No known restrictions"
+    }
+  },
+  "rialto-san-polo.json": {
+    "sha256": "9a0606763496f6d766bac0fd8db627696dfbd266cdf9cd9ce1ed749157f09965",
+    "geometrySources": {
+      "rialto-ughi": "No known restrictions"
+    }
+  },
+  "san-marco.json": {
+    "sha256": "e65c3e242bd5fc6dcdbd60d6f9ab6792bcf0bd94feb9ff485bd1595f408d8b82",
+    "geometrySources": {
+      "barbari-1500": "CC0 1.0",
+      "ughi-1729": "No known restrictions",
+      "pianta-1846": "No known restrictions",
+      "ettling-1863": "No known restrictions",
+      "wagner-debes-1886": "No known restrictions",
+      "baedeker-1913": "Public domain",
+      "arpa-ctrn": "CC BY 3.0",
+      "osm-control": "ODbL 1.0",
+      "landsat-1997": "Public domain",
+      "osm-island": "ODbL 1.0",
+      "osm-piazza": "ODbL 1.0",
+      "osm-molo": "ODbL 1.0",
+      "osm-piazzetta": "ODbL 1.0",
+      "osm-church": "ODbL 1.0"
+    }
+  },
+  "san-polo.json": {
+    "sha256": "2c6e83f94ff3b8fc895d0ec0bfa0731cd570de8dfbfbf70c54df54d055e58251",
+    "geometrySources": {
+      "c1729": "No known restrictions",
+      "1846": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
+      "1913": "Public domain",
+      "wood": "CC0 1.0",
+      "osm": "ODbL 1.0",
+      "epfl": "CC BY 4.0",
+      "ctrn": "CC BY 3.0"
+    }
+  },
+  "santa-croce-giacomo.json": {
+    "sha256": "28a3e66a3ef62aba6dace60faa46882d57c73f53f95a87fe3076329ee7720698",
+    "geometrySources": {
+      "giacomo-osm-apsidi": "ODbL 1.0",
+      "giacomo-epfl-check": "CC BY 4.0"
+    }
+  },
+  "santa-croce.json": {
+    "sha256": "2d8e50225f3fd33552dde5c3be6b38061d5e2471b3b606c38bb50de0e981feb3",
+    "geometrySources": {
+      "ughi-c1729": "No known restrictions",
+      "bpl-1846": "No known restrictions",
+      "ettling-c1863": "No known restrictions",
+      "wagner-debes-c1886": "No known restrictions",
+      "baedeker-1913": "Public domain",
+      "landsat-1997": "Public domain",
+      "osm-santa-croce": "ODbL 1.0"
+    }
+  }
+}

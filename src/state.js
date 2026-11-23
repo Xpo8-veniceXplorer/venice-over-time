@@ -53,12 +53,19 @@ export function readState(search, eras, places) {
       }
     }
   }
+  const inspection = view === '3d' && ['position', 'footprint', 'height', 'roof', 'appearance', 'date', 'cadastre', 'tracings'].includes(params.get('inspect'))
+    ? params.get('inspect') : ''
+  const building = params.get('building') || ''
+  const trace = params.get('trace') || ''
   const split = Number(params.get('split') || 52)
   return {
     era: era.id,
     place: place.id,
     view,
     camera,
+    inspection,
+    trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
+    building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
     split: Number.isFinite(split) ? Math.min(95, Math.max(5, split)) : 52,
   }
 }
@@ -77,6 +84,12 @@ export function stateURL(state, href) {
       (((bearing % 360) + 360) % 360).toFixed(1),
     ].join(','),
   )
+  if (state.view === '3d' && state.inspection) url.searchParams.set('inspect', state.inspection)
+  else url.searchParams.delete('inspect')
+  if (state.view === '3d' && state.inspection && state.building) url.searchParams.set('building', state.building)
+  else url.searchParams.delete('building')
+  if (state.view === '3d' && state.inspection === 'tracings' && state.trace) url.searchParams.set('trace', state.trace)
+  else url.searchParams.delete('trace')
   if (state.view === 'split')
     url.searchParams.set('split', String(Math.round(state.split)))
   else url.searchParams.delete('split')

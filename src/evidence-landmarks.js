@@ -1,0 +1,144 @@
+import places from '../data/places.json' with { type: 'json' }
+import { addReference, bilingual as bi } from './evidence-sources.js'
+
+const civil = (area, forms, gap) => ({ area, forms, gap })
+const form = (first, state, en, it, grades, extra = [], modeledForm = first) => ({ first, state, label: bi(en, it), grades, extra, modeledForm })
+
+addReference('carpaccio-rialto', 'Miracolo della reliquia della Santa Croce al ponte di Rialto', 'Gallerie dell’Accademia di Venezia · cat. 566',
+  'https://www.gallerieaccademia.it/miracolo-della-reliquia-della-croce-al-ponte-di-rialto', {
+    depiction: bi('1496 · Vittore Carpaccio', '1496 · Vittore Carpaccio'),
+    limits: bi('The boarded shop range and piles are visible in perspective. Stall depth, structural spacing and deck height are estimated.', 'La prospettiva mostra le botteghe rivestite di tavole e le palificate. Profondità delle botteghe, interassi e altezza del piano di calpestio sono stimati.'),
+  })
+
+export const sites = {
+  'ponte-di-rialto': civil('san-polo', [
+    form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
+    form(1, 'present', 'Stone arch with shops', 'Arcata in pietra con botteghe', 'CCCCCC', ['rialto-size']),
+  ], bi('The timber supports and span clearances are inferred. The stone arch uses published approximate dimensions. Verify the survey or measured drawing.', 'Sostegni e luci del ponte ligneo sono ipotetici. Per l’arcata in pietra si usano dimensioni approssimative pubblicate. Verificare il rilievo o il disegno quotato.')),
+  'ponte-dell-accademia': civil('dorsoduro', [
+    form(0, 'absent', 'Open channel before the first bridge', 'Canale aperto prima del primo ponte', 'CCCCBB'),
+    form(3, 'present', 'Neville’s iron crossing', 'Ponte in ferro di Neville', 'CCCCCC'),
+    form(6, 'present', 'Wood-clad arch following Miozzi’s design', 'Arcata rivestita in legno secondo il progetto di Miozzi', 'CCCCCC'),
+  ], bi('Historic landing positions follow the modern banks approximately. The 1986 works replaced the original timber load-bearing structure with wood-clad steel. The modeled deck and metalwork need dated drawings.', 'Gli approdi storici seguono approssimativamente le rive odierne. Nel 1986 la struttura portante lignea fu sostituita con acciaio rivestito in legno. Impalcato e opere metalliche del modello richiedono disegni datati.')),
+  'campanile-di-san-marco': civil('san-marco', [
+    form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
+    form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
+    form(5, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912', 'CCCCCC', ['campanile-cap'], 1),
+  ], bi('The earlier and rebuilt towers have similar silhouettes. The Procuratoria reports a total height of 98.6 m for the rebuilt tower. Belfry details and the earlier tower’s dimensions remain approximate.', 'Il campanile precedente e quello ricostruito hanno profili simili. La Procuratoria indica 98,6 m di altezza complessiva per il campanile ricostruito. Restano approssimativi i dettagli della cella campanaria e le dimensioni del campanile precedente.')),
+  'santa-maria-della-salute': civil('dorsoduro', [
+    form(0, 'absent', 'Waterfront before the votive church', 'Fronte d’acqua prima della chiesa votiva', 'CCCCBC', ['1500']),
+    form(1, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore', 'CCCCCC'),
+  ], bi('Modern massing and plan inform the octagon, domes and towers. Confirm dated dimensions and the earlier waterfront fabric.', 'Volumi e pianta odierni guidano ottagono, cupole e torri. Verificare le dimensioni datate e il tessuto precedente lungo la riva.')),
+  'san-stae': civil('santa-croce', [
+    form(0, 'inferred', 'Earlier church, inferred nave and tower', 'Chiesa precedente, navata e torre ipotetiche', 'CCCCCC'),
+    form(1, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'CCCCCC'),
+  ], bi('The earlier nave, height and tower position are conjectural. Seek a securely identified depiction or measured plan of the earlier church.', 'Navata, altezza e posizione della torre precedente sono ipotetiche. Cercare una veduta identificata con certezza o una pianta quotata della chiesa precedente.')),
+  'ponte-delle-guglie': civil('cannaregio', [
+    form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
+    form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
+    form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCCCC'),
+    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC', ['guglie-accessibilita'], 2),
+  ], bi('The timber geometry is inferred. The model simplifies the approaches and the two ramps with assisted steps added in 1987.', 'La geometria del ponte ligneo è ipotetica. Il modello semplifica gli accessi e le due rampe a gradino agevolato aggiunte nel 1987.')),
+  arsenale: civil('castello', [
+    form(0, 'present', 'Porta Magna and the two water-gate towers', 'Porta Magna e le due torri dell’ingresso d’acqua', 'CCCCBB', ['1500', 'arsenale-gates']),
+    form(1, 'present', 'Land portal with later monuments and water-gate towers', 'Portale di terra con i monumenti successivi e torri dell’ingresso d’acqua', 'CCCCCC', ['arsenale-gates']),
+  ], bi('The print identifies both entrances. Verify tower rooflines, crenellations, monuments and their exact dates against drawings and works records.', 'La stampa identifica entrambi gli ingressi. Verificare profili delle coperture, merlature, monumenti e date precise su disegni e documenti di cantiere.')),
+  'il-redentore': civil('giudecca', [
+    form(0, 'absent', 'Giudecca waterfront before the church', 'Riva della Giudecca prima della chiesa', 'CCCCBC', ['1500']),
+    form(1, 'present', 'Palladian church with dome and twin towers', 'Chiesa palladiana con cupola e campanili gemelli', 'CCCCCC'),
+  ], bi('The contemporary footprint informs the later church. Verify dimensions, historical roof details and the 1500 shoreline locally.', 'La pianta odierna guida la chiesa successiva. Verificare dimensioni, dettagli storici delle coperture e linea di riva del 1500.')),
+  'fondaco-dei-tedeschi': civil('san-marco', [
+    form(0, 'inferred', 'Earlier depot', 'Fondaco precedente', 'CCCCCC'),
+    form(1, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCBC', ['fondaco-canaletto', 'c1729']),
+    form(2, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCCC', [], 1),
+    form(6, 'present', 'Depot with inferred courtyard roof', 'Fondaco con copertura del cortile ipotizzata', 'CCCCCC', ['mase-orthophoto-1994-1998']),
+    form(7, 'present', 'Depot after conversion', 'Fondaco dopo il riuso', 'CCCCBB', ['fondaco-oma']),
+  ], bi('The earlier depot is conjectural. Canaletto’s view supports the c. 1729 canal-front chimney caps. The courtyard is modeled open in the intervening editions. The 1997 roof is inferred from the August 1996 aerial image. Its first installation date and exact profile remain uncertain.', 'Il fondaco precedente è ipotetico. La veduta di Canaletto documenta i comignoli del prospetto sul canale per il 1729 circa. Nelle edizioni intermedie si ipotizza un cortile scoperto. La copertura del 1997 è dedotta dalla ripresa aerea dell’agosto 1996. Restano incerti la data della prima posa e il profilo esatto.')),
+  'ponte-della-costituzione': civil('santa-croce', [
+    form(0, 'absent', 'Open channel before the fourth crossing', 'Canale aperto prima del quarto ponte', 'CCCCCC'),
+    form(7, 'present', 'Fourth Grand Canal crossing', 'Quarto ponte sul Canal Grande', 'CCCCCC'),
+  ], bi('The modern deck width and surface treatment are simplified.', 'La larghezza dell’impalcato e il trattamento delle superfici moderne sono semplificati.')),
+}
+
+export const detailedSiteIds = Object.keys(sites).slice(0, 8)
+
+export const positionSources = Object.fromEntries(places.filter(({ id }) => sites[id]).map((place) => [
+  place.id,
+  addReference(`${place.id}-osm`, place.name, 'OpenStreetMap', place.coordinateSource, {
+    acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+    limits: bi('Modern reference location. Earlier positions inferred from period context.', 'Riferimento per la posizione attuale. Posizioni precedenti dedotte dal contesto storico.'),
+  }),
+]))
+const placesWithEvidence = new Set([...Object.keys(sites), 'santa-lucia', 'via-garibaldi', 'sacca-fisola', 'giardini-della-biennale'])
+const atlasPrimary = new Map([
+  ['https://www.clevelandart.org/art/1949.565', '1500'],
+])
+export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWithEvidence.has(id)).map((place) => [
+  place.id,
+  place.observations.map((observation) => {
+    const base = observation.url.includes('ct001653') ? 'c1729' : observation.url.includes('ct000630') ? 'c1886' : atlasPrimary.get(observation.url)
+    const id = `${place.id}-${observation.year}`
+    const sourceId = base && observation.url !== 'https://www.clevelandart.org/art/1949.565'
+      ? addReference(id, observation.source, observation.source, observation.url, {
+        acquisition: 'atlas', rights: bi('No known reuse restrictions', 'Nessuna restrizione nota al riuso'),
+        depiction: base === 'c1729' ? bi('Ughi plan, c. 1729', 'Pianta di Ughi, 1729 circa') : bi('Survey date unknown', 'Data del rilievo ignota'),
+        publication: bi(`Published c. ${observation.year}`, `Pubblicata nel ${observation.year} circa`),
+      })
+      : base ?? addReference(id, observation.source, observation.source, observation.url)
+    return {
+      id, earliest: observation.year, latest: observation.year, title: observation.title,
+      note: observation.text, sourceIds: [sourceId], status: base ? 'period-depiction' : 'record-needed',
+    }
+  }),
+]))
+
+addReference('rialto-size', 'Ponte di Rialto', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/ponte-di-rialto')
+addReference('campanile-cap', 'Campanile', 'Procuratoria di San Marco', 'https://www.basilicasanmarco.it/basilica/campanile-2/')
+addReference('guglie-earlier', 'Ponte di Cannaregio', 'Giuseppe Tassini / Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37190')
+addReference('guglie-accessibilita', 'Ponte delle Guglie · scheda 10', 'Valeria Tatano · Università Iuav di Venezia', 'https://hdl.handle.net/11578/274793', {
+  limits: bi('The profile identifies a movable timber form in the 1500 woodcut and documents two ramps on opposite sides of the bridge in 1987.', 'La scheda identifica un ponte mobile in legno nella xilografia del 1500 e documenta due rampe sui lati opposti del ponte nel 1987.'),
+})
+addReference('arsenale-gates', 'Porta monumentale dell’Arsenale', 'Giuseppe Tassini / Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=36418', {
+  limits: bi('Dates additions around the land portal. The water-gate towers need separate works records.', 'Data le aggiunte attorno al portale di terra. Per le torri della porta d’acqua servono documenti di cantiere specifici.'),
+})
+addReference('arsenale-lions', 'Arsenale', 'Enciclopedia Italiana', 'https://www.treccani.it/enciclopedia/arsenale_(Enciclopedia-Italiana)/')
+addReference('fondaco-canaletto', 'Veduta di Rialto · dettaglio del Fondaco', 'Giovanni Antonio Canal, dettaglio riprodotto da OMA',
+  'https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg', {
+    depiction: bi('c. 1727, dated by the OMA dossier', '1727 circa, secondo il dossier OMA'), acquisition: 'inspected',
+    limits: bi('The cropped view shows the flared chimney caps above the canal front. The courtyard is outside the view.', 'Il dettaglio mostra i comignoli svasati sopra il prospetto sul canale. Il cortile è fuori campo.'),
+  })
+addReference('fondaco-oma', 'Il Fondaco dei Tedeschi', 'OMA', 'https://www.oma.com/projects/il-fondaco-dei-tedeschi', {
+  depiction: bi('2016 conversion', 'Riuso del 2016'),
+  limits: bi('Documents the converted building and roof terrace. The date of the earlier glazing is unresolved.', 'Documenta l’edificio dopo il riuso e la terrazza in copertura. La data della vetrata precedente resta incerta.'),
+})
+
+export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status = 'record-needed') {
+  return { id, earliest, latest, title: bi(en, it), note, sourceIds, status }
+}
+
+placeEvents['campanile-di-san-marco'].unshift(datedEvent('campanile-cap-replacement', 1489, 1513, 'Timber cap and subsequent spire', 'Copertura lignea e cuspide successiva',
+  bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513.', 'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513.'), ['1500', 'campanile-cap']))
+placeEvents['ponte-delle-guglie'].unshift(datedEvent('guglie-stone-replacement', 1580, 1580, 'Stone and brick crossing', 'Ponte in pietra e laterizio',
+  bi('The stone crossing replaced the documented timber predecessor. Confirm the original works record.', 'Il ponte in pietra sostituì il precedente in legno documentato. Verificare il documento originale di cantiere.'), ['guglie-earlier', 'ponte-delle-guglie-1823']))
+placeEvents.arsenale.unshift(datedEvent('arsenale-early-gateway', 1500, 1500, 'Gateway ensemble depicted', 'Complesso degli ingressi raffigurato',
+  bi('The woodcut depicts the land portal and two water-gate towers by 1500.', 'La xilografia raffigura il portale di terra e le due torri dell’ingresso d’acqua entro il 1500.'), ['1500'], 'period-depiction'),
+datedEvent('arsenale-later-monuments', 1571, 1688, 'Later portal decoration', 'Decorazione successiva del portale',
+  bi('Tassini distinguishes the existing Saint Mark emblem from the memorial additions after Lepanto and records a forecourt enclosure in 1682 and trophies in 1688. The Enciclopedia Italiana records several arrivals of the stone lions, especially after Morosini’s 1687 campaign.', 'Tassini distingue l’insegna di San Marco già presente dalle aggiunte celebrative successive a Lepanto e registra la barriera del 1682 e i trofei del 1688. L’Enciclopedia Italiana attesta più arrivi dei leoni in pietra, soprattutto dopo la campagna di Morosini del 1687.'), ['arsenale-gates', 'arsenale-lions']))
+
+positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm', 'Fondaco dei Tedeschi', 'OpenStreetMap', 'https://www.openstreetmap.org/way/138803475', {
+  acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+})
+addReference('fondaco-fire', 'Fondaco dei Tedeschi', 'Venice Tourism', 'https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi')
+placeEvents['fondaco-dei-tedeschi'] = [
+  datedEvent('fondaco-1505-fire', 1505, 1505, 'Fire destroys earlier depot', 'L’incendio distrugge il fondaco precedente',
+    bi('The exact geometry of the earlier depot is unresolved.', 'La geometria esatta del fondaco precedente resta incerta.'), ['fondaco-fire']),
+  datedEvent('fondaco-2016-intervention', 2016, 2016, 'Conversion and roof terrace', 'Riuso e terrazza in copertura',
+    bi('The conservation dossier shows the terrace and renovated Grand Canal façade.', 'La documentazione del restauro mostra terrazza e facciata rinnovata sul Canal Grande.'), ['fondaco-oma']),
+]
+
+placeEvents['ponte-dell-accademia'].push(
+  datedEvent('accademia-1986-structure', 1986, 1986, 'Wood-clad steel replaces the timber structure', 'L’acciaio rivestito in legno sostituisce la struttura lignea',
+    bi('The works retained the earlier profile. The 1997 edition presents the wood-clad successor.', 'I lavori conservarono il profilo precedente. L’edizione 1997 mostra il ponte successivo rivestito in legno.'), ['accademia-revellini']),
+  datedEvent('accademia-2017-2018-restoration', 2017, 2018, 'Recent restoration', 'Restauro recente',
+    bi('The recorded restoration began in October 2017 and ended in September 2018.', 'Il restauro documentato iniziò nell’ottobre 2017 e terminò nel settembre 2018.'), ['accademia-revellini']),
+)

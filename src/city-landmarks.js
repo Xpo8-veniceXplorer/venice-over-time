@@ -9,13 +9,15 @@ const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
 /** @typedef {{ id: string, coordinate: [number, number], bearing: number, model: import('three').Group }} Landmark */
 
-function campanile(year) {
-  const g = new LandmarkGeometry()
+function campanile(year, overview = false) {
+  const g = new LandmarkGeometry(overview)
   const medieval = year < 1513
   const rebuilt = year >= 1912
-  const shaft = 52.7
+  // The Procuratoria gives the rebuilt brick shaft as 12 m square and 53.75 m high.
+  const shaft = rebuilt ? 53.75 : 52.7
+  const shaftWidth = rebuilt ? 12 : 11.85
   g.box(0, 0, 0, 12.9, 12.9, 1.4, 'stone')
-  g.box(0, 0, 1.4, 11.85, 11.85, shaft - 1.4, 'brick')
+  g.box(0, 0, 1.4, shaftWidth, shaftWidth, shaft - 1.4, 'brick')
   for (const edge of [-5.1, 5.1]) {
     for (const side of [-1, 1]) {
       g.box(edge, side * 5.93, 2.0, 0.64, 0.32, shaft - 2.0, 'brick')
@@ -47,16 +49,17 @@ function campanile(year) {
   }
   const roof = gallery + 1.45 + attic
   g.box(0, 0, roof, 12.9, 12.9, 0.9, 'trim')
-  const spire = 21.1
+  const angelHeight = rebuilt ? 3.1 : 2.7
+  const spire = rebuilt ? 98.6 - roof - 1.55 - angelHeight : 21.1
   g.round(0, 0, roof + 0.9, 9.05, 0.55, spire, 'lead', 4, Math.PI / 4)
   g.round(0, 0, roof + spire + 0.9, 0.55, 0.42, 0.65, 'trim', 8)
-  g.box(0, 0, roof + spire + 1.55, 0.66, 0.65, 2.7, 'trim')
+  g.box(0, 0, roof + spire + 1.55, 0.66, 0.65, angelHeight, 'trim')
   g.beam([-1.2, 0, roof + spire + 2.95], [1.05, 0, roof + spire + 3.87], 0.37, 0.29, 'trim')
   return g.finish(rebuilt ? 'Campanile rebuilt in 1912' : 'Campanile before the 1902 collapse')
 }
 
-function arsenale(year) {
-  const g = new LandmarkGeometry()
+function arsenale(year, overview = false) {
+  const g = new LandmarkGeometry(overview)
   const victoryMonuments = year >= 1571
   for (const [x, height] of [[-10, 16.4], [10, 14.9]]) {
     g.box(x, 0, 0, 4.3, 4.4, height, 'brick')
@@ -105,23 +108,30 @@ function arsenale(year) {
 /**
  * Detailed landmarks in local meters, with east, north and vertical axes.
  * Positive bearings rotate clockwise around the anchor.
- * @returns {Landmark[]}
+ * @returns {{id:string,coordinate:[number,number],bearing:number,build:(overview:boolean)=>import('three').Group}[]}
  */
-export function landmarkModels(eraId) {
+export function landmarkDefinitions(eraId) {
   const year = years.get(eraId)
   if (!year) return []
-  /** @type {Landmark[]} */
+  /** @type {ReturnType<typeof landmarkDefinitions>} */
   const landmarks = [
-    { id: 'fondaco-dei-tedeschi', coordinate: [12.33669, 45.438257], bearing: -75, model: fondaco(year) },
-    { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, model: year < 1592 ? timberRialto() : stoneRialto() },
-    { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, model: campanile(year) },
-    { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, model: guglie(year) },
-    { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, model: sanStae(year < 1709) },
-    { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, model: arsenale(year) },
+    { id: 'fondaco-dei-tedeschi', coordinate: [12.33669, 45.438257], bearing: -75, build: overview => fondaco(year, overview) },
+    { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, build: overview => year < 1592 ? timberRialto(overview) : stoneRialto(overview) },
+    { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, build: overview => campanile(year, overview) },
+    { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, build: overview => guglie(year, overview) },
+    { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview) },
+    { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
   ]
-  if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, model: redentore() })
-  if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, model: salute() })
-  if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, model: accademia(year < 1933) })
-  if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, model: costituzione() })
+  if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, build: overview => redentore(overview) })
+  if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview) })
+  if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })
+  if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   return landmarks
+}
+
+/** @returns {Landmark[]} */
+export function landmarkModels(eraId) {
+  return landmarkDefinitions(eraId).map(({id,coordinate,bearing,build}) => ({
+    id, coordinate, bearing, model:build(false),
+  }))
 }

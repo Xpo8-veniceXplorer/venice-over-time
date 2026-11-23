@@ -1,0 +1,128 @@
+{
+  "area": "dorsoduro",
+  "sources": {
+    "epfl-1808-parcel-check": {
+      "title": "1808 Napoleonic land register, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso & Frédéric Kaplan (EPFL)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Original EPFL parcel geometry."
+    },
+    "dorsoduro-vi": {
+      "title": "Austrian cadastre, Dorsoduro VI (ASVE_MA_003280)",
+      "url": "https://asve.arianna4.cloud/patrimonio/431c6268-a0f1-40a1-8b1a-2d690bab8100",
+      "rights": "Archivio di Stato di Venezia catalogue reference. Reproduction and derivative footprint omitted."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3275108,
+              45.4318474
+            ],
+            [
+              12.3274955,
+              45.4318378
+            ],
+            [
+              12.3274081,
+              45.4318884
+            ],
+            [
+              12.327276,
+              45.4317699
+            ],
+            [
+              12.3275255,
+              45.4316408
+            ],
+            [
+              12.3276172,
+              45.431697499999984
+            ],
+            [
+              12.32783,
+              45.4318375
+            ],
+            [
+              12.3278428,
+              45.4318325
+            ],
+            [
+              12.3278638,
+              45.4318471
+            ],
+            [
+              12.327856,
+              45.4318545
+            ],
+            [
+              12.3279081,
+              45.43188889999998
+            ],
+            [
+              12.327729,
+              45.432025
+            ],
+            [
+              12.3275108,
+              45.4318474
+            ]
+          ],
+          [
+            [
+              12.327585,
+              45.4318556
+            ],
+            [
+              12.3276837,
+              45.4317877
+            ],
+            [
+              12.3275527,
+              45.4317052
+            ],
+            [
+              12.3274574,
+              45.43175569999999
+            ],
+            [
+              12.327585,
+              45.4318556
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-1808-parcel-14634-austrian-check",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "Courtyard building beside Calle Gambara",
+          "it": "Edificio con corte presso Calle Gambara"
+        },
+        "note": {
+          "en": "1808 parcel 14634 and Austrian parcel 1942 show a corresponding courtyard, Grand Canal frontage and corner on Calle Gambara. Continuity here is based on the visible plan form; no local metric registration was established. This candidate carries the 1808 vector footprint into the 1846 edition using the 1838–1846 Austrian series as evidence. The sheet’s individual survey date and the building height remain unverified.",
+          "it": "Il mappale 14634 del 1808 e il mappale austriaco 1942 mostrano una corte, il fronte sul Canal Grande e l’angolo di Calle Gambara corrispondenti. La continuità si basa sulla forma visibile in pianta; manca una registrazione metrica locale. Il candidato riprende la pianta vettoriale del 1808 nell’edizione del 1846 sulla base della serie austriaca del 1838–1846. La data del singolo foglio e l’altezza dell’edificio restano da verificare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-parcel-check",
+          "dorsoduro-vi"
+        ]
+      }
+    }
+  ]
+}

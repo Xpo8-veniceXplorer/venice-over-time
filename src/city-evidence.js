@@ -1,0 +1,152 @@
+import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
+import { bilingual as bi, evidenceSources } from './evidence-sources.js'
+import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
+import { revisions, transportVolumes } from './evidence-revisions.js'
+import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+
+export { evidenceSources, detailedSiteIds }
+export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+export const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+
+const ordinaryNotes = [
+  bi('Modern-outline proxies give a rough block pattern. Views inform some relative silhouettes.', 'Le sagome moderne suggeriscono la trama degli isolati. Le vedute documentano alcuni profili relativi.'),
+  bi('Modern-outline proxies give a rough block pattern. Ughi provides district-scale context.', 'Le sagome moderne suggeriscono la trama degli isolati. Ughi offre il contesto a scala di quartiere.'),
+  bi('Ordinary forms use modern outlines with selected dated changes. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano sagome moderne con alcune modifiche datate. Restano da verificare i fogli austriaci e le altezze locali.'),
+  bi('Ordinary forms use modern outlines. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano sagome moderne. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
+  bi('Ordinary forms use modern outlines. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
+  bi('Ordinary forms use modern outlines. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
+  bi('Ordinary forms use modern outlines. Landsat supports broad land extent. Building outlines and heights need near-date aerial checks.', 'Le forme ordinarie usano sagome moderne. Landsat documenta l’estensione generale delle terre. Edifici e altezze richiedono verifiche su riprese prossime alla data.'),
+  bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
+]
+
+/** @param {string} eraId @param {string} id */
+export function featureEvidence(eraId, id) {
+  const edition = evidenceEditionIds.indexOf(eraId)
+  if (edition < 0) return undefined
+  const site = Object.hasOwn(sites, id) ? sites[id] : undefined
+  const transport = Object.hasOwn(transportVolumes, id)
+  const revision = transport ? transportVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
+  if (site) {
+    const current = site.forms.findLast(({ first }) => first <= edition)
+    const events = placeEvents[id]
+    const dateIds = [...new Set(events.flatMap(({ sourceIds }) => sourceIds))]
+    const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
+    const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
+    const record = entry(id, site.area, current.state, current.label, current.grades, sourceIds, site.gap, events)
+    record.attributes.position.sourceIds = [positionSources[id], eraId]
+    record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
+    record.attributes.date.sourceIds = dateIds
+    for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = visualIds
+    if (current.state === 'absent') {
+      const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
+      for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
+    }
+    for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
+      record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
+    }
+    record.sourceIds = [...new Set([
+      ...Object.values(record.attributes).flatMap(({ sourceIds }) => sourceIds),
+      ...(landmarkResearch[id] ?? []),
+    ])]
+    return record
+  }
+  if (revision) {
+    const { area, first, last, label, note, events } = revision
+    const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
+    const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
+    return entry(id, area, state, label, transport ? 'CCDDDC' : 'CCCCCC', sourceIds, note, events)
+  }
+  if (id === 'ordinary-building') {
+    return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
+      edition === 7 ? ['today', 'arpav-ctrn-edifici'] : ['today', eraId], ordinaryNotes[edition], [])
+  }
+  if (id === 'modern-water') {
+    return entry(id, null, 'proxy', bi('Base water and shoreline', 'Acque e linea di riva di base'), 'CCCCCC',
+      eraId === 'today' ? ['today'] : ['today', eraId],
+      bi('The modern water base is edited with dated revisions. Confirm continuity against period evidence.', 'La base idrica moderna è corretta con revisioni datate. Verificare la continuità sulle fonti d’epoca.'), [])
+  }
+  return undefined
+}
+
+function entry(id, area, state, form, grades, sourceIds, note, events) {
+  const attributes = Object.fromEntries(evidenceAttributes.map((attribute, index) => [
+    attribute, { grade: grades[index], sourceIds, note },
+  ]))
+  return { id, area, state, form, attributes, sourceIds, events, note }
+}
+
+export function evidenceGrade(eraId, id, attribute) {
+  const record = featureEvidence(eraId, id)
+  if (!record) return 'D'
+  if (attribute) return record.attributes[attribute]?.grade ?? 'D'
+  return Object.values(record.attributes).reduce((weakest, { grade }) => grade > weakest ? grade : weakest, 'A')
+}
+
+export function revisionIds(eraId) {
+  const edition = evidenceEditionIds.indexOf(eraId)
+  return Object.keys(revisions).filter((id) => edition >= revisions[id].first && edition <= revisions[id].last)
+}
+
+export const productionAreas = {
+  cannaregio: { name: 'Cannaregio', extent: bi('From the Santa Lucia waterfront through the Cannaregio Canal and the Ghetto.', 'Dal fronte d’acqua di Santa Lucia al canale di Cannaregio e al Ghetto.'), check: bi('Check the railway embankment, historic station footprint and the filled Rio di San Leonardo.', 'Verificare terrapieno ferroviario, pianta storica della stazione e interramento del Rio di San Leonardo.') },
+  castello: { name: 'Castello', extent: bi('Eastern Venice, including the Arsenale, Giardini and Sant’Elena.', 'Venezia orientale, inclusi Arsenale, Giardini e Sant’Elena.'), check: bi('Check the Arsenale basin joins, Via Garibaldi, pavilion outlines and the reclamation at Sant’Elena.', 'Verificare unioni delle darsene, Via Garibaldi, sagome dei padiglioni e bonifica di Sant’Elena.') },
+  dorsoduro: { name: 'Dorsoduro', extent: bi('Southern main-island waterfront, from Campo di Marte to the Salute, including the Dorsoduro landing of Accademia.', 'Riva meridionale dell’isola principale, da Campo di Marte alla Salute, incluso l’approdo di Accademia a Dorsoduro.'), check: bi('Check the Campo di Marte extent, the Accademia landings, and the waterfront preceding the Salute.', 'Verificare l’estensione di Campo di Marte, gli approdi di Accademia e il fronte d’acqua precedente alla Salute.') },
+  'san-marco': { name: 'San Marco', extent: bi('Basin-facing district including San Giorgio Maggiore and the eastern Rialto landing.', 'Sestiere sul bacino, inclusi San Giorgio Maggiore e l’approdo orientale di Rialto.'), check: bi('Check independent island coverage at San Giorgio Maggiore and the shared landings of Rialto and Accademia.', 'Verificare la copertura dell’isola di San Giorgio Maggiore e gli approdi condivisi di Rialto e Accademia.') },
+  'san-polo': { name: 'San Polo', extent: bi('Inner bend of the Grand Canal including the western Rialto landing.', 'Ansa interna del Canal Grande, incluso l’approdo occidentale di Rialto.'), check: bi('Check both Rialto banks and reconcile cross-boundary parcels with San Marco.', 'Verificare le due rive di Rialto e coordinare le particelle di confine con San Marco.') },
+  'santa-croce': { name: 'Santa Croce', extent: bi('Western port and road approaches, Santa Chiara and the San Stae waterfront.', 'Porto e accessi stradali occidentali, Santa Chiara e fronte d’acqua di San Stae.'), check: bi('Check the port works, later terminal and the intervening shoreline changes.', 'Verificare i lavori portuali, il terminal successivo e le trasformazioni intermedie della riva.') },
+  giudecca: { name: 'Giudecca', extent: bi('Giudecca, including Sacca Fisola and Sacca San Biagio where present.', 'Giudecca, comprese Sacca Fisola e Sacca San Biagio dove presenti.'), check: bi('Check early reclamation at Sacca Fisola and separate the small historical patches from the later housing island.', 'Verificare le prime bonifiche a Sacca Fisola e distinguere i lembi storici dalla successiva isola residenziale.') },
+}
+
+const candidateIds = [
+  [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
+  ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
+  ['mase-orthophoto-1994-1998', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
+]
+
+// Published attestations are empty until review records are supplied. Pending
+// material remains visible in every row of the public inventory.
+export const reviewStages = ['research', 'artist', 'editor', 'specialist', 'italian']
+function documentedReview(record) {
+  if (!record) return pendingReview()
+  if (!['passed', 'corrections-required'].includes(record.status) ||
+    ![record.reviewer, record.record].every(field => typeof field === 'string' && field.trim()) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || !Number.isFinite(Date.parse(record.date)) ||
+    new Date(record.date).toISOString().slice(0,10) !== record.date) {
+    throw new Error('A review decision requires its reviewer, date and evidence record')
+  }
+  return record
+}
+const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
+export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
+  evidenceEditionIds.map((eraId, index) => {
+    const geometry = featureEvidence(eraId, 'ordinary-building')
+    const detailed = Object.keys(sites).filter((id) => sites[id].area === areaId)
+    const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
+    const activeVolumes = Object.keys(transportVolumes).filter((id) =>
+      transportVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
+      && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
+    const sourceIds = [...new Set([...geometry.sourceIds,
+      ...[...detailed, ...relatedRevisions].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+    const recorded = reviewRecords[`${areaId}/${eraId}`]
+    const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
+    return {
+      area: name, areaId, eraId, extent, owner: name,
+      status: Object.values(review).every(({ status }) => status === 'passed') ? 'reviewed' : 'open',
+      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes], sourceIds,
+      eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
+        featureEvidence(eraId, id).events.map((event) => event.id)))],
+      candidateSourceIds: [...candidateIds[index],
+        ...(index <= 1 ? ['gianighian-pavanini-housing','morse-calle-rielo'] : []),
+        ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
+        ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
+      grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
+      gaps: [check, ordinaryNotes[index]],
+      review,
+    }
+  }))
+
+export function coverageFor(eraId, area) {
+  const match = area?.toLowerCase()
+  return coverageRows.find((row) => row.eraId === eraId && (row.areaId === match || row.area.toLowerCase() === match))
+}

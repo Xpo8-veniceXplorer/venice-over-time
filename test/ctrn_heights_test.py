@@ -1,0 +1,40 @@
+"""Run with uv run --with 'shapely==2.2.0' python -m unittest discover -s test -p '*_test.py'."""
+
+import gzip
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from shapely.geometry import box, mapping
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from ctrn_survey import measurement, survey_records
+
+
+class CtrnHeightTest(unittest.TestCase):
+    def setUp(self):
+        self.properties = dict(piede=0.9, gronda=16.4, altezza=15.5)
+        self.footprint = box(0, 0, 10, 10)
+
+    def test_survey_retains_measurement_and_records_carry_forward(self):
+        record = dict(id='123', geometry=mapping(self.footprint), properties=self.properties)
+        invalid = dict(record, properties=self.properties | dict(altezza=99))
+        with TemporaryDirectory(dir=Path.cwd()) as root:
+            path = Path(root) / 'heights.json.gz'
+            with gzip.open(path, 'wt') as output:
+                json.dump(dict(features=[record, invalid]), output)
+            [(geometry, evidence)] = survey_records(lambda geometry: geometry, path)
+        self.assertTrue(geometry.equals(self.footprint))
+        self.assertEqual(evidence['height_source_id'], '123')
+        self.assertEqual(evidence['survey_eaves_m'], 16.4)
+        self.assertEqual(evidence['height_grade'], 'C')
+
+    def test_invalid_or_inconsistent_heights_are_rejected(self):
+        for change in (dict(piede=None), dict(altezza=float('nan')), dict(altezza=8)):
+            self.assertIsNone(measurement(self.properties | change))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,162 @@
+{
+  "area": "cannaregio",
+  "sources": {
+    "cadoro-epfl": {
+      "title": "Di Lenardo et al., Venice 1808 land register, building parcel 5149 (way/13742)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Building outline intersected with the present mapped palace."
+    },
+    "cadoro-osm": {
+      "title": "OpenStreetMap contributors, Ca’ d’Oro, way 162227289 v37",
+      "url": "https://www.openstreetmap.org/way/162227289/history/37",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. The comparison geometry uses the intersection with the 1808 outline."
+    },
+    "cadoro-museum": {
+      "title": "Galleria Giorgio Franchetti alla Ca’ d’Oro, Il Museo",
+      "url": "https://www.cadoro.org/il-museo/",
+      "rights": "Museum history cited. No images or text reproduced."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cannaregio-ca-doro-site-1500",
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "label": {
+          "en": "Ca’ d’Oro · site of the medieval house-fondaco",
+          "it": "Ca’ d’Oro · sito della casa-fondaco medievale"
+        },
+        "note": {
+          "en": "The museum identifies the late Gothic house-fondaco and its original courtyard wellhead of 1427. This comparison shows the portion of 1808 building parcel 5149 that lies within the mapped palace today. The polygon locates the documented site in 1500. Its edges are inferred, and the period room plan, ground levels and roof are unresolved. Franchetti restored the palace and added the patterned marble pavement in the courtyard before his 1916 gift to the state.",
+          "it": "Il museo identifica la casa-fondaco tardogotica e la vera da pozzo originaria del 1427. Il confronto mostra la parte della particella edificata 5149 del 1808 che ricade nella sagoma attuale del palazzo. Il poligono localizza il sito documentato nel 1500. I suoi limiti sono inferiti. Restano da verificare la distribuzione degli ambienti, le quote e il tetto dell’epoca. Prima della donazione allo Stato nel 1916, Franchetti restaurò il palazzo e fece realizzare il pavimento a mosaico della corte."
+        },
+        "sourceIds": [
+          "cadoro-epfl",
+          "cadoro-osm",
+          "cadoro-museum"
+        ],
+        "geometrySourceIds": [
+          "cadoro-epfl",
+          "cadoro-osm"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.334055899342488,
+                45.440952719273504
+              ],
+              [
+                12.3340681,
+                45.4409662
+              ],
+              [
+                12.3341059,
+                45.4409501
+              ],
+              [
+                12.334091455928354,
+                45.440934960117595
+              ],
+              [
+                12.334055899342488,
+                45.440952719273504
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3339819,
+                45.4409305
+              ],
+              [
+                12.33397414696663,
+                45.44092208182704
+              ],
+              [
+                12.3339633,
+                45.4409274
+              ],
+              [
+                12.3339347,
+                45.4408979
+              ],
+              [
+                12.3338943,
+                45.4408564
+              ],
+              [
+                12.3339545,
+                45.440828
+              ],
+              [
+                12.333993684778374,
+                45.440865519425294
+              ],
+              [
+                12.334015043926918,
+                45.44085527819176
+              ],
+              [
+                12.3339181,
+                45.4407523
+              ],
+              [
+                12.3337078344281,
+                45.44084723504289
+              ],
+              [
+                12.3337302,
+                45.44087
+              ],
+              [
+                12.3338873,
+                45.4410299
+              ],
+              [
+                12.3339277,
+                45.4410709
+              ],
+              [
+                12.334032433629941,
+                45.44102472485253
+              ],
+              [
+                12.334007,
+                45.4409978
+              ],
+              [
+                12.3339752,
+                45.4409625
+              ],
+              [
+                12.334001002579287,
+                45.4409500949138
+              ],
+              [
+                12.3339819,
+                45.4409305
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

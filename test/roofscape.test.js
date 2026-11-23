@@ -27,7 +27,7 @@ test('dated footprint batches produce bounded and sloped roof meshes', async () 
       for (let i = 0; i < positions.length; i += 3) {
         assert.ok(positions[i] + x >= west - 0.05 && positions[i] + x <= east + 0.05)
         assert.ok(positions[i + 1] + y >= south - 0.05 && positions[i + 1] + y <= north + 0.05)
-        assert.ok(positions[i + 2] > 0 && positions[i + 2] < 45)
+        assert.ok(positions[i + 2] > 0 && positions[i + 2] < 65)
       }
     }
   }

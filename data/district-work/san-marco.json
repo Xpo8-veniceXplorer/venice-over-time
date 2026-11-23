@@ -1,0 +1,1953 @@
+{
+  "area": "san-marco",
+  "sources": {
+    "barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland Museum of Art Open Access, CC0."
+    },
+    "ughi-1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress World Digital Library, no known restrictions."
+    },
+    "asve-san-marco-iv": {
+      "title": "Archivio di Stato di Venezia, San Marco IV, ASVE_MA_003231",
+      "url": "https://asve.arianna4.cloud/patrimonio/63a398b6-1f67-4582-81ba-bf042b2e8fa7",
+      "rights": "Archive reproduction. Manifest supplies no reuse licence. ASVe publication clearance for the candidate traces is unresolved."
+    },
+    "asve-san-giorgio-1841": {
+      "title": "Archivio di Stato di Venezia, Giudecca e isole, Rettifica 1841, sheet 7.4, ASVE_MA_001974",
+      "url": "https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7",
+      "rights": "Archive reproduction. Manifest supplies no reuse licence. ASVe publication clearance for the candidate traces is unresolved."
+    },
+    "pianta-1846": {
+      "title": "Pianta della R. città di Venezia, revised through 1846",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "Boston Public Library, no known restrictions."
+    },
+    "ettling-1863": {
+      "title": "Theodor Ettling, Venice (Venezia), c. 1863",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "rights": "Boston Public Library, no known restrictions."
+    },
+    "wagner-debes-1886": {
+      "title": "Wagner & Debes, Venezia, c. 1886",
+      "url": "https://www.loc.gov/item/2001620482/",
+      "rights": "Library of Congress World Digital Library, no known restrictions."
+    },
+    "baedeker-1913": {
+      "title": "Wagner & Debes, Venezia, Baedeker’s Northern Italy, 1913",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+      "rights": "Public domain. Perry-Castañeda Library Map Collection scan."
+    },
+    "ortho-1996": {
+      "title": "AIMA orthophotos, August 1996",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Public map service. Imagery redistribution and derived-trace terms unconfirmed."
+    },
+    "arpa-ctrn": {
+      "title": "ARPAV Edifici, CTRN building survey",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "ARPAV, CC BY 3.0."
+    },
+    "palladio-church": {
+      "title": "CISA Andrea Palladio, Chiesa del monastero San Giorgio Maggiore",
+      "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+      "rights": "Copyright CISA Andrea Palladio. Record cited."
+    },
+    "palladio-refectory": {
+      "title": "CISA Andrea Palladio, Refettorio del monastero di San Giorgio Maggiore",
+      "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=36",
+      "rights": "Copyright CISA Andrea Palladio. Record cited."
+    },
+    "palazzo-history": {
+      "title": "MUVE, The Doge’s Palace",
+      "url": "https://palazzoducale.visitmuve.it/en/the-museum/doges-palace/the-palace/",
+      "rights": "Copyright Fondazione Musei Civici di Venezia. Record cited."
+    },
+    "osm-control": {
+      "title": "OpenStreetMap building outlines, Austrian IV and Ughi Piazza registration reference",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL."
+    },
+    "landsat-1997": {
+      "title": "USGS Landsat 5 TM, Venice, 17 September 1997, LT05_L2SP_191029_19970917_02_T1",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS Landsat data, public domain."
+    },
+    "osm-island": {
+      "title": "OpenStreetMap, San Giorgio Maggiore coastline, relation 5311604",
+      "url": "https://www.openstreetmap.org/relation/5311604",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "osm-piazza": {
+      "title": "OpenStreetMap, Piazza San Marco, way 172349507 v62",
+      "url": "https://www.openstreetmap.org/way/172349507",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "osm-molo": {
+      "title": "OpenStreetMap, Molo di Palazzo Ducale, way 175820932 v52",
+      "url": "https://www.openstreetmap.org/way/175820932",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "osm-piazzetta": {
+      "title": "OpenStreetMap, Piazzetta San Marco, relation 7932554 v25",
+      "url": "https://www.openstreetmap.org/relation/7932554",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    },
+    "osm-church": {
+      "title": "OpenStreetMap, Basilica di San Giorgio Maggiore, way 138804537 v45",
+      "url": "https://www.openstreetmap.org/way/138804537",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3395401, 45.4334822],
+            [12.3396839, 45.4331081],
+            [12.3398005, 45.4329964],
+            [12.3401777, 45.4331318],
+            [12.3402014, 45.4333081],
+            [12.3400024, 45.4335191],
+            [12.3398729, 45.4336156],
+            [12.3395401, 45.4334822]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-molo-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazzetta and Molo",
+          "it": "Piazzetta e Molo"
+        },
+        "note": {
+          "en": "The woodcut shows the paved approach, two columns and the stepped water edge. The composite perspective leaves the plan position approximate. OpenStreetMap supplies the registration reference.",
+          "it": "La veduta mostra il percorso lastricato, le due colonne e la riva a gradini. La prospettiva composita rende approssimativa la posizione in pianta. OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "barbari-1500",
+          "palazzo-history",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3427066, 45.4295826],
+            [12.3426588, 45.4295282],
+            [12.3426171, 45.4294448],
+            [12.3426751, 45.4294272],
+            [12.3426354, 45.429358],
+            [12.3429582, 45.42929],
+            [12.3429294, 45.4292273],
+            [12.3429755, 45.4291962],
+            [12.3430364, 45.4291999],
+            [12.3430751, 45.4292621],
+            [12.343298, 45.4291996],
+            [12.3433258, 45.4292552],
+            [12.3433948, 45.4292442],
+            [12.3434325, 45.4292993],
+            [12.3435785, 45.4292626],
+            [12.3436413, 45.4292805],
+            [12.3436581, 45.4293296],
+            [12.3435821, 45.4293624],
+            [12.3434752, 45.4293898],
+            [12.343512, 45.4294377],
+            [12.343454, 45.4294552],
+            [12.3434698, 45.4294972],
+            [12.343236, 45.4295531],
+            [12.3432467, 45.4296311],
+            [12.3432007, 45.4296622],
+            [12.3431388, 45.4296514],
+            [12.343111, 45.4295958],
+            [12.3428182, 45.4296621],
+            [12.3427755, 45.4295717],
+            [12.3427066, 45.4295826]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-church-ughi",
+        "first": 1,
+        "last": 1,
+        "kind": "building",
+        "height": 20.49,
+        "label": {
+          "en": "Church of San Giorgio Maggiore",
+          "it": "Chiesa di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "Ughi depicts the Palladian church’s projecting transepts and choir. The height is a provisional eaves carry-back from CTRN. OpenStreetMap supplies the registration reference.",
+          "it": "Ughi raffigura i transetti sporgenti e il coro della chiesa palladiana. L’altezza di gronda è riportata in via provvisoria dal CTRN. OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-1729",
+          "palladio-church",
+          "arpa-ctrn",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3431996, 45.4290694],
+            [12.3430429, 45.4287352],
+            [12.3435016, 45.4286311],
+            [12.3436783, 45.4289641],
+            [12.3431996, 45.4290694]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-cloister-block-east-ughi",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 10,
+        "label": {
+          "en": "Monastery cloister block",
+          "it": "Isolato del chiostro"
+        },
+        "note": {
+          "en": "Ughi shows a hatched block. ASVe and the Palladio Museum supply context for the courts and monastery, CTRN supplies an approximate wing-height comparison, and OpenStreetMap supplies control.",
+          "it": "Ughi mostra un isolato tratteggiato. L’ASVe e il Palladio Museum documentano il contesto dei chiostri e del monastero, il CTRN offre un confronto indicativo per l’altezza e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-1729",
+          "asve-san-giorgio-1841",
+          "palladio-refectory",
+          "arpa-ctrn",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426039, 45.4292026],
+            [12.3424492, 45.4288827],
+            [12.342877, 45.4287731],
+            [12.3430427, 45.4290996],
+            [12.3426039, 45.4292026]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-cloister-block-west-ughi",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 10,
+        "label": {
+          "en": "Monastery cloister block",
+          "it": "Isolato del chiostro"
+        },
+        "note": {
+          "en": "Ughi shows a hatched block. ASVe and the Palladio Museum supply context for the courts and monastery, CTRN supplies an approximate wing-height comparison, and OpenStreetMap supplies control.",
+          "it": "Ughi mostra un isolato tratteggiato. L’ASVe e il Palladio Museum documentano il contesto dei chiostri e del monastero, il CTRN offre un confronto indicativo per l’altezza e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-1729",
+          "asve-san-giorgio-1841",
+          "palladio-refectory",
+          "arpa-ctrn",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426345, 45.4299367],
+            [12.3422738, 45.4293639],
+            [12.3420979, 45.4291094],
+            [12.3425424, 45.4281702],
+            [12.3434703, 45.4265755],
+            [12.3441695, 45.4265365],
+            [12.3455897, 45.4274216],
+            [12.3460591, 45.4283455],
+            [12.3461483, 45.4285549],
+            [12.3461514, 45.4291619],
+            [12.3455677, 45.4293088],
+            [12.3446951, 45.4295503],
+            [12.3438156, 45.4297422],
+            [12.3429992, 45.4298806],
+            [12.3426345, 45.4299367]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-ughi",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "Ughi depicts an island with a broad eastward quay and triangular garden end. The north shore opens directly to the basin in this plan. OpenStreetMap supplies the registration reference.",
+          "it": "Ughi raffigura un’isola con un’ampia riva a est e un’estremità triangolare a giardino. In questa pianta il fronte settentrionale si affaccia direttamente sul bacino. OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-1729",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3390576, 45.4341731],
+            [12.3390473, 45.4341651],
+            [12.3390352, 45.4341518],
+            [12.3389051, 45.4340536],
+            [12.3391494, 45.4339482],
+            [12.3391439, 45.4339463],
+            [12.3391578, 45.4339401],
+            [12.3395384, 45.4330018],
+            [12.3409029, 45.4335028],
+            [12.3409628, 45.4335825],
+            [12.3409014, 45.4337526],
+            [12.340016, 45.4334953],
+            [12.33963, 45.4338135],
+            [12.3393415, 45.4342697],
+            [12.3391271, 45.4342522],
+            [12.3390576, 45.4341731]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-molo-ughi",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazzetta and Molo",
+          "it": "Piazzetta e Molo"
+        },
+        "note": {
+          "en": "Ughi depicts the paved Piazzetta, the columns and the Molo edge from the Zecca to Rio di Palazzo. OpenStreetMap supplies the registration reference.",
+          "it": "Ughi raffigura la Piazzetta lastricata, le colonne e il margine del Molo dalla Zecca al Rio di Palazzo. OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-1729",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3371428, 45.4338563],
+            [12.3373949, 45.4333494],
+            [12.3391494, 45.4339482],
+            [12.3389051, 45.4340536],
+            [12.3390352, 45.4341518],
+            [12.3391271, 45.4342522],
+            [12.338916, 45.4347113],
+            [12.3379635, 45.4342613],
+            [12.3373728, 45.4339788],
+            [12.3371428, 45.4338563]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-piazza-ughi",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazza San Marco",
+          "it": "Piazza San Marco"
+        },
+        "note": {
+          "en": "Ughi shows the square ending at San Geminiano. The outline follows the old west closure, the two Procuratie fronts and the eastern opening. OpenStreetMap supplies the registration reference.",
+          "it": "Ughi mostra la piazza chiusa a ovest da San Geminiano. Il contorno segue la chiusura antica, i fronti delle due Procuratie e lo sbocco a est. OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "ughi-1729",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3381941, 45.4327177],
+            [12.3382567, 45.4325583],
+            [12.338736, 45.4326665],
+            [12.3392461, 45.4328388],
+            [12.3391835, 45.4329982],
+            [12.3387155, 45.4328307],
+            [12.3381941, 45.4327177]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-gardens-quay-1846",
+        "first": 2,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Royal Gardens waterfront",
+          "it": "Riva dei Giardini Reali"
+        },
+        "note": {
+          "en": "The 1846 plan shows the path between the Royal Gardens and the basin. Later plans support broad continuity, and OpenStreetMap supplies the fit reference.",
+          "it": "La pianta del 1846 mostra il percorso tra i Giardini Reali e il bacino. Le piante successive indicano una sostanziale continuità e OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-marco-iv",
+          "ettling-1863",
+          "wagner-debes-1886",
+          "baedeker-1913",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426653, 45.4304211],
+            [12.3426922, 45.4303158],
+            [12.342788, 45.4303329],
+            [12.3428571, 45.4304552],
+            [12.343236, 45.4304781],
+            [12.3436826, 45.4304267],
+            [12.3443275, 45.4302887],
+            [12.3450794, 45.4300924],
+            [12.3457746, 45.429895],
+            [12.3462026, 45.4296618],
+            [12.3462876, 45.4295728],
+            [12.3462956, 45.4294672],
+            [12.3464011, 45.4293937],
+            [12.3465205, 45.4294567],
+            [12.346511, 45.4295472],
+            [12.346267, 45.4297387],
+            [12.3458201, 45.4299715],
+            [12.3451249, 45.4301689],
+            [12.344373, 45.4303652],
+            [12.3437092, 45.4305029],
+            [12.3432626, 45.4305542],
+            [12.3428271, 45.4305302],
+            [12.3426653, 45.4304211]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-breakwater-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore breakwater",
+          "it": "Diga foranea di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The guide map depicts a detached harbor wall. The printed line gives the wall a schematic width. The ASVe sheet corroborates its presence and OpenStreetMap supplies control.",
+          "it": "La pianta raffigura una diga distaccata di larghezza schematica. La tavola dell’ASVe ne conferma la presenza e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3427984, 45.4296982],
+            [12.3426588, 45.4294383],
+            [12.3426495, 45.4293474],
+            [12.3428366, 45.4293361],
+            [12.3428146, 45.4293054],
+            [12.3430191, 45.4292794],
+            [12.3430144, 45.4292339],
+            [12.343123, 45.4291908],
+            [12.3432928, 45.4291943],
+            [12.3433556, 45.429256],
+            [12.3435207, 45.429214],
+            [12.343659, 45.4292773],
+            [12.3437265, 45.4293845],
+            [12.3436792, 45.4294743],
+            [12.3434967, 45.429531],
+            [12.3435438, 45.4296227],
+            [12.3432827, 45.4296476],
+            [12.3432416, 45.4297979],
+            [12.3430168, 45.4298084],
+            [12.3430044, 45.4296873],
+            [12.3427984, 45.4296982]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-church-1846",
+        "first": 2,
+        "last": 5,
+        "kind": "building",
+        "height": 20.49,
+        "label": {
+          "en": "Church of San Giorgio Maggiore",
+          "it": "Chiesa di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "Figure-ground trace from the 1846 city plan. Later guides and CISA document the same church. CTRN supplies a provisional eaves height and OpenStreetMap supplies control.",
+          "it": "Tracciato dalla pianta urbana del 1846. Le guide successive e il CISA documentano la stessa chiesa. Il CTRN fornisce l’altezza di gronda provvisoria e OpenStreetMap i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "palladio-church",
+          "ettling-1863",
+          "wagner-debes-1886",
+          "baedeker-1913",
+          "arpa-ctrn",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3429919, 45.4292829],
+            [12.3427456, 45.4291831],
+            [12.3424168, 45.4292822],
+            [12.3421121, 45.4290643],
+            [12.3422636, 45.4287046],
+            [12.3425044, 45.4284828],
+            [12.3426918, 45.4282901],
+            [12.3427913, 45.4279746],
+            [12.3429438, 45.4279929],
+            [12.34308, 45.4284038],
+            [12.3436494, 45.4282643],
+            [12.343797, 45.4284185],
+            [12.3437319, 45.4288858],
+            [12.3440312, 45.4296024],
+            [12.3437748, 45.4296728],
+            [12.3436714, 45.4294767],
+            [12.3436792, 45.4294743],
+            [12.3437265, 45.4293845],
+            [12.343659, 45.4292773],
+            [12.3435207, 45.429214],
+            [12.3433807, 45.4292496],
+            [12.3433527, 45.4292531],
+            [12.3432928, 45.4291943],
+            [12.343123, 45.4291908],
+            [12.3430144, 45.4292339],
+            [12.3430191, 45.4292794],
+            [12.3429919, 45.4292829]
+          ],
+          [
+            [12.3428123, 45.4287309],
+            [12.3425543, 45.4287861],
+            [12.342628, 45.4289539],
+            [12.3428859, 45.4288987],
+            [12.3428123, 45.4287309]
+          ],
+          [
+            [12.3433628, 45.428591],
+            [12.3431048, 45.4286462],
+            [12.3431832, 45.4288595],
+            [12.3434411, 45.4288042],
+            [12.3433628, 45.428591]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-cloisters-1846",
+        "first": 2,
+        "last": 3,
+        "kind": "block",
+        "height": 8.98,
+        "label": {
+          "en": "Monastery cloister wings",
+          "it": "Ali dei chiostri del monastero"
+        },
+        "note": {
+          "en": "The 1846 figure-ground supplies the two courtyard rings and the perimeter. ASVe and Ettling corroborate them, CTRN gives a representative wing height, and OpenStreetMap supplies control.",
+          "it": "La pianta del 1846 fornisce i due cortili e il perimetro. L’ASVe ed Ettling li confermano, il CTRN dà un’altezza indicativa per un’ala e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-giorgio-1841",
+          "ettling-1863",
+          "arpa-ctrn",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426922, 45.4303158],
+            [12.3426345, 45.4299367],
+            [12.342872, 45.429866],
+            [12.3438312, 45.4298553],
+            [12.3447278, 45.4296015],
+            [12.3461514, 45.4291619],
+            [12.3464011, 45.4293937],
+            [12.3462956, 45.4294672],
+            [12.3462876, 45.4295728],
+            [12.3462026, 45.4296618],
+            [12.3457746, 45.429895],
+            [12.3450794, 45.4300924],
+            [12.3443275, 45.4302887],
+            [12.3436826, 45.4304267],
+            [12.343236, 45.4304781],
+            [12.3428571, 45.4304552],
+            [12.342788, 45.4303329],
+            [12.3426922, 45.4303158]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-harbor-water-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio harbor water",
+          "it": "Specchio acqueo del porto di San Giorgio"
+        },
+        "note": {
+          "en": "The 1846 plan shows the Porto Franco basin. The polygon follows the mapped inner breakwater edge and quay with two short cuts across the entrances. The ASVe correction corroborates the enclosure and OpenStreetMap supplies control.",
+          "it": "La pianta del 1846 mostra il bacino del Porto Franco. Il poligono segue la faccia interna della diga e la riva, con due brevi chiusure delle imboccature. La rettifica ASVe conferma la configurazione e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426345, 45.4299367],
+            [12.3424199, 45.4293125],
+            [12.3420979, 45.4291094],
+            [12.3423318, 45.4282676],
+            [12.3426646, 45.4274732],
+            [12.3431272, 45.4261069],
+            [12.3433254, 45.4260203],
+            [12.344099, 45.4260361],
+            [12.3450729, 45.4267211],
+            [12.3454813, 45.4270318],
+            [12.3458889, 45.4278867],
+            [12.3461211, 45.4283147],
+            [12.346185, 45.4287544],
+            [12.3461514, 45.4291619],
+            [12.3447278, 45.4296015],
+            [12.3438312, 45.4298553],
+            [12.342872, 45.429866],
+            [12.3426345, 45.4299367]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The published plan supplies the shoreline shape. The ASVe correction documents the nineteenth-century harbor and OpenStreetMap supplies control.",
+          "it": "La pianta pubblicata fornisce il profilo della riva. La rettifica dell’ASVe documenta il porto ottocentesco e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3396574, 45.4342231],
+            [12.3395029, 45.4342015],
+            [12.3394904, 45.4341872],
+            [12.3393961, 45.4339999],
+            [12.3392862, 45.4339725],
+            [12.3392104, 45.4339027],
+            [12.3395417, 45.4332061],
+            [12.3391322, 45.4330984],
+            [12.3391772, 45.4329959],
+            [12.3391835, 45.4329982],
+            [12.3392461, 45.4328388],
+            [12.3402674, 45.4332063],
+            [12.340623, 45.4333571],
+            [12.3406549, 45.4334441],
+            [12.3405949, 45.4336606],
+            [12.3400006, 45.4334786],
+            [12.3396574, 45.4342231]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-molo-1846",
+        "first": 2,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazzetta and Molo",
+          "it": "Piazzetta e Molo"
+        },
+        "note": {
+          "en": "The 1846 plan supplies the open Piazzetta and Molo up to Rio di Palazzo. Later plans support broad continuity, and OpenStreetMap supplies the fit reference.",
+          "it": "La pianta del 1846 fornisce il contorno della Piazzetta e del Molo fino al Rio di Palazzo. Le piante successive indicano una sostanziale continuità e OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-marco-iv",
+          "ettling-1863",
+          "wagner-debes-1886",
+          "baedeker-1913",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3375713, 45.4340701],
+            [12.3377201, 45.4336554],
+            [12.3391826, 45.4339071],
+            [12.3389332, 45.4339466],
+            [12.3390605, 45.433984],
+            [12.3391421, 45.4339365],
+            [12.3393961, 45.4339999],
+            [12.3395034, 45.434213],
+            [12.3392808, 45.4345358],
+            [12.3396215, 45.4346659],
+            [12.3394004, 45.435023],
+            [12.3391844, 45.4348731],
+            [12.3388323, 45.4348023],
+            [12.3389739, 45.4345383],
+            [12.3382795, 45.4343031],
+            [12.3375713, 45.4340701]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-piazza-1846",
+        "first": 2,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazza San Marco",
+          "it": "Piazza San Marco"
+        },
+        "note": {
+          "en": "The 1846 plan depicts the square with its nineteenth-century west closure. Later plans support broad continuity, and OpenStreetMap supplies the fit reference.",
+          "it": "La pianta del 1846 raffigura la piazza con la sua chiusura occidentale ottocentesca. Le piante successive indicano una sostanziale continuità e OpenStreetMap fornisce i riferimenti per la registrazione."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "pianta-1846",
+          "asve-san-marco-iv",
+          "ettling-1863",
+          "wagner-debes-1886",
+          "baedeker-1913",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3429917, 45.4301753],
+            [12.3430441, 45.430104],
+            [12.3431437, 45.4301301],
+            [12.3431479, 45.4302383],
+            [12.3435533, 45.4302974],
+            [12.3442015, 45.4302596],
+            [12.3448635, 45.430131],
+            [12.3455237, 45.429879],
+            [12.3459893, 45.4295445],
+            [12.3461121, 45.4294193],
+            [12.3461056, 45.4293262],
+            [12.3462144, 45.4292918],
+            [12.3463048, 45.4293785],
+            [12.3461932, 45.4295665],
+            [12.3455937, 45.4299635],
+            [12.3449131, 45.4302132],
+            [12.344233, 45.4303246],
+            [12.343544, 45.430358],
+            [12.3430979, 45.4302944],
+            [12.3429917, 45.4301753]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-breakwater-1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore breakwater",
+          "it": "Diga foranea di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The guide map depicts a detached harbor wall. The printed line gives the wall a schematic width. The ASVe sheet corroborates its presence and OpenStreetMap supplies control.",
+          "it": "La pianta raffigura una diga distaccata di larghezza schematica. La tavola dell’ASVe ne conferma la presenza e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ettling-1863",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426345, 45.4299367],
+            [12.3420979, 45.4291094],
+            [12.3423086, 45.4284089],
+            [12.3425527, 45.4278966],
+            [12.3430058, 45.4272376],
+            [12.3433884, 45.4266326],
+            [12.3436936, 45.4261269],
+            [12.3439294, 45.4260754],
+            [12.3443983, 45.426126],
+            [12.345136, 45.4271289],
+            [12.3456304, 45.42769],
+            [12.3459344, 45.4282768],
+            [12.346042, 45.4286577],
+            [12.3461022, 45.4289412],
+            [12.3461514, 45.4291619],
+            [12.343108, 45.429957],
+            [12.3429542, 45.4298789],
+            [12.3426345, 45.4299367]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The published plan supplies the shoreline shape. The ASVe correction documents the nineteenth-century harbor and OpenStreetMap supplies control.",
+          "it": "La pianta pubblicata fornisce il profilo della riva. La rettifica dell’ASVe documenta il porto ottocentesco e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ettling-1863",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3431292, 45.4301376],
+            [12.3431257, 45.4300854],
+            [12.3435944, 45.4301982],
+            [12.3441176, 45.4302274],
+            [12.3446741, 45.4301544],
+            [12.3453041, 45.4299814],
+            [12.3458276, 45.4297159],
+            [12.3463264, 45.4293797],
+            [12.3464081, 45.4294015],
+            [12.3464116, 45.4294537],
+            [12.3458726, 45.4297877],
+            [12.345349, 45.4300533],
+            [12.344719, 45.4302262],
+            [12.3441424, 45.4302981],
+            [12.343599, 45.4302678],
+            [12.3431292, 45.4301376]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-breakwater-1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore breakwater",
+          "it": "Diga foranea di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The guide map depicts a detached harbor wall. The printed line gives the wall a schematic width. The ASVe sheet corroborates its presence and OpenStreetMap supplies control.",
+          "it": "La pianta raffigura una diga distaccata di larghezza schematica. La tavola dell’ASVe ne conferma la presenza e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "wagner-debes-1886",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426345, 45.4299367],
+            [12.3420979, 45.4291094],
+            [12.3424771, 45.4275878],
+            [12.3431419, 45.4258393],
+            [12.3439681, 45.4259027],
+            [12.3451283, 45.4270594],
+            [12.3458338, 45.4283121],
+            [12.345888, 45.4285232],
+            [12.3455672, 45.4285226],
+            [12.3456284, 45.4288381],
+            [12.3460108, 45.4288594],
+            [12.3461514, 45.4291619],
+            [12.34314, 45.4299995],
+            [12.3430927, 45.4298929],
+            [12.3426345, 45.4299367]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The published plan supplies the shoreline shape. The ASVe correction documents the nineteenth-century harbor and OpenStreetMap supplies control.",
+          "it": "La pianta pubblicata fornisce il profilo della riva. La rettifica dell’ASVe documenta il porto ottocentesco e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "wagner-debes-1886",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3430207, 45.4301624],
+            [12.3430179, 45.4300481],
+            [12.3431263, 45.430031],
+            [12.3431835, 45.4301481],
+            [12.3433769, 45.4302724],
+            [12.3437031, 45.4302667],
+            [12.3449202, 45.4299879],
+            [12.3460551, 45.429682],
+            [12.3461341, 45.429572],
+            [12.346078, 45.4295006],
+            [12.3461297, 45.4293891],
+            [12.3462658, 45.4293962],
+            [12.346323, 45.4295134],
+            [12.3461385, 45.4297549],
+            [12.3449769, 45.4300822],
+            [12.343732, 45.4303367],
+            [12.3433513, 45.4303396],
+            [12.3430207, 45.4301624]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-breakwater-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore breakwater",
+          "it": "Diga foranea di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The guide map depicts a detached harbor wall. The printed line gives the wall a schematic width. The ASVe sheet corroborates its presence and OpenStreetMap supplies control.",
+          "it": "La pianta raffigura una diga distaccata di larghezza schematica. La tavola dell’ASVe ne conferma la presenza e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426345, 45.4299367],
+            [12.3420979, 45.4291094],
+            [12.3421697, 45.4287022],
+            [12.3426079, 45.4276976],
+            [12.3432796, 45.4262258],
+            [12.3441782, 45.4262728],
+            [12.3450921, 45.4269601],
+            [12.345576, 45.4278531],
+            [12.3459764, 45.4286732],
+            [12.3461514, 45.4291619],
+            [12.3433686, 45.4299295],
+            [12.343068, 45.4298681],
+            [12.3426345, 45.4299367]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The published plan supplies the shoreline shape. The ASVe correction documents the nineteenth-century harbor and OpenStreetMap supplies control.",
+          "it": "La pianta pubblicata fornisce il profilo della riva. La rettifica dell’ASVe documenta il porto ottocentesco e OpenStreetMap fornisce i riferimenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "baedeker-1913",
+          "asve-san-giorgio-1841",
+          "osm-control"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3426247, 45.4300215],
+            [12.3417664, 45.4291783],
+            [12.3421097, 45.4282145],
+            [12.3427963, 45.4273712],
+            [12.343483, 45.4262869],
+            [12.3445129, 45.4260459],
+            [12.3455429, 45.4265279],
+            [12.3455429, 45.4272507],
+            [12.3460579, 45.428094],
+            [12.3465729, 45.4289373],
+            [12.3462296, 45.4294192],
+            [12.3450279, 45.4299011],
+            [12.3436546, 45.4302625],
+            [12.3426247, 45.4300215]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-landsat",
+        "first": 6,
+        "last": 6,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "Approximate land envelope read from 30 m Landsat. The August 1996 orthophoto confirms an island with a sheltered quay and east marina at finer scale. The satellite envelope merges those details.",
+          "it": "Ingombro approssimativo della terraferma letto da Landsat a 30 m. L’ortofoto dell’agosto 1996 conferma a scala più fine un’isola con riva riparata e darsena orientale. Il contorno satellitare ingloba questi dettagli."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "landsat-1997",
+          "ortho-1996"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3431813, 45.4295853],
+            [12.3428775, 45.4296621],
+            [12.3428405, 45.4295884],
+            [12.3428169, 45.4295945],
+            [12.3427379, 45.4294372],
+            [12.3427624, 45.429431],
+            [12.3427299, 45.4293671],
+            [12.3430337, 45.42929],
+            [12.3430277, 45.429278],
+            [12.3430381, 45.4292754],
+            [12.3430367, 45.4292733],
+            [12.343033, 45.4292517],
+            [12.3430396, 45.4292304],
+            [12.3430557, 45.4292118],
+            [12.3430793, 45.429198],
+            [12.3431085, 45.4291901],
+            [12.3431395, 45.4291894],
+            [12.3431692, 45.4291958],
+            [12.3431943, 45.4292084],
+            [12.3432123, 45.4292263],
+            [12.3432146, 45.429231],
+            [12.3432243, 45.4292288],
+            [12.34323, 45.4292402],
+            [12.3433165, 45.4292181],
+            [12.3432895, 45.4291675],
+            [12.3432828, 45.4291696],
+            [12.3432742, 45.4291532],
+            [12.3435891, 45.4290722],
+            [12.343599, 45.4290909],
+            [12.343606, 45.4290891],
+            [12.3436525, 45.4291841],
+            [12.3435819, 45.4292022],
+            [12.343528, 45.429216],
+            [12.3435391, 45.4292401],
+            [12.3437189, 45.429195],
+            [12.3437274, 45.4292116],
+            [12.3437555, 45.4292083],
+            [12.343784, 45.4292113],
+            [12.3438084, 45.4292196],
+            [12.3438278, 45.4292318],
+            [12.3438414, 45.4292469],
+            [12.3438493, 45.4292675],
+            [12.3438494, 45.4292798],
+            [12.3438463, 45.429292],
+            [12.3438348, 45.4293099],
+            [12.343818, 45.4293236],
+            [12.3437983, 45.429333],
+            [12.34379, 45.4293344],
+            [12.3437975, 45.4293491],
+            [12.3438373, 45.4294289],
+            [12.3438508, 45.4294268],
+            [12.343885, 45.4295123],
+            [12.3437884, 45.4295312],
+            [12.3438044, 45.4295634],
+            [12.3436522, 45.4296007],
+            [12.3435571, 45.4294107],
+            [12.3434565, 45.4294357],
+            [12.3434914, 45.4295063],
+            [12.3433784, 45.4295354],
+            [12.343383, 45.4295454],
+            [12.3433721, 45.4295481],
+            [12.3433772, 45.4295607],
+            [12.3433757, 45.4295825],
+            [12.3433642, 45.4296027],
+            [12.343344, 45.4296192],
+            [12.3433173, 45.4296302],
+            [12.3432869, 45.4296345],
+            [12.3432561, 45.4296316],
+            [12.3432283, 45.4296219],
+            [12.3432066, 45.4296064],
+            [12.3431968, 45.4295921],
+            [12.3431864, 45.4295947],
+            [12.3431813, 45.4295853]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-church-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 20.49,
+        "label": {
+          "en": "Church of San Giorgio Maggiore",
+          "it": "Chiesa di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "OpenStreetMap supplies the footprint. CTRN reports 20.49 m for a main-body polygon. The dome and bell tower are separate vertical forms.",
+          "it": "OpenStreetMap fornisce la pianta. Il CTRN riporta 20,49 m per un poligono del corpo principale. La cupola e il campanile sono volumi distinti."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-church",
+          "arpa-ctrn",
+          "palladio-church"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3420979, 45.4291094],
+            [12.342192, 45.4288649],
+            [12.3422338, 45.4287538],
+            [12.3423999, 45.4282597],
+            [12.3424095, 45.4282615],
+            [12.3424318, 45.4282121],
+            [12.3424581, 45.4281664],
+            [12.3425454, 45.4280241],
+            [12.34263, 45.4278808],
+            [12.3426344, 45.4278825],
+            [12.3428795, 45.4274779],
+            [12.3439591, 45.4257506],
+            [12.3439841, 45.4257268],
+            [12.34401, 45.4257176],
+            [12.3440401, 45.425715],
+            [12.3453676, 45.4259651],
+            [12.3453897, 45.4259824],
+            [12.3455355, 45.4263932],
+            [12.3458618, 45.4273199],
+            [12.3458707, 45.4273542],
+            [12.3458715, 45.4273847],
+            [12.3458771, 45.4274209],
+            [12.3458724, 45.4274493],
+            [12.3458618, 45.4274969],
+            [12.3458161, 45.4275565],
+            [12.3457712, 45.4275939],
+            [12.3457622, 45.4275995],
+            [12.3457264, 45.4276224],
+            [12.3456915, 45.4276439],
+            [12.3456528, 45.4276567],
+            [12.3456653, 45.4276882],
+            [12.3456144, 45.427701],
+            [12.3455569, 45.4275885],
+            [12.3448932, 45.4277557],
+            [12.3450598, 45.4280812],
+            [12.3457272, 45.427913],
+            [12.3456644, 45.4277903],
+            [12.3457115, 45.4277784],
+            [12.3457246, 45.4278134],
+            [12.3457607, 45.4278129],
+            [12.3458148, 45.4278159],
+            [12.3458763, 45.4278255],
+            [12.3459358, 45.4278435],
+            [12.3459824, 45.4278856],
+            [12.3460365, 45.4279364],
+            [12.346296, 45.4284439],
+            [12.346325, 45.4284979],
+            [12.3460722, 45.428565],
+            [12.3460246, 45.4288599],
+            [12.3460629, 45.4289199],
+            [12.346194, 45.4291507],
+            [12.3462246, 45.4291679],
+            [12.3462195, 45.4291984],
+            [12.3461769, 45.4292097],
+            [12.3461463, 45.4291925],
+            [12.3461514, 45.4291619],
+            [12.3443469, 45.4296502],
+            [12.3443543, 45.4296654],
+            [12.3430786, 45.4299592],
+            [12.3431078, 45.4299775],
+            [12.3431006, 45.430008],
+            [12.3430568, 45.4300177],
+            [12.3430275, 45.4299995],
+            [12.3430347, 45.429969],
+            [12.3430038, 45.4299041],
+            [12.3429522, 45.4298861],
+            [12.3427779, 45.4299257],
+            [12.3427564, 45.4299274],
+            [12.3427539, 45.4299104],
+            [12.3426981, 45.429915],
+            [12.3427017, 45.4299316],
+            [12.3426345, 45.4299367],
+            [12.342511, 45.4297232],
+            [12.342525, 45.4297081],
+            [12.3424189, 45.4295035],
+            [12.342392, 45.4294972],
+            [12.3423699, 45.4294658],
+            [12.3423427, 45.4294707],
+            [12.3423392, 45.429463],
+            [12.3423105, 45.4293992],
+            [12.3422966, 45.4293778],
+            [12.3420979, 45.4291094]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-giorgio-island-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Giorgio Maggiore island",
+          "it": "Isola di San Giorgio Maggiore"
+        },
+        "note": {
+          "en": "The mapped outline comes from OpenStreetMap. The feature is a candidate at mapped precision.",
+          "it": "Il contorno proviene da OpenStreetMap. La geometria proposta mantiene la precisione della mappa."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-island"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3390973, 45.4330859],
+            [12.3391086, 45.433064],
+            [12.3391177, 45.4330482],
+            [12.3391744, 45.4330647],
+            [12.3391878, 45.4330421],
+            [12.3392011, 45.4330195],
+            [12.3391454, 45.4330034],
+            [12.3391759, 45.4329509],
+            [12.3392303, 45.4329669],
+            [12.3392243, 45.432977],
+            [12.3392348, 45.4329796],
+            [12.3392621, 45.4329872],
+            [12.339321, 45.4330035],
+            [12.3393284, 45.4329905],
+            [12.3393746, 45.4330031],
+            [12.3393879, 45.4330068],
+            [12.3393808, 45.43302],
+            [12.3394944, 45.4330515],
+            [12.3395019, 45.433038],
+            [12.3395355, 45.4330472],
+            [12.3395456, 45.4330499],
+            [12.3395582, 45.4330534],
+            [12.3395512, 45.4330673],
+            [12.3396778, 45.4331024],
+            [12.3396859, 45.4330883],
+            [12.339713, 45.4330953],
+            [12.3397259, 45.4330986],
+            [12.339775, 45.4331111],
+            [12.3397871, 45.4331142],
+            [12.3398363, 45.4331267],
+            [12.33985, 45.4331302],
+            [12.3399017, 45.4331434],
+            [12.339994, 45.4331669],
+            [12.3399858, 45.4331829],
+            [12.3400118, 45.4331895],
+            [12.3401172, 45.4332177],
+            [12.3401307, 45.4332213],
+            [12.3401797, 45.4332342],
+            [12.340192, 45.4332376],
+            [12.3402462, 45.433252],
+            [12.3404451, 45.4333047],
+            [12.3404604, 45.4333088],
+            [12.3405559, 45.4333341],
+            [12.340617, 45.4333503],
+            [12.3407368, 45.4333816],
+            [12.3407508, 45.4333853],
+            [12.340918, 45.4334302],
+            [12.340932, 45.4334339],
+            [12.3409543, 45.4334398],
+            [12.3409658, 45.4334494],
+            [12.340975, 45.4334631],
+            [12.3409755, 45.4334778],
+            [12.3409582, 45.4335237],
+            [12.3409463, 45.4335529],
+            [12.340964, 45.4335565],
+            [12.3409435, 45.4336059],
+            [12.3407956, 45.4335761],
+            [12.3407845, 45.4336101],
+            [12.340774, 45.4336348],
+            [12.3409165, 45.4336671],
+            [12.3409234, 45.4336819],
+            [12.3407538, 45.4336483],
+            [12.3404742, 45.4335927],
+            [12.3400479, 45.4335079],
+            [12.340016, 45.4335016],
+            [12.3400403, 45.4334325],
+            [12.3400678, 45.4333545],
+            [12.3397894, 45.4332784],
+            [12.3395999, 45.4332266],
+            [12.3395802, 45.4332212],
+            [12.3395388, 45.4332098],
+            [12.3394338, 45.4331807],
+            [12.3394137, 45.4331754],
+            [12.3390973, 45.4330859]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-molo-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Molo",
+          "it": "Molo"
+        },
+        "note": {
+          "en": "The mapped outline comes from OpenStreetMap. The feature is a candidate at mapped precision.",
+          "it": "Il contorno proviene da OpenStreetMap. La geometria proposta mantiene la precisione della mappa."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-molo"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3391488, 45.4339142],
+            [12.3391894, 45.4339249],
+            [12.33917, 45.4339588],
+            [12.3391514, 45.4339913],
+            [12.3391464, 45.434001],
+            [12.338997, 45.4339639],
+            [12.3389421, 45.4340712],
+            [12.3389951, 45.4340844],
+            [12.3389922, 45.4340901],
+            [12.3390124, 45.434095],
+            [12.3390152, 45.4340894],
+            [12.3390916, 45.4341083],
+            [12.3390863, 45.4341188],
+            [12.3391532, 45.4341346],
+            [12.3392093, 45.4341479],
+            [12.3391914, 45.4341794],
+            [12.3392776, 45.4342052],
+            [12.3394265, 45.4342488],
+            [12.3394204, 45.4342654],
+            [12.339397, 45.4343217],
+            [12.3393933, 45.4343316],
+            [12.3393679, 45.4343886],
+            [12.3393596, 45.4344086],
+            [12.3393201, 45.4344949],
+            [12.3393105, 45.4345161],
+            [12.3392861, 45.4345713],
+            [12.3392814, 45.4345805],
+            [12.3392547, 45.4346415],
+            [12.3392458, 45.4346595],
+            [12.3392388, 45.4346752],
+            [12.3392698, 45.4346823],
+            [12.3392883, 45.4346861],
+            [12.3393632, 45.4347032],
+            [12.3393833, 45.4347077],
+            [12.3394446, 45.4347215],
+            [12.3394621, 45.4347251],
+            [12.3395196, 45.4347383],
+            [12.3395399, 45.4347426],
+            [12.3396224, 45.4347614],
+            [12.3396476, 45.4347672],
+            [12.3396342, 45.4348055],
+            [12.3396297, 45.4348094],
+            [12.3396968, 45.4348226],
+            [12.3396882, 45.4348433],
+            [12.3397154, 45.4348494],
+            [12.339721, 45.4348342],
+            [12.3397297, 45.4348358],
+            [12.3397874, 45.4348479],
+            [12.339833, 45.4348574],
+            [12.3398409, 45.4348592],
+            [12.3398347, 45.4348736],
+            [12.3398596, 45.4348788],
+            [12.3398511, 45.4348939],
+            [12.3398454, 45.434904],
+            [12.3398303, 45.4349304],
+            [12.3398038, 45.4349768],
+            [12.339765, 45.4350448],
+            [12.3397565, 45.4350597],
+            [12.3397481, 45.435073],
+            [12.3397397, 45.4350862],
+            [12.3396995, 45.4350752],
+            [12.3396752, 45.4350685],
+            [12.3396593, 45.4350641],
+            [12.33967, 45.4350461],
+            [12.3396454, 45.4350377],
+            [12.3396184, 45.4350376],
+            [12.3395961, 45.435021],
+            [12.3395898, 45.4350146],
+            [12.3395793, 45.4350039],
+            [12.3395607, 45.4349973],
+            [12.3395234, 45.4349842],
+            [12.3395352, 45.4349679],
+            [12.3395121, 45.4349596],
+            [12.3395006, 45.4349542],
+            [12.339498, 45.4349593],
+            [12.339486, 45.4349545],
+            [12.3394739, 45.4349497],
+            [12.3394762, 45.4349471],
+            [12.3394649, 45.4349425],
+            [12.3394625, 45.4349458],
+            [12.3394373, 45.4349364],
+            [12.3394397, 45.4349335],
+            [12.3394278, 45.4349289],
+            [12.3394257, 45.4349322],
+            [12.3394147, 45.4349278],
+            [12.3394036, 45.4349233],
+            [12.3394062, 45.4349198],
+            [12.3393945, 45.4349152],
+            [12.3393887, 45.4349176],
+            [12.339349, 45.4349021],
+            [12.3392695, 45.4348711],
+            [12.3392577, 45.4348662],
+            [12.3392431, 45.4348606],
+            [12.3391886, 45.4348357],
+            [12.3391682, 45.4348264],
+            [12.3391308, 45.4348092],
+            [12.3391146, 45.4348018],
+            [12.3390933, 45.4347921],
+            [12.3390905, 45.4347761],
+            [12.339087, 45.4347577],
+            [12.3390775, 45.4347533],
+            [12.3390764, 45.4347544],
+            [12.3390262, 45.434733],
+            [12.339023, 45.4347316],
+            [12.339018, 45.4347294],
+            [12.3390015, 45.4347224],
+            [12.339003, 45.4347208],
+            [12.3389925, 45.4347165],
+            [12.3389913, 45.4347179],
+            [12.3389664, 45.4347073],
+            [12.3389624, 45.4347056],
+            [12.3389424, 45.434697],
+            [12.3389434, 45.4346957],
+            [12.3389345, 45.4346919],
+            [12.3389333, 45.4346932],
+            [12.3388376, 45.4346535],
+            [12.3380113, 45.4342958],
+            [12.3377061, 45.4341666],
+            [12.3375081, 45.434078],
+            [12.3373134, 45.4339937],
+            [12.337154, 45.4339246],
+            [12.3373113, 45.4336121],
+            [12.33732, 45.4336014],
+            [12.337323, 45.433602],
+            [12.3373262, 45.4336003],
+            [12.3373273, 45.4335976],
+            [12.337326, 45.4335955],
+            [12.3373242, 45.4335945],
+            [12.3373367, 45.4335706],
+            [12.3373394, 45.4335706],
+            [12.337342, 45.43357],
+            [12.3373431, 45.4335681],
+            [12.3373427, 45.4335661],
+            [12.3373396, 45.4335643],
+            [12.3374077, 45.433436],
+            [12.3374368, 45.4334406],
+            [12.337661, 45.4335019],
+            [12.3378836, 45.4335671],
+            [12.3381111, 45.4336298],
+            [12.3384757, 45.4337302],
+            [12.3390344, 45.4338842],
+            [12.3391488, 45.4339142]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-piazza-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazza San Marco",
+          "it": "Piazza San Marco"
+        },
+        "note": {
+          "en": "The mapped outline comes from OpenStreetMap. The feature is a candidate at mapped precision.",
+          "it": "Il contorno proviene da OpenStreetMap. La geometria proposta mantiene la precisione della mappa."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-piazza"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3392473, 45.4340728],
+            [12.3392738, 45.4340204],
+            [12.3392175, 45.434007],
+            [12.3391514, 45.4339913],
+            [12.33917, 45.4339588],
+            [12.3391894, 45.4339249],
+            [12.3392029, 45.4339006],
+            [12.3395299, 45.4333118],
+            [12.3395583, 45.4332606],
+            [12.3395802, 45.4332212],
+            [12.3395999, 45.4332266],
+            [12.3397894, 45.4332784],
+            [12.3400678, 45.4333545],
+            [12.3400403, 45.4334325],
+            [12.340016, 45.4335016],
+            [12.3400116, 45.4335116],
+            [12.3399725, 45.4335998],
+            [12.3397778, 45.4340992],
+            [12.3397499, 45.4341703],
+            [12.3397828, 45.4341775],
+            [12.3398173, 45.4341842],
+            [12.3398044, 45.4342168],
+            [12.3397938, 45.4342436],
+            [12.3397202, 45.4342293],
+            [12.3397072, 45.4342617],
+            [12.339692, 45.4342995],
+            [12.3396718, 45.4342954],
+            [12.3396732, 45.4342923],
+            [12.3396447, 45.4342864],
+            [12.3395861, 45.4342768],
+            [12.339458, 45.4342515],
+            [12.3394565, 45.4342546],
+            [12.3394265, 45.4342488],
+            [12.3392776, 45.4342052],
+            [12.3391914, 45.4341794],
+            [12.3392093, 45.4341479],
+            [12.3392362, 45.4340947],
+            [12.3392489, 45.4340979],
+            [12.3392548, 45.4340863],
+            [12.33926, 45.434076],
+            [12.3392473, 45.4340728]
+          ],
+          [
+            [12.3396407, 45.4333101],
+            [12.3396709, 45.4333103],
+            [12.3396925, 45.4332955],
+            [12.3396928, 45.4332743],
+            [12.3396717, 45.4332591],
+            [12.3396414, 45.4332589],
+            [12.3396199, 45.4332737],
+            [12.3396195, 45.4332949],
+            [12.3396407, 45.4333101]
+          ],
+          [
+            [12.3398939, 45.4333749],
+            [12.3399241, 45.4333751],
+            [12.3399457, 45.4333603],
+            [12.339946, 45.4333391],
+            [12.3399249, 45.433324],
+            [12.3398947, 45.4333237],
+            [12.3398731, 45.4333386],
+            [12.3398728, 45.4333598],
+            [12.3398939, 45.4333749]
+          ],
+          [
+            [12.3395986, 45.434221],
+            [12.3396009, 45.4342139],
+            [12.3395907, 45.4342122],
+            [12.3395884, 45.4342193],
+            [12.3395986, 45.434221]
+          ],
+          [
+            [12.339657, 45.4342317],
+            [12.3396594, 45.4342246],
+            [12.3396491, 45.4342229],
+            [12.3396468, 45.43423],
+            [12.339657, 45.4342317]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-piazzetta-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazzetta",
+          "it": "Piazzetta"
+        },
+        "note": {
+          "en": "The mapped outline comes from OpenStreetMap. The feature is a candidate at mapped precision.",
+          "it": "Il contorno proviene da OpenStreetMap. La geometria proposta mantiene la precisione della mappa."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "C",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-piazzetta"
+        ]
+      }
+    }
+  ]
+}

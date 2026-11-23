@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Box3, Raycaster, Vector3 } from 'three'
 import surveys from '../data/surveys.json' with { type: 'json' }
-import { landmarkModels } from '../src/city-landmarks.js'
+import { landmarkDefinitions, landmarkModels } from '../src/city-landmarks.js'
 
 function models(era) {
   return Object.fromEntries(landmarkModels(era).map(({ id, model }) => [id, model]))
@@ -76,4 +76,85 @@ test('Fondaco roof distinguishes an inferred predecessor, open court and later g
   assert.ok(portico.intersectObject(rebuilt)[0].point.y < 20)
   const pier = new Raycaster(new Vector3(2.44, 30, 2), new Vector3(0, -1, 0))
   assert.ok(pier.intersectObject(rebuilt)[0].point.y > 23)
+})
+
+test('the early Rialto shops occupy the fixed ramps and leave the lifting span clear', () => {
+  const bridge = models('1500')['ponte-di-rialto']
+  const down = (x,y) => new Raycaster(new Vector3(x,y,16), new Vector3(0,0,-1)).intersectObject(bridge)
+  for (const x of [-12, 12]) for (const y of [-2.65,2.65]) {
+    const roof = down(x,y)[0].point.z
+    assert.ok(roof > down(x,0)[0].point.z + 2.6)
+  }
+  assert.deepEqual(down(0,0), [])
+})
+
+test('overview meshes retain every landmark silhouette with fewer triangles', () => {
+  for (const era of ['1500', 'today']) {
+    let totalDetail = 0, totalOverview = 0
+    for (const site of landmarkDefinitions(era)) {
+      const detailed = site.build(false), overview = site.build(true)
+      const vertices = model => model.children.reduce((sum, part) => sum + part.geometry.attributes.position.count, 0)
+      totalDetail += vertices(detailed)
+      totalOverview += vertices(overview)
+      assert.ok(vertices(overview) > 0 && vertices(overview) <= vertices(detailed), site.id)
+      const bounds = new Box3().setFromObject(overview)
+      assert.ok(bounds.max.z > 1 && bounds.min.z < 0.001, site.id)
+    }
+    assert.ok(totalOverview < totalDetail)
+  }
+})
+
+test('Accademia retains both arch ribs across the crown at both detail levels', () => {
+  const bridge = landmarkDefinitions('today').find(site => site.id === 'ponte-dell-accademia')
+  for (const overview of [false,true]) {
+    const model = bridge.build(overview)
+    for (const x of [-8,1,8]) {
+      const z = 0.7 + 5.65 * (1 - (x / 26) ** 2)
+      const ray = new Raycaster(new Vector3(x,-10,z), new Vector3(0,1,0))
+      const hits = ray.intersectObject(model)
+      assert.ok(hits.some(hit => hit.point.y < -1.7) && hits.some(hit => hit.point.y > 1.7))
+    }
+  }
+})
+
+test('Guglie shows four timber pile rows and a distinct central section in 1500', () => {
+  const bridge = models('1500')['ponte-delle-guglie']
+  const across = x => new Raycaster(new Vector3(x, -5, 0.15), new Vector3(0, 1, 0)).intersectObject(bridge)
+  const surface = x => new Raycaster(new Vector3(x, 0, 12), new Vector3(0, 0, -1)).intersectObject(bridge)[0].point.z
+
+  for (const x of [-10, -5.3, 5.3, 10]) {
+    const hits = across(x).map(({ point }) => point.y)
+    assert.ok(hits.some(y => y < -1) && hits.some(y => Math.abs(y) < 0.4) && hits.some(y => y > 1))
+  }
+  for (const x of [-7, 0, 7]) assert.deepEqual(across(x), [])
+  assert.ok(surface(0) > surface(-3) && surface(0) > surface(3))
+})
+
+test('the 1987 Guglie ramps exchange sides at the crown', () => {
+  const definition = era => landmarkDefinitions(era).find(({ id }) => id === 'ponte-delle-guglie')
+  const surface = (bridge, x, y) =>
+    new Raycaster(new Vector3(x, y, 12), new Vector3(0, 0, -1)).intersectObject(bridge)[0].point.z
+  for (const overview of [false, true]) {
+    const historical = definition('1913').build(overview)
+    assert.ok(Math.abs(surface(historical, -8, 1.8) - surface(historical, -8, -1.8)) < 1e-9)
+
+    for (const era of ['1997', 'today']) {
+      const bridge = definition(era).build(overview)
+      for (const x of [6.4, 8, 10]) {
+        assert.ok(surface(bridge, -x, 1.8) < surface(bridge, -x, -1.8))
+        assert.ok(surface(bridge, x, -1.8) < surface(bridge, x, 1.8))
+      }
+    }
+  }
+})
+
+test('the rebuilt tower and Salute lantern retain their documented heights at both detail levels', () => {
+  for (const overview of [false,true]) {
+    const site = id => landmarkDefinitions('today').find(feature => feature.id === id).build(overview)
+    const tower = new Box3().setFromObject(site('campanile-di-san-marco'))
+    assert.ok(Math.abs(tower.max.z - 98.6) < 0.01)
+    const lead = site('santa-maria-della-salute').children.find(mesh => mesh.material.name === 'landmark-lead')
+    const cap = new Box3().setFromObject(lead)
+    assert.ok(Math.abs(cap.max.z - 33.35 - 71 * 0.347735) < 0.01)
+  }
 })

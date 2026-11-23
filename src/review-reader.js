@@ -1,0 +1,125 @@
+import { escape as h } from './template.js'
+import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
+import { cadastre1808 } from './cadastre-1808.js'
+import { gradeColors } from './review-style.js'
+import { reviewRoute } from './review-cameras.js'
+import { releasePath } from './release-path.js'
+
+const words = {
+  en: {
+    tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
+    traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
+    sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    overview: 'District overview', boundaryView: 'View across the boundary',
+    inventory: 'Download the 56 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
+    tracedArea: 'Provisional tracings within the modern district', uncoveredArea: 'Area without a period tracing',
+    noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
+    title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
+    attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
+    grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades', gradingNote: 'A requires a measurement for the edition or its nearest bracketing dates. B applies to an attribute visible in a dated plan, view or photograph.',
+    lead: 'Primary record or independent corroboration needed', depiction: 'Period depiction', contemporary: 'Contemporary written record',
+    coordinateSource: 'Coordinate source', sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
+    approvals: 'Specialist review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
+    route: 'Follow the Grand Canal and lagoon', go: 'Go to view', record: 'Feature record',
+    measured: 'The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric. The survey date of this building and continuity to this edition remain uncertain.',
+    inspector: 'Select a parcel to read its record. The 1808 survey is visible at zoom 14 and closer.',
+    evidence: 'Inspect a building or water feature on the map for its record.',
+    candidate: 'Sources awaiting verification', survey: 'Values from the regional survey in metres (base / eaves / height)',
+    parcel: 'Parcel', benchmarks: 'Rooftop orbit benchmark', dense: 'Dense landmark · Rialto',
+    boundary: 'District boundary · Accademia', running: 'Measuring the orbit…', interrupted: 'The orbit was interrupted.',
+    reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
+  },
+  it: {
+    tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
+    traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
+    sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
+    inventory: 'Scarica le 56 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
+    tracedArea: 'Tracciati provvisori entro i confini attuali della zona', uncoveredArea: 'Area priva di tracciati storici',
+    noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
+    title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto napoleonico del 1808 (particelle)',
+    attrs: ['Posizione', 'Sagoma in pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
+    grades: ['Misurato', 'Raffigurato', 'Inferito', 'Segnaposto'], legend: 'Gradi di riscontro', gradingNote: 'A richiede una misura riferibile all’edizione o ai rilievi più vicini prima e dopo la sua data. B indica un attributo visibile in una pianta, una veduta o una fotografia datata.',
+    lead: 'Serve una fonte primaria o una conferma indipendente', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
+    coordinateSource: 'Fonte delle coordinate', sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
+    approvals: 'Revisione specialistica', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
+    route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
+    measured: 'L’atlante riusa sagome in pianta e quote di gronda del rilievo regionale dove coincidono con il costruito cartografato. Restano da verificare la data del rilievo del singolo edificio e la sua corrispondenza allo stato dell’edizione.',
+    inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
+    evidence: 'Seleziona un edificio o un elemento idrografico sulla mappa per leggerne la scheda.',
+    candidate: 'Fonti da verificare', survey: 'Valori del rilievo regionale in metri (quota al piede / quota di gronda / altezza relativa)',
+    parcel: 'Particella', benchmarks: 'Misura dell’orbita sui tetti', dense: 'Area monumentale · Rialto',
+    boundary: 'Confine tra sestieri · Accademia', running: 'Misurazione dell’orbita…', interrupted: 'Misurazione interrotta.',
+    reported: 'Fotogrammi al secondo', timings: 'Tempo per fotogramma in millisecondi (mediana / p95 / massimo)', raw: 'Dati della misurazione',
+  },
+}
+export const reviewWords = locale => words[locale]
+
+function sourceLinks(ids, locale) {
+  return ids.map(id => {
+    const s = evidenceSources[id]
+    return `<li><a href="${h(s.url)}" target="_blank" rel="noopener">${h(s.title[locale])}</a> · ${h(s.rights[locale])}</li>`
+  }).join('')
+}
+
+export function gradeLegend(locale) {
+  return Object.entries(gradeColors).map(([grade, color], index) =>
+    `<span class="grade-key"><i style="background:${color}" aria-hidden="true"></i>${grade} · ${h(words[locale].grades[index])}</span>`).join('')
+}
+
+export function attributeName(attribute, locale) {
+  return words[locale].attrs[evidenceAttributes.indexOf(attribute)]
+}
+
+export function cadastreCredit() {
+  return `<a href="${cadastre1808.doi}">${h(cadastre1808.credit)}</a> · <a href="${cadastre1808.license}">CC BY 4.0</a>`
+}
+
+export function featureCard(eraId, featureId, locale, properties = {}) {
+  const t = words[locale]
+  const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
+  const measured = Boolean(properties.height_source_id)
+  if (!f) return ''
+  return `<h3>${h(f.form[locale])}</h3>
+    <p>${h(measured ? t.measured : f.note[locale])}</p>
+    <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
+    ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
+    <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
+      const grade = attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade
+      const regional = measured && ['height','position','footprint'].includes(attr)
+      const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
+    }).join('')}</dl>
+    ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
+      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
+    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`
+}
+
+export function reviewPanel(era, place, places, inspection, locale) {
+  const t = words[locale]
+  const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
+  const rows = coverageRows.filter(row => row.eraId === era.id)
+  return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
+    <form id="inspection-form"><label>${h(t.style)} <select name="inspection">
+      ${choice('', t.engraved)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}${choice('tracings', t.tracings)}</select></label>
+      <button class="notes">${h(t.apply)}</button></form>
+    <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
+    <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
+    ${featureCard(era.id, place.id, locale)}
+    <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/district-tracings/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
+      `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>
+        <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
+          <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
+        <p>${h(t.approvals)} · ${h(row.review.specialist.status === 'pending' ? t.pending : row.review.specialist.status)}</p>
+        <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
+        ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>
+    <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
+      `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
+    <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {
+      const stop = places.find(p => p.id === id)
+      return `<option value="${h(id)}"${id === place.id ? ' selected' : ''}>${h(stop.name)}</option>`
+    }).join('')}</select></label><button class="notes">${h(t.go)}</button></form>
+    <details><summary>${h(t.benchmarks)}</summary><div class="model-actions"><button class="notes" data-orbit="dense">${h(t.dense)}</button>
+      <button class="notes" data-orbit="boundary">${h(t.boundary)}</button></div></details></div>`
+}

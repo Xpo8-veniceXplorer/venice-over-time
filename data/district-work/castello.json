@@ -1,0 +1,1315 @@
+{
+  "area": "castello",
+  "sources": {
+    "1500": {"title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565", "url": "https://www.clevelandart.org/art/1949.565", "rights": "Cleveland digital image CC0."},
+    "c1729": {"title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia", "url": "https://www.loc.gov/item/2006629148/", "rights": "World Digital Library collection. No known restrictions on use or reuse."},
+    "1846": {"title": "Pianta di Venezia, revised through 1846, Boston Public Library", "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636", "rights": "Boston Public Library identifies this scan as having no known restrictions on use."},
+    "c1863": {"title": "Thomas Ettling, Venice, Illustrated Atlas of the London Dispatch", "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m", "rights": "Boston Public Library identifies this scan as having no known restrictions on use."},
+    "c1886": {"title": "Wagner & Debes, Venezia, c. 1886 guidebook plan", "url": "https://www.loc.gov/item/2001620482/", "rights": "World Digital Library collection. No known restrictions on use or reuse."},
+    "1913": {"title": "Wagner & Debes, Venezia, Baedeker’s Northern Italy, 1913", "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg", "rights": "Public domain. Source scan from the Perry-Castañeda Library Map Collection."},
+    "1997": {"title": "USGS Landsat 5 TM, 17 September 1997 at 09:25 UTC", "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1", "rights": "USGS Landsat data are in the public domain."},
+    "menichelli": {"title": "Claudio Menichelli, Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885), 2021", "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf", "rights": "Published scholarly text and ISCAG plan reproductions. No reuse licence identified. Cited for chronology and corroboration."},
+    "biennale-giardini": {"title": "La Biennale di Venezia, Giardini della Biennale and Central Pavilion", "url": "https://www.labiennale.org/en/venues/giardini-della-biennale", "rights": "Published text cited for chronology and site history."},
+    "biennale-history": {"title": "La Biennale di Venezia, History of La Biennale Arte, the first foreign pavilions", "url": "https://www.labiennale.org/en/history-biennale-arte", "rights": "Published text cited for pavilion identities and chronology."},
+    "rio-castelo": {"title": "Conoscere Venezia, Rio Terà Garibaldi o Via Garibaldi", "url": "https://www.conoscerevenezia.it/?p=38818", "rights": "Published local history cited for the canal fill and public gardens."},
+    "1996-aima": {"title": "MASE national orthophoto service, AIMA frame 128130w, August 1996", "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0", "rights": "Publicly viewable WMS. No redistribution licence identified. Visual corroboration only."},
+    "osm-2026": {"title": "OpenFreeMap extract, OpenStreetMap contributors, 15 November 2026", "url": "https://www.openstreetmap.org/copyright", "rights": "Open Database License 1.0. © OpenStreetMap contributors."},
+    "ctrn-edifici": {"title": "ARPAV Edifici, Carta Tecnica Regionale Numerica, local Venice extract", "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici", "rights": "CC BY 3.0. Attribution: Edifici (CTRN), ARPA Veneto."}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.359587, 45.4350885], [12.3593277, 45.4349755], [12.359187, 45.4348699], [12.3586321, 45.4344561], [12.3584237, 45.4342726], [12.3582336, 45.434009], [12.3580809, 45.433609], [12.3581901, 45.4332969], [12.3582277, 45.4328126], [12.3582904, 45.4325929], [12.3587991, 45.4324877], [12.3594797, 45.4323782], [12.3599769, 45.4324338], [12.3602231, 45.4325766], [12.3603506, 45.432712], [12.3605189, 45.4330572], [12.3606373, 45.4334964], [12.3607762, 45.4339984], [12.3606241, 45.4344015], [12.360305, 45.4345788], [12.3600523, 45.4349784], [12.3600147, 45.4351989], [12.3598025, 45.4351849], [12.359587, 45.4350885]]]},
+      "properties": {
+        "id": "castello-san-pietro-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Island of San Pietro di Castello",
+          "it": "Isola di San Pietro di Castello"
+        },
+        "note": {
+          "en": "The woodcut shows the island and its two banks. Three ties to Ughi place the approximate silhouette. The bank behind the church is partly hidden.",
+          "it": "La veduta mostra l’isola e le sue rive. Tre punti di raccordo con Ughi collocano il profilo approssimativo. La riva dietro la chiesa è in parte nascosta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1500",
+          "c1729"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3535252, 45.4381225], [12.3533964, 45.4377159], [12.3529887, 45.4373546], [12.352699, 45.4367523], [12.3535788, 45.4365491], [12.3547375, 45.4362856], [12.3558748, 45.4361199], [12.3565185, 45.4360672], [12.3572803, 45.4359694], [12.3576772, 45.4363684], [12.3579669, 45.4366846], [12.3571837, 45.4368803], [12.3559713, 45.4371664], [12.3547375, 45.4374374], [12.3537934, 45.4376783], [12.3538578, 45.4379794], [12.3535252, 45.4381225]]]},
+      "properties": {
+        "id": "castello-darsena-novissima-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Novissima",
+          "it": "Darsena Novissima"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1729",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3523343, 45.4362103], [12.3518622, 45.4354273], [12.3515618, 45.4350584], [12.3524308, 45.4347573], [12.3532033, 45.4345841], [12.3543942, 45.434554], [12.3545766, 45.4351939], [12.3548877, 45.4356758], [12.3535681, 45.4359016], [12.3523343, 45.4362103]]]},
+      "properties": {
+        "id": "castello-darsena-nuova-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Nuova",
+          "it": "Darsena Nuova"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1729",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3514223, 45.4363834], [12.3512399, 45.4365491], [12.3507786, 45.4366394], [12.3504889, 45.4365114], [12.3501027, 45.4359995], [12.3498344, 45.4355929], [12.3497057, 45.4351864], [12.3499954, 45.4350961], [12.3504138, 45.4352692], [12.3507249, 45.4356456], [12.3510897, 45.4360221], [12.3514223, 45.4363834]]]},
+      "properties": {
+        "id": "castello-darsena-vecchia-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia",
+          "it": "Darsena Vecchia"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1729",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.352699, 45.4367523], [12.3520982, 45.4363006], [12.3526239, 45.4361726], [12.3535681, 45.4359393], [12.354877, 45.4357285], [12.3560143, 45.4355553], [12.3566473, 45.4354273], [12.3570657, 45.4355553], [12.3572803, 45.4359694], [12.3565185, 45.4360672], [12.3558748, 45.4361199], [12.3547375, 45.4362856], [12.3535788, 45.4365491], [12.352699, 45.4367523]]]},
+      "properties": {
+        "id": "castello-isolotto-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Basin divider",
+          "it": "Isolotto tra le darsene"
+        },
+        "note": {
+          "en": "The mapped land and shed strip between Nuova and Novissima precedes the 1870s joining works.",
+          "it": "La striscia di terra e tese tra Nuova e Novissima precede i lavori di unione degli anni Settanta dell’Ottocento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1729",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3542333, 45.4307519], [12.3546195, 45.4304357], [12.354995, 45.429999], [12.35551, 45.4294041], [12.3560572, 45.4288018], [12.3567331, 45.4279886], [12.3572588, 45.4275067], [12.3580205, 45.4276197], [12.3581922, 45.427823], [12.3580205, 45.4279961], [12.3577631, 45.4284479], [12.3574197, 45.4288921], [12.3572159, 45.4293289], [12.3574626, 45.4298258], [12.3578596, 45.4300667], [12.3583317, 45.4301721], [12.3584497, 45.4307594], [12.3583102, 45.431309], [12.3566687, 45.4309853], [12.3554349, 45.4306841], [12.3542333, 45.4307519]]]},
+      "properties": {
+        "id": "castello-motta-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Punta della Motta before the gardens",
+          "it": "Punta della Motta prima dei giardini"
+        },
+        "note": {
+          "en": "The period shore follows the narrow Motta tip and the landward notch before the Giardini. The northern edge cuts across continuous city land at the adjoining block front.",
+          "it": "La riva dell’epoca segue la stretta punta della Motta e la rientranza prima dei Giardini. L’orlo settentrionale chiude la terra continua davanti agli isolati adiacenti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "rio-castelo"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3506391, 45.4321071], [12.3507142, 45.4319867], [12.351594, 45.4320695], [12.352581, 45.432205], [12.3535788, 45.432333], [12.3547912, 45.4324158], [12.3559499, 45.4324911], [12.3570442, 45.4325965], [12.3578489, 45.4327245], [12.3577738, 45.4328525], [12.3570228, 45.432717], [12.3559499, 45.432604], [12.3548126, 45.4325212], [12.3535573, 45.4324384], [12.3525703, 45.4323104], [12.3515832, 45.4321824], [12.3506391, 45.4321071]]]},
+      "properties": {
+        "id": "castello-rio-de-castelo-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Open Rio de Castelo",
+          "it": "Rio de Castelo aperto"
+        },
+        "note": {
+          "en": "Trace of the straight western canal between the basin and the approach to Calle Loredana. Local history dates the partial fill to 1807. Narrow banks are generalized.",
+          "it": "Traccia del tratto occidentale rettilineo tra il bacino e l’accesso a calle Loredana. La storia locale data l’interramento parziale al 1807. Le rive strette sono generalizzate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729",
+          "rio-castelo"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.359587, 45.4350885], [12.3591685, 45.4348551], [12.3589003, 45.4346594], [12.3586321, 45.4344561], [12.3585033, 45.4342378], [12.3584175, 45.434027], [12.3584282, 45.4337785], [12.3585784, 45.4334623], [12.3588681, 45.4331386], [12.3591578, 45.432717], [12.3594797, 45.4323782], [12.3598659, 45.4324836], [12.3602736, 45.4326944], [12.360338, 45.4329202], [12.3606062, 45.4332289], [12.3608744, 45.4334849], [12.361325, 45.4338839], [12.3615074, 45.4341851], [12.3615932, 45.4346142], [12.3614323, 45.4349078], [12.3607242, 45.4351186], [12.3600698, 45.4351186], [12.359587, 45.4350885]]]},
+      "properties": {
+        "id": "castello-san-pietro-c1729",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Island of San Pietro di Castello",
+          "it": "Isola di San Pietro di Castello"
+        },
+        "note": {
+          "en": "Ughi’s hatching shows the island separated by water from the main Castello shore. The bridge crossing stays outside the land outline.",
+          "it": "Il tratteggio di Ughi mostra l’isola separata dall’acqua dalla riva principale di Castello. Il ponte resta fuori dal perimetro di terra."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1729"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3529136, 45.4377762], [12.3524415, 45.4372191], [12.3520875, 45.4366545], [12.352345, 45.4365566], [12.3529351, 45.4363383], [12.3535788, 45.4361802], [12.354008, 45.4365039], [12.3549736, 45.4363081], [12.3559177, 45.4360522], [12.3562396, 45.4360748], [12.3566687, 45.4362479], [12.3571301, 45.4361425], [12.3575377, 45.4364813], [12.3578918, 45.4368351], [12.3577094, 45.4369255], [12.3560894, 45.4372191], [12.3541796, 45.437588], [12.3529136, 45.4377762]]]},
+      "properties": {
+        "id": "castello-darsena-novissima-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Novissima",
+          "it": "Darsena Novissima"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1846",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3518193, 45.4362404], [12.3513794, 45.4355929], [12.3513472, 45.4349681], [12.3515081, 45.434953], [12.3526883, 45.4349003], [12.3530638, 45.4346443], [12.3538685, 45.4346218], [12.3538792, 45.435736], [12.3530853, 45.4359091], [12.3522913, 45.4360974], [12.3518193, 45.4362404]]]},
+      "properties": {
+        "id": "castello-darsena-nuova-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Nuova",
+          "it": "Darsena Nuova"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1846",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3499417, 45.4370008], [12.3495126, 45.4359317], [12.3493409, 45.4354951], [12.349577, 45.4353445], [12.3500919, 45.4352767], [12.3504782, 45.4358489], [12.3508322, 45.4364286], [12.3510575, 45.4367674], [12.3499417, 45.4370008]]]},
+      "properties": {
+        "id": "castello-darsena-vecchia-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia",
+          "it": "Darsena Vecchia"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1846",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3541367, 45.4308272], [12.3543942, 45.4302851], [12.3548019, 45.4296978], [12.3552096, 45.4291783], [12.3555744, 45.4287491], [12.3560679, 45.4283199], [12.3565507, 45.427966], [12.3570764, 45.4276724], [12.3575807, 45.4277477], [12.3579669, 45.427966], [12.3580635, 45.4287566], [12.3581815, 45.4294794], [12.3582673, 45.4302851], [12.3583531, 45.4308949], [12.3582566, 45.4314596], [12.3564541, 45.4311359], [12.355628, 45.4309326], [12.3548877, 45.4308422], [12.3541367, 45.4308272]]]},
+      "properties": {
+        "id": "castello-giardini-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Giardini Pubblici",
+          "it": "Giardini Pubblici"
+        },
+        "note": {
+          "en": "The shoreline, river edge and northern block or canal margin bound the mapped public gardens. The projection is approximate at park scale.",
+          "it": "La riva, il rio e l’orlo settentrionale degli isolati o del canale delimitano i giardini pubblici in carta. La proiezione è approssimativa alla scala del parco."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1846",
+          "biennale-giardini"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3520875, 45.4366545], [12.3517978, 45.4362479], [12.3522913, 45.4360974], [12.3530853, 45.4359091], [12.3538792, 45.435736], [12.3548341, 45.4357887], [12.3557246, 45.4356532], [12.3564541, 45.435465], [12.3566902, 45.4355628], [12.3571301, 45.4361425], [12.3566687, 45.4362479], [12.3562396, 45.4360748], [12.3559177, 45.4360522], [12.3549736, 45.4363081], [12.354008, 45.4365039], [12.3535788, 45.4361802], [12.3529351, 45.4363383], [12.352345, 45.4365566], [12.3520875, 45.4366545]]]},
+      "properties": {
+        "id": "castello-isolotto-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Basin divider",
+          "it": "Isolotto tra le darsene"
+        },
+        "note": {
+          "en": "The mapped land and shed strip between Nuova and Novissima precedes the 1870s joining works.",
+          "it": "La striscia di terra e tese tra Nuova e Novissima precede i lavori di unione degli anni Settanta dell’Ottocento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1846",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3533428, 45.4380171], [12.3528063, 45.4370309], [12.3523235, 45.4362705], [12.3534286, 45.4359468], [12.3538256, 45.4365792], [12.3550487, 45.4360823], [12.3554134, 45.4360296], [12.3557782, 45.4360898], [12.3562717, 45.4360522], [12.3564327, 45.4361199], [12.3569155, 45.4359618], [12.3571837, 45.4361501], [12.3566902, 45.4362705], [12.3565936, 45.436406], [12.356776, 45.4364437], [12.3572695, 45.4363157], [12.3576343, 45.4366469], [12.3578167, 45.436805], [12.3569691, 45.4369782], [12.3569047, 45.4368652], [12.3539865, 45.4375052], [12.3542333, 45.4378515], [12.3539865, 45.4379267], [12.3538041, 45.4376256], [12.3535573, 45.4376783], [12.3536646, 45.4379644], [12.3533428, 45.4380171]]]},
+      "properties": {
+        "id": "castello-darsena-novissima-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Novissima",
+          "it": "Darsena Novissima"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3514652, 45.4359468], [12.3511434, 45.4351412], [12.3510146, 45.4347573], [12.3520768, 45.4345691], [12.3529351, 45.4343959], [12.3539007, 45.434283], [12.3547482, 45.434298], [12.3546624, 45.4346142], [12.3548234, 45.4348476], [12.354641, 45.4349154], [12.3546839, 45.4351262], [12.3540401, 45.4352918], [12.3532569, 45.43548], [12.3524737, 45.4356607], [12.3517764, 45.4358037], [12.3514652, 45.4359468]]]},
+      "properties": {
+        "id": "castello-darsena-nuova-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Nuova",
+          "it": "Darsena Nuova"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3505104, 45.436662], [12.3500061, 45.4359016], [12.3497808, 45.4354047], [12.3495984, 45.4350961], [12.3498023, 45.4350283], [12.3501563, 45.4349003], [12.3503923, 45.4351713], [12.3508, 45.4362027], [12.3513579, 45.4360597], [12.3515832, 45.436406], [12.3505104, 45.436662]]]},
+      "properties": {
+        "id": "castello-darsena-vecchia-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia",
+          "it": "Darsena Vecchia"
+        },
+        "note": {
+          "en": "Basin traced at the inner edge of period water hatching and mapped slip or quay mouths. This edition depicts the separate basins.",
+          "it": "Darsena tracciata sul margine interno del tratteggio d’acqua e alle imboccature di scali o rive. L’edizione raffigura le darsene separate."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3548019, 45.4302926], [12.3551238, 45.4299387], [12.355628, 45.4294568], [12.356143, 45.4289449], [12.3567116, 45.428463], [12.3572481, 45.4280112], [12.3577416, 45.4276121], [12.3583531, 45.4276498], [12.3585033, 45.4280639], [12.3587179, 45.4285834], [12.3588252, 45.4291256], [12.358911, 45.429758], [12.3589218, 45.4303604], [12.3588252, 45.4311585], [12.3580849, 45.4309175], [12.356894, 45.4307142], [12.355907, 45.4304959], [12.3548019, 45.4302926]]]},
+      "properties": {
+        "id": "castello-giardini-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Giardini Pubblici",
+          "it": "Giardini Pubblici"
+        },
+        "note": {
+          "en": "The shoreline, river edge and northern block or canal margin bound the mapped public gardens. The projection is approximate at park scale.",
+          "it": "La riva, il rio e l’orlo settentrionale degli isolati o del canale delimitano i giardini pubblici in carta. La proiezione è approssimativa alla scala del parco."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1863",
+          "biennale-giardini"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3534286, 45.4359468], [12.3533857, 45.4357059], [12.3542547, 45.4356155], [12.355113, 45.4354047], [12.3554885, 45.4352692], [12.3563468, 45.4353596], [12.356497, 45.4355628], [12.3569155, 45.4359618], [12.3564327, 45.4361199], [12.3562717, 45.4360522], [12.3557782, 45.4360898], [12.3554134, 45.4360296], [12.3550487, 45.4360823], [12.3538256, 45.4365792], [12.3534286, 45.4359468]]]},
+      "properties": {
+        "id": "castello-isolotto-c1863",
+        "first": 3,
+        "last": 3,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Basin divider",
+          "it": "Isolotto tra le darsene"
+        },
+        "note": {
+          "en": "The mapped land and shed strip between Nuova and Novissima precedes the 1870s joining works.",
+          "it": "La striscia di terra e tese tra Nuova e Novissima precede i lavori di unione degli anni Settanta dell’Ottocento."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1863",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3592703, 45.4384635], [12.3592358, 45.4383535], [12.3593122, 45.4382446], [12.3603654, 45.4374587], [12.3606206, 45.4376253], [12.3603186, 45.4378968], [12.3603532, 45.4380067], [12.3597141, 45.4384672], [12.3592703, 45.4384635]]]},
+      "properties": {
+        "id": "castello-bacino-maggiore-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Bacino Maggiore dry dock",
+          "it": "Bacino di carenaggio Maggiore"
+        },
+        "note": {
+          "en": "Longer dry-dock opening traced to the inset border, which hides its inland end. Menichelli identifies the opening and shows its full shape in the 1880–81 works plans.",
+          "it": "Apertura del bacino più lungo tracciata fino al bordo del riquadro, che ne nasconde l’estremità a terra. Menichelli identifica l’apertura e ne mostra la forma intera nei piani del 1880–81."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1886",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3585873, 45.4375807], [12.3585522, 45.4374981], [12.358628, 45.4374166], [12.359378, 45.436957], [12.3596332, 45.4371236], [12.3588456, 45.4376103], [12.3586971, 45.4376364], [12.3585873, 45.4375807]]]},
+      "properties": {
+        "id": "castello-bacino-minore-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Bacino Minore dry dock",
+          "it": "Bacino di carenaggio Minore"
+        },
+        "note": {
+          "en": "Shorter dry-dock opening traced from the guidebook. Menichelli’s works plans identify the paired docks and date their completion to 1880. The mapped opening can be dewatered.",
+          "it": "Apertura del bacino più corto tracciata dalla guida. I piani dei lavori in Menichelli identificano i due bacini e datano il completamento al 1880. L’apertura in carta può essere messa all’asciutto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1886",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3532839, 45.4382208], [12.3530015, 45.4376154], [12.3521891, 45.4359093], [12.3517428, 45.4360152], [12.3515234, 45.4359037], [12.3513465, 45.4355459], [12.3509853, 45.4351591], [12.3509921, 45.4348577], [12.3514746, 45.4347795], [12.3514111, 45.4343131], [12.3519664, 45.4342904], [12.3520312, 45.434702], [12.3532546, 45.4345754], [12.3539208, 45.4345536], [12.3541033, 45.4346648], [12.3548479, 45.4360963], [12.3550624, 45.436427], [12.3553571, 45.4364844], [12.3566581, 45.4361939], [12.3572763, 45.4366651], [12.3574175, 45.4369678], [12.3554853, 45.4373625], [12.3554459, 45.4374718], [12.3553362, 45.437416], [12.3551137, 45.4374415], [12.3550736, 45.4375782], [12.3549645, 45.4374951], [12.354742, 45.4375206], [12.354702, 45.4376573], [12.3545189, 45.4375735], [12.3539242, 45.4377055], [12.3541375, 45.438091], [12.3536919, 45.4381694], [12.3535532, 45.4377572], [12.353441, 45.437811], [12.3535433, 45.4381956], [12.3532839, 45.4382208]]]},
+      "properties": {
+        "id": "castello-darsena-grande-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Grande",
+          "it": "Darsena Grande"
+        },
+        "note": {
+          "en": "Joined water between Nuova and Novissima. The eastern edge closes across Porta Nuova and the small Stoppare connection is generalized. The Arsenale works plans depict the joined basin by 1880–81.",
+          "it": "Specchio d’acqua unificato tra Nuova e Novissima. Il margine orientale si chiude a Porta Nuova e il piccolo raccordo delle Stoppare è generalizzato. I piani dei lavori mostrano la darsena unificata entro il 1880–81."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1886",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3502428, 45.4369343], [12.3495018, 45.4353384], [12.3495776, 45.4352568], [12.3500959, 45.4352338], [12.3502722, 45.435619], [12.350867, 45.435487], [12.3509755, 45.4355975], [12.3503807, 45.4357295], [12.350451, 45.4358946], [12.3510088, 45.4357623], [12.3512214, 45.4361752], [12.3507728, 45.4363906], [12.3508431, 45.4365557], [12.351402, 45.4363686], [12.3514347, 45.4365607], [12.3508394, 45.4367201], [12.3502428, 45.4369343]]]},
+      "properties": {
+        "id": "castello-darsena-vecchia-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia",
+          "it": "Darsena Vecchia"
+        },
+        "note": {
+          "en": "The guidebook shows the old basin west of the joined Darsena Grande. The trace ends at the constrictions toward the Galeazze, the water gate and the Stoppare.",
+          "it": "La guida mostra la darsena vecchia a ovest della Darsena Grande unificata. La traccia termina alle strettoie verso le Galeazze, la porta d’acqua e le Stoppare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1886",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "MultiPolygon", "coordinates": [[[[12.3564598, 45.4384396], [12.3561757, 45.4379165], [12.3570699, 45.4376226], [12.3575278, 45.4369961], [12.3589756, 45.4367618], [12.359378, 45.436957], [12.358628, 45.4374166], [12.3585522, 45.4374981], [12.3585873, 45.4375807], [12.3586971, 45.4376364], [12.3588456, 45.4376103], [12.3596332, 45.4371236], [12.3603654, 45.4374587], [12.3593122, 45.4382446], [12.3592358, 45.4383535], [12.3592703, 45.4384635], [12.3564598, 45.4384396]]], [[[12.3608235, 45.4384766], [12.3597141, 45.4384672], [12.3603532, 45.4380067], [12.3603186, 45.4378968], [12.3606206, 45.4376253], [12.3603654, 45.4374587], [12.3606225, 45.4375431], [12.360951, 45.4377378], [12.3608235, 45.4384766]]]]},
+      "properties": {
+        "id": "castello-dry-dock-yard-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Dry-dock yard",
+          "it": "Piazzale dei bacini di carenaggio"
+        },
+        "note": {
+          "en": "Visible yard along the eastern and southern shore, clipped at the lagoon inset and across the joining yard to the west. The dry-dock openings are subtracted.",
+          "it": "Piazzale visibile lungo la riva orientale e meridionale, chiuso al riquadro lagunare e attraverso il piazzale verso ovest. Le aperture dei bacini sono sottratte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3550114, 45.4304516], [12.3559234, 45.4293629], [12.356793, 45.4285206], [12.3576244, 45.4277327], [12.3582148, 45.4277925], [12.3585809, 45.4279601], [12.3587918, 45.4284553], [12.3589922, 45.4294164], [12.3590052, 45.4304855], [12.3589122, 45.4313344], [12.3558977, 45.4305139], [12.3555266, 45.4305656], [12.3550114, 45.4304516]]]},
+      "properties": {
+        "id": "castello-giardini-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Giardini Pubblici",
+          "it": "Giardini Pubblici"
+        },
+        "note": {
+          "en": "The shoreline, river edge and northern block or canal margin bound the mapped public gardens. The projection is approximate at park scale.",
+          "it": "La riva, il rio e l’orlo settentrionale degli isolati o del canale delimitano i giardini pubblici in carta. La proiezione è approssimativa alla scala del parco."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "c1886",
+          "biennale-giardini"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3592246, 45.430597], [12.3592036, 45.4298841], [12.3591086, 45.4291707], [12.3589877, 45.4279636], [12.3588225, 45.427085], [12.3604285, 45.4263859], [12.3617739, 45.4257669], [12.3616647, 45.4306451], [12.3592246, 45.430597]]]},
+      "properties": {
+        "id": "castello-santelena-c1886",
+        "first": 4,
+        "last": 4,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sant’Elena reclaimed land",
+          "it": "Terreno di colmata di Sant’Elena"
+        },
+        "note": {
+          "en": "The sheet labels this land Nuova Piazza d’armi. The candidate follows the visible north, west and southwest edges to the printed eastern neatline.",
+          "it": "La carta indica questo terreno come Nuova Piazza d’armi. La proposta segue le rive settentrionale, occidentale e sud-occidentale visibili fino al bordo orientale della tavola."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "c1886"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3591968, 45.4385153], [12.3591622, 45.4384054], [12.3592783, 45.4382696], [12.3603112, 45.4374862], [12.3606067, 45.4376537], [12.3602988, 45.4379518], [12.3603334, 45.4380618], [12.3596465, 45.4385202], [12.3591968, 45.4385153]]]},
+      "properties": {
+        "id": "castello-bacino-maggiore-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Bacino Maggiore dry dock",
+          "it": "Bacino di carenaggio Maggiore"
+        },
+        "note": {
+          "en": "Longer dry-dock opening traced to the inset border, which hides its inland end. Menichelli identifies the opening and shows its full shape in the 1880–81 works plans.",
+          "it": "Apertura del bacino più lungo tracciata fino al bordo del riquadro, che ne nasconde l’estremità a terra. Menichelli identifica l’apertura e ne mostra la forma intera nei piani del 1880–81."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1913",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.358508, 45.4376312], [12.3584727, 45.4375486], [12.358588, 45.4374403], [12.359311, 45.4370371], [12.3596064, 45.4372046], [12.3588446, 45.4376622], [12.3586564, 45.4376876], [12.358508, 45.4376312]]]},
+      "properties": {
+        "id": "castello-bacino-minore-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Bacino Minore dry dock",
+          "it": "Bacino di carenaggio Minore"
+        },
+        "note": {
+          "en": "Shorter dry-dock opening traced from the guidebook. Menichelli’s works plans identify the paired docks and date their completion to 1880. The mapped opening can be dewatered.",
+          "it": "Apertura del bacino più corto tracciata dalla guida. I piani dei lavori in Menichelli identificano i due bacini e datano il completamento al 1880. L’apertura in carta può essere messa all’asciutto."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1913",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3533181, 45.4382604], [12.3529975, 45.4376268], [12.3521057, 45.4359186], [12.3516156, 45.4360229], [12.3513952, 45.4358562], [12.3512158, 45.4355528], [12.3508879, 45.4351931], [12.3509349, 45.4348375], [12.3513868, 45.4347601], [12.3512853, 45.434348], [12.3518481, 45.4343267], [12.3519129, 45.434711], [12.3531914, 45.4345603], [12.3537911, 45.4345667], [12.3540137, 45.4346513], [12.3547636, 45.4360567], [12.3550158, 45.436443], [12.3553516, 45.4365014], [12.3566345, 45.4361864], [12.3572967, 45.4366593], [12.3574386, 45.4369622], [12.3538566, 45.4377457], [12.3539963, 45.4381307], [12.35377, 45.4381831], [12.3535178, 45.4377968], [12.3534422, 45.4378234], [12.3536194, 45.4382089], [12.3533181, 45.4382604]]]},
+      "properties": {
+        "id": "castello-darsena-grande-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Grande",
+          "it": "Darsena Grande"
+        },
+        "note": {
+          "en": "Joined water between Nuova and Novissima. The eastern edge closes across Porta Nuova and the small Stoppare connection is generalized. The Arsenale works plans depict the joined basin by 1880–81.",
+          "it": "Specchio d’acqua unificato tra Nuova e Novissima. Il margine orientale si chiude a Porta Nuova e il piccolo raccordo delle Stoppare è generalizzato. I piani dei lavori mostrano la darsena unificata entro il 1880–81."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1913",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3501683, 45.4368841], [12.3494227, 45.4353144], [12.3495006, 45.4352056], [12.3499503, 45.4352105], [12.3502032, 45.4355694], [12.3508072, 45.4354115], [12.3509152, 45.435577], [12.350312, 45.4357075], [12.3503826, 45.4358727], [12.3509483, 45.4357418], [12.351163, 45.4361276], [12.3507075, 45.4363419], [12.3508163, 45.4364801], [12.3513078, 45.436321], [12.3514152, 45.4365139], [12.3508112, 45.4366718], [12.3501683, 45.4368841]]]},
+      "properties": {
+        "id": "castello-darsena-vecchia-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia",
+          "it": "Darsena Vecchia"
+        },
+        "note": {
+          "en": "The guidebook shows the old basin west of the joined Darsena Grande. The trace ends at the constrictions toward the Galeazze, the water gate and the Stoppare.",
+          "it": "La guida mostra la darsena vecchia a ovest della Darsena Grande unificata. La traccia termina alle strettoie verso le Galeazze, la porta d’acqua e le Stoppare."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1913",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "MultiPolygon", "coordinates": [[[[12.3563111, 45.4384843], [12.3560633, 45.4379337], [12.3569707, 45.4376421], [12.3575503, 45.4369908], [12.3589046, 45.4368135], [12.359311, 45.4370371], [12.358588, 45.4374403], [12.3584727, 45.4375486], [12.358508, 45.4376312], [12.3586564, 45.4376876], [12.3588446, 45.4376622], [12.3596064, 45.4372046], [12.3603112, 45.4374862], [12.3592783, 45.4382696], [12.3591622, 45.4384054], [12.3591968, 45.4385153], [12.3563111, 45.4384843]]], [[[12.3607333, 45.4385318], [12.3596465, 45.4385202], [12.3603334, 45.4380618], [12.3602988, 45.4379518], [12.3606067, 45.4376537], [12.3603112, 45.4374862], [12.3606081, 45.437599], [12.3608668, 45.4377387], [12.3607333, 45.4385318]]]]},
+      "properties": {
+        "id": "castello-dry-dock-yard-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Dry-dock yard",
+          "it": "Piazzale dei bacini di carenaggio"
+        },
+        "note": {
+          "en": "Visible yard along the eastern and southern shore, clipped at the lagoon inset and across the joining yard to the west. The dry-dock openings are subtracted.",
+          "it": "Piazzale visibile lungo la riva orientale e meridionale, chiuso al riquadro lagunare e attraverso il piazzale verso ovest. Le aperture dei bacini sono sottratte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913",
+          "menichelli"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3554331, 45.4306113], [12.3548738, 45.4304957], [12.3558024, 45.4294096], [12.3567265, 45.4284879], [12.3575699, 45.4277845], [12.3580938, 45.4278175], [12.3585406, 45.4279319], [12.3587524, 45.4284274], [12.3589504, 45.4294434], [12.358958, 45.430567], [12.3588612, 45.431388], [12.3558468, 45.430561], [12.3554331, 45.4306113]], [[12.3580724, 45.4300368], [12.3581393, 45.430339], [12.3586633, 45.430372], [12.3588918, 45.4302374], [12.3588667, 45.4297713], [12.3586072, 45.4296589], [12.3581546, 45.4297637], [12.3580724, 45.4300368]]]},
+      "properties": {
+        "id": "castello-giardini-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Giardini Pubblici",
+          "it": "Giardini Pubblici"
+        },
+        "note": {
+          "en": "The shoreline, river edge and northern block or canal margin bound the mapped public gardens. The projection is approximate at park scale.",
+          "it": "La riva, il rio e l’orlo settentrionale degli isolati o del canale delimitano i giardini pubblici in carta. La proiezione è approssimativa alla scala del parco."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1913",
+          "biennale-giardini"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3581393, 45.430339], [12.3580724, 45.4300368], [12.3581546, 45.4297637], [12.3586072, 45.4296589], [12.3588667, 45.4297713], [12.3588918, 45.4302374], [12.3586633, 45.430372], [12.3581393, 45.430339]]]},
+      "properties": {
+        "id": "castello-palazzo-esposizione-site-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Exhibition Palace site",
+          "it": "Sito del Palazzo delle Esposizioni"
+        },
+        "note": {
+          "en": "The red map mark associated with “Pal. Espos. artist.” locates the Central Palace at the Rio. It represents the occupied site at guidebook scale. The Biennale dates its opening to 1895.",
+          "it": "Il segno rosso associato a «Pal. Espos. artist.» colloca il Palazzo delle Esposizioni presso il rio. Rappresenta l’area occupata alla scala della guida. La Biennale data l’apertura al 1895."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "1913",
+          "biennale-giardini",
+          "biennale-history"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.359105, 45.4306781], [12.3590864, 45.4299655], [12.3590326, 45.4291703], [12.3589147, 45.4279633], [12.3587116, 45.4271391], [12.3603788, 45.4264719], [12.3617072, 45.4258559], [12.3615777, 45.4307321], [12.359105, 45.4306781]]]},
+      "properties": {
+        "id": "castello-santelena-1913",
+        "first": 5,
+        "last": 5,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sant’Elena reclaimed land",
+          "it": "Terreno di colmata di Sant’Elena"
+        },
+        "note": {
+          "en": "The sheet labels this land Isola di Sant’Elena. The candidate follows the visible north, west and southwest edges to the printed eastern neatline.",
+          "it": "La carta indica questo terreno come Isola di Sant’Elena. La proposta segue le rive settentrionale, occidentale e sud-occidentale visibili fino al bordo orientale della tavola."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "1913"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3596621, 45.4316629], [12.3594904, 45.4307444], [12.3596621, 45.4297204], [12.3595119, 45.4285759], [12.3592114, 45.4275519], [12.3589325, 45.4266333], [12.3595333, 45.4260459], [12.3603916, 45.4254436], [12.3616791, 45.4250219], [12.3630953, 45.4247508], [12.3643827, 45.4246454], [12.3656702, 45.4249014], [12.3667216, 45.4252327], [12.3670864, 45.4257899], [12.3668504, 45.4266634], [12.3665929, 45.4276272], [12.366786, 45.4283651], [12.3662066, 45.4292084], [12.3651123, 45.4287265], [12.3636532, 45.428606], [12.3630524, 45.4296903], [12.362709, 45.4307142], [12.3626661, 45.4313919], [12.363224, 45.4315274], [12.3626447, 45.4321448], [12.3618722, 45.4323405], [12.3608208, 45.4321448], [12.3596621, 45.4316629]]]},
+      "properties": {
+        "id": "castello-santelena-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sant’Elena reclaimed land",
+          "it": "Terreno di colmata di Sant’Elena"
+        },
+        "note": {
+          "en": "Generalized dry-land edge read from the 17 September 1997 Landsat land–water transition. The crop resolves the reclaimed district at 30 m ground sampling. The 1996 flight corroborates the broad extent.",
+          "it": "Orlo generalizzato di terra emersa letto sul passaggio terra–acqua di Landsat del 17 settembre 1997. Il ritaglio mostra il quartiere di colmata alla risoluzione al suolo di 30 m. Il volo del 1996 corrobora l’estensione generale."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "1997",
+          "1996-aima"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3604774, 45.4372228], [12.3607296, 45.4373508], [12.3596674, 45.4383671], [12.359603, 45.4384123], [12.3595333, 45.4384349], [12.3594797, 45.4384424], [12.3594368, 45.4384462], [12.3593938, 45.4384387], [12.3593509, 45.4384123], [12.3593295, 45.4383709], [12.3593241, 45.4383257], [12.3593348, 45.4382768], [12.359367, 45.4382316], [12.359426, 45.4381714], [12.3604774, 45.4372228]]]},
+      "properties": {
+        "id": "castello-bacino-maggiore-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Bacino Maggiore dry dock",
+          "it": "Bacino di carenaggio Maggiore"
+        },
+        "note": {
+          "en": "Water or dock geometry follows the November 2026 OpenFreeMap extract. The dock forms represent mapped dock openings.",
+          "it": "La geometria d’acqua o di bacino segue l’estratto OpenFreeMap di novembre 2026. Le forme dei bacini rappresentano le loro aperture cartografate."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.359646, 45.4367824], [12.3597801, 45.4369067], [12.3590076, 45.4373659], [12.3589218, 45.4373847], [12.3588789, 45.4373847], [12.3588359, 45.4373659], [12.3588037, 45.4373395], [12.358793, 45.4373019], [12.3587984, 45.437268], [12.3588145, 45.4372417], [12.359646, 45.4367824]]]},
+      "properties": {
+        "id": "castello-bacino-minore-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Bacino Minore dry dock",
+          "it": "Bacino di carenaggio Minore"
+        },
+        "note": {
+          "en": "Water or dock geometry follows the November 2026 OpenFreeMap extract. The dock forms represent mapped dock openings.",
+          "it": "La geometria d’acqua o di bacino segue l’estratto OpenFreeMap di novembre 2026. Le forme dei bacini rappresentano le loro aperture cartografate."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3619848, 45.4380397], [12.3624301, 45.4381074], [12.3617381, 45.440268], [12.3612875, 45.4402002], [12.3619848, 45.4380397]]]},
+      "properties": {
+        "id": "castello-bacino-piemonte-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Principe di Piemonte dry dock",
+          "it": "Bacino di carenaggio Principe di Piemonte"
+        },
+        "note": {
+          "en": "Water or dock geometry follows the November 2026 OpenFreeMap extract. The dock forms represent mapped dock openings.",
+          "it": "La geometria d’acqua o di bacino segue l’estratto OpenFreeMap di novembre 2026. Le forme dei bacini rappresentano le loro aperture cartografate."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "MultiPolygon", "coordinates": [[[[12.3589454, 45.4298328], [12.3589614, 45.4301024], [12.3586955, 45.4299302], [12.3589454, 45.4298328]]]]},
+      "properties": {
+        "id": "castello-central-pavilion-survey-unit-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 10.25,
+        "label": {
+          "en": "Central Pavilion survey unit",
+          "it": "Unità di rilievo del Padiglione Centrale"
+        },
+        "note": {
+          "en": "ARPAV unit 2858720 provides a measured 10.25 m base-to-eaves height over one part of the pavilion. The OpenFreeMap outline and label corroborate location. Individual survey date, current vertical agreement and roof form remain open.",
+          "it": "L’unità ARPAV 2858720 fornisce un’altezza misurata di 10,25 m dal piede alla gronda su una parte del padiglione. La sagoma e il nome in OpenFreeMap corroborano la posizione. Restano da verificare la data del singolo rilievo, la corrispondenza altimetrica attuale e la forma del tetto."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ctrn-edifici",
+          "osm-2026",
+          "biennale-giardini"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3514438, 45.4353332], [12.351374, 45.4351902], [12.3513848, 45.4351676], [12.3512775, 45.4347836], [12.3512882, 45.434761], [12.3513204, 45.434746], [12.3517174, 45.4346933], [12.3517549, 45.4346745], [12.3517764, 45.4346519], [12.3517442, 45.4345389], [12.3522377, 45.4344787], [12.3522645, 45.4345728], [12.3523074, 45.4345916], [12.3523557, 45.4345879], [12.3541743, 45.4343244], [12.3543942, 45.4343093], [12.3544908, 45.4343319], [12.3545551, 45.434362], [12.3546141, 45.4344109], [12.3552257, 45.4356532], [12.3551291, 45.4356758], [12.3551023, 45.4357172], [12.3551559, 45.4358188], [12.355215, 45.4358376], [12.3553115, 45.435815], [12.3554724, 45.4361124], [12.3555046, 45.436135], [12.3555422, 45.4361388], [12.356084, 45.4360108], [12.3562449, 45.4361011], [12.3562878, 45.4360785], [12.356497, 45.4360221], [12.3566794, 45.4361802], [12.356481, 45.4362291], [12.3564649, 45.4362178], [12.3564005, 45.4362329], [12.3563898, 45.4362442], [12.3564327, 45.4362893], [12.356497, 45.4362705], [12.3565024, 45.4362554], [12.3566258, 45.4362291], [12.3567921, 45.4363872], [12.3566419, 45.4364324], [12.3566526, 45.4364437], [12.3573339, 45.4362856], [12.3574144, 45.4364324], [12.3577577, 45.4363684], [12.3577791, 45.436263], [12.3590934, 45.4360409], [12.359249, 45.4365114], [12.3579293, 45.4367147], [12.3578328, 45.4366281], [12.3572963, 45.4367523], [12.35735, 45.4368803], [12.3554939, 45.4372793], [12.3546195, 45.4374562], [12.3536217, 45.437667], [12.3535895, 45.437667], [12.3535627, 45.4376595], [12.3535413, 45.4376369], [12.3534447, 45.4374713], [12.3534232, 45.4374675], [12.3533159, 45.4374976], [12.3532784, 45.4374412], [12.3532516, 45.4373847], [12.3533696, 45.4373433], [12.3532301, 45.4370986], [12.3529834, 45.4371287], [12.3529243, 45.4370008], [12.3530263, 45.4369706], [12.3530209, 45.4369368], [12.3531121, 45.4368916], [12.3530424, 45.4367787], [12.35286, 45.4368201], [12.3528063, 45.4367184], [12.3529887, 45.4366808], [12.3524147, 45.4356306], [12.3523825, 45.4356005], [12.3523504, 45.4355854], [12.3522913, 45.4355854], [12.3517388, 45.4357285], [12.3517013, 45.4357172], [12.3516798, 45.4356983], [12.3515618, 45.4355026], [12.3514813, 45.4353407], [12.3514438, 45.4353332]]]},
+      "properties": {
+        "id": "castello-darsena-grande-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Grande",
+          "it": "Darsena Grande"
+        },
+        "note": {
+          "en": "Water or dock geometry follows the November 2026 OpenFreeMap extract. The dock forms represent mapped dock openings.",
+          "it": "La geometria d’acqua o di bacino segue l’estratto OpenFreeMap di novembre 2026. Le forme dei bacini rappresentano le loro aperture cartografate."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3509556, 45.4365641], [12.3506176, 45.4366582], [12.3504782, 45.4366055], [12.3498881, 45.4354725], [12.3499686, 45.4354537], [12.3498023, 45.4351563], [12.3497862, 45.4350848], [12.3500866, 45.4349907], [12.3503387, 45.4349304], [12.3505855, 45.4353407], [12.3506284, 45.4353633], [12.351374, 45.4351902], [12.3514438, 45.4353332], [12.3507142, 45.4355064], [12.3506927, 45.435544], [12.350902, 45.4359581], [12.3515028, 45.4358113], [12.351594, 45.436007], [12.3510039, 45.4361463], [12.3511648, 45.4364964], [12.3509556, 45.4365641]]]},
+      "properties": {
+        "id": "castello-darsena-vecchia-today",
+        "first": 7,
+        "last": 7,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia",
+          "it": "Darsena Vecchia"
+        },
+        "note": {
+          "en": "Water or dock geometry follows the November 2026 OpenFreeMap extract. The dock forms represent mapped dock openings.",
+          "it": "La geometria d’acqua o di bacino segue l’estratto OpenFreeMap di novembre 2026. Le forme dei bacini rappresentano le loro aperture cartografate."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Polygon", "coordinates": [[[12.3593828, 45.4302248], [12.3593613, 45.4303044], [12.3592544, 45.4304545], [12.3591685, 45.4305975], [12.3590934, 45.4311208], [12.359013, 45.4311095], [12.3582512, 45.4309288], [12.3576236, 45.4307707], [12.3569316, 45.4305825], [12.3558909, 45.430319], [12.3553866, 45.4302738], [12.3551399, 45.4302437], [12.3550808, 45.4302512], [12.3550165, 45.4302474], [12.3548985, 45.4302098], [12.354877, 45.4302023], [12.3548877, 45.430191], [12.3548341, 45.4301684], [12.3548234, 45.4301797], [12.3547965, 45.4301646], [12.3548073, 45.4301571], [12.3547536, 45.4301345], [12.3547482, 45.4301458], [12.3547268, 45.4301345], [12.3546249, 45.4300291], [12.3546231, 45.4300299], [12.3548073, 45.4299463], [12.3551399, 45.4297768], [12.3554832, 45.4295585], [12.3558533, 45.4292724], [12.3558855, 45.4292874], [12.3560733, 45.4290879], [12.3560679, 45.4290841], [12.3561966, 45.4289599], [12.356202, 45.4289674], [12.3564005, 45.4287604], [12.3563683, 45.4287453], [12.3564327, 45.4286813], [12.3564649, 45.4286964], [12.3565239, 45.4286324], [12.356497, 45.4286173], [12.3565614, 45.4285533], [12.3565936, 45.4285684], [12.3567921, 45.4283764], [12.356776, 45.4283688], [12.3569047, 45.4282371], [12.3569208, 45.4282446], [12.3579401, 45.4273411], [12.3587608, 45.4274239], [12.3588842, 45.4276197], [12.3590451, 45.4281543], [12.3592842, 45.4290578], [12.3592812, 45.4290578], [12.3593241, 45.4292084], [12.3593295, 45.4292761], [12.3593026, 45.4295397], [12.3593046, 45.4295397], [12.3592865, 45.4297317], [12.3593026, 45.4297693], [12.3592973, 45.4299011], [12.359249, 45.4299463], [12.3592436, 45.4300027], [12.3592329, 45.430014], [12.3592705, 45.4300328], [12.3592383, 45.430063], [12.3592329, 45.430063], [12.3592275, 45.4301157], [12.3592329, 45.4301307], [12.35919, 45.4301759], [12.3593456, 45.4302248], [12.3593828, 45.4302248]]]},
+      "properties": {
+        "id": "castello-giardini-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Giardini Pubblici",
+          "it": "Giardini Pubblici"
+        },
+        "note": {
+          "en": "Lagoon and rio banks come from the November 2026 OpenFreeMap extract. The inland edge closes the garden peninsula across the built margin.",
+          "it": "Le rive della laguna e del rio provengono dall’estratto OpenFreeMap di novembre 2026. Il margine interno chiude la penisola dei giardini lungo il bordo edificato."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "MultiPolygon", "coordinates": [[[[12.3641816, 45.4246594], [12.364828, 45.4247922], [12.3653376, 45.4249654], [12.3653162, 45.4250558], [12.3653644, 45.4250595], [12.3653698, 45.4250219], [12.3654181, 45.4249503], [12.3656863, 45.4250369], [12.3656541, 45.4251725], [12.3657131, 45.42518], [12.3657346, 45.4250859], [12.3662764, 45.4252628], [12.3663461, 45.4251687], [12.3665875, 45.4252628], [12.3667109, 45.4254021], [12.3666465, 45.4256356], [12.3662978, 45.4266521], [12.3663568, 45.4266596], [12.3663086, 45.4267688], [12.366212, 45.4269269], [12.3660886, 45.427262], [12.3660243, 45.4274917], [12.3659492, 45.4277062], [12.3657614, 45.4276611], [12.3657399, 45.4277025], [12.3659384, 45.4277552], [12.3659223, 45.4277891], [12.3658848, 45.4277966], [12.3658633, 45.4278342], [12.3658848, 45.4278644], [12.3660403, 45.4279058], [12.3660779, 45.427838], [12.367081, 45.4282183], [12.3672366, 45.4281015], [12.368964, 45.4261664], [12.3681271, 45.4257899], [12.3673171, 45.425564], [12.3673064, 45.4255866], [12.3672742, 45.4255753], [12.3672259, 45.4255414], [12.3672152, 45.4255189], [12.3672152, 45.4255076], [12.367242, 45.4254963], [12.3672581, 45.4255], [12.3681647, 45.4257598], [12.3690337, 45.4261589], [12.3672849, 45.4281204], [12.3671132, 45.4282597], [12.3664427, 45.429039], [12.3664185, 45.4290578], [12.3664159, 45.4290578], [12.3662978, 45.4291519], [12.3662817, 45.4291594], [12.3662549, 45.4291557], [12.3661691, 45.4292423], [12.3661155, 45.4292197], [12.3662066, 45.4291293], [12.3659974, 45.4290314], [12.3656863, 45.4287566], [12.3656541, 45.4287529], [12.3656595, 45.4287416], [12.3656058, 45.428734], [12.3656005, 45.4287453], [12.365461, 45.4287265], [12.3646456, 45.4287416], [12.3646402, 45.4286625], [12.3645651, 45.4286663], [12.3645705, 45.4287416], [12.3632669, 45.4287717], [12.3632616, 45.428847], [12.3630828, 45.4288419], [12.3630631, 45.4288281], [12.3630738, 45.4287604], [12.3630631, 45.4287529], [12.3634225, 45.4270361], [12.3635083, 45.4266144], [12.3634923, 45.4266107], [12.363503, 45.4265504], [12.3638785, 45.4248035], [12.3639107, 45.424747], [12.3639536, 45.4247132], [12.3640019, 45.424683], [12.364073, 45.4246625], [12.3641505, 45.4246578], [12.3641816, 45.4246594]]], [[[12.3594904, 45.4320657], [12.3595172, 45.4319942], [12.3593831, 45.4317871], [12.3593938, 45.4316516], [12.3594421, 45.4316591], [12.3596352, 45.4303491], [12.3595977, 45.4303453], [12.359603, 45.4302813], [12.3595011, 45.4291858], [12.3594689, 45.4290578], [12.3594682, 45.4290578], [12.3590773, 45.4275368], [12.3590934, 45.4275368], [12.3590827, 45.4274954], [12.3590666, 45.4274992], [12.3589003, 45.4268742], [12.35897, 45.4268629], [12.3589271, 45.426701], [12.3589052, 45.4267152], [12.3600644, 45.4258652], [12.3607779, 45.4255189], [12.3616093, 45.4251273], [12.3621082, 45.424988], [12.3628217, 45.4248223], [12.3636746, 45.4246868], [12.3636961, 45.4246906], [12.3637122, 45.4247056], [12.3637229, 45.4247169], [12.3637229, 45.4247395], [12.3637176, 45.4247621], [12.3636907, 45.4247583], [12.3629773, 45.4281655], [12.3629987, 45.4281655], [12.3629773, 45.4282371], [12.3629612, 45.4282371], [12.3628592, 45.4286964], [12.3628753, 45.4286964], [12.3628592, 45.4288357], [12.3628203, 45.4290578], [12.3628163, 45.4290578], [12.3627382, 45.4295263], [12.3627359, 45.4295397], [12.362736, 45.4295397], [12.3626983, 45.4297656], [12.3622316, 45.4316629], [12.3627681, 45.4318248], [12.3627412, 45.4318511], [12.3624998, 45.4317796], [12.3624247, 45.4319076], [12.3621351, 45.4318248], [12.3620117, 45.4320469], [12.3627251, 45.4322615], [12.3634064, 45.4315839], [12.3636746, 45.4316591], [12.3643345, 45.4310003], [12.364372, 45.4310003], [12.3644739, 45.4308912], [12.3644793, 45.4309552], [12.3638088, 45.4317269], [12.3634815, 45.4320243], [12.3628592, 45.4326191], [12.3626125, 45.4326981], [12.3624462, 45.432732], [12.362178, 45.4327358], [12.3618293, 45.4327094], [12.3618132, 45.4328224], [12.3617113, 45.4328148], [12.3617274, 45.4327019], [12.3616791, 45.4326981], [12.3616362, 45.4327283], [12.3594904, 45.4320657]]]]},
+      "properties": {
+        "id": "castello-santelena-today",
+        "first": 7,
+        "last": 7,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Sant’Elena reclaimed land",
+          "it": "Terreno di colmata di Sant’Elena"
+        },
+        "note": {
+          "en": "Land between the Rio dei Giardini and the lagoon, including the residential and stadium sides of the Rio di Sant’Elena. Derived from the OpenFreeMap land–water edge.",
+          "it": "Terra tra il rio dei Giardini e la laguna, compresi i lati residenziale e dello stadio del rio di Sant’Elena. Derivata dal confine terra–acqua di OpenFreeMap."
+        },
+        "grades": {
+          "position": "B",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "osm-2026"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "sheets": {
+    "san-marco-ii": {
+      "archiveId": "ASVE_MA_003229",
+      "title": "Austrian cadastre, San Marco II",
+      "area": "san-marco",
+      "dateRange": [1838, 1846],
+      "record": "https://asve.arianna4.cloud/patrimonio/f784f97b-4c59-494e-8363-a1396ae92801",
+      "manifest": "https://asvenezia.jarvis.memooria.org/meta/iiif/86030e85-83ab-4198-884f-097737994bc7/manifest",
+      "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/c5a0e7c0-75d2-41ce-9f01-e99a2a43989e/full/1273,/0/default.jpg",
+      "sha256": "07c5d82ae289f0f94724082bfbc6e027770e558e095bf087456d4879838e55a1",
+      "fit": [
+        { "feature": "Fontico northwest corner", "id": "relation/345", "vertex": [0, 2], "pixel": [518, 513] },
+        { "feature": "Fontico southwest corner", "id": "relation/345", "vertex": [0, 3], "pixel": [500, 588] },
+        { "feature": "1830 street corner", "id": "relation/304", "vertex": [0, 0], "pixel": [389, 743] },
+        { "feature": "San Salvatore corner", "id": "way/12421", "vertex": [0, 5], "pixel": [499, 804] }
+      ],
+      "check": [
+        { "feature": "San Bartolomio northwest corner", "id": "way/13950", "vertex": [0, 5], "pixel": [502.7, 667.7] },
+        { "feature": "1393 canal-side north corner", "id": "relation/302", "vertex": [0, 1], "pixel": [352, 779] },
+        { "feature": "1937 courtyard north corner", "id": "relation/297", "vertex": [1, 0], "pixel": [577.7, 633.7] }
+      ]
+    },
+    "san-polo-iii": {
+      "archiveId": "ASVE_MA_003272",
+      "title": "Austrian cadastre, San Polo III",
+      "area": "san-polo",
+      "dateRange": [1838, 1846],
+      "record": "https://asve.arianna4.cloud/patrimonio/9be73178-3b01-4a25-bb50-7bb1fa4fa158",
+      "manifest": "https://asvenezia.jarvis.memooria.org/meta/iiif/9bd5cbe5-234c-42cf-b1af-aea1fb474cfa/manifest",
+      "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/51c1f45e-8867-41cf-9917-fb04a3e00d7b/full/1273,/0/default.jpg",
+      "sha256": "e401350dd82a6ddbd0ed3b4d6f116dffc0204fb1890d3379ffbad506ca312903"
+    },
+    "dorsoduro-vi": {
+      "archiveId": "ASVE_MA_003280",
+      "title": "Austrian cadastre, Dorsoduro VI",
+      "area": "dorsoduro",
+      "dateRange": [1838, 1846],
+      "record": "https://asve.arianna4.cloud/patrimonio/431c6268-a0f1-40a1-8b1a-2d690bab8100",
+      "manifest": "https://asvenezia.jarvis.memooria.org/meta/iiif/bcfabdfd-3a7c-4660-83fa-0dde5c5b072a/manifest",
+      "image": "https://asvenezia.jarvis.memooria.org/images/iiif/db/4fe87bab-28bf-410b-beae-f074f814a780/full/1273,/0/default.jpg",
+      "sha256": "e2c404bc3193ac59157dafd4490305052de160783a139dffc6e40507e0d3f83a"
+    }
+  },
+  "observations": [
+    {
+      "sheet": "san-marco-ii", "id": "relation/304", "parcel": "1830", "austrian": ["711"], "status": "match",
+      "label": { "en": "Courtyard building on Riva del Ferro", "it": "Edificio con corte in Riva del Ferro" },
+      "note": {
+        "en": "1808 parcel 1830 and Austrian parcel 711 show the same four principal street edges and central quadrangular court. Small frontage jogs are below the confidence of this comparison.",
+        "it": "Il mappale 1830 del 1808 e il mappale austriaco 711 mostrano gli stessi quattro fronti principali e una corte centrale quadrangolare. Il confronto non risolve le piccole rientranze dei fronti."
+      },
+      "privateImageMeasurements": [
+        { "feature": "Court north corner", "vertex": [1, 0], "pixel": [405, 771] },
+        { "feature": "Court east corner", "vertex": [1, 1], "pixel": [424, 786] },
+        { "feature": "Court south corner", "vertex": [1, 2], "pixel": [406.3, 806] },
+        { "feature": "Court west corner", "vertex": [1, 3], "pixel": [388.3, 790] }
+      ],
+      "candidate": true
+    },
+    {
+      "sheet": "san-marco-ii", "id": "way/13950", "parcel": "NN", "austrian": ["H"], "status": "uncertain",
+      "observation": "San Bartolomio is identifiable by its label and Campo frontage. The Austrian red church outline extends beyond parts of the 1808 polygon; abutting numbered shops and church boundaries need separate readings."
+    },
+    {
+      "sheet": "san-marco-ii", "id": "relation/297", "parcel": "1937", "austrian": ["937", "938", "939"], "status": "uncertain",
+      "observation": "The slender court and street corridor correspond. Printed numerals and internal boundaries are distinct on the Austrian sheet, and a one-to-one parcel outline is unconfirmed."
+    },
+    {
+      "sheet": "san-marco-ii", "id": "way/12468", "parcel": "2073", "austrian": ["1044"], "status": "uncertain",
+      "observation": "A large canal-front corner lot is in an analogous position. The possible northwest counterpart lies well outside the local check residuals; extrapolation and changed boundaries remain possible.",
+      "privateImageMeasurements": [{ "feature": "Possible northwest corner of 1044", "vertex": [0, 4], "pixel": [607.7, 808.3] }]
+    },
+    {
+      "sheet": "san-polo-iii", "id": "way/12125", "parcel": "9042", "austrian": ["761"], "status": "uncertain",
+      "observation": "North tip of the Rialto waterfront wedge in both sources. The Austrian survey draws a larger tip lot against other numbered fronts. No local control fit established which edge belongs to 9042."
+    },
+    {
+      "sheet": "san-polo-iii", "id": "way/12124", "parcel": "9041", "austrian": ["762", "763"], "status": "uncertain",
+      "observation": "The analogous east side of the wedge faces Fondamenta delle Prigioni; the Austrian sheet separates a narrow transverse site from the larger lot. No one-to-one number or full outline was confirmed."
+    },
+    {
+      "sheet": "dorsoduro-vi", "id": "relation/183", "parcel": "14633", "austrian": ["1941"], "status": "uncertain",
+      "observation": "The point at the junction of Rio della Toletta and the Grand Canal identifies the compound. Two enclosed 1808 holes and several boundary recesses need reconciliation with four uncolored interiors on the Austrian sheet."
+    },
+    {
+      "sheet": "dorsoduro-vi", "id": "relation/158", "parcel": "14634", "austrian": ["1942"], "status": "match",
+      "label": { "en": "Courtyard building beside Calle Gambara", "it": "Edificio con corte presso Calle Gambara" },
+      "note": {
+        "en": "1808 parcel 14634 and Austrian parcel 1942 show a corresponding courtyard, Grand Canal frontage and corner on Calle Gambara. Continuity here is based on the visible plan form; no local metric registration was established.",
+        "it": "Il mappale 14634 del 1808 e il mappale austriaco 1942 mostrano una corte, il fronte sul Canal Grande e l’angolo di Calle Gambara corrispondenti. La continuità si basa sulla forma visibile in pianta; manca una registrazione metrica locale."
+      },
+      "candidate": true
+    },
+    {
+      "sheet": "dorsoduro-vi", "id": "way/6691", "parcel": "14636", "austrian": ["1943", "1944", "1945"], "status": "changed",
+      "observation": "By Calle Gambara and Rio della Carità the single 1808 building outline corresponds to a closely related group with three numbered pink parts in the Austrian depiction. This is a documented difference in parcel subdivision; a construction or demolition event remains unverified."
+    }
+  ]
+}
