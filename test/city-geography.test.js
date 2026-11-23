@@ -351,7 +351,7 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
     ['osm-19269850-7718ffdf64bc9440', 7, [12.3376287, 45.4266045]], // Zitelle "A"
     ['osm-19269850-377b481b294f77da', 6, [12.3378628, 45.4266920]], // Zitelle "B"
     ['osm-19269730-f1e68ac6040f8e90', 0, [12.3355832, 45.4390890]], // Unverified Rialto waterfront footprint
-    ['osm-918676790-688a86f8f30d2e0f', 0, [12.3228118, 45.4412856]], // Ferrovia Bar Roma
+    ['osm-918676790-688a86f8f30d2e0f', 7, [12.322854, 45.441301]], // Ferrovia by Scalzi
     ['osm-19269730-d1f9d46499b7d838', 7, [12.3286522, 45.4316449]], // Accademia east
     ['osm-19269730-a80af33be9cb7afb', 7, [12.3284779, 45.4317483]], // Accademia west
   ]

@@ -261,6 +261,7 @@ ferry_platform_first_editions = {
     'osm-918676790-43f988531c6efa10': 6,  # Ferrovia "B", way 138842379
     'osm-918676790-72dbd811a44a2ebd': 6,  # Ferrovia "C", way 352872851
     'osm-918676790-85db291adb0ec20b': 6,  # Ferrovia "D", way 138843571
+    'osm-918676790-688a86f8f30d2e0f': 7,  # Ferrovia by Scalzi, way 175849763 (mapped from 2012)
     'osm-918676790-dd28f27516383c93': 7,  # Ferrovia "E", way 559401306
     'osm-1388002230-77fc8165eceb099f': 7,  # Fondamente Nove "A", way 480605686
     'osm-19269730-a8dc30af692ce83f': 6,  # Fondamente Nove "B", way 138802249
