@@ -103,3 +103,32 @@ test('a lost city context permits date changes, retry and the original woodcut',
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
   expect(errors).toEqual([])
 })
+
+test('context loss during an edition change restores the new city', async ({ page }) => {
+  await page.goto('/')
+  const city = page.locator('#geography')
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  const context = await page.evaluateHandle(() => {
+    const canvas = document.querySelector('#geography canvas')
+    const extension = canvas.getContext('webgl2').getExtension('WEBGL_lose_context')
+    // MapLibre loads the next style on an animation frame. Hold that frame
+    // until the browser delivers the real context-loss event.
+    const frame = window.requestAnimationFrame
+    window.requestAnimationFrame = () => 0
+    const date = document.querySelector('#date')
+    date.value = 'c1729'
+    date.dispatchEvent(new Event('change'))
+    extension.loseContext()
+    return { extension, frame }
+  })
+  await expect(page.locator('#map-status')).toContainText('3D scene could not load')
+  const tile = page.waitForResponse(r => r.url().includes('/city/tiles/') && r.ok(), { timeout: 5000 })
+  await context.evaluate(({ extension, frame }) => {
+    window.requestAnimationFrame = frame
+    extension.restoreContext()
+  })
+  await tile
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('#map-status')).toBeHidden()
+  await expect(page.locator('#date')).toHaveValue('c1729')
+})

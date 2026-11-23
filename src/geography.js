@@ -158,7 +158,8 @@ export function mountMap(
     if (map === primary) {
       map.on('webglcontextrestored', () => {
         primaryContextLost = false
-        if (pendingStyle) {
+        // A style lost before its first frame has no snapshot to restore.
+        if (pendingStyle || !primary.style) {
           pendingStyle = false
           primary.setStyle(style(), { diff: false })
         }
