@@ -1,6 +1,6 @@
-import { detailedSiteIds, featureEvidence } from './city-evidence.js'
+import { detailedSiteIds, evidenceEditionIds, featureEvidence } from './city-evidence.js'
 import { copy } from './copy.js'
-import { editions, places } from './catalog.js'
+import { allPlaces, editions, placesForEra } from './catalog.js'
 import { releasePath } from './release-path.js'
 
 export function escape(value) {
@@ -21,6 +21,7 @@ export const illustration = (id, prefix = releasePath('')) =>
   id +
   '" width="100%" height="100%"></use></svg>'
 export function placeIcon(place) {
+  if (['site', 'edge', 'locator', 'future-site'].includes(place.type)) return 'cols'
   if (/rialto|ponte|bridge/.test(place.id)) return 'bridge'
   if (/arsenale|porto|dogana/.test(place.id)) return 'anchor'
   if (/stazione|lucia/.test(place.id)) return 'train'
@@ -35,7 +36,7 @@ export function thumbnail(era, prefix = releasePath('')) {
 function datedForms(place, locale, prefix) {
   if (!detailedSiteIds.includes(place.id)) return ''
   const it = locale === 'it'
-  return `<details><summary>${it ? 'Forme ricostruite e gradi' : 'Reconstructed forms and grades'}</summary><ul>${editions(locale).map(era => {
+  return `<details><summary>${it ? 'Forme ricostruite e gradi' : 'Reconstructed forms and grades'}</summary><ul>${editions(locale).filter(era => evidenceEditionIds.includes(era.id)).map(era => {
     const record = featureEvidence(era.id, place.id)
     const attributes = Object.values(record.attributes)
     const labels = it ? ['Posizione','Sagoma in pianta','Altezza','Tetto','Aspetto','Data'] : ['Position','Footprint','Height','Roof','Appearance','Date']
@@ -46,33 +47,41 @@ function datedForms(place, locale, prefix) {
 
 export function reader(locale, prefix = '') {
   const t = copy[locale]
+  const earlyEras = editions(locale).filter(era => era.mode === 'early')
+  const firstEra = new Map()
+  for (const era of earlyEras) {
+    for (const place of placesForEra(era, locale)) {
+      if (!firstEra.has(place.id)) firstEra.set(place.id, { era, place })
+    }
+  }
   return `<section id="reader" tabindex="-1"><header><div><h1>${t.all}</h1><p>${t.indexNote}</p></div><a href="#app">${t.return}</a></header>
-    <div class="reader-grid">${places
-      .map(
-        (
-          place,
-        ) => `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
-    ${place.observations.map((o) => `<section><h3>${o.year} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a></section>`).join('')}${datedForms(place, locale, prefix)}</article>`,
-      )
-      .join('')}</div>
+    <div class="reader-grid">${allPlaces.map(record => {
+      const first = firstEra.get(record.id)
+      const era = first?.era
+      const place = record.id.startsWith('early-') && first ? first.place : record
+      const link = era ? prefix + (locale === 'it' ? '/it/' : '/') + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
+      return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
+    ${link ? `<p><a href="${link}">${escape(t.map)} · ${escape(era.label)}</a></p>` : ''}
+    ${place.observations.map((o) => `<section><h3>${o.year} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a></section>`).join('')}${datedForms(place, locale, prefix)}</article>`
+    }).join('')}</div>
     <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p></section>`
 }
 export function shell(locale, prefix = '') {
   const t = copy[locale]
   const eras = editions(locale)
-  const modes = ['3d', 'print', 'historic', 'split', 'today']
+  const modes = ['3d', 'flat', 'print', 'historic', 'split', 'today']
   const shellIcon = (name) => icon(name, prefix)
   const tool = (id, symbol) =>
     `<button type="button" data-camera="${id}" aria-label="${t[id]}" title="${t[id]}">${shellIcon(symbol)}</button>`
   return `<div id="app"><a class="skip" href="#reader">${t.reader}</a>
-    <header class="mast"><div class="brand"><span class="brand-mark">${illustration('mini-1729', prefix)}</span><div><h1>${t.title}</h1><p>${t.releaseStatus}<span class="subtitle"> · 1500–${t.today}</span></p></div></div>
+    <header class="mast"><div class="brand"><span class="brand-mark">${illustration('mini-1729', prefix)}</span><div><h1>${t.title}</h1><p>${t.releaseStatus}<span class="subtitle"> · ${eras[0].year}–${t.today}</span></p></div></div>
     <div class="segments" role="group" aria-label="${t.mode}">${modes.map((mode) => `<button data-mode="${mode}">${t[mode]}</button>`).join('')}</div>
     <div class="mast-actions"><a id="lang" href="${prefix + (locale === 'en' ? '/it/' : '/')}" lang="${locale === 'en' ? 'it' : 'en'}" aria-label="${locale === 'en' ? 'Italiano' : 'English'}">${shellIcon('globe')}${locale === 'en' ? 'IT' : 'EN'}</a><button id="share">${shellIcon('share')}<span>${t.share}</span></button></div></header>
     <main class="stage"><div id="geography" aria-label="${t.map}"></div><div id="print" hidden></div><div class="map-wash"></div>
       <div id="divider" role="slider" tabindex="0" aria-label="${t.comparison}" aria-valuemin="5" aria-valuemax="95"><span>${shellIcon('cl')}<i></i>${shellIcon('cr')}</span></div>
       <div class="map-tags"><span id="historic-tag"></span><span id="today-tag">${t.today}</span></div>
       <button id="places-toggle" aria-controls="places" aria-expanded="false">${shellIcon('list')}${t.places}${shellIcon('search')}</button>
-      <aside id="places" class="card"><header><h2>${t.places}</h2><span id="count"></span><button class="mobile-close" aria-label="${t.close}">${shellIcon('x')}</button></header>
+      <aside id="places" class="card"><header><h2>${t.places}</h2><output id="count" aria-label="${t.results}"></output><button class="mobile-close" aria-label="${t.close}">${shellIcon('x')}</button></header>
         <label class="search">${shellIcon('search')}<input id="query" type="search" placeholder="${t.search}" aria-label="${t.search}"></label>
         <div id="place-list"></div><a class="reader-link" href="#reader">${shellIcon('book')}${t.reader}</a></aside>
       <div id="tools"><button id="camera-toggle" aria-controls="camera-menu" aria-expanded="false" title="${t.camera}" aria-label="${t.camera}">${shellIcon('tiltu')}</button>
