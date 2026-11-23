@@ -1,0 +1,515 @@
+{
+  "materials": {
+    "timber": { "baseColor": "#8a684b", "roughness": 0.87, "metalness": 0, "firstYear": 421 },
+    "wattle-and-daub": { "baseColor": "#b99a75", "roughness": 0.96, "metalness": 0, "firstYear": 421 },
+    "reed-thatch": { "baseColor": "#a28a54", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
+    "shingle": { "baseColor": "#78634e", "roughness": 0.92, "metalness": 0, "firstYear": 421 },
+    "reused-roman-brick": { "baseColor": "#a1654f", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
+    "altinella-brick": { "baseColor": "#ac7054", "roughness": 0.89, "metalness": 0, "firstYear": 1100 },
+    "gothic-brick": { "baseColor": "#a8624c", "roughness": 0.87, "metalness": 0, "firstYear": 1275 },
+    "clay-roof-tile": { "baseColor": "#a6573c", "roughness": 0.83, "metalness": 0, "firstYear": 1197 },
+    "euganean-stone": { "baseColor": "#817a6c", "roughness": 0.95, "metalness": 0, "firstYear": 421 },
+    "marble": { "baseColor": "#d3c6ae", "roughness": 0.55, "metalness": 0, "firstYear": 1100 },
+    "lead": { "baseColor": "#777e82", "roughness": 0.71, "metalness": 0.65, "firstYear": 1346 },
+    "istrian-stone": { "baseColor": "#ded7c2", "roughness": 0.75, "metalness": 0, "firstYear": 1250 },
+    "verona-red-stone": { "baseColor": "#ab7167", "roughness": 0.68, "metalness": 0, "firstYear": 1500 },
+    "regalzier": { "baseColor": "#ab6354", "roughness": 0.9, "metalness": 0, "firstYear": 1100 },
+    "lime-plaster": { "baseColor": "#c8a580", "roughness": 0.89, "metalness": 0, "firstYear": 421 },
+    "cocciopesto": { "baseColor": "#bd8270", "roughness": 0.89, "metalness": 0, "firstYear": 1100 },
+    "marmorino": { "baseColor": "#ded3bc", "roughness": 0.72, "metalness": 0, "firstYear": 1473 },
+    "iron": { "baseColor": "#555b59", "roughness": 0.78, "metalness": 0.6, "firstYear": 1854 },
+    "sheet-metal": { "baseColor": "#858c8e", "roughness": 0.78, "metalness": 0.52, "firstYear": 1729 }
+  },
+  "editions": {
+    "421": "lagoon",
+    "c540": "lagoon",
+    "c700": "lagoon",
+    "c840": "lagoon",
+    "c1200": "romanesque",
+    "c1346": "gothic",
+    "1500": "renaissance",
+    "c1729": "early-modern",
+    "1846": "early-modern",
+    "c1863": "early-modern",
+    "c1886": "early-modern",
+    "1913": "early-modern",
+    "1997": "modern",
+    "today": "modern"
+  },
+  "profiles": {
+    "lagoon": {
+      "wall": "wattle-and-daub", "wallSource": "early-lagoon-housing",
+      "trim": "timber", "trimSource": "early-lagoon-housing",
+      "roof": "reed-thatch", "roofSource": "period-appearance-plan",
+      "facade": "lagoon-house", "facadeSource": "early-lagoon-housing",
+      "colourSource": "period-appearance-plan"
+    },
+    "romanesque": {
+      "wall": "timber", "wallSource": "dorigo-buildings",
+      "trim": "timber", "trimSource": "dorigo-buildings",
+      "roof": "shingle", "roofSource": "dorigo-buildings",
+      "facade": "romanesque-house", "facadeSource": "dorigo-buildings",
+      "colourSource": "period-appearance-plan"
+    },
+    "gothic": {
+      "wall": "gothic-brick", "wallSource": "dorigo-buildings",
+      "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
+      "roof": "clay-roof-tile", "roofSource": "dorigo-buildings",
+      "facade": "gothic-house", "facadeSource": "dorigo-buildings",
+      "colourSource": "period-appearance-plan"
+    },
+    "renaissance": {
+      "wall": "regalzier", "wallSource": "squassina-finishes",
+      "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
+      "roof": "clay-roof-tile", "roofSource": "period-appearance-plan",
+      "facade": "gothic-house", "facadeSource": "period-appearance-plan",
+      "colourSource": "squassina-finishes"
+    },
+    "early-modern": {
+      "wall": "lime-plaster", "wallSource": "doglioni-finishes",
+      "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
+      "roof": "clay-roof-tile", "roofSource": "period-appearance-plan",
+      "facade": "early-modern-house", "facadeSource": "period-appearance-plan",
+      "colourSource": "doglioni-finishes"
+    },
+    "modern": {
+      "wall": "lime-plaster", "wallSource": "venezia-plaster-abaco",
+      "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
+      "roof": "clay-roof-tile", "roofSource": "period-appearance-plan",
+      "facade": "modern-house", "facadeSource": "period-appearance-plan",
+      "colourSource": "doglioni-finishes"
+    }
+  },
+  "sources": {
+    "period-appearance-plan": {
+      "kind": "reconstruction",
+      "title": { "en": "Venice atlas period-appearance research note", "it": "Nota dell’atlante sull’aspetto storico di Venezia" },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/bbed366/docs/period-appearance.md",
+      "note": {
+        "en": "Comparative materials, façade types and roof chronology. Default sRGB colours are illustrative. Thatch and shingle are plausible early roof coverings. The share of tiled roofs around 1200 and 1346 is unresolved.",
+        "it": "Confronti sui materiali, tipi di facciata e cronologia delle coperture. I colori sRGB predefiniti sono indicativi. Paglia e scandole sono coperture plausibili per le prime epoche. La quota di tetti in coppi intorno al 1200 e al 1346 resta incerta."
+      }
+    },
+    "early-lagoon-housing": {
+      "kind": "study",
+      "title": { "en": "Housley, Ammerman and McClennen, That Sinking Feeling (2004), pp. 147–150", "it": "Housley, Ammerman e McClennen, That Sinking Feeling (2004), pp. 147–150" },
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "note": {
+        "en": "Timber house remains at Torcello inform the inferred early lagoon house type.",
+        "it": "I resti delle case lignee di Torcello orientano la ricostruzione del tipo abitativo delle prime epoche lagunari."
+      }
+    },
+    "torcello-scavata-area-5000": {
+      "kind": "excavation",
+      "title": { "en": "Torcello Scavata 2, area 5000, § 2.3.2.4, p. 57", "it": "Torcello Scavata 2, area 5000, § 2.3.2.4, p. 57" },
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "note": {
+        "en": "The report describes reused Roman brick in the exposed three-metre stretch of foundations and plinth. Its use on the reconstructed upper walls is an inference.",
+        "it": "Il rapporto descrive laterizi romani di reimpiego nei tre metri di fondazione esposti e nel plinto. L’impiego del materiale nelle pareti ricostruite è ipotetico."
+      },
+      "scope": { "buildingId": "torcello-port-warehouse-footing", "eraIds": ["c540"], "fields": ["wall"] }
+    },
+    "lio-cottica-2026": {
+      "kind": "excavation",
+      "title": { "en": "Cottica, Calaon et al., Lio Piccolo, Sparesera excavation (2026), pp. 193–205", "it": "Cottica, Calaon et al., Lio Piccolo, scavo a Sparesera (2026), pp. 193–205" },
+      "url": "https://iris.unive.it/handle/10278/5101855",
+      "note": {
+        "en": "Excavators measured two walls built with reused brick. The grade applies to material at the excavated walls.",
+        "it": "Gli archeologi hanno misurato due muri in laterizi di reimpiego. Il grado si riferisce al materiale nei muri scavati."
+      },
+      "scope": { "buildingId": "lio-piccolo-brick-courtyard", "eraIds": ["c540"], "fields": ["wall"] }
+    },
+    "lorenzoni-ducal-masonry": {
+      "kind": "study",
+      "title": { "en": "Lorenzoni, The main architectural monuments (1992)", "it": "Lorenzoni, I principali monumenti architettonici (1992)" },
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "note": {
+        "en": "Reported rough masonry informs the inferred stone of the c. 840 ducal enclosure. The first church readings supply analogies for masonry. Attribution, dating and the extent of the surviving fabric remain uncertain.",
+        "it": "La muratura grezza documentata orienta la scelta ipotetica della pietra del recinto ducale intorno all’840. Le ricostruzioni della prima chiesa forniscono confronti per la muratura. Attribuzione, datazione ed estensione dei resti murari restano incerte."
+      }
+    },
+    "altinum-late-church": {
+      "kind": "excavation",
+      "title": { "en": "Calaon and Possenti, excavations of the Altinum episcopal church", "it": "Calaon e Possenti, scavi della chiesa episcopale di Altino" },
+      "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+      "note": {
+        "en": "Reused stone paving in the foundations and local Roman masonry inform the palette of the reconstructed upper walls.",
+        "it": "Il lastricato lapideo reimpiegato nelle fondazioni e le murature romane locali orientano la scelta cromatica delle pareti ricostruite."
+      }
+    },
+    "san-marco-facade": {
+      "kind": "study",
+      "title": { "en": "Procuratoria of Saint Mark, Decoration of the façades", "it": "Procuratoria di San Marco, La decorazione delle facciate" },
+      "url": "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+      "note": {
+        "en": "Documents the stone and marble revetment of the medieval west front. The early installation date remains uncertain.",
+        "it": "Documenta il rivestimento lapideo e marmoreo della facciata occidentale medievale. La data della posa iniziale resta incerta."
+      },
+      "scope": { "buildingId": "ducal-basilica-west-marble", "eraIds": ["c1346"], "fields": ["wall", "trim"] }
+    },
+    "san-marco-sant-alipio": {
+      "kind": "mosaic",
+      "title": { "en": "Saint Mark’s Basilica, Sant’Alipio mosaic, c. 1265", "it": "Basilica di San Marco, mosaico di Sant’Alipio, 1265 circa" },
+      "url": "https://www.basilicasanmarco.it/wp-content/uploads/2022/03/Cavalli-mosaico-S-Alipio.jpg",
+      "note": {
+        "en": "The c. 1265 mosaic depicts the light marble and contrasting bands on the west front. The rendered colour represents the light stone and the appearance is carried forward to c. 1346.",
+        "it": "Il mosaico del 1265 circa raffigura i marmi chiari e le fasce a contrasto della facciata occidentale. Il colore reso rappresenta la pietra chiara e l’aspetto è ripreso nel 1346 circa."
+      },
+      "scope": { "buildingId": "ducal-basilica-west-marble", "eraIds": ["c1346"], "fields": ["colour"] }
+    },
+    "dorigo-buildings": {
+      "kind": "study",
+      "title": { "en": "Dorigo, Buildings, Storia di Venezia", "it": "Dorigo, Gli edifici, Storia di Venezia" },
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "note": {
+        "en": "Dated deeds describe timber and brick houses, small and large bricks, shingles and the 1197 tile rent. House layouts and the distribution of roof coverings are inferred.",
+        "it": "Gli atti datati descrivono case in legno e in laterizio, mattoni grandi e piccoli, scandole e il canone in coppi del 1197. Le facciate tipo e la distribuzione delle coperture sono ipotetiche."
+      }
+    },
+    "lazzarini-istrian-stone": {
+      "kind": "study",
+      "title": { "en": "Lazzarini, Istrian stone and its use in Venice", "it": "Lazzarini, La pietra d’Istria e il suo uso a Venezia" },
+      "url": "https://air.iuav.it/handle/11578/483",
+      "note": {
+        "en": "Regional material history for Istrian limestone from the later 13th century. Default trim is an inference for ordinary buildings.",
+        "it": "Storia dell’uso del calcare d’Istria dalla seconda metà del XIII secolo. La scelta delle cornici per l’edilizia ordinaria è ipotetica."
+      }
+    },
+    "squassina-finishes": {
+      "kind": "study",
+      "title": { "en": "Squassina, Venetian masonry and finishes (2011)", "it": "Squassina, Murature e finiture veneziane (2011)" },
+      "url": "https://air.iuav.it/retrieve/de164c2b-af34-60ee-e053-3a05fe0a7787/squassina%20murature%20e%20finiture%20veneziane%20AdA%20lt%201.2%20.pdf",
+      "note": {
+        "en": "Historic brickwork and red finishes support a representative regalzier material and colour. Individual façades require dated observations.",
+        "it": "Murature e finiture rosse storiche orientano la scelta di un materiale e di un colore rappresentativi del regalzier. Le singole facciate richiedono riscontri datati."
+      }
+    },
+    "doglioni-finishes": {
+      "kind": "study",
+      "title": {
+        "en": "Doglioni, Scappin, Squassina and Trovò, Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia (2017)",
+        "it": "Doglioni, Scappin, Squassina e Trovò, Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia (2017)"
+      },
+      "url": "https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/",
+      "note": {
+        "en": "The catalogue describes the building-by-building study. Provisional colour uses the range of historical finishes pending consultation of the dated samples.",
+        "it": "La scheda editoriale descrive lo studio per singolo edificio. La tinta provvisoria si basa sulla gamma delle finiture storiche in attesa di consultare i campioni datati."
+      }
+    },
+    "venezia-plaster-abaco": {
+      "kind": "study",
+      "title": { "en": "City of Venice, building works guide", "it": "Comune di Venezia, Abaco degli interventi" },
+      "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/sue/ABACO_INTERVENTI_PER_%20SUPERBONUS_110.pdf",
+      "note": {
+        "en": "Municipal guidance on lime-based finishes informs the ordinary modern wall type.",
+        "it": "Le indicazioni comunali sulle finiture a calce orientano la scelta del tipo di parete per l’edilizia ordinaria contemporanea."
+      }
+    },
+    "carpaccio-rialto": {
+      "kind": "painting",
+      "title": {
+        "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Rialto Bridge, c. 1496",
+        "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, 1496 circa"
+      },
+      "url": "https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/",
+      "note": {
+        "en": "Gallerie dell’Accademia, cat. 566. The shop flank shows grey-brown timber boards and the central span has lattice railings. The grade applies to visible surfaces and form. The roof covering and hidden construction remain uncertain.",
+        "it": "Gallerie dell’Accademia, cat. 566. Il fianco delle botteghe presenta tavole di legno grigio-bruno e il tratto centrale ha parapetti a graticcio. Il grado vale per le superfici e la forma visibili. Copertura e struttura nascosta restano incerte."
+      },
+      "rights": { "en": "Cited and linked only. Image reproduction requires the museum’s permission.", "it": "Solo citazione e collegamento. La riproduzione dell’immagine richiede il permesso del museo." },
+      "scope": { "buildingId": "ponte-di-rialto", "eraIds": ["1500"], "fields": ["wall", "trim", "colour", "facade"] }
+    },
+    "rialto-canaletto-pma": {
+      "kind": "painting",
+      "title": { "en": "Canaletto, The Rialto Bridge, c. 1730", "it": "Canaletto, Il ponte di Rialto, 1730 circa" },
+      "url": "https://www.philamuseum.org/objects/103599",
+      "note": {
+        "en": "Philadelphia Museum of Art, inv. 1404. The north view shows the stone arch, parapets and roofed shops. The swatch represents lit stone. Istrian stone is the atlas’s inferred choice for the visible masonry. The grey shop coverings show roof form and leave the covering material unresolved; sheet metal is a rendering inference.",
+        "it": "Philadelphia Museum of Art, inv. 1404. La veduta da nord mostra arcata, parapetti in pietra e botteghe coperte. Il campione rappresenta la pietra in luce. Per la muratura visibile l’atlante ipotizza la pietra d’Istria. Le coperture grigie mostrano la forma dei tetti e lasciano incerto il materiale; la lamiera è una scelta ipotetica di resa."
+      },
+      "rights": { "en": "Public domain according to the museum.", "it": "Pubblico dominio secondo il museo." },
+      "scope": { "buildingId": "ponte-di-rialto", "eraIds": ["c1729"], "fields": ["wall", "trim", "colour", "facade"] }
+    },
+    "rialto-sirac-2024": {
+      "kind": "colour-photo",
+      "title": { "en": "Alex Sirac, Rialto Bridge from the Grand Canal, 5 April 2024", "it": "Alex Sirac, Ponte di Rialto dal Canal Grande, 5 aprile 2024" },
+      "url": "https://commons.wikimedia.org/wiki/File:Pont_du_Rialto_vu_depuis_le_grand_canal.jpg",
+      "note": {
+        "en": "North view of the standing bridge. It shows the light stone shop walls, arch and balustrades. The atlas uses Istrian stone as the inferred material.",
+        "it": "Veduta da nord del ponte attuale. Mostra le pareti chiare in pietra delle botteghe, l’arcata e le balaustre. L’atlante ipotizza l’uso della pietra d’Istria."
+      },
+      "rights": { "en": "CC BY 4.0", "it": "CC BY 4.0" },
+      "scope": { "buildingId": "ponte-di-rialto", "eraIds": ["today"], "fields": ["wall", "trim", "colour", "facade"] }
+    },
+    "rialto-arendt-2024": {
+      "kind": "colour-photo",
+      "title": { "en": "Gerda Arendt, Rialto Bridge from a roof terrace, 20 September 2024", "it": "Gerda Arendt, Ponte di Rialto da una terrazza, 20 settembre 2024" },
+      "url": "https://commons.wikimedia.org/wiki/File:Rialto_Bridge_from_roof_terrace,_Venice.jpg",
+      "note": {
+        "en": "The view shows seams across the grey shop roofs. Sheet metal is a plausible reading of the covering and the metal species is unresolved.",
+        "it": "La veduta mostra le giunzioni delle coperture grigie delle botteghe. La lettura come lamiera è plausibile e il tipo di metallo resta incerto."
+      },
+      "rights": { "en": "CC0 1.0", "it": "CC0 1.0" },
+      "scope": { "buildingId": "ponte-di-rialto", "eraIds": ["today"], "fields": ["roof"] }
+    },
+    "rialto-chralowicz-2026": {
+      "kind": "colour-photo",
+      "title": { "en": "Tomasz Chralowicz, Rialto Bridge steps and shops, 14 July 2026", "it": "Tomasz Chralowicz, Gradini e botteghe del ponte di Rialto, 14 luglio 2026" },
+      "url": "https://commons.wikimedia.org/wiki/File:Steps_and_shops_of_the_Rialto_Bridge_in_the_evening,_Venice_(IMG_5911).jpg",
+      "note": {
+        "en": "The deck view records the stepped passage and visible shop openings.",
+        "it": "La veduta dall’impalcato documenta il passaggio a gradini e le aperture visibili delle botteghe."
+      },
+      "rights": { "en": "CC BY-SA 4.0", "it": "CC BY-SA 4.0" },
+      "scope": { "buildingId": "ponte-di-rialto", "eraIds": ["today"], "fields": ["facade"] }
+    },
+    "rialto-stone-history": {
+      "kind": "study",
+      "title": { "en": "Italia.it, Rialto Bridge", "it": "Italia.it, Ponte di Rialto" },
+      "url": "https://www.italia.it/it/veneto/venezia/ponte-di-rialto",
+      "note": {
+        "en": "The standing bridge replaced the timber crossing in 1588–1591. The source provides construction chronology for editions lacking an exact colour observation.",
+        "it": "Il ponte attuale sostituì l’attraversamento ligneo nel 1588–1591. La fonte fornisce la cronologia costruttiva per le edizioni prive di riscontri puntuali sul colore."
+      }
+    },
+    "rialto-stone-material": {
+      "kind": "study",
+      "title": { "en": "ItalyScapes, Rialto Bridge", "it": "ItalyScapes, Ponte di Rialto" },
+      "url": "https://www.italyscapes.com/places/veneto/venice/bridges/rialto-bridge/",
+      "note": {
+        "en": "The secondary description names Istrian stone for the bridge as a whole. The shop wall and trim material remains a grade-C attribution.",
+        "it": "La descrizione secondaria indica la pietra d’Istria per il ponte nel suo insieme. L’attribuzione del materiale delle pareti e delle cornici delle botteghe rimane di grado C."
+      }
+    },
+    "rialto-medieval": {
+      "kind": "study",
+      "title": { "en": "Malgarotto, Ponte di Rialto", "it": "Malgarotto, Ponte di Rialto" },
+      "url": "https://www.conoscerevenezia.it/?p=22584",
+      "note": {
+        "en": "The medieval accounts inform the inferred timber crossings of c. 1200 and c. 1346.",
+        "it": "Le testimonianze medievali orientano la ricostruzione dei passaggi lignei del 1200 circa e del 1346 circa."
+      }
+    },
+    "woodcut-1500": {
+      "kind": "monochrome",
+      "title": { "en": "Jacopo de’ Barbari, View of Venice (1500)", "it": "Jacopo de’ Barbari, Veduta di Venezia (1500)" },
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "note": {
+        "en": "The woodcut shows the campanile’s temporary cap. It provides evidence for the shape.",
+        "it": "La xilografia mostra la copertura provvisoria del campanile e documenta la forma."
+      },
+      "scope": { "buildingId": "campanile-di-san-marco", "eraIds": ["1500"], "fields": ["roof"] }
+    },
+    "campanile-cap": {
+      "kind": "study",
+      "title": { "en": "Procuratoria of Saint Mark, Campanile", "it": "Procuratoria di San Marco, Campanile" },
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "note": { "en": "The spire was replaced temporarily with a plank roof.", "it": "La cuspide fu sostituita provvisoriamente da una copertura di tavole." },
+      "scope": { "buildingId": "campanile-di-san-marco", "eraIds": ["1500"], "fields": ["roof"] }
+    },
+    "fondaco-frescoes": {
+      "kind": "study",
+      "title": { "en": "Fondaco dei Tedeschi, building and fresco chronology", "it": "Fondaco dei Tedeschi, cronologia dell’edificio e degli affreschi" },
+      "url": "https://en.wikipedia.org/wiki/Fondaco_dei_Tedeschi",
+      "note": {
+        "en": "Giorgione and Titian painted the replacement building in 1508, after the earlier fondaco burned in 1505.",
+        "it": "Giorgione e Tiziano affrescarono il nuovo edificio nel 1508, dopo l’incendio del fondaco precedente nel 1505."
+      }
+    }
+  },
+  "overrides": {
+    "torcello-port-warehouse-footing": [
+      {
+        "eraIds": ["c540"],
+        "wall": { "value": "reused-roman-brick", "grade": "A", "sourceIds": ["torcello-scavata-area-5000"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] }
+      }
+    ],
+    "torcello-port-warehouse": [
+      {
+        "eraIds": ["c540"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] }
+      }
+    ],
+    "lio-piccolo-brick-courtyard": [
+      {
+        "eraIds": ["c540"],
+        "wall": { "value": "reused-roman-brick", "grade": "A", "sourceIds": ["lio-cottica-2026"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lio-cottica-2026"] }
+      }
+    ],
+    "torcello-north-timber-houses": [
+      {
+        "eraIds": ["c540"],
+        "wall": { "value": "timber", "grade": "C", "sourceIds": ["early-lagoon-housing"] }
+      }
+    ],
+    "torcello-canal-timber-houses": [
+      {
+        "eraIds": ["c700", "c840"],
+        "wall": { "value": "timber", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] }
+      }
+    ],
+    "altinum-episcopal-church": [
+      {
+        "eraIds": ["c540"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["altinum-late-church"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["altinum-late-church"] }
+      }
+    ],
+    "ducal-castrum": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-castrum-towers": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-castrum-hall": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-first-cattaneo": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-first-forlati": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-first-dorigo": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-first-dorigo-atrium": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-first-herzner": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+      }
+    ],
+    "ducal-basilica": [
+      {
+        "eraIds": ["c1200"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "trim": { "value": "marble", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "roof": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
+      },
+      {
+        "eraIds": ["c1346"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "trim": { "value": "marble", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "roof": { "value": "lead", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
+      }
+    ],
+    "ducal-basilica-west": [
+      {
+        "eraIds": ["c1200"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
+      }
+    ],
+    "ducal-basilica-west-marble": [
+      {
+        "eraIds": ["c1346"],
+        "wall": { "value": "marble", "grade": "B", "sourceIds": ["san-marco-facade"] },
+        "trim": { "value": "marble", "grade": "B", "sourceIds": ["san-marco-facade"] },
+        "colour": { "value": "#dfd0b7", "grade": "B", "sourceIds": ["san-marco-sant-alipio"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
+      }
+    ],
+    "ducal-campanile": [
+      {
+        "eraIds": ["c1200", "c1346"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-cap"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-cap"] }
+      }
+    ],
+    "ducal-gothic-basin-works": [
+      {
+        "eraIds": ["c1346"],
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
+      }
+    ],
+    "fondaco-dei-tedeschi": [
+      {
+        "eraIds": ["1500"],
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["fondaco-frescoes"] }
+      }
+    ],
+    "campanile-di-san-marco": [
+      {
+        "eraIds": ["1500"],
+        "roof": { "value": "timber", "grade": "B", "sourceIds": ["woodcut-1500", "campanile-cap"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-cap"] }
+      }
+    ],
+    "ponte-di-rialto": [
+      {
+        "eraIds": ["c1200", "c1346"],
+        "wall": { "value": "timber", "grade": "C", "sourceIds": ["rialto-medieval"] },
+        "trim": { "value": "timber", "grade": "C", "sourceIds": ["rialto-medieval"] },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["rialto-medieval"] }
+      },
+      {
+        "eraIds": ["1500"],
+        "wall": { "value": "timber", "grade": "B", "sourceIds": ["carpaccio-rialto"] },
+        "trim": { "value": "timber", "grade": "B", "sourceIds": ["carpaccio-rialto"] },
+        "roof": { "value": "shingle", "grade": "C", "sourceIds": ["carpaccio-rialto", "period-appearance-plan"] },
+        "colour": { "value": "#665448", "grade": "B", "sourceIds": ["carpaccio-rialto"] },
+        "facade": { "value": "rialto-timber-bridge", "grade": "B", "sourceIds": ["carpaccio-rialto"] }
+      },
+      {
+        "eraIds": ["c1729"],
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-canaletto-pma", "rialto-stone-material"] },
+        "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-canaletto-pma", "rialto-stone-material"] },
+        "roof": { "value": "sheet-metal", "grade": "C", "sourceIds": ["rialto-canaletto-pma"] },
+        "colour": { "value": "#c5b693", "grade": "B", "sourceIds": ["rialto-canaletto-pma"] },
+        "facade": { "value": "rialto-stone-bridge", "grade": "B", "sourceIds": ["rialto-canaletto-pma"] }
+      },
+      {
+        "eraIds": ["today"],
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-sirac-2024", "rialto-stone-material"] },
+        "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-sirac-2024", "rialto-stone-material"] },
+        "roof": { "value": "sheet-metal", "grade": "C", "sourceIds": ["rialto-arendt-2024"] },
+        "colour": { "value": "#ddd8ca", "grade": "B", "sourceIds": ["rialto-sirac-2024"] },
+        "facade": { "value": "rialto-stone-bridge", "grade": "B", "sourceIds": ["rialto-sirac-2024", "rialto-chralowicz-2026"] }
+      },
+      {
+        "eraIds": ["1846", "c1863", "c1886", "1913", "1997"],
+        "wall": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-stone-history"] },
+        "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-stone-history"] },
+        "roof": { "value": "sheet-metal", "grade": "C", "sourceIds": ["rialto-stone-history", "rialto-arendt-2024"] },
+        "facade": { "value": "rialto-stone-bridge", "grade": "C", "sourceIds": ["rialto-stone-history"] }
+      }
+    ]
+  }
+}
