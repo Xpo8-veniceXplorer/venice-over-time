@@ -80,9 +80,9 @@ const landmarks = {
       en: 'The brick shaft, open belfry and spire represent the tower that stood until the 1902 collapse. The angel was placed on the spire in 1513. The ornament is simplified.',
       it: 'Il fusto in mattoni, la cella campanaria aperta e la cuspide rappresentano la torre crollata nel 1902. L’angelo fu collocato sulla cuspide nel 1513. La decorazione è semplificata.',
     },
-    { from: 1912, sourceYear: 1912,
-      en: 'This is the rebuilt tower, inaugurated on 25 April 1912. The model keeps its familiar shaft, belfry and spire, with simplified ornament.',
-      it: 'È il campanile ricostruito e inaugurato il 25 aprile 1912. Il modello riprende fusto, cella campanaria e cuspide, con decorazioni semplificate.',
+    { from: 1912, evidence: { source: 'Procuratoria di San Marco', url: 'https://www.basilicasanmarco.it/basilica/campanile-2/' },
+      en: 'The rebuilt tower opened on 25 April 1912. The Procuratoria gives its height as 98.6 m and the brick shaft as 12 m square and 53.75 m high. The model follows these dimensions. The belfry, spire and angel are simplified.',
+      it: 'Il campanile ricostruito fu inaugurato il 25 aprile 1912. La Procuratoria indica un’altezza complessiva di 98,6 m e una canna in laterizio a pianta quadrata di 12 m di lato, alta 53,75 m. Il modello segue queste misure e semplifica la cella campanaria, la cuspide e l’angelo.',
     },
   ],
   arsenale: [

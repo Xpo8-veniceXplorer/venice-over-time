@@ -23,8 +23,8 @@ export const sites = {
   'campanile-di-san-marco': civil('san-marco', [
     form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
     form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
-    form(5, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912', 'CCCCCC', [], 1),
-  ], bi('The earlier and rebuilt spired towers share a silhouette in this model. Verify belfry, relief and historic cap dimensions.', 'I campanili con cuspide, quello precedente e quello ricostruito, condividono qui il profilo. Verificare cella campanaria, rilievi e dimensioni della copertura storica.')),
+    form(5, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912', 'CCCCCC', ['campanile-cap'], 1),
+  ], bi('The earlier and rebuilt towers have similar silhouettes. The Procuratoria reports a total height of 98.6 m for the rebuilt tower. Belfry details and the earlier tower’s dimensions remain approximate.', 'Il campanile precedente e quello ricostruito hanno profili simili. La Procuratoria indica 98,6 m di altezza complessiva per il campanile ricostruito. Restano approssimativi i dettagli della cella campanaria e le dimensioni del campanile precedente.')),
   'santa-maria-della-salute': civil('dorsoduro', [
     form(0, 'absent', 'Waterfront before the votive church', 'Fronte d’acqua prima della chiesa votiva', 'CCCCBC', ['1500']),
     form(1, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore', 'CCCCCC'),

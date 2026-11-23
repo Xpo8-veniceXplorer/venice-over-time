@@ -13,9 +13,11 @@ function campanile(year, overview = false) {
   const g = new LandmarkGeometry(overview)
   const medieval = year < 1513
   const rebuilt = year >= 1912
-  const shaft = 52.7
+  // The Procuratoria gives the rebuilt brick shaft as 12 m square and 53.75 m high.
+  const shaft = rebuilt ? 53.75 : 52.7
+  const shaftWidth = rebuilt ? 12 : 11.85
   g.box(0, 0, 0, 12.9, 12.9, 1.4, 'stone')
-  g.box(0, 0, 1.4, 11.85, 11.85, shaft - 1.4, 'brick')
+  g.box(0, 0, 1.4, shaftWidth, shaftWidth, shaft - 1.4, 'brick')
   for (const edge of [-5.1, 5.1]) {
     for (const side of [-1, 1]) {
       g.box(edge, side * 5.93, 2.0, 0.64, 0.32, shaft - 2.0, 'brick')
@@ -47,10 +49,11 @@ function campanile(year, overview = false) {
   }
   const roof = gallery + 1.45 + attic
   g.box(0, 0, roof, 12.9, 12.9, 0.9, 'trim')
-  const spire = 21.1
+  const angelHeight = rebuilt ? 3.1 : 2.7
+  const spire = rebuilt ? 98.6 - roof - 1.55 - angelHeight : 21.1
   g.round(0, 0, roof + 0.9, 9.05, 0.55, spire, 'lead', 4, Math.PI / 4)
   g.round(0, 0, roof + spire + 0.9, 0.55, 0.42, 0.65, 'trim', 8)
-  g.box(0, 0, roof + spire + 1.55, 0.66, 0.65, 2.7, 'trim')
+  g.box(0, 0, roof + spire + 1.55, 0.66, 0.65, angelHeight, 'trim')
   g.beam([-1.2, 0, roof + spire + 2.95], [1.05, 0, roof + spire + 3.87], 0.37, 0.29, 'trim')
   return g.finish(rebuilt ? 'Campanile rebuilt in 1912' : 'Campanile before the 1902 collapse')
 }
