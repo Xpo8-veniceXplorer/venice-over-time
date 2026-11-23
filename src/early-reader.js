@@ -178,7 +178,7 @@ export function earlyFeatureCard(id, eraId, reading, locale) {
   const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
     if (field === 'wall' || field === 'colour') return true
     // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
-    if (field === 'roof') return id === 'ducal-basilica'
+    if (field === 'roof') return id === 'ducal-basilica' || id === 'altinum-episcopal-church'
     if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
     return false
   }) : []

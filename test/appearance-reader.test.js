@@ -90,3 +90,21 @@ test('the selected landmark in the review panel shows its own dated appearance e
     }
   }
 })
+
+import { earlyFeatureCard } from '../src/early-reader.js'
+test('the Altinum roof label and site record identify the illustration in both languages', () => {
+  const id = 'altinum-episcopal-church'
+  const appearance = appearanceFor('c540', id)
+  const { url } = periodAppearanceSources['altinum-survey-flanged-tiles'] ?? {}
+  for (const [locale, label, illustration] of [
+    ['en', 'Roman flanged roof tiles (tegulae) · C · Inferred', /published excavation account leaves the hall’s exterior covering unresolved.*illustrates/],
+    ['it', 'Tegole romane ad alette (tegulae) · C · Inferito', /resoconto di scavo lascia incerto il manto di copertura.*ricostruzione illustrativa/],
+  ]) {
+    const material = appearanceSection(appearance, locale, ['roof'])
+    const record = earlyFeatureCard(id, 'c540', 'forlati', locale)
+    assert.ok(material.includes(label), locale)
+    assert.match(record, illustration)
+    assert.match(record, /Greta Minato/)
+    for (const card of [material, record]) assert.ok(card.includes(`href="${url}"`), locale)
+  }
+})

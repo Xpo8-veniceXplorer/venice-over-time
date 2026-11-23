@@ -25,6 +25,7 @@ const materialNames = {
   'reused-roman-brick': ['Reused Roman brick', 'Laterizi romani di reimpiego'],
   'altinella-brick': ['Altinella brick', 'Mattoni altinelle'],
   'gothic-brick': ['Gothic brick', 'Laterizi gotici'],
+  'roman-flanged-roof-tile': ['Roman flanged roof tiles (tegulae)', 'Tegole romane ad alette (tegulae)'],
   'clay-roof-tile': ['Clay roof tiles', 'Coppi in cotto'],
   'euganean-stone': ['Euganean stone', 'Pietra euganea'],
   marble: ['Marble', 'Marmo'],

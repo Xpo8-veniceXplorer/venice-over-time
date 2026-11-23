@@ -12,7 +12,7 @@ const colourSources = new Set(['painting', 'mosaic', 'colour-photo'])
 const hex = /^#[0-9a-f]{6}$/
 
 test('the physical palette and bilingual source catalogue are usable without a renderer', () => {
-  assert.equal(Object.keys(periodMaterials).length, 19)
+  assert.equal(Object.keys(periodMaterials).length, 20)
   for (const [id, material] of Object.entries(periodMaterials)) {
     assert.match(id, /^[a-z]+(?:-[a-z]+)*$/)
     assert.match(material.baseColor, hex)
@@ -111,6 +111,22 @@ test('excavated material stays with the excavated part and leaves colour inferre
   assert.equal(appearanceFor('c700', 'lio-piccolo-brick-courtyard').wall.grade, 'C')
   assert.deepEqual(appearanceFieldsFor('c540', 'lio-piccolo-brick-courtyard'), ['wall', 'colour', 'facade'])
   assert.deepEqual(appearanceFieldsFor('c700', 'lio-piccolo-brick-courtyard'), [])
+})
+
+test('only the c. 540 mainland episcopal hall uses illustrative Roman flanged tiles', () => {
+  const id = 'altinum-episcopal-church'
+  const tile = 'roman-flanged-roof-tile'
+  assert.deepEqual(appearanceFor('c540', id).roof, {
+    value: tile, grade: 'C', sourceIds: ['altinum-late-church', 'altinum-survey-flanged-tiles'],
+  })
+  assert.ok(appearanceFieldsFor('c540', id).includes('roof'))
+  for (const { id: eraId } of timeline.filter(era => era.id !== 'c540')) {
+    assert.ok(!appearanceFieldsFor(eraId, id).includes('roof'), eraId)
+    assert.notEqual(appearanceFor(eraId, id).roof.value, tile, eraId)
+  }
+  assert.equal(appearanceFor('c540').roof.value, 'reed-thatch')
+  assert.equal(appearanceFor('c540', 'torcello-north-timber-houses').roof.value, 'reed-thatch')
+  assert.equal(appearanceFor('today').roof.value, 'clay-roof-tile')
 })
 
 test('dated landmark choices keep brick domes, the provisional campanile cap and the earlier Fondaco', () => {

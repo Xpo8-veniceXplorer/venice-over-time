@@ -7,6 +7,7 @@
     "reused-roman-brick": { "baseColor": "#a1654f", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "altinella-brick": { "baseColor": "#ac7054", "roughness": 0.89, "metalness": 0, "firstYear": 1100 },
     "gothic-brick": { "baseColor": "#a8624c", "roughness": 0.87, "metalness": 0, "firstYear": 1275 },
+    "roman-flanged-roof-tile": { "baseColor": "#a86b50", "roughness": 0.9, "metalness": 0, "firstYear": 421 },
     "clay-roof-tile": { "baseColor": "#a6573c", "roughness": 0.83, "metalness": 0, "firstYear": 1197 },
     "euganean-stone": { "baseColor": "#817a6c", "roughness": 0.95, "metalness": 0, "firstYear": 421 },
     "marble": { "baseColor": "#d3c6ae", "roughness": 0.55, "metalness": 0, "firstYear": 1100 },
@@ -130,11 +131,20 @@
     },
     "altinum-late-church": {
       "kind": "excavation",
-      "title": { "en": "Calaon and Possenti, excavations of the Altinum episcopal church", "it": "Calaon e Possenti, scavi della chiesa episcopale di Altino" },
+      "title": { "en": "Calaon and Ferraris, report on the Altinum episcopal excavations (2026)", "it": "Calaon e Ferraris, resoconto degli scavi episcopali di Altino (2026)" },
       "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
       "note": {
-        "en": "Reused stone paving in the foundations and local Roman masonry inform the palette of the reconstructed upper walls.",
-        "it": "Il lastricato lapideo reimpiegato nelle fondazioni e le murature romane locali orientano la scelta cromatica delle pareti ricostruite."
+        "en": "Reused stone paving in the foundations and local Roman masonry inform the palette of the reconstructed upper walls. The report leaves the hall’s roof covering unresolved.",
+        "it": "Il lastricato lapideo reimpiegato nelle fondazioni e le murature romane locali orientano la scelta cromatica delle pareti ricostruite. Il resoconto lascia incerto il manto di copertura dell’aula."
+      }
+    },
+    "altinum-survey-flanged-tiles": {
+      "kind": "study",
+      "title": { "en": "Greta Minato, Elementi pavimentali, Altino survey (2018), p. 204", "it": "Greta Minato, Elementi pavimentali, ricognizione di Altino (2018), p. 204" },
+      "url": "https://doi.org/10.30687/978-88-6969-284-0/010",
+      "note": {
+        "en": "The 2012 Altino survey records pavement tesserae made from the flanges of Roman roof tiles. This local material evidence informs the illustrative terracotta covering. The original covering of the episcopal hall remains unknown.",
+        "it": "La ricognizione del 2012 ad Altino documenta cubetti da pavimento ricavati dalle alette di tegole romane. Questi reperti locali orientano la scelta illustrativa del manto in terracotta. Il manto originario dell’aula episcopale resta ignoto."
       }
     },
     "san-marco-facade": {
@@ -355,6 +365,7 @@
       {
         "eraIds": ["c540"],
         "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["altinum-late-church"] },
+        "roof": { "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["altinum-late-church", "altinum-survey-flanged-tiles"] },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["altinum-late-church"] }
       }
     ],
