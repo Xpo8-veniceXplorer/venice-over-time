@@ -7,12 +7,14 @@ const words = {
     fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type' },
     grades: { A: 'Measured', B: 'Depicted', C: 'Inferred' },
     inferredColour: 'Illustrative colour inferred from period materials and finishes.',
+    illustrativeFinish: 'Illustrative finish inferred from frontage types around Rialto. The finish of this building remains unknown.',
   },
   it: {
     title: 'Materiali, colore e facciata',
     fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata' },
     grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito' },
     inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
+    illustrativeFinish: 'Finitura indicativa dedotta dai tipi di facciata attorno a Rialto. La finitura di questo edificio resta sconosciuta.',
   },
 }
 
@@ -78,16 +80,17 @@ export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 
   const language = locale === 'it' ? 1 : 0
   return `<details data-appearance-evidence><summary>${h(t.title)}</summary>
     <dl class="attribute-grades">${fields.map(field => {
-      const { value, grade, sourceIds } = appearance[field]
+      const { value, grade, sourceIds, illustrative } = appearance[field]
       let label = h(value)
       if (field === 'facade') label = h(facadeNames[value][language])
       else if (field !== 'colour') label = h(materialNames[value][language])
       else if (/^#[0-9a-f]{6}$/i.test(value)) {
         label = `<span class="grade-key"><i style="background:${value}" aria-hidden="true"></i>${h(value)}</span>`
       }
+      const note = illustrative ? t.illustrativeFinish : field === 'colour' && grade === 'C' ? t.inferredColour : ''
       return `<div><dt>${h(t.fields[field])}</dt><dd><details>
         <summary>${label} · ${h(grade)} · ${h(t.grades[grade])}</summary>
-        ${field === 'colour' && grade === 'C' ? `<p>${h(t.inferredColour)}</p>` : ''}
+        ${note ? `<p>${h(note)}</p>` : ''}
         <ul>${sourceLinks(sourceIds, locale)}</ul></details></dd></div>`
     }).join('')}</dl></details>`
 }

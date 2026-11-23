@@ -1,6 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
+import { isRialtoFacadeWall, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -10,19 +11,12 @@ const tileZoom = 16
 const tileExtent = 4096
 const tileBuffer = 64
 const worldExtent = 2 ** tileZoom * tileExtent
-const rialto = new maplibregl.LngLatBounds([12.3340, 45.4367], [12.3379, 45.4394])
-const rialtoPiers = new Set([
-  'osm-19269730-b195092f8da1b1e1', 'osm-19269730-cb867f47dd06c397',
-  'osm-1388002230-18500f85a49267fe', 'osm-1388002230-e809a20713e6e9e8',
-  'osm-19269730-52b0d120540ce444', 'osm-1388002230-1ad4bd46c53b8ff5',
-])
-
 // Type studies from Carpaccio's c. 1496 Rialto, Canaletto's c. 1730 Rialto
 // and the 2024 Rialto photos. These dimensions and rhythms are grade C.
 const periods = {
-  '1500': { edition: 0, facade: 'gothic-house', bay: 2.25, storey: 3.1, width: 0.72, height: 1.58, arch: 0.32, door: 2.12, bays: 3 },
-  c1729: { edition: 1, facade: 'early-modern-house', bay: 2.6, storey: 3.35, width: 0.82, height: 1.60, arch: 0, door: 2.26, bays: 4 },
-  today: { edition: 7, facade: 'modern-house', bay: 2.55, storey: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
+  '1500': { edition: rialtoFacadeEditions['1500'], facade: 'gothic-house', bay: 2.25, storey: 3.1, width: 0.72, height: 1.58, arch: 0.32, door: 2.12, bays: 3 },
+  c1729: { edition: rialtoFacadeEditions.c1729, facade: 'early-modern-house', bay: 2.6, storey: 3.35, width: 0.82, height: 1.60, arch: 0, door: 2.26, bays: 4 },
+  today: { edition: rialtoFacadeEditions.today, facade: 'modern-house', bay: 2.55, storey: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
 }
 
 const apron = 4.2
@@ -31,7 +25,7 @@ const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 /** @typedef {{value: string, grade: string, sourceIds: readonly string[]}} AppearanceAttribute */
 /** @typedef {{wall: AppearanceAttribute, trim: AppearanceAttribute, roof: AppearanceAttribute,
  *   colour: AppearanceAttribute, facade: AppearanceAttribute}} Appearance */
-/** @typedef {(eraId: string, buildingId: string) => Appearance | undefined} AppearanceFor */
+/** @typedef {(eraId: string, buildingId: string, properties: Record<string, unknown>) => Appearance | undefined} AppearanceFor */
 /** @typedef {{x: number, y: number, z: number}} Tile */
 /** @typedef {ReturnType<import('maplibre-gl').Map['querySourceFeatures']>[number] & { tile?: Tile }} WallFeature */
 /** @typedef {WallFeature & { tile: Tile }} CanonicalWallFeature */
@@ -170,14 +164,11 @@ function wallGeometry(features, eraId, period, origin, scale, appearanceFor) {
   for (const neighbours of footprintsByTile(features, period).values()) {
     for (const footprint of neighbours) {
       const { feature, rings: [ring] } = footprint
-      const { building_id: id, building_lon: lng, building_lat: lat, height, height_source: heightSource } = feature.properties
-      if (!Number.isFinite(height) || height < 5.5 || height > 24 ||
-          !Number.isFinite(lng) || !Number.isFinite(lat) || !rialto.contains([lng, lat]) ||
-          typeof id !== 'string' || rialtoPiers.has(id) ||
-          !((id.startsWith('osm-') && heightSource === 'atlas-modern-massing') ||
-            (id.startsWith('ctrn-') && heightSource === 'arpav-ctrn-edifici'))) continue
+      const props = feature.properties
+      if (!isRialtoFacadeWall(props, period.edition)) continue
+      const { building_id: id, height } = props
 
-      if (!appearances.has(id)) appearances.set(id, appearanceFor(eraId, id))
+      if (!appearances.has(id)) appearances.set(id, appearanceFor(eraId, id, props))
       const appearance = appearances.get(id)
       if (appearance?.facade?.grade !== 'C' || appearance.facade.value !== period.facade ||
           !appearance.facade.sourceIds?.length) continue
@@ -345,8 +336,9 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
       return
     }
     const bounds = map.getBounds()
-    const inTrial = bounds.getWest() <= rialto.getEast() && bounds.getEast() >= rialto.getWest() &&
-      bounds.getSouth() <= rialto.getNorth() && bounds.getNorth() >= rialto.getSouth()
+    const { west, south, east, north } = rialtoFacadeBounds
+    const inTrial = bounds.getWest() <= east && bounds.getEast() >= west &&
+      bounds.getSouth() <= north && bounds.getNorth() >= south
     /** @type {WallFeature[]} */
     const features = inTrial ? map.querySourceFeatures('buildings', { sourceLayer: 'buildings', filter: ['all',
       ['==', ['get', 'tier'], 'wall'], ['<=', ['get', 'first'], period.edition], ['>=', ['get', 'last'], period.edition],

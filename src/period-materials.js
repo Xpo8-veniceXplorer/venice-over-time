@@ -1,4 +1,5 @@
 import data from '../data/period-appearance.json' with { type: 'json' }
+import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
 export const periodAppearanceSources = data.sources
@@ -7,7 +8,7 @@ export const periodAppearanceSources = data.sources
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
 /** @typedef {'none' | 'lagoon-house' | 'romanesque-house' | 'gothic-house' |
  * 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge'} Facade */
-/** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C', sourceIds: SourceId[]}} AppearanceField */
+/** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C', sourceIds: SourceId[], illustrative?: boolean}} AppearanceField */
 /** @typedef {{
  *   wall: AppearanceField<MaterialId>,
  *   trim: AppearanceField<MaterialId>,
@@ -48,22 +49,31 @@ export function appearanceFieldsFor(eraId, buildingId) {
  *
  * @param {string} eraId
  * @param {string} [buildingId]
+ * @param {Record<string, unknown>} [properties] Original wall attributes, when available.
  * @returns {Appearance}
  */
-export function appearanceFor(eraId, buildingId) {
+export function appearanceFor(eraId, buildingId, properties) {
   if (!Object.hasOwn(data.editions, eraId)) throw new RangeError('Unknown appearance edition: ' + eraId)
 
   const type = data.profiles[data.editions[eraId]]
   const observed = overrideFor(eraId, buildingId)
-  const wall = observed?.wall ?? { value: type.wall, grade: 'C', sourceIds: [type.wallSource] }
+  const finish = observed ? undefined : rialtoWallFinish(eraId, buildingId, properties)
+  const wall = observed?.wall ?? finish?.wall ?? { value: type.wall, grade: 'C', sourceIds: [type.wallSource] }
 
   return {
     wall,
     trim: observed?.trim ?? { value: type.trim, grade: 'C', sourceIds: [type.trimSource] },
     roof: observed?.roof ?? { value: type.roof, grade: 'C', sourceIds: [type.roofSource] },
-    colour: observed?.colour ?? {
+    colour: observed?.colour ?? finish?.colour ?? {
       value: periodMaterials[wall.value].baseColor, grade: 'C', sourceIds: [type.colourSource],
     },
     facade: observed?.facade ?? { value: type.facade, grade: 'C', sourceIds: [type.facadeSource] },
   }
+}
+
+/** @param {string} eraId @param {string} fallback */
+export function ordinaryWallColour(eraId, fallback) {
+  if (!Object.hasOwn(rialtoFacadeEditions, eraId)) return fallback
+  const exactIds = Object.keys(overrides).filter(id => overrideFor(eraId, id))
+  return rialtoWallPaint(eraId, fallback, exactIds)
 }

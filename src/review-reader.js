@@ -119,7 +119,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   let appearance = ''
   if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
       properties.building_id && f.id === 'ordinary-building') {
-    appearance = appearanceSection(appearanceFor(eraId, properties.building_id), locale)
+    appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)

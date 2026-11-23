@@ -46,6 +46,20 @@ Colour needs a colour source. A black-and-white source, such as the 1500 woodcut
 | 1997 | The 1999–2000 colour orthophoto and dated colour photographs | Roof colour from the orthophoto (A, with the year gap recorded). Façades from dated photographs (B). | Record the year of each image. |
 | Today | The 2018, 2021 and 2024 regional colour orthophotos, street-level imagery and project photographs | Roof colour (A). Façade colour and openings (B). | Mapillary imagery is CC BY-SA 4.0. Credit each image used. |
 
+## Ordinary Rialto wall finishes
+
+The Rialto façade pilot covers 12.3340–12.3379° E and 45.4367–45.4394° N in 1500, c. 1729 and Today. The bounds use each wall’s original footprint anchor in the city tiles. The palette applies to eligible ordinary wall massing, including house forms with ground-floor shops. The selection excludes identified churches, civic and market buildings, ferry structures and volumes with their own appearance records. The source tiles give outlines and heights. The use of other individual buildings remains unverified.
+
+| Edition | Illustrative wall swatches | Reference |
+| --- | --- | --- |
+| 1500 | Pale lime `#ddd0b3`, buff `#cdb38d`, rose `#c38b7c` and brick-red *regalzier* `#ab6354` | Carpaccio’s c. 1496 painting shows buff and rose wall fields beside and behind the bridge. Squassina documents comparable historical red finishes. [Gallerie dell’Accademia, cat. 566](https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/) · [Squassina, 2011](https://air.iuav.it/retrieve/de164c2b-af34-60ee-e053-3a05fe0a7787/squassina%20murature%20e%20finiture%20veneziane%20AdA%20lt%201.2%20.pdf) |
+| c. 1729 | Cream-grey `#ded7c8`, buff `#cbb189`, ochre `#ba8e6d` and russet `#ae6650` | Canaletto’s north view of c. 1730 shows cream-grey and red-orange by the Fondaco and warm buff and russet on the market bank. [Philadelphia Museum of Art, inv. 1404](https://www.philamuseum.org/objects/103599) |
+| Today | Cream `#e1dacb`, yellow-buff `#d6b681`, salmon `#cc9080` and red-orange `#b56a51` | The December 2024 southwest view and the April 2024 north view show light and warm-coloured wall groups. [kallerna, 11 December 2024](https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg) · [Alex Sirac, 5 April 2024](https://commons.wikimedia.org/wiki/File:Pont_du_Rialto_vu_depuis_le_grand_canal.jpg) |
+
+The plaster studies guide the choice of finish family. Pale and warm render are represented as lime plaster. The red in 1500 uses *regalzier* as a type inference. Red tones may also come from exposed brick. The individual material, pigment, and colour remain unknown. [Doglioni et al., 2017](https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/) · [Comune di Venezia, Abaco degli interventi](https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/sue/ABACO_INTERVENTI_PER_%20SUPERBONUS_110.pdf)
+
+Each wall receives a grade-C material and colour from its edition’s palette. The last hexadecimal digit of its footprint ID picks the swatch so clipped copies and different zoom levels agree. The distribution is for rendering. Historical prevalence and the finish of any particular parcel remain unresolved.
+
 ## Dated forms that must not appear early
 
 - No Istrian stone trim, quays or column bases before the second half of the 13th century. c. 1200 has none.

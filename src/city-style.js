@@ -1,4 +1,4 @@
-import { appearanceFor, periodMaterials } from './period-materials.js'
+import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle } from './review-style.js'
@@ -157,7 +157,7 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'wall']],
         paint: {
-          'fill-extrusion-color': appearance.colour.value,
+          'fill-extrusion-color': ordinaryWallColour(id, appearance.colour.value),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-vertical-gradient': false,
         },

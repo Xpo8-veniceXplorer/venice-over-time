@@ -2,11 +2,16 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
+import { createExpression } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
+import { cityStyle } from '../src/city-style.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
+import { featureCard } from '../src/review-reader.js'
+
+globalThis.location ??= new URL('https://example.com')
 
 const { LngLatBounds, MercatorCoordinate } = maplibregl
 const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
@@ -244,13 +249,17 @@ test('zoom, loaded tiles, edition, category, and evidence control attachment and
   assert.equal(materialDisposals, 1)
 })
 
+function buildingTile(tile) {
+  const { x, y, z } = tile
+  const path = new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)
+  const layer = new VectorTile(new Pbf(readFileSync(path))).layers.buildings
+  return Array.from({ length: layer.length }, (_, i) => ({
+    ...layer.feature(i).toGeoJSON(x, y, z), tile,
+  }))
+}
+
 test('the shipped Rialto tile supplies distinct ordinary walls and profiles for the trial editions', () => {
-  const tilePath = new URL('../public/city/tiles/16/35013/23461.pbf', import.meta.url)
-  const layer = new VectorTile(new Pbf(readFileSync(tilePath))).layers.buildings
-  const features = Array.from({ length: layer.length }, (_, i) => {
-    const feature = layer.feature(i)
-    return { ...feature.toGeoJSON(west.x, west.y, west.z), tile: west }
-  })
+  const features = buildingTile(west)
   const counts = new Map()
   const periods = new Map()
   for (const era of Object.keys(profiles)) {
@@ -269,4 +278,107 @@ test('the shipped Rialto tile supplies distinct ordinary walls and profiles for 
   assert.notEqual(counts.get('1500'), counts.get('today'))
   assert.notDeepEqual(periods.get('1500'), periods.get('c1729'))
   assert.notDeepEqual(periods.get('c1729'), periods.get('today'))
+})
+
+
+function cityWallPaint(era, options) {
+  return cityStyle(era, options).layers.find(({ id }) => id === 'city-buildings').paint['fill-extrusion-color']
+}
+
+function paintFor(era, options) {
+  const expression = createExpression(cityWallPaint(era, options))
+  assert.equal(expression.result, 'success')
+  return (properties, zoom) => expression.value.evaluate({ zoom }, { type: 3, properties })
+}
+
+function featureFor(features, id, edition, tier = 'wall') {
+  const feature = features.find(({ properties: p }) =>
+    p.building_id === id && p.tier === tier && p.first <= edition && p.last >= edition)
+  assert.ok(feature, id)
+  return feature
+}
+
+test('Rialto wall finishes match the close shader, extrusion and bilingual evidence card', () => {
+  const features = buildingTile(west)
+  const eastLanding = 'osm-1388022190-dc6844bdc5aecf3c'
+  const marketBank = 'osm-18041640-ad1ed85fce4e8716'
+  for (const [era, edition, reference, samples] of [
+    ['1500', 0, 'gallerieaccademia.it/opera/miracolo-della-reliquia', [
+      [eastLanding, '#ddd0b3', 'Lime plaster', 'Intonaco a calce'],
+      ['osm-4494298920-31d0cd4733efcb23', '#ab6354', 'Regalzier', 'Regalzier'],
+    ]],
+    ['c1729', 1, 'philamuseum.org/objects/103599', [
+      [eastLanding, '#ded7c8', 'Lime plaster', 'Intonaco a calce'],
+      [marketBank, '#ba8e6d', 'Lime plaster', 'Intonaco a calce'],
+    ]],
+    ['today', 7, 'Ponte_di_Rialto_Venice_1.jpg', [
+      [eastLanding, '#e1dacb', 'Lime plaster', 'Intonaco a calce'],
+      ['ctrn-2847706-b8a06ac0a8b1d60b', '#b56a51', 'Lime plaster', 'Intonaco a calce'],
+    ]],
+  ]) {
+    const paint = paintFor(era)
+    for (const [id, hex, materialEn, materialIt] of samples) {
+      const feature = featureFor(features, id, edition)
+      const { properties } = feature
+      assert.equal(paint(properties, 15.5), hex, id)
+      assert.equal(paint(properties, 17.5), hex, id)
+
+      const scene = new Scene()
+      const dispose = attachOrdinaryFacades(mapWith([feature], 17.5), scene, era, origin, scale, periodAppearance)
+      assert.equal(scene.children.length, 1, id)
+      const attribute = scene.children[0].geometry.attributes.color
+      const expected = new Color(hex).toArray().map(Math.fround)
+      for (let vertex = 0; vertex < attribute.count; vertex++) {
+        assert.deepEqual([attribute.getX(vertex), attribute.getY(vertex), attribute.getZ(vertex)], expected, id)
+      }
+      dispose()
+
+      const english = featureCard(era, 'ordinary-building', 'en', properties)
+      const italian = featureCard(era, 'ordinary-building', 'it', properties)
+      assert.ok(english.includes(`${materialEn} · C · Inferred`))
+      assert.ok(italian.includes(`${materialIt} · C · Inferito`))
+      assert.match(english, /Illustrative finish inferred from frontage types around Rialto/)
+      assert.match(italian, /Finitura indicativa dedotta dai tipi di facciata attorno a Rialto/)
+      assert.ok(english.includes(`style="background:${hex}"`))
+      assert.ok(italian.includes(`style="background:${hex}"`))
+      assert.ok(english.includes(reference))
+      assert.ok(italian.includes(reference))
+      const study = era === 'today' ? 'comune.venezia.it' : materialEn === 'Regalzier' ? 'air.iuav.it' : 'ilprato.com'
+      assert.ok(english.includes(study))
+      assert.ok(italian.includes(study))
+    }
+  }
+})
+
+test('a real footprint keeps its finish across buffered tile fragments and lower-zoom tiles', () => {
+  const id = 'osm-20658890-f098128518a0a95e'
+  const tiles = [west, { ...west, y: west.y + 1 }, { x: 17506, y: 11730, z: 15 }]
+  const parts = tiles.map(tile => featureFor(buildingTile(tile), id, 0))
+  assert.notDeepEqual(parts[0].geometry, parts[1].geometry)
+  const paint = paintFor('1500')
+  for (const { properties, tile } of parts) {
+    assert.equal(periodAppearance('1500', id, properties).colour.value, '#c38b7c')
+    assert.equal(paint(properties, tile.z), '#c38b7c')
+  }
+})
+
+test('the finish trial skips named non-house forms, roofs, outside walls and other editions', () => {
+  const features = buildingTile(west)
+  const outside = featureFor(features, 'osm-20223010-34168c03afb53da1', 0)
+  const sanBartolomeo = featureFor(features, 'osm-1388006700-23c82af9fe860342', 0)
+  const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7)
+  const rialtoFerry = featureFor(features, 'osm-1388002230-18500f85a49267fe', 7)
+  const eastLanding = 'osm-1388022190-dc6844bdc5aecf3c'
+  const roof = featureFor(features, eastLanding, 0, 'roof')
+  const ordinary = featureFor(features, eastLanding, 0)
+
+  for (const [era, { properties }] of [
+    ['1500', outside], ['1500', sanBartolomeo], ['1500', roof], ['1500', camerlenghi],
+    ['today', camerlenghi], ['today', rialtoFerry], ['1846', ordinary], ['1997', ordinary],
+  ]) {
+    assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
+    assert.equal(paintFor(era)(properties, 17.5), periodAppearance(era).colour.value)
+  }
+  assert.notEqual(paintFor('1500', { grade: 'appearance' })(ordinary.properties, 17.5), '#ddd0b3')
+  assert.equal(periodAppearance('1500', 'ponte-di-rialto', ordinary.properties).colour.grade, 'B')
 })
