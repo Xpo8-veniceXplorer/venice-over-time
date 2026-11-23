@@ -7,6 +7,7 @@ import { cityModelBounds, insideBounds, lagoonBounds, lagoonMinZoom, lagoonRefer
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
+import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
 
 // Every tile within a survey's declared bounds is published, including transparent
@@ -247,23 +248,45 @@ export function mountMap(
     }
   }
   observe(primary)
+  const edgeLabels = document.createElement('div')
+  const edgeColumns = {
+    left: document.createElement('div'),
+    right: document.createElement('div'),
+  }
+  edgeLabels.className = 'map-edge-labels'
+  edgeLabels.append(edgeColumns.left, edgeColumns.right)
   function createMarkers(activePlaces) {
-    pins.replaceChildren()
+    edgeColumns.left.replaceChildren()
+    edgeColumns.right.replaceChildren()
+    pins.replaceChildren(edgeLabels)
     return activePlaces.map((place) => {
       const pin = document.createElement('button')
       pin.type = 'button'
-      pin.className = 'pin'
-      pin.setAttribute('aria-label', place.name)
-      pin.title = place.name
-      const dot = document.createElement('span')
-      dot.className = 'pin-dot'
+      const edge = current.mode === 'early' && isEarlyEdgePlace(place)
+      const outside = locale === 'it' ? 'Fuori scena' : 'Outside scene'
+      const name = edge ? place.name + ' · ' + outside : place.name
+      pin.className = edge ? 'edge-label' : 'pin'
+      pin.setAttribute('aria-label', name)
+      pin.title = name
+      const indicator = document.createElement('span')
       const label = document.createElement('span')
-      label.className = 'pin-name'
       label.textContent = place.name
-      pin.append(dot, label)
+      if (edge) {
+        indicator.className = 'edge-label-arrow'
+        indicator.setAttribute('aria-hidden', 'true')
+        indicator.textContent = '→'
+        const context = document.createElement('small')
+        context.textContent = outside
+        label.append(context)
+        edgeColumns.left.append(pin)
+      } else {
+        indicator.className = 'pin-dot'
+        label.className = 'pin-name'
+        pins.append(pin)
+      }
+      pin.append(indicator, label)
       pin.addEventListener('click', () => onSelect(place.id))
-      pins.append(pin)
-      return { place, pin }
+      return { place, pin, edge, indicator }
     })
   }
   let markers = createMarkers(places)
@@ -275,10 +298,22 @@ export function mountMap(
         (a, b) =>
           Number(b.place.id === selected) - Number(a.place.id === selected),
       )
-    for (const { place, pin } of sorted) {
-      const { x, y } = primary.project(city && current.mode !== 'early' ? sceneLocation(place) : place.coordinate)
+    const center = primary.getCenter().toArray()
+    const bearing = primary.getBearing()
+    const regional = primary.getZoom() <= 13
+    for (const { place, pin, edge, indicator } of sorted) {
       const active = place.id === selected
       pin.classList.toggle('selected', active)
+      if (edge) {
+        pin.hidden = !regional && !active
+        pin.setAttribute('aria-pressed', String(active))
+        const { angle, side } = edgeLabelDirection(place.coordinate, center, bearing)
+        indicator.style.transform = 'rotate(' + angle + 'deg)'
+        const column = edgeColumns[side]
+        if (pin.parentNode !== column) column.append(pin)
+        continue
+      }
+      const { x, y } = primary.project(city && current.mode !== 'early' ? sceneLocation(place) : place.coordinate)
       pin.hidden =
         x < 0 ||
         y < 0 ||
