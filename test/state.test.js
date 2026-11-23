@@ -63,6 +63,31 @@ test('every early edition shares its flat and 3D views with a lagoon camera', ()
   }
 })
 
+test('inactive early links select the edition center and keep a valid saved camera', () => {
+  for (const [id, inactive] of [
+    ['421', 'early-sant-ilario'], ['c540', 'early-olivolo'], ['c700', 'palazzo-ducale'],
+    ['c840', 'teatro-malibran'], ['c1200', 'early-olivolo'], ['c1346', 'ponte-della-costituzione'],
+  ]) {
+    for (const eras of [en, it]) {
+      const query = `?era=${id}&place=${inactive}`
+      assert.deepEqual(readState(query, eras, allPlaces), readState(`?era=${id}`, eras, allPlaces))
+      const saved = readState(`${query}&cam=${altinumCamera}`, eras, allPlaces)
+      assert.equal(saved.place, 'ponte-di-rialto')
+      assert.deepEqual(saved.camera, { center: [12.395, 45.537], zoom: 10.75, pitch: 40, bearing: 330 })
+      assert.deepEqual(reopen(saved), saved)
+    }
+  }
+})
+
+test('Torcello remains selected at the same camera across the first two editions', () => {
+  const query = '?view=3d&place=early-torcello&cam=12.4173,45.4966,16,45,22'
+  for (const eras of [en, it]) {
+    const first = readState(`${query}&era=421`, eras, allPlaces)
+    assert.equal(first.place, 'early-torcello')
+    assert.deepEqual(readState(`${query}&era=c540`, eras, allPlaces), { ...first, era: 'c540' })
+  }
+})
+
 test('all water levels and church readings survive a shared Today comparison and return', () => {
   for (const water of ['low', 'working', 'high']) {
     for (const reading of ['cattaneo', 'forlati', 'dorigo', 'herzner']) {
@@ -76,6 +101,19 @@ test('all water levels and church readings survive a shared Today comparison and
       assert.deepEqual(reopen({ ...today, view: 'today' }), { ...today, view: 'today' })
       assert.deepEqual(reopen({ ...today, era: today.compareFrom, compareFrom: '' }), early)
     }
+  }
+})
+
+test('Today preserves an early-only selection when it is active in the source edition', () => {
+  for (const eras of [en, it]) {
+    const query = `?era=today&view=today&place=early-sant-ilario&cam=${altinumCamera}`
+    const today = readState(`${query}&from=c840`, eras, allPlaces)
+    assert.equal(today.place, 'early-sant-ilario')
+    assert.equal(today.compareFrom, 'c840')
+    assert.deepEqual(reopen(today), today)
+    const inactive = readState(`${query}&from=c700`, eras, allPlaces)
+    assert.equal(inactive.place, 'ponte-di-rialto')
+    assert.deepEqual(inactive.camera, today.camera)
   }
 })
 

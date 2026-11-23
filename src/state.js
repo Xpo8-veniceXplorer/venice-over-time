@@ -1,4 +1,5 @@
-import { earlyEditionIds, earlyPlaces } from './early-editions.js'
+import { earlyEditionIds, placeForEra } from './catalog.js'
+import { earlyPlaces } from './early-editions.js'
 import { modernBounds } from './modern.js'
 import { sceneLocation } from './scene-location.js'
 
@@ -40,10 +41,10 @@ export function readState(search, eras, places) {
   const lagoon = early || comparing
   const bounds = lagoon ? earlyBounds : modernBounds
   const requestedPlace = params.get('place')
-  const place =
-    places.find((place) => place.id === requestedPlace && (lagoon || !earlyPlaceIds.has(place.id))) ||
-    places.find((place) => place.id === homePlace) ||
-    places[0]
+  const place = lagoon
+    ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
+    : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
+      places.find((place) => place.id === homePlace) || places[0]
   const view = editionView(era, city ? '3d' : requested)
   const raw = params.get('cam')?.split(',')
   const center = view === '3d' ? sceneLocation(place) : place.coordinate
