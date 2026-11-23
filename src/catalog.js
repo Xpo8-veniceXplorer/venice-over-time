@@ -55,6 +55,14 @@ const earlyCityAnchors = {
     }),
   },
   c1346: {
+    'ponte-delle-guglie': anchor('Timber bridge at the Guglie crossing', 'Ponte ligneo al sito delle Guglie', 'structure', {
+      text: {
+        en: 'Tassini dates a timber crossing of the Cannaregio Canal to 1285. The model estimates its span, deck height and approaches.',
+        it: 'Tassini data al 1285 un ponte di legno sul canale di Cannaregio. Nel modello la luce, la quota dell’impalcato e gli accessi sono ipotetici.',
+      },
+      source: 'Giuseppe Tassini · Ponte di Cannaregio',
+      url: 'https://www.conoscerevenezia.it/?p=37190',
+    }),
     'ponte-di-rialto': anchor('Rialto bridge on piles', 'Ponte di Rialto su pali', 'structure', {
       ...medievalBridge,
       text: {

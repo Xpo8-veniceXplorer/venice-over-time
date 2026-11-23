@@ -74,6 +74,10 @@ test('the early map admits lagoon sites and edge labels from their dated evidenc
     assert.equal(placeForEra('c1200', 'early-olivolo', locale), undefined)
     assert.ok(placeForEra('c1200', 'san-pietro-di-castello', locale))
     assert.ok(placeForEra('c1346', 'basilica-dei-frari', locale))
+    assert.equal(placeForEra('c1200', 'ponte-delle-guglie', locale), undefined)
+    const guglie = placeForEra('c1346', 'ponte-delle-guglie', locale)
+    assert.equal(guglie.type, 'structure')
+    assert.match(guglie.observations[0].text[locale], /1285/)
     for (const id of earlyEditionIds) assert.equal(placeForEra(id, 'ponte-della-costituzione', locale), undefined)
   }
 })
