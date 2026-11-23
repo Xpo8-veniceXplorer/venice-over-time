@@ -6,6 +6,7 @@ import { modernStyle, modernBounds } from './modern.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
+import { releasePath } from './release-path.js'
 
 // Every tile within a survey's declared bounds is published, including transparent
 // edge tiles. A 404 here is a missing release asset, so report it like other failures.
@@ -35,7 +36,7 @@ function historicalStyle(era) {
   }
   style.sources.survey = {
     type: 'raster',
-    tiles: era.tiles.map((path) => 'survey://' + path),
+    tiles: era.tiles.map((path) => 'survey://' + releasePath(path)),
     tileSize: 256,
     bounds: era.bounds,
     minzoom: era.minzoom,

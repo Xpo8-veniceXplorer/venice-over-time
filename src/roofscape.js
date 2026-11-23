@@ -3,6 +3,7 @@ import {
   BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
 import { editions as atlasEditions } from './catalog.js'
+import { releasePath } from './release-path.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
@@ -21,7 +22,7 @@ function roofAsset(id) {
   if (request) requests.delete(id)
   else {
     const isIndex = id === 'index'
-    request = fetch('/roofscape/' + id + (isIndex ? '.json' : '.json.gz')).then(response => {
+    request = fetch(releasePath('/roofscape/' + id + (isIndex ? '.json' : '.json.gz'))).then(response => {
       if (!response.ok) throw new Error('Roofscape asset unavailable')
       // Vite serves .json.gz with Content-Encoding so fetch has already
       // decoded it. Static hosts may serve the identical file as raw bytes.

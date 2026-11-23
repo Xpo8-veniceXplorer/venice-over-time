@@ -1,3 +1,5 @@
+import { releasePath } from './release-path.js'
+
 export const cadastre1808 = {
   id: 'epfl-1808',
   doi: 'https://doi.org/10.5281/zenodo.16761169',
@@ -14,7 +16,7 @@ export function cadastreSource() {
   const { bounds, minzoom, maxzoom, doi, license, credit } = cadastre1808
   return {
     type: 'vector',
-    tiles: [location.origin + '/cadastre/tiles/{z}/{x}/{y}.pbf'],
+    tiles: [location.origin + releasePath('/cadastre/tiles/{z}/{x}/{y}.pbf')],
     bounds,
     minzoom,
     maxzoom,

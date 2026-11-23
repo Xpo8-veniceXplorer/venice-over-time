@@ -1,6 +1,7 @@
 import OpenSeadragon from 'openseadragon'
 import woodcutControls from '../data/woodcut-controls.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
+import { releasePath } from './release-path.js'
 import './print.css'
 
 // Fractions of the uncropped Cleveland impression.
@@ -31,7 +32,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const root = document.createElement('section')
   root.className = 'woodcut'
   root.innerHTML = `
-    <img class="woodcut-overview" src="/prints/1500-v1/9/0_0.webp" alt="${t.alt}">
+    <img class="woodcut-overview" src="${releasePath('/prints/1500-v1/9/0_0.webp')}" alt="${t.alt}">
     <div class="woodcut-plane"></div>
     <div class="woodcut-tools">
       <button type="button" disabled data-zoom="1.6" aria-label="${t.zoomIn}">+</button>
@@ -69,7 +70,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     minZoomImageRatio: 0.9, maxZoomPixelRatio: 2,
     tileSources: {
       width: 8192, height: 3943, tileSize: 1024, tileOverlap: 0, minLevel: 9, maxLevel: 13,
-      getTileUrl: (z, x, y) => `/prints/1500-v1/${z}/${x}_${y}.webp`,
+      getTileUrl: (z, x, y) => releasePath(`/prints/1500-v1/${z}/${x}_${y}.webp`),
     },
   })
   viewer.canvas.setAttribute('aria-label', t.print)

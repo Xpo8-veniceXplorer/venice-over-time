@@ -1,3 +1,5 @@
+import { releasePath } from './release-path.js'
+
 // The production exporter uses the same local tile pyramid for every edition.
 // Each form declares its inclusive edition interval, including single-date traces.
 export const districtTraceBounds = [12.27, 45.40, 12.39, 45.47]
@@ -8,7 +10,7 @@ export function addDistrictTraces(style, edition) {
   // would obscure gaps in the traced evidence at the same camera.
   style.layers = style.layers.filter(layer => layer.type === 'background' || ('source' in layer && layer.source === 'venice'))
   style.sources.traces = {
-    type:'vector', tiles:[location.origin + '/district-tracings/tiles/{z}/{x}/{y}.pbf'],
+    type:'vector', tiles:[location.origin + releasePath('/district-tracings/tiles/{z}/{x}/{y}.pbf')],
     bounds: /** @type {[number,number,number,number]} */ (districtTraceBounds), minzoom:11, maxzoom:15,
   }
   /** @type {import('maplibre-gl').FilterSpecification} */
@@ -26,7 +28,7 @@ export function addDistrictTraces(style, edition) {
 const requests = new Map()
 export function loadTraceRecord(area = 'index') {
   if (!requests.has(area)) {
-    const fetchRecord = fetch('/district-tracings/' + encodeURIComponent(area) + '.json').then(response => {
+    const fetchRecord = fetch(releasePath('/district-tracings/' + encodeURIComponent(area) + '.json')).then(response => {
       if (!response.ok) throw new Error('Tracings unavailable')
       return response.json()
     }).catch(error => {

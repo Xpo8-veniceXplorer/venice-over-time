@@ -10,6 +10,7 @@ import { loadTraceRecord } from './district-tracings.js'
 import { evidenceAttributes } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
+import { releasePath } from './release-path.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -61,7 +62,7 @@ function record(push) {
   const link = url()
   if (link.href !== location.href)
     history[push ? 'pushState' : 'replaceState'](null, '', link)
-  link.pathname = locale === 'en' ? '/it/' : '/'
+  link.pathname = releasePath(locale === 'en' ? '/it/' : '/')
   $('lang').setAttribute('href', link.href)
 }
 function setList(open) {
@@ -382,7 +383,7 @@ document.addEventListener('click', (event) => {
       if (!samples.open) return
       const host = samples.querySelector('div')
       try {
-        const response = await fetch('/reviews/building-draws.json')
+        const response = await fetch(releasePath('/reviews/building-draws.json'))
         if (!response.ok) throw new Error()
         const { packets } = await response.json()
         const groups = packets.filter(p => p.eraId === state.era).map(p =>

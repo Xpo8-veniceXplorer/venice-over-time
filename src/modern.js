@@ -1,3 +1,5 @@
+import { releasePath } from './release-path.js'
+
 /** @type {[number,number,number,number]} */
 export const modernBounds = [12.275, 45.407, 12.395, 45.462]
 /** @returns {import('maplibre-gl').StyleSpecification} */
@@ -12,11 +14,11 @@ export function modernStyle() {
   })
   return {
     version: 8,
-    glyphs: location.origin + '/modern/font/{range}.pbf?font={fontstack}',
+    glyphs: location.origin + releasePath('/modern/font/{range}.pbf?font={fontstack}'),
     sources: {
       venice: {
         type: 'vector',
-        tiles: [location.origin + '/modern/{z}/{x}/{y}.pbf'],
+        tiles: [location.origin + releasePath('/modern/{z}/{x}/{y}.pbf')],
         bounds: modernBounds,
         minzoom: 11,
         maxzoom: 14,

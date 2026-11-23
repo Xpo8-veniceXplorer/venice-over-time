@@ -1,6 +1,7 @@
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle } from './review-style.js'
+import { releasePath } from './release-path.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const water = '#b5c5bc'
@@ -26,13 +27,13 @@ export function cityStyle(era, { cadastre = false, grade = '' } = {}) {
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
     version: 8,
-    sprite: location.origin + '/engraving/sprite',
+    sprite: location.origin + releasePath('/engraving/sprite'),
     sources: {
       ...sources,
-      revisions: { type: 'geojson', data: location.origin + '/city/revisions.geojson' },
+      revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
       buildings: {
         type: 'vector',
-        tiles: [location.origin + '/city/tiles/{z}/{x}/{y}.pbf'],
+        tiles: [location.origin + releasePath('/city/tiles/{z}/{x}/{y}.pbf')],
         minzoom: 12,
         maxzoom: 16,
         bounds: [12.306, 45.421, 12.374, 45.4512],

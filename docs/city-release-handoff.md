@@ -27,12 +27,24 @@ The automated mobile profile uses desktop Chromium with a 390 × 844 viewport, D
 
 ## Publish and restore
 
-The build writes a SHA-256 manifest for every file in the static collection, including the two entry points, all JavaScript, dated assets and evidence records. Stage complete builds under an immutable version directory. The staging tool validates the bytes before changing the `current` symlink. Serve the symlink as the staging document root.
+The build writes a SHA-256 manifest for every file in the static collection, including both entry points, JavaScript, dated assets and evidence records. A static host can still serve `dist` at the site root. To stage a release, build and install the collection, then serve the staging directory through the release server.
+
+```sh
+npm run build
+node scripts/release/stage.mjs dist atlas-staging
+node scripts/release/serve.mjs atlas-staging
+```
+
+Open `http://127.0.0.1:4189/` or `http://127.0.0.1:4189/it/`. The server reads the atomically updated `current` symlink and redirects these entry points to `/releases/<manifest-version>/` or its Italian subdirectory. It preserves the query and the browser carries forward any fragment. The root manifest URL also redirects to the active version. The redirects that select the active collection use `Cache-Control: no-store`. Versioned documents and assets can be cached as immutable, and the server sends the precompressed roof chunks with `Content-Encoding: gzip`.
+
+Install the next build or restore a retained version from another terminal:
 
 ```sh
 node scripts/release/stage.mjs dist atlas-staging
 node scripts/release/stage.mjs <previous-manifest-version> atlas-staging
 ```
+
+Each versioned URL serves files from its own manifest directory. Open tabs, language switches and shared views stay on that version. Keep old version directories for as long as their open tabs and shared links need to work. Build rollback candidates with the current Vite configuration so their entry pages and assets can load under the version path.
 
 ## Archival material and independent review
 

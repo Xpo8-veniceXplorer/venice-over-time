@@ -7,6 +7,7 @@ import { validateCatalog } from './scripts/validate.js'
 import { places, editions } from './src/catalog.js'
 
 export default defineConfig({
+  base: './',
   plugins: [
     districtTracingPlugin(),
     {
@@ -19,9 +20,10 @@ export default defineConfig({
       },
       transformIndexHtml(html, context) {
         const locale = context.path.startsWith('/it/') ? 'it' : 'en'
+        const prefix = locale === 'it' ? '..' : '.'
         return html.replace(
           '<!--pocket-->',
-          () => shell(locale) + reader(locale),
+          () => shell(locale, prefix) + reader(locale, prefix),
         )
       },
     },
