@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { traceAssets } from '../scripts/district-tracings.mjs'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readPublishedTracings, traceAssets } from '../scripts/district-tracings.mjs'
 import { cityStyle } from '../src/city-style.js'
 import { addDistrictTraces } from '../src/district-tracings.js'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
@@ -25,4 +27,17 @@ test('tracings publish searchable date ranges, local polygons and clickable sour
   assert.throws(() => traceAssets([sample,sample]), /Invalid district trace/)
   globalThis.location ??= new URL('https://example.org')
   assert.deepEqual(validateStyleMin(addDistrictTraces(cityStyle('c1729'), 1)), [])
+})
+
+test('only registered, byte-checked tracing packets with geometry reuse terms can be published', () => {
+  const file = 'rialto-san-polo.json'
+  const bytes = readFileSync(new URL('../data/district-work/' + file, import.meta.url), 'utf8')
+  const publication = {[file]:{sha256:createHash('sha256').update(bytes).digest('hex'),geometrySources:{'rialto-ughi':'No known restrictions'}}}
+  assert.deepEqual(readPublishedTracings({}, () => assert.fail('Draft read')), [])
+  assert.equal(readPublishedTracings(publication, () => bytes)[0].sources['rialto-ughi'].geometryLicense, 'No known restrictions')
+  assert.throws(() => readPublishedTracings(publication, () => bytes + ' '), /changed/)
+  publication[file].geometrySources['rialto-ughi'] = 'Reference citation only'
+  assert.throws(() => readPublishedTracings(publication, () => bytes), /reuse terms/)
+  publication[file].geometrySources = {}
+  assert.throws(() => readPublishedTracings(publication, () => bytes), /cited geometry source/)
 })

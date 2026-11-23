@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { URL } from 'node:url'
 import { GeoJSONVT } from '@maplibre/geojson-vt'
 import { fromGeojsonVt } from '@maplibre/vt-pbf'
@@ -79,9 +80,32 @@ export function traceAssets(districts) {
   return assets
 }
 
+const publicationFile = new URL('../data/tracing-publication.json', import.meta.url)
+const geometryTerms = new Set(['Public domain','CC0 1.0','No known restrictions','CC BY 4.0','CC BY 3.0','ODbL 1.0','IODL 2.0'])
+
+export function readPublishedTracings(publication, readPacket) {
+  return Object.entries(publication).map(([file, { sha256, geometrySources }]) => {
+    if (!/^[a-z0-9-]+\.json$/.test(file)) throw new Error('Invalid tracing filename: ' + file)
+    const bytes = readPacket(file)
+    if (createHash('sha256').update(bytes).digest('hex') !== sha256)
+      throw new Error('Tracing packet changed since its publication check: ' + file)
+    const packet = JSON.parse(bytes)
+    for (const [id, terms] of Object.entries(geometrySources)) {
+      if (!packet.sources[id] || !geometryTerms.has(terms))
+        throw new Error('Missing geometry reuse terms: ' + file + ' / ' + id)
+      packet.sources[id].geometryLicense = terms
+    }
+    for (const feature of packet.features) {
+      if (!feature.properties.sourceIds.some(id => Object.hasOwn(geometrySources, id)))
+        throw new Error('Missing cited geometry source: ' + feature.properties.id)
+    }
+    return packet
+  })
+}
+
 function loadDistricts() {
-  return readdirSync(sourceDir).filter(name => name.endsWith('.json')).sort()
-    .map(file => JSON.parse(readFileSync(new URL(file, sourceDir), 'utf8')))
+  return readPublishedTracings(JSON.parse(readFileSync(publicationFile, 'utf8')),
+    file => readFileSync(new URL(file, sourceDir), 'utf8'))
 }
 
 export function districtTracingPlugin() {
@@ -94,9 +118,9 @@ export function districtTracingPlugin() {
     },
     configureServer(server) {
       let assets
-      server.watcher.add(sourceDir.pathname)
+      server.watcher.add([sourceDir.pathname, publicationFile.pathname])
       server.watcher.on('all', (_event, file) => {
-        if (file.includes('/data/district-work/')) assets = undefined
+        if (file.includes('/data/district-work/') || file === publicationFile.pathname) assets = undefined
       })
       server.middlewares.use('/district-tracings', (req, res, next) => {
         assets ??= traceAssets(loadDistricts())
