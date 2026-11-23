@@ -321,12 +321,13 @@ function renderReviewKey() {
   const city = state.view === '3d'
   const early = findEra().mode === 'early'
   const inspect = (city || early) && !state.terrainReference && state.inspection
+  const waterKey = city && !early && inspect === 'appearance' ? `<span>${h(rt.waterAppearance)}</span>` : ''
   $('regional-credit').hidden = !city || state.era !== 'today' || inspect === 'cadastre'
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
-    : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>`
+    : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
   if (inspect && state.building && !early) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
   if (inspect === 'tracings' && state.trace) $('review-key').insertAdjacentHTML('beforeend',

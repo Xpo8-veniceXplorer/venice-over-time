@@ -26,7 +26,11 @@ export function applyReviewStyle(style, eraId, grade) {
       }
       const color = layer.source === 'revisions' ? revisionColor :
         ['city-water', 'city-quays'].includes(layer.id) ? waterColor : undefined
-      if (color && layer.type === 'fill') layer.paint['fill-color'] = color
+      if (layer.type === 'fill' && layer.id === 'city-water' && grade === 'appearance') {
+        // Keep the grade on the shoreline so equally graded structures stand out over water.
+        layer.paint['fill-color'] = '#f4f9fb'
+        layer.paint['fill-outline-color'] = waterColor
+      } else if (color && layer.type === 'fill') layer.paint['fill-color'] = color
       if (color && layer.type === 'line') layer.paint['line-color'] = color
     }
   }
