@@ -1,4 +1,5 @@
 import { resolve } from 'node:path'
+import { districtTracingPlugin } from './scripts/district-tracings.mjs'
 import { writeManifest } from './scripts/release/collection.mjs'
 import { defineConfig } from 'vite'
 import { reader, shell } from './src/template.js'
@@ -7,6 +8,7 @@ import { places, editions } from './src/catalog.js'
 
 export default defineConfig({
   plugins: [
+    districtTracingPlugin(),
     {
       name: 'pocket-static-pages',
       buildStart() {

@@ -6,6 +6,9 @@ import { reviewRoute } from './review-cameras.js'
 
 const words = {
   en: {
+    tracings: 'Period tracings', traceNote: 'Preliminary outlines traced from dated sources. Select a shape to inspect it.',
+    traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
+    noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
     title: 'Inspect the reconstruction', style: 'Map layer', engraved: 'Engraved city', cadastre: '1808 parcel survey',
     attrs: ['Position', 'Footprint', 'Height', 'Roof', 'Appearance', 'Date'],
     grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades',
@@ -22,6 +25,9 @@ const words = {
     reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
   },
   it: {
+    tracings: 'Tracciati storici', traceNote: 'Sagome preliminari ricavate da fonti datate. Seleziona una forma per esaminarla.',
+    traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
+    noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
     title: 'Esamina la ricostruzione', style: 'Livello della mappa', engraved: 'Città incisa', cadastre: 'Catasto del 1808',
     attrs: ['Posizione', 'Pianta', 'Altezza', 'Tetto', 'Aspetto', 'Data'],
     grades: ['Misurato', 'Raffigurato', 'Dedotto', 'Provvisorio'], legend: 'Gradi di evidenza',
@@ -86,9 +92,10 @@ export function reviewPanel(era, place, places, inspection, locale) {
   const rows = coverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
     <form id="inspection-form"><label>${h(t.style)} <select name="inspection">
-      ${choice('', t.engraved)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}</select></label>
+      ${choice('', t.engraved)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}${choice('tracings', t.tracings)}</select></label>
       <button class="notes">${h(t.apply)}</button></form>
     <p class="grade-legend">${gradeLegend(locale)}</p>
+    <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale)}
     <details><summary>${h(t.coverage)} · ${h(era.label)}</summary>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>

@@ -1,0 +1,39 @@
+// The production exporter uses the same local tile pyramid for every edition.
+// Each form declares its inclusive edition interval, including single-date traces.
+export const districtTraceBounds = [12.27, 45.40, 12.39, 45.47]
+
+/** @param {import('maplibre-gl').StyleSpecification} style */
+export function addDistrictTraces(style, edition) {
+  // Leave the water base for orientation. Modern walls and period proxy revisions
+  // would obscure gaps in the traced evidence at the same camera.
+  style.layers = style.layers.filter(layer => layer.type === 'background' || ('source' in layer && layer.source === 'venice'))
+  style.sources.traces = {
+    type:'vector', tiles:[location.origin + '/district-tracings/tiles/{z}/{x}/{y}.pbf'],
+    bounds: /** @type {[number,number,number,number]} */ (districtTraceBounds), minzoom:11, maxzoom:15,
+  }
+  /** @type {import('maplibre-gl').FilterSpecification} */
+  const dated = ['all', ['<=',['get','first'],edition], ['>=',['get','last'],edition]]
+  style.layers.push(
+    { id:'district-surfaces', type:'fill', source:'traces', 'source-layer':'traces', filter:dated,
+      paint:{'fill-color':['match',['get','kind'],'water','#719da1','land','#d3be8b','#ae7d5b'], 'fill-outline-color':'#655244'} },
+    { id:'district-volumes', type:'fill-extrusion', source:'traces', 'source-layer':'traces',
+      filter:['all',dated,['>', ['get','height'],0]],
+      paint:{'fill-extrusion-color':'#bc8f64','fill-extrusion-height':['get','height'],'fill-extrusion-opacity':0.9} },
+  )
+  return style
+}
+
+const requests = new Map()
+export function loadTraceRecord(area = 'index') {
+  if (!requests.has(area)) {
+    const fetchRecord = fetch('/district-tracings/' + encodeURIComponent(area) + '.json').then(response => {
+      if (!response.ok) throw new Error('Tracings unavailable')
+      return response.json()
+    }).catch(error => {
+      requests.delete(area)
+      throw error
+    })
+    requests.set(area, fetchRecord)
+  }
+  return requests.get(area)
+}

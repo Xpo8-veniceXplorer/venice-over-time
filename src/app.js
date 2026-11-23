@@ -6,6 +6,8 @@ import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { editionView, readState, stateURL } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords } from './review-reader.js'
+import { loadTraceRecord } from './district-tracings.js'
+import { evidenceAttributes } from './city-evidence.js'
 import { reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 
@@ -194,7 +196,26 @@ async function renderMap() {
         cityLayers,
         onSelect: selectPlace,
         onStatus: mapStatus,
-        onInspect(layer, properties) {
+        async onInspect(layer, properties) {
+          if (layer.startsWith('district-')) {
+            const eraId = state.era
+            const token = revision
+            try {
+              const { records, sources } = await loadTraceRecord(properties.area)
+              if (token !== revision) return
+              const f = records[properties.id]
+              $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(f.label[locale])}</h2><p>${h(f.note[locale])}</p>
+                <p class="record-id">${h(eraId)} / ${h(f.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
+                  `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(f.grades[attr])}</dd></div>`).join('')}</dl>
+                <p class="grade-legend">${gradeLegend(locale)}</p><h3>${h(rt.sources)}</h3><ul>${f.sourceIds.map(key =>
+                  `<li><a href="${h(sources[key].url)}">${h(sources[key].title)}</a> · ${h(sources[key].rights)}</li>`).join('')}</ul></div>`
+            } catch {
+              if (token !== revision) return
+              $('dialog-content').innerHTML = '<p>' + h(rt.unavailable) + '</p>'
+            }
+            if (!infoControl.open) infoControl.showModal()
+            return
+          }
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
           $('dialog-content').innerHTML = layer === 'cadastre-fill'
@@ -251,7 +272,7 @@ function refresh() {
   nextControl.disabled = i === eras.length - 1
   const city = state.view === '3d'
   $('historic-tag').textContent = city && state.inspection === 'cadastre'
-    ? rt.cadastre : era.label + ' · ' + (city ? t.reconstruction : era.title)
+    ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(era.credit) + '</span>'
@@ -268,6 +289,7 @@ function refresh() {
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
+    : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>`
   divider(state.split)
   renderStory()
@@ -338,6 +360,17 @@ document.addEventListener('click', (event) => {
   if (button.dataset.camera) return map?.control(button.dataset.camera)
   if (button.hasAttribute('data-review')) {
     $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+    const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
+    chooser.addEventListener('toggle', async () => {
+      if (!chooser.open) return
+      const host = chooser.querySelector('div')
+      try {
+        const index = eras.indexOf(findEra())
+        const available = (await loadTraceRecord()).filter(f => f.first <= index && index <= f.last)
+        host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${available.map(f =>
+          `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</select></label><button class="notes">${h(rt.go)}</button></form>` : '<p>' + h(rt.noTraces) + '</p>'
+      } catch { host.textContent = rt.unavailable }
+    })
     infoControl.showModal()
     return
   }
@@ -397,11 +430,26 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   record(true)
   refresh()
 }
-infoControl.addEventListener('submit', (event) => {
+infoControl.addEventListener('submit', async (event) => {
   const form = event.target
   if (!(form instanceof HTMLFormElement)) return
   event.preventDefault()
   const fields = new FormData(form)
+  if (form.id === 'trace-form') {
+    const feature = (await loadTraceRecord()).find(f => f.id === fields.get('feature'))
+    if (!feature) return
+    const [w,s,e,n] = feature.bounds
+    const center = [(w + e) / 2, (s + n) / 2]
+    const place = places.reduce((a, b) => {
+      const distance = p => Math.hypot((p.coordinate[0] - center[0]) * 0.7, p.coordinate[1] - center[1])
+      return distance(a) < distance(b) ? a : b
+    })
+    state.inspection = 'tracings'
+    const span = Math.max(e - w, (n - s) / 0.7, .001)
+    const zoom = Math.max(13, Math.min(17.4, Math.log2(240 / span)))
+    showApproach(place, 'route', {center, pitch:40, bearing:0, zoom})
+    return
+  }
   if (form.id === 'route-form') {
     const place = places.find(p => p.id === fields.get('stop'))
     if (place) showApproach(place, 'route')

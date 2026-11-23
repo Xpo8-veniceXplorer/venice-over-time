@@ -3,6 +3,8 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle, modernBounds } from './modern.js'
+import { addDistrictTraces } from './district-tracings.js'
+import { evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
 
 // Every tile within a survey's declared bounds is published, including transparent
@@ -74,10 +76,14 @@ export function mountMap(
   let baseFailed = false
   let primaryContextLost = false
   let pendingStyle = false
-  const style = () => cityLayers ? cityLayers.cityStyle(current, {
-    cadastre: inspection === 'cadastre', grade: inspection === 'cadastre' ? '' : inspection,
-  }) :
-    view === 'historic' ? historicalStyle(current) : modernStyle()
+  const style = () => {
+    if (!cityLayers) return view === 'historic' ? historicalStyle(current) : modernStyle()
+    const reference = ['cadastre', 'tracings'].includes(inspection)
+    const style = cityLayers.cityStyle(current, {
+      cadastre: inspection === 'cadastre', grade: reference ? '' : inspection,
+    })
+    return inspection === 'tracings' ? addDistrictTraces(style, evidenceEditionIds.indexOf(current.id)) : style
+  }
   const options = {
     ...state.camera,
     minZoom: 11,
@@ -106,7 +112,7 @@ export function mountMap(
   if (cityLayers) {
     host.setAttribute('aria-busy', 'true')
     primary.on('style.load', () => {
-      if (inspection !== 'cadastre' && !primary.getLayer('reconstruction-engraving')) {
+      if (!['cadastre','tracings'].includes(inspection) && !primary.getLayer('reconstruction-engraving')) {
         try {
           primary.addLayer(cityLayers.createEngravingLayer(current.id, inspection, busy => {
             roofsBusy = busy
@@ -123,7 +129,7 @@ export function mountMap(
     primary.on('click', event => {
       if (!inspection || !primary.isStyleLoaded()) return
       const layers = (inspection === 'cadastre'
-        ? ['cadastre-fill']
+        ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
         : ['city-buildings', 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
       ).filter(id => primary.getLayer(id))
       const feature = primary.queryRenderedFeatures(event.point, { layers })[0]

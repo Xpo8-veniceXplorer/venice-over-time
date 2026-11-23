@@ -59,7 +59,7 @@ export function readState(search, eras, places) {
     place: place.id,
     view,
     camera,
-    inspection: view === '3d' && ['position', 'footprint', 'height', 'roof', 'appearance', 'date', 'cadastre'].includes(params.get('inspect'))
+    inspection: view === '3d' && ['position', 'footprint', 'height', 'roof', 'appearance', 'date', 'cadastre', 'tracings'].includes(params.get('inspect'))
       ? params.get('inspect') : '',
     split: Number.isFinite(split) ? Math.min(95, Math.max(5, split)) : 52,
   }
