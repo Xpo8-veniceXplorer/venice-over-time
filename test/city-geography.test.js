@@ -89,6 +89,34 @@ test('survey eaves reach Today wall tiles with auditable measurements and editio
   assert.ok(surveyIds.size >= 10)
 })
 
+test('Today leaves the five Fondaco canal bays clear and keeps the adjoining surveyed walls', () => {
+  // One sample at each bay centre, inside the duplicate survey strip canalward of the mesh.
+  const bays = [
+    [12.3363460, 45.4382309], [12.3363622, 45.4382733], [12.3363783, 45.4383157],
+    [12.3363945, 45.4383581], [12.3364107, 45.4384006],
+  ]
+  const x = 35013
+  const y = 23461
+  const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+  const surveyWalls = new Set()
+  for (let i = 0; i < layer.length; i++) {
+    const feature = layer.feature(i)
+    const properties = feature.properties
+    if (properties.last !== 7 || properties.tier !== 'wall') continue
+    surveyWalls.add(properties.height_source_id)
+    const { geometry } = feature.toGeoJSON(x, y, 16)
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    for (const bay of bays) {
+      assert.ok(!polygons.some(([outline, ...holes]) => insideRing(bay, outline) &&
+        !holes.some(hole => insideRing(bay, hole))), `${properties.building_id} in front of Fondaco bay at ${bay}`)
+    }
+  }
+  assert.ok(!surveyWalls.has('2848960'))
+  assert.ok(surveyWalls.has('2847782'))
+  assert.ok(surveyWalls.has('2848963'))
+})
+
 test('present ACTV boarding platform roofs only appear as building volumes in Today', () => {
   const platforms = [
     [12.328693, 45.431624], [12.328513, 45.431723], // Accademia

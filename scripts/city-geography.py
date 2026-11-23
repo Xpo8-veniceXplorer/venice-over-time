@@ -342,9 +342,13 @@ def survey_footprints(modern, bounds, mask):
         identifier = f'ctrn-{source_id}-{footprint_digest(footprint)}'
         for part in features(visible, 'Polygon'):
             if part.area >= 18:
+                occupied.append(part)
+                # This survey footprint represents the separately modeled Fondaco.
+                # Keep it occupied so the OSM fallback cannot fill the same strip.
+                if identifier == 'ctrn-2848960-9fb03bdf3b7a56b3':
+                    continue
                 building(7, 7, part, evidence['survey_eaves_m'], int(source_id) % 6, identifier,
                          footprint.representative_point(), survey_cover=round(support, 3), **evidence)
-                occupied.append(part)
     return occupied
 
 
