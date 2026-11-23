@@ -39,28 +39,33 @@ export function traceAssets(districts) {
       const boundsOfFeature = [world[2], world[3], world[0], world[1]]
       if (!p.id.startsWith(area + '-') || ids.has(p.id) || !translated(p.label) || !translated(p.note) ||
           !Number.isInteger(p.first) || !Number.isInteger(p.last) || p.first < 0 || p.last > 7 || p.first > p.last ||
-          !['land','water','block','building'].includes(p.kind) || !Number.isFinite(p.height) || p.height < 0 ||
+          !['land','water','block','building','shoreline'].includes(p.kind) || !Number.isFinite(p.height) || p.height < 0 ||
           !p.sourceIds?.length || !p.sourceIds.every(id => sources[id]?.url?.startsWith('https://') && signed(sources[id].rights)) ||
           !evidenceAttributes.every(attr => /^[ABCD]$/.test(p.grades[attr])))
         throw new Error('Invalid district trace or evidence: ' + p.id)
       if (p.grades.height === 'D' && p.height > 0)
         throw new Error('Unsupported tracing height: ' + p.id)
       const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : geometry.type === 'Polygon' ? [geometry.coordinates] : []
-      if (!polygons.length) throw new Error('Missing polygon: ' + p.id)
+      const line = p.kind === 'shoreline' && geometry.type === 'LineString' && p.height === 0
+      if (line) {
+        if (geometry.coordinates.length < 2) throw new Error('Short shoreline: ' + p.id)
+        for (const point of geometry.coordinates) extendBounds(point)
+      } else if (p.kind === 'shoreline' || !polygons.length) throw new Error('Invalid trace geometry: ' + p.id)
       for (const polygon of polygons) {
         if (!polygon.length) throw new Error('Empty polygon: ' + p.id)
         for (const ring of polygon) {
           if (ring.length < 4 || ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1])
             throw new Error('Open ring: ' + p.id)
-          for (const [x,y] of ring) {
-            if (!Number.isFinite(x) || !Number.isFinite(y) || x < bounds[0] || x > bounds[2] || y < bounds[1] || y > bounds[3])
-              throw new Error('Out-of-bounds coordinate: ' + p.id)
-            boundsOfFeature[0] = Math.min(boundsOfFeature[0],x)
-            boundsOfFeature[1] = Math.min(boundsOfFeature[1],y)
-            boundsOfFeature[2] = Math.max(boundsOfFeature[2],x)
-            boundsOfFeature[3] = Math.max(boundsOfFeature[3],y)
-          }
+          for (const point of ring) extendBounds(point)
         }
+      }
+      function extendBounds([x,y]) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || x < bounds[0] || x > bounds[2] || y < bounds[1] || y > bounds[3])
+          throw new Error('Out-of-bounds coordinate: ' + p.id)
+        boundsOfFeature[0] = Math.min(boundsOfFeature[0],x)
+        boundsOfFeature[1] = Math.min(boundsOfFeature[1],y)
+        boundsOfFeature[2] = Math.max(boundsOfFeature[2],x)
+        boundsOfFeature[3] = Math.max(boundsOfFeature[3],y)
       }
       const { id, kind, height, first, last, label } = p
       ids.add(id)

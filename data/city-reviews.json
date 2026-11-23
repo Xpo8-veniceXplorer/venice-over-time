@@ -304,5 +304,17 @@
       },
       "record": "/reviews/district-audits/lido-mainland-edge-c840.json"
     }
+  },
+  "castello/1913": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 9b4d3d73",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The sample covered 54 of 1,075 ordinary buildings. Of 324 attribute checks, 119 failed, chiefly on footprints and roofs. Four new flat comparisons show the Porta Nuova outlet, San Pietro island and channel, and the Riva shoreline. The 1913 configuration of the Piemonte dock remains uncertain.",
+        "it": "Il campione comprende 54 dei 1.075 edifici ordinari. Dei 324 controlli sui singoli attributi, 119 hanno dato esito negativo, soprattutto per le sagome in pianta e le coperture. Quattro nuovi tracciati di confronto mostrano il canale di Porta Nuova, l’isola e il canale di San Pietro e la linea di riva. Nel 1913 la configurazione del bacino del Piemonte resta incerta."
+      },
+      "record": "/reviews/district-audits/castello-1913.json"
+    }
   }
 }

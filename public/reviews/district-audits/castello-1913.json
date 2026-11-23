@@ -1,0 +1,114 @@
+{
+  "area": "castello",
+  "edition": "1913",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review 9b4d3d73",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The sample covered 54 of 1,075 ordinary buildings. Of 324 attribute checks, 119 failed, chiefly on footprints and roofs. Four new flat comparisons show the Porta Nuova outlet, San Pietro island and channel, and the Riva shoreline. The 1913 configuration of the Piemonte dock remains uncertain.",
+    "it": "Il campione comprende 54 dei 1.075 edifici ordinari. Dei 324 controlli sui singoli attributi, 119 hanno dato esito negativo, soprattutto per le sagome in pianta e le coperture. Quattro nuovi tracciati di confronto mostrano il canale di Porta Nuova, l’isola e il canale di San Pietro e la linea di riva. Nel 1913 la configurazione del bacino del Piemonte resta incerta."
+  },
+  "ordinaryPopulation": 1075,
+  "sampleSize": 54,
+  "sampleRun": "source-verification-8058ed684a30-1",
+  "sampleIds": [
+    "osm-19269990-bcb8d529b7fa33e6",
+    "osm-19269730-d75b0a61deeb4291",
+    "osm-19269730-1ac5024c11267641",
+    "osm-1388002230-f828711797e141c3",
+    "osm-3321261780-f249888be2cf8310",
+    "osm-8147499130-f7b744903fc020af",
+    "osm-1388003650-6d4bc59b3a524acc",
+    "osm-23733250-bf611be14fa84abe",
+    "osm-18041640-24e2c6eeb473d91d",
+    "osm-20716090-b006f0d200a2891f",
+    "osm-18041640-bef91ef6a39d193e",
+    "osm-23733150-31f0515123299efd",
+    "osm-20716090-11157d2b4a10fc1b",
+    "osm-21069800-6a0c16e7eccea7cc",
+    "osm-20716090-700dc670681af4fd",
+    "osm-19269730-d5a2a1eae624fb47",
+    "osm-20716090-43ea821d9b87f9b3",
+    "osm-19269730-e789a999877cc541",
+    "osm-18041640-b06eedc48aa99235",
+    "osm-18041640-5edd7028aeb0aa8c",
+    "osm-19270230-3c4c1be792bf4e7d",
+    "osm-20716090-823b11d14db08499",
+    "osm-8147253520-8a90301a449e7f14",
+    "osm-19269730-3254ddcf1f295074",
+    "osm-19269730-b2a37edc2bb4e348",
+    "osm-19269730-75ceda47837a2cb0",
+    "osm-19269990-d2e6d6c6f73b33cc",
+    "osm-18041640-4312c73668d449b2",
+    "osm-19269730-50d655df8de6d3fa",
+    "osm-66393180-e30ded7498d1cdb9",
+    "osm-19269730-b27363ff567dea68",
+    "osm-20716090-3a6600877269c01b",
+    "osm-20716090-f7fce9e65ae7d1d9",
+    "osm-20716090-6c2d3ae43d2b5f2f",
+    "osm-20716090-a2a7dca8fcefb30c",
+    "osm-20223010-1716eab5c61ac19d",
+    "osm-20716090-33b30ab694b0178d",
+    "osm-19269730-675d497577ffc37f",
+    "osm-19269730-e81e778e9659775f",
+    "osm-19269730-bac09824de42cac4",
+    "osm-19269730-c9caf62e2af868a5",
+    "osm-20716090-637bc92c2bf12962",
+    "osm-19270040-192708f0a7fa455b",
+    "osm-19269730-192d33ef2fd1a9c8",
+    "osm-20716090-0fa87292a5ed126a",
+    "osm-19222710-d3eeaee73b1fa277",
+    "osm-19269990-24b9becd7171a1e3",
+    "osm-20716090-0b69896919be83b8",
+    "osm-19269730-4e9dbca3328a3931",
+    "osm-19269990-e2ea510118d11f6d",
+    "osm-19269730-5b69f19d7cf282f7",
+    "osm-19269990-6e17ab895c2e66de",
+    "osm-19269730-4d3e7ee7ede2749b",
+    "osm-19269990-017c8251960da44a"
+  ],
+  "attributeChecks": 324,
+  "returnedAttributes": 119,
+  "ordinaryScoring": {
+    "checks": 324,
+    "passed": 205,
+    "failed": 119
+  },
+  "newNormalMapGeometryIds": [],
+  "retainExistingPeriodTracingIds": [
+    "castello-bacino-maggiore-1913",
+    "castello-bacino-minore-1913",
+    "castello-darsena-grande-1913",
+    "castello-darsena-vecchia-1913",
+    "castello-dry-dock-yard-1913",
+    "castello-giardini-1913",
+    "castello-palazzo-esposizione-site-1913",
+    "castello-santelena-1913"
+  ],
+  "inspectorOnlyIds": [
+    "castello-rio-grana-reach-1913",
+    "castello-rio-mendicanti-zanipolo-1913",
+    "castello-rio-pieta-south-reach-1913",
+    "castello-piemonte-1913-modern-slot",
+    "castello-piemonte-1913-review-extent",
+    "castello-riva-danieli-1913-exclude",
+    "castello-riva-jolanda-1913-exclude"
+  ],
+  "gradeQualifications": {
+    "castello-dry-dock-yard-1913": {
+      "footprint": "C"
+    },
+    "castello-santelena-1913": {
+      "footprint": "C"
+    },
+    "castello-canale-san-pietro-1913": {
+      "footprint": "C"
+    },
+    "castello-piemonte-1913-modern-slot": {
+      "date": "D"
+    },
+    "castello-piemonte-1913-review-extent": {
+      "date": "D"
+    }
+  }
+}

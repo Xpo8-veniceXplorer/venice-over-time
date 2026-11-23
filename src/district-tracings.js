@@ -16,11 +16,14 @@ export function addDistrictTraces(style, edition) {
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=',['get','first'],edition], ['>=',['get','last'],edition]]
   style.layers.push(
-    { id:'district-surfaces', type:'fill', source:'traces', 'source-layer':'traces', filter:dated,
+    { id:'district-surfaces', type:'fill', source:'traces', 'source-layer':'traces', filter:['all',dated,['!=',['get','kind'],'shoreline']],
       paint:{'fill-color':['match',['get','kind'],'water','#719da1','land','#d3be8b','#ae7d5b'], 'fill-outline-color':'#655244'} },
     { id:'district-volumes', type:'fill-extrusion', source:'traces', 'source-layer':'traces',
       filter:['all',dated,['>', ['get','height'],0]],
       paint:{'fill-extrusion-color':'#bc8f64','fill-extrusion-height':['get','height'],'fill-extrusion-opacity':0.9} },
+    { id:'district-shorelines', type:'line', source:'traces', 'source-layer':'traces',
+      filter:['all',dated,['==',['get','kind'],'shoreline']],
+      paint:{'line-color':'#713c26','line-width':3} },
   )
   return style
 }

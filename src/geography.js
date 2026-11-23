@@ -191,7 +191,7 @@ export function mountMap(
       const normalLayers = ['city-buildings', 'city-fire-damaged-footprint',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const layers = (inspection === 'cadastre'
-        ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-volumes', 'district-surfaces']
+        ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-shorelines', 'district-volumes', 'district-surfaces']
         : !inspection ? normalLayers
         : [...normalLayers, 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
       ).filter(id => primary.getLayer(id))
