@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { places, editions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
+import { gradeColors } from '../src/review-style.js'
 import { evidenceAttributes } from '../src/city-evidence.js'
 import { readState, stateURL } from '../src/state.js'
 import { reviewCamera, reviewRoute } from '../src/review-cameras.js'
@@ -32,4 +33,11 @@ test('fixed cameras and both readers resolve across the complete route and all e
     }
   }
   assert.match(featureCard('1500','ponte-di-rialto','it'), /legno/)
+})
+
+test('schematic transport volumes use the evidence grades in their individual feature records', () => {
+  const walls = cityStyle('1846', {grade:'date'}).layers.find(layer => layer.id === 'city-buildings')
+  const colors = walls.paint['fill-extrusion-color']
+  assert.equal(colors[1][2][1]['atlas-transport-1'], gradeColors.C)
+  assert.equal(colors.at(-1), gradeColors.D)
 })
