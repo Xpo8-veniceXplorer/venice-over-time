@@ -148,3 +148,25 @@ class MedievalWaterfrontTest(unittest.TestCase):
                         self.assertGreater(land.intersection(footprint).area / footprint.area, .999)
                         self.assertGreater(land.intersection(footprint).intersection(crossing).area, 0)
                     self.assertAlmostEqual(water.intersection(crossing).area / crossing.area, expected_water_share)
+
+    def test_rendered_waterway_banks_end_at_the_basin(self):
+        model = load("early-lagoon/geometry.json")
+        banks = load("early-lagoon/waterway-banks.json")
+        giudecca = self.medieval["medieval-giudecca-channel"].boundary
+        self.assertEqual(set(banks), set(CROSSINGS))
+        for era, bank_features in banks.items():
+            with self.subTest(era=era):
+                zones = {
+                    zone: union_all([shape(f["geometry"]) for f in model["editions"][era]["features"]
+                                     if f["zone"] == zone])
+                    for zone in ("medieval-grand-canal", "san-marco-basin")
+                }
+                canal = zones["medieval-grand-canal"]
+                basin = zones["san-marco-basin"]
+                strokes = {f["properties"]["kind"]: shape(f["geometry"]) for f in bank_features["features"]}
+                shared = canal.boundary.intersection(basin.boundary)
+                self.assertGreater(shared.length, 0)
+                self.assertEqual(strokes["channel"].intersection(shared).length, 0)
+                self.assertTrue(strokes["channel"].equals(canal.boundary.union(basin.boundary).difference(shared)))
+                self.assertGreater(giudecca.intersection(basin).length, 0)
+                self.assertTrue(strokes["water"].equals(giudecca.difference(basin)))

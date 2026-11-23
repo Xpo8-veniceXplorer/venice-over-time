@@ -1,8 +1,14 @@
+import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { earlyLandscape } from './early-landscape.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './review-style.js'
 
 const waterColor = '#afc5bc'
+const channelColor = '#98b6ae'
+const bankColor = '#6e928a'
+
+/** @type {import('maplibre-gl').ExpressionSpecification} */
+const basinWaterway = ['in', ['get', 'id'], ['literal', ['medieval-grand-canal', 'medieval-giudecca-channel']]]
 
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
@@ -32,6 +38,16 @@ export function earlyStyle(eraId, {
   water = 'working', reading = 'forlati', flat = false, grade = '', terrainReference = false,
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
+  const banks = !terrainReference && Object.hasOwn(medievalWaterwayBanks, eraId) ? medievalWaterwayBanks[eraId] : null
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const definiteLandscape = ['!=', ['get', 'uncertain'], true]
+  /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
+  const landscapeInk = {
+    'line-color': ['match', ['get', 'kind'], 'land', '#887858', 'marsh', '#687754',
+      'mudflat', '#978265', 'channel', bankColor, '#78877d'],
+    'line-opacity': 0.76,
+    'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.65, 17, 1.6],
+  }
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
     version: 8,
@@ -46,6 +62,7 @@ export function earlyStyle(eraId, {
           })),
         } : landscape,
       },
+      ...(banks ? { 'early-waterway-banks': { type: 'geojson', data: banks } } : {}),
     },
     light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
     layers: [
@@ -56,20 +73,20 @@ export function earlyStyle(eraId, {
         paint: {
           'fill-color': grade && !terrainReference ? gradeColor('review_grade') : ['match', ['get', 'classification'],
             'land', '#eeddb6', 'marsh', '#abb590', 'mudflat', '#cdbd9f',
-            'channel', '#98b6ae', waterColor],
+            'channel', channelColor, waterColor],
           'fill-antialias': false,
         },
       },
       {
         id: 'early-landscape-ink', type: 'line', source: 'early-landscape',
-        filter: ['!=', ['get', 'uncertain'], true],
-        paint: {
-          'line-color': ['match', ['get', 'kind'], 'land', '#887858', 'marsh', '#687754',
-            'mudflat', '#978265', 'channel', '#6e928a', '#78877d'],
-          'line-opacity': 0.76,
-          'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.65, 17, 1.6],
-        },
+        filter: banks ? ['all', definiteLandscape, ['!', ['in', ['get', 'zone'],
+          ['literal', ['medieval-grand-canal', 'san-marco-basin']]]]] : definiteLandscape,
+        paint: landscapeInk,
       },
+      ...(banks ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
+        id: 'early-landscape-waterway-banks', type: 'line', source: 'early-waterway-banks',
+        filter: ['==', ['get', 'kind'], 'channel'], paint: landscapeInk,
+      })] : []),
       {
         id: 'early-landscape-uncertainty', type: 'line', source: 'early-landscape',
         filter: ['==', ['get', 'uncertain'], true],
@@ -93,9 +110,15 @@ export function earlyStyle(eraId, {
       'fill-sort-key': ['case', hasVolume, 3, siteMarker, 2, ['==', ['get', 'kind'], 'water'], 1, 0],
     },
     paint: {
-      'fill-color': grade ? siteColor : ['case', siteMarker, 'rgba(121, 94, 80, 0.16)', siteColor],
-      'fill-outline-color': ['match', ['get', 'kind'], 'water', '#6e928a', 'marsh', '#687754', '#665141'],
+      'fill-color': grade ? siteColor : ['case', siteMarker, 'rgba(121, 94, 80, 0.16)',
+        basinWaterway, channelColor, siteColor],
+      'fill-outline-color': ['case', basinWaterway, 'transparent',
+        ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#687754', '#665141']],
     },
+  })
+  if (banks) style.layers.push({
+    id: 'early-site-waterway-banks', type: 'line', source: 'early-waterway-banks',
+    filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',

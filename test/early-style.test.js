@@ -13,7 +13,8 @@ test('all early editions load only landscape and dated sites in both views', () 
     const flat = earlyStyle(id, { flat: true })
     for (const style of [scene, flat]) {
       assert.deepEqual(validateStyleMin(style), [], id)
-      assert.deepEqual(Object.keys(style.sources), ['early-landscape', 'early-sites'])
+      assert.deepEqual(Object.keys(style.sources), ['early-landscape',
+        ...(['c1200', 'c1346'].includes(id) ? ['early-waterway-banks'] : []), 'early-sites'])
       assert.equal(style.layers[0].id, 'early-water')
       assert.equal(style.sprite, undefined)
       assert.equal(style.glyphs, undefined)
@@ -75,6 +76,40 @@ test('dated waterways draw over ground and below structures, with translucent ev
   assert.equal(alpha('c700', 'ammiana-cemetery'), 0.16)
   assert.equal(alpha('c1346', 'medieval-rialto-west-bank'), 1)
   assert.equal(alpha('c1346', 'medieval-rialto-timber-decks'), 1)
+})
+
+test('medieval canal mouths share the basin color and use separate bank lines', () => {
+  const passes = (layer, properties, type) => featureFilter(layer.filter)
+    .filter({ zoom: 15 }, { type, properties })
+  const paint = (layer, key, properties) => createExpression(layer.paint[key])
+    .value.evaluate({ zoom: 15 }, { type: 3, properties })
+
+  for (const era of ['c1200', 'c1346']) {
+    for (const water of ['low', 'working', 'high']) {
+      const style = earlyStyle(era, { water })
+      const layer = id => style.layers.find(layer => layer.id === id)
+      const landscape = style.sources['early-landscape'].data.features
+      const sites = style.sources['early-sites'].data.features
+      const basin = landscape.find(({ properties }) => properties.zone === 'san-marco-basin').properties
+      const canal = landscape.find(({ properties }) => properties.zone === 'medieval-grand-canal').properties
+      const bank = landscape.find(({ properties }) => properties.zone === 'rialto-east-bank').properties
+      const color = paint(layer('early-landscape'), 'fill-color', basin)
+      const ink = layer('early-landscape-ink')
+      assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3))
+      assert.ok(passes(ink, bank, 3))
+      for (const id of ['medieval-grand-canal', 'medieval-giudecca-channel']) {
+        const { properties } = sites.find(feature => feature.properties.id === id)
+        assert.ok(passes(layer('early-site'), properties, 3), id)
+        assert.equal(paint(layer('early-site'), 'fill-color', properties), color, id)
+        assert.equal(Color.parse(paint(layer('early-site'), 'fill-outline-color', properties)).a, 0, id)
+      }
+      for (const [id, kind] of [['early-landscape-waterway-banks', 'channel'], ['early-site-waterway-banks', 'water']]) {
+        const { properties } = style.sources['early-waterway-banks'].data.features.find(feature =>
+          feature.properties.kind === kind)
+        assert.ok(passes(layer(id), properties, 2), id)
+      }
+    }
+  }
 })
 
 test('site volumes use the supplied top and base and can show an attribute grade', () => {

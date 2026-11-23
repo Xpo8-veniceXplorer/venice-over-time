@@ -4,8 +4,8 @@ import json
 import math
 from pathlib import Path
 
-from shapely import affinity, set_precision
-from shapely.geometry import LineString, Polygon, box, mapping
+from shapely import affinity, line_merge, set_precision
+from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
@@ -110,9 +110,35 @@ def edition(era, index, levels):
     }
 
 
+def waterway_banks(terrain, giudecca):
+    zones = {
+        zone: unary_union([shape(feature["geometry"]) for feature in terrain if feature["zone"] == zone])
+        for zone in ("san-marco-basin", "medieval-grand-canal")
+    }
+    basin = zones["san-marco-basin"]
+    # Draw a single shoreline around the joined waters. The Giudecca overlay
+    # has its own banks, which end where that channel enters the basin.
+    banks = {
+        "channel": basin.union(zones["medieval-grand-canal"]).boundary,
+        "water": line_merge(giudecca.boundary.difference(basin)),
+    }
+    return {
+        "type": "FeatureCollection",
+        "features": [
+            {"type": "Feature", "geometry": mapping(geometry), "properties": {"kind": kind}}
+            for kind, geometry in banks.items()
+        ],
+    }
+
+
 if __name__ == "__main__":
     result = {
         era: edition(era, index, levels)
         for index, (era, levels) in enumerate(LEVELS.items())
     }
     OUTPUT.write_text(json.dumps({"bounds": BOUNDS, "editions": result}, separators=(",", ":")) + "\n")
+    medieval = json.loads((OUTPUT.parent.parent / "early-medieval.json").read_text())
+    giudecca = next(shape(feature["geometry"]) for feature in medieval["features"]
+                   if feature["properties"]["id"] == "medieval-giudecca-channel")
+    banks = {era: waterway_banks(result[era]["features"], giudecca) for era in ("c1200", "c1346")}
+    OUTPUT.with_name("waterway-banks.json").write_text(json.dumps(banks, separators=(",", ":")) + "\n")
