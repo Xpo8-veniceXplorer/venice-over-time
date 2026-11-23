@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import maplibregl from 'maplibre-gl'
+import Pbf from 'pbf'
+import { editions } from '../src/catalog.js'
+import { cityStyle } from '../src/city-style.js'
+
+globalThis.location ??= new URL('https://example.com')
+
+test('every reconstruction is a valid MapLibre style', () => {
+  for (const { id } of editions('en')) {
+    assert.deepEqual(validateStyleMin(cityStyle(id)), [], id)
+  }
+})
+
+function insideRing([x, y], ring) {
+  let inside = false
+  for (let i = 1; i < ring.length; i++) {
+    const [ax, ay] = ring[i - 1]
+    const [bx, by] = ring[i]
+    if ((ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)) inside = !inside
+  }
+  return inside
+}
+
+test('the Rialto arch and its quarter spans have no background masonry inside', () => {
+  const zoom = 16
+  const angle = -42 * Math.PI / 180
+  for (const distance of [-12, 0, 12]) {
+    const coordinate = [12.335939 + distance * Math.cos(angle) / 78100,
+      45.438053 + distance * Math.sin(angle) / 111100]
+    const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
+    const x = Math.floor(point.x * 2 ** zoom)
+    const y = Math.floor(point.y * 2 ** zoom)
+    const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+    for (let i = 0; i < layer.length; i++) {
+      const tileFeature = layer.feature(i)
+      const { geometry } = tileFeature.toGeoJSON(x, y, zoom)
+      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+      assert.ok(!polygons.some(([outline, ...holes]) => insideRing(coordinate, outline) &&
+        !holes.some(hole => insideRing(coordinate, hole))), `unexpected volume at ${distance} m`)
+    }
+  }
+})
+
+test('early lagoon masks extend across the western ends of the reclaimed islands', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  for (const coordinate of [[12.30901, 45.42687], [12.30518, 45.43511]]) {
+    for (let edition = 0; edition < 6; edition++) {
+      const surfaces = features.filter(({ properties: { first, last }, geometry }) =>
+        first <= edition && last >= edition && geometry.type === 'Polygon' &&
+        insideRing(coordinate, geometry.coordinates[0]))
+      assert.ok(surfaces.some(({ properties }) => properties.kind === 'water'), String(coordinate))
+      assert.ok(!surfaces.some(({ properties }) => properties.kind === 'reclaimed'), String(coordinate))
+    }
+  }
+})

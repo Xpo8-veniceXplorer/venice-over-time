@@ -1,0 +1,317 @@
+"""Bake the dated city surfaces and modeled roof tiers from the local tile extract."""
+
+import json
+from pathlib import Path
+from subprocess import check_call, check_output
+from sys import argv
+
+from shapely import affinity, make_valid, transform
+from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
+from shapely.ops import unary_union
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'public' / 'city'
+BOUNDS = (12.306, 45.421, 12.374, 45.4512)
+# Venice is small enough for this local metre approximation. It is used for offsets,
+# not to re-register the surveys or to calculate archival measurement accuracy.
+def metric(x, y):
+    return (x - 12.33) * 78100, (y - 45.43) * 111100
+
+
+def geographic(x, y):
+    return x / 78100 + 12.33, y / 111100 + 45.43
+
+
+def project(geometry):
+    return transform(geometry, metric, interleaved=False)
+
+
+def features(geometry, kind):
+    if geometry.geom_type == kind:
+        if not geometry.is_empty:
+            yield geometry
+    elif hasattr(geometry, 'geoms'):
+        for child in geometry.geoms:
+            yield from features(child, kind)
+
+
+def coords(points):
+    # Store traces below as offsets in thousandths of a degree around the city.
+    return [(12.3 + x / 1000, 45.4 + y / 1000) for x, y in points]
+
+
+def polygon(points):
+    return project(Polygon(coords(points)))
+
+
+def line(points):
+    return project(LineString(coords(points)))
+
+
+def feature(geometry, **properties):
+    geometry = mapping(transform(geometry, geographic, interleaved=False))
+    geometry = json.loads(json.dumps(geometry), parse_float=lambda value: round(float(value), 6))
+    return dict(type='Feature', geometry=geometry, properties=properties)
+
+
+periods = []
+build_masks = []
+
+
+def surface(name, kind, first, last, geometry, exclude_buildings=False):
+    periods.append(feature(geometry, id=name, kind=kind, first=first, last=last))
+    if exclude_buildings:
+        build_masks.append((first, last, geometry))
+
+
+# 0 = 1500, 1 = c1729, 2 = 1846, 3 = c1863, 4 = c1886, 5 = 1913, 6 = 1997, 7 = today.
+# Broad reclaimed areas: local traces from the registered plan tiles. Extend into
+# the lagoon so present-day quays, docks and reclaimed edges are covered.
+surface('western-lagoon-before-port', 'water', 0, 3, polygon([
+    (-1, 47), (16.8, 47), (17, 45.2), (17.4, 44.2), (18.6, 42.8), (19.3, 41.4),
+    (19.1, 40.6), (17.2, 39.8), (16.2, 38.7), (15.3, 37.8), (15.4, 36.4),
+    (14.8, 34.3), (13.8, 33.4), (10.2, 32.4), (9.1, 31.15), (8.5, 30.7),
+    (-1, 30.5),
+]), True)
+surface('pedestrian-terminal-before-road', 'water', 0, 5, polygon([
+    (16.9, 40.1), (18.0, 40.1), (19.0, 39.6), (19.13, 38.7), (18.6, 37.45),
+    (17.8, 37.3), (17.35, 37.65), (17.55, 38.5),
+]), True)
+surface('campo-di-marte-earlier-water', 'water', 0, 1, polygon([
+    (10.1, 32.36), (13.6, 33.15), (15.2, 33.75), (15.0, 36.9), (14.8, 38.1),
+    (13.5, 37.6), (10.2, 34.1),
+]), True)
+surface('santa-chiara', 'land', 0, 3, polygon([
+    (16.9, 39.95), (17.55, 40.38), (18.15, 39.93), (17.68, 39.43), (17.38, 39.39),
+]))
+surface('santa-lucia-before-rail-yards', 'land', 0, 2, polygon([
+    (18.35, 42.05), (19.09, 42.67), (20.41, 42.34), (21.68, 41.4),
+    (21.1, 40.91), (20.17, 39.95), (19.64, 40.08), (19.57, 41.26),
+]))
+surface('early-rail-yard', 'land', 3, 3, polygon([
+    (16.1, 43.95), (17.35, 44.14), (19.28, 43.23), (21.75, 41.19),
+    (21.0, 40.55), (19.3, 41.6), (17.25, 42.57), (16.3, 43.0),
+]))
+surface('western-docks-before-twentieth-century-extensions', 'water', 4, 5, polygon([
+    (-1, 47), (16.1, 47), (16.85, 44.2), (15.45, 42.75), (17.0, 41.58),
+    (16.8, 41.06), (11.5, 39.3), (7, 33.85), (-1, 32.0),
+]), True)
+surface('late-port-moorage', 'water', 4, 5, polygon([
+    (10.55, 37.8), (12.41, 38.51), (13.28, 37.85), (12.1, 36.1),
+    (10.5, 34.05), (9.41, 33.06), (8.64, 33.51),
+]), True)
+# Early deposits are documented from 1839–40, but there is no support for placing
+# a dry-land outline locally on the 1846 and c. 1863 editions. See the edition notes.
+surface('sacca-fisola-before-housing', 'water', 0, 5, polygon([
+    (5.0, 30.3), (18.95, 29.47), (18.93, 28.85), (17.52, 26.04),
+    (18.35, 25.35), (17.7, 23.3), (5.0, 23.0),
+]), True)
+surface('sacca-fisola-north-patch', 'reclaimed', 4, 5, polygon([
+    (14.25, 28.87), (15.01, 28.92), (18.35, 28.71), (18.66, 28.45),
+    (18.55, 28.03), (17.76, 26.20), (17.52, 26.08), (16.78, 26.20),
+    (14.84, 26.8), (14.28, 27.03), (14.12, 27.42), (14.21, 28.13),
+]))
+surface('san-biagio-unbroken-patch', 'reclaimed', 4, 4, polygon([
+    (14.02, 26.47), (14.45, 26.43), (16.93, 25.77), (17.26, 25.63),
+    (17.17, 25.46), (15.56, 25.02), (14.46, 24.9), (14.04, 25.03),
+    (13.95, 25.72),
+]))
+for index, patch in enumerate([
+    [(14.02, 26.42), (14.68, 26.42), (14.77, 25.00), (14.28, 24.93), (14.03, 25.2)],
+    [(14.94, 26.34), (15.5, 26.18), (15.6, 25.13), (15.03, 25.09)],
+    [(15.78, 26.11), (16.85, 25.8), (17.32, 25.56), (16.87, 25.35), (15.86, 25.18)],
+]):
+    surface(f'san-biagio-patch-{index + 1}', 'reclaimed', 5, 5, polygon(patch))
+
+surface('santelena-modern-reclamation', 'water', 0, 5, polygon([
+    (59.05, 32.18), (61.0, 32.12), (62.4, 33.19), (70.9, 33.19),
+    (70.9, 24.6), (57.1, 24.55), (56.55, 25.87), (57.85, 26.94),
+    (58.95, 28.11), (59.39, 29.2), (59.53, 30.52),
+]), True)
+surface('historic-santelena-islet', 'land', 0, 5, polygon([
+    (61.14, 25.97), (61.9, 26.31), (62.62, 26.15), (62.9, 25.74),
+    (62.49, 25.34), (61.62, 25.41),
+]))
+surface('santelena-parade-ground', 'reclaimed', 4, 5, polygon([
+    (59.09, 30.48), (61.5, 30.66), (63.51, 30.56), (64.16, 29.59),
+    (64.11, 27.97), (62.62, 26.6), (59.24, 27.21), (58.8, 27.55),
+]))
+surface('eastern-castello-before-gardens', 'water', 0, 1, polygon([
+    (53.9, 30.56), (55.04, 30.0), (56.01, 29.41), (57.32, 27.6),
+    (58.08, 27.73), (57.27, 29.01), (57.1, 29.7), (58.04, 30.43),
+    (58.55, 30.66), (59.04, 31.11), (59.45, 30.17), (58.85, 26.54),
+    (54.17, 26.42), (52.46, 28.13),
+]), True)
+surface('giardini', 'garden', 2, 5, polygon([
+    (54.71, 30.59), (55.82, 30.85), (56.43, 30.41), (58.98, 30.95), (59.17, 30.15),
+    (58.98, 28.8), (58.3, 27.75), (57.52, 27.69), (56.34, 28.91), (55.71, 29.55),
+]), True)
+surface('giardini-first-pavilions', 'land', 5, 5, polygon([
+    (56.45, 29.82), (56.65, 29.88), (56.94, 29.59), (56.79, 29.52),
+]))
+surface('arsenale-basin-divider', 'land', 0, 3, polygon([
+    (51.43, 36.7), (51.59, 37.04), (54.34, 36.4), (56.74, 35.67),
+    (56.43, 35.39), (54.22, 35.94), (52.5, 36.37),
+]))
+surface('arsenale-before-dry-docks', 'water', 0, 3, polygon([
+    (55.4, 38.06), (55.71, 38.61), (62, 39.86), (62, 37.1),
+    (59.97, 36.95), (58.8, 37.08), (58.31, 37.06),
+]), True)
+surface('arsenale-darsena-channels', 'water', 0, 3,
+        line([(51.37, 36.8), (51.75, 36.23), (51.67, 36.13)]).buffer(5))
+
+surface('rio-de-san-leonardo', 'water', 0, 1,
+        line([(25.76, 43.71), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
+              (28.5, 43.98)]).buffer(5.0, cap_style='flat'), True)
+surface('rio-de-castelo', 'water', 0, 1,
+        line([(50.63, 31.952), (52.7, 32.218), (54.18, 32.389),
+              (55.52, 32.487)]).buffer(9.2, cap_style='flat'), True)
+
+# Physical landings and vehicles are suppressed in earlier footprints where today's
+# building extract otherwise reveals later neighborhoods.
+build_masks.extend([
+    (0, 5, polygon([(15.55, 44.28), (18.31, 44.37), (22.23, 41.48),
+                    (20.13, 39.85), (17.6, 41.2)])),
+    (0, 5, polygon([(8.5, 38.46), (14.9, 40.0), (17.35, 38.3),
+                    (17.36, 34.54), (16.08, 32.75), (12.29, 30.81), (8.2, 31.2)])),
+    (0, 4, project(Point(12.31939, 45.42862)).buffer(100)),  # Molino Stucky
+    (0, 0, project(Point(12.3528, 45.4343)).buffer(106)),  # post-1500 Corderie
+])
+
+
+def building(first, last, footprint, height, tone):
+    body = dict(first=first, last=last, height=height, tone=tone)
+    buildings.append(feature(footprint, tier='wall', base=0, **body))
+    # Inset raised terraces suggest the roof slope and leave crisp eaves.
+    cap = footprint.buffer(-min(1.1, footprint.minimum_clearance / 2)).simplify(0.28)
+    for roof in features(cap, 'Polygon'):
+        buildings.append(feature(roof, tier='roof', first=first, last=last,
+                                 base=height, height=height + 0.95, tone=tone))
+    ridge = footprint.buffer(-2.8).simplify(0.35)
+    if ridge.area >= 14:
+        for roof in features(ridge, 'Polygon'):
+            buildings.append(feature(roof, tier='ridge', first=first, last=last,
+                                     base=height + 0.95, height=height + 1.8, tone=tone))
+
+
+def persist(path, collection, **metadata):
+    path.write_text(json.dumps(dict(type='FeatureCollection', features=collection, **metadata),
+                               separators=(',', ':')) + '\n')
+
+
+def union_by_id(records):
+    groups = {}
+    for record in records:
+        key = record.get('id') or json.dumps(record['geometry'])
+        if key not in groups:
+            groups[key] = (record, [])
+        groups[key][1].append(project(make_valid(shape(record['geometry']))))
+    for record, geometry in groups.values():
+        yield record, unary_union(geometry)
+
+
+buildings = []
+
+
+def extract_buildings(extract):
+    bounds = project(box(*BOUNDS))
+    cutouts = [
+        (0, project(Point(12.33905, 45.43404)).buffer(12)),   # Campanile
+        (0, project(Point(12.33064, 45.44132)).buffer(22)),   # San Stae
+        (0, project(box(12.34978, 45.43469, 12.35042, 45.43499))),  # Arsenale gate
+        (0, polygon([(36.4723, 38.512), (37.066, 38.4299), (36.9067, 38.0023),
+                     (36.3145, 38.1057)])),  # Fondaco dei Tedeschi
+        (0, project(Point(12.33472, 45.43063)).buffer(39)),   # Salute site
+        (0, project(Point(12.33238, 45.42495)).buffer(34)),   # Redentore site
+    ]
+    # These bridge footprints occupy water and are modeled independently. The narrow
+    # masks extend only to the immediate approaches and are active during absences.
+    for x, y, bearing, length, width in [
+        (12.335939, 45.438053, 42, 50, 23),
+        (12.328944, 45.431685, -62, 75, 6),
+        (12.325543, 45.443652, -22, 30, 7),
+        (12.319437, 45.438842, -52, 96, 8),
+    ]:
+        center = project(Point(x, y))
+        span = affinity.rotate(box(-length / 2, -width / 2, length / 2, width / 2), -bearing)
+        cutouts.append((0, affinity.translate(span, center.x, center.y)))
+    masks = [unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
+                        [geometry for first, geometry in cutouts if first <= index])
+             for index in range(8)]
+    occupied = Polygon()
+    # Building parts with credible heights take precedence over their parent outlines
+    # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
+    records = sorted(union_by_id(extract['building']),
+                     key=lambda entry: entry[0].get('height', 0), reverse=True)
+    for index, (record, geometry) in enumerate(records):
+        geometry = geometry.intersection(bounds)
+        if not geometry.is_empty:
+            geometry = geometry.difference(occupied)
+        if geometry.is_empty:
+            continue
+        occupied = occupied.union(geometry)
+        for footprint in features(geometry, 'Polygon'):
+            if footprint.area < 18:
+                continue
+            footprint = footprint.simplify(0.4)
+            inferred = 7.2 + (index % 5) * 1.1
+            listed = record.get('height', 0)
+            height = round(min(38, listed if listed >= 5 else inferred), 1)
+            runs = []
+            for edition, mask in enumerate(masks):
+                fragment = footprint.difference(mask)
+                if fragment.area <= 18:
+                    continue
+                if runs and runs[-1][1] == edition - 1 and runs[-1][2].equals(fragment):
+                    runs[-1] = (runs[-1][0], edition, fragment)
+                else:
+                    runs.append((edition, edition, fragment))
+            for first, last, fragment in runs:
+                for part in features(fragment, 'Polygon'):
+                    if part.area >= 18:
+                        building(first, last, part, height, index % 6)
+
+
+def transport():
+    causeway = line([(-12.6, 60.4), (-2.6, 54.8), (6.35, 49.76), (15.93, 44.39), (20.89, 41.87)])
+    surface('railway-1846', 'rail', 2, 5, causeway.buffer(5.2, cap_style='flat'))
+    for index, offset in enumerate([-1.7, 1.7]):
+        surface(f'railway-track-{index}', 'track', 2, 5, causeway.offset_curve(offset))
+    surface('rome-causeway', 'road', 6, 7, causeway.buffer(15.5, cap_style='flat'))
+    for index, end in enumerate([(20.48, 41.25), (20.88, 40.95), (21.15, 41.36)]):
+        surface(f'rail-yard-track-{index}', 'track', 3, 5,
+                line([(16.0, 44.27), (17.71, 43.51), end]))
+    for index, end in enumerate([(12.22, 33.52), (14.19, 32.04)]):
+        surface(f'rail-port-track-{index}', 'track', 4, 5,
+                line([(17.66, 43.28), (17.23, 41.54), (15.88, 39.86), end]))
+    surface('rio-terra-san-leonardo', 'street', 2, 7,
+            line([(25.84, 43.67), (27.38, 43.74), (27.84, 43.81), (28.5, 43.98)]))
+    surface('via-eugenia', 'street', 2, 3,
+            line([(50.68, 31.96), (52.7, 32.218), (54.18, 32.389), (55.52, 32.487)]))
+    surface('via-garibaldi', 'street', 4, 7,
+            line([(50.68, 31.96), (52.7, 32.218), (54.18, 32.389), (55.52, 32.487)]))
+
+
+if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    extract = json.loads(check_output(['node', str(ROOT / 'scripts' / 'city-extract.mjs')]))
+    transport()
+    extract_buildings(extract)
+    # Representative volumes reflect location and use on their documented date. Their
+    # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
+    for first, last, points, height in [
+        (2, 2, [(19.77, 42.08), (20.55, 41.71), (20.39, 41.55), (19.59, 41.91)], 7.2),
+        (3, 5, [(19.47, 42.25), (20.71, 41.61), (20.49, 41.39), (19.24, 42.06)], 9),
+        (3, 5, [(18.98, 42.05), (20.19, 41.42), (20.06, 41.3), (18.84, 41.91)], 7),
+        (5, 5, [(56.45, 29.82), (56.65, 29.88), (56.94, 29.59), (56.79, 29.52)], 7.8),
+        (5, 5, [(56.87, 29.23), (56.99, 29.26), (57.04, 29.17), (56.94, 29.14)], 4.8),
+    ]:
+        building(first, last, polygon(points), height, 4)
+    persist(OUT / 'revisions.geojson', periods)
+    intermediate = ROOT / '.city-buildings.geojson'
+    persist(intermediate, buildings, bbox=BOUNDS)
+    try:
+        check_call(['node', str(ROOT / 'scripts' / 'tile-city.mjs'), str(intermediate)])
+    finally:
+        if '--keep-buildings' not in argv:
+            intermediate.unlink()
