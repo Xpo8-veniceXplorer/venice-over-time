@@ -59,3 +59,11 @@ node scripts/city-forecast.mjs estimate current-queue.json
 ```
 
 The estimator subtracts accepted units, computes remaining role-hours and schedules both bounds from the present date. It reports elapsed weeks and the dependency chain for each bound. If any working rates, staffing capacities or archive intervals are missing, it reports the missing inputs and leaves the estimate pending. Preserve the rate measurements and current inventory used to issue each forecast.
+
+## Measure the extent of period tracings
+
+Run the measurement against the production build. It checks the validity of every published polygon, maps it to metres in UTM zone 33N, and takes the union of all candidates for each area–edition before measuring. Intersections with the modern production boundary quantify how much of that extent contains a dated tracing candidate. The output also counts square metres traced beyond the modern boundary, including period water and former shorelines. These numbers describe the research layer and carry no historical approval.
+
+```sh
+uv run --with 'shapely==2.2.0' --with pyproj python scripts/measure-traced-extent.py dist
+```
