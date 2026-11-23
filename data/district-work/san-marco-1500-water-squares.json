@@ -70,8 +70,8 @@
           "it": "Canal Grande verso il Bacino"
         },
         "note": {
-          "en": "De’ Barbari shows an open reach from the Accademia bend toward the basin. The later registered water supplies the inner district strip. The eastern edge stops before the changed Royal Gardens shore.",
-          "it": "De’ Barbari mostra un tratto aperto dalla curva dell’Accademia verso il bacino. La ricostruzione riprende una fascia interna dal catasto successivo e si arresta prima della riva modificata dei Giardini Reali."
+          "en": "De’ Barbari shows an open reach from the Accademia bend toward the basin. The later registered water supplies the inner district strip. The eastern edge stops before the changed Royal Gardens shore. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 1867.96 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "De’ Barbari mostra un tratto aperto dalla curva dell’Accademia verso il bacino. La ricostruzione riprende una fascia interna dal catasto successivo e si arresta prima della riva modificata dei Giardini Reali. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 1867,96 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -93,18 +93,18 @@
             "reason": "This is a clipped strip of 1808 water inside the reach that the woodcut and Ughi show as open. Its exterior closing lines are work limits and it omits the later Royal Gardens shore. Keep the largest connected part after clipping."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Open water is visible in the print; no roof applies."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -125,8 +125,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "C"
         },
@@ -571,8 +571,8 @@
           "it": "Rio di San Moisè"
         },
         "note": {
-          "en": "Ughi names the Rio di San Moisè near the older church site. The 1808 water gives its approximate location. The woodcut depicts the tributaries at the basin end without fixing each mouth’s width.",
-          "it": "Ughi indica il rio di San Moisè presso il sito della chiesa precedente. L’acqua del catasto del 1808 ne suggerisce la posizione. La veduta mostra i rii verso il bacino con imbocchi di larghezza incerta."
+          "en": "Ughi names the Rio di San Moisè near the older church site. The 1808 water gives its approximate location. The woodcut depicts the tributaries at the basin end without fixing each mouth’s width. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 164.23 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Ughi indica il rio di San Moisè presso il sito della chiesa precedente. L’acqua del catasto del 1808 ne suggerisce la posizione. La veduta mostra i rii verso il bacino con imbocchi di larghezza incerta. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 164,23 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -594,18 +594,18 @@
             "reason": "Short reach of later canal water. It ends before the outer Grand Canal join and its covers are omitted from the surface. The exact 1500 sides are unresolved."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Open water is visible in the print; no roof applies."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -626,8 +626,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "C"
         },
@@ -770,8 +770,8 @@
           "it": "Canal Grande a valle di Rialto"
         },
         "note": {
-          "en": "The print and Carpaccio show the open bend below the timber bridge. This San Marco-side strip uses later cadastral water and stops before the bridge approaches.",
-          "it": "La veduta e il dipinto di Carpaccio mostrano la curva aperta sotto il ponte ligneo. La fascia sul lato di San Marco segue l’acqua catastale successiva e si arresta prima degli accessi al ponte."
+          "en": "The print and Carpaccio show the open bend below the timber bridge. This San Marco-side strip uses later cadastral water and stops before the bridge approaches. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 0.00 m² of overlap with prior model walls. This zero is specific to that wall test and does not clear the ordinary scene; the fixed-camera review reports differing banks/buildings or coverage of open spaces. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "La veduta e il dipinto di Carpaccio mostrano la curva aperta sotto il ponte ligneo. La fascia sul lato di San Marco segue l’acqua catastale successiva e si arresta prima degli accessi al ponte. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 0,00 m² di sovrapposizione con i muri del modello precedente. Lo zero riguarda solo quel controllo dei muri e non approva la scena ordinaria; la revisione a camera fissa segnala differenze nelle rive e negli edifici o la copertura di spazi aperti. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -793,18 +793,18 @@
             "reason": "Canal continuity and turn are depicted. Exact bank widths and the clipped district-side limits are inferred."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Open water is visible in the print; no roof applies."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -825,8 +825,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "C"
         },
@@ -919,8 +919,8 @@
           "it": "Rio di San Luca verso il Canal Grande"
         },
         "note": {
-          "en": "A channel breaks the San Marco bank east of the labelled San Beneto complex in the print. Ughi identifies the later Rio di San Luca. The 1808 water supplies the short corridor.",
-          "it": "Un rio interrompe la riva di San Marco a est del complesso indicato come San Beneto. Ughi identifica il rio di San Luca. Il breve tratto riprende l’acqua del 1808."
+          "en": "A channel breaks the San Marco bank east of the labelled San Beneto complex in the print. Ughi identifies the later Rio di San Luca. The 1808 water supplies the short corridor. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 288.43 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Un rio interrompe la riva di San Marco a est del complesso indicato come San Beneto. Ughi identifica il rio di San Luca. Il breve tratto riprende l’acqua del 1808. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 288,43 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -942,18 +942,18 @@
             "reason": "Clipped cadastral mouth and reach. The upper and lower clipped ends are work limits. Edge-level continuity to 1500 remains inferred."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Open water is visible in the print; no roof applies."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -973,8 +973,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "B"
         },
@@ -1110,8 +1110,8 @@
           "it": "Rio di San Salvador alla Riva del Carbon"
         },
         "note": {
-          "en": "A second transverse opening below Rialto appears in the woodcut. Ughi shows the branch near the Riva del Carbon. The retained reach follows later cadastral water with uncertain 1500 banks.",
-          "it": "Una seconda apertura trasversale a valle di Rialto compare nella veduta. Ughi mostra il ramo presso la Riva del Carbon. Il tratto riprende l’acqua catastale successiva con rive del 1500 incerte."
+          "en": "A second transverse opening below Rialto appears in the woodcut. Ughi shows the branch near the Riva del Carbon. The retained reach follows later cadastral water with uncertain 1500 banks. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 83.20 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Una seconda apertura trasversale a valle di Rialto compare nella veduta. Ughi mostra il ramo presso la Riva del Carbon. Il tratto riprende l’acqua catastale successiva con rive del 1500 incerte. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 83,20 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -1133,18 +1133,18 @@
             "reason": "The later survey separates adjacent water at crossings. The inland polygon is a constrained proxy for the strip below the crossing."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Zero is the review-layer surface convention. No period depth or measured tide height is asserted."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Open water is visible in the print; no roof applies."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -1165,8 +1165,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "C"
         },
@@ -1266,8 +1266,8 @@
           "it": "Piazza San Marco, spazio aperto"
         },
         "note": {
-          "en": "Bellini and de’ Barbari show the open Piazza. This bounded interior uses later street geometry and leaves the 1500 façades, western closure and Campanile cut outside.",
-          "it": "Bellini e de’ Barbari mostrano la Piazza aperta. La porzione interna riprende la viabilità catastale successiva e lascia fuori le facciate del 1500, la chiusura occidentale e il campanile."
+          "en": "Bellini and de’ Barbari show the open Piazza. This bounded interior uses later street geometry and leaves the 1500 façades, western closure and Campanile cut outside. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 0.00 m² of overlap with prior model walls. This zero is specific to that wall test and does not clear the ordinary scene; the fixed-camera review reports differing banks/buildings or coverage of open spaces. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Bellini e de’ Barbari mostrano la Piazza aperta. La porzione interna riprende la viabilità catastale successiva e lascia fuori le facciate del 1500, la chiusura occidentale e il campanile. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 0,00 m² di sovrapposizione con i muri del modello precedente. Lo zero riguarda solo quel controllo dei muri e non approva la scena ordinaria; la revisione a camera fissa segnala differenze nelle rive e negli edifici o la copertura di spazi aperti. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -1289,19 +1289,19 @@
             "reason": "Clipped interior of the cadastral open space. The earlier outer pavement lines and the closure by San Geminiano are outside the cut."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-bellini"
             ],
-            "reason": "Review surface at zero for open paving, without an elevation measurement."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-bellini",
               "sm1500-barbari"
             ],
-            "reason": "Both contemporary images depict open sky above the square."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -1323,8 +1323,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "B"
         },
@@ -1408,8 +1408,8 @@
           "it": "Campo San Beneto, spazio aperto"
         },
         "note": {
-          "en": "The woodcut depicts an open court by the labelled San Beneto church. The candidate covers the interior beside the later surveyed Pesaro palace and avoids the rebuilt church.",
-          "it": "La veduta mostra uno spazio aperto accanto alla chiesa indicata come San Beneto. La porzione interna affianca il palazzo Pesaro rilevato più tardi ed evita la chiesa ricostruita."
+          "en": "The woodcut depicts an open court by the labelled San Beneto church. The candidate covers the interior beside the later surveyed Pesaro palace and avoids the rebuilt church. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 0.00 m² of overlap with prior model walls. This zero is specific to that wall test and does not clear the ordinary scene; the fixed-camera review reports differing banks/buildings or coverage of open spaces. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "La veduta mostra uno spazio aperto accanto alla chiesa indicata come San Beneto. La porzione interna affianca il palazzo Pesaro rilevato più tardi ed evita la chiesa ricostruita. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 0,00 m² di sovrapposizione con i muri del modello precedente. Lo zero riguarda solo quel controllo dei muri e non approva la scena ordinaria; la revisione a camera fissa segnala differenze nelle rive e negli edifici o la copertura di spazi aperti. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
         },
         "attributeEvidence": {
           "position": {
@@ -1430,18 +1430,18 @@
             "reason": "Clipped later street interior around the documented site, with historical margins unresolved."
           },
           "height": {
-            "grade": "C",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Review surface at zero without a measured period paving level."
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
           },
           "roof": {
-            "grade": "B",
+            "grade": "D",
             "sources": [
               "sm1500-barbari"
             ],
-            "reason": "Open campo next to the church volume."
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
           },
           "appearance": {
             "grade": "B",
@@ -1462,8 +1462,8 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "B",
+          "height": "D",
+          "roof": "D",
           "appearance": "B",
           "date": "C"
         },
