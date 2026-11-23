@@ -170,8 +170,11 @@ surface('arsenale-darsena-channels', 'water', 0, 3,
 surface('arsenale-piemonte-before-expansion', 'water', 4, 4, polygon([
     (61.15, 37.77), (63.4, 37.77), (63.4, 41.25), (61.15, 41.25),
 ]), True)
+# Carry the existing banks into the rendered Cannaregio Canal (water feature
+# 1773621192). Its bank crosses the rio obliquely, so the full 10 m opening
+# needs more overlap than the shortest gap between the original polygons.
 surface('rio-de-san-leonardo', 'water', 0, 1,
-        line([(25.76, 43.71), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
+        line([(25.460172, 43.757341), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
               (28.5, 43.98)]).buffer(5.0, cap_style='flat'), True)
 surface('rio-de-castelo', 'water', 0, 1,
         line([(50.63, 31.952), (52.7, 32.218), (54.18, 32.389),

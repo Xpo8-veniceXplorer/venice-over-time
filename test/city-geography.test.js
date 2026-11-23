@@ -264,3 +264,40 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
     assert.deepEqual(roofs, expected, `Roof editions for ${id}`)
   }
 })
+
+test('the open Rio di San Leonardo joins the Cannaregio Canal only in the first two editions', () => {
+  const cityPath = new URL('../public/city/revisions.geojson', import.meta.url)
+  const { features: revisions } = JSON.parse(readFileSync(cityPath, 'utf8'))
+  const rio = revisions.find(feature => feature.properties.id === 'rio-de-san-leonardo')
+  const street = revisions.find(feature => feature.properties.id === 'rio-terra-san-leonardo')
+  assert.deepEqual(rio.properties, { id: 'rio-de-san-leonardo', kind: 'water', first: 0, last: 1 })
+  assert.deepEqual([street.properties.first, street.properties.last], [2, 7])
+
+  const modernPath = new URL('../public/modern/14/8752/5865.pbf', import.meta.url)
+  const water = new VectorTile(new Pbf(Uint8Array.from(readFileSync(modernPath)))).layers.water
+  const canal = Array.from({ length: water.length }, (_, index) => water.feature(index))
+    .find(feature => feature.id === 1773621192)
+  const canalGeometry = canal.toGeoJSON(8752, 5865, 14).geometry
+  const covers = (point, geometry) => {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    return polygons.some(([outline, ...holes]) => insideRing(point, outline) && !holes.some(hole => insideRing(point, hole)))
+  }
+
+  // Check across the width of the open cap in the larger canal, and across
+  // the former land strip on the way to the main canal.
+  const join = [[12.3255214, 45.4437846], [12.3255101, 45.4437495], [12.3254989, 45.4437143]]
+  const cut = [[12.3257088, 45.443755], [12.3256975, 45.4437199], [12.3256863, 45.4436847]]
+  assert.ok(join.every(point => covers(point, canalGeometry) && covers(point, rio.geometry)))
+  assert.ok(cut.every(point => covers(point, rio.geometry) && !covers(point, canalGeometry)))
+  const banks = [[12.3257158, 45.443777], [12.3256793, 45.4436627]]
+  assert.ok(banks.every(point => !covers(point, rio.geometry)))
+
+  const tilePath = new URL('../public/city/tiles/16/35011/23460.pbf', import.meta.url)
+  const volumes = new VectorTile(new Pbf(Uint8Array.from(readFileSync(tilePath)))).layers.buildings
+  for (let index = 0; index < volumes.length; index += 1) {
+    const volume = volumes.feature(index)
+    if (volume.properties.first > 1) continue
+    const { geometry } = volume.toGeoJSON(35011, 23460, 16)
+    assert.ok(cut.every(point => !covers(point, geometry)), volume.properties.building_id)
+  }
+})
