@@ -62,8 +62,8 @@ The estimator subtracts accepted units, computes remaining role-hours and schedu
 
 ## Measure the extent of period tracings
 
-Run the measurement against the production build. It checks the validity of every published polygon, maps it to metres in UTM zone 33N, and takes the union of all candidates for each area–edition before measuring. Intersections with the modern production boundary quantify how much of that extent contains a dated tracing candidate. The output also counts square metres traced beyond the modern boundary, including period water and former shorelines. These numbers describe the research layer and carry no historical approval.
+Run the measurement against the production build. It checks the validity of every published polygon, maps it to metres in UTM zone 33N, and takes the union of all candidates for each area–edition before measuring. Intersections with the modern production boundary quantify how much of that extent contains a dated tracing candidate. The output also counts square metres traced beyond the modern boundary, including period water and former shorelines. These numbers describe the research layer. The [published measurement report](../public/reviews/traced-extents.json) also records SHA-256 digests for the district GeoJSON and modern boundaries used in the calculation. The bilingual district reader displays the measured and unmapped square metres for its selected edition. After publishing a changed geometry packet, regenerate the report from the build, then rebuild to include the new measurements.
 
 ```sh
-uv run --with 'shapely==2.2.0' --with pyproj python scripts/measure-traced-extent.py dist
+uv run --with 'shapely==2.2.0' --with pyproj python scripts/measure-traced-extent.py dist > public/reviews/traced-extents.json
 ```

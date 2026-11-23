@@ -4,7 +4,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { readPublishedTracings, traceAssets } from '../scripts/district-tracings.mjs'
+import { districtTracingPlugin, readPublishedTracings, traceAssets } from '../scripts/district-tracings.mjs'
 import { cityStyle } from '../src/city-style.js'
 import { addDistrictTraces } from '../src/district-tracings.js'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
@@ -50,4 +50,20 @@ test('only registered, byte-checked tracing packets with geometry reuse terms ca
   assert.throws(() => readPublishedTracings(mixed, () => changed), /cited geometry source/)
   publication[file].geometrySources = {}
   assert.throws(() => readPublishedTracings(publication, () => bytes), /cited geometry source/)
+})
+
+test('the measured areas use the same boundaries and district exports as the viewer', () => {
+  const read = path => readFileSync(new URL(path, import.meta.url))
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+  const report = JSON.parse(read('../public/reviews/traced-extents.json'))
+  assert.equal(digest(read('../data/production-areas.geojson')), report.productionAreasSHA256)
+  const actual = {}
+  let coverage
+  districtTracingPlugin().generateBundle.call({emitFile({fileName, source}) {
+    if (fileName.endsWith('.geojson')) actual[fileName.split('/').at(-1)] = digest(source)
+    if (fileName.endsWith('/coverage.json')) coverage = JSON.parse(source).rows
+  }})
+  assert.deepEqual(actual, report.geometrySHA256)
+  assert.deepEqual(report.rows.map(row => [row.area, row.edition, row.candidates]),
+    coverage.map(row => [row.areaId, row.eraId, row.tracedFeatures.length]))
 })

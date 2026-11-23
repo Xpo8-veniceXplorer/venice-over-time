@@ -1,6 +1,7 @@
 """Measure candidate geometry from a built atlas against its present-day production areas."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -53,4 +54,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("collection", type=Path, help="Built atlas directory, e.g. dist")
     args = parser.parse_args()
-    print(json.dumps(measure(args.collection), indent=2))
+    rows = measure(args.collection)
+    archive = args.collection / "district-tracings"
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    report = {
+        "crs": "EPSG:32633",
+        "productionAreasSHA256": digest(ROOT / "data/production-areas.geojson"),
+        "geometrySHA256": {p.name: digest(p) for p in sorted(archive.glob("*.geojson"))},
+        "rows": rows,
+    }
+    print(json.dumps(report, indent=2))

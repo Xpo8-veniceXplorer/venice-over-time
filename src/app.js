@@ -394,6 +394,23 @@ document.addEventListener('click', (event) => {
   }
   if (button.hasAttribute('data-review')) {
     $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+    const coverage = /** @type {HTMLDetailsElement} */ ($('district-coverage'))
+    coverage.addEventListener('toggle', async () => {
+      if (!coverage.open) return
+      try {
+        const response = await fetch(releasePath('/reviews/traced-extents.json'))
+        if (!response.ok) throw new Error()
+        const report = await response.json()
+        const number = new Intl.NumberFormat(locale)
+        for (const row of report.rows.filter(row => row.edition === state.era)) {
+          const host = coverage.querySelector('[data-area-extent="' + CSS.escape(row.area) + '"]')
+          if (!(host instanceof HTMLElement)) continue
+          host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
+            rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
+          host.hidden = false
+        }
+      } catch { $('notice').textContent = rt.unavailable }
+    })
     const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
     samples.addEventListener('toggle', async () => {
       if (!samples.open) return
