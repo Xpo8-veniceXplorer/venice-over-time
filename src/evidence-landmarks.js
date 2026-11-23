@@ -34,11 +34,11 @@ export const sites = {
     form(1, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'CCCCCC'),
   ], bi('The earlier nave, height and tower position are conjectural. Seek a securely identified depiction or measured plan of the earlier church.', 'Navata, altezza e posizione della torre precedente sono ipotetiche. Cercare una veduta identificata con certezza o una pianta quotata della chiesa precedente.')),
   'ponte-delle-guglie': civil('cannaregio', [
-    form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier']),
+    form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
     form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
     form(2, 'present', 'Stone and brick arch with four pinnacles', 'Arcata in pietra e laterizio con quattro guglie', 'CCCCCC'),
-    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC', [], 2),
-  ], bi('The timber structure is inferred. Verify old approaches and the extent of the 1987 changes to steps and ramp.', 'La struttura lignea è ipotetica. Verificare gli accessi storici e l’estensione delle modifiche a gradini e rampa del 1987.')),
+    form(6, 'present', 'Bridge after the 1987 intervention', 'Ponte dopo l’intervento del 1987', 'CCCCCC', ['guglie-accessibilita'], 2),
+  ], bi('The timber geometry is inferred. The model simplifies the approaches and the two ramps with assisted steps added in 1987.', 'La geometria del ponte ligneo è ipotetica. Il modello semplifica gli accessi e le due rampe a gradino agevolato aggiunte nel 1987.')),
   arsenale: civil('castello', [
     form(0, 'present', 'Porta Magna and the two water-gate towers', 'Porta Magna e le due torri dell’ingresso d’acqua', 'CCCCBB', ['1500', 'arsenale-gates']),
     form(1, 'present', 'Land portal with later monuments and water-gate towers', 'Portale di terra con i monumenti successivi e torri dell’ingresso d’acqua', 'CCCCCC', ['arsenale-gates']),
@@ -93,8 +93,14 @@ export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWi
 
 addReference('rialto-size', 'Ponte di Rialto', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/ponte-di-rialto')
 addReference('campanile-cap', 'Campanile', 'Procuratoria di San Marco', 'https://www.basilicasanmarco.it/basilica/campanile-2/')
-addReference('guglie-earlier', 'Ponte delle Guglie', 'Conoscere Venezia / linked modern history', 'https://en.wikipedia.org/wiki/Ponte_delle_Guglie')
-addReference('arsenale-gates', 'Porta Magna and water gates', 'Linked modern history', 'https://en.wikipedia.org/wiki/Venetian_Arsenal')
+addReference('guglie-earlier', 'Ponte di Cannaregio', 'Giuseppe Tassini / Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37190')
+addReference('guglie-accessibilita', 'Ponte delle Guglie · scheda 10', 'Valeria Tatano · Università Iuav di Venezia', 'https://hdl.handle.net/11578/274793', {
+  limits: bi('The profile identifies a movable timber form in the 1500 woodcut and documents two ramps on opposite sides of the bridge in 1987.', 'La scheda identifica un ponte mobile in legno nella xilografia del 1500 e documenta due rampe sui lati opposti del ponte nel 1987.'),
+})
+addReference('arsenale-gates', 'Porta monumentale dell’Arsenale', 'Giuseppe Tassini / Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=36418', {
+  limits: bi('Dates additions around the land portal. The water-gate towers need separate works records.', 'Data le aggiunte attorno al portale di terra. Per le torri della porta d’acqua servono documenti di cantiere specifici.'),
+})
+addReference('arsenale-lions', 'Arsenale', 'Enciclopedia Italiana', 'https://www.treccani.it/enciclopedia/arsenale_(Enciclopedia-Italiana)/')
 addReference('fondaco-oma', 'Il Fondaco dei Tedeschi', 'OMA', 'https://www.oma.com/projects/il-fondaco-dei-tedeschi')
 
 export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status = 'record-needed') {
@@ -102,13 +108,13 @@ export function datedEvent(id, earliest, latest, en, it, note, sourceIds, status
 }
 
 placeEvents['campanile-di-san-marco'].unshift(datedEvent('campanile-cap-replacement', 1489, 1513, 'Timber cap and subsequent spire', 'Copertura lignea e cuspide successiva',
-  bi('Lightning destroyed the preceding spire in 1489. The replacement crown and angel were completed in 1513.', 'Un fulmine distrusse la cuspide precedente nel 1489. La nuova cuspide e l’angelo furono ultimati nel 1513.'), ['1500', 'campanile-cap']))
+  bi('Lightning tore off the spire in 1489. A plank roof covered the tower until restoration after the 1511 earthquake. The angel was placed on the new spire on 6 July 1513.', 'Un fulmine divelse la cuspide nel 1489. Un tetto di tavole coprì il campanile fino al restauro seguito al terremoto del 1511. L’angelo fu collocato sulla nuova cuspide il 6 luglio 1513.'), ['1500', 'campanile-cap']))
 placeEvents['ponte-delle-guglie'].unshift(datedEvent('guglie-stone-replacement', 1580, 1580, 'Stone and brick crossing', 'Ponte in pietra e laterizio',
   bi('The stone crossing replaced the documented timber predecessor. Confirm the original works record.', 'Il ponte in pietra sostituì il precedente in legno documentato. Verificare il documento originale di cantiere.'), ['guglie-earlier', 'ponte-delle-guglie-1823']))
 placeEvents.arsenale.unshift(datedEvent('arsenale-early-gateway', 1500, 1500, 'Gateway ensemble depicted', 'Complesso degli ingressi raffigurato',
   bi('The woodcut depicts the land portal and two water-gate towers by 1500.', 'La xilografia raffigura il portale di terra e le due torri dell’ingresso d’acqua entro il 1500.'), ['1500'], 'period-depiction'),
-datedEvent('arsenale-later-monuments', 1571, 1687, 'Later portal monuments', 'Monumenti successivi del portale',
-  bi('The modern chronology places the victory crest after Lepanto and the lion sculptures in 1687. Check the works records.', 'La cronologia moderna colloca lo stemma celebrativo dopo Lepanto e le sculture dei leoni nel 1687. Verificare i documenti di cantiere.'), ['arsenale-gates']))
+datedEvent('arsenale-later-monuments', 1571, 1688, 'Later portal decoration', 'Decorazione successiva del portale',
+  bi('Tassini distinguishes the existing Saint Mark emblem from the memorial additions after Lepanto and records a forecourt enclosure in 1682 and trophies in 1688. The Enciclopedia Italiana records several arrivals of the stone lions, especially after Morosini’s 1687 campaign.', 'Tassini distingue l’insegna di San Marco già presente dalle aggiunte celebrative successive a Lepanto e registra la barriera del 1682 e i trofei del 1688. L’Enciclopedia Italiana attesta più arrivi dei leoni in pietra, soprattutto dopo la campagna di Morosini del 1687.'), ['arsenale-gates', 'arsenale-lions']))
 
 positionSources['fondaco-dei-tedeschi'] = addReference('fondaco-dei-tedeschi-osm', 'Fondaco dei Tedeschi', 'OpenStreetMap', 'https://www.openstreetmap.org/way/138803475', {
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),

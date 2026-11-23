@@ -31,7 +31,7 @@ const editionNotes = {
   },
   today: {
     en: 'Today’s city combines regional building surveys with OpenStreetMap. Survey outlines are clipped to the modeled area and the atlas reuses recorded eaves heights where supported. The Constitution Bridge joins Piazzale Roma to the railway station.',
-    it: 'La città odierna combina i rilievi edilizi regionali con OpenStreetMap. Le sagome rilevate sono ritagliate entro l’area modellata e si riutilizzano le quote di gronda documentate. Il ponte della Costituzione collega Piazzale Roma alla stazione ferroviaria.',
+    it: 'La città odierna combina i rilievi edilizi regionali con OpenStreetMap. Le sagome rilevate sono ritagliate entro l’area modellata. L’atlante riusa le quote di gronda dove il rilievo coincide sufficientemente con il costruito cartografato. Il ponte della Costituzione collega Piazzale Roma alla stazione ferroviaria.',
   },
 }
 
@@ -42,15 +42,25 @@ const estimatedContext = {
 
 const cannaregioBridgeHistory = {
   url: 'https://www.conoscerevenezia.it/?p=37190',
-  source: 'Conoscere Venezia',
+  source: 'Giuseppe Tassini / Conoscere Venezia',
+}
+
+const guglieStudy = {
+  source: 'Valeria Tatano · Atlante dell’accessibilità urbana a Venezia, 2018, scheda 10',
+  url: 'https://hdl.handle.net/11578/274793',
+}
+
+const accademiaStudy = {
+  source: 'Rosaria Revellini · Ponte dell’Accademia, 2018, pp. 284–289',
+  url: 'https://hdl.handle.net/11578/275735',
 }
 
 /** @type {Record<string, {from: number, sourceYear?: number, evidence?: typeof cannaregioBridgeHistory, en: string, it: string}[]>} */
 const landmarks = {
   'ponte-di-rialto': [
     { from: 1500, sourceYear: 1500,
-      en: 'The woodcut shows sloped timber ramps and raised central leaves. Carpaccio’s 1496 painting shows enclosed shop ranges on the fixed ramps. Their depth, the deck and the timber bracing are estimated.',
-      it: 'La xilografia mostra rampe di legno e le ante centrali sollevate. Nel dipinto del 1496 di Carpaccio si vedono file di botteghe chiuse sulle rampe fisse. La loro profondità, il piano di calpestio e le controventature sono stimati.',
+      en: 'The woodcut shows sloped timber ramps and the raised leaves of the drawbridge. Carpaccio’s 1496 painting shows boarded shop ranges on the fixed ramps. Their depth, the deck and the timber bracing are estimated.',
+      it: 'La xilografia mostra le rampe in legno e le due parti mobili sollevate al centro. Nel dipinto del 1496 di Carpaccio si vedono i tavolati che chiudono le file di botteghe sulle rampe fisse. La profondità delle botteghe, l’impalcato e le controventature sono stimati.',
     },
     { from: 1729, sourceYear: 1729,
       en: 'Ughi’s plan records the stairs and passages between the shop blocks. The stone arch and shop fronts are simplified in the model.',
@@ -62,13 +72,13 @@ const landmarks = {
     },
   ],
   'campanile-di-san-marco': [
-    { from: 1500, sourceYear: 1500,
-      en: 'De’ Barbari shows the detached tower in the square. The model estimates the shaft and crown before their sixteenth-century form.',
-      it: 'De’ Barbari mostra la torre isolata nella piazza. Il modello stima il fusto e il coronamento anteriori all’assetto cinquecentesco.',
+    { from: 1500, evidence: { source: 'Procuratoria di San Marco', url: 'https://www.basilicasanmarco.it/basilica/campanile-2/' },
+      en: 'De’ Barbari shows the detached tower in the square. A temporary plank roof covered it after lightning struck in 1489. The model estimates the shaft and the profile of that roof.',
+      it: 'De’ Barbari mostra il campanile isolato nella piazza. Dopo il fulmine del 1489 lo copriva un tetto provvisorio di tavole. Il modello stima il fusto e il profilo del tetto.',
     },
-    { from: 1514, sourceYear: 1902,
-      en: 'The brick shaft, open belfry and spire represent the tower that stood until the 1902 collapse. The ornament is simplified.',
-      it: 'Il fusto in mattoni, la cella campanaria aperta e la cuspide rappresentano la torre crollata nel 1902. La decorazione è semplificata.',
+    { from: 1513, sourceYear: 1902,
+      en: 'The brick shaft, open belfry and spire represent the tower that stood until the 1902 collapse. The angel was placed on the spire in 1513. The ornament is simplified.',
+      it: 'Il fusto in mattoni, la cella campanaria aperta e la cuspide rappresentano la torre crollata nel 1902. L’angelo fu collocato sulla cuspide nel 1513. La decorazione è semplificata.',
     },
     { from: 1912, sourceYear: 1912,
       en: 'This is the rebuilt tower, inaugurated on 25 April 1912. The model keeps its familiar shaft, belfry and spire, with simplified ornament.',
@@ -80,9 +90,9 @@ const landmarks = {
       en: 'The woodcut shows the land portal beside the twin water-gate towers. The model estimates their proportions and early ornament.',
       it: 'La xilografia mostra il portale di terra accanto alle torri gemelle della porta d’acqua. Il modello ne stima le proporzioni e la decorazione originaria.',
     },
-    { from: 1579, sourceYear: 1500,
-      en: 'The twin towers mark the water entrance beside the Porta Magna, both identifiable in the 1500 woodcut. Their later decorative details are simplified.',
-      it: 'Le torri gemelle segnano l’ingresso d’acqua accanto alla Porta Magna, già riconoscibili nella xilografia del 1500. Le decorazioni successive sono semplificate.',
+    { from: 1729, evidence: { source: 'Luca Carlevarijs · Altra veduta delle porte dell’Arsenale, 1703', url: 'https://www.metmuseum.org/art/collection/search/397540' },
+      en: 'The separate land portal and two water-gate towers remain identifiable in Carlevarijs’s 1703 view. The model simplifies the later sculpture and tower details.',
+      it: 'Nella veduta di Carlevarijs del 1703 si riconoscono il portale di terra e le due torri della porta d’acqua. Il modello semplifica le aggiunte scultoree e i dettagli delle torri.',
     },
   ],
   'ponte-delle-guglie': [
@@ -94,29 +104,33 @@ const landmarks = {
       en: 'The model shows a stone arch over the Cannaregio Canal. Inscriptions date the stone bridge to 1580. The four pinnacles came later.',
       it: 'Il modello mostra un arco in pietra sul Canale di Cannaregio. Le iscrizioni datano il ponte in pietra al 1580. Le quattro guglie furono aggiunte in seguito.',
     },
-    { from: 1823, sourceYear: 1823,
+    { from: 1823, evidence: guglieStudy,
       en: 'The four stone pinnacles added in 1823 mark the approaches and give the bridge its name. The parapets and steps are simplified.',
       it: 'Le quattro guglie di pietra aggiunte nel 1823 segnano gli accessi e danno nome al ponte. Parapetti e gradini sono semplificati.',
+    },
+    { from: 1987, evidence: guglieStudy,
+      en: 'The bridge takes its name from the four stone pinnacles added in 1823. The 1987 restoration added two ramps with assisted steps on opposite sides. The model simplifies the approaches.',
+      it: 'Il ponte prende il nome dalle quattro guglie di pietra aggiunte nel 1823. Il restauro del 1987 aggiunse due rampe a gradino agevolato sui lati opposti. Il modello semplifica gli accessi.',
     },
   ],
   'san-stae': [
     { from: 1500, sourceYear: 1127,
-      en: 'Records place a church here by 1127. Its earlier form is estimated, before the canal façade designed by Domenico Rossi in 1709.',
-      it: 'Una chiesa è documentata qui già nel 1127. La forma precedente alla facciata sul canale, progettata da Domenico Rossi nel 1709, è stimata.',
+      en: 'A church is documented here by 1127. Its earlier form is estimated. Rebuilding began in 1678 to plans by Giovanni Grassi.',
+      it: 'Una chiesa è documentata qui già nel 1127. La forma dell’edificio precedente è ipotetica. La ricostruzione iniziò nel 1678 su progetto di Giovanni Grassi.',
     },
-    { from: 1709, sourceYear: 1709,
+    { from: 1713, evidence: { source: 'Fulvio Lenzo · Rossi, Domenico, Dizionario Biografico degli Italiani', url: 'https://www.treccani.it/enciclopedia/domenico-rossi_(Dizionario-Biografico)/' },
       en: 'Domenico Rossi’s 1709 design gave San Stae its sculpted Grand Canal façade. The model simplifies the sculpture and masonry.',
       it: 'Il progetto di Domenico Rossi del 1709 diede a San Stae la facciata scolpita sul Canal Grande. Statue e muratura sono semplificate.',
     },
   ],
   'il-redentore': [
-    { from: 1500, sourceYear: 1577,
+    { from: 1500, evidence: { source: 'Palladio Museum · Chiesa del Redentore', url: 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9' },
       en: 'Palladio’s church is still absent from the Giudecca waterfront. Work on the Redentore began in 1577.',
       it: 'La chiesa di Palladio è ancora assente dalla riva della Giudecca. I lavori per il Redentore iniziarono nel 1577.',
     },
-    { from: 1592, sourceYear: 1592,
-      en: 'Completed in 1592, Palladio’s church faces the Giudecca Canal. Its temple front and dome guide the simplified model.',
-      it: 'Completata nel 1592, la chiesa di Palladio si affaccia sul Canale della Giudecca. Il fronte a tempio e la cupola guidano il modello semplificato.',
+    { from: 1592, evidence: { source: 'Mauro Petrecca · Da Ponte, Antonio, Dizionario Biografico degli Italiani', url: 'https://www.treccani.it/enciclopedia/antonio-da-ponte_(Dizionario-Biografico)/' },
+      en: 'Completed in 1592 according to the Dizionario Biografico degli Italiani, Palladio’s church faces the Giudecca Canal. Its temple front and dome guide the simplified model.',
+      it: 'La chiesa di Palladio, ultimata nel 1592 secondo il Dizionario Biografico degli Italiani, si affaccia sul Canale della Giudecca. Il fronte a tempio e la cupola guidano il modello semplificato.',
     },
   ],
   'santa-maria-della-salute': [
@@ -124,23 +138,23 @@ const landmarks = {
       en: 'The domed church is still absent from the mouth of the Grand Canal. Venice vowed to build it during the plague of 1630.',
       it: 'La chiesa cupolata è ancora assente all’imbocco del Canal Grande. Venezia fece voto di erigerla durante la peste del 1630.',
     },
-    { from: 1687, sourceYear: 1687,
-      en: 'Consecrated in 1687, the Salute marks the canal entrance. The model follows its octagonal body and great dome with simplified stonework.',
-      it: 'Consacrata nel 1687, la Salute segna l’imbocco del canale. Il modello riprende il corpo ottagonale e la grande cupola, con elementi lapidei semplificati.',
+    { from: 1687, evidence: { source: 'Basilica della Salute · La basilica', url: 'https://basilicasalutevenezia.it/la-basilica/' },
+      en: 'Consecrated in 1687, the Salute marks the canal entrance. The model follows the octagonal main rotunda and the smaller domed sanctuary, with simplified stonework.',
+      it: 'Consacrata nel 1687, la Salute segna l’imbocco del canale. Il modello riprende la rotonda maggiore ottagonale e il santuario minore cupolato, con elementi lapidei semplificati.',
     },
   ],
   'ponte-dell-accademia': [
-    { from: 1500, sourceYear: 1854,
+    { from: 1500, evidence: accademiaStudy,
       en: 'The canal remains open here. The first footbridge, the iron Ponte della Carità, opened in 1854.',
       it: 'Qui il canale resta aperto. Il primo attraversamento pedonale, il ponte in ferro della Carità, fu aperto nel 1854.',
     },
-    { from: 1854, evidence: {source: 'Rosaria Revellini · Ponte dell’Accademia, 2018, pp. 284–289', url:'https://air.iuav.it/handle/11578/275735'},
-      en: 'The iron Ponte della Carità opened in 1854. Each approach has 23 steps and the central girder leaves about five metres over the water. The landing positions and latticework are estimated.',
-      it: 'Il ponte in ferro della Carità fu aperto nel 1854. Ciascuna rampa conta 23 gradini e la travata centrale lascia circa cinque metri sul livello dell’acqua. La posizione degli approdi e il reticolo sono stimati.',
+    { from: 1854, evidence: accademiaStudy,
+      en: 'The iron Ponte della Carità opened in 1854. Each approach to the single-girder bridge had 23 steps. Clearance over the water was about five metres and decreased at high tide. The approach positions and latticework are estimated.',
+      it: 'Il ponte in ferro della Carità fu aperto nel 1854. Ciascuna rampa del ponte a travata unica contava 23 gradini. Il franco sopra l’acqua era di circa cinque metri e si riduceva con l’alta marea. La posizione degli accessi e il reticolo metallico sono stimati.',
     },
-    { from: 1986, evidence: {source: 'Rosaria Revellini · Ponte dell’Accademia, 2018, pp. 284–289', url:'https://air.iuav.it/handle/11578/275735'},
-      en: 'Eugenio Miozzi’s wooden arch replaced the iron crossing in 1933. By 1986 a wood-clad steel structure carried the bridge. The model represents the visible cladding and estimates its bracing.',
-      it: 'L’arco ligneo di Eugenio Miozzi sostituì il ponte in ferro nel 1933. Nel 1986 la struttura portante era stata sostituita con acciaio rivestito in legno. Il modello rappresenta il rivestimento visibile e stima la controventatura.',
+    { from: 1986, evidence: accademiaStudy,
+      en: 'Eugenio Miozzi’s wooden arch replaced the iron crossing in 1933. The works completed in 1986 retained the profile and replaced the load-bearing structure with wood-clad steel. The model represents the visible cladding and estimates the bracing.',
+      it: 'L’arco ligneo di Eugenio Miozzi sostituì il ponte in ferro nel 1933. I lavori conclusi nel 1986 conservarono il profilo e sostituirono la struttura portante con una in acciaio rivestita in legno. Il modello rappresenta il rivestimento visibile e stima i controventi.',
     },
   ],
   'ponte-della-costituzione': [
