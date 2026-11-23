@@ -7,7 +7,7 @@ import { editionView, readState, stateURL } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords } from './review-reader.js'
 import { loadTraceRecord } from './district-tracings.js'
-import { evidenceAttributes } from './city-evidence.js'
+import { evidenceAttributes, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { releasePath } from './release-path.js'
@@ -416,8 +416,14 @@ document.addEventListener('click', (event) => {
       try {
         const index = eras.indexOf(findEra())
         const available = (await loadTraceRecord()).filter(f => f.first <= index && index <= f.last)
-        host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${available.map(f =>
-          `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</select></label><button class="notes">${h(rt.go)}</button></form>` : '<p>' + h(rt.noTraces) + '</p>'
+        const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
+        const groups = districts.map(([area, district]) =>
+          `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
+            `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</optgroup>`).join('')
+        const downloads = districts.map(([area, district]) =>
+          `<a href="${h(releasePath('/district-tracings/' + area + '.geojson'))}" download>${h(district.name)}</a>`).join(' · ')
+        host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${groups}</select></label>
+          <button class="notes">${h(rt.go)}</button></form><p>${h(rt.districtData)}<br>${downloads}</p>` : '<p>' + h(rt.noTraces) + '</p>'
       } catch { host.textContent = rt.unavailable }
     })
     infoControl.showModal()
