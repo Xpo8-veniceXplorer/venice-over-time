@@ -140,6 +140,33 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`
 }
 
+export function areaReviewNotes(review, locale) {
+  const it = locale === 'it'
+  const labels = {
+    research: it ? 'Ricerca' : 'Research',
+    artist: it ? 'Verifica del modello' : 'Model review',
+    editor: it ? 'Verifica del campione' : 'Sample audit',
+    independent: words[locale].approvals,
+    archaeology: it ? 'Revisione archeologica (facoltativa)' : 'Archaeology review (optional)',
+    specialist: it ? 'Revisione specialistica facoltativa' : 'Optional specialist review',
+    italian: it ? 'Revisione linguistica facoltativa' : 'Optional Italian language review',
+  }
+  const statuses = {
+    pending: words[locale].pending,
+    passed: it ? 'Approvata' : 'Passed',
+    'corrections-required': it ? 'Correzioni necessarie' : 'Corrections required',
+  }
+  return Object.entries(labels).map(([stage, label]) => {
+    const decision = review[stage]
+    if (!decision || (decision.status === 'pending' && !['independent', 'archaeology'].includes(stage))) return ''
+    const { status, reviewer, date, record } = decision
+    const reference = typeof record === 'string' && /^\/reviews\/[a-z0-9/-]+\.json$/.test(record)
+      ? `<a href="${h(releasePath(record))}">${it ? 'Rapporto' : 'Review report'}</a>` : h(record ?? '')
+    const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
+    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>`
+  }).join('')
+}
+
 export function reviewPanel(era, place, places, inspection, locale) {
   const t = words[locale]
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
@@ -150,13 +177,13 @@ export function reviewPanel(era, place, places, inspection, locale) {
       <button class="notes">${h(t.apply)}</button></form>
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
-    ${featureCard(era.id, place.id, locale)}
+    ${featureCard(era.id, place.id, locale, { id: place.id })}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
-        <p>${h(t.approvals)} · ${h(row.review.independent.status === 'pending' ? t.pending : row.review.independent.status)}</p>
+        ${areaReviewNotes(row.review, locale)}
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
     <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>

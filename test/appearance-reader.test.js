@@ -60,7 +60,7 @@ test('measured brick and an inferred colour have their own grades and sources', 
   assert.ok(row(markup, 'Colore dei muri').includes(`style="background:${appearance.colour.value}"`))
 })
 
-test('tracings, grade summaries, surface revisions and absent sites omit building appearance', () => {
+test('the selected landmark in the review panel shows its own dated appearance evidence', () => {
   for (const locale of ['en', 'it']) {
     const id = 'campanile-di-san-marco'
     const era = editions(locale).find(era => era.id === '1500')
@@ -72,9 +72,9 @@ test('tracings, grade summaries, surface revisions and absent sites omit buildin
       grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, 'C'])),
       sourceIds: [],
     }
+    assert.match(reviewPanel(era, place, places, 'appearance', locale), section)
     const excluded = [
       traceCard('1500', trace, {}, locale),
-      reviewPanel(era, place, places, 'appearance', locale),
       featureCard('1500', 'modern-water', locale, { id: 'modern-water' }),
       featureCard('1500', 'rio-de-san-leonardo', locale, { id: 'rio-de-san-leonardo' }),
       featureCard('1500', 'santa-maria-della-salute', locale, { id: 'santa-maria-della-salute' }),

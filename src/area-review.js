@@ -4,7 +4,8 @@ const required = ['research', 'artist', 'editor', 'independent']
 export const reviewStages = [...required, 'specialist', 'italian']
 
 function documentedReview(record) {
-  if (!record) return pendingReview()
+  if (record === undefined) return pendingReview()
+  if (!record || typeof record !== 'object') throw new Error('Expected a documented review decision')
   if (!['passed', 'corrections-required'].includes(record.status) ||
     ![record.reviewer, record.record].every(field => typeof field === 'string' && field.trim()) ||
     !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || !Number.isFinite(Date.parse(record.date)) ||
@@ -20,8 +21,8 @@ export function areaReview(areaId, eraId, recorded = reviewRecords[`${areaId}/${
   const review = Object.fromEntries(stages.map(stage => [stage, documentedReview(recorded?.[stage])]))
   if (review.independent.reviewer) {
     const independent = review.independent.reviewer.trim().toLowerCase()
-    if (['research', 'artist'].some(stage => review[stage].reviewer?.trim().toLowerCase() === independent)) {
-      throw new Error('The independent reviewer must be different from the batch researchers and artists')
+    if (['research', 'artist', 'editor'].some(stage => review[stage].reviewer?.trim().toLowerCase() === independent)) {
+      throw new Error('The independent reviewer must be different from the batch researcher, artist and editor')
     }
   }
   return { review, status: required.every(stage => review[stage].status === 'passed') ? 'reviewed' : 'open' }

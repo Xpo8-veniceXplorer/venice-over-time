@@ -9,7 +9,7 @@ import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { churchReadings } from './state.js'
 import pact from '../data/early-pact.json' with { type: 'json' }
-import { attributeName, gradeLegend, reviewWords } from './review-reader.js'
+import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
 import { escape as h, icon } from './template.js'
 import { releasePath } from './release-path.js'
 
@@ -205,28 +205,6 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
       ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
     ${waterEvidence(terrainId, locale)}</div>`
-}
-
-function areaReviewNotes(review, locale) {
-  const t = copy[locale].early
-  const rt = reviewWords(locale)
-  const labels = {
-    independent: rt.approvals,
-    archaeology: t.archaeology + (locale === 'it' ? ' (facoltativa)' : ' (optional)'),
-    specialist: locale === 'it' ? 'Revisione specialistica facoltativa' : 'Optional specialist review',
-    italian: locale === 'it' ? 'Revisione linguistica facoltativa' : 'Optional Italian language review',
-  }
-  const statuses = {
-    pending: rt.pending,
-    passed: locale === 'it' ? 'Approvata' : 'Passed',
-    'corrections-required': locale === 'it' ? 'Correzioni necessarie' : 'Corrections required',
-  }
-  return Object.entries(labels).map(([stage, label]) => {
-    const { status, reviewer, date, record } = review[stage]
-    if (['specialist', 'italian'].includes(stage) && status === 'pending') return ''
-    const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${h(record)}` : ''
-    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>`
-  }).join('')
 }
 
 export function earlyReview(era, state, locale, featureId = '') {
