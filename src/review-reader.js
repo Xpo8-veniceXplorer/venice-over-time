@@ -11,7 +11,7 @@ const words = {
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
     sample: 'Building audit sample', draws: 'Download the audit draws', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
-    inventory: 'Download the 56 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
+    inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
     buildingsTraced: 'Building outlines', blocksTraced: 'Block outlines',
     tracedArea: 'Provisional tracings within the modern district', uncoveredArea: 'Area without a period tracing',
     noTraces: 'No district tracings are registered for this edition.', sourceDate: 'Source edition',
@@ -35,7 +35,7 @@ const words = {
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
     sample: 'Campione di edifici', draws: 'Scarica i campioni di verifica', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
-    inventory: 'Scarica le 56 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
+    inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
     buildingsTraced: 'Sagome di edifici', blocksTraced: 'Sagome di isolati',
     tracedArea: 'Tracciati provvisori entro i confini attuali della zona', uncoveredArea: 'Area priva di tracciati storici',
     noTraces: 'Per questa edizione non sono registrati tracciati delle zone.', sourceDate: 'Edizione della fonte',
@@ -108,7 +108,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale)}
-    <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/district-tracings/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
+    <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p><p>${h(row.gaps[0][locale])}</p>
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
