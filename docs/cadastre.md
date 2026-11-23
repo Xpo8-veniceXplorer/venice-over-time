@@ -48,3 +48,9 @@ The JPEG used for the point picks has SHA-256 `36a4a9bc8b62be051e8adde47bd308f60
 ```sh
 uv run --with 'numpy==2.4.4' python scripts/check-austrian-registration.py
 ```
+
+### Santa Croce III and San Polo II comparisons
+
+At Campo San Stae, Austrian Santa Croce III parcel **1086** meets the Grand Canal and the campo and contains a small unfilled opening. The EPFL 1808 building `relation/517` and courtyard `way/21412` both carry parcel number **10912** and geometry ID 1016. Their position at the same corner and corresponding courtyard support a site-level match. The 1808 rear opening touches neighbor 10919, leaving the later rear subdivision and individual wall offsets unresolved. [Santa Croce III](https://asve.arianna4.cloud/patrimonio/32a7bf2b-82da-40b5-a223-45dcb1af7450) · [Sheet detail](https://asvenezia.jarvis.memooria.org/images/iiif/db/ec0b11ae-91ee-4c71-91d6-f9bee1ec5ba8/6350,6050,1650,1250/1200,/0/default.jpg) · [EPFL release, CC BY 4.0](https://doi.org/10.5281/zenodo.16761169)
+
+San Polo’s 1846 draw `accademia-platforms-2` selected wall `osm-19269730-46761328914815a2`. Its 656.68 m² footprint overlaps 526.80 m² of two 1808 parcels, **10410** (building `relation/374`, geometry ID 459) and **10409** (`way/14836`, geometry ID 457). San Polo sheet II depicts lot **1300** with a quadrangular court and the adjoining waterfront lot **1299**. Their broad correspondence supports examining the two buildings separately. The affine fit used eight points, with independent offsets of 5.21, 5.14, 2.32 and 8.73 m. Its nearest-rank P90 is **8.73 m**. The comparison leaves exact 1846 perimeters and the proxy’s 5 m height unresolved. [San Polo II](https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864) · [San Polo registration and sources](district-work/san-polo.md) · [EPFL release](https://doi.org/10.5281/zenodo.16761169)
