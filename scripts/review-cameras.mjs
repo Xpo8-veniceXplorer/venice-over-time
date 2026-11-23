@@ -177,9 +177,11 @@ async function capture(page, base, root, era, {file, place, eraId, camera, appro
       const waterLabel = await waterSelect.locator('option:checked').textContent()
       const readingLabel = eraId === 'c840' ? await page.locator('#early-reading option:checked').textContent() : ''
       const settings = [waterLabel, readingLabel && `San Marco after ${readingLabel}`, 'Modern basemap absent'].filter(Boolean).join(' · ')
-      const bottom = area.y + area.height - clip.y - clip.height + 12
+      const vertical = approach === 'torcello'
+        ? `top:${clip.y - area.y + 12}px`
+        : `bottom:${area.y + area.height - clip.y - clip.height + 12}px`
       const left = clip.x - area.x + 12
-      style += ` #geography::after { content:${JSON.stringify(era + ' · ' + settings)}; position:absolute; bottom:${bottom}px; left:${left}px;
+      style += ` #geography::after { content:${JSON.stringify(era + ' · ' + settings)}; position:absolute; ${vertical}; left:${left}px;
         z-index:10; padding:6px 10px; border-radius:3px; background:#fff9eb; color:#283037; font:600 14px system-ui; }`
       early = {water, waterLabel, ...(readingLabel && {reading}), modernBasemap:false, settings}
     }
