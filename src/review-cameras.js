@@ -6,12 +6,14 @@ export const reviewRoute = [
   ['ponte-di-rialto', 17, 22], ['ponte-dell-accademia', 16.7, 298],
   ['santa-maria-della-salute', 16.1, 80], ['campanile-di-san-marco', 15.7, 340],
   ['san-giorgio-maggiore', 15.7, 160], ['il-redentore', 16, 180],
-  ['sacca-fisola', 15.7, 238], ['arsenale', 16.5, 10],
+  ['sacca-fisola', 15.45, 0], ['arsenale', 16.5, 10],
 ]
 
 export function reviewCamera(place, approach) {
   const route = reviewRoute.find(([id]) => id === place.id)
   const bearing = Number(route?.[2] ?? 25)
+  // Center the route stop between the c. 1886 patches so both fit on a phone.
+  const reclamation = place.id === 'sacca-fisola' && approach === 'route'
   const closeZoom = {
     'campanile-di-san-marco': 16.25,
     'santa-maria-della-salute': 16.9,
@@ -19,9 +21,9 @@ export function reviewCamera(place, approach) {
     'ponte-delle-guglie': 18,
   }[place.id] ?? 17.5
   return {
-    center: sceneLocation(place),
+    center: reclamation ? [12.31625, 45.4269] : sceneLocation(place),
     zoom: approach === 'route' ? Number(route?.[1] ?? 16) : closeZoom,
-    pitch: 55,
+    pitch: reclamation ? 35 : 55,
     bearing: (bearing + ({ first: 0, second: 120, third: 240 }[approach] ?? 0)) % 360,
   }
 }
