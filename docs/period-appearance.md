@@ -81,7 +81,7 @@ Each wall receives a grade-C material and colour from its edition’s palette. T
 
 ## Open questions
 
-1. What share of houses had straw, shingle or tile roofs in c. 1200, c. 1346 and 1500? Is there a dated ban on thatched roofs? None has been found yet.
+1. What share of houses had straw, shingle or tile roofs in c. 1200, c. 1346 and 1500? Cecchetti reports a 1341 restriction on reed or straw roofing and a 1353 permission for one small house at San Geremia. The original folios, territorial scope and enforcement remain open. [Cecchetti, p. 278](https://archive.org/details/ArchivioVeneto28/page/278/mode/2up)
 2. When did rooftop *altane* first appear: the 13th or the 15th century?
 3. Which plaster colours did ordinary houses have in 1500 and c. 1729? Doglioni et al. (2017) may date sampled finishes by building.
 4. What colour was the iron Accademia bridge?

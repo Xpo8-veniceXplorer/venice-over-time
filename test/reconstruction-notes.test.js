@@ -56,3 +56,18 @@ test('ordinary locations describe their edition’s building sources and cite th
     assert.equal(notes.credit, era.credit)
   }
 })
+
+test('the Corte dei Preti salvage record appears only in the 1500 San Pietro model notes', () => {
+  for (const [locale, material] of [['en', 'clay roof tiles'], ['it', 'coppi esistenti']]) {
+    for (const era of editions(locale)) {
+      const note = reconstructionNotes(era.id, 'san-pietro-di-castello', locale)
+      assert.equal(note.place.includes('Corte dei Preti'), era.id === '1500')
+      if (era.id !== '1500') continue
+      assert.ok(note.place.includes(material))
+      assert.match(note.place, /1504.*1561.*Corte dei Preti/)
+      assert.match(note.credit, /b\. 80, reg\. 4, c\. 17/)
+      assert.match(note.url, /10579\/5624\/.*#page=310$/)
+      assert.doesNotMatch(reconstructionNotes('1500', 'arsenale', locale).place, /Corte dei Preti/)
+    }
+  }
+})

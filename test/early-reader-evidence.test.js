@@ -9,6 +9,27 @@ import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, readState } from '../src/state.js'
 import { escape } from '../src/template.js'
 
+test('medieval domestic roof notes keep deeds, restrictions and permission in their edition', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const notes = id => earlyEditionNotes(eras.find(era => era.id === id), locale)
+    const earlier = notes('c1200').match(/<details data-domestic-roof-notes>[\s\S]*?<\/details>/)?.[0]
+    const later = notes('c1346').match(/<details data-domestic-roof-notes>[\s\S]*?<\/details>/)?.[0]
+    assert.match(earlier, locale === 'it'
+      ? /San Marco nel settembre 1161.*Santa Maria Jubanico nel febbraio 1199/
+      : /San Marco in September 1161.*Santa Maria Jubanico in February 1199/)
+    assert.match(earlier, /treccani\.it.*105.*2445.*4756/)
+    assert.doesNotMatch(earlier, /1341|1353/)
+    assert.match(later, locale === 'it' ? /30 luglio 1341.*11 ottobre 1353/ : /30 July 1341.*11 October 1353/)
+    assert.match(later, /ArchivioVeneto28\/page\/278/)
+    assert.match(later, /ArchivioVeneto27\/page\/21/)
+    assert.match(later, locale === 'it' ? /effettiva posa.*diffusione di canna e paglia/ : /ever laid.*prevalence of reed and straw/)
+    for (const id of ['421', 'c540', 'c700', 'c840']) {
+      assert.doesNotMatch(notes(id), /data-domestic-roof-notes/)
+    }
+  }
+})
+
 test('the reading selector shows each first church interpretation and its citations', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
