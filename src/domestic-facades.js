@@ -2,10 +2,11 @@ import periodEdges from '../data/domestic-period-edges.json' with { type: 'json'
 import { paradisoHouse } from './paradiso-house.js'
 import data from '../data/domestic-facades.json' with { type: 'json' }
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
+import { earlyDomesticColour, earlyDomesticFacade, earlyDomesticIds } from './early-domestic-facades.js'
 import { featureEvidence } from './city-evidence.js'
 import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { appearanceFieldsFor } from './period-materials.js'
-import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
+import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {Appearance['facade']} Facade */
@@ -14,7 +15,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeEditions } from './ri
 /** @typedef {[district: string, editionMask: number, parcel: string, way: number, version: number, precedent?: keyof typeof developments]} Cohort */
 // Endpoints are ordered global grid coordinates at z16 and extent 4096.
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
-/** @typedef {{variant: Variant, facade?: Facade, canalHouse?: typeof cannaregioHouse, parcelEdges?: ParcelEdge[]}} DomesticFacade */
+/** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse, parcelEdges?: ParcelEdge[]}} DomesticFacade */
 
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
@@ -134,6 +135,10 @@ export function domesticFacadeFor(eraId, properties) {
       return { variant: 'historic', facade: parcelFacade(edition, edges), parcelEdges: edges }
   }
   if (height < 5.5 || evidence) return
+  if (edition < 2 && !Object.hasOwn(properties, 'ordinary_review') && !isRialtoFacadeWall(properties, edition)) {
+    const earlyDomestic = earlyDomesticFacade(eraId, id)
+    if (earlyDomestic) return { ...earlyDomestic, facade: earlyDomestic.appearance.facade }
+  }
   if (Object.hasOwn(domesticCohorts, id)) {
     const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << edition))
     if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort) }
@@ -141,13 +146,46 @@ export function domesticFacadeFor(eraId, properties) {
   if (Object.hasOwn(rialtoFacadeEditions, eraId) && isRialtoFacadeWall(properties, edition)) return { variant: 'rialto' }
 }
 
-/** Whole-wall review colours cover the legacy cohorts. Parcel edges are scoped within their wall pick.
+/** Whole-wall review colours cover the legacy and early cohorts. Parcel edges are scoped within their wall pick.
  * @param {string} eraId
  */
 export function domesticIdsFor(eraId) {
   const edition = domesticFacadeEditions.indexOf(eraId)
-  return edition < 0 ? [] : Object.keys(domesticCohorts).filter(id =>
-    domesticCohorts[id].some(([, mask]) => mask & (1 << edition)) && !heldWalls.has(id) && !isRialtoNonHouse(id) &&
+  if (edition < 0) return []
+  const active = Object.keys(domesticCohorts).filter(id =>
+    domesticCohorts[id].some(([, mask]) => mask & (1 << edition)))
+  return [...new Set([...active, ...earlyDomesticIds(eraId)])].filter(id =>
+    !heldWalls.has(id) && !isRialtoNonHouse(id) &&
     !(edition >= 2 && edition <= 5 && reservedFrontages.has(id)) &&
     !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id))
+}
+
+/**
+ * The same exact identities tint the stock extrusion before detail fades in.
+ * @param {string} eraId
+ * @param {import('maplibre-gl').DataDrivenPropertyValueSpecification<string>} fallback
+ * @returns {import('maplibre-gl').DataDrivenPropertyValueSpecification<string>}
+ */
+export function domesticWallPaint(eraId, fallback) {
+  const edition = domesticFacadeEditions.indexOf(eraId)
+  const listed = earlyDomesticIds(eraId)
+  if (!listed.length) return fallback
+  const eligible = new Set(domesticIdsFor(eraId))
+  const ids = listed.filter(id => eligible.has(id))
+  if (!ids.length) return fallback
+  const colours = Object.fromEntries(ids.map(id => [id, earlyDomesticColour(eraId, id)]))
+  const previous = /** @type {string | import('maplibre-gl').ExpressionSpecification} */ (fallback)
+  const { west, south, east, north } = rialtoFacadeBounds
+  return ['case', ['all',
+    ['!', ['has', 'ordinary_review']], ['==', ['get', 'tier'], 'wall'], ['==', ['get', 'base'], 0],
+    ['>=', ['get', 'height'], 5.5], ['<=', ['get', 'height'], 24],
+    ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
+    ['==', ['%', ['get', 'first'], 1], 0], ['==', ['%', ['get', 'last'], 1], 0],
+    ['!', ['all', ['>=', ['number', ['get', 'building_lon'], 0], west], ['<=', ['number', ['get', 'building_lon'], 0], east],
+      ['>=', ['number', ['get', 'building_lat'], 0], south], ['<=', ['number', ['get', 'building_lat'], 0], north]]],
+    ['any',
+      ['all', ['==', ['get', 'height_source'], 'atlas-modern-massing'], ['==', ['slice', ['get', 'building_id'], 0, 4], 'osm-']],
+      ['all', ['==', ['get', 'height_source'], 'arpav-ctrn-edifici'], ['==', ['slice', ['get', 'building_id'], 0, 5], 'ctrn-']],
+    ],
+  ], ['coalesce', ['get', ['get', 'building_id'], ['literal', colours]], previous], previous]
 }

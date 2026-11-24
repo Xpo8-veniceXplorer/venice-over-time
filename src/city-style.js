@@ -1,5 +1,6 @@
 import { camerlenghiId, camerlenghiRise } from './camerlenghi-1913.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
+import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
@@ -218,7 +219,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'wall']],
         paint: {
-          'fill-extrusion-color': ordinaryWallColour(id, appearance.colour.value),
+          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, appearance.colour.value)),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-vertical-gradient': false,
         },

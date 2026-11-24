@@ -288,6 +288,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     } } }, locale, ['roof'])
   } else if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
+  } else if (domestic?.appearance) {
+    appearance = appearanceSection(domestic.appearance, locale)
   } else if (domestic?.canalHouse) {
     appearance = appearanceSection(domestic.canalHouse.appearance, locale)
   } else if (domestic?.variant === 'giudecca') {
