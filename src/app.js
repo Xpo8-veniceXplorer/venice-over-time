@@ -551,9 +551,12 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-bovolo-locate') && state.era === bovolo.edition && state.view === '3d') {
     state.inspection = ''
     const rendered = showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
+    const locateRevision = revision
     const focusBeforeRender = document.activeElement
     return rendered.then(() => {
-      if (document.activeElement === focusBeforeRender) $('bovolo-courtyard')?.focus({ preventScroll: true })
+      if (revision === locateRevision && document.activeElement === focusBeforeRender) {
+        $('bovolo-courtyard')?.focus({ preventScroll: true })
+      }
     })
   }
   if (button.dataset.district) {
