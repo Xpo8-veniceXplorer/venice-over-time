@@ -363,7 +363,9 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
     ['osm-19222710-76b2797e5d23c63a', 6, [12.3606388, 45.4254057]], // S.Elena-Stadio Penzo "C"
     ['osm-23827960-1b85285a31ba89c6', 6, [12.3156817, 45.4289883]], // Sacca Fisola "A"
     ['osm-23827960-786a83cffcb4c262', 7, [12.3162806, 45.4289426]], // Sacca Fisola "B"
-    ['osm-19269730-97040a654017b1be', 6, [12.3343335, 45.4311554]], // Salute
+    ['osm-19269730-97040a654017b1be', 6, [12.33438, 45.431114], 6], // 1997 Salute
+    ['osm-19269730-97040a654017b1be', 7, [12.3343335, 45.4311554]], // Today Salute
+    ['osm-19269730-571e5c7308f66c6e', 8, [12.336857, 45.431055]], // Dogana vessel proxy omitted
     ['osm-19225260-9fba280c8d54c3e6', 6, [12.3295438, 45.4486779]], // San Alvise
     ['osm-18047380-0b8fb623795ceaca', 6, [12.3207826, 45.4305537]], // San Basilio
     ['osm-19269730-cdfbaca74544d944', 6, [12.3422268, 45.4294204]], // San Giorgio
@@ -410,7 +412,7 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
   const mercatorOrigin = maplibregl.MercatorCoordinate.fromLngLat(origin)
   const scale = mercatorOrigin.meterInMercatorCoordinateUnits()
 
-  for (const [id, first, coordinate] of platforms) {
+  for (const [id, first, coordinate, last = 7] of platforms) {
     const point = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
     const zoom = 16
     const x = Math.floor(point.x * 2 ** zoom)
@@ -458,7 +460,7 @@ test('verified ACTV walls and roofs follow their edition cutoffs', () => {
         }
       }
     }
-    const expected = new Set(Array.from({ length: 8 - first }, (_, n) => first + n))
+    const expected = new Set(Array.from({ length: last - first + 1 }, (_, n) => first + n))
     assert.deepEqual(walls, expected, `Wall editions for ${id}`)
     assert.deepEqual(roofs, expected, `Roof editions for ${id}`)
   }

@@ -141,6 +141,8 @@ def main():
     bounds = {}
     footprints = json.loads(SOURCE.read_text())['features']
     san_polo_roof = json.loads(SAN_POLO_TODAY_ROOF.read_text())['buildingId']
+    landings = json.loads((ROOT / 'data/waterfront-landings.json').read_text())['landings']
+    shelter_ids = {landing['buildingId'] for landing in landings.values()}
     for item in footprints:
         props = item['properties']
         if props['tier'] != 'wall':
@@ -171,7 +173,8 @@ def main():
                 if not runs or runs[-1][2] != keyed_id:
                     runs.append(([], [], keyed_id, []))
                 faces, ridges, _, references = runs[-1]
-                if review := variant.get('ordinary_review'):
+                review = variant.get('ordinary_review')
+                if review or (first <= 6 <= last and building_id in shelter_ids):
                     references.append([building_id, len(faces), len(positions),
                                        len(ridges), len(strokes), review, props['height']])
                 faces.extend(positions)

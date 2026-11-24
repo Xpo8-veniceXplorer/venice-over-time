@@ -333,7 +333,6 @@ ferry_platform_first_editions = {
     'osm-19222710-76b2797e5d23c63a': 6,  # S.Elena-Stadio Penzo "C", way 265937517
     'osm-23827960-1b85285a31ba89c6': 6,  # Sacca Fisola "A", way 138842143
     'osm-23827960-786a83cffcb4c262': 7,  # Sacca Fisola "B", way 840434874
-    'osm-19269730-97040a654017b1be': 6,  # Salute, way 232457681
     'osm-19225260-9fba280c8d54c3e6': 6,  # San Alvise, way 138842339
     'osm-18047380-0b8fb623795ceaca': 6,  # San Basilio, way 138842533
     'osm-19269730-cdfbaca74544d944': 6,  # San Giorgio, way 138801355
@@ -346,7 +345,6 @@ ferry_platform_first_editions = {
     'osm-20716090-7cc6becf022615dc': 7,  # San Pietro di Castello, way 232364939
     'osm-19269730-85282d2dc06cfd9d': 6,  # San Samuele, way 138842847
     'osm-19269730-db407b8b675e7dde': 6,  # San Silvestro, way 138802634
-    'osm-19269730-4e070eaacc71335a': 6,  # San Stae, way 352870520
     'osm-19269730-ba89a3c334406f4f': 6,  # San Tomà "A", way 138842224
     'osm-19269730-ec1bac521f76099f': 6,  # San Tomà "B", way 138843357
     'osm-19269730-e3e6531d08b1ad99': 6,  # San Zaccaria (Danieli) "E", way 138801183
@@ -369,6 +367,10 @@ ferry_platform_first_editions = {
     **{key: record['first'] for key, record in
        json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()).items()},
 }
+
+
+waterfront = json.loads((ROOT / 'data/waterfront-landings.json').read_text())
+waterfront_shelters = {row['buildingId']: row for row in waterfront['landings'].values()}
 
 
 def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, flat_cap=False, **evidence):
@@ -722,6 +724,9 @@ def extract_buildings(extract):
             digest = footprint_digest(footprint)
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
+            # The Dogana-tip outline is a probable transient vessel, not a fixed structure.
+            if building_id == waterfront['doganaProxy']:
+                continue
             # OSM way 555624958 is Ferrari's equestrian monument. The city
             # landmark layer draws the sculpture from 1913 onward.
             if building_id == 'osm-19269730-7406b4fccb78317e':
@@ -734,6 +739,14 @@ def extract_buildings(extract):
             inferred = 7.2 + (index % 5) * 1.1
             listed = record.get('height', 0)
             height = round(min(38, listed if listed >= 5 else inferred), 1)
+            if shelter := waterfront_shelters.get(building_id):
+                landward = shelter.get('landward1997M', 0)
+                for edition, offset in ((6, landward), (7, 0)):
+                    modeled = affinity.translate(footprint, yoff=-offset)
+                    building(edition, edition, modeled, height, index % 6, building_id,
+                             modeled.representative_point(), height_grade='D', roof_grade='D',
+                             height_source='atlas-ferry-schematic', flat_cap=True, gable_across_rise=0)
+                continue
             runs = []
             first_edition = 1 if building_id in marciana_footprints else san_marco_first_editions.get(
                 building_id, ferry_platform_first_editions.get(building_id, 0))
@@ -871,6 +884,16 @@ def transport():
         for way in connections
     ])
     surface('accademia-platform-connections', 'deck', 7, 7, deck)
+    for site, landing in waterfront['landings'].items():
+        historical = project(LineString(landing['schematic1997']))
+        surface(f'{site}-landing-deck-1997', 'deck', 6, 6,
+                historical.buffer(0.9, cap_style='square'))
+        today = unary_union([
+            project(Polygon(way['polygon'])) if 'polygon' in way else
+            project(LineString(way['coordinates'])).buffer(0.9, cap_style='square', join_style='mitre')
+            for way in landing['today']
+        ])
+        surface(f'{site}-landing-deck-today', 'deck', 7, 7, today)
     causeway = line([(-12.6, 60.4), (-2.6, 54.8), (6.35, 49.76), (15.93, 44.39), (20.89, 41.87)])
     surface('railway-1846', 'rail', 2, 5, causeway.buffer(5.2, cap_style='flat'))
     for index, offset in enumerate([-1.7, 1.7]):

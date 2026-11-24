@@ -6,6 +6,7 @@ import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
+import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
@@ -175,6 +176,7 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
     }))
 
 export const revisions = {
+  ...waterfrontRevisions,
   ...giudecca1846Revisions,
   'fenice-pre-theatre': {
     ...revision('san-marco', 0, 1, 'Campo San Fantin · Before La Fenice',
@@ -327,6 +329,7 @@ const monumentSources = [
 ]
 
 export const modeledVolumes = {
+  ...waterfrontVolumes,
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
   'atlas-transport-2': revision('cannaregio', 4, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
   'atlas-transport-3': revision('cannaregio', 4, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),

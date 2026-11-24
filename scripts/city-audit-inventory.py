@@ -54,7 +54,9 @@ def catalog(stream, boundaries):
     inventories = {edition: {area: [] for area in boundaries} for edition in EDITIONS}
     unassigned = {edition: [] for edition in EDITIONS}
     shared = {edition: {} for edition in EDITIONS}
-    pier_ids = json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text())
+    pier_ids = set(json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()))
+    waterfront = json.loads((ROOT / 'data/waterfront-landings.json').read_text())
+    pier_ids.update(landing['buildingId'] for landing in waterfront['landings'].values())
     modeled_volumes = set()
     for file in ('san-polo-market-1886-1913.json', 'castello-c1886-arsenale.json'):
         packet = json.loads((ROOT / 'data' / 'district-work' / file).read_text())
