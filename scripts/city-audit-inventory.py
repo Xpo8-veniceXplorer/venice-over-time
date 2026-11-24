@@ -58,9 +58,16 @@ def catalog(stream, boundaries):
     pier_ids = json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text())
     market_volumes = {item['properties']['id'] for item in market['features'] if item['properties']['height'] > 0}
     junghans = json.loads((ROOT / 'data/district-work/giudecca-today-junghans.json').read_text())
-    today_mandatory_walls = {'osm-20223010-54bfc881731a438c', *(item['properties']['id'] for item in junghans['features'])}
+    capuzzine = json.loads((ROOT / 'data/district-work/cannaregio-today-capuzzine.json').read_text())
+    castello = json.loads((ROOT / 'data/castello-today-ctrn.json').read_text())
+    today_mandatory_walls = {
+        'osm-20223010-54bfc881731a438c',
+        *(item['properties']['id'] for item in junghans['features']),
+        *(item['properties']['id'] for item in capuzzine['features']),
+        *(item['newBuildingId'] for item in castello['changes']),
+    }
     for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
-        # The surveyed Junghans walls and photographed Dieci Savi chimney have exact Today records.
+        # The surveyed walls and photographed Dieci Savi chimney are mandatory in Today.
         reviewed_today = edition == 'today' and feature_id in today_mandatory_walls
         if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids or reviewed_today:
             continue

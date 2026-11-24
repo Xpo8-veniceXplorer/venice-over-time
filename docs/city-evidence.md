@@ -38,7 +38,7 @@ node scripts/city-audit-tiles.mjs \
   | node scripts/sample-citywide.mjs source-verification-8058ed684a30-1 > building-draws.json
 ```
 
-Compare the result to [the published draws](../public/reviews/building-draws.json) before replacing them. The baseline contains 2,788 sampled ordinary feature–edition entries. An independent historian can also generate the 192 landmark approaches and 112 district views, with a camera and edition index against a built collection.
+Compare the result to [the published draws](../public/reviews/building-draws.json) before replacing them. The published draw contains 2,786 sampled ordinary feature–edition entries. An independent historian can also generate the 192 landmark approaches and 112 district views, with a camera and edition index against a built collection.
 
 ```sh
 node scripts/review-cameras.mjs http://127.0.0.1:4188 review-images
