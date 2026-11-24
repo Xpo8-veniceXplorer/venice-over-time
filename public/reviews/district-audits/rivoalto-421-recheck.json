@@ -4,7 +4,7 @@
   "status": "corrections-required",
   "reviewer": "Independent atlas review · Rivoalto 421 re-audit",
   "date": "2026-11-24",
-  "record": "review.md",
+  "record": "./rivoalto-421-recheck.json",
   "note": {
     "en": "The corrected 421 scene is suitable as a schematic preview. All 14 terrain dates and both illustrative channel positions are graded D. The model shows no settlement structures here. About 9.82 km² of its 11.38 km² of local terrain changes class across the water scenarios. Production release remains open because the principal shoreline lacks local dating and control, the Piazza marker is labelled as a dated observation, and source access and the published review record need correction.",
     "it": "La scena corretta del 421 è adatta a un’anteprima schematica. Le date delle 14 aree modellate e le posizioni dei due canali schematici hanno grado D. Il modello non mostra strutture insediative in questa zona. Circa 9,82 km² degli 11,38 km² modellati nella zona cambiano classe tra gli scenari. La pubblicazione definitiva resta in sospeso perché mancano datazioni e riscontri locali per la riva principale, la futura piazza è indicata come testimonianza datata e occorre aggiornare l’accesso alle fonti e il documento di revisione pubblicato."
@@ -94,8 +94,7 @@
       "low": -2.2,
       "working": -1.8,
       "high": -1.3
-    },
-    "measurements": "measurements.json"
+    }
   },
   "visitorAcceptance": {
     "status": "corrections-required",
@@ -111,9 +110,7 @@
     ],
     "pageErrors": 0,
     "modernAssetRequests": 0,
-    "failedLocalRequests": 0,
-    "record": "visitor.json",
-    "captures": "camera-contact.png"
+    "failedLocalRequests": 0
   },
   "remaining": [
     {
@@ -144,11 +141,19 @@
     "optionalSpecialist": "pending"
   },
   "reviewWorkpaperFiles": [
+    "review.md",
+    "measurements.json",
+    "visitor.json",
+    "camera-contact.png",
     "source-access.json",
     "decision.json"
   ],
   "followUp": {
-    "en": "The map now identifies the future Piazza as a modern orientation point. The source list links to the Latin text of Cassiodorus and the open copy of the northern lagoon survey. Local shoreline dating remains unresolved.",
-    "it": "La mappa indica ora la futura Piazza come riferimento sulla cartografia attuale. Le fonti rimandano al testo latino di Cassiodoro e alla copia ad accesso aperto della ricognizione nella laguna settentrionale. La datazione locale della riva resta incerta."
+    "en": "The map now identifies the future Piazza as a modern orientation point. The six Rivoalto tidal-flat cards link to the Latin text of Cassiodorus and the open copy of the northern lagoon survey. Local shoreline dating remains unresolved.",
+    "it": "La mappa indica ora la futura Piazza come riferimento sulla cartografia attuale. Le sei schede delle piane tidali di Rivoalto rimandano al testo latino di Cassiodoro e alla copia ad accesso aperto della ricognizione nella laguna settentrionale. La datazione locale della riva resta incerta."
+  },
+  "reviewWorkpaperStatus": {
+    "en": "The named workpapers are retained with the independent review. The public record contains its measurements and visitor results in summary.",
+    "it": "I documenti di lavoro elencati sono conservati nel fascicolo della verifica indipendente. Il rapporto pubblico riassume le misure e i risultati delle prove di visita."
   }
 }
