@@ -299,8 +299,24 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   } else if (inferredFacade) {
     const finish = appearanceFor(eraId, properties.building_id, properties)
     const facadeOnly = domestic.variant === 'block' || Boolean(domestic.parcelEdges)
+    const late = eraId === '1997' || eraId === 'today'
+    const note = {
+      en: 'Illustrative finish for this housing type. The individual material and colour remain open.',
+      it: 'Finitura indicativa per questo tipo di abitazione. Restano da verificare il materiale e il colore del singolo edificio.',
+    }
+    /** @type {import('./period-materials.js').Appearance['wall']} */
+    const unknown = { value: 'unspecified', grade: 'D', sourceIds: inferredFacade.sourceIds, note: {
+      en: 'The material and colour of this building remain unknown.',
+      it: 'Il materiale e il colore di questo edificio restano da accertare.',
+    } }
+    const roof = { ...unknown, note: {
+      en: 'The displayed covering is illustrative. The material, tint and individual roof details remain open.',
+      it: 'Il manto rappresentato è indicativo. Restano da verificare il materiale, la tinta e i dettagli della singola copertura.',
+    } }
     appearance = appearanceSection(facadeOnly
-      ? { facade: inferredFacade } : { facade: inferredFacade, trim: finish.trim }, locale)
+      ? { facade: inferredFacade, ...(late && { wall: unknown, trim: unknown, roof }) }
+      : { facade: inferredFacade, ...(late && { wall: { ...finish.wall, note }, roof }),
+        trim: late ? { ...finish.trim, note } : finish.trim }, locale)
   } else if (featureId === 'ordinary-building' && f.id === 'ordinary-building' &&
       properties.tier === 'wall' && properties.base === 0 && properties.height > 0 &&
       !isRialtoNonHouse(properties.building_id) &&

@@ -92,6 +92,37 @@ function compile(material) {
   return shader.uniforms
 }
 
+test('late residential frontage cards bound aerial dates and keep individual finishes open', () => {
+  const { properties } = wall(west, 3800, 3950, {
+    building_id: 'osm-23257520-aa7cf783a329b308',
+  })
+  for (const [locale, words] of Object.entries({
+    en: {
+      facade: /Façade type.*Residential frontage · C · Inferred/s,
+      trim: /<dt>Trim material<\/dt><dd><details>\s*<summary>Unknown material · D · Placeholder/,
+      date: /The local exposure date in the mosaic remains unresolved/,
+      use: /Residential use in 1997 is inferred from the current classification/,
+    },
+    it: {
+      facade: /Tipo di facciata.*Fronte residenziale · C · Inferito/s,
+      trim: /<dt>Materiale delle cornici<\/dt><dd><details>\s*<summary>Materiale ignoto · D · Segnaposto/,
+      date: /La data di ripresa locale nel mosaico resta da accertare/,
+      use: /L’uso abitativo nel 1997 è dedotto dalla classificazione attuale/,
+    },
+  })) {
+    const historical = featureCard('1997', 'ordinary-building', locale, properties)
+    const modern = featureCard('today', 'ordinary-building', locale, properties)
+    for (const pattern of [words.facade, words.trim]) {
+      assert.match(historical, pattern)
+      assert.match(modern, pattern)
+    }
+    assert.match(historical, words.date)
+    assert.match(historical, words.use)
+    assert.doesNotMatch(modern, words.date)
+    assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, properties), words.facade)
+  }
+})
+
 function wallLayouts(geometry) {
   const { position, facadeLayout } = geometry.attributes
   return Array.from({ length: position.count / 4 }, (_, i) => {

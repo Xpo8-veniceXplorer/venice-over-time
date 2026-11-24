@@ -154,5 +154,53 @@
       "en": "The estate account records postwar housing. The ex-Fregnan lots have separate records.",
       "it": "La storia del quartiere documenta le abitazioni del dopoguerra. I lotti ex Fregnan hanno schede separate."
     }
+  },
+  "domestic-arpav-buildings": {
+    "kind": "survey",
+    "title": {
+      "en": "ARPA Veneto, Edifici (CTRN), CC BY 3.0",
+      "it": "ARPA Veneto, Edifici (CTRN), CC BY 3.0"
+    },
+    "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+    "note": {
+      "en": "The survey supplies a comparison footprint and eaves record. Its individual acquisition dates are unresolved. It supplies no use, wall finish or roof covering.",
+      "it": "Il rilievo fornisce una sagoma di confronto e una quota di gronda. Restano da accertare le date dei singoli rilievi. La fonte non documenta l’uso, le finiture dei muri o il manto di copertura."
+    }
+  },
+  "domestic-1999-aerial": {
+    "kind": "map",
+    "title": {
+      "en": "IUAV CIRCE, Venice colour flight, 31 August 1999, strip 45",
+      "it": "IUAV CIRCE, volo a colori su Venezia, 31 agosto 1999, strisciata 45"
+    },
+    "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1",
+    "note": {
+      "en": "Frames 1284–1286 cover the seven areas. The available previews support neighbourhood-scale comparisons of built extent. Roof and wall finishes require closer evidence.",
+      "it": "I fotogrammi 1284–1286 coprono le sette aree. Le anteprime disponibili consentono confronti dell’estensione dell’edificato a scala di quartiere. Per le finiture dei tetti e dei muri occorrono riscontri più ravvicinati."
+    }
+  },
+  "domestic-2025-aerial": {
+    "kind": "map",
+    "title": {
+      "en": "Vantor WorldView-3, 30 March 2025, image 2460883",
+      "it": "Vantor WorldView-3, 30 marzo 2025, immagine 2460883"
+    },
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "note": {
+      "en": "An overhead comparison of individual roof groups. Roof projection and registration limit comparison with mapped ground footprints.",
+      "it": "Confronto dall’alto di gruppi di coperture. La proiezione dei tetti e la registrazione limitano il confronto con le impronte a terra."
+    }
+  },
+  "domestic-sacca-fisola-street-2011": {
+    "kind": "colour-photo",
+    "title": {
+      "en": "Silvano Femio, Sacca Fisola estate street frontage, 13 January 2011, CC BY 3.0",
+      "it": "Silvano Femio, fronte stradale a Sacca Fisola, 13 gennaio 2011, CC BY 3.0"
+    },
+    "url": "https://commons.wikimedia.org/wiki/File:Farmacia_di_sacca_fisola_ve_-_panoramio.jpg",
+    "note": {
+      "en": "The street view shows mixed ground-floor uses and regular openings in the estate. The 2011 view provides a comparison for the type.",
+      "it": "La veduta dalla strada mostra usi misti al piano terra e aperture regolari nel quartiere. La ripresa del 2011 offre un confronto tipologico."
+    }
   }
 }
