@@ -7,7 +7,7 @@ import {
 } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
-import { auditPlan, auditResult, sheetResiduals } from '../scripts/evidence-audit.mjs'
+import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
 
 test('evidence inventory names 56 distinct area–editions and documents pending review', () => {
   assert.equal(coverageRows.length, 56)
@@ -353,4 +353,16 @@ test('district release requires the sample audit and a reviewer independent of t
   assert.equal(checked.review.specialist.status, 'pending')
   assert.throws(() => areaReview('san-polo', '1846', { ...batch, independent: passed('Artist') }), /independent reviewer/)
   assert.equal(areaReview('san-polo', '1846', { research: batch.research, artist: batch.artist, independent }).status, 'open')
+})
+
+test('the published building packets cover the current mandatory IDs', () => {
+  const { inventoryComplete, packets } = JSON.parse(readFileSync(
+    new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
+  assert.equal(inventoryComplete, false)
+  assert.deepEqual(packets.map(({ eraId, area }) => [eraId, area]),
+    coverageRows.map(({ eraId, areaId }) => [eraId, areaId]))
+  for (const { eraId, area, mandatory, ordinary } of packets) {
+    assert.deepEqual(mandatory, mandatoryAuditIds(eraId, area), eraId + '/' + area)
+    assert.ok(ordinary.every(([id]) => !mandatory.includes(id)), eraId + '/' + area)
+  }
 })
