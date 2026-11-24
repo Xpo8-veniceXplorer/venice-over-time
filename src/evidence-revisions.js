@@ -10,6 +10,13 @@ import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
+addReference('castello-carlevarijs-san-nicolo', 'Veduta di San Nicolò di Castello', 'Luca Carlevarijs · Bibliothèque nationale de France',
+  'https://commons.wikimedia.org/wiki/File:Veduta_di_San_Nicol%C3%B2_di_Castello.jpg', {
+    depiction: bi('1703 engraving', 'Incisione del 1703'), acquisition: 'inspected',
+    rights: bi('Public domain per the Commons record. Cited for visual comparison.', 'Pubblico dominio secondo la scheda Commons. Citata per il confronto visivo.'),
+    limits: bi('The view shows the church, adjoining fronts, pitched roofs and waterfront activity. Perspective leaves widths, depths and colour unverified.',
+      'La veduta mostra la chiesa, le facciate adiacenti, i tetti a falde e le attività sulla riva. La prospettiva lascia da verificare larghezze, profondità e colore.'),
+  })
 addReference('railway-1846', 'Railway bridge chronology', 'Ferrovie.it', 'https://www.ferrovie.it/portale/leggi.php?id=4527')
 const combattiRailway = addReference('combatti-railway-1846', 'Combatti · Venezia, foglio I', 'Bibliothèque nationale de France',
   'https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1', {
@@ -281,7 +288,13 @@ export const revisions = {
     ['1500', 'c1729', 'giorgio-1841-correction', 'today'], [giorgioHarbor],
     bi('The water revision covers the modern detached wall in 1500 and c. 1729. The earlier island shoreline remains approximate.', 'La revisione idrografica copre la diga foranea moderna nel 1500 e nel 1729 circa. La linea di riva precedente resta approssimativa.')),
   'rio-de-san-leonardo': revision('cannaregio', 0, 1, 'Open Rio di San Leonardo', 'Rio di San Leonardo aperto', ['c1729', 's-leonardo-history'], [leonardo]),
-  'rio-de-castelo': revision('castello', 0, 1, 'Open canal along present Via Garibaldi', 'Canale aperto lungo l’attuale Via Garibaldi', ['c1729', '1846'], placeEvents['via-garibaldi']),
+  'rio-de-castelo': {
+    ...revision('castello', 0, 1, 'Rio de Castelo · Open canal', 'Rio de Castelo · Canale aperto',
+      ['1500', 'c1729', 'cadastre-1808', '1846', 'today'], placeEvents['via-garibaldi'], bi(
+        'Ughi shows an open canal between two fondamente. In the c. 1729 scene the reconstructed reach connects at Calle Loredana to the eastern reach retained in the modern base map. The connection is schematic. Bridge dimensions, quay heights and exact bank lines remain uncertain. The western reach was filled in 1807, and the plan revised through 1846 labels the street Strada Eugenia.',
+        'Ughi mostra un rio aperto fra due fondamenta. Nella ricostruzione del 1729 circa il tratto ricostruito si raccorda presso calle Loredana al tratto orientale conservato nella cartografia moderna. Il raccordo è schematico. Restano incerte le dimensioni dei ponti, le quote delle rive e l’allineamento esatto delle sponde. Il tratto occidentale fu interrato nel 1807 e la pianta aggiornata fino al 1846 indica la via come Strada Eugenia.')),
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' },
+  },
 }
 
 for (const number of [1, 2, 3]) {

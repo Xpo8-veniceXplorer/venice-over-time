@@ -4,6 +4,7 @@ import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json'
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
+import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
@@ -112,6 +113,8 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const balbi = balbiEvidenceFor(eraId, id)
+  if (balbi) return balbi
   if (eraId === 'c1729' && id === marketRange.id) {
     const { label, grades, sourceIds, note, attributes } = marketRange
     const record = entry(id, 'san-polo', 'present', label,
@@ -289,6 +292,11 @@ export const productionAreas = {
 }
 
 const datedCoverageGaps = {
+  'castello/c1729': {
+    note: bi('Ughi shows a working waterfront along today’s Riva dei Sette Martiri. Carlevarijs depicts San Nicolò di Castello and neighbouring fronts in 1703. The exact bank, former church and shipyard footprints, eaves, roofs and colours remain unresolved. The ordinary volumes are provisional.',
+      'Ughi mostra una riva di lavoro lungo l’odierna Riva dei Sette Martiri. Nel 1703 Carlevarijs raffigura San Nicolò di Castello e gli edifici adiacenti. Restano da verificare il tracciato della riva, le sagome della chiesa scomparsa e degli squeri, le gronde, le coperture e i colori. I volumi dell’edilizia comune sono provvisori.'),
+    sources: ['c1729', 'castello-carlevarijs-san-nicolo', 'cadastre-1808'],
+  },
   'cannaregio/today': {
     note: bi('Near Capuzzine, the survey polygons for CTRN 2829697 and 2829702 cross the mapped centerline of Calle Squero. Their alignment and whether the mapped outlines represent walls at ground level or overhangs remain uncertain. The atlas retains the existing massing there.',
       'Presso le Capuzzine, le sagome CTRN 2829697 e 2829702 attraversano l’asse cartografato di Calle Squero. Restano incerti l’allineamento e la distinzione tra muri a terra e aggetti. In quel tratto l’atlante conserva i volumi esistenti.'),
@@ -330,6 +338,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
+    if (areaId === 'dorsoduro' && eraId === 'c1729') activeVolumes.push(balbiId)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
     if (areaId === 'castello' && eraId === sanLorenzo1500.edition) activeVolumes.push(sanLorenzo1500.id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []

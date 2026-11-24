@@ -1,6 +1,7 @@
 import { evidenceGrade } from './city-evidence.js'
 import { landmarkDefinitions } from './city-landmarks.js'
 import { createEngravingLayer as engraveLandmarks } from './engraving.js'
+import { balbiFrontageFor } from './balbi-frontage.js'
 import { appearanceFor } from './period-materials.js'
 import { attachOrdinaryFacades } from './ordinary-facades.js'
 import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
@@ -12,6 +13,8 @@ export { cityStyle } from './city-style.js'
 
 export function createEngravingLayer({ eraId, grade, onBusy }) {
   const landmarks = landmarkDefinitions(eraId).map(model => ({ ...model, pickable: true }))
+  const balbi = grade ? undefined : balbiFrontageFor(eraId)
+  if (balbi) landmarks.push(balbi)
   return engraveLandmarks(landmarks,
     grade ? id => evidenceGrade(eraId, id, grade) : undefined, eraId,
     grade ? undefined : (map, scene, origin, scale) => {
