@@ -1,0 +1,113 @@
+{
+  "area": "san-polo",
+  "edition": "c1200",
+  "key": "san-polo/c1200",
+  "status": "corrections-required",
+  "reviewer": "Independent visual and picking reviewer (Codex)",
+  "date": "2026-11-24",
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "reviewedCandidatePatchSha256": "52f47c21ff995e3d3bc2e2be5efdb646c5eae0c2075b59ad1087922ae6fed31d",
+  "note": {
+    "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Rialto market and San Polo groups. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
+    "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione dei gruppi originali di Rialto e San Polo. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+  },
+  "scope": "Independent local desktop browser and source replay. Reviewer attestation, without new archival or human specialist review.",
+  "verdicts": {
+    "schematicPreview": "approved supported material or grade subset only",
+    "fullProduction": "not cleared"
+  },
+  "accepted": {
+    "medieval-rialto-market-early": {
+      "footprint": "D",
+      "date": "D"
+    },
+    "medieval-san-polo-early": {
+      "footprint": "D",
+      "date": "D"
+    }
+  },
+  "trustedPicks": [
+    {
+      "id": "medieval-rialto-market-early",
+      "locale": "en",
+      "note": "Deeds describe small stationes and wooden stalls around the old ruga. Low, dispersed timber and mixed construction is represented by short volumes.",
+      "grades": [
+        "C",
+        "D",
+        "C",
+        "C",
+        "C",
+        "D"
+      ],
+      "sourceIds": [
+        "med-dorigo",
+        "med-niero",
+        "med-modern-map"
+      ]
+    },
+    {
+      "id": "medieval-rialto-market-early",
+      "locale": "it",
+      "note": "Gli atti descrivono piccole stationes e banchi di legno attorno alla ruga vecchia. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista.",
+      "grades": [
+        "C",
+        "D",
+        "C",
+        "C",
+        "C",
+        "D"
+      ],
+      "sourceIds": [
+        "med-dorigo",
+        "med-niero",
+        "med-modern-map"
+      ]
+    },
+    {
+      "id": "medieval-san-polo-early",
+      "locale": "en",
+      "note": "The 1121 San Tomà deed includes a house, a well, an oven and a fishpond. This is a parish-scale impression. Low, dispersed timber and mixed construction is represented by short volumes.",
+      "grades": [
+        "C",
+        "D",
+        "C",
+        "C",
+        "C",
+        "D"
+      ],
+      "sourceIds": [
+        "med-dorigo",
+        "med-niero",
+        "med-modern-map"
+      ]
+    },
+    {
+      "id": "medieval-san-polo-early",
+      "locale": "it",
+      "note": "L’atto del 1121 di San Tomà comprende una casa, un pozzo, un forno e una peschiera. La rappresentazione è a scala di contrada. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista.",
+      "grades": [
+        "C",
+        "D",
+        "C",
+        "C",
+        "C",
+        "D"
+      ],
+      "sourceIds": [
+        "med-dorigo",
+        "med-niero",
+        "med-modern-map"
+      ]
+    }
+  ],
+  "pixelComparisons": [],
+  "signature": {
+    "reviewer": "Independent visual and picking reviewer (Codex)",
+    "date": "2026-11-24",
+    "method": "Pinned baseline and isolated approved-patch replay with exact source and local Chrome checks"
+  },
+  "reviewWorkpaperFiles": [
+    "picking-results.json",
+    "picks.mjs"
+  ]
+}

@@ -1122,7 +1122,7 @@
         "height": 4,
         "label": {"en": "Rialto market rows", "it": "File di botteghe a Rialto"},
         "note": {"en": "Deeds describe small stationes and wooden stalls around the old ruga. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Gli atti descrivono piccole stationes e banchi di legno attorno alla ruga vecchia. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-rialto-market",
         "material": "timber"
@@ -1154,7 +1154,7 @@
         "height": 6.5,
         "label": {"en": "Rialto market rows", "it": "File di botteghe a Rialto"},
         "note": {"en": "Larger covered rows represent the market’s documented consolidation. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "File coperte più ampie rappresentano il consolidamento documentato del mercato. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-rialto-market",
         "material": "brick"
@@ -1186,7 +1186,7 @@
         "height": 4,
         "label": {"en": "San Polo parish blocks", "it": "Isolati parrocchiali di San Polo"},
         "note": {"en": "The 1121 San Tomà deed includes a house, a well, an oven and a fishpond. This is a parish-scale impression. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "L’atto del 1121 di San Tomà comprende una casa, un pozzo, un forno e una peschiera. La rappresentazione è a scala di contrada. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-polo",
         "material": "timber"
@@ -1224,7 +1224,7 @@
         "height": 6.5,
         "label": {"en": "San Polo parish blocks", "it": "Isolati parrocchiali di San Polo"},
         "note": {"en": "The thirteenth- and fourteenth-century housing record supports grouping shorter properties into denser rows. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "La documentazione edilizia del Duecento e del Trecento consente di rappresentare le proprietà minori in file più dense. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-polo",
         "material": "brick"
@@ -1441,7 +1441,7 @@
         "height": 4,
         "label": {"en": "Luprio and San Giacomo blocks", "it": "Isolati di Luprio e San Giacomo"},
         "note": {"en": "Luprio developed from cultivated settlements. Low groups locate the San Giacomo parish core. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Luprio si sviluppò da insediamenti agricoli. I gruppi bassi localizzano il nucleo della contrada di San Giacomo. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce",
         "material": "timber"
@@ -1476,7 +1476,7 @@
         "height": 6.5,
         "label": {"en": "Luprio and San Giacomo blocks", "it": "Isolati di Luprio e San Giacomo"},
         "note": {"en": "The parish church was rebuilt in 1225. The nearby low ground remained an uneven limit on the housing. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "La chiesa parrocchiale fu ricostruita nel 1225. Le bassure vicine continuarono a condizionare l’espansione delle case. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce",
         "material": "brick"

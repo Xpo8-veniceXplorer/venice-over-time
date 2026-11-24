@@ -14,6 +14,7 @@ const palette = {
   wood: 0xad9274,
   iron: 0x655a4a,
   bronze: 0x575c4f,
+  gilt: 0xb49a58,
   ink: 0x40372d,
 }
 

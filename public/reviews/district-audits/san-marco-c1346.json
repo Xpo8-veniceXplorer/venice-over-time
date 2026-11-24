@@ -1,0 +1,181 @@
+{
+  "area": "san-marco",
+  "edition": "c1346",
+  "key": "san-marco/c1346",
+  "status": "corrections-required",
+  "reviewer": "Independent visual and picking reviewer (Codex)",
+  "date": "2026-11-24",
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "reviewedCandidatePatchSha256": "52f47c21ff995e3d3bc2e2be5efdb646c5eae0c2075b59ad1087922ae6fed31d",
+  "note": {
+    "en": "The gilt copper spire is readable in three tower views. Four horses are visible on the close west front; the Sant’Alipio depiction supports their appearance, and their exact mounting remains inferred. Appearance inspection preserves the grade palette. Spire hue, profile and total height remain inferred. The proposed square boundaries remain outside the accepted subset.",
+    "it": "La cuspide rivestita di rame dorato è leggibile in tre vedute del campanile. Quattro cavalli sono visibili nel dettaglio della facciata occidentale; il mosaico di Sant’Alipio ne sostiene l’aspetto, mentre il montaggio preciso rimane dedotto. La modalità di verifica dell’aspetto conserva i colori dei gradi. Tonalità, profilo e altezza complessiva della cuspide rimangono dedotti. I limiti proposti della piazza restano esclusi dal sottoinsieme accettato."
+  },
+  "scope": "Independent local desktop browser and source replay. Reviewer attestation, without new archival or human specialist review.",
+  "verdicts": {
+    "schematicPreview": "approved supported material or grade subset only",
+    "fullProduction": "not cleared"
+  },
+  "accepted": [
+    {
+      "era": "c1346",
+      "id": "ducal-basilica-west-marble",
+      "overview": false,
+      "old": "landmark-iron",
+      "new": "landmark-gilt",
+      "count": 5328
+    },
+    {
+      "era": "c1346",
+      "id": "ducal-campanile",
+      "overview": false,
+      "old": "landmark-wood",
+      "new": "landmark-gilt",
+      "count": 48
+    },
+    {
+      "era": "c1346",
+      "id": "ducal-campanile",
+      "overview": true,
+      "old": "landmark-wood",
+      "new": "landmark-gilt",
+      "count": 48
+    }
+  ],
+  "trustedPicks": [
+    {
+      "id": "ducal-campanile",
+      "locale": "en",
+      "note": "The Procuratoria records a rise to 60 m in 1148–1156 before the belfry and gilt copper-clad spire of 1156–1172. The rebuilt tower’s 12 m square supplies the shaft width. The medieval spire profile and total height are inferred.",
+      "grades": [
+        "A",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B"
+      ],
+      "sourceIds": [
+        "campanile",
+        "ctrn",
+        "reuwich"
+      ]
+    },
+    {
+      "id": "ducal-campanile",
+      "locale": "it",
+      "note": "La Procuratoria registra un innalzamento a 60 m nel 1148–1156 prima della cella e della cuspide in legno rivestita di rame dorato del 1156–1172. La pianta quadrata di 12 m del campanile ricostruito fornisce la larghezza della canna. Profilo della cuspide e altezza totale medievale sono dedotti.",
+      "grades": [
+        "A",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B"
+      ],
+      "sourceIds": [
+        "campanile",
+        "ctrn",
+        "reuwich"
+      ]
+    }
+  ],
+  "pixelComparisons": [
+    {
+      "key": "c1346/basilica/62/normal",
+      "changed": 11913,
+      "bounds": [
+        677,
+        70,
+        992,
+        377
+      ]
+    },
+    {
+      "key": "c1346/basilica/62/appearance",
+      "changed": 0,
+      "bounds": null
+    },
+    {
+      "key": "c1346/basilica/125/normal",
+      "changed": 3616,
+      "bounds": [
+        816,
+        1,
+        1238,
+        347
+      ]
+    },
+    {
+      "key": "c1346/basilica/125/appearance",
+      "changed": 0,
+      "bounds": null
+    },
+    {
+      "key": "c1346/basilica/242/normal",
+      "changed": 0,
+      "bounds": null
+    },
+    {
+      "key": "c1346/basilica/242/appearance",
+      "changed": 0,
+      "bounds": null
+    },
+    {
+      "key": "c1346/tower/20/normal",
+      "changed": 2292,
+      "bounds": [
+        690,
+        101,
+        758,
+        211
+      ]
+    },
+    {
+      "key": "c1346/tower/20/appearance",
+      "changed": 0,
+      "bounds": null
+    },
+    {
+      "key": "c1346/tower/135/normal",
+      "changed": 2330,
+      "bounds": [
+        534,
+        101,
+        748,
+        351
+      ]
+    },
+    {
+      "key": "c1346/tower/135/appearance",
+      "changed": 0,
+      "bounds": null
+    },
+    {
+      "key": "c1346/tower/255/normal",
+      "changed": 2000,
+      "bounds": [
+        699,
+        101,
+        741,
+        168
+      ]
+    },
+    {
+      "key": "c1346/tower/255/appearance",
+      "changed": 0,
+      "bounds": null
+    }
+  ],
+  "signature": {
+    "reviewer": "Independent visual and picking reviewer (Codex)",
+    "date": "2026-11-24",
+    "method": "Pinned baseline and isolated approved-patch replay with exact source and local Chrome checks"
+  },
+  "reviewWorkpaperFiles": [
+    "architecture-results.json",
+    "pixel-comparison.json",
+    "mesh-results.json",
+    "picking-results.json"
+  ]
+}

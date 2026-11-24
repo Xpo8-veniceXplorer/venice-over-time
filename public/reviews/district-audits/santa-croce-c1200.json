@@ -1,0 +1,75 @@
+{
+  "area": "santa-croce",
+  "edition": "c1200",
+  "key": "santa-croce/c1200",
+  "status": "corrections-required",
+  "reviewer": "Independent visual and picking reviewer (Codex)",
+  "date": "2026-11-24",
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "reviewedCandidatePatchSha256": "52f47c21ff995e3d3bc2e2be5efdb646c5eae0c2075b59ad1087922ae6fed31d",
+  "note": {
+    "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Santa Croce parish group. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
+    "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione del gruppo parrocchiale originale di Santa Croce. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+  },
+  "scope": "Independent local desktop browser and source replay. Reviewer attestation, without new archival or human specialist review.",
+  "verdicts": {
+    "schematicPreview": "approved supported material or grade subset only",
+    "fullProduction": "not cleared"
+  },
+  "accepted": {
+    "medieval-santa-croce-early": {
+      "footprint": "D",
+      "date": "D"
+    }
+  },
+  "trustedPicks": [
+    {
+      "id": "medieval-santa-croce-early",
+      "locale": "en",
+      "note": "Luprio developed from cultivated settlements. Low groups locate the San Giacomo parish core. Low, dispersed timber and mixed construction is represented by short volumes.",
+      "grades": [
+        "C",
+        "D",
+        "C",
+        "C",
+        "C",
+        "D"
+      ],
+      "sourceIds": [
+        "med-dorigo",
+        "med-niero",
+        "med-giacomo",
+        "med-modern-map"
+      ]
+    },
+    {
+      "id": "medieval-santa-croce-early",
+      "locale": "it",
+      "note": "Luprio si sviluppò da insediamenti agricoli. I gruppi bassi localizzano il nucleo della contrada di San Giacomo. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista.",
+      "grades": [
+        "C",
+        "D",
+        "C",
+        "C",
+        "C",
+        "D"
+      ],
+      "sourceIds": [
+        "med-dorigo",
+        "med-niero",
+        "med-giacomo",
+        "med-modern-map"
+      ]
+    }
+  ],
+  "pixelComparisons": [],
+  "signature": {
+    "reviewer": "Independent visual and picking reviewer (Codex)",
+    "date": "2026-11-24",
+    "method": "Pinned baseline and isolated approved-patch replay with exact source and local Chrome checks"
+  },
+  "reviewWorkpaperFiles": [
+    "picking-results.json",
+    "picks.mjs"
+  ]
+}
