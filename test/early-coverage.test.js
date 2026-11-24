@@ -228,6 +228,7 @@ const audit = fileURLToPath(new URL('../scripts/evidence-audit.mjs', import.meta
 function runAudit(args, input) {
   return JSON.parse(execFileSync(process.execPath, [audit, ...args], {
     input: input === undefined ? undefined : JSON.stringify(input), encoding: 'utf8', stdio: 'pipe',
+    maxBuffer: 4 * 1024 * 1024,
   }))
 }
 
