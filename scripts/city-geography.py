@@ -503,9 +503,14 @@ def fenice_gable():
 
 
 def fenice_fire():
-    # The auditorium and stage tower were awaiting reconstruction in September
-    # 1997. Use the modern OSM-derived outlines to locate them on the ground.
-    damaged = {'osm-1388013470-5134baa0d6344681', 'osm-8134516540-da53e793ec184949'}
+    # September 1997: the auditorium, stage tower and audited Apollinee roof
+    # proxy show finished forms. Use their modern outlines to locate the
+    # damaged parts while surviving wall heights and temporary cover are open.
+    damaged = {
+        'osm-1388013470-5134baa0d6344681',  # Auditorium
+        'osm-8134516540-da53e793ec184949',  # Stage tower
+        'osm-1388013470-c4a4dd6cefccd1fa',  # Apollinee, inner front range
+    }
     revised = []
     outlines = []
     for item in buildings:

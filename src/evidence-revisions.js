@@ -14,6 +14,12 @@ addReference('fenice-reconstruction-history', 'La Fenice · Storia', 'Fondazione
     limits: bi('Documents the 1996 fire, surviving masonry and the reconstruction chronology. The September 1997 wall heights and temporary cover remain uncertain.',
       'Documenta il rogo del 1996, le murature superstiti e la cronologia della ricostruzione. Restano incerte le altezze dei muri e le eventuali coperture provvisorie nel settembre 1997.'),
   })
+addReference('fenice-colour-orthophoto', 'Ortofoto a colori · 2000', 'MASE · Geoportale Nazionale',
+  'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities', {
+    acquisition: 'inspected',
+    limits: bi('A cover-like surface is visible over the front range in the 2000 series. Its material, local exposure day and installation date remain uncertain.',
+      'Nella serie del 2000 si vede una possibile copertura sull’avancorpo. Restano incerti il materiale, il giorno della ripresa locale e la data di posa.'),
+  })
 
 addReference('basso-opening-1846', 'Felicitazioni a Venezia per l’apertura del ponte sulla laguna', 'Biblioteca Nazionale Centrale di Firenze · ark:/13960/t8x951t4g',
   'https://archive.org/details/bub_gb_zz3e2wlZxi0C', {
@@ -89,9 +95,9 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
 export const revisions = {
   'fenice-fire-footprint': {
     ...revision('san-marco', 6, 6, 'La Fenice · Fire-damaged, awaiting reconstruction',
-      'La Fenice · Danneggiata dal rogo, in attesa di ricostruzione', ['fenice-reconstruction-history', 'today'], [], bi(
-        'The fire of 29 January 1996 severely damaged La Fenice. On 17 September 1997 the auditorium and stage tower were still awaiting reconstruction. The outline uses modern OpenStreetMap footprints to locate them. Part of the entrance range on Campo San Fantin survived. The surrounding wings and their roofs are shown schematically. The extent and height of surviving masonry and any temporary cover remain uncertain.',
-        'Il rogo del 29 gennaio 1996 danneggiò gravemente la Fenice. Il 17 settembre 1997 la sala teatrale e la torre scenica erano ancora da ricostruire. Il contorno usa le sagome attuali di OpenStreetMap per localizzarle. Parte dell’avancorpo su campo San Fantin era rimasta in piedi. Le ali circostanti e i loro tetti sono rappresentati in modo schematico. Restano incerte l’estensione e l’altezza delle murature superstiti e le eventuali coperture provvisorie.')),
+      'La Fenice · Danneggiata dal rogo, in attesa di ricostruzione', ['fenice-reconstruction-history', 'fenice-colour-orthophoto', 'today'], [], bi(
+        'The fire of 29 January 1996 severely damaged La Fenice. On 17 September 1997 the auditorium and stage tower were still awaiting reconstruction. Part of the entrance range on Campo San Fantin survived, and the finished roof over the inner Apollinee range belongs to the later reconstruction. Approximate modern OpenStreetMap footprints locate these parts of the theatre. The 2000 aerial mosaic shows a possible construction cover. Its installation date and the extent and height of surviving masonry in September 1997 remain uncertain. The other entrance and wing roofs are schematic.',
+        'Il rogo del 29 gennaio 1996 danneggiò gravemente la Fenice. Il 17 settembre 1997 la sala teatrale e la torre scenica erano ancora da ricostruire. Parte dell’avancorpo su campo San Fantin era rimasta in piedi. Il tetto definitivo del corpo più interno delle Sale Apollinee risale alla successiva ricostruzione. Le sagome attuali di OpenStreetMap localizzano approssimativamente queste parti del teatro. Nel mosaico aereo del 2000 si vede una possibile copertura di cantiere. Restano incerte la data di posa e l’estensione e l’altezza delle murature superstiti nel settembre 1997. Gli altri tetti dell’avancorpo e quelli delle ali sono schematici.')),
     grades: { position: 'B', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
   },
   'accademia-platform-connections': {

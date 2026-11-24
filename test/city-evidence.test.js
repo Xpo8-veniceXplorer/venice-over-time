@@ -101,7 +101,7 @@ test('the 1997 La Fenice footprint and place notes explain the fire damage in bo
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
   const { geometry, properties } = features.find(feature => feature.properties.id === id)
   assert.equal(geometry.type, 'MultiPolygon')
-  assert.equal(geometry.coordinates.length, 2)
+  assert.equal(geometry.coordinates.length, 3)
   assert.deepEqual(properties, { id, kind: 'fire-damaged-footprint', first: 6, last: 6 })
   const record = featureEvidence('1997', id)
   assert.equal(record.state, 'present')
@@ -111,6 +111,8 @@ test('the 1997 La Fenice footprint and place notes explain the fire damage in bo
     const card = featureCard('1997', id, locale)
     assert.match(card, locale === 'en' ? /Fire-damaged, awaiting reconstruction/ : /Danneggiata dal rogo, in attesa di ricostruzione/)
     assert.match(card, locale === 'en' ? /height of surviving masonry/ : /altezza delle murature superstiti/)
+    assert.match(card, locale === 'en' ? /Apollinee range belongs to the later reconstruction/ : /Sale Apollinee risale alla successiva ricostruzione/)
+    assert.match(card, locale === 'en' ? /possible construction cover/ : /possibile copertura di cantiere/)
     assert.match(card, /ODbL 1\.0/)
     assert.match(card, /https:\/\/www\.teatrolafenice\.it\/fondazione-teatro-la-fenice\/storia\//)
     for (const era of ['1913', '1997', 'today']) {
