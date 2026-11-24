@@ -5,6 +5,10 @@
     "timber": { "baseColor": "#8a684b", "roughness": 0.87, "metalness": 0, "firstYear": 421 },
     "wattle-and-daub": { "baseColor": "#b99a75", "roughness": 0.96, "metalness": 0, "firstYear": 421 },
     "reed-thatch": { "baseColor": "#a28a54", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
+    "straw-thatch": { "baseColor": "#aa8c57", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
+    "plastered-timber": { "baseColor": "#b4a28a", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
+    "masonry": { "baseColor": "#9b7966", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
+    "compacted-clay": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
     "shingle": { "baseColor": "#78634e", "roughness": 0.92, "metalness": 0, "firstYear": 421 },
     "reused-roman-brick": { "baseColor": "#a1654f", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "altinella-brick": { "baseColor": "#ac7054", "roughness": 0.89, "metalness": 0, "firstYear": 1100 },
@@ -18,7 +22,7 @@
     "verona-red-stone": { "baseColor": "#ab7167", "roughness": 0.68, "metalness": 0, "firstYear": 1500 },
     "regalzier": { "baseColor": "#ab6354", "roughness": 0.9, "metalness": 0, "firstYear": 1100 },
     "lime-plaster": { "baseColor": "#c8a580", "roughness": 0.89, "metalness": 0, "firstYear": 421 },
-    "cocciopesto": { "baseColor": "#bd8270", "roughness": 0.89, "metalness": 0, "firstYear": 1100 },
+    "cocciopesto": { "baseColor": "#bd8270", "roughness": 0.89, "metalness": 0, "firstYear": 700 },
     "marmorino": { "baseColor": "#ded3bc", "roughness": 0.72, "metalness": 0, "firstYear": 1473 },
     "iron": { "baseColor": "#555b59", "roughness": 0.78, "metalness": 0.6, "firstYear": 1854 },
     "patinated-bronze": { "baseColor": "#575c4f", "roughness": 0.82, "metalness": 0.55, "firstYear": 1887 },
@@ -131,13 +135,121 @@
         "it": "I resti delle case lignee di Torcello orientano la ricostruzione del tipo abitativo delle prime epoche lagunari."
       }
     },
+        "rivoalto-reclamation-materials": {
+        "kind": "excavation",
+        "title": {
+          "en": "Meadows et al., Keeping the Sea Out (2012), figs. 1–2 and 5",
+          "it": "Meadows et al., Keeping the Sea Out (2012), figg. 1–2 e 5"
+        },
+        "url": "https://doi.org/10.1017/S0033822200047251",
+        "note": {
+          "en": "Excavated timber and woven branches belong to bank works and reclamation. Their original exposed appearance is unresolved.",
+          "it": "Legno e rami intrecciati rinvenuti appartengono a opere di sponda e bonifica. Il loro aspetto originario in superficie resta ignoto."
+        }
+      },
+      "rivoalto-reclamation-chronology": {
+      "kind": "excavation",
+      "title": {
+        "en": "Meadows, Martinelli and Fozzati, early settlement chronology, supplementary models (2020 update)",
+        "it": "Meadows, Martinelli e Fozzati, cronologia dei primi insediamenti, modelli supplementari (agg. 2020)"
+      },
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "note": {
+        "en": "Radiocarbon and tree-ring models constrain the timing of excavated bank timbers and reclamation.",
+        "it": "I modelli radiocarbonici e dendrocronologici inquadrano la cronologia dei legni di sponda e delle bonifiche."
+      }
+    },
+    "lio-cottica-timber": {
+        "kind": "excavation",
+        "title": {
+          "en": "Cottica et al., Sparesera excavation (2026), pp. 201–203",
+          "it": "Cottica et al., scavo a Sparesera (2026), pp. 201–203"
+        },
+        "url": "https://iris.unive.it/handle/10278/5101855",
+        "note": {
+          "en": "The productive wing preserves evidence of oak posts. Its full extent and elevation are unknown.",
+          "it": "Nell’ala produttiva sono documentati pali di quercia. L’estensione complessiva e l’alzato restano ignoti."
+        }
+      },
+      "torcello-orseolo-phases": {
+        "kind": "study",
+        "title": {
+          "en": "Lorenzoni, The Orseolo work at Torcello (1992)",
+          "it": "Lorenzoni, Il cantiere orseoliano di Torcello (1992)"
+        },
+        "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+        "note": {
+          "en": "Lorenzoni dates the principal standing cathedral structure to the 11th century and discusses the phase of Santa Fosca.",
+          "it": "Lorenzoni data all’XI secolo la struttura principale della cattedrale attuale e discute la fase di Santa Fosca."
+        }
+      },
+      "torcello-complex-phases": {
+        "kind": "study",
+        "title": {
+          "en": "Venturi, Medieval building phases of Santa Maria Assunta (2018), pp. 6–9",
+          "it": "Venturi, Fasi edilizie medievali di Santa Maria Assunta (2018), pp. 6–9"
+        },
+        "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
+        "note": {
+          "en": "Venturi summarizes the excavated cocciopesto floor of the first church and the later medieval rebuilding. The dated exterior finishes remain unresolved.",
+          "it": "Venturi riassume i dati di scavo sul pavimento in cocciopesto della prima chiesa e sulla successiva ricostruzione medievale. Restano ignote le finiture esterne alle date rappresentate."
+        }
+      },
+    "torcello-calaon-materials": {
+        "kind": "study",
+        "title": {
+          "en": "Calaon, Le origini di Venezia (2021), pp. 12–14",
+          "it": "Calaon, Le origini di Venezia (2021), pp. 12–14"
+        },
+        "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+        "note": {
+          "en": "Calaon discusses timber houses with plastered walls and describes port warehouses with both masonry and plastered timber. The relative areas, plaster binder and colours are unknown.",
+          "it": "Calaon descrive case in legno con pareti intonacate e magazzini portuali con muratura e legno intonacato. Restano ignoti la distribuzione dei materiali, il legante dell’intonaco e le tinte."
+        }
+      },
+      "torcello-scavata-surfaces": {
+        "kind": "excavation",
+        "title": {
+          "en": "Torcello Scavata 2 (2014), §§ 2.3.2.3–5",
+          "it": "Torcello Scavata 2 (2014), §§ 2.3.2.3–5"
+        },
+        "url": "https://iris.unive.it/handle/10278/43962",
+        "note": {
+          "en": "Excavated materials and relative sequence of the quay, warehouse and domestic layers in Area 5000. The map colours and marker outlines are illustrative.",
+          "it": "Materiali di scavo e successione relativa del molo, del magazzino e degli strati abitativi nell’Area 5000. Le tinte e i contorni dei segni in pianta sono indicativi."
+        }
+      },
+      "medieval-malamocco-appearance": {
+        "kind": "study",
+        "title": {
+          "en": "Mannoni, Malamocco (1934)",
+          "it": "Mannoni, Malamocco (1934)"
+        },
+        "url": "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+        "note": {
+          "en": "The account locates the replacement settlement broadly. Individual medieval building materials remain unresolved.",
+          "it": "La voce individua a grandi linee l’abitato successivo. I materiali dei singoli edifici medievali restano ignoti."
+        }
+      },
+      "medieval-murano-appearance": {
+        "kind": "study",
+        "title": {
+          "en": "Occari, Freestone and Fenwick, Medieval glass from SS. Maria e Donato (2021), §2",
+          "it": "Occari, Freestone e Fenwick, Medieval glass from SS. Maria e Donato (2021), §2"
+        },
+        "url": "https://discovery.ucl.ac.uk/10126226/1/Occari_April_2021_SS.Maria_e_Donato_paper_reviewed.pdf",
+        "note": {
+          "en": "The basilica and excavated glass give context for settlement near the church. The ordinary dwellings’ wall and roof materials remain unknown.",
+          "it": "La basilica e i vetri rinvenuti offrono un contesto per l’insediamento presso la chiesa. Pareti e coperture delle abitazioni comuni restano ignote."
+        }
+      },
     "torcello-scavata-area-5000": {
       "kind": "excavation",
       "title": { "en": "Torcello Scavata 2, area 5000, § 2.3.2.4, p. 57", "it": "Torcello Scavata 2, area 5000, § 2.3.2.4, p. 57" },
       "url": "https://iris.unive.it/handle/10278/43962",
       "note": {
-        "en": "The report describes reused Roman brick in the exposed three-metre stretch of foundations and plinth. Its use on the reconstructed upper walls is an inference.",
-        "it": "Il rapporto descrive laterizi romani di reimpiego nei tre metri di fondazione esposti e nel plinto. L’impiego del materiale nelle pareti ricostruite è ipotetico."
+        "en": "The report describes reused Roman brick in the exposed foundation course and plinth. The bedding also contained limestone and marl. Any above-ground extent of the brickwork is inferred.",
+        "it": "Il rapporto descrive laterizi romani di reimpiego nel tratto di fondazione esposto e nel plinto. La preparazione conteneva anche calcare e marna. L’estensione in alzato dei laterizi è ipotetica."
       },
       "scope": { "buildingId": "torcello-port-warehouse-footing", "eraIds": ["c540"], "fields": ["wall"] }
     },
@@ -146,8 +258,8 @@
       "title": { "en": "Cottica, Calaon et al., Lio Piccolo, Sparesera excavation (2026), pp. 193–205", "it": "Cottica, Calaon et al., Lio Piccolo, scavo a Sparesera (2026), pp. 193–205" },
       "url": "https://iris.unive.it/handle/10278/5101855",
       "note": {
-        "en": "Excavators measured two walls built with reused brick. The grade applies to material at the excavated walls.",
-        "it": "Gli archeologi hanno misurato due muri in laterizi di reimpiego. Il grado si riferisce al materiale nei muri scavati."
+        "en": "Page 203 describes two measured wall foundations, interpreted as the bounds of an open courtyard. Page 202 documents reused brick in a separate wall from the earlier warehouse phase.",
+        "it": "A p. 203 si descrivono due fondazioni rilevate, interpretate come limiti di un cortile aperto. A p. 202 si documentano laterizi di reimpiego in un altro muro della precedente fase del magazzino."
       },
       "scope": { "buildingId": "lio-piccolo-brick-courtyard", "eraIds": ["c540"], "fields": ["wall"] }
     },
@@ -556,6 +668,309 @@
     }
   },
   "overrides": {
+        "ca-foscari-reclamation": [
+        {
+          "eraIds": [
+            "c700"
+          ],
+          "surface": {
+            "value": "timber",
+            "grade": "C",
+            "sourceIds": [
+              "rivoalto-reclamation-materials"
+            ],
+            "note": {
+              "en": "The tint indicates timber recorded in the reclamation sequence. The feature locates ground works with unresolved extent and condition around 700.",
+              "it": "La tinta indica il legno documentato nella sequenza di bonifica. Il segno localizza opere di consolidamento di estensione e stato incerti intorno al 700."
+            }
+          }
+        }
+      ],
+      "malibran-reclamation": [
+        {
+          "eraIds": [
+            "c700"
+          ],
+          "surface": {
+            "value": "timber",
+            "grade": "C",
+            "sourceIds": [
+              "rivoalto-reclamation-chronology"
+            ],
+            "note": {
+              "en": "The tint indicates timber recorded in the reclamation sequence. The feature locates ground works with unresolved extent and condition around 700.",
+              "it": "La tinta indica il legno documentato nella sequenza di bonifica. Il segno localizza opere di consolidamento di estensione e stato incerti intorno al 700."
+            }
+          }
+        }
+      ],
+      "ex-cinema-reclamation": [
+        {
+          "eraIds": [
+            "c700"
+          ],
+          "surface": {
+            "value": "timber",
+            "grade": "C",
+            "sourceIds": [
+              "rivoalto-reclamation-chronology"
+            ],
+            "note": {
+              "en": "The tint indicates timber recorded in the reclamation sequence. The feature locates ground works with unresolved extent and condition around 700.",
+              "it": "La tinta indica il legno documentato nella sequenza di bonifica. Il segno localizza opere di consolidamento di estensione e stato incerti intorno al 700."
+            }
+          }
+        }
+      ],
+      "san-lorenzo-reclamation": [
+        {
+          "eraIds": [
+            "c700"
+          ],
+          "surface": {
+            "value": "timber",
+            "grade": "C",
+            "sourceIds": [
+              "rivoalto-reclamation-chronology"
+            ],
+            "note": {
+              "en": "The tint indicates timber recorded in the reclamation sequence. The feature locates ground works with unresolved extent and condition around 700.",
+              "it": "La tinta indica il legno documentato nella sequenza di bonifica. Il segno localizza opere di consolidamento di estensione e stato incerti intorno al 700."
+            }
+          }
+        }
+      ],
+      "torcello-cathedral-orseolo": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "masonry",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-orseolo-phases",
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.",
+              "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "torcello-orseolo-phases",
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The original roof form and covering are unresolved in this reconstruction.",
+              "it": "Forma e materiale della copertura originaria restano ignoti in questa ricostruzione."
+            }
+          }
+        }
+      ],
+      "torcello-campanile": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "masonry",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.",
+              "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The original roof form and covering are unresolved in this reconstruction.",
+              "it": "Forma e materiale della copertura originaria restano ignoti in questa ricostruzione."
+            }
+          }
+        }
+      ],
+      "torcello-santa-fosca": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "masonry",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-orseolo-phases",
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The mass uses masonry as an inference from the standing medieval complex. The fabric, finish and colour of individual walls at this date remain unresolved.",
+              "it": "Il volume usa la muratura per confronto con il complesso medievale conservato. Restano ignoti tessitura, finitura e tinta delle singole pareti alla data rappresentata."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "torcello-orseolo-phases",
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The original roof form and covering are unresolved in this reconstruction.",
+              "it": "Forma e materiale della copertura originaria restano ignoti in questa ricostruzione."
+            }
+          }
+        }
+      ],
+    "lio-piccolo-timber-building": [
+        {
+          "eraIds": [
+            "421"
+          ],
+          "surface": {
+            "value": "timber",
+            "grade": "C",
+            "sourceIds": [
+              "lio-cottica-timber"
+            ],
+            "note": {
+              "en": "The tint refers to oak posts found in the productive wing. Their survival around 421 and the walls and roof of the wing remain uncertain.",
+              "it": "La tinta rimanda ai pali di quercia rinvenuti nell’ala produttiva. Restano incerti la loro presenza intorno al 421, le pareti e il tetto dell’ala."
+            }
+          }
+        }
+      ],
+      "torcello-canal-housing-evidence": [
+        {
+          "eraIds": [
+            "c700"
+          ],
+          "surface": {
+            "value": "compacted-clay",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-scavata-surfaces"
+            ],
+            "note": {
+              "en": "The tint refers to clay layers beneath domestic surfaces. The transition from warehouse to houses around 700 is uncertain.",
+              "it": "La tinta rimanda agli strati di argilla sotto i piani abitativi. La transizione da magazzino ad abitazioni intorno al 700 resta incerta."
+            }
+          }
+        }
+      ],
+      "torcello-cathedral-first": [
+        {
+          "eraIds": [
+            "c700",
+            "c840"
+          ],
+          "surface": {
+            "value": "cocciopesto",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The tint represents excavated flooring within an indicative envelope. The early church’s plan, exterior and roof remain unresolved.",
+              "it": "La tinta rappresenta il pavimento rinvenuto, entro un perimetro indicativo. Pianta, prospetti e copertura della prima chiesa restano ignoti."
+            }
+          }
+        }
+      ],
+      "medieval-murano-donato-blocks": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "The blocks indicate settlement. The wall fabric and its colour are unknown.",
+              "it": "I volumi indicano l’abitato. Il materiale e la tinta delle pareti restano ignoti."
+            }
+          },
+          "colour": {
+            "value": "#8b8277",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "Neutral display colour.",
+              "it": "Tinta neutra di rappresentazione."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "The roof form and its covering are unknown.",
+              "it": "Forma e materiale della copertura restano ignoti."
+            }
+          }
+        }
+      ],
+      "medieval-new-malamocco-blocks": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-malamocco-appearance"
+            ],
+            "note": {
+              "en": "The blocks indicate settlement. The wall fabric and its colour are unknown.",
+              "it": "I volumi indicano l’abitato. Il materiale e la tinta delle pareti restano ignoti."
+            }
+          },
+          "colour": {
+            "value": "#8b8277",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-malamocco-appearance"
+            ],
+            "note": {
+              "en": "Neutral display colour.",
+              "it": "Tinta neutra di rappresentazione."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-malamocco-appearance"
+            ],
+            "note": {
+              "en": "The roof form and its covering are unknown.",
+              "it": "Forma e materiale della copertura restano ignoti."
+            }
+          }
+        }
+      ],
     "medieval-san-gregorio-canal-house": [{
       "eraIds": ["c1346"],
       "wall": {"value": "timber", "grade": "C", "sourceIds": ["niero-san-gregorio-housing"]},
@@ -598,14 +1013,52 @@
     "torcello-port-warehouse": [
       {
         "eraIds": ["c540"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] },
+          "upperWall": {
+            "value": "plastered-timber",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-calaon-materials"
+            ],
+            "note": {
+              "en": "Calaon describes mixed masonry and plastered timber in the port warehouses. The model divides the existing volume into two bands. Their heights, distribution and colours are illustrative.",
+              "it": "Calaon descrive muratura e legno intonacato nei magazzini portuali. Il modello divide il volume esistente in due fasce. Quote, distribuzione e tinte sono indicative."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "torcello-scavata-surfaces"
+            ],
+            "note": {
+              "en": "The roof form and covering are unresolved. The flat cap closes the schematic volume.",
+              "it": "Forma e materiale della copertura restano ignoti. La superficie piana chiude il volume schematico."
+            }
+          },
+        "wall": {
+          "value": "reused-roman-brick",
+          "grade": "C",
+          "sourceIds": ["torcello-scavata-surfaces", "torcello-calaon-materials"],
+          "note": {
+            "en": "The lower band carries the excavated foundation course and plinth material into a schematic elevation. The extent and height of any above-ground brickwork remain uncertain.",
+            "it": "La fascia inferiore estende a un alzato schematico il materiale rinvenuto nella fondazione e nel plinto. Estensione e altezza dei laterizi in alzato restano incerte."
+          }
+        },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] }
       }
     ],
     "lio-piccolo-brick-courtyard": [
       {
         "eraIds": ["c540"],
-        "wall": { "value": "reused-roman-brick", "grade": "A", "sourceIds": ["lio-cottica-2026"] },
+        "wall": {
+          "value": "unspecified",
+          "grade": "D",
+          "sourceIds": ["lio-cottica-2026"],
+          "note": {
+            "en": "The published measurements identify the courtyard foundations. The reused-brick wall described in the report belongs to the earlier warehouse phase.",
+            "it": "Le misure pubblicate riguardano le fondazioni del cortile. Il muro in laterizi di reimpiego descritto nella relazione appartiene alla precedente fase del magazzino."
+          }
+        },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["lio-cottica-2026"] }
       }
     ],
@@ -617,8 +1070,19 @@
     ],
     "torcello-canal-timber-houses": [
       {
-        "eraIds": ["c700", "c840"],
-        "wall": { "value": "timber", "grade": "C", "sourceIds": ["torcello-scavata-area-5000"] }
+        "eraIds": ["c840"],
+          "surface": {
+            "value": "compacted-clay",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-scavata-surfaces", "torcello-calaon-materials", "period-appearance-plan"
+            ],
+            "note": {
+              "en": "The tint represents the excavated beaten-clay floor. Plastered timber walls and roofs of thatch or shingles are comparisons for lagoon houses. The thatch plant is unverified. The wall elevation and roof of this excavated house remain unknown.",
+              "it": "La tinta rappresenta il pavimento in argilla battuta rinvenuto. Pareti lignee intonacate e coperture vegetali o in scandole sono confronti per le case lagunari. La specie vegetale resta ignota. Alzato e copertura della casa scavata restano ignoti."
+            }
+          },
+        "wall": { "value": "timber", "grade": "C", "sourceIds": ["torcello-scavata-surfaces"] }
       }
     ],
     "altinum-episcopal-church": [

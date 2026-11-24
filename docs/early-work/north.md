@@ -6,7 +6,7 @@ The [northern lagoon packet](../../data/early-north.json) supplies 30 features f
 | --- | --- | --- | --- | --- | --- | --- |
 | Altinum | Roman overview markers and possible episcopal church site | Roman overview markers, schematic episcopal hall and late occupation at Campo Rialto | Former episcopal church site | Geographic locator | — | — |
 | Torcello | Late Roman activity area | Warehouse, quay and small timber dwellings | Quay and early timber house locators, early church floor and tentative baptistery | One canal house floor and hearth, early church floor and baptistery | Rebuilt cathedral, baptistery, campanile and Santa Fosca | Same cathedral group |
-| Lio Piccolo | Timber foundation at Sparesera | Reused-brick courtyard walls | — | — | — | — |
+| Lio Piccolo | Timber foundation at Sparesera | Foundations of an inferred open courtyard | — | — | — | — |
 | San Lorenzo di Ammiana | Possible villa site | Reclamation | Earlier burial evidence | Geographic locator during gap in excavated levels | Benedictine nunnery site | Benedictine nunnery site |
 | San Francesco del Deserto | North-bank palisade site | North-bank palisade site, survival uncertain | — | — | — | Franciscan chapel site |
 

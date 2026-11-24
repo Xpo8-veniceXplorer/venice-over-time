@@ -188,7 +188,7 @@ test('excavated material and inferred colour are independently inspectable', () 
     return createExpression(layer.paint[layer.type + '-color']).value.evaluate({ zoom: 17 }, { type: 3, properties })
   }
   const excavatedWalls = 'lio-piccolo-brick-courtyard'
-  assert.equal(evaluate('c540', 'material', excavatedWalls), gradeColors.A)
+  assert.equal(evaluate('c540', 'material', excavatedWalls), gradeColors.D)
   assert.equal(evaluate('c540', 'colour', excavatedWalls), gradeColors.C)
   assert.equal(evaluate('c540', 'roof', excavatedWalls), gradeColors.D)
   const warehouse = 'torcello-port-warehouse'

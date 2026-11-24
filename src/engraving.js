@@ -102,12 +102,13 @@ function extrusionBeforeRoof(feature, hit, localToMercator) {
 }
 
 /**
- * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
+ * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean,
+ *   checkExtrusions?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
  * @param {((id: string, tone: string) => keyof typeof gradeColors) | undefined} gradeFor
  * @param {string} eraId
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
  * @returns {import('maplibre-gl').CustomLayerInterface & {
- *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement): string | undefined,
+ *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature): object | undefined
  * }}
  */
@@ -118,7 +119,7 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
   camera.matrixWorldAutoUpdate = false
   const localToMercator = new THREE.Matrix4()
   const mapProjection = new THREE.Matrix4()
-  /** @type {Map<THREE.Object3D, string>} */
+  /** @type {Map<THREE.Object3D, {id: string, checkExtrusions?: boolean}>} */
   const pickableMeshes = new Map()
   /** @type {THREE.WebGLRenderer | undefined} */
   let renderer
@@ -154,7 +155,7 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
       // Model space is east/north/up, whereas Mercator y increases southward.
       localToMercator.makeScale(scale, -scale, scale)
       localToMercator.setPosition(origin.x, origin.y, 0)
-      function buildLandmark({ id, coordinate, bearing, pickable = false, build }, overview) {
+      function buildLandmark({ id, coordinate, bearing, pickable = false, checkExtrusions = false, build }, overview) {
         const model = build(overview)
         const anchor = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
         model.position.set((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale, 0)
@@ -167,7 +168,7 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
           if (part instanceof THREE.Mesh) meshes.push(part)
         })
         for (const mesh of meshes) {
-          if (pickable) pickableMeshes.set(mesh, id)
+          if (pickable) pickableMeshes.set(mesh, { id, checkExtrusions })
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
             if (material instanceof THREE.MeshStandardMaterial) {
@@ -223,10 +224,14 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
       renderer.render(scene, camera)
       hasRendered = true
     },
-    pickLandmark(point, canvas) {
+    pickLandmark(point, canvas, foreground = []) {
       if (!pickableMeshes.size) return
       const hit = pick(point, canvas, part => pickableMeshes.has(part))
-      return hit && pickableMeshes.get(hit.object)
+      if (!hit) return
+      const { id, checkExtrusions } = pickableMeshes.get(hit.object)
+      if (checkExtrusions && foreground.some(feature => feature.properties.id !== id &&
+          extrusionBeforeRoof(feature, hit, localToMercator))) return
+      return id
     },
     pickOrdinaryRoof(point, canvas, foreground) {
       if (gradeFor || !['1913', '1997'].includes(eraId)) return

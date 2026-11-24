@@ -205,13 +205,14 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
       const evidence = markup.split('<details data-appearance-evidence>')[1]
       return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
     }
-    assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, colour])
+    assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, roof, colour,
+      locale === 'it' ? 'Materiale dell’alzato superiore' : 'Upper wall material'])
     assert.deepEqual(fields('torcello-north-timber-houses', 'c540'), [wall, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
     assert.deepEqual(fields('ducal-basilica', 'c1346'), [wall, trim, roof, colour])
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1346'), [wall, trim, colour])
     assert.deepEqual(fields('ducal-first-forlati', 'c840', 'dorigo'), [])
-    assert.deepEqual(fields('lio-piccolo-brick-courtyard', 'c540'), [])
+    assert.deepEqual(fields('lio-piccolo-brick-courtyard', 'c540'), [wall])
     assert.deepEqual(fields('ducal-gothic-basin-works', 'c1346'), [])
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1200'), [])
   }

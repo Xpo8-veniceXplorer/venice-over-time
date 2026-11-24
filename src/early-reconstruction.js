@@ -1,4 +1,6 @@
 import maplibregl from 'maplibre-gl'
+import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2 } from 'three'
+import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlySiteFeatures } from './early-sites.js'
@@ -71,19 +73,76 @@ export function earlyDorsoduroRoofs(features) {
   })
 }
 
-export function createEngravingLayer({ eraId, grade, reading, arcades = '' }) {
+/**
+ * @param {string} eraId
+ * @param {ReturnType<typeof earlySiteFeatures>['features']} features
+ * @param {string} water
+ * @returns {(ReturnType<typeof earlyAltinumLandmarks>[number] & {checkExtrusions: boolean})[]}
+ */
+export function earlyOrdinaryRoofs(eraId, features, water = 'working') {
+  return features.flatMap(({ geometry, properties }) => {
+    const { id, height } = properties
+    const sample = ordinaryEarlyRoof(eraId, id)
+    if (!sample || (water === 'high' && sample.marshAtHigh) || geometry.type !== 'MultiPolygon') return []
+    const rings = geometry.coordinates[sample.part]
+    if (rings?.length !== 1 || rings[0].length !== 5) return []
+
+    const corners = rings[0].slice(0, 4).map(([lng, lat]) => maplibregl.MercatorCoordinate.fromLngLat([lng, lat]))
+    const centre = new maplibregl.MercatorCoordinate(
+      (corners[0].x + corners[2].x) / 2, (corners[0].y + corners[2].y) / 2, 0)
+    const scale = centre.meterInMercatorCoordinateUnits()
+    const points = corners.map(point => new Vector2((point.x - centre.x) / scale, (centre.y - point.y) / scale))
+    if (ShapeUtils.isClockWise(points)) points.reverse()
+    if (points[0].distanceTo(points[1]) > points[0].distanceTo(points[3])) points.push(points.shift())
+    const [a, b, c, d] = points
+    const [front, back] = [a.clone().lerp(b, 0.5), c.clone().lerp(d, 0.5)]
+    const rise = Math.min(a.distanceTo(b) * 0.24, eraId === 'c1200' ? 1.8 : 2.2)
+    const surface = vertices => {
+      const positions = vertices.flatMap(point =>
+        [point.x, point.y, point === front || point === back ? height + rise : height])
+      const geometry = new BufferGeometry()
+      geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+      geometry.computeVertexNormals()
+      return geometry
+    }
+    return [{
+      id,
+      coordinate: centre.toLngLat().toArray(),
+      bearing: 0,
+      pickable: true,
+      checkExtrusions: true,
+      build(overview) {
+        const geometry = new LandmarkGeometry(overview)
+        geometry.add(surface([a, b, front, c, d, back]), 'wall')
+        geometry.add(surface([b, c, back, b, back, front, d, a, front, d, front, back]), 'roof')
+        return geometry.finish('Representative roof')
+      },
+    }]
+  })
+}
+
+export function earlySceneLandmarks(eraId, features, reading, arcades = '', water = 'working') {
+  return [
+    ...earlyDucalLandmarks(eraId, reading),
+    ...earlyAltinumLandmarks(features),
+    ...earlyDorsoduroRoofs(features),
+    ...earlyArcadeLandmarks(eraId, arcades),
+    ...earlyOrdinaryRoofs(eraId, features, water),
+  ]
+}
+
+export function createEngravingLayer({ eraId, grade, reading, arcades = '', water = 'working' }) {
   const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
-  const dorsoduroRoofs = earlyDorsoduroRoofs(features)
-  const landmarks = [
-    ...earlyDucalLandmarks(eraId, reading),
-    ...earlyAltinumLandmarks(features),
-    ...dorsoduroRoofs,
-    ...earlyArcadeLandmarks(eraId, arcades),
-  ]
+  const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
   return engraveLandmarks(landmarks, grades ? (id, tone) => {
+    if (ordinaryEarlyRoof(eraId, id) && (grade === 'material' || grade === 'colour')) {
+      if (grade === 'colour') return 'C'
+      const appearance = appearanceFor(eraId, id)
+      return tone === 'roof' ? appearance.roof.grade : appearance.wall.grade
+    }
     if (id === altinumHall && hallAppearance) {
       const member = { foundation: hallAppearance.foundation, wall: hallAppearance.wall, roof: hallAppearance.roof }[tone]
       if (member) return member.grade

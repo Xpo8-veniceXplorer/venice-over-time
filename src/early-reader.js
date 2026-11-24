@@ -289,14 +289,15 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const base = 'base' in f ? f.base : 0
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
   const arcade = eraId === 'c1200' ? arcadeRecord(id) : undefined
-  const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
+  const fields = appearanceFieldsFor(eraId, id).filter(field => {
+    if (!volume) return field === 'surface' || (id === 'lio-piccolo-brick-courtyard' && field === 'wall')
     if (arcade) return true
-    if (['wall', 'colour', 'foundation', 'foundationColour', 'floor'].includes(field)) return true
-    // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
-    if (field === 'roof') return eraId === 'c840' || id === 'ducal-basilica' || 'roofRise' in f
+    if (['wall', 'colour', 'foundation', 'foundationColour', 'floor', 'upperWall'].includes(field)) return true
+    // Recorded roof fields also describe placeholder caps and representative samples.
+    if (field === 'roof') return true
     if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
     return false
-  }) : []
+  })
   return `<section><h3>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
