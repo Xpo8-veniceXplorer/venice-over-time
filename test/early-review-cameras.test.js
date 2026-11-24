@@ -20,7 +20,7 @@ test('gallery adds the 30 early coverage rows and retains the 307 legacy photos'
   assert.equal(districts.length, 56)
   assert.deepEqual(districts.map(row => [row.area,row.photos[0].eraId]), coverageRows.map(row => [row.areaId,row.eraId]))
   assert.equal(legacy.length, 307)
-  assert.equal(legacy.length + photos.length, 384)
+  assert.equal(legacy.length + photos.length, 390)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
   assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
@@ -64,11 +64,13 @@ test('every gallery link reopens its dated camera and active place', () => {
 
 test('Altinum, Torcello and the ducal basin keep one camera across their comparison dates', () => {
   for (const [approach, eraIds] of [
-    ['altinum', ['421','c540']],
+    ['altinum', ['421','c540','c700','c840']],
+    ['torcello port', ['c700','c840']],
+    ['ammiana', ['c700','c840']],
     ['torcello', ['421','c540','c700','c840','c1200','c1346']],
     ['ducal', ['c700','c840','c1200','c1346']],
   ]) {
-    const matching = photos.filter(photo => photo.approach.split(' ')[0] === approach)
+    const matching = photos.filter(photo => photo.approach === approach || (approach === 'ducal' && photo.approach.startsWith('ducal ')))
     assert.deepEqual([...new Set(matching.map(photo => photo.eraId))], eraIds)
     for (const photo of matching) assert.deepEqual(photo.camera, matching[0].camera, photo.file)
   }
@@ -85,14 +87,22 @@ test('northern review frames follow the published sites and describe the dated e
     const places = placesForEra(row.eraId)
     assert.equal(boundary.place, 'early-ammiana')
     assert.deepEqual(boundary.camera.center, places.find(place => place.id === boundary.place).coordinate)
-    if (altinum) {
+    if (altinum && ['421', 'c540'].includes(row.eraId)) {
       assert.equal(altinum.camera.pitch, 0)
       assert.match(altinum.caption, /Seven overview markers.*approximately/)
       assert.match(altinum.caption, row.eraId === '421' ? /possible episcopal church/ : /excavated dimensions.*Campo Rialto/)
       assert.doesNotMatch(altinum.caption, /height|roof|elevation/)
       assert.deepEqual(torcello.camera.center, places.find(place => place.id === torcello.place).coordinate)
     }
-    if (row.eraId === 'c700' || row.eraId === 'c840') assert.match(torcello.caption, /church is proposed.*inscription is disputed/)
+    if (row.eraId === 'c700' || row.eraId === 'c840') {
+      assert.equal(altinum?.place, 'early-altinum')
+      assert.match(altinum.caption, row.eraId === 'c700' ? /former episcopal hall/ : /geographic pin/)
+      assert.match(torcello.caption, /church floor.*baptistery/)
+      const port = row.photos.find(photo => photo.approach === 'torcello port')
+      assert.equal(port?.place, 'early-torcello')
+      assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /house floor.*hearth/)
+      assert.equal(row.photos.find(photo => photo.approach === 'ammiana')?.place, 'early-ammiana')
+    }
   }
 })
 

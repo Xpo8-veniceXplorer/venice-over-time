@@ -39,7 +39,6 @@ const northernPlaceRecords = {
     '421': 'ammiana-late-roman-villa',
     c540: 'ammiana-reclamation',
     c700: 'ammiana-cemetery',
-    c840: 'ammiana-cemetery',
     c1200: 'ammiana-benedictine-site',
     c1346: 'ammiana-benedictine-site',
   },
@@ -160,7 +159,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       </div>
     </section>`
   const exact = observation.year === era.year
-  const evidenceLabel = place.type === 'future-site' ? t.early.orientationPoint : exact ? t.evidence : t.nearest
+  const northernLocator = era.id === 'c840' && ['early-altinum', 'early-ammiana'].includes(place.id)
+  const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : exact ? t.evidence : t.nearest
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
@@ -170,6 +170,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const record = id && earlySiteRecord(id, era.id, state.reading)
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
     ${storyCitation(observation.url, observation.source)}
+    ${era.id === 'c840' && place.id === 'early-ammiana' ?
+      storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''

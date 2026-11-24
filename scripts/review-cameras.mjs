@@ -40,6 +40,8 @@ const lagoonAnchors = {
 const comparisonCameras = {
   altinum: {center:[12.3943,45.5488], zoom:14.7, pitch:0, bearing:0},
   torcello: {center:[12.41924,45.49854], zoom:17.7, pitch:45, bearing:0},
+  torcelloPort: {center:[12.41954,45.49860], zoom:18, pitch:25, bearing:0},
+  ammiana: {center:[12.46167,45.50336], zoom:17.4, pitch:25, bearing:0},
   ducal: {center:[12.3402,45.43367], zoom:16.8, pitch:45, bearing:345},
 }
 const altinumMarkers = 'Seven overview markers locate evidence of Roman features approximately. Their shapes are schematic.'
@@ -121,11 +123,25 @@ function earlyRecord(row, era) {
         : 'The episcopal hall uses excavated dimensions at an approximate location. A separate marker locates Campo Rialto.'
       add('altinum', comparisonCameras.altinum, `${altinumMarkers} ${church}`, { place:'early-altinum' })
     }
+    if (eraId === 'c700' || eraId === 'c840') {
+      add('altinum', comparisonCameras.altinum, eraId === 'c700'
+        ? 'One marker locates the former episcopal hall. Excavators propose dismantling in the first half of the seventh century.'
+        : 'The geographic pin locates Altinum. The extent of occupation around 840 remains unresolved.',
+      { place:'early-altinum' })
+      add('ammiana', comparisonCameras.ammiana, eraId === 'c700'
+        ? 'The marker locates the islet with early medieval burials. Individual dates and grave positions remain unresolved.'
+        : 'The geographic pin locates the islet in the interval before its next known occupation levels.',
+      { place:'early-ammiana', district:false })
+      add('torcello-port', comparisonCameras.torcelloPort, eraId === 'c700'
+        ? 'Material colours distinguish the approximate quay and housing find locations.'
+        : 'Clay marks a narrow house floor and a darker inset marks its hearth. The short side is based on one excavated measurement.',
+      { place:'early-torcello', district:false })
+    }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
       c540: 'Bank, warehouse and timber house remains indicate port activity. The modeled warehouse plan is inferred.',
-      c700: 'Canal houses follow the warehouse phase. The baptistery dates to the late seventh or early eighth century. The church is proposed and the attribution of the 639 inscription is disputed.',
-      c840: 'The fixed view shows the early episcopal site and canal houses. The church is proposed and the attribution of the 639 inscription is disputed.',
+      c700: 'Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
+      c840: 'The schematic clay house floor and hearth appear alongside the early church floor and baptistery site. The later church floor attributed to 864–867 follows this view.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
   }
   if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {
