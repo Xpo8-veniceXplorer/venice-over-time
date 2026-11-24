@@ -154,6 +154,7 @@ export function mountMap(
             grade: early ? earlyGrade() : inspection,
             reading,
             arcades,
+            water,
             onBusy(busy) {
               roofsBusy = busy
               if (busy) host.setAttribute('aria-busy', 'true')
@@ -174,13 +175,13 @@ export function mountMap(
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
-      const landmark = engravingLayer?.pickLandmark(event.point, primary.getCanvas())
-      if (landmark) return onInspect('early-site', { id: landmark })
-
-      const layers = ['early-site-volume', 'early-site', 'early-landscape-uncertainty',
+      const layers = ['early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
+      const landmark = engravingLayer?.pickLandmark(event.point, primary.getCanvas(), features)
+      if (landmark) return onInspect('early-site', { id: landmark })
+
       const site = features.find(feature => feature.source === 'early-sites' && feature.properties.id)
       const landscape = site ? undefined : features.find(feature => feature.properties.id)
       if (site) onInspect('early-site', { id: site.properties.id })

@@ -1,5 +1,6 @@
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
+import { ordinaryEarlyAppearance } from './early-appearance.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
@@ -24,12 +25,14 @@ export const periodAppearanceSources = { ...data.sources, ...domesticSources, ..
  *   foundation?: AppearanceField<MaterialId>,
  *   foundationColour?: AppearanceField<string>,
  *   floor?: AppearanceField<MaterialId>,
+ *   upperWall?: AppearanceField<MaterialId>,
+ *   surface?: AppearanceField<MaterialId>,
  * }} Appearance */
 /** @typedef {{eraIds: string[]} & Partial<Appearance>} AppearanceOverride */
 
 const overrides = /** @type {Record<string, AppearanceOverride[]>} */ (data.overrides)
 /** @type {(keyof Appearance)[]} */
-const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor']
+const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface']
 
 const dorigoBuildings = /** @type {SourceId[]} */ (['dorigo-buildings'])
 /** @type {Partial<Appearance>} */
@@ -55,9 +58,10 @@ const timberArcadeAppearance = {
 function overrideFor(eraId, buildingId) {
   if (eraId === 'c1200' && arcadeRecord(buildingId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
-  return buildingId && Object.hasOwn(overrides, buildingId)
+  const observed = buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))
     : undefined
+  return observed ?? ordinaryEarlyAppearance(eraId, buildingId)
 }
 
 /**
@@ -102,6 +106,8 @@ export function appearanceFor(eraId, buildingId, properties) {
     ...(observed?.foundation && { foundation: observed.foundation }),
     ...(observed?.foundationColour && { foundationColour: observed.foundationColour }),
     ...(observed?.floor && { floor: observed.floor }),
+    ...(observed?.upperWall && { upperWall: observed.upperWall }),
+    ...(observed?.surface && { surface: observed.surface }),
   }
 }
 

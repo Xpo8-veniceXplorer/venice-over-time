@@ -29,6 +29,11 @@ const siteMarker = ['all', ['!', hasVolume], ['any',
   ]]],
 ]]
 
+function markerTint(hex) {
+  const rgb = Number.parseInt(hex.slice(1), 16)
+  return `rgba(${rgb >> 16}, ${(rgb >> 8) & 255}, ${rgb & 255}, 0.16)`
+}
+
 /** @param {string} property @returns {import('maplibre-gl').ExpressionSpecification} */
 function gradeColor(property) {
   return ['match', ['get', property], 'A', gradeColors.A, 'B', gradeColors.B,
@@ -111,10 +116,11 @@ export function earlyStyle(eraId, {
       features: sites.features.map(feature => {
         const { properties } = feature
         const volume = properties.height > (properties.base ?? 0)
-        const exactColour = appearanceFieldsFor(eraId, properties.id).includes('colour')
-        if (!volume && !exactColour) return feature
+        const fields = appearanceFieldsFor(eraId, properties.id)
+        const exactColour = fields.includes('colour')
+        if (!volume && !exactColour && !fields.includes('surface')) return feature
 
-        const { wall, colour } = appearanceFor(eraId, properties.id)
+        const { wall, colour, surface, upperWall } = appearanceFor(eraId, properties.id)
         // The medieval massing already identifies representative timber and brick structures.
         const material = properties.material === 'timber' ? 'timber' :
           properties.material === 'brick' ? (eraId === 'c1346' ? 'gothic-brick' : 'altinella-brick') : undefined
@@ -123,8 +129,18 @@ export function earlyStyle(eraId, {
           properties: {
             ...properties,
             wall_colour: material && !exactColour ? periodMaterials[material].baseColor : colour.value,
-            material_grade: wall.grade,
-            colour_grade: colour.grade,
+            material_grade: surface?.grade ?? wall.grade,
+            colour_grade: surface ? 'C' : colour.grade,
+            ...(!volume && {
+              surfaceColour: properties.surfaceColour ?? markerTint(periodMaterials[surface?.value ?? wall.value].baseColor),
+            }),
+            ...(upperWall && {
+              upper_wall_colour: periodMaterials[upperWall.value].baseColor,
+              upper_wall_grade: upperWall.grade,
+              upper_wall_base: properties.height / 3,
+              // A thin neutral cap keeps the unknown covering separate from the upper wall.
+              roof_cap_base: properties.height - 0.01,
+            }),
           },
         }
       }),
@@ -167,10 +183,34 @@ export function earlyStyle(eraId, {
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion, ['!=', ['get', 'id'], 'altinum-episcopal-church']],
     paint: {
       'fill-extrusion-color': siteColor,
-      'fill-extrusion-height': ['number', ['get', 'height'], 0],
+      'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],
       'fill-extrusion-base': ['number', ['get', 'base'], 0],
       'fill-extrusion-vertical-gradient': !grade,
     },
   })
+  if (!flat && eraId === 'c540') style.layers.push(
+    {
+      id: 'early-site-upper-wall', type: 'fill-extrusion', source: 'early-sites',
+      filter: ['has', 'upper_wall_base'],
+      paint: {
+        'fill-extrusion-color': grade === 'material' ? gradeColor('upper_wall_grade') :
+          grade ? siteColor : ['get', 'upper_wall_colour'],
+        'fill-extrusion-height': ['get', 'roof_cap_base'],
+        'fill-extrusion-base': ['get', 'upper_wall_base'],
+        'fill-extrusion-vertical-gradient': !grade,
+      },
+    },
+    {
+      id: 'early-site-roof-cap', type: 'fill-extrusion', source: 'early-sites',
+      filter: ['has', 'roof_cap_base'],
+      paint: {
+        'fill-extrusion-color': !grade ? periodMaterials.unspecified.baseColor :
+          ['roof', 'appearance', 'material', 'colour'].includes(grade) ? gradeColor('roof_grade') : siteColor,
+        'fill-extrusion-height': ['get', 'height'],
+        'fill-extrusion-base': ['get', 'roof_cap_base'],
+        'fill-extrusion-vertical-gradient': false,
+      },
+    },
+  )
   return style
 }

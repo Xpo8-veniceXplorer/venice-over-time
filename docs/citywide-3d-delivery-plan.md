@@ -204,7 +204,7 @@ Each edition from 1500 delivers a navigable scene for the six sestieri and Giude
 
 - **Research first.** Read Cassiodorus's letter to the maritime tribunes, *Variae* 12.24. It was written in 537–538 and survives in 13th-century copies. It supports scattered houses on wattle-built ground, boats tied to walls and salt pans at grade C. Record Dorigo's doubt that it describes this lagoon. Confirm Altinum's state from the forum and Campo Rialto excavations. No destruction layer dated to Attila's invasion of 452 has been found.
 - **Establish the geography.** Raise the water to about −1.7 m. Test the late-Roman flooding of the landward belt. Add the Piave Vecchia entering the northern lagoon after its 6th-century avulsion.
-- **Build the changes since 421.** Add Torcello's late 5th-century plinth warehouse and its 6th-century bank and port quarter. Replace the timber building at Lio Piccolo with the reoriented brick one. Keep Altinum occupied, and lower a monument only where a published date for its stripping supports it. Leave the centre empty, apart from an optional contested marker at Olivolo.
+- **Build the changes since 421.** Add Torcello's late 5th-century plinth warehouse and its 6th-century bank and port quarter. At Lio Piccolo, replace the timber foundation marker with two foundation markers for the proposed open courtyard. Keep Altinum occupied, and lower a monument only where a published date for its stripping supports it. Leave the centre empty, apart from an optional contested marker at Olivolo.
 - **Accept the scene.** From the same camera at Torcello, the warehouse and bank appear. The note gives the letter's writing date and its manuscript date separately.
 
 ### c. 700 · The first reclamation at Rivoalto
