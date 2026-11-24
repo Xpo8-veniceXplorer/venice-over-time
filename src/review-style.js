@@ -16,12 +16,16 @@ export function applyReviewStyle(style, eraId, grade) {
   for (const layer of style.layers) {
     if (layer.type === 'fill-extrusion' && layer.source === 'buildings') {
       delete layer.paint['fill-extrusion-pattern']
-      layer.paint['fill-extrusion-color'] = grade === 'height'
+      /** @type {import('maplibre-gl').ExpressionSpecification} */
+      const fallback = grade === 'height'
         ? ['match', ['get', 'height_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'D', gradeColors.D, buildingColor]
         : ['coalesce', ['get', ['get', 'building_id'], ['literal', volumeColors]], buildingColor]
+      layer.paint['fill-extrusion-color'] = ['1913', '1997'].includes(eraId) ? ['case', ['has', 'ordinary_review'],
+        ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, gradeColors.D],
+        fallback] : fallback
       if (layer.id === 'city-buildings' && domestic.length) {
         layer.paint['fill-extrusion-color'] = ['case',
-          ['all', ['==', ['get', 'base'], 0], ['>=', ['get', 'height'], 5.5], ['<=', ['get', 'height'], 24],
+          ['all', ['!', ['has', 'ordinary_review']], ['==', ['get', 'base'], 0], ['>=', ['get', 'height'], 5.5], ['<=', ['get', 'height'], 24],
             ['in', ['get', 'building_id'], ['literal', domestic]]],
           gradeColors.C, layer.paint['fill-extrusion-color']]
       }

@@ -1,0 +1,3671 @@
+{
+  "area": "castello",
+  "edition": "1913",
+  "reviewedRevision": "6d353e7",
+  "reviewer": "Independent atlas review CD-ordinary-PR5",
+  "date": "2026-11-24",
+  "status": "corrections-required",
+  "note": {
+    "en": "The ordinary corrections are suitable for the working preview. A fresh sample of 54 walls found no unsupported claims in 324 grade checks. Four later Giardini volumes were removed from 1913. The 1909 German predecessor remains documented without a verified outline. The survey date, wall lines, heights and roofs remain unresolved, and the district stays open for full release.",
+    "it": "Le correzioni agli edifici ordinari sono adatte all’anteprima di lavoro. Un nuovo campione di 54 muri non ha riscontrato attribuzioni prive di riscontro nelle 324 verifiche dei gradi. Quattro volumi successivi dei Giardini sono stati rimossi dal 1913. Il predecessore tedesco del 1909 è documentato, ma la sua sagoma resta da verificare. Restano incerti la data del rilievo, i tracciati murari, le altezze e i tetti. La pubblicazione completa del settore resta in sospeso."
+  },
+  "originalAuditSHA256": "5888263b278aa752ae49ad1ccfae66ceaeb3fb35c73741f966f056e45fbb63a4",
+  "originalAudit": {
+    "era": "1913",
+    "area": "castello",
+    "population": 1071,
+    "counters": {
+      "position": {
+        "C": 819,
+        "D": 252,
+        "failed": 0
+      },
+      "footprint": {
+        "C": 0,
+        "D": 1071,
+        "failed": 0
+      },
+      "height": {
+        "C": 0,
+        "D": 1071,
+        "failed": 0
+      },
+      "roof": {
+        "C": 0,
+        "D": 1071,
+        "failed": 0
+      },
+      "appearance": {
+        "C": 0,
+        "D": 1071,
+        "failed": 0
+      },
+      "date": {
+        "C": 2,
+        "D": 1069,
+        "failed": 0
+      }
+    },
+    "totalFails": 0,
+    "sample": [
+      {
+        "id": "osm-19269990-ff131060c0d0b69a",
+        "profile": "block",
+        "anchor": [
+          12.345385,
+          45.43506
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-35594a0f7a795fcb",
+        "profile": "block",
+        "anchor": [
+          12.338821,
+          45.438194
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-f93aa3874e179a70",
+        "profile": "unlocated",
+        "anchor": [
+          12.359424,
+          45.433498
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-724e9c82d5cff368",
+        "profile": "block",
+        "anchor": [
+          12.343456,
+          45.438537
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-9487c7fe7c4ebbef",
+        "profile": "block",
+        "anchor": [
+          12.341015,
+          45.437097
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19270230-6755f1b49add9b8c",
+        "profile": "block",
+        "anchor": [
+          12.342928,
+          45.438958
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-8886bd4e0fbc6eb1",
+        "profile": "block",
+        "anchor": [
+          12.342409,
+          45.438589
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-d75b0a61deeb4291",
+        "profile": "block",
+        "anchor": [
+          12.345475,
+          45.436133
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-b0fb749da37c5384",
+        "profile": "unlocated",
+        "anchor": [
+          12.359669,
+          45.435226
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-c880562aa73c5e81",
+        "profile": "unlocated",
+        "anchor": [
+          12.3456,
+          45.436526
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-3824adfd3f0414e6",
+        "profile": "unlocated",
+        "anchor": [
+          12.348938,
+          45.438904
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-fb49de59cd7c8342",
+        "profile": "block",
+        "anchor": [
+          12.345489,
+          45.435742
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-66393180-db6995e6ffb957cc",
+        "profile": "block",
+        "anchor": [
+          12.345185,
+          45.435094
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-9f343b9beddb0b70",
+        "profile": "unlocated",
+        "anchor": [
+          12.341386,
+          45.436088
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-601a5113a6cb46fe",
+        "profile": "unlocated",
+        "anchor": [
+          12.345583,
+          45.436764
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-18f9a7a16f1fa03f",
+        "profile": "block",
+        "anchor": [
+          12.343639,
+          45.437172
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-8149363980-385b6f44a7c65c63",
+        "profile": "block",
+        "anchor": [
+          12.359852,
+          45.434416
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-d864ae6a5009d7bd",
+        "profile": "unlocated",
+        "anchor": [
+          12.35979,
+          45.437381
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-ac6d9fda800895e8",
+        "profile": "block",
+        "anchor": [
+          12.344576,
+          45.43692
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-46122122d6c39c36",
+        "profile": "block",
+        "anchor": [
+          12.348948,
+          45.433103
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-fd0dd34ccc6d990f",
+        "profile": "block",
+        "anchor": [
+          12.338821,
+          45.437676
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-c3471b0659f41dbc",
+        "profile": "block",
+        "anchor": [
+          12.345489,
+          45.436009
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-07c98251e629bd3b",
+        "profile": "block",
+        "anchor": [
+          12.340877,
+          45.436713
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-ed27bca901160961",
+        "profile": "block",
+        "anchor": [
+          12.339174,
+          45.43809
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-f5340c571285b8f3",
+        "profile": "unlocated",
+        "anchor": [
+          12.354611,
+          45.430614
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-1388418100-a91f61e784ce285d",
+        "profile": "block",
+        "anchor": [
+          12.341694,
+          45.435713
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-8134516540-f0a3be88558ab848",
+        "profile": "block",
+        "anchor": [
+          12.342491,
+          45.439346
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-cd36371d1833614f",
+        "profile": "block",
+        "anchor": [
+          12.34176,
+          45.437146
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23733150-5634d63850d8a402",
+        "profile": "unlocated",
+        "anchor": [
+          12.355279,
+          45.431889
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-a747c2565d4d8d96",
+        "profile": "block",
+        "anchor": [
+          12.351773,
+          45.436079
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-94b6cea408e33d1d",
+        "profile": "block",
+        "anchor": [
+          12.34905,
+          45.436594
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-231ec79721642205",
+        "profile": "block",
+        "anchor": [
+          12.337872,
+          45.437336
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-66393180-f8b2a53977c7e9c1",
+        "profile": "unlocated",
+        "anchor": [
+          12.344082,
+          45.43967
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-f8645205d3d107ca",
+        "profile": "block",
+        "anchor": [
+          12.349405,
+          45.435344
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-73a9878318932dcd",
+        "profile": "block",
+        "anchor": [
+          12.33886,
+          45.438457
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-181421c05162c7ab",
+        "profile": "block",
+        "anchor": [
+          12.345215,
+          45.436086
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-6568b2727dc9f9fe",
+        "profile": "block",
+        "anchor": [
+          12.341425,
+          45.437974
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-822d8d7387371ca3",
+        "profile": "unlocated",
+        "anchor": [
+          12.35871,
+          45.437558
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-4f3c91d8f8640745",
+        "profile": "block",
+        "anchor": [
+          12.344846,
+          45.437311
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-b3199d0e77227ba8",
+        "profile": "block",
+        "anchor": [
+          12.356216,
+          45.434744
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-21069800-530593884658772f",
+        "profile": "block",
+        "anchor": [
+          12.345241,
+          45.439858
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-8147499130-17abc1c4674659db",
+        "profile": "block",
+        "anchor": [
+          12.359811,
+          45.434478
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20223010-af909f1bedc582e4",
+        "profile": "block",
+        "anchor": [
+          12.339156,
+          45.438273
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-87304d160c7b11de",
+        "profile": "unlocated",
+        "anchor": [
+          12.348199,
+          45.435376
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-8bc58223c3003698",
+        "profile": "block",
+        "anchor": [
+          12.34335,
+          45.436306
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-90b1646553abd62e",
+        "profile": "unlocated",
+        "anchor": [
+          12.34342,
+          45.43678
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-e241293a86bb3471",
+        "profile": "block",
+        "anchor": [
+          12.341456,
+          45.438701
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269990-3ff4de9614de2e21",
+        "profile": "block",
+        "anchor": [
+          12.34557,
+          45.43552
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-1388002230-f828711797e141c3",
+        "profile": "unlocated",
+        "anchor": [
+          12.345706,
+          45.436759
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-ea7cac211f37c821",
+        "profile": "block",
+        "anchor": [
+          12.339889,
+          45.438424
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-66393180-9d0743ff4d298edf",
+        "profile": "block",
+        "anchor": [
+          12.344032,
+          45.437038
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269730-3ec819bc30dc178f",
+        "profile": "block",
+        "anchor": [
+          12.346484,
+          45.437193
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23733150-2153fdaad7f2b7e3",
+        "profile": "block",
+        "anchor": [
+          12.354221,
+          45.430667
+        ],
+        "checks": {
+          "position": {
+            "grade": "C",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-20716090-31c4329365c16318",
+        "profile": "unlocated",
+        "anchor": [
+          12.351801,
+          45.431806
+        ],
+        "checks": {
+          "position": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "footprint": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "1913",
+              "cadastre-1808"
+            ]
+          },
+          "height": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "roof": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "today",
+              "atlas-modern-massing"
+            ]
+          },
+          "appearance": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "atlas-modern-massing"
+            ]
+          },
+          "date": {
+            "grade": "D",
+            "ok": true,
+            "sourceIds": [
+              "1913",
+              "cadastre-1808",
+              "atlas-modern-massing"
+            ]
+          }
+        }
+      }
+    ],
+    "sampleFailures": [],
+    "sampleChecks": 324,
+    "priorOverlap": 2,
+    "absoluteHolds": [
+      "dated wall footprints",
+      "period eaves",
+      "individual roofs",
+      "appearance",
+      "device and native Italian review"
+    ],
+    "omissions": {
+      "osm-19222710-6063f4898fab2e71": {
+        "way": 138800546,
+        "version": 8,
+        "name": {
+          "en": "Australian Pavilion",
+          "it": "Padiglione Australia"
+        },
+        "date": 2015,
+        "note": {
+          "en": "La Biennale dates the first Australian Pavilion to 1987 and its replacement to 2015. The matched wall follows the replacement. The 1913 garden layout at this spot remains unresolved.",
+          "it": "La Biennale data il primo padiglione australiano al 1987 e il suo sostituto al 2015. Il muro corrisponde al padiglione sostitutivo. L’assetto del giardino in questo punto nel 1913 resta da verificare."
+        },
+        "sourceIds": [
+          "osm-way-138800546-v8",
+          "castello-1913-biennale-pavilions"
+        ],
+        "match": {
+          "id": "osm-19222710-6063f4898fab2e71",
+          "wayCoverage": 0.84825,
+          "wallCoverage": 0.98866,
+          "iou": 0.84008,
+          "overlapM2": 325.26
+        }
+      },
+      "osm-19222710-c7e172f790c25ac7": {
+        "way": 138801976,
+        "version": 9,
+        "name": {
+          "en": "German Pavilion",
+          "it": "Padiglione Germania"
+        },
+        "date": 1938,
+        "note": {
+          "en": "La Biennale records the 1909 pavilion, demolished and rebuilt in 1938. The matched wall follows the later pavilion. The site was occupied in 1913. Its predecessor’s dimensions and wall plan remain unresolved.",
+          "it": "La Biennale documenta il padiglione del 1909, demolito e ricostruito nel 1938. Il muro corrisponde al padiglione successivo. Nel 1913 il sito era occupato. Le dimensioni e la pianta muraria del padiglione precedente restano da verificare."
+        },
+        "sourceIds": [
+          "osm-way-138801976-v9",
+          "castello-1913-biennale-pavilions"
+        ],
+        "match": {
+          "id": "osm-19222710-c7e172f790c25ac7",
+          "wayCoverage": 0.39057,
+          "wallCoverage": 0.99798,
+          "iou": 0.39026,
+          "overlapM2": 219.08
+        }
+      },
+      "osm-19222710-9a357933670a9661": {
+        "way": 138803403,
+        "version": 8,
+        "name": {
+          "en": "Canadian Pavilion",
+          "it": "Padiglione Canada"
+        },
+        "date": 1958,
+        "note": {
+          "en": "La Biennale dates the Canadian Pavilion to 1958. The wall matches that pavilion’s modern mapped outline. The 1913 garden layout at this spot remains unresolved.",
+          "it": "La Biennale data il padiglione canadese al 1958. Il muro corrisponde alla sagoma cartografata del padiglione attuale. L’assetto del giardino in questo punto nel 1913 resta da verificare."
+        },
+        "sourceIds": [
+          "osm-way-138803403-v8",
+          "castello-1913-biennale-pavilions"
+        ],
+        "match": {
+          "id": "osm-19222710-9a357933670a9661",
+          "wayCoverage": 0.90449,
+          "wallCoverage": 0.95722,
+          "iou": 0.86935,
+          "overlapM2": 168.4
+        }
+      },
+      "osm-19222710-ab3068478fda5649": {
+        "way": 138803647,
+        "version": 10,
+        "name": {
+          "en": "Czech and Slovak Pavilion",
+          "it": "Padiglione Cechia-Slovacchia"
+        },
+        "date": 1926,
+        "note": {
+          "en": "La Biennale dates the pavilion to 1926. The atlas wall is an isolated fragment substantially inside that pavilion’s modern ring. The 1913 garden layout at this spot remains unresolved.",
+          "it": "La Biennale data il padiglione al 1926. Il muro dell’atlante è un frammento isolato in gran parte all’interno della sagoma moderna del padiglione. L’assetto del giardino in questo punto nel 1913 resta da verificare."
+        },
+        "sourceIds": [
+          "osm-way-138803647-v10",
+          "castello-1913-biennale-pavilions"
+        ],
+        "match": {
+          "id": "osm-19222710-ab3068478fda5649",
+          "wayCoverage": 0.16852,
+          "wallCoverage": 0.93321,
+          "iou": 0.16651,
+          "overlapM2": 38
+        }
+      }
+    },
+    "previousIndependent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review 9b4d3d73",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The sample covered 54 of 1,075 ordinary buildings. Of 324 attribute checks, 119 failed, chiefly on footprints and roofs. Four new flat comparisons show the Porta Nuova outlet, San Pietro island and channel, and the Riva shoreline. The 1913 configuration of the Piemonte dock remains uncertain.",
+        "it": "Il campione comprende 54 dei 1.075 edifici ordinari. Dei 324 controlli sui singoli attributi, 119 hanno dato esito negativo, soprattutto per le sagome in pianta e le coperture. Quattro nuovi tracciati di confronto mostrano il canale di Porta Nuova, l’isola e il canale di San Pietro e la linea di riva. Nel 1913 la configurazione del bacino del Piemonte resta incerta."
+      },
+      "record": "/reviews/district-audits/castello-1913.json"
+    },
+    "sources": {
+      "1913": {
+        "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+        "title": {
+          "en": "Baedeker / Wagner & Debes, Venice guidebook plan (1913)",
+          "it": "Baedeker / Wagner & Debes, pianta di Venezia nella guida (1913)"
+        },
+        "rights": {
+          "en": "Citation for comparison. Reproduction and derivative permissions require confirmation.",
+          "it": "Citazione per confronto. Restano da verificare i diritti di riproduzione e di elaborazione."
+        }
+      },
+      "today": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": {
+          "en": "OpenStreetMap / OpenFreeMap, 15 November 2026 extract",
+          "it": "OpenStreetMap / OpenFreeMap, estratto del 15 novembre 2026"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      },
+      "atlas-modern-massing": {
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/893fd569e7421c20d9768af2dfd5114b52d51f45/docs/city-geography.md",
+        "title": {
+          "en": "Atlas city bake and generated roofs",
+          "it": "Elaborazione urbana e tetti generati dell’atlante"
+        },
+        "rights": {
+          "en": "Atlas modeling method. Source geometry credit is listed separately.",
+          "it": "Metodo di modellazione dell’atlante. L’attribuzione delle geometrie di partenza è indicata a parte."
+        }
+      },
+      "castello-1913-biennale-pavilions": {
+        "url": "https://www.labiennale.org/en/venues/giardini-della-biennale",
+        "title": {
+          "en": "La Biennale di Venezia, Giardini pavilion construction chronology",
+          "it": "La Biennale di Venezia, cronologia della costruzione dei padiglioni ai Giardini"
+        },
+        "rights": {
+          "en": "Citation for comparison. Reproduction and derivative permissions require confirmation.",
+          "it": "Citazione per confronto. Restano da verificare i diritti di riproduzione e di elaborazione."
+        }
+      },
+      "osm-way-138800546-v8": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/138800546/8",
+        "title": {
+          "en": "OpenStreetMap way 138800546, version 8",
+          "it": "OpenStreetMap, elemento 138800546, versione 8"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      },
+      "osm-way-138801976-v9": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/138801976/9",
+        "title": {
+          "en": "OpenStreetMap way 138801976, version 9",
+          "it": "OpenStreetMap, elemento 138801976, versione 9"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      },
+      "osm-way-138803403-v8": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/138803403/8",
+        "title": {
+          "en": "OpenStreetMap way 138803403, version 8",
+          "it": "OpenStreetMap, elemento 138803403, versione 8"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      },
+      "osm-way-138803647-v10": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/138803647/10",
+        "title": {
+          "en": "OpenStreetMap way 138803647, version 10",
+          "it": "OpenStreetMap, elemento 138803647, versione 10"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      },
+      "cadastre-1808": {
+        "url": "https://doi.org/10.5281/zenodo.16761169",
+        "title": {
+          "en": "EPFL / ASVe, Napoleonic cadastre (1808)",
+          "it": "EPFL / ASVe, catasto napoleonico (1808)"
+        },
+        "rights": {
+          "en": "CC BY 4.0.",
+          "it": "CC BY 4.0."
+        }
+      },
+      "osm-way-138802136-v11": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/138802136/11",
+        "title": {
+          "en": "OpenStreetMap way 138802136, version 11",
+          "it": "OpenStreetMap, elemento 138802136, versione 11"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      },
+      "osm-way-138800517-v7": {
+        "url": "https://api.openstreetmap.org/api/0.6/way/138800517/7",
+        "title": {
+          "en": "OpenStreetMap way 138800517, version 7",
+          "it": "OpenStreetMap, elemento 138800517, versione 7"
+        },
+        "rights": {
+          "en": "© OpenStreetMap contributors, ODbL 1.0.",
+          "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+        }
+      }
+    },
+    "previewDisposition": "import",
+    "fullReleaseDisposition": "hold",
+    "seed": "independent-pr5-6d353e7-ordinary-24nov-b",
+    "pin": "6d353e7",
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review CD-ordinary-PR5",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The ordinary corrections are suitable for the working preview. A fresh sample of 54 walls found no unsupported claims in 324 grade checks. Four later Giardini volumes were removed from 1913. The 1909 German predecessor remains documented without a verified outline. The survey date, wall lines, heights and roofs remain unresolved, and the district stays open for full release.",
+        "it": "Le correzioni agli edifici ordinari sono adatte all’anteprima di lavoro. Un nuovo campione di 54 muri non ha riscontrato attribuzioni prive di riscontro nelle 324 verifiche dei gradi. Quattro volumi successivi dei Giardini sono stati rimossi dal 1913. Il predecessore tedesco del 1909 è documentato, ma la sua sagoma resta da verificare. Restano incerti la data del rilievo, i tracciati murari, le altezze e i tetti. La pubblicazione completa del settore resta in sospeso."
+      },
+      "record": "/reviews/district-audits/castello-1913-ordinary-reaudit.json"
+    }
+  },
+  "sources": {
+    "1913": {
+      "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+      "title": {
+        "en": "Baedeker / Wagner & Debes, Venice guidebook plan (1913)",
+        "it": "Baedeker / Wagner & Debes, pianta di Venezia nella guida (1913)"
+      },
+      "rights": {
+        "en": "Citation for comparison. Reproduction and derivative permissions require confirmation.",
+        "it": "Citazione per confronto. Restano da verificare i diritti di riproduzione e di elaborazione."
+      }
+    },
+    "today": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": {
+        "en": "OpenStreetMap / OpenFreeMap, 15 November 2026 extract",
+        "it": "OpenStreetMap / OpenFreeMap, estratto del 15 novembre 2026"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "atlas-modern-massing": {
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/893fd569e7421c20d9768af2dfd5114b52d51f45/docs/city-geography.md",
+      "title": {
+        "en": "Atlas city bake and generated roofs",
+        "it": "Elaborazione urbana e tetti generati dell’atlante"
+      },
+      "rights": {
+        "en": "Atlas modeling method. Source geometry credit is listed separately.",
+        "it": "Metodo di modellazione dell’atlante. L’attribuzione delle geometrie di partenza è indicata a parte."
+      }
+    },
+    "castello-1913-biennale-pavilions": {
+      "url": "https://www.labiennale.org/en/venues/giardini-della-biennale",
+      "title": {
+        "en": "La Biennale di Venezia, Giardini pavilion construction chronology",
+        "it": "La Biennale di Venezia, cronologia della costruzione dei padiglioni ai Giardini"
+      },
+      "rights": {
+        "en": "Citation for comparison. Reproduction and derivative permissions require confirmation.",
+        "it": "Citazione per confronto. Restano da verificare i diritti di riproduzione e di elaborazione."
+      }
+    },
+    "osm-way-138800546-v8": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138800546/8",
+      "title": {
+        "en": "OpenStreetMap way 138800546, version 8",
+        "it": "OpenStreetMap, elemento 138800546, versione 8"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "osm-way-138801976-v9": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138801976/9",
+      "title": {
+        "en": "OpenStreetMap way 138801976, version 9",
+        "it": "OpenStreetMap, elemento 138801976, versione 9"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "osm-way-138803403-v8": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138803403/8",
+      "title": {
+        "en": "OpenStreetMap way 138803403, version 8",
+        "it": "OpenStreetMap, elemento 138803403, versione 8"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "osm-way-138803647-v10": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138803647/10",
+      "title": {
+        "en": "OpenStreetMap way 138803647, version 10",
+        "it": "OpenStreetMap, elemento 138803647, versione 10"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "cadastre-1808": {
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "title": {
+        "en": "EPFL / ASVe, Napoleonic cadastre (1808)",
+        "it": "EPFL / ASVe, catasto napoleonico (1808)"
+      },
+      "rights": {
+        "en": "CC BY 4.0.",
+        "it": "CC BY 4.0."
+      }
+    },
+    "osm-way-138802136-v11": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138802136/11",
+      "title": {
+        "en": "OpenStreetMap way 138802136, version 11",
+        "it": "OpenStreetMap, elemento 138802136, versione 11"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "osm-way-138800517-v7": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138800517/7",
+      "title": {
+        "en": "OpenStreetMap way 138800517, version 7",
+        "it": "OpenStreetMap, elemento 138800517, versione 7"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    }
+  }
+}

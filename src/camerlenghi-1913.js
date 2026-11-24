@@ -28,12 +28,12 @@ export function hasCamerlenghiView(eraId, placeId) {
   return eraId === '1913' && placeId === 'ponte-di-rialto'
 }
 
-// The baked 0_0, [first=0, last=6, tone=3] roof batch has no building IDs.
+// Earlier releases stored this palace inside an unkeyed 0_0 roof batch.
 // The two guarded runs are the palace's existing 22 faces and three ridges.
 const roofFaces = /** @type {const} */ ([8829, 9027, '968,6011,248,1054,5811,178,1207,6111,178', '1134,6400,176,1134,6400,184,1014,6473,178'])
 const roofRidges = /** @type {const} */ ([672, 690, '968,6011,251,1100,6272,251', '1100,6272,251,1142,6354,205'])
 
-/** @param {[number, number, number, number[], number[], string?][]} batches */
+/** @param {import('./roofscape.js').RoofBatch[]} batches */
 export function liftCamerlenghiRoof(batches, quantization) {
   if (quantization !== 16) return batches
   /** @param {number[]} values */
@@ -49,6 +49,13 @@ export function liftCamerlenghiRoof(batches, quantization) {
   }
   return batches.map(batch => {
     const [first, last, tone, faces, ridges] = batch
+    if (batch[5] === camerlenghiId) {
+      /** @type {typeof batch} */
+      const raised = [...batch]
+      raised[3] = lift(faces, 0, faces.length)
+      raised[4] = lift(ridges, 0, ridges.length)
+      return raised
+    }
     if (first !== 0 || last !== 6 || tone !== 3 ||
         !matches(faces, 9, ...roofFaces) || !matches(ridges, 6, ...roofRidges)) return batch
     /** @type {typeof batch} */

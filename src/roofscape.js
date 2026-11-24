@@ -13,7 +13,8 @@ export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
 
 /** @typedef {[string, number, number, number, number, number, number]} Chunk */
-/** @typedef {[number, number, number, number[], number[], string?]} RoofBatch */
+/** @typedef {[string, number, number, number, number, string, number]} RoofReference */
+/** @typedef {[number, number, number, number[], number[], (string | RoofReference[])?, RoofReference[]?]} RoofBatch */
 /** @typedef {{origin:[number,number], quantization:number, chunks:Chunk[]}} RoofIndex */
 /** @type {Map<string, Promise<RoofIndex | RoofBatch[]>>} */
 const requests = new Map()
@@ -52,15 +53,18 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const positions = []
   const colors = []
   const ridges = []
+  const ordinaryReviews = []
   const eraId = evidenceEditionIds[edition]
   const roof = appearanceFor(eraId).roof.value
   const fallback = new Color(periodMaterials[roof].baseColor)
   const ridgeColors = batches.some(([first, last, , , lines, id]) =>
-    first <= edition && edition <= last && lines.length && giudeccaRoofColour(eraId, id),
+    first <= edition && edition <= last && lines.length && typeof id === 'string' && giudeccaRoofColour(eraId, id),
   ) ? [] : undefined
-  for (const [first, last, , vertices, lines, id] of batches) {
+  for (const [first, last, , vertices, lines, key, extraReferences] of batches) {
     if (edition < first || edition > last) continue
-    const colour = giudeccaRoofColour(eraId, id)
+    const references = Array.isArray(key) ? key : extraReferences
+    let referenceIndex = 0
+    const colour = typeof key === 'string' ? giudeccaRoofColour(eraId, key) : undefined
     const color = colour ? new Color(colour) : fallback
     for (let i = 0; i < vertices.length; i += 9) {
       const ax = vertices[i + 3] - vertices[i]
@@ -74,6 +78,19 @@ export function roofscapeBuffers(batches, edition, quantization) {
       const nz = ax * by - ay * bx
       const norm = Math.hypot(nx, ny, nz)
       if (!norm) continue
+      if (references) {
+        while (referenceIndex < references.length && references[referenceIndex][1] + references[referenceIndex][2] <= i) {
+          referenceIndex++
+        }
+        const reference = references[referenceIndex]
+        if (reference && reference[1] <= i) {
+          const [id, , , , , profile, wallHeight] = reference
+          const end = positions.length / 9
+          const last = ordinaryReviews.at(-1)
+          if (last?.id === id && last.end === end && last.wallHeight === wallHeight) last.end++
+          else ordinaryReviews.push({ start: end, end: end + 1, id, profile, wallHeight })
+        }
+      }
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)
       for (let j = 0; j < 3; j++) colors.push(color.r, color.g, color.b)
     }
@@ -82,7 +99,8 @@ export function roofscapeBuffers(batches, edition, quantization) {
       for (let i = 0; i < lines.length; i += 3) ridgeColors.push(color.r, color.g, color.b)
     }
   }
-  return ridgeColors ? { positions, colors, ridges, ridgeColors } : { positions, colors, ridges }
+  return { positions, colors, ridges, ...(ordinaryReviews.length && { ordinaryReviews }),
+    ...(ridgeColors && { ridgeColors }) }
 }
 
 function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
@@ -92,7 +110,9 @@ function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
     surface.setAttribute('position', new Float32BufferAttribute(buffers.positions, 3))
     surface.setAttribute('color', new Float32BufferAttribute(buffers.colors, 3))
     surface.computeVertexNormals()
-    group.add(new Mesh(surface, material))
+    const mesh = new Mesh(surface, material)
+    mesh.userData.ordinaryReviews = buffers.ordinaryReviews ?? []
+    group.add(mesh)
   }
   if (buffers.ridges.length) {
     const ridge = new BufferGeometry()

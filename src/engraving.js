@@ -71,7 +71,10 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
  * @param {((id: string) => keyof typeof gradeColors) | undefined} gradeFor
  * @param {string} eraId
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
- * @returns {import('maplibre-gl').CustomLayerInterface & { pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement): string | undefined }}
+ * @returns {import('maplibre-gl').CustomLayerInterface & {
+ *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement): string | undefined,
+ *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement): object | undefined
+ * }}
  */
 export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
   const scene = new THREE.Scene()
@@ -87,6 +90,21 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
   let hasRendered = false
   let disposeLandmarks
   let disposeRoofs
+
+  function pick(point, canvas, matches) {
+    if (!hasRendered || !canvas.clientWidth || !canvas.clientHeight) return
+    // MapLibre click coordinates and canvas sizes are in CSS pixels.
+    const x = 2 * point.x / canvas.clientWidth - 1
+    const y = 1 - 2 * point.y / canvas.clientHeight
+    const raycaster = new THREE.Raycaster()
+    const origin = raycaster.ray.origin.set(x, y, -1).unproject(camera)
+    raycaster.ray.direction.set(x, y, 0).unproject(camera).sub(origin).normalize()
+    const meshes = []
+    scene.traverseVisible(part => {
+      if (matches(part)) meshes.push(part)
+    })
+    return raycaster.intersectObjects(meshes, false)[0]
+  }
 
   return {
     id: 'reconstruction-engraving',
@@ -170,21 +188,16 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
       hasRendered = true
     },
     pickLandmark(point, canvas) {
-      if (!hasRendered || !pickableMeshes.size || !canvas.clientWidth || !canvas.clientHeight) return
-
-      // MapLibre click coordinates and the canvas size are both in CSS pixels.
-      // Unproject through the camera from the last rendered frame.
-      const x = 2 * point.x / canvas.clientWidth - 1
-      const y = 1 - 2 * point.y / canvas.clientHeight
-      const raycaster = new THREE.Raycaster()
-      const origin = raycaster.ray.origin.set(x, y, -1).unproject(camera)
-      raycaster.ray.direction.set(x, y, 0).unproject(camera).sub(origin).normalize()
-      const meshes = []
-      scene.traverseVisible(part => {
-        if (pickableMeshes.has(part)) meshes.push(part)
-      })
-      const [hit] = raycaster.intersectObjects(meshes, false)
+      if (!pickableMeshes.size) return
+      const hit = pick(point, canvas, part => pickableMeshes.has(part))
       return hit && pickableMeshes.get(hit.object)
+    },
+    pickOrdinaryRoof(point, canvas) {
+      if (gradeFor || !['1913', '1997'].includes(eraId)) return
+      const hit = pick(point, canvas, part => part.userData.ordinaryReviews)
+      const review = hit?.object.userData.ordinaryReviews.find(range =>
+        hit.faceIndex >= range.start && hit.faceIndex < range.end)
+      if (review) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
     },
     onRemove() {
       hasRendered = false

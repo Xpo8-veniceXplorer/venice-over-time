@@ -84,7 +84,7 @@ test('production visitor cards preserve English citations and show Italian right
     const trace = records[id]
     const en = traceCard(evidenceEditionIds[first], trace, sources, 'en')
     const it = traceCard(evidenceEditionIds[first], trace, sources, 'it')
-    const links = html => [...html.split('<details data-appearance-evidence>', 1)[0]
+    const links = html => [...html.split('</ul>', 1)[0]
       .matchAll(/<li>(.*?)<\/li>/gs)].map(match => match[1])
     const enLinks = links(en)
     const itLinks = links(it)

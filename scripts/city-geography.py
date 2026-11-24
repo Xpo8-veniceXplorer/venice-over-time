@@ -12,6 +12,7 @@ from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
+from ordinary_review import apply_ordinary_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -729,6 +730,7 @@ if __name__ == '__main__':
          'changes': 'Vertex normalization and inferred 1997 edition assignment'},
     ])
     trim_stock(buildings, project, geographic, features)
+    apply_ordinary_reviews(ROOT, buildings)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:
