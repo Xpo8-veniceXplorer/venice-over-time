@@ -1,4 +1,5 @@
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
+import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { domesticFacadeFor } from './domestic-facades.js'
@@ -246,6 +247,13 @@ function paradisoCard(locale) {
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
+  if (eraId === sanLorenzo1500.edition && featureId === sanLorenzo1500.id) {
+    const { id, title, findings, sources } = sanLorenzo1500
+    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(id)}</p>
+      <dl class="attribute-grades">${findings.map(({ label, grade, note }) =>
+        `<div><dt>${h(label[locale])}</dt><dd><strong>${h(grade)}</strong> · ${h(note[locale])}</dd></div>`).join('')}</dl>
+      <h3>${h(words[locale].sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
+  }
   const t = words[locale]
   if (eraId === paradisoHouse.edition && featureId === 'ordinary-building' &&
       properties.tier === 'wall' && properties.building_id === paradisoHouse.wallId) {
