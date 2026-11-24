@@ -550,3 +550,60 @@ test('Querena’s house adds one exact canal front only at close range in c. 186
     assert.doesNotMatch(featureCard('c1886', 'ordinary-building', locale, house.properties), /Luigi_Querena/)
   }
 })
+
+test('a cadastral edge adds only its windows and keeps Castello’s whole-wall audit', () => {
+  const tile = { x: 35015, y: 23462, z: 16 }
+  const house = featureFor(buildingTile(tile), 'osm-19269730-5c381bc65f115bdc', 5)
+  assert.equal(house.properties.height, 5)
+  const scene = new Scene()
+  const map = mapWith([house], 16.5)
+  map.bounds = new LngLatBounds([12.344, 45.4345], [12.345, 45.4354])
+  const dispose = attachOrdinaryFacades(map, scene, '1913', origin, scale, periodAppearance)
+  assert.equal(map.queries, 0)
+  map.zoom = 18
+  map.emit('zoom')
+  assert.equal(scene.children.length, 1)
+  const [edge] = wallLayouts(scene.children[0].geometry)
+  assert.equal(scene.children[0].geometry.userData.domesticFacades.edges, 1)
+  assert.equal(edge.entrance, 0)
+  assert.ok(Math.abs(scene.children[0].geometry.attributes.facadeLayout.getY(0) - 2.4) < 1e-6)
+  const grid = [edge.start, edge.end].flatMap(([x, y]) => [
+    Math.round((origin.x + x * scale) * extent),
+    Math.round((origin.y - y * scale) * extent),
+  ])
+  assert.deepEqual(grid, [143422480, 96102492, 143422488, 96102564])
+  dispose()
+
+  for (const [locale, audit, inferred] of [
+    ['en', 'D · Placeholder', 'C · Inferred'],
+    ['it', 'D · Segnaposto', 'C · Inferito'],
+  ]) {
+    const card = featureCard('1913', 'ordinary-building', locale, house.properties)
+    assert.ok(card.includes(audit) && card.includes(inferred) && card.includes('4190'))
+    assert.match(card, /10\.5281\/zenodo\.16761169/)
+    assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, { ...house.properties, tier: 'roof' }), /4190/)
+    assert.doesNotMatch(featureCard('c1729', 'ordinary-building', locale, house.properties), /4190/)
+  }
+})
+
+test('a matched edge on an unaudited wall retains the whole-wall grade and omits trim', () => {
+  const properties = { building_id: 'osm-19269730-0e7f27eed43ce3fc', tier: 'wall',
+    first: 0, last: 7, height: 5, base: 0, height_source: 'atlas-modern-massing' }
+  const house = featureFor(buildingTile({ x: 35013, y: 23462, z: 16 }), properties.building_id, 2)
+  const map = mapWith([house], 18)
+  map.bounds = new LngLatBounds([12.3365, 45.4365], [12.3375, 45.4375])
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 1)
+  assert.deepEqual([...scene.children[0].geometry.attributes.facadeTrim.array], [0, 0, 0, 0])
+  dispose()
+
+  for (const [locale, attribute, field] of [['en', 'Appearance', 'Façade type'], ['it', 'Aspetto', 'Tipo di facciata']]) {
+    const card = featureCard('1846', 'ordinary-building', locale, properties)
+    assert.ok(card.includes('<dt>' + attribute + '</dt><dd><details><summary>D ·'))
+    const materials = card.split('data-appearance-evidence>')[1].split('</dl>')[0]
+    assert.deepEqual(materials.match(/<dt>[^<]+/g), ['<dt>' + field])
+    assert.match(materials, /C · (Inferred|Inferito)/)
+    assert.ok(materials.includes('2050'))
+  }
+})

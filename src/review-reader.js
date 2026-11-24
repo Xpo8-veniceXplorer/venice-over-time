@@ -270,7 +270,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
   let appearance = ''
-  const domestic = featureId === 'ordinary-building' && f.id === 'ordinary-building'
+  const domestic = featureId === 'ordinary-building' && (f.id === 'ordinary-building' || f.ordinaryReview)
     ? domesticFacadeFor(eraId, properties) : undefined
   const inferredFacade = domestic?.facade
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
@@ -296,7 +296,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
   } else if (inferredFacade) {
     const finish = appearanceFor(eraId, properties.building_id, properties)
-    appearance = appearanceSection(domestic.variant === 'block'
+    const facadeOnly = domestic.variant === 'block' || Boolean(domestic.parcelEdges)
+    appearance = appearanceSection(facadeOnly
       ? { facade: inferredFacade } : { facade: inferredFacade, trim: finish.trim }, locale)
   } else if (featureId === 'ordinary-building' && f.id === 'ordinary-building' &&
       properties.tier === 'wall' && properties.base === 0 && properties.height > 0 &&
@@ -343,7 +344,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
-      const inferred = attr === 'appearance' ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
+      const inferred = attr === 'appearance' && !f.ordinaryReview && !domestic?.parcelEdges
+        ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
       const grade = inferred?.grade ?? (attr === 'height' && f.id !== balbiId && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
