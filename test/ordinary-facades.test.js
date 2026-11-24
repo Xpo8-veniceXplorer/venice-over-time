@@ -291,6 +291,34 @@ function buildingTile(tile) {
   }))
 }
 
+test('Ramo de le Chioverete’s later photograph appears only on the exact 1997 wall card', () => {
+  const tile = buildingTile({ x: 35011, y: 23461, z: 16 })
+  const wallId = 'osm-18047380-aa91d5a16d30a405'
+  const wall = id => tile.find(({ properties: p }) =>
+    p.building_id === id && p.tier === 'wall' && p.first <= 6 && p.last >= 6).properties
+  const target = wall(wallId)
+  const today = tile.filter(({ properties: p }) => p.building_id === wallId && p.tier === 'wall' && p.last === 7)
+  assert.equal(today.length, 3)
+  const section = /<details data-chioverete-frontage-evidence>[\s\S]*?<\/details>/
+  for (const [locale, date, observation, hold] of [
+    ['en', '21 April 2009', 'B · Depicted', '17 September 1997 remains unverified (grade D)'],
+    ['it', '21 aprile 2009', 'B · Raffigurato', '17 settembre 1997 resta da verificare (grado D)'],
+  ]) {
+    const html = featureCard('1997', 'ordinary-building', locale, target)
+    const evidence = html.match(section)?.[0]
+    assert.ok(evidence)
+    for (const detail of [date, observation, hold, 'Lothar John', 'CC BY-SA 3.0']) {
+      assert.ok(evidence.includes(detail), detail)
+    }
+    assert.doesNotMatch(html, /data-appearance-evidence/)
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...target, tier: 'roof' }), section)
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, wall('osm-18047380-4291cfec7d248a6c')), section)
+    for (const { properties } of today) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+  }
+})
+
 test('the shipped Giudecca walls draw one documented edge and two inferred ranges in Today', () => {
   const tile = { x: 35010, y: 23464, z: 16 }
   const features = [buildingTile(tile), buildingTile({ ...tile, x: tile.x - 1 })].flat()

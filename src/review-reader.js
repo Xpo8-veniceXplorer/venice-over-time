@@ -87,6 +87,26 @@ function sourceLink(source, locale) {
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
 }
 
+const chioveretePhoto = {
+  title: { en: 'Lothar John · Ramo de le Chioverete', it: 'Lothar John · Ramo de le Chioverete' },
+  url: 'https://commons.wikimedia.org/wiki/File:Santa_Croce,_30100_Venezia,_Italy_-_panoramio_(52).jpg',
+  rights: { en: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0', it: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0' },
+}
+
+function chiovereteFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Fotografia successiva · 21 aprile 2009' : 'Later photograph · 21 April 2009'
+  const observation = it
+    ? 'Nel tratto visibile del prospetto sud-est sul Ramo de le Chioverete, in primo piano a sinistra, si vedono finestre rettangolari ai livelli inferiori, aperture ad arco più in alto e un balcone aggettante con balaustra.'
+    : 'The visible part of the southeast frontage on Ramo de le Chioverete, in the left foreground, shows rectangular lower windows, arched openings above and a projecting balustraded balcony.'
+  const limit = it
+    ? 'L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D).'
+    : 'The frontage appearance on 17 September 1997 remains unverified (grade D).'
+  return `<details data-chioverete-frontage-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p>${h(limit)}</p><ul>${sourceLink(chioveretePhoto, locale)}</ul></details>`
+}
+
 const bragoraEdition = evidenceEditionIds.indexOf('1913')
 const bragoraAutochrome = {
   title: {
@@ -349,6 +369,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
   }
+  const laterFrontage = eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+    properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
@@ -370,7 +392,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
       return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra, ordinaryArea)}</ul>`}</details></dd></div>`
     }).join('')}</dl>
-    ${appearance}
+    ${appearance}${laterFrontage}
     ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
     ${fitting ? `<details data-roof-fitting-evidence><summary>${h(fitting.title[locale])}</summary>
       <dl class="attribute-grades">${fitting.attributes.map(({ label, grade, note, sourceIds }) =>
