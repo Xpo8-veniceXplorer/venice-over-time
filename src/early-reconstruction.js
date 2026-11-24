@@ -1,4 +1,5 @@
 import maplibregl from 'maplibre-gl'
+import { earlyArcadeLandmarks } from './early-arcades.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createEngravingLayer as engraveLandmarks } from './engraving.js'
@@ -58,11 +59,16 @@ export function earlyDorsoduroRoofs(features) {
   })
 }
 
-export function createEngravingLayer({ eraId, grade, reading }) {
-  const { features } = earlySiteFeatures(eraId, reading)
+export function createEngravingLayer({ eraId, grade, reading, arcades = '' }) {
+  const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
   const dorsoduroRoofs = earlyDorsoduroRoofs(features)
-  const landmarks = [...earlyDucalLandmarks(eraId, reading), ...earlyAltinumLandmarks(features), ...dorsoduroRoofs]
+  const landmarks = [
+    ...earlyDucalLandmarks(eraId, reading),
+    ...earlyAltinumLandmarks(features),
+    ...dorsoduroRoofs,
+    ...earlyArcadeLandmarks(eraId, arcades),
+  ]
   return engraveLandmarks(landmarks, grades ? id => grades.get(id) ?? 'D' : undefined, eraId)
 }

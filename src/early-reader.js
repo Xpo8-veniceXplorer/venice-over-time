@@ -7,6 +7,7 @@ import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
+import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { churchReadings } from './state.js'
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
@@ -78,6 +79,29 @@ const option = (key, label, current) =>
   `<option value="${h(key)}"${key === current ? ' selected' : ''}>${h(label)}</option>`
 const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
 
+function arcadeControls(state, locale) {
+  const it = locale === 'it'
+  return `<section class="model-note" aria-labelledby="arcade-heading">
+    <h3 id="arcade-heading">${h(arcadeView.label[locale])}</h3>
+    <p>${it ? 'Nella scena i fronti sorgono circa 15 m all’interno della riva schematica. La posizione della riva nel 1200 circa resta incerta.'
+      : 'The frontages stand about 15 m inland of the schematic bank. The position of the bank around 1200 remains uncertain.'}</p>
+    <div class="early-controls">
+      <label>${it ? 'Lettura del 1200 circa' : 'c. 1200 reading'}
+        <select id="arcade-reading" data-arcade-reading>
+          ${option('', it ? 'Ca’ Farsetti e una casa in legno' : 'Ca’ Farsetti and a timber house', state.arcades)}
+          ${option(arcadeReading, it ? 'Includi l’ipotesi di Ca’ Loredan' : 'Include the Ca’ Loredan hypothesis', state.arcades)}
+        </select>
+      </label>
+    </div>
+    <div class="model-actions">
+      <button class="notes" data-approach="grand-canal-arcades">${it ? 'Vista dal canale' : 'Canal view'}</button>
+      <button class="notes" data-review-feature="${farsetti}">Ca’ Farsetti</button>
+      ${state.arcades === arcadeReading ? `<button class="notes" data-review-feature="${loredan}">Ca’ Loredan</button>` : ''}
+      <button class="notes" data-review-feature="${timberHouse}">${it ? 'Casa in legno' : 'Timber house'}</button>
+    </div>
+  </section>`
+}
+
 function earlyControls(era, state, locale) {
   const t = copy[locale].early
   const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
@@ -147,6 +171,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
     </div></section>`
   const rt = reviewWords(locale)
+  const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale) : ''
   if (area) return `<section class="story-card"><div class="story-copy">
     <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${area.gaps.map(note => `<p>${h(note[locale])}</p>`).join('')}
@@ -177,7 +202,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<p>${h(campoRialto421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
-  return `<section class="story-card"><div class="story-copy">
+  return `${arcades}<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}`}
     ${campoRialtoNote}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
@@ -203,15 +228,17 @@ function gradesList(grades, locale) {
     `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr])}</dd></div>`).join('')}</dl>`
 }
 
-export function earlyFeatureCard(id, eraId, reading, locale) {
+export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
-  const record = id && earlySiteRecord(id, eraId, reading)
+  const record = id && earlySiteRecord(id, eraId, reading, arcades)
   if (!record) return `<p>${h(t.noFeature)}</p>`
   const { properties: f, sources } = record
   const base = 'base' in f ? f.base : 0
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
+  const arcade = eraId === 'c1200' ? arcadeRecord(id) : undefined
   const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
+    if (arcade) return true
     if (field === 'wall' || field === 'colour') return true
     // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
     if (field === 'roof') return eraId === 'c840' || id === 'ducal-basilica' || 'roofRise' in f
@@ -222,6 +249,10 @@ export function earlyFeatureCard(id, eraId, reading, locale) {
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
     ${gradesList(f.grades, locale)}
+    ${arcade?.evidence.length ? `<h4>${locale === 'it' ? 'Parti conservate e ricostruzione' : 'Surviving fabric and reconstruction'}</h4>
+      <ul>${arcade.evidence.map(({ grade, sourceId, label, note }) =>
+        `<li><b>${h(grade)} · ${h(label[locale])}</b><p>${h(note[locale])}</p>${sourceLink(sources[sourceId], locale)}</li>`,
+      ).join('')}</ul>` : ''}
     <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
 }
 
@@ -259,7 +290,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
 export function earlyReview(era, state, locale, featureId = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
-  const features = earlySiteFeatures(era.id, state.reading).features
+  const features = earlySiteFeatures(era.id, state.reading, state.arcades ?? '').features
   const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
     <form id="inspection-form"><label>${h(rt.style)} <select name="inspection">
@@ -272,7 +303,7 @@ export function earlyReview(era, state, locale, featureId = '') {
     <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
       ${option('', '—', featureId)}
       ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
-    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale)}</div>
+    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, state.arcades)}</div>
     <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
       ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">
         <h4>${h(places.find(place => place.id === row.siteId).name)}</h4>

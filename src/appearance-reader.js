@@ -52,6 +52,7 @@ const materialNames = {
 const facadeNames = {
   none: ['No façade type assigned', 'Nessun tipo di facciata assegnato'],
   'lagoon-house': ['Early lagoon house', 'Casa delle prime epoche lagunari'],
+  'veneto-byzantine-arcade': ['Veneto-Byzantine arcade', 'Arcata veneto-bizantina'],
   'romanesque-house': ['Romanesque house', 'Casa romanica'],
   'gothic-house': ['Gothic house', 'Casa gotica'],
   'early-modern-house': ['Early modern house', 'Casa di età moderna'],
