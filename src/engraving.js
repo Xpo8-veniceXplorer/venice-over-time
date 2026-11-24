@@ -69,7 +69,7 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
 
 // MapLibre returns extrusion hits front to back with evaluated paint heights. Compare the
 // closest vector surface to the Three.js mesh along the same click ray, in model metres.
-function extrusionBeforeRoof(feature, hit, localToMercator) {
+function extrusionBeforeMesh(feature, hit, localToMercator) {
   if (feature?.layer.type !== 'fill-extrusion') return false
   const geometry = feature.geometry
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
@@ -109,6 +109,9 @@ function extrusionBeforeRoof(feature, hit, localToMercator) {
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
  * @returns {import('maplibre-gl').CustomLayerInterface & {
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
+ *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
+ *     layer: 'city-landmark' | 'city-buildings', properties: object
+ *   } | undefined,
  *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature): object | undefined
  * }}
  */
@@ -141,6 +144,32 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
     })
     const hit = raycaster.intersectObjects(meshes, false)[0]
     return hit && { ...hit, ray: raycaster.ray }
+  }
+
+  function pickLandmarkHit(point, canvas) {
+    if (pickableMeshes.size) return pick(point, canvas, part => pickableMeshes.has(part))
+  }
+
+  function rialtoForeground(point, map, landmark) {
+    if (!map.getLayer('city-buildings')) return
+    const options = { layers: ['city-buildings'] }
+    const walls = map.queryRenderedFeatures([point.x, point.y], options)
+    const foreground = walls.find(wall => extrusionBeforeMesh(wall, landmark, localToMercator))
+    const roof = pick(point, map.getCanvas(), part => part.userData.ordinaryReviews)
+    if (!roof || roof.distance >= landmark.distance || extrusionBeforeMesh(foreground, roof, localToMercator)) return foreground
+
+    // A pitched roof can cover the bridge even when the ray misses its walls.
+    // Find the wall footprint vertically below the actual roof intersection.
+    const { x, y, z } = roof.point
+    const matrix = localToMercator.elements
+    const ground = new maplibregl.MercatorCoordinate(
+      matrix[12] + matrix[0] * x, matrix[13] + matrix[5] * y,
+    ).toLngLat()
+    const vertical = { ray: new THREE.Ray(new THREE.Vector3(x, y, z), new THREE.Vector3(0, 0, -1)), distance: z }
+    const owners = map.queryRenderedFeatures(map.project(ground), options)
+      .filter(wall => extrusionBeforeMesh(wall, vertical, localToMercator))
+    const owner = owners[0]
+    return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : foreground
   }
 
   return {
@@ -225,20 +254,28 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
       hasRendered = true
     },
     pickLandmark(point, canvas, foreground = []) {
-      if (!pickableMeshes.size) return
-      const hit = pick(point, canvas, part => pickableMeshes.has(part))
+      const hit = pickLandmarkHit(point, canvas)
       if (!hit) return
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && foreground.some(feature => feature.properties.id !== id &&
-          extrusionBeforeRoof(feature, hit, localToMercator))) return
+          extrusionBeforeMesh(feature, hit, localToMercator))) return
       return id
+    },
+    pickCityLandmark(point, map) {
+      const hit = pickLandmarkHit(point, map.getCanvas())
+      if (!hit) return
+      const { id } = pickableMeshes.get(hit.object)
+      // Resolve the dated foreground geometry before opening the Rialto card.
+      const foreground = id === 'ponte-di-rialto' ? rialtoForeground(point, map, hit) : undefined
+      return foreground ? { layer: 'city-buildings', properties: foreground.properties }
+        : { layer: 'city-landmark', properties: { id } }
     },
     pickOrdinaryRoof(point, canvas, foreground) {
       if (gradeFor || !['1913', '1997'].includes(eraId)) return
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews)
       const review = hit?.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
-      if (review && !extrusionBeforeRoof(foreground, hit, localToMercator)) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
+      if (review && !extrusionBeforeMesh(foreground, hit, localToMercator)) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
     },
     onRemove() {
       hasRendered = false

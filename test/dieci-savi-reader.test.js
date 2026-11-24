@@ -68,7 +68,7 @@ test('the exact civic wall skips the domestic trial while its chimney and mandat
       for (const locale of ['en', 'it']) {
         const card = featureCard(eraId, 'ordinary-building', locale, wall)
         assert.doesNotMatch(card, fitting, eraId)
-        assert.doesNotMatch(card, /data-appearance-evidence/, eraId)
+        assert.equal(card.includes('data-appearance-evidence'), eraId === '1500' || eraId === 'c1729', eraId)
       }
     }
     if (!Object.hasOwn(rialtoFacadeEditions, eraId)) continue

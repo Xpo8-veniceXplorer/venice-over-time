@@ -185,3 +185,21 @@ test('the Altinum card confines observed trachyte to the foundation and presents
     assert.match(row(markup, floor), /3001060\.htm/)
   }
 })
+
+test('the Rialto civic roof card explains the two historical coppi finishes in both languages', () => {
+  const civic = { ...wall, building_id: 'osm-20223010-54bfc881731a438c' }
+  for (const locale of ['en', 'it']) {
+    for (const era of ['1500', 'c1729']) {
+      const roof = appearanceFor(era, civic.building_id).roof
+      const markup = featureCard(era, 'ordinary-building', locale, civic).match(section)?.[1]
+      assert.ok(markup)
+      assert.equal((markup.match(/<dt>/g) ?? []).length, 1)
+      assert.ok(markup.includes(locale === 'it' ? 'Coppi in cotto' : 'Clay roof tiles'))
+      assert.match(markup, /C · (Inferred|Inferito)/)
+      for (const id of roof.sourceIds) assert.ok(markup.includes(escape(periodAppearanceSources[id].url)))
+    }
+    assert.doesNotMatch(featureCard('1846', 'ordinary-building', locale, civic), section)
+    const neighbor = { ...civic, building_id: 'ctrn-2850052-e1360864bd22bc11' }
+    assert.doesNotMatch(featureCard('1500', 'ordinary-building', locale, neighbor), section)
+  }
+})
