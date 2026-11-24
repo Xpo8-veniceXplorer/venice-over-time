@@ -710,17 +710,17 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.32896, 45.42941], [12.3278, 45.42935], [12.32772, 45.4292], [12.32812, 45.42908], [12.32918, 45.42907], [12.32956, 45.42922], [12.32896, 45.42941]]
+          [[12.327352, 45.429128], [12.327512, 45.429238], [12.327352, 45.429348], [12.327192, 45.429238], [12.327352, 45.429128]]
         ]
       },
       "properties": {
         "id": "medieval-zattere-timber-yard",
         "eras": ["c1346"],
-        "kind": "land",
+        "kind": "block",
         "height": 0,
-        "label": {"en": "Zattere timber landing", "it": "Approdo del legname alle Zattere"},
-        "note": {"en": "Cadore timber was kept at the Zattere by 1325. This dry strip illustrates a working landing and storage ground.", "it": "Il legname del Cadore era depositato alle Zattere entro il 1325. La fascia asciutta illustra un approdo di lavoro e un piazzale di deposito."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "label": {"en": "Timber drying at the Zattere · approximate location", "it": "Stagionatura del legname alle Zattere · ubicazione indicativa"},
+        "note": {"en": "Dorigo (note 94) cites a record of 12 December 1325 for timber left to dry at the Zattere. The marker uses today’s Zattere ai Gesuati as a reference for the wider waterfront. The exact drying site, the medieval shoreline and the form and material of any landing works remain unknown. Whether the activity continued at the Zattere around 1346 remains uncertain.", "it": "Dorigo (nota 94) cita un documento del 12 dicembre 1325 sulla stagionatura del legname alle Zattere. Il simbolo usa le attuali Zattere ai Gesuati come riferimento per il tratto di riva. Restano incerti il luogo preciso della stagionatura, la linea di riva medievale, la forma e i materiali di eventuali opere d’approdo. Resta incerto se l’attività proseguisse alle Zattere intorno al 1346."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
         "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-dorsoduro"
       }

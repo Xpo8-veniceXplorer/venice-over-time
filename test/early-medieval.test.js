@@ -5,6 +5,7 @@ import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-st
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyDorsoduroRoofs } from '../src/early-reconstruction.js'
+import { earlyFeatureCard } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 
@@ -148,6 +149,33 @@ test('Murano glassmaking appears as one translucent island locator in c. 1346', 
   assert.ok(featureFilter(fill.filter).filter(context, feature))
   assert.ok(!featureFilter(extrusion.filter).filter(context, feature))
   assert.ok(Color.parse(createExpression(fill.paint['fill-color']).value.evaluate(context, feature)).a < 1)
+})
+
+test('Zattere timber drying appears as a localized ground marker in c. 1346', () => {
+  const id = 'medieval-zattere-timber-yard'
+  const anchor = modernAnchors.sites['medieval-dorsoduro']['Zattere ai Gesuati']
+  assert.ok(covers('zattere-timber-yard', anchor))
+  for (const era of ['c1200', '1500', 'today']) assert.equal(earlySiteRecord(id, era), undefined)
+
+  const style = earlyStyle('c1346')
+  const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+  const fill = style.layers.find(layer => layer.id === 'early-site')
+  const extrusion = style.layers.find(layer => layer.id === 'early-site-volume')
+  const feature = { type: 3, properties }
+  const context = { zoom: 16.4 }
+  assert.ok(featureFilter(fill.filter).filter(context, feature))
+  assert.ok(!featureFilter(extrusion.filter).filter(context, feature))
+  assert.ok(Color.parse(createExpression(fill.paint['fill-color']).value.evaluate(context, feature)).a < 1)
+  assert.deepEqual(properties.grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+
+  for (const [locale, date, shore] of [
+    ['en', '12 December 1325', 'medieval shoreline'],
+    ['it', '12 dicembre 1325', 'linea di riva medievale'],
+  ]) {
+    const card = earlyFeatureCard(id, 'c1346', undefined, locale)
+    assert.ok(card.includes(date) && card.includes(shore))
+    assert.ok(card.includes(sources['med-dorigo'].url))
+  }
 })
 
 test('both medieval editions contribute representative groups to all nine areas', () => {
