@@ -8,7 +8,7 @@ import { bovolo } from './bovolo.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
-import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
+import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
@@ -81,6 +81,51 @@ function sourceLinks(ids, locale, eraId = '', area = undefined) {
 
 function sourceLink(source, locale) {
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+}
+
+const bragoraEdition = evidenceEditionIds.indexOf('1913')
+const bragoraAutochrome = {
+  title: {
+    en: 'Auguste Léon, Place Bandiera et Moro, October 1912 · A 4 010 (IF56337)',
+    it: 'Auguste Léon, Place Bandiera et Moro, ottobre 1912 · A 4 010 (IF56337)',
+  },
+  url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/place-bandiera-et-moro/617a7a43cf8b8968b337e658',
+  rights: {
+    en: 'Archives de la Planète, Département des Hauts-de-Seine, musée Albert-Kahn · CC0',
+    it: 'Archives de la Planète, Département des Hauts-de-Seine, musée Albert-Kahn · CC0',
+  },
+}
+
+const bragoraFrontage = {
+  en: {
+    title: 'Domestic frontage at Campo Bandiera e Moro',
+    scope: 'The October 1912 autochrome shows the northern part of the west elevation on the east side of the campo, across the alley from Palazzo Gritti Badoer. The atlas uses a larger schematic block with a placeholder wall height of 5 m.',
+    findings: [
+      ['Visible wall finish and colour', 'B · Depicted', 'The plate shows a weathered, muted reddish-brown finish with pale worn patches near the ground, light narrow surrounds and darker shutters around some rectangular openings.'],
+      ['Façade and roof details', 'B · Depicted', 'The plate shows three upper window rows over the ground floor, two clear entrances and three dormer-like projections on the visible tiled-looking roof slope. Laundry obscures several openings and the right edge cuts off the rest of the frontage.'],
+      ['Materials', 'C · Inferred', 'Lime plaster, stone surrounds and clay roof tiles are plausible readings. The binder, stone type, and tile fabric are uncertain.'],
+      ['Exact shades and unseen surfaces', 'D · Unresolved', 'Lighting, weathering and the scan cast limit colour precision. The southern part of the west elevation, the side and courtyard walls, and most of the roof are outside this view.'],
+    ],
+  },
+  it: {
+    title: 'Fronte residenziale in Campo Bandiera e Moro',
+    scope: 'L’autocromia dell’ottobre 1912 mostra il tratto nord del prospetto ovest, sul lato orientale del campo, oltre la calle che lo separa da Palazzo Gritti Badoer. L’atlante rappresenta un isolato schematico più esteso, con muri di altezza convenzionale pari a 5 m.',
+    findings: [
+      ['Finitura e colore visibili', 'B · Raffigurato', 'La lastra mostra una finitura bruno-rossastra attenuata e degradata, con chiazze chiare vicino a terra, cornici sottili e chiare e imposte più scure in corrispondenza di alcune aperture rettangolari.'],
+      ['Dettagli della facciata e del tetto', 'B · Raffigurato', 'La lastra mostra tre file di finestre sopra il piano terra, due ingressi ben visibili e tre sporgenze simili ad abbaini sulla falda che appare rivestita di tegole. Il bucato nasconde alcune aperture e il margine destro taglia il resto del prospetto.'],
+      ['Materiali', 'C · Inferito', 'Intonaco a calce, cornici in pietra e tegole in cotto sono letture plausibili. Restano incerti il legante, il tipo di pietra e l’impasto delle tegole.'],
+      ['Tinte esatte e superfici fuori campo', 'D · Da verificare', 'Illuminazione, degrado e dominante della scansione limitano la precisione cromatica. Restano fuori campo il tratto sud del prospetto ovest, le pareti laterali e dei cortili e gran parte della copertura.'],
+    ],
+  },
+}
+
+function bragoraFrontageSection(locale) {
+  const record = bragoraFrontage[locale]
+  return `<details data-bragora-frontage-evidence><summary>${h(record.title)}</summary>
+    <p>${h(record.scope)}</p>
+    <dl class="attribute-grades">${record.findings.map(([label, grade, note]) =>
+      `<div><dt>${h(label)}</dt><dd><strong>${h(grade)}</strong> · ${h(note)}</dd></div>`).join('')}</dl>
+    <ul>${sourceLink(bragoraAutochrome, locale)}</ul></details>`
 }
 
 const roofComparisonSource = {
@@ -192,7 +237,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const inferredFacade = domestic?.facade
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
-  if (exactWall.length) {
+  if (eraId === '1913' && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
+      properties.first <= bragoraEdition && properties.last >= bragoraEdition &&
+      properties.building_id === 'osm-19269730-85198f5bbbd31cdc') {
+    appearance = bragoraFrontageSection(locale)
+  } else if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
   } else if (domestic?.canalHouse) {
     appearance = appearanceSection(domestic.canalHouse.appearance, locale)
