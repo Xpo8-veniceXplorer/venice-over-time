@@ -135,8 +135,8 @@ test('the Altinum roof label and site record identify the illustration in both l
   const appearance = appearanceFor('c540', id)
   const { url } = periodAppearanceSources['altinum-survey-flanged-tiles'] ?? {}
   for (const [locale, label, illustration] of [
-    ['en', 'Roman flanged roof tiles (tegulae) · C · Inferred', /original roof covering remain unknown.*terracotta finish are illustrative/],
-    ['it', 'Tegole romane ad alette (tegulae) · C · Inferito', /manto originario restano ignoti.*finitura in terracotta sono indicativi/],
+    ['en', 'Roman flanged roof tiles (tegulae) · C · Inferred', /The exterior covering remains unresolved\. The illustrative terracotta finish .* without a demonstrated association with this hall\./],
+    ['it', 'Tegole romane ad alette (tegulae) · C · Inferito', /Il manto di copertura esterno resta incerto\. La finitura illustrativa in terracotta .* senza un’associazione dimostrata con questa aula\./],
   ]) {
     const material = appearanceSection(appearance, locale, ['roof'])
     const record = earlyFeatureCard(id, 'c540', 'forlati', locale)
