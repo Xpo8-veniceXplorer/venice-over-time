@@ -1,0 +1,603 @@
+{
+  "area": "cannaregio",
+  "edition": "c1863",
+  "key": "cannaregio/c1863",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Cannaregio c. 1863",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The c. 1863 scene retains the approximate railway approach and yard. The station walls and roofs are omitted. The dates and measured outlines of the two ranges shown by Ettling remain unresolved. All 181 sampled parcels are held for edition-specific modeling.",
+    "it": "La scena del 1863 circa conserva il tracciato ferroviario d’accesso e lo scalo in forma approssimativa. Le murature e le coperture della stazione sono omesse. Per i due corpi raffigurati da Ettling restano da verificare la datazione e i perimetri rilevati. Per tutte le 181 particelle campionate mancano i riscontri necessari per modellarle in questa edizione."
+  },
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "producerBase": "9e80efe44a60721ab1f498bb911cc0db00dafdbf",
+  "scope": "Independent review of the western Cannaregio railway corridor and of the retained 181-building locator draw. Scene acceptance is limited to the normal-map context and correction in approved-import.patch.",
+  "registryEntry": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Cannaregio c. 1863",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/cannaregio-c1863.json",
+      "note": {
+        "en": "The c. 1863 scene retains the approximate railway approach and yard. The station walls and roofs are omitted. The dates and measured outlines of the two ranges shown by Ettling remain unresolved. All 181 sampled parcels are held for edition-specific modeling.",
+        "it": "La scena del 1863 circa conserva il tracciato ferroviario d’accesso e lo scalo in forma approssimativa. Le murature e le coperture della stazione sono omesse. Per i due corpi raffigurati da Ettling restano da verificare la datazione e i perimetri rilevati. Per tutte le 181 particelle campionate mancano i riscontri necessari per modellarle in questa edizione."
+      }
+    }
+  },
+  "verdicts": {
+    "normalSceneSubset": "accepted",
+    "elevatedView": "accepted for approximate railway crossing, tracks, yard and existing cross-canal context only",
+    "newFlatTracings": "held pending in-yard controls and feature identification",
+    "stationArchitecture": "held pending dated measured footprint and elevation evidence",
+    "districtProduction": "open"
+  },
+  "gates": {
+    "research": "Approximate yard and rail presence supported. Exact bank, yard outlines, shed phase, building elevations and parcel continuity are open.",
+    "artist": "The scoped deactivation passed vector and roof checks. Replacement station architecture and district-wide period appearance are open.",
+    "editor": "181 exact locator samples and all six grades reviewed. No sampled parcel is approved to activate in c. 1863.",
+    "independent": "Corrections required for the district. The accepted import retains the contextual approach and omits the two unsupported station volumes throughout c. 1863.",
+    "italian": "The live Italian yard card and grade labels were checked against the English and the sources. Separate language sign-off is open.",
+    "specialist": "Unrecorded.",
+    "device": "The local browser tests used 1280×800 desktop Chromium and WebGL 2. Physical-device checks are open."
+  },
+  "checks": {
+    "ordinaryDraw": {
+      "seed": "cannaregio-c1863-ordinary-v1",
+      "algorithm": "ascending SHA-256 of seed, colon and full feature ID",
+      "ordinaryPopulation": 3615,
+      "sampleSize": 181,
+      "attributeDecisions": 1086,
+      "claimedOvergradesOnLocatorInventory": 0,
+      "acceptedLocatorPositionsC": 181,
+      "unresolvedAttributeDecisionsD": 905,
+      "approvedForEditionActivation": 0,
+      "sampleAtOrAboveHalfModernIoU": 10,
+      "stationZoneParcels": 27,
+      "source": "epfl-1808",
+      "mandatoryInventoriedIds": [
+        "cannaregio-c1863-epfl-building-landregister-15873-way-18307"
+      ],
+      "sampleIds": [
+        "cannaregio-c1863-epfl-way-21560",
+        "cannaregio-c1863-epfl-way-24812",
+        "cannaregio-c1863-epfl-way-20799",
+        "cannaregio-c1863-epfl-way-20286",
+        "cannaregio-c1863-epfl-way-22228",
+        "cannaregio-c1863-epfl-way-20789",
+        "cannaregio-c1863-epfl-way-25477",
+        "cannaregio-c1863-epfl-way-24372",
+        "cannaregio-c1863-epfl-way-24747",
+        "cannaregio-c1863-epfl-way-20737",
+        "cannaregio-c1863-epfl-way-23625",
+        "cannaregio-c1863-epfl-way-22138",
+        "cannaregio-c1863-epfl-way-24687",
+        "cannaregio-c1863-epfl-way-13276",
+        "cannaregio-c1863-epfl-way-14802",
+        "cannaregio-c1863-epfl-way-24096",
+        "cannaregio-c1863-epfl-way-12238",
+        "cannaregio-c1863-epfl-way-23482",
+        "cannaregio-c1863-epfl-way-21589",
+        "cannaregio-c1863-epfl-way-14789",
+        "cannaregio-c1863-epfl-way-24589",
+        "cannaregio-c1863-epfl-relation-335",
+        "cannaregio-c1863-epfl-way-21767",
+        "cannaregio-c1863-epfl-way-23700",
+        "cannaregio-c1863-epfl-way-23433",
+        "cannaregio-c1863-epfl-way-24793",
+        "cannaregio-c1863-epfl-way-21673",
+        "cannaregio-c1863-epfl-way-20973",
+        "cannaregio-c1863-epfl-way-14358",
+        "cannaregio-c1863-epfl-way-22742",
+        "cannaregio-c1863-epfl-way-22729",
+        "cannaregio-c1863-epfl-way-13605",
+        "cannaregio-c1863-epfl-way-23674",
+        "cannaregio-c1863-epfl-way-31479",
+        "cannaregio-c1863-epfl-way-25144",
+        "cannaregio-c1863-epfl-way-20950",
+        "cannaregio-c1863-epfl-way-22158",
+        "cannaregio-c1863-epfl-way-22086",
+        "cannaregio-c1863-epfl-way-24818",
+        "cannaregio-c1863-epfl-way-25262",
+        "cannaregio-c1863-epfl-way-24935",
+        "cannaregio-c1863-epfl-building-landregister-13050-way-23817",
+        "cannaregio-c1863-epfl-way-24494",
+        "cannaregio-c1863-epfl-way-20212",
+        "cannaregio-c1863-epfl-way-21908",
+        "cannaregio-c1863-epfl-way-20895",
+        "cannaregio-c1863-epfl-way-24640",
+        "cannaregio-c1863-epfl-way-22200",
+        "cannaregio-c1863-epfl-way-25161",
+        "cannaregio-c1863-epfl-way-22872",
+        "cannaregio-c1863-epfl-way-20642",
+        "cannaregio-c1863-epfl-way-22842",
+        "cannaregio-c1863-epfl-way-13291",
+        "cannaregio-c1863-epfl-way-23570",
+        "cannaregio-c1863-epfl-way-24421",
+        "cannaregio-c1863-epfl-way-21322",
+        "cannaregio-c1863-epfl-way-20351",
+        "cannaregio-c1863-epfl-way-13642",
+        "cannaregio-c1863-epfl-way-14542",
+        "cannaregio-c1863-epfl-way-23238",
+        "cannaregio-c1863-epfl-way-20945",
+        "cannaregio-c1863-epfl-way-20418",
+        "cannaregio-c1863-epfl-way-20884",
+        "cannaregio-c1863-epfl-way-12166",
+        "cannaregio-c1863-epfl-way-13126",
+        "cannaregio-c1863-epfl-way-19968",
+        "cannaregio-c1863-epfl-way-20599",
+        "cannaregio-c1863-epfl-way-21092",
+        "cannaregio-c1863-epfl-way-12193",
+        "cannaregio-c1863-epfl-way-23465",
+        "cannaregio-c1863-epfl-way-20339",
+        "cannaregio-c1863-epfl-way-22873",
+        "cannaregio-c1863-epfl-way-13676",
+        "cannaregio-c1863-epfl-way-21342",
+        "cannaregio-c1863-epfl-way-13216",
+        "cannaregio-c1863-epfl-building-landregister-10641-way-20430",
+        "cannaregio-c1863-epfl-way-20009",
+        "cannaregio-c1863-epfl-way-13587",
+        "cannaregio-c1863-epfl-way-20607",
+        "cannaregio-c1863-epfl-way-21846",
+        "cannaregio-c1863-epfl-way-31255",
+        "cannaregio-c1863-epfl-way-25001",
+        "cannaregio-c1863-epfl-way-25499",
+        "cannaregio-c1863-epfl-way-22081",
+        "cannaregio-c1863-epfl-way-14257",
+        "cannaregio-c1863-epfl-way-23421",
+        "cannaregio-c1863-epfl-way-20752",
+        "cannaregio-c1863-epfl-way-20608",
+        "cannaregio-c1863-epfl-way-13491",
+        "cannaregio-c1863-epfl-way-20657",
+        "cannaregio-c1863-epfl-way-14294",
+        "cannaregio-c1863-epfl-way-21341",
+        "cannaregio-c1863-epfl-way-20690",
+        "cannaregio-c1863-epfl-way-22161",
+        "cannaregio-c1863-epfl-way-21731",
+        "cannaregio-c1863-epfl-way-22190",
+        "cannaregio-c1863-epfl-way-19931",
+        "cannaregio-c1863-epfl-way-23839",
+        "cannaregio-c1863-epfl-way-21708",
+        "cannaregio-c1863-epfl-way-24733",
+        "cannaregio-c1863-epfl-way-14744",
+        "cannaregio-c1863-epfl-way-23375",
+        "cannaregio-c1863-epfl-building-landregister-12711-way-22823",
+        "cannaregio-c1863-epfl-way-21818",
+        "cannaregio-c1863-epfl-way-25129",
+        "cannaregio-c1863-epfl-way-20353",
+        "cannaregio-c1863-epfl-way-21617",
+        "cannaregio-c1863-epfl-way-23463",
+        "cannaregio-c1863-epfl-way-22305",
+        "cannaregio-c1863-epfl-way-24787",
+        "cannaregio-c1863-epfl-way-20374",
+        "cannaregio-c1863-epfl-way-13003",
+        "cannaregio-c1863-epfl-building-landregister-8004-way-14483",
+        "cannaregio-c1863-epfl-way-20016",
+        "cannaregio-c1863-epfl-way-20546",
+        "cannaregio-c1863-epfl-relation-609",
+        "cannaregio-c1863-epfl-way-24048",
+        "cannaregio-c1863-epfl-way-21084",
+        "cannaregio-c1863-epfl-way-19938",
+        "cannaregio-c1863-epfl-way-23202",
+        "cannaregio-c1863-epfl-way-22812",
+        "cannaregio-c1863-epfl-way-20225",
+        "cannaregio-c1863-epfl-way-20916",
+        "cannaregio-c1863-epfl-way-21923",
+        "cannaregio-c1863-epfl-way-21537",
+        "cannaregio-c1863-epfl-way-22731",
+        "cannaregio-c1863-epfl-way-24398",
+        "cannaregio-c1863-epfl-way-13759",
+        "cannaregio-c1863-epfl-way-22204",
+        "cannaregio-c1863-epfl-way-25148",
+        "cannaregio-c1863-epfl-way-14769",
+        "cannaregio-c1863-epfl-way-22918",
+        "cannaregio-c1863-epfl-way-25111",
+        "cannaregio-c1863-epfl-way-21319",
+        "cannaregio-c1863-epfl-relation-328",
+        "cannaregio-c1863-epfl-way-23675",
+        "cannaregio-c1863-epfl-way-24488",
+        "cannaregio-c1863-epfl-way-25275",
+        "cannaregio-c1863-epfl-way-21135",
+        "cannaregio-c1863-epfl-building-landregister-13963-way-23535",
+        "cannaregio-c1863-epfl-way-23210",
+        "cannaregio-c1863-epfl-way-21633",
+        "cannaregio-c1863-epfl-way-22004",
+        "cannaregio-c1863-epfl-way-25117",
+        "cannaregio-c1863-epfl-way-21844",
+        "cannaregio-c1863-epfl-way-25229",
+        "cannaregio-c1863-epfl-way-12056",
+        "cannaregio-c1863-epfl-way-24700",
+        "cannaregio-c1863-epfl-way-21363",
+        "cannaregio-c1863-epfl-building-landregister-10213-way-13581",
+        "cannaregio-c1863-epfl-way-25587",
+        "cannaregio-c1863-epfl-way-19842",
+        "cannaregio-c1863-epfl-way-20241",
+        "cannaregio-c1863-epfl-way-24661",
+        "cannaregio-c1863-epfl-building-landregister-13996-way-17467",
+        "cannaregio-c1863-epfl-way-22022",
+        "cannaregio-c1863-epfl-way-18302",
+        "cannaregio-c1863-epfl-way-23820",
+        "cannaregio-c1863-epfl-way-13563",
+        "cannaregio-c1863-epfl-way-23744",
+        "cannaregio-c1863-epfl-building-landregister-13179-way-24440",
+        "cannaregio-c1863-epfl-way-14515",
+        "cannaregio-c1863-epfl-way-20605",
+        "cannaregio-c1863-epfl-way-20332",
+        "cannaregio-c1863-epfl-way-21716",
+        "cannaregio-c1863-epfl-way-22506",
+        "cannaregio-c1863-epfl-way-13733",
+        "cannaregio-c1863-epfl-way-20133",
+        "cannaregio-c1863-epfl-relation-329",
+        "cannaregio-c1863-epfl-way-22587",
+        "cannaregio-c1863-epfl-way-13713",
+        "cannaregio-c1863-epfl-building-landregister-13873-way-23359",
+        "cannaregio-c1863-epfl-way-20788",
+        "cannaregio-c1863-epfl-way-24851",
+        "cannaregio-c1863-epfl-way-20640",
+        "cannaregio-c1863-epfl-way-13347",
+        "cannaregio-c1863-epfl-way-23474",
+        "cannaregio-c1863-epfl-way-22771",
+        "cannaregio-c1863-epfl-way-21101",
+        "cannaregio-c1863-epfl-building-landregister-13174-way-24429",
+        "cannaregio-c1863-epfl-way-13393"
+      ]
+    },
+    "mandatoryRecords": 29,
+    "registration": {
+      "epsg": 32633,
+      "fitControls": 5,
+      "withheld": [
+        {
+          "name": "Ponte delle Guglie crossing",
+          "metres": 14.1,
+          "inside": true
+        },
+        {
+          "name": "Ghetto Nuovo north crossing",
+          "metres": 19.048,
+          "inside": false
+        },
+        {
+          "name": "Ormesini crossing",
+          "metres": 11.677,
+          "inside": false
+        },
+        {
+          "name": "Maddalena, no. 61",
+          "metres": 18.988,
+          "inside": false
+        },
+        {
+          "name": "Sant’Alvise church",
+          "metres": 14.809,
+          "inside": false
+        },
+        {
+          "name": "Madonna dell’Orto, no. 63",
+          "metres": 21.238,
+          "inside": false
+        },
+        {
+          "name": "San Simeon Grande, no. 28",
+          "metres": 3.26,
+          "inside": false
+        }
+      ],
+      "medianMetres": 14.809,
+      "p90Metres": 21.238,
+      "maximumMetres": 21.238,
+      "benchmarkMetres": 3,
+      "yardSpecificHoldouts": 0
+    },
+    "normalAssetChanges": {
+      "cityTileCount": 169,
+      "changed": [
+        {
+          "path": "city/tiles/12/2188/1466.pbf",
+          "changes": 6,
+          "beforeSha256": "dcdab523eeacf4187080acce24a986b89354b91bf29898a3b3e786826324359e",
+          "afterSha256": "b2ceb4452cf93da70311425b2f702da579f26bc846ffd3c8bd325807432acd23"
+        },
+        {
+          "path": "city/tiles/13/4376/2932.pbf",
+          "changes": 6,
+          "beforeSha256": "3385d4f21794c66e25ee1a65e380447915b8aa52f5c79faa8a56623ea971994f",
+          "afterSha256": "e7f3a436b1ec7af807cbd0f1db0bc8f8cf85142bedba053ff2249fb6b73ecb54"
+        },
+        {
+          "path": "city/tiles/14/8752/5865.pbf",
+          "changes": 6,
+          "beforeSha256": "cf0c50ed0ac82602d8be62e67ba2ac3f7d447aee96b4e9ebd950609f70b51f42",
+          "afterSha256": "34614bb2d0579594cd5cd79b2bef191fb89dcd80a8243a94b833469ac7f01f13"
+        },
+        {
+          "path": "city/tiles/15/17505/11730.pbf",
+          "changes": 6,
+          "beforeSha256": "67ebd3d5e1beb7f36b15a5ec7e3bbfd3c5aefd976cf60162382b36502df721c7",
+          "afterSha256": "ae89099c2764509a01ced758b4315480d9dbef5813067d6cf14fd4bcb6020f88"
+        },
+        {
+          "path": "city/tiles/16/35010/23460.pbf",
+          "changes": 6,
+          "beforeSha256": "e4366a189bb7d5874a8c1a48083b1deb90b9b5b957d09f13bd67ceaff8e907a8",
+          "afterSha256": "dc8c02b39e25cbd22a23b6c39623e52ddfab98a5f18acb052702d79f08e62b34"
+        }
+      ],
+      "featureCounts": {
+        "atlas-transport-2/wall": 5,
+        "atlas-transport-2/roof": 5,
+        "atlas-transport-2/ridge": 5,
+        "atlas-transport-3/wall": 5,
+        "atlas-transport-3/roof": 5,
+        "atlas-transport-3/ridge": 5
+      },
+      "roofscape": {
+        "chunks": 55,
+        "changed": "-1620_540.json.gz",
+        "beforeSha256": "5307a69172de925cc85d7eca755bf10083cdaae452bb63c4e6d7e6953c71b9ab",
+        "afterSha256": "baceeb16bf3b9152c43b164f6136207fece6fc7498f74497c41e53ac1db377e4",
+        "c1863TrianglesRemoved": 28,
+        "c1863RidgeSegmentsRemoved": 2,
+        "otherEditionPrimitives": "identical",
+        "allOtherChunks": "byte-identical"
+      }
+    },
+    "context": {
+      "pinnedStockRoofAssociation": {
+        "atlas-transport-2": {
+          "roofTriangles": 14,
+          "ridgeSegments": 1,
+          "maxCentroidToWallMetres": 0.054
+        },
+        "atlas-transport-3": {
+          "roofTriangles": 14,
+          "ridgeSegments": 1,
+          "maxCentroidToWallMetres": 0.054
+        }
+      },
+      "pinnedDeckYardOverlapSquareMetres": 4252.956,
+      "pinnedCausewayTrackLengthInYardMetres": [
+        411.996,
+        409.065
+      ],
+      "pinnedYardTrackLengthInYardMetres": [
+        438.028,
+        483.728,
+        466.191
+      ],
+      "everyYardTrackIntersectsBothCausewayTracks": true,
+      "landfallInkLengthWithinPinnedDeckMetres": 114.703,
+      "landfallInkLengthMetres": 233.743,
+      "registeredShedMarkDistancesToStockWallMetres": {
+        "inland-shed-mark": {
+          "atlas-transport-2": 39.036,
+          "atlas-transport-3": 68.701
+        },
+        "lagoon-shed-mark": {
+          "atlas-transport-2": 47.061,
+          "atlas-transport-3": 13.725
+        }
+      },
+      "lagoonRailAndYardAcceptedAs": "approximately aligned context with depicted presence, geometrical dimensions unverified"
+    },
+    "visitor": {
+      "en": {
+        "fixedCameras": 7,
+        "inspectedLayers": [
+          "wall",
+          "roof cap",
+          "ridge",
+          "roof grade"
+        ],
+        "controls": [
+          "1846",
+          "c1886"
+        ],
+        "picked": [
+          "c1863 / early-rail-yard",
+          "c1863 / ponte-degli-scalzi"
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "viewport": [
+          1280,
+          800
+        ]
+      },
+      "it": {
+        "fixedCameras": 7,
+        "inspectedLayers": [
+          "wall",
+          "roof cap",
+          "ridge",
+          "roof grade"
+        ],
+        "controls": [
+          "1846",
+          "c1886"
+        ],
+        "picked": [
+          "c1863 / early-rail-yard",
+          "c1863 / ponte-degli-scalzi"
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "viewport": [
+          1280,
+          800
+        ]
+      }
+    }
+  },
+  "sourceRegister": {
+    "ettling": {
+      "archive": "Norman B. Leventhal Map & Education Center, Boston Public Library",
+      "record": "k643h212m; scan commonwealth:0g359h94w",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+      "survey": "Unknown. The sheet calls itself drawn from the latest authentic documents.",
+      "publication": "c. 1863 (catalogued), Weekly Dispatch Atlas",
+      "scale": "City plan with scalebars; 3200 × 2304 derivative used for fit",
+      "acquisition": "Digitally inspected. Downloadable without charge or lead time.",
+      "rights": "BPL reports no known copyright or use restrictions. Credit the archive and Theodor Ettling.",
+      "limits": "Labelled railway yard and two elongated marks, bridge approach and printed canal edge. No measured station elevations, rights-cleared architectural drawings, colour evidence or building-level subdivisions. The listed Santa Lucia institution and uncertain survey date require comparison with independent records."
+    },
+    "combatti-1846": {
+      "archive": "Bibliothèque nationale de France",
+      "record": "btv1b53075148q, sheet 1",
+      "url": "https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1",
+      "survey": "Opening-period city, including works and railway depiction; survey day unverified",
+      "publication": "1846",
+      "scale": "Multi-sheet city plan with separate railway diagrams",
+      "acquisition": "Inspected from sibling 1846 production and independent audit. Digital scan already acquired.",
+      "rights": "Public-domain book work, Gallica policy applies to scan reuse. No coordinates derived in this packet.",
+      "limits": "Shows the railway landfall, yard, an elongated range and construction context. Yard ink mixes works, layouts and existing structures. It supplies no dated proof of both of Ettling’s shed symbols or the 1866 passenger front."
+    },
+    "epfl-1808": {
+      "archive": "EPFL Time Machine / Zenodo",
+      "record": "10.5281/zenodo.16761169, di Lenardo, Viaccoz, Guhennec, Musso and Kaplan",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "survey": "1808 Napoleonic land register",
+      "publication": "2025 vector release",
+      "scale": "Digitized parcel linework",
+      "acquisition": "Inspected from pinned Cannaregio 1846 workpapers. Downloadable at no cost.",
+      "rights": "CC BY 4.0. Ordinary candidates are geometry locators from this dataset.",
+      "limits": "Historic geometry and original parcel identifiers, without proof of 1863 persistence. Separate co-registered modern proxy identifiers use ODbL."
+    },
+    "asve-austrian": {
+      "archive": "Archivio di Stato di Venezia",
+      "record": "Cannaregio F.U. ASVE_MA_003245; VII ASVE_MA_003252; VIII ASVE_MA_003253; XI ASVE_MA_003256",
+      "url": "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache",
+      "survey": "1808–09 surveys, 1839–40 corrections and 1841 attestations in the F.U.",
+      "publication": "1838–1846 catalogue series, later corrections to identify separately",
+      "scale": "1:1000",
+      "acquisition": "Digital base sheets already inspected in the 1846 packet. Post-opening correction sheets for the station frontage and individual lots remain unidentified. Fee and lead time for reproductions unknown.",
+      "rights": "Compare only. Coordinate reuse and reproduction permission unresolved.",
+      "limits": "VII documents the inland church and garden context, VIII the filled street, XI a clipped pre-demolition church frontage. None fixes the c. 1863 railway phase."
+    },
+    "modern-control": {
+      "archive": "OpenStreetMap contributors",
+      "record": "Versioned church and bridge ways from the 1846 independent control set, with separate south-bank control snapshot",
+      "url": "https://www.openstreetmap.org/copyright",
+      "survey": "Modern edits as recorded per way version",
+      "publication": "OSM history and read-only snapshots",
+      "scale": "Vector",
+      "acquisition": "Local neighbour workpaper and public API snapshot, no charge.",
+      "rights": "ODbL 1.0",
+      "limits": "Church-body centroids and deck midpoints are reference correspondences. Greater precision needs surviving identical corners or dated engineering marks."
+    },
+    "bonaldi-1861": {
+      "archive": "Museo Correr via Wikimedia Commons",
+      "record": "Bonaldi, Chiesa Santa Lucia Venezia foto Bonaldi 1861.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Chiesa_Santa_Lucia_Venezia_foto_Bonaldi_1861.jpg",
+      "survey": "1861, standing church in photographic view",
+      "publication": "Historic photograph. Original publication date unverified.",
+      "scale": "Unmeasured monochrome, 394 × 500",
+      "acquisition": "Inspected digitization, downloadable without charge.",
+      "rights": "Commons marks public domain. Handoff links to the item; no image distributed by application patch.",
+      "limits": "No colour, calibrated height or rear footprint. Image itself shows the church standing."
+    },
+    "bertoja-1866": {
+      "archive": "Museo del Risorgimento e dell’Ottocento veneziano via Wikimedia Commons",
+      "record": "Pietro Bertoja, L’arrivo di Vittorio Emanuele II a Venezia il 7 novembre 1866",
+      "url": "https://commons.wikimedia.org/wiki/File:Pietro_Bertoja_-_L%27arrivo_di_Vittorio_Emanuele_II_a_Venezia_il_7_novembre_1866.jpg",
+      "survey": "Depicts 7 November 1866",
+      "publication": "Historic photograph; digitization available",
+      "scale": "Unmeasured monochrome, 408 × 409",
+      "acquisition": "Inspected digitization, downloadable without charge.",
+      "rights": "Commons marks public domain. Handoff links to the item; no image distributed by application patch.",
+      "limits": "Passenger building on the Grand Canal with repeated arched openings. Boats and crowds obscure ground detail. No yard dimensions, earlier start date, or colour."
+    },
+    "tassini-transcription": {
+      "archive": "Conoscere Venezia transcription of Giuseppe Tassini, Edifici di Venezia",
+      "record": "Post 2364, citing Reale Tipografia Giovanni Cecchini, 1885",
+      "url": "https://www.conoscerevenezia.it/?p=2364",
+      "survey": "Retrospective written history",
+      "publication": "1885 original; digital excerpt",
+      "scale": "Written",
+      "acquisition": "Digital transcription inspected. Original edition and cited demolition authority remain to examine.",
+      "rights": "Reference only",
+      "limits": "Reports destruction of the convent in 1845, demolition authorization on 31 August 1857 and demolition of the church in 1861. The railway-company instrument and distinction among complex parcels remain unresolved."
+    },
+    "basso-1846": {
+      "archive": "Biblioteca Nazionale Centrale di Firenze via Internet Archive",
+      "record": "ark:/13960/t8x951t4g",
+      "url": "https://archive.org/details/bub_gb_zz3e2wlZxi0C",
+      "survey": "Opening celebrated in 1846",
+      "publication": "Venice, Tipografia Andrea Santini e figlio, 1846",
+      "scale": "Written",
+      "acquisition": "Opening imprint held in sibling release rehearsal packet.",
+      "rights": "Public Domain Mark 1.0, Internet Archive record",
+      "limits": "Independent opening-period record. The ode gives no survey or track positions."
+    },
+    "venice-tourism": {
+      "archive": "Venice Tourism",
+      "record": "Church of San Geremia and grave of Santa Lucia",
+      "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia",
+      "survey": "Retrospective history",
+      "publication": "Undated web article",
+      "scale": "Written",
+      "acquisition": "Inspected. Open web.",
+      "rights": "Reference only",
+      "limits": "Reports the 1861 demolition and 1863 chapel at San Geremia. The chapel date establishes a different site."
+    },
+    "grandi-stazioni": {
+      "archive": "Grandi Stazioni Rail",
+      "record": "Venezia S. Lucia",
+      "url": "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html",
+      "survey": "Retrospective history",
+      "publication": "Undated web article",
+      "scale": "Written",
+      "acquisition": "Inspected. Open web.",
+      "rights": "Reference only",
+      "limits": "1924 studies, 1934 contest, 1936–1943 work and postwar definitive design. The current passenger building cannot stand in for the nineteenth-century front."
+    }
+  },
+  "artifacts": {
+    "approved-import.patch": {
+      "sha256": "9b909ad9f9265da6d08013a9f66b29538549e044917f4061a540a606daf2fa85"
+    },
+    "ordinary-decisions.csv": {
+      "sha256": "cf508e54cb16a1e4449b547e66cf41ab3a6e25aeb343efa51b671330328e0694"
+    },
+    "station-parcel-decisions.csv": {
+      "sha256": "10b11eb881583b96ba542a5652528ac5d702765821afdd06cd4f1056de3b1456"
+    },
+    "mandatory-decisions.json": {
+      "sha256": "02ed8f86aa90b96b3b5017134e24884df1e1ef88f2966734096aea22b94400c6"
+    },
+    "source-verification.json": {
+      "sha256": "d8a5cf451e3874562fe252f782965a1a96a98467424970cbaf0f1e9934fd3eff"
+    },
+    "encoded-verification.json": {
+      "sha256": "a82e015697c57b08e202fd1ca7d99b997f855f6dd508576761ae16ed1cd95d13"
+    },
+    "browser-verification.json": {
+      "sha256": "7ff257b692c38c18b4df95a7035ba826bff9264573cf413cec09e64a52dc08e0"
+    },
+    "browser-observations.json": {
+      "sha256": "6973387e723b602c4c3003f51f6f22aa60f9115b5a2d019844990d4697bc463e"
+    },
+    "focused-tests.log": {
+      "sha256": "4a4597db2306294ca1b05b449dc75f185fe27a2fb90b378c30bdd5ab948a373e"
+    },
+    "full-tests.log": {
+      "sha256": "e5351d8429c608e95035c32d78d909d27a0654de580c5897f620537ce8bccc81"
+    },
+    "typecheck.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.log": {
+      "sha256": "69b89b35206f53ef17f3ce1a32c185d1f6a031bc60a68bd6ac5b3b4dd45b72ec"
+    },
+    "applicability.log": {
+      "sha256": "363a0e492ee4d7e63943cd4cde57ac15e6b34235573d1487e81f8cda1cf3f469"
+    }
+  },
+  "signature": {
+    "reviewer": "Independent atlas review · Cannaregio c. 1863",
+    "date": "2026-11-24",
+    "method": "Independent documentary and geospatial review, exact encoded asset comparison, retained sample replay and live bilingual MapLibre checks.",
+    "digestAlgorithm": "SHA-256 of the unsigned JSON, UTF-8, keys sorted, compact separators, literal Unicode.",
+    "payloadSha256": "f7e6efd1391a910094cb56b4ea97790f4bf8ae502da01876c6dceb35ccc65ed2"
+  }
+}

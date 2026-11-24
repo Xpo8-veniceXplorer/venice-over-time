@@ -7,6 +7,35 @@ import { datedEvent, placeEvents } from './evidence-landmarks.js'
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
 addReference('railway-1846', 'Railway bridge chronology', 'Ferrovie.it', 'https://www.ferrovie.it/portale/leggi.php?id=4527')
+const combattiRailway = addReference('combatti-railway-1846', 'Combatti · Venezia, foglio I', 'Bibliothèque nationale de France',
+  'https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1', {
+    depiction: bi('Opening-period railway and landfall', 'Ferrovia e ingresso in città all’epoca dell’apertura'),
+    acquisition: 'inspected',
+    limits: bi('The sheet shows the railway entering Venice and works at the yard. Its survey date and individual work phases remain unresolved.',
+      'Il foglio raffigura l’ingresso della ferrovia a Venezia e i lavori allo scalo. Restano da accertare la data del rilievo e le singole fasi dei lavori.'),
+  })
+const santaLuciaBonaldi = addReference('santa-lucia-bonaldi-1861', 'Bonaldi · Santa Lucia, 1861', 'Museo Correr via Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Chiesa_Santa_Lucia_Venezia_foto_Bonaldi_1861.jpg', {
+    depiction: bi('1861, before demolition', '1861, prima della demolizione'),
+    acquisition: 'inspected',
+    rights: bi('Public domain (Commons record)', 'Pubblico dominio (scheda Commons)'),
+    limits: bi('Monochrome photograph of the old church façade from the Grand Canal.',
+      'Fotografia monocroma della facciata della vecchia chiesa dal Canal Grande.'),
+  })
+const santaLuciaBertoja = addReference('santa-lucia-bertoja-1866', 'Pietro Bertoja · 7 novembre 1866', 'Museo del Risorgimento e dell’Ottocento veneziano via Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Pietro_Bertoja_-_L%27arrivo_di_Vittorio_Emanuele_II_a_Venezia_il_7_novembre_1866.jpg', {
+    depiction: bi('7 November 1866', '7 novembre 1866'),
+    acquisition: 'inspected',
+    rights: bi('Public domain (Commons record)', 'Pubblico dominio (scheda Commons)'),
+    limits: bi('Monochrome photograph showing the arched passenger frontage behind the boats.',
+      'Fotografia monocroma con il fronte ad arcate del fabbricato viaggiatori dietro le imbarcazioni.'),
+  })
+const santaLuciaTassini = addReference('santa-lucia-tassini', 'Giuseppe Tassini · Edifici di Venezia, 1885', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=2364', {
+    acquisition: 'inspected',
+    limits: bi('Transcription of a later account dating the church demolition to 1861.',
+      'Trascrizione di una testimonianza successiva che data al 1861 la demolizione della chiesa.'),
+  })
 
 addReference('fenice-reconstruction-history', 'La Fenice · Storia', 'Fondazione Teatro La Fenice',
   'https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/', {
@@ -49,7 +78,9 @@ addReference('giorgio-teatro-verde-osm', 'Teatro Verde', 'OpenStreetMap · way 8
 const leonardo = datedEvent('leonardo-fill', 1818, 1818, 'Rio di San Leonardo filled', 'Interramento del Rio di San Leonardo',
   bi('The local history dates the fill to 1818. Ughi depicts the channel before the fill.', 'La storia locale data l’interramento al 1818. Ughi documenta il canale prima dell’interramento.'), ['c1729', 's-leonardo-history'])
 const railway = datedEvent('lagoon-railway-bridge', 1846, 1846, 'Railway crosses the lagoon', 'La ferrovia attraversa la laguna',
-  bi('The city plan omits the bridge. Luigi Basso’s ode, printed in Venice in 1846 for its opening, corroborates the railway chronology. The alignment and terminal footprint remain inferred.', 'La pianta cittadina omette il ponte. L’ode di Luigi Basso, stampata a Venezia nel 1846 per l’apertura, conferma la cronologia ferroviaria. Tracciato e sagoma della stazione restano ipotetici.'), ['1846', 'basso-opening-1846', 'railway-1846', 'c1863'], 'contemporary-record')
+  bi('Basso’s 1846 ode celebrates the opening. Combatti shows the railway entering Venice, a feature omitted by the separate Boston city plan. The model gives an approximate alignment.',
+    'L’ode di Basso del 1846 celebra l’apertura. Combatti raffigura l’ingresso della ferrovia a Venezia, assente nella diversa pianta conservata a Boston. Il modello propone un tracciato approssimativo.'),
+  ['basso-opening-1846', combattiRailway, '1846', 'railway-1846', 'c1863'], 'contemporary-record')
 const basin = datedEvent('join-darsena-grande', 1874, 1880, 'Joining of the Nuova and Novissima basins', 'Unione delle darsene Nuova e Novissima',
   bi('Work started in 1874, demolition on the divider followed in 1875, and dredging reached the project depth in 1880. The Vecchia basin remained separate.', 'I lavori iniziarono nel 1874, con le prime demolizioni sull’isola divisoria nel 1875. Il dragaggio raggiunse la profondità di progetto nel 1880. La darsena Vecchia rimase separata.'), ['c1863', 'c1886', 'arsenale-works'])
 const docks = datedEvent('arsenale-north-docks', 1880, 1880, 'Completion of the northern dry dock works', 'Completamento dei lavori ai bacini di carenaggio settentrionali',
@@ -76,6 +107,9 @@ placeEvents['san-giorgio-maggiore'].push(
 )
 
 const approximate = bi('The traced extent follows district-scale maps or the modern reference. Confirm exact edges on local sheets or aerials.', 'L’estensione tracciata segue piante a scala di quartiere o il riferimento moderno. Verificare i margini esatti su fogli locali o riprese aeree.')
+const earlyRailYardNote = bi(
+  'Ettling’s plan, published around 1863, shows two long ranges in the railway yard. The survey date and the ranges’ use and dimensions are uncertain. The index lists the Santa Lucia institution separately at no. 76 and the Scalzi church at no. 62. Bonaldi photographed Santa Lucia before its reported demolition in 1861. Bertoja’s photograph shows the arched passenger frontage on 7 November 1866. The scene shows the approximate railway approach and yard. The station walls and roofs are omitted.',
+  'La pianta di Ettling, pubblicata intorno al 1863, raffigura due corpi allungati nello scalo. Restano incerti la data del rilievo, la funzione e le dimensioni dei due corpi. L’indice distingue l’istituto di Santa Lucia al n. 76 dalla chiesa degli Scalzi al n. 62. Bonaldi fotografò Santa Lucia prima della demolizione, che le fonti datano al 1861. La fotografia di Bertoja del 7 novembre 1866 mostra il fronte ad arcate del fabbricato viaggiatori. La scena mostra il tracciato ferroviario d’accesso e lo scalo in forma approssimativa. Le murature e le coperture della stazione sono omesse.')
 const western = [...placeEvents['santa-lucia'], railway]
 const giardini = placeEvents['giardini-della-biennale']
 const sacca = [...placeEvents['sacca-fisola'], fisola]
@@ -112,7 +146,19 @@ export const revisions = {
   'campo-di-marte-earlier-water': revision('dorsoduro', 0, 1, 'Earlier water at Campo di Marte', 'Acqua precedente al Campo di Marte', ['c1729', '1846']),
   'santa-chiara': revision('santa-croce', 0, 3, 'Separate Santa Chiara island', 'Isola separata di Santa Chiara', ['c1729', '1846', 'c1863', 'c1886']),
   'santa-lucia-before-rail-yards': revision('cannaregio', 0, 2, 'Santa Lucia before the rail yards', 'Santa Lucia prima degli scali ferroviari', ['1846', 'c1863'], western),
-  'early-rail-yard': revision('cannaregio', 3, 3, 'Early rail yard', 'Primo scalo ferroviario', ['c1863'], western),
+  'early-rail-yard': {
+    ...revision('cannaregio', 3, 3, 'Early rail yard', 'Primo scalo ferroviario',
+      ['c1863', combattiRailway, santaLuciaBonaldi, santaLuciaBertoja, santaLuciaTassini], [railway], earlyRailYardNote),
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'B' },
+    attributes: {
+      position: { grade: 'C', sourceIds: ['c1863'], note: earlyRailYardNote },
+      footprint: { grade: 'C', sourceIds: ['c1863'], note: earlyRailYardNote },
+      height: { grade: 'D', sourceIds: [], note: earlyRailYardNote },
+      roof: { grade: 'D', sourceIds: [], note: earlyRailYardNote },
+      appearance: { grade: 'D', sourceIds: [], note: earlyRailYardNote },
+      date: { grade: 'B', sourceIds: ['c1863', combattiRailway, 'basso-opening-1846'], note: earlyRailYardNote },
+    },
+  },
   'western-docks-before-twentieth-century-extensions': revision('santa-croce', 4, 5, 'Western docks before twentieth-century extensions', 'Moli occidentali prima degli ampliamenti del Novecento', ['c1886', '1913'], western),
   'late-port-moorage': revision('santa-croce', 4, 5, 'Port moorage', 'Ormeggi del porto', ['c1886', '1913']),
   'sacca-fisola-before-housing': revision('giudecca', 0, 5, 'Sacca Fisola before housing reclamation', 'Sacca Fisola prima della bonifica residenziale', ['1846', 'c1863', 'c1886', '1997'], sacca, bi('Small early reclamation is reported on 1839–1840 plans but remains unresolved in the published scans.', 'Piccole bonifiche precoci sono segnalate su piante del 1839–1840, ma restano incerte nelle scansioni pubblicate.')),
@@ -187,8 +233,8 @@ const monumentSources = [
 
 export const modeledVolumes = {
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
-  'atlas-transport-2': revision('cannaregio', 3, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
-  'atlas-transport-3': revision('cannaregio', 3, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),
+  'atlas-transport-2': revision('cannaregio', 4, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
+  'atlas-transport-3': revision('cannaregio', 4, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),
   'atlas-transport-4': revision('castello', 5, 5, 'Schematic exhibition building', 'Edificio espositivo schematico', ['1913'], giardini),
   'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
   'vittorio-emanuele-ii-monument': {
