@@ -21,6 +21,10 @@ const campoRialto421 = {
   en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
   it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
 }
+const campoRialtoRoad421 = {
+  en: 'At Campo Rialto, excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
+  it: 'A Campo Rialto gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
+}
 const campoRialtoSource = north.sources['altinum-campo-rialto']
 
 const northernPlaceRecords = {
@@ -277,7 +281,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
-    ? `<p>${h(campoRialto421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
+    ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&
     earlySiteRecord('altinum-campo-rialto-late', era.id, state.reading)
   const campoRialtoLink = campoRialto540

@@ -161,15 +161,20 @@ test('the 421 Altinum place card shows the Campo Rialto evidence and excavation 
     en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
     it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
   }
+  const road = {
+    en: 'At Campo Rialto, excavators found a few paving blocks from a Roman road resurfacing and compact clay at both edges of the road. The clay may have been a walking surface or bedding for paving. The excavators place the final stripping of the road and the quarter’s apsed building in a phase provisionally dated from the second half of the fifth century into the sixth. The road surface and its margins around 421 remain uncertain.',
+    it: 'A Campo Rialto gli scavatori hanno rinvenuto alcuni basoli di un rifacimento della strada romana e argilla compatta su entrambi i margini. L’argilla poteva costituire un piano di calpestio o servire da sottofondo per una pavimentazione. Gli scavatori collocano la spoliazione finale della strada e dell’edificio absidato del quartiere in una fase datata in via preliminare tra la seconda metà del V e il VI secolo. La superficie della strada e dei suoi margini intorno al 421 resta incerta.',
+  }
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
-    for (const [eraId, placeId] of [['421', 'early-altinum'], ['c540', 'early-altinum'], ['421', 'early-torcello']]) {
+    for (const [eraId, placeId] of [['421', 'early-altinum'], ['c540', 'early-altinum'], ['c700', 'early-altinum'], ['421', 'early-torcello']]) {
       const state = readState(`?era=${eraId}&place=${placeId}`, eras, allPlaces)
       const era = eras.find(item => item.id === state.era)
       const place = placeForEra(era, state.place, locale)
       const markup = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
       const showNote = eraId === '421' && placeId === 'early-altinum'
       assert.equal(markup.includes(`<p>${escape(notes[locale])}</p>`), showNote)
+      assert.equal(markup.includes(`<p>${escape(road[locale])}</p>`), showNote, `${locale} ${eraId} ${placeId}`)
       assert.equal(markup.includes(`href="${report}"`), showNote)
     }
   }
