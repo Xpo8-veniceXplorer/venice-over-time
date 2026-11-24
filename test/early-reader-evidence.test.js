@@ -6,6 +6,7 @@ import { copy } from '../src/copy.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { appearanceFieldsFor } from '../src/period-materials.js'
 import { churchReadings, readState } from '../src/state.js'
 import { escape } from '../src/template.js'
 
@@ -91,6 +92,48 @@ test('northern place notes open the edition’s archaeological record and retain
         assert.ok(review.includes(`<p>${escape(properties.note[locale])}</p>`))
         for (const sourceId of properties.sourceIds) assert.ok(review.includes(`href="${escape(sources[sourceId].url)}"`))
       }
+    }
+  }
+})
+
+test('Ammiana’s medieval stories distinguish founding from occupation and keep the locator grades', () => {
+  const id = 'ammiana-benedictine-site'
+  const placeId = 'early-ammiana'
+  const phases = {
+    c1200: { en: /In 1185 .* to found a Benedictine nunnery/, it: /Nel 1185 .* perché fondassero un monastero benedettino femminile/ },
+    c1346: { en: /still on the islet around 1346\. They left in 1438/, it: /Intorno al 1346 .* sull’isolotto, che lasciarono nel 1438/ },
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840']) {
+    assert.equal(earlySiteRecord(id, era), undefined)
+  }
+  for (const [eraId, phase] of Object.entries(phases)) {
+    const { properties } = earlySiteFeatures(eraId).features.find(feature => feature.properties.id === id)
+    assert.equal(properties.kind, 'block')
+    assert.equal(properties.height, 0)
+    assert.deepEqual(properties.grades, {
+      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
+    })
+    assert.deepEqual(appearanceFieldsFor(eraId, id), [])
+    const record = earlySiteRecord(id, eraId)
+    const en = earlyFeatureCard(id, eraId, undefined, 'en')
+    const it = earlyFeatureCard(id, eraId, undefined, 'it')
+    for (const sourceId of ['ammiana-excavations', 'ammiana-2007-uts1000', 'ammiana-moine-plan']) {
+      const link = `href="${escape(record.sources[sourceId].url)}"`
+      assert.ok(en.includes(link))
+      assert.ok(it.includes(link))
+    }
+    assert.match(en, /In 2007 .* foundations and a few courses .* identification of the church among the excavated remains is uncertain/)
+    assert.match(it, /Nel 2007 .* fondazione e per pochi corsi in alzato.*incerta l’identificazione della chiesa fra le strutture scavate/)
+    for (const locale of ['en', 'it']) {
+      const eras = editions(locale)
+      const era = eras.find(item => item.id === eraId)
+      const place = placeForEra(era, placeId, locale)
+      const observation = nearestObservation(place, era.year)
+      const state = readState(`?era=${eraId}&place=${placeId}`, eras, allPlaces)
+      const story = earlyStory(era, place, observation, state, locale, '/')
+      assert.equal(observation.year, era.year)
+      assert.match(story, phase[locale])
+      assert.ok(story.includes(`data-review-feature="${id}"`))
     }
   }
 })

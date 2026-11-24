@@ -131,7 +131,7 @@ test('the northern place notes follow the evidence available in each edition', (
       [/interpreted as a villa/, /interpretata come villa/], [/reclamation followed flooding/, /inondazioni furono seguite da colmate/],
       [/Burials/, /sepolture/], [/840 pact.*gap in known occupation/, /patto dell’840.*lacuna nei livelli di frequentazione/],
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
-      [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
+      [/Benedictine nuns.*around 1346.*1438/, /Intorno al 1346.*monache benedettine.*1438/],
     ],
     'lio-piccolo': [
       [/seven oak posts.*clay fill in a coastal wetland.*shoreline and ground elevation.*remain uncertain/i,
