@@ -7,8 +7,42 @@ import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/ea
 import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
-import { churchReadings, readState } from '../src/state.js'
+import { churchReadings, readState, stateURL } from '../src/state.js'
 import { escape } from '../src/template.js'
+
+test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transcribed by Fontes Istrie', () => {
+  const fontes = 'https://fontesistrie.eu/537_CV3'
+  const dorigo = 'https://www.cini.it/wp-content/uploads/2026/10/Studi_Veneziani_ns_33.pdf#page=20'
+  const query = '?era=c540&place=early-torcello&view=3d&water=working&cam=12.41924,45.49854,17.70,45.0,0.0'
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const state = readState(query, eras, allPlaces)
+    const path = locale === 'it' ? '/it/' : '/'
+    const url = stateURL(state, 'https://example.org' + path)
+    assert.equal(url.pathname, path)
+    assert.deepEqual(readState(url.search, eras, allPlaces), state)
+    assert.deepEqual([state.era, state.place, state.view, state.water], ['c540', 'early-torcello', '3d', 'working'])
+
+    const notes = id => earlyEditionNotes(eras.find(era => era.id === id), locale)
+    const markup = notes(state.era)
+    assert.match(markup, locale === 'it'
+      ? /Nel 537–538 Cassiodoro.*L’originale della lettera è perduto\. Fontes Istrie trascrive una copia dell’inizio del XIII secolo.*Bibliothèque nationale de France \(Latin 2186, ff\. 43r–v\)/
+      : /In 537–538 Cassiodorus.*The original letter is lost\. Fontes Istrie transcribes an early 13th-century copy.*Bibliothèque nationale de France in Paris \(Latin 2186, fols\. 43r–v\)/)
+    assert.match(markup, locale === 'it'
+      ? /Dorigo ha messo in dubbio.*laguna veneta.*restano da accertare/
+      : /Dorigo questioned whether.*Venetian Lagoon.*remain uncertain/)
+    assert.ok(markup.includes(`href="${fontes}"`))
+    assert.ok(markup.includes(`href="${dorigo}"`))
+    assert.ok(markup.includes(escape(locale === 'it'
+      ? 'Solo collegamento alla fonte. Diritti di riproduzione da verificare.'
+      : 'Source link only. Reproduction rights are unconfirmed.')))
+    for (const id of ['421', 'c700']) {
+      const adjacent = notes(id)
+      assert.doesNotMatch(adjacent, /Latin 2186/)
+      assert.ok(!adjacent.includes(`href="${dorigo}"`))
+    }
+  }
+})
 
 test('medieval domestic roof notes keep deeds, restrictions and permission in their edition', () => {
   for (const locale of ['en', 'it']) {

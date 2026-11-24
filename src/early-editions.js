@@ -20,6 +20,7 @@ const sources = {
   },
   altinum: citation('Ninfo et al. · Aerial survey of Altinum', 'Ninfo et al. · Rilievo aereo di Altino', 'https://doi.org/10.1126/science.1174206'),
   cassiodorus: citation('Cassiodorus · Variae XII.24', 'Cassiodoro · Variae XII.24', 'https://fontesistrie.eu/537_CV3'),
+  dorigoLagoon: citation('Dorigo · The setting of Cassiodorus’s letter, p. 18', 'Dorigo · Il contesto della lettera di Cassiodoro, p. 18', 'https://www.cini.it/wp-content/uploads/2026/10/Studi_Veneziani_ns_33.pdf#page=20'),
   foscari: citation('Meadows et al. · Early medieval structures at Ca’ Foscari', 'Meadows et al. · Strutture altomedievali a Ca’ Foscari', 'https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D'),
   sanMarco: citation('Ammerman et al. · Excavations beneath San Marco', 'Ammerman et al. · Scavi sotto San Marco', 'https://doi.org/10.15184/aqy.2017.164'),
   pact: citation('Pactum Lotharii · 840', 'Pactum Lotharii · 840', 'https://fontesistrie.eu/840_PL'),
@@ -50,9 +51,9 @@ const editionData = [
   {
     id: 'c540', year: 540, label: bi('c. 540', '540 circa'),
     title: bi('Ports and tidal banks', 'Porti e rive soggette alle maree'), source: sources.cassiodorus,
-    depiction: bi('Altinum remains occupied and Torcello develops a port quarter. In 537–538 Cassiodorus ordered maritime tribunes to carry wine, oil and grain from Istria to Ravenna. His description of dwellings in a tidal landscape provides regional context. Their location and whether any shipment passed through the Venetian Lagoon remain uncertain.',
-      'Altino rimane abitata e a Torcello si sviluppa un quartiere portuale. Nel 537–538 Cassiodoro ordinò ai tribuni marittimi di trasportare vino, olio e grano dall’Istria a Ravenna. La sua descrizione di abitazioni in un ambiente di marea offre un quadro regionale. L’ubicazione delle abitazioni e l’eventuale passaggio dei carichi nella laguna veneta restano da accertare.'),
-    accuracy: noPicture, citations: [sources.cassiodorus, sources.altinum, sources.torcello],
+    depiction: bi('Altinum remains occupied and Torcello develops a port quarter. In 537–538 Cassiodorus ordered maritime tribunes to carry wine, oil and grain from Istria to Ravenna. The original letter is lost. Fontes Istrie transcribes an early 13th-century copy held at the Bibliothèque nationale de France in Paris (Latin 2186, fols. 43r–v). Cassiodorus’s description of dwellings in a tidal landscape provides regional context. Dorigo questioned whether the setting described was the Venetian Lagoon. The location of the dwellings and whether any shipment passed through the lagoon remain uncertain.',
+      'Altino rimane abitata e a Torcello si sviluppa un quartiere portuale. Nel 537–538 Cassiodoro ordinò ai tribuni marittimi di trasportare vino, olio e grano dall’Istria a Ravenna. L’originale della lettera è perduto. Fontes Istrie trascrive una copia dell’inizio del XIII secolo conservata a Parigi presso la Bibliothèque nationale de France (Latin 2186, ff. 43r–v). La descrizione di abitazioni in un ambiente di marea offre un quadro regionale. Dorigo ha messo in dubbio l’identificazione del paesaggio descritto con la laguna veneta. L’ubicazione delle abitazioni e l’eventuale passaggio dei carichi nella laguna restano da accertare.'),
+    accuracy: noPicture, citations: [sources.cassiodorus, sources.dorigoLagoon, sources.altinum, sources.torcello],
   },
   {
     id: 'c700', year: 700, label: bi('c. 700', '700 circa'),
