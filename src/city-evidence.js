@@ -348,7 +348,7 @@ const vitalbaHousingNote = {
   ],
 }
 
-const montorioReferenceRights = bi('Reference citation only. Reproduction rights unconfirmed.',
+const historicalReferenceRights = bi('Reference citation only. Reproduction rights unconfirmed.',
   'Solo citazione bibliografica. Diritti di riproduzione da verificare.')
 const montorioHousingNote = {
   title: bi('Corte de Ca’ Montorio', 'Corte de Ca’ Montorio'),
@@ -358,7 +358,7 @@ const montorioHousingNote = {
     {
       title: bi('Giuseppe Tassini, p. 485', 'Giuseppe Tassini, p. 485'),
       url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
-      rights: montorioReferenceRights,
+      rights: historicalReferenceRights,
     },
     {
       title: evidenceSources.c1729.title,
@@ -368,17 +368,40 @@ const montorioHousingNote = {
     {
       title: bi('Paganuzzi, 1821 plan', 'Paganuzzi, pianta del 1821'),
       url: 'https://www.conoscerevenezia.it/?p=39953',
-      rights: montorioReferenceRights,
+      rights: historicalReferenceRights,
     },
     {
       title: bi('Giudecca e isole, Rettifica 1841 · ASVE_MA_001971', 'Giudecca e isole, Rettifica 1841 · ASVE_MA_001971'),
       url: 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
-      rights: montorioReferenceRights,
+      rights: historicalReferenceRights,
     },
     {
       title: evidenceSources['1500'].title,
       url: evidenceSources['1500'].url,
       rights: evidenceSources['1500'].rights,
+    },
+  ],
+}
+
+const cordamiEvidenceNote = {
+  title: bi('Corte dei Cordami', 'Corte dei Cordami'),
+  note: bi('Around 1729, Ughi names today’s Corte dei Cordami as Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built range west of Campo de’ Nicoli. The 1841 cadastral revision shows a row of built parcels on the east side of Corte dei Cordami. The construction dates of the individual houses and the appearance of their façades around 1729 remain unverified.',
+    'Intorno al 1729, Ughi indica l’odierna Corte dei Cordami con il nome di Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una schiera di edifici a ovest del Campo de’ Nicoli. La rettifica catastale del 1841 mostra una fila di particelle edificate sul lato orientale della Corte dei Cordami. Restano da verificare le date di costruzione delle singole case e l’aspetto delle loro facciate intorno al 1729.'),
+  sources: [
+    {
+      title: bi('Ughi', 'Ughi'),
+      url: evidenceSources.c1729.url,
+      rights: evidenceSources.c1729.rights,
+    },
+    {
+      title: bi('Paganuzzi, 1821', 'Paganuzzi, 1821'),
+      url: 'https://www.conoscerevenezia.it/?p=39953',
+      rights: historicalReferenceRights,
+    },
+    {
+      title: bi('ASVe Rettifica 1841, sheet 2', 'ASVe Rettifica 1841, foglio 2'),
+      url: 'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
+      rights: historicalReferenceRights,
     },
   ],
 }
@@ -449,6 +472,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
+      ...(areaId === 'giudecca' && eraId === 'c1729' ? { historicalNote: cordamiEvidenceNote } : {}),
       ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
     }
   }))
