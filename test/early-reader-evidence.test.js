@@ -215,3 +215,35 @@ test('early appearance evidence follows exact dated volumes and modeled finishes
     assert.deepEqual(fields('ducal-basilica-west-marble', 'c1200'), [])
   }
 })
+
+test('San Salvador’s dated Notes distinguish the inferred straw from the documented 1365 work', () => {
+  const id = 'san-salvador'
+  const marker = 'data-san-salvador-appearance'
+  for (const [locale, title, inference, works, mosaic, limits] of [
+    ['en', 'Straw covering · C · Inferred', /Straw is therefore plausible around 1346/,
+      /between September and December 1365 .*dome raised and covered with clay tiles/,
+      /around 1252 .*interior of the larger vault decorated with mosaic/,
+      /footprint and the dome’s earlier profile are unknown/],
+    ['it', 'Copertura in paglia · C · Inferito', /La paglia è quindi plausibile per il 1346 circa/,
+      /tra settembre e dicembre del 1365.*rialzare la cupola .*coprire con coppi/,
+      /intorno al 1252 .*decorare a mosaico l’interno della volta maggiore/,
+      /pianta della chiesa medievale e il profilo della cupola prima del rialzo restano ignoti/],
+  ]) {
+    const early = editions(locale).filter(era => era.mode === 'early')
+    for (const era of early) {
+      const notes = earlyEditionNotes(era, locale)
+      assert.equal(notes.includes(marker), era.id === 'c1346', era.id)
+      assert.equal(earlySiteRecord(id, era.id), undefined, era.id)
+      if (era.id !== 'c1346') continue
+      const card = notes.split(marker)[1].split('</details>')[0]
+      assert.ok(card.includes(`San Salvador · ${title}</summary>`))
+      for (const claim of [inference, works, mosaic, limits]) assert.match(card, claim)
+      for (const url of [
+        'https://archive.org/details/10006453bsb/page/n93/mode/1up',
+        'https://archive.org/details/rerumitalicarums121card/page/304/mode/1up',
+        'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      ]) assert.ok(card.includes(`href="${url}"`))
+      assert.ok(!earlyLandscapeCard('', era, { water: 'working', terrainReference: true }, locale).includes(marker))
+    }
+  }
+})

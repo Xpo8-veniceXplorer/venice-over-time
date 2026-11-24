@@ -120,6 +120,31 @@ function earlyControls(era, state, locale) {
         .map(source => sourceLink(source, locale)).join(' · ')}</small></div>` : ''}</div>`
 }
 
+function sanSalvadorAppearance(locale) {
+  const it = locale === 'it'
+  const sources = [
+    {
+      title: 'Francesco de Gratia, Chronicon, p. 78',
+      url: 'https://archive.org/details/10006453bsb/page/n93/mode/1up',
+    },
+    {
+      title: 'Andrea Dandolo, Chronica, p. 304',
+      url: 'https://archive.org/details/rerumitalicarums121card/page/304/mode/1up',
+    },
+    {
+      title: it ? 'Wladimiro Dorigo, nota 106' : 'Wladimiro Dorigo, note 106',
+      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+    },
+  ]
+  return `<details data-san-salvador-appearance>
+    <summary>${it ? 'San Salvador · Copertura in paglia · C · Inferito' : 'San Salvador · Straw covering · C · Inferred'}</summary>
+    <p>${it ? 'La cronaca del monastero riferisce che, tra settembre e dicembre del 1365, il priore fece rialzare la cupola della chiesa e la fece coprire con coppi. In precedenza la cupola era coperta di paglia. La paglia è quindi plausibile per il 1346 circa. La data di posa resta ignota.'
+      : 'The monastery chronicle records that between September and December 1365 the prior had the church dome raised and covered with clay tiles. The dome had previously been covered with straw. Straw is therefore plausible around 1346. The date of its installation is unknown.'}</p>
+    <p>${it ? 'Secondo Andrea Dandolo, intorno al 1252 il doge Marino Morosini fece decorare a mosaico l’interno della volta maggiore. Il rapporto fra quella volta e la cupola rialzata nel 1365 resta incerto. La pianta della chiesa medievale e il profilo della cupola prima del rialzo restano ignoti.'
+      : 'Andrea Dandolo reports that around 1252 Doge Marino Morosini had the interior of the larger vault decorated with mosaic. Its relationship to the dome raised in 1365 remains uncertain. The medieval church footprint and the dome’s earlier profile are unknown.'}</p>
+    ${sourceList(sources, locale)}</details>`
+}
+
 function waterEvidence(eraId, locale) {
   const t = copy[locale].early
   const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
@@ -152,6 +177,7 @@ export function earlyEditionNotes(era, locale) {
     ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
     ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
+    ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
     <h3>${h(t.early.sources)}</h3>${sourceList(era.citations, locale)}
     <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
     ${era.id === pact.era ? pactRegister(locale) : ''}
