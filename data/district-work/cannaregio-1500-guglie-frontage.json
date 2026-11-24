@@ -1,0 +1,192 @@
+{
+  "area": "cannaregio",
+  "sources": {
+    "barbari-1500-guglie-frontage": {
+      "title": "Jacopo de’ Barbari, View of Venice, original 1500 edition. Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "CC0 1.0 digital image. Cleveland Museum of Art, Purchase from the J. H. Wade Fund.",
+      "rightsIt": "Immagine digitale CC0 1.0. Cleveland Museum of Art, acquisto dal J. H. Wade Fund."
+    },
+    "epfl-1808-guglie-controls": {
+      "title": "Venice 1808 land register geometries, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Later ground controls and parcel comparison.",
+      "rightsIt": "CC BY 4.0. Punti di controllo e confronto catastale di epoca successiva."
+    },
+    "ughi-1729-guglie-comparison": {
+      "title": "Lodovico Ughi, Iconografica rappresentazione di Venezia, c. 1729. Library of Congress, ct001653",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "No known restrictions on use or reuse. Later comparison.",
+      "rightsIt": "Nessuna restrizione d’uso o di riuso nota. Confronto di epoca successiva."
+    },
+    "tatano-guglie-chronology": {
+      "title": "Valeria Tatano, Ponte delle Guglie, scheda 10, pp. 184–187",
+      "url": "https://hdl.handle.net/11578/274793",
+      "rights": "Historical citation. No reproduction.",
+      "rightsIt": "Riferimento storico. Nessuna riproduzione."
+    },
+    "squassina-venetian-finishes": {
+      "title": "Alessandra Squassina, Murature e finiture veneziane, 2011",
+      "url": "https://air.iuav.it/retrieve/de164c2b-af34-60ee-e053-3a05fe0a7787/squassina%20murature%20e%20finiture%20veneziane%20AdA%20lt%201.2%20.pdf",
+      "rights": "Material comparison by citation. No reproduction.",
+      "rightsIt": "Riferimento per il confronto dei materiali. Nessuna riproduzione."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3244704,
+              45.44438775
+            ],
+            [
+              12.32468014,
+              45.44428002
+            ],
+            [
+              12.324841,
+              45.44420587
+            ],
+            [
+              12.32502266,
+              45.44409562
+            ],
+            [
+              12.3252324,
+              45.44398789
+            ],
+            [
+              12.32540469,
+              45.44387681
+            ],
+            [
+              12.32518777,
+              45.4442875
+            ],
+            [
+              12.32492465,
+              45.4444537
+            ],
+            [
+              12.32470348,
+              45.44459836
+            ],
+            [
+              12.32442541,
+              45.44463672
+            ],
+            [
+              12.3244704,
+              45.44438775
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "cannaregio-guglie-upstream-frontage-1500",
+        "label": {
+          "en": "Canal frontage upstream of the timber crossing",
+          "it": "Fronte sul canale a monte del ponte in legno"
+        },
+        "note": {
+          "en": "De’ Barbari shows pitched buildings behind the quay upstream of the timber Cannaregio crossing at the site of today’s Ponte delle Guglie. This flat tracing groups the visible frontage. The inland edge is inferred. The outline uses later canal references. At five withheld points, the offsets range from 12 to 72 m. Wall lines, heights, roofing materials and colours remain uncertain.",
+          "it": "De’ Barbari raffigura edifici con tetti a falde dietro la fondamenta a monte del ponte in legno di Cannaregio, nel sito dell’attuale ponte delle Guglie. Il tracciato in piano raggruppa il fronte visibile. Il limite interno è ipotetico. La posizione si basa su riferimenti idrografici successivi. Nei cinque punti di verifica gli scarti vanno da 12 a 72 m. Restano incerti gli allineamenti dei muri, le altezze, i materiali delle coperture e i colori."
+        },
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "barbari-1500-guglie-frontage",
+              "epfl-1808-guglie-controls"
+            ],
+            "note": {
+              "en": "An affine fit from four western ground proxies places the group beside the canal. Five withheld checks include residuals of about 12 to 72 m.",
+              "it": "Una trasformazione affine basata su quattro riferimenti occidentali colloca il gruppo accanto al canale. I cinque punti esclusi dalla calibrazione danno scarti da circa 12 a 72 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "barbari-1500-guglie-frontage",
+              "epfl-1808-guglie-controls",
+              "ughi-1729-guglie-comparison"
+            ],
+            "note": {
+              "en": "The visible wall feet guide the canal edge of the group. Its depth and cuts are approximate. Ughi and the later parcels give context for the bank.",
+              "it": "Le basi dei muri visibili guidano il margine del gruppo verso l’acqua. La profondità e le estremità sono approssimative. Ughi e le particelle successive offrono un confronto per la riva."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "barbari-1500-guglie-frontage"
+            ],
+            "note": {
+              "en": "Drawn flat. The view supplies relative silhouettes without measured eaves.",
+              "it": "Rappresentato in piano. La veduta documenta i profili relativi senza misure di gronda."
+            }
+          },
+          "roof": {
+            "grade": "B",
+            "sourceIds": [
+              "barbari-1500-guglie-frontage"
+            ],
+            "note": {
+              "en": "Pitched roof groups are visible. Individual ridges, angles and material remain unresolved.",
+              "it": "Si vedono gruppi di tetti a falde. Le singole linee di colmo, le pendenze e i materiali restano da verificare."
+            }
+          },
+          "appearance": {
+            "grade": "B",
+            "sourceIds": [
+              "barbari-1500-guglie-frontage",
+              "squassina-venetian-finishes"
+            ],
+            "note": {
+              "en": "The woodcut depicts the frontage’s broad form. Brick and lime finishes are plausible period types (C). Exact pigments and individual finishes are unresolved (D).",
+              "it": "La xilografia raffigura la forma generale del fronte. Laterizio e finiture a calce sono tipologie plausibili per l’epoca (C). Pigmenti esatti e finiture dei singoli edifici restano da verificare (D)."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "barbari-1500-guglie-frontage",
+              "tatano-guglie-chronology"
+            ],
+            "note": {
+              "en": "The original 1500 impression depicts the frontage and timber crossing. The stone arch followed in 1580.",
+              "it": "La stampa originale del 1500 raffigura il fronte e il ponte in legno. L’arco in pietra seguì nel 1580."
+            }
+          }
+        },
+        "kind": "block",
+        "first": 0,
+        "last": 0,
+        "height": 0,
+        "sourceIds": [
+          "barbari-1500-guglie-frontage",
+          "epfl-1808-guglie-controls",
+          "ughi-1729-guglie-comparison",
+          "tatano-guglie-chronology",
+          "squassina-venetian-finishes"
+        ],
+        "geometrySourceIds": [
+          "barbari-1500-guglie-frontage",
+          "epfl-1808-guglie-controls"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "B",
+          "appearance": "B",
+          "date": "B"
+        }
+      }
+    }
+  ]
+}
