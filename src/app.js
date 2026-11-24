@@ -7,7 +7,7 @@ import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lid
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
-import { loadTraceRecord } from './district-tracings.js'
+import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
@@ -53,6 +53,9 @@ let map,
   ignoreMove = false
 let geography, earlyRenderer, earlyReconstruction, reconstruction
 let earlyReaderAction = 0
+let traceAction = 0
+let pendingTrace
+let traceDialog = false
 let measuring
 let listOpen = false,
   expanded = false,
@@ -201,26 +204,51 @@ function mapStatus(code) {
           '</a>')
     : ''
 }
-async function showTrace(id, area = '') {
-  const eraId = state.era
-  const token = revision
+async function restoreTrace() {
+  const saved = state
+  const { trace, era } = saved
+  pendingTrace = trace ? saved : undefined
+  if (!trace) return
   try {
-    if (!area) area = (await loadTraceRecord()).find(feature => feature.id === id)?.area
-    if (!area) throw new Error('Unknown tracing')
-    const { records, sources } = await loadTraceRecord(area)
-    if (token !== revision) return
-    const f = records[id]
-    const edition = evidenceEditionIds.indexOf(eraId)
-    if (!f || f.first > edition || f.last < edition) throw new Error('Tracing outside edition')
-    state.trace = id
+    const feature = await findEditionTrace(trace, evidenceEditionIds.indexOf(era))
+    if (pendingTrace !== saved || state.trace !== trace || state.era !== era) return
+    pendingTrace = undefined
+    if (!feature) {
+      state.trace = ''
+      record(false)
+    }
     renderReviewKey()
-    record(false)
+  } catch {
+    // Keep the link retryable if the index is temporarily unavailable.
+  }
+}
+async function showTrace(target, opener) {
+  const eraId = state.era
+  const edition = evidenceEditionIds.indexOf(eraId)
+  const token = revision
+  const action = ++traceAction
+  try {
+    const { id, area } = await target
+    const { records, sources } = await loadTraceRecord(area)
+    if (token !== revision || action !== traceAction) return
+    const f = records[id]
+    if (!traceInEdition(f, edition)) throw new Error('Tracing outside edition')
+    if (state.trace !== id || pendingTrace === state) {
+      pendingTrace = undefined
+      state.trace = id
+      renderReviewKey()
+      record(false)
+    }
     $('dialog-content').innerHTML = traceCard(eraId, f, sources, locale)
   } catch {
-    if (token !== revision) return
+    if (token !== revision || action !== traceAction) return
     $('dialog-content').innerHTML = '<p>' + h(rt.unavailable) + '</p>'
   }
-  if (!infoControl.open) infoControl.showModal()
+  traceDialog = true
+  if (!infoControl.open) {
+    opener?.focus({ preventScroll: true })
+    infoControl.showModal()
+  }
 }
 async function renderMap() {
   const currentRevision = ++revision
@@ -290,15 +318,16 @@ async function renderMap() {
         renderers,
         onSelect: selectPlace,
         onStatus: mapStatus,
-        onInspect(layer, properties) {
+        onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
           if (layer === 'early-landscape') return showEarlyReader(
             reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
           )
-          if (layer.startsWith('district-')) return showTrace(properties.id, properties.area)
+          if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id
-          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-')) return showTrace(recordId, 'san-polo')
+          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
+            return showTrace({ id: recordId, area: 'san-polo' }, opener)
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
           $('dialog-content').innerHTML = layer === 'cadastre-fill'
@@ -339,7 +368,7 @@ function renderReviewKey() {
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
   if (inspect && state.building && !early) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
-  if (inspect === 'tracings' && state.trace) $('review-key').insertAdjacentHTML('beforeend',
+  if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
 }
 function refresh() {
@@ -564,7 +593,8 @@ document.addEventListener('click', (event) => {
     showApproach(nearestPlace(places, camera.center), 'route', camera)
     return
   }
-  if (button.hasAttribute('data-open-trace')) return showTrace(state.trace)
+  if (button.hasAttribute('data-open-trace'))
+    return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
   if (button.hasAttribute('data-open-building')) {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
@@ -614,7 +644,7 @@ document.addEventListener('click', (event) => {
       const host = chooser.querySelector('div')
       try {
         const index = evidenceEditionIds.indexOf(state.era)
-        const available = (await loadTraceRecord()).filter(f => f.first <= index && index <= f.last)
+        const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
         const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
         const groups = districts.map(([area, district]) =>
           `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
@@ -708,12 +738,16 @@ infoControl.addEventListener('submit', async (event) => {
     return
   }
   if (form.id === 'trace-form') {
-    const feature = (await loadTraceRecord()).find(f => f.id === fields.get('feature'))
-    if (!feature) return
+    const token = revision
+    const feature = await findEditionTrace(fields.get('feature'), evidenceEditionIds.indexOf(state.era))
+    if (!feature || token !== revision || !form.isConnected || !infoControl.open) return
     const camera = map?.traceCamera(feature.bounds)
     if (!camera) return
+    pendingTrace = undefined
     state.inspection = 'tracings'
     showApproach(nearestPlace(places, camera.center), 'route', camera, {building:'', trace:feature.id})
+    const opener = $('review-key').querySelector('[data-open-trace]')
+    if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
     return
   }
   if (form.id === 'route-form') {
@@ -815,12 +849,17 @@ $('share').onclick = async () => {
     field.select()
   }
 }
+infoControl.addEventListener('close', () => {
+  if (!infoControl.open) traceDialog = false
+})
 window.addEventListener('popstate', () => {
-  const terrainReference = state.terrainReference
+  const previous = state
   state = readState(location.search, eras, allPlaces)
   const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
     (state.era !== bovolo.edition || state.view !== '3d')
-  if (infoControl.open && (terrainReference !== state.terrainReference || bovoloOutOfView)) infoControl.close()
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || bovoloOutOfView ||
+      (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
+  restoreTrace()
   ignoreMove = true
   map?.move(state.camera)
   ignoreMove = false
@@ -845,6 +884,7 @@ small.addEventListener('change', () => {
   setSheet(false)
 })
 positionSheet()
+restoreTrace()
 record(false)
 refresh()
 document.documentElement.classList.add('ready')

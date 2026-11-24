@@ -197,8 +197,12 @@ export function mountMap(
         : [...normalLayers, 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
       ).filter(id => primary.getLayer(id))
       if (!layers.length) return
-      const feature = primary.queryRenderedFeatures(event.point, { layers })[0]
-      if (feature) onInspect(feature.layer.id, feature.properties)
+      const hits = primary.queryRenderedFeatures(event.point, { layers })
+      if (!hits.length) return
+      const canvas = primary.getCanvas()
+      if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
+      const [feature] = hits
+      onInspect(feature.layer.id, feature.properties, canvas)
     }
   })
   primary.on('idle', () => {
