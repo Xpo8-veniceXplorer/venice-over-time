@@ -1,0 +1,73 @@
+import { modeledVolumes } from './evidence-revisions.js'
+import { addReference, bilingual as bi } from './evidence-sources.js'
+
+const terminusId = 'atlas-transport-2'
+const bertoja = 'santa-lucia-bertoja-1866'
+const singley = addReference('santa-lucia-singley-1896', 'View of railway station, Venice, Italy',
+  'Library of Congress · 2020684170', 'https://www.loc.gov/pictures/item/2020684170/', {
+    record: 'Keystone View Company no. 1981 · stereo.1s29646', acquisition: 'inspected',
+    publication: bi('Copyright 1896 by B. L. Singley, printed on the mount', 'Copyright 1896 di B. L. Singley, stampato sul supporto'),
+    depiction: bi('Photographed by 1896. The day of exposure is unknown.', 'Fotografia eseguita entro il 1896. Il giorno dello scatto è ignoto.'),
+    rights: bi('No known restrictions on publication (Library of Congress)', 'Nessuna restrizione nota alla pubblicazione (Library of Congress)'),
+    limits: bi('Oblique view of the low arcaded front, raised end blocks and steps beside the Scalzi church. The western block is partly cropped.',
+      'Veduta obliqua del fronte basso ad arcate, dei corpi terminali più alti e della scalinata accanto alla chiesa degli Scalzi. Il corpo occidentale è in parte tagliato.'),
+  })
+const postcard = addReference('santa-lucia-postcard-1909', 'Venezia · La Stazione',
+  'Delcampe · PinosoPostales', 'https://www.delcampe.net/en_GB/collectables/postcards/italy/venezia-venice/venezia-la-stazione-carte-postale-postcard-2677200584.html', {
+    record: 'Item 2677200584 · recto and verso', acquisition: 'inspected',
+    publication: bi('Mailed from Venezia Centro on 6 October 1909', 'Spedita da Venezia Centro il 6 ottobre 1909'),
+    depiction: bi('The postmark puts an upper bound on the date of the view.', 'Il timbro postale fissa il termine ultimo per la data della veduta.'),
+    limits: bi('Seven large central round-headed openings are visible between smaller openings and raised end blocks. The photograph is oblique and unscaled.',
+      'Si vedono sette grandi aperture centrali a tutto sesto tra aperture minori e corpi terminali più alti. La fotografia è obliqua e priva di scala.'),
+  })
+
+const position = bi(
+  'The guide plan locates the passenger building on the Grand Canal, southwest of the Scalzi church. The selectable block marks the terminus farther inland.',
+  'La pianta della guida colloca il fabbricato viaggiatori sul Canal Grande, a sud-ovest della chiesa degli Scalzi. Il volume selezionabile indica il capolinea più all’interno.')
+const footprint = bi(
+  'The guide plan gives a broad frontage and railway-yard outline. The wall line, depth of the end blocks and rear footprint require a locally registered station plan.',
+  'La pianta della guida indica in modo approssimativo il fronte e il perimetro dello scalo. Per il filo di facciata, la profondità dei corpi terminali e la sagoma posteriore occorre una pianta della stazione allineata con riscontri locali.')
+const height = bi(
+  'The end blocks rise above the central arcade in the photographs. Their elevations and the quay level remain unmeasured. The selectable block has a schematic height.',
+  'Nelle fotografie i corpi terminali superano in altezza il fronte centrale ad arcate. Le loro quote e quella della riva restano da misurare. Il volume selezionabile ha un’altezza schematica.')
+const roof = bi(
+  'The photographs show the upper edge of the low front and parts of the end-block roofs. The shape of the central roof behind that edge and the rear roof structure remain unresolved.',
+  'Le fotografie mostrano il coronamento del fronte basso e parti dei tetti dei corpi terminali. Restano da chiarire la forma della copertura centrale dietro il coronamento e la struttura delle coperture sul retro.')
+
+const editions = {
+  c1886: {
+    photographs: [bertoja, singley],
+    note: bi(
+      'The c. 1886 guide plan places the early passenger building beside the Scalzi church. An 1866 photograph and a stereograph copyrighted in 1896 support an inferred low canal front with round-headed openings and higher end blocks. The inland block is a schematic terminus marker.',
+      'La pianta del 1886 circa colloca il primo fabbricato viaggiatori accanto alla chiesa degli Scalzi. Una fotografia del 1866 e una stereografia con copyright del 1896 fanno ipotizzare un fronte basso sul canale, con aperture a tutto sesto e corpi terminali più alti. Il volume interno indica schematicamente il capolinea.'),
+    date: bi(
+      'Bertoja shows the arcade on 7 November 1866. Singley’s stereograph was copyrighted in 1896. The two sources support continuity of the broad composition around 1886. The stereograph’s exposure date is unknown.',
+      'Bertoja mostra il fronte ad arcate il 7 novembre 1866. La stereografia di Singley reca il copyright del 1896. Le due fonti sostengono l’ipotesi di continuità dell’assetto generale intorno al 1886. La data di ripresa della stereografia è ignota.'),
+  },
+  1913: {
+    photographs: [singley, postcard],
+    note: bi(
+      'Baedeker’s 1913 plan locates the passenger building beside the Scalzi church. A view mailed in 1909 supports carrying the low arcaded front and raised end blocks into this edition as an inference. The inland block is a schematic terminus marker.',
+      'La pianta di Baedeker del 1913 colloca il fabbricato viaggiatori accanto alla chiesa degli Scalzi. Una veduta spedita nel 1909 sostiene l’ipotesi che il fronte basso ad arcate e i corpi terminali più alti siano ancora presenti in questa edizione. Il volume interno indica schematicamente il capolinea.'),
+    date: bi(
+      'The postcard was mailed on 6 October 1909. Baedeker’s 1913 publication supports the station location. Continuity of the photographed façade details to 1913 remains inferred.',
+      'La cartolina fu spedita il 6 ottobre 1909. La pubblicazione di Baedeker del 1913 avvalora la posizione della stazione. La permanenza dei dettagli di facciata fino al 1913 resta ipotetica.'),
+  },
+}
+
+export function santaLuciaFrontageEvidence(eraId, id) {
+  if (id !== terminusId || !Object.hasOwn(editions, eraId)) return undefined
+  const { photographs, note, date } = editions[eraId]
+  const sourceIds = [eraId, ...photographs]
+  const attributes = {
+    position: { grade: 'C', sourceIds: [eraId], note: position },
+    footprint: { grade: 'D', sourceIds: [eraId], note: footprint },
+    height: { grade: 'D', sourceIds: photographs, note: height },
+    roof: { grade: 'D', sourceIds: photographs, note: roof },
+    appearance: { grade: 'D', sourceIds: photographs, note: bi(
+      'The photographs document the historic entrance rhythm and the raised end blocks. The atlas block has no verified façade details, materials or colours.',
+      'Le fotografie documentano il ritmo degli ingressi storici e i corpi terminali rialzati. I dettagli di facciata, i materiali e i colori del volume dell’atlante restano da verificare.') },
+    date: { grade: 'C', sourceIds, note: date },
+  }
+  return { ...modeledVolumes[terminusId], sourceIds, note, attributes }
+}
