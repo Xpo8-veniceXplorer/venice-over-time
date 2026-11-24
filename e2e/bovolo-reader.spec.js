@@ -54,7 +54,8 @@ for (const { locale, viewport, title, district, labels, locate } of [
     await test.step('discover the localised entry under San Marco and read the evidence', async () => {
       await openDistrict()
       await expect(entry.locator('..').getByRole('heading')).toHaveText('San Marco')
-      await entry.click()
+      await entry.press('Enter')
+      await expect(card.getByRole('heading')).toBeFocused()
       await expectCard()
       await close()
       await expect(dialog).toBeHidden()
@@ -64,7 +65,8 @@ for (const { locale, viewport, title, district, labels, locate } of [
       await expectCard()
     })
     await test.step('use the overhead camera and reopen the card from the courtyard marker', async () => {
-      await card.getByRole('button', { name: locate }).click()
+      await card.getByRole('button', { name: locate }).press('Enter')
+      await expect(locator).toBeFocused()
       await expect(dialog).toBeHidden()
       expect(new URL(page.url()).searchParams.get('cam')).toBe(camera)
       await expect(map).toHaveAttribute('aria-busy', 'false')
@@ -119,4 +121,17 @@ test('the courtyard marker respects the active 1500 map layer and view', async (
   await page.goto('/?era=today&view=3d&cam=' + camera)
   await expect(map).toHaveAttribute('aria-busy', 'false')
   await expect(locator).toBeHidden()
+})
+
+test('Back dismisses the dated card when returning to a different edition', async ({ page }) => {
+  await page.goto('/?era=c1729&view=3d')
+  await page.locator('#date').selectOption('1500')
+  await page.locator('[data-review]').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.locator('#district-coverage > summary').click()
+  await dialog.locator('[data-bovolo-entry]').press('Enter')
+  await expect(dialog.locator('[data-bovolo-evidence]')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('#date')).toHaveValue('c1729')
+  await expect(dialog).toBeHidden()
 })

@@ -284,6 +284,7 @@ export function mountMap(
   edgeLabels.append(edgeColumns.left, edgeColumns.right)
   const courtyard = document.createElement('button')
   courtyard.type = 'button'
+  courtyard.id = 'bovolo-courtyard'
   courtyard.className = 'pin courtyard-pin'
   courtyard.title = bovolo.locator[locale]
   courtyard.setAttribute('aria-label', courtyard.title)

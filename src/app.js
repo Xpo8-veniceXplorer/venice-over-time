@@ -479,6 +479,7 @@ function openBovolo() {
   if (state.era !== bovolo.edition || state.view !== '3d') return
   $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
   if (!infoControl.open) infoControl.showModal()
+  $('bovolo-card-title').focus()
 }
 
 function openEarlyReview(featureId = '') {
@@ -549,7 +550,9 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-bovolo-entry')) return openBovolo()
   if (button.hasAttribute('data-bovolo-locate') && state.era === bovolo.edition && state.view === '3d') {
     state.inspection = ''
-    return showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
+    showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
+    $('bovolo-courtyard')?.focus({ preventScroll: true })
+    return
   }
   if (button.dataset.district) {
     const camera = districtCamera(button.dataset.district, button.dataset.approach)
@@ -810,7 +813,9 @@ $('share').onclick = async () => {
 window.addEventListener('popstate', () => {
   const terrainReference = state.terrainReference
   state = readState(location.search, eras, allPlaces)
-  if (terrainReference !== state.terrainReference && infoControl.open) infoControl.close()
+  const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
+    (state.era !== bovolo.edition || state.view !== '3d')
+  if (infoControl.open && (terrainReference !== state.terrainReference || bovoloOutOfView)) infoControl.close()
   ignoreMove = true
   map?.move(state.camera)
   ignoreMove = false

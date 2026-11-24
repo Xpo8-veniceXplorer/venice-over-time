@@ -79,7 +79,7 @@ function sourceLinks(ids, locale) {
 }
 
 export function bovoloCard(locale) {
-  return `<section data-bovolo-evidence><h3>${h(bovolo.title[locale])}</h3><p>${h(bovolo.note[locale])}</p>
+  return `<section data-bovolo-evidence><h3 id="bovolo-card-title" tabindex="-1">${h(bovolo.title[locale])}</h3><p>${h(bovolo.note[locale])}</p>
     <dl class="attribute-grades">${bovolo.findings.map(({ label, grade, note }) =>
       `<div><dt>${h(label[locale])}</dt><dd><strong>${h(grade)}</strong> · ${h(note[locale])}</dd></div>`).join('')}</dl>
     <p><strong>${h(bovolo.coverage[locale])}</strong><br>${h(bovolo.modelNote[locale])}</p>
