@@ -934,6 +934,12 @@ dialog input {
   border-radius: 22px;
   font-size: 0.85rem;
 }
+@media (min-width: 761px) and (max-width: 1700px) {
+  #places {
+    /* Leave the lower map accessible while the list scrolls. */
+    max-height: min(calc(100% - 59px), max(16rem, 50%));
+  }
+}
 @media (min-width: 761px) and (max-width: 1040px) {
   :root {
     --left: 185px;
