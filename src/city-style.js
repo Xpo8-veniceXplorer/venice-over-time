@@ -152,6 +152,17 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           paint: { 'fill-color': '#c9c0af' },
         },
       ]) : []),
+      ...(id === '1846' && !cadastre && !tracings ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
+        id: 'city-giudecca-1846-ground',
+        type: 'fill',
+        source: 'revisions',
+        minzoom: 13,
+        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['giudecca-1846-garden', 'giudecca-1846-group']]]],
+        paint: {
+          'fill-color': ['match', ['get', 'kind'], 'giudecca-1846-garden', garden, '#9f8e7f'],
+          'fill-opacity': 0.8,
+        },
+      }]) : []),
       // Keep the existing city surfaces visible through the clipped rectangle.
       {
         id: 'lagoon-context',

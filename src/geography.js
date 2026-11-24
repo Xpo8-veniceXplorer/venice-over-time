@@ -193,6 +193,7 @@ export function mountMap(
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const roofLayers = ['1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
+      normalLayers.push('city-giudecca-1846-ground')
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-shorelines', 'district-volumes', 'district-surfaces']
         : !inspection ? normalLayers

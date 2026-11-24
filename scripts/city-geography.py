@@ -758,6 +758,29 @@ def pensieri_street():
     buildings[:] = revised
 
 
+def omit_giudecca_1846_stock(ids):
+    seen = set()
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if identifier not in ids:
+            continue
+        variants = []
+        for variant in props.get('ordinary_variants', [{'first': props['first'], 'last': props['last']}]):
+            if not variant['first'] <= 2 <= variant['last']:
+                variants.append(variant)
+                continue
+            if props['tier'] == 'wall':
+                seen.add(identifier)
+            if variant['first'] < 2:
+                variants.append(dict(variant, last=1))
+            if variant['last'] > 2:
+                variants.append(dict(variant, first=3))
+        props['ordinary_variants'] = variants
+    if seen != set(ids):
+        raise ValueError(f'Expected 1846 Giudecca walls missing: {set(ids) - seen}')
+
+
 def transport():
     connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
     # OSM supplies the alignments. Buffer the centrelines for a schematic
@@ -812,6 +835,8 @@ if __name__ == '__main__':
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
     bake_base_water(project, geographic, features)
     pensieri_street()
+    giudecca_1846 = json.loads((ROOT / 'data/district-work/giudecca-1846-scene.json').read_text())
+    periods.extend(giudecca_1846['features'])
     persist(OUT / 'revisions.geojson', periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
@@ -821,6 +846,7 @@ if __name__ == '__main__':
     trim_stock(buildings, project, geographic, features)
     apply_ordinary_reviews(ROOT, buildings)
     san_polo_market_stock()
+    omit_giudecca_1846_stock(giudecca_1846['omitStock'])
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

@@ -1,6 +1,7 @@
 import accademiaConnections from '../data/accademia-platform-connections.json' with { type: 'json' }
 import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
+import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
@@ -165,6 +166,7 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
     }))
 
 export const revisions = {
+  ...giudecca1846Revisions,
   'fenice-pre-theatre': {
     ...revision('san-marco', 0, 1, 'Campo San Fantin · Before La Fenice',
       'Campo San Fantin · Prima della Fenice',
