@@ -1,4 +1,5 @@
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
+import { ordinaryRoofColour } from './giudecca-roof-colour.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
@@ -26,7 +27,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const giudecca = id === '1997' && !cadastre && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
-  const roofColour = periodMaterials[appearance.roof.value].baseColor
+  const roofColour = ordinaryRoofColour(id, periodMaterials[appearance.roof.value].baseColor)
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */

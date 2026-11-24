@@ -4,6 +4,7 @@ import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { bovolo } from './bovolo.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -72,10 +73,51 @@ const words = {
 export const reviewWords = locale => words[locale]
 
 function sourceLinks(ids, locale) {
-  return ids.map(id => {
-    const s = evidenceSources[id]
-    return `<li><a href="${h(s.url)}" target="_blank" rel="noopener">${h(s.title[locale])}</a> · ${h(s.rights[locale])}</li>`
-  }).join('')
+  return ids.map(id => sourceLink(evidenceSources[id], locale)).join('')
+}
+
+function sourceLink(source, locale) {
+  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+}
+
+const roofComparisonSource = {
+  title: { en: 'MASE / Blom CGR colour orthophoto · 2000 series', it: 'Ortofoto a colori MASE / Blom CGR · serie 2000' },
+  url: 'https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550',
+  rights: { en: 'Reference citation. Image reuse pending.', it: 'Citazione della fonte. Riutilizzo dell’immagine da verificare.' },
+}
+
+const roofColourWords = {
+  en: {
+    title: 'Roof colour evidence',
+    family: 'C · Inferred muted warm roof family',
+    bracket: 'The two ranges are visible in August 1996 grayscale imagery. Frame 45_1284, dated 31 August 1999, shows warm tones at the scale of the roof group. The map uses an illustrative tone for the pair.',
+    exact: 'D · Exact colour on 17 September 1997 unresolved',
+    comparison: 'B · Visible colour in the comparison image',
+    comparisonNote: 'The 2000-series mosaic shows one or more exposed roof components. The local capture date is unresolved and the samples cannot establish the edition’s exact colour.',
+    hold: 'The comparison image yielded no reliable component sample for this footprint.',
+  },
+  it: {
+    title: 'Riscontri sul colore del tetto',
+    family: 'C · Famiglia cromatica calda e smorzata, inferita',
+    bracket: 'I due corpi sono visibili nelle immagini in bianco e nero dell’agosto 1996. Il fotogramma 45_1284, datato 31 agosto 1999, mostra toni caldi alla scala del gruppo di tetti. La mappa usa una tinta indicativa per i due corpi.',
+    exact: 'D · Colore esatto al 17 settembre 1997 da verificare',
+    comparison: 'B · Colore visibile nell’immagine di confronto',
+    comparisonNote: 'Il mosaico della serie 2000 mostra una o più parti esposte del tetto. La data di ripresa locale resta incerta e i campioni non consentono di stabilire il colore esatto dell’edizione.',
+    hold: 'L’immagine di confronto non ha fornito campioni affidabili per questa sagoma.',
+  },
+}
+
+function giudeccaRoofColourSection(eraId, id, locale) {
+  const record = giudeccaRoofColourEvidence(eraId, id)
+  if (!record) return ''
+  const t = roofColourWords[locale]
+  return `<details data-roof-colour-evidence><summary>${h(t.title)}</summary>
+    ${giudeccaRoofColour(eraId, id) ? `<p><strong>${h(t.family)}</strong></p><p>${h(t.bracket)}</p>
+      <ul>${sourceLinks(['giudecca-aima', 'veneto-1999-strip45'], locale)}</ul>` : ''}
+    <p><strong>${h(t.exact)}</strong></p>
+    ${record.comparisonComponents ? `<p><strong>${h(t.comparison)}</strong></p><p>${h(t.comparisonNote)}</p>`
+      : `<p>${h(t.hold)}</p>`}
+    <ul>${sourceLink(roofComparisonSource, locale)}</ul></details>`
 }
 
 export function bovoloCard(locale) {
@@ -170,6 +212,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
     }).join('')}</dl>
     ${appearance}
+    ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
     ${fitting ? `<details data-roof-fitting-evidence><summary>${h(fitting.title[locale])}</summary>
       <dl class="attribute-grades">${fitting.attributes.map(({ label, grade, note, sourceIds }) =>
         `<div><dt>${h(label[locale])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary>
