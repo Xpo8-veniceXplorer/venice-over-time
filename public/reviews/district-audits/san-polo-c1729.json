@@ -1,0 +1,32 @@
+{
+  "area": "san-polo",
+  "edition": "c1729",
+  "date": "2026-11-24",
+  "reviewer": "Independent atlas review, Codex",
+  "status": "corrections-required",
+  "scope": "Fabbriche Nuove and nine market-area tracings",
+  "note": {
+    "en": "Approve a locally registered 84.09 m sample of the Fabbriche Nuove and nine flat Ughi outlines. The earlier Pescaria bank, apron and Rio de le Becarie mouth still need a dated local fit. Wider c. 1729 parcel, roof and eaves checks remain open.",
+    "it": "Si approvano un campione delle Fabbriche Nuove di 84,09 m georeferenziato localmente e nove sagome piane da Ughi. Per la riva e lo spazio aperto della Pescaria e per la foce del Rio de le Becarie servono riscontri locali datati. Restano da verificare particelle, tetti e gronde nel resto del sestiere."
+  },
+  "base": "2f6717e94cf77e49fc8e73f8c75d625d674a1bd1",
+  "reviewedCandidate": "346d67a",
+  "normalModel": "san-polo-c1729-fabbriche-bank-range",
+  "flatTraces": [
+    "san-polo-c1729-olio-botteghe",
+    "san-polo-c1729-campaniel-row",
+    "san-polo-c1729-becarie-long-row",
+    "san-polo-c1729-becarie-narrow-row",
+    "san-polo-c1729-donzella-west",
+    "san-polo-c1729-donzella-east",
+    "san-polo-c1729-donzella-inland",
+    "san-polo-c1729-fabbriche-inner-block",
+    "san-polo-c1729-erberia-space"
+  ],
+  "heldCount": 9,
+  "deferredCount": 9,
+  "tracedExtentM2": 25685,
+  "locallyAdjustedFrontageM": 84.091,
+  "fittedRmsM": 6.683,
+  "heldOutP90M": 17.136
+}
