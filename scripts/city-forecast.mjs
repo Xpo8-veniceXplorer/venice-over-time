@@ -40,7 +40,7 @@ export function productionBaseline(inventory) {
     rialtoPilot: pilot('ponte-di-rialto', ['1500', 'c1729', 'today'], ['san-polo', 'san-marco']),
     accademiaPilot: pilot('ponte-dell-accademia', evidenceEditionIds, ['dorsoduro', 'san-marco']),
     saccaFisolaCase: difficult('c1886', ['sacca-fisola-before-housing', 'sacca-fisola-north-patch', 'san-biagio-unbroken-patch']),
-    arsenaleCase: difficult('c1863', ['arsenale-basin-divider', 'arsenale-before-dry-docks', 'arsenale-darsena-channels']),
+    arsenaleCase: difficult('c1863', ['arsenale-basin-divider', 'arsenale-before-dry-docks-c1863', 'arsenale-darsena-channels']),
     rows,
   }
 }

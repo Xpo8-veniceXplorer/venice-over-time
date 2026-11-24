@@ -1,6 +1,7 @@
 import accademiaConnections from '../data/accademia-platform-connections.json' with { type: 'json' }
 import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
+import arsenale from '../data/district-work/castello-c1886-arsenale.json' with { type: 'json' }
 import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
@@ -157,6 +158,14 @@ function revision(area, first, last, en, it, sourceIds, events = [], note = appr
   return { area, first, last, label: bi(en, it), sourceIds, events, note }
 }
 
+function preDockWater(edition, sources, footprint, date, note) {
+  return {
+    ...revision('castello', edition, edition, 'Lagoon off the Arsenale before the dry docks',
+      'Laguna davanti all’Arsenale prima dei bacini di carenaggio', [...sources, 'arsenale-works'], [docks], note),
+    grades: { position: 'C', footprint, height: 'D', roof: 'D', appearance: 'B', date },
+  }
+}
+
 const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
   addReference(`accademia-deck-${id}`, 'Accademia · passerelle ACTV', `OpenStreetMap · way ${id} v${version}`,
     `https://www.openstreetmap.org/way/${id}/history/${version}`, {
@@ -245,12 +254,25 @@ export const revisions = {
   'giardini-first-pavilions': revision('castello', 5, 5, 'First exhibition buildings', 'Primi edifici espositivi', ['1913'], giardini,
     bi('The 1895 exhibition and 1907 pavilion establish early buildings. Check each footprint and roof against a dated pavilion record.', 'L’esposizione del 1895 e il padiglione del 1907 documentano i primi edifici. Verificare ogni pianta e copertura sui documenti datati dei padiglioni.')),
   'arsenale-basin-divider': revision('castello', 0, 3, 'Divider between the Arsenale basins', 'Isola divisoria fra le darsene dell’Arsenale', ['c1863', 'arsenale-works'], [basin]),
-  'arsenale-before-dry-docks': revision('castello', 0, 3, 'Arsenale before the northern dry docks', 'Arsenale prima dei bacini di carenaggio settentrionali', ['1500', 'c1729', '1846', 'c1863', 'arsenale-works', 'today'], [docks], bi(
-    'De’ Barbari shows lagoon beyond the Arsenale enclosure. Ughi, the plan revised through 1846 and Ettling show the same broad land–water arrangement. The water mask uses the modern outline to cover the later Piemonte projection. The exact earlier quay line is approximate.',
-    'De’ Barbari mostra la laguna oltre il recinto dell’Arsenale. Ughi, la pianta riveduta fino al 1846 ed Ettling mostrano lo stesso assetto generale di terre e acque. La maschera idrografica segue l’estensione moderna per coprire il successivo promontorio del bacino Piemonte. La linea di riva storica resta approssimativa.')),
-  'arsenale-piemonte-before-expansion': revision('castello', 4, 4, 'Open water east of the paired dry docks', 'Acque aperte a est dei due bacini di carenaggio', ['arsenale-works', 'c1886', 'today'], [], bi(
-    'The 1880 and 1881 works plans show two dry docks with water to the east. The later Piemonte dock belongs to the 1903–1917 expansion. The guidebook inset obscures the local shore, so its displayed edge is approximate. Construction progress in 1913 remains uncertain.',
-    'Le piante dei lavori del 1880 e del 1881 mostrano due bacini di carenaggio con acqua a est. Il bacino Piemonte appartiene all’ampliamento del 1903–1917. Il riquadro della guida nasconde la riva, qui approssimativa. Resta incerto lo stato dei lavori nel 1913.')),
+  'arsenale-before-dry-docks': preDockWater(0, ['1500', 'c1729', 'today'], 'D', 'C', bi(
+    'De’ Barbari shows open lagoon beyond the Arsenale enclosure. The map uses Ughi’s later bank as a schematic guide at the site of the future dry docks. The 1500 shoreline and openings remain uncertain. The revision joins the surrounding lagoon above San Pietro.',
+    'De’ Barbari mostra la laguna aperta oltre il recinto dell’Arsenale. La mappa usa la riva più tarda di Ughi come riferimento schematico nella zona dei futuri bacini di carenaggio. La riva e le aperture del 1500 restano incerte. La revisione si raccorda alla laguna a nord di San Pietro.')),
+  'arsenale-before-dry-docks-c1729': preDockWater(1, ['c1729', 'today'], 'C', 'B', bi(
+    'Ughi depicts open lagoon outside the walled Arsenale. The scene follows the approximate outer bank and lets the water continue through the sites of the later dry docks. The outer limit joins the base lagoon. The detailed shape of the opening toward San Pietro remains uncertain.',
+    'Ughi raffigura la laguna aperta oltre il recinto dell’Arsenale. La scena segue la riva esterna approssimativa e mantiene la continuità dell’acqua nei siti dei futuri bacini di carenaggio. Il limite esterno si raccorda alla laguna di base. La forma di dettaglio dello sbocco verso San Pietro resta incerta.')),
+  'arsenale-before-dry-docks-1846': preDockWater(2, ['1846', 'cadastre-1808', 'today'], 'C', 'C', bi(
+    'Combatti’s plan, revised through 1846, shows the outer enclosure and lagoon toward Porta Nuova and San Pietro. The scene follows the approximate bank from that plan. The 1808 cadastre corroborates the broad land–water arrangement. Survey date, quay position and exact mouth width remain uncertain.',
+    'La pianta di Combatti, riveduta fino al 1846, mostra il recinto esterno e la laguna verso Porta Nuova e San Pietro. La scena segue la riva approssimativa di quella pianta. Il catasto del 1808 conferma l’assetto generale di terre e acque. Restano incerte la data del rilievo, la posizione della riva e la larghezza esatta dello sbocco.')),
+  'arsenale-before-dry-docks-c1863': preDockWater(3, ['c1863', '1846', 'today'], 'C', 'C', bi(
+    'Ettling still shows the lagoon outside the old enclosure, before the northern dry docks were completed in 1880. The scene carries forward the approximate bank from the plan revised through 1846. The exact quay and mouth profile remain uncertain.',
+    'Ettling mostra ancora la laguna oltre il vecchio recinto, prima del completamento dei bacini di carenaggio settentrionali nel 1880. La scena riprende la riva approssimativa della pianta riveduta fino al 1846. La posizione della riva e il profilo esatto dello sbocco restano incerti.')),
+  'arsenale-piemonte-before-expansion': {
+    ...revision('castello', 4, 4, 'Open water east of the paired dry docks', 'Acque aperte a est dei due bacini di carenaggio',
+      ['arsenale-works', 'c1886', 'today'], [], bi(
+        'The 1880 and 1881 works plans show Maggiore and Minore with open water to the east. Piemonte belongs to the 1903–1917 expansion. The guidebook inset obscures the local shore. The scene uses a schematic edge between the paired docks and the later headland. Construction progress in 1913 remains uncertain.',
+        'Le piante dei lavori del 1880 e del 1881 mostrano il Maggiore e il Minore con acque aperte a est. Il Piemonte appartiene all’ampliamento del 1903–1917. Il riquadro della guida nasconde la riva. La scena usa un margine schematico tra i due bacini e il promontorio successivo. Resta incerto lo stato dei lavori nel 1913.')),
+    grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'B', date: 'C' },
+  },
   'arsenale-darsena-channels': revision('castello', 0, 3, 'Arsenale channels before the basin works', 'Canali dell’Arsenale prima dei lavori alle darsene', ['c1863', 'arsenale-works'], [basin]),
   'san-giorgio-before-harbor-wall': revision('san-marco', 0, 1,
     'Open water at San Giorgio Maggiore', 'Acqua libera presso San Giorgio Maggiore',
@@ -318,15 +340,18 @@ export const modeledVolumes = {
   },
 }
 
-for (const [id, source] of Object.entries(fishMarket.sources)) {
-  addReference(id, source.title, new URL(source.url).hostname, source.url, {
-    rights: bi(source.rights, source.rights), acquisition: 'inspected',
-  })
-}
-for (const { properties } of fishMarket.features) {
-  const { id, first, last, label, sourceIds, note, grades, height } = properties
-  const registry = height > 0 ? modeledVolumes : revisions
-  registry[id] = { area: fishMarket.area, first, last, label, sourceIds, note, grades, events: [] }
+for (const packet of [fishMarket, arsenale]) {
+  for (const [id, source] of Object.entries(packet.sources)) {
+    addReference(id, source.title, new URL(source.url).hostname, source.url, {
+      rights: bi(source.rights, source.rights), acquisition: 'inspected',
+    })
+  }
+  for (const { properties } of packet.features) {
+    const { id, first, last, label, sourceIds, note, grades, height } = properties
+    if (packet === arsenale && height === 0) continue
+    const registry = height > 0 ? modeledVolumes : revisions
+    registry[id] = { area: packet.area, first, last, label, sourceIds, note, grades, events: [] }
+  }
 }
 
 const rivaMosaic = addReference('aima-riva-mosaic', 'San Zaccaria · AIMA orthophoto mosaic', 'AIMA · MASE Geoportale Nazionale',
