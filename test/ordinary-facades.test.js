@@ -275,8 +275,9 @@ test('the shipped Giudecca walls draw one documented edge and two inferred range
   map.zoom = 18
   map.emit('zoom')
   assert.equal(map.queries, 1)
-  assert.equal(scene.children.length, 1)
-  const [{ geometry, material }] = scene.children
+  const exact = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'giudecca')
+  assert.ok(exact)
+  const { geometry, material } = exact
   const walls = wallLayouts(geometry)
   assert.equal(walls.filter(wall => wall.entrance === 2).length, 1)
   assert.ok(walls.some(wall => wall.entrance === 0 && wall.bays > 4))
@@ -289,8 +290,8 @@ test('the shipped Giudecca walls draw one documented edge and two inferred range
   remove()
   map.zoom = 18
   const remove1997 = attachOrdinaryFacades(map, scene, '1997', origin, scale, periodAppearance)
-  assert.equal(scene.children.length, 0)
-  assert.equal(map.queries, 1)
+  assert.ok(scene.children.every(mesh => mesh.geometry.userData.domesticFacades.batch !== 'giudecca'))
+  assert.equal(map.queries, 2)
   remove1997()
 })
 
@@ -334,8 +335,9 @@ test('the shipped Rialto tile supplies distinct ordinary walls and profiles for 
   for (const era of Object.keys(profiles)) {
     const scene = new Scene()
     const dispose = attachOrdinaryFacades(mapWith(features, 17.5), scene, era, origin, scale, periodAppearance)
-    assert.equal(scene.children.length, 1)
-    const [{ geometry, material }] = scene.children
+    const historic = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'historic')
+    assert.ok(historic)
+    const { geometry, material } = historic
     counts.set(era, geometry.index.count)
     periods.set(era, compile(material).facadePeriod.value.toArray())
     const walls = wallLayouts(geometry)
@@ -457,4 +459,36 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
   }
   assert.notEqual(paintFor('1500', { grade: 'appearance' })(ordinary.properties, 17.5), '#ddd0b3')
   assert.equal(periodAppearance('1500', 'ponte-di-rialto', ordinary.properties).colour.grade, 'B')
+})
+
+test('dated Castello façades use the same inference in the scene, card and grade layer', () => {
+  const { x, y } = MercatorCoordinate.fromLngLat([12.344186, 45.437351])
+  const tile = { x: Math.floor(x * 2 ** 16), y: Math.floor(y * 2 ** 16), z: 16 }
+  const features = buildingTile(tile)
+  const id = 'osm-19269990-186390ab3cb28184'
+  const house = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first === 0)
+  assert.ok(house)
+  const map = mapWith(features, 18)
+  map.bounds = new LngLatBounds([12.3432, 45.4366], [12.3453, 45.4382])
+  const scene = new Scene()
+  const early = attachOrdinaryFacades(map, scene, '1500', origin, scale, periodAppearance)
+  const draws = () => scene.children.flatMap(mesh => mesh.geometry.userData.domesticFacades.buildings)
+  assert.ok(!draws().includes(id))
+  early()
+  const close = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, periodAppearance)
+  assert.ok(draws().includes(id))
+  const initial = draws()
+  map.emit('webglcontextlost')
+  assert.deepEqual(draws(), [])
+  map.emit('webglcontextrestored')
+  assert.deepEqual(draws(), initial)
+  close()
+
+  for (const [locale, grade, source] of [['en', 'C · Inferred', '1740 register'], ['it', 'C · Inferito', 'Catastici del 1740']]) {
+    const html = featureCard('c1729', 'ordinary-building', locale, house.properties)
+    assert.ok(html.includes(grade) && html.includes(source))
+    assert.doesNotMatch(featureCard('1500', 'ordinary-building', locale, house.properties), /Façade type|Tipo di facciata/)
+  }
+  const grade = paintFor('c1729', { grade: 'appearance' })
+  assert.equal(grade(house.properties, 18), '#c69338')
 })

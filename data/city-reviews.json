@@ -1,4 +1,16 @@
 {
+  "castello/1500": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Castello 1500 (Codex)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/castello-1500.json",
+      "note": {
+        "en": "Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open. The normal scene still carries the outline of the later Piemonte dock.",
+        "it": "Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori. Nella scena ordinaria compare ancora il contorno del successivo bacino Piemonte."
+      }
+    }
+  },
   "san-polo/1846": {
     "independent": {
       "status": "corrections-required",
@@ -252,12 +264,12 @@
   "dorsoduro/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Dorsoduro 1997 packet review",
+      "reviewer": "Independent atlas review CD-ordinary-PR5",
       "date": "2026-11-24",
-      "record": "/reviews/district-audits/dorsoduro-1997.json",
+      "record": "/reviews/district-audits/dorsoduro-1997-ordinary-reaudit.json",
       "note": {
-        "en": "The review returned 110 of 204 attribute checks on 34 sampled atlas walls. Four flat tracings at Santa Marta are supported as local approximations. The Case Nuove ranges use modern mapped outlines, with no measured height for 1997. Local held-out offsets reached 3.08 m in the monochrome mosaic and 3.27 m in the colour mosaic. The district review remains open.",
-        "it": "La revisione ha riscontrato 110 verifiche con esito negativo su 204, per 34 muri campionati nell’atlante. A Santa Marta quattro tracciati in pianta sono ammessi come approssimazioni locali. Per le Case Nuove si usano sagome moderne, senza quote misurate per il 1997. Gli scarti sui punti locali di verifica raggiungono 3,08 m nel mosaico in bianco e nero e 3,27 m in quello a colori. La revisione del sestiere resta aperta."
+        "en": "The ordinary corrections are suitable for the working preview. A fresh sample of 34 walls found no unsupported claims in 204 grade checks. Three Case Nuove walls retain approximate outlines and group continuity. Individual 1997 outlines, dated eaves, roof forms and finishes remain broadly unresolved, and the district stays open for full release.",
+        "it": "Le correzioni agli edifici ordinari sono adatte all’anteprima di lavoro. Un nuovo campione di 34 muri non ha riscontrato attribuzioni prive di riscontro nelle 204 verifiche dei gradi. Per tre muri delle Case Nuove sono ammesse sagome approssimative e la continuità del gruppo. Restano in gran parte incerti i perimetri individuali nel 1997, le quote di gronda datate, le forme dei tetti e le finiture. La pubblicazione completa del settore resta in sospeso."
       }
     }
   },
@@ -328,13 +340,13 @@
   "castello/1913": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 9b4d3d73",
+      "reviewer": "Independent atlas review CD-ordinary-PR5",
       "date": "2026-11-24",
       "note": {
-        "en": "The sample covered 54 of 1,075 ordinary buildings. Of 324 attribute checks, 119 failed, chiefly on footprints and roofs. Four new flat comparisons show the Porta Nuova outlet, San Pietro island and channel, and the Riva shoreline. The 1913 configuration of the Piemonte dock remains uncertain.",
-        "it": "Il campione comprende 54 dei 1.075 edifici ordinari. Dei 324 controlli sui singoli attributi, 119 hanno dato esito negativo, soprattutto per le sagome in pianta e le coperture. Quattro nuovi tracciati di confronto mostrano il canale di Porta Nuova, l’isola e il canale di San Pietro e la linea di riva. Nel 1913 la configurazione del bacino del Piemonte resta incerta."
+        "en": "The ordinary corrections are suitable for the working preview. A fresh sample of 54 walls found no unsupported claims in 324 grade checks. Four later Giardini volumes were removed from 1913. The 1909 German predecessor remains documented without a verified outline. The survey date, wall lines, heights and roofs remain unresolved, and the district stays open for full release.",
+        "it": "Le correzioni agli edifici ordinari sono adatte all’anteprima di lavoro. Un nuovo campione di 54 muri non ha riscontrato attribuzioni prive di riscontro nelle 324 verifiche dei gradi. Quattro volumi successivi dei Giardini sono stati rimossi dal 1913. Il predecessore tedesco del 1909 è documentato, ma la sua sagoma resta da verificare. Restano incerti la data del rilievo, i tracciati murari, le altezze e i tetti. La pubblicazione completa del settore resta in sospeso."
       },
-      "record": "/reviews/district-audits/castello-1913.json"
+      "record": "/reviews/district-audits/castello-1913-ordinary-reaudit.json"
     }
   },
   "san-marco/c1200": {
@@ -450,6 +462,46 @@
       "note": {
         "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
         "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
+      }
+    }
+  },
+  "san-marco/1997": {
+    "independent": {
+      "reviewer": "Independent San Marco 1997 workpaper reviewer",
+      "date": "2026-11-24",
+      "status": "corrections-required",
+      "record": "/reviews/district-audits/san-marco-1997.json",
+      "note": {
+        "en": "On the audited revision, 106 of 246 ordinary-building attributes had support, 138 remained open and two finished La Fenice roofs failed. Three plans qualify for flat comparison in 1997. The district’s dated footprints, eaves and ordinary roof forms still require evidence.",
+        "it": "Nella versione verificata, su 246 attributi degli edifici ordinari 106 avevano riscontri, 138 restavano aperti e due coperture finite della Fenice non hanno superato la verifica. Tre piante sono ammesse al confronto in piano per il 1997. Per le sagome, le gronde e le forme dei tetti ordinari del sestiere occorrono ancora riscontri datati."
+      },
+      "followUp": {
+        "en": "The 1997 scene marks the burned auditorium and the inner Apollinee range with flat outlines based on their modern locations. The extent and height of the masonry that survived the fire remain uncertain, as does the presence of temporary roof cover on 17 September 1997.",
+        "it": "La scena del 1997 localizza la sala teatrale incendiata e il corpo interno delle Sale Apollinee con contorni in piano ricavati dalle posizioni attuali. Restano incerte l’estensione e l’altezza delle murature superstiti, così come l’eventuale presenza di coperture provvisorie il 17 settembre 1997."
+      }
+    }
+  },
+  "santa-croce/1997": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Santa Croce 1997 audit /root (audit-sc97-20261124)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/santa-croce-1997.json",
+      "note": {
+        "en": "Hold the normal 1997 scene: 148 of 222 sampled attribute claims require evidence (66.67%); 74 checks accept disclosed unknowns. Four approximate flat traces pass static export and licensed coordinate checks. Their live bilingual render remains unverified. Apron and housing intersect existing normal walls; no normal-scene additions are cleared.",
+        "it": "Sospendere l’autorizzazione della scena normale 1997: 148 attributi campionati su 222 richiedono prove (66,67%); 74 verifiche accettano lacune dichiarate. Quattro tracciati piani approssimati superano esportazione statica e verifica delle coordinate autorizzate. La resa bilingue dal vivo resta da verificare. Piazzale ed edificio intersecano muri esistenti; nessuna aggiunta alla scena normale è autorizzata."
+      }
+    }
+  },
+  "cannaregio/c1863": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Cannaregio c. 1863",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/cannaregio-c1863.json",
+      "note": {
+        "en": "The c. 1863 scene retains the approximate railway approach and yard. The station walls and roofs are omitted. The dates and measured outlines of the two ranges shown by Ettling remain unresolved. All 181 sampled parcels are held for edition-specific modeling.",
+        "it": "La scena del 1863 circa conserva il tracciato ferroviario d’accesso e lo scalo in forma approssimativa. Le murature e le coperture della stazione sono omesse. Per i due corpi raffigurati da Ettling restano da verificare la datazione e i perimetri rilevati. Per tutte le 181 particelle campionate mancano i riscontri necessari per modellarle in questa edizione."
       }
     }
   },

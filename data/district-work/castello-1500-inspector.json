@@ -1,0 +1,294 @@
+{
+  "note": {
+    "en": "These comparisons describe places and uncertain outlines from the 1500 woodcut and the later Ughi plan. The grades for appearance refer to depicted water, land or built fabric. Period colours, materials, measured heights and individual roofs remain unresolved.",
+    "it": "Questi confronti descrivono luoghi e sagome incerte sulla base della xilografia del 1500 e della carta successiva di Ughi. Il grado dell’aspetto si riferisce ad acqua, suolo o tessuto edificato raffigurati. Restano da verificare colori, materiali, altezze misurate e singole coperture dell’epoca."
+  },
+  "records": [
+    {
+      "id": "castello-riva-schiavoni-1500",
+      "label": {
+        "en": "Basin edge along the Riva degli Schiavoni",
+        "it": "Margine del bacino lungo la Riva degli Schiavoni"
+      },
+      "note": {
+        "en": "De’ Barbari shows the Riva waterfront and open canal mouths, with parts of the quay hidden by ships. Ughi supplies a study strip. Its offshore edge, its west limit at San Marco and the period positions of the mouths are uncertain.",
+        "it": "De’ Barbari mostra il fronte della Riva e gli sbocchi aperti dei rii. Le navi nascondono tratti della banchina. La fascia di studio deriva da Ughi. Restano incerti il margine al largo, il limite occidentale verso San Marco e la posizione storica degli sbocchi."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-riva-east-arsenale-1500",
+      "label": {
+        "en": "Waterfront east of the Arsenale mouth",
+        "it": "Fronte d’acqua a est dello sbocco dell’Arsenale"
+      },
+      "note": {
+        "en": "The woodcut shows water and shipping below the yards and houses. The later study strip crosses mapped land and reaches the area of the future public gardens. The join to the west strip is a study cut. The 1500 quay and canal mouths remain approximate.",
+        "it": "La xilografia mostra acqua e imbarcazioni davanti agli squeri e alle case. La fascia di studio tratta dalla carta successiva attraversa aree emerse e raggiunge la zona dei futuri giardini pubblici. Il raccordo con la fascia occidentale è un limite di studio. La banchina e gli sbocchi dei rii del 1500 restano approssimativi."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-rio-de-castelo-corridor-1500",
+      "label": {
+        "en": "Open Rio de Castelo corridor",
+        "it": "Corridoio aperto del Rio de Castelo"
+      },
+      "note": {
+        "en": "The 1325 exchange names the Rio de Castelo. The woodcut shows a linear opening among built groups, and Ughi maps the open canal. The western reach was filled from 1807 and is labelled Strada Eugenia on the plan revised through 1846. The local registration error exceeds the width of the later comparison strip. Exact banks and bridge landings are unresolved.",
+        "it": "La permuta del 1325 nomina il Rio de Castelo. La xilografia mostra un varco lineare fra gruppi edificati e Ughi cartografa il rio aperto. Il tratto occidentale fu interrato a partire dal 1807 e nella pianta aggiornata fino al 1846 è indicato come Strada Eugenia. Lo scarto di georeferenziazione locale supera la larghezza della fascia di confronto. Restano da verificare rive e attacchi dei ponti."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500",
+        "rio-castelo",
+        "predelli-commemoriali-i",
+        "1846"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-san-pietro-channel-1500",
+      "label": {
+        "en": "Northern approach to the San Pietro channel",
+        "it": "Accesso settentrionale al canale di San Pietro"
+      },
+      "note": {
+        "en": "An open channel and a crossing separate the main part of Castello from San Pietro in the woodcut. The short northern approach picked from Ughi is narrower than the approximately 39 m error at the earlier San Pietro check. This evidence locates the channel in broad terms. Its 1500 banks and bridge landings are unresolved.",
+        "it": "Nella xilografia un canale aperto e un attraversamento separano il corpo principale di Castello da San Pietro. Il breve accesso settentrionale individuato in Ughi è più stretto dello scarto di circa 39 m del precedente controllo a San Pietro. Il confronto localizza il canale in termini generali. Restano da verificare rive e attacchi dei ponti nel 1500."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-novissima-water-1500",
+      "label": {
+        "en": "Novissima · interior water",
+        "it": "Novissima · acqua interna"
+      },
+      "note": {
+        "en": "The woodcut shows water beyond the long row of sheds. The Novissima works began in 1473 and continued in stages. Bellone dates the Canale delle Seghe link to 1516. The later comparison overlaps the mapped divider. The waterline, eastern extent and exact limits reached by 1500 remain open.",
+        "it": "La xilografia mostra acqua oltre la lunga fila di tese. I lavori della Novissima iniziarono nel 1473 e proseguirono per fasi. Bellone data al 1516 il collegamento del canale delle Seghe. Il confronto con la carta successiva si sovrappone alla fascia divisoria. Restano incerti la linea di riva, l’estensione verso est e i limiti effettivamente raggiunti nel 1500."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500",
+        "bellone-arsenale-2017",
+        "menichelli"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-zanipolo-campo-core-1500",
+      "label": {
+        "en": "Campo Santi Giovanni e Paolo · open core",
+        "it": "Campo Santi Giovanni e Paolo · spazio aperto"
+      },
+      "note": {
+        "en": "The woodcut shows an open campo by the Dominican basilica. Ughi distinguishes the campo and adjacent buildings. Part of the proposed small patch lies under the building proxies in the current scene. The limits of the historic open space at the canal, the Scuola and the bridge remain uncertain.",
+        "it": "La xilografia mostra un campo aperto accanto alla basilica domenicana. Ughi distingue il campo dagli edifici adiacenti. Parte della piccola area proposta ricade sotto i volumi edilizi schematici della scena attuale. Restano incerti i limiti dello spazio aperto storico presso il rio, la Scuola e il ponte."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-motta-open-ground-1500",
+      "label": {
+        "en": "Open ground toward Sant’Antonio",
+        "it": "Suolo aperto verso Sant’Antonio"
+      },
+      "note": {
+        "en": "The woodcut shows fields and institutional buildings toward Sant’Antonio. The proposed patch lies on Ughi’s pre-garden headland. The later garden plan covers most of the same coordinates. The individual 1500 fields, shoreline and limits of the institutional grounds remain unresolved.",
+        "it": "La xilografia mostra campi e complessi religiosi verso Sant’Antonio. L’area proposta ricade nella punta raffigurata da Ughi prima dei giardini. La pianta dei successivi giardini copre quasi tutte le stesse coordinate. Restano incerti i singoli campi, la riva e i confini dei complessi religiosi del 1500."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500",
+        "rio-castelo",
+        "1846"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-riva-inland-block-group-1500",
+      "label": {
+        "en": "Ordinary blocks inland of the Riva",
+        "it": "Isolati di edilizia ordinaria dietro la Riva"
+      },
+      "note": {
+        "en": "The woodcut shows dense roof groups behind the Riva. Ughi supplies a broad comparison area. The comparison leaves individual plots, persistence across the two dates, wall heights, roof structures, materials and colours unresolved.",
+        "it": "La xilografia mostra gruppi fitti di tetti dietro la Riva. Ughi fornisce un’area di confronto. Restano da verificare i singoli lotti, la continuità fra le due date, le altezze dei muri, le coperture, i materiali e i colori."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "D"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-rio-castelo-north-block-group-1500",
+      "label": {
+        "en": "Ordinary blocks north of the Rio de Castelo",
+        "it": "Isolati di edilizia ordinaria a nord del Rio de Castelo"
+      },
+      "note": {
+        "en": "The woodcut shows dense built fabric between the Arsenale and Rio de Castelo. The later Ughi map locates this comparison group. Individual houses, parcel continuity, storeys, roof forms and finishes remain uncertain.",
+        "it": "La xilografia mostra un tessuto fitto fra l’Arsenale e il Rio de Castelo. La carta successiva di Ughi localizza il gruppo di confronto. Restano incerti le singole case, la continuità dei lotti, il numero dei piani, le coperture e le finiture."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "D"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500",
+        "rio-castelo"
+      ],
+      "geometrySourceIds": []
+    },
+    {
+      "id": "castello-rio-castelo-south-block-group-1500",
+      "label": {
+        "en": "Ordinary blocks south of the Rio de Castelo",
+        "it": "Isolati di edilizia ordinaria a sud del Rio de Castelo"
+      },
+      "note": {
+        "en": "The woodcut shows buildings between the open rio and the basin, with vessels hiding parts of the waterfront. This comparison group comes from the later Ughi map. The 1500 parcel boundaries, storeys, roof forms and finishes remain uncertain.",
+        "it": "La xilografia mostra edifici fra il rio aperto e il bacino. Le imbarcazioni nascondono tratti del fronte d’acqua. Il gruppo di confronto deriva dalla carta successiva di Ughi. Restano incerti i confini dei lotti, il numero dei piani, le coperture e le finiture del 1500."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "D"
+      },
+      "sourceIds": [
+        "c1729",
+        "1500",
+        "rio-castelo"
+      ],
+      "geometrySourceIds": []
+    }
+  ],
+  "sources": {
+    "1500": {
+      "title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland digital image CC0."
+    },
+    "c1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "World Digital Library collection. No known restrictions on use or reuse."
+    },
+    "rio-castelo": {
+      "title": "Conoscere Venezia, Rio Terà Garibaldi o Via Garibaldi",
+      "url": "https://www.conoscerevenezia.it/?p=38818",
+      "rights": "Published local history cited for the canal fill and public gardens."
+    },
+    "menichelli": {
+      "title": "Claudio Menichelli, Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885), 2021",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+      "rights": "Published scholarly text and ISCAG plan reproductions. No reuse licence identified. Cited for chronology and corroboration."
+    },
+    "predelli-commemoriali-i": {
+      "title": "Riccardo Predelli, I libri commemoriali della Republica di Venezia, vol. I, book II",
+      "url": "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i",
+      "rights": "Public-domain printed regesta, cited for historical facts."
+    },
+    "bellone-arsenale-2017": {
+      "title": "Nunzia Maria Bellone, L’Arsenale di Venezia: officina delle meraviglie, 2016–17, §1.2",
+      "url": "https://unitesi.unive.it/retrieve/1f5e2c92-37c6-4625-8b54-0afe3284c188/813888-1192414.pdf",
+      "rights": "Published thesis cited for historical facts. Its figures supply no geometry."
+    },
+    "1846": {
+      "title": "Pianta di Venezia, revised through 1846, Boston Public Library",
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+      "rights": "Boston Public Library identifies this scan as having no known restrictions on use."
+    }
+  }
+}

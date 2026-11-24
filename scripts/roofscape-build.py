@@ -133,7 +133,10 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
 
 
 def main():
-    chunks = defaultdict(lambda: defaultdict(lambda: [[], []]))
+    colour = json.loads((ROOT / 'data/giudecca-roof-colour.json').read_text())
+    painted_ids = set(colour['paintedIds'])
+    colour_edition = colour['editionIndex']
+    chunks = defaultdict(lambda: defaultdict(list))
     bounds = {}
     footprints = json.loads(SOURCE.read_text())['features']
     for item in footprints:
@@ -154,9 +157,22 @@ def main():
                                            props.get('gable_across_rise'), roof_outline)
             if not positions:
                 continue
-            batch = chunks[chunk][props['first'], props['last'], props['tone'] % 6]
-            batch[0].extend(positions)
-            batch[1].extend(strokes)
+            building_id = props.get('building_id')
+            for variant in props.get('ordinary_variants', [props]):
+                first, last = variant['first'], variant['last']
+                keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids else None
+                # Keep the 1913 palace mesh identifiable when other buildings change batch offsets.
+                if building_id == 'osm-19269990-0f41ec2fda59daaa' and first <= 5 <= last:
+                    keyed_id = building_id
+                runs = chunks[chunk][first, last, props['tone'] % 6]
+                if not runs or runs[-1][2] != keyed_id:
+                    runs.append(([], [], keyed_id, []))
+                faces, ridges, _, references = runs[-1]
+                if review := variant.get('ordinary_review'):
+                    references.append([building_id, len(faces), len(positions),
+                                       len(ridges), len(strokes), review, props['height']])
+                faces.extend(positions)
+                ridges.extend(strokes)
             previous = bounds.setdefault(chunk, list(polygon.bounds))
             for i, value in enumerate(polygon.bounds):
                 previous[i] = min(previous[i], value) if i < 2 else max(previous[i], value)
@@ -168,7 +184,15 @@ def main():
         key = f'{cx}_{cy}'
         manifest.append([key, cx, cy, *(round(value, 2) for value in bounds[cx, cy])])
         file = OUT / f'{key}.json.gz'
-        batches = [[*interval, *buffers] for interval, buffers in sorted(geometry.items())]
+        batches = []
+        for interval, runs in sorted(geometry.items()):
+            for positions, strokes, keyed_id, references in runs:
+                batch = [*interval, positions, strokes]
+                if keyed_id:
+                    batch.append(keyed_id)
+                if references:
+                    batch.append(references)
+                batches.append(batch)
         file.write_bytes(gzip.compress(json.dumps(batches, separators=(',', ':')).encode(), mtime=0))
         written.add(file)
     index = OUT / 'index.json'

@@ -183,7 +183,7 @@
     }
   },
   "rialto-accademia-san-marco-parcel-check.json": {
-    "sha256": "f875d7075681e48ace48cfe6ed08a44559064aa63dbd93dd71abebf57871ae03",
+    "sha256": "8194d961544b58f0a6462f13a6ec339b0e740311304244ac2de94e5d6464adc7",
     "geometrySources": {
       "epfl-1808-parcel-check": "CC BY 4.0"
     }
@@ -201,7 +201,7 @@
     }
   },
   "san-marco-1500-1997.json": {
-    "sha256": "e304f7b97ded2c25a7a7b629125aaa310e54862c636d09eb994598439a8b7c2a",
+    "sha256": "ff128b459531a975e3c2649f608e550e76890e31103abc59a7ea7e4775ed1d0f",
     "geometrySources": {
       "osm-clock-core-812556579": "ODbL 1.0",
       "osm-giorgio-church-138804537": "ODbL 1.0"
@@ -220,7 +220,7 @@
     }
   },
   "san-marco-1997-ordinary.json": {
-    "sha256": "4badb61e21c1277044b7d3547bd291430e39b9f6f30c4339f62b9aaf4d8f1c75",
+    "sha256": "eaeb1e606378d3a0bc04bcb33c8002446ce055639f514c769a2a43543f7c326b",
     "geometrySources": {
       "san-marco-ordinary-osm-2026": "ODbL 1.0"
     }
@@ -292,6 +292,16 @@
       "santa-croce-corte-canal-osm-495392834": "ODbL 1.0"
     }
   },
+  "santa-croce-1997-west-and-housing.json": {
+    "sha256": "4b5bb38fee31d5a0825cee267ceb41dee8fc958514beb208a2d63342630d7191",
+    "geometrySources": {
+      "sc97-osm-306834561": "ODbL 1.0",
+      "sc97-landsat-west-mole": "Public domain",
+      "sc97-osm-174463835": "ODbL 1.0",
+      "sc97-osm-35535596": "ODbL 1.0",
+      "sc97-osm-138843743": "ODbL 1.0"
+    }
+  },
   "santa-croce-c1729-ordinary.json": {
     "sha256": "9c54046bcff3ccec2230df66e92bb7a235900ff2bb1169ff29642798188f10b7",
     "geometrySources": {
@@ -332,6 +342,13 @@
       "baedeker-1913": "Public domain",
       "landsat-1997": "Public domain",
       "osm-santa-croce": "ODbL 1.0"
+    }
+  },
+  "castello-1500-flat.json": {
+    "sha256": "495d96404162d3f75c4879eb1d259e180e3f281e36c713571a669228e6ddd4a1",
+    "geometrySources": {
+      "c1729": "No known restrictions",
+      "1500": "CC0 1.0"
     }
   }
 }

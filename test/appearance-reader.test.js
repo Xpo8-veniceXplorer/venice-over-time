@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import giudeccaModern from '../data/district-work/giudecca-modern.json' with { type: 'json' }
 import { appearanceSection } from '../src/appearance-reader.js'
 import { editions, places } from '../src/catalog.js'
 import { evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
@@ -12,14 +13,16 @@ const section = /<details data-appearance-evidence>([\s\S]+)<\/dl><\/details>/
 const row = (markup, label) => markup.split(`<dt>${label}</dt>`)[1]?.split('</dd>')[0]
 
 test('ordinary building picks show localised materials, a swatch, façade and independent grades', () => {
-  const appearance = appearanceFor('today', wall.building_id)
+  const rialto = { ...wall, building_id: 'osm-ordinary-sample-a', base: 0, first: 0, last: 7,
+    building_lon: 12.3356, building_lat: 45.438, height_source: 'atlas-modern-massing' }
+  const appearance = appearanceFor('today', rialto.building_id, rialto)
   for (const [locale, labels, descriptions] of [
     ['en', ['Wall material', 'Trim material', 'Roof material', 'Wall colour', 'Façade type'],
-      ['Lime plaster', 'Istrian stone', 'Clay roof tiles', 'Illustrative colour inferred', 'Modern house']],
+      ['Lime plaster', 'Istrian stone', 'Clay roof tiles', 'Illustrative finish inferred', 'Modern house']],
     ['it', ['Materiale dei muri', 'Materiale delle cornici', 'Materiale della copertura', 'Colore dei muri', 'Tipo di facciata'],
-      ['Intonaco a calce', 'Pietra d’Istria', 'Coppi in cotto', 'Tinta indicativa dedotta', 'Casa contemporanea']],
+      ['Intonaco a calce', 'Pietra d’Istria', 'Coppi in cotto', 'Finitura indicativa dedotta', 'Casa contemporanea']],
   ]) {
-    const card = featureCard('today', 'ordinary-building', locale, wall)
+    const card = featureCard('today', 'ordinary-building', locale, rialto)
     const markup = card.match(section)?.[1]
     assert.ok(markup)
     assert.equal((card.split('<details data-appearance-evidence>')[0].match(/<dt>/g) ?? []).length, 6)
@@ -35,6 +38,41 @@ test('ordinary building picks show localised materials, a swatch, façade and in
       }
     }
     assert.ok(row(markup, labels[3]).includes(`style="background:${appearance.colour.value}"`))
+  }
+})
+
+test('residential frontage and the edition palette disclose different evidence in both languages', () => {
+  const house = { ...wall, building_id: 'ctrn-2842401-c27021ffceb2bc52', base: 0, first: 7, last: 7,
+    height_source: 'arpav-ctrn-edifici' }
+  for (const [locale, type, analogy, date, palette] of [
+    ['en', /Residential frontage · C · Inferred/, /The regular openings use Sacca Fisola as a comparison/,
+      /construction date is unverified/, /Illustrative edition palette/],
+    ['it', /Fronte residenziale · C · Inferito/, /prendono a confronto gli edifici di Sacca Fisola/,
+      /La data di costruzione dell’edificio resta da verificare/, /Tavolozza indicativa dell’edizione/],
+  ]) {
+    const card = featureCard('today', 'ordinary-building', locale, house)
+    assert.match(card, type)
+    assert.match(card, analogy)
+    assert.match(card, date)
+    const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: 'ctrn-unmatched' })
+    assert.doesNotMatch(fallback, /Façade type|Tipo di facciata/)
+    assert.match(fallback, palette)
+  }
+})
+
+test('the flat ex-Fregnan tracing discloses comparison colour and the unresolved 1997 shade', () => {
+  const id = 'giudecca-ex-fregnan-lot-1-ctrn-2826073-1997'
+  const trace = giudeccaModern.features.find(feature => feature.properties.id === id).properties
+  for (const [locale, comparison, exact] of [
+    ['en', /B · .*comparison image/, /D · .*17 September 1997/],
+    ['it', /B · .*immagine di confronto/, /D · .*17 settembre 1997/],
+  ]) {
+    const card = traceCard('1997', trace, giudeccaModern.sources, locale)
+    assert.match(card, /data-roof-colour-evidence/)
+    assert.match(card, comparison)
+    assert.match(card, exact)
+    assert.doesNotMatch(card, /C · Inferred muted|C · Famiglia cromatica/)
+    assert.doesNotMatch(traceCard('today', trace, giudeccaModern.sources, locale), /data-roof-colour-evidence/)
   }
 })
 

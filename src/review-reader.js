@@ -1,9 +1,12 @@
+import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
+import { domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { bovolo } from './bovolo.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -13,6 +16,7 @@ import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { releasePath } from './release-path.js'
+import { ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 
 const words = {
   en: {
@@ -71,11 +75,52 @@ const words = {
 }
 export const reviewWords = locale => words[locale]
 
-function sourceLinks(ids, locale) {
-  return ids.map(id => {
-    const s = evidenceSources[id]
-    return `<li><a href="${h(s.url)}" target="_blank" rel="noopener">${h(s.title[locale])}</a> · ${h(s.rights[locale])}</li>`
-  }).join('')
+function sourceLinks(ids, locale, eraId = '') {
+  return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id) ?? evidenceSources[id], locale)).join('')
+}
+
+function sourceLink(source, locale) {
+  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+}
+
+const roofComparisonSource = {
+  title: { en: 'MASE / Blom CGR colour orthophoto · 2000 series', it: 'Ortofoto a colori MASE / Blom CGR · serie 2000' },
+  url: 'https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550',
+  rights: { en: 'Reference citation. Image reuse pending.', it: 'Citazione della fonte. Riutilizzo dell’immagine da verificare.' },
+}
+
+const roofColourWords = {
+  en: {
+    title: 'Roof colour evidence',
+    family: 'C · Inferred muted warm roof family',
+    bracket: 'The two ranges are visible in August 1996 grayscale imagery. Frame 45_1284, dated 31 August 1999, shows warm tones at the scale of the roof group. The map uses an illustrative tone for the pair.',
+    exact: 'D · Exact colour on 17 September 1997 unresolved',
+    comparison: 'B · Visible colour in the comparison image',
+    comparisonNote: 'The 2000-series mosaic shows one or more exposed roof components. The local capture date is unresolved and the samples cannot establish the edition’s exact colour.',
+    hold: 'The comparison image yielded no reliable component sample for this footprint.',
+  },
+  it: {
+    title: 'Riscontri sul colore del tetto',
+    family: 'C · Famiglia cromatica calda e smorzata, inferita',
+    bracket: 'I due corpi sono visibili nelle immagini in bianco e nero dell’agosto 1996. Il fotogramma 45_1284, datato 31 agosto 1999, mostra toni caldi alla scala del gruppo di tetti. La mappa usa una tinta indicativa per i due corpi.',
+    exact: 'D · Colore esatto al 17 settembre 1997 da verificare',
+    comparison: 'B · Colore visibile nell’immagine di confronto',
+    comparisonNote: 'Il mosaico della serie 2000 mostra una o più parti esposte del tetto. La data di ripresa locale resta incerta e i campioni non consentono di stabilire il colore esatto dell’edizione.',
+    hold: 'L’immagine di confronto non ha fornito campioni affidabili per questa sagoma.',
+  },
+}
+
+function giudeccaRoofColourSection(eraId, id, locale) {
+  const record = giudeccaRoofColourEvidence(eraId, id)
+  if (!record) return ''
+  const t = roofColourWords[locale]
+  return `<details data-roof-colour-evidence><summary>${h(t.title)}</summary>
+    ${giudeccaRoofColour(eraId, id) ? `<p><strong>${h(t.family)}</strong></p><p>${h(t.bracket)}</p>
+      <ul>${sourceLinks(['giudecca-aima', 'veneto-1999-strip45'], locale)}</ul>` : ''}
+    <p><strong>${h(t.exact)}</strong></p>
+    ${record.comparisonComponents ? `<p><strong>${h(t.comparison)}</strong></p><p>${h(t.comparisonNote)}</p>`
+      : `<p>${h(t.hold)}</p>`}
+    <ul>${sourceLink(roofComparisonSource, locale)}</ul></details>`
 }
 
 export function bovoloCard(locale) {
@@ -127,7 +172,8 @@ export function traceCard(eraId, trace, sources, locale) {
         }
         return `<li><a href="${h(source.url)}">${h(source.title)}</a>
           ${role}<br>${h(rights)}</li>`
-      }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}</div>`
+      }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}</div>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
@@ -141,10 +187,34 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
   let appearance = ''
-  if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
-      properties.building_id && !isRialtoNonHouse(properties.building_id) && f.id === 'ordinary-building') {
-    const housing = eraId === 'today' ? giudeccaFacadeWall(properties) : undefined
-    appearance = appearanceSection(housing ?? appearanceFor(eraId, properties.building_id, properties), locale)
+  const domestic = featureId === 'ordinary-building' && f.id === 'ordinary-building'
+    ? domesticFacadeFor(eraId, properties) : undefined
+  const inferredFacade = domestic?.facade
+  const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
+    ? appearanceFieldsFor(eraId, properties.building_id) : []
+  if (exactWall.length) {
+    appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
+  } else if (domestic?.variant === 'giudecca') {
+    appearance = appearanceSection(giudeccaFacadeWall(properties), locale)
+  } else if (domestic?.variant === 'rialto') {
+    appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
+  } else if (inferredFacade) {
+    const finish = appearanceFor(eraId, properties.building_id, properties)
+    appearance = appearanceSection(domestic.variant === 'block'
+      ? { facade: inferredFacade } : { facade: inferredFacade, trim: finish.trim }, locale)
+  } else if (featureId === 'ordinary-building' && f.id === 'ordinary-building' &&
+      properties.tier === 'wall' && properties.base === 0 && properties.height > 0 &&
+      !isRialtoNonHouse(properties.building_id) &&
+      ['atlas-modern-massing', 'arpav-ctrn-edifici'].includes(properties.height_source)) {
+    const { wall, roof, colour } = appearanceFor(eraId, properties.building_id, properties)
+    appearance = appearanceSection({
+      wall: { ...wall, note: {
+        en: 'Illustrative edition palette. The materials and colour of this building remain unverified.',
+        it: 'Tavolozza indicativa dell’edizione. Restano da verificare i materiali e il colore di questo edificio.',
+      } },
+      roof,
+      colour,
+    }, locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)
@@ -158,18 +228,26 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += bovoloCard(locale)
   }
   const fitting = f.roofFitting
+  const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId)
+  const ordinaryEra = ordinaryDownload ? eraId : ''
+  const modelHeight = properties.wall_height
+  const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
+  const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
   return `<h3>${h(f.form[locale])}</h3>
     <p>${h(genericMeasured ? t.measured : f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
+    ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
-      const grade = attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade
+      const inferred = attr === 'appearance' ? inferredFacade : undefined
+      const grade = inferred?.grade ?? (attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
-      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra)}</ul>`}</details></dd></div>`
     }).join('')}</dl>
     ${appearance}
+    ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
     ${fitting ? `<details data-roof-fitting-evidence><summary>${h(fitting.title[locale])}</summary>
       <dl class="attribute-grades">${fitting.attributes.map(({ label, grade, note, sourceIds }) =>
         `<div><dt>${h(label[locale])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A','B','C','D'].indexOf(grade)])}</summary>
@@ -177,7 +255,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       ).join('')}</dl></details>` : ''}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
       `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
-    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale)}</ul></details>`
+    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra)}</ul></details>`
 }
 
 export function areaReviewNotes(review, locale) {
@@ -211,6 +289,9 @@ export function areaReviewNotes(review, locale) {
 
 export function reviewPanel(era, place, places, inspection, locale) {
   const t = words[locale]
+  const castelloInspector = era.id === '1500' ? castello1500Inspector : era.id === '1913' ? castello1913Inspector : null
+  const ordinaryDownload = ordinaryReviewDownload(era.id)
+  const ordinaryDownloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
@@ -228,12 +309,12 @@ export function reviewPanel(era, place, places, inspection, locale) {
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${areaReviewNotes(row.review, locale)}
-        ${row.areaId === 'castello' && era.id === '1913' ? `<p>${h(castello1913Inspector.note[locale])}</p>
+        ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>
-          ${castello1913Inspector.records.map(record => traceCard(era.id, record, castello1913Inspector.sources, locale)).join('')}</details>` : ''}
+          ${castelloInspector.records.map(record => traceCard(era.id, record, castelloInspector.sources, locale)).join('')}</details>` : ''}
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownload ? ` · <a href="${h(releasePath(ordinaryDownload))}" download>${h(ordinaryDownloadLabel)}</a>` : ''}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

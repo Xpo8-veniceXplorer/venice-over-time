@@ -288,13 +288,14 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
 test('La Fenice omits the burned volumes in 1997 and keeps the Today stage-house gable', () => {
   const tower = 'osm-8134516540-da53e793ec184949'
   const auditorium = 'osm-1388013470-5134baa0d6344681'
+  const apollinee = 'osm-1388013470-c4a4dd6cefccd1fa'
   const entrance = 'osm-1388025550-a5990fdd7724038e'
   const gable = 'osm-813451654'
   for (const tile of ['15/17506/11731', '16/35013/23462']) {
     const path = new URL(`../public/city/tiles/${tile}.pbf`, import.meta.url)
     const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
     const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index).properties)
-    for (const id of [tower, auditorium]) {
+    for (const id of [tower, auditorium, apollinee]) {
       const historical = records.filter(({ building_id, first }) => building_id === id && first < 7)
       assert.deepEqual(new Set(historical.map(({ tier }) => tier)), new Set(['wall', 'roof', 'ridge']), tile)
       assert.ok(historical.every(({ first, last }) => first === 0 && last === 5), tile)

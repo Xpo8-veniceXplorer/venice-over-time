@@ -12,6 +12,7 @@ from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
+from ordinary_review import apply_ordinary_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -503,9 +504,14 @@ def fenice_gable():
 
 
 def fenice_fire():
-    # The auditorium and stage tower were awaiting reconstruction in September
-    # 1997. Use the modern OSM-derived outlines to locate them on the ground.
-    damaged = {'osm-1388013470-5134baa0d6344681', 'osm-8134516540-da53e793ec184949'}
+    # September 1997: the auditorium, stage tower and audited Apollinee roof
+    # proxy show finished forms. Use their modern outlines to locate the
+    # damaged parts while surviving wall heights and temporary cover are open.
+    damaged = {
+        'osm-1388013470-5134baa0d6344681',  # Auditorium
+        'osm-8134516540-da53e793ec184949',  # Stage tower
+        'osm-1388013470-c4a4dd6cefccd1fa',  # Apollinee, inner front range
+    }
     revised = []
     outlines = []
     for item in buildings:
@@ -634,6 +640,36 @@ def extract_buildings(extract):
     fenice_fire()
 
 
+def pensieri_street():
+    packet = ROOT / 'data' / 'district-work' / 'santa-croce-pensieri-1846.geojson'
+    street = json.loads(packet.read_text())
+    periods.append(street)
+    outline = shape(street['geometry'])
+    edition = street['properties']['first']
+    proxy = 'osm-20804300-8ce3c9e69bebc9af'
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] != proxy or not props['first'] <= edition <= props['last']:
+            revised.append(item)
+            continue
+        geometry = make_valid(shape(item['geometry']))
+        if geometry.intersection(outline).area == 0:
+            revised.append(item)
+            continue
+        if props['first'] < edition:
+            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+        for part in features(geometry.difference(outline), 'Polygon'):
+            clipped = dict(item, geometry=mapping(part), properties=dict(props, first=edition, last=edition))
+            if props['tier'] == 'wall':
+                # Trim the mesh at the street without refitting the schematic roof planes.
+                clipped['roof_outline'] = item.get('roof_outline', item['geometry'])
+            revised.append(clipped)
+        if props['last'] > edition:
+            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+    buildings[:] = revised
+
+
 def transport():
     connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
     # OSM supplies the alignments. Buffer the centrelines for a schematic
@@ -673,8 +709,9 @@ if __name__ == '__main__':
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
     for number, (first, last, points, height) in enumerate([
         (2, 2, [(19.77, 42.08), (20.55, 41.71), (20.39, 41.55), (19.59, 41.91)], 7.2),
-        (3, 5, [(19.47, 42.25), (20.71, 41.61), (20.49, 41.39), (19.24, 42.06)], 9),
-        (3, 5, [(18.98, 42.05), (20.19, 41.42), (20.06, 41.3), (18.84, 41.91)], 7),
+        # The c. 1863 sources locate the yard but do not establish these two volumes.
+        (4, 5, [(19.47, 42.25), (20.71, 41.61), (20.49, 41.39), (19.24, 42.06)], 9),
+        (4, 5, [(18.98, 42.05), (20.19, 41.42), (20.06, 41.3), (18.84, 41.91)], 7),
         (5, 5, [(56.45, 29.82), (56.65, 29.88), (56.94, 29.59), (56.79, 29.52)], 7.8),
         (5, 5, [(56.87, 29.23), (56.99, 29.26), (57.04, 29.17), (56.94, 29.14)], 4.8),
     ], start=1):
@@ -685,6 +722,7 @@ if __name__ == '__main__':
         building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
     bake_base_water(project, geographic, features)
+    pensieri_street()
     persist(OUT / 'revisions.geojson', periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
@@ -692,6 +730,7 @@ if __name__ == '__main__':
          'changes': 'Vertex normalization and inferred 1997 edition assignment'},
     ])
     trim_stock(buildings, project, geographic, features)
+    apply_ordinary_reviews(ROOT, buildings)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

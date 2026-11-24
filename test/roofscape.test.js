@@ -4,12 +4,33 @@ import { test } from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import maplibregl from 'maplibre-gl'
 import { Scene } from 'three'
+import { camerlenghiId, camerlenghiRise, liftCamerlenghiRoof } from '../src/camerlenghi-1913.js'
 import { attachRoofscape, roofscapeBuffers, roofscapeMinZoom } from '../src/roofscape.js'
 
 const { LngLatBounds, MercatorCoordinate } = maplibregl
 const assets = new URL('../public/roofscape/', import.meta.url)
 const index = JSON.parse(await readFile(new URL('index.json', assets), 'utf8'))
 const readChunk = async id => JSON.parse(gunzipSync(await readFile(new URL(id + '.json.gz', assets))))
+
+test('the keyed Camerlenghi roof rises with its 1913 frontage after ordinary roof rebatching', async () => {
+  const batches = await readChunk('0_0')
+  const palace = batches.filter(batch => batch[5] === camerlenghiId)
+  assert.equal(palace.length, 1)
+  const [batch] = palace
+  assert.deepEqual([batch[3].length, batch[4].length], [22 * 9, 3 * 6])
+  const raised = liftCamerlenghiRoof(batches, index.quantization)
+  for (const [i, original] of batches.entries()) {
+    if (original !== batch) {
+      assert.equal(raised[i], original)
+      continue
+    }
+    for (const axis of [3, 4]) {
+      assert.deepEqual(raised[i][axis], original[axis].map((value, j) =>
+        j % 3 === 2 ? value + camerlenghiRise * index.quantization : value))
+    }
+    assert.equal(raised[i][5], camerlenghiId)
+  }
+})
 
 test('dated footprint batches produce bounded and sloped roof meshes', async () => {
   let roofsWithRidges = 0

@@ -1,0 +1,113 @@
+import data from '../data/domestic-facades.json' with { type: 'json' }
+import { featureEvidence } from './city-evidence.js'
+import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { appearanceFieldsFor } from './period-materials.js'
+import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
+
+/** @typedef {import('./period-materials.js').Appearance} Appearance */
+/** @typedef {Appearance['facade']} Facade */
+/** @typedef {import('./period-materials.js').SourceId} SourceId */
+/** @typedef {'historic' | 'block' | 'giudecca' | 'rialto'} Variant */
+/** @typedef {[district: string, editionMask: number, parcel: string, way: number, version: number, precedent?: keyof typeof developments]} Cohort */
+/** @typedef {{variant: Variant, facade?: Facade}} DomesticFacade */
+
+export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
+
+const heldWalls = new Set([
+  'osm-19269730-c4878cc25064f2d5', // Calle Gambara court
+  'osm-19269730-46761328914815a2', // Accademia proxy spanning two lots
+  'osm-18041640-e2969aa41c8d605a', // San Gallo parcel boundary
+  'osm-20804210-7fffe6c949b2c3d5', // Ex-Fregnan Lot 2
+  'ctrn-2826089-50b43dfb8db4f620', // Raised ex-Fregnan canal range
+  'osm-20804210-f6726d0537930a01', // Stucky
+  'osm-20804210-9012c7bd7c0d2a73', // Junghans
+])
+/** @type {(SourceId | undefined)[]} */
+const periodSources = [undefined, 'domestic-1740-study', 'domestic-1846-plan', 'domestic-1863-plan',
+  'domestic-1886-plan', 'domestic-1913-plan', 'domestic-1996-aerial']
+
+const developments = {
+  'santelena': { en: 'Building of the Sant’Elena housing district began in 1924.',
+    it: 'La costruzione del quartiere residenziale di Sant’Elena iniziò nel 1924.' },
+  'santa-marta': { en: 'The Santa Marta housing estates were built from 1924 after demolition of the older quarter.',
+    it: 'I quartieri residenziali di Santa Marta furono costruiti dal 1924 dopo la demolizione del precedente abitato.' },
+  'sacca-fisola': { en: 'The Sacca Fisola housing estate was built from the 1960s. The early estate ranges here are outside the ex-Fregnan lots.',
+    it: 'Il quartiere di Sacca Fisola fu costruito a partire dagli anni Sessanta. I primi corpi residenziali qui considerati sono fuori dai lotti ex Fregnan.' },
+}
+
+/** @param {number} edition @param {Cohort} cohort @returns {Facade} */
+function inferredFacade(edition, [, , parcel, way, version, precedent]) {
+  const historic = parcel && edition < 7
+  const ground = historic
+    ? { en: `The 1808 register identifies housing at parcel reference ${parcel}. Its association with this mapped wall and continuity to the selected date are inferred.`,
+      it: `Il catasto del 1808 indica l’uso abitativo alla particella ${parcel}. La corrispondenza con questo muro cartografato e la continuità alla data scelta sono inferite.` }
+    : { en: `OpenStreetMap way ${way} (v${version}) classifies the footprint as residential.`,
+      it: `La geometria OpenStreetMap ${way} (v${version}) classifica la sagoma come residenziale.` }
+  /** @type {Facade['value']} */
+  const value = edition === 1 ? 'early-modern-house'
+    : edition < 6 ? 'nineteenth-century-domestic-frontage'
+      : parcel ? 'historic-domestic-frontage' : precedent ? 'residential-block' : 'residential-frontage'
+  /** @type {SourceId[]} */
+  const sourceIds = [historic ? 'domestic-1808-sommarioni' : 'domestic-osm-use',
+    parcel ? (edition >= 6 ? 'domestic-trincanato' : 'domestic-morse') : 'sacca-fisola-housing-photos']
+  const period = periodSources[edition]
+  if (!historic && parcel) sourceIds.push('domestic-1808-sommarioni')
+  if (period) sourceIds.push(period)
+  if (precedent) sourceIds.push(`domestic-${precedent}`)
+  const context = precedent ? developments[precedent] : edition === 1
+    ? { en: 'An approximately located house-use entry in the 1740 register supports the inference back to c. 1729.',
+      it: 'Una registrazione di uso abitativo localizzata in modo approssimativo nei Catastici del 1740 sostiene l’inferenza per il 1729 circa.' }
+    : parcel && !historic
+      ? { en: `The 1808 housing entry at parcel reference ${parcel} is spatially consistent with this wall. Its continuity is inferred.`,
+        it: `L’uso abitativo registrato nel 1808 alla particella ${parcel} è compatibile con la posizione del muro. La continuità è inferita.` }
+      : undefined
+  const comparison = parcel || precedent === 'sacca-fisola' ? undefined : {
+    en: 'The regular openings use Sacca Fisola as a comparison. The photographs show housing there.',
+    it: 'Le aperture regolari prendono a confronto gli edifici di Sacca Fisola, documentati dalle fotografie.',
+  }
+  const unknownDate = !parcel && !precedent ? {
+    en: 'The footprint’s construction date is unverified.',
+    it: 'La data di costruzione dell’edificio resta da verificare.',
+  } : undefined
+  return {
+    value, grade: 'C', sourceIds,
+    note: {
+      en: [ground.en, context?.en, comparison?.en, unknownDate?.en, 'The layout and openings are illustrative. Storey count and individual elevations remain unverified.'].filter(Boolean).join(' '),
+      it: [ground.it, context?.it, comparison?.it, unknownDate?.it, 'La disposizione e le aperture sono indicative. Restano da verificare il numero di piani e i singoli prospetti.'].filter(Boolean).join(' '),
+    },
+  }
+}
+
+/**
+ * Use the same dated wall identity for the normal draw and its evidence card.
+ * @param {string} eraId
+ * @param {Record<string, unknown>} properties
+ * @returns {DomesticFacade | undefined}
+ */
+export function domesticFacadeFor(eraId, properties) {
+  const edition = domesticFacadeEditions.indexOf(eraId)
+  const { building_id: id, tier, height, base, first, last, height_source: source } = properties
+  if (edition < 0 || tier !== 'wall' || base !== 0 || typeof id !== 'string' || typeof height !== 'number' ||
+      !Number.isFinite(height) || height < 5.5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
+      typeof last !== 'number' || !Number.isInteger(last) || edition < first || edition > last ||
+      heldWalls.has(id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
+      !((source === 'atlas-modern-massing' && id.startsWith('osm-')) ||
+        (source === 'arpav-ctrn-edifici' && id.startsWith('ctrn-')))) return
+
+  if (eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
+  if (featureEvidence(eraId, id)) return
+  if (Object.hasOwn(domesticCohorts, id)) {
+    const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << edition))
+    if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort) }
+  }
+  if (Object.hasOwn(rialtoFacadeEditions, eraId) && isRialtoFacadeWall(properties, edition)) return { variant: 'rialto' }
+}
+
+/** @param {string} eraId */
+export function domesticIdsFor(eraId) {
+  const edition = domesticFacadeEditions.indexOf(eraId)
+  return edition < 0 ? [] : Object.keys(domesticCohorts).filter(id =>
+    domesticCohorts[id].some(([, mask]) => mask & (1 << edition)) && !heldWalls.has(id) && !isRialtoNonHouse(id) &&
+    !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id))
+}

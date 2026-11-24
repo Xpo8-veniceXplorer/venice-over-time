@@ -8,7 +8,7 @@ import { districtTracingPlugin, readPublishedTracings, traceAssets } from '../sc
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
-import { addDistrictTraces, loadTraceRecord } from '../src/district-tracings.js'
+import { addDistrictTraces, findEditionTrace, loadTraceRecord, traceFromHits } from '../src/district-tracings.js'
 import { traceCard } from '../src/review-reader.js'
 import { escape as h } from '../src/template.js'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
@@ -59,7 +59,7 @@ test('only registered, byte-checked tracing packets with geometry reuse terms ca
   assert.throws(() => readPublishedTracings(publication, () => bytes), /cited geometry source/)
 })
 
-test('production visitor cards preserve English citations and show Italian rights and source roles', async t => {
+function mockPublishedTraceFetch(t) {
   const assets = new Map()
   districtTracingPlugin().generateBundle.call({emitFile({fileName, source}) {
     if (fileName.endsWith('.json')) assets.set('/' + fileName, source)
@@ -68,6 +68,10 @@ test('production visitor cards preserve English citations and show Italian right
     assert.ok(assets.has(path), path)
     return new Response(assets.get(path))
   })
+}
+
+test('production visitor cards preserve English citations and show Italian rights and source roles', async t => {
+  mockPublishedTraceFetch(t)
   const cards = new Map()
   const useStatusIt = new Map([
     ['No known restrictions', 'Nessuna restrizione nota'],
@@ -80,7 +84,7 @@ test('production visitor cards preserve English citations and show Italian right
     const trace = records[id]
     const en = traceCard(evidenceEditionIds[first], trace, sources, 'en')
     const it = traceCard(evidenceEditionIds[first], trace, sources, 'it')
-    const links = html => [...html.split('<details data-appearance-evidence>', 1)[0]
+    const links = html => [...html.split('</ul>', 1)[0]
       .matchAll(/<li>(.*?)<\/li>/gs)].map(match => match[1])
     const enLinks = links(en)
     const itLinks = links(it)
@@ -129,6 +133,29 @@ test('unknown tracing rights fall back to the escaped original text', () => {
   assert.match(traceCard('1500', trace, { unknown: source }, 'it'), /<br>Source credit &lt;A &amp; B&gt;<\/li>/)
   source.rights = 'toString'
   assert.match(traceCard('1500', trace, { unknown: source }, 'it'), /<br>toString<\/li>/)
+})
+
+test('map hits prefer nested plans and shorelines while preserving unrelated layer order', async t => {
+  mockPublishedTraceFetch(t)
+  const hits = (layer, id) => ({ layer: { id: layer }, properties: { id, area: 'san-marco' } })
+  const church = hits('district-surfaces', 'san-marco-giorgio-church-1997')
+  const island = hits('district-surfaces', 'san-marco-giorgio-island-landsat')
+  const shoreline = hits('district-shorelines', 'san-marco-giorgio-shoreline')
+  const unrelated = hits('district-volumes', 'san-marco-accademia-upstream-west-1997')
+  const volume = hits('district-volumes', island.properties.id)
+  const index = await loadTraceRecord()
+  assert.equal(await traceFromHits([island, church]), church.properties)
+  assert.equal(await traceFromHits([church, island]), church.properties)
+  assert.equal(await traceFromHits([volume, island, church]), church.properties)
+  assert.equal(await traceFromHits([shoreline, island, church]), shoreline.properties)
+  assert.equal(await traceFromHits([unrelated, island, church]), unrelated.properties)
+  assert.equal(await traceFromHits([island, island]), island.properties)
+
+  const edition = evidenceEditionIds.indexOf('1997')
+  assert.equal(await findEditionTrace(church.properties.id, edition), index.find(f => f.id === church.properties.id))
+  assert.equal(await findEditionTrace(church.properties.id, edition - 1), undefined)
+  assert.equal(await findEditionTrace(church.properties.id, edition + 1), undefined)
+  assert.equal(await findEditionTrace('removed-id', edition), undefined)
 })
 
 test('the measured areas use the same boundaries and district exports as the viewer', () => {

@@ -40,7 +40,15 @@ try {
       mkdirSync(column, { recursive: true })
       for (let y = Math.floor(northwest.y * world); y < Math.ceil(southeast.y * world); y++) {
         const tile = index.getTile(z, x, y) ?? { features: [] }
-        const buffer = fromGeojsonVt({ buildings: tile }, { extent, version: 2 })
+        // Resolve dated evidence after clipping so an edition split leaves
+        // the spatial index and simplification of every other wall intact.
+        const features = tile.features.flatMap(feature => {
+          const { ordinary_variants, ...tags } = feature.tags
+          return ordinary_variants
+            ? ordinary_variants.map(variant => ({ ...feature, tags: { ...tags, ...variant } }))
+            : [feature]
+        })
+        const buffer = fromGeojsonVt({ buildings: { features } }, { extent, version: 2 })
         writeFileSync(join(column, `${y}.pbf`), buffer)
         bytes += buffer.length
         count++

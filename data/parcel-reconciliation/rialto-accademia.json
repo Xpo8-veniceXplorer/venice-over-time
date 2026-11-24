@@ -45,7 +45,7 @@
   "observations": [
     {
       "sheet": "san-marco-ii", "id": "relation/304", "parcel": "1830", "austrian": ["711"], "status": "match",
-      "label": { "en": "Courtyard building on Riva del Ferro", "it": "Edificio con corte in Riva del Ferro" },
+      "label": { "en": "Palazzo Dolfin Manin, Riva del Ferro", "it": "Palazzo Dolfin Manin, Riva del Ferro" },
       "note": {
         "en": "1808 parcel 1830 and Austrian parcel 711 show the same four principal street edges and central quadrangular court. Small frontage jogs are below the confidence of this comparison.",
         "it": "Il mappale 1830 del 1808 e il mappale austriaco 711 mostrano gli stessi quattro fronti principali e una corte centrale quadrangolare. Il confronto non risolve le piccole rientranze dei fronti."
@@ -56,6 +56,35 @@
         { "feature": "Court south corner", "vertex": [1, 2], "pixel": [406.3, 806] },
         { "feature": "Court west corner", "vertex": [1, 3], "pixel": [388.3, 790] }
       ],
+      "tracing": {
+        "note": {
+          "en": "This flat outline uses the 1808 plan of parcel 1830. Lot 711 on Austrian sheet San Marco II (1838–1846 series, individual survey date unknown) shows a corresponding block and quadrangular courtyard. Three nearby checkpoints withheld from the sheet fit give a P90 difference of 3.94 m against the 1808 plans. The Pianta revised through 1846 shows the built frontage and open Rio de San Salvador. The 1847 description records the palace after Selva’s alterations and its ground-floor porticoes. A photograph catalogued to the 1850s shows the arcaded front and Ponte Manin over the open Rio. The exact 1846 walls, courtyard edges, both banks and canal mouth remain unresolved. Eaves height, roof and colours are unknown. The ordinary 3D view uses modern outlines here as approximations.",
+          "it": "Questa sagoma in pianta riprende il mappale 1830 del 1808. Il mappale 711 del foglio austriaco San Marco II (serie 1838–1846, data del singolo rilievo ignota) mostra un isolato corrispondente e una corte quadrangolare. Su tre punti vicini esclusi dalla georeferenziazione del foglio, lo scarto P90 rispetto alle piante del 1808 è di 3,94 m. La Pianta aggiornata fino al 1846 mostra il fronte edificato e il rio de San Salvador aperto. La descrizione del 1847 attesta il palazzo dopo gli interventi di Selva e i portici al piano terra. Una fotografia datata agli anni Cinquanta dell’Ottocento mostra il fronte porticato e il ponte Manin sul rio aperto. Per il 1846 restano incerti il tracciato esatto dei muri, i margini della corte, entrambe le sponde e lo sbocco del rio. Restano ignoti altezza di gronda, tetto e colori. In questo punto la vista 3D ordinaria usa sagome moderne come approssimazione."
+        },
+        "grades": {
+          "footprint": "C"
+        },
+        "contextSources": {
+          "riva-del-ferro-pianta-1846": {
+            "title": "Pianta della R. città di Venezia, revised through 1846 (Boston Public Library, G6714.V4 1846 .P53)",
+            "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+            "rights": "Boston Public Library, Norman B. Leventhal Map & Education Center. Catalogue reports no known restrictions. Contextual comparison.",
+            "rightsIt": "Boston Public Library, Norman B. Leventhal Map & Education Center. Il catalogo non segnala restrizioni note. Fonte di confronto."
+          },
+          "riva-del-ferro-venezia-lagune-1847": {
+            "title": "Venezia e le sue lagune (1847), vol. II, part II, entry LV, Palazzo Manin",
+            "url": "https://archive.org/details/veneziaelesuelag22corr",
+            "rights": "Historical text cited for comparison.",
+            "rightsIt": "Testo storico citato come riscontro."
+          },
+          "riva-del-ferro-photo-1850s": {
+            "title": "Palazzo Dolfin Manin and Ponte Manin (1850s), attributed to Carlo Ponti or Domenico Bresolin, Galerie Bassenge",
+            "url": "https://commons.wikimedia.org/wiki/File:Venetian_palazzo_05.jpg",
+            "rights": "Catalogued as public domain on Wikimedia Commons. Cited for visual comparison.",
+            "rightsIt": "Indicata come di pubblico dominio su Wikimedia Commons. Citata come riscontro visivo."
+          }
+        }
+      },
       "candidate": true
     },
     {

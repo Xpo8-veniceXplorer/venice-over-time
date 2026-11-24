@@ -1,0 +1,158 @@
+{
+  "domestic-1808-sommarioni": {
+    "kind": "study",
+    "title": {
+      "en": "1808 Venetian land register, Sommarioni and linked parcel geometry (EPFL, CC BY 4.0)",
+      "it": "Catasto veneziano del 1808, Sommarioni e geometrie particellari collegate (EPFL, CC BY 4.0)"
+    },
+    "url": "https://doi.org/10.5281/zenodo.16761169",
+    "note": {
+      "en": "Transcribed property use joins to EPFL building polygons by geometry ID. The register supplies no elevation measurements.",
+      "it": "L’uso trascritto si collega alle sagome EPFL mediante l’identificativo geometrico. Il catasto non fornisce misure dei prospetti."
+    }
+  },
+  "domestic-1740-study": {
+    "kind": "study",
+    "title": {
+      "en": "Venice’s 1740 Catastici, research extract and study",
+      "it": "Catastici veneziani del 1740, estratto di ricerca e studio"
+    },
+    "url": "https://doi.org/10.1017/chr.2025.10014",
+    "note": {
+      "en": "The research extract locates house-use records approximately. The 1740 date and the inferred locations limit their transfer to c. 1729.",
+      "it": "L’estratto di ricerca localizza in modo approssimativo le registrazioni di uso abitativo. La data del 1740 e le posizioni inferite limitano il trasferimento al 1729 circa."
+    }
+  },
+  "domestic-morse": {
+    "kind": "study",
+    "title": {
+      "en": "Margaret Anne Morse, Venetian rental houses, p. 48 and fig. 12",
+      "it": "Margaret Anne Morse, case veneziane in affitto, p. 48 e fig. 12"
+    },
+    "url": "https://hdl.handle.net/1903/4127",
+    "note": {
+      "en": "The example on Calle Rielo shows the organization of attached rental housing along a street or court. Dimensions for other parcels remain unknown.",
+      "it": "L’esempio di Calle Rielo illustra l’organizzazione delle case in affitto a schiera lungo una calle o una corte. Le misure degli altri lotti restano sconosciute."
+    }
+  },
+  "domestic-trincanato": {
+    "kind": "study",
+    "title": {
+      "en": "Egle Renata Trincanato, Venetian domestic architecture",
+      "it": "Egle Renata Trincanato, architettura domestica veneziana"
+    },
+    "url": "https://archive.org/details/guidetovenetiand0000trin",
+    "note": {
+      "en": "Historic Venetian house types provide a comparison for the inherited fabric.",
+      "it": "I tipi abitativi veneziani storici forniscono un confronto per il tessuto edilizio preesistente."
+    }
+  },
+  "domestic-1846-plan": {
+    "kind": "map",
+    "title": {
+      "en": "City plan revised to 1846",
+      "it": "Pianta della città aggiornata al 1846"
+    },
+    "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "note": {
+      "en": "The plan describes built extent at district scale. It supplies no domestic use classification or measurements for this wall.",
+      "it": "La pianta descrive l’estensione dell’edificato a scala di quartiere. Non fornisce una classificazione d’uso abitativo né misure per questo muro."
+    }
+  },
+  "domestic-1863-plan": {
+    "kind": "map",
+    "title": {
+      "en": "Ettling's plan of Venice, c. 1863",
+      "it": "Pianta di Venezia di Ettling, ca. 1863"
+    },
+    "url": "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "note": {
+      "en": "The plan describes built extent at district scale. It supplies no domestic use classification or measurements for this wall.",
+      "it": "La pianta descrive l’estensione dell’edificato a scala di quartiere. Non fornisce una classificazione d’uso abitativo né misure per questo muro."
+    }
+  },
+  "domestic-1886-plan": {
+    "kind": "map",
+    "title": {
+      "en": "Wagner & Debes plan of Venice, c. 1886",
+      "it": "Pianta di Venezia di Wagner & Debes, ca. 1886"
+    },
+    "url": "https://www.loc.gov/item/2001620482/",
+    "note": {
+      "en": "The plan describes built extent at district scale. It supplies no domestic use classification or measurements for this wall.",
+      "it": "La pianta descrive l’estensione dell’edificato a scala di quartiere. Non fornisce una classificazione d’uso abitativo né misure per questo muro."
+    }
+  },
+  "domestic-1913-plan": {
+    "kind": "map",
+    "title": {
+      "en": "Baedeker plan of Venice, 1913 edition",
+      "it": "Pianta di Venezia di Baedeker, edizione del 1913"
+    },
+    "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "note": {
+      "en": "The plan describes built extent at district scale. It supplies no domestic use classification or measurements for this wall.",
+      "it": "La pianta descrive l’estensione dell’edificato a scala di quartiere. Non fornisce una classificazione d’uso abitativo né misure per questo muro."
+    }
+  },
+  "domestic-1996-aerial": {
+    "kind": "map",
+    "title": {
+      "en": "AIMA orthophoto mosaic, Venice flight-index samples, August 1996",
+      "it": "Mosaico ortofotografico AIMA, campioni dei fotogrammi di Venezia, agosto 1996"
+    },
+    "url": "https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A4dca3621-4baa-49ee-90b5-33ca42a4bb4e",
+    "note": {
+      "en": "The aerial mosaic corroborates developed areas and groups of roofs. The interior use and elevations of individual ranges are below its scope.",
+      "it": "Il mosaico aereo conferma le aree edificate e i gruppi di tetti. L’uso interno e i prospetti dei singoli corpi esulano dal suo ambito."
+    }
+  },
+  "domestic-osm-use": {
+    "kind": "survey",
+    "title": {
+      "en": "OpenStreetMap building-use classifications (ODbL 1.0)",
+      "it": "Classificazione d’uso degli edifici di OpenStreetMap (ODbL 1.0)"
+    },
+    "url": "https://www.openstreetmap.org/copyright",
+    "note": {
+      "en": "Current classifications are matched to atlas wall outlines. These tags do not date the walls or describe openings.",
+      "it": "Le classificazioni attuali sono collegate alle sagome dei muri dell’atlante. I tag non datano i muri né descrivono le aperture."
+    }
+  },
+  "domestic-santelena": {
+    "kind": "study",
+    "title": {
+      "en": "Sant’Elena housing programme, started in 1924",
+      "it": "Programma residenziale di Sant’Elena, avviato nel 1924"
+    },
+    "url": "https://www.conoscerevenezia.it/?p=43306",
+    "note": {
+      "en": "The study dates the start of the housing programme to 1924. Individual completions and exact elevations remain open.",
+      "it": "Lo studio data al 1924 l’avvio del programma abitativo. Restano da verificare le singole date di completamento e i prospetti esatti."
+    }
+  },
+  "domestic-santa-marta": {
+    "kind": "study",
+    "title": {
+      "en": "Santa Marta housing estates, from 1924",
+      "it": "Quartieri residenziali di Santa Marta, dal 1924"
+    },
+    "url": "https://www.conoscerevenezia.it/?p=43647",
+    "note": {
+      "en": "The housing history dates the main construction phases from 1924. The previous quarter was demolished for the port and cotton works.",
+      "it": "La storia edilizia data le principali fasi costruttive a partire dal 1924. Il quartiere precedente fu demolito per il porto e il cotonificio."
+    }
+  },
+  "domestic-sacca-fisola": {
+    "kind": "study",
+    "title": {
+      "en": "Sacca Fisola housing programme, from the 1960s",
+      "it": "Programma residenziale di Sacca Fisola, dagli anni Sessanta"
+    },
+    "url": "https://www.conoscerevenezia.it/?p=42565",
+    "note": {
+      "en": "The estate account records postwar housing. The ex-Fregnan lots have separate records.",
+      "it": "La storia del quartiere documenta le abitazioni del dopoguerra. I lotti ex Fregnan hanno schede separate."
+    }
+  }
+}

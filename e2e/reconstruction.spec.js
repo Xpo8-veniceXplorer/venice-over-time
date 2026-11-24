@@ -267,3 +267,16 @@ test('Accademia has two district approaches and Rialto has a shared landmark rou
   expect((await boundary('dorsoduro')).get('cam')).toBe(dorsoduro.get('cam'))
   await expect(page.locator('#map-status')).toBeHidden()
 })
+
+test('pitched city picks the visible wall ahead of a hidden roof and the owner of an exposed roof', async ({ page }) => {
+  const canvas = page.locator('#geography canvas.maplibregl-canvas')
+  for (const [camera, position, id] of [
+    ['12.355775,45.431426,17.30,60.0,15.0', { x: 300, y: 135 }, 'osm-4101059602-c39ff7ebe8f23baa'],
+    ['12.358752,45.428036,17,0,0', undefined, 'osm-19222710-d3eeaee73b1fa277'],
+  ]) {
+    await page.goto('/?era=1913&view=3d&place=arsenale&cam=' + camera)
+    await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+    await canvas.click({ position })
+    await expect(page.locator('dialog[open] .record-id')).toContainText(id)
+  }
+})

@@ -1,4 +1,6 @@
+import { camerlenghiId, camerlenghiRise } from './camerlenghi-1913.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
+import { ordinaryRoofColour } from './giudecca-roof-colour.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
@@ -26,7 +28,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const giudecca = id === '1997' && !cadastre && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
-  const roofColour = periodMaterials[appearance.roof.value].baseColor
+  const roofColour = ordinaryRoofColour(id, periodMaterials[appearance.roof.value].baseColor)
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */
@@ -141,6 +143,15 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1, 18, 7],
         },
       },
+      ...(id === '1846' && !cadastre && !tracings ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([
+        {
+          id: 'city-filled-streets',
+          type: 'fill',
+          source: 'revisions',
+          filter: ['all', surfaces, ['==', ['get', 'kind'], 'street-fill']],
+          paint: { 'fill-color': '#c9c0af' },
+        },
+      ]) : []),
       // Keep the existing city surfaces visible through the clipped rectangle.
       {
         id: 'lagoon-context',
@@ -207,6 +218,22 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         },
       },
     ],
+  }
+  if (id === '1913' && !cadastre && !grade && !tracings) {
+    // The late survey provides the scale for the plate-matched wall. Move
+    // the existing roof tiers up with that wall, preserving their shape.
+    /** @param {'base' | 'height'} key @returns {import('maplibre-gl').ExpressionSpecification} */
+    const raised = key => ['case', ['==', ['get', 'building_id'], camerlenghiId], ['+', ['get', key], camerlenghiRise], ['get', key]]
+    for (const layer of style.layers) {
+      if (layer.type !== 'fill-extrusion') continue
+      if (layer.id === 'city-buildings') layer.paint['fill-extrusion-height'] = raised('height')
+      if (layer.id === 'city-roofs' || layer.id === 'city-ridges') {
+        layer.paint['fill-extrusion-base'] = raised('base')
+        layer.paint['fill-extrusion-height'] = layer.id === 'city-roofs'
+          ? ['step', ['zoom'], raised('height'), 15, ['+', raised('base'), 0.04]]
+          : raised('height')
+      }
+    }
   }
   if (cadastre) {
     style.sources.cadastre = cadastreSource()

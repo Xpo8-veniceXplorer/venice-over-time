@@ -124,6 +124,9 @@ def main():
             "en": f"{observation['note']['en']}{registration_en} This candidate carries the 1808 vector footprint into the {year} edition using the {start}–{year} Austrian series as evidence. The sheet’s individual survey date and the building height remain unverified.",
             "it": f"{observation['note']['it']}{registration_it} Il candidato riprende la pianta vettoriale del 1808 nell’edizione del {year} sulla base della serie austriaca del {start}–{year}. La data del singolo foglio e l’altezza dell’edificio restano da verificare.",
         }
+        tracing = observation.get("tracing", {})
+        context_sources = tracing.get("contextSources", {})
+        export["sources"].update(context_sources)
         export["features"].append({
             "type": "Feature",
             "geometry": source["geometry"],
@@ -134,9 +137,9 @@ def main():
                 "kind": "building",
                 "height": 0,
                 "label": observation["label"],
-                "note": note,
-                "grades": ATTRIBUTES,
-                "sourceIds": [EPFL_SOURCE, key],
+                "note": tracing.get("note", note),
+                "grades": {**ATTRIBUTES, **tracing.get("grades", {})},
+                "sourceIds": [EPFL_SOURCE, key, *context_sources],
             },
         })
 

@@ -7,12 +7,13 @@ import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lid
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
-import { loadTraceRecord } from './district-tracings.js'
+import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
+import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
 
 performance.setResourceTimingBufferSize(5000)
@@ -53,6 +54,9 @@ let map,
   ignoreMove = false
 let geography, earlyRenderer, earlyReconstruction, reconstruction
 let earlyReaderAction = 0
+let traceAction = 0
+let pendingTrace
+let traceDialog = false
 let measuring
 let listOpen = false,
   expanded = false,
@@ -155,6 +159,12 @@ function renderStory() {
   const model = state.view === '3d' ? reconstructionNotes(era.id, p.id, locale) : null
   const mouthView = hasGrandCanalMouthView(era.id, p.id)
     ? `<button class="notes" data-approach="grand-canal-mouth">${h(grandCanalMouthView.label[locale])}</button>` : ''
+  const camerlenghi = model && hasCamerlenghiView(era.id, p.id)
+    ? `<details class="model-note" data-camerlenghi-evidence><summary>${h(camerlenghiView.title[locale])}</summary>
+      <p>${h(camerlenghiView.note[locale])}</p>
+      <a href="${h(camerlenghiSource.url)}" target="_blank" rel="noopener">${h(camerlenghiSource.title)} · ${h(camerlenghiView.taken[locale])} · ${h(camerlenghiSource.inventory)} · ${h(camerlenghiSource.rights)}</a>
+      <div class="model-actions"><button class="notes" data-approach="camerlenghi-1913">${h(camerlenghiView.label[locale])}</button></div>
+    </details>` : ''
   const hero =
     p.id === 'ponte-di-rialto' && closest.year >= 1591
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
@@ -164,7 +174,7 @@ function renderStory() {
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
-    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }
 function divider(value) {
@@ -201,26 +211,51 @@ function mapStatus(code) {
           '</a>')
     : ''
 }
-async function showTrace(id, area = '') {
-  const eraId = state.era
-  const token = revision
+async function restoreTrace() {
+  const saved = state
+  const { trace, era } = saved
+  pendingTrace = trace ? saved : undefined
+  if (!trace) return
   try {
-    if (!area) area = (await loadTraceRecord()).find(feature => feature.id === id)?.area
-    if (!area) throw new Error('Unknown tracing')
-    const { records, sources } = await loadTraceRecord(area)
-    if (token !== revision) return
-    const f = records[id]
-    const edition = evidenceEditionIds.indexOf(eraId)
-    if (!f || f.first > edition || f.last < edition) throw new Error('Tracing outside edition')
-    state.trace = id
+    const feature = await findEditionTrace(trace, evidenceEditionIds.indexOf(era))
+    if (pendingTrace !== saved || state.trace !== trace || state.era !== era) return
+    pendingTrace = undefined
+    if (!feature) {
+      state.trace = ''
+      record(false)
+    }
     renderReviewKey()
-    record(false)
+  } catch {
+    // Keep the link retryable if the index is temporarily unavailable.
+  }
+}
+async function showTrace(target, opener) {
+  const eraId = state.era
+  const edition = evidenceEditionIds.indexOf(eraId)
+  const token = revision
+  const action = ++traceAction
+  try {
+    const { id, area } = await target
+    const { records, sources } = await loadTraceRecord(area)
+    if (token !== revision || action !== traceAction) return
+    const f = records[id]
+    if (!traceInEdition(f, edition)) throw new Error('Tracing outside edition')
+    if (state.trace !== id || pendingTrace === state) {
+      pendingTrace = undefined
+      state.trace = id
+      renderReviewKey()
+      record(false)
+    }
     $('dialog-content').innerHTML = traceCard(eraId, f, sources, locale)
   } catch {
-    if (token !== revision) return
+    if (token !== revision || action !== traceAction) return
     $('dialog-content').innerHTML = '<p>' + h(rt.unavailable) + '</p>'
   }
-  if (!infoControl.open) infoControl.showModal()
+  traceDialog = true
+  if (!infoControl.open) {
+    opener?.focus({ preventScroll: true })
+    infoControl.showModal()
+  }
 }
 async function renderMap() {
   const currentRevision = ++revision
@@ -290,15 +325,16 @@ async function renderMap() {
         renderers,
         onSelect: selectPlace,
         onStatus: mapStatus,
-        onInspect(layer, properties) {
+        onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
           if (layer === 'early-landscape') return showEarlyReader(
             reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
           )
-          if (layer.startsWith('district-')) return showTrace(properties.id, properties.area)
+          if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id
-          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-')) return showTrace(recordId, 'san-polo')
+          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
+            return showTrace({ id: recordId, area: 'san-polo' }, opener)
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
           $('dialog-content').innerHTML = layer === 'cadastre-fill'
@@ -339,7 +375,7 @@ function renderReviewKey() {
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
   if (inspect && state.building && !early) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
-  if (inspect === 'tracings' && state.trace) $('review-key').insertAdjacentHTML('beforeend',
+  if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
 }
 function refresh() {
@@ -564,7 +600,8 @@ document.addEventListener('click', (event) => {
     showApproach(nearestPlace(places, camera.center), 'route', camera)
     return
   }
-  if (button.hasAttribute('data-open-trace')) return showTrace(state.trace)
+  if (button.hasAttribute('data-open-trace'))
+    return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
   if (button.hasAttribute('data-open-building')) {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
@@ -614,7 +651,8 @@ document.addEventListener('click', (event) => {
       const host = chooser.querySelector('div')
       try {
         const index = evidenceEditionIds.indexOf(state.era)
-        const available = (await loadTraceRecord()).filter(f => f.first <= index && index <= f.last)
+        const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
+        if (pendingTrace === state) await restoreTrace()
         const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
         const groups = districts.map(([area, district]) =>
           `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
@@ -629,6 +667,11 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.dataset.orbit) return benchmark(button.dataset.orbit)
+  if (button.dataset.approach === 'camerlenghi-1913' && hasCamerlenghiView(state.era, state.place)) {
+    state.inspection = ''
+    showApproach(findPlace(), button.dataset.approach, camerlenghiView.camera)
+    return
+  }
   if (button.dataset.approach) {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     showApproach(findPlace(), button.dataset.approach)
@@ -708,12 +751,16 @@ infoControl.addEventListener('submit', async (event) => {
     return
   }
   if (form.id === 'trace-form') {
-    const feature = (await loadTraceRecord()).find(f => f.id === fields.get('feature'))
-    if (!feature) return
+    const token = revision
+    const feature = await findEditionTrace(fields.get('feature'), evidenceEditionIds.indexOf(state.era))
+    if (!feature || token !== revision || !form.isConnected || !infoControl.open) return
     const camera = map?.traceCamera(feature.bounds)
     if (!camera) return
+    pendingTrace = undefined
     state.inspection = 'tracings'
     showApproach(nearestPlace(places, camera.center), 'route', camera, {building:'', trace:feature.id})
+    const opener = $('review-key').querySelector('[data-open-trace]')
+    if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
     return
   }
   if (form.id === 'route-form') {
@@ -815,12 +862,17 @@ $('share').onclick = async () => {
     field.select()
   }
 }
+infoControl.addEventListener('close', () => {
+  if (!infoControl.open) traceDialog = false
+})
 window.addEventListener('popstate', () => {
-  const terrainReference = state.terrainReference
+  const previous = state
   state = readState(location.search, eras, allPlaces)
   const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
     (state.era !== bovolo.edition || state.view !== '3d')
-  if (infoControl.open && (terrainReference !== state.terrainReference || bovoloOutOfView)) infoControl.close()
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || bovoloOutOfView ||
+      (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
+  restoreTrace()
   ignoreMove = true
   map?.move(state.camera)
   ignoreMove = false
@@ -845,6 +897,7 @@ small.addEventListener('change', () => {
   setSheet(false)
 })
 positionSheet()
+restoreTrace()
 record(false)
 refresh()
 document.documentElement.classList.add('ready')

@@ -7,6 +7,7 @@ import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
+import { ordinaryReviewRecord } from './ordinary-review.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -86,7 +87,7 @@ function dieciSaviEvidence() {
 /**
  * @param {string} eraId
  * @param {string} id
- * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>>) | undefined}
+ * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>> & { ordinaryReview?: boolean }) | undefined}
  */
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
@@ -153,6 +154,8 @@ export function featureEvidence(eraId, id) {
     record.attributes.roof.note = roof
     return record
   }
+  const ordinary = ordinaryReviewRecord(eraId, id)
+  if (ordinary) return ordinary
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
       edition === 7 ? ['today', 'arpav-ctrn-edifici'] : ['today', eraId], ordinaryNotes[edition], [])

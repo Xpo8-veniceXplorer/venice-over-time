@@ -1,0 +1,851 @@
+{
+  "area": "santa-croce",
+  "edition": "1997",
+  "editionDate": "1997-09-17",
+  "status": "corrections-required",
+  "reviewer": "Independent Santa Croce 1997 audit /root (audit-sc97-20261124)",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Hold the normal 1997 scene: 148 of 222 sampled attribute claims require evidence (66.67%); 74 checks accept disclosed unknowns. Four approximate flat traces pass static export and licensed coordinate checks. Their live bilingual render remains unverified. Apron and housing intersect existing normal walls; no normal-scene additions are cleared.",
+    "it": "Sospendere l’autorizzazione della scena normale 1997: 148 attributi campionati su 222 richiedono prove (66,67%); 74 verifiche accettano lacune dichiarate. Quattro tracciati piani approssimati superano esportazione statica e verifica delle coordinate autorizzate. La resa bilingue dal vivo resta da verificare. Piazzale ed edificio intersecano muri esistenti; nessuna aggiunta alla scena normale è autorizzata."
+  },
+  "scope": {
+    "en": "Fixed 37-wall evidence audit, 10 mandatory IDs, two additional Scalzi IDs and census of four local proposals. No district-wide inventory or wall accuracy clearance.",
+    "it": "Audit delle prove per 37 muri fissi, 10 ID obbligatori, due ID Scalzi aggiuntivi e tutte le quattro proposte locali. Nessuna autorizzazione dell’inventario completo o della precisione dei muri."
+  },
+  "ordinaryPopulation": 733,
+  "inventoryComplete": false,
+  "sampleSize": 37,
+  "attributeChecks": 222,
+  "returnedAttributes": 148,
+  "returnedByAttribute": {
+    "position": 37,
+    "footprint": 37,
+    "roof": 37,
+    "date": 37
+  },
+  "failureFraction": 0.6666666666666666,
+  "thresholdFailedAttributeFraction": 0.02,
+  "sampling": "Frozen original gate order; no redraw or substitution.",
+  "sampleRun": "source-verification-8058ed684a30-1",
+  "scorecardSha256": "a8144812f16b26f58c8833c9611fc973a8d871f037070dd0b2702412124f73d8",
+  "sampleIds": [
+    "osm-18047380-ae8c6a9b6ebb5a6c",
+    "osm-1388410800-7884cbfb55e7c238",
+    "osm-19269730-b1138de19dc01cad",
+    "osm-20223010-6ab663aff126a520",
+    "osm-20901570-c584c0c13d46bcff",
+    "osm-18047380-6f2fdc500e30f421",
+    "osm-19269990-3d2d8dfd71e27d8c",
+    "osm-18047380-91e0e8437618a61a",
+    "osm-20901570-ab846d88d204e994",
+    "osm-20804400-d63be3d04ce4b5ca",
+    "osm-19269990-4c1145a72bfc4a37",
+    "osm-1388413080-3bfbd04d558bfa6b",
+    "osm-1388410800-22dd2fd988cdfcc8",
+    "osm-18047380-d65f5ebcffe45dd5",
+    "osm-19269730-9509b3883cbe2dee",
+    "osm-18047380-0f682a00b6564c86",
+    "osm-18047380-9e0a8ca3a748d54a",
+    "osm-1388410870-a3ae89074a41bcce",
+    "osm-20901570-3d02d84c497a8364",
+    "osm-18047380-fcd088c4f80a6ff0",
+    "osm-19269730-ad4ffa2caad452a5",
+    "osm-1388413090-74875b9ebf59af1b",
+    "osm-8180025890-f9a0f17bf1e78ee4",
+    "osm-1388420550-b31dd79f743834c5",
+    "osm-23758130-ab590d35790bad5b",
+    "osm-20804400-c87d9947d194040e",
+    "osm-18047380-f597c571059fcb55",
+    "osm-19269730-0b118f491d5a61ce",
+    "osm-918676790-deb1950fe5184182",
+    "osm-19269730-0dea2483dbda9d5b",
+    "osm-20223010-54899b03c3c0ada7",
+    "osm-19269990-664528195481f87c",
+    "osm-20901570-41c26caf054b131b",
+    "osm-18047380-9f439a06b21b323a",
+    "osm-20223010-3c1a445205162231",
+    "osm-18047380-963688d4870dbb07",
+    "osm-20901570-ce3d19c6a7b6d391"
+  ],
+  "sampleOutcomes": [
+    {
+      "id": "osm-18047380-ae8c6a9b6ebb5a6c",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388410800-7884cbfb55e7c238",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-b1138de19dc01cad",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20223010-6ab663aff126a520",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20901570-c584c0c13d46bcff",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-6f2fdc500e30f421",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269990-3d2d8dfd71e27d8c",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-91e0e8437618a61a",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20901570-ab846d88d204e994",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804400-d63be3d04ce4b5ca",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269990-4c1145a72bfc4a37",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388413080-3bfbd04d558bfa6b",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388410800-22dd2fd988cdfcc8",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-d65f5ebcffe45dd5",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-9509b3883cbe2dee",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-0f682a00b6564c86",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-9e0a8ca3a748d54a",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388410870-a3ae89074a41bcce",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20901570-3d02d84c497a8364",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-fcd088c4f80a6ff0",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-ad4ffa2caad452a5",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388413090-74875b9ebf59af1b",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-8180025890-f9a0f17bf1e78ee4",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-1388420550-b31dd79f743834c5",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-23758130-ab590d35790bad5b",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20804400-c87d9947d194040e",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-f597c571059fcb55",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-0b118f491d5a61ce",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-918676790-deb1950fe5184182",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269730-0dea2483dbda9d5b",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20223010-54899b03c3c0ada7",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-19269990-664528195481f87c",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20901570-41c26caf054b131b",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-9f439a06b21b323a",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20223010-3c1a445205162231",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-18047380-963688d4870dbb07",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    },
+    {
+      "id": "osm-20901570-ce3d19c6a7b6d391",
+      "returned": [
+        "position",
+        "footprint",
+        "roof",
+        "date"
+      ]
+    }
+  ],
+  "artistCheck": {
+    "en": "Source identifiers and flat grades are explicit. The source-qualified plans do not justify normal-scene eaves, ridges, façades or fixtures.",
+    "it": "Fonti e gradi delle piante sono espliciti. Le piante documentate non giustificano gronde, colmi, facciate o elementi della scena normale."
+  },
+  "editorSampleStatus": "corrections-required",
+  "approvedFeatures": 4,
+  "approvedTraceIds": [
+    "santa-croce-maritime-basin-core-1997",
+    "santa-croce-piazzale-roma-bus-apron-1997",
+    "santa-croce-rio-novo-west-1997",
+    "santa-croce-rio-marin-recessed-roof-group-1997"
+  ],
+  "approvedNormalSceneIds": [],
+  "flatApprovalScope": "static source/geometry/export only; live acceptance pending",
+  "registration": {
+    "method": "Manually picked local features. The preview affine fits were made by the Dorsoduro workpaper using four points outside Santa Croce. Both preview checks are withheld. The WMS mosaics are projected references with unconfirmed local dates and unknown absolute error. Preview picks represent neighbourhood-scale correspondence with several pixels of interpretation uncertainty, especially the Scalzi deck. Paired WMS picks use the unshifted grids. Differences measure local image agreement.",
+    "referenceGrid": {
+      "bbox": [
+        12.3152,
+        45.4365,
+        12.324,
+        45.442
+      ],
+      "size": [
+        1200,
+        1068
+      ],
+      "crs": "EPSG:4326",
+      "wmsVersion": "1.1.1"
+    },
+    "peerOrientationSha256": "183d606ddcb5f2d211c9079d2c069e1b428b2916efabd709f794ad2d5bfba4ca",
+    "pairedMosaicPicks": [
+      {
+        "label": "railway quay rounded tip",
+        "role": "local check",
+        "aimaPixel": [
+          606,
+          569
+        ],
+        "colorPixel": [
+          607,
+          564
+        ],
+        "eastNorthM": [
+          0.67,
+          2.84
+        ],
+        "distanceM": 2.92
+      },
+      {
+        "label": "central Rio Novo crossing midpoint",
+        "role": "local check",
+        "aimaPixel": [
+          652,
+          805
+        ],
+        "colorPixel": [
+          653,
+          799
+        ],
+        "eastNorthM": [
+          0.69,
+          3.41
+        ],
+        "distanceM": 3.48
+      },
+      {
+        "label": "southern Rio Novo crossing midpoint",
+        "role": "local check",
+        "aimaPixel": [
+          666,
+          959
+        ],
+        "colorPixel": [
+          668,
+          954
+        ],
+        "eastNorthM": [
+          1.24,
+          2.82
+        ],
+        "distanceM": 3.08
+      },
+      {
+        "label": "Scalzi deck midpoint",
+        "role": "local check",
+        "aimaPixel": [
+          1033,
+          169
+        ],
+        "colorPixel": [
+          1029,
+          164
+        ],
+        "eastNorthM": [
+          -2.2,
+          2.94
+        ],
+        "distanceM": 3.67
+      },
+      {
+        "label": "housing outer roof turn",
+        "role": "roof comparison",
+        "aimaPixel": [
+          1068,
+          486
+        ],
+        "colorPixel": [
+          1065,
+          484
+        ],
+        "eastNorthM": [
+          -1.68,
+          1.2
+        ],
+        "distanceM": 2.07
+      },
+      {
+        "label": "housing recess turn",
+        "role": "roof comparison",
+        "aimaPixel": [
+          1073,
+          465
+        ],
+        "colorPixel": [
+          1070,
+          464
+        ],
+        "eastNorthM": [
+          -1.7,
+          0.63
+        ],
+        "distanceM": 1.81
+      }
+    ],
+    "1994-04-29": {
+      "previewSha256": "8a563b41161cc26e43da9533ea2adf570ddac35f81d605e31a9f84cf777ad753",
+      "mosaicSha256": "d33ca68b519649cec3d5d6ef9b98c9003bf7d045df138b5753eb4a6b2b6f3a37",
+      "checks": [
+        {
+          "label": "railway quay rounded tip",
+          "previewPixel": [
+            366,
+            265
+          ],
+          "wmsPixel": [
+            606,
+            569
+          ],
+          "eastNorthM": [
+            34.88,
+            -115.2
+          ],
+          "distanceM": 120.37
+        },
+        {
+          "label": "Scalzi deck midpoint",
+          "previewPixel": [
+            391,
+            238
+          ],
+          "wmsPixel": [
+            1033,
+            169
+          ],
+          "eastNorthM": [
+            -26.67,
+            -125.21
+          ],
+          "distanceM": 128.02
+        }
+      ],
+      "rmsM": 124.25,
+      "p90NearestRankM": 128.02
+    },
+    "1999-08-31": {
+      "previewSha256": "0fdc423c167823e6df38f915b2f05f04c1645d2df65f5a7e9ae9af84bae1a342",
+      "mosaicSha256": "7bc40f1fcb450cc8196aeb1c55895e3e71aa03eecefc8ce7e21bebd20630c625",
+      "checks": [
+        {
+          "label": "railway quay rounded tip",
+          "previewPixel": [
+            345,
+            250
+          ],
+          "wmsPixel": [
+            607,
+            564
+          ],
+          "eastNorthM": [
+            -23.35,
+            -136.84
+          ],
+          "distanceM": 138.81
+        },
+        {
+          "label": "Scalzi deck midpoint",
+          "previewPixel": [
+            374,
+            214
+          ],
+          "wmsPixel": [
+            1029,
+            164
+          ],
+          "eastNorthM": [
+            -82.97,
+            -156.4
+          ],
+          "distanceM": 177.04
+        }
+      ],
+      "rmsM": 159.08,
+      "p90NearestRankM": 177.04
+    },
+    "independentAuditInterpretation": {
+      "absoluteRegistration": "unknown",
+      "wallAccuracy": "not established",
+      "previewScope": "neighbourhood/port only",
+      "mosaicAgreement": "relative correspondence only; no absolute control fit",
+      "reviewer": "Independent Santa Croce review /root; not proposal author"
+    }
+  },
+  "mandatory": {
+    "lagoon-railway-bridge": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "Railway opening is 1846, distinct from the 1933 road bridge. Keep chronology as context; exact 1997 engineering profile and track configuration remain held.",
+        "it": "L’apertura ferroviaria risale al 1846, distinta dal ponte stradale del 1933. Conservare la cronologia come contesto; profilo e binari esatti del 1997 sospesi."
+      }
+    },
+    "ponte-della-costituzione": {
+      "status": "exclude-post-edition",
+      "note": {
+        "en": "Exclude bridge volume and deck in 1997. The open canal gap must remain; sections arrived in 2007 and opening was 2008.",
+        "it": "Escludere volume e impalcato nel 1997. Conservare il varco d’acqua: arrivo dei tronconi nel 2007, apertura nel 2008."
+      }
+    },
+    "ponte-della-costituzione-2007": {
+      "status": "exclude-post-edition",
+      "note": {
+        "en": "Post-edition transport event; do not backdate sections or works to 1997.",
+        "it": "Evento successivo: non retrodatare tronconi o lavori al 1997."
+      }
+    },
+    "ponte-della-costituzione-2008": {
+      "status": "exclude-post-edition",
+      "note": {
+        "en": "Post-edition opening; bridge absent in the 1997 reconstruction.",
+        "it": "Apertura successiva; ponte assente nella ricostruzione del 1997."
+      }
+    },
+    "rome-causeway": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "The road causeway predates 1997 (1933). Broad route persists in the bracket; widths, levels and road furniture lack dated control.",
+        "it": "Il ponte stradale precede il 1997 (1933). Il tracciato generale persiste nelle riprese; larghezze, quote e arredi mancano di controllo datato."
+      }
+    },
+    "san-stae": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "Named church group is established; retained flat trace can remain. Façade, waterfront steps, heights and roof fixtures in 1997 are unverified.",
+        "it": "Gruppo della chiesa identificato; mantenere il tracciato piano esistente. Facciata, gradini in riva, quote ed elementi del tetto nel 1997 non verificati."
+      }
+    },
+    "san-stae-1127": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "Written attestation of church; not the construction date of the current roof or façade.",
+        "it": "Attestazione documentaria della chiesa; non data di costruzione del tetto o della facciata attuali."
+      }
+    },
+    "san-stae-1709": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "Rossi façade event predates edition; does not establish every 1997 finish or roof component.",
+        "it": "L’evento della facciata di Rossi precede l’edizione; non documenta tutte le finiture o parti del tetto nel 1997."
+      }
+    },
+    "santa-lucia-1861": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "Historical demolition event, not a 1997 station footprint or completion date. Station is across the Cannaregio seam; do not claim Santa Croce parcel clearance.",
+        "it": "Evento storico della demolizione, non sagoma o completamento della stazione nel 1997. Stazione oltre il confine di Cannaregio; nessuna autorizzazione particellare per Santa Croce."
+      }
+    },
+    "santa-lucia-1934": {
+      "status": "context-only-detail-held",
+      "note": {
+        "en": "Competition/redesign event, not the completion date of the whole current terminus. Exact 1997 fabric and arrival interfaces remain held.",
+        "it": "Concorso e riprogettazione, non completamento dell’intera stazione attuale. Tessuto esatto del 1997 e interfacce degli arrivi sospesi."
+      }
+    },
+    "ponte-degli-scalzi": {
+      "status": "retain-existing-context-detail-held",
+      "note": {
+        "en": "1934 Istrian-stone Scalzi successor is the 1997 crossing; do not substitute Neville’s 1858 iron bridge. Both landings and local geometric fit remain open.",
+        "it": "Il ponte in pietra d’Istria del 1934 è l’attraversamento del 1997; non sostituirlo con il ponte in ferro di Neville del 1858. Approdi e adattamento geometrico locale restano aperti."
+      }
+    },
+    "ponte-degli-scalzi-1934": {
+      "status": "retain-existing-context-detail-held",
+      "note": {
+        "en": "1934 Istrian-stone Scalzi successor is the 1997 crossing; do not substitute Neville’s 1858 iron bridge. Both landings and local geometric fit remain open.",
+        "it": "Il ponte in pietra d’Istria del 1934 è l’attraversamento del 1997; non sostituirlo con il ponte in ferro di Neville del 1858. Approdi e adattamento geometrico locale restano aperti."
+      }
+    }
+  },
+  "sources": {
+    "sc97-iuav-1994": {
+      "title": {
+        "en": "Volo Venezia 08_282, 29 April 1994",
+        "it": "Volo Venezia 08_282, 29 aprile 1994"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72524?f=pjson",
+      "rights": {
+        "en": "IUAV CIRCE catalogue preview for visual comparison. Zollet commissioned the flight. Regional own-flight licence coverage remains unresolved.",
+        "it": "Anteprima del catalogo IUAV CIRCE per confronto visivo. Il volo fu commissionato da Zollet. Resta da verificare se si applichi la licenza regionale dei voli propri."
+      },
+      "use": "internal contextual comparison; raster/derivative reuse unresolved"
+    },
+    "sc97-iuav-1999": {
+      "title": {
+        "en": "Volo Veneto Centrale 45_1284, 31 August 1999",
+        "it": "Volo Veneto Centrale 45_1284, 31 agosto 1999"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86991?f=pjson",
+      "rights": {
+        "en": "Regione del Veneto – L.R. n. 28/76 Formazione della Carta Tecnica Regionale. IODL 2.0 applies to the region’s downloadable originals. Separate terms for the retained IUAV preview remain unconfirmed. Visual comparison.",
+        "it": "Regione del Veneto – L.R. n. 28/76 Formazione della Carta Tecnica Regionale. La IODL 2.0 si applica agli originali regionali scaricabili. Restano da verificare le condizioni specifiche dell’anteprima IUAV consultata. Confronto visivo."
+      },
+      "use": "internal contextual comparison; raster/derivative reuse unresolved"
+    },
+    "sc97-aima": {
+      "title": {
+        "en": "MASE AIMA 1994–98 monochrome orthophoto series",
+        "it": "MASE AIMA, serie ortofotografica in bianco e nero 1994–98"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": {
+        "en": "MASE – Geoportale Nazionale. Visual comparison. Local capture and reuse terms remain unconfirmed. A nearby retained index point records August 1996.",
+        "it": "MASE – Geoportale Nazionale. Confronto visivo. Restano da verificare la ripresa locale e le condizioni di riuso. Un punto vicino nell’indice archiviato riporta agosto 1996."
+      },
+      "use": "internal contextual comparison; raster/derivative reuse unresolved"
+    },
+    "sc97-mase-2000": {
+      "title": {
+        "en": "MASE national colour orthophoto, 2000 series",
+        "it": "MASE, serie ortofotografica nazionale a colori 2000"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": {
+        "en": "MASE – Geoportale Nazionale. Visual comparison. Local capture and reuse terms remain unconfirmed.",
+        "it": "MASE – Geoportale Nazionale. Confronto visivo. Restano da verificare la ripresa locale e le condizioni di riuso."
+      },
+      "use": "internal contextual comparison; raster/derivative reuse unresolved"
+    },
+    "sc97-osm-306834561": {
+      "title": {
+        "en": "OpenStreetMap way 306834561, existing district source",
+        "it": "OpenStreetMap, via 306834561, fonte distrettuale riutilizzata"
+      },
+      "url": "https://www.openstreetmap.org/way/306834561",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+      },
+      "use": "licensed geometry"
+    },
+    "sc97-landsat-west-mole": {
+      "title": {
+        "en": "USGS Landsat 5 TM, LT05_L2SP_191029_19970917_02_T1, 17 September 1997",
+        "it": "Landsat 5 TM USGS, scena LT05_L2SP_191029_19970917_02_T1, 17 settembre 1997"
+      },
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": {
+        "en": "USGS Landsat data are public domain.",
+        "it": "Dati Landsat USGS di pubblico dominio. Il tracciato esistente definisce un margine di rispetto."
+      },
+      "use": "licensed geometry"
+    },
+    "sc97-osm-174463835": {
+      "title": {
+        "en": "OpenStreetMap way 174463835, existing district source",
+        "it": "OpenStreetMap, via 174463835, fonte distrettuale riutilizzata"
+      },
+      "url": "https://www.openstreetmap.org/way/174463835",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+      },
+      "use": "licensed geometry"
+    },
+    "sc97-osm-35535596": {
+      "title": {
+        "en": "OpenStreetMap way 35535596, existing district source",
+        "it": "OpenStreetMap, via 35535596, fonte distrettuale riutilizzata"
+      },
+      "url": "https://www.openstreetmap.org/way/35535596",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+      },
+      "use": "licensed geometry"
+    },
+    "sc97-osm-138843743": {
+      "title": {
+        "en": "OpenStreetMap way 138843743 v4",
+        "it": "OpenStreetMap, via 138843743 v4"
+      },
+      "url": "https://www.openstreetmap.org/way/138843743/history/4",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+      },
+      "use": "licensed geometry"
+    },
+    "sc97-osm-rights": {
+      "title": {
+        "en": "OpenStreetMap licence and attribution",
+        "it": "Licenza e attribuzione OpenStreetMap"
+      },
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0; database share-alike where applicable.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0; condivisione della banca dati allo stesso modo ove applicabile."
+      }
+    },
+    "sc97-arpav": {
+      "title": {
+        "en": "Edifici (CTRN), ARPA Veneto (ARPAV)",
+        "it": "Edifici (CTRN), ARPA Veneto (ARPAV)"
+      },
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": {
+        "en": "CC BY 3.0. Comparison only; 1997 height transfer withheld.",
+        "it": "CC BY 3.0. Solo confronto; trasferimento della quota al 1997 sospeso."
+      }
+    }
+  },
+  "cameraScope": {
+    "en": "Seven camera presets reviewed as proposed states only. No viewport fit or live interaction claim: preview_status returned available=false.",
+    "it": "Sette inquadrature esaminate solo come stati proposti. Nessuna attestazione di visibilità o interazione dal vivo: preview_status ha restituito available=false."
+  }
+}

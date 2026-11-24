@@ -42,3 +42,35 @@ export function loadTraceRecord(area = 'index') {
   }
   return requests.get(area)
 }
+
+export function traceInEdition(trace, edition) {
+  return trace && trace.first <= edition && edition <= trace.last
+}
+
+export async function findEditionTrace(id, edition) {
+  const index = await loadTraceRecord()
+  return index.find(trace => trace.id === id && traceInEdition(trace, edition))
+}
+
+export async function traceFromHits(hits) {
+  const shoreline = hits.find(hit => hit.layer.id === 'district-shorelines')
+  if (shoreline) return shoreline.properties
+  const [top] = hits
+  if (hits.every(hit => hit.properties.id === top.properties.id)) return top.properties
+
+  const index = await loadTraceRecord()
+  let chosen = top.properties
+  let outer = index.find(trace => trace.id === chosen.id)?.bounds
+  if (!outer) return chosen
+  // Use whole-trace bounds because a rendered polygon may be clipped at a tile edge.
+  for (const { properties } of hits.slice(1)) {
+    const inner = index.find(trace => trace.id === properties.id)?.bounds
+    if (inner && inner[0] >= outer[0] && inner[1] >= outer[1] &&
+        inner[2] <= outer[2] && inner[3] <= outer[3] &&
+        inner.some((edge, i) => edge !== outer[i])) {
+      chosen = properties
+      outer = inner
+    }
+  }
+  return chosen
+}
