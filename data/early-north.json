@@ -257,6 +257,22 @@
         "en": "Excavation reassessment cited for funerary activity, the gap in known occupation levels and the reassigned walls.",
         "it": "Rilettura degli scavi citata per l’uso funerario, la lacuna nei livelli di frequentazione noti e la nuova attribuzione delle murature."
       }
+    },
+    "ammiana-2007-uts1000": {
+      "title": "Ca’ Foscari, Motta di San Lorenzo in Ammiana, 2007 campaign, “I primi risultati della ricerca”, UTS 1000",
+      "url": "https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html",
+      "rights": {
+        "en": "Excavation team’s preliminary account cited for the location and surviving masonry of the surveyed fragments.",
+        "it": "Relazione preliminare dell’équipe di scavo citata per l’ubicazione e la muratura conservata dei lacerti rilevati."
+      }
+    },
+    "ammiana-moine-plan": {
+      "title": "Cecilia Moine, Un velo di silenzio (2014), § 4.2.2, pp. 73–74 and figs. 4.13–4.14",
+      "url": "https://web.archive.org/web/20170815071607/http://dspace.unive.it/bitstream/handle/10579/4631/Moine_955796_tesi.pdf?sequence=1",
+      "rights": {
+        "en": "Interpretation of the excavated plans and uncertainty around the proposed church and the eastern structure.",
+        "it": "Lettura delle planimetrie di scavo e incertezze sull’identificazione della chiesa e della struttura orientale."
+      }
     }
   },
   "features": [
@@ -1767,8 +1783,8 @@
           "it": "San Lorenzo di Ammiana · Sito del monastero benedettino"
         },
         "note": {
-          "en": "The church became part of a Benedictine nunnery from 1185. The perimeter and elevation of the medieval buildings are uncertain. The pad identifies the site.",
-          "it": "Dal 1185 la chiesa entrò a far parte di un monastero femminile benedettino. Perimetro e alzato degli edifici medievali restano incerti. Il riquadro identifica il sito."
+          "en": "In 1185 the bishop of Torcello granted the existing church and its appurtenances to two women to found a Benedictine nunnery. The community occupied the islet until 1438. In 2007 archaeologists surveyed surviving foundations and a few courses of stone and thin-brick masonry (altinelle) in the northwest sector. Moine interprets part of the complex as buildings around a cloister. The identification of the church among the excavated remains is uncertain. The marker locates the site. The layout, height, roofs and exterior finishes around 1200 and 1346 remain unresolved.",
+          "it": "Nel 1185 il vescovo di Torcello concesse la chiesa preesistente e le sue pertinenze a due donne perché fondassero un monastero benedettino femminile. La comunità occupò l’isolotto fino al 1438. Nel 2007 gli archeologi rilevarono nel settore nord-occidentale murature in pietra e laterizi sottili (altinelle), conservate in fondazione e per pochi corsi in alzato. Moine interpreta parte del complesso come un insieme di edifici attorno a un chiostro. Resta incerta l’identificazione della chiesa fra le strutture scavate. Il simbolo localizza il sito. Restano da accertare la disposizione degli edifici, gli alzati, le coperture e le finiture esterne intorno al 1200 e al 1346."
         },
         "grades": {
           "position": "C",
@@ -1780,8 +1796,10 @@
         },
         "sourceIds": [
           "ammiana-excavations",
+          "ammiana-2007-uts1000",
+          "ammiana-moine-plan",
           "gelichi-2010",
-          "ammiana-motta",
+          "ammiana-castratium-gelichi",
           "ammiana-wikidata"
         ],
         "site": "san-lorenzo-di-ammiana"
