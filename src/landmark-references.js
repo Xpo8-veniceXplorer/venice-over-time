@@ -84,8 +84,8 @@ art('accademia-naya-panorama', 'Panorama di Venezia preso dalla Chiesa della Sal
 art('accademia-rijks-photo', 'Ponte dell’Accademia te Venetië', 'Rijksmuseum · Neue Photographische Gesellschaft', 'BI-B-SCHOLEN-1717-6',
   'https://hdl.handle.net/10934/RM0001.COLLECT.638113',
   bi('c. 1900', '1900 circa'), bi('Public domain, catalogue link', 'Pubblico dominio, collegamento al catalogo'),
-  bi('Shows dark parallel chords, open diagonal ironwork and a lower guard line on the level span. The c. 1900 photograph supports the relative dark tone and broad profile used in the 1913 atlas edition. Exact coating colour, cross-sections and joints remain uncertain.',
-    'Mostra correnti paralleli scuri, diagonali in ferro a giorno e un corrimano più basso sulla campata orizzontale. La fotografia del 1900 circa documenta il tono relativamente scuro e il profilo generale del ponte in ferro nell’edizione 1913 dell’atlante. Colore esatto del rivestimento, sezioni e giunti restano incerti.'))
+  bi('The c. 1900 gelatin silver print shows the level span, parallel chords, open diagonals and a lower guard line. Exposed chords and parts of the lattice appear darker than nearby masonry. The 1913 atlas uses the print as a comparison for form and relative tone. Coating colour in 1913, cross-sections and joints remain uncertain.',
+    'La stampa alla gelatina ai sali d’argento del 1900 circa mostra la campata orizzontale, i correnti paralleli, le diagonali a giorno e un corrimano più basso. I correnti esposti e parte del traliccio appaiono più scuri delle murature vicine. L’atlante usa la stampa come confronto per la forma e il tono relativo nell’edizione del 1913. Il colore della finitura nel 1913, le sezioni e i giunti restano incerti.'))
 art('accademia-2015-photo', 'Accademia Bridge, south-east view', 'Wikimedia Commons · Didier Descouens', 'Accademia bridge in Venice (South East exposure).jpg',
   'https://commons.wikimedia.org/wiki/File:Accademia_bridge_in_Venice_(South_East_exposure).jpg',
   bi('9 May 2015', '9 maggio 2015'), bi('CC BY-SA 4.0', 'CC BY-SA 4.0'),
