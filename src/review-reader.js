@@ -1,3 +1,4 @@
+import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
@@ -254,6 +255,7 @@ export function areaReviewNotes(review, locale) {
 
 export function reviewPanel(era, place, places, inspection, locale) {
   const t = words[locale]
+  const castelloInspector = era.id === '1500' ? castello1500Inspector : era.id === '1913' ? castello1913Inspector : null
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
@@ -271,9 +273,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${areaReviewNotes(row.review, locale)}
-        ${row.areaId === 'castello' && era.id === '1913' ? `<p>${h(castello1913Inspector.note[locale])}</p>
+        ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>
-          ${castello1913Inspector.records.map(record => traceCard(era.id, record, castello1913Inspector.sources, locale)).join('')}</details>` : ''}
+          ${castelloInspector.records.map(record => traceCard(era.id, record, castelloInspector.sources, locale)).join('')}</details>` : ''}
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
     <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a></p><div></div></details>

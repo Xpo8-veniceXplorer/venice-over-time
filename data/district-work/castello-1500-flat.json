@@ -1,0 +1,579 @@
+{
+  "type": "FeatureCollection",
+  "area": "castello",
+  "sources": {
+    "1500": {
+      "title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland digital image CC0."
+    },
+    "c1729": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "World Digital Library collection. No known restrictions on use or reuse."
+    },
+    "menichelli": {
+      "title": "Claudio Menichelli, Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885), 2021",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+      "rights": "Published scholarly text and ISCAG plan reproductions. No reuse licence identified. Cited for chronology and corroboration."
+    },
+    "predelli-commemoriali-i": {
+      "title": "Riccardo Predelli, I libri commemoriali della Republica di Venezia, vol. I, book II",
+      "url": "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i",
+      "rights": "Public-domain printed regesta, cited for historical facts."
+    },
+    "bellone-arsenale-2017": {
+      "title": "Nunzia Maria Bellone, L’Arsenale di Venezia: officina delle meraviglie, 2016–17, §1.2",
+      "url": "https://unitesi.unive.it/retrieve/1f5e2c92-37c6-4625-8b54-0afe3284c188/813888-1192414.pdf",
+      "rights": "Published thesis cited for historical facts. Its figures supply no geometry."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "castello-north-lagoon-approach-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Northern lagoon approach to the Arsenale",
+          "it": "Accesso lagunare settentrionale all’Arsenale"
+        },
+        "note": {
+          "en": "The woodcut shows open lagoon north of Castello. This flat strip samples offshore water using Ughi’s later plan. Its edges are study limits. The 1500 embankment and the Arsenale’s later northern outlets remain outside the comparison.",
+          "it": "La xilografia mostra la laguna aperta a nord di Castello. Questa fascia planimetrica rappresenta un tratto d’acqua al largo sulla base della carta successiva di Ughi. I bordi sono limiti di studio. La riva del 1500 e gli sbocchi settentrionali più tardi dell’Arsenale restano fuori dal confronto."
+        },
+        "sourceIds": [
+          "c1729",
+          "1500"
+        ],
+        "geometrySourceIds": [
+          "c1729"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500"
+            ],
+            "reason": "Registered position of an approximate envelope in Ughi. The print supports the relative sequence. Registration residuals do not establish a bank position."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500"
+            ],
+            "reason": "The woodcut shows open lagoon north of Castello. This flat strip samples offshore water using Ughi’s later plan. Its edges are study limits. The 1500 embankment and the Arsenale’s later northern outlets remain outside the comparison."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured elevation, water depth or wall height."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured roof geometry for this trace."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The woodcut supports the depicted appearance at land-use scale. Period colours and materials remain unresolved."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500"
+            ],
+            "reason": "The woodcut shows open lagoon north of Castello. This flat strip samples offshore water using Ughi’s later plan. Its edges are study limits. The 1500 embankment and the Arsenale’s later northern outlets remain outside the comparison."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.34513521,
+              45.44071211
+            ],
+            [
+              12.34625101,
+              45.44015505
+            ],
+            [
+              12.34730244,
+              45.43983888
+            ],
+            [
+              12.34856844,
+              45.43962809
+            ],
+            [
+              12.34979153,
+              45.43937214
+            ],
+            [
+              12.35022068,
+              45.43923664
+            ],
+            [
+              12.35037088,
+              45.43956787
+            ],
+            [
+              12.34987736,
+              45.43971843
+            ],
+            [
+              12.34871864,
+              45.43997438
+            ],
+            [
+              12.34745264,
+              45.44015505
+            ],
+            [
+              12.3465085,
+              45.44050133
+            ],
+            [
+              12.3453927,
+              45.44098312
+            ],
+            [
+              12.34513521,
+              45.44071211
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "castello-vecchia-water-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Darsena Vecchia · interior water",
+          "it": "Darsena Vecchia · acqua interna"
+        },
+        "note": {
+          "en": "The woodcut depicts the older basin behind the two water-gate towers. This flat inset samples the basin interior from Ughi’s later plan. It stops inside the basin, short of the gate and the later Darsena delle Galeazze. The exact 1500 banks, depth and gate opening remain uncertain.",
+          "it": "La xilografia raffigura la darsena più antica dietro le due torri dell’ingresso d’acqua. Questo tracciato planimetrico rappresenta una porzione interna del bacino sulla base della carta successiva di Ughi. Si ferma all’interno della darsena, prima dell’ingresso e della più tarda Darsena delle Galeazze. Restano incerti le rive esatte del 1500, il fondale e il varco d’ingresso."
+        },
+        "sourceIds": [
+          "c1729",
+          "1500",
+          "predelli-commemoriali-i",
+          "menichelli"
+        ],
+        "geometrySourceIds": [
+          "c1729"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500"
+            ],
+            "reason": "Registered position of an approximate envelope in Ughi. The print supports the relative sequence. Registration residuals do not establish a bank position."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500",
+              "predelli-commemoriali-i",
+              "menichelli"
+            ],
+            "reason": "The woodcut depicts the older basin behind the two water-gate towers. This flat inset samples the basin interior from Ughi’s later plan. It stops inside the basin, short of the gate and the later Darsena delle Galeazze. The exact 1500 banks, depth and gate opening remain uncertain."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured elevation, water depth or wall height."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured roof geometry for this trace."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The woodcut supports the depicted appearance at land-use scale. Period colours and materials remain unresolved."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500",
+              "predelli-commemoriali-i",
+              "menichelli"
+            ],
+            "reason": "The woodcut depicts the older basin behind the two water-gate towers. This flat inset samples the basin interior from Ughi’s later plan. It stops inside the basin, short of the gate and the later Darsena delle Galeazze. The exact 1500 banks, depth and gate opening remain uncertain."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.34989882,
+              45.43517134
+            ],
+            [
+              12.35022068,
+              45.4357134
+            ],
+            [
+              12.35058546,
+              45.43628556
+            ],
+            [
+              12.35092878,
+              45.43678244
+            ],
+            [
+              12.35114336,
+              45.43672221
+            ],
+            [
+              12.35095024,
+              45.43630062
+            ],
+            [
+              12.35064983,
+              45.4358188
+            ],
+            [
+              12.35030651,
+              45.43523157
+            ],
+            [
+              12.35019922,
+              45.43509606
+            ],
+            [
+              12.34989882,
+              45.43517134
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "castello-nuova-water-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Arsenale Nuovo · interior water",
+          "it": "Arsenale Nuovo · acqua interna"
+        },
+        "note": {
+          "en": "The woodcut shows a separate basin among the shed ranges. The 1325–26 records concern the land-and-water exchange and its approvals. The flat inset lies within the area mapped by Ughi. The earlier basin limits and connections remain uncertain.",
+          "it": "La xilografia mostra una darsena distinta fra le file di tese. Gli atti del 1325–26 riguardano la permuta di terreni e acque e le relative approvazioni. Il tracciato planimetrico ricade nell’area cartografata da Ughi. Restano incerti i limiti e i raccordi della darsena più antica."
+        },
+        "sourceIds": [
+          "c1729",
+          "1500",
+          "predelli-commemoriali-i",
+          "menichelli"
+        ],
+        "geometrySourceIds": [
+          "c1729"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500"
+            ],
+            "reason": "Registered position of an approximate envelope in Ughi. The print supports the relative sequence. Registration residuals do not establish a bank position."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500",
+              "predelli-commemoriali-i",
+              "menichelli"
+            ],
+            "reason": "The woodcut shows a separate basin among the shed ranges. The 1325–26 records concern the land-and-water exchange and its approvals. The flat inset lies within the area mapped by Ughi. The earlier basin limits and connections remain uncertain."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured elevation, water depth or wall height."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured roof geometry for this trace."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The woodcut supports the depicted appearance at land-use scale. Period colours and materials remain unresolved."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500",
+              "predelli-commemoriali-i",
+              "menichelli"
+            ],
+            "reason": "The woodcut shows a separate basin among the shed ranges. The 1325–26 records concern the land-and-water exchange and its approvals. The flat inset lies within the area mapped by Ughi. The earlier basin limits and connections remain uncertain."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.35236645,
+              45.43589408
+            ],
+            [
+              12.35305309,
+              45.4358188
+            ],
+            [
+              12.35371828,
+              45.43563811
+            ],
+            [
+              12.35434055,
+              45.4355026
+            ],
+            [
+              12.3543191,
+              45.43506594
+            ],
+            [
+              12.35416889,
+              45.43455399
+            ],
+            [
+              12.35328913,
+              45.43465939
+            ],
+            [
+              12.35253811,
+              45.43477985
+            ],
+            [
+              12.35183001,
+              45.43491537
+            ],
+            [
+              12.35206604,
+              45.43544237
+            ],
+            [
+              12.35236645,
+              45.43589408
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "castello-arsenale-divider-edge-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Strip separating Nuova and Novissima",
+          "it": "Fascia fra Nuova e Novissima"
+        },
+        "note": {
+          "en": "In the woodcut, a long range of sheds separates two bodies of water. This flat strip follows the middle of the divider shown by Ughi. The background shows modern water where the basins were later joined. The 1500 quay lines, shed plans and elevations remain uncertain.",
+          "it": "Nella xilografia una lunga fila di tese separa due specchi d’acqua. Questa fascia planimetrica segue la parte centrale dell’isola divisoria rappresentata da Ughi. Sullo sfondo compare l’acqua moderna dove le darsene furono poi unite. Restano incerti rive, piante e altezze delle tese del 1500."
+        },
+        "sourceIds": [
+          "c1729",
+          "1500",
+          "bellone-arsenale-2017",
+          "menichelli"
+        ],
+        "geometrySourceIds": [
+          "c1729"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500"
+            ],
+            "reason": "Registered position of an approximate envelope in Ughi. The print supports the relative sequence. Registration residuals do not establish a bank position."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500",
+              "bellone-arsenale-2017",
+              "menichelli"
+            ],
+            "reason": "In the woodcut, a long range of sheds separates two bodies of water. This flat strip follows the middle of the divider shown by Ughi. The background shows modern water where the basins were later joined. The 1500 quay lines, shed plans and elevations remain uncertain."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured elevation, water depth or wall height."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The sources give no measured roof geometry for this trace."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "1500"
+            ],
+            "reason": "The woodcut supports the depicted appearance at land-use scale. Period colours and materials remain unresolved."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "c1729",
+              "1500",
+              "bellone-arsenale-2017",
+              "menichelli"
+            ],
+            "reason": "In the woodcut, a long range of sheds separates two bodies of water. This flat strip follows the middle of the divider shown by Ughi. The background shows modern water where the basins were later joined. The 1500 quay lines, shed plans and elevations remain uncertain."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.35230207,
+              45.43651142
+            ],
+            [
+              12.35328913,
+              45.4363759
+            ],
+            [
+              12.35444784,
+              45.43615005
+            ],
+            [
+              12.35562801,
+              45.43587903
+            ],
+            [
+              12.35659361,
+              45.43568328
+            ],
+            [
+              12.35644341,
+              45.4355026
+            ],
+            [
+              12.3555851,
+              45.43562306
+            ],
+            [
+              12.35444784,
+              45.43590914
+            ],
+            [
+              12.35322475,
+              45.43613499
+            ],
+            [
+              12.35217333,
+              45.43627051
+            ],
+            [
+              12.35230207,
+              45.43651142
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
