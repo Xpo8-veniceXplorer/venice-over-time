@@ -7,6 +7,7 @@ import { domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
+import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
@@ -105,6 +106,25 @@ function chiovereteFrontageSection(locale) {
   return `<details data-chioverete-frontage-evidence><summary>${h(title)}</summary>
     <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p>${h(limit)}</p><ul>${sourceLink(chioveretePhoto, locale)}</ul></details>`
+}
+
+/** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
+function rightBankFrontageSection({ name, facade, roof }, locale) {
+  const it = locale === 'it'
+  const title = it ? `${name} nell’autocromia del 1912` : `${name} in the 1912 autochrome`
+  const scope = it
+    ? 'L’autocromia dell’ottobre 1912 mostra solo una parte del prospetto sul Canal Grande. L’altezza del muro nell’atlante è schematica.'
+    : 'The October 1912 autochrome shows only part of the Grand Canal elevation. The atlas wall height is schematic.'
+  const limits = it
+    ? 'Restano da verificare le tinte esatte, i materiali, la quota di gronda, i risvolti e le parti del tetto fuori campo.'
+    : 'Exact colours, materials, eaves height, returns and unseen roof surfaces remain unresolved.'
+  const depicted = it ? 'B · Raffigurato' : 'B · Depicted'
+  return `<details data-rialto-right-bank-evidence><summary>${h(title)}</summary>
+    <p>${h(scope)}</p><dl class="attribute-grades">
+      <div><dt>${it ? 'Prospetto visibile' : 'Visible elevation'}</dt><dd><strong>${depicted}</strong> · ${h(facade[locale])}</dd></div>
+      ${roof ? `<div><dt>${it ? 'Sagoma visibile del tetto' : 'Visible roof silhouette'}</dt><dd><strong>${depicted}</strong> · ${h(roof[locale])}</dd></div>` : ''}
+      <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
+    </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}</ul></details>`
 }
 
 const bragoraEdition = evidenceEditionIds.indexOf('1913')
@@ -371,6 +391,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const laterFrontage = eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
     properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''
+  const rightBankFrontage = featureId === 'ordinary-building' ? rightBankFrontageFor(eraId, properties) : undefined
+  if (rightBankFrontage) appearance += rightBankFrontageSection(rightBankFrontage, locale)
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
