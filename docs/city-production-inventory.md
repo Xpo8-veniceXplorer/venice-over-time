@@ -30,17 +30,17 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 
 | Area | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 1,666 | 1,666 | 1,666 | 1,666 | 1,674 | 1,674 | 1,726 | 3,200 |
-| Castello | 1,046 | 1,047 | 1,046 | 1,046 | 1,073 | 1,076 | 1,252 | 3,336 |
+| Cannaregio | 1,666 | 1,666 | 1,666 | 1,666 | 1,674 | 1,674 | 1,726 | 3,201 |
+| Castello | 1,045 | 1,046 | 1,045 | 1,045 | 1,072 | 1,071 | 1,251 | 3,335 |
 | Dorsoduro | 585 | 585 | 585 | 585 | 585 | 585 | 668 | 1,576 |
-| San Marco | 801 | 808 | 808 | 808 | 808 | 808 | 816 | 2,097 |
-| San Polo | 317 | 317 | 317 | 317 | 317 | 317 | 320 | 952 |
+| San Marco | 792 | 799 | 808 | 808 | 808 | 808 | 813 | 2,097 |
+| San Polo | 317 | 315 | 317 | 317 | 317 | 317 | 320 | 951 |
 | Santa Croce | 604 | 604 | 604 | 604 | 616 | 616 | 733 | 1,344 |
-| Giudecca | 369 | 369 | 369 | 369 | 369 | 371 | 462 | 843 |
-| Outside mapped areas | 256 | 256 | 258 | 258 | 258 | 258 | 311 | 355 |
+| Giudecca | 369 | 369 | 366 | 369 | 369 | 371 | 377 | 843 |
+| Outside mapped areas | 254 | 254 | 256 | 256 | 256 | 256 | 309 | 353 |
 | Cross-boundary, included above | 19 | 19 | 19 | 19 | 19 | 19 | 20 | 33 |
 
-The inventory contains 51,788 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 57 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+The inventory contains 51,665 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 62 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
 
 The fixed draw `source-verification-8058ed684a30-1` covers 2,788 ordinary samples and 824 mandatory record appearances in 56 packets. The draw retains the ordinary sample locations from the dated wall tiles. Today’s Dorsoduro packet adds the mapped Accademia boarding connections to its mandatory review. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
 
