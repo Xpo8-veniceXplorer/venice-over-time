@@ -1,4 +1,5 @@
 import { earlyEditionIds, placeForEra } from './catalog.js'
+import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'
 import { insideBounds, lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 import { sceneLocation } from './scene-location.js'
@@ -106,6 +107,8 @@ export function readState(search, eras, places) {
     terrainReference: early && params.get('terrain') === '1500',
     water: water ?? 'working',
     reading: reading ?? defaultChurchReading,
+    arcades: (era.id === 'c1200' || (comparing && compareFrom === 'c1200')) && params.get('arcades') === arcadeReading
+      ? arcadeReading : '',
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -143,6 +146,9 @@ export function stateURL(state, href) {
     url.searchParams.delete('water')
     url.searchParams.delete('reading')
   }
+  if ((state.era === 'c1200' || (comparing && state.compareFrom === 'c1200')) && state.arcades === arcadeReading)
+    url.searchParams.set('arcades', arcadeReading)
+  else url.searchParams.delete('arcades')
   url.searchParams.set(
     'cam',
     [

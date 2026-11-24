@@ -74,3 +74,20 @@ test('a failed reader chunk leaves the current date readable and retry restores 
   await expect(dialog.locator('[data-early-feature]')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+for (const path of ['/', '/it/']) {
+  test(`Back closes the optional Ca’ Loredan evidence at ${path}`, async ({ page }) => {
+    await page.goto(`${path}?era=c1200&view=3d&place=ponte-di-rialto`)
+    await page.locator('[data-arcade-reading]').selectOption('possible-loredan')
+    const palace = page.locator('[data-review-feature="medieval-ca-loredan"]')
+    await palace.click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.locator('[data-early-feature]')).toHaveValue('medieval-ca-loredan')
+    await page.goBack()
+    await expect(dialog).toBeHidden()
+    await expect(palace).toHaveCount(0)
+    await page.goForward()
+    await palace.click()
+    await expect(dialog.locator('[data-early-feature]')).toHaveValue('medieval-ca-loredan')
+  })
+}

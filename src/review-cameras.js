@@ -1,4 +1,5 @@
 import { sceneLocation } from './scene-location.js'
+import { arcadeView } from './grand-canal-arcades.js'
 import { grandCanalMouthView } from './grand-canal-mouth.js'
 
 // Reopening the same camera in another edition keeps land and water comparable.
@@ -11,6 +12,7 @@ export const reviewRoute = [
 ]
 
 export function reviewCamera(place, approach) {
+  if (place.id === 'ponte-di-rialto' && approach === 'grand-canal-arcades') return arcadeView.camera
   if (place.id === 'santa-maria-della-salute' && approach === 'grand-canal-mouth') return grandCanalMouthView.camera
   const route = reviewRoute.find(([id]) => id === place.id)
   const bearing = Number(route?.[2] ?? 25)

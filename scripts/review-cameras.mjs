@@ -194,6 +194,10 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
       ? {x:area.x + area.width / 2 - 320, y:area.y + area.height / 2 - 210, width:640, height:420}
       : {x:area.x + area.width / 2 - 225, y:area.y + area.height / 2 - (tall ? 205 : 150),width:450,height:300}
     let style = '.pins, .map-tags, #tools, #places, #detail, .survey-credit, .map-credit { visibility:hidden }'
+    if (eraId === 'c840' && ['altinum', 'ammiana'].includes(approach)) {
+      await geography.locator('.pin.selected').waitFor({ state:'visible' })
+      style += ' .pins .pin.selected { visibility:visible }'
+    }
     let early
     if (water) {
       const waterSelect = page.locator('#early-water')
