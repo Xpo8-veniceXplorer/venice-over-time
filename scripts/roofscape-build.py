@@ -19,6 +19,7 @@ from numpy import log, radians, tan
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / '.city-buildings.geojson'
 OUT = ROOT / 'public/roofscape'
+SAN_POLO_TODAY_ROOF = ROOT / 'data/district-work/san-polo-today-roof.json'
 ORIGIN = (12.335, 45.435)
 METERS_PER_WORLD = 2 * math.pi * 6371008.8 * math.cos(math.radians(ORIGIN[1]))
 CHUNK_SIZE = 540
@@ -43,7 +44,7 @@ def components(geometry, kind):
             yield from components(item, kind)
 
 
-def roof_planes(polygon, gable_across_rise=None, roof_outline=None):
+def roof_planes(polygon, gable_across_rise=None, roof_outline=None, *, gable_along=False):
     reference = polygon if roof_outline is None else roof_outline
     rectangle = reference.minimum_rotated_rectangle
     vertices = list(rectangle.exterior.coords)[:4]
@@ -69,7 +70,7 @@ def roof_planes(polygon, gable_across_rise=None, roof_outline=None):
     half_x, half_y = length / 2 + 1e-6, width / 2 + 1e-6
     rise = gable_across_rise if gable_across_rise is not None else min(4.4, max(0.65, width * 0.26))
     outline = transform(polygon, flat, interleaved=False)
-    gabled = gable_across_rise is not None or length / max(width, 0.01) > 2.8
+    gabled = gable_along or gable_across_rise is not None or length / max(width, 0.01) > 2.8
     ridge = half_x if gabled else max(half_x * 0.25, half_x - half_y * 0.83)
     for side in (-1, 1):
         if gabled:
@@ -83,7 +84,7 @@ def roof_planes(polygon, gable_across_rise=None, roof_outline=None):
             yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (half_x - abs(x)) / (half_x - ridge))
 
 
-def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None):
+def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None, *, gable_along=False):
     faces = []
     strokes = []
     eaves += 0.13
@@ -92,7 +93,7 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
         x, y = world(x, y)
         return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
 
-    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline):
+    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline, gable_along=gable_along):
         for panel in components(clipped, 'Polygon'):
             if panel.area < 0.025:
                 continue
@@ -139,10 +140,13 @@ def main():
     chunks = defaultdict(lambda: defaultdict(list))
     bounds = {}
     footprints = json.loads(SOURCE.read_text())['features']
+    san_polo_roof = json.loads(SAN_POLO_TODAY_ROOF.read_text())['buildingId']
     for item in footprints:
         props = item['properties']
         if props['tier'] != 'wall':
             continue
+        building_id = props.get('building_id')
+        gable_along = building_id == san_polo_roof and props['first'] == props['last'] == 7
         roof_outline = None
         if 'roof_outline' in item:
             roof_outline = transform(shape(item['roof_outline']), local, interleaved=False)
@@ -154,10 +158,9 @@ def main():
             cy = math.floor(centroid.y / CHUNK_SIZE) * CHUNK_SIZE
             chunk = cx, cy
             positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
-                                           props.get('gable_across_rise'), roof_outline)
+                                           props.get('gable_across_rise'), roof_outline, gable_along=gable_along)
             if not positions:
                 continue
-            building_id = props.get('building_id')
             for variant in props.get('ordinary_variants', [props]):
                 first, last = variant['first'], variant['last']
                 keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids else None
