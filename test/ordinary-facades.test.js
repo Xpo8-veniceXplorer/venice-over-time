@@ -319,6 +319,44 @@ test('Ramo de le Chioverete’s later photograph appears only on the exact 1997 
   }
 })
 
+test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-level wall card', () => {
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 })
+  const wallId = 'osm-20804300-53dc9ee65759e2ef'
+  const active = p => p.first <= 6 && p.last >= 6
+  const wall = id => tile.find(({ properties: p }) =>
+    p.building_id === id && p.tier === 'wall' && p.base === 0 && active(p)).properties
+  const target = wall(wallId)
+  const otherTiers = tile.filter(({ properties: p }) => p.building_id === wallId && p.tier !== 'wall' && active(p))
+  assert.deepEqual(otherTiers.map(({ properties: p }) => p.tier).sort(), ['ridge', 'roof'])
+  const today = tile.filter(({ properties: p }) => p.building_id === wallId && p.tier === 'wall' && p.last === 7)
+  assert.ok(today.length)
+  const section = /<details data-ramo-quinto-frontage-evidence>[\s\S]*?<\/details>/
+  for (const [locale, date, depicted, orientation, edition] of [
+    ['en', '18 December 2017', 'B · Depicted', 'east face of the block on the west side', '17 September 1997'],
+    ['it', '18 dicembre 2017', 'B · Raffigurato', 'facciata est dell’edificio sul lato ovest', '17 settembre 1997'],
+  ]) {
+    const card = featureCard('1997', 'ordinary-building', locale, target)
+    const evidence = card.match(section)?.[0]
+    assert.ok(evidence)
+    for (const detail of [date, depicted, orientation, edition, 'Alfonso Bussolin', 'CC BY-NC-SA 4.0', 'DSC_5898.JPG']) {
+      assert.ok(evidence.includes(detail), detail)
+    }
+    assert.match(evidence, /\((?:grade|grado) D\)/)
+    assert.equal(card.split(evidence)[0].match(/<summary>D · /g)?.length, 6)
+    assert.doesNotMatch(card, /data-appearance-evidence|<img/)
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...target, base: 1 }), section)
+    for (const { properties } of otherTiers) {
+      assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, properties), section)
+    }
+    for (const id of ['osm-20804300-c6dcfc52e02f8f33', 'osm-20804300-16cd6fba9e7834f1', 'osm-20804300-22dc23d32e279751']) {
+      assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, wall(id)), section)
+    }
+    for (const { properties } of today) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+  }
+})
+
 test('the shipped Giudecca walls draw one documented edge and two inferred ranges in Today', () => {
   const tile = { x: 35010, y: 23464, z: 16 }
   const features = [buildingTile(tile), buildingTile({ ...tile, x: tile.x - 1 })].flat()
