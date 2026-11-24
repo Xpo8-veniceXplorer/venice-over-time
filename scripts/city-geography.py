@@ -207,9 +207,14 @@ surface('arsenale-piemonte-before-expansion', 'water', 4, 4, polygon([
 surface('rio-de-san-leonardo', 'water', 0, 1,
         line([(25.460172, 43.757341), (25.95, 43.68), (27.38, 43.74), (27.84, 43.81),
               (28.5, 43.98)]).buffer(5.0, cap_style='flat'), True)
-surface('rio-de-castelo', 'water', 0, 1,
-        line([(50.63, 31.952), (52.7, 32.218), (54.18, 32.389),
-              (55.52, 32.487)]).buffer(9.2, cap_style='flat'), True)
+rio_de_castelo = line([(50.63, 31.952), (52.7, 32.218), (54.18, 32.389),
+                       (55.52, 32.487)]).buffer(9.2, cap_style='flat')
+# Ughi shows the open western reach joining the surviving eastern reach at Calle Loredana.
+# Join the two rendered waters across the display gap without changing either reach's banks.
+castelo_join = polygon([(55.5, 32.435), (55.5, 32.510), (55.61, 32.507), (55.61, 32.447)])
+surface('rio-de-castelo', 'water', 0, 0, rio_de_castelo)
+surface('rio-de-castelo', 'water', 1, 1, rio_de_castelo.union(castelo_join))
+build_masks.append((0, 1, rio_de_castelo))
 
 # Calle Gambara: EPFL 1808 courtyard way/6605, the hole of parcel 14634
 # (relation/158, CC BY 4.0, doi:10.5281/zenodo.16761169). Dorsoduro VI,
