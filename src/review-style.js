@@ -1,6 +1,7 @@
 import { evidenceGrade, inspectedBuildingIds, revisionIds } from './city-evidence.js'
 
 import { gradeColors } from './grade-colors.js'
+import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { domesticIdsFor } from './domestic-facades.js'
 export { gradeColors }
 
@@ -28,6 +29,11 @@ export function applyReviewStyle(style, eraId, grade) {
           ['all', ['!', ['has', 'ordinary_review']], ['==', ['get', 'base'], 0], ['>=', ['get', 'height'], 5.5], ['<=', ['get', 'height'], 24],
             ['in', ['get', 'building_id'], ['literal', domestic]]],
           gradeColors.C, layer.paint['fill-extrusion-color']]
+      }
+      if (layer.id === 'city-buildings' && eraId === 'c1863' && grade === 'appearance') {
+        layer.paint['fill-extrusion-color'] = ['case',
+          ['all', ['==', ['get', 'building_id'], cannaregioHouse.id], ['==', ['get', 'base'], 0]],
+          gradeColors[cannaregioHouse.appearance.facade.grade], layer.paint['fill-extrusion-color']]
       }
       if (layer.id === 'city-roofs') layer.paint['fill-extrusion-height'] = ['get', 'height']
     } else if (layer.type === 'fill' || layer.type === 'line') {

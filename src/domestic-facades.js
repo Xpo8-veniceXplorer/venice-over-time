@@ -1,4 +1,5 @@
 import data from '../data/domestic-facades.json' with { type: 'json' }
+import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { featureEvidence } from './city-evidence.js'
 import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { appearanceFieldsFor } from './period-materials.js'
@@ -9,7 +10,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeEditions } from './ri
 /** @typedef {import('./period-materials.js').SourceId} SourceId */
 /** @typedef {'historic' | 'block' | 'giudecca' | 'rialto'} Variant */
 /** @typedef {[district: string, editionMask: number, parcel: string, way: number, version: number, precedent?: keyof typeof developments]} Cohort */
-/** @typedef {{variant: Variant, facade?: Facade}} DomesticFacade */
+/** @typedef {{variant: Variant, facade?: Facade, canalHouse?: typeof cannaregioHouse}} DomesticFacade */
 
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
@@ -97,6 +98,7 @@ export function domesticFacadeFor(eraId, properties) {
 
   if (eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
   if (featureEvidence(eraId, id)) return
+  if (eraId === 'c1863' && id === cannaregioHouse.id) return { variant: 'historic', canalHouse: cannaregioHouse }
   if (Object.hasOwn(domesticCohorts, id)) {
     const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << edition))
     if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort) }
