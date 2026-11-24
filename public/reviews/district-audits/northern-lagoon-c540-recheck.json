@@ -1,0 +1,43 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "status": "corrections-required",
+  "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
+  "date": "2026-11-24",
+  "reviewedRevision": "322a6dc768bbe75a4731f96896c234a721fda02c",
+  "note": {
+    "en": "All 42 grade corrections are integrated, with the Torcello alternative-warehouse wording and dedicated citation. Retain as a schematic research preview; explicitly state that the Altinum survey tiles have no demonstrated association with the hall. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
+    "it": "Le 42 correzioni di grado sono integrate, con il testo sulla lettura alternativa del magazzino a Torcello e la citazione dedicata. Conservare come anteprima di ricerca schematica; precisare che le tegole della ricognizione di Altino non hanno un’associazione dimostrata con l’aula. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+  },
+  "scope": "Independent AI integration and visitor recheck; not a human archaeological endorsement",
+  "verdicts": {
+    "schematicPreview": "conditional: wording correction still required",
+    "fullProduction": "not cleared"
+  },
+  "sourceHashes": {
+    "src/early-landscape.js": "34d7a5a0080bea5420430923efd41b96207e9689a4e94b5a0ac1482f4f3a3053",
+    "src/early-sites.js": "efdf1e04440fa2e9a9b50dbf484797bb187829d243ec2ff1dc5160bc1e437bdd",
+    "src/early-editions.js": "a01eb8f0c5bbbe999b6ce7856a5c11a2c3e538179975605a0a44b09b4684ef79",
+    "src/early-reader.js": "7a2ce7461a4990e458548c0b5aece8ab62befe83c1de45ca8b2e53d0c07192ea",
+    "data/early-north.json": "1f78f15b930cfa707404cac6d963b82d1f54e92bc9d5ad5e408516b47b874fc6",
+    "docs/early-421-540.md": "a2dbe62c575c9633551c9fa96f1850c02a734ae6b43fba5c9cd0a1f6473bd47f"
+  },
+  "signature": {
+    "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
+    "date": "2026-11-24",
+    "method": "Independent exact feature/attribute replay, retained research comparison, Chromium interaction and DOM checks; no new source fetch or human specialist sign-off"
+  },
+  "reviewWorkpaperFiles": [
+    "verification.json",
+    "integration-checks.json",
+    "browser-evidence.json",
+    "reader-evidence.json",
+    "focused-tests.log"
+  ],
+  "previousReview": {
+    "href": "./northern-lagoon-c540.json",
+    "sha256": "38bcc3c0286519746e8ca32b0cad761ab8ace052259009e5adfb697a949cb8af",
+    "reviewedRevision": "9a20714a50ef59d92743f5dffb6b319592dc30a0"
+  }
+}
