@@ -404,6 +404,11 @@ function balbiCoverageLinks(locale) {
     · <a href="${h(evidence)}">${h(words[locale].record)}</a></p>`
 }
 
+const sanMarco1500FootprintNote = {
+  en: 'Written sources locate Palazzo Pesaro degli Orfei and the sites of Ca’ Farsetti and Ca’ Loredan. The 1500 view shows the built frontage and canal opening near San Beneto. The 1808 cadastre records later building outlines. In the 1500 model, modern outlines give an approximate block pattern at these sites. The building boundaries around 1500 remain uncertain.',
+  it: 'Le fonti scritte permettono di localizzare Palazzo Pesaro degli Orfei e le sedi di Ca’ Farsetti e Ca’ Loredan. La veduta del 1500 mostra il fronte edificato e lo sbocco del rio nei pressi di San Beneto. Il catasto del 1808 documenta sagome edilizie di epoca successiva. Nel modello del 1500, le sagome moderne indicano in modo approssimativo la disposizione degli isolati in queste zone. I perimetri degli edifici intorno al 1500 restano incerti.',
+}
+
 export function reviewPanel(era, place, places, inspection, locale) {
   const t = words[locale]
   const castelloInspector = era.id === '1500' ? castello1500Inspector : era.id === '1913' ? castello1913Inspector : null
@@ -421,22 +426,30 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale, { id: place.id })}
-    <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
-      `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
+    <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row => {
+      const sanMarco1500 = row.areaId === 'san-marco' && era.id === '1500'
+      const sourceIds = sanMarco1500
+        ? [...new Set([...row.sourceIds, '1500', 'cadastre-1808', 'san-marco-dorigo-arcade'])]
+        : row.sourceIds
+      return `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
         ${row.featureIds.includes(balbiId) ? balbiCoverageLinks(locale) : ''}
         ${row.areaId === paradisoHouse.area && era.id === paradisoHouse.edition
           ? `<p><a href="${h(paradisoLink(locale, true))}">${h(paradisoHouse.title[locale])}</a></p>` : ''}
         ${row.areaId === bovolo.district && era.id === bovolo.edition
           ? `<button class="notes" data-bovolo-entry>${h(bovolo.entry[locale])}</button>` : ''}
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
+        ${sanMarco1500 ? `<p>${h(sanMarco1500FootprintNote[locale])}</p>` : ''}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${areaReviewNotes(row.review, locale)}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>
           ${castelloInspector.records.map(record => traceCard(era.id, record, castelloInspector.sources, locale)).join('')}</details>` : ''}
-        <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
-        ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
+        <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(sourceIds, locale)}
+          ${sanMarco1500 ? `<li><a href="https://fortuny.visitmuve.it/en/building-and-history/" target="_blank" rel="noopener">Museo Fortuny · ${locale === 'it' ? 'Il palazzo e la storia' : 'Building and history'}</a></li>
+          <li><a href="https://archive.org/details/gri_venetiacitta00sans/page/n281/mode/1up" target="_blank" rel="noopener">Francesco Sansovino · Venetia città nobilissima et singolare (1581), IX, f. 143v</a></li>` : ''}</ul></details>
+        ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`
+    }).join('')}</details>
     <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
