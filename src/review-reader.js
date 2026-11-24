@@ -2,6 +2,7 @@ import castello1913Inspector from '../data/district-work/castello-1913-inspector
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
+import { bovolo } from './bovolo.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceSources, featureEvidence } from './city-evidence.js'
@@ -77,6 +78,15 @@ function sourceLinks(ids, locale) {
   }).join('')
 }
 
+export function bovoloCard(locale) {
+  return `<section data-bovolo-evidence><h3>${h(bovolo.title[locale])}</h3><p>${h(bovolo.note[locale])}</p>
+    <dl class="attribute-grades">${bovolo.findings.map(({ label, grade, note }) =>
+      `<div><dt>${h(label[locale])}</dt><dd><strong>${h(grade)}</strong> · ${h(note[locale])}</dd></div>`).join('')}</dl>
+    <p><strong>${h(bovolo.coverage[locale])}</strong><br>${h(bovolo.modelNote[locale])}</p>
+    <ul>${sourceLinks([bovolo.sourceId], locale)}</ul>
+    <button class="notes" data-bovolo-locate>${h(bovolo.locate[locale])}</button></section>`
+}
+
 export function gradeLegend(locale) {
   return Object.entries(gradeColors).map(([grade, color], index) =>
     `<span class="grade-key"><i style="background:${color}" aria-hidden="true"></i>${grade} · ${h(words[locale].grades[index])}</span>`).join('')
@@ -144,6 +154,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += `<details data-appearance-evidence><summary>${h(title[locale])}</summary>
       <p>${h(notes[locale])}</p><ul>${sourceLinks([grandCanalMouthSource.id], locale)}</ul></details>`
   }
+  if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
+    appearance += bovoloCard(locale)
+  }
   const fitting = f.roofFitting
   return `<h3>${h(f.form[locale])}</h3>
     <p>${h(genericMeasured ? t.measured : f.note[locale])}</p>
@@ -209,6 +222,8 @@ export function reviewPanel(era, place, places, inspection, locale) {
     ${featureCard(era.id, place.id, locale, { id: place.id })}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
+        ${row.areaId === bovolo.district && era.id === bovolo.edition
+          ? `<button class="notes" data-bovolo-entry>${h(bovolo.entry[locale])}</button>` : ''}
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>

@@ -5,7 +5,8 @@ import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservat
 import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
-import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
+import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
+import { bovolo } from './bovolo.js'
 import { loadTraceRecord } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
@@ -290,6 +291,7 @@ async function renderMap() {
         onSelect: selectPlace,
         onStatus: mapStatus,
         onInspect(layer, properties) {
+          if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
           if (layer === 'early-landscape') return showEarlyReader(
             reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
@@ -473,6 +475,12 @@ function info() {
     <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
   infoControl.showModal()
 }
+function openBovolo() {
+  if (state.era !== bovolo.edition || state.view !== '3d') return
+  $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
+  if (!infoControl.open) infoControl.showModal()
+}
+
 function openEarlyReview(featureId = '') {
   if (state.terrainReference) return
   return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId))
@@ -538,6 +546,11 @@ document.addEventListener('click', (event) => {
     return map?.move({ center: state.view === '3d' ? sceneLocation(place) : place.coordinate })
   }
   if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.hasAttribute('data-bovolo-entry')) return openBovolo()
+  if (button.hasAttribute('data-bovolo-locate') && state.era === bovolo.edition && state.view === '3d') {
+    state.inspection = ''
+    return showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
+  }
   if (button.dataset.district) {
     const camera = districtCamera(button.dataset.district, button.dataset.approach)
     showApproach(nearestPlace(places, camera.center), 'route', camera)

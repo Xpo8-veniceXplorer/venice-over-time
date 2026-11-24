@@ -57,6 +57,13 @@ export const evidenceSources = {
     rights: bilingual('ODbL 1.0', 'ODbL 1.0'),
     limits: bilingual('Modern cartographic reference. OSM height tags have mixed provenance and coverage.', 'Riferimento cartografico contemporaneo. Provenienza e copertura delle altezze OSM sono variabili.'),
   }),
+  'bovolo-piana-danzi-2004': source('Piana and Danzi (2004), p. 73, fig. 8 and n. 30', 'CORILA', 'p. 73 / PDF p. 85',
+    'https://www.corila.it/wp-content/uploads/2022/02/VolumeAttiRisultati2002_vol_II_r.pdf#page=85', {
+      title: bilingual('Piana and Danzi (2004), p. 73, fig. 8 and n. 30', 'Piana e Danzi (2004), p. 73, fig. 8 e nota 30'),
+      publication: bilingual('2004', '2004'), acquisition: 'inspected',
+      limits: bilingual('The study documents the surviving fragment and how the stair enclosed it.',
+        'Lo studio documenta il frammento conservato e il modo in cui la scala lo inglobò.'),
+    }),
   'fenice-osm-way': source('OpenStreetMap · way 813451654 v1', 'OpenStreetMap contributors', '813451654 v1',
     'https://api.openstreetmap.org/api/0.6/way/813451654/1', {
       title: bilingual('OpenStreetMap · way 813451654 v1', 'OpenStreetMap · elemento lineare 813451654 v1'),
