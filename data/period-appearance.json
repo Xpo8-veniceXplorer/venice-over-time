@@ -308,6 +308,18 @@
       },
       "scope": { "buildingId": "ducal-basilica-west-marble", "eraIds": ["c1346"], "fields": ["colour"] }
     },
+    "niero-san-gregorio-housing": {
+      "kind": "study",
+      "title": {
+        "en": "Marina Niero, Edilizia minore a Venezia (2015), pp. 152–154, 197",
+        "it": "Marina Niero, Edilizia minore a Venezia (2015), pp. 152–154, 197"
+      },
+      "url": "https://iris.unive.it/handle/10579/5624",
+      "note": {
+        "en": "A 1221 deed records a timber house in San Gregorio. The 1197 tile rent shows local supply. Both readings support plausible materials for representative houses.",
+        "it": "Un atto del 1221 attesta una casa in legno a San Gregorio. Il canone in coppi del 1197 documenta la disponibilità locale. Le due attestazioni orientano la scelta dei materiali per le case tipo."
+      }
+    },
     "dorigo-buildings": {
       "kind": "study",
       "title": { "en": "Dorigo, Buildings, Storia di Venezia", "it": "Dorigo, Gli edifici, Storia di Venezia" },
@@ -508,6 +520,38 @@
     }
   },
   "overrides": {
+    "medieval-san-gregorio-canal-house": [{
+      "eraIds": ["c1346"],
+      "wall": {"value": "timber", "grade": "C", "sourceIds": ["niero-san-gregorio-housing"]},
+      "roof": {
+        "value": "clay-roof-tile",
+        "grade": "C",
+        "sourceIds": [
+          "niero-san-gregorio-housing",
+          "dorigo-buildings"
+        ],
+        "note": {
+          "en": "Tile is a plausible covering. The gable pitch and terracotta colour are illustrative.",
+          "it": "Il rivestimento in coppi è plausibile. La pendenza delle falde e il colore del cotto sono indicativi."
+        }
+      }
+    }],
+    "medieval-san-gregorio-low-house": [{
+      "eraIds": ["c1346"],
+      "wall": {"value": "timber", "grade": "C", "sourceIds": ["niero-san-gregorio-housing"]},
+      "roof": {
+        "value": "clay-roof-tile",
+        "grade": "C",
+        "sourceIds": [
+          "niero-san-gregorio-housing",
+          "dorigo-buildings"
+        ],
+        "note": {
+          "en": "Tile is a plausible covering. The gable pitch and terracotta colour are illustrative.",
+          "it": "Il rivestimento in coppi è plausibile. La pendenza delle falde e il colore del cotto sono indicativi."
+        }
+      }
+    }],
     "torcello-port-warehouse-footing": [
       {
         "eraIds": ["c540"],

@@ -31,7 +31,7 @@ test('northern place notes open the edition’s archaeological record and retain
     ['torcello', ['torcello-late-roman-occupation', 'torcello-port-warehouse', 'torcello-cathedral-first',
       'torcello-cathedral-first', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo']],
     ['ammiana', ['ammiana-late-roman-villa', 'ammiana-reclamation', 'ammiana-cemetery',
-      'ammiana-cemetery', 'ammiana-benedictine-site', 'ammiana-benedictine-site']],
+      null, 'ammiana-benedictine-site', 'ammiana-benedictine-site']],
     ['lio-piccolo', ['lio-piccolo-timber-building', 'lio-piccolo-brick-courtyard']],
     ['san-francesco-del-deserto', ['san-francesco-north-bank-palisades', 'san-francesco-north-bank-palisades-uncertain',
       null, null, null, 'san-francesco-minorite-site']],
@@ -57,6 +57,10 @@ test('northern place notes open the edition’s archaeological record and retain
         assert.ok(markup.includes(`class="citation" href="${escape(observation.url)}"`))
         const id = records[index]
         assert.equal(markup.match(/data-review-feature="([^"]+)"/)?.[1], id || undefined, `${placeId}, ${era.id}`)
+        if (era.id === 'c840' && ['altinum', 'ammiana'].includes(placeName)) {
+          assert.ok(markup.includes(escape(copy[locale].early.orientationPoint)))
+          if (placeName === 'ammiana') assert.ok(markup.includes('href="https://fontesistrie.eu/840_PL"'))
+        }
         if (!id) continue
 
         const { properties, sources } = earlySiteRecord(id, era.id, state.reading)

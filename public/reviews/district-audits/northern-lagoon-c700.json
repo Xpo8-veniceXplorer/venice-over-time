@@ -1,0 +1,1955 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The schematic preview shows evidence of successive port and housing phases at Torcello. The transition around 700 and the presence of the early church and baptistery at that date remain tentative. Altinum marks the former hall and Ammiana the islet with earlier burials. The exact shoreline, surveyed levels and architectural forms remain open.",
+    "it": "L’anteprima schematica mostra le testimonianze di fasi portuali e abitative successive a Torcello. Il passaggio intorno al 700 e la presenza della prima chiesa e del battistero a quella data restano ipotetici. Ad Altino è indicata l’antica aula, ad Ammiana l’isolotto con le sepolture precedenti. Restano da accertare la linea di riva esatta, le quote misurate e le forme architettoniche."
+  },
+  "registryEntry": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/northern-lagoon-c700.json",
+      "note": {
+        "en": "The schematic preview shows evidence of successive port and housing phases at Torcello. The transition around 700 and the presence of the early church and baptistery at that date remain tentative. Altinum marks the former hall and Ammiana the islet with earlier burials. The exact shoreline, surveyed levels and architectural forms remain open.",
+        "it": "L’anteprima schematica mostra le testimonianze di fasi portuali e abitative successive a Torcello. Il passaggio intorno al 700 e la presenza della prima chiesa e del battistero a quella data restano ipotetici. Ad Altino è indicata l’antica aula, ad Ammiana l’isolotto con le sepolture precedenti. Restano da accertare la linea di riva esatta, le quote misurate e le forme architettoniche."
+      }
+    }
+  },
+  "reviewedRevision": "3ea5a93f8d8c209bbc827ef67428240fb19318a5",
+  "producerRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "verdict": {
+    "schematicPreview": "approved with both patches",
+    "fullDistrictProduction": "open"
+  },
+  "approvedPatches": {
+    "01-schematic-scenes.patch": "71ec0c123d29399535b6529604796a8262bb2c37c30d97a3f45bc5f5263a3096",
+    "02-comparison-cameras.patch": "558d3d96e9c6baa03135ba71318458c723c16d4c3bc1a93a5f33f33b8c937ad9"
+  },
+  "checks": {
+    "terrainPolygons": 34,
+    "sharedTerrainPolygons": 12,
+    "sitePolygons": 6,
+    "attributeSlots": 240,
+    "scenarios": 102,
+    "geometryErrors": 0,
+    "waterSensitivityM2": 76929840,
+    "retainedProducerPicks": 12,
+    "newLiveBrowserRun": false
+  },
+  "water": {
+    "low": -1.7,
+    "working": -1.5,
+    "high": -0.9,
+    "uncertaintyAreaM2": 145021080,
+    "datum": "m relative to 1897 Punta della Salute tide-gauge zero (ZMPS)",
+    "sourceIds": [
+      "landscape/datum",
+      "landscape/central2017",
+      "landscape/north2017",
+      "landscape/north1983"
+    ]
+  },
+  "rights": {
+    "en": "The patch carries citations, paraphrases, reported dimensions and authored markers. Modern OpenStreetMap anchors retain ODbL attribution. The Motta anchor uses Wikidata CC0. The 840 pact uses a citation and the historical place name from a CC BY-NC edition. Private figures, traced outlines, source reproductions and raw survey controls require separate evidence and reuse review.",
+    "it": "La patch contiene citazioni bibliografiche, parafrasi, dimensioni pubblicate e simboli disegnati per l’atlante. I riferimenti moderni di OpenStreetMap conservano l’attribuzione ODbL. Il riferimento della Motta usa Wikidata CC0. Per il patto dell’840 si citano l’edizione CC BY-NC e il toponimo storico. Figure private, sagome ricalcate, riproduzioni e punti di controllo richiedono una verifica specifica delle fonti e del riuso."
+  },
+  "holdings": {
+    "en": "Phase-specific outlines, held-out registration checks, site elevations tied to ZMPS, source images and derivative reuse, separate Italian proofing and physical-device checks remain open. Comparative roof types supply no phase-specific pitch, span, eaves or ridge. Specialist review is optional and unrecorded.",
+    "it": "Restano aperti i perimetri delle singole fasi, i controlli indipendenti della georeferenziazione, le quote degli scavi raccordate allo ZMPS, il riuso delle immagini e dei loro derivati, la revisione linguistica separata e le prove su dispositivi fisici. I confronti tipologici non danno pendenza, luce, gronda o colmo per le singole fasi. La revisione specialistica facoltativa non risulta registrata."
+  },
+  "sources": {
+    "landscape/altinum": {
+      "title": "Ninfo et al. (2009), The Map of Altinum, Ancestor of Venice",
+      "url": "https://doi.org/10.1126/science.1174206",
+      "note": {
+        "en": "Topography and location of Roman Altinum.",
+        "it": "Topografia e ubicazione di Altino in epoca romana."
+      }
+    },
+    "landscape/ammiana": {
+      "title": "Archeologia Medievale XXXIX, Ammiana",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+      "note": {
+        "en": "Archaeological evidence for the northern lagoon settlement.",
+        "it": "Evidenze archeologiche relative all’insediamento nella laguna nord."
+      }
+    },
+    "landscape/basins": {
+      "title": "Bondesan (2017), The Lagoon of Venice",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-319-26194-2_15",
+      "note": {
+        "en": "Lagoon landforms, barrier and tidal basins.",
+        "it": "Forme del paesaggio lagunare, cordone litoraneo e bacini di marea."
+      }
+    },
+    "landscape/central2017": {
+      "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "note": {
+        "en": "Central lagoon cores and the scale of early settlement and landforms.",
+        "it": "Carote di sedimento della laguna centrale e dimensioni dei primi insediamenti e delle forme del terreno."
+      }
+    },
+    "landscape/costanziaco": {
+      "title": "Costanziaco archaeological investigations",
+      "url": "https://doi.org/10.4000/archeosciences.1262",
+      "note": {
+        "en": "Broad locations and evidence for former inhabited ground.",
+        "it": "Localizzazione di massima e testimonianze delle aree un tempo abitate."
+      }
+    },
+    "landscape/datum": {
+      "title": "Zanchettin et al. (2021), Sea-level rise in Venice",
+      "url": "https://doi.org/10.5194/nhess-21-2643-2021",
+      "note": {
+        "en": "Tide-gauge datum, relative sea level and subsidence.",
+        "it": "Zero mareografico, livello relativo del mare e subsidenza."
+      }
+    },
+    "landscape/north1983": {
+      "title": "Favero and Serandrei Barbero (1983), Oscillazioni del livello del mare ed evoluzione paleogeografica della laguna di Venezia",
+      "url": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+      "note": {
+        "en": "Northern lagoon palaeogeography and depositional settings.",
+        "it": "Paleogeografia e ambienti deposizionali della laguna nord."
+      }
+    },
+    "landscape/north2017": {
+      "title": "Fontana et al. (2017), Lagoonal settlements and relative sea level during Bronze Age in Northern Adriatic: Geoarchaeological evidence and paleogeographic constraints",
+      "url": "https://doi.org/10.1016/j.quaint.2016.12.038",
+      "note": {
+        "en": "Northern Adriatic geomorphology and relative sea-level constraints.",
+        "it": "Geomorfologia dell’Adriatico settentrionale e vincoli alla ricostruzione del livello relativo del mare."
+      }
+    },
+    "landscape/north2025": {
+      "title": "Beltrame et al. (2025), Geophysical Prospecting for the Detection of Buried and Shallow Submerged Archaeological Sites of Roman Period in the Lagoon of Venice (Italy)",
+      "url": "https://doi.org/10.1002/arp.70004",
+      "openUrl": "https://hdl.handle.net/10278/5093888",
+      "note": {
+        "en": "Northern lagoon archaeological evidence and interpretation.",
+        "it": "Evidenze archeologiche della laguna nord e loro interpretazione."
+      }
+    },
+    "landscape/rivers": {
+      "title": "Bondesan and Furlanetto (2012), Rivers and the Venice Lagoon",
+      "url": "https://doi.org/10.4000/geomorphologie.9815",
+      "note": {
+        "en": "Regional fluvial chronology and approximate corridors.",
+        "it": "Cronologia dei corsi d’acqua della regione e tracciati approssimativi."
+      }
+    },
+    "landscape/sfd-banks": {
+      "title": "Housley, Ammerman and McClennen (2004), That Sinking Feeling",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "note": {
+        "en": "Radiocarbon chronology and context for the palisades on the north side of San Francesco del Deserto.",
+        "it": "Cronologia al radiocarbonio e contesto delle palizzate sul lato nord di San Francesco del Deserto."
+      }
+    },
+    "landscape/torcello-excavations": {
+      "title": "Calaon, Cipolato, Bergamo and Paiano (2019), Torcello tra Tardoantico e Medioevo",
+      "url": "https://iris.unive.it/handle/10278/3725838",
+      "note": {
+        "en": "Late Roman finds near the later cathedral and the subsequent port sequence. The historical island boundary remains uncertain.",
+        "it": "Reperti tardoromani presso la futura cattedrale e fasi successive del quartiere portuale. Il perimetro dell’isola storica resta incerto."
+      }
+    },
+    "landscape/works": {
+      "title": "D’Alpaos (2010), L’evoluzione morfologica della laguna di Venezia",
+      "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+      "note": {
+        "en": "Fluvial interventions and historical maps of later lagoon configurations.",
+        "it": "Interventi sui corsi d’acqua e carte storiche di assetti lagunari successivi."
+      }
+    },
+    "site/altinum/altinum-late-church": {
+      "title": "Diego Calaon and Federica Ferraris, 2025–2026 Altino excavation findings reported by Archeomedia (2026)",
+      "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
+      "rights": {
+        "en": "Excavation team findings cited in a published report. Used for location description, dimensions and chronology.",
+        "it": "Risultati del gruppo di scavo citati in un resoconto pubblicato. Fonte per la descrizione del luogo, le dimensioni e la cronologia."
+      }
+    },
+    "site/altinum/osm-altino": {
+      "title": "OpenStreetMap, waterways and roads at Altino",
+      "url": "https://www.openstreetmap.org/#map=15/45.5464/12.3989",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Modern orientation for the Altinum overview and an approximate road tie at Via Sant’Eliodoro (way 1518645681).",
+        "it": "© OpenStreetMap contributors, ODbL 1.0. Riferimenti attuali per orientarsi nella vista d’insieme di Altino e per localizzare approssimativamente via Sant’Eliodoro (way 1518645681)."
+      },
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "site/san-lorenzo-di-ammiana/ammiana-castratium-gelichi": {
+      "title": "Gelichi, Castles on the Water? (2016), pp. 267–268",
+      "url": "https://iris.unive.it/handle/10278/3677671",
+      "rights": {
+        "en": "Excavation reassessment cited for funerary activity, the gap in known occupation levels and the reassigned walls.",
+        "it": "Rilettura degli scavi citata per l’uso funerario, la lacuna nei livelli di frequentazione noti e la nuova attribuzione delle murature."
+      }
+    },
+    "site/san-lorenzo-di-ammiana/ammiana-excavations-preview": {
+      "title": "Gelichi and Moine (eds.), Isole fortunate? (2012), open publisher preview, pp. 9–11",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+      "rights": {
+        "en": "Excavation publication preview consulted for the islet and the research history.",
+        "it": "Anteprima della pubblicazione di scavo consultata per l’ubicazione dell’isolotto e la storia delle ricerche."
+      }
+    },
+    "site/san-lorenzo-di-ammiana/ammiana-wikidata": {
+      "title": "Wikidata, San Lorenzo di Ammiana location (Q3860494)",
+      "url": "https://www.wikidata.org/wiki/Q3860494",
+      "rights": "CC0 1.0 structured data. Rounded site coordinate checked against the mapped Motta di San Lorenzo.",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "site/san-lorenzo-di-ammiana/gelichi-2010": {
+      "title": "Gelichi, L’archeologia nella laguna veneziana e la nascita di una nuova città (2010)",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "rights": "CC BY 4.0. Used for the Torcello foundation debate and the Ammiana excavation reassessment."
+    },
+    "site/torcello/calaon-2019": {
+      "title": "Calaon, Cipolato, Bergamo and Paiano, Torcello tra Tardoantico e Medioevo (2019), pp. 55–59",
+      "url": "https://iris.unive.it/handle/10278/3725838",
+      "rights": "Antiga Edizioni. Excavation findings cited. The illustrated excavation plan was consulted for context."
+    },
+    "site/torcello/gelichi-2010": {
+      "title": "Gelichi, L’archeologia nella laguna veneziana e la nascita di una nuova città (2010)",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "rights": "CC BY 4.0. Used for the Torcello foundation debate and the Ammiana excavation reassessment."
+    },
+    "site/torcello/osm-torcello": {
+      "title": "OpenStreetMap, cathedral and baptistery references at Torcello",
+      "url": "https://www.openstreetmap.org/way/132937433",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern cathedral and baptistery anchors, ways 132937433 and 1563057420.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "site/torcello/osm-torcello-baptistery": {
+      "title": "OpenStreetMap, Battistero di San Giovanni (way 1563057420)",
+      "url": "https://www.openstreetmap.org/way/1563057420",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern location reference.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "site/torcello/torcello-cathedral-phases": {
+      "title": "Venturi, Opus sectile pavimentale, medieval building phases of Santa Maria Assunta (2018), pp. 6–9",
+      "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
+      "rights": "Ca’ Foscari thesis. Archaeological phasing and qualitative plan descriptions cited."
+    },
+    "site/torcello/torcello-inscription-readings": {
+      "title": "Torcello’s 639 inscription, transcription and interpretations",
+      "url": "https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello",
+      "rights": "Transcription and historiographical references cited. No reproduction used."
+    },
+    "site/torcello/torcello-scavata-area-5000": {
+      "title": "Torcello Scavata. Patrimonio Condiviso 2 (2014), §§ 2.3.2.4–5, pp. 57–60",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": "Regione Veneto excavation report. Used for observed dimensions and stratigraphic phasing."
+    },
+    "site/torcello/torcello-scavata-church-sequence": {
+      "title": "Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Excavation synthesis cited for the early basilica and baptistery sequence.",
+        "it": "Sintesi degli scavi citata per la successione delle prime fasi della basilica e del battistero."
+      }
+    },
+    "site/torcello/torcello-scavata-quay": {
+      "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 55–60",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Excavation report cited for the stone quay, reused brick and clay, and relative phase order.",
+        "it": "Relazione di scavo citata per il molo in pietra, i laterizi di reimpiego, l’argilla e la successione delle fasi."
+      }
+    }
+  },
+  "terrain": [
+    {
+      "id": "c700-altinum-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/altinum",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 754312.5457650882
+    },
+    {
+      "id": "c700-ammiana-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 1866666.4953736016
+    },
+    {
+      "id": "c700-ammiana-motta-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/ammiana",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "marsh",
+          "expected": "marsh"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 4251.059318691932
+    },
+    {
+      "id": "c700-costanziaco-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 38342.377692753624
+    },
+    {
+      "id": "c700-costanziaco-la-cura-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/costanziaco",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 78679.94698512182
+    },
+    {
+      "id": "c700-east-barrier-1",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 4718790.1947160885
+    },
+    {
+      "id": "c700-lagoon-1",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 57146347.671969265
+    },
+    {
+      "id": "c700-lagoon-2",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 87080.55441260184
+    },
+    {
+      "id": "c700-lagoon-3",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 6897.844781717611
+    },
+    {
+      "id": "c700-lagoon-4",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 18307966.70423835
+    },
+    {
+      "id": "c700-lagoon-5",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 343884.0700844932
+    },
+    {
+      "id": "c700-landward-marsh-1",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 29552514.604070492
+    },
+    {
+      "id": "c700-landward-marsh-2",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 427632.07941001013
+    },
+    {
+      "id": "c700-landward-marsh-3",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 11768780.791960217
+    },
+    {
+      "id": "c700-landward-marsh-4",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 1979335.906028628
+    },
+    {
+      "id": "c700-mainland-1",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 130262704.0622955
+    },
+    {
+      "id": "c700-mainland-2",
+      "areaIds": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "land",
+          "expected": "land"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 1676653.305987538
+    },
+    {
+      "id": "c700-murano-flats-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/basins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 2024128.2924147423
+    },
+    {
+      "id": "c700-northern-margin-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 8975284.33851724
+    },
+    {
+      "id": "c700-northern-margin-2",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 1520601.1134220741
+    },
+    {
+      "id": "c700-piave-vecchia-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 3161711.571051825
+    },
+    {
+      "id": "c700-san-francesco-marsh-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/sfd-banks"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 7948.236099771259
+    },
+    {
+      "id": "c700-sant-erasmo-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "marsh",
+          "expected": "marsh"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 3788116.3817311362
+    },
+    {
+      "id": "c700-sant-erasmo-2",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2025",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "marsh",
+          "expected": "marsh"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 341707.4969382099
+    },
+    {
+      "id": "c700-sant-erasmo-inlet-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 6442.952265128808
+    },
+    {
+      "id": "c700-sant-erasmo-inlet-2",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 4198524.415693109
+    },
+    {
+      "id": "c700-sile-inflow-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 1915828.9455615361
+    },
+    {
+      "id": "c700-torcello-cathedral-ground-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north1983",
+        "landscape/torcello-excavations"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "marsh",
+          "expected": "marsh"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 5488.511847548089
+    },
+    {
+      "id": "c700-torcello-channel-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": false,
+      "areaM2": 644959.2214474244
+    },
+    {
+      "id": "c700-torcello-delta-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 6731966.441794117
+    },
+    {
+      "id": "c700-torcello-delta-2",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 2428973.3465377586
+    },
+    {
+      "id": "c700-torcello-port-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/torcello-excavations",
+        "landscape/north1983"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "land",
+          "expected": "land"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "marsh",
+          "expected": "marsh"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 1253.0665498108542
+    },
+    {
+      "id": "c700-torcello-shore-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north1983",
+        "landscape/torcello-excavations"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 66213.0361721253
+    },
+    {
+      "id": "c700-treporti-flats-1",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "landscape/north2025",
+        "landscape/north2017"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "scenarios": {
+        "low": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "working": {
+          "waterM": -1.5,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -0.9,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      },
+      "sensitive": true,
+      "areaM2": 5321956.722749856
+    }
+  ],
+  "sites": [
+    {
+      "id": "altinum-episcopal-spoliation",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "label": {
+        "en": "Altinum · Former episcopal church site",
+        "it": "Altino · Sito dell’antica chiesa episcopale"
+      },
+      "note": {
+        "en": "Excavators report stripping trenches for the walls near Via Sant’Eliodoro and propose dismantling in the first half of the seventh century. The proposal partly relies on the disputed link with the 639 inscription. Dating work on the associated burials continues. The ground marker locates the former hall approximately. The date refers to this building.",
+        "it": "Gli scavatori segnalano fosse di spoliazione delle murature presso via Sant’Eliodoro e propongono uno smantellamento nella prima metà del VII secolo. La proposta si basa in parte sul collegamento discusso con l’epigrafe del 639. La datazione delle sepolture associate è ancora in corso. Il simbolo a terra indica approssimativamente il sito dell’antica aula. La datazione riguarda questo edificio."
+      },
+      "sourceIds": [
+        "site/altinum/altinum-late-church",
+        "site/altinum/osm-altino"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "heightM": 0,
+      "evidence": {
+        "en": "The stripping trenches locate the former hall. Calaon and Ferraris propose dismantling in the first half of the seventh century, partly by linking it to the disputed Torcello inscription. The octagon indicates a vicinity, and the hall’s chronology leaves settlement elsewhere in Altinum open.",
+        "it": "Le fosse di spoliazione localizzano l’antica aula. Calaon e Ferraris propongono uno smantellamento nella prima metà del VII secolo, in parte collegandolo alla discussa epigrafe torcellana. L’ottagono indica una zona approssimativa e la cronologia dell’aula lascia aperta la frequentazione di altri settori di Altino."
+      }
+    },
+    {
+      "id": "torcello-port-bank-evidence",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "label": {
+        "en": "Torcello · Earlier quay evidence",
+        "it": "Torcello · Testimonianze del molo precedente"
+      },
+      "note": {
+        "en": "Area 5000 excavations found a quay built of reused marly limestone on imported compact clay. Deposits from the later warehouse with reused-brick foundations run into the second half of the seventh century. The small grey marker gives an approximate find location. The quay’s full course and its condition around 700 remain unresolved.",
+        "it": "Nell’Area 5000 gli scavi hanno individuato un molo in calcare marnoso di reimpiego su argilla compatta di riporto. I depositi d’uso del successivo magazzino, con fondazioni in laterizi di reimpiego, arrivano alla seconda metà del VII secolo. Il piccolo simbolo grigio indica l’area approssimativa dei rinvenimenti. Restano incerti l’intero tracciato del molo e il suo stato intorno al 700."
+      },
+      "sourceIds": [
+        "site/torcello/torcello-scavata-quay",
+        "site/torcello/calaon-2019",
+        "site/torcello/osm-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "D"
+      },
+      "heightM": 0,
+      "evidence": {
+        "en": "The Period VI quay used reused marly limestone over 30–40 cm of imported compact clay. Period V reused-brick foundations expose just over 3 m of wall, a corner and an approximately 0.80 × 0.80 m pier footing. US 5155 grounds use into the later seventh century. The marker shows the approximate earlier find, with its survival around 700 unresolved.",
+        "it": "Il molo del Periodo VI era in calcare marnoso di reimpiego sopra 30–40 cm di argilla compatta di riporto. Del Periodo V si conservano poco più di 3 m di fondazione in laterizi di reimpiego, un angolo e la base di un plinto di circa 0,80 × 0,80 m. L’US 5155 documenta l’uso fino alla seconda metà del VII secolo. Il simbolo indica la zona del rinvenimento del molo, il cui stato intorno al 700 resta incerto."
+      }
+    },
+    {
+      "id": "torcello-canal-housing-evidence",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "label": {
+        "en": "Torcello · Early timber housing evidence",
+        "it": "Torcello · Testimonianze delle prime abitazioni lignee"
+      },
+      "note": {
+        "en": "Postholes cut the stripped warehouse remains. Reused bricks wedged posts in place, and clay layers underlay domestic surfaces. The order is clear in the trench. Around 700 the transition may still have been under way. The small clay-coloured marker indicates the vicinity of that sequence. The early house’s footprint is unresolved.",
+        "it": "Le buche di palo tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali e strati d’argilla sostenevano i piani d’uso domestici. Nello scavo la successione è chiara. Intorno al 700 il passaggio poteva essere ancora in corso. Il piccolo simbolo color argilla indica i dintorni di questa sequenza. La pianta della prima casa resta incerta."
+      },
+      "sourceIds": [
+        "site/torcello/torcello-scavata-area-5000",
+        "site/torcello/calaon-2019",
+        "site/torcello/osm-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "D"
+      },
+      "heightM": 0,
+      "evidence": {
+        "en": "Period IV postholes and reused brick wedges cut the stripped warehouse. Yellow clay and dark occupation layers support the housing interpretation. The date of replacement, earlier house dimensions and any overlap elsewhere remain uncertain.",
+        "it": "Le buche di palo del Periodo IV tagliano i resti del magazzino spogliato e contengono zeppe in laterizi di reimpiego. Argilla gialla e livelli scuri di frequentazione sostengono l’interpretazione abitativa. Restano incerti la data del passaggio, le dimensioni della prima casa e le eventuali sovrapposizioni in altri settori."
+      }
+    },
+    {
+      "id": "torcello-cathedral-first",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "label": {
+        "en": "Torcello · Early episcopal church floor",
+        "it": "Torcello · Pavimento della prima chiesa episcopale"
+      },
+      "note": {
+        "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a schematic 31 × 17 m envelope. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi read the 639 inscription as a local foundation. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
+        "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro schematico di 31 × 17 m. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi lessero l’epigrafe del 639 come attestazione di una fondazione locale. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
+      },
+      "sourceIds": [
+        "site/torcello/torcello-inscription-readings",
+        "site/torcello/gelichi-2010",
+        "site/torcello/torcello-cathedral-phases",
+        "site/torcello/torcello-scavata-church-sequence",
+        "site/torcello/osm-torcello"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "heightM": 0,
+      "evidence": {
+        "en": "The cocciopesto floor is excavated. The 31 × 17 m envelope and its tint are illustrative. Lazzarini and Pertusi read a local foundation in 639, Cessi proposed reuse from Cittanova, and Gelichi questioned the inscription’s origin and authenticity and suggested a later episcopal transfer. Calaon’s stratigraphic reading straddles c. 700. The floor attributed to 864–867 lies 30 cm higher, a relative level without a ZMPS tie. The rebuilding begun in 1008 is later.",
+        "it": "Il pavimento in cocciopesto è attestato dagli scavi. L’ingombro di 31 × 17 m e la sua tinta sono indicativi. Lazzarini e Pertusi lessero una fondazione locale nel 639, Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità dell’epigrafe, ipotizzando un trasferimento più tardo della sede vescovile. La cronologia stratigrafica proposta da Calaon comprende il 700 circa. Il pavimento attribuito al periodo 864–867 è 30 cm più alto, una quota relativa priva di raccordo allo ZMPS. La ricostruzione avviata nel 1008 è successiva."
+      }
+    },
+    {
+      "id": "torcello-baptistery-first",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "label": {
+        "en": "Torcello · First baptistery site",
+        "it": "Torcello · Sito del primo battistero"
+      },
+      "note": {
+        "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon marks their vicinity and represents one proposed exterior form. Exact early corners, dimensions and roof are unresolved.",
+        "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono ne indica i dintorni e rappresenta una delle forme esterne proposte. Vertici, dimensioni e copertura della prima fase restano incerti."
+      },
+      "sourceIds": [
+        "site/torcello/torcello-scavata-church-sequence",
+        "site/torcello/torcello-cathedral-phases",
+        "site/torcello/gelichi-2010",
+        "site/torcello/osm-torcello-baptistery"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "heightM": 0,
+      "evidence": {
+        "en": "Calaon places the first baptistery in the late seventh or early eighth century. Venturi reports surviving eastern fragments and a proposed outer octagon. The existing marker indicates the vicinity and one reading of the form. Exact corners, internal plan and roof remain unresolved.",
+        "it": "Calaon colloca il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. Venturi riferisce di resti sul lato orientale e di un ottagono esterno ipotizzato. Il simbolo indica la zona e una possibile lettura della forma. Restano incerti i vertici esatti, la pianta interna e la copertura."
+      }
+    },
+    {
+      "id": "ammiana-cemetery",
+      "areaIds": [
+        "northern-lagoon"
+      ],
+      "label": {
+        "en": "San Lorenzo di Ammiana · Early medieval burials",
+        "it": "San Lorenzo di Ammiana · Sepolture altomedievali"
+      },
+      "note": {
+        "en": "Burials followed late antique occupation. Gelichi reports a gap in known occupation levels from the seventh century until the tenth century. Individual burial dates around 700 remain unresolved. The marker locates the islet. The excavated church fabric is assigned to after 1000, and walls once attributed to a Byzantine fortification have been reassigned to later phases.",
+        "it": "Le sepolture seguirono la frequentazione tardoantica. Gelichi segnala una lacuna nei livelli di frequentazione noti dal VII al X secolo. La datazione delle singole tombe intorno al 700 resta incerta. Il simbolo localizza l’isolotto. Le strutture ecclesiastiche messe in luce sono attribuite a dopo il Mille e le murature un tempo assegnate a una fortificazione bizantina sono state ricondotte a fasi più tarde."
+      },
+      "sourceIds": [
+        "site/san-lorenzo-di-ammiana/ammiana-excavations-preview",
+        "site/san-lorenzo-di-ammiana/gelichi-2010",
+        "site/san-lorenzo-di-ammiana/ammiana-castratium-gelichi",
+        "site/san-lorenzo-di-ammiana/ammiana-wikidata"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "heightM": 0,
+      "evidence": {
+        "en": "Gelichi reports funerary activity before a gap in known occupation levels until the tenth century. Individual graves cannot be assigned to c. 700. The islet marker encodes neither burial positions nor the cemetery extent.",
+        "it": "Gelichi segnala un uso funerario prima di una lacuna nei livelli di frequentazione noti fino al X secolo. Le singole tombe non sono attribuibili al 700 circa. Il simbolo localizza l’isolotto. Posizioni delle tombe ed estensione del sepolcreto restano incerte."
+      }
+    }
+  ],
+  "exclusions": [
+    "altinum-episcopal-church",
+    "altinum-forum",
+    "altinum-theatre",
+    "ammiana-benedictine-site",
+    "lio-piccolo-brick-courtyard",
+    "san-francesco-minorite-site",
+    "torcello-port-warehouse",
+    "torcello-port-bank",
+    "torcello-north-timber-houses",
+    "torcello-cathedral-orseolo",
+    "torcello-baptistery",
+    "torcello-campanile",
+    "torcello-santa-fosca",
+    "torcello-canal-timber-houses",
+    "torcello-canal-house-hearth"
+  ],
+  "cameras": [
+    {
+      "file": "northern-lagoon-c700-overview.jpg",
+      "place": "early-torcello",
+      "eraId": "c700",
+      "camera": {
+        "center": [
+          12.38,
+          45.51
+        ],
+        "zoom": 11.7,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "approach": "overview",
+      "district": true,
+      "water": "working",
+      "reading": "dorigo",
+      "caption": "Dashed outlines mark areas where the low and high water models give different land or water classifications."
+    },
+    {
+      "file": "northern-lagoon-c700-boundary.jpg",
+      "place": "early-ammiana",
+      "eraId": "c700",
+      "camera": {
+        "center": [
+          12.46167,
+          45.50336
+        ],
+        "zoom": 13.2,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "approach": "boundary",
+      "district": true,
+      "water": "working",
+      "reading": "dorigo",
+      "caption": "Dashed outlines mark areas where the low and high water models give different land or water classifications."
+    },
+    {
+      "file": "northern-lagoon-c700-altinum.jpg",
+      "place": "early-altinum",
+      "eraId": "c700",
+      "camera": {
+        "center": [
+          12.3943,
+          45.5488
+        ],
+        "zoom": 14.7,
+        "pitch": 0,
+        "bearing": 0
+      },
+      "approach": "altinum",
+      "district": true,
+      "water": "working",
+      "reading": "dorigo",
+      "caption": "One marker locates the former episcopal hall. Excavators propose dismantling in the first half of the seventh century."
+    },
+    {
+      "file": "northern-lagoon-c700-ammiana.jpg",
+      "place": "early-ammiana",
+      "eraId": "c700",
+      "camera": {
+        "center": [
+          12.46167,
+          45.50336
+        ],
+        "zoom": 17.4,
+        "pitch": 25,
+        "bearing": 0
+      },
+      "approach": "ammiana",
+      "district": false,
+      "water": "working",
+      "reading": "dorigo",
+      "caption": "The marker locates the islet with early medieval burials. Individual dates and grave positions remain unresolved."
+    },
+    {
+      "file": "northern-lagoon-c700-torcello-port.jpg",
+      "place": "early-torcello",
+      "eraId": "c700",
+      "camera": {
+        "center": [
+          12.41954,
+          45.4986
+        ],
+        "zoom": 18,
+        "pitch": 25,
+        "bearing": 0
+      },
+      "approach": "torcello port",
+      "district": false,
+      "water": "working",
+      "reading": "dorigo",
+      "caption": "Material colours distinguish the approximate quay and housing find locations."
+    },
+    {
+      "file": "northern-lagoon-c700-torcello.jpg",
+      "place": "early-torcello",
+      "eraId": "c700",
+      "camera": {
+        "center": [
+          12.41924,
+          45.49854
+        ],
+        "zoom": 17.7,
+        "pitch": 45,
+        "bearing": 0
+      },
+      "approach": "torcello",
+      "district": false,
+      "water": "working",
+      "reading": "dorigo",
+      "caption": "Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700."
+    }
+  ],
+  "retainedProducerFrames": [
+    {
+      "file": "visuals/en-c700-overview.png",
+      "digest": "1ba0abbc35d19fa23ba3063505a39fa926ccff95cefb22e92292e11e5db33a27",
+      "palette": 3847,
+      "colours": {}
+    },
+    {
+      "file": "visuals/en-c700-boundary.png",
+      "digest": "b2a0db9e49ab405f6b3c490cea86f831f428e06f8c2ed56ee2719bb7c7a93310",
+      "palette": 2792,
+      "colours": {}
+    },
+    {
+      "file": "visuals/en-c700-altinum.png",
+      "digest": "89c54cb0745cdcc34973504fec59ec59ffa0d98c55b15d307f1f318efe676a88",
+      "palette": 185,
+      "colours": {}
+    },
+    {
+      "file": "visuals/en-c700-ammiana.png",
+      "digest": "5525f2b9fd6a07419e4c7dfab7f68470a1a5d5a2324def75fad38029ba3b7538",
+      "palette": 1320,
+      "colours": {}
+    },
+    {
+      "file": "visuals/en-c700-torcello-port.png",
+      "digest": "f9f54f2a32da56dcdb2d4324c914efb6b62603a2226eb99e9ab9a3c8fa8ce652",
+      "palette": 1086,
+      "colours": {
+        "#8e8273": 1051,
+        "#ba9465": 439
+      }
+    },
+    {
+      "file": "visuals/en-c700-torcello.png",
+      "digest": "6377290e3f4cc96893fe9fabfd01e0d93cdc0cac69832fe0d92755b7370e4598",
+      "palette": 1017,
+      "colours": {
+        "#bd8270": 6832,
+        "#ded0ab": 685
+      }
+    },
+    {
+      "file": "visuals/it-c700-torcello-port.png",
+      "digest": "f94f949d8246dabb1fd4d7ef326810e9d22fac0305567ded8880839ba3d50b18",
+      "palette": 1087,
+      "colours": {
+        "#8e8273": 1048,
+        "#ba9465": 444
+      }
+    }
+  ],
+  "implementationEvidenceSha256": {
+    "candidate-applicability.log": "9d1752b0cf57bba2fb72cf9ef5ec717aa8357e633c4a38ddb734d1ab94a30ca3",
+    "approved-applicability.log": "53b3476f822b5b7c9e50759bcc9c8313c511e0785e2c67850f77e4b300cc9067",
+    "node-tests.log": "83a10977ee8d79004f01d14385168bb2c903bd80f2cd8f1bf99a4ed08eee8865",
+    "lint.log": "2a1db5356444ffa23e04184f035280dd952f08853a1d3041ce397ab33fc4a4ed",
+    "typecheck.log": "ab678e9945145a847fb7836b87b16059b8db5c78bd2a7eb7542f14fb755dbd77",
+    "build.log": "39329da1beff2a79ce65f811d2e59a91e69450de3a1ae91c4976d4d6b3f46df9",
+    "reviewed-sources.sha256": "f102a114cd6c1f6c64fedcc2b0cbd9d418a4143cb43631e9ed9c80dc875c6973",
+    "verify.mjs": "fc3e5eb89e314fffc1656f6274419a22981d9fbd9a9328a1364e9d8684d5a5e2",
+    "01-schematic-scenes.patch": "71ec0c123d29399535b6529604796a8262bb2c37c30d97a3f45bc5f5263a3096",
+    "02-comparison-cameras.patch": "558d3d96e9c6baa03135ba71318458c723c16d4c3bc1a93a5f33f33b8c937ad9"
+  },
+  "candidateEvidenceSha256": {
+    "northern-lagoon-c700-c840.patch": "974a6d268908fcf715aab8d5aa99d373fbc57f8bd923be85c46b828b3ff59f41",
+    "source-receipt.json": "195e7fdf73535039385d03724c04897438330e8a04d840cdd61ac6ce705c4468",
+    "browser-receipt.json": "5562a6ad70d04adf8b86ff03f58e21b98acf244db55bd318156ab9ac0496516d"
+  },
+  "auditedBuildOutputSha256": "827e9dbdc9dfe1f9f169f7a7bbbbe2dc3c6b9b745b74a357d6db1bb28db4c691",
+  "signature": {
+    "reviewer": "Independent atlas review · Northern lagoon c. 700 and c. 840",
+    "date": "2026-11-24",
+    "method": "Independent evidence, bilingual copy, retained image, pinned patch replay and production export review",
+    "algorithm": "SHA-256 of UTF-8 JSON.stringify of the ordered record without signature",
+    "payloadSha256": "5022a583260ad962e02d217c95fa86a0a67ad6dd5c2a87dd2850f1cc0e07ccc1"
+  }
+}

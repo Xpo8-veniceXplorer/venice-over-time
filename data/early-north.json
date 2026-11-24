@@ -211,6 +211,44 @@
       "url": "https://www.openstreetmap.org/way/175718783",
       "rights": "© OpenStreetMap contributors. The adapted modern outline is distributed in this packet under ODbL 1.0.",
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "torcello-scavata-quay": {
+      "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 55–60",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Excavation report cited for the stone quay, reused brick and clay, and relative phase order.",
+        "it": "Relazione di scavo citata per il molo in pietra, i laterizi di reimpiego, l’argilla e la successione delle fasi."
+      }
+    },
+    "torcello-scavata-church-sequence": {
+      "title": "Calaon, Torcello Scavata 2 (2014), § 2.1.2, pp. 36–37",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": {
+        "en": "Excavation synthesis cited for the early basilica and baptistery sequence.",
+        "it": "Sintesi degli scavi citata per la successione delle prime fasi della basilica e del battistero."
+      }
+    },
+    "osm-torcello-baptistery": {
+      "title": "OpenStreetMap, Battistero di San Giovanni (way 1563057420)",
+      "url": "https://www.openstreetmap.org/way/1563057420",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern location reference.",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "ammiana-excavations-preview": {
+      "title": "Gelichi and Moine (eds.), Isole fortunate? (2012), open publisher preview, pp. 9–11",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+      "rights": {
+        "en": "Excavation publication preview consulted for the islet and the research history.",
+        "it": "Anteprima della pubblicazione di scavo consultata per l’ubicazione dell’isolotto e la storia delle ricerche."
+      }
+    },
+    "ammiana-castratium-gelichi": {
+      "title": "Gelichi, Castles on the Water? (2016), pp. 267–268",
+      "url": "https://iris.unive.it/handle/10278/3677671",
+      "rights": {
+        "en": "Excavation reassessment cited for funerary activity, the gap in known occupation levels and the reassigned walls.",
+        "it": "Rilettura degli scavi citata per l’uso funerario, la lacuna nei livelli di frequentazione noti e la nuova attribuzione delle murature."
+      }
     }
   },
   "features": [
@@ -743,8 +781,8 @@
           "it": "Altino · Sito dell’antica chiesa episcopale"
         },
         "note": {
-          "en": "The excavators place dismantling by the mid-seventh century. The marker gives the approximate former site of the church.",
-          "it": "Gli scavatori collocano la spoliazione entro la metà del VII secolo. Il simbolo indica la posizione approssimativa dell’antica chiesa."
+          "en": "Excavators report stripping trenches for the walls near Via Sant’Eliodoro and propose dismantling in the first half of the seventh century. The proposal partly relies on the disputed link with the 639 inscription. Dating work on the associated burials continues. The ground marker locates the former hall approximately. The date refers to this building.",
+          "it": "Gli scavatori segnalano fosse di spoliazione delle murature presso via Sant’Eliodoro e propongono uno smantellamento nella prima metà del VII secolo. La proposta si basa in parte sul collegamento discusso con l’epigrafe del 639. La datazione delle sepolture associate è ancora in corso. Il simbolo a terra indica approssimativamente il sito dell’antica aula. La datazione riguarda questo edificio."
         },
         "grades": {
           "position": "C",
@@ -756,8 +794,7 @@
         },
         "sourceIds": [
           "altinum-late-church",
-          "osm-altino",
-          "calaon-2019"
+          "osm-altino"
         ],
         "site": "altinum"
       }
@@ -872,8 +909,7 @@
       "properties": {
         "id": "torcello-port-bank",
         "eras": [
-          "c540",
-          "c700"
+          "c540"
         ],
         "kind": "block",
         "height": 0,
@@ -901,6 +937,56 @@
           "osm-torcello"
         ],
         "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41962167, 45.498652],
+            [12.41960478, 45.49868063],
+            [12.419564, 45.49869249],
+            [12.41952322, 45.49868063],
+            [12.41950633, 45.498652],
+            [12.41952322, 45.49862337],
+            [12.419564, 45.49861151],
+            [12.41960478, 45.49862337],
+            [12.41962167, 45.498652]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-port-bank-evidence",
+        "eras": [
+          "c700"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Earlier quay evidence",
+          "it": "Torcello · Testimonianze del molo precedente"
+        },
+        "note": {
+          "en": "Area 5000 excavations found a quay built of reused marly limestone on imported compact clay. Deposits from the later warehouse with reused-brick foundations run into the second half of the seventh century. The small grey marker gives an approximate find location. The quay’s full course and its condition around 700 remain unresolved.",
+          "it": "Nell’Area 5000 gli scavi hanno individuato un molo in calcare marnoso di reimpiego su argilla compatta di riporto. I depositi d’uso del successivo magazzino, con fondazioni in laterizi di reimpiego, arrivano alla seconda metà del VII secolo. Il piccolo simbolo grigio indica l’area approssimativa dei rinvenimenti. Restano incerti l’intero tracciato del molo e il suo stato intorno al 700."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "D"
+        },
+        "sourceIds": [
+          "torcello-scavata-quay",
+          "calaon-2019",
+          "osm-torcello"
+        ],
+        "site": "torcello",
+        "surfaceColour": "#8e8273"
       }
     },
     {
@@ -963,69 +1049,138 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "MultiPolygon",
+        "type": "Polygon",
         "coordinates": [
           [
-            [
-              [12.419157, 45.498694],
-              [12.419125, 45.498645],
-              [12.419229, 45.49861],
-              [12.419262, 45.498659],
-              [12.419157, 45.498694]
-            ]
-          ],
-          [
-            [
-              [12.419324, 45.49864],
-              [12.419291, 45.498591],
-              [12.419396, 45.498556],
-              [12.419429, 45.498605],
-              [12.419324, 45.49864]
-            ]
-          ],
-          [
-            [
-              [12.419491, 45.498586],
-              [12.419458, 45.498537],
-              [12.419563, 45.498502],
-              [12.419595, 45.498551],
-              [12.419491, 45.498586]
-            ]
+            [12.4194838, 45.49856108],
+            [12.41955349, 45.49853827],
+            [12.4195692, 45.49856192],
+            [12.41949951, 45.49858473],
+            [12.4194838, 45.49856108]
           ]
         ]
       },
       "properties": {
         "id": "torcello-canal-timber-houses",
         "eras": [
-          "c700",
           "c840"
         ],
         "kind": "block",
-        "height": 4,
+        "height": 0,
         "label": {
-          "en": "Torcello · Early medieval canal houses",
-          "it": "Torcello · Case altomedievali sul canale"
+          "en": "Torcello · Canal house floor",
+          "it": "Torcello · Piano di una casa sul canale"
         },
         "note": {
-          "en": "Post-built houses followed the warehouse phase. Around 700 the transition may still have been under way, and activities could have overlapped in nearby areas. One later excavated house was slightly under 3 m across. The wider displayed row gives an inferred number, layout and height.",
-          "it": "Case su pali seguirono la fase del magazzino. Intorno al 700 il passaggio poteva essere ancora in corso e le attività potevano sovrapporsi in zone vicine. Una delle abitazioni più tarde rinvenute era larga poco meno di 3 m. La fila più ampia rappresentata propone un numero, una disposizione e un’altezza ipotetici."
+          "en": "In Area 5000, the best-preserved house had earthfast timber posts, a beaten-clay floor and a hearth. The Italian report dates it to the eighth–ninth centuries, and the English translation gives the seventh–ninth. Its short side was just under 3 m. The diagram uses 2.9 m for that side, an illustrative 6 m length and an approximate position near the excavation. Wall height and roof remain unresolved.",
+          "it": "Nell’Area 5000 la casa meglio conservata aveva pali lignei infissi nel terreno, un battuto d’argilla e un focolare. La relazione italiana la data all’VIII–IX secolo e la traduzione inglese al VII–IX. Il lato corto misurava poco meno di 3 m. Lo schema usa 2,9 m per quel lato, una lunghezza indicativa di 6 m e una posizione approssimativa presso lo scavo. Altezza delle pareti e copertura restano incerte."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
-          "roof": "C",
+          "height": "D",
+          "roof": "D",
           "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
           "torcello-scavata-area-5000",
           "calaon-2019",
-          "calaon-2021",
-          "torcello-warehouse-context",
           "osm-torcello"
         ],
-        "site": "torcello"
+        "site": "torcello",
+        "surfaceColour": "#a0774e"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41948082, 45.4985566],
+            [12.41955051, 45.49853378],
+            [12.41957218, 45.4985664],
+            [12.41950249, 45.49858922],
+            [12.41948082, 45.4985566]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-canal-housing-evidence",
+        "eras": [
+          "c700"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Early timber housing evidence",
+          "it": "Torcello · Testimonianze delle prime abitazioni lignee"
+        },
+        "note": {
+          "en": "Postholes cut the stripped warehouse remains. Reused bricks wedged posts in place, and clay layers underlay domestic surfaces. The order is clear in the trench. Around 700 the transition may still have been under way. The small clay-coloured marker indicates the vicinity of that sequence. The early house’s footprint is unresolved.",
+          "it": "Le buche di palo tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali e strati d’argilla sostenevano i piani d’uso domestici. Nello scavo la successione è chiara. Intorno al 700 il passaggio poteva essere ancora in corso. Il piccolo simbolo color argilla indica i dintorni di questa sequenza. La pianta della prima casa resta incerta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "D"
+        },
+        "sourceIds": [
+          "torcello-scavata-area-5000",
+          "calaon-2019",
+          "osm-torcello"
+        ],
+        "site": "torcello",
+        "surfaceColour": "#ba9465"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41951795, 45.49856033],
+            [12.41953072, 45.49855615],
+            [12.41953505, 45.49856267],
+            [12.41952228, 45.49856685],
+            [12.41951795, 45.49856033]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-canal-house-hearth",
+        "eras": [
+          "c840"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · Canal house hearth",
+          "it": "Torcello · Focolare della casa sul canale"
+        },
+        "note": {
+          "en": "The hearth was approximately central on the clay floor. It used reused stone and brick fragments and burnt clay. The excavation report gives one side as 1.1 m. The other side, orientation and exact position within this schematic plan are illustrative.",
+          "it": "Il focolare era in posizione pressoché centrale sul battuto d’argilla. Era composto da frammenti di pietra e laterizi di reimpiego e argilla bruciata. La relazione di scavo indica un lato di 1,1 m. L’altro lato, l’orientamento e la posizione esatta in questa pianta schematica sono indicativi."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-scavata-area-5000"
+        ],
+        "site": "torcello",
+        "surfaceColour": "#784737",
+        "surfaceDetail": true
       }
     },
     {
@@ -1048,21 +1203,21 @@
           "c700",
           "c840"
         ],
-        "kind": "building",
-        "height": 8,
+        "kind": "block",
+        "height": 0,
         "label": {
-          "en": "Torcello · Early episcopal church",
-          "it": "Torcello · Prima chiesa episcopale"
+          "en": "Torcello · Early episcopal church floor",
+          "it": "Torcello · Pavimento della prima chiesa episcopale"
         },
         "note": {
-          "en": "A smaller early basilica is inferred within the later church site. Lazzarini and Pertusi read the inscription as a local foundation in 639, Cessi proposed reuse from Cittanova, and Gelichi questioned its origin and authenticity. The same schematic core is used around 840 while later ninth-century alterations remain unresolved.",
-          "it": "Si ipotizza una basilica più piccola nell’area della chiesa successiva. Lazzarini e Pertusi lessero l’iscrizione come prova di una fondazione locale nel 639, Cessi propose un reimpiego da Cittanova e Gelichi ne mise in dubbio l’origine e l’autenticità. Si mantiene lo stesso nucleo schematico intorno all’840 e restano incerte le modifiche della seconda parte del IX secolo."
+          "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a schematic 31 × 17 m envelope. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi read the 639 inscription as a local foundation. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
+          "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro schematico di 31 × 17 m. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi lessero l’epigrafe del 639 come attestazione di una fondazione locale. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
         },
         "grades": {
           "position": "C",
-          "footprint": "C",
-          "height": "C",
-          "roof": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
           "appearance": "C",
           "date": "C"
         },
@@ -1070,10 +1225,11 @@
           "torcello-inscription-readings",
           "gelichi-2010",
           "torcello-cathedral-phases",
-          "lorenzoni-1992",
+          "torcello-scavata-church-sequence",
           "osm-torcello"
         ],
-        "site": "torcello"
+        "site": "torcello",
+        "surfaceColour": "#bd8270"
       }
     },
     {
@@ -1097,8 +1253,6 @@
       "properties": {
         "id": "torcello-baptistery",
         "eras": [
-          "c700",
-          "c840",
           "c1200",
           "c1346"
         ],
@@ -1126,6 +1280,58 @@
           "osm-torcello"
         ],
         "site": "torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.41901, 45.498471],
+            [12.418976, 45.498494],
+            [12.418929, 45.498494],
+            [12.418896, 45.498471],
+            [12.418896, 45.498438],
+            [12.418929, 45.498414],
+            [12.418976, 45.498414],
+            [12.41901, 45.498438],
+            [12.41901, 45.498471]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "torcello-baptistery-first",
+        "eras": [
+          "c700",
+          "c840"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Torcello · First baptistery site",
+          "it": "Torcello · Sito del primo battistero"
+        },
+        "note": {
+          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon marks their vicinity and represents one proposed exterior form. Exact early corners, dimensions and roof are unresolved.",
+          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono ne indica i dintorni e rappresenta una delle forme esterne proposte. Vertici, dimensioni e copertura della prima fase restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "torcello-scavata-church-sequence",
+          "torcello-cathedral-phases",
+          "gelichi-2010",
+          "osm-torcello-baptistery"
+        ],
+        "site": "torcello",
+        "surfaceColour": "#ded0ab"
       }
     },
     {
@@ -1481,19 +1687,22 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.461445, 45.503458],
-            [12.461445, 45.503242],
-            [12.461855, 45.503242],
-            [12.461855, 45.503458],
-            [12.461445, 45.503458]
+            [12.46175972, 45.50336],
+            [12.46173344, 45.50340454],
+            [12.46167, 45.50342299],
+            [12.46160656, 45.50340454],
+            [12.46158028, 45.50336],
+            [12.46160656, 45.50331546],
+            [12.46167, 45.50329701],
+            [12.46173344, 45.50331546],
+            [12.46175972, 45.50336]
           ]
         ]
       },
       "properties": {
         "id": "ammiana-cemetery",
         "eras": [
-          "c700",
-          "c840"
+          "c700"
         ],
         "kind": "block",
         "height": 0,
@@ -1502,8 +1711,8 @@
           "it": "San Lorenzo di Ammiana · Sepolture altomedievali"
         },
         "note": {
-          "en": "Burials followed the late antique phase. The broad published chronology can include both editions. The pad gives the islet location. Church or fortification plans are unresolved for these dates.",
-          "it": "Le sepolture seguirono la fase tardoantica. L’ampia cronologia pubblicata può comprendere entrambe le edizioni. Il riquadro localizza l’isolotto. Piante di chiese o fortificazioni restano incerte per queste date."
+          "en": "Burials followed late antique occupation. Gelichi reports a gap in known occupation levels from the seventh century until the tenth century. Individual burial dates around 700 remain unresolved. The marker locates the islet. The excavated church fabric is assigned to after 1000, and walls once attributed to a Byzantine fortification have been reassigned to later phases.",
+          "it": "Le sepolture seguirono la frequentazione tardoantica. Gelichi segnala una lacuna nei livelli di frequentazione noti dal VII al X secolo. La datazione delle singole tombe intorno al 700 resta incerta. Il simbolo localizza l’isolotto. Le strutture ecclesiastiche messe in luce sono attribuite a dopo il Mille e le murature un tempo assegnate a una fortificazione bizantina sono state ricondotte a fasi più tarde."
         },
         "grades": {
           "position": "C",
@@ -1511,12 +1720,12 @@
           "height": "D",
           "roof": "D",
           "appearance": "D",
-          "date": "C"
+          "date": "D"
         },
         "sourceIds": [
-          "ammiana-excavations",
+          "ammiana-excavations-preview",
           "gelichi-2010",
-          "ammiana-motta",
+          "ammiana-castratium-gelichi",
           "ammiana-wikidata"
         ],
         "site": "san-lorenzo-di-ammiana"

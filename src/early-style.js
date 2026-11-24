@@ -131,7 +131,7 @@ export function earlyStyle(eraId, {
   }
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const naturalSiteColor = ['case', hasVolume, ['get', 'wall_colour'],
-    siteMarker, 'rgba(121, 94, 80, 0.16)',
+    siteMarker, ['coalesce', ['get', 'surfaceColour'], 'rgba(121, 94, 80, 0.16)'],
     ['match', ['get', 'kind'], 'water', channelColor, 'marsh', marshColor, landColor]]
   const gradeProperty = grade + '_grade'
   /** @type {import('maplibre-gl').ExpressionSpecification} */
@@ -142,7 +142,8 @@ export function earlyStyle(eraId, {
     filter: ['==', ['geometry-type'], 'Polygon'],
     layout: {
       // Dated waterways cut local ground. Site evidence and structures sit above both.
-      'fill-sort-key': ['case', hasVolume, 3, siteMarker, 2, ['==', ['get', 'kind'], 'water'], 1, 0],
+      'fill-sort-key': ['case', hasVolume, 3, ['boolean', ['get', 'surfaceDetail'], false], 2.5,
+        siteMarker, 2, ['==', ['get', 'kind'], 'water'], 1, 0],
     },
     paint: {
       'fill-color': siteColor,

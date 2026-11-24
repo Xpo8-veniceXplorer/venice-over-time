@@ -4,6 +4,8 @@ import test from 'node:test'
 import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyDorsoduroRoofs } from '../src/early-reconstruction.js'
+import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 
 const { features, sources, modernAnchors } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
@@ -212,4 +214,27 @@ test('reclamation, construction and storage features use the correct edition', (
   assert.ok(get('frari-gothic-works').properties.height > get('frari-older-church').properties.height)
   assert.equal(get('misericordia-marsh').properties.kind, 'marsh')
   assert.equal(get('misericordia-land').properties.kind, 'land')
+})
+
+test('the two representative San Gregorio roofs follow the c. 1346 house eaves in both detail levels', () => {
+  const heights = new Map([
+    ['medieval-san-gregorio-canal-house', [5.2, 6.9]],
+    ['medieval-san-gregorio-low-house', [3.3, 4.8]],
+  ])
+  assert.equal(earlyDorsoduroRoofs(earlySiteFeatures('c1200').features).length, 0)
+  const roofs = earlyDorsoduroRoofs(earlySiteFeatures('c1346').features)
+  assert.deepEqual(new Set(roofs.map(roof => roof.id)), new Set(heights.keys()))
+  for (const roof of roofs) {
+    const [eaves, ridge] = heights.get(roof.id)
+    for (const overview of [false, true]) {
+      const mesh = roof.build(overview)
+      const bounds = new Box3().setFromObject(mesh)
+      assert.ok(Math.abs(bounds.min.z - eaves) < 0.001)
+      assert.ok(Math.abs(bounds.max.z - ridge) < 0.001)
+      for (const part of mesh.children) {
+        part.geometry.dispose()
+        part.material.dispose()
+      }
+    }
+  }
 })
