@@ -1,6 +1,7 @@
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
+import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { domesticFacadeFor } from './domestic-facades.js'
@@ -127,6 +128,7 @@ function rightBankFrontageSection({ name, facade, roof }, locale) {
     </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}</ul></details>`
 }
 
+const sanSimeonEdition = evidenceEditionIds.indexOf('1913')
 const bragoraEdition = evidenceEditionIds.indexOf('1913')
 const bragoraAutochrome = {
   title: {
@@ -315,7 +317,19 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const inferredFacade = domestic?.facade
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
-  if (eraId === '1913' && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
+  const sanSimeon = eraId === '1913' && featureId === 'ordinary-building' &&
+    properties.tier === 'wall' && properties.base === 0 &&
+    properties.first <= sanSimeonEdition && properties.last >= sanSimeonEdition
+    ? sanSimeonWalls.get(properties.building_id) : undefined
+  if (sanSimeon) {
+    const grades = { B: t.grades[1], C: t.grades[2], D: locale === 'it' ? 'Da verificare' : 'Unresolved' }
+    appearance = `<details data-san-simeon-1913-evidence><summary>${locale === 'it' ? 'Autocromie dell’ottobre 1912' : 'October 1912 autochromes'}</summary>
+      <dl class="attribute-grades">${sanSimeon.findings.map(({ label, grade, note }) =>
+        `<div><dt>${h(label[locale])}</dt><dd><details>
+          <summary>${h(grade)} · ${h(grades[grade])}</summary>
+          <p>${h(note[locale])}</p></details></dd></div>`).join('')}</dl>
+      <h3>${h(t.sources)}</h3><ul>${sanSimeonPlates.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+  } else if (eraId === '1913' && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
       properties.first <= bragoraEdition && properties.last >= bragoraEdition &&
       properties.building_id === 'osm-19269730-85198f5bbbd31cdc') {
     appearance = bragoraFrontageSection(locale)
@@ -400,7 +414,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const modelHeight = properties.wall_height
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
-  return `<h3>${h(f.form[locale])}</h3>
+  return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
     <p>${h(genericMeasured ? t.measured : f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
