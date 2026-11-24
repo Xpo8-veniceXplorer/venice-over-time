@@ -200,11 +200,15 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
+  const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&
+    earlySiteRecord('altinum-campo-rialto-late', era.id, state.reading)
+  const campoRialtoLink = campoRialto540
+    ? `<button class="notes" data-review-feature="altinum-campo-rialto-late">${h(campoRialto540.properties.label[locale])}</button>` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `${arcades}<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}`}
-    ${campoRialtoNote}
+    ${campoRialtoNote}${campoRialtoLink}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
     ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
@@ -239,7 +243,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const arcade = eraId === 'c1200' ? arcadeRecord(id) : undefined
   const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
     if (arcade) return true
-    if (field === 'wall' || field === 'colour') return true
+    if (['wall', 'colour', 'foundation', 'foundationColour', 'floor'].includes(field)) return true
     // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
     if (field === 'roof') return eraId === 'c840' || id === 'ducal-basilica' || 'roofRise' in f
     if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')

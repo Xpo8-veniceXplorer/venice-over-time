@@ -135,8 +135,8 @@ test('the Altinum roof label and site record identify the illustration in both l
   const appearance = appearanceFor('c540', id)
   const { url } = periodAppearanceSources['altinum-survey-flanged-tiles'] ?? {}
   for (const [locale, label, illustration] of [
-    ['en', 'Roman flanged roof tiles (tegulae) · C · Inferred', /published excavation account leaves the hall’s exterior covering unresolved.*illustrates/],
-    ['it', 'Tegole romane ad alette (tegulae) · C · Inferito', /resoconto di scavo lascia incerto il manto di copertura.*ricostruzione illustrativa/],
+    ['en', 'Roman flanged roof tiles (tegulae) · C · Inferred', /original roof covering remain unknown.*terracotta finish are illustrative/],
+    ['it', 'Tegole romane ad alette (tegulae) · C · Inferito', /manto originario restano ignoti.*finitura in terracotta sono indicativi/],
   ]) {
     const material = appearanceSection(appearance, locale, ['roof'])
     const record = earlyFeatureCard(id, 'c540', 'forlati', locale)
@@ -165,5 +165,23 @@ test('Accademia shows dated bridge materials and keeps the colour swatch inferre
       assert.ok(swatch.includes(ironPhase ? '#555b59' : '#8a684b'), era)
       if (ironPhase) assert.ok(swatch.includes(coating), era)
     }
+  }
+})
+
+test('the Altinum card confines observed trachyte to the foundation and presents unknown floor and walls', () => {
+  const id = 'altinum-episcopal-church'
+  for (const [locale, foundation, colour, floor, wall, unknown, observed, schematic] of [
+    ['en', 'Southwest foundation material', 'Foundation display colour', 'Hall floor material', 'Wall material', 'Unknown material · D', 'Observed', /4 m corner patch and 0\.45 m display band are schematic/],
+    ['it', 'Materiale della fondazione sud-occidentale', 'Tinta illustrativa della fondazione', 'Materiale del pavimento dell’aula', 'Materiale dei muri', 'Materiale ignoto · D', 'Osservato', /riquadro di 4 m e la fascia di 0,45 m sono schematici/],
+  ]) {
+    const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
+    assert.match(row(markup, foundation), /trachyt|trachit/)
+    assert.ok(row(markup, foundation).includes(' · A · ' + observed))
+    assert.match(row(markup, foundation), schematic)
+    assert.equal((markup.match(/ · A · /g) ?? []).length, 1)
+    assert.match(row(markup, colour), /#645f59.* · C · /)
+    assert.ok(row(markup, wall).includes(unknown))
+    assert.ok(row(markup, floor).includes(unknown))
+    assert.match(row(markup, floor), /3001060\.htm/)
   }
 })

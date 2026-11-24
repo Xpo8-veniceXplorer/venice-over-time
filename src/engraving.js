@@ -30,14 +30,15 @@ function landmarkFinish(material, eraId, id) {
   const materialId = {
     wood: 'timber', iron: 'iron', lead: 'lead', bronze: 'patinated-bronze',
     brick: exact.includes('wall') && wall.endsWith('-brick') ? wall : brick,
-    wall, roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
+    wall, foundation: appearance.foundation?.value, roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
   }[part]
   const finish = periodMaterials[materialId]
   if (!finish) return
   const useWallColour = exact.includes('colour') && materialId === wall &&
     (['wall', 'stone', 'brick', 'wood'].includes(part) || (part === 'trim' && stoneWall))
   const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
-  material.color.set(surfaceColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
+  const memberColour = part === 'foundation' ? appearance.foundationColour?.value : undefined
+  material.color.set(surfaceColour ?? memberColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
   material.roughness = finish.roughness
   material.metalness = finish.metalness
 }
@@ -47,7 +48,7 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
   const material = mesh.material
   if (gradeFor) {
     material.vertexColors = false
-    material.color.set(gradeColors[gradeFor(id)])
+    material.color.set(gradeColors[gradeFor(id, material.name.replace('landmark-', ''))])
     return
   }
   landmarkFinish(material, eraId, id)
@@ -102,7 +103,7 @@ function extrusionBeforeRoof(feature, hit, localToMercator) {
 
 /**
  * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
- * @param {((id: string) => keyof typeof gradeColors) | undefined} gradeFor
+ * @param {((id: string, tone: string) => keyof typeof gradeColors) | undefined} gradeFor
  * @param {string} eraId
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
  * @returns {import('maplibre-gl').CustomLayerInterface & {

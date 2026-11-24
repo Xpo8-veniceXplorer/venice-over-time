@@ -163,7 +163,8 @@ export function earlyStyle(eraId, {
     : hasVolume
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
-    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion],
+    // The hall's base, walls and roof share one pickable landmark mesh.
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion, ['!=', ['get', 'id'], 'altinum-episcopal-church']],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'height'], 0],
