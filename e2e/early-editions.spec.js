@@ -93,6 +93,18 @@ async function expectTorcelloRecord(page) {
 
 for (const [locale, t] of Object.entries(locales)) {
   test.describe(locale, () => {
+    test('picks the Zattere marker from the saved Dorsoduro boundary with Places visible', async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 })
+      const camera = '12.32894,45.43169,16.40,52.0,305.0'
+      await page.goto(`${t.path}?view=3d&era=c1346&place=piazza-san-marco&cam=${camera}`)
+      await expectScene(page)
+      await expectCamera(page, camera)
+      await expect(page.locator('#places')).toBeVisible()
+      await page.mouse.click(137, 428)
+      await expect(page.locator('dialog[open] [data-early-feature]')).toHaveValue('medieval-zattere-timber-yard')
+      await expectCamera(page, camera)
+    })
+
     test('selects all fourteen dates and keeps late city assets out of the six early scenes', async ({ page }) => {
       test.setTimeout(120_000)
       const lateAssets = []
