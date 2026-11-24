@@ -10,7 +10,10 @@ export function applyReviewStyle(style, eraId, grade) {
   const buildingColor = gradeColors[evidenceGrade(eraId, 'ordinary-building', grade)]
   const volumeColors = Object.fromEntries(inspectedBuildingIds(eraId).map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
   const waterColor = gradeColors[evidenceGrade(eraId, 'modern-water', grade)]
-  const revisionColors = revisionIds(eraId).flatMap(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]])
+  const revisionColors = revisionIds(eraId).flatMap(id => {
+    const revisionGrade = evidenceGrade(eraId, id, grade)
+    return [id, revisionGrade === 'N' ? '#dedcd4' : gradeColors[revisionGrade]]
+  })
   const domestic = grade === 'appearance' ? domesticIdsFor(eraId) : []
   const revisionColor = revisionColors.length
     ? ['match', ['get', 'id'], ...revisionColors, gradeColors.D] : gradeColors.D

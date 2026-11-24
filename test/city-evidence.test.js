@@ -385,3 +385,22 @@ test('the published building packets cover the current mandatory IDs', () => {
     assert.ok(ordinary.every(([id]) => !mandatory.includes(id)), eraId + '/' + area)
   }
 })
+
+test('the 1500 Redentore locator and place notes share bilingual evidence', () => {
+  const id = 'redentore-pre-church-site'
+  assert.deepEqual(evidenceEditionIds.filter(era => revisionIds(era).includes(id)), ['1500'])
+  const record = featureEvidence('1500', id)
+  assert.deepEqual(Object.values(record.attributes).map(attr => attr.grade), ['B', 'D', 'D', 'D', 'D', 'B'])
+  for (const [locale, chronology] of [
+    ['en', /Santa Maria degli Angeli.*1530s and 1540s.*1577.*entrance of the later church/],
+    ['it', /Santa Maria degli Angeli.*anni Trenta e Quaranta.*1577.*ingresso della chiesa palladiana/],
+  ]) {
+    const card = featureCard('1500', id, locale)
+    assert.match(card, chronology)
+    assert.match(card, /1949\.565/)
+    assert.match(card, /24543/)
+    assert.match(card, /154856677\/history\/12/)
+    assert.match(reconstructionNotes('1500', 'il-redentore', locale).place, chronology)
+    assert.match(reconstructionNotes('c1729', 'il-redentore', locale).place, /1592/)
+  }
+})

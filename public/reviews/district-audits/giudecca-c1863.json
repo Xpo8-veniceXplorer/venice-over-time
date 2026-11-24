@@ -1,0 +1,54 @@
+{
+  "area": "giudecca",
+  "edition": "c1863",
+  "status": "corrections-required",
+  "reviewer": "Independent Giudecca c. 1863 scene reviewer",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Four approximate ground selections show the western San Biagio bank, the pre-mill compound and its court, the Convertite quay group and a study window in the existing offshore water. Six modern building forms are omitted in c. 1863. Three independent alignment checks east of the controls differ by 10–33 m. The west tip and offshore window have no independent accuracy estimate. The exact bank, survey date, historic deposits and tidal conditions remain uncertain. The district review remains open.",
+    "it": "Quattro selezioni planimetriche approssimative mostrano la riva occidentale di San Biagio, il complesso precedente al mulino con il suo cortile, il gruppo edilizio sulla riva delle Convertite e un’area di confronto nello specchio d’acqua al largo già rappresentato. Nell’edizione del 1863 circa sono omessi sei volumi di edifici moderni. Tre verifiche indipendenti a est dei punti di allineamento danno scarti di 10–33 m. Per l’estremità occidentale e l’area al largo manca una stima indipendente della precisione. Restano incerti il tracciato esatto della riva, la data del rilievo, gli eventuali depositi storici e le condizioni di marea. La revisione della Giudecca rimane aperta."
+  },
+  "scope": "Independent review of the four western Giudecca plan selections and six whole-proxy omissions in the normal c. 1863 scene.",
+  "scopeDisposition": "approved-for-normal-scene-import",
+  "base": "db8ee72df25832d9a7b70fef04acae326174f283",
+  "importSHA256": "80b15fed43b9423c1a6c093b9da041f10120a587c1044febe192eaf5860c7d3f",
+  "inventoryComplete": false,
+  "ordinaryPopulation": 363,
+  "ordinarySampleSize": 30,
+  "mandatoryCount": 11,
+  "normalSceneIds": [
+    "giudecca-c1863-convertite-front",
+    "giudecca-c1863-offshore-water",
+    "giudecca-c1863-san-biagio-front",
+    "giudecca-c1863-san-biagio-shore"
+  ],
+  "omittedStockIds": [
+    "osm-1388412270-3b704c30d0ab6fcd",
+    "osm-20804210-9012c7bd7c0d2a73",
+    "osm-20804210-a687bdcaea51c0fb",
+    "osm-20804210-f6726d0537930a01",
+    "osm-23758100-535fa3d713d19b41",
+    "osm-490573610-fea7bc36539bd441"
+  ],
+  "registration": {
+    "cityChecks": 16,
+    "cityMedianMeters": 26.67,
+    "cityNearestRankP90Meters": 91.58,
+    "localTranslationEastNorthMeters": [
+      -45.75,
+      -11.79
+    ],
+    "heldOutChecksMeters": {
+      "ponte-picolo": 17.47,
+      "ponte-longo": 10.26,
+      "ponte-de-la-croce": 32.78
+    },
+    "allHeldOutEastOfFitAnchors": true,
+    "westernTipIndependentErrorBound": null
+  },
+  "sources": [
+    "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "https://www.loc.gov/item/2001620482/",
+    "https://archive.org/details/GV1883-01/page/n74/mode/1up"
+  ]
+}
