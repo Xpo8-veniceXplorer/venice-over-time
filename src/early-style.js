@@ -30,7 +30,7 @@ const siteMarker = ['all', ['!', hasVolume], ['any',
 /** @param {string} property @returns {import('maplibre-gl').ExpressionSpecification} */
 function gradeColor(property) {
   return ['match', ['get', property], 'A', gradeColors.A, 'B', gradeColors.B,
-    'C', gradeColors.C, gradeColors.D]
+    'C', gradeColors.C, 'N', '#dedcd4', gradeColors.D]
 }
 
 /**

@@ -192,3 +192,13 @@ test('excavated material and inferred colour are independently inspectable', () 
   assert.equal(evaluate('c1346', 'material', canal), evaluate('c1346', '', canal))
   assert.equal(evaluate('c1346', 'colour', canal), evaluate('c1346', '', canal))
 })
+
+test('Rivoalto terrain without a roof uses the ungraded fill in roof inspection', () => {
+  const style = earlyStyle('421', { grade: 'roof' })
+  const fields = style.sources['early-landscape'].data.features.find(f => f.properties.id === '421-olivolo-1').properties
+  assert.equal(fields.review_grade, 'N')
+  const fill = style.layers.find(layer => layer.id === 'early-landscape').paint['fill-color']
+  const expr = createExpression(fill, { type: 'color' })
+  assert.equal(expr.result, 'success')
+  assert.equal(expr.value.evaluate({ zoom: 14 }, { properties: fields }).toString(), Color.parse('#dedcd4').toString())
+})

@@ -285,7 +285,7 @@ export function earlyLandscape(eraId, water = 'working') {
       const rivoalto421 = isRivoalto421Terrain(eraId, properties.zone)
       const channelLabel = rivoalto421 && rivoalto421ChannelLabels[properties.zone]
       const olivolo421 = rivoalto421 && properties.zone === 'olivolo'
-      const featureGrades = rivoalto421 ? { ...grades, position: channelLabel ? 'D' : 'C', date: 'D' }
+      const featureGrades = rivoalto421 ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
         type: 'Feature',

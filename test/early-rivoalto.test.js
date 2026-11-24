@@ -20,6 +20,7 @@ test('the 14 Rivoalto and Olivolo cells in 421 have the audited date and positio
     assert.equal(features.length, 14)
     for (const { properties: { id, grades, classification } } of features) {
       assert.equal(grades.date, 'D', id)
+      assert.equal(grades.roof, 'N', id)
       assert.equal(grades.position, channelIds.includes(id) ? 'D' : 'C', id)
       if (channelIds.includes(id)) assert.equal(classification, 'channel')
     }
