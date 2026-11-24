@@ -21,6 +21,17 @@ const postcard = addReference('santa-lucia-postcard-1909', 'Venezia · La Stazio
       'Si vedono sette grandi aperture centrali a tutto sesto tra aperture minori e corpi terminali più alti. La fotografia è obliqua e priva di scala.'),
   })
 
+const photoplan = addReference('santa-lucia-photoplan-1911', 'Rilievo topofotografico della città di Venezia',
+  'Regio Corpo di Aerostieri · Magistrato alle Acque · Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=123301', {
+    record: 'Cesare Tardivo · Venezia, 1911', acquisition: 'inspected',
+    depiction: bi('Balloon photographs taken in 1911', 'Fotografie da pallone aerostatico del 1911'),
+    scale: bi('Original mosaic at 1:2,500', 'Fotomosaico originale in scala 1:2.500'),
+    rights: bi('Conoscere Venezia credits the image to the Comune di Venezia and labels it CC BY-NC-SA 4.0. Reuse terms for the exact scan remain to be confirmed.',
+      'Conoscere Venezia attribuisce l’immagine al Comune di Venezia e la indica come CC BY-NC-SA 4.0. Restano da verificare le condizioni di riutilizzo della scansione esatta.'),
+    limits: bi('Mosaic distortion and relief displacement limit the roof-edge measurement. The wall base and rear footprint remain unresolved.',
+      'Le deformazioni del mosaico e lo spostamento prospettico dovuto all’altezza limitano la misura del bordo di copertura. Restano da accertare il piede della facciata e la sagoma posteriore.'),
+  })
+
 const position = bi(
   'The guide plan locates the passenger building on the Grand Canal, southwest of the Scalzi church. The selectable block marks the terminus farther inland.',
   'La pianta della guida colloca il fabbricato viaggiatori sul Canal Grande, a sud-ovest della chiesa degli Scalzi. Il volume selezionabile indica il capolinea più all’interno.')
@@ -46,9 +57,13 @@ const editions = {
   },
   1913: {
     photographs: [singley, postcard],
+    planSources: [photoplan],
     note: bi(
-      'Baedeker’s 1913 plan locates the passenger building beside the Scalzi church. A view mailed in 1909 supports carrying the low arcaded front and raised end blocks into this edition as an inference. The inland block is a schematic terminus marker.',
-      'La pianta di Baedeker del 1913 colloca il fabbricato viaggiatori accanto alla chiesa degli Scalzi. Una veduta spedita nel 1909 sostiene l’ipotesi che il fronte basso ad arcate e i corpi terminali più alti siano ancora presenti in questa edizione. Il volume interno indica schematicamente il capolinea.'),
+      'The 1911 photoplan shows about 100 m of visible canal-facing frontage southwest of the Scalzi church. A view mailed in 1909 supports the inference that the low arcade and raised end blocks persisted in 1913. The inland block is a schematic terminus marker.',
+      'Il fotopiano del 1911 mostra circa 100 m di fronte visibile sul canale a sud-ovest della chiesa degli Scalzi. Una veduta spedita nel 1909 sostiene l’ipotesi che il fronte basso ad arcate e i corpi terminali più alti fossero ancora presenti nel 1913. Il volume interno indica schematicamente il capolinea.'),
+    footprint: bi(
+      'The aerial view shows the upper edge of the frontage. The wall base, depth of the end blocks and rear footprint still require a locally registered station survey.',
+      'La veduta aerea mostra il margine superiore del fronte. Per il piede della facciata, la profondità dei corpi terminali e la sagoma posteriore serve ancora un rilievo della stazione allineato con riscontri locali.'),
     date: bi(
       'The postcard was mailed on 6 October 1909. Baedeker’s 1913 publication supports the station location. Continuity of the photographed façade details to 1913 remains inferred.',
       'La cartolina fu spedita il 6 ottobre 1909. La pubblicazione di Baedeker del 1913 avvalora la posizione della stazione. La permanenza dei dettagli di facciata fino al 1913 resta ipotetica.'),
@@ -57,11 +72,12 @@ const editions = {
 
 export function santaLuciaFrontageEvidence(eraId, id) {
   if (id !== terminusId || !Object.hasOwn(editions, eraId)) return undefined
-  const { photographs, note, date } = editions[eraId]
-  const sourceIds = [eraId, ...photographs]
+  const { photographs, planSources = [], note, date, footprint: editionFootprint = footprint } = editions[eraId]
+  const positionSources = [eraId, ...planSources]
+  const sourceIds = [...positionSources, ...photographs]
   const attributes = {
-    position: { grade: 'C', sourceIds: [eraId], note: position },
-    footprint: { grade: 'D', sourceIds: [eraId], note: footprint },
+    position: { grade: 'C', sourceIds: positionSources, note: position },
+    footprint: { grade: 'D', sourceIds: positionSources, note: editionFootprint },
     height: { grade: 'D', sourceIds: photographs, note: height },
     roof: { grade: 'D', sourceIds: photographs, note: roof },
     appearance: { grade: 'D', sourceIds: photographs, note: bi(

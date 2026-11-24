@@ -7,21 +7,26 @@ import { santaLuciaFrontageEvidence } from '../src/santa-lucia-frontage-evidence
 const terminus = 'atlas-transport-2'
 const singley = 'santa-lucia-singley-1896'
 const postcard = 'santa-lucia-postcard-1909'
+const photoplan = 'santa-lucia-photoplan-1911'
 const bertoja = 'santa-lucia-bertoja-1866'
 
 test('Santa Lucia uses independent source chains for the c. 1886 and 1913 inferences', () => {
   for (const [edition, photos] of [['c1886', [bertoja, singley]], ['1913', [singley, postcard]]]) {
     const record = featureEvidence(edition, terminus)
     assert.equal(record.state, 'present')
+    const plans = edition === '1913' ? [edition, photoplan] : [edition]
     assert.deepEqual(record.attributes.appearance.sourceIds, photos)
-    assert.deepEqual(record.attributes.date.sourceIds, [edition, ...photos])
-    assert.deepEqual(record.attributes.footprint.sourceIds, [edition])
+    assert.deepEqual(record.attributes.date.sourceIds, [...plans, ...photos])
+    assert.deepEqual(record.attributes.position.sourceIds, plans)
+    assert.deepEqual(record.attributes.footprint.sourceIds, plans)
     assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['C', 'D', 'D', 'D', 'D', 'C'])
   }
   assert.match(evidenceSources[singley].publication.en, /Copyright 1896/)
   assert.match(evidenceSources[singley].depiction.en, /day of exposure is unknown/)
   assert.match(evidenceSources[postcard].publication.en, /6 October 1909/)
   assert.match(evidenceSources[postcard].depiction.it, /termine ultimo/)
+  assert.match(evidenceSources[photoplan].depiction.en, /1911/)
+  assert.match(evidenceSources[photoplan].rights.it, /CC BY-NC-SA 4.0/)
 })
 
 test('the existing terminus feature card gives the local scope and roof limit in both languages', () => {
@@ -39,6 +44,10 @@ test('the existing terminus feature card gives the local scope and roof limit in
     assert.match(it, /2020684170/)
     assert.equal(en.includes('2677200584'), edition === '1913')
     assert.equal(it.includes('2677200584'), edition === '1913')
+    assert.equal(en.includes('about 100 m'), edition === '1913')
+    assert.equal(it.includes('circa 100 m'), edition === '1913')
+    assert.equal(en.includes('https://www.conoscerevenezia.it/?p=123301'), edition === '1913')
+    assert.equal(it.includes('https://www.conoscerevenezia.it/?p=123301'), edition === '1913')
   }
 })
 
