@@ -217,7 +217,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     }, locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
-    if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)
+    if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields, f.id === 'ponte-dell-accademia')
   }
   if (hasGrandCanalMouthView(eraId, f.id)) {
     const { title, notes } = grandCanalMouthAppearance

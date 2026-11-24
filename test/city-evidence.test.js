@@ -45,6 +45,19 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   assert.equal(featureEvidence('1846', 'ponte-dell-accademia').state, 'absent')
   assert.match(featureEvidence('c1863', 'ponte-dell-accademia').form.en, /iron/)
   assert.match(featureEvidence('1997', 'ponte-dell-accademia').form.en, /Wood-clad/)
+  for (const [era, source] of [
+    ['c1863', 'accademia-naya-panorama'],
+    ['c1886', 'accademia-naya-panorama'],
+    ['1913', 'accademia-rijks-photo'],
+  ]) {
+    const { appearance, height } = featureEvidence(era, 'ponte-dell-accademia').attributes
+    assert.equal(appearance.grade, 'B')
+    assert.deepEqual(appearance.sourceIds, [source])
+    assert.equal(height.grade, 'C')
+  }
+  const observation = featureEvidence('1913', 'ponte-dell-accademia').events.find(({ earliest }) => earliest === 1913)
+  assert.equal(observation.status, 'period-depiction')
+  assert.deepEqual(observation.sourceIds, ['1913'])
   assert.match(featureEvidence('1913', 'campanile-di-san-marco').form.en, /1912/)
   const rialto = featureEvidence('c1729', 'ponte-di-rialto')
   assert.deepEqual(rialto.attributes.appearance.sourceIds, ['rialto-canaletto'])

@@ -146,3 +146,24 @@ test('the Altinum roof label and site record identify the illustration in both l
     for (const card of [material, record]) assert.ok(card.includes(`href="${url}"`), locale)
   }
 })
+
+test('Accademia shows dated bridge materials and keeps the colour swatch inferred', () => {
+  const id = 'ponte-dell-accademia'
+  for (const [locale, material, colour, iron, timber, inferred, coating] of [
+    ['en', 'Visible bridge material', 'Bridge colour', 'Iron · B · Depicted', 'Timber · B · Depicted', 'C · Inferred', 'exact colour remain unknown'],
+    ['it', 'Materiale visibile del ponte', 'Colore del ponte', 'Ferro · B · Raffigurato', 'Legno · B · Raffigurato', 'C · Inferito', 'colore esatto restano sconosciuti'],
+  ]) {
+    assert.doesNotMatch(featureCard('1846', id, locale, { id }), section)
+    for (const era of ['c1863', 'c1886', '1913', '1997', 'today']) {
+      const markup = featureCard(era, id, locale, { id }).match(section)?.[1]
+      assert.ok(markup, era)
+      const ironPhase = ['c1863', 'c1886', '1913'].includes(era)
+      assert.ok(row(markup, material)?.includes(ironPhase ? iron : timber), era)
+      assert.ok(row(markup, material)?.includes(periodAppearanceSources['accademia-revellini'].url), era)
+      const swatch = row(markup, colour)
+      assert.ok(swatch?.includes(inferred), era)
+      assert.ok(swatch.includes(ironPhase ? '#555b59' : '#8a684b'), era)
+      if (ironPhase) assert.ok(swatch.includes(coating), era)
+    }
+  }
+})

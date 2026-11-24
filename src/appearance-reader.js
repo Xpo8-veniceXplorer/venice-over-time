@@ -4,6 +4,8 @@ import { escape as h } from './template.js'
 const words = {
   en: {
     title: 'Materials, colour and façade',
+    bridgeTitle: 'Bridge material and colour',
+    bridgeFields: { wall: 'Visible bridge material', colour: 'Bridge colour' },
     fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type' },
     grades: { A: 'Measured', B: 'Depicted', C: 'Inferred', D: 'Placeholder' },
     inferredColour: 'Illustrative colour inferred from period materials and finishes.',
@@ -11,6 +13,8 @@ const words = {
   },
   it: {
     title: 'Materiali, colore e facciata',
+    bridgeTitle: 'Materiale e colore del ponte',
+    bridgeFields: { wall: 'Materiale visibile del ponte', colour: 'Colore del ponte' },
     fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata' },
     grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito', D: 'Segnaposto' },
     inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
@@ -82,13 +86,15 @@ function sourceLinks(ids, locale) {
  * @param {Partial<Appearance>} appearance
  * @param {'en' | 'it'} locale
  * @param {AppearanceField[]} [fields]
+ * @param {boolean} [bridge]
  */
-export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 'roof', 'colour', 'facade']) {
+export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 'roof', 'colour', 'facade'], bridge = false) {
   fields = fields.filter(field => appearance[field])
   if (!fields.length) return ''
   const t = words[locale]
   const language = locale === 'it' ? 1 : 0
-  return `<details data-appearance-evidence><summary>${h(t.title)}</summary>
+  const labels = bridge ? { ...t.fields, ...t.bridgeFields } : t.fields
+  return `<details data-appearance-evidence><summary>${h(bridge ? t.bridgeTitle : t.title)}</summary>
     <dl class="attribute-grades">${fields.map(field => {
       const { value, grade, sourceIds, illustrative, note: evidenceNote } = appearance[field]
       let label = h(value)
@@ -98,7 +104,7 @@ export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 
         label = `<span class="grade-key"><i style="background:${value}" aria-hidden="true"></i>${h(value)}</span>`
       }
       const note = evidenceNote?.[locale] ?? (illustrative ? t.illustrativeFinish : field === 'colour' && grade === 'C' ? t.inferredColour : '')
-      return `<div><dt>${h(t.fields[field])}</dt><dd><details>
+      return `<div><dt>${h(labels[field])}</dt><dd><details>
         <summary>${label} · ${h(grade)} · ${h(t.grades[grade])}</summary>
         ${note ? `<p>${h(note)}</p>` : ''}
         <ul>${sourceLinks(sourceIds, locale)}</ul></details></dd></div>`

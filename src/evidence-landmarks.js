@@ -102,13 +102,14 @@ export const positionSources = Object.fromEntries(places.filter(({ id }) => site
 const placesWithEvidence = new Set([...Object.keys(sites), 'santa-lucia', 'via-garibaldi', 'sacca-fisola', 'giardini-della-biennale'])
 const atlasPrimary = new Map([
   ['https://www.clevelandart.org/art/1949.565', '1500'],
+  ['https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg', '1913'],
 ])
 export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWithEvidence.has(id)).map((place) => [
   place.id,
   place.observations.map((observation) => {
     const base = observation.url.includes('ct001653') ? 'c1729' : observation.url.includes('ct000630') ? 'c1886' : atlasPrimary.get(observation.url)
     const id = `${place.id}-${observation.year}`
-    const sourceId = base && observation.url !== 'https://www.clevelandart.org/art/1949.565'
+    const sourceId = base && !atlasPrimary.has(observation.url)
       ? addReference(id, observation.source, observation.source, observation.url, {
         acquisition: 'atlas', rights: bi('No known reuse restrictions', 'Nessuna restrizione nota al riuso'),
         depiction: base === 'c1729' ? bi('Ughi plan, c. 1729', 'Pianta di Ughi, 1729 circa') : bi('Survey date unknown', 'Data del rilievo ignota'),
