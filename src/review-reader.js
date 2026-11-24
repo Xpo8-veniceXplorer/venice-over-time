@@ -5,6 +5,7 @@ import { domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { bovolo } from './bovolo.js'
+import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
@@ -221,8 +222,35 @@ export function traceCard(eraId, trace, sources, locale) {
       ${giudeccaRoofColourSection(eraId, trace.id, locale)}</div>`
 }
 
+function paradisoCard(locale) {
+  const it = locale === 'it'
+  const plan = it
+    ? 'La particella 723 del foglio Castello II (serie catastale austriaca, 1838–1846) raffigura una sagoma sul rio, a nord-ovest del Ponte del Paradiso. La particella 2692 del 1808 e il civico 5744 aiutano a localizzarla.'
+    : 'Lot 723 on sheet Castello II (Austrian cadastral series, 1838–1846) depicts a canal-side footprint northwest of Ponte del Paradiso. The 1808 parcel 2692 and civic address 5744 help locate it.'
+  const form = it
+    ? 'Nel taccuino del 1849–50 Ruskin annota tre aperture strette e una più larga, tutte del suo secondo ordine. Lo schizzo a fronte di p. 5 mostra la più larga a destra. A p. 65 è disegnata la porta d’acqua a sesto acuto.'
+    : 'In his 1849–50 notebook Ruskin records three narrow openings and a wider one, all of his second order. The sketch facing p. 5 shows the wider one at right. On p. 65 he draws the pointed water door.'
+  const inference = it
+    ? 'Per il 1846 si ipotizza la continuità delle quattro aperture. La loro posizione è approssimativa sul muro dell’atlante, che accorpa più particelle. La porta d’acqua è documentata nella fonte.'
+    : 'The model infers continuity of the four openings back to 1846. Their position is approximate on the atlas wall, which spans several parcels. The water door is documented in the source.'
+  const limits = it
+    ? 'Contrasto e tinte del modello sono indicativi. Restano da verificare le quote e le larghezze, le finiture, la copertura e gli altri prospetti.'
+    : 'Model contrast and colours are illustrative. Opening elevations and widths, finishes, the roof and other elevations remain unverified.'
+  return `<h3>${h(paradisoHouse.title[locale])}</h3>
+    <p class="record-id">1846 / ${h(paradisoHouse.id)} / ${h(paradisoHouse.wallId)}</p>
+    <p><b>B · ${h(words[locale].grades[1])}</b> · ${h(form)} ${h(plan)}</p>
+    <p><b>C · ${h(words[locale].grades[2])}</b> · ${h(inference)}</p>
+    <p><b>D · ${h(words[locale].grades[3])}</b> · ${h(limits)}</p>
+    <p><a href="${h(paradisoLink(locale))}">${it ? 'Veduta 3D del fronte' : '3D view of the frontage'}</a></p>
+    <details><summary>${h(words[locale].sources)}</summary><ul>${paradisoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
 export function featureCard(eraId, featureId, locale, properties = {}) {
   const t = words[locale]
+  if (eraId === paradisoHouse.edition && featureId === 'ordinary-building' &&
+      properties.tier === 'wall' && properties.building_id === paradisoHouse.wallId) {
+    return paradisoCard(locale)
+  }
   if (eraId === '1913' && featureId === 'modern-water' && String(properties.id) === '138999284') {
     const slot = castello1913Inspector.records.find(record => record.modernWaterId === 138999284)
     return traceCard(eraId, slot, castello1913Inspector.sources, locale)
@@ -358,6 +386,8 @@ export function reviewPanel(era, place, places, inspection, locale) {
     ${featureCard(era.id, place.id, locale, { id: place.id })}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
+        ${row.areaId === paradisoHouse.area && era.id === paradisoHouse.edition
+          ? `<p><a href="${h(paradisoLink(locale, true))}">${h(paradisoHouse.title[locale])}</a></p>` : ''}
         ${row.areaId === bovolo.district && era.id === bovolo.edition
           ? `<button class="notes" data-bovolo-entry>${h(bovolo.entry[locale])}</button>` : ''}
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
