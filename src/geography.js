@@ -187,8 +187,9 @@ export function mountMap(
       else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
     } else if (city) {
       if (!['cadastre', 'tracings'].includes(inspection)) {
-        const landmark = engravingLayer?.pickLandmark(event.point, primary.getCanvas())
-        if (landmark) return onInspect('city-landmark', { id: landmark })
+        const feature = engravingLayer?.pickCityLandmark(event.point, primary)
+        if (feature) return onInspect(feature.layer, feature.properties,
+          feature.layer === 'city-buildings' ? primary.getCanvas() : undefined)
       }
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
       const normalLayers = ['city-buildings', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
