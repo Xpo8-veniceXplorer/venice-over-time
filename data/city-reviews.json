@@ -468,5 +468,17 @@
         "it": "Nella versione 6d353e7, integrata nel novembre 2026, la copertura della sala teatrale è assente dalla mappa del 1997. L’atrio e le Sale Apollinee conservano una copertura nel modello. L’estensione e il manto dopo l’incendio sono oggetto di una verifica separata."
       }
     }
+  },
+  "santa-croce/1997": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Santa Croce 1997 audit /root (audit-sc97-20261124)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/santa-croce-1997.json",
+      "note": {
+        "en": "Hold the normal 1997 scene: 148 of 222 sampled attribute claims require evidence (66.67%); 74 checks accept disclosed unknowns. Four approximate flat traces pass static export and licensed coordinate checks. Their live bilingual render remains unverified. Apron and housing intersect existing normal walls; no normal-scene additions are cleared.",
+        "it": "Sospendere l’autorizzazione della scena normale 1997: 148 attributi campionati su 222 richiedono prove (66,67%); 74 verifiche accettano lacune dichiarate. Quattro tracciati piani approssimati superano esportazione statica e verifica delle coordinate autorizzate. La resa bilingue dal vivo resta da verificare. Piazzale ed edificio intersecano muri esistenti; nessuna aggiunta alla scena normale è autorizzata."
+      }
+    }
   }
 }

@@ -1,0 +1,555 @@
+{
+  "type": "FeatureCollection",
+  "area": "santa-croce",
+  "sources": {
+    "sc97-iuav-1994": {
+      "title": "Volo Venezia 08_282, 29 April 1994",
+      "titleIt": "Volo Venezia 08_282, 29 aprile 1994",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72524?f=pjson",
+      "rights": "IUAV CIRCE catalogue preview for visual comparison. Zollet commissioned the flight. Regional own-flight licence coverage remains unresolved.",
+      "rightsIt": "Anteprima del catalogo IUAV CIRCE per confronto visivo. Il volo fu commissionato da Zollet. Resta da verificare se si applichi la licenza regionale dei voli propri."
+    },
+    "sc97-iuav-1999": {
+      "title": "Volo Veneto Centrale 45_1284, 31 August 1999",
+      "titleIt": "Volo Veneto Centrale 45_1284, 31 agosto 1999",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86991?f=pjson",
+      "rights": "Regione del Veneto – L.R. n. 28/76 Formazione della Carta Tecnica Regionale. IODL 2.0 applies to the region’s downloadable originals. Separate terms for the retained IUAV preview remain unconfirmed. Visual comparison.",
+      "rightsIt": "Regione del Veneto – L.R. n. 28/76 Formazione della Carta Tecnica Regionale. La IODL 2.0 si applica agli originali regionali scaricabili. Restano da verificare le condizioni specifiche dell’anteprima IUAV consultata. Confronto visivo."
+    },
+    "sc97-aima": {
+      "title": "MASE AIMA 1994–98 monochrome orthophoto series",
+      "titleIt": "MASE AIMA, serie ortofotografica in bianco e nero 1994–98",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "MASE – Geoportale Nazionale. Visual comparison. Local capture and reuse terms remain unconfirmed. A nearby retained index point records August 1996.",
+      "rightsIt": "MASE – Geoportale Nazionale. Confronto visivo. Restano da verificare la ripresa locale e le condizioni di riuso. Un punto vicino nell’indice archiviato riporta agosto 1996."
+    },
+    "sc97-mase-2000": {
+      "title": "MASE national colour orthophoto, 2000 series",
+      "titleIt": "MASE, serie ortofotografica nazionale a colori 2000",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "MASE – Geoportale Nazionale. Visual comparison. Local capture and reuse terms remain unconfirmed.",
+      "rightsIt": "MASE – Geoportale Nazionale. Confronto visivo. Restano da verificare la ripresa locale e le condizioni di riuso."
+    },
+    "sc97-osm-306834561": {
+      "title": "OpenStreetMap way 306834561, existing district source",
+      "titleIt": "OpenStreetMap, via 306834561, fonte distrettuale riutilizzata",
+      "url": "https://www.openstreetmap.org/way/306834561",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+      "rightsIt": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+    },
+    "sc97-landsat-west-mole": {
+      "title": "USGS Landsat 5 TM, LT05_L2SP_191029_19970917_02_T1, 17 September 1997",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS Landsat data are public domain.",
+      "titleIt": "Landsat 5 TM USGS, scena LT05_L2SP_191029_19970917_02_T1, 17 settembre 1997",
+      "rightsIt": "Dati Landsat USGS di pubblico dominio. Il tracciato esistente definisce un margine di rispetto."
+    },
+    "sc97-osm-174463835": {
+      "title": "OpenStreetMap way 174463835, existing district source",
+      "titleIt": "OpenStreetMap, via 174463835, fonte distrettuale riutilizzata",
+      "url": "https://www.openstreetmap.org/way/174463835",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+      "rightsIt": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+    },
+    "sc97-osm-35535596": {
+      "title": "OpenStreetMap way 35535596, existing district source",
+      "titleIt": "OpenStreetMap, via 35535596, fonte distrettuale riutilizzata",
+      "url": "https://www.openstreetmap.org/way/35535596",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+      "rightsIt": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+    },
+    "sc97-osm-138843743": {
+      "title": "OpenStreetMap way 138843743 v4",
+      "titleIt": "OpenStreetMap, via 138843743 v4",
+      "url": "https://www.openstreetmap.org/way/138843743/history/4",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern plan reference.",
+      "rightsIt": "© Contributori OpenStreetMap, ODbL 1.0. Riferimento planimetrico moderno."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.30862290789925,
+              45.435448952818994
+            ],
+            [
+              12.30920263300662,
+              45.43601849831358
+            ],
+            [
+              12.309206507415658,
+              45.43602279969287
+            ],
+            [
+              12.309980538497655,
+              45.4370004382076
+            ],
+            [
+              12.311563411029066,
+              45.43700042749822
+            ],
+            [
+              12.307908218270173,
+              45.43274871030241
+            ],
+            [
+              12.306795613503317,
+              45.43330267775177
+            ],
+            [
+              12.30862290789925,
+              45.435448952818994
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-maritime-basin-core-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Marittima basin, open-water core",
+          "it": "Bacino della Marittima, nucleo di acqua libera"
+        },
+        "note": {
+          "en": "The 1994 and 1999 exposures bracket the open basin at port scale. This inset of the mapped basin ends before its head and clears the earlier 30 m Landsat mole trace. The analytical limits leave the quays and slip edges open for review.",
+          "it": "Le riprese del 1994 e del 1999 documentano il bacino aperto alla scala del porto. La porzione interna del bacino cartografato si ferma prima della testata e lascia margine rispetto al molo tracciato su Landsat a 30 m. I limiti analitici lasciano da verificare le banchine e gli scali."
+        },
+        "sourceIds": [
+          "sc97-osm-306834561",
+          "sc97-landsat-west-mole",
+          "sc97-iuav-1994",
+          "sc97-iuav-1999"
+        ],
+        "geometrySourceIds": [
+          "sc97-osm-306834561",
+          "sc97-landsat-west-mole"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3187707,
+              45.4384163
+            ],
+            [
+              12.3184666,
+              45.438135
+            ],
+            [
+              12.3181782,
+              45.437879
+            ],
+            [
+              12.318164,
+              45.4378292
+            ],
+            [
+              12.3181795,
+              45.4377711
+            ],
+            [
+              12.3181992,
+              45.4377428
+            ],
+            [
+              12.3182368,
+              45.4377058
+            ],
+            [
+              12.3191219,
+              45.4374766
+            ],
+            [
+              12.3193647,
+              45.4374629
+            ],
+            [
+              12.3193748,
+              45.4375162
+            ],
+            [
+              12.3193802,
+              45.4375868
+            ],
+            [
+              12.3193811,
+              45.4377653
+            ],
+            [
+              12.3193782,
+              45.4382078
+            ],
+            [
+              12.3193716,
+              45.4382514
+            ],
+            [
+              12.3193148,
+              45.4383053
+            ],
+            [
+              12.3192736,
+              45.4383394
+            ],
+            [
+              12.3191606,
+              45.4383619
+            ],
+            [
+              12.3189377,
+              45.4384082
+            ],
+            [
+              12.3188517,
+              45.4383963
+            ],
+            [
+              12.318811,
+              45.4384096
+            ],
+            [
+              12.3187707,
+              45.4384163
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-piazzale-roma-bus-apron-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazzale Roma bus apron",
+          "it": "Piazzale Roma, piazzale degli autobus"
+        },
+        "note": {
+          "en": "Both dated previews show the open road terminal. The national mosaics resolve its shared open apron and bus activity. The mapped bus station ring approximates the apron in plan. Island positions, kerbs, shelters and markings in September 1997 remain open.",
+          "it": "Entrambe le anteprime datate mostrano il terminal stradale all’aperto. Nei mosaici nazionali si distinguono il piazzale e gli autobus. Il perimetro cartografato dell’autostazione approssima il piazzale in pianta. Restano da verificare isole, cordoli, pensiline e segnaletica nel settembre 1997."
+        },
+        "sourceIds": [
+          "sc97-osm-174463835",
+          "sc97-iuav-1994",
+          "sc97-iuav-1999",
+          "sc97-aima",
+          "sc97-mase-2000"
+        ],
+        "geometrySourceIds": [
+          "sc97-osm-174463835"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3199649,
+              45.4372163
+            ],
+            [
+              12.3199793,
+              45.43732899999999
+            ],
+            [
+              12.319972700000001,
+              45.437384800000004
+            ],
+            [
+              12.319846600000002,
+              45.437380399999995
+            ],
+            [
+              12.319838499999998,
+              45.437499
+            ],
+            [
+              12.3199639,
+              45.43750320000001
+            ],
+            [
+              12.3199045,
+              45.43770529999999
+            ],
+            [
+              12.319842100000002,
+              45.437956099999994
+            ],
+            [
+              12.319809600000001,
+              45.438155600000016
+            ],
+            [
+              12.3196766,
+              45.43814650000001
+            ],
+            [
+              12.3196617,
+              45.4382564
+            ],
+            [
+              12.319794900000002,
+              45.43826659999999
+            ],
+            [
+              12.319737,
+              45.43863230000001
+            ],
+            [
+              12.319844,
+              45.438638699999984
+            ],
+            [
+              12.3199675,
+              45.438641399999995
+            ],
+            [
+              12.3199694,
+              45.4386275
+            ],
+            [
+              12.3199734,
+              45.43859750000001
+            ],
+            [
+              12.320004300000003,
+              45.43836770000001
+            ],
+            [
+              12.320031600000002,
+              45.4383712
+            ],
+            [
+              12.3200418,
+              45.4383302
+            ],
+            [
+              12.3200094,
+              45.4383271
+            ],
+            [
+              12.320048100000001,
+              45.43809869999999
+            ],
+            [
+              12.320069800000002,
+              45.438099599999994
+            ],
+            [
+              12.3200828,
+              45.43804910000001
+            ],
+            [
+              12.320063900000001,
+              45.4380456
+            ],
+            [
+              12.3201242,
+              45.43783909999999
+            ],
+            [
+              12.320230500000001,
+              45.437480999999984
+            ],
+            [
+              12.3202432,
+              45.437433500000004
+            ],
+            [
+              12.3202389,
+              45.43741459999999
+            ],
+            [
+              12.320253700000002,
+              45.43741579999999
+            ],
+            [
+              12.3202469,
+              45.437359699999995
+            ],
+            [
+              12.320230400000002,
+              45.43736039999999
+            ],
+            [
+              12.3202277,
+              45.4373391
+            ],
+            [
+              12.3202415,
+              45.4373376
+            ],
+            [
+              12.3202361,
+              45.4372783
+            ],
+            [
+              12.3202255,
+              45.43728019999999
+            ],
+            [
+              12.32021732534379,
+              45.437200017321246
+            ],
+            [
+              12.319962843850535,
+              45.43720001752217
+            ],
+            [
+              12.3199649,
+              45.4372163
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-rio-novo-west-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio Novo at Piazzale Roma",
+          "it": "Rio Novo presso Piazzale Roma"
+        },
+        "note": {
+          "en": "The projected national mosaics show open water from the Grand Canal to the crossings beside the terminal. The near-1997 regional previews place the canal corridor at neighbourhood scale. The OSM ring ends at a study cutline within Santa Croce and estimates the 1997 water envelope. Bridge decks and wall profiles are separate evidence questions.",
+          "it": "Nei mosaici nazionali georiferiti si osserva acqua libera dal Canal Grande ai ponti presso il terminal. Le anteprime regionali prossime al 1997 localizzano il corridoio alla scala del quartiere. Il perimetro OSM termina su una sezione di studio entro Santa Croce e approssima lo specchio d’acqua del 1997. Gli impalcati e i profili delle rive richiedono riscontri propri."
+        },
+        "sourceIds": [
+          "sc97-osm-35535596",
+          "sc97-iuav-1994",
+          "sc97-iuav-1999",
+          "sc97-aima",
+          "sc97-mase-2000"
+        ],
+        "geometrySourceIds": [
+          "sc97-osm-35535596"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3228086,
+              45.43968
+            ],
+            [
+              12.3229201,
+              45.4397409
+            ],
+            [
+              12.3230611,
+              45.4396125
+            ],
+            [
+              12.3231499,
+              45.4396608
+            ],
+            [
+              12.3230717,
+              45.4397327
+            ],
+            [
+              12.3231626,
+              45.4397838
+            ],
+            [
+              12.3231837,
+              45.4397957
+            ],
+            [
+              12.3233313,
+              45.4396634
+            ],
+            [
+              12.3230168,
+              45.4394891
+            ],
+            [
+              12.3228086,
+              45.43968
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-croce-rio-marin-recessed-roof-group-1997",
+        "first": 6,
+        "last": 6,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Recessed housing range west of Rio Marin",
+          "it": "Edificio residenziale con rientranza a ovest del Rio Marin"
+        },
+        "note": {
+          "en": "The two national mosaics show a deep rear recess between two roof arms and a continuous outer frontage. The modern mapped apartment outline approximates the ground envelope. Party walls, eaves, pitch, roof furniture and frontage details in 1997 remain unverified.",
+          "it": "Nei due mosaici nazionali si riconoscono una profonda rientranza posteriore fra due ali di copertura e un fronte esterno continuo. Il perimetro cartografato degli appartamenti approssima l’impronta a terra. Restano da verificare muri divisori, gronde, pendenze, elementi emergenti e dettagli delle facciate nel 1997."
+        },
+        "sourceIds": [
+          "sc97-osm-138843743",
+          "sc97-iuav-1994",
+          "sc97-iuav-1999",
+          "sc97-aima",
+          "sc97-mase-2000"
+        ],
+        "geometrySourceIds": [
+          "sc97-osm-138843743"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "D",
+          "date": "C"
+        }
+      }
+    }
+  ]
+}
