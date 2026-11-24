@@ -59,6 +59,25 @@ export const evidenceSources = {
     rights: bilingual('ODbL 1.0', 'ODbL 1.0'),
     limits: bilingual('Modern cartographic reference. OSM height tags have mixed provenance and coverage.', 'Riferimento cartografico contemporaneo. Provenienza e copertura delle altezze OSM sono variabili.'),
   }),
+  'san-marco-bellini-1496': source('Gentile Bellini · Processione in piazza San Marco', 'Gallerie dell’Accademia di Venezia', '567',
+    'https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/', {
+      depiction: bilingual('Signed and dated 1496', 'Firmata e datata 1496'),
+      limits: bilingual('The north frontage is visible on the left, west of the entrance to the Mercerie. Perspective and the procession limit measurement.',
+        'Il fronte nord è visibile a sinistra, a ovest dell’accesso alle Mercerie. La prospettiva e il corteo limitano le misure.'),
+    }),
+  'san-marco-dorigo-arcade': source('Wladimiro Dorigo · Le espressioni d’arte: gli edifici', 'Treccani · Storia di Venezia', 'Romanesque architecture',
+    'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/', {
+      acquisition: 'inspected',
+      limits: bilingual('Dorigo identifies the old north front, with round-headed arches, heavier columns in the portico, slender columns in the loggia and rectangular merlons.',
+        'Dorigo identifica l’antico fronte settentrionale, con archi a tutto sesto, colonne più robuste nel portico, colonne sottili nella loggia e merli guelfi.'),
+    }),
+  'san-marco-muve-clock-phases': source('Clock Tower · Building and history', 'Fondazione Musei Civici di Venezia', 'Building and history',
+    'https://torreorologio.visitmuve.it/en/il-museo/building-and-history/', {
+      title: bilingual('Clock Tower · Building and history', 'Torre dell’Orologio · Edificio e storia'),
+      acquisition: 'inspected',
+      limits: bilingual('The account dates the opening to 1499, the side wings to subsequent works and the start of demolition of the old north range to February 1513.',
+        'La scheda data l’inaugurazione al 1499, le ali laterali a lavori successivi e l’inizio della demolizione dell’antico fronte nord al febbraio 1513.'),
+    }),
   'bovolo-piana-danzi-2004': source('Piana and Danzi (2004), p. 73, fig. 8 and n. 30', 'CORILA', 'p. 73 / PDF p. 85',
     'https://www.corila.it/wp-content/uploads/2022/02/VolumeAttiRisultati2002_vol_II_r.pdf#page=85', {
       title: bilingual('Piana and Danzi (2004), p. 73, fig. 8 and n. 30', 'Piana e Danzi (2004), p. 73, fig. 8 e nota 30'),

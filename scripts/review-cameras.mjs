@@ -7,6 +7,7 @@ import { chromium } from '@playwright/test'
 import { editions, legacyEditions, places, placesForEra } from '../src/catalog.js'
 import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
+import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, stateURL } from '../src/state.js'
@@ -37,6 +38,11 @@ const lagoonAnchors = {
   rivoalto: {overview:'ponte-di-rialto', boundary:'ponte-di-rialto'},
   'northern-lagoon': {overview:'early-torcello', boundary:'early-ammiana'},
   'lido-mainland-edge': {overview:'early-malamocco', boundary:'early-fusina'},
+}
+const piazzaNorthCamera = {center:[12.33803,45.43428], zoom:17.4, pitch:52, bearing:328}
+const piazzaNorthCaptions = {
+  '1500': 'Bellini and de’ Barbari show the medieval north arcade, upper loggia and crenellated parapet. The span uses the present Piazza edge as a guide. Heights and bay counts are schematic.',
+  c1729: 'The Renaissance Procuratie Vecchie succeeded the medieval north arcade. Ughi’s plan establishes the later frontage; the scene uses modern building outlines for its massing.',
 }
 const comparisonCameras = {
   altinum: {center:[12.3943,45.5488], zoom:14.7, pitch:0, bearing:0},
@@ -92,6 +98,11 @@ export function plannedReviewRecords() {
         approach:'Santa Chiara source trace detail', district:true, trace, source,
         caption:'The outlined tan polygon near the center traces Santa Chiara island for this edition. The surrounding basemap is contemporary.'})
     }
+    const piazzaNorth = row.areaId === 'san-marco' && piazzaNorthCaptions[row.eraId]
+    if (piazzaNorth) {
+      photos.push({file:'san-marco-' + row.eraId + '-piazza-north.jpg', place:'piazza-san-marco',
+        eraId:row.eraId, camera:piazzaNorthCamera, approach:'Piazza north frontage', district:true, caption:piazzaNorth})
+    }
     records.push({area:row.areaId,name:row.area,era:eras.get(row.eraId).label,
       state:row.status,form:row.gaps[0].en,photos})
   }
@@ -103,10 +114,11 @@ function earlyRecord(row, era) {
   const anchors = placesForEra(era)
   const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
-  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true } = {}) {
+  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined } = {}) {
     const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
-      place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption})
+      place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
+      ...(arcades !== undefined && {arcades})})
   }
   for (const approach of ['overview','boundary']) {
     let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
@@ -162,12 +174,21 @@ function earlyRecord(row, era) {
       add(approach, comparisonCameras.ducal, caption, { place:'basilica-di-san-marco', reading })
     }
   }
+  if (areaId === 'san-marco' && eraId === 'c1200') {
+    const options = {place:'ponte-di-rialto', district:false}
+    add('grand-canal-arcades-default', arcadeView.camera,
+      'The default reading shows Ca’ Farsetti’s reconstructed arcade and a representative timber house. The house site, palace height and roof profile are schematic.',
+      {...options, arcades:''})
+    add('grand-canal-arcades-possible-loredan', arcadeView.camera,
+      'The optional reading adds Ca’ Loredan with five portico and thirteen loggia openings. Dorigo dates the arcade to the late twelfth or early thirteenth century, so it may postdate this view.',
+      {...options, arcades:arcadeReading})
+  }
   return {area:areaId,name:row.name.en,era:era.label,eraId,
     state:row.review.independent.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
 }
 
-async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, approach, district, trace, source, caption, water, reading}) {
-  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading},base.href)
+async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, approach, district, trace, source, caption, water, reading, arcades}) {
+  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading,arcades},base.href)
   const modernRequests = []
   function watchRequests(request) {
     const path = new URL(request.url()).pathname
@@ -184,7 +205,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     const shown = new URL(page.url()).searchParams
     if (await page.locator('#date').inputValue() !== eraId ||
         await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
-        ['place', 'area', 'cam', 'trace'].some(key => shown.get(key) !== link.searchParams.get(key))) {
+        ['place', 'area', 'cam', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
       throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
     }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
@@ -207,14 +228,20 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
       }
       const waterLabel = await waterSelect.locator('option:checked').textContent()
       const readingLabel = eraId === 'c840' ? await page.locator('#early-reading option:checked').textContent() : ''
-      const settings = [waterLabel, readingLabel && `San Marco after ${readingLabel}`, 'Modern basemap absent'].filter(Boolean).join(' · ')
+      const arcadeSelect = page.locator('#arcade-reading')
+      if (arcades !== undefined && await arcadeSelect.inputValue() !== arcades) {
+        throw new Error('Arcade reading disagrees with the saved view: ' + link.href)
+      }
+      const arcadeLabel = arcades === undefined ? '' : await arcadeSelect.locator('option:checked').textContent()
+      const settings = [waterLabel, readingLabel && `San Marco after ${readingLabel}`, arcadeLabel, 'Modern basemap absent'].filter(Boolean).join(' · ')
       const vertical = approach === 'torcello'
         ? `top:${clip.y - area.y + 12}px`
         : `bottom:${area.y + area.height - clip.y - clip.height + 12}px`
       const left = clip.x - area.x + 12
-      style += ` #geography::after { content:${JSON.stringify(era + ' · ' + settings)}; position:absolute; ${vertical}; left:${left}px;
+      const fit = arcadeLabel ? `max-width:${clip.width - 24}px; box-sizing:border-box;` : ''
+      style += ` #geography::after { content:${JSON.stringify(era + ' · ' + settings)}; position:absolute; ${vertical}; left:${left}px; ${fit}
         z-index:10; padding:6px 10px; border-radius:3px; background:#fff9eb; color:#283037; font:600 14px system-ui; }`
-      early = {water, waterLabel, ...(readingLabel && {reading}), modernBasemap:false, settings}
+      early = {water, waterLabel, ...(readingLabel && {reading}), ...(arcadeLabel && {arcades}), modernBasemap:false, settings}
     }
     const image = await page.screenshot({type:'jpeg', quality:85, clip, style})
     if (modernRequests.length) throw new Error(`Modern scene assets requested in ${eraId}: ${[...new Set(modernRequests)].join(', ')}`)

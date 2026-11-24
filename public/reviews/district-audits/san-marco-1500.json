@@ -963,5 +963,65 @@
       "check": "Control view for the retained bridge and both candidate canal mouths. Compare the marked print also from the opposite bank.",
       "auditDecision": "specification reviewed; integrated rendered approach unverified"
     }
-  ]
+  ],
+  "northArcadeFollowUp": {
+    "scope": "Medieval north arcade and loggia and ten edition gates for later Piazza components",
+    "reviewer": "Independent atlas reviewer",
+    "reviewDate": "2026-11-24",
+    "signedReviewRevision": "3c5ccd211e2ffe994809cc72c80fb1084df9ef4c",
+    "sceneRevision": "86393d25105881facb9b08da42f037258a72af56",
+    "decision": "approved-for-schematic-import",
+    "districtReviewStatus": "corrections-required",
+    "featureId": "san-marco-medieval-procuratie-north-1500",
+    "attributes": {
+      "position": {
+        "grade": "C",
+        "sourceIds": [
+          "1500",
+          "today"
+        ]
+      },
+      "footprint": {
+        "grade": "C",
+        "sourceIds": [
+          "1500",
+          "today"
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "sourceIds": [
+          "san-marco-bellini-1496",
+          "1500"
+        ]
+      },
+      "roof": {
+        "grade": "C",
+        "sourceIds": [
+          "san-marco-bellini-1496",
+          "1500"
+        ]
+      },
+      "appearance": {
+        "grade": "B",
+        "sourceIds": [
+          "san-marco-bellini-1496",
+          "1500",
+          "san-marco-dorigo-arcade"
+        ]
+      },
+      "date": {
+        "grade": "B",
+        "sourceIds": [
+          "san-marco-bellini-1496",
+          "1500",
+          "san-marco-muve-clock-phases"
+        ]
+      }
+    },
+    "note": {
+      "en": "The 1500 map shows a schematic portico and upper loggia with a crenellated parapet beside the Clock Tower core. Bellini and de’ Barbari support the façade arrangement and silhouette. The modern north edge supplies an approximate bearing. Historic alignment, depth, end junctions, roof covering, dimensions and the medieval south and west frontages remain open. The c. 1729 clock wings use modern shapes as proxies for earlier fabric. The date of the specific mapped projection remains unresolved. The earlier district findings and open review still apply.",
+      "it": "La mappa del 1500 mostra un portico e una loggia superiore schematici, con parapetto merlato, accanto al corpo centrale della Torre dell’Orologio. Bellini e de’ Barbari documentano l’articolazione della facciata e il suo profilo. Il margine nord attuale orienta il modello in modo approssimativo. Restano da verificare l’allineamento storico, la profondità, i raccordi alle estremità, la copertura, le dimensioni e i fronti medievali sud e ovest. Nella mappa del 1729 circa le forme attuali delle ali della torre approssimano i corpi precedenti. Resta da verificare la data dello specifico aggetto cartografato. Restano valide le conclusioni della precedente verifica del sestiere, la cui revisione è ancora aperta."
+    }
+  }
 }

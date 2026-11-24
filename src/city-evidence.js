@@ -12,6 +12,7 @@ import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { ordinaryReviewRecord } from './ordinary-review.js'
+import { procuratie1500Id } from './landmark-procuratie.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -156,6 +157,27 @@ export function featureEvidence(eraId, id) {
     Object.assign(record.attributes, revision.attributes)
     return record
   }
+  if (eraId === '1500' && id === procuratie1500Id) {
+    const images = ['san-marco-bellini-1496', '1500']
+    const chronology = 'san-marco-muve-clock-phases'
+    const record = entry(id, 'san-marco', 'present', bi('Medieval Procuratie · north arcade and loggia',
+      'Procuratie medievali · portico e loggia del fronte nord'), 'CCDCBB', [...images, 'san-marco-dorigo-arcade', chronology, 'today'], bi(
+      'In 1500 the medieval north frontage still stood beside the central body of the Clock Tower. Bellini and de’ Barbari show the ground-floor arcade, upper loggia and crenellated parapet. Demolition for the Renaissance rebuild began in 1513.',
+      'Nel 1500 il fronte nord medievale era ancora in piedi accanto al corpo centrale della Torre dell’Orologio. Bellini e de’ Barbari mostrano il portico al piano terra, la loggia superiore e il parapetto merlato. La demolizione per la ricostruzione rinascimentale iniziò nel 1513.'), [])
+    const placement = bi('The present north edge of the Piazza anchors the schematic span. The historical wall alignment, footprint depth and end junctions remain uncertain.',
+      'Il margine nord attuale della piazza orienta il tratto schematico. Il tracciato dei muri storici, la profondità e i raccordi alle estremità restano incerti.')
+    record.attributes.position = { grade: 'C', sourceIds: ['1500', 'today'], note: placement }
+    record.attributes.footprint = { grade: 'C', sourceIds: ['1500', 'today'], note: placement }
+    record.attributes.height = { grade: 'D', sourceIds: images, note: bi('The two visible levels guide the proportions. Heights and bay counts are schematic.',
+      'I due livelli visibili suggeriscono le proporzioni. Le altezze e il numero di campate sono schematici.') }
+    record.attributes.roof = { grade: 'C', sourceIds: images, note: bi('The crenellated parapet is depicted. The covering and roof profile behind it remain unresolved.',
+      'Il parapetto merlato è raffigurato. La copertura e il profilo del tetto retrostante restano da verificare.') }
+    record.attributes.appearance = { grade: 'B', sourceIds: [...images, 'san-marco-dorigo-arcade'], note: bi('Broad round arches on the ground floor, a finer paired rhythm above and rectangular merlons are depicted. The model’s palette is illustrative.',
+      'Sono raffigurati ampi archi a tutto sesto al piano terra, un ritmo più fitto di archi accoppiati nella loggia e merli guelfi. I colori del modello sono indicativi.') }
+    record.attributes.date = { grade: 'B', sourceIds: [...images, chronology], note: bi('The central tower opened in 1499. The side wings came later, and demolition of the medieval north range began in 1513.',
+      'Il corpo centrale della torre fu inaugurato nel 1499. Le ali laterali sono successive e la demolizione del fronte nord medievale iniziò nel 1513.') }
+    return record
+  }
   if (id === gambaraWallId && eraId === '1846') {
     return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',
       ['today', 'cadastre-1808', 'dorsoduro-vi'], bi(
@@ -270,6 +292,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
+    if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
       ? [dieciSaviChimney.featureId, ...reviewedWalls] : reviewedWalls

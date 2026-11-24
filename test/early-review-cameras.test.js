@@ -4,6 +4,7 @@ import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalog.js'
 import { coverageRows } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
+import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera } from '../src/review-cameras.js'
 import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
 
@@ -11,7 +12,7 @@ const records = plannedReviewRecords()
 const early = records.filter(row => row.eraId)
 const photos = early.flatMap(row => row.photos)
 
-test('gallery adds the 30 early coverage rows and retains the 307 legacy photos', () => {
+test('gallery adds the 30 early coverage rows and retains the 307 legacy photos and adds two Piazza views', () => {
   assert.equal(early.length, 30)
   assert.deepEqual(early.map(row => [row.area,row.eraId]), earlyCoverageRows.map(row => [row.areaId,row.eraId]))
   const legacyRows = records.filter(row => !row.eraId)
@@ -19,8 +20,8 @@ test('gallery adds the 30 early coverage rows and retains the 307 legacy photos'
   const districts = legacyRows.filter(row => row.area)
   assert.equal(districts.length, 56)
   assert.deepEqual(districts.map(row => [row.area,row.photos[0].eraId]), coverageRows.map(row => [row.areaId,row.eraId]))
-  assert.equal(legacy.length, 307)
-  assert.equal(legacy.length + photos.length, 390)
+  assert.equal(legacy.length, 309)
+  assert.equal(legacy.length + photos.length, 394)
   assert.deepEqual(new Set(legacy.map(photo => photo.eraId)), new Set(legacyEditions('en').map(era => era.id)))
   assert.equal(new Set(records.flatMap(row => row.photos.map(photo => photo.file))).size, legacy.length + photos.length)
   assert.deepEqual(early.map(row => row.state), earlyCoverageRows.map(row => row.review.independent.status))
@@ -46,7 +47,7 @@ test('every gallery link reopens its dated camera and active place', () => {
     if (photo.area) assert.deepEqual([photo.area, photo.place], ['lido-mainland-edge', ''])
     else assert.ok(placesForEra(photo.eraId).some(place => place.id === photo.place), photo.file)
     const url = stateURL({era:photo.eraId, place:photo.place, area:photo.area, view:'3d', camera:photo.camera,
-      inspection:photo.trace ? 'tracings' : '', trace:photo.trace, water:photo.water, reading:photo.reading}, 'https://example.org/')
+      inspection:photo.trace ? 'tracings' : '', trace:photo.trace, water:photo.water, reading:photo.reading, arcades:photo.arcades}, 'https://example.org/')
     const state = readState(url.search, editions('en'), allPlaces)
     const savedCenter = photo.camera.center.map(coordinate => Number(coordinate.toFixed(5)))
     assert.deepEqual(state.camera, {...photo.camera, center:savedCenter}, photo.file)
@@ -55,6 +56,7 @@ test('every gallery link reopens its dated camera and active place', () => {
     assert.equal(state.area, photo.area ?? '', photo.file)
     assert.equal(state.view, '3d', photo.file)
     assert.equal(state.trace, photo.trace ?? '', photo.file)
+    assert.equal(state.arcades, photo.arcades ?? '', photo.file)
     if (photo.water) {
       assert.equal(state.water, photo.water, photo.file)
       assert.equal(state.reading, photo.reading, photo.file)
@@ -138,4 +140,32 @@ test('Lido journeys through c. 840 select an area and preserve explicitly linked
   }
   const later = readState('?era=c1200&area=lido-mainland-edge', editions('en'), allPlaces)
   assert.equal(later.area, '')
+})
+
+test('the new San Marco comparison pairs preserve their cameras and saved readings', () => {
+  const frames = records.flatMap(row => row.photos)
+  const arcades = frames.filter(photo => photo.arcades !== undefined)
+  assert.deepEqual(arcades.map(photo => photo.file), [
+    'san-marco-c1200-grand-canal-arcades-default.jpg',
+    'san-marco-c1200-grand-canal-arcades-possible-loredan.jpg',
+  ])
+  assert.deepEqual(arcades.map(photo => photo.arcades), ['', arcadeReading])
+  assert.match(arcades[0].caption, /Ca’ Farsetti.*timber house/)
+  assert.match(arcades[1].caption, /Ca’ Loredan.*may postdate/)
+  const piazza = frames.filter(photo => photo.approach === 'Piazza north frontage')
+  assert.deepEqual(piazza.map(photo => photo.file), ['san-marco-1500-piazza-north.jpg', 'san-marco-c1729-piazza-north.jpg'])
+  assert.match(piazza[0].caption, /medieval north arcade.*schematic/)
+  assert.match(piazza[1].caption, /Renaissance Procuratie Vecchie.*Ughi/)
+  for (const photo of [...arcades, ...piazza]) {
+    const isArcade = photo.eraId === 'c1200'
+    assert.deepEqual(photo.camera, isArcade ? arcadeView.camera : piazza[0].camera, photo.file)
+    assert.equal(photo.place, isArcade ? 'ponte-di-rialto' : 'piazza-san-marco', photo.file)
+    for (const locale of ['en', 'it']) {
+      const url = stateURL({...photo, era:photo.eraId, view:'3d'}, locale === 'it' ? 'https://example.org/it/' : 'https://example.org/')
+      assert.equal(url.searchParams.get('arcades'), photo.arcades || null, photo.file)
+      const state = readState(url.search, editions(locale), allPlaces)
+      assert.equal(state.arcades, photo.arcades ?? '', photo.file)
+      assert.equal(state.place, photo.place, photo.file)
+    }
+  }
 })

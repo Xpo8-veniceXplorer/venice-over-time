@@ -250,6 +250,25 @@ marciana_footprints = {
     'osm-8108088212-fff9be87f88c691c',
 }
 
+# Exact modern Piazza components. The medieval north arcade is a separate
+# landmark. The earlier south and west frontages remain unresolved at this scale.
+san_marco_first_editions = {
+    # Renaissance Procuratie Vecchie along the north side of the Piazza.
+    'osm-20658830-5d3d78397fd95275': 1,
+    'osm-20658830-806df2c8340f5f49': 1,
+    # Clock Tower side wings and their joined front component.
+    'osm-4316137040-2d5efd84780dbb8f': 1,
+    'osm-1388006700-d7f8725196e1e5f5': 1,
+    'osm-8125565770-847111eeecd45002': 1,
+    # Procuratie Nuove, including the two fragments to the rear.
+    'osm-176512910-07658f2688430445': 1,
+    'osm-176512910-b8eaaf018f5ede51': 1,
+    'osm-176512910-938545cb7f3fb40b': 1,
+    # The Napoleonic closure postdates the Ughi edition as well.
+    'osm-20658830-b818462088a70d73': 2,
+    'osm-1388006700-77e889127e35a22c': 2,
+}
+
 ferry_platform_first_editions = {
     'osm-19269730-ac5ce62d3d4976ef': 6,  # Arsenale "A", way 175653199
     'osm-19269730-c992c2096dbeea14': 7,  # Arsenale "B", way 138802643
@@ -700,7 +719,8 @@ def extract_buildings(extract):
             listed = record.get('height', 0)
             height = round(min(38, listed if listed >= 5 else inferred), 1)
             runs = []
-            first_edition = 1 if building_id in marciana_footprints else ferry_platform_first_editions.get(building_id, 0)
+            first_edition = 1 if building_id in marciana_footprints else san_marco_first_editions.get(
+                building_id, ferry_platform_first_editions.get(building_id, 0))
             for edition, mask in enumerate(masks[first_edition:], start=first_edition):
                 fragment = footprint.difference(mask)
                 if edition == 7:
