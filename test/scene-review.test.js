@@ -9,6 +9,7 @@ import { Color, createPropertyExpression, latest, validateStyleMin } from '@mapl
 import { places, legacyEditions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
+import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { gradeColors } from '../src/review-style.js'
 import { evidenceAttributes, evidenceGrade } from '../src/city-evidence.js'
 import { readState, stateURL } from '../src/state.js'
@@ -160,5 +161,16 @@ test('1997 ordinary cards link their district download and the edition panel off
       assert.deepEqual([...card.matchAll(/href="([^"]*\/reviews\/ordinary\/[^"]+)"/g)].map(match => match[1]), [download])
       assert.ok(panel.includes('href="' + download + '"'))
     }
+  }
+})
+
+test('the c. 1863 canal house uses its depicted façade grade only on the dated wall', () => {
+  const color = (era, grade, layer) => cityStyle(era, {grade}).layers.find(item => item.id === layer).paint['fill-extrusion-color']
+  const wall = color('c1863', 'appearance', 'city-buildings')
+  assert.deepEqual(wall.slice(0, 3), ['case',
+    ['all', ['==', ['get', 'building_id'], cannaregioHouse.id], ['==', ['get', 'base'], 0]], gradeColors.B])
+  for (const control of [color('c1886', 'appearance', 'city-buildings'), color('c1863', 'appearance', 'city-roofs'),
+    color('c1863', 'height', 'city-buildings')]) {
+    assert.ok(!JSON.stringify(control).includes(cannaregioHouse.id))
   }
 })
