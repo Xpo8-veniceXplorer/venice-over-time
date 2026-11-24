@@ -20,17 +20,26 @@ export const arcadeSources = {
   [photograph]: {
     title: 'Canale grande Venedig 2018-04-16 – 2 6, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:Canale_grande_Venedig_2018-04-16_-_2_6.jpg',
-    rights: 'Citation only. File licence and credit appear on the image record.',
+    rights: bi(
+      'Citation only. File licence and credit appear on the image record.',
+      'Solo citazione. La scheda della fotografia riporta la licenza e i crediti.',
+    ),
   },
   [moro]: {
     title: 'Gianjacopo Fontana (1865) and Marco Moro, plate published by Giuseppe Kier (1866), Ca’ Loredan',
     url: 'https://www.conoscerevenezia.it/?p=1077',
-    rights: 'Citation only. Fontana’s 1865 description and Moro’s 1866 plate record a later phase.',
+    rights: bi(
+      'Citation only. Fontana’s 1865 description and Moro’s 1866 plate record a later phase.',
+      'Solo citazione. La descrizione di Fontana del 1865 e la tavola di Moro del 1866 documentano una fase successiva.',
+    ),
   },
   [malgarotto]: {
     title: 'Giovanni Malgarotto, Il Gazzettino, 6 April 1930, La famiglia e il palazzo Farsetti',
     url: 'https://www.conoscerevenezia.it/?p=51573',
-    rights: 'Citation only. Modern transcription CC BY-NC-SA 4.0.',
+    rights: bi(
+      'Citation only. Modern transcription CC BY-NC-SA 4.0.',
+      'Solo citazione. Trascrizione moderna con licenza CC BY-NC-SA 4.0.',
+    ),
   },
 }
 
