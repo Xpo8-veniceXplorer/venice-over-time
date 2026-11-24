@@ -1,0 +1,197 @@
+{
+  "area": "rivoalto",
+  "edition": "c700",
+  "key": "rivoalto/c700",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Four flat markers locate excavated reclamation work around Rivoalto. Their outlines and the extent of reclaimed land are approximate. The c. 700 scene shows neither the ducal centre nor a reconstructed building at Olivolo. About 9.82 km² of modeled terrain changes class across the water scenarios. The main shoreline and channel courses remain uncertain, and the ex-Cinema timber chronology needs clarification. This edition remains open for corrections.",
+    "it": "Quattro segni in pianta localizzano le bonifiche rinvenute negli scavi di Rivoalto. Le sagome dei segni e l’estensione delle bonifiche sono approssimative. La scena del 700 circa non mostra il centro ducale né edifici ricostruiti a Olivolo. Circa 9,82 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano incerti la riva principale e i tracciati dei canali. Occorre chiarire la datazione del legno dell’ex cinema. L’edizione resta aperta alle correzioni."
+  },
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "candidateCommit": "3b349d0cdba58b98b408575b5ba83e1bb38dc4a2",
+  "candidateBase": "a9c6a25d9826256f4d4bbd5d282e846419d72625",
+  "scope": "Schematic review and exact subset of candidate copy. The full district terrain and dated site inventory includes both atlas-owned Dorsoduro cells. The documentary pact markers are counted separately.",
+  "registryEntry": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/rivoalto-c700.json",
+      "note": {
+        "en": "Four flat markers locate excavated reclamation work around Rivoalto. Their outlines and the extent of reclaimed land are approximate. The c. 700 scene shows neither the ducal centre nor a reconstructed building at Olivolo. About 9.82 km² of modeled terrain changes class across the water scenarios. The main shoreline and channel courses remain uncertain, and the ex-Cinema timber chronology needs clarification. This edition remains open for corrections.",
+        "it": "Quattro segni in pianta localizzano le bonifiche rinvenute negli scavi di Rivoalto. Le sagome dei segni e l’estensione delle bonifiche sono approssimative. La scena del 700 circa non mostra il centro ducale né edifici ricostruiti a Olivolo. Circa 9,82 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano incerti la riva principale e i tracciati dei canali. Occorre chiarire la datazione del legno dell’ex cinema. L’edizione resta aperta alle correzioni."
+      }
+    }
+  },
+  "verdicts": {
+    "schematicPreview": "existing schematic context with held evidence and an approved note-only import",
+    "fullProduction": "open"
+  },
+  "gates": {
+    "research": "Open. Dated source and event trace supports local chronology. The prior independent research stage is undocumented and local control, source access and rights for measured traces are open.",
+    "artist": "Open. Metadata and export structure pass. Feature-specific render materials and dates still require the corrections in this decision.",
+    "editor": "Open. Complete local ID census and EN/IT review performed here. Terrain grade failures and missing rights/evidence keep editor acceptance open.",
+    "independent": "Corrections required at district–edition level. Only exact notes identified in the approved patch are cleared for schematic preview.",
+    "specialist": "Optional review unrecorded.",
+    "italian": "Bilingual copy and visitor strings checked in this review. The plan calls for a separate Italian proofing pass.",
+    "archaeology": "Independent evidence comparison performed. Full archaeology stage remains pending while local primary plans, sections or controls needed for acceptance are absent.",
+    "publication": "Pinned scratch build and export verified. Imported release manifest, broad release regression and rollback remain open.",
+    "device": "Physical midrange-phone performance, memory, cold load and interaction were not measured."
+  },
+  "checks": {
+    "siteRecords": 4,
+    "terrainCells": 14,
+    "recordedTerrainGrades": 84,
+    "applicableTerrainGrades": 70,
+    "terrainScenarioChecks": 42,
+    "modeledTerrainAreaM2": 11379942.35,
+    "waterSensitiveCells": 12,
+    "waterSensitiveModelAreaM2": 9815065.39,
+    "waterSensitivePercent": 86.25,
+    "terrainGradeCorrections": {
+      "date": 14,
+      "position": 2
+    },
+    "terrainGradeFailureRatePercentOfApplicable": 22.86,
+    "heldOutShorelineCheckpoints": 0,
+    "shorelineP90M": null,
+    "gradeDRoofOnBuildingIds": [],
+    "notesReviewed": 4,
+    "notesApproved": 3,
+    "ordinarySample": null,
+    "levelsMZmps": {
+      "low": -1.7,
+      "working": -1.5,
+      "high": -0.9
+    },
+    "visitor": {
+      "en": {
+        "fixedCameraVisits": 3,
+        "mapStates": 7,
+        "successfulPicks": [
+          "ca-foscari-reclamation"
+        ],
+        "viewport": [
+          1280,
+          800
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "it": {
+        "fixedCameraVisits": 3,
+        "mapStates": 7,
+        "successfulPicks": [
+          "ca-foscari-reclamation"
+        ],
+        "viewport": [
+          1280,
+          800
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    }
+  },
+  "terrainFeatureIds": [
+    "c700-dorsoduro-flats-1",
+    "c700-olivolo-1",
+    "c700-olivolo-channel-1",
+    "c700-rivoalto-channel-1",
+    "c700-rivoalto-flats-1",
+    "c700-rivoalto-flats-2",
+    "c700-rivoalto-flats-3",
+    "c700-rivoalto-flats-4",
+    "c700-rivoalto-flats-5",
+    "c700-rivoalto-flats-6",
+    "c700-rivoalto-north-1",
+    "c700-rivoalto-north-2",
+    "c700-rivoalto-south-1",
+    "c700-rivoalto-south-2"
+  ],
+  "siteFeatureIds": [
+    "ca-foscari-reclamation",
+    "malibran-reclamation",
+    "ex-cinema-reclamation",
+    "san-lorenzo-reclamation"
+  ],
+  "approvedNoteIds": [
+    "ca-foscari-reclamation",
+    "malibran-reclamation",
+    "san-lorenzo-reclamation"
+  ],
+  "withheldNoteIds": [
+    "ex-cinema-reclamation"
+  ],
+  "documentaryLocalities": [],
+  "evidenceSHA256": {
+    "verification.json": "d31d347c04bdada0366cece41c34678c3492b62e69748518da5807678779b610",
+    "browser-evidence.json": "b636a67640f2706730dc6a05b181e59daceba219afee0c1021bd6742c8207561",
+    "focused-tests.log": "622c68a1b703fff148a4b93b17f62314040bf94c5192168ffec9198660d8ef1d",
+    "stage-build.log": "d46eebfbabe0cd233f923ca90d4b0cbba5532b6d7141bfc020a47664cc69bea8",
+    "sources.json": "a2e53b3a653da6c125f641c39bbb84e6b10d0817ad07e648ac1bd911710877a4",
+    "approved-import.patch": "c8668cd2ab470abedb5d625077f5ba4e0d4a6eb48c5c19592d9ce785cb912208"
+  },
+  "sources": {
+    "ammerman2017": {
+      "date": "2017",
+      "reference": "Ammerman et al., Beneath the Basilica of San Marco, Antiquity 91, 1620–1629, figs. 1–2, core BS4",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "Publisher text read. Peach stones at −2.77 and −2.75 m elevation; summary calibrated sample ages AD 650–770 at 95%. Inferred canal fill is local."
+    },
+    "central1999": {
+      "date": "1999",
+      "reference": "Ammerman et al., Sea-level change and the archaeology of early Venice, Antiquity 73, 303–312",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "Registered site-local and regional context. A sea-level curve is neither a contemporaneous bank survey nor exact channel alignment."
+    },
+    "datum": {
+      "date": "2026 workpaper, using 1999–2024 literature",
+      "reference": "early-datum/README.md and published-index-points.csv; pinned docs/early-lagoon.md, datum and water-level sections",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "Regional index register reviewed. Sample elevations, present MSL and ZMPS need an explicit local tie. Zero independently dated shoreline check points supplied for these rows."
+    },
+    "fozzati": {
+      "date": "2022",
+      "reference": "Fozzati and Bortoletto, I sistemi di bonifica nella Venezia dei secoli VI–X, pp. 114–116, figs. 1 and 9",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
+      "access": "Publisher PDF read. Vicinity map and overview of construction practice. No independently georeferenced ex-Cinema plan."
+    },
+    "gelichi": {
+      "date": "2017",
+      "reference": "Gelichi, Ferri and Moine, Venezia e la laguna tra IX e X secolo, pp. 92, 95–96, 100–102",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "Read retained publisher text. The publisher restricts redistribution. Reviewed workpapers reproduce no source image or extended quotation."
+    },
+    "meadows-correction": {
+      "date": "2020-10-01",
+      "reference": "Meadows, Martinelli and Fozzati, Antiquity 94, 1397–1398, corrected Fig. 4",
+      "url": "https://doi.org/10.15184/aqy.2020.173",
+      "access": "Publisher HTML read. Three previously reported early San Marco radiocarbon dates were withdrawn and replaced."
+    },
+    "meadows-model": {
+      "date": "2018, updated 2020",
+      "reference": "Meadows, Martinelli and Fozzati, online supplement, site discussion and models 1–2, pp. 2–7, 9–10, 13–14",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "access": "Read retained supplement including ring estimates and updated dating caveats."
+    },
+    "meadows2012": {
+      "date": "2012",
+      "reference": "Meadows et al., Radiocarbon 54(3–4), 567–578, pp. 568–570, 574–576, figs. 1–2, 5–6",
+      "url": "https://doi.org/10.1017/S0033822200047251",
+      "access": "Read retained article and figure text; courtyard plan covers part of a multi-phase excavation."
+    },
+    "palaeochannels": {
+      "date": "2014",
+      "reference": "Madricardo and Donnici, Mapping past and recent landscape modifications in the Lagoon of Venice",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "Invoked in terrain source register for regional palaeochannel analogy. No matched local dated centreline or bank controls identified."
+    }
+  },
+  "signature": {
+    "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+    "date": "2026-11-24",
+    "method": "Independent source and bilingual copy review, exact Git blob/patch replay, full local polygon census, and live EN/IT MapLibre controls and picks on the pinned archive with the approved note subset.",
+    "payloadSha256": "82a070eda83a1e00a193444a541568d0f7e25c98467121c08d49fd1fe386008e"
+  }
+}
