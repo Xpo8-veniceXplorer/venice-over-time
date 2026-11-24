@@ -141,7 +141,34 @@ export function accademia(iron, overview = false) {
       const x = half - (step + 0.5) * approach / 23
       for (const side of [-1,1]) g.box(x * side, 0, deck(x) - 0.10, approach / 23, width - 0.32, 0.20, 'wood')
     }
-    rail(g, half, width, 26, deck, { tone: 'iron', height: 1.85, cross: true })
+    // The Naya and Rijksmuseum photographs show straight side girders
+    // above the level span, with a separate lower guard on each stair.
+    const spanEnd = span / 2
+    const chord = top + 2.65
+    const guard = 1.02
+    const bays = overview ? 8 : 16
+    const pitch = span / bays
+    for (const side of [-1, 1]) {
+      const y = side * (width / 2 - 0.24)
+      g.beam([-spanEnd, y, chord], [spanEnd, y, chord], 0.28, 0.20, 'iron')
+      g.beam([-spanEnd, y, top + guard], [spanEnd, y, top + guard], 0.12, 0.10, 'iron')
+      for (let i = 0; i < bays; i++) {
+        const x = -spanEnd + i * pitch
+        const peak = [x + pitch / 2, y, chord]
+        g.beam([x, y, top], peak, 0.11, 0.11, 'iron')
+        g.beam(peak, [x + pitch, y, top], 0.11, 0.11, 'iron')
+      }
+      for (const end of [-1, 1]) {
+        const x = end * spanEnd
+        const bank = end * half
+        g.box(x, y, top - 0.58, 0.37, 0.37, 3.32, 'iron')
+        g.beam([x, y, top + guard], [bank, y, deck(bank) + guard], 0.13, 0.12, 'iron')
+        for (let i = 1; i <= 5; i++) {
+          const post = x + (bank - x) * i / 5
+          g.box(post, y, deck(post), 0.10, 0.13, guard, 'iron')
+        }
+      }
+    }
     for (const x of [-27, 27]) g.box(x, 0, -0.35, 1.85, width + 0.75, deck(x) - 0.28, 'stone')
     return g.finish('Iron Ponte della Carità')
   }
@@ -150,14 +177,17 @@ export function accademia(iron, overview = false) {
   continuousDeck(g, half, width, 48, deck, x => deck(x) - 0.79, 'wood')
   treads(g, half, width - 0.28, 36, deck, 'wood')
   rail(g, half, width, 24, deck, { height: 1.33, cross: true })
+  // Miozzi’s report of 24 March 1932 gives the twin arches a 48 m chord and a
+  // 6 m rise. The 1986 steel structure kept the profile.
+  const chord = 48
   for (const side of [-1, 1]) {
     const y = side * (width / 2 - 0.42)
-    const curve = x => 0.7 + 5.65 * (1 - (x / (span / 2)) ** 2)
-    g.box(side * (span / 2 + 1.2), 0, -0.35, 3.0, width + 0.4, 2.85)
+    const curve = x => 0.4 + 6 * (1 - (x / (chord / 2)) ** 2)
+    g.box(side * (chord / 2 + 1.2), 0, -0.35, 3.0, width + 0.4, 2.85)
     const segments = overview ? 9 : 18
     for (let i = 0; i < segments; i++) {
-      const a = span * (i / segments - 0.5)
-      const b = a + span / segments
+      const a = chord * (i / segments - 0.5)
+      const b = a + chord / segments
       g.beam([a, y, curve(a)], [b, y, curve(b)], 0.66, 0.8, 'wood')
       g.beam([a, y, curve(a)], [b, y, deck(b) - 0.62], 0.32, 0.34, 'wood')
       g.beam([a, y, curve(a)], [a, y, deck(a) - 0.57], 0.42, 0.43, 'wood')

@@ -12,8 +12,8 @@ iuav('rialto-iuav-survey', 'Il rilievo dei monumenti come strumento di conoscenz
     'L’abstract documenta la fotogrammetria della pavimentazione con controllo topografico e il rilievo laser dell’intradosso. Segnala una lieve deformazione nella sezione nord-est. Acquisire il rilievo numerico e allinearlo al modello prima di valutare le dimensioni.'))
 iuav('accademia-revellini', 'Ponte dell’Accademia',
   'Rosaria Revellini · Accessibilità urbana a Venezia, pp. 284–289', '275735', '2018',
-  bi('Documents the iron single-girder form and the timber successor. Reports a 48 m span and 6 m rise for Miozzi’s original arch, then replacement of the load-bearing structure with wood-clad steel in works completed in 1986.',
-    'Documenta la struttura in ferro a travata unica e il successivo ponte in legno. Riporta 48 m di luce e 6 m di freccia per l’arcata originale di Miozzi, poi la sostituzione della struttura portante con acciaio rivestito in legno nei lavori conclusi nel 1986.'),
+  bi('Documents the iron single-girder form and the timber successor. Quotes Miozzi’s report of 24 March 1932, which gives a 48 m chord and a 6 m rise for the original arches. The 1986 replacement kept the profile and used wood-clad steel.',
+    'Documenta la struttura in ferro a travata unica e il successivo ponte in legno. Cita la relazione di Miozzi del 24 marzo 1932, che indica 48 m di corda e 6 m di freccia per le arcate originali. I lavori ultimati nel 1986 conservarono il profilo con una struttura in acciaio rivestita in legno.'),
   bi('Repository copy CC BY-NC-ND 4.0. Cited only.', 'Copia del repertorio CC BY-NC-ND 4.0. Solo citazione.'))
 iuav('accademia-trovo', 'Il Ponte dell’Accademia nella storia della città',
   'Francesco Trovò and Anna Chiarelli · pp. 48–51', '313477', '2018',
@@ -76,6 +76,16 @@ art('redentore-berardi', 'Veduta del prospetto della chiesa del SS. Redentore', 
   bi('Fabio Berardi after Canaletto, 1742', 'Fabio Berardi da Canaletto, 1742'), bi('CC0 digital image', 'Immagine digitale CC0'),
   bi('The print names its surroundings as imaginary. Use its principal pediments as a visual comparison and verify the waterfront against other sources.',
     'La stampa dichiara immaginario il contesto. Usare i frontoni principali come confronto visivo e verificare la riva su altre fonti.'), bi('1742', '1742'))
+art('accademia-naya-panorama', 'Panorama di Venezia preso dalla Chiesa della Salute', 'Biblioteca Nacional do Brasil · Carlo Naya', 'Thereza Christina Maria collection · panorama detail',
+  'https://commons.wikimedia.org/wiki/File:Carlo_Naya_Ponte_dell%E2%80%99Accademia.jpg',
+  bi('After the 1854 opening and before 1882', 'Dopo l’apertura del 1854 e prima del 1882'), publicDomain,
+  bi('The level crossing has deep, open lattice sides between the banks. The albumen image records the completed iron phase. Member sizes, tones and finishes cannot be read precisely from the distant view.',
+    'L’attraversamento orizzontale ha alte fiancate a traliccio aperto tra le rive. L’albumina documenta la fase del ponte in ferro completato. Da lontano non si leggono con precisione dimensioni degli elementi, toni e finiture.'))
+art('accademia-rijks-photo', 'Ponte dell’Accademia te Venetië', 'Rijksmuseum · Neue Photographische Gesellschaft', 'BI-B-SCHOLEN-1717-6',
+  'https://hdl.handle.net/10934/RM0001.COLLECT.638113',
+  bi('c. 1900', '1900 circa'), bi('Public domain, catalogue link', 'Pubblico dominio, collegamento al catalogo'),
+  bi('Shows dark parallel chords, open diagonal ironwork and a lower guard line on the level span. The c. 1900 photograph supports the relative dark tone and broad profile used in the 1913 atlas edition. Exact coating colour, cross-sections and joints remain uncertain.',
+    'Mostra correnti paralleli scuri, diagonali in ferro a giorno e un corrimano più basso sulla campata orizzontale. La fotografia del 1900 circa documenta il tono relativamente scuro e il profilo generale del ponte in ferro nell’edizione 1913 dell’atlante. Colore esatto del rivestimento, sezioni e giunti restano incerti.'))
 art('accademia-2015-photo', 'Accademia Bridge, south-east view', 'Wikimedia Commons · Didier Descouens', 'Accademia bridge in Venice (South East exposure).jpg',
   'https://commons.wikimedia.org/wiki/File:Accademia_bridge_in_Venice_(South_East_exposure).jpg',
   bi('9 May 2015', '9 maggio 2015'), bi('CC BY-SA 4.0', 'CC BY-SA 4.0'),
@@ -104,7 +114,12 @@ export const landmarkResearch = {
 
 export const landmarkDepictions = {
   'ponte-di-rialto': { c1729: { appearance: 'rialto-canaletto' } },
-  'ponte-dell-accademia': { today: { appearance: 'accademia-2015-photo' } },
+  'ponte-dell-accademia': {
+    c1863: { appearance: 'accademia-naya-panorama' },
+    c1886: { appearance: 'accademia-naya-panorama' },
+    1913: { appearance: 'accademia-rijks-photo' },
+    today: { appearance: 'accademia-2015-photo' },
+  },
   'campanile-di-san-marco': { c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' } },
   'santa-maria-della-salute': { c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id } },
   'san-stae': { today: { appearance: 'san-stae-photo' } },

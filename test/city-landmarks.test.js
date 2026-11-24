@@ -104,15 +104,47 @@ test('overview meshes retain every landmark silhouette with fewer triangles', ()
   }
 })
 
-test('Accademia retains both arch ribs across the crown at both detail levels', () => {
-  const bridge = landmarkDefinitions('today').find(site => site.id === 'ponte-dell-accademia')
-  for (const overview of [false,true]) {
-    const model = bridge.build(overview)
-    for (const x of [-8,1,8]) {
-      const z = 0.7 + 5.65 * (1 - (x / 26) ** 2)
-      const ray = new Raycaster(new Vector3(x,-10,z), new Vector3(0,1,0))
-      const hits = ray.intersectObject(model)
-      assert.ok(hits.some(hit => hit.point.y < -1.7) && hits.some(hit => hit.point.y > 1.7))
+test('Accademia keeps both ribs along Miozzi’s 48 m chord and 6 m rise', () => {
+  for (const era of ['1997', 'today']) {
+    const bridge = landmarkDefinitions(era).find(site => site.id === 'ponte-dell-accademia')
+    for (const overview of [false, true]) {
+      const wood = bridge.build(overview).children.find(({ material }) => material.name === 'landmark-wood')
+      const across = (x, z) => new Raycaster(new Vector3(x, -10, z), new Vector3(0, 1, 0)).intersectObject(wood)
+      for (const x of [-23, -8, 1, 8, 23]) {
+        const z = 0.4 + 6 * (1 - (x / 24) ** 2)
+        const hits = across(x, z)
+        assert.ok(hits.some(({ point }) => point.y < -1.7) && hits.some(({ point }) => point.y > 1.7), era)
+      }
+      for (const x of [-25, 25]) assert.deepEqual(across(x, 1.13), [], era)
+    }
+  }
+})
+
+test('Accademia iron editions keep the open lattice on the flat span and lower guards on the stairs', () => {
+  const definition = era => landmarkDefinitions(era).find(({ id }) => id === 'ponte-dell-accademia')
+  assert.equal(definition('1846'), undefined)
+  for (const overview of [false, true]) {
+    for (const era of ['c1863', 'c1886', '1913']) {
+      const model = definition(era).build(overview)
+      const iron = model.children.find(({ material }) => material.name === 'landmark-iron')
+      const across = (x, z) => new Raycaster(new Vector3(x, -10, z), new Vector3(0, 1, 0)).intersectObject(iron)
+      const bothSides = hits => hits.some(({ point }) => point.y < -1.6) && hits.some(({ point }) => point.y > 1.6)
+
+      assert.ok(bothSides(across(0, 8.28)), era)
+      const pitch = 52 / (overview ? 8 : 16)
+      assert.ok(bothSides(across(-26 + pitch / 4, 6.955)), era)
+      assert.deepEqual(across(-26 + pitch / 2, 6.955), [], era)
+      assert.deepEqual(across(0, 4.8), [], era)
+      for (const x of [-31.5, 31.5]) {
+        assert.ok(bothSides(across(x, 4.16)), era)
+        assert.deepEqual(across(x, 4.85), [], era)
+      }
+    }
+    for (const era of ['1997', 'today']) {
+      const model = definition(era).build(overview)
+      assert.match(model.name, /Timber-clad/)
+      assert.ok(model.children.some(({ material }) => material.name === 'landmark-wood'))
+      assert.ok(model.children.every(({ material }) => material.name !== 'landmark-iron'))
     }
   }
 })

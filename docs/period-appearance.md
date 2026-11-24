@@ -60,6 +60,13 @@ The plaster studies guide the choice of finish family. Pale and warm render are 
 
 Each wall receives a grade-C material and colour from its edition’s palette. The last hexadecimal digit of its footprint ID picks the swatch so clipped copies and different zoom levels agree. The distribution is for rendering. Historical prevalence and the finish of any particular parcel remain unresolved.
 
+## Dated comparisons in the city scenes
+
+- **Domestic façades.** At close zoom, the windows and finishes of source-classified housing are inferred at grade C. The 1500 scene covers the Rialto pilot. Later editions have different sets of eligible buildings. Both 1997 and Today include housing in all seven districts. The building card identifies the source for the group and retains any evidence specific to the individual building. [Dated housing groups](../data/domestic-facades.json) · [Sources](../data/domestic-facade-sources.json)
+- **Accademia bridge.** The 1846 view shows open water. Photographs and technical records support the level iron span and tall lattice sides in c. 1863, c. 1886 and 1913 at grade B. The c. 1900 photograph supports the relatively dark tone in the 1913 comparison. The coating colour remains unknown. In 1997 and Today, the visible wood clads the steel structure completed in 1986. The modeled arch follows the 48 m chord and 6 m rise recorded for Miozzi’s design. [Revellini, pp. 284–289](https://air.iuav.it/handle/11578/275735) · [Rijksmuseum photograph](https://hdl.handle.net/10934/RM0001.COLLECT.638113)
+- **Palazzo dei Camerlenghi, 1913.** Auguste Léon’s October 1912 autochrome A 4 012 shows pale warm-grey stone, lighter horizontal bands and dark openings on the canal frontage and its return. The colour family on these two faces is grade B. The rendered shades and eaves height are illustrative. [Musée départemental Albert-Kahn, A 4 012](https://collections.albert-kahn.hauts-de-seine.fr/document/grand-canal-et-palais-des-camerlenghi/617a7a43cf8b8968b337e65a)
+- **Sacca Fisola, 17 September 1997.** Two western housing ranges share a muted warm roof colour at grade C. The matched areas of the MASE comparison mosaic support a grade-B image observation. All 160 exact roof swatches for the edition date remain grade D. [Roof IDs and comparison observations](../data/giudecca-roof-colour.json)
+
 ## Dated forms that must not appear early
 
 - No Istrian stone trim, quays or column bases before the second half of the 13th century. c. 1200 has none.

@@ -492,6 +492,28 @@
         "it": "Le testimonianze medievali orientano la ricostruzione dei passaggi lignei del 1200 circa e del 1346 circa."
       }
     },
+    "accademia-revellini": {
+      "kind": "study",
+      "title": { "en": "Rosaria Revellini, Ponte dell’Accademia, pp. 284–289", "it": "Rosaria Revellini, Ponte dell’Accademia, pp. 284–289" },
+      "url": "https://air.iuav.it/handle/11578/275735",
+      "note": {
+        "en": "Documents Neville’s iron bridge from 1854, Miozzi’s larch arch from 1933 and the wood-clad steel structure completed in 1986.",
+        "it": "Documenta il ponte in ferro di Neville del 1854, l’arcata in larice di Miozzi del 1933 e la struttura in acciaio rivestita in legno ultimata nel 1986."
+      },
+      "rights": { "en": "CC BY-NC-ND 4.0 repository copy; cited only.", "it": "Copia del repertorio CC BY-NC-ND 4.0. Solo citazione." },
+      "scope": { "buildingId": "ponte-dell-accademia", "eraIds": ["c1863", "c1886", "1913", "1997", "today"], "fields": ["wall"] }
+    },
+    "accademia-2015-photo": {
+      "kind": "colour-photo",
+      "title": { "en": "Didier Descouens, Accademia Bridge from the south-east, 9 May 2015", "it": "Didier Descouens, Ponte dell’Accademia da sud-est, 9 maggio 2015" },
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_bridge_in_Venice_(South_East_exposure).jpg",
+      "note": {
+        "en": "Shows the timber cladding and its brown colour family before the 2017–18 restoration. The colour swatch is illustrative.",
+        "it": "Mostra il rivestimento in legno e la sua gamma di bruni prima del restauro del 2017–18. Il campione di colore è indicativo."
+      },
+      "rights": { "en": "CC BY-SA 4.0", "it": "CC BY-SA 4.0" },
+      "scope": { "buildingId": "ponte-dell-accademia", "eraIds": ["today"], "fields": ["wall", "colour"] }
+    },
     "woodcut-1500": {
       "kind": "monochrome",
       "title": { "en": "Jacopo de’ Barbari, View of Venice (1500)", "it": "Jacopo de’ Barbari, Veduta di Venezia (1500)" },
@@ -748,6 +770,59 @@
         "eraIds": ["1500"],
         "roof": { "value": "timber", "grade": "B", "sourceIds": ["woodcut-1500", "campanile-cap"] },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-cap"] }
+      }
+    ],
+    "ponte-dell-accademia": [
+      {
+        "eraIds": ["c1863", "c1886", "1913"],
+        "wall": {
+          "value": "iron", "grade": "B", "sourceIds": ["accademia-revellini"],
+          "note": {
+            "en": "Revellini identifies iron as the material of the single span. The tread material remains uncertain.",
+            "it": "Revellini identifica il ferro come materiale della campata unica. Il materiale delle pedate resta incerto."
+          }
+        },
+        "colour": {
+          "value": "#555b59", "grade": "C", "sourceIds": ["period-appearance-plan"],
+          "note": {
+            "en": "The atlas uses an illustrative dark iron swatch. The original coating and its exact colour remain unknown.",
+            "it": "L’atlante usa un campione indicativo di ferro scuro. La finitura originale e il suo colore esatto restano sconosciuti."
+          }
+        }
+      },
+      {
+        "eraIds": ["1997"],
+        "wall": {
+          "value": "timber", "grade": "B", "sourceIds": ["accademia-revellini"],
+          "note": {
+            "en": "The 1986 works retained the arch profile and replaced the load-bearing structure with wood-clad steel.",
+            "it": "I lavori conclusi nel 1986 conservarono il profilo dell’arcata e sostituirono la struttura portante con acciaio rivestito in legno."
+          }
+        },
+        "colour": {
+          "value": "#8a684b", "grade": "C", "sourceIds": ["accademia-revellini"],
+          "note": {
+            "en": "The atlas uses an illustrative timber colour. The 1997 finish colour remains uncertain.",
+            "it": "L’atlante usa un colore indicativo per il legno. Il colore della finitura nel 1997 resta incerto."
+          }
+        }
+      },
+      {
+        "eraIds": ["today"],
+        "wall": {
+          "value": "timber", "grade": "B", "sourceIds": ["accademia-revellini", "accademia-2015-photo"],
+          "note": {
+            "en": "The visible timber cladding covers the steel structure completed in 1986.",
+            "it": "Il rivestimento in legno visibile ricopre la struttura in acciaio ultimata nel 1986."
+          }
+        },
+        "colour": {
+          "value": "#8a684b", "grade": "C", "sourceIds": ["accademia-2015-photo"],
+          "note": {
+            "en": "The photograph shows a brown colour family. The swatch is illustrative and the precise current finish varies with lighting and weathering.",
+            "it": "La fotografia mostra una gamma di bruni. Il campione è indicativo e l’aspetto della finitura attuale varia con la luce e l’esposizione agli agenti atmosferici."
+          }
+        }
       }
     ],
     "ponte-di-rialto": [
