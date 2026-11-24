@@ -652,6 +652,7 @@ document.addEventListener('click', (event) => {
       try {
         const index = evidenceEditionIds.indexOf(state.era)
         const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
+        if (pendingTrace === state) await restoreTrace()
         const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
         const groups = districts.map(([area, district]) =>
           `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>

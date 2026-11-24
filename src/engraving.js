@@ -66,6 +66,40 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
   material.color.set(0xffffff)
 }
 
+// MapLibre returns extrusion hits front to back with evaluated paint heights. Compare the
+// closest vector surface to the Three.js mesh along the same click ray, in model metres.
+function extrusionBeforeRoof(feature, hit, localToMercator) {
+  if (feature?.layer.type !== 'fill-extrusion') return false
+  const geometry = feature.geometry
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+  const matrix = localToMercator.elements
+  const base = feature.layer.paint['fill-extrusion-base'] ?? 0
+  const top = feature.layer.paint['fill-extrusion-height']
+  const intersection = new THREE.Vector3()
+  const closer = (a, b, c) => hit.ray.intersectTriangle(a, b, c, false, intersection) &&
+    hit.ray.origin.distanceToSquared(intersection) < hit.distance ** 2
+
+  for (const polygon of polygons) {
+    const rings = polygon.map(ring => ring.slice(0, -1).map(coordinate => {
+      const m = maplibregl.MercatorCoordinate.fromLngLat(coordinate, top)
+      return new THREE.Vector3((m.x - matrix[12]) / matrix[0], (m.y - matrix[13]) / matrix[5], m.z / matrix[10])
+    }))
+    for (const ring of rings) {
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i], b = ring[(i + 1) % ring.length]
+        const lowA = new THREE.Vector3(a.x, a.y, top ? a.z * base / top : 0)
+        const lowB = new THREE.Vector3(b.x, b.y, top ? b.z * base / top : 0)
+        if (closer(a, b, lowB) || closer(a, lowB, lowA)) return true
+      }
+    }
+    const contours = rings.map(ring => ring.map(v => new THREE.Vector2(v.x, v.y)))
+    const vertices = rings.flat()
+    for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contours[0], contours.slice(1)))
+      if (closer(vertices[a], vertices[b], vertices[c])) return true
+  }
+  return false
+}
+
 /**
  * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
  * @param {((id: string) => keyof typeof gradeColors) | undefined} gradeFor
@@ -73,7 +107,7 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
  * @returns {import('maplibre-gl').CustomLayerInterface & {
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement): string | undefined,
- *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement): object | undefined
+ *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature): object | undefined
  * }}
  */
 export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
@@ -103,7 +137,8 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
     scene.traverseVisible(part => {
       if (matches(part)) meshes.push(part)
     })
-    return raycaster.intersectObjects(meshes, false)[0]
+    const hit = raycaster.intersectObjects(meshes, false)[0]
+    return hit && { ...hit, ray: raycaster.ray }
   }
 
   return {
@@ -192,12 +227,12 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
       const hit = pick(point, canvas, part => pickableMeshes.has(part))
       return hit && pickableMeshes.get(hit.object)
     },
-    pickOrdinaryRoof(point, canvas) {
+    pickOrdinaryRoof(point, canvas, foreground) {
       if (gradeFor || !['1913', '1997'].includes(eraId)) return
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews)
       const review = hit?.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
-      if (review) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
+      if (review && !extrusionBeforeRoof(foreground, hit, localToMercator)) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
     },
     onRemove() {
       hasRendered = false

@@ -189,8 +189,6 @@ export function mountMap(
         if (landmark) return onInspect('city-landmark', { id: landmark })
       }
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
-      const roof = !inspection && engravingLayer?.pickOrdinaryRoof?.(event.point, primary.getCanvas())
-      if (roof) return onInspect('city-buildings', roof)
       const normalLayers = ['city-buildings', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const roofLayers = ['1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
@@ -202,8 +200,10 @@ export function mountMap(
       ).filter(id => primary.getLayer(id))
       if (!layers.length) return
       const hits = primary.queryRenderedFeatures(event.point, { layers })
-      if (!hits.length) return
       const canvas = primary.getCanvas()
+      const roof = !inspection && engravingLayer?.pickOrdinaryRoof?.(event.point, canvas, hits[0])
+      if (roof) return onInspect('city-buildings', roof, canvas)
+      if (!hits.length) return
       if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
       const feature = hits.find(item => !roofLayers.includes(item.layer.id) || item.properties.ordinary_review)
       if (feature) onInspect(roofLayers.includes(feature.layer.id) ? 'city-buildings' : feature.layer.id, feature.properties, canvas)
