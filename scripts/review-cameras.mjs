@@ -157,7 +157,7 @@ function earlyRecord(row, era) {
     }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
-      c540: 'Bank, warehouse and timber house remains indicate port activity. The modeled warehouse plan is inferred.',
+      c540: 'The quay and reused-brick warehouse footing mark the port site. The sixth-century start and the modeled warehouse plan are inferred.',
       c700: 'Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
       c840: 'The schematic clay house floor and hearth appear alongside the early church floor and baptistery site. The later church floor attributed to 864–867 follows this view.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })

@@ -80,6 +80,10 @@ test('a running atlas keeps its own imports and assets across publish and restor
       await expect(index.locator('#read-ponte-di-rialto section a').first()).toHaveAttribute(
         'href', 'https://www.clevelandart.org/art/1949.565',
       )
+      for (const pinnedPage of [page, index]) {
+        expect(await pinnedPage.locator('link[hreflang="en"]').evaluate(link => new URL(link.href).pathname)).toBe(prefixA + '/')
+        expect(await pinnedPage.locator('link[hreflang="it"]').evaluate(link => new URL(link.href).pathname)).toBe(prefixA + '/it/')
+      }
       expect(await index.locator('#lang').evaluate(link => link.pathname)).toBe(prefixA + '/')
       expect(await index.locator('#read-ponte-di-rialto a[href*="view=3d"]').first().evaluate(link => link.pathname))
         .toBe(prefixA + '/it/')

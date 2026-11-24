@@ -224,8 +224,8 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     const reader = page.locator('#reader')
     const place = (id) => reader.locator(`#read-${id}`)
     await expect(page.locator('html')).toHaveAttribute('lang', 'it')
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', '/')
-    await expect(page.locator('link[rel="alternate"][hreflang="it"]')).toHaveAttribute('href', '/it/')
+    expect(await page.locator('link[rel="alternate"][hreflang="en"]').evaluate(link => new URL(link.href).pathname)).toBe('/')
+    expect(await page.locator('link[rel="alternate"][hreflang="it"]').evaluate(link => new URL(link.href).pathname)).toBe('/it/')
     await expect(page.locator('#app')).toBeHidden()
     await expect(reader.getByRole('heading', { level: 1 })).toHaveText('Indice dei luoghi')
 
