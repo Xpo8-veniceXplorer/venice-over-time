@@ -187,6 +187,16 @@ export function reconstructionNotes(eraId, placeId, locale) {
     const description = language === 'it' ? era.depictionIt : era.depiction
     return { edition: description, place: description, credit: era.credit, url: era.url }
   }
+  if (era.id === '1500' && placeId === 'san-pietro-di-castello') {
+    return {
+      edition: editionNotes[era.id][language],
+      place: language === 'it'
+        ? 'Marina Niero trascrive un contratto del 1504 conservato in un fascicolo di lite del 1561. Il contratto prescrive di conservare per il riuso i coppi esistenti delle case dell’ospedale dei Santi Pietro e Paolo nella vicina Corte dei Preti, presso il rio della Tana. Restano ignoti il numero di tetti, la data di posa dei coppi e la corrispondenza con gli edifici della scena.'
+        : 'Marina Niero transcribes a 1504 contract preserved in a 1561 dispute dossier. The contract calls for saving the existing clay roof tiles for reuse from the Santi Pietro e Paolo hospital’s houses at nearby Corte dei Preti, by the Rio della Tana. The number of roofs, when the tiles were laid and their correspondence to buildings in the scene are unknown.',
+      url: 'https://iris.unive.it/bitstream/10579/5624/1/Def.%20EDILIZIAMINOREAVENEZIAXIIIXIVSECOLOMARINANIERO.pdf#page=310',
+      credit: 'Marina Niero · Edilizia minore a Venezia, pp. 309–310 · ASVe, P.S.M. de Citra, b. 80, reg. 4, c. 17',
+    }
+  }
   if (era.id === '1997' && placeId === 'teatro-la-fenice') {
     const { note, sourceIds } = revisions['fenice-fire-footprint']
     const source = evidenceSources[sourceIds[0]]

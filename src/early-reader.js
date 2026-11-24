@@ -145,6 +145,31 @@ function sanSalvadorAppearance(locale) {
     ${sourceList(sources, locale)}</details>`
 }
 
+const domesticRoofNotes = {
+  c1200: {
+    note: {
+      en: 'Wladimiro Dorigo cites two Venetian deeds. He describes a shingle roof with masonry walls at San Marco in September 1161 and a timber building with clay roof tiles at Santa Maria Jubanico in February 1199, using his published dates. The examples locate the materials by parish. The exact sites, whether the roofs were still in place around 1200 and their prevalence in Venice are unknown.',
+      it: 'Wladimiro Dorigo cita due atti veneziani. Descrive un tetto in scandole associato a murature a San Marco nel settembre 1161 e un edificio in legno coperto di coppi a Santa Maria Jubanico nel febbraio 1199, secondo le date da lui pubblicate. Gli esempi attestano i materiali a scala di parrocchia. Restano ignoti i siti precisi, la presenza delle stesse coperture intorno al 1200 e la loro diffusione in città.',
+    },
+    sources: [{
+      title: { en: 'Wladimiro Dorigo, note 105 · Codice diplomatico veneziano, nos. 2445 and 4756', it: 'Wladimiro Dorigo, nota 105 · Codice diplomatico veneziano, nn. 2445 e 4756' },
+      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+    }],
+  },
+  c1346: {
+    note: {
+      en: 'Bartolomeo Cecchetti reports a restriction on reed and straw roofing in a Quarantia decision of 30 July 1341. He also cites permission to roof one small house at San Geremia with reed on 11 October 1353. The registers still need to be checked for the restriction’s wording and geographic scope. Enforcement, whether the reed roof was ever laid, and the prevalence of reed and straw around 1346 remain unknown.',
+      it: 'Bartolomeo Cecchetti riferisce una restrizione alle coperture in canna e paglia in una deliberazione della Quarantia del 30 luglio 1341. Cita anche il permesso di coprire di canna una casupola a San Geremia l’11 ottobre 1353. Il testo e l’ambito geografico della norma restano da verificare nei registri. Restano ignoti l’applicazione della norma, l’effettiva posa della copertura in canna e la diffusione di canna e paglia intorno al 1346.',
+    },
+    sources: [
+      { title: 'Bartolomeo Cecchetti, Archivio veneto 28, p. 278 n. 5', url: 'https://archive.org/details/ArchivioVeneto28/page/278/mode/2up' },
+      { title: 'Bartolomeo Cecchetti, Archivio veneto 27, p. 21 n. 3', url: 'https://archive.org/details/ArchivioVeneto27/page/21/mode/2up' },
+      { title: { en: 'ASVe catalogue · Capisestiere, LXXVI, 5 (fol. 72)', it: 'Catalogo ASVe · Capisestiere, LXXVI, 5 (c. 72)' }, url: 'https://asve.arianna4.cloud/patrimonio/dfe2aa04-5dd2-4f24-9fcb-1d6ab2c0f6f6/0950-fondo-capisestiere' },
+      { title: { en: 'ASVe catalogue · Grazie, reg. 13 (fol. 25)', it: 'Catalogo ASVe · Grazie, reg. 13 (c. 25)' }, url: 'https://asve.arianna4.cloud/patrimonio/e6fe2d71-5519-4ae3-b61b-beb33aaa7dae/13-grazie-01-set-1352-26-set-1356' },
+    ],
+  },
+}
+
 function waterEvidence(eraId, locale) {
   const t = copy[locale].early
   const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
@@ -194,11 +219,14 @@ export function earlyEditionNotes(era, locale) {
   const limits = (locale === 'it' && era.accuracyIt) || era.accuracy
   const depiction = (locale === 'it' && era.depictionIt) || era.depiction
   const legendary = era.id === '421'
+  const roofs = domesticRoofNotes[era.id]
   return `<div class="review-panel"><h2>${h(t.notes)}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
     ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
     ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
     ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
+    ${roofs ? `<details data-domestic-roof-notes><summary>${locale === 'it' ? 'Coperture degli edifici' : 'Building roofs'}</summary>
+      <p>${h(roofs.note[locale])}</p>${sourceList(roofs.sources, locale)}</details>` : ''}
     <h3>${h(t.early.sources)}</h3>${sourceList(era.citations, locale)}
     <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
     ${era.id === pact.era ? pactRegister(locale) : ''}
