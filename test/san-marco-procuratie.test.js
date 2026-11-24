@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { Box3, Raycaster, Vector3 } from 'three'
-import { featureEvidence } from '../src/city-evidence.js'
+import { coverageFor, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { procuratie1500Id } from '../src/landmark-procuratie.js'
 import { featureCard } from '../src/review-reader.js'
@@ -29,6 +30,15 @@ test('the medieval Procuratie definition and evidence match only the 1500 editio
     assert.ok(card.includes('treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_'))
     assert.ok(card.includes('torreorologio.visitmuve.it/en/il-museo/building-and-history/'))
     assert.ok(!card.includes('<img'))
+  }
+})
+
+test('the public San Marco audit requires the medieval north arcade only in 1500', () => {
+  const { packets } = JSON.parse(readFileSync(new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
+  for (const eraId of evidenceEditionIds) {
+    const draw = packets.find(packet => packet.area === 'san-marco' && packet.eraId === eraId)
+    assert.equal(draw.mandatory.includes(procuratie1500Id), eraId === '1500', eraId)
+    assert.equal(coverageFor(eraId, 'san-marco').featureIds.includes(procuratie1500Id), eraId === '1500', eraId)
   }
 })
 

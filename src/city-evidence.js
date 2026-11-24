@@ -285,6 +285,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
+    if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
     const surveyWalls = eraId === 'today' ? (todaySurveyWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
       ? [dieciSaviChimney.featureId] : surveyWalls
