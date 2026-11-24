@@ -13,6 +13,7 @@ import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { ordinaryReviewRecord } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
+import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -123,7 +124,8 @@ export function featureEvidence(eraId, id) {
   }
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
-  const revision = volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
+  const revision = santaLuciaFrontageEvidence(eraId, id) ??
+    (volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined)
   if (site) {
     const current = site.forms.findLast(({ first }) => first <= edition)
     const events = placeEvents[id]
