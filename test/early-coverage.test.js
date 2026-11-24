@@ -92,11 +92,21 @@ async function checkDownloads(origin, prefix) {
   const historicalNotes = new Map(combined.rows.filter(row => row.historicalNote)
     .map(({ areaId, eraId, historicalNote }) => [areaId + '/' + eraId, historicalNote]))
   assert.deepEqual([...historicalNotes.keys()].sort(), [
-    'dorsoduro/1997', 'giudecca/1500', 'san-polo/c1729',
+    'dorsoduro/1997', 'giudecca/1500', 'giudecca/c1729', 'san-polo/c1729',
   ])
   const historicalNote = historicalNotes.get('san-polo/c1729')
   const montorioNote = historicalNotes.get('giudecca/1500')
   const riosaNote = historicalNotes.get('dorsoduro/1997')
+  const cordamiNote = historicalNotes.get('giudecca/c1729')
+  assert.deepEqual(cordamiNote.note, {
+    en: 'Around 1729, Ughi names today’s Corte dei Cordami as Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built range west of Campo de’ Nicoli. The 1841 cadastral revision shows a row of built parcels on the east side of Corte dei Cordami. The construction dates of the individual houses and the appearance of their façades around 1729 remain unverified.',
+    it: 'Intorno al 1729, Ughi indica l’odierna Corte dei Cordami con il nome di Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una schiera di edifici a ovest del Campo de’ Nicoli. La rettifica catastale del 1841 mostra una fila di particelle edificate sul lato orientale della Corte dei Cordami. Restano da verificare le date di costruzione delle singole case e l’aspetto delle loro facciate intorno al 1729.',
+  })
+  assert.deepEqual(cordamiNote.sources.map(source => source.url), [
+    'https://www.loc.gov/item/2006629148/',
+    'https://www.conoscerevenezia.it/?p=39953',
+    'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
+  ])
   assert.deepEqual(historicalNote.sources.map(source => source.url), [
     'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
     'https://doi.org/10.5281/zenodo.16761169',
@@ -164,7 +174,15 @@ async function checkDownloads(origin, prefix) {
         assert.ok(montorioCard.includes(h(source.title[locale])))
       }
       assert.equal(montorioPanel.match(/data-historical-note/g)?.length, 1)
-      assert.equal(panel.match(/data-historical-note/g)?.length, 1)
+      const cordamiDistrict = panel.match(/<section><h4>Giudecca<\/h4>.*?<\/section>/s)?.[0]
+      const cordamiCard = cordamiDistrict?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
+      assert.ok(cordamiCard?.includes('<summary>Corte dei Cordami</summary>'))
+      assert.ok(cordamiCard.includes(`<p>${h(cordamiNote.note[locale])}</p>`))
+      for (const source of cordamiNote.sources) {
+        assert.ok(cordamiCard.includes(`href="${h(source.url)}"`))
+        assert.ok(cordamiCard.includes(h(source.title[locale])))
+      }
+      assert.equal(panel.match(/data-historical-note/g)?.length, 2)
       const panel1997 = reviewPanel(editionsById.get('1997'), places[0], places, '', locale)
       const dorsoduro = panel1997.match(/<section><h4>Dorsoduro<\/h4>.*?<\/section>/s)?.[0]
       const riosaCard = dorsoduro?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
