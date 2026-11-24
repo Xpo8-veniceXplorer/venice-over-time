@@ -1,3 +1,4 @@
+import { sanLorenzoBridge } from './san-lorenzo-1500.js'
 import { editions } from './catalog.js'
 import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
 import { redentore, salute, sanStae } from './landmark-churches.js'
@@ -207,6 +208,7 @@ export function landmarkDefinitions(eraId) {
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview) },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
   ]
+  if (eraId === '1500') landmarks.push(sanLorenzoBridge)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
   if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)

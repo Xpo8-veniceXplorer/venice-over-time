@@ -1,3 +1,4 @@
+import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
@@ -159,6 +160,21 @@ export function featureEvidence(eraId, id) {
     Object.assign(record.attributes, revision.attributes)
     return record
   }
+  if (eraId === sanLorenzo1500.edition && id === sanLorenzo1500.id) {
+    const [form, placement, materials] = sanLorenzo1500.findings
+    const views = ['bellini-san-lorenzo-1500', '1500']
+    const location = ['c1729', 'san-lorenzo-mapped-crossing']
+    const record = entry(id, 'castello', 'present', sanLorenzo1500.title, 'CCCBCB',
+      [...views, ...location], form.note, [])
+    for (const attribute of ['position', 'footprint', 'height']) {
+      record.attributes[attribute] = { grade: 'C', sourceIds: location, note: placement.note }
+    }
+    record.attributes.roof = { grade: 'B', sourceIds: views, note: bi(
+      'The painted deck is open to the sky.', 'Nel dipinto l’impalcato è a cielo aperto.') }
+    record.attributes.appearance = { grade: 'C', sourceIds: views, note: materials.note }
+    record.attributes.date = { grade: 'B', sourceIds: views, note: form.note }
+    return record
+  }
   if (eraId === '1500' && id === procuratie1500Id) {
     const images = ['san-marco-bellini-1496', '1500']
     const chronology = 'san-marco-muve-clock-phases'
@@ -295,6 +311,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
+    if (areaId === 'castello' && eraId === sanLorenzo1500.edition) activeVolumes.push(sanLorenzo1500.id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
       ? [dieciSaviChimney.featureId, ...reviewedWalls] : reviewedWalls
