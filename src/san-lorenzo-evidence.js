@@ -1,5 +1,12 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
+export const sanLorenzoDeck = {
+  label: bi('Bridge roof', 'Copertura del ponte'),
+  grade: 'B',
+  note: bi('Bellini depicts the bridge deck open to the sky.',
+    'Nel dipinto di Bellini l’impalcato del ponte è a cielo aperto.'),
+}
+
 export const sanLorenzo1500 = {
   id: 'ponte-san-lorenzo-1500',
   edition: '1500',
@@ -29,6 +36,7 @@ export const sanLorenzo1500 = {
         'Muratura dai toni caldi, ghiere chiare e un parapetto dall’aspetto ligneo riprendono il contrasto del dipinto. I materiali di muratura, pavimentazione e parapetto, come i colori originali, restano da verificare.',
       ),
     },
+    sanLorenzoDeck,
     {
       label: bi('Frontages and roof fittings', 'Prospetti ed elementi sui tetti'),
       grade: 'D',

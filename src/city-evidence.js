@@ -1,4 +1,4 @@
-import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
+import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
@@ -169,8 +169,7 @@ export function featureEvidence(eraId, id) {
     for (const attribute of ['position', 'footprint', 'height']) {
       record.attributes[attribute] = { grade: 'C', sourceIds: location, note: placement.note }
     }
-    record.attributes.roof = { grade: 'B', sourceIds: views, note: bi(
-      'The painted deck is open to the sky.', 'Nel dipinto l’impalcato è a cielo aperto.') }
+    record.attributes.roof = { grade: sanLorenzoDeck.grade, sourceIds: views, note: sanLorenzoDeck.note }
     record.attributes.appearance = { grade: 'C', sourceIds: views, note: materials.note }
     record.attributes.date = { grade: 'B', sourceIds: views, note: form.note }
     return record
