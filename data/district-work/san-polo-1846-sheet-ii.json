@@ -5,8 +5,8 @@
       "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL), The 1808 Napoleonic Land Registers of Venice (2025)",
       "url": "https://doi.org/10.5281/zenodo.16761169",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "rights": "CC BY 4.0. Source of coordinates. Four intact vectors selected from the 1808 release. The atlas assigns inferred continuity to the 1846 edition.",
-      "rightsIt": "CC BY 4.0. Fonte delle coordinate. Quattro vettori ripresi integralmente dal catasto del 1808. L’atlante ne ipotizza la continuità fino al 1846."
+      "rights": "CC BY 4.0. Source of coordinates. Intact vectors selected from the 1808 release. The atlas assigns inferred continuity to the 1846 edition.",
+      "rightsIt": "CC BY 4.0. Fonte delle coordinate. Vettori ripresi integralmente dal catasto del 1808. L’atlante ne ipotizza la continuità fino al 1846."
     },
     "asve-san-polo-ii-1846-parcels": {
       "title": "Archivio di Stato di Venezia, Mappe austriache, San Polo II, ASVE_MA_003271",
@@ -362,6 +362,97 @@
           "interiorHeldOutMaxM": 0.76,
           "fitOmissionMaxM": 1.58,
           "nearestHeldOutM": 14.94,
+          "nearestHeldOutResidualM": 0.76,
+          "nearestHeldOutInsideFitHull": true,
+          "whollyInsideFitHull": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3272494,
+              45.437907799999984
+            ],
+            [
+              12.3273464,
+              45.43793620000001
+            ],
+            [
+              12.3273763,
+              45.4379462
+            ],
+            [
+              12.3273359,
+              45.4380203
+            ],
+            [
+              12.3271541,
+              45.4379679
+            ],
+            [
+              12.3271839,
+              45.43792219999999
+            ],
+            [
+              12.3272334,
+              45.4379327
+            ],
+            [
+              12.3272494,
+              45.437907799999984
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-1846-epfl-way-15590",
+        "first": 2,
+        "last": 2,
+        "kind": "building",
+        "height": 0,
+        "label": {
+          "en": "San Stin · principal building of parcel 10678",
+          "it": "San Stin · corpo principale della particella 10678"
+        },
+        "note": {
+          "en": "Flat outline of the principal building in EPFL’s 1808 parcel 10678 (way/15590, geometry 755). Austrian San Polo II lot 1488 shows a corresponding street frontage and rear recess. Two readings of its ink boundary cover about 75–87% of the 1808 outline. The street and side lines differ. The adjoining rear component way/16621 falls almost entirely outside the picked boundary and is omitted. The local Austrian–EPFL fit has a P90 of 1.06 m across four withheld checks. This measures agreement between the related surveys. The corrected sheet and the built block in Combatti support inferred continuity to 1846. The lot’s correction date, exact 1846 wall lines, eaves, roof and finishes remain unresolved. Zero height displays the outline flat in Period tracings.",
+          "it": "Sagoma in pianta del corpo principale della particella 10678 nel catasto EPFL del 1808 (way/15590, geometria 755). La particella 1488 del foglio austriaco San Polo II mostra un fronte sulla calle e una rientranza sul retro corrispondenti. Due letture del contorno a inchiostro coprono circa il 75–87% della sagoma del 1808. Il filo sulla calle e quello laterale differiscono. Il corpo posteriore adiacente way/16621 ricade quasi interamente fuori dal contorno rilevato ed è escluso. Il P90 dell’allineamento locale tra foglio austriaco e dati EPFL è di 1,06 m su quattro punti di verifica esclusi dalla calibrazione. Il valore misura la concordanza tra i due rilievi, che hanno un’origine comune. Il foglio rettificato e l’isolato edificato nella pianta di Combatti sostengono l’ipotesi di continuità fino al 1846. Restano incerti la data di rettifica della particella, il filo esatto dei muri nel 1846, le gronde, il tetto e le finiture. L’altezza zero consente di mostrare la sagoma in pianta nella vista Tracciati storici."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "epfl-1808-san-polo-sheet-ii",
+          "asve-san-polo-ii-1846-parcels",
+          "asve-san-polo-fu-1846-parcels",
+          "bpl-combatti-1846-san-polo-ii-blocks"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-san-polo-sheet-ii"
+        ],
+        "sourceWay": "way/15590",
+        "sourceGeometryId": "755",
+        "sourceParcel": "10678",
+        "sourceSurveyYear": 1808,
+        "austrianLot": "1488",
+        "registration": {
+          "section": "san-stin",
+          "heldOutN": 4,
+          "p90M": 1.06,
+          "interiorHeldOutN": 1,
+          "interiorHeldOutMaxM": 0.76,
+          "fitOmissionMaxM": 1.58,
+          "nearestHeldOutM": 14.8,
           "nearestHeldOutResidualM": 0.76,
           "nearestHeldOutInsideFitHull": true,
           "whollyInsideFitHull": true
