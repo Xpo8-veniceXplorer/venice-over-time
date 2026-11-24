@@ -158,7 +158,7 @@ test('outlying place labels keep their selection and open at the lagoon edge wit
 test('invalid early options and cameras fall back to valid defaults', () => {
   const fallback = readState('?era=c840', en, allPlaces)
   assert.equal(fallback.water, 'working')
-  assert.equal(fallback.reading, 'forlati')
+  assert.equal(fallback.reading, 'dorigo')
   assert.equal(fallback.view, '3d')
   for (const camera of [
     '12.239,45.44,12,40,0', '12.521,45.44,12,40,0', '12.4,45.329,12,40,0', '12.4,45.561,12,40,0',

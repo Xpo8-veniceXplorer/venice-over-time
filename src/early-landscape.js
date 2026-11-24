@@ -1,18 +1,8 @@
 import model from '../data/early-lagoon/geometry.json' with { type: 'json' }
-import sources from '../data/early-lagoon/sources.json' with { type: 'json' }
+import { rivoalto540Limit } from './early-landscape-sources.js'
 
+export { earlyLandscapeSources, rivoalto540Limit } from './early-landscape-sources.js'
 export const earlyLandscapeBounds = model.bounds
-export const earlyLandscapeSources = {
-  ...sources,
-  fortiOlivolo: {
-    title: 'Forti · Olivolo · pp. 88–89',
-    url: 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf',
-    note: {
-      en: 'Forti reports a revised date from the mid-fifth to the mid-sixth century for the first phase at San Pietro di Castello. Ammerman et al. report a sixth-century or later date for the earliest levels. Both chronologies leave the presence of structures and the shape of the shore in 421 unresolved.',
-      it: 'Forti riferisce una revisione che colloca la prima fase a San Pietro di Castello tra la metà del V e la metà del VI secolo. Ammerman et al. riportano per i livelli più antichi una datazione al VI secolo o successiva. Entrambe le cronologie lasciano incerti la presenza di strutture e l’andamento della riva nel 421.',
-    },
-  },
-}
 
 const waterDatum = 'm relative to 1897 Punta della Salute tide-gauge zero (ZMPS)'
 const waterSources = {
@@ -289,16 +279,17 @@ const rivoaltoTerrainGrades = {
   'c840-san-marco-tidal-basin-2': { date: 'D', position: 'D' },
 }
 
-const rivoalto421Zones = new Set([
+const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
 ])
-const rivoalto421ChannelLabels = {
+const rivoaltoEarlyChannelLabels = {
   'rivoalto-channel': { en: 'Illustrative Rivoalto tidal channel', it: 'Canale di marea schematico di Rivoalto' },
   'olivolo-channel': { en: 'Illustrative Olivolo tidal channel', it: 'Canale di marea schematico di Olivolo' },
 }
 
-export const isRivoalto421Terrain = (eraId, zone) => eraId === '421' && rivoalto421Zones.has(zone)
+export const isRivoalto421Terrain = (eraId, zone) => eraId === '421' && rivoaltoEarlyZones.has(zone)
+export const isRivoalto540Terrain = (eraId, zone) => eraId === 'c540' && rivoaltoEarlyZones.has(zone)
 
 /**
  * @param {string} eraId
@@ -318,9 +309,10 @@ export function earlyLandscape(eraId, water = 'working') {
       const classification = classes[scenario]
       const uncertain = classes[0] !== classes[2]
       const rivoalto421 = isRivoalto421Terrain(eraId, properties.zone)
-      const channelLabel = rivoalto421 && rivoalto421ChannelLabels[properties.zone]
-      const olivolo421 = rivoalto421 && properties.zone === 'olivolo'
-      const featureGrades = rivoalto421 ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
+      const rivoalto540 = isRivoalto540Terrain(eraId, properties.zone)
+      const rivoalto = rivoalto421 || rivoalto540
+      const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
+      const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
         type: 'Feature',
@@ -331,12 +323,16 @@ export function earlyLandscape(eraId, water = 'working') {
           label: eraId === '421' && properties.id === '421-san-nicolo-inlet-1'
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
-          sourceIds: olivolo421 ? [...properties.sourceIds, 'fortiOlivolo'] : properties.sourceIds,
+          sourceIds: rivoalto && properties.zone === 'olivolo'
+            ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo']
+            : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
+            : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
           grades: { ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id] },
           basis: 'schematic',
+          ...(rivoalto540 ? { note: rivoalto540Limit } : {}),
           ...(lidoTerrainGrades[properties.id] ? { note: {
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',
             it: 'Anteprima di ricerca schematica: il limite di fase, la data e la quota esatti restano incerti. La posizione C indica soltanto un orientamento regionale generale; i tracciati delle bocche nominate restano D. Gli scenari idrici descrivono la sensibilità del modello, non date accertate di allagamento o abbandono.',

@@ -5,6 +5,7 @@ import { sceneLocation } from './scene-location.js'
 
 export { lagoonBounds as earlyBounds } from './lagoon-coverage.js'
 export const waterLevels = /** @type {const} */ (['low', 'working', 'high'])
+export const defaultChurchReading = 'dorigo'
 export const churchReadings = /** @type {const} */ (['cattaneo', 'forlati', 'dorigo', 'herzner'])
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
@@ -104,7 +105,7 @@ export function readState(search, eras, places) {
     compareView: comparing ? (params.get('fromView') === 'flat' ? 'flat' : '3d') : '',
     terrainReference: early && params.get('terrain') === '1500',
     water: water ?? 'working',
-    reading: reading ?? 'forlati',
+    reading: reading ?? defaultChurchReading,
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
@@ -137,7 +138,7 @@ export function stateURL(state, href) {
   else url.searchParams.delete('terrain')
   if (comparing || early) {
     url.searchParams.set('water', waterLevels.includes(state.water) ? state.water : 'working')
-    url.searchParams.set('reading', churchReadings.includes(state.reading) ? state.reading : 'forlati')
+    url.searchParams.set('reading', churchReadings.includes(state.reading) ? state.reading : defaultChurchReading)
   } else {
     url.searchParams.delete('water')
     url.searchParams.delete('reading')

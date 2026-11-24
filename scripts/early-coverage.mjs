@@ -4,7 +4,7 @@ import { URL } from 'node:url'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { churchReadings, waterLevels } from '../src/state.js'
+import { churchReadings, defaultChurchReading, waterLevels } from '../src/state.js'
 import { readPublishedTracings, reviewWithReportLinks, traceAssets } from './district-tracings.mjs'
 
 const earlyPath = 'reviews/early-coverage.json'
@@ -122,7 +122,7 @@ function citedSources(properties, sources) {
   }))
 }
 
-export function earlyEvidence({ eraId, id, reading = 'forlati', water = 'working' }) {
+export function earlyEvidence({ eraId, id, reading = defaultChurchReading, water = 'working' }) {
   if (!earlyEditionIds.includes(eraId)) throw new Error('Unknown early edition: ' + eraId)
   if (!churchReadings.some(value => value === reading)) throw new Error('Unknown church reading: ' + reading)
   const scenario = waterLevels.find(value => value === water)

@@ -9,20 +9,22 @@ import { earlyEditionNotes, earlyLandscapeCard, earlyStory } from '../src/early-
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyBounds } from '../src/state.js'
 
-test('the 14 Rivoalto and Olivolo cells in 421 have the audited date and position grades', () => {
+test('the 14 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audited terrain grades', () => {
   const { rows } = earlyInventory()
-  const row = rows.find(({ eraId, areaId }) => eraId === '421' && areaId === 'rivoalto')
-  assert.deepEqual(row.featureIds, [])
-  assert.equal(row.landscapeFeatureIds.length, 14)
-  const channelIds = ['421-rivoalto-channel-1', '421-olivolo-channel-1']
-  for (const water of ['low', 'working', 'high']) {
-    const features = earlyLandscape('421', water).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
-    assert.equal(features.length, 14)
-    for (const { properties: { id, grades, classification } } of features) {
-      assert.equal(grades.date, 'D', id)
-      assert.equal(grades.roof, 'N', id)
-      assert.equal(grades.position, channelIds.includes(id) ? 'D' : 'C', id)
-      if (channelIds.includes(id)) assert.equal(classification, 'channel')
+  for (const edition of ['421', 'c540']) {
+    const row = rows.find(({ eraId, areaId }) => eraId === edition && areaId === 'rivoalto')
+    assert.deepEqual(row.featureIds, [])
+    assert.equal(row.landscapeFeatureIds.length, 14)
+    const channelIds = [edition + '-rivoalto-channel-1', edition + '-olivolo-channel-1']
+    for (const water of ['low', 'working', 'high']) {
+      const features = earlyLandscape(edition, water).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
+      assert.equal(features.length, 14)
+      for (const { properties: { id, grades, classification } } of features) {
+        assert.equal(grades.date, 'D', id)
+        assert.equal(grades.roof, 'N', id)
+        assert.equal(grades.position, channelIds.includes(id) ? 'D' : 'C', id)
+        if (channelIds.includes(id)) assert.equal(classification, 'channel')
+      }
     }
   }
   assert.ok(earlyLandscape('1500').features.some(({ properties }) => properties.grades.date === 'B'))
@@ -38,7 +40,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
   const forti = 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf'
   for (const [locale, patterns] of Object.entries(examples)) {
     const [localArea, shore, consuls, lagoon, controls, channel, roof, cassiodorus] = patterns
-    const [era, later] = earlyEditions(locale)
+    const [era, later, after] = earlyEditions(locale)
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
@@ -66,7 +68,13 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
       assert.ok(flats.includes('https://hdl.handle.net/10278/5093888'))
     }
     assert.ok(card('421-olivolo-1').includes(forti))
-    assert.doesNotMatch(card('c540-rivoalto-channel-1', later), roof)
+    const laterChannel = card('c540-rivoalto-channel-1', later)
+    assert.match(laterChannel, roof)
+    assert.match(laterChannel, channel)
+    assert.match(laterChannel, /c540-rivoalto-channel-1/)
+    assert.ok(card('c540-olivolo-1', later).includes(forti))
+    assert.match(card('c540-rivoalto-flats-1', later), /537–538/)
+    assert.doesNotMatch(card('c700-rivoalto-channel-1', after), roof)
     assert.doesNotMatch(card('421-altinum-1'), localArea)
     assert.doesNotMatch(earlyEditionNotes(later, locale), localArea)
     const gaps = earlyCoverageRows.find(({ areaId, eraId }) => areaId === 'rivoalto' && eraId === '421').gaps

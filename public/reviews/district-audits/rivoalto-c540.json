@@ -1,0 +1,765 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "reviewer": "Independent atlas review · Rivoalto c. 540 integration recheck",
+  "date": "2026-11-24",
+  "status": "corrections-required",
+  "record": "/reviews/district-audits/rivoalto-c540.json",
+  "note": {
+    "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
+    "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
+  },
+  "reviewedRevision": "1733a9787864b961cfecb2840e1370b616d582e1",
+  "sourceCommit": "1733a9787864b961cfecb2840e1370b616d582e1",
+  "candidatePatchSHA256": "26fcc459ddad908c8ab79f3ff0bad84697c5bae47ea71235f626f6c489b3cfdc",
+  "scope": {
+    "en": "Independent AI review of the candidate patch on the pinned source revision. Human archaeological and Italian-language sign-off remain open.",
+    "it": "Revisione indipendente con IA della patch proposta sulla revisione del codice indicata. Restano aperte le verifiche di uno specialista di archeologia e di un revisore di lingua italiana."
+  },
+  "verdicts": {
+    "schematicPreview": "accepted",
+    "fullProduction": "open"
+  },
+  "signature": {
+    "reviewer": "Independent atlas review · Rivoalto c. 540 integration recheck",
+    "date": "2026-11-24",
+    "method": "Retained source reading, pinned runtime and build comparison, independent geometry replay, live bilingual Chrome checks"
+  },
+  "terrainAudit": {
+    "cells": 14,
+    "recorded": 84,
+    "applicable": 70,
+    "retained": 54,
+    "dateCorrections": 14,
+    "positionCorrections": 2,
+    "roofInapplicable": 14,
+    "sites": 0,
+    "areaM2": 11379942.35,
+    "sensitiveCells": 12,
+    "sensitiveM2": 9815065.39,
+    "classes": {
+      "low": {
+        "channel": 2,
+        "mudflat": 0,
+        "marsh": 7,
+        "land": 5
+      },
+      "working": {
+        "channel": 2,
+        "mudflat": 7,
+        "marsh": 5,
+        "land": 0
+      },
+      "high": {
+        "channel": 9,
+        "mudflat": 5,
+        "marsh": 0,
+        "land": 0
+      }
+    },
+    "historicalShoreControls": 0,
+    "historicalLocalElevations": 0,
+    "shorelineP90M": null
+  },
+  "terrain": [
+    {
+      "id": "c540-dorsoduro-flats-1",
+      "zone": "dorsoduro-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 1830445.896493478,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-olivolo-1",
+      "zone": "olivolo",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 646817.3159396708,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999",
+        "landscape/fortiOlivolo540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      }
+    },
+    {
+      "id": "c540-olivolo-channel-1",
+      "zone": "olivolo-channel",
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "position": {
+          "before": "C",
+          "after": "D"
+        },
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 958605.5746208834,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-channel-1",
+      "zone": "rivoalto-channel",
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "position": {
+          "before": "C",
+          "after": "D"
+        },
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 606271.3869021541,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "channel",
+          "expected": "channel"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-flats-1",
+      "zone": "rivoalto-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 3415242.187590362,
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-flats-2",
+      "zone": "rivoalto-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 3746.7145180909474,
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-flats-3",
+      "zone": "rivoalto-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 45844.262795885996,
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-flats-4",
+      "zone": "rivoalto-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 120129.3500074192,
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-flats-5",
+      "zone": "rivoalto-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 1629078.7630871546,
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-flats-6",
+      "zone": "rivoalto-flats",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 7066.241601232185,
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "channel",
+          "expected": "channel"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-north-1",
+      "zone": "rivoalto-north",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 1487619.0475964823,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-north-2",
+      "zone": "rivoalto-north",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 11965.773568298928,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-south-1",
+      "zone": "rivoalto-south",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 64596.860920763305,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      }
+    },
+    {
+      "id": "c540-rivoalto-south-2",
+      "zone": "rivoalto-south",
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "delta": {
+        "roof": {
+          "before": "D",
+          "after": "N"
+        },
+        "date": {
+          "before": "C",
+          "after": "D"
+        }
+      },
+      "areaM2": 552512.9776629608,
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "scenarios": {
+        "low": {
+          "waterM": -2,
+          "classification": "land",
+          "expected": "land"
+        },
+        "working": {
+          "waterM": -1.7,
+          "classification": "marsh",
+          "expected": "marsh"
+        },
+        "high": {
+          "waterM": -1.1,
+          "classification": "mudflat",
+          "expected": "mudflat"
+        }
+      }
+    }
+  ],
+  "sources": {
+    "landscape/central2017": {
+      "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "note": {
+        "en": "Central lagoon cores and the scale of early settlement and landforms.",
+        "it": "Carote di sedimento della laguna centrale e dimensioni dei primi insediamenti e delle forme del terreno."
+      }
+    },
+    "landscape/central1999": {
+      "title": "Ammerman et al. (1999), Sea-level change and the archaeology of early Venice",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "note": {
+        "en": "Publisher’s abstract. Archaeological and geological constraints on late Holocene relative sea level.",
+        "it": "Riassunto dell’editore. Vincoli archeologici e geologici alla ricostruzione del livello relativo del mare nell’Olocene recente."
+      }
+    },
+    "landscape/fortiOlivolo540": {
+      "title": "Forti · Olivolo · pp. 88–89",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "note": {
+        "en": "Forti reports a revised first phase between the mid-fifth and mid-sixth centuries at San Pietro di Castello, with possible masonry and timber structures. Ammerman et al. report a sixth-century or later start. The phase and shoreline at c. 540 remain uncertain.",
+        "it": "Forti riferisce una revisione che colloca la prima fase a San Pietro di Castello tra la metà del V e la metà del VI secolo, con possibili strutture in muratura e legno. Ammerman et al. riportano un inizio nel VI secolo o più tardi. Restano incerte la fase e la linea di riva intorno al 540."
+      }
+    },
+    "landscape/palaeochannels": {
+      "title": "Madricardo and Donnici (2014), Mapping past and recent landscape modifications in the Lagoon of Venice through geophysical surveys and historical maps",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "note": {
+        "en": "Bibliographic record. Evidence of buried channel networks without a dated plan of the early Grand Canal.",
+        "it": "Scheda bibliografica. Evidenze di reti di canali sepolti, senza una pianta datata del primo Canal Grande."
+      }
+    },
+    "landscape/cassiodorus540": {
+      "title": "Cassiodorus, Variae XII.24 · Fontes Istrie",
+      "url": "https://fontesistrie.eu/537_CV3",
+      "note": {
+        "en": "The letter of 537–538 describes dispersed dwellings and ground held by woven branches. It gives regional context without locating activity at Rivoalto or Olivolo.",
+        "it": "La lettera del 537–538 descrive abitazioni sparse e terreni trattenuti da rami intrecciati. Offre un quadro regionale senza localizzare attività a Rivoalto o Olivolo."
+      }
+    }
+  },
+  "evidenceSHA256": {
+    "source.patch": "26fcc459ddad908c8ab79f3ff0bad84697c5bae47ea71235f626f6c489b3cfdc",
+    "sources.md": "e07d2ff4421a127e9e015fe1b3445132ce39b1a1253f5540da1c04500e4d0971",
+    "controls.json": "9cfd2abcab055924bab52529c2d3c6679a47302a43898c95ef5d9d8a2055e572",
+    "visitor.json": "4ea6a3c4f6c90f5bf9a206feed006676e10d383510d7958a9bda19bf62da776c",
+    "applicability.log": "87e0e6a3ac9483e91f8bd98cad240548d3e3818e990abfc63e0be520718d0598",
+    "node-tests.log": "7aa753dfcc960f26922da922b02c9b9df684a0c69a2a893151143c2fbc0c14f8",
+    "typecheck.log": "ab678e9945145a847fb7836b87b16059b8db5c78bd2a7eb7542f14fb755dbd77",
+    "lint.log": "2a1db5356444ffa23e04184f035280dd952f08853a1d3041ce397ab33fc4a4ed",
+    "build.log": "218118cba17754d7593ee483c84b8649e6db220c89a69072268b5c866151f513"
+  },
+  "registryEntry": {
+    "rivoalto/c540": {
+      "independent": {
+        "reviewer": "Independent atlas review · Rivoalto c. 540 integration recheck",
+        "date": "2026-11-24",
+        "status": "corrections-required",
+        "record": "/reviews/district-audits/rivoalto-c540.json",
+        "note": {
+          "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
+          "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
+        }
+      }
+    }
+  }
+}

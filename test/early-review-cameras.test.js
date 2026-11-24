@@ -5,7 +5,7 @@ import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalo
 import { coverageRows } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { districtCamera } from '../src/review-cameras.js'
-import { churchReadings, readState, stateURL } from '../src/state.js'
+import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
 
 const records = plannedReviewRecords()
 const early = records.filter(row => row.eraId)
@@ -74,6 +74,8 @@ test('Altinum, Torcello and the ducal basin keep one camera across their compari
   }
   const readings = photos.filter(photo => photo.approach.startsWith('ducal ') && photo.eraId === 'c840')
   assert.deepEqual(readings.map(photo => photo.reading), churchReadings)
+  for (const photo of photos.filter(photo => photo.eraId === 'c840' && !readings.includes(photo)))
+    assert.equal(photo.reading, defaultChurchReading, photo.file)
 })
 
 test('northern review frames follow the published sites and describe the dated evidence', () => {

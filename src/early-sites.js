@@ -2,6 +2,7 @@ import north from '../data/early-north.json' with { type: 'json' }
 import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
+import { defaultChurchReading } from './state.js'
 
 const packets = [north, rivoalto, ducal, medieval]
 
@@ -51,7 +52,7 @@ function visible(properties, era, reading) {
   return properties.eras.includes(era) && (!properties.reading || properties.reading === reading)
 }
 
-export function earlySiteRecord(id, era, reading = 'forlati') {
+export function earlySiteRecord(id, era, reading = defaultChurchReading) {
   for (const packet of packets) {
     const feature = packet.features.find(({ properties }) =>
       properties.id === id && visible(properties, era, reading))
@@ -60,7 +61,7 @@ export function earlySiteRecord(id, era, reading = 'forlati') {
 }
 
 /** @returns {GeoJSON.FeatureCollection} */
-export function earlySiteFeatures(era, reading = 'forlati') {
+export function earlySiteFeatures(era, reading = defaultChurchReading) {
   const features = []
   for (const packet of packets) for (const { geometry, properties: stored } of packet.features) {
     if (!visible(stored, era, reading)) continue

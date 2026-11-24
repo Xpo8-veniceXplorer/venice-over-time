@@ -420,8 +420,8 @@
         "it": "Quattro segni in pianta localizzano le bonifiche rinvenute negli scavi di Rivoalto. Le sagome dei segni e l’estensione delle bonifiche sono approssimative. La scena del 700 circa non mostra il centro ducale né edifici ricostruiti a Olivolo. Circa 9,82 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano incerti la riva principale e i tracciati dei canali. Occorre chiarire la datazione del legno dell’ex cinema. L’edizione resta aperta alle correzioni."
       },
       "followUp": {
-        "en": "The map now assigns grade D to all 14 terrain dates and 2 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved.",
-        "it": "La mappa assegna ora il grado D alle date delle 14 aree modellate e alle 2 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati."
+        "en": "The map now assigns grade D to all 14 terrain dates and 2 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The ex-Cinema marker now distinguishes the floating timber sequence from calendar dates and records the published discrepancy in the ring count.",
+        "it": "La mappa assegna ora il grado D alle date delle 14 aree modellate e alle 2 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. Il segno dell’ex cinema distingue ora la sequenza dendrocronologica relativa dalle date di calendario e segnala la discrepanza pubblicata nel conteggio degli anelli."
       }
     }
   },
@@ -436,8 +436,20 @@
         "it": "La scena dell’840 circa mostra un centro ducale ipotetico e quattro letture selezionabili della prima basilica di San Marco. Il patto ricorda il castello di Olivolo, la cui posizione sull’isola resta ignota. Le mura del palazzo, le altezze delle torri e la forma della cattedrale restano schematiche. Circa 8,83 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano da verificare i gradi di evidenza delle rive, le fonti per coperture e materiali e la scelta della lettura iniziale della basilica."
       },
       "followUp": {
-        "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved.",
-        "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati."
+        "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The opening view now follows Dorigo’s compact basilica with a western atrium. All four readings remain available. The eleven site records distinguish the evidence for wall materials from unresolved roof coverings and colours.",
+        "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. La vista iniziale segue ora la basilica compatta con atrio occidentale proposta da Dorigo. Restano disponibili tutte e quattro le letture. Le undici schede distinguono i riscontri per i materiali murari dalle incertezze sui manti di copertura e sui colori."
+      }
+    }
+  },
+  "rivoalto/c540": {
+    "independent": {
+      "reviewer": "Independent atlas review · Rivoalto c. 540 integration recheck",
+      "date": "2026-11-24",
+      "status": "corrections-required",
+      "record": "/reviews/district-audits/rivoalto-c540.json",
+      "note": {
+        "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
+        "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
       }
     }
   }

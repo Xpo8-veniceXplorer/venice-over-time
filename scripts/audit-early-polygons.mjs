@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { evidenceAttributes } from '../src/city-evidence.js'
 import { earlyLandscape, earlyLandscapeBounds, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { churchReadings, waterLevels } from '../src/state.js'
+import { churchReadings, defaultChurchReading, waterLevels } from '../src/state.js'
 import { earlyEvidence, earlyInventory } from './early-coverage.mjs'
 
 const auditPath = 'reviews/early-polygon-audit.json'
@@ -54,7 +54,7 @@ function checkParts(geometry) {
   })
 }
 
-function checkRecord(feature, era, rowSet, sources, { reading = 'forlati', landscape = false }) {
+function checkRecord(feature, era, rowSet, sources, { reading = defaultChurchReading, landscape = false }) {
   const { id, grades, label, note } = feature.properties
   const evidence = earlyEvidence({ eraId: era, id, reading })
   const owningRows = rowSet.filter(row => (landscape ? row.landscapeFeatureIds : row.featureIds).includes(id))

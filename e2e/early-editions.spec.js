@@ -189,6 +189,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await page.goto(`${t.path}?era=c840&view=3d&place=basilica-di-san-marco&cam=12.33984,45.43456,17.70,45,22`)
       await expectScene(page)
       const reading = page.getByRole('combobox', { name: t.reading, exact: true })
+      await expect(reading).toHaveValue('dorigo')
       expect((await reading.locator('option').evaluateAll((options) =>
         options.map((option) => option.value))).sort()).toEqual([...churchReadings].sort())
       const camera = params(page).get('cam')

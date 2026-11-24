@@ -3,6 +3,7 @@ import { earlyLandscape } from './early-landscape.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
+import { defaultChurchReading } from './state.js'
 
 const waterColor = '#84a8a3'
 const channelColor = '#6a9691'
@@ -39,7 +40,7 @@ function gradeColor(property) {
  * @returns {import('maplibre-gl').StyleSpecification}
  */
 export function earlyStyle(eraId, {
-  water = 'working', reading = 'forlati', flat = false, grade = '', terrainReference = false,
+  water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false,
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
   const banks = !terrainReference && Object.hasOwn(medievalWaterwayBanks, eraId) ? medievalWaterwayBanks[eraId] : null
