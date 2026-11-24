@@ -16,7 +16,7 @@ import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { releasePath } from './release-path.js'
-import { ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
+import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 
 const words = {
   en: {
@@ -75,8 +75,8 @@ const words = {
 }
 export const reviewWords = locale => words[locale]
 
-function sourceLinks(ids, locale, eraId = '') {
-  return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id) ?? evidenceSources[id], locale)).join('')
+function sourceLinks(ids, locale, eraId = '', area = undefined) {
+  return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
 }
 
 function sourceLink(source, locale) {
@@ -228,8 +228,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += bovoloCard(locale)
   }
   const fitting = f.roofFitting
-  const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId)
+  const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
+  const ordinaryArea = ordinaryDownload ? f.area : undefined
   const modelHeight = properties.wall_height
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
@@ -244,7 +245,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
-      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra)}</ul>`}</details></dd></div>`
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra, ordinaryArea)}</ul>`}</details></dd></div>`
     }).join('')}</dl>
     ${appearance}
     ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
@@ -255,7 +256,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       ).join('')}</dl></details>` : ''}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
       `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
-    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra)}</ul></details>`
+    <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra, ordinaryArea)}</ul></details>`
 }
 
 export function areaReviewNotes(review, locale) {
@@ -290,10 +291,13 @@ export function areaReviewNotes(review, locale) {
 export function reviewPanel(era, place, places, inspection, locale) {
   const t = words[locale]
   const castelloInspector = era.id === '1500' ? castello1500Inspector : era.id === '1913' ? castello1913Inspector : null
-  const ordinaryDownload = ordinaryReviewDownload(era.id)
   const ordinaryDownloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
+  const ordinaryDownloads = ordinaryReviewAreas(era.id).map(area => {
+    const name = rows.find(row => row.areaId === area)?.area ?? area
+    return ` · <a href="${h(releasePath(ordinaryReviewDownload(era.id, area)))}" download>${h(ordinaryDownloadLabel + ' · ' + name)}</a>`
+  }).join('')
   return `<div class="review-panel"><h2>${h(t.title)}</h2><p>${h(era.label)} · ${h(place.name)}</p>
     <form id="inspection-form"><label>${h(t.style)} <select name="inspection">
       ${choice('', t.materials)}${evidenceAttributes.map((attribute, index) => choice(attribute, t.attrs[index])).join('')}${choice('cadastre', t.cadastre)}${choice('tracings', t.tracings)}</select></label>
@@ -314,7 +318,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           ${castelloInspector.records.map(record => traceCard(era.id, record, castelloInspector.sources, locale)).join('')}</details>` : ''}
         <details><summary>${h(t.sources)}</summary><ul>${sourceLinks(row.sourceIds, locale)}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownload ? ` · <a href="${h(releasePath(ordinaryDownload))}" download>${h(ordinaryDownloadLabel)}</a>` : ''}</p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

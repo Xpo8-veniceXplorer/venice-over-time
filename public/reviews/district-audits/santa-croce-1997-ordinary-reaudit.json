@@ -1,0 +1,58 @@
+{
+  "area": "santa-croce",
+  "era": "1997",
+  "editionDate": "1997-09-17",
+  "base": "2f6717e94cf77e49fc8e73f8c75d625d674a1bd1",
+  "signature": {
+    "reviewer": "Independent atlas review SC97-ordinary-2f6717e",
+    "date": "2026-11-24"
+  },
+  "ordinaryCorrections": "accepted-for-working-preview",
+  "districtReview": "corrections-required",
+  "originalAudit": {
+    "record": "/reviews/district-audits/santa-croce-1997.json",
+    "checked": 222,
+    "returnedNowD": 148,
+    "retainedD": 74
+  },
+  "population": 733,
+  "freshDraw": {
+    "run": "santa-croce-1997-independent-reaudit-2f6717e",
+    "walls": 37,
+    "attributeChecks": 222,
+    "unsupportedGrades": 0,
+    "overlapWithOriginal": 4,
+    "mandatoryRecordsConfirmed": 10,
+    "additionalScalziRecordsConfirmed": 2
+  },
+  "evidenceDownload": "/reviews/ordinary/santa-croce-1997.json",
+  "findings": {
+    "en": [
+      "All 148 returned claims now carry grade D with reasons and linked sources. The 74 disclosed unknowns retain grade D. The fresh draw found 221 supported D disclosures and one supported C for the approximate position of the Rio Marin housing group.",
+      "The two well-matched roof turns at Rio Marin support approximate group position. Local capture dates and absolute registration remain uncertain. The August 1996 AIMA flight index and the enclosed Fondaco dei Turchi courtyard support C for position, approximate footprint and continuity. The mapped perimeter still uses modern geometry. The Corte Canal comparison covers roughly 6% of its larger wall proxy.",
+      "All 733 wall heights, generated roof forms and finishes are grade D. The 5.44 m Gallion survey record covers under half the corresponding wall and lacks a dated common vertical reference.",
+      "The railway opened in 1846 and the road causeway in 1933. Santa Lucia’s 1934 competition dates the redesign. In 1997 the stone Scalzi arch was already in use and the Constitution Bridge gap remained open. The sections arrived in 2007 and the crossing opened in 2008. San Stae’s 1127 attestation and 1709 façade date establish chronology.",
+      "English and Italian desktop browser checks resolved the correct wall, close roof, grades, sources and district download. The 1997 review panel lists distinct Dorsoduro and Santa Croce files. The 1913 Castello download and the 1997 Dorsoduro download match the integrated base byte for byte."
+    ],
+    "it": [
+      "Tutti i 148 riscontri restituiti sono ora di grado D, con motivazioni e fonti collegate. Le 74 lacune già dichiarate restano di grado D. Il nuovo campione ha confermato 221 attribuzioni di grado D e un grado C per la posizione approssimativa del gruppo residenziale al Rio Marin.",
+      "Due svolte del tetto ben riconoscibili al Rio Marin sostengono la posizione approssimativa del gruppo. Restano incerte le date locali delle riprese e la georeferenziazione assoluta. L’indice di volo AIMA dell’agosto 1996 e la corte chiusa del Fondaco dei Turchi sostengono il grado C per posizione, sagoma approssimativa e continuità. Il perimetro cartografato usa una geometria moderna. Il confronto di Corte Canal copre circa il 6% della sagoma più ampia.",
+      "Le altezze dei 733 muri, le forme delle coperture generate e le finiture sono di grado D. Il dato di gronda di 5,44 m al Gallion copre meno di metà del muro corrispondente e manca di un riferimento altimetrico comune datato.",
+      "La ferrovia aprì nel 1846 e il ponte stradale nel 1933. Il concorso del 1934 data la riprogettazione di Santa Lucia. Nel 1997 l’arcata in pietra degli Scalzi era già in uso e il varco della Costituzione era ancora aperto. I tronconi arrivarono nel 2007 e l’attraversamento aprì nel 2008. L’attestazione di San Stae del 1127 e la facciata del 1709 forniscono riferimenti cronologici.",
+      "Le verifiche in un browser desktop in inglese e italiano hanno confermato muro, copertura ravvicinata, gradi, fonti e download del settore. Il pannello del 1997 mostra due file distinti per Dorsoduro e Santa Croce. I download di Castello 1913 e Dorsoduro 1997 coincidono byte per byte con la base integrata."
+    ]
+  },
+  "open": {
+    "en": "Full district approval remains on hold. Individual 1997 boundaries, eaves, roofs, finishes, banks and bridge decks still need dated evidence. The bus apron and Rio Marin flat comparisons intersect normal-scene walls. Live review of the flat tracings, physical-device acceptance and reuse permissions for archival imagery remain open.",
+    "it": "L’approvazione dell’intero settore resta sospesa. Limiti dei singoli edifici, gronde, tetti, finiture, rive e impalcati nel 1997 richiedono ancora riscontri datati. I confronti piani del piazzale degli autobus e del Rio Marin intersecano muri della scena normale. Restano aperte la verifica dal vivo dei tracciati piani, le prove su dispositivi fisici e le autorizzazioni per il riuso delle immagini d’archivio."
+  },
+  "sources": [
+    "https://www.openstreetmap.org/way/138843743/history/4",
+    "https://www.openstreetmap.org/relation/2375803/history/4",
+    "https://msn.visitmuve.it/en/building-and-history/",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+    "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi",
+    "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge"
+  ]
+}
