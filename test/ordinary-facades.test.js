@@ -6,6 +6,7 @@ import { createExpression } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
+import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { cityStyle } from '../src/city-style.js'
 import { fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
@@ -491,4 +492,61 @@ test('dated Castello façades use the same inference in the scene, card and grad
   }
   const grade = paintFor('c1729', { grade: 'appearance' })
   assert.equal(grade(house.properties, 18), '#c69338')
+})
+
+test('Querena’s house adds one exact canal front only at close range in c. 1863', () => {
+  const tile = { x: 35012, y: 23460, z: 16 }
+  const features = [...buildingTile(tile), ...buildingTile({ ...tile, x: tile.x - 1 })]
+  const house = featureFor(features, cannaregioHouse.id, 3)
+  const neighbour = 'osm-20901570-3281602c632f4901'
+  const map = mapWith(features, 18)
+  map.bounds = new LngLatBounds([12.3260, 45.4424], [12.3275, 45.4431])
+  const scene = new Scene()
+  const close = attachOrdinaryFacades(map, scene, 'c1863', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 1)
+  const { geometry, material } = scene.children[0]
+  assert.ok(geometry.userData.domesticFacades.buildings.includes(neighbour))
+  const exact = wallLayouts(geometry).filter(wall => wall.entrance === 3)
+  assert.equal(exact.length, 1)
+  assert.equal(exact[0].bays, 2)
+  assert.ok(exact[0].spacing > 5.4 && exact[0].spacing < 5.5)
+  const normal = geometry.attributes.normal
+  const layout = geometry.attributes.facadeLayout
+  for (let i = 0; i < layout.count; i++) {
+    if (layout.getW(i) === 3) assert.ok(normal.getY(i) < -0.99)
+  }
+  for (const [position, coordinate] of [[exact[0].start, cannaregioHouse.start], [exact[0].end, cannaregioHouse.end]]) {
+    const projected = MercatorCoordinate.fromLngLat(coordinate)
+    assert.ok(Math.abs(position[0] - (projected.x - origin.x) / scale) < 0.001)
+    assert.ok(Math.abs(position[1] - (origin.y - projected.y) / scale) < 0.001)
+  }
+  const shader = { ...ShaderLib.standard, uniforms: {} }
+  material.onBeforeCompile(shader)
+  assert.match(shader.fragmentShader, /^#define CANNAREGIO_HOUSE\n/)
+  assert.equal(shader.uniforms.facadeFade.value, 1)
+  map.zoom = 16.5
+  map.emit('zoom')
+  assert.equal(scene.children.length, 0)
+  close()
+
+  map.zoom = 18
+  const later = attachOrdinaryFacades(map, scene, 'c1886', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 1)
+  assert.ok(scene.children[0].geometry.userData.domesticFacades.buildings.includes(neighbour))
+  assert.ok(!scene.children[0].geometry.userData.domesticFacades.buildings.includes(cannaregioHouse.id))
+  assert.equal(scene.children[0].material.customProgramCacheKey(), 'ordinary-facades')
+  later()
+
+  for (const [locale, grade, colour] of [
+    ['en', 'B · Depicted', /The exact wall colour in c. 1863 remains unknown/],
+    ['it', 'B · Raffigurato', /Il colore esatto del muro nel 1863 circa resta indeterminato/],
+  ]) {
+    const html = featureCard('c1863', 'ordinary-building', locale, house.properties)
+    assert.ok(html.includes(grade))
+    assert.match(html, colour)
+    assert.match(html, /Luigi_Querena_Fondaco_dei_Turchi/)
+    assert.match(html, /16761169/)
+    assert.match(html, /7098/)
+    assert.doesNotMatch(featureCard('c1886', 'ordinary-building', locale, house.properties), /Luigi_Querena/)
+  }
 })

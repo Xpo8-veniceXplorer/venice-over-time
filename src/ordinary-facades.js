@@ -1,6 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
+import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
 import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 
@@ -38,6 +39,8 @@ const viewportPadding = 1024
 const fregnanCourtyardStart = gridPoint([12.31669306755066, 45.42679515899155])
 const fregnanCourtyardEnd = gridPoint([12.31692910194397, 45.426727391546564])
 
+const canalHouseStart = gridPoint(cannaregioHouse.start)
+const canalHouseEnd = gridPoint(cannaregioHouse.end)
 const apron = 4.2
 const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 
@@ -51,7 +54,7 @@ const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -213,12 +216,16 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const props = feature.properties
     const { building_id: id, height } = props
     if (drawn.size >= wallBudget && !drawn.has(id)) continue
-    if (!appearances.has(id)) appearances.set(id, housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props))
-    const appearance = appearances.get(id)
     const record = eligibility.get(id)
+    const canalHouse = Boolean(record?.canalHouse)
+    if (!appearances.has(id)) {
+      appearances.set(id, record?.canalHouse?.appearance ??
+        (housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props)))
+    }
+    const appearance = appearances.get(id)
     const facade = record?.facade ?? appearance?.facade
     const panels = housing && facade?.value === 'fregnan-lot-1-panels' && facade.grade === 'B'
-    if (!facade?.sourceIds.length || (!panels && facade.grade !== 'C') ||
+    if (!facade?.sourceIds.length || (!panels && !canalHouse && facade.grade !== 'C') ||
         (record?.variant === 'rialto' && facade.value !== rialtoTypes[eraId])) continue
 
     const hex = appearance?.colour?.value ?? ''
@@ -232,13 +239,15 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     for (const edge of exposedEdges(footprint, neighbours, metresPerUnit)) {
       if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
           edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
+      if (canalHouse && (edge.start[0] !== canalHouseStart[0] || edge.start[1] !== canalHouseStart[1] ||
+          edge.end[0] !== canalHouseEnd[0] || edge.end[1] !== canalHouseEnd[1])) continue
       const key = `${id}:${edge.start}:${edge.end}`
       if (!edges.has(key)) {
         if (edges.size >= edgeBudget) break
-        edges.set(key, { ...edge, height, colour, trim, panels })
+        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse })
         drawn.add(id)
       }
-      if (housing || block || !complete || !edge.broad || edge.length < 4.8) continue
+      if (housing || block || canalHouse || !complete || !edge.broad || edge.length < 4.8) continue
       const current = doors.get(id)
       if (!current || edge.length > current.length || (edge.length === current.length && key < current.key)) {
         doors.set(id, { key, length: edge.length })
@@ -247,7 +256,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   }
 
   const doorEdges = new Set([...doors.values()].map(({ key }) => key))
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -256,14 +265,14 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     positions.push(ax, ay, 0, bx, by, 0, bx, by, height, ax, ay, height)
     coordinates.push(-length / 2, 0, height, length / 2, 0, height,
       length / 2, height, height, -length / 2, height, height)
-    // The spacing is illustrative. Only the pre-existing Lot 1 pattern
-    // follows a documented two-band reference.
+    // The documented Lot 1 and canal-house patterns have their own spacing.
     const storey = panels ? height / 3 : period.rise
     const bays = Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
     const spacing = Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     for (let v = 0; v < 4; v++) {
       colours.push(colour.r, colour.g, colour.b)
-      layouts.push(spacing, storey, bays, panels ? 2 : Number(doorEdges.has(key)))
+      if (canalHouse) layouts.push(length, storey, 2, 3)
+      else layouts.push(spacing, storey, bays, panels ? 2 : Number(doorEdges.has(key)))
       trims.push(trim)
     }
     if (flip) indices.push(offset, offset + 2, offset + 1, offset, offset + 3, offset + 2)
@@ -322,6 +331,23 @@ const fragment = `
     if (floorIndex * storey + sill + windowHeight > vFacadePosition.z - 0.25) window = 2.0;
     float opening = min(window, door);
 
+    #ifdef CANNAREGIO_HOUSE
+      if (vFacadeLayout.w == 3.0) {
+        // Fractions of the canal wall’s span and height read from Querena’s view.
+        float span = vFacadeLayout.x;
+        float eaves = vFacadePosition.z;
+        float east = step(0.0, p.x);
+        float upperX = p.x - span * mix(-0.31, 0.36, east);
+        float lowerX = p.x - span * mix(-0.32, 0.37, east);
+        float lightX = p.x - span * mix(-0.34, 0.35, east);
+        float upper = facadeOpening(vec2(upperX, p.y - eaves * 0.74), span * 0.085, eaves * 0.19, 0.0);
+        float lower = facadeOpening(vec2(lowerX, p.y - eaves * 0.35), span * 0.082, eaves * 0.21, 0.0);
+        float light = facadeOpening(vec2(lightX, p.y - eaves * 0.12), span * 0.050, eaves * 0.11, 0.0);
+        float entry = facadeOpening(vec2(p.x + span * 0.01, p.y - eaves * 0.035), span * 0.068, eaves * 0.23, 0.0);
+        opening = min(min(upper, lower), min(light, entry));
+      }
+    #endif
+
     #ifdef GIUDECCA_PANELS
       float panelJoint = 0.0;
       if (vFacadeLayout.w == 2.0) {
@@ -358,6 +384,7 @@ const fragment = `
 
 /** @param {Period} period @param {{value: number}} fade */
 function facadeMaterial(period, fade) {
+  const hasCanalHouse = period === periods[domesticFacadeEditions.indexOf('c1863')]
   // Blend only the openings over the existing lit wall, with its depth intact.
   const material = new MeshStandardMaterial({
     vertexColors: true, roughness: 0.98, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
@@ -377,13 +404,15 @@ function facadeMaterial(period, fade) {
       vFacadePosition = facadePosition;
       vFacadeLayout = facadeLayout;
       vFacadeTrim = facadeTrim;`)
-    const definitions = period === giudeccaPeriod ? '#define GIUDECCA_PANELS\n' : ''
+    const definitions = period === giudeccaPeriod ? '#define GIUDECCA_PANELS\n'
+      : hasCanalHouse ? '#define CANNAREGIO_HOUSE\n' : ''
     shader.fragmentShader = (definitions + fragment + shader.fragmentShader).replace(
       '#include <color_fragment>',
       '#include <color_fragment>\n diffuseColor = facadeColour(diffuseColor.rgb);',
     )
   }
-  material.customProgramCacheKey = () => period === giudeccaPeriod ? 'giudecca-facades' : 'ordinary-facades'
+  material.customProgramCacheKey = () => period === giudeccaPeriod ? 'giudecca-facades'
+    : hasCanalHouse ? 'c1863-ordinary-facades' : 'ordinary-facades'
   return material
 }
 

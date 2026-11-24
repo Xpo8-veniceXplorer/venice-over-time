@@ -194,6 +194,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ? appearanceFieldsFor(eraId, properties.building_id) : []
   if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
+  } else if (domestic?.canalHouse) {
+    appearance = appearanceSection(domestic.canalHouse.appearance, locale)
   } else if (domestic?.variant === 'giudecca') {
     appearance = appearanceSection(giudeccaFacadeWall(properties), locale)
   } else if (domestic?.variant === 'rialto') {
@@ -240,7 +242,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
-      const inferred = attr === 'appearance' ? inferredFacade : undefined
+      const inferred = attr === 'appearance' ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
       const grade = inferred?.grade ?? (attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
