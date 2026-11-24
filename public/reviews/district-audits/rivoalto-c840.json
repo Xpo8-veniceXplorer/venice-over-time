@@ -259,5 +259,9 @@
     "date": "2026-11-24",
     "method": "Independent source and bilingual copy review, exact Git blob/patch replay, full local polygon census, and live EN/IT MapLibre controls and picks on the pinned archive with the approved note subset.",
     "payloadSha256": "aaea35b97761d5b46d8c7c332d992b64c2ab4f1a17470e696e17b060e66b54de"
+  },
+  "followUp": {
+    "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved.",
+    "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati."
   }
 }

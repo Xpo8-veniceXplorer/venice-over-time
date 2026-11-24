@@ -191,7 +191,8 @@ export function areaReviewNotes(review, locale) {
       ? `<a href="${h(releasePath(record))}">${it ? 'Rapporto' : 'Review report'}</a>` : h(record ?? '')
     const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
     const note = decision.note?.[locale]
-    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>${note ? `<p>${h(note)}</p>` : ''}`
+    const update = decision.followUp?.[locale]
+    return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>${note ? `<p>${h(note)}</p>` : ''}${update ? `<p><b>${it ? 'Verifica successiva' : 'Follow-up check'}</b> · ${h(update)}</p>` : ''}`
   }).join('')
 }
 
