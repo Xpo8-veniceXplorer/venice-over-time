@@ -1,14 +1,16 @@
+import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
-export const periodAppearanceSources = data.sources
+export const periodAppearanceSources = { ...data.sources, ...domesticSources }
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
 /** @typedef {'none' | 'lagoon-house' | 'romanesque-house' | 'gothic-house' |
  * 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge' |
- * 'fregnan-lot-1-panels' | 'sacca-fisola-housing'} Facade */
+ * 'fregnan-lot-1-panels' | 'sacca-fisola-housing' | 'nineteenth-century-domestic-frontage' |
+ * 'historic-domestic-frontage' | 'residential-block' | 'residential-frontage'} Facade */
 /** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C' | 'D', sourceIds: SourceId[], illustrative?: boolean,
  * note?: {en: string, it: string}}} AppearanceField */
 /** @typedef {{

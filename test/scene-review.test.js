@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import maplibregl from 'maplibre-gl'
 import { Box3 } from 'three'
-import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Color, createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { places, legacyEditions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
@@ -56,8 +56,14 @@ test('individually researched tile walls use the grades in their dated cards', (
   for (const [era, ids] of Object.entries(cases)) {
     for (const grade of ['position', 'footprint', 'roof', 'appearance', 'date']) {
       const layer = cityStyle(era, { grade }).layers.find(layer => layer.id === 'city-buildings')
-      const colours = layer.paint['fill-extrusion-color'][1][2][1]
-      for (const id of ids) assert.equal(colours[id], gradeColors[evidenceGrade(era, id, grade)], era + '/' + id + '/' + grade)
+      const expression = createPropertyExpression(layer.paint['fill-extrusion-color'],
+        latest['paint_fill-extrusion']['fill-extrusion-color'])
+      assert.equal(expression.result, 'success')
+      for (const id of ids) {
+        const actual = expression.value.evaluate({ zoom: 18 },
+          { type: 3, properties: { building_id: id, tier: 'wall', base: 0, height: 12 } })
+        assert.deepEqual(actual, Color.parse(gradeColors[evidenceGrade(era, id, grade)]), era + '/' + id + '/' + grade)
+      }
     }
   }
 })

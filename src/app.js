@@ -13,6 +13,7 @@ import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
+import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
 
 performance.setResourceTimingBufferSize(5000)
@@ -158,6 +159,12 @@ function renderStory() {
   const model = state.view === '3d' ? reconstructionNotes(era.id, p.id, locale) : null
   const mouthView = hasGrandCanalMouthView(era.id, p.id)
     ? `<button class="notes" data-approach="grand-canal-mouth">${h(grandCanalMouthView.label[locale])}</button>` : ''
+  const camerlenghi = model && hasCamerlenghiView(era.id, p.id)
+    ? `<details class="model-note" data-camerlenghi-evidence><summary>${h(camerlenghiView.title[locale])}</summary>
+      <p>${h(camerlenghiView.note[locale])}</p>
+      <a href="${h(camerlenghiSource.url)}" target="_blank" rel="noopener">${h(camerlenghiSource.title)} · ${h(camerlenghiView.taken[locale])} · ${h(camerlenghiSource.inventory)} · ${h(camerlenghiSource.rights)}</a>
+      <div class="model-actions"><button class="notes" data-approach="camerlenghi-1913">${h(camerlenghiView.label[locale])}</button></div>
+    </details>` : ''
   const hero =
     p.id === 'ponte-di-rialto' && closest.year >= 1591
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
@@ -167,7 +174,7 @@ function renderStory() {
     <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
-    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
 }
 function divider(value) {
@@ -659,6 +666,11 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.dataset.orbit) return benchmark(button.dataset.orbit)
+  if (button.dataset.approach === 'camerlenghi-1913' && hasCamerlenghiView(state.era, state.place)) {
+    state.inspection = ''
+    showApproach(findPlace(), button.dataset.approach, camerlenghiView.camera)
+    return
+  }
   if (button.dataset.approach) {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     showApproach(findPlace(), button.dataset.approach)

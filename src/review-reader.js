@@ -1,6 +1,7 @@
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
+import { domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { bovolo } from './bovolo.js'
@@ -170,7 +171,8 @@ export function traceCard(eraId, trace, sources, locale) {
         }
         return `<li><a href="${h(source.url)}">${h(source.title)}</a>
           ${role}<br>${h(rights)}</li>`
-      }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}</div>`
+      }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}</div>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
@@ -184,10 +186,34 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const genericMeasured = measured && f?.id === 'ordinary-building'
   if (!f) return ''
   let appearance = ''
-  if (featureId === 'ordinary-building' && properties.tier === 'wall' && properties.height > 0 &&
-      properties.building_id && !isRialtoNonHouse(properties.building_id) && f.id === 'ordinary-building') {
-    const housing = eraId === 'today' ? giudeccaFacadeWall(properties) : undefined
-    appearance = appearanceSection(housing ?? appearanceFor(eraId, properties.building_id, properties), locale)
+  const domestic = featureId === 'ordinary-building' && f.id === 'ordinary-building'
+    ? domesticFacadeFor(eraId, properties) : undefined
+  const inferredFacade = domestic?.facade
+  const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
+    ? appearanceFieldsFor(eraId, properties.building_id) : []
+  if (exactWall.length) {
+    appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
+  } else if (domestic?.variant === 'giudecca') {
+    appearance = appearanceSection(giudeccaFacadeWall(properties), locale)
+  } else if (domestic?.variant === 'rialto') {
+    appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
+  } else if (inferredFacade) {
+    const finish = appearanceFor(eraId, properties.building_id, properties)
+    appearance = appearanceSection(domestic.variant === 'block'
+      ? { facade: inferredFacade } : { facade: inferredFacade, trim: finish.trim }, locale)
+  } else if (featureId === 'ordinary-building' && f.id === 'ordinary-building' &&
+      properties.tier === 'wall' && properties.base === 0 && properties.height > 0 &&
+      !isRialtoNonHouse(properties.building_id) &&
+      ['atlas-modern-massing', 'arpav-ctrn-edifici'].includes(properties.height_source)) {
+    const { wall, roof, colour } = appearanceFor(eraId, properties.building_id, properties)
+    appearance = appearanceSection({
+      wall: { ...wall, note: {
+        en: 'Illustrative edition palette. The materials and colour of this building remain unverified.',
+        it: 'Tavolozza indicativa dell’edizione. Restano da verificare i materiali e il colore di questo edificio.',
+      } },
+      roof,
+      colour,
+    }, locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields)
@@ -206,11 +232,12 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
-      const grade = attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade
+      const inferred = attr === 'appearance' ? inferredFacade : undefined
+      const grade = inferred?.grade ?? (attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
-      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(regional ? t.measured : f.attributes[attr].note[locale])}</p><ul>${sourceLinks(attrSources, locale)}</ul></details></dd></div>`
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale)}</ul>`}</details></dd></div>`
     }).join('')}</dl>
     ${appearance}
     ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}

@@ -1,8 +1,8 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
-import { isRialtoFacadeWall, rialtoFacadeBounds, rialtoFacadeEditions } from './rialto-ordinary-finishes.js'
-import { giudeccaFacadeBounds, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
+import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -12,15 +12,28 @@ const tileZoom = 16
 const tileExtent = 4096
 const tileBuffer = 64
 const worldExtent = 2 ** tileZoom * tileExtent
-// Type studies from Carpaccio's c. 1496 Rialto, Canaletto's c. 1730 Rialto
-// and the 2024 Rialto photos. These dimensions and rhythms are grade C.
-const periods = {
-  '1500': { edition: rialtoFacadeEditions['1500'], facade: 'gothic-house', bay: 2.25, storey: 3.1, width: 0.72, height: 1.58, arch: 0.32, door: 2.12, bays: 3 },
-  c1729: { edition: rialtoFacadeEditions.c1729, facade: 'early-modern-house', bay: 2.6, storey: 3.35, width: 0.82, height: 1.60, arch: 0, door: 2.26, bays: 4 },
-  today: { edition: rialtoFacadeEditions.today, facade: 'modern-house', bay: 2.55, storey: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
-}
-const giudeccaPeriod = { edition: 7, facade: 'sacca-fisola-housing', bay: 3.2, storey: 3.0,
-  width: 0.9, height: 1.3, arch: 0, door: 0, bays: 9 }
+// Drawing dimensions are grade C comparisons, including the vertical rhythm.
+const periods = [
+  { bay: 2.25, rise: 3.0, width: 0.72, height: 1.58, arch: 0.32, door: 2.12, bays: 3 },
+  { bay: 2.6, rise: 3.35, width: 0.82, height: 1.60, arch: 0, door: 2.26, bays: 4 },
+  { bay: 2.65, rise: 3.25, width: 0.88, height: 1.55, arch: 0, door: 2.21, bays: 4 },
+  { bay: 2.55, rise: 3.2, width: 0.91, height: 1.48, arch: 0, door: 2.20, bays: 4 },
+  { bay: 2.5, rise: 3.15, width: 0.94, height: 1.45, arch: 0, door: 2.19, bays: 5 },
+  { bay: 2.55, rise: 3.12, width: 0.94, height: 1.43, arch: 0, door: 2.18, bays: 5 },
+  { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
+  { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
+]
+const rialtoTypes = { '1500': 'gothic-house', c1729: 'early-modern-house', today: 'modern-house' }
+const blockPeriod = { bay: 3.1, rise: 3.0, width: 1.02, height: 1.32, arch: 0, door: 0, bays: 9 }
+const giudeccaPeriod = { bay: 3.2, rise: 3.0, width: 0.9, height: 1.3, arch: 0, door: 0, bays: 9 }
+// At most three draw calls and 2100 wall strips. The largest batch remains
+// under 6000 vertices. Prioritize the evidence-specific range and nearer walls.
+const maxWalls = 600
+const maxEdges = 1400
+const maxBlockWalls = 210
+const maxBlockEdges = 650
+const viewportStep = 256
+const viewportPadding = 1024
 // The 2826081 courtyard frontage on the compound's Today wall (z16/35010/23464).
 const fregnanCourtyardStart = gridPoint([12.31669306755066, 45.42679515899155])
 const fregnanCourtyardEnd = gridPoint([12.31692910194397, 45.426727391546564])
@@ -35,10 +48,12 @@ const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 /** @typedef {{x: number, y: number, z: number}} Tile */
 /** @typedef {ReturnType<import('maplibre-gl').Map['querySourceFeatures']>[number] & { tile?: Tile }} WallFeature */
 /** @typedef {WallFeature & { tile: Tile }} CanonicalWallFeature */
-/** @typedef {typeof periods[keyof typeof periods]} Period */
+/** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
 /** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean}} Edge */
+/** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
+/** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
 /** @param {number[]} coordinate @returns {Point} */
 function gridPoint([lng, lat]) {
@@ -54,14 +69,14 @@ function isClipVertex([x, y], tile, margin = 0) {
     u >= tileExtent + tileBuffer - margin || v >= tileExtent + tileBuffer - margin
 }
 
-/** @param {CanonicalWallFeature[]} features @param {Period} period */
-function footprintsByTile(features, period) {
+/** @param {CanonicalWallFeature[]} features @param {number} edition */
+function footprintsByTile(features, edition) {
   /** @type {Map<string, Footprint[]>} */
   const tiles = new Map()
   for (const feature of features) {
     const { tier, first, last, base, height } = feature.properties
     if (tier !== 'wall' || !Number.isInteger(first) || !Number.isInteger(last) ||
-        period.edition < first || period.edition > last || base !== 0 || !(height > 0)) continue
+        edition < first || edition > last || base !== 0 || !(height > 0)) continue
     const geometry = feature.geometry
     if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') continue
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
@@ -142,20 +157,24 @@ function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, max
 }
 
 /**
- * @param {CanonicalWallFeature[]} features
+ * @param {Map<string, Footprint[]>} tiles
  * @param {string} eraId
  * @param {Period} period
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {AppearanceFor} appearanceFor
+ * @param {GridBounds} bounds
+ * @param {Batch} batch
  */
-function wallGeometry(features, eraId, period, origin, scale, appearanceFor) {
+function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch) {
   const positions = []
   const colours = []
   const coordinates = []
   const layouts = []
   const trims = []
   const indices = []
+  /** @type {Map<string, ReturnType<typeof domesticFacadeFor>>} */
+  const eligibility = new Map()
   /** @type {Map<string, Partial<Appearance> | undefined>} */
   const appearances = new Map()
   /** @type {Map<string, Edge>} */
@@ -166,40 +185,63 @@ function wallGeometry(features, eraId, period, origin, scale, appearanceFor) {
   const metresPerUnit = 1 / (scale * worldExtent)
   const originX = origin.x * worldExtent
   const originY = origin.y * worldExtent
-  const housing = period === giudeccaPeriod
-
-  for (const neighbours of footprintsByTile(features, period).values()) {
+  const centreX = (bounds.minX + bounds.maxX) / 2
+  const centreY = (bounds.minY + bounds.maxY) / 2
+  const housing = batch === 'giudecca'
+  const block = batch === 'block'
+  /** @type {{footprint: Footprint, neighbours: Footprint[], distance: number}[]} */
+  const candidates = []
+  for (const neighbours of tiles.values()) {
     for (const footprint of neighbours) {
-      const { feature, rings: [ring] } = footprint
-      const props = feature.properties
-      const { building_id: id, height } = props
-      const housingEvidence = housing ? giudeccaFacadeWall(props) : undefined
-      if (housing ? !housingEvidence : !isRialtoFacadeWall(props, period.edition)) continue
+      const { feature, minX, minY, maxX, maxY } = footprint
+      if (minX > bounds.maxX || minY > bounds.maxY || maxX < bounds.minX || maxY < bounds.minY) continue
+      const id = feature.properties.building_id
+      if (!eligibility.has(id)) eligibility.set(id, domesticFacadeFor(eraId, feature.properties))
+      const record = eligibility.get(id)
+      if (!record || (record.variant === 'rialto' ? 'historic' : record.variant) !== batch) continue
+      candidates.push({ footprint, neighbours, distance: (minX + maxX - 2 * centreX) ** 2 + (minY + maxY - 2 * centreY) ** 2 })
+    }
+  }
+  candidates.sort((a, b) => a.distance - b.distance ||
+    a.footprint.feature.properties.building_id.localeCompare(b.footprint.feature.properties.building_id))
 
-      if (!appearances.has(id)) appearances.set(id, housingEvidence ?? appearanceFor(eraId, id, props))
-      const appearance = appearances.get(id)
-      const facade = appearance?.facade
-      const panels = housing && facade?.value === 'fregnan-lot-1-panels' && facade.grade === 'B'
-      if (!facade?.sourceIds.length || (!panels && (facade.grade !== 'C' || facade.value !== period.facade))) continue
+  const drawn = new Set()
+  const wallBudget = housing ? 3 : block ? maxBlockWalls : maxWalls
+  const edgeBudget = housing ? 50 : block ? maxBlockEdges : maxEdges
+  for (const { footprint, neighbours } of candidates) {
+    const { feature, rings: [ring] } = footprint
+    const props = feature.properties
+    const { building_id: id, height } = props
+    if (drawn.size >= wallBudget && !drawn.has(id)) continue
+    if (!appearances.has(id)) appearances.set(id, housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props))
+    const appearance = appearances.get(id)
+    const record = eligibility.get(id)
+    const facade = record?.facade ?? appearance?.facade
+    const panels = housing && facade?.value === 'fregnan-lot-1-panels' && facade.grade === 'B'
+    if (!facade?.sourceIds.length || (!panels && facade.grade !== 'C') ||
+        (record?.variant === 'rialto' && facade.value !== rialtoTypes[eraId])) continue
 
-      const hex = appearance.colour?.value ?? ''
-      const colour = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) && appearance.colour.sourceIds?.length
-        ? new Color(hex) : fallback
-      const trim = Number(appearance.trim?.value === 'istrian-stone' &&
-        ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
-      // Choose a single entrance only when the uncut footprint and the
-      // surroundings of all its edges can be compared.
-      const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
-      for (const edge of exposedEdges(footprint, neighbours, metresPerUnit)) {
-        if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
-            edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
-        const key = `${id}:${edge.start}:${edge.end}`
-        if (!edges.has(key)) edges.set(key, { ...edge, height, colour, trim, panels })
-        if (housing || !complete || !edge.broad || edge.length < 4.8) continue
-        const current = doors.get(id)
-        if (!current || edge.length > current.length || (edge.length === current.length && key < current.key)) {
-          doors.set(id, { key, length: edge.length })
-        }
+    const hex = appearance?.colour?.value ?? ''
+    const colour = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) && appearance.colour.sourceIds?.length
+      ? new Color(hex) : fallback
+    const trim = Number(!block && appearance?.trim?.value === 'istrian-stone' &&
+      ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
+    // Choose a single entrance only when the uncut footprint and the
+    // surroundings of all its edges can be compared.
+    const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
+    for (const edge of exposedEdges(footprint, neighbours, metresPerUnit)) {
+      if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
+          edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
+      const key = `${id}:${edge.start}:${edge.end}`
+      if (!edges.has(key)) {
+        if (edges.size >= edgeBudget) break
+        edges.set(key, { ...edge, height, colour, trim, panels })
+        drawn.add(id)
+      }
+      if (housing || block || !complete || !edge.broad || edge.length < 4.8) continue
+      const current = doors.get(id)
+      if (!current || edge.length > current.length || (edge.length === current.length && key < current.key)) {
+        doors.set(id, { key, length: edge.length })
       }
     }
   }
@@ -212,8 +254,11 @@ function wallGeometry(features, eraId, period, origin, scale, appearanceFor) {
     const by = (originY - end[1]) * metresPerUnit
     const offset = positions.length / 3
     positions.push(ax, ay, 0, bx, by, 0, bx, by, height, ax, ay, height)
-    coordinates.push(-length / 2, 0, length / 2, 0, length / 2, height, -length / 2, height)
-    const storey = height / (panels ? 3 : Math.round(height / period.storey))
+    coordinates.push(-length / 2, 0, height, length / 2, 0, height,
+      length / 2, height, height, -length / 2, height, height)
+    // The spacing is illustrative. Only the pre-existing Lot 1 pattern
+    // follows a documented two-band reference.
+    const storey = panels ? height / 3 : period.rise
     const bays = Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
     const spacing = Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     for (let v = 0; v < 4; v++) {
@@ -229,16 +274,17 @@ function wallGeometry(features, eraId, period, origin, scale, appearanceFor) {
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
   geometry.setAttribute('color', new Float32BufferAttribute(colours, 3))
-  geometry.setAttribute('facadePosition', new Float32BufferAttribute(coordinates, 2))
+  geometry.setAttribute('facadePosition', new Float32BufferAttribute(coordinates, 3))
   geometry.setAttribute('facadeLayout', new Float32BufferAttribute(layouts, 4))
   geometry.setAttribute('facadeTrim', new Float32BufferAttribute(trims, 1))
+  geometry.userData.domesticFacades = { buildings: [...drawn], edges: edges.size, batch }
   geometry.setIndex(indices)
   geometry.computeVertexNormals()
   return geometry
 }
 
 const fragment = `
-  varying vec2 vFacadePosition;
+  varying vec3 vFacadePosition;
   varying vec4 vFacadeLayout;
   varying float vFacadeTrim;
   uniform vec4 facadePeriod;
@@ -258,7 +304,7 @@ const fragment = `
   }
 
   vec4 facadeColour(vec3 wall) {
-    vec2 p = vFacadePosition;
+    vec2 p = vFacadePosition.xy;
     float spacing = vFacadeLayout.x;
     float storey = vFacadeLayout.y;
     float halfGroup = (vFacadeLayout.z - 1.0) * 0.5;
@@ -272,6 +318,8 @@ const fragment = `
     float window = facadeOpening(vec2(windowX, floorY - sill),
       facadePeriod.x * mix(0.43, 0.5, principal), windowHeight, facadePeriod.z);
     float door = mix(2.0, facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0), vFacadeLayout.w);
+    // Leave a clear top margin rather than cutting openings at the eaves.
+    if (floorIndex * storey + sill + windowHeight > vFacadePosition.z - 0.25) window = 2.0;
     float opening = min(window, door);
 
     #ifdef GIUDECCA_PANELS
@@ -319,10 +367,10 @@ function facadeMaterial(period, fade) {
     shader.uniforms.facadePeriod = { value: new Vector4(period.width, period.height, period.arch, period.door) }
     shader.uniforms.facadeStone = { value: stone }
     shader.uniforms.facadeFade = fade
-    shader.vertexShader = `attribute vec2 facadePosition;
+    shader.vertexShader = `attribute vec3 facadePosition;
       attribute vec4 facadeLayout;
       attribute float facadeTrim;
-      varying vec2 vFacadePosition;
+      varying vec3 vFacadePosition;
       varying vec4 vFacadeLayout;
       varying float vFacadeTrim;
       ${shader.vertexShader}`.replace('#include <project_vertex>', `#include <project_vertex>
@@ -335,7 +383,7 @@ function facadeMaterial(period, fade) {
       '#include <color_fragment>\n diffuseColor = facadeColour(diffuseColor.rgb);',
     )
   }
-  material.customProgramCacheKey = () => period === giudeccaPeriod ? 'giudecca-facades' : 'rialto-facades'
+  material.customProgramCacheKey = () => period === giudeccaPeriod ? 'giudecca-facades' : 'ordinary-facades'
   return material
 }
 
@@ -350,24 +398,69 @@ function facadeMaterial(period, fade) {
  * @returns {() => void}
  */
 export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor) {
-  if (!Object.hasOwn(periods, eraId) || !appearanceFor) return () => {}
-  const period = periods[/** @type {keyof typeof periods} */ (eraId)]
+  const edition = domesticFacadeEditions.indexOf(eraId)
+  if (edition < 0 || !appearanceFor) return () => {}
   const fade = { value: 0 }
-  const rialto = facadeRegion(map, scene, eraId, origin, scale, appearanceFor, period, rialtoFacadeBounds, fade)
-  const giudecca = eraId === 'today'
-    ? facadeRegion(map, scene, eraId, origin, scale, appearanceFor, giudeccaPeriod, giudeccaFacadeBounds, fade)
-    : undefined
+  /** @type {{batch: Batch, period: Period, material: MeshStandardMaterial, mesh?: Mesh}[]} */
+  const batches = [{ batch: 'historic', period: periods[edition], material: facadeMaterial(periods[edition], fade) }]
+  if (edition >= 6) batches.push({ batch: 'block', period: blockPeriod, material: facadeMaterial(blockPeriod, fade) })
+  if (eraId === 'today') batches.push({ batch: 'giudecca', period: giudeccaPeriod, material: facadeMaterial(giudeccaPeriod, fade) })
+  let signature = ''
+  let contextLost = false
+
+  function clear() {
+    for (const batch of batches) {
+      if (!batch.mesh) continue
+      scene.remove(batch.mesh)
+      batch.mesh.geometry.dispose()
+      batch.mesh = undefined
+    }
+  }
 
   function update() {
-    rialto.update()
-    giudecca?.update()
+    if (contextLost || !fade.value || !map.getSource('buildings')) return
+    const bounds = map.getBounds()
+    const northwest = gridPoint([bounds.getWest(), bounds.getNorth()])
+    const southeast = gridPoint([bounds.getEast(), bounds.getSouth()])
+    const viewport = {
+      minX: Math.floor(northwest[0] / viewportStep) * viewportStep - viewportPadding,
+      minY: Math.floor(northwest[1] / viewportStep) * viewportStep - viewportPadding,
+      maxX: Math.ceil(southeast[0] / viewportStep) * viewportStep + viewportPadding,
+      maxY: Math.ceil(southeast[1] / viewportStep) * viewportStep + viewportPadding,
+    }
+    /** @type {WallFeature[]} */
+    const features = map.querySourceFeatures('buildings', { sourceLayer: 'buildings', filter: ['all',
+      ['==', ['get', 'tier'], 'wall'], ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
+    ] })
+    // Tile coordinates are canonical, even when the view overzooms the source.
+    const canonical = features.filter(
+      /** @returns {feature is CanonicalWallFeature} */ feature => feature.tile?.z === tileZoom,
+    )
+    const keys = [...new Set(canonical.map(({ tile }) => `${tile.x}/${tile.y}`))].sort()
+    const next = [...Object.values(viewport), ...keys].join(',')
+    if (signature === next) return
+    signature = next
+    clear()
+    const tiles = footprintsByTile(canonical, edition)
+    for (const batch of batches) {
+      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch)
+      if (!geometry) continue
+      batch.mesh = new Mesh(geometry, batch.material)
+      scene.add(batch.mesh)
+    }
+    map.triggerRepaint()
   }
 
   function zoom() {
     const wasClose = fade.value > 0
     const progress = Math.min(1, Math.max(0, (map.getZoom() - fadeStart) / (fadeEnd - fadeStart)))
     fade.value = progress * progress * (3 - 2 * progress)
-    if (wasClose !== (fade.value > 0)) update()
+    if (!wasClose && fade.value) update()
+    if (wasClose && !fade.value) {
+      signature = ''
+      clear()
+      map.triggerRepaint()
+    }
   }
 
   /** @param {import('maplibre-gl').MapSourceDataEvent} event */
@@ -375,79 +468,31 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     if (event.sourceId === 'buildings' && event.isSourceLoaded) update()
   }
 
+  function loseContext() {
+    contextLost = true
+    signature = ''
+    clear()
+  }
+
+  function restoreContext() {
+    contextLost = false
+    for (const { material } of batches) material.needsUpdate = true
+    update()
+  }
+
   map.on('moveend', update)
   map.on('zoom', zoom)
   map.on('sourcedata', sourceData)
+  map.on('webglcontextlost', loseContext)
+  map.on('webglcontextrestored', restoreContext)
   zoom()
   return () => {
     map.off('moveend', update)
     map.off('zoom', zoom)
     map.off('sourcedata', sourceData)
-    giudecca?.dispose()
-    rialto.dispose()
-  }
-}
-
-/**
- * @param {import('maplibre-gl').Map} map
- * @param {import('three').Scene} scene
- * @param {string} eraId
- * @param {import('maplibre-gl').MercatorCoordinate} origin
- * @param {number} scale
- * @param {AppearanceFor} appearanceFor
- * @param {Period} period
- * @param {typeof rialtoFacadeBounds} region
- * @param {{value: number}} fade
- */
-function facadeRegion(map, scene, eraId, origin, scale, appearanceFor, period, region, fade) {
-  const material = facadeMaterial(period, fade)
-  /** @type {Mesh | undefined} */
-  let mesh
-  let loadedTiles = ''
-
-  function removeMesh() {
-    if (!mesh) return false
-    scene.remove(mesh)
-    mesh.geometry.dispose()
-    mesh = undefined
-    return true
-  }
-
-  function update() {
-    if (!fade.value || !map.getSource('buildings')) {
-      loadedTiles = ''
-      if (removeMesh()) map.triggerRepaint()
-      return
-    }
-    const bounds = map.getBounds()
-    const { west, south, east, north } = region
-    const inRegion = bounds.getWest() <= east && bounds.getEast() >= west &&
-      bounds.getSouth() <= north && bounds.getNorth() >= south
-    /** @type {WallFeature[]} */
-    const features = inRegion ? map.querySourceFeatures('buildings', { sourceLayer: 'buildings', filter: ['all',
-      ['==', ['get', 'tier'], 'wall'], ['<=', ['get', 'first'], period.edition], ['>=', ['get', 'last'], period.edition],
-    ] }) : []
-    // MapLibre exposes canonical coordinates as tile on querySourceFeatures results.
-    const canonical = features.filter(
-      /** @returns {feature is CanonicalWallFeature} */ feature => feature.tile?.z === tileZoom,
-    )
-    const signature = [...new Set(canonical.map(({ tile }) => `${tile.x}/${tile.y}`))].sort().join(',')
-    if (signature === loadedTiles) return
-    loadedTiles = signature
-    if (removeMesh()) map.triggerRepaint()
-    const geometry = wallGeometry(canonical, eraId, period, origin, scale, appearanceFor)
-    if (!geometry) return
-    mesh = new Mesh(geometry, material)
-    scene.add(mesh)
-    map.triggerRepaint()
-  }
-
-  return {
-    update,
-    dispose() {
-      // Context loss invalidates the style after this cleanup runs.
-      removeMesh()
-      material.dispose()
-    },
+    map.off('webglcontextlost', loseContext)
+    map.off('webglcontextrestored', restoreContext)
+    clear()
+    for (const { material } of batches) material.dispose()
   }
 }

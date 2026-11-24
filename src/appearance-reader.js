@@ -55,6 +55,10 @@ const facadeNames = {
   'rialto-timber-bridge': ['Timber Rialto bridge', 'Ponte di Rialto in legno'],
   'rialto-stone-bridge': ['Stone Rialto bridge', 'Ponte di Rialto in pietra'],
   'fregnan-lot-1-panels': ['Ex-Fregnan Lot 1 panelled façade', 'Facciata a pannelli del lotto 1 ex Fregnan'],
+  'nineteenth-century-domestic-frontage': ['19th-century domestic frontage', 'Fronte residenziale ottocentesco'],
+  'historic-domestic-frontage': ['Historic domestic frontage', 'Fronte residenziale storico'],
+  'residential-frontage': ['Residential frontage', 'Fronte residenziale'],
+  'residential-block': ['Residential block', 'Corpo residenziale'],
   'sacca-fisola-housing': ['Sacca Fisola estate housing', 'Edilizia residenziale di Sacca Fisola'],
 }
 
