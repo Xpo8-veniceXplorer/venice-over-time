@@ -1,3 +1,4 @@
+import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
@@ -38,7 +39,7 @@ const todaySurveyWalls = {
 // Individually documented walls in the building tiles, in addition to authored volumes.
 const reviewedWallIds = {
   '1846': [gambaraWallId],
-  today: [feniceStageHouseId, ...giudeccaTodayFeatureIds, ...Object.values(todaySurveyWalls).flat()],
+  today: [feniceStageHouseId, sanPoloRoof.buildingId, ...giudeccaTodayFeatureIds, ...Object.values(todaySurveyWalls).flat()],
 }
 
 export function inspectedBuildingIds(eraId) {
@@ -177,6 +178,11 @@ export function featureEvidence(eraId, id) {
     record.attributes.height.note = height
     record.attributes.roof.note = roof
     return record
+  }
+  if (eraId === 'today' && id === sanPoloRoof.buildingId) {
+    const { label, note, attributes, sources } = sanPoloRoof
+    return { id, area: 'san-polo', state: 'proxy', form: label, note, attributes,
+      sourceIds: Object.keys(sources), events: [] }
   }
   const ordinary = ordinaryReviewRecord(eraId, id)
   if (ordinary) return ordinary

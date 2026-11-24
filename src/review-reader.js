@@ -1,3 +1,4 @@
+import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
@@ -76,7 +77,9 @@ const words = {
 export const reviewWords = locale => words[locale]
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
-  return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
+  return ids.map(id => sourceLink(
+    ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id] ?? sanPoloRoof.sources[id], locale,
+  )).join('')
 }
 
 function sourceLink(source, locale) {

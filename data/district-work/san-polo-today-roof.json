@@ -1,0 +1,85 @@
+{
+  "buildingId": "osm-20223010-ab252193576053e7",
+  "label": {
+    "en": "Ordinary building near Rialto",
+    "it": "Edificio ordinario presso Rialto"
+  },
+  "note": {
+    "en": "The roof is shown with two slopes and a ridge along the long axis. The model uses a schematic roof pitch and wall height.",
+    "it": "Il tetto è rappresentato a due falde, con il colmo lungo l’asse maggiore. La pendenza delle falde e l’altezza dei muri sono schematiche."
+  },
+  "sources": {
+    "san-polo-roof-osm": {
+      "title": {
+        "en": "OpenStreetMap way 142378758 v2",
+        "it": "OpenStreetMap, elemento lineare 142378758 v2"
+      },
+      "url": "https://api.openstreetmap.org/api/0.6/way/142378758/2",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. The mapped roof shape informs the model.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. La forma del tetto indicata nella mappa orienta la ricostruzione."
+      }
+    },
+    "san-polo-roof-agea": {
+      "title": {
+        "en": "AGEA 2012 colour orthophoto",
+        "it": "Ortofoto AGEA a colori del 2012"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": {
+        "en": "AGEA, served by MASE Geoportale Nazionale. Visual comparison only. Reproduction terms remain unresolved.",
+        "it": "AGEA, consultabile sul Geoportale Nazionale del MASE. Solo confronto visivo. Condizioni di riproduzione da verificare."
+      }
+    }
+  },
+  "attributes": {
+    "position": {
+      "grade": "C",
+      "sourceIds": ["san-polo-roof-osm"],
+      "note": {
+        "en": "The atlas wall coincides closely with the individually mapped OpenStreetMap outline.",
+        "it": "Il muro dell’atlante coincide in gran parte con la sagoma del singolo edificio in OpenStreetMap."
+      }
+    },
+    "footprint": {
+      "grade": "C",
+      "sourceIds": ["san-polo-roof-osm"],
+      "note": {
+        "en": "The intersection covers 96.5% of the combined area of the atlas outline and the individually mapped outline. Both use OpenStreetMap data.",
+        "it": "L’intersezione copre il 96,5% dell’area di unione fra la sagoma dell’atlante e quella del singolo edificio. Entrambe derivano da OpenStreetMap."
+      }
+    },
+    "height": {
+      "grade": "D",
+      "sourceIds": [],
+      "note": {
+        "en": "The 15 m wall is schematic. A surveyed eaves elevation for this outline remains unconfirmed.",
+        "it": "Il muro di 15 m è schematico. Resta da verificare una quota di gronda rilevata per questa sagoma."
+      }
+    },
+    "roof": {
+      "grade": "C",
+      "sourceIds": ["san-polo-roof-osm", "san-polo-roof-agea"],
+      "note": {
+        "en": "OpenStreetMap tags a gabled roof, and the 2012 aerial shows a roof break running northwest to southeast. The model follows the long axis of the existing outline. The pitch and ridge height are inferred.",
+        "it": "OpenStreetMap indica un tetto a due falde e nella ripresa del 2012 si distingue un cambio di falda da nord-ovest a sud-est. Il modello segue l’asse maggiore della sagoma esistente. La pendenza e la quota del colmo sono dedotte."
+      }
+    },
+    "appearance": {
+      "grade": "D",
+      "sourceIds": [],
+      "note": {
+        "en": "The roof and façades use the atlas’s generic materials and colours.",
+        "it": "Il tetto e le facciate usano i materiali e i colori generici dell’atlante."
+      }
+    },
+    "date": {
+      "grade": "C",
+      "sourceIds": ["san-polo-roof-osm", "san-polo-roof-agea"],
+      "note": {
+        "en": "The roof is visible in the 2012 flight. The OpenStreetMap record was edited on 6 July 2026. The construction and alteration dates remain unresolved.",
+        "it": "Il tetto è visibile nella ripresa del 2012. La scheda OpenStreetMap è stata modificata il 6 luglio 2026. Le date di costruzione e di eventuali modifiche restano da accertare."
+      }
+    }
+  }
+}
