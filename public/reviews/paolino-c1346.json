@@ -1,0 +1,4965 @@
+{
+  "edition": "c1346",
+  "base": "b5734be7d5f678a738a0eba1f2bbc56bbccd766e",
+  "state": "corrected working transcription",
+  "review": {
+    "findingCommit": "c24da4ac3adba8fa865f6f3d93b5075723d134eb",
+    "disposition": "Canciano and Caterina are provisional and excluded from the fits. Corrected candidate prepared for independent sign-off."
+  },
+  "scope": "English-language working transcription of Marciana fol. 7r with modern and later-period comparison sites. The edition date is a reading context.",
+  "readingPolicy": "Label readings record visible or uncertain strokes, with slash for a line break where noted. Editorial readings give proposed supplements. Normalized names and Temanza’s printed page references are separate.",
+  "gradePolicy": {
+    "B": {
+      "attribute": "attestation",
+      "scope": "A securely identified feature is attested in the depicted or labelled state. A site or building phase needs separately dated evidence for the c. 1346 edition."
+    },
+    "C": {
+      "attribute": "position",
+      "scope": "Corroborated bank, order or other topological relationships at the scale stated in the adjacency entry."
+    },
+    "leads": "Provisional symbol assignments and later locators, woodcut controls and cadastral hits guide further research."
+  },
+  "geometryLimits": "Building footprint, height, roof, appearance, canal width and precise shoreline need separate evidence.",
+  "sources": {
+    "marciana": {
+      "shelfmark": "Venezia, Biblioteca Nazionale Marciana, Lat. Z. 399 (=1610), fol. 7r",
+      "viewer": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.243.14917&mode=all&teca=marciana",
+      "image": "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.243.14917/19.jpg",
+      "imageSizePx": [
+        1536,
+        2126
+      ],
+      "pageIndex": 18,
+      "sha256": "dc41472e1854aa63a7d213041f3896a102727b4f8a6e50cb158cca6d74b8ca86",
+      "terms": "https://www.internetculturale.it/it/15/termini-d-uso",
+      "drawingDateRange": {
+        "from": "c. 1320s",
+        "to": "c. 1346",
+        "status": "disputed"
+      },
+      "dating": "The Marciana manuscript is dated 1321–1323 by the 2024 exhibition and c. 1323–1328 by Treccani. The drawing may preserve an older model. The disputed c. 1346 attribution and the possible later addition of individual labels leave their dates open.",
+      "datingSources": [
+        "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+        "https://www.treccani.it/enciclopedia/paolino-veneto_%28Enciclopedia-dell%27-Arte-Medievale%29/",
+        "https://library.bc.edu/venetianart/items/show/1235"
+      ],
+      "rights": "ICCU web reproduction CC BY-NC-SA 3.0 IT. Obtain Marciana master and reuse terms for a facsimile overlay."
+    },
+    "ronchese": {
+      "catalogue": "https://library.bc.edu/venetianart/items/show/1235",
+      "sha256": "c48dc3e72fe86e1edeef67302d5d76086075b1a13e0e5b205a26e91c7ececcf7",
+      "use": "Contrast aid from the same manuscript. Boston College’s public-domain notice applies to its own file."
+    },
+    "temanza": {
+      "book1781": "https://archive.org/details/anticapiantadell00tema",
+      "plate1780": "https://archive.org/download/anticapiantadell00tema/page/leaf114/width/3000",
+      "plateSha256": "5af7a25b22e4da81593cefeaa0302b4703e2c5b7034d1cbdcf9343991031f383",
+      "use": "Label aid and reading history. A copy of the same manuscript."
+    },
+    "woodcut1500": {
+      "source": "https://www.clevelandart.org/art/1949.565",
+      "points": "data/woodcut-controls.json at the stated base",
+      "proofSizePx": [
+        3400,
+        1637
+      ]
+    },
+    "epfl1808": {
+      "doi": "https://doi.org/10.5281/zenodo.16761169",
+      "sha256": "144775c748b0bac22b7388ad603f8c5d0dc9513f31e99f2b46a4215fb5aacc8d",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan",
+      "use": "Point-in-later-building hits are candidates. Independent identification requires parcel or place-name review."
+    },
+    "openStreetMap": "https://www.openstreetmap.org/copyright",
+    "wikipediaHistory": "The history URL links directly to the examined Wikipedia revision. Documented means the cited account reports a notice, inscription or event. Exact dates and building phases need to be assessed from their own sources."
+  },
+  "datum": {
+    "wgs84Order": [
+      "longitude",
+      "latitude"
+    ],
+    "localOrigin": [
+      12.35,
+      45.43
+    ],
+    "localMetresPerDegree": [
+      78100,
+      111100
+    ],
+    "imageOrigin": "top left of the complete JPEG",
+    "imageScaling": 1000,
+    "symbolAnchor": "Approximate centre of the main enclosed building body, excluding the towers and label. Integer pixel readings carry an estimated 5–15 px manual uncertainty."
+  },
+  "counts": {
+    "fit": 53,
+    "check": 27,
+    "holdout": 11,
+    "ambiguous": 10,
+    "other": 2
+  },
+  "withholding": "Both corrected models use 53 fit points and the original 11 withheld comparison sites. The withheld offsets are predicted minus later-site reference in local east/north metres. They measure positional registration error against those references. Qualitative bank and order checks use the folio and comparisons separately.",
+  "pilotReplay": {
+    "fitCount": 8,
+    "holdoutCount": 4,
+    "results": {
+      "affine": {
+        "heldOutRmsM": 225.6,
+        "heldOutMedianM": 175.7,
+        "heldOutMaxM": 353.6,
+        "heldOut": [
+          {
+            "id": "san-pietro-castello",
+            "errorM": 117.5,
+            "eastNorthResidualM": [
+              38.8,
+              111.0
+            ]
+          },
+          {
+            "id": "santa-maria-nazareth",
+            "errorM": 353.6,
+            "eastNorthResidualM": [
+              302.9,
+              -182.4
+            ]
+          },
+          {
+            "id": "san-fantin",
+            "errorM": 136.8,
+            "eastNorthResidualM": [
+              -68.8,
+              118.3
+            ]
+          },
+          {
+            "id": "santa-maria-carita",
+            "errorM": 214.6,
+            "eastNorthResidualM": [
+              -210.4,
+              -42.3
+            ]
+          }
+        ]
+      },
+      "thinPlateSpline": {
+        "heldOutRmsM": 237.6,
+        "heldOutMedianM": 252.1,
+        "heldOutMaxM": 304.2,
+        "heldOut": [
+          {
+            "id": "san-pietro-castello",
+            "errorM": 230.7,
+            "eastNorthResidualM": [
+              185.0,
+              -137.8
+            ]
+          },
+          {
+            "id": "santa-maria-nazareth",
+            "errorM": 304.2,
+            "eastNorthResidualM": [
+              7.9,
+              -304.1
+            ]
+          },
+          {
+            "id": "san-fantin",
+            "errorM": 72.5,
+            "eastNorthResidualM": [
+              -42.4,
+              58.8
+            ]
+          },
+          {
+            "id": "santa-maria-carita",
+            "errorM": 273.6,
+            "eastNorthResidualM": [
+              -182.6,
+              -203.8
+            ]
+          }
+        ]
+      }
+    },
+    "sourcePickReviewedCount": 12,
+    "caritaCorrection": {
+      "oldPixel": [
+        854,
+        1622
+      ],
+      "newPixel": [
+        838,
+        1587
+      ],
+      "oldPixelReading": "barna"
+    }
+  },
+  "expandedResults": {
+    "affine": {
+      "heldOutRmsM": 233.8,
+      "heldOutMedianM": 208.5,
+      "heldOutMaxM": 437.4,
+      "heldOut": [
+        {
+          "id": "san-pietro-castello",
+          "errorM": 105.2,
+          "eastNorthResidualM": [
+            -79.8,
+            68.6
+          ]
+        },
+        {
+          "id": "santa-maria-nazareth",
+          "errorM": 437.4,
+          "eastNorthResidualM": [
+            217.4,
+            379.6
+          ]
+        },
+        {
+          "id": "san-michele-isola",
+          "errorM": 423.4,
+          "eastNorthResidualM": [
+            -63.4,
+            -418.6
+          ]
+        },
+        {
+          "id": "san-francesco-vigna",
+          "errorM": 49.5,
+          "eastNorthResidualM": [
+            -9.8,
+            -48.5
+          ]
+        },
+        {
+          "id": "santi-apostoli",
+          "errorM": 242.0,
+          "eastNorthResidualM": [
+            94.5,
+            -222.8
+          ]
+        },
+        {
+          "id": "san-geremia",
+          "errorM": 218.0,
+          "eastNorthResidualM": [
+            -159.9,
+            148.2
+          ]
+        },
+        {
+          "id": "san-fantin",
+          "errorM": 62.2,
+          "eastNorthResidualM": [
+            -24.3,
+            57.2
+          ]
+        },
+        {
+          "id": "san-samuele",
+          "errorM": 237.8,
+          "eastNorthResidualM": [
+            -231.8,
+            53.0
+          ]
+        },
+        {
+          "id": "santa-maria-carita",
+          "errorM": 32.2,
+          "eastNorthResidualM": [
+            32.2,
+            -0.2
+          ]
+        },
+        {
+          "id": "san-nicolo-mendicoli",
+          "errorM": 208.5,
+          "eastNorthResidualM": [
+            -124.8,
+            -167.1
+          ]
+        },
+        {
+          "id": "san-polo",
+          "errorM": 77.4,
+          "eastNorthResidualM": [
+            60.0,
+            48.8
+          ]
+        }
+      ],
+      "fitRmsM": 211.5,
+      "fitMedianM": 161.4,
+      "fitMaxM": 469.5,
+      "fit": [
+        {
+          "id": "san-nicolo-lido",
+          "errorM": 189.4,
+          "eastNorthResidualM": [
+            -128.2,
+            139.5
+          ]
+        },
+        {
+          "id": "sant-elena",
+          "errorM": 469.5,
+          "eastNorthResidualM": [
+            -465.3,
+            62.4
+          ]
+        },
+        {
+          "id": "san-lazzaro",
+          "errorM": 460.4,
+          "eastNorthResidualM": [
+            -23.4,
+            459.8
+          ]
+        },
+        {
+          "id": "san-giorgio-maggiore",
+          "errorM": 20.3,
+          "eastNorthResidualM": [
+            -0.2,
+            -20.3
+          ]
+        },
+        {
+          "id": "sant-anna",
+          "errorM": 109.2,
+          "eastNorthResidualM": [
+            -101.8,
+            -39.3
+          ]
+        },
+        {
+          "id": "san-martino",
+          "errorM": 161.4,
+          "eastNorthResidualM": [
+            -41.5,
+            155.9
+          ]
+        },
+        {
+          "id": "san-biagio",
+          "errorM": 130.6,
+          "eastNorthResidualM": [
+            -37.4,
+            125.1
+          ]
+        },
+        {
+          "id": "san-giovanni-bragora",
+          "errorM": 56.8,
+          "eastNorthResidualM": [
+            -40.6,
+            -39.8
+          ]
+        },
+        {
+          "id": "sant-antonin",
+          "errorM": 76.2,
+          "eastNorthResidualM": [
+            -53.7,
+            54.0
+          ]
+        },
+        {
+          "id": "san-giovanni-tempio",
+          "errorM": 101.5,
+          "eastNorthResidualM": [
+            -15.6,
+            100.3
+          ]
+        },
+        {
+          "id": "san-zaccaria",
+          "errorM": 224.6,
+          "eastNorthResidualM": [
+            137.9,
+            -177.2
+          ]
+        },
+        {
+          "id": "san-lorenzo",
+          "errorM": 152.8,
+          "eastNorthResidualM": [
+            -152.8,
+            4.0
+          ]
+        },
+        {
+          "id": "zanipolo",
+          "errorM": 88.6,
+          "eastNorthResidualM": [
+            69.8,
+            54.6
+          ]
+        },
+        {
+          "id": "san-giovanni-novo",
+          "errorM": 246.6,
+          "eastNorthResidualM": [
+            133.6,
+            -207.3
+          ]
+        },
+        {
+          "id": "santa-maria-formosa",
+          "errorM": 274.1,
+          "eastNorthResidualM": [
+            126.4,
+            -243.2
+          ]
+        },
+        {
+          "id": "san-lio",
+          "errorM": 291.6,
+          "eastNorthResidualM": [
+            140.2,
+            -255.7
+          ]
+        },
+        {
+          "id": "i-gesuiti",
+          "errorM": 231.9,
+          "eastNorthResidualM": [
+            122.3,
+            -197.1
+          ]
+        },
+        {
+          "id": "san-giovanni-grisostomo",
+          "errorM": 169.5,
+          "eastNorthResidualM": [
+            36.1,
+            -165.6
+          ]
+        },
+        {
+          "id": "santa-sofia",
+          "errorM": 212.0,
+          "eastNorthResidualM": [
+            130.7,
+            -167.0
+          ]
+        },
+        {
+          "id": "san-felice",
+          "errorM": 138.7,
+          "eastNorthResidualM": [
+            136.2,
+            -26.4
+          ]
+        },
+        {
+          "id": "santa-maria-maddalena",
+          "errorM": 199.2,
+          "eastNorthResidualM": [
+            195.0,
+            -40.7
+          ]
+        },
+        {
+          "id": "santa-fosca",
+          "errorM": 226.7,
+          "eastNorthResidualM": [
+            226.4,
+            -10.2
+          ]
+        },
+        {
+          "id": "san-ermagora",
+          "errorM": 109.8,
+          "eastNorthResidualM": [
+            93.5,
+            57.6
+          ]
+        },
+        {
+          "id": "san-leonardo",
+          "errorM": 72.6,
+          "eastNorthResidualM": [
+            64.2,
+            33.8
+          ]
+        },
+        {
+          "id": "san-salvador",
+          "errorM": 228.7,
+          "eastNorthResidualM": [
+            195.6,
+            -118.5
+          ]
+        },
+        {
+          "id": "san-bartolomeo",
+          "errorM": 162.7,
+          "eastNorthResidualM": [
+            39.4,
+            -157.8
+          ]
+        },
+        {
+          "id": "san-marco",
+          "errorM": 160.0,
+          "eastNorthResidualM": [
+            53.6,
+            -150.7
+          ]
+        },
+        {
+          "id": "san-basso",
+          "errorM": 165.3,
+          "eastNorthResidualM": [
+            92.9,
+            -136.8
+          ]
+        },
+        {
+          "id": "san-giuliano",
+          "errorM": 116.5,
+          "eastNorthResidualM": [
+            -7.2,
+            -116.3
+          ]
+        },
+        {
+          "id": "san-moise",
+          "errorM": 159.4,
+          "eastNorthResidualM": [
+            79.3,
+            138.3
+          ]
+        },
+        {
+          "id": "san-luca",
+          "errorM": 26.2,
+          "eastNorthResidualM": [
+            -25.7,
+            5.1
+          ]
+        },
+        {
+          "id": "san-beneto",
+          "errorM": 108.1,
+          "eastNorthResidualM": [
+            -99.5,
+            42.1
+          ]
+        },
+        {
+          "id": "santa-maria-giglio",
+          "errorM": 21.0,
+          "eastNorthResidualM": [
+            -8.9,
+            19.0
+          ]
+        },
+        {
+          "id": "santo-stefano",
+          "errorM": 227.5,
+          "eastNorthResidualM": [
+            -207.7,
+            92.9
+          ]
+        },
+        {
+          "id": "san-vidal",
+          "errorM": 113.0,
+          "eastNorthResidualM": [
+            -72.9,
+            86.3
+          ]
+        },
+        {
+          "id": "san-gregorio",
+          "errorM": 107.7,
+          "eastNorthResidualM": [
+            103.5,
+            29.8
+          ]
+        },
+        {
+          "id": "sant-agnese",
+          "errorM": 286.9,
+          "eastNorthResidualM": [
+            256.0,
+            -129.6
+          ]
+        },
+        {
+          "id": "san-trovaso",
+          "errorM": 257.5,
+          "eastNorthResidualM": [
+            197.9,
+            -164.8
+          ]
+        },
+        {
+          "id": "san-barnaba",
+          "errorM": 267.1,
+          "eastNorthResidualM": [
+            139.7,
+            -227.6
+          ]
+        },
+        {
+          "id": "carmini",
+          "errorM": 156.8,
+          "eastNorthResidualM": [
+            40.0,
+            -151.6
+          ]
+        },
+        {
+          "id": "san-pantalon",
+          "errorM": 327.2,
+          "eastNorthResidualM": [
+            -226.8,
+            235.9
+          ]
+        },
+        {
+          "id": "santa-margherita",
+          "errorM": 240.7,
+          "eastNorthResidualM": [
+            -185.7,
+            153.1
+          ]
+        },
+        {
+          "id": "angelo-raffaele",
+          "errorM": 64.4,
+          "eastNorthResidualM": [
+            40.0,
+            -50.5
+          ]
+        },
+        {
+          "id": "san-giacomo-rialto",
+          "errorM": 80.9,
+          "eastNorthResidualM": [
+            12.2,
+            -80.0
+          ]
+        },
+        {
+          "id": "san-giovanni-elemosinario",
+          "errorM": 63.2,
+          "eastNorthResidualM": [
+            -18.9,
+            -60.3
+          ]
+        },
+        {
+          "id": "san-silvestro",
+          "errorM": 48.8,
+          "eastNorthResidualM": [
+            -22.3,
+            -43.4
+          ]
+        },
+        {
+          "id": "sant-aponal",
+          "errorM": 77.9,
+          "eastNorthResidualM": [
+            15.9,
+            76.3
+          ]
+        },
+        {
+          "id": "frari",
+          "errorM": 437.7,
+          "eastNorthResidualM": [
+            -319.6,
+            299.1
+          ]
+        },
+        {
+          "id": "san-cassiano",
+          "errorM": 194.0,
+          "eastNorthResidualM": [
+            30.9,
+            191.6
+          ]
+        },
+        {
+          "id": "san-stae",
+          "errorM": 169.9,
+          "eastNorthResidualM": [
+            -144.9,
+            88.6
+          ]
+        },
+        {
+          "id": "san-giacomo-orio",
+          "errorM": 103.7,
+          "eastNorthResidualM": [
+            103.7,
+            2.2
+          ]
+        },
+        {
+          "id": "san-simeon-profeta",
+          "errorM": 313.9,
+          "eastNorthResidualM": [
+            -255.1,
+            182.8
+          ]
+        },
+        {
+          "id": "san-simeon-piccolo",
+          "errorM": 458.1,
+          "eastNorthResidualM": [
+            -356.7,
+            287.5
+          ]
+        }
+      ]
+    },
+    "thinPlateSpline": {
+      "heldOutRmsM": 223.6,
+      "heldOutMedianM": 129.7,
+      "heldOutMaxM": 551.2,
+      "heldOut": [
+        {
+          "id": "san-pietro-castello",
+          "errorM": 111.3,
+          "eastNorthResidualM": [
+            -89.7,
+            65.8
+          ]
+        },
+        {
+          "id": "santa-maria-nazareth",
+          "errorM": 223.7,
+          "eastNorthResidualM": [
+            -2.3,
+            -223.7
+          ]
+        },
+        {
+          "id": "san-michele-isola",
+          "errorM": 551.2,
+          "eastNorthResidualM": [
+            -439.1,
+            -333.2
+          ]
+        },
+        {
+          "id": "san-francesco-vigna",
+          "errorM": 219.3,
+          "eastNorthResidualM": [
+            -56.5,
+            -211.9
+          ]
+        },
+        {
+          "id": "santi-apostoli",
+          "errorM": 46.6,
+          "eastNorthResidualM": [
+            26.0,
+            -38.7
+          ]
+        },
+        {
+          "id": "san-geremia",
+          "errorM": 129.7,
+          "eastNorthResidualM": [
+            -102.1,
+            80.0
+          ]
+        },
+        {
+          "id": "san-fantin",
+          "errorM": 53.6,
+          "eastNorthResidualM": [
+            -30.9,
+            -43.7
+          ]
+        },
+        {
+          "id": "san-samuele",
+          "errorM": 112.2,
+          "eastNorthResidualM": [
+            -110.1,
+            21.6
+          ]
+        },
+        {
+          "id": "santa-maria-carita",
+          "errorM": 131.8,
+          "eastNorthResidualM": [
+            -72.1,
+            110.3
+          ]
+        },
+        {
+          "id": "san-nicolo-mendicoli",
+          "errorM": 275.9,
+          "eastNorthResidualM": [
+            -161.3,
+            -223.9
+          ]
+        },
+        {
+          "id": "san-polo",
+          "errorM": 87.0,
+          "eastNorthResidualM": [
+            84.7,
+            19.7
+          ]
+        }
+      ],
+      "fitRmsM": 0.0,
+      "fitMedianM": 0.0,
+      "fitMaxM": 0.0,
+      "fit": [
+        {
+          "id": "san-nicolo-lido",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "sant-elena",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-lazzaro",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giorgio-maggiore",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "sant-anna",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-martino",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-biagio",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giovanni-bragora",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "sant-antonin",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giovanni-tempio",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-zaccaria",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-lorenzo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "zanipolo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giovanni-novo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santa-maria-formosa",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-lio",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "i-gesuiti",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giovanni-grisostomo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santa-sofia",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-felice",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santa-maria-maddalena",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santa-fosca",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-ermagora",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-leonardo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-salvador",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-bartolomeo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-marco",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-basso",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giuliano",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-moise",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-luca",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-beneto",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santa-maria-giglio",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santo-stefano",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-vidal",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-gregorio",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "sant-agnese",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-trovaso",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-barnaba",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "carmini",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-pantalon",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "santa-margherita",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "angelo-raffaele",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giacomo-rialto",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giovanni-elemosinario",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-silvestro",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "sant-aponal",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "frari",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-cassiano",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-stae",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-giacomo-orio",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-simeon-profeta",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "san-simeon-piccolo",
+          "errorM": 0.0,
+          "eastNorthResidualM": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "san-nicolo-lido",
+      "name": "San Nicolò al Lido",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        718,
+        669
+      ],
+      "labelReading": "s. Nico",
+      "role": "fit",
+      "note": "Body beside detached tower.",
+      "temanzaPrintedPages": "III",
+      "pilot": {
+        "pixel": [
+          718,
+          669
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.380852,
+          45.427925
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/140950703",
+        "wikidata": "Q379102"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Earlier church reported. A succession assembly took place at San Nicolò in 1071.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150339168",
+        "revision": "150339168",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "sant-andrea-certosa",
+      "name": "Sant’Andrea della Certosa",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        675,
+        878
+      ],
+      "labelReading": "s. ad",
+      "role": "check",
+      "note": "Former church. Whole-island coordinates would be too coarse.",
+      "temanzaPrintedPages": "83",
+      "labelEditorialReading": "s. ad[re]",
+      "siteLocator": {
+        "coordinate": [
+          12.373888888888889,
+          45.43388888888889
+        ],
+        "kind": "island",
+        "url": "https://it.wikipedia.org/wiki/Isola_della_Certosa#coordinates",
+        "wikidata": "Q1091358"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "A 1199 episcopal grant preceded the Augustinian settlement of Sant’Andrea. Island locator.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151212456",
+        "revision": "151212456",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-pietro-castello",
+      "name": "San Pietro di Castello",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        612,
+        1028
+      ],
+      "labelReading": "ep",
+      "role": "holdout",
+      "note": "Principal body on the Olivolo side of the cross-channel.",
+      "temanzaPrintedPages": "74",
+      "labelEditorialReading": "ep[iscopatus]",
+      "pilot": {
+        "pixel": [
+          612,
+          1028
+        ],
+        "group": "holdout",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.359973,
+          45.434515
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138800730",
+        "wikidata": "Q945981"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Orso’s cathedral is dated to the 820s in the atlas chronology. The 853 will records his work.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153397125",
+        "revision": "153397125",
+        "supportingSource": "https://saame.it/fonte/documenti-veneziani-venezia-5/"
+      },
+      "woodcut1500": {
+        "id": "san-pietro-di-castello",
+        "pixel": [
+          2940,
+          950
+        ],
+        "coordinate": [
+          12.359973,
+          45.434515
+        ]
+      },
+      "pilotCadastre1808Id": "way/2163",
+      "possibleCadastre1808BuildingIds": [
+        "way/2163"
+      ]
+    },
+    {
+      "id": "sant-elena",
+      "name": "Sant’Elena",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        835,
+        1030
+      ],
+      "labelReading": "s. lena",
+      "role": "fit",
+      "note": "Same cross-channel as Olivolo, toward the Lido junction.",
+      "temanzaPrintedPages": "83",
+      "pilot": {
+        "pixel": [
+          835,
+          1030
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.365659,
+          45.427119
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138800732",
+        "wikidata": "Q3585397"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "First chapel dated 1028 in the secondary account. Relics brought in 1211. Rebuilt in 1439.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150434740",
+        "revision": "150434740",
+        "supportingSource": null
+      },
+      "woodcut1500": {
+        "id": "sant-elena-convent",
+        "pixel": [
+          3347,
+          1384
+        ],
+        "coordinate": [
+          12.365659,
+          45.42712
+        ]
+      }
+    },
+    {
+      "id": "san-servolo",
+      "name": "San Servolo",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        967,
+        1080
+      ],
+      "labelReading": "s. s",
+      "role": "check",
+      "note": "First church of the outer branch after the Sant’Elena junction. Modern comparison is the island locator.",
+      "temanzaPrintedPages": "83",
+      "labelEditorialReading": "s. s[er]",
+      "siteLocator": {
+        "coordinate": [
+          12.357473,
+          45.418516
+        ],
+        "kind": "island",
+        "url": "https://it.wikipedia.org/wiki/San_Servolo#coordinates",
+        "wikidata": "Q618075"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Monastery documented in 819. Modern reference covers the island complex.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150902911",
+        "revision": "150902911",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-lazzaro",
+      "name": "San Lazzaro degli Armeni",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        1165,
+        1021
+      ],
+      "labelReading": "s. laz",
+      "role": "fit",
+      "note": "Next on the outer branch. Medieval hospital site.",
+      "temanzaPrintedPages": "83",
+      "pilot": {
+        "pixel": [
+          1165,
+          1021
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.36177,
+          45.412434
+        ],
+        "kind": "compound",
+        "url": "https://www.openstreetmap.org/way/326955044",
+        "wikidata": "Q1791020"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Twelfth-century leper hospital. Armenian occupation is later.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150599920",
+        "revision": "150599920",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "santa-maria-nazareth",
+      "name": "Santa Maria di Nazareth",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        1373,
+        1021
+      ],
+      "labelReading": "s. m. d’ naz",
+      "role": "holdout",
+      "note": "Pilot comparison uses the Lazzaretto Vecchio island. Church site lost.",
+      "temanzaPrintedPages": "83–84",
+      "pilot": {
+        "pixel": [
+          1373,
+          1021
+        ],
+        "group": "holdout",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.35949,
+          45.406193
+        ],
+        "kind": "island",
+        "url": "https://en.wikipedia.org/wiki/Lazzaretto_Vecchio",
+        "wikidata": "Q59964"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "An eremitic establishment dedicated to Santa Maria di Nazareth is reported for 1249. Hospital founded in 1423. Temanza, pp. 83–84, gives a competing earlier origin through Cornaro. The locator represents the island.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144150264",
+        "revision": "144150264",
+        "supportingSource": "https://museiveneto.cultura.gov.it/musei/museo-archeologico-nazionale-della-laguna-di-venezia/sede"
+      }
+    },
+    {
+      "id": "san-michele-isola",
+      "name": "San Michele in Isola",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        350,
+        1240
+      ],
+      "labelReading": "s. michael",
+      "role": "holdout",
+      "note": "Across water from Murano. Church body below label.",
+      "temanzaPrintedPages": "85–86",
+      "siteLocator": {
+        "coordinate": [
+          12.34703,
+          45.44909
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Michele_in_Isola#coordinates",
+        "wikidata": "Q1449262"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Monastic complex dated to the thirteenth century. Current church is a later rebuilding.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152910220",
+        "revision": "152910220",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "murano-santa-maria",
+      "name": "Murano duomo candidate",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        167,
+        1264
+      ],
+      "labelReading": "mu ra",
+      "role": "ambiguous",
+      "note": "Inscription may name the island. Temanza p. 85 suggests the duomo, but notes its offset from Rio del Vescovato. Compare San Cipriano and other symbols separately.",
+      "temanzaPrintedPages": "85–87",
+      "labelEditorialReading": "mu ra[n]",
+      "siteLocator": {
+        "coordinate": [
+          12.35718,
+          45.4575
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Maria_e_Donato#coordinates",
+        "wikidata": "Q2545358"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "The duomo’s floor inscription is dated 1141. The proposed link from the Murano glyph remains open.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148939755",
+        "revision": "148939755",
+        "supportingSource": "https://www.savevenice.org/project/mosaic-floor-of-the-church-of-santa-maria-and-san-donato"
+      }
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": "San Giorgio Maggiore",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        849,
+        1328
+      ],
+      "labelReading": "s. georg",
+      "role": "fit",
+      "note": "Large isolated church across the basin from the ducal enclosure.",
+      "temanzaPrintedPages": "83",
+      "pilot": {
+        "pixel": [
+          849,
+          1328
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.343279,
+          45.429389
+        ],
+        "kind": "compound",
+        "url": "https://www.openstreetmap.org/way/138804537",
+        "wikidata": "Q713558"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Benedictine settlement from 982. The medieval church preceded Palladio’s.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151873598",
+        "revision": "151873598",
+        "supportingSource": "https://www.abbaziasangiorgio.it/comunita-benedettina/"
+      },
+      "woodcut1500": {
+        "id": "san-giorgio-maggiore",
+        "pixel": [
+          1618,
+          1318
+        ],
+        "coordinate": [
+          12.34331,
+          45.42937
+        ]
+      }
+    },
+    {
+      "id": "santa-croce-giudecca",
+      "name": "Santa Croce della Giudecca",
+      "sector": "giudecca",
+      "folio": "7r",
+      "pixel": [
+        1015,
+        1418
+      ],
+      "labelReading": "s. crux",
+      "role": "check",
+      "note": "Isolated church near the smaller channel toward the Cavana.",
+      "temanzaPrintedPages": "95",
+      "siteLocator": {
+        "coordinate": [
+          12.335124,
+          45.424888
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Croce_(Venezia,_Giudecca)#coordinates",
+        "wikidata": "Q3673008"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "The abbess represented the monastery in a 1330 land grant. Current church is deconsecrated.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=143541699",
+        "revision": "143541699",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "cavana",
+      "name": "Cavana at the Canal Orfano",
+      "sector": "lagoon",
+      "folio": "7r",
+      "pixel": [
+        1207,
+        1396
+      ],
+      "labelReading": "cauana",
+      "role": "other",
+      "note": "Temanza associates the shelter’s site with San Clemente. The drawn object is a boat shelter.",
+      "temanzaPrintedPages": "84"
+    },
+    {
+      "id": "giudecca-symbol",
+      "name": "Unspecified Giudecca symbol",
+      "sector": "giudecca",
+      "folio": "7r",
+      "pixel": [
+        1005,
+        1612
+      ],
+      "labelReading": "iudaica",
+      "role": "ambiguous",
+      "note": "Compound beside the island name. Check the Sant’Eufemia attribution separately.",
+      "temanzaPrintedPages": "95",
+      "siteLocator": {
+        "coordinate": [
+          12.32364,
+          45.42687
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Eufemia_(Venezia)#coordinates",
+        "wikidata": "Q3585398"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Sant’Eufemia is placed in the ninth century by the secondary account. The glyph has only an island label.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150016454",
+        "revision": "150016454",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "sant-anna",
+      "name": "Sant’Anna",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        710,
+        1072
+      ],
+      "labelReading": "s. ana",
+      "role": "fit",
+      "note": "Beneath the Castello channel, followed by hospital and Predicatori marks.",
+      "temanzaPrintedPages": "74",
+      "siteLocator": {
+        "coordinate": [
+          12.3582,
+          45.4325
+        ],
+        "kind": "compound",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Anna_(Venezia)#coordinates",
+        "wikidata": "Q3585391"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Grant in 1240. Church dedicated to Sant’Anna and Santa Caterina in 1242.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150499621",
+        "revision": "150499621",
+        "supportingSource": "http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Tipo=ente&Chiave=718"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "relation/56"
+      ]
+    },
+    {
+      "id": "santa-maria-vergini",
+      "name": "Santa Maria delle Vergini",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        579,
+        1082
+      ],
+      "labelReading": "ver",
+      "role": "check",
+      "note": "Extinct convent. Right next to the San Daniele indentation.",
+      "temanzaPrintedPages": "74",
+      "labelEditorialReading": "ver[gi]",
+      "siteLocator": {
+        "coordinate": [
+          12.358129,
+          45.435026
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_delle_Vergini_(Venezia)#coordinates",
+        "wikidata": "Q61935070"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Church recorded by 1226.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144060137",
+        "revision": "144060137",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-daniele",
+      "name": "San Daniele",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        631,
+        1090
+      ],
+      "labelReading": "dan",
+      "role": "check",
+      "note": "Body at head of the semicircular lake by the Arsenale.",
+      "temanzaPrintedPages": "74–76",
+      "siteLocator": {
+        "coordinate": [
+          12.356744,
+          45.435153
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Daniele_(Venezia)#coordinates",
+        "wikidata": "Q3585327"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Monastery documented by 1046. Church consecration reported in 1219.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152075322",
+        "revision": "152075322",
+        "supportingSource": "http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Tipo=ente&Chiave=694"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "relation/59"
+      ]
+    },
+    {
+      "id": "ospitale-marinari",
+      "name": "Ospitale dei Marinari",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        695,
+        1084
+      ],
+      "labelReading": "hosp",
+      "role": "other",
+      "note": "Label and small outline between Sant’Anna and San Domenico. Hospital.",
+      "temanzaPrintedPages": "74",
+      "labelEditorialReading": "hosp[ital]"
+    },
+    {
+      "id": "san-domenico-castello",
+      "name": "San Domenico",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        707,
+        1101
+      ],
+      "labelReading": "pd",
+      "role": "check",
+      "note": "On the shore below the hospital, toward the basin side.",
+      "temanzaPrintedPages": "74",
+      "labelEditorialReading": "p[re]d[icator]",
+      "siteLocator": {
+        "coordinate": [
+          12.354947,
+          45.431588
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Domenico_(Venezia)#coordinates",
+        "wikidata": "Q2370299"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Founded by bequest in 1312 and delivered to the Dominicans in 1317.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152670357",
+        "revision": "152670357",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "santa-maria-celestia",
+      "name": "Santa Maria della Celestia",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        583,
+        1170
+      ],
+      "labelReading": "cele",
+      "role": "check",
+      "note": "On lagoon side of the crenellated Arsenale enclosure.",
+      "temanzaPrintedPages": "74, 76",
+      "siteLocator": {
+        "coordinate": [
+          12.3498,
+          45.4375
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_della_Celestia#coordinates",
+        "wikidata": "Q385975"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported foundation 1119, with convent by 1237.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153355555",
+        "revision": "153355555",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-francesco-vigna",
+      "name": "San Francesco della Vigna",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        572,
+        1214
+      ],
+      "labelReading": "viga",
+      "role": "holdout",
+      "note": "Second body on lagoon edge below the Celestia.",
+      "temanzaPrintedPages": "76",
+      "labelEditorialReading": "vig[n]a",
+      "siteLocator": {
+        "coordinate": [
+          12.348638,
+          45.438153
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Francesco_della_Vigna#coordinates",
+        "wikidata": "Q946542"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "1253 testament gives the site to the Franciscans. The depicted body’s phase remains open.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150537911",
+        "revision": "150537911",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "santa-ternita",
+      "name": "Santissima Trinità (Santa Ternita)",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        586,
+        1232
+      ],
+      "labelReading": "tri",
+      "role": "check",
+      "note": "Temanza names the church. Match the small body below Vigna, distinct from the other Trinità.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.348856,
+          45.437257
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Ternita#coordinates",
+        "wikidata": "Q3674242"
+      },
+      "chronology": {
+        "status": "traditional",
+        "reading": "Origin placed under Pietro Centranico, c. 1030 in one account. First record remains to be checked.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144007328",
+        "revision": "144007328",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?RicPag=5&TipoPag=prodente&RicDimF=2&Chiave=98&RicProgetto=evve&RicSez=prodenti&RicVM=indice&RicTipoScheda=pe"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/11206"
+      ]
+    },
+    {
+      "id": "san-martino",
+      "name": "San Martino",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        623,
+        1219
+      ],
+      "labelReading": "s. mar",
+      "role": "fit",
+      "note": "Adjoins the Arsenale on the land side of the transverse canal.",
+      "temanzaPrintedPages": "75, 77",
+      "labelEditorialReading": "s. mar[ti]",
+      "siteLocator": {
+        "coordinate": [
+          12.348964,
+          45.434639
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia)#coordinates",
+        "wikidata": "Q980366"
+      },
+      "chronology": {
+        "status": "secondary lead",
+        "reading": "The pinned secondary account reports a notice in Innocent III’s 1200 assignment to the patriarchate of Grado. The cited SIUSA page was inaccessible during review.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=146813159",
+        "revision": "146813159",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/3928"
+      ]
+    },
+    {
+      "id": "san-biagio",
+      "name": "San Biagio",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        691,
+        1199
+      ],
+      "labelReading": "s. bia",
+      "role": "fit",
+      "note": "At the Arsenale’s basin approach.",
+      "temanzaPrintedPages": "75",
+      "pilot": {
+        "pixel": [
+          691,
+          1199
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.35028,
+          45.432506
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138803212",
+        "wikidata": "Q533409"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "First church assigned to the eleventh century. Greek use reported from 1332.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150434783",
+        "revision": "150434783",
+        "supportingSource": null
+      },
+      "pilotCadastre1808Id": "way/3837",
+      "possibleCadastre1808BuildingIds": [
+        "way/3837"
+      ]
+    },
+    {
+      "id": "san-giovanni-bragora",
+      "name": "San Giovanni in Bragora",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        694,
+        1260
+      ],
+      "labelReading": "s. io. bra",
+      "role": "fit",
+      "note": "Nearest the basin of the three marks beneath San Martino.",
+      "temanzaPrintedPages": "76",
+      "siteLocator": {
+        "coordinate": [
+          12.346959,
+          45.434298
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_in_Bragora#coordinates",
+        "wikidata": "Q521260"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "1090 act of donation is cited for the church. An earlier foundation is traditional.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148950323",
+        "revision": "148950323",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/3415"
+      ]
+    },
+    {
+      "id": "sant-antonin",
+      "name": "Sant’Antonin",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        632,
+        1264
+      ],
+      "labelReading": "s. an",
+      "role": "fit",
+      "note": "Between Bragora and the Tempio marks.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "s. an[t]",
+      "siteLocator": {
+        "coordinate": [
+          12.346667,
+          45.435556
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Antonin#coordinates",
+        "wikidata": "Q3585394"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written mention reported in 1147.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=149764512",
+        "revision": "149764512",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=100&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/3630"
+      ]
+    },
+    {
+      "id": "san-giovanni-tempio",
+      "name": "San Giovanni del Tempio",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        593,
+        1261
+      ],
+      "labelReading": "tepli",
+      "role": "fit",
+      "note": "Chiesa di San Giovanni di Malta today. Inland from Sant’Antonin.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "[io] tepli",
+      "siteLocator": {
+        "coordinate": [
+          12.346194,
+          45.436425
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_di_Malta_(Venezia)#coordinates",
+        "wikidata": "Q935076"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Reported eleventh-century church. The Knights of Malta received the former Templar site in 1312.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152681836",
+        "revision": "152681836",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/4270"
+      ]
+    },
+    {
+      "id": "san-zaccaria",
+      "name": "San Zaccaria",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        723,
+        1282
+      ],
+      "labelReading": "s. za",
+      "role": "fit",
+      "note": "Faces the basin near the entrance to the Grand Canal.",
+      "temanzaPrintedPages": "76",
+      "pilot": {
+        "pixel": [
+          723,
+          1282
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.343569,
+          45.434712
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/162035005",
+        "wikidata": "Q794876"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Monastery in the 829 will. Church works after the 1105 fire predate the present fabric.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144080262",
+        "revision": "144080262",
+        "supportingSource": null
+      },
+      "pilotCadastre1808Id": "way/3973",
+      "possibleCadastre1808BuildingIds": [
+        "way/3973"
+      ]
+    },
+    {
+      "id": "san-lorenzo",
+      "name": "San Lorenzo",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        602,
+        1306
+      ],
+      "labelReading": "lau",
+      "role": "fit",
+      "note": "Across the small rio from San Severo.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.345497,
+          45.437292
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Lorenzo_(Venezia)#coordinates",
+        "wikidata": "Q428317"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Orso’s 853 more veneto will names the site. Earlier activity is supported by excavation.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152614102",
+        "revision": "152614102",
+        "supportingSource": "https://saame.it/fonte/documenti-veneziani-venezia-5/"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/10919"
+      ]
+    },
+    {
+      "id": "san-severo",
+      "name": "San Severo",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        651,
+        1312
+      ],
+      "labelReading": "sev",
+      "role": "check",
+      "note": "Demolished. Body on lower side of the San Lorenzo branch.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.343608,
+          45.436115
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Severo_(Venezia)#coordinates",
+        "wikidata": "Q3672040"
+      },
+      "chronology": {
+        "status": "disputed",
+        "reading": "Traditionally dated to 821. The San Severo clause in Orso’s will may be a later addition.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=136444585",
+        "revision": "136444585",
+        "supportingSource": "https://web.archive.org/web/20151208145223/http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=97&RicProgetto=ev"
+      }
+    },
+    {
+      "id": "zanipolo",
+      "name": "Santi Giovanni e Paolo",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        529,
+        1309
+      ],
+      "labelReading": "pd",
+      "role": "fit",
+      "note": "Lagoon-side body above Santa Maria Nova. Dedication has successive buildings.",
+      "temanzaPrintedPages": "76",
+      "labelEditorialReading": "p[re]d",
+      "siteLocator": {
+        "coordinate": [
+          12.3422,
+          45.4393
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Basilica_dei_Santi_Giovanni_e_Paolo_(Venezia)#coordinates",
+        "wikidata": "Q155225"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Dominican grant in 1234. First church replaced in fourteenth-century works. Phase unresolved by fol. 7r.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152541407",
+        "revision": "152541407",
+        "supportingSource": "https://santigiovanniepaolo.it/en/mission-and-history/"
+      },
+      "woodcut1500": {
+        "id": "santi-giovanni-e-paolo",
+        "pixel": [
+          1645,
+          648
+        ],
+        "coordinate": [
+          12.3422,
+          45.43925
+        ]
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/11522"
+      ]
+    },
+    {
+      "id": "san-giovanni-novo",
+      "name": "San Giovanni Novo",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        710,
+        1320
+      ],
+      "labelReading": "io no",
+      "role": "fit",
+      "note": "Adjoins Zaccaria’s block toward the ducal enclosure.",
+      "temanzaPrintedPages": "76",
+      "siteLocator": {
+        "coordinate": [
+          12.341472,
+          45.435672
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Nuovo#coordinates",
+        "wikidata": "Q3585345"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Secondary account assigns the foundation to the tenth century. Fourteenth-century polychrome relief survives.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=146658981",
+        "revision": "146658981",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/6125"
+      ]
+    },
+    {
+      "id": "santi-filippo-giacomo",
+      "name": "Santi Filippo e Giacomo",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        739,
+        1343
+      ],
+      "labelReading": "fip i",
+      "role": "check",
+      "note": "Small towered body between San Giovanni Novo and the ducal enclosure. No surviving medieval fabric is inferred.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "fi[li]p i[a]",
+      "siteLocator": {
+        "coordinate": [
+          12.340924,
+          45.434521
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Filippo_e_Giacomo_(Venezia)#coordinates",
+        "wikidata": "Q114790449"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Dedication reported in 1150 and church named in a papal bull of 1199.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=145701556",
+        "revision": "145701556",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/4968"
+      ]
+    },
+    {
+      "id": "santa-maria-formosa",
+      "name": "Santa Maria Formosa",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        681,
+        1328
+      ],
+      "labelReading": "ma fo",
+      "role": "fit",
+      "note": "Inland from San Giovanni Novo, above San Lio.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "m[ari]a fo",
+      "siteLocator": {
+        "coordinate": [
+          12.34101,
+          45.43702
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Formosa#coordinates",
+        "wikidata": "Q1813687"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written evidence dated 1060. Earlier dates belong to the tradition.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151447677",
+        "revision": "151447677",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=80&RicFrmRicSemplice=maria%20formosa&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/12213"
+      ]
+    },
+    {
+      "id": "san-lio",
+      "name": "San Lio",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        678,
+        1368
+      ],
+      "labelReading": "leo",
+      "role": "fit",
+      "note": "Near the Rialto end of the San Marina branch.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.338611,
+          45.4375
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Lio#coordinates",
+        "wikidata": "Q647427"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported rededication to Leo in 1054. Present fabric belongs largely to subsequent phases.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152165739",
+        "revision": "152165739",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/12664"
+      ]
+    },
+    {
+      "id": "santa-marina",
+      "name": "Santa Marina",
+      "sector": "castello",
+      "folio": "7r",
+      "pixel": [
+        608,
+        1351
+      ],
+      "labelReading": "s. mari",
+      "role": "check",
+      "note": "Visually south along the sheet from Tempio, across the boundary toward San Canciano.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "s. mari[na]",
+      "siteLocator": {
+        "coordinate": [
+          12.339443,
+          45.438499
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Marina_(Venezia)#coordinates",
+        "wikidata": "Q3674168"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported as Sant’Alessio from 1030. Santa Marina dedication after the 1231 relic translation.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=140596214",
+        "revision": "140596214",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=40&RicProgetto=evve"
+      }
+    },
+    {
+      "id": "i-gesuiti",
+      "name": "Crociferi (site of I Gesuiti)",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        485,
+        1354
+      ],
+      "labelReading": "clusi",
+      "role": "fit",
+      "note": "Coastal end of the internal Cannaregio canal. Identify medieval Crociferi by the later church site.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33887,
+          45.44334
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Assunta_detta_I_Gesuiti#coordinates",
+        "wikidata": "Q46592"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Crociferi foundation placed in 1148. Rebuilt after a fire in 1214.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153269700",
+        "revision": "153269700",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/31387"
+      ]
+    },
+    {
+      "id": "santa-maria-nova",
+      "name": "Santa Maria Nova",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        528,
+        1355
+      ],
+      "labelReading": "m. noua",
+      "role": "check",
+      "note": "Body beside the abbreviated name toward the lagoon end of the drawn branch. The current locator is the approximate former site.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.339009,
+          45.439623
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Nova_(Venezia)#coordinates",
+        "wikidata": "Q20493155"
+      },
+      "chronology": {
+        "status": "secondary lead",
+        "reading": "The pinned secondary account places the dedication by about 1250 and reports nineteenth-century demolition. The cited SIUSA link returned the archive portal.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150193431",
+        "revision": "150193431",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/14744"
+      ]
+    },
+    {
+      "id": "san-canciano",
+      "name": "San Canciano",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        567,
+        1367
+      ],
+      "labelReading": "ca / ci",
+      "role": "ambiguous",
+      "note": "Provisional oblique body on the narrow strip between drawn lines, beside the stacked ca / ci. Temanza’s plate places those letters by the oblique body and p. 79 names Canciano separately from Caterina. The original pick [537, 1391] selects the horizontal cati candidate. Excluded from both fits.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33863,
+          45.44012
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Canciano_(Venezia)#coordinates",
+        "wikidata": "Q1400212"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported post-fire rebuild after 1105. Renewed in 1330 and consecrated in 1351.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=147520373",
+        "revision": "147520373",
+        "supportingSource": "https://siusa.archivi.beniculturali.it/cgi-bin/siusa/pagina.pl?TuttoAperto=1&TipoPag=comparc&Chiave=394262&ChiaveAlbero=&RicVM=indice&RicProgetto=ev&RicSez=fondi&RicTipoScheda=ca"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/14453"
+      ]
+    },
+    {
+      "id": "san-giovanni-grisostomo",
+      "name": "San Giovanni Grisostomo",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        613,
+        1412
+      ],
+      "labelReading": "cro",
+      "role": "fit",
+      "note": "Small body nearer the Rialto throat than Santi Apostoli.",
+      "temanzaPrintedPages": "79",
+      "labelEditorialReading": "cro[s]",
+      "siteLocator": {
+        "coordinate": [
+          12.33726,
+          45.43916
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Grisostomo#coordinates",
+        "wikidata": "Q915746"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "First church assigned to the eleventh century. Later rebuilt after the 1475 fire.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153271867",
+        "revision": "153271867",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/12229"
+      ]
+    },
+    {
+      "id": "santi-apostoli",
+      "name": "Santi Apostoli",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        583,
+        1406
+      ],
+      "labelReading": "apo",
+      "role": "holdout",
+      "note": "Body by apo on the inside of the bend near the Grand Canal, across the drawn interior reach from the provisional Canciano body.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.336728,
+          45.440639
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Apostoli_(Venezia)#coordinates",
+        "wikidata": "Q2717786"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Rebuilding dated 1021 by the secondary account. Earlier origin is traditional.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=141219490",
+        "revision": "141219490",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/12236"
+      ]
+    },
+    {
+      "id": "santa-caterina",
+      "name": "Santa Caterina",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        537,
+        1391
+      ],
+      "labelReading": "catī",
+      "role": "ambiguous",
+      "note": "Probable horizontal body beside cati with an abbreviation mark, on the inner side of the drawn branch. Temanza’s plate separates it from stacked ca / ci and his p. 79 lists S. Catterina. The first register’s Caterina pick [576, 1357] lies at the edge of the oblique body. Identity remains provisional.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.336317,
+          45.443291
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Caterina_(Venezia)#coordinates",
+        "wikidata": "Q3585408"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Sacchetti settlement in the thirteenth century. Augustinians took it over after the order’s suppression in 1274.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=149744317",
+        "revision": "149744317",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "santa-sofia",
+      "name": "Santa Sofia",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        560,
+        1426
+      ],
+      "labelReading": "sofia",
+      "role": "fit",
+      "note": "Grand Canal side of the long internal Cannaregio canal.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33507,
+          45.44104
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Sofia_(Venezia)#coordinates",
+        "wikidata": "Q3585442"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Foundation reported in 1020 and rebuilding in 1225.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=133753512",
+        "revision": "133753512",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/14800"
+      ]
+    },
+    {
+      "id": "san-felice",
+      "name": "San Felice",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        505,
+        1452
+      ],
+      "labelReading": "felix",
+      "role": "fit",
+      "note": "Same side of the long internal canal as Santa Sofia.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33335,
+          45.44179
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Felice_(Venezia)#coordinates",
+        "wikidata": "Q3585332"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written mention 1177. Reconsecrated in 1267.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151728481",
+        "revision": "151728481",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/19902"
+      ]
+    },
+    {
+      "id": "santa-maria-maddalena",
+      "name": "Santa Maria Maddalena",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        478,
+        1477
+      ],
+      "labelReading": "mag",
+      "role": "fit",
+      "note": "Below San Felice along the Grand Canal side of the internal canal.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33111,
+          45.44299
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_della_Maddalena_(Venezia)#coordinates",
+        "wikidata": "Q2268642"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Prior church recorded in 1222 at the same site.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150250935",
+        "revision": "150250935",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/21256"
+      ]
+    },
+    {
+      "id": "san-marziale",
+      "name": "San Marziale",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        487,
+        1422
+      ],
+      "labelReading": "marci?",
+      "role": "ambiguous",
+      "note": "Provisional separate body by marci-like ink, to the right of the earlier [462, 1408] pick in the Misericordia cluster. Compare Temanza’s plate and the separate S. Marciliano entry on p. 79.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33293,
+          45.44383
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Marziale_(Venezia)#coordinates",
+        "wikidata": "Q690779"
+      },
+      "chronology": {
+        "status": "traditional",
+        "reading": "Tradition gives a ninth-century foundation and an 1133 rebuild.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=137180968",
+        "revision": "137180968",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "santa-fosca",
+      "name": "Santa Fosca",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        466,
+        1449
+      ],
+      "labelReading": "fosca",
+      "role": "fit",
+      "note": "Lagoon side of the long internal canal opposite the San Felice sector.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.33221,
+          45.44293
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Fosca_(Venezia,_Cannaregio)#coordinates",
+        "wikidata": "Q3585412"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Founding placed around the tenth century. Present rebuilding is eighteenth-century.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=125265108",
+        "revision": "125265108",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/21705"
+      ]
+    },
+    {
+      "id": "santa-maria-servi",
+      "name": "Santa Maria dei Servi",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        437,
+        1463
+      ],
+      "labelReading": "ser",
+      "role": "check",
+      "note": "Lagoon-facing side of the long interior canal. Ruins and surviving chapel are compound locators.",
+      "temanzaPrintedPages": "79",
+      "labelEditorialReading": "ser[ui]",
+      "siteLocator": {
+        "coordinate": [
+          12.3306,
+          45.4441
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dei_Servi_(Venezia)#coordinates",
+        "wikidata": "Q3585424"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First stone dated 1318. Construction and consecration are distinct events. Consecrated in 1491.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148637613",
+        "revision": "148637613",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "misericordia",
+      "name": "Abbazia della Misericordia",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        449,
+        1408
+      ],
+      "labelReading": "m",
+      "role": "check",
+      "note": "At lagoon edge, upper side of the internal canal. Unclear ink checked against Temanza.",
+      "temanzaPrintedPages": "79",
+      "labelEditorialReading": "m[iseri?]",
+      "siteLocator": {
+        "coordinate": [
+          12.335164,
+          45.443875
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Abbazia_della_Misericordia#coordinates",
+        "wikidata": "Q1059409"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Santa Maria di Val Verde recorded in 936, with a thirteenth-century rebuilding.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152257062",
+        "revision": "152257062",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/21011"
+      ]
+    },
+    {
+      "id": "san-ermagora",
+      "name": "Santi Ermagora e Fortunato (San Marcuola)",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        468,
+        1544
+      ],
+      "labelReading": "erma",
+      "role": "fit",
+      "note": "On the right of the internal Cannaregio canal in Temanza’s account.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.328667,
+          45.442889
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Marcuola#coordinates",
+        "wikidata": "Q1585514"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Early foundation is traditional. The secondary account dates the rebuilding to the twelfth century.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152761254",
+        "revision": "152761254",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/21711"
+      ]
+    },
+    {
+      "id": "san-leonardo",
+      "name": "San Leonardo",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        467,
+        1586
+      ],
+      "labelReading": "leo",
+      "role": "fit",
+      "note": "Below Ermagora, between the Grand Canal and the long internal canal.",
+      "temanzaPrintedPages": "79",
+      "labelEditorialReading": "leo[n]",
+      "siteLocator": {
+        "coordinate": [
+          12.326715,
+          45.443417
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Leonardo_(Venezia)#coordinates",
+        "wikidata": "Q3585356"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written mention 1089. Reconsecration in 1343 survives in an inscription.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148874911",
+        "revision": "148874911",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-geremia",
+      "name": "San Geremia",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        471,
+        1661
+      ],
+      "labelReading": "ie",
+      "role": "holdout",
+      "note": "Beyond the drawn Cannaregio canal crossing. Later church on site.",
+      "temanzaPrintedPages": "79",
+      "labelEditorialReading": "ie[re]",
+      "siteLocator": {
+        "coordinate": [
+          12.325453,
+          45.442756
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Geremia#coordinates",
+        "wikidata": "Q1040043"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Eleventh-century origin in secondary account. Site held San Magno’s relics by 1206.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151748361",
+        "revision": "151748361",
+        "supportingSource": null
+      },
+      "woodcut1500": {
+        "id": "san-geremia",
+        "pixel": [
+          713,
+          426
+        ],
+        "coordinate": [
+          12.325442,
+          45.442702
+        ]
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/23100"
+      ]
+    },
+    {
+      "id": "santa-lucia",
+      "name": "Santa Lucia",
+      "sector": "cannaregio",
+      "folio": "7r",
+      "pixel": [
+        475,
+        1762
+      ],
+      "labelReading": "lucia",
+      "role": "check",
+      "note": "Symbol by the western reach. Former church at today’s railway station.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.321383,
+          45.440988
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Lucia_(Venezia)#coordinates",
+        "wikidata": "Q1572438"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Sansovino gives 1192 for its Marian predecessor. Relics transferred to the church after the 1279 incident in one account.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=135491449",
+        "revision": "135491449",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/23918"
+      ]
+    },
+    {
+      "id": "san-salvador",
+      "name": "San Salvador",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        673,
+        1393
+      ],
+      "labelReading": "salua",
+      "role": "fit",
+      "note": "Above the San Bartolomeo body at the Rialto throat.",
+      "temanzaPrintedPages": "78",
+      "labelEditorialReading": "salua[tor]",
+      "siteLocator": {
+        "coordinate": [
+          12.3365,
+          45.4366
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Salvador_(Venezia)#coordinates",
+        "wikidata": "Q1028202"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Named in 1078. Religious community reorganized in the twelfth century.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148264495",
+        "revision": "148264495",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=72&RicFrmRicSemplice=salvador&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      }
+    },
+    {
+      "id": "san-bartolomeo",
+      "name": "San Bartolomeo",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        663,
+        1429
+      ],
+      "labelReading": "b",
+      "role": "fit",
+      "note": "East side of the Rialto crossing on the sheet.",
+      "temanzaPrintedPages": "78",
+      "labelEditorialReading": "b[ar]",
+      "siteLocator": {
+        "coordinate": [
+          12.33647,
+          45.43753
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Bartolomeo_(Venezia)#coordinates",
+        "wikidata": "Q1648609"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Intitulation reported from 1170. Parish separation documented in 1299.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152659218",
+        "revision": "152659218",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=73&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/13950"
+      ]
+    },
+    {
+      "id": "san-marco",
+      "name": "Basilica di San Marco",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        738,
+        1370
+      ],
+      "labelReading": "s. m",
+      "role": "fit",
+      "note": "Approximate centre of the square emblem in the upper-left part of the crenellated ducal enclosure. The earlier [752, 1374] pick fell farther right inside the enclosure.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "s. m[arco]",
+      "siteLocator": {
+        "coordinate": [
+          12.33984,
+          45.43456
+        ],
+        "kind": "building",
+        "url": "https://www.wikidata.org/wiki/Q172988",
+        "wikidata": "Q172988"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Contarini church begun 1063 and consecrated 1094, per Procuratoria chronology.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152908769",
+        "revision": "152908769",
+        "supportingSource": "https://www.basilicasanmarco.it/en/essential-chronology/"
+      },
+      "woodcut1500": {
+        "id": "basilica-di-san-marco",
+        "pixel": [
+          1448,
+          899
+        ],
+        "coordinate": [
+          12.33984,
+          45.43456
+        ]
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/4905"
+      ]
+    },
+    {
+      "id": "san-basso",
+      "name": "San Basso",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        721,
+        1369
+      ],
+      "labelReading": "bas",
+      "role": "fit",
+      "note": "At the outer side of that enclosure beside the basilica.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.339327,
+          45.434997
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Basso_(Venezia)#coordinates",
+        "wikidata": "Q3669580"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Foundation assigned to c. 1017. Precise rededication date needs review.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148899089",
+        "revision": "148899089",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/5132"
+      ]
+    },
+    {
+      "id": "san-giuliano",
+      "name": "San Zulian",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        698,
+        1403
+      ],
+      "labelReading": "iuli",
+      "role": "fit",
+      "note": "Same side of the enclosure as San Basso, next down the sheet.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.33864,
+          45.43581
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Zulian#coordinates",
+        "wikidata": "Q1251035"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written evidence in 1061. Earlier 832 date is a chronicle claim.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152061750",
+        "revision": "152061750",
+        "supportingSource": "https://siusa-archivi.cultura.gov.it/cgi-bin/siusa/pagina.pl?TipoPag=prodente&Chiave=45555&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/4512"
+      ]
+    },
+    {
+      "id": "san-geminiano",
+      "name": "San Geminiano",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        738,
+        1419
+      ],
+      "labelReading": "ge",
+      "role": "ambiguous",
+      "note": "Discernible west-edge marks, but linework and lettering collide at enclosure. Church moved in the Ziani phase, then demolished.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "ge[m]",
+      "siteLocator": {
+        "coordinate": [
+          12.337151,
+          45.433645
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Geminiano_(Venezia)#coordinates",
+        "wikidata": "Q3670210"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Moved to the west end of the enlarged Piazza under Ziani in the late twelfth century. The later church was demolished.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150658769",
+        "revision": "150658769",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "santa-maria-broglio",
+      "name": "Santa Maria in Broglio",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        764,
+        1431
+      ],
+      "labelReading": "ma bro",
+      "role": "check",
+      "note": "Ascensione dedication later. The site is lost and only comparable as an approximate locator.",
+      "temanzaPrintedPages": "77",
+      "labelEditorialReading": "m[ari]a bro",
+      "siteLocator": {
+        "coordinate": [
+          12.337222,
+          45.433139
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_in_Broglio#coordinates",
+        "wikidata": "Q89588543"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Templar predecessor passed to the Hospitallers in 1312 and was sold to the Procurators in 1324.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=136988455",
+        "revision": "136988455",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/5675"
+      ]
+    },
+    {
+      "id": "san-moise",
+      "name": "San Moisè",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        717,
+        1433
+      ],
+      "labelReading": "moy",
+      "role": "fit",
+      "note": "Outside the ducal enclosure toward the Grand Canal bend.",
+      "temanzaPrintedPages": "77",
+      "siteLocator": {
+        "coordinate": [
+          12.335947,
+          45.433083
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mois%C3%A8#coordinates",
+        "wikidata": "Q1068131"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Rededication to Moses is dated to 947 by the secondary account. Twelfth-century evidence is less remote.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150720917",
+        "revision": "150720917",
+        "supportingSource": "https://siusa-archivi.cultura.gov.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=5&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/4529"
+      ]
+    },
+    {
+      "id": "san-paternian",
+      "name": "San Paternian",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        691,
+        1475
+      ],
+      "labelReading": null,
+      "role": "ambiguous",
+      "note": "Temanza calls the site out of place. The small intervening glyph is faint. Check before using any locator.",
+      "temanzaPrintedPages": "78",
+      "labelEditorialReading": "[pat?]",
+      "siteLocator": {
+        "coordinate": [
+          12.33447,
+          45.43542
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Paternian#coordinates",
+        "wikidata": "Q3585372"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported tenth-century church. Several fires and the later demolition preceded present Campo Manin.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=138367281",
+        "revision": "138367281",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-luca",
+      "name": "San Luca",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        685,
+        1494
+      ],
+      "labelReading": "luc",
+      "role": "fit",
+      "note": "Inner bank of the Grand Canal bend.",
+      "temanzaPrintedPages": "78",
+      "pilot": {
+        "pixel": [
+          685,
+          1494
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.333795,
+          45.435762
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138800554",
+        "wikidata": "Q3585362"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported eleventh-century foundation. Restoration and rebuilding span the thirteenth and fourteenth centuries.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144587608",
+        "revision": "144587608",
+        "supportingSource": null
+      },
+      "pilotCadastre1808Id": "way/6557",
+      "possibleCadastre1808BuildingIds": [
+        "way/6557"
+      ]
+    },
+    {
+      "id": "san-fantin",
+      "name": "San Fantin",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        726,
+        1488
+      ],
+      "labelReading": "fant",
+      "role": "holdout",
+      "note": "Same side of the bend as San Luca. The pilot anchor sits at the tower edge within the stated picking uncertainty and is retained for the withheld comparison.",
+      "temanzaPrintedPages": "78",
+      "pilot": {
+        "pixel": [
+          726,
+          1488
+        ],
+        "group": "holdout",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.334267,
+          45.43388
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138803200",
+        "wikidata": "Q1407670"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Attested by 1127. Twelfth-century rebuilding followed fires.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=142550991",
+        "revision": "142550991",
+        "supportingSource": "https://web.archive.org/web/20160304192513/http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=90&RicProgetto=ev"
+      },
+      "pilotCadastre1808Id": "way/4553",
+      "possibleCadastre1808BuildingIds": [
+        "way/4553"
+      ]
+    },
+    {
+      "id": "san-beneto",
+      "name": "San Beneto",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        687,
+        1537
+      ],
+      "labelReading": "ben",
+      "role": "fit",
+      "note": "Same side of the canal as San Luca and beyond it down the sheet.",
+      "temanzaPrintedPages": "78",
+      "siteLocator": {
+        "coordinate": [
+          12.33237,
+          45.43565
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Beneto#coordinates",
+        "wikidata": "Q3585318"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Already in existence in 1013 per the secondary account.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144587567",
+        "revision": "144587567",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/7468"
+      ]
+    },
+    {
+      "id": "sant-angelo",
+      "name": "Sant’Angelo",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        720,
+        1568
+      ],
+      "labelReading": "agl",
+      "role": "check",
+      "note": "Former San Michele Arcangelo. Close to the Zobenigo body but on a different rios’ junction.",
+      "temanzaPrintedPages": "78",
+      "labelEditorialReading": "ag[e]l",
+      "siteLocator": {
+        "coordinate": [
+          12.331963,
+          45.433953
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Angelo_(Venezia)#coordinates",
+        "wikidata": "Q3671321"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Rebuilding reported for 1069. Former San Michele Arcangelo, demolished in the nineteenth century.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144004080",
+        "revision": "144004080",
+        "supportingSource": "https://web.archive.org/web/20160305025307/http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=49&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/6501"
+      ]
+    },
+    {
+      "id": "santa-maria-giglio",
+      "name": "Santa Maria Zobenigo (del Giglio)",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        780,
+        1514
+      ],
+      "labelReading": "m. iuba",
+      "role": "fit",
+      "note": "Opposite the San Vio and San Gregorio shore.",
+      "temanzaPrintedPages": "78",
+      "siteLocator": {
+        "coordinate": [
+          12.33284,
+          45.43259
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_del_Giglio_(Venezia)#coordinates",
+        "wikidata": "Q220811"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Zobenigo church said to have been rebuilt after the 1105 fire. Present building is a later phase.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=149823321",
+        "revision": "149823321",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=6&RicFrmRicSemplice=Santa%20Maria%20del%20Giglio&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/6825"
+      ]
+    },
+    {
+      "id": "santo-stefano",
+      "name": "Eremitani (Santo Stefano)",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        742,
+        1593
+      ],
+      "labelReading": "hermi",
+      "role": "fit",
+      "note": "Between the Sant’Angelo sector and the San Vidal body.",
+      "temanzaPrintedPages": "78",
+      "labelEditorialReading": "her[e]mi",
+      "siteLocator": {
+        "coordinate": [
+          12.33087,
+          45.433726
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santo_Stefano_(Venezia)#coordinates",
+        "wikidata": "Q974832"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Augustinians founded it in 1294. Fourteenth- and fifteenth-century works followed.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148023366",
+        "revision": "148023366",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/7018"
+      ]
+    },
+    {
+      "id": "san-vidal",
+      "name": "San Vidal",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        782,
+        1589
+      ],
+      "labelReading": "vital",
+      "role": "fit",
+      "note": "On the inside of the Grand Canal bend across from Carità.",
+      "temanzaPrintedPages": "78",
+      "siteLocator": {
+        "coordinate": [
+          12.32952,
+          45.43242
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Vidal#coordinates",
+        "wikidata": "Q769514"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Foundation attributed to 1084. Current form is later.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144587554",
+        "revision": "144587554",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/6802"
+      ]
+    },
+    {
+      "id": "san-samuele",
+      "name": "San Samuele",
+      "sector": "san-marco",
+      "folio": "7r",
+      "pixel": [
+        767,
+        1647
+      ],
+      "labelReading": "sam",
+      "role": "holdout",
+      "note": "Inside the bend beyond San Vidal.",
+      "temanzaPrintedPages": "78",
+      "labelEditorialReading": "sam[ue]",
+      "siteLocator": {
+        "coordinate": [
+          12.32829,
+          45.43361
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Samuele#coordinates",
+        "wikidata": "Q1895574"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported foundation about 1000 and early twelfth-century rebuilding. Campanile dated to the twelfth century.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=141188051",
+        "revision": "141188051",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/7067"
+      ]
+    },
+    {
+      "id": "trinita-dogana",
+      "name": "Santissima Trinità (Punta della Dogana)",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        825,
+        1411
+      ],
+      "labelReading": "tri",
+      "role": "check",
+      "note": "First body on the opposite side of the Grand Canal mouth from the city. Later Salute complex.",
+      "temanzaPrintedPages": "79",
+      "siteLocator": {
+        "coordinate": [
+          12.335368,
+          45.430816
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_della_Trinit%C3%A0_(Venezia)#coordinates",
+        "wikidata": "Q16539982"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Templar establishment attested in 1221. Later suppressed and demolished.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151663081",
+        "revision": "151663081",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "san-gregorio",
+      "name": "San Gregorio",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        826,
+        1471
+      ],
+      "labelReading": "gre",
+      "role": "fit",
+      "note": "Between Punta della Dogana and San Vio.",
+      "temanzaPrintedPages": "79",
+      "pilot": {
+        "pixel": [
+          826,
+          1471
+        ],
+        "group": "fit",
+        "samePick": true
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.333956,
+          45.430665
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138800410",
+        "wikidata": "Q3670710"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Document of 1164 records clergy. Abbey became independent in 1214.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151631906",
+        "revision": "151631906",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=82&RicProgetto=ev"
+      },
+      "pilotCadastre1808Id": "way/631",
+      "possibleCadastre1808BuildingIds": [
+        "way/631"
+      ]
+    },
+    {
+      "id": "san-vio",
+      "name": "San Vio",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        848,
+        1523
+      ],
+      "labelReading": "vi",
+      "role": "check",
+      "note": "Former church near the Grand Canal on continuation of the San Gregorio shore.",
+      "temanzaPrintedPages": "79",
+      "labelEditorialReading": "vi[to]",
+      "siteLocator": {
+        "coordinate": [
+          12.330241,
+          45.430563
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Vio#coordinates",
+        "wikidata": "Q3672175"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Chronicles list rebuilding following the 1015 fire. Campo San Vio preserves the location.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=138054837",
+        "revision": "138054837",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/1187"
+      ]
+    },
+    {
+      "id": "sant-agnese",
+      "name": "Sant’Agnese",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        910,
+        1546
+      ],
+      "labelReading": "ag",
+      "role": "fit",
+      "note": "On the Giudecca side of the Dorsoduro strip, separated from San Vio by an interior line.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "ag[n]",
+      "siteLocator": {
+        "coordinate": [
+          12.32818,
+          45.42979
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Agnese_(Venezia)#coordinates",
+        "wikidata": "Q2929832"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Earliest official records reported from the late eleventh century.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=140587446",
+        "revision": "140587446",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/1045"
+      ]
+    },
+    {
+      "id": "santa-maria-carita",
+      "name": "Santa Maria della Carità",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        838,
+        1587
+      ],
+      "labelReading": "m. d. / cai",
+      "role": "holdout",
+      "note": "Body beside the abbreviated Marian dedication on fol. 7r and Temanza’s plate. The corrected point remains withheld. The frozen pilot pick at [854, 1622] is the Barnaba body.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "m. d. cari",
+      "pilot": {
+        "pixel": [
+          854,
+          1622
+        ],
+        "group": "holdout",
+        "samePick": false
+      },
+      "siteLocator": {
+        "coordinate": [
+          12.3285,
+          45.43131
+        ],
+        "kind": "building",
+        "url": "https://www.openstreetmap.org/way/138842956",
+        "wikidata": "Q2929873"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Twelfth-century church replaced in the fifteenth century. Present Accademia site preserves the dedication’s location.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153269853",
+        "revision": "153269853",
+        "supportingSource": null
+      },
+      "woodcut1500": {
+        "id": "santa-maria-della-carita",
+        "pixel": [
+          488,
+          826
+        ],
+        "coordinate": [
+          12.3285,
+          45.43131
+        ]
+      },
+      "pilotCadastre1808Id": "relation/40",
+      "possibleCadastre1808BuildingIds": [
+        "relation/40"
+      ]
+    },
+    {
+      "id": "san-trovaso",
+      "name": "Santi Gervasio e Protasio (San Trovaso)",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        900,
+        1598
+      ],
+      "labelReading": "ieruas",
+      "role": "fit",
+      "note": "Toward the Giudecca side of the Carità–Barnaba reach.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "ieruas[i]",
+      "siteLocator": {
+        "coordinate": [
+          12.32601,
+          45.43079
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Trovaso#coordinates",
+        "wikidata": "Q1129555"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Rebuilding dated 1028 and another after the 1105 fire. Later reconstruction at the site.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151325063",
+        "revision": "151325063",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/1710"
+      ]
+    },
+    {
+      "id": "san-barnaba",
+      "name": "San Barnaba",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        854,
+        1622
+      ],
+      "labelReading": "barna",
+      "role": "fit",
+      "note": "Separate body with barna underneath on fol. 7r and Temanza’s plate. The historical pilot assigned this point to Carità.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.32525,
+          45.433056
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Barnaba_(Venezia)#coordinates",
+        "wikidata": "Q2356961"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Older church preceded the recorded 1350 reconsecration. Traditional foundation 936.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148008635",
+        "revision": "148008635",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=45&RicFrmRicSemplice=barnaba&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/8343"
+      ]
+    },
+    {
+      "id": "san-basegio",
+      "name": "San Basilio (San Basegio)",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        920,
+        1684
+      ],
+      "labelReading": "basi",
+      "role": "check",
+      "note": "On Giudecca Canal frontage below San Trovaso. Church lost.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.321015,
+          45.431177
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Basegio#coordinates",
+        "wikidata": "Q3669576"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written mention reported in 1143. The 1348 earthquake damaged the church.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=141971674",
+        "revision": "141971674",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/1960"
+      ]
+    },
+    {
+      "id": "carmini",
+      "name": "Santa Maria dei Carmini",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        836,
+        1699
+      ],
+      "labelReading": "car",
+      "role": "fit",
+      "note": "Inland and toward the western shore relative to Barnaba.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "car[m]",
+      "siteLocator": {
+        "coordinate": [
+          12.3222,
+          45.43349
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dei_Carmini#coordinates",
+        "wikidata": "Q2780025"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Church rebuilt for the Carmelites from 1286. Consecration dated 1348.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=146654390",
+        "revision": "146654390",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/9667"
+      ]
+    },
+    {
+      "id": "san-pantalon",
+      "name": "San Pantalon",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        666,
+        1703
+      ],
+      "labelReading": "panta",
+      "role": "fit",
+      "note": "Next to Frari on opposite side of the local line.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.32474,
+          45.43572
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Pantalon#coordinates",
+        "wikidata": "Q1093901"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written mention reported in 1161. A later church had a 1305 date in its consecration record.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=147841750",
+        "revision": "147841750",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=106&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/9375"
+      ]
+    },
+    {
+      "id": "santa-margherita",
+      "name": "Santa Margherita",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        708,
+        1707
+      ],
+      "labelReading": "marga",
+      "role": "fit",
+      "note": "Larger body below the main bend in the western Dorsoduro cluster.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.324154,
+          45.435086
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Margherita_(Venezia)#coordinates",
+        "wikidata": "Q3673180"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Consecration tradition gives 853. Multiple later rebuilding phases.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=147402886",
+        "revision": "147402886",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=36&RicFrmRicSemplice=margherita&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/9956"
+      ]
+    },
+    {
+      "id": "angelo-raffaele",
+      "name": "Angelo Raffaele",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        850,
+        1758
+      ],
+      "labelReading": "rafa",
+      "role": "fit",
+      "note": "Toward the western shore from Carmini and further along than San Basilio.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.318992,
+          45.432506
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_dell%27Angelo_Raffaele#coordinates",
+        "wikidata": "Q1255964"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Chronicle reconstruction after fires in 1106 and 1149. Early Magnus attribution is legendary.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150206115",
+        "revision": "150206115",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/8314"
+      ]
+    },
+    {
+      "id": "san-nicolo-mendicoli",
+      "name": "San Nicolò dei Mendicoli",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        893,
+        1856
+      ],
+      "labelReading": "nico",
+      "role": "holdout",
+      "note": "Larger body near the west end, inland of Santa Marta.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.315848,
+          45.432772
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli#coordinates",
+        "wikidata": "Q2483408"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Surviving church dated to the thirteenth century. Earlier foundation is uncertain.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=139448527",
+        "revision": "139448527",
+        "supportingSource": null
+      },
+      "woodcut1500": {
+        "id": "san-nicolo-dei-mendicoli",
+        "pixel": [
+          152,
+          735
+        ],
+        "coordinate": [
+          12.315899,
+          45.432524
+        ]
+      }
+    },
+    {
+      "id": "santa-marta",
+      "name": "Santa Marta",
+      "sector": "dorsoduro",
+      "folio": "7r",
+      "pixel": [
+        919,
+        1939
+      ],
+      "labelReading": "mta",
+      "role": "check",
+      "note": "Extremity of western Dorsoduro. Independent source gives only the fourteenth century.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "m[ar]ta",
+      "siteLocator": {
+        "coordinate": [
+          12.311073,
+          45.432089
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Marta_(Venezia)#coordinates",
+        "wikidata": "Q3674171"
+      },
+      "chronology": {
+        "status": "broad",
+        "reading": "Fourteenth-century foundation in secondary source. Exact year relative to 1346 remains open.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=141477767",
+        "revision": "141477767",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/10225"
+      ]
+    },
+    {
+      "id": "san-giacomo-rialto",
+      "name": "San Giacomo di Rialto",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        617,
+        1450
+      ],
+      "labelReading": "ia",
+      "role": "fit",
+      "note": "First body inside the Rialto market shore beside the crossing.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.33548,
+          45.43851
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto#coordinates",
+        "wikidata": "Q922677"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "May 1152 is the first definite notice cited. The 1097 comparison is indirect.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153496219",
+        "revision": "153496219",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/14689"
+      ]
+    },
+    {
+      "id": "san-giovanni-elemosinario",
+      "name": "San Giovanni Elemosinario",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        611,
+        1474
+      ],
+      "labelReading": "io",
+      "role": "fit",
+      "note": "Just inward from the San Giacomo mark on the market side.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.334528,
+          45.438694
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Elemosinario#coordinates",
+        "wikidata": "Q1543347"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Church existed by 1071 in the secondary account. Current building is later.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=146649144",
+        "revision": "146649144",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/13095"
+      ]
+    },
+    {
+      "id": "san-mattio-rialto",
+      "name": "San Mattio di Rialto",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        580,
+        1469
+      ],
+      "labelReading": "m-like stroke?",
+      "role": "ambiguous",
+      "note": "Possible part of the stacked abbreviation by the adjacent market glyph. Neither the rest of the letters nor the match to this body is secure. Temanza lists Matteo in both San Polo and Santa Croce.",
+      "temanzaPrintedPages": "80–81",
+      "siteLocator": {
+        "coordinate": [
+          12.3333,
+          45.4386
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Mattio_di_Rialto#coordinates",
+        "wikidata": "Q337909"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Testamentary gift in 1156. Modern locus is Campiello San Matio by civic number 880.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150191393",
+        "revision": "150191393",
+        "supportingSource": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+      }
+    },
+    {
+      "id": "san-silvestro",
+      "name": "San Silvestro",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        643,
+        1499
+      ],
+      "labelReading": "sil",
+      "role": "fit",
+      "note": "Market-side Grand Canal shore below the crossing.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.333312,
+          45.437638
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Silvestro_(Venezia)#coordinates",
+        "wikidata": "Q3585383"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Church was the stable seat of the patriarchs of Grado from 1105 in the cited account. Consecration in 1177.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153106103",
+        "revision": "153106103",
+        "supportingSource": "https://web.archive.org/web/20211113003936/https://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=60&RicFrmRicSemplice=san%20silvestro&RicProgetto=evve&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/15469"
+      ]
+    },
+    {
+      "id": "sant-aponal",
+      "name": "Sant’Aponal",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        602,
+        1500
+      ],
+      "labelReading": "apo",
+      "role": "fit",
+      "note": "Inland of San Silvestro.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "apo[l]",
+      "siteLocator": {
+        "coordinate": [
+          12.33261,
+          45.43794
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Aponal#coordinates",
+        "wikidata": "Q1403387"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Foundation dated 1034 in secondary account.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150619717",
+        "revision": "150619717",
+        "supportingSource": "https://siusa.archivi.beniculturali.it/cgi-bin/siusa/pagina.pl?TipoPag=prodente&Chiave=61&RicSez=produttori&RicVM=ricercasemplice&RicProgetto=ev&RicFrmRicSemplice=sant%27aponal"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/15555"
+      ]
+    },
+    {
+      "id": "san-polo",
+      "name": "San Polo",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        645,
+        1546
+      ],
+      "labelReading": "pa",
+      "role": "holdout",
+      "note": "Below the Rialto cluster and inland from the canal bend.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.329667,
+          45.437056
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Polo_(Venezia)#coordinates",
+        "wikidata": "Q1281097"
+      },
+      "chronology": {
+        "status": "traditional",
+        "reading": "Foundation traditionally placed in 837. The dated campanile of 1362 belongs to a later event.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153269450",
+        "revision": "153269450",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?ChiaveAlbero=394839&ApriNodo=0&TipoPag=comparc&Chiave=394839&ChiaveRadice=394689&RicProgetto=ev&RicVM=indice&RicSez=fondi&RicTipoScheda=ca"
+      }
+    },
+    {
+      "id": "san-boldo",
+      "name": "San Boldo",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        544,
+        1563
+      ],
+      "labelReading": "baldo",
+      "role": "check",
+      "note": "Former Sant’Ubaldo. Left part of the intermediate western block.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.328645,
+          45.439461
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Boldo#coordinates",
+        "wikidata": "Q3669711"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Initially Sant’Agata. Rebuilt after 1105 and enlarged after 1149.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152667394",
+        "revision": "152667394",
+        "supportingSource": "https://siusa.archivi.beniculturali.it/cgi-bin/siusa/pagina.pl?TipoPag=prodente&Chiave=32&RicVM=ricercasemplice&RicFrmRicSemplice=ubaldo&RicProgetto=evve&RicSez=produttori"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/16907"
+      ]
+    },
+    {
+      "id": "san-agostin",
+      "name": "Sant’Agostin",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        607,
+        1576
+      ],
+      "labelReading": "ag",
+      "role": "check",
+      "note": "Former church below the Rialto cluster. Match against the later campo.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.328278,
+          45.438611
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Agostin#coordinates",
+        "wikidata": "Q3672266"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Reported rebuilding after the 1149 fire. Secondary account gives alternative first-foundation dates.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150192499",
+        "revision": "150192499",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=103&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/15728"
+      ]
+    },
+    {
+      "id": "san-toma",
+      "name": "San Tomà",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        647,
+        1603
+      ],
+      "labelReading": "thom",
+      "role": "check",
+      "note": "Temanza notes offset placement. Excluded from fitting.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.32777,
+          45.43593
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Tom%C3%A0#coordinates",
+        "wikidata": "Q3585387"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "A church on the site is dated to 973 in the secondary account.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148013129",
+        "revision": "148013129",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/7506"
+      ]
+    },
+    {
+      "id": "san-stin",
+      "name": "San Stin",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        589,
+        1637
+      ],
+      "labelReading": "ste p",
+      "role": "check",
+      "note": "Former Santo Stefano Confessore. Distinguish the Eremitani church across the main canal.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "ste p[re]",
+      "siteLocator": {
+        "coordinate": [
+          12.326848,
+          45.437721
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Stin#coordinates",
+        "wikidata": "Q3672094"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Andrea Dandolo’s chronicle lists it in the 1105 fire. A 1295 date may refer to a rebuilding.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=150192277",
+        "revision": "150192277",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=93&RicProgetto=ev"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/15551"
+      ]
+    },
+    {
+      "id": "san-giovanni-evangelista",
+      "name": "San Giovanni Evangelista",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        643,
+        1648
+      ],
+      "labelReading": "io. eu",
+      "role": "check",
+      "note": "Temanza notes offset placement. Excluded from fitting.",
+      "temanzaPrintedPages": "80",
+      "siteLocator": {
+        "coordinate": [
+          12.326,
+          45.438
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Evangelista_(Venezia)#coordinates",
+        "wikidata": "Q3585347"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First attestation in 1187. Temanza explicitly places the drawn symbol off site.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=151899750",
+        "revision": "151899750",
+        "supportingSource": null
+      }
+    },
+    {
+      "id": "frari",
+      "name": "Santa Maria Gloriosa dei Frari",
+      "sector": "san-polo",
+      "folio": "7r",
+      "pixel": [
+        614,
+        1690
+      ],
+      "labelReading": "miores",
+      "role": "fit",
+      "note": "Franciscan compound beside the former Badoer lake. Building phase unresolved by diagram.",
+      "temanzaPrintedPages": "80",
+      "labelEditorialReading": "mi[n]ores",
+      "siteLocator": {
+        "coordinate": [
+          12.326446,
+          45.436805
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_Gloriosa_dei_Frari#coordinates",
+        "wikidata": "Q224961"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First church consecrated in 1280 per atlas sources. Gothic works began c. 1330–1340.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=152583430",
+        "revision": "152583430",
+        "supportingSource": "https://www.basilicadeifrari.it/"
+      },
+      "woodcut1500": {
+        "id": "basilica-dei-frari",
+        "pixel": [
+          663,
+          615
+        ],
+        "coordinate": [
+          12.326444,
+          45.436669
+        ]
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/16478"
+      ]
+    },
+    {
+      "id": "san-cassiano",
+      "name": "San Cassiano",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        519,
+        1503
+      ],
+      "labelReading": "ca. san",
+      "role": "fit",
+      "note": "Market bank on the other side of the Grand Canal from Cannaregio.",
+      "temanzaPrintedPages": "81",
+      "siteLocator": {
+        "coordinate": [
+          12.331932,
+          45.439701
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Cassiano_(Venezia)#coordinates",
+        "wikidata": "Q3585323"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Cited foundation in 926, with rebuilding by 1188. Consecration dated 1367.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=153269726",
+        "revision": "153269726",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/16021"
+      ]
+    },
+    {
+      "id": "san-stae",
+      "name": "San Stae",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        511,
+        1566
+      ],
+      "labelReading": "usta",
+      "role": "fit",
+      "note": "Grand Canal bank below Cassiano. Current church and predecessor sites need separate fabric histories.",
+      "temanzaPrintedPages": "81",
+      "labelEditorialReading": "[e]usta",
+      "siteLocator": {
+        "coordinate": [
+          12.330669,
+          45.441317
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Stae#coordinates",
+        "wikidata": "Q2220127"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First definite mention 1127. Church is called a parish in 1331.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=144226692",
+        "revision": "144226692",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=13&RicFrmRicSemplice=san%20stae&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/22412"
+      ]
+    },
+    {
+      "id": "mater-domini",
+      "name": "Santa Maria Mater Domini",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        572,
+        1502
+      ],
+      "labelReading": "mari?",
+      "role": "ambiguous",
+      "note": "Rialto market/small-rio cluster. Exact glyph and letters still need review.",
+      "temanzaPrintedPages": "81",
+      "labelEditorialReading": "mari[d]?",
+      "siteLocator": {
+        "coordinate": [
+          12.33037,
+          45.44003
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Mater_Domini#coordinates",
+        "wikidata": "Q520477"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Marian dedication attested in 1128. Papal letter mentions the parish in 1188.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=135803877",
+        "revision": "135803877",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=92&RicFrmRicSemplice=santa%20maria%20mater%20domini&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      }
+    },
+    {
+      "id": "san-giacomo-orio",
+      "name": "San Giacomo dall’Orio",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        571,
+        1571
+      ],
+      "labelReading": "ia d. lupr",
+      "role": "fit",
+      "note": "Interior of the western block by the small canal.",
+      "temanzaPrintedPages": "81",
+      "siteLocator": {
+        "coordinate": [
+          12.32744,
+          45.44012
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_da_l%27Orio#coordinates",
+        "wikidata": "Q1150698"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "First written evidence in 1089. Earlier foundation dates are traditional.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=138328950",
+        "revision": "138328950",
+        "supportingSource": "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/17044"
+      ]
+    },
+    {
+      "id": "san-simeon-profeta",
+      "name": "San Simeone Profeta",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        532,
+        1704
+      ],
+      "labelReading": "s. ppa",
+      "role": "fit",
+      "note": "First Simeone mark past the Cannaregio branch on the west bank.",
+      "temanzaPrintedPages": "81",
+      "siteLocator": {
+        "coordinate": [
+          12.32453,
+          45.44069
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Simeone_Profeta_(Venezia)#coordinates",
+        "wikidata": "Q3585385"
+      },
+      "chronology": {
+        "status": "reported",
+        "reading": "Tenth-century origin and 1150 rebuilding are reported. Tomb inscription is dated 1317.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=143994383",
+        "revision": "143994383",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/25619"
+      ]
+    },
+    {
+      "id": "san-simeon-piccolo",
+      "name": "San Simeone Apostolo (San Simeon Piccolo)",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        522,
+        1765
+      ],
+      "labelReading": "sy ap",
+      "role": "fit",
+      "note": "Second Simeone mark on the bank opposite Santa Lucia.",
+      "temanzaPrintedPages": "81",
+      "siteLocator": {
+        "coordinate": [
+          12.322419,
+          45.440491
+        ],
+        "kind": "building",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Simeon_Piccolo#coordinates",
+        "wikidata": "Q185910"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Consecration documented in 1271. The church visible today is later.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=148024591",
+        "revision": "148024591",
+        "supportingSource": "http://siusa.archivi.beniculturali.it/cgi-bin/pagina.pl?TipoPag=prodente&Chiave=41&RicFrmRicSemplice=san%20simeone&RicProgetto=ev&RicSez=produttori&RicVM=ricercasemplice"
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/18298"
+      ]
+    },
+    {
+      "id": "santa-croce-venezia",
+      "name": "Santa Croce (sestiere Santa Croce)",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        502,
+        1819
+      ],
+      "labelReading": "crux",
+      "role": "check",
+      "note": "At the curling western reach. Distinct from Santa Croce della Giudecca.",
+      "temanzaPrintedPages": "81",
+      "siteLocator": {
+        "coordinate": [
+          12.320719,
+          45.438927
+        ],
+        "kind": "former site",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Croce_(Venezia,_Santa_Croce)#coordinates",
+        "wikidata": "Q3673032"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Reported donation in 1109 and consecration in 1342. Former church site.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=146668432",
+        "revision": "146668432",
+        "supportingSource": null
+      },
+      "possibleCadastre1808BuildingIds": [
+        "way/17978"
+      ]
+    },
+    {
+      "id": "santa-chiara",
+      "name": "Santa Chiara (Santa Croce)",
+      "sector": "santa-croce",
+      "folio": "7r",
+      "pixel": [
+        475,
+        1908
+      ],
+      "labelReading": "mar?",
+      "role": "ambiguous",
+      "note": "Island body south of the channel. Temanza describes the earlier Marian dedication.",
+      "temanzaPrintedPages": "81",
+      "siteLocator": {
+        "coordinate": [
+          12.317059,
+          45.440088
+        ],
+        "kind": "candidate",
+        "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Chiara_(Venezia,_Santa_Croce)#coordinates",
+        "wikidata": "Q3672972"
+      },
+      "chronology": {
+        "status": "documented",
+        "reading": "Island given for a convent in 1236. Early dedication Santa Maria Mater Dei preceded Santa Chiara.",
+        "url": "https://it.wikipedia.org/w/index.php?oldid=140596471",
+        "revision": "140596471",
+        "supportingSource": null
+      }
+    }
+  ],
+  "adjacency": [
+    {
+      "id": "outer-lido-branch",
+      "relation": "branch order",
+      "ordered IDs": [
+        "san-servolo",
+        "san-lazzaro",
+        "santa-maria-nazareth"
+      ],
+      "sheet evidence": "Following the branch away from Sant’Elena, the enclosing channel passes the three labelled religious sites in that order.",
+      "comparison evidence": "The modern island locators run south from San Servolo past San Lazzaro to Lazzaretto Vecchio. Compare the Museo Archeologico della Laguna site account for Nazareth.",
+      "outcome": "agrees at island scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "east-cross-channel",
+      "relation": "near, across channel",
+      "ordered IDs": [
+        "san-pietro-castello",
+        "sant-anna"
+      ],
+      "sheet evidence": "Between the Olivolo enclosure and the Sant’Anna mark runs the straight transverse reach. Temanza p. 74 distinguishes the canal and the Sant’Anna side.",
+      "comparison evidence": "The sites retain opposite sides of the Olivolo reach, although the Castello bank and basin have changed. 1500 woodcut point for the episcopal enclosure and modern Sant’Anna location.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "arsenale-edge",
+      "relation": "same shore order",
+      "ordered IDs": [
+        "santa-maria-celestia",
+        "san-francesco-vigna"
+      ],
+      "sheet evidence": "The two labelled church bodies sit one below the other on the lagoon-facing side of the drawn yard.",
+      "comparison evidence": "Site locators agree in order proceeding west along the historical lagoon side. The modern quay is a later addition.",
+      "outcome": "agrees at broad shore-order scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "castello-interior",
+      "relation": "cross-rio neighbours",
+      "ordered IDs": [
+        "san-lorenzo",
+        "san-severo"
+      ],
+      "sheet evidence": "Separate bodies immediately above and below an internal line. The San Severo reading follows Temanza p. 77.",
+      "comparison evidence": "Compare the church and former-site points flanking Rio di San Lorenzo.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "san-marco-basin",
+      "relation": "cross-basin neighbours",
+      "ordered IDs": [
+        "san-marco",
+        "san-giorgio-maggiore"
+      ],
+      "sheet evidence": "The island is across broad water from the enclosure.",
+      "comparison evidence": "Both sites have independent 1500 woodcut controls. Present locations preserve the distinction.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "rialto-bridge",
+      "relation": "cross-canal neighbours",
+      "ordered IDs": [
+        "san-giacomo-rialto",
+        "san-bartolomeo"
+      ],
+      "sheet evidence": "Two bodies near the opposite ends of the drawn Rialto crossing.",
+      "comparison evidence": "The present Rialto crossing [12.33593,45.43804] has San Giacomo on the market side and San Bartolomeo on the San Marco side. Compare the 1500 crossing and current site points.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "san-marco-inner-bank",
+      "relation": "same shore order",
+      "ordered IDs": [
+        "san-luca",
+        "san-fantin",
+        "san-beneto"
+      ],
+      "sheet evidence": "The three bodies sit inside the main bend. San Fantin is near San Luca but farther from the Grand Canal.",
+      "comparison evidence": "Modern references remain on the San Marco side. Order along the bank is useful for Luca–Beneto. Fantin is set back from both.",
+      "outcome": "partial: shared shore",
+      "positionGrade": "C"
+    },
+    {
+      "id": "dorsoduro-shore",
+      "relation": "same shore order",
+      "ordered IDs": [
+        "trinita-dogana",
+        "san-gregorio",
+        "san-vio",
+        "santa-maria-carita",
+        "san-barnaba"
+      ],
+      "sheet evidence": "The first four proceed inward along the Dorsoduro shore. Barnaba comes after Carità and is slightly away from the main canal.",
+      "comparison evidence": "Modern site sequence from the Salute complex via the ex-abbey, Campo San Vio and Accademia to the Barnaba branch. The independent Carità woodcut control confirms its site.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "accademia-reach",
+      "relation": "cross-canal neighbours",
+      "ordered IDs": [
+        "san-vidal",
+        "santa-maria-carita"
+      ],
+      "sheet evidence": "San Vidal is inside the bend opposite the corrected Carità glyph.",
+      "comparison evidence": "Current sites flank the Accademia crossing. Compare the Carità woodcut control and modern San Vidal site.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "cannaregio-branch",
+      "relation": "branch route and candidate placements",
+      "ordered IDs": [
+        "santi-apostoli",
+        "san-canciano",
+        "santa-maria-nova",
+        "i-gesuiti"
+      ],
+      "sheet evidence": "Temanza pp. 78–79 reads the Rio dei Santi Apostoli through the parishes of Canciano and Maria Nova toward Clusi. On the folio and his plate, apo sits on the inner side by the mouth, ca / ci is beside the provisional oblique body across the drawn reach, and Maria Nova is farther toward Clusi. cati belongs to a separate interior body.",
+      "comparison evidence": "Modern water places Apostoli across a reach from the Canciano and former Maria Nova locators, with Crociferi toward the lagoon. The former church and reworked branches limit any point-to-point match.",
+      "outcome": "broad branch reading retained. Canciano assignment and strict bank sequence unresolved",
+      "positionGrade": null
+    },
+    {
+      "id": "cannaregio-interior",
+      "relation": "relative neighbourhood across a drawn corridor",
+      "ordered IDs": [
+        "san-felice",
+        "santa-fosca"
+      ],
+      "sheet evidence": "The felix and fosca bodies stand on different sides of the long interior corridor. Temanza p. 79 lists Felice and Fosca on different sides and describes filled reaches.",
+      "comparison evidence": "The modern locators sit in the same broad neighbourhood, with Fosca farther lagoonward and west of Felice. The water and street layout reflects altered and filled reaches.",
+      "outcome": "partial: broad local relationship only",
+      "positionGrade": "C"
+    },
+    {
+      "id": "western-canal",
+      "relation": "cross-canal neighbours",
+      "ordered IDs": [
+        "santa-lucia",
+        "san-simeon-piccolo"
+      ],
+      "sheet evidence": "Two bodies occupy the opposite sides of the western Grand Canal reach.",
+      "comparison evidence": "The station forecourt preserves the Santa Lucia site across the canal from San Simeon Piccolo.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "santa-croce-bank",
+      "relation": "same shore order",
+      "ordered IDs": [
+        "san-cassiano",
+        "san-stae",
+        "san-simeon-profeta",
+        "san-simeon-piccolo"
+      ],
+      "sheet evidence": "The four marks proceed on the same bank from the Rialto bend toward the western exit.",
+      "comparison evidence": "Modern site sequence follows the same bank. The Profeta church is set back and the reach between it and Piccolo is short.",
+      "outcome": "agrees at site scale",
+      "positionGrade": "C"
+    },
+    {
+      "id": "frari-interior",
+      "relation": "relative proximity",
+      "ordered IDs": [
+        "san-toma",
+        "san-giovanni-evangelista",
+        "frari"
+      ],
+      "sheet evidence": "Temanza p. 80 reports that the Tomà and Evangelista marks sit out of place. His list includes the Friars Minor on the same side of the Grand Canal.",
+      "comparison evidence": "Modern sites and 1500 Frari control agree on broad bank. Fine relative placement needs independent cadastral and manuscript review.",
+      "outcome": "partial: common Grand Canal side only. Fine order unresolved",
+      "positionGrade": "C"
+    },
+    {
+      "id": "murano-reference",
+      "relation": "cross-lagoon relation",
+      "ordered IDs": [
+        "murano-santa-maria",
+        "san-michele-isola"
+      ],
+      "sheet evidence": "The Murano glyph is across the distinct broad channel from the Michael label.",
+      "comparison evidence": "Modern Murano and San Michele sites are on opposite banks of the water. The specific Murano glyph identification remains open.",
+      "outcome": "agrees at island scale. Church assignment unresolved",
+      "positionGrade": "C"
+    },
+    {
+      "id": "giudecca-branch",
+      "relation": "branch connection",
+      "ordered IDs": [
+        "san-giorgio-maggiore",
+        "santa-croce-giudecca",
+        "cavana"
+      ],
+      "sheet evidence": "Temanza p. 95 reads a connection from the Giudecca channel by Santa Croce into the Canal Orfano opposite the Cavana.",
+      "comparison evidence": "Modern Santa Croce and San Giorgio preserve island-scale proximity. The branch alignment has changed and the Cavana is not a church control.",
+      "outcome": "historical relation only",
+      "positionGrade": null
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
@@ -245,5 +246,46 @@ test('San Salvador’s dated Notes distinguish the inferred straw from the docum
       ]) assert.ok(card.includes(`href="${url}"`))
       assert.ok(!earlyLandscapeCard('', era, { water: 'working', terrainReference: true }, locale).includes(marker))
     }
+  }
+})
+
+test('Paolino’s Notes and download accompany San Salvador in c. 1346', () => {
+  const asset = '/reviews/paolino-c1346.json'
+  const register = JSON.parse(readFileSync(new URL(`../public${asset}`, import.meta.url), 'utf8'))
+  assert.equal(register.edition, 'c1346')
+  assert.equal(register.records.length, 103)
+  assert.equal(register.records.filter(record => record.role === 'fit').length, 53)
+  assert.equal(register.records.filter(record => record.role === 'holdout').length, 11)
+  assert.equal(register.gradePolicy.B.attribute, 'attestation')
+  assert.equal(register.gradePolicy.C.attribute, 'position')
+
+  const previousLocation = globalThis.location
+  try {
+    for (const prefix of ['', `/releases/${'a'.repeat(64)}`]) {
+      for (const locale of ['en', 'it']) {
+        globalThis.location = new URL(prefix + (locale === 'it' ? '/it/' : '/'), 'https://example.test')
+        for (const era of editions(locale).filter(era => era.mode === 'early')) {
+          const notes = earlyEditionNotes(era, locale)
+          const sections = [...notes.matchAll(/<details data-paolino-register>.*?<\/details>/gs)]
+          const hasRegister = era.id === 'c1346'
+          assert.equal(sections.length, hasRegister ? 1 : 0, era.id)
+          assert.equal(notes.includes(asset), hasRegister, era.id)
+          assert.equal(notes.includes('data-san-salvador-appearance'), hasRegister, era.id)
+          if (!hasRegister) continue
+
+          const [section] = sections[0]
+          assert.ok(section.includes(`href="${prefix}${asset}" download`))
+          assert.match(section, locale === 'it' ? /JSON in inglese/ : /JSON, in English/)
+          assert.match(section, locale === 'it' ? /grado B.*grado C/ : /Grade B.*Grade C/)
+          const number = new Intl.NumberFormat(locale)
+          for (const result of Object.values(register.expandedResults)) {
+            assert.ok(section.includes(`${number.format(result.heldOutRmsM)} m`))
+          }
+        }
+      }
+    }
+  } finally {
+    if (previousLocation === undefined) delete globalThis.location
+    else globalThis.location = previousLocation
   }
 })
