@@ -168,6 +168,27 @@ function pactRegister(locale) {
       <p>${h(place.note[locale])}</p>${place.sourceIds.map(id => sourceLink(pact.sources[id], locale)).join(' · ')}</li>`).join('')}</ul></details>`
 }
 
+function paolinoRegister(locale) {
+  const text = locale === 'it'
+    ? {
+      title: 'Registro delle chiese nella pianta di Paolino',
+      scope: 'La trascrizione di lavoro del foglio 7r della Marciana usa siti moderni e di epoche successive come termini di confronto. Le datazioni proposte per il disegno vanno dagli anni Venti del Trecento al 1346 circa. Alcune iscrizioni potrebbero essere state aggiunte dopo il disegno.',
+      error: 'Sugli 11 siti esclusi dal calcolo, lo scarto quadratico medio è di 233,8 m per la trasformazione affine e di 223,6 m per la spline a piastra sottile.',
+      grades: 'Il grado B riguarda la presenza di un elemento identificato con sicurezza nel disegno o nelle iscrizioni. Il grado C riguarda la riva e l’ordine lungo il canale, dove confermati. Per collocare un sito o una fase edilizia intorno al 1346 servono fonti con una datazione indipendente. Piante, altezze, coperture, aspetto, larghezza dei canali e tracciato preciso delle rive richiedono altre fonti.',
+      download: 'Scarica il registro (JSON in inglese)',
+    }
+    : {
+      title: 'Church register for Paolino’s plan',
+      scope: 'This working transcription of Marciana folio 7r uses modern and later-period sites for comparison. Proposed dates for the drawing range from the 1320s to around 1346. Some labels may have been added after the drawing.',
+      error: 'Across 11 withheld sites, the root-mean-square error is 233.8 m for the affine fit and 223.6 m for the thin-plate spline.',
+      grades: 'Grade B records that a securely identified feature appears in the drawing or labels. Grade C covers corroborated bank relationships and site order. Placing a site or building phase around 1346 requires separately dated evidence. Building footprints, heights, roofs, appearance, canal widths and exact shorelines also require other sources.',
+      download: 'Download the register (JSON, in English)',
+    }
+  return `<details data-paolino-register><summary>${h(text.title)}</summary>
+    <p>${h(text.scope)}</p><p>${h(text.error)}</p><p>${h(text.grades)}</p>
+    <p><a href="${h(releasePath('/reviews/paolino-c1346.json'))}" download>${h(text.download)}</a></p></details>`
+}
+
 export function earlyEditionNotes(era, locale) {
   const t = copy[locale]
   const limits = (locale === 'it' && era.accuracyIt) || era.accuracy
@@ -181,6 +202,7 @@ export function earlyEditionNotes(era, locale) {
     <h3>${h(t.early.sources)}</h3>${sourceList(era.citations, locale)}
     <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
     ${era.id === pact.era ? pactRegister(locale) : ''}
+    ${era.id === 'c1346' ? paolinoRegister(locale) : ''}
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
