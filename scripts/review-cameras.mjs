@@ -9,7 +9,7 @@ import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evid
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { churchReadings, lidoMainlandArea, lidoMainlandAreaEditions, lidoMainlandOverview, stateURL } from '../src/state.js'
+import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, lidoMainlandOverview, stateURL } from '../src/state.js'
 
 const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
 const santaChiaraSources = {
@@ -95,7 +95,7 @@ function earlyRecord(row, era) {
   const anchors = placesForEra(era)
   const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
-  function add(approach, camera, caption, { place, water = 'working', reading = 'forlati', district = true } = {}) {
+  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true } = {}) {
     const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
       place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption})
@@ -135,7 +135,7 @@ function earlyRecord(row, era) {
       c1200: 'The same basin view shows the basilica and the ducal precinct after Ziani’s works.',
       c1346: 'The same basin view shows the Gothic works alongside earlier elements of the ducal precinct.',
     }[eraId]
-    for (const reading of eraId === 'c840' ? churchReadings : ['forlati']) {
+    for (const reading of eraId === 'c840' ? churchReadings : [defaultChurchReading]) {
       const approach = eraId === 'c840' ? 'ducal-' + reading : 'ducal'
       add(approach, comparisonCameras.ducal, caption, { place:'basilica-di-san-marco', reading })
     }
