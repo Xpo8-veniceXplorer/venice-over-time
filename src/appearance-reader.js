@@ -4,18 +4,22 @@ import { escape as h } from './template.js'
 const words = {
   en: {
     title: 'Materials, colour and façade',
+    observed: 'Observed',
     bridgeTitle: 'Bridge material and colour',
     bridgeFields: { wall: 'Visible bridge material', colour: 'Bridge colour' },
-    fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type' },
+    fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type',
+      foundation: 'Southwest foundation material', foundationColour: 'Foundation display colour', floor: 'Hall floor material' },
     grades: { A: 'Measured', B: 'Depicted', C: 'Inferred', D: 'Placeholder' },
     inferredColour: 'Illustrative colour inferred from period materials and finishes.',
     illustrativeFinish: 'Illustrative finish inferred from frontage types around Rialto. The finish of this building remains unknown.',
   },
   it: {
     title: 'Materiali, colore e facciata',
+    observed: 'Osservato',
     bridgeTitle: 'Materiale e colore del ponte',
     bridgeFields: { wall: 'Materiale visibile del ponte', colour: 'Colore del ponte' },
-    fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata' },
+    fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata',
+      foundation: 'Materiale della fondazione sud-occidentale', foundationColour: 'Tinta illustrativa della fondazione', floor: 'Materiale del pavimento dell’aula' },
     grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito', D: 'Segnaposto' },
     inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
     illustrativeFinish: 'Finitura indicativa dedotta dai tipi di facciata attorno a Rialto. La finitura di questo edificio resta sconosciuta.',
@@ -30,6 +34,7 @@ const materialNames = {
   'reed-thatch': ['Reed thatch', 'Cannuccia di palude'],
   shingle: ['Wood shingles', 'Scandole di legno'],
   'reused-roman-brick': ['Reused Roman brick', 'Laterizi romani di reimpiego'],
+  'reused-trachyte-paving': ['Reused trachyte paving blocks', 'Basoli in trachite di reimpiego'],
   'altinella-brick': ['Altinella brick', 'Mattoni altinelle'],
   'gothic-brick': ['Gothic brick', 'Laterizi gotici'],
   'roman-flanged-roof-tile': ['Roman flanged roof tiles (tegulae)', 'Tegole romane ad alette (tegulae)'],
@@ -98,15 +103,17 @@ export function appearanceSection(appearance, locale, fields = ['wall', 'trim', 
   return `<details data-appearance-evidence><summary>${h(bridge ? t.bridgeTitle : t.title)}</summary>
     <dl class="attribute-grades">${fields.map(field => {
       const { value, grade, sourceIds, illustrative, note: evidenceNote } = appearance[field]
+      const colour = field === 'colour' || field === 'foundationColour'
       let label = h(value)
       if (field === 'facade') label = h(facadeNames[value][language])
-      else if (field !== 'colour') label = h(materialNames[value][language])
+      else if (!colour) label = h(materialNames[value][language])
       else if (/^#[0-9a-f]{6}$/i.test(value)) {
         label = `<span class="grade-key"><i style="background:${value}" aria-hidden="true"></i>${h(value)}</span>`
       }
-      const note = evidenceNote?.[locale] ?? (illustrative ? t.illustrativeFinish : field === 'colour' && grade === 'C' ? t.inferredColour : '')
+      const note = evidenceNote?.[locale] ?? (illustrative ? t.illustrativeFinish : colour && grade === 'C' ? t.inferredColour : '')
+      const gradeLabel = field === 'foundation' && grade === 'A' ? t.observed : t.grades[grade]
       return `<div><dt>${h(labels[field])}</dt><dd><details>
-        <summary>${label} · ${h(grade)} · ${h(t.grades[grade])}</summary>
+        <summary>${label} · ${h(grade)} · ${h(gradeLabel)}</summary>
         ${note ? `<p>${h(note)}</p>` : ''}
         <ul>${sourceLinks(sourceIds, locale)}</ul></details></dd></div>`
     }).join('')}</dl></details>`

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Box3 } from 'three'
+import { finishLandmarkMesh } from '../src/engraving.js'
 import north from '../data/early-north.json' with { type: 'json' }
 import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
@@ -87,8 +88,25 @@ test('the inferred episcopal gable fits the c. 540 hall and appears only in that
     const bounds = new Box3().setFromObject(model)
     assert.ok(Math.abs(bounds.max.x - bounds.min.x - 20) < 0.1)
     assert.ok(Math.abs(bounds.max.y - bounds.min.y - 30) < 0.1)
-    assert.equal(bounds.min.z, 7)
+    assert.ok(Math.abs(bounds.min.z) < 1e-6)
     assert.equal(bounds.max.z, 10)
+    const parts = Object.fromEntries(model.children.map(mesh => [mesh.material.name, mesh]))
+    const foundation = new Box3().setFromObject(parts['landmark-foundation'])
+    assert.ok(Math.abs(foundation.max.x - foundation.min.x - 4) < 1e-6)
+    assert.ok(Math.abs(foundation.max.y - foundation.min.y - 4) < 1e-6)
+    assert.ok(Math.abs(foundation.max.z - 0.45) < 1e-6)
+    assert.ok(Math.abs(foundation.max.x - bounds.max.x) < 1e-6)
+    assert.ok(Math.abs(foundation.min.y - bounds.min.y) < 1e-6)
+    const roof = parts['landmark-roof']
+    const roofBounds = new Box3().setFromObject(roof)
+    assert.equal(roofBounds.min.z, 7)
+    const normals = roof.geometry.getAttribute('normal')
+    assert.ok(Array.from({ length: normals.count }, (_, i) => normals.getZ(i)).every(z => z > 0))
+    for (const [name, swatch] of [['foundation', '645f59'], ['wall', '8b8277'], ['roof', 'a86b50']]) {
+      const mesh = parts['landmark-' + name]
+      finishLandmarkMesh(mesh, 'c540', gable.id, undefined)
+      assert.equal(mesh.material.color.getHexString(), swatch)
+    }
   }
 })
 

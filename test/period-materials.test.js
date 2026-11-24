@@ -58,7 +58,7 @@ test('dates and source scope hold for every resolved feature and appearance fiel
     for (const buildingId of [undefined, ...Object.keys(data.overrides)]) {
       const context = [id, buildingId].filter(Boolean).join(' / ')
       const appearance = appearanceFor(id, buildingId)
-      for (const field of materials) {
+      for (const field of [...materials, 'foundation', 'floor'].filter(field => appearance[field])) {
         const material = periodMaterials[appearance[field].value]
         assert.ok(material && material.firstYear <= year, [context, field].join(' / '))
       }
@@ -66,7 +66,7 @@ test('dates and source scope hold for every resolved feature and appearance fiel
       if (year < 900) {
         const grade = appearance.roof.value === 'unspecified' ? 'D' : 'C'
         assert.equal(appearance.roof.grade, grade, context)
-        assert.equal(appearance.colour.grade, grade, context)
+        assert.ok(['C', 'D'].includes(appearance.colour.grade), context)
         assert.notEqual(appearance.roof.value, 'clay-roof-tile', context)
       }
       if (year < 1250) assert.notEqual(appearance.facade.value, 'gothic-house', context)
@@ -89,7 +89,7 @@ test('dates and source scope hold for every resolved feature and appearance fiel
           }
           if (evidence.grade === 'A') {
             assert.equal(source.kind, 'excavation', sourceId)
-            assert.ok(['wall', 'trim'].includes(field), sourceId)
+            assert.ok(['wall', 'trim', 'foundation'].includes(field), sourceId)
           }
         }
       }
@@ -117,9 +117,12 @@ test('excavated material stays with the excavated part and leaves colour inferre
 test('only the c. 540 mainland episcopal hall uses illustrative Roman flanged tiles', () => {
   const id = 'altinum-episcopal-church'
   const tile = 'roman-flanged-roof-tile'
-  assert.deepEqual(appearanceFor('c540', id).roof, {
+  const { note, ...material } = appearanceFor('c540', id).roof
+  assert.deepEqual(material, {
     value: tile, grade: 'C', sourceIds: ['altinum-late-church', 'altinum-survey-flanged-tiles'],
   })
+  assert.match(note.en, /original roof covering remains unknown/)
+  assert.match(note.it, /manto originario dell’aula resta ignoto/)
   assert.ok(appearanceFieldsFor('c540', id).includes('roof'))
   for (const { id: eraId } of timeline.filter(era => era.id !== 'c540')) {
     assert.ok(!appearanceFieldsFor(eraId, id).includes('roof'), eraId)

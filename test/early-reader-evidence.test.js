@@ -111,15 +111,17 @@ test('the 421 Altinum place card shows the Campo Rialto evidence and excavation 
   assert.ok(!earlySiteFeatures('421').features.some(({ properties }) => properties.id.includes('campo-rialto')))
 })
 
-test('the c. 540 Campo Rialto card presents continued road use as an interpretation', () => {
+test('the c. 540 Campo Rialto card distinguishes road fabric, stripping and possible continued use', () => {
   const id = 'altinum-campo-rialto-late'
   const { sources } = earlySiteRecord(id, 'c540')
-  for (const [locale, road] of [
-    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.'],
-    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.'],
+  for (const [locale, road, stripping] of [
+    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.', /Painted wall plaster and marble fragments came from the stripping fills/],
+    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.', /Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo/],
   ]) {
     const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
     assert.ok(markup.includes(road))
+    assert.match(markup, stripping)
+    assert.doesNotMatch(markup, /data-appearance-evidence/)
     assert.ok(markup.includes(`href="${sources['altinum-campo-rialto'].url}"`))
   }
 })

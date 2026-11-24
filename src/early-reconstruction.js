@@ -4,13 +4,18 @@ import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createEngravingLayer as engraveLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { appearanceFor } from './period-materials.js'
+
+const altinumHall = 'altinum-episcopal-church'
+const foundationWidth = 4
+const foundationBand = 0.45
 
 /** @returns {{id: string, coordinate: [number, number], bearing: number, pickable: boolean, build: (overview: boolean) => import('three').Group}[]} */
 export function earlyAltinumLandmarks(features) {
-  const hall = features.find(({ properties }) => properties.id === 'altinum-episcopal-church')
+  const hall = features.find(({ properties }) => properties.id === altinumHall)
   if (!hall) return []
   const { id, height, roofRise } = hall.properties
-  // The authored hall has due east–west eaves. Use the wall footprint's corners.
+  // The authored hall has due east–west eaves. Fit the mesh to its map footprint.
   const [northwest, , southeast] = hall.geometry.coordinates[0]
   const west = maplibregl.MercatorCoordinate.fromLngLat(northwest)
   const east = maplibregl.MercatorCoordinate.fromLngLat(southeast)
@@ -25,8 +30,15 @@ export function earlyAltinumLandmarks(features) {
     pickable: true,
     build(overview) {
       const geometry = new LandmarkGeometry(overview)
-      geometry.gable(0, 0, height, width, length, roofRise)
-      return geometry.finish('Inferred episcopal hall roof at Altinum')
+      // With bearing 90, local +x is south and -y is west.
+      const cornerX = (width - foundationWidth) / 2
+      const cornerY = (foundationWidth - length) / 2
+      geometry.box(cornerX, cornerY, 0, foundationWidth, foundationWidth, foundationBand, 'foundation')
+      geometry.box(-foundationWidth / 2, 0, 0, width - foundationWidth, length, foundationBand, 'wall')
+      geometry.box(cornerX, foundationWidth / 2, 0, foundationWidth, length - foundationWidth, foundationBand, 'wall')
+      geometry.box(0, 0, foundationBand, width, length, height - foundationBand, 'wall')
+      geometry.gable(0, 0, height, width, length, roofRise, 'wall', 'roof')
+      return geometry.finish('Inferred episcopal hall at Altinum')
     },
   }]
 }
@@ -70,5 +82,12 @@ export function createEngravingLayer({ eraId, grade, reading, arcades = '' }) {
     ...dorsoduroRoofs,
     ...earlyArcadeLandmarks(eraId, arcades),
   ]
-  return engraveLandmarks(landmarks, grades ? id => grades.get(id) ?? 'D' : undefined, eraId)
+  const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
+  return engraveLandmarks(landmarks, grades ? (id, tone) => {
+    if (id === altinumHall && hallAppearance) {
+      const member = { foundation: hallAppearance.foundation, wall: hallAppearance.wall, roof: hallAppearance.roof }[tone]
+      if (member) return member.grade
+    }
+    return grades.get(id) ?? 'D'
+  } : undefined, eraId)
 }

@@ -34,6 +34,14 @@
         "it": "Risultati del gruppo di scavo citati in un resoconto pubblicato. Fonte per la descrizione del luogo, le dimensioni e la cronologia."
       }
     },
+    "altinum-jerome-letter-60": {
+      "title": "Jerome, Letter 60 to Heliodorus (396), §12",
+      "url": "https://www.newadvent.org/fathers/3001060.htm",
+      "rights": {
+        "en": "Cited for Nepotian’s care of church floors and walls.",
+        "it": "Citata per la cura riservata da Nepoziano ai pavimenti e alle pareti della chiesa."
+      }
+    },
     "altinum-survey-flanged-tiles": {
       "title": "Greta Minato, Elementi pavimentali, in Prima dello scavo. Il survey 2012 ad Altino (2018), p. 204",
       "url": "https://doi.org/10.30687/978-88-6969-284-0/010",
@@ -70,7 +78,7 @@
     "altinum-campo-rialto": {
       "title": "Delpozzo, Paiano and Sperti, Excavation of a residential quarter at Campo Rialto (2023)",
       "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf",
-      "rights": "Fasti Online excavation report. Cited for the locality, the stratigraphy and preliminary dating of the levelling fill (pp. 5–7, 17), and the late occupation and road chronology (pp. 16, 19)."
+      "rights": "Fasti Online excavation report. Cited for the levelling fill (pp. 5–7, 17), road surfaces (pp. 7, 14) and final stripping (pp. 16–19)."
     },
     "osm-altino": {
       "title": "OpenStreetMap, waterways and roads at Altino",
@@ -636,8 +644,8 @@
           "it": "Altino · Frequentazione tarda a Campo Rialto"
         },
         "note": {
-          "en": "The marker locates the general Ghiacciaia/Campo Rialto area east of the monumental quarter. Excavation documents a phase from the late fifth to the early sixth century. The excavators suggest that the road may have remained in use into the sixth century.",
-          "it": "Il simbolo indica l’area generale di Ghiacciaia/Campo Rialto, a est del quartiere monumentale. Gli scavi documentano una fase tra la fine del V e la prima metà del VI secolo. Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo."
+          "en": "The marker locates Ghiacciaia/Campo Rialto east of the monumental quarter. Excavators recorded stone paving blocks and compact clay beside the road. A drain made of brick fragments belonged to an earlier phase. From the second half of the fifth into the sixth century, stripping took out the apsed building and the road. Painted wall plaster and marble fragments came from the stripping fills. The excavators suggest that the road may have remained in use into the sixth century. Its condition around 540 remains uncertain.",
+          "it": "Il simbolo localizza Ghiacciaia/Campo Rialto a est del quartiere monumentale. Gli scavatori hanno documentato basoli e argilla compatta ai lati della strada. Una canaletta in frammenti di laterizio apparteneva a una fase precedente. Dalla seconda metà del V al VI secolo la spoliazione rimosse l’edificio absidato e la strada. Dai riempimenti delle trincee di spoliazione provengono intonaci parietali dipinti e frammenti di marmo. Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo. Il suo stato attorno al 540 resta incerto."
         },
         "grades": {
           "position": "C",
@@ -729,19 +737,20 @@
           "it": "Altino · Chiesa episcopale"
         },
         "note": {
-          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall. The c. 540 model uses these dimensions and an approximate centre at the Via Sant’Eliodoro crossing. The excavators compare its apse-less plan to Aquileia. Comparable timber-roofed halls at Aquileia and the exterior gable at Poreč inform the inferred two-pitched roof. The 7 m eaves and 3 m roof rise are illustrative. The published excavation account leaves the hall’s exterior covering unresolved. The model illustrates flat, flanged Roman terracotta tiles (tegulae) based on Greta Minato’s account of reused tile fragments in the Altino survey (2018, p. 204). The exterior covering remains unresolved. The illustrative terracotta finish draws on reused tile fragments from the wider Altino survey, without a demonstrated association with this hall.",
-          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est. Il modello del 540 circa usa queste dimensioni e un centro approssimativo nel punto in cui passa via Sant’Eliodoro. Gli scavatori accostano la pianta senza abside a quelle di Aquileia. Le aule con copertura lignea di Aquileia e il frontone della basilica di Parenzo suggeriscono un tetto a due falde. I 7 m alla gronda e i 3 m dalla gronda al colmo sono indicativi. Il resoconto di scavo lascia incerto il manto di copertura dell’aula. Per la ricostruzione illustrativa si sono scelte tegole romane ad alette (tegulae) sulla base dei frammenti reimpiegati descritti da Greta Minato nella ricognizione di Altino (2018, p. 204). Il manto di copertura esterno resta incerto. La finitura illustrativa in terracotta si basa su frammenti di tegole reimpiegate dalla ricognizione più ampia di Altino, senza un’associazione dimostrata con questa aula."
+          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall, approximately centred here at Via Sant’Eliodoro. The 2025 trench exposed reused Roman paving blocks at the southwest foundation. The model marks that corner with a schematic band. The hall floor, upper wall fabric and original roof covering remain unknown. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves, 3 m rise and terracotta finish are illustrative. The excavators propose dismantling in the first half of the seventh century.",
+          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est, qui centrata in modo approssimativo su via Sant’Eliodoro. Il saggio del 2025 ha messo in luce basoli romani di reimpiego nella fondazione sud-occidentale. Una fascia schematica evidenzia quell’angolo nel modello. Il pavimento dell’aula, la muratura in elevato e il manto originario restano ignoti. Il tetto a due falde si ispira alle aule di Aquileia e Parenzo. I 7 m alla gronda, i 3 m di rialzo e la finitura in terracotta sono indicativi. Gli scavatori propongono uno smantellamento nella prima metà del VII secolo."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "C",
           "roof": "C",
-          "appearance": "C",
+          "appearance": "D",
           "date": "C"
         },
         "sourceIds": [
           "altinum-late-church",
+          "altinum-jerome-letter-60",
           "aquileia-early-halls",
           "aquileia-timber-roof",
           "porec-exterior-gable",

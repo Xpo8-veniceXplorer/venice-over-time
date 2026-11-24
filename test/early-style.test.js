@@ -51,6 +51,19 @@ test('changing water level and church reading replaces the corresponding evidenc
   assert.ok(!ids(earlyStyle('c1200', { reading: 'dorigo' })).includes('ducal-first-dorigo'))
 })
 
+test('the Altinum hall uses its footprint in plan and its member mesh in 3D', () => {
+  const style = earlyStyle('c540')
+  const { features } = style.sources['early-sites'].data
+  const hall = features.find(({ properties }) => properties.id === 'altinum-episcopal-church')
+  const warehouse = features.find(({ properties }) => properties.id === 'torcello-port-warehouse')
+  const filter = layer => featureFilter(style.layers.find(({ id }) => id === layer).filter).filter
+  const polygon = feature => ({ type: 3, properties: feature.properties })
+  assert.equal(hall.properties.wall_colour, '#8b8277')
+  assert.ok(filter('early-site')({ zoom: 19 }, polygon(hall)))
+  assert.ok(!filter('early-site-volume')({ zoom: 19 }, polygon(hall)))
+  assert.ok(filter('early-site-volume')({ zoom: 19 }, polygon(warehouse)))
+})
+
 test('working water shows the class of sensitive terrain inside its dashed outline', () => {
   const style = earlyStyle('421', { water: 'working' })
   const landscape = style.layers.find(layer => layer.id === 'early-landscape')

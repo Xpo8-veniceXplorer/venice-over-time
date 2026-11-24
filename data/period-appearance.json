@@ -1,6 +1,7 @@
 {
   "materials": {
     "unspecified": { "baseColor": "#8b8277", "roughness": 1, "metalness": 0, "firstYear": 421 },
+    "reused-trachyte-paving": { "baseColor": "#645f59", "roughness": 0.95, "metalness": 0, "firstYear": 421 },
     "timber": { "baseColor": "#8a684b", "roughness": 0.87, "metalness": 0, "firstYear": 421 },
     "wattle-and-daub": { "baseColor": "#b99a75", "roughness": 0.96, "metalness": 0, "firstYear": 421 },
     "reed-thatch": { "baseColor": "#a28a54", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
@@ -272,11 +273,24 @@
     },
     "altinum-late-church": {
       "kind": "excavation",
-      "title": { "en": "Calaon and Ferraris, report on the Altinum episcopal excavations (2026)", "it": "Calaon e Ferraris, resoconto degli scavi episcopali di Altino (2026)" },
+      "title": { "en": "Calaon and Ferraris, report on the Altinum episcopal excavations (16 October 2026)", "it": "Calaon e Ferraris, resoconto degli scavi episcopali di Altino (16 ottobre 2026)" },
       "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
       "note": {
-        "en": "Reused stone paving in the foundations and local Roman masonry inform the palette of the reconstructed upper walls. The report leaves the hall’s roof covering unresolved.",
-        "it": "Il lastricato lapideo reimpiegato nelle fondazioni e le murature romane locali orientano la scelta cromatica delle pareti ricostruite. Il resoconto lascia incerto il manto di copertura dell’aula."
+        "en": "The signed account reports reused trachyte road paving in the foundations and the 2025 trench at the hall’s southwest corner.",
+        "it": "Il resoconto firmato documenta il reimpiego di basoli stradali in trachite nelle fondazioni e il saggio del 2025 all’angolo sud-occidentale dell’aula."
+      },
+      "scope": { "buildingId": "altinum-episcopal-church", "eraIds": ["c540"], "fields": ["foundation"] }
+    },
+    "altinum-jerome-letter-60": {
+      "kind": "document",
+      "title": {
+        "en": "Jerome, Letter 60 to Heliodorus (396), §12",
+        "it": "Girolamo, Lettera 60 a Eliodoro (396), §12"
+      },
+      "url": "https://www.newadvent.org/fathers/3001060.htm",
+      "note": {
+        "en": "Jerome describes Nepotian’s care of a church’s floors and walls.",
+        "it": "Girolamo descrive la cura riservata da Nepoziano ai pavimenti e alle pareti di una chiesa."
       }
     },
     "altinum-survey-flanged-tiles": {
@@ -610,8 +624,48 @@
     "altinum-episcopal-church": [
       {
         "eraIds": ["c540"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["altinum-late-church"] },
-        "roof": { "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["altinum-late-church", "altinum-survey-flanged-tiles"] },
+        "foundation": {
+          "value": "reused-trachyte-paving", "grade": "A", "sourceIds": ["altinum-late-church"],
+          "note": {
+            "en": "The 2025 trench exposed the southwest corner on reused paving blocks. The signed report describes Roman trachyte basoli laid upside down. Grade A applies to the observed material. The 4 m corner patch and 0.45 m display band are schematic and give no ancient foundation depth or exposure.",
+            "it": "Il saggio del 2025 ha messo in luce l’angolo sud-occidentale su basoli di reimpiego. Il resoconto firmato descrive basoli romani in trachite posati capovolti. Il grado A riguarda il materiale osservato. Il riquadro di 4 m e la fascia di 0,45 m sono schematici e non indicano la profondità o l’esposizione antica della fondazione."
+          }
+        },
+        "foundationColour": {
+          "value": "#645f59", "grade": "C", "sourceIds": ["altinum-late-church"],
+          "note": {
+            "en": "Illustrative trachyte swatch. The excavation account gives no colour measurement.",
+            "it": "Tinta indicativa della trachite. Il resoconto di scavo non fornisce misure del colore."
+          }
+        },
+        "wall": {
+          "value": "unspecified", "grade": "D", "sourceIds": ["altinum-late-church"],
+          "note": {
+            "en": "The signed account describes stripping trenches. The material of the lost upper walls and gable ends remains unknown.",
+            "it": "Il resoconto firmato descrive le trincee di spoliazione. Il materiale delle murature in elevato e dei frontoni asportati resta ignoto."
+          }
+        },
+        "colour": {
+          "value": "#8b8277", "grade": "D", "sourceIds": ["altinum-late-church"],
+          "note": {
+            "en": "The neutral swatch marks unresolved wall colour.",
+            "it": "La tinta neutra indica che il colore delle murature resta ignoto."
+          }
+        },
+        "floor": {
+          "value": "unspecified", "grade": "D", "sourceIds": ["altinum-late-church", "altinum-jerome-letter-60"],
+          "note": {
+            "en": "Jerome mentions floors in his account of Nepotian’s care for a church. The excavators associate mosaic remains with the possible palace east of the hall. The hall’s floor material, pattern and level remain unresolved.",
+            "it": "Girolamo menziona i pavimenti nel racconto della cura di Nepoziano per una chiesa. Gli scavatori associano i resti di mosaico al possibile palazzo a est dell’aula. Materiale, disegno e quota del pavimento dell’aula restano ignoti."
+          }
+        },
+        "roof": {
+          "value": "roman-flanged-roof-tile", "grade": "C", "sourceIds": ["altinum-late-church", "altinum-survey-flanged-tiles"],
+          "note": {
+            "en": "The grade describes the illustration. Minato’s survey tesserae were cut from reused tile flanges. The hall’s original roof covering remains unknown.",
+            "it": "Il grado riguarda la ricostruzione illustrativa. I cubetti descritti da Minato erano ricavati da alette di tegole reimpiegate. Il manto originario dell’aula resta ignoto."
+          }
+        },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["altinum-late-church"] }
       }
     ],
