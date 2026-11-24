@@ -479,6 +479,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
           ? `<button class="notes" data-bovolo-entry>${h(bovolo.entry[locale])}</button>` : ''}
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         ${sanMarco1500 ? `<p>${h(sanMarco1500FootprintNote[locale])}</p>` : ''}
+        ${row.historicalNote ? `<details data-historical-note><summary>${h(row.historicalNote.title[locale])}</summary>
+          <p>${h(row.historicalNote.note[locale])}</p>
+          <ul>${row.historicalNote.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>` : ''}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${areaReviewNotes(row.review, locale)}
