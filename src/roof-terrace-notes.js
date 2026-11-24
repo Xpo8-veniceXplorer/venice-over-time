@@ -18,10 +18,15 @@ const notes = {
   '1500': {
     en: 'In 1401 the Great Council authorized repairing or building an altana at the Doge’s Palace, separately from the balcony leading to the Doge’s quarters. The record leaves the wing, the supporting surface and survival to 1500 unknown. Carpaccio’s 1496 painting of Rialto shows a raised, railed platform above the roofs. The overlapping slopes and the 1500 woodcut leave its supporting roof unidentified.',
     it: 'Nel 1401 il Maggior Consiglio autorizzò a riparare o costruire un’altana a Palazzo Ducale, con un intervento distinto da quello sul poggiolo d’accesso all’abitazione del doge. Restano ignote l’ala, la superficie d’appoggio e la permanenza della struttura fino al 1500. Nel telero di Carpaccio del 1496 si vede a Rialto una piattaforma rialzata con parapetto sopra i tetti. Le falde sovrapposte e la xilografia del 1500 lasciano indeterminato il tetto che la sorreggeva.',
+    chimney: {
+      en: 'Carpaccio also shows a tall chimney with a pale shaft and a flared cap above the dark tiled roof in the left foreground. The shaft disappears behind the tiles. The San Polo bank between San Silvestro and the Rialto Bridge is a possible location. The supporting building, roof slope and actual dimensions remain unknown. The 1500 reconstruction leaves this chimney unplaced.',
+      it: 'Carpaccio raffigura anche un alto comignolo dal fusto chiaro e dalla testa svasata, visibile sopra il tetto scuro in primo piano a sinistra. Il fusto scompare dietro i coppi. La riva di San Polo tra San Silvestro e il ponte di Rialto è una possibile collocazione. Restano ignoti l’edificio, la falda d’appoggio e le dimensioni reali. Il comignolo resta senza collocazione nella ricostruzione del 1500.',
+    },
     sources: [
       ['Giambattista Lorenzi · p. 49, doc. 129', 'https://books.google.com/books?id=PYFGbQpoqT8C&pg=PA49'],
       ['Gallerie dell’Accademia di Venezia · cat. 566', 'https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/'],
       ['Cleveland Museum of Art · 1949.565', 'https://www.clevelandart.org/art/1949.565'],
+      ['Wladimiro Dorigo · Le espressioni d’arte. Gli edifici', 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/'],
     ],
   },
 }
@@ -29,7 +34,11 @@ const notes = {
 export function roofTerraceNotes(eraId, locale) {
   if (!Object.hasOwn(notes, eraId)) return ''
   const note = notes[eraId]
-  return `<details data-roof-terrace-notes><summary>${locale === 'it' ? 'Altane' : 'Roof terraces (altane)'}</summary>
-    <p>${h(note[locale])}</p>
+  const chimney = note.chimney?.[locale]
+  const title = locale === 'it' ? 'Altane' : 'Roof terraces (altane)'
+  const chimneyTitle = locale === 'it' ? ' e comignoli' : ' and chimneys'
+  return `<details data-roof-terrace-notes><summary>${title}${chimney ? chimneyTitle : ''}</summary>
+    <p>${h(note[locale])}</p>${chimney ? `
+    <p>${h(chimney)}</p>` : ''}
     <ul>${note.sources.map(([label, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(label)}</a></li>`).join('')}</ul></details>`
 }
