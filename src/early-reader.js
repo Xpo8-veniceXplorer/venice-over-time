@@ -15,6 +15,7 @@ import pact from '../data/early-pact.json' with { type: 'json' }
 import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
 import { escape as h, icon } from './template.js'
 import { releasePath } from './release-path.js'
+import { roofTerraceNotes } from './roof-terrace-notes.js'
 
 const campoRialto421 = {
   en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
@@ -227,6 +228,7 @@ export function earlyEditionNotes(era, locale) {
     ${era.id === 'c1346' ? sanSalvadorAppearance(locale) : ''}
     ${roofs ? `<details data-domestic-roof-notes><summary>${locale === 'it' ? 'Coperture degli edifici' : 'Building roofs'}</summary>
       <p>${h(roofs.note[locale])}</p>${sourceList(roofs.sources, locale)}</details>` : ''}
+    ${roofTerraceNotes(era.id, locale)}
     <h3>${h(t.early.sources)}</h3>${sourceList(era.citations, locale)}
     <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
     ${era.id === pact.era ? pactRegister(locale) : ''}
