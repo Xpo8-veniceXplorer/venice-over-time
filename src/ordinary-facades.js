@@ -54,7 +54,7 @@ const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -218,6 +218,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     if (drawn.size >= wallBudget && !drawn.has(id)) continue
     const record = eligibility.get(id)
     const canalHouse = Boolean(record?.canalHouse)
+    const matched = record?.parcelEdges
     if (!appearances.has(id)) {
       appearances.set(id, record?.canalHouse?.appearance ??
         (housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props)))
@@ -241,13 +242,15 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
           edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
       if (canalHouse && (edge.start[0] !== canalHouseStart[0] || edge.start[1] !== canalHouseStart[1] ||
           edge.end[0] !== canalHouseEnd[0] || edge.end[1] !== canalHouseEnd[1])) continue
+      if (matched && !matched.some(([, , ax, ay, bx, by]) =>
+        ax === edge.start[0] && ay === edge.start[1] && bx === edge.end[0] && by === edge.end[1])) continue
       const key = `${id}:${edge.start}:${edge.end}`
       if (!edges.has(key)) {
         if (edges.size >= edgeBudget) break
-        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse })
+        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse, parcelMatched: Boolean(matched) })
         drawn.add(id)
       }
-      if (housing || block || canalHouse || !complete || !edge.broad || edge.length < 4.8) continue
+      if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
       const current = doors.get(id)
       if (!current || edge.length > current.length || (edge.length === current.length && key < current.key)) {
         doors.set(id, { key, length: edge.length })
@@ -256,7 +259,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   }
 
   const doorEdges = new Set([...doors.values()].map(({ key }) => key))
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -265,8 +268,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     positions.push(ax, ay, 0, bx, by, 0, bx, by, height, ax, ay, height)
     coordinates.push(-length / 2, 0, height, length / 2, 0, height,
       length / 2, height, height, -length / 2, height, height)
-    // The documented Lot 1 and canal-house patterns have their own spacing.
-    const storey = panels ? height / 3 : period.rise
+    // Fit one illustrative upper row on 5 m massing proxies. The documented
+    // Lot 1 and canal-house patterns have their own spacing.
+    const storey = panels ? height / 3 : parcelMatched && height < 5.5 ? 2.4 : period.rise
     const bays = Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
     const spacing = Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     for (let v = 0; v < 4; v++) {

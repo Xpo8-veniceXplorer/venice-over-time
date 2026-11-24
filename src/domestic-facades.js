@@ -1,3 +1,5 @@
+import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
+import { paradisoHouse } from './paradiso-house.js'
 import data from '../data/domestic-facades.json' with { type: 'json' }
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { featureEvidence } from './city-evidence.js'
@@ -10,10 +12,15 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeEditions } from './ri
 /** @typedef {import('./period-materials.js').SourceId} SourceId */
 /** @typedef {'historic' | 'block' | 'giudecca' | 'rialto'} Variant */
 /** @typedef {[district: string, editionMask: number, parcel: string, way: number, version: number, precedent?: keyof typeof developments]} Cohort */
-/** @typedef {{variant: Variant, facade?: Facade, canalHouse?: typeof cannaregioHouse}} DomesticFacade */
+// Endpoints are ordered global grid coordinates at z16 and extent 4096.
+/** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
+/** @typedef {{variant: Variant, facade?: Facade, canalHouse?: typeof cannaregioHouse, parcelEdges?: ParcelEdge[]}} DomesticFacade */
 
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
+
+const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @type {unknown} */ (periodEdges))
+const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
 const heldWalls = new Set([
   'osm-19269730-c4878cc25064f2d5', // Calle Gambara court
@@ -80,6 +87,21 @@ function inferredFacade(edition, [, , parcel, way, version, precedent]) {
   }
 }
 
+/** @param {number} edition @param {ParcelEdge[]} edges @returns {Facade} */
+function parcelFacade(edition, edges) {
+  const parcels = [...new Set(edges.map(([, parcel]) => parcel))]
+  const reference = parcels.join(', ')
+  return {
+    value: edition === 5 ? 'historic-domestic-frontage' : 'nineteenth-century-domestic-frontage',
+    grade: 'C',
+    sourceIds: ['domestic-1808-sommarioni', periodSources[edition], 'domestic-morse', 'period-appearance-plan'],
+    note: {
+      en: `The 1808 Sommarioni records housing at parcel reference ${reference}. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.`,
+      it: `I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento ${reference}. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data.`,
+    },
+  }
+}
+
 /**
  * Use the same dated wall identity for the normal draw and its evidence card.
  * @param {string} eraId
@@ -90,15 +112,28 @@ export function domesticFacadeFor(eraId, properties) {
   const edition = domesticFacadeEditions.indexOf(eraId)
   const { building_id: id, tier, height, base, first, last, height_source: source } = properties
   if (edition < 0 || tier !== 'wall' || base !== 0 || typeof id !== 'string' || typeof height !== 'number' ||
-      !Number.isFinite(height) || height < 5.5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
+      !Number.isFinite(height) || height < 5 || height > 24 || typeof first !== 'number' || !Number.isInteger(first) ||
       typeof last !== 'number' || !Number.isInteger(last) || edition < first || edition > last ||
       heldWalls.has(id) || isRialtoNonHouse(id) || appearanceFieldsFor(eraId, id).length ||
       !((source === 'atlas-modern-massing' && id.startsWith('osm-')) ||
         (source === 'arpav-ctrn-edifici' && id.startsWith('ctrn-')))) return
 
-  if (eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
-  if (featureEvidence(eraId, id)) return
-  if (eraId === 'c1863' && id === cannaregioHouse.id) return { variant: 'historic', canalHouse: cannaregioHouse }
+  if (height >= 5.5 && eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
+  const evidence = featureEvidence(eraId, id)
+  if (!evidence && eraId === 'c1863' && height >= 5.5 && id === cannaregioHouse.id) return { variant: 'historic', canalHouse: cannaregioHouse }
+  if (edition >= 2 && edition <= 5) {
+    if (reservedFrontages.has(id)) return
+    const edges = Object.hasOwn(domesticPeriodEdges, id)
+      ? domesticPeriodEdges[id].filter(([mask]) => mask & (1 << edition))
+      : undefined
+    // Castello's audit grades the whole proxy. A localized edge can add an
+    // inference where the audit already corroborates the block location.
+    const blockLocated = evidence?.ordinaryReview && evidence.attributes.position.grade === 'C' &&
+      evidence.attributes.appearance.grade === 'D'
+    if (edges?.length && (!evidence || blockLocated))
+      return { variant: 'historic', facade: parcelFacade(edition, edges), parcelEdges: edges }
+  }
+  if (height < 5.5 || evidence) return
   if (Object.hasOwn(domesticCohorts, id)) {
     const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << edition))
     if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort) }
@@ -106,10 +141,13 @@ export function domesticFacadeFor(eraId, properties) {
   if (Object.hasOwn(rialtoFacadeEditions, eraId) && isRialtoFacadeWall(properties, edition)) return { variant: 'rialto' }
 }
 
-/** @param {string} eraId */
+/** Whole-wall review colours cover the legacy cohorts. Parcel edges are scoped within their wall pick.
+ * @param {string} eraId
+ */
 export function domesticIdsFor(eraId) {
   const edition = domesticFacadeEditions.indexOf(eraId)
   return edition < 0 ? [] : Object.keys(domesticCohorts).filter(id =>
     domesticCohorts[id].some(([, mask]) => mask & (1 << edition)) && !heldWalls.has(id) && !isRialtoNonHouse(id) &&
+    !(edition >= 2 && edition <= 5 && reservedFrontages.has(id)) &&
     !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id))
 }
