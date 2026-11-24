@@ -9,7 +9,7 @@ import { coverageRows, detailedSiteIds, featureEvidence } from '../src/city-evid
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, lidoMainlandOverview, stateURL } from '../src/state.js'
+import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, stateURL } from '../src/state.js'
 
 const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
 const santaChiaraSources = {
@@ -28,7 +28,8 @@ const lagoonCameras = {
     boundary: {center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0},
   },
   'lido-mainland-edge': {
-    overview: {center:[12.380,45.410], zoom:11.7, pitch:0, bearing:0},
+    // Both modeled inlets fit the release viewport within its camera bounds.
+    overview: {center:[12.380,45.394], zoom:11.66, pitch:25, bearing:0},
     boundary: {center:[12.293,45.418], zoom:13.1, pitch:22, bearing:0},
   },
 }
@@ -67,7 +68,12 @@ export function plannedReviewRecords() {
       const evidence = featureEvidence(era.id,id)
       for (const approach of ['first','second','third']) {
         const file = [id,era.id,approach].join('-') + '.jpg'
-        photos.push({file, place:id, eraId:era.id, camera:reviewCamera(place,approach), approach})
+        let camera = reviewCamera(place,approach)
+        // Clear the foreground roofs at the modern stone bridge approach.
+        if (id === 'ponte-di-rialto' && approach === 'third' && ['1997', 'today'].includes(era.id)) {
+          camera = { ...camera, pitch:20, bearing:252 }
+        }
+        photos.push({file, place:id, eraId:era.id, camera, approach})
       }
       records.push({place:id,name:place.name,era:era.label,state:evidence.state,form:evidence.form.en,photos})
     }
@@ -104,7 +110,7 @@ function earlyRecord(row, era) {
   }
   for (const approach of ['overview','boundary']) {
     let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
-    if (area) camera = approach === 'overview' ? lidoMainlandOverview : { ...camera, zoom:13.75 }
+    if (area && approach === 'boundary') camera = { ...camera, zoom:13.75 }
     if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview')
       camera = { ...camera, center:[12.380,45.518], zoom:12.35 }
     const caption = area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
