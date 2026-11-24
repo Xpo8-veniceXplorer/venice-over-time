@@ -129,6 +129,46 @@ function ramoQuintoFrontageSection(locale) {
     <p>${h(limit)}</p><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
 }
 
+const santaCroceFrontages = new Map([
+  ['osm-20223010-fe01fa54505a6669', {
+    date: { en: '21 September 2006', it: '21 settembre 2006' },
+    observation: {
+      en: 'Visible upper-floor openings above the Capitan Uncino awning on Campo San Giacomo dall’Orio (Santa Croce 1501) are rectangular.',
+      it: 'Le aperture visibili ai piani superiori, sopra la tenda del Capitan Uncino sul campo San Giacomo dall’Orio (Santa Croce 1501), sono rettangolari.',
+    },
+    source: {
+      title: { en: 'Manfred Heyde · Campo San Giacomo dall’Orio', it: 'Manfred Heyde · Campo San Giacomo dall’Orio' },
+      url: 'https://commons.wikimedia.org/wiki/File:Venice_Campo_S._Giacomo_dell_Orio.jpg',
+      rights: { en: 'Wikimedia Commons · CC BY-SA 4.0', it: 'Wikimedia Commons · CC BY-SA 4.0' },
+    },
+  }],
+  ['osm-20804300-8ce3c9e69bebc9af', {
+    date: { en: '13 August 2007', it: '13 agosto 2007' },
+    observation: {
+      en: 'The visible part of the Rio Novo frontage south of Sotoportego de Cà Bernardo shows rectangular upper-floor openings above the wooden bridge at Tre Ponti.',
+      it: 'Nel tratto visibile del prospetto sul rio Novo, a sud del sotoportego de Cà Bernardo, si vedono aperture rettangolari ai piani superiori, sopra il ponte di legno dei Tre Ponti.',
+    },
+    source: {
+      title: { en: 'Michael Paraskevas · Rio Novo at Tre Ponti', it: 'Michael Paraskevas · Rio Novo ai Tre Ponti' },
+      url: 'https://commons.wikimedia.org/wiki/File:Hotel_Arlecchino_Venezia_-_Rio_Nuovo_-_panoramio.jpg',
+      rights: { en: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0', it: 'Panoramio / Wikimedia Commons · CC BY-SA 3.0' },
+    },
+  }],
+])
+
+function santaCroceFrontageSection({ date, observation, source }, locale) {
+  const it = locale === 'it'
+  const title = it ? 'Fotografia successiva' : 'Later photograph'
+  const limit = it
+    ? 'L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D).'
+    : 'The frontage appearance on 17 September 1997 remains unverified (grade D).'
+  return `<details data-santa-croce-frontage-evidence><summary>${h(title)} · ${h(date[locale])}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation[locale])}</p>
+    <p>${h(limit)}</p><ul>${sourceLink(source, locale)}</ul></details>`
+}
+
+const santaCroceEdition = evidenceEditionIds.indexOf('1997')
+
 /** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
 function rightBankFrontageSection({ name, facade, roof }, locale) {
   const it = locale === 'it'
@@ -431,6 +471,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''
   const rightBankFrontage = featureId === 'ordinary-building' ? rightBankFrontageFor(eraId, properties) : undefined
   if (rightBankFrontage) appearance += rightBankFrontageSection(rightBankFrontage, locale)
+  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.first <= santaCroceEdition && properties.last >= santaCroceEdition) {
+    const frontage = santaCroceFrontages.get(properties.building_id)
+    if (frontage) appearance += santaCroceFrontageSection(frontage, locale)
+  }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''

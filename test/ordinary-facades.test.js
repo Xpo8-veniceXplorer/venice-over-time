@@ -357,6 +357,66 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
   }
 })
 
+test('Santa Croce later photographs describe openings only on their signed 1997 wall cards', () => {
+  const features = [[35010, 23461], [35010, 23462], [35012, 23461], [35011, 23461]]
+    .flatMap(([x, y]) => buildingTile({ x, y, z: 16 }).map(feature => feature.properties))
+  const section = /<details data-santa-croce-frontage-evidence>[\s\S]*?<\/details>/
+  const held = [
+    'osm-1388002230-fa9bb0105ef722ab', 'osm-19269990-d997bc708fa2d474',
+    'osm-20223010-afa2e347bd0690a5', 'osm-20804300-d46b7fcfd1c8b99a',
+  ]
+  const controls = [
+    ...held, 'osm-20223010-433c4b5139b1466f', 'osm-66393180-fbda65609abaa99c',
+    'osm-1388415730-6698311fe5e7c9e2', 'osm-1388415730-5ce883bf713ff215',
+    'osm-20901570-9b64d19023da4db4', 'osm-18047380-aa91d5a16d30a405',
+  ]
+  const signed = p => p.first === 6 && p.last === 6
+  const targets = [
+    ['osm-20223010-fe01fa54505a6669', '21 September 2006', '21 settembre 2006', 'Capitan Uncino', 'Manfred Heyde', 'CC BY-SA 4.0', 1],
+    ['osm-20804300-8ce3c9e69bebc9af', '13 August 2007', '13 agosto 2007', 'Cà Bernardo', 'Michael Paraskevas', 'CC BY-SA 3.0', 2],
+  ]
+  for (const locale of ['en', 'it']) {
+    for (const id of controls) {
+      const walls = features.filter(p => signed(p) && p.tier === 'wall' && p.building_id === id)
+      assert.ok(walls.length, id)
+      for (const wall of walls) {
+        const html = featureCard('1997', 'ordinary-building', locale, wall)
+        assert.doesNotMatch(html, section, id)
+        if (held.includes(id)) {
+          assert.equal(wall.appearance_grade, 'D', id)
+          assert.doesNotMatch(html, /data-appearance-evidence/, id)
+        }
+      }
+    }
+    for (const [id, en, it, site, author, rights, wallCount] of targets) {
+      const parts = features.filter(p => p.building_id === id)
+      const walls = parts.filter(p => signed(p) && p.tier === 'wall')
+      assert.equal(walls.length, wallCount, id)
+      for (const wall of walls) {
+        for (const field of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
+          assert.equal(wall[field + '_grade'], 'D', field)
+        }
+        const html = featureCard('1997', 'ordinary-building', locale, wall)
+        const evidence = html.match(section)?.[0]
+        assert.ok(evidence)
+        const words = locale === 'it'
+          ? [it, 'B · Raffigurato', 'rettangolari', '17 settembre 1997 resta da verificare (grado D)']
+          : [en, 'B · Depicted', 'rectangular', '17 September 1997 remains unverified (grade D)']
+        for (const detail of [...words, site, author, rights]) assert.ok(evidence.includes(detail), detail)
+        assert.doesNotMatch(html, /data-appearance-evidence/)
+        assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, wall), section)
+        assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...wall, base: 1 }), section)
+        assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { building_id: id, tier: 'roof' }), section)
+      }
+      assert.ok(parts.some(p => signed(p) && p.tier === 'roof'))
+      assert.ok(parts.some(p => signed(p) && p.tier === 'ridge'))
+      for (const p of parts.filter(p => !walls.includes(p))) {
+        assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, p), section)
+      }
+    }
+  }
+})
+
 test('the shipped Giudecca walls draw one documented edge and two inferred ranges in Today', () => {
   const tile = { x: 35010, y: 23464, z: 16 }
   const features = [buildingTile(tile), buildingTile({ ...tile, x: tile.x - 1 })].flat()
