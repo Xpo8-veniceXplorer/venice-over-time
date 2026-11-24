@@ -348,6 +348,41 @@ const vitalbaHousingNote = {
   ],
 }
 
+const montorioReferenceRights = bi('Reference citation only. Reproduction rights unconfirmed.',
+  'Solo citazione bibliografica. Diritti di riproduzione da verificare.')
+const montorioHousingNote = {
+  title: bi('Corte de Ca’ Montorio', 'Corte de Ca’ Montorio'),
+  note: bi('Giuseppe Tassini reports that in 1514 Zuanantonio Montorio declared one principal dwelling and eight other houses in the Corte de Ca’ Montorio, in the Sant’Eufemia contrada of Giudecca. Later plans locate the named route east of the church, on the east bank of the Rio di Sant’Eufemia. The 1500 woodcut shows roofs in the area. The identity of individual Montorio houses and façades in that edition remains unresolved.',
+    'Giuseppe Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case nella Corte de Ca’ Montorio, nella contrada di Sant’Eufemia alla Giudecca. Le piante successive collocano la calle a est della chiesa, sulla riva orientale del rio di Sant’Eufemia. La xilografia del 1500 mostra alcuni tetti nella zona. Resta incerta l’identificazione delle singole case e facciate dei Montorio per questa edizione.'),
+  sources: [
+    {
+      title: bi('Giuseppe Tassini, p. 485', 'Giuseppe Tassini, p. 485'),
+      url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
+      rights: montorioReferenceRights,
+    },
+    {
+      title: evidenceSources.c1729.title,
+      url: evidenceSources.c1729.url,
+      rights: evidenceSources.c1729.rights,
+    },
+    {
+      title: bi('Paganuzzi, 1821 plan', 'Paganuzzi, pianta del 1821'),
+      url: 'https://www.conoscerevenezia.it/?p=39953',
+      rights: montorioReferenceRights,
+    },
+    {
+      title: bi('Giudecca e isole, Rettifica 1841 · ASVE_MA_001971', 'Giudecca e isole, Rettifica 1841 · ASVE_MA_001971'),
+      url: 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
+      rights: montorioReferenceRights,
+    },
+    {
+      title: evidenceSources['1500'].title,
+      url: evidenceSources['1500'].url,
+      rights: evidenceSources['1500'].rights,
+    },
+  ],
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
@@ -387,6 +422,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
+      ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
     }
   }))
 

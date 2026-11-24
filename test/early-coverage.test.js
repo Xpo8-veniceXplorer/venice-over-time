@@ -90,12 +90,22 @@ async function checkDownloads(origin, prefix) {
     .map(path => json(origin + prefix + path + '?download=1')))
   checkInventories(early, late, combined)
   const historicalRows = combined.rows.filter(row => row.historicalNote)
-  assert.deepEqual(historicalRows.map(({ areaId, eraId }) => [areaId, eraId]), [['san-polo', 'c1729']])
+  assert.deepEqual(historicalRows.map(({ areaId, eraId }) => [areaId, eraId]), [
+    ['san-polo', 'c1729'], ['giudecca', '1500'],
+  ])
   const { historicalNote } = historicalRows[0]
+  const { historicalNote: montorioNote } = historicalRows[1]
   assert.deepEqual(historicalNote.sources.map(source => source.url), [
     'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
     'https://doi.org/10.5281/zenodo.16761169',
     'https://www.loc.gov/item/2006629148/',
+  ])
+  assert.deepEqual(montorioNote.sources.map(source => source.url), [
+    'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
+    'https://www.loc.gov/item/2006629148/',
+    'https://www.conoscerevenezia.it/?p=39953',
+    'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
+    'https://www.clevelandart.org/art/1949.565',
   ])
   const reports = new Map()
   for (const [path, inventory, relativePrefix] of [
@@ -134,9 +144,18 @@ async function checkDownloads(origin, prefix) {
         assert.ok(card.includes(h(source.title[locale])))
       }
       assert.match(card, /EPFL\) · CC BY 4\.0/)
-      for (const eraId of ['1500', '1846']) {
-        assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)
+      const montorioPanel = reviewPanel(editionsById.get('1500'), places[0], places, '', locale)
+      const giudecca = montorioPanel.match(/<section><h4>Giudecca<\/h4>.*?<\/section>/s)?.[0]
+      const montorioCard = giudecca?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
+      assert.ok(montorioCard?.includes(`<summary>${h(montorioNote.title[locale])}</summary>`))
+      assert.ok(montorioCard.includes(`<p>${h(montorioNote.note[locale])}</p>`))
+      for (const source of montorioNote.sources) {
+        assert.ok(montorioCard.includes(`href="${h(source.url)}"`))
+        assert.ok(montorioCard.includes(h(source.title[locale])))
       }
+      assert.equal(montorioPanel.match(/data-historical-note/g)?.length, 1)
+      assert.equal(panel.match(/data-historical-note/g)?.length, 1)
+      assert.doesNotMatch(reviewPanel(editionsById.get('1846'), places[0], places, '', locale), /data-historical-note/)
       for (const [report, { eraId, note }] of reports) {
         const era = editions(locale).find(edition => edition.id === eraId)
         const markup = earlyEditionIds.includes(eraId)
