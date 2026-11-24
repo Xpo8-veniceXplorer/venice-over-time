@@ -32,7 +32,7 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cannaregio | 1,666 | 1,666 | 1,666 | 1,666 | 1,674 | 1,674 | 1,726 | 3,198 |
 | Castello | 1,038 | 1,039 | 1,043 | 1,043 | 1,071 | 1,070 | 1,251 | 3,332 |
-| Dorsoduro | 584 | 584 | 584 | 584 | 584 | 584 | 666 | 1,574 |
+| Dorsoduro | 584 | 583 | 584 | 584 | 584 | 584 | 666 | 1,574 |
 | San Marco | 782 | 797 | 808 | 808 | 808 | 808 | 813 | 2,097 |
 | San Polo | 317 | 315 | 317 | 317 | 317 | 317 | 320 | 950 |
 | Santa Croce | 604 | 604 | 604 | 604 | 616 | 616 | 732 | 1,343 |
@@ -40,9 +40,9 @@ These are counts of distinct ordinary IDs in each edition. Historical totals des
 | Outside mapped areas | 254 | 254 | 256 | 256 | 256 | 256 | 309 | 353 |
 | Cross-boundary, included above | 19 | 19 | 19 | 19 | 19 | 19 | 20 | 33 |
 
-The inventory contains 51,613 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 62 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
+The inventory contains 51,612 assigned ordinary feature–edition entries. It reports 56 open area–edition reviews, 15 distinct modeled principal forms across 64 site–edition reviews, and 62 distinct dated evidence records. Rialto’s pilot covers three editions and two modeled forms, and Accademia’s pilot covers eight editions and two modeled forms plus open-water states. The difficult cases each record three geometry IDs. Sacca Fisola has three dated evidence records and the Arsenale basin has two.
 
-The fixed draw `source-verification-8058ed684a30-1` covers 2,784 ordinary samples and 856 mandatory record appearances in 56 packets. The seven surveyed Today walls in Cannaregio, Castello and Giudecca have mandatory records. Removing the nine later theatre proxies reduces the ordinary San Marco samples from 41 to 40 in both 1500 and c. 1729. Today’s Dorsoduro packet adds the mapped Accademia boarding connections to its mandatory review. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
+The fixed draw `source-verification-8058ed684a30-1` covers 2,784 ordinary samples and 857 mandatory record appearances in 56 packets. Palazzo Balbi enters the mandatory set for c. 1729 in Dorsoduro. The seven surveyed Today walls in Cannaregio, Castello and Giudecca have mandatory records. Removing the nine later theatre proxies reduces the ordinary San Marco samples from 41 to 40 in both 1500 and c. 1729. Today’s Dorsoduro packet adds the mapped Accademia boarding connections to its mandatory review. The San Polo 1846 packet draws 30 of 317 ordinary IDs alongside seven mandatory records. All 56 review rows remain open. Specialist approval and the complete source and field review are pending. [Current draw](../public/reviews/building-draws.json) · [Ordinary audit findings](district-work/ordinary-audit-findings.md)
 
 ### Frozen release baseline
 

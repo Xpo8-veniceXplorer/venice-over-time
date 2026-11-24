@@ -6,6 +6,7 @@ import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json'
 import { domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
+import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
@@ -314,6 +315,13 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields, f.id === 'ponte-dell-accademia')
   }
+  if (f.id === balbiId) {
+    const heading = locale === 'it' ? 'Fronte sul Canal Grande e tetto' : 'Grand Canal façade and roof'
+    appearance = `<details data-appearance-evidence><summary>${h(heading)}</summary>
+      <dl class="attribute-grades">${balbiSurfaces.map(({ label, grade, note, sourceIds }) =>
+        `<div><dt>${h(label[locale])}</dt><dd><details><summary>${h(grade)} · ${h(t.grades[['A', 'B', 'C', 'D'].indexOf(grade)])}</summary>
+          <p>${h(note[locale])}</p><ul>${sourceLinks(sourceIds, locale)}</ul></details></dd></div>`).join('')}</dl></details>`
+  }
   if (hasGrandCanalMouthView(eraId, f.id)) {
     const { title, notes } = grandCanalMouthAppearance
     appearance += `<details data-appearance-evidence><summary>${h(title[locale])}</summary>
@@ -336,7 +344,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const inferred = attr === 'appearance' ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
-      const grade = inferred?.grade ?? (attr === 'height' && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
+      const grade = inferred?.grade ?? (attr === 'height' && f.id !== balbiId && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
@@ -383,6 +391,17 @@ export function areaReviewNotes(review, locale) {
   }).join('')
 }
 
+function balbiCoverageLinks(locale) {
+  const path = releasePath(locale === 'it' ? '/it/' : '/')
+  const params = new URLSearchParams({ era: 'c1729', view: '3d', cam: '12.32712,45.43494,18.00,60.0,349.0' })
+  const view = path + '?' + params
+  params.set('inspect', 'appearance')
+  params.set('building', balbiWallId)
+  const evidence = path + '?' + params
+  return `<p><a href="${h(view)}">${h(featureEvidence('c1729', balbiId).form[locale])}</a>
+    · <a href="${h(evidence)}">${h(words[locale].record)}</a></p>`
+}
+
 export function reviewPanel(era, place, places, inspection, locale) {
   const t = words[locale]
   const castelloInspector = era.id === '1500' ? castello1500Inspector : era.id === '1913' ? castello1913Inspector : null
@@ -402,6 +421,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
     ${featureCard(era.id, place.id, locale, { id: place.id })}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row =>
       `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
+        ${row.featureIds.includes(balbiId) ? balbiCoverageLinks(locale) : ''}
         ${row.areaId === paradisoHouse.area && era.id === paradisoHouse.edition
           ? `<p><a href="${h(paradisoLink(locale, true))}">${h(paradisoHouse.title[locale])}</a></p>` : ''}
         ${row.areaId === bovolo.district && era.id === bovolo.edition

@@ -77,7 +77,9 @@ def catalog(stream, boundaries):
     for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
         # The surveyed walls and photographed Dieci Savi chimney are mandatory in Today.
         reviewed_today = edition == 'today' and feature_id in today_mandatory_walls
-        if feature_id.startswith('atlas-transport-') or feature_id in modeled_volumes or feature_id in pier_ids or reviewed_today:
+        # Palazzo Balbi's c. 1729 record covers the underlying wall.
+        balbi_proxy = edition == 'c1729' and feature_id == 'osm-19269730-f84b955786ac1f67'
+        if feature_id.startswith('atlas-transport-') or feature_id in modeled_volumes or feature_id in pier_ids or reviewed_today or balbi_proxy:
             continue
         if owner is None:
             unassigned[edition].append(feature_id)
