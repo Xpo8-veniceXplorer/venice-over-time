@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "area": "dorsoduro",
+  "sources": {
+    "ughi-santa-marta-shore": {
+      "title": "Lodovico Ughi · Iconografica rappresentazione, c. 1729",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress. No known restrictions on publication.",
+      "rightsIt": "Library of Congress. Nessuna restrizione nota alla pubblicazione."
+    },
+    "epfl-santa-marta-shore-control": {
+      "title": "EPFL · Venice Napoleonic land register, 1808–09",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan.",
+      "rightsIt": "CC BY 4.0. Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso e Frédéric Kaplan."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [12.313634, 45.433097],
+          [12.314243, 45.433188],
+          [12.314851, 45.433305],
+          [12.315459, 45.433448]
+        ]
+      },
+      "properties": {
+        "id": "dorsoduro-santa-marta-shore-c1729",
+        "label": {
+          "en": "Santa Marta shore before Campo di Marte",
+          "it": "Riva di Santa Marta prima del Campo di Marte"
+        },
+        "note": {
+          "en": "Ughi’s plan of c. 1729 shows a stretch of the north-facing Santa Marta shore before the Campo di Marte reclamation. The engraving supplies the trace. The 1808–09 cadastre supplies registration controls and a later bank comparison. At three withheld checks the differences are 11.6–26.2 m. The trace lies beyond the fit controls, and the ends mark where tracing stopped along a continuing bank. Its continuation, the exact bank position and the perimeter of the later reclamation remain unresolved.",
+          "it": "La pianta di Ughi del 1729 circa mostra un tratto della riva settentrionale di Santa Marta prima dell’interramento per il Campo di Marte. Il tracciato deriva dall’incisione. Il catasto del 1808–09 fornisce punti di controllo per l’allineamento e una linea di riva di confronto più tarda. Nei tre punti esclusi dalla calibrazione gli scarti sono di 11,6–26,2 m. Il tratto si trova oltre i punti usati per l’allineamento e le estremità indicano dove si è interrotto il rilievo grafico lungo una riva che prosegue. Restano incerti il proseguimento, la posizione esatta della riva e il perimetro dell’interramento successivo."
+        },
+        "kind": "shoreline",
+        "first": 1,
+        "last": 1,
+        "height": 0,
+        "sourceIds": ["ughi-santa-marta-shore", "epfl-santa-marta-shore-control"],
+        "geometrySourceIds": ["ughi-santa-marta-shore"],
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        }
+      }
+    }
+  ]
+}

@@ -10,13 +10,13 @@ The fixed-camera plan calls for **394 images**. The city portion has 192 landmar
 
 ### Period tracing coverage
 
-The seven district layers contain 351 distinct tracings. A feature spanning multiple editions counts in each edition column, giving 369 appearances across the 56 rows. A single outline can represent a whole island or a single roof range. The measured extent report gives the area covered by each district’s tracings and the area still without any tracing. [Publication registry](../data/tracing-publication.json) · [Measured extents](../public/reviews/traced-extents.json)
+The seven district layers contain 352 distinct tracings. A feature spanning multiple editions counts in each edition column, giving 370 appearances across the 56 rows. A single outline can represent a whole island or a single roof range. The measured extent report gives the area covered by each district’s tracings and the area still without any tracing. [Publication registry](../data/tracing-publication.json) · [Measured extents](../public/reviews/traced-extents.json)
 
 | District | Distinct tracings | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cannaregio | 22 | 4 | 5 | 5 | 3 | 2 | 2 | 2 | 4 |
 | Castello | 65 | 6 | 7 | 10 | 5 | 13 | 12 | 4 | 8 |
-| Dorsoduro | 66 | 15 | 7 | 8 | 7 | 5 | 5 | 11 | 8 |
+| Dorsoduro | 67 | 15 | 8 | 8 | 7 | 5 | 5 | 11 | 8 |
 | San Marco | 43 | 9 | 9 | 10 | 7 | 6 | 6 | 4 | 5 |
 | San Polo | 84 | 4 | 20 | 15 | 8 | 5 | 7 | 8 | 17 |
 | Santa Croce | 30 | 2 | 5 | 2 | 3 | 2 | 2 | 8 | 6 |
