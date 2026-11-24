@@ -4,6 +4,7 @@ import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json'
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
+import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
@@ -112,6 +113,8 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const balbi = balbiEvidenceFor(eraId, id)
+  if (balbi) return balbi
   if (eraId === 'c1729' && id === marketRange.id) {
     const { label, grades, sourceIds, note, attributes } = marketRange
     const record = entry(id, 'san-polo', 'present', label,
@@ -330,6 +333,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
+    if (areaId === 'dorsoduro' && eraId === 'c1729') activeVolumes.push(balbiId)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
     if (areaId === 'castello' && eraId === sanLorenzo1500.edition) activeVolumes.push(sanLorenzo1500.id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []
