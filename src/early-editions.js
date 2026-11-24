@@ -125,11 +125,12 @@ function place(id, name, aliases, area, coordinate, coordinateSource, type, year
   }
 }
 
-const altinumChurch = citation('Calaon and Possenti · Excavations at Altino', 'Calaon e Possenti · Scavi ad Altino', 'https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/')
+const altinumChurch = citation('Calaon and Ferraris · Excavations at Altino', 'Calaon e Ferraris · Scavi ad Altino', 'https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/')
 const torcelloEarlyActivity = citation('Housley et al. · That Sinking Feeling', 'Housley et al. · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
-const torcelloInscription = citation('Locus Globus · Readings of the 639 inscription', 'Locus Globus · Letture dell’epigrafe del 639', 'https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello')
+const torcelloExcavations = citation('Calaon · Area 5000 and the early church', 'Calaon · Area 5000 e la prima basilica', 'https://iris.unive.it/handle/10278/43962')
 const torcelloCathedral = citation('Lorenzoni · Medieval monuments', 'Lorenzoni · Monumenti medievali', 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/')
 const ammianaExcavations = citation('Gelichi and Moine · Excavations at San Lorenzo di Ammiana', 'Gelichi e Moine · Scavi a San Lorenzo di Ammiana', 'https://iris.unive.it/handle/10278/40762')
+const ammianaReassessment = citation('Gelichi · Ammiana’s occupation sequence', 'Gelichi · La sequenza di frequentazione di Ammiana', 'https://iris.unive.it/handle/10278/3677671')
 const sparesera = citation('Cottica et al. · Excavations at Sparesera', 'Cottica et al. · Scavi a Sparesera', 'https://iris.unive.it/handle/10278/5101855')
 const desertPalisades = citation('Housley, Ammerman and McClennen · That Sinking Feeling', 'Housley, Ammerman e McClennen · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
 const desertChapel = citation('Friars Minor · History of San Francesco del Deserto', 'Frati Minori · Storia di San Francesco del Deserto', 'https://www.sanfrancescodeldeserto.it/storia.html')
@@ -145,11 +146,11 @@ export const earlyPlaces = [
       bi('The hall near Via Sant’Eliodoro uses the excavated dimensions of 30 × 20 m and an approximate center. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise to the ridge are estimates. The Campo Rialto marker gives an approximate location.',
         'L’aula presso via Sant’Eliodoro riprende le dimensioni di scavo di 30 × 20 m e ha una posizione approssimativa. Il tetto a due falde si ispira ad aule analoghe di Aquileia e Parenzo. La quota di gronda di 7 m e il dislivello di 3 m fino al colmo sono ipotetici. Il simbolo di Campo Rialto indica una posizione approssimativa.'), altinumChurch),
     observation(700, bi('Former episcopal church site', 'Sito dell’antica chiesa episcopale'),
-      bi('Excavators place the dismantling of the church by the mid-seventh century. A ground marker near Via Sant’Eliodoro indicates the approximate former site.',
-        'Gli scavi indicano che la chiesa fu smantellata entro la metà del VII secolo. Un simbolo a terra presso via Sant’Eliodoro ne indica la posizione approssimativa.'), altinumChurch),
+      bi('Excavators report wall-stripping trenches and propose that the church was dismantled in the first half of the seventh century. That dating partly relies on the disputed link with the 639 inscription. A marker near Via Sant’Eliodoro indicates the former site.',
+        'Gli scavatori segnalano fosse di spoliazione delle murature e propongono uno smantellamento della chiesa nella prima metà del VII secolo. La datazione si basa in parte sul collegamento discusso con l’epigrafe del 639. Un simbolo presso via Sant’Eliodoro indica il sito dell’antica aula.'), altinumChurch),
     observation(840, bi('Location of Altinum', 'Posizione di Altino'),
-      bi('The point locates Altinum. The atlas stops showing archaeological features here after the c. 700 edition.',
-        'Il punto indica Altino. Dopo l’edizione del 700 circa, l’atlante non mostra strutture archeologiche in questo sito.'), sources.altinum)),
+      bi('The point gives the geographic location of Altinum. The c. 700 marker shows where the former episcopal hall stood. The extent of later occupation at Altinum remains unresolved here.',
+        'Il punto indica la posizione geografica di Altino. Il simbolo del 700 circa indica dove sorgeva l’antica aula episcopale. L’estensione della successiva frequentazione di Altino resta qui incerta.'), sources.altinum)),
   place('torcello', 'Torcello', ['Torcèlo'], north, [12.4173, 45.4966], 'https://en.wikipedia.org/wiki/Torcello', 'site', 421,
     bi('Late Roman activity at Torcello', 'Frequentazione tardoromana a Torcello'),
     bi('Fifth-century walls and other finds attest to sparse activity near the later cathedral. The marker gives the approximate location of the finds. The excavated port quarter belongs to a later phase.',
@@ -157,9 +158,12 @@ export const earlyPlaces = [
     observation(540, bi('The early port quarter', 'Il primo quartiere portuale'),
       bi('The excavated bank, warehouse foundations and nearby timber houses document port activity. Excavators found about 3 m of the warehouse foundation and a plinth about 0.8 × 0.8 m. The displayed warehouse plan of 25 × 11 m is inferred.',
         'La sponda, le fondazioni del magazzino e le vicine case lignee rinvenute negli scavi documentano l’attività portuale. Sono emersi circa 3 m di fondazione e un plinto di circa 0,8 × 0,8 m. La pianta di 25 × 11 m del magazzino è ipotetica.'), sources.torcello),
-    observation(700, bi('Canal houses and the early episcopal site', 'Case sul canale e primo sito episcopale'),
-      bi('Timber houses along the canal followed the warehouse phase. The excavated baptistery dates to the late seventh or early eighth century. The church is proposed, and the attribution of the 639 inscription to Torcello remains disputed.',
-        'Le case lignee lungo il canale seguono la fase del magazzino. Il battistero rinvenuto negli scavi risale alla fine del VII o all’inizio dell’VIII secolo. La chiesa è ipotetica e l’attribuzione a Torcello dell’epigrafe del 639 resta discussa.'), torcelloInscription),
+    observation(700, bi('From warehouse to timber housing', 'Dal magazzino alle abitazioni lignee'),
+      bi('Postholes cut the stripped warehouse remains. Around 700 the date of this transition is uncertain, so the scene locates the quay and earliest housing evidence. Excavation places the early church and first baptistery in the late seventh or early eighth century. Their presence around 700 remains tentative. The attribution of the 639 inscription to Torcello remains disputed.',
+        'Le buche di palo tagliano i resti del magazzino spogliato. Intorno al 700 la data del passaggio è incerta. La scena localizza le testimonianze del molo e delle prime abitazioni. Gli scavi collocano la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta ipotetica. L’attribuzione a Torcello dell’epigrafe del 639 resta discussa.'), torcelloExcavations),
+    observation(840, bi('A canal house and the early episcopal site', 'Una casa sul canale e il primo sito episcopale'),
+      bi('One excavated house gives the narrow clay floor and hearth. The Italian excavation report dates it to the eighth–ninth centuries, and the English translation gives the seventh–ninth. The church floor and baptistery indicate the earlier episcopal phase. The floor attributed to 864–867 and the rebuilding begun in 1008 belong to later phases.',
+        'Una casa rinvenuta negli scavi fornisce il riferimento per lo stretto battuto d’argilla e il focolare. La relazione italiana la data all’VIII–IX secolo e la traduzione inglese al VII–IX. Il pavimento della chiesa e il battistero indicano la prima fase episcopale. Il pavimento attribuito al 864–867 e la ricostruzione avviata nel 1008 appartengono a fasi successive.'), torcelloExcavations),
     observation(1200, bi('The cathedral complex after 1008', 'Il complesso della cattedrale dopo il 1008'),
       bi('Orso Orseolo began rebuilding Santa Maria Assunta in 1008. The scene shows the cathedral complex with the baptistery, campanile and Santa Fosca. The outlines based on surviving buildings are approximate for the medieval period.',
         'Orso Orseolo avviò la ricostruzione di Santa Maria Assunta nel 1008. La scena mostra il complesso della cattedrale con il battistero, il campanile e Santa Fosca. Le sagome basate sugli edifici superstiti sono approssimative per il periodo medievale.'), torcelloCathedral)),
@@ -174,8 +178,11 @@ export const earlyPlaces = [
       bi('Sixth-century reclamation followed flooding. The marker indicates the site of this sequence on the islet. The extent of the filled ground around 540 remains uncertain.',
         'Nel VI secolo le inondazioni furono seguite da colmate. Il simbolo indica il sito di questa successione sull’isolotto. L’estensione delle colmate intorno al 540 resta incerta.'), ammianaExcavations),
     observation(700, bi('Early medieval burials', 'Sepolture altomedievali'),
-      bi('Burials followed the late antique occupation. Their broad dating covers the c. 700 and c. 840 editions. The marker locates the islet, and the layout of the burial ground remains uncertain.',
-        'Le sepolture seguirono l’occupazione tardoantica. L’ampio intervallo di datazione comprende le edizioni del 700 e dell’840 circa. Il simbolo indica l’isolotto e la disposizione delle sepolture resta incerta.'), ammianaExcavations),
+      bi('Burials followed late antique occupation. The date of individual graves around 700 remains unresolved. The marker locates the islet. Gelichi’s reassessment places the excavated church after 1000 and assigns the presumed fortification walls to later phases.',
+        'Le sepolture seguirono la frequentazione tardoantica. La datazione delle singole tombe intorno al 700 resta incerta. Il simbolo localizza l’isolotto. La rilettura di Gelichi colloca dopo il Mille la chiesa scavata e attribuisce a fasi più tarde le presunte murature difensive.'), ammianaReassessment),
+    observation(840, bi('Location of San Lorenzo di Ammiana', 'Posizione di San Lorenzo di Ammiana'),
+      bi('The 840 pact names the wider Ammiana settlement group. The point locates Motta di San Lorenzo. Gelichi reports a gap in known occupation levels between the funerary activity and the tenth century. The extent of activity around 840 remains unresolved.',
+        'Il patto dell’840 nomina il più ampio gruppo di insediamenti di Ammiana. Il punto localizza la Motta di San Lorenzo. Gelichi segnala una lacuna nei livelli di frequentazione noti tra l’uso funerario e il X secolo. L’entità della frequentazione intorno all’840 resta incerta.'), ammianaReassessment),
     observation(1200, bi('Benedictine nunnery site', 'Sito del monastero benedettino femminile'),
       bi('From 1185 the church belonged to a Benedictine nunnery. The ground marker indicates the site. The perimeter and height of the buildings remain uncertain.',
         'Dal 1185 la chiesa faceva parte di un monastero benedettino femminile. Il simbolo a terra ne indica il sito. Il perimetro e l’altezza degli edifici restano incerti.'), ammianaExcavations)),
@@ -247,6 +254,13 @@ const rivoalto421Gaps = ['area', 'sensitivity', 'outlines'].map(key =>
 const forti540 = earlyLandscapeSources.fortiOlivolo540
 const forti540Citation = { ...forti540, title: bi(forti540.title, forti540.title) }
 
+const northPhaseGaps = {
+  c700: bi('The Torcello markers locate evidence of successive phases. The warehouse-to-housing transition and the presence of the early church and baptistery around 700 remain uncertain. The Altinum marker locates the former episcopal hall and the Ammiana marker locates the islet with burials.',
+    'I simboli di Torcello localizzano testimonianze di fasi successive. Restano incerti il passaggio dal magazzino alle abitazioni e la presenza della prima chiesa e del battistero intorno al 700. Il simbolo di Altino localizza l’antica aula episcopale e quello di Ammiana l’isolotto con le sepolture.'),
+  c840: bi('Torcello shows one schematic canal house floor and hearth, the early church floor and the baptistery site. Ammiana and Altinum are geographic references. Exact shorelines and ground levels remain unresolved.',
+    'A Torcello sono rappresentati in modo schematico il battuto e il focolare di una casa sul canale, il pavimento della prima chiesa e il sito del battistero. Ammiana e Altino sono riferimenti geografici. Linee di riva e quote del terreno restano incerte.'),
+}
+
 const edge421Gap = bi(
   'The coast, inlets and western flats are schematic. The water scenarios show how the modelled terrain changes class. The position of older Metamauco remains unresolved. The Fusina piles and the Sant’Ilario chapel belong to later centuries.',
   'La costa, le bocche lagunari e le piane di marea occidentali sono schematiche. Gli scenari del livello del mare mostrano come cambia la classificazione del terreno ricostruito. L’ubicazione dell’antica Metamauco resta incerta. I pali di Fusina e la cappella di Sant’Ilario appartengono a secoli successivi.',
@@ -257,7 +271,8 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
     areaId, eraId, name: areas[areaId],
     gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
       : [eraId === '421' && areaId === edge ? edge421Gap
-        : eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit : areaGaps[areaId], accuracy],
+        : eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit
+        : (areaId === north && northPhaseGaps[eraId]) || areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations,
       ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : [])])],
     ...areaReview(areaId, eraId, undefined, true),

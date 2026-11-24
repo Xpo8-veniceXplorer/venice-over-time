@@ -1,0 +1,128 @@
+{
+  "area": "dorsoduro",
+  "edition": "c1346",
+  "reviewedRevision": "1a504a136020798455702e33f91ef4beeeae4a03",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas reviewer (Codex)",
+  "date": "2026-11-24",
+  "note": {
+    "en": "Two representative timber houses illustrate the San Gregorio parish at grade C. Documents support house types and a local tile supply. The parcels, individual roofs, canal banks and other district buildings still need dated spatial evidence.",
+    "it": "Due case lignee rappresentative illustrano la parrocchia di San Gregorio al grado C. I documenti attestano tipologie abitative e la disponibilità locale di tegole. Per le singole particelle, le coperture, le rive e gli altri edifici del sestiere occorrono ancora riscontri spaziali datati."
+  },
+  "originalAuditSHA256": "f2d012a8e2ab10444cdb419ef0ab89e51359cdf62ec3ddb24b552be4946b7673",
+  "originalAudit": {
+    "scope": {
+      "district": "dorsoduro",
+      "edition": "c1346",
+      "site": "medieval-dorsoduro",
+      "reviewDate": "2026-11-24",
+      "reviewer": "Independent atlas reviewer (Codex)",
+      "productionBase": "1a504a136020798455702e33f91ef4beeeae4a03"
+    },
+    "verdict": "approve-reviewed-patch-for-two-representative-volumes",
+    "districtSignOff": "open",
+    "patch": "dorsoduro-c1346-reviewed.patch",
+    "features": {
+      "medieval-san-gregorio-canal-house": {
+        "decision": "import-as-representative-volume",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "planM": [
+          7.5,
+          11
+        ],
+        "eavesM": 5.2,
+        "ridgeM": 6.9,
+        "detail": "The 1275 dimensions are an analogy for the model footprint."
+      },
+      "medieval-san-gregorio-low-house": {
+        "decision": "import-as-representative-volume",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "planM": [
+          6.5,
+          9
+        ],
+        "eavesM": 3.3,
+        "ridgeM": 4.8,
+        "detail": "The 1242 rentals supply context. The volume illustrates a single-storey type."
+      }
+    },
+    "appearance": {
+      "wall": {
+        "value": "timber",
+        "grade": "C",
+        "evidence": "Niero pp. 153–154 and the 1221 deed"
+      },
+      "roofCovering": {
+        "value": "clay-roof-tile",
+        "grade": "C",
+        "evidence": "Local tile supply and the 1197 and 1292 records"
+      },
+      "wallColour": {
+        "value": "#8a684b",
+        "grade": "C",
+        "evidence": "Illustrative atlas material palette"
+      },
+      "roofColour": {
+        "value": "#a6573c",
+        "grade": "C",
+        "evidence": "Illustrative atlas material palette"
+      },
+      "facade": "plain massing with no specific openings, trim or fittings"
+    },
+    "legacyReplacement": {
+      "id": "medieval-dorsoduro-late",
+      "decision": "omit-only-san-gregorio-schematic-component",
+      "componentIndex": 1,
+      "areaM2": 462.6,
+      "remainingComponents": 5,
+      "distanceToNewFootprintsM": [
+        34.33,
+        25.83
+      ],
+      "reason": "Replace one parish illustration with two explicit house types. The areas are spatially disjoint."
+    },
+    "holds": [
+      "Locate the 1275 act and independently place any identifiable historic parcel before parcel-level attribution.",
+      "Keep the historical bank and quay, ferry and lane, 1211 bridge, kilns, cloth-working yards and 1333 new rio documentary pending independent spatial evidence.",
+      "Audit the inherited Carità, Mendicoli, Zattere and Punta works before district sign-off.",
+      "Secure rights before including restricted facsimiles or plates.",
+      "Check applicability to any newer integration tree and verify the deployed build on physical devices."
+    ]
+  },
+  "sources": {
+    "med-dorigo": {
+      "title": "Wladimiro Dorigo, Le espressioni d’arte: gli edifici, Storia di Venezia (1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-modern-map": {
+      "title": "© OpenStreetMap contributors · Venice and lagoon extract",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "Open Database License 1.0. OpenMapTiles schema, OpenFreeMap planet 20261115_080022_pt extract. Modern positional reference for the schematic medieval geometry."
+    },
+    "med-niero-gregorio": {
+      "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 149–154, 197–199",
+      "url": "https://iris.unive.it/handle/10579/5624",
+      "rights": "Repository access. Citation and paraphrased deed facts only."
+    },
+    "med-paolino": {
+      "title": "Fra Paolino, Pianta di Venezia, Marc. Lat. Z. 399 (=1610), fol. 7r (1320s codex)",
+      "url": "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+      "rights": "Ministry catalogue locator. Manuscript facsimile rights are administered by the Marciana. No image reused."
+    }
+  }
+}

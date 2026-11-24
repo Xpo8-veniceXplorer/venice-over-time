@@ -30,10 +30,39 @@ export function earlyAltinumLandmarks(features) {
   }]
 }
 
+// The first edge runs inland from the canal front. The tile roof runs along it.
+/** @param {ReturnType<typeof earlySiteFeatures>['features']} features
+ * @returns {ReturnType<typeof earlyAltinumLandmarks>} */
+export function earlyDorsoduroRoofs(features) {
+  return features.flatMap(({ geometry, properties }) => {
+    const { id, height, roofRise, site } = properties
+    if (geometry.type !== 'Polygon' || site !== 'medieval-dorsoduro' || !(roofRise > 0)) return []
+    const [front, back, opposite, otherFront] = geometry.coordinates[0].map(
+      ([lng, lat]) => maplibregl.MercatorCoordinate.fromLngLat([lng, lat]))
+    const centre = new maplibregl.MercatorCoordinate((front.x + opposite.x) / 2, (front.y + opposite.y) / 2, 0)
+    const scale = centre.meterInMercatorCoordinateUnits()
+    const width = Math.hypot(otherFront.x - front.x, otherFront.y - front.y) / scale
+    const depth = Math.hypot(back.x - front.x, back.y - front.y) / scale
+    const bearing = Math.atan2(otherFront.y - front.y, otherFront.x - front.x) * 180 / Math.PI
+    return [{
+      id,
+      coordinate: centre.toLngLat().toArray(),
+      bearing,
+      pickable: true,
+      build(overview) {
+        const geometry = new LandmarkGeometry(overview)
+        geometry.gable(0, 0, height, width, depth, roofRise, 'wood', 'roof')
+        return geometry.finish('Inferred San Gregorio tile roof')
+      },
+    }]
+  })
+}
+
 export function createEngravingLayer({ eraId, grade, reading }) {
   const { features } = earlySiteFeatures(eraId, reading)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
-  const landmarks = [...earlyDucalLandmarks(eraId, reading), ...earlyAltinumLandmarks(features)]
+  const dorsoduroRoofs = earlyDorsoduroRoofs(features)
+  const landmarks = [...earlyDucalLandmarks(eraId, reading), ...earlyAltinumLandmarks(features), ...dorsoduroRoofs]
   return engraveLandmarks(landmarks, grades ? id => grades.get(id) ?? 'D' : undefined, eraId)
 }

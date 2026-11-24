@@ -116,19 +116,20 @@ test('the northern place notes follow the evidence available in each edition', (
     altinum: [
       [/under construction.*Ground elevations.*remain uncertain at all eight sites/, /in costruzione.*quote del suolo.*incerte in tutti e otto i siti/],
       [/30 × 20 m/, /30 × 20 m/],
-      [/dismantling/, /smantellata/], [/after the c\. 700 edition/, /Dopo l’edizione del 700 circa/],
+      [/dismantled.*first half of the seventh century/, /smantellamento.*prima metà del VII secolo/],
+      [/geographic location of Altinum/, /posizione geografica di Altino/],
     ],
     torcello: [
       [/Fifth-century walls.*near the later cathedral/, /Muri del V secolo.*presso la futura cattedrale/],
       [/25 × 11 m is inferred/, /25 × 11 m del magazzino è ipotetica/],
       [/639 inscription to Torcello remains disputed/, /epigrafe del 639 resta discussa/],
-      [/639 inscription to Torcello remains disputed/, /epigrafe del 639 resta discussa/],
+      [/narrow clay floor.*864–867/, /stretto battuto d’argilla.*864–867/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
     ],
     ammiana: [
       [/interpreted as a villa/, /interpretata come villa/], [/reclamation followed flooding/, /inondazioni furono seguite da colmate/],
-      [/Burials/, /sepolture/], [/Burials/, /sepolture/],
+      [/Burials/, /sepolture/], [/840 pact.*gap in known occupation/, /patto dell’840.*lacuna nei livelli di frequentazione/],
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
     ],

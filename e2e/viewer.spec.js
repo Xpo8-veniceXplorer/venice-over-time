@@ -264,7 +264,8 @@ test('the Italian index preserves historic places, dates, and sources without Ja
     await expect(torcello.locator('section h3')).toHaveText([
       '421 · Frequentazione tardoromana a Torcello',
       '540 · Il primo quartiere portuale',
-      '700 · Case sul canale e primo sito episcopale',
+      '700 · Dal magazzino alle abitazioni lignee',
+      '840 · Una casa sul canale e il primo sito episcopale',
       '1200 · Il complesso della cattedrale dopo il 1008',
     ])
     await expect(torcello.locator('section a').first()).toHaveAttribute(

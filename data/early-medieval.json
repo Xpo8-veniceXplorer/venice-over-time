@@ -25,6 +25,11 @@
       "url": "https://iris.unive.it/handle/10579/5624",
       "rights": "Open repository record. Citation only."
     },
+    "med-niero-gregorio": {
+      "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 149–154, 197–199",
+      "url": "https://iris.unive.it/handle/10579/5624",
+      "rights": "Repository access. Citation and paraphrased deed facts only."
+    },
     "med-rialto": {
       "title": "Giovanni Malgarotto, Il Ponte di Rialto, quoting the chronicle attributed to Tiepolo on the 1255 rebuild",
       "url": "https://www.conoscerevenezia.it/?p=22584",
@@ -1893,9 +1898,6 @@
             [[12.329231, 45.430838], [12.328826, 45.430798], [12.328849, 45.430682], [12.329254, 45.430722], [12.329231, 45.430838]]
           ],
           [
-            [[12.334471, 45.430826], [12.334449, 45.430951], [12.334029, 45.430914], [12.334051, 45.430789], [12.334471, 45.430826]]
-          ],
-          [
             [[12.328701, 45.430892], [12.32875, 45.431041], [12.328339, 45.431108], [12.32829, 45.430959], [12.328701, 45.430892]]
           ],
           [
@@ -1920,6 +1922,132 @@
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-dorsoduro",
         "material": "brick"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.333488,
+              45.4309417
+            ],
+            [
+              12.3335002,
+              45.4308431
+            ],
+            [
+              12.3335959,
+              45.430849
+            ],
+            [
+              12.3335836,
+              45.4309476
+            ],
+            [
+              12.333488,
+              45.4309417
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "medieval-san-gregorio-canal-house",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "block",
+        "height": 5.2,
+        "roofRise": 1.7,
+        "label": {
+          "en": "Representative timber house at San Gregorio",
+          "it": "Casa tipo in legno a San Gregorio"
+        },
+        "note": {
+          "en": "Houses fronted the Grand Canal in this parish by 1093. A dispute from 1275 gives a local house’s dimensions as about 7.5 by 11 metres. Those dimensions set the scale of this example. Its position inland of the modelled canal, two storeys, timber walls and tiled gable are inferred for c. 1346. The historic parcel and bank remain unlocated.",
+          "it": "In questa contrada sono documentate case affacciate sul Canal Grande già nel 1093. Da una lite del 1275 si ricavano le misure di una casa della contrada, circa 7,5 per 11 metri. Queste misure danno la scala all’esempio. Posizione arretrata rispetto al canale del modello, due piani, pareti in legno e tetto a due falde con coppi sono ipotesi per il 1346 circa. L’ubicazione del lotto e il tracciato della riva storica restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "med-niero-gregorio",
+          "med-dorigo",
+          "med-paolino",
+          "med-modern-map"
+        ],
+        "site": "medieval-dorsoduro",
+        "material": "timber"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3336091,
+              45.4309492
+            ],
+            [
+              12.3336192,
+              45.4308685
+            ],
+            [
+              12.3337021,
+              45.4308736
+            ],
+            [
+              12.333692,
+              45.4309543
+            ],
+            [
+              12.3336091,
+              45.4309492
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "medieval-san-gregorio-low-house",
+        "eras": [
+          "c1346"
+        ],
+        "kind": "block",
+        "height": 3.3,
+        "roofRise": 1.5,
+        "label": {
+          "en": "Representative low dwelling at San Gregorio",
+          "it": "Abitazione tipo a un piano a San Gregorio"
+        },
+        "note": {
+          "en": "A 1242 record mentions the monastery’s rental houses on the way to the ferry. Both single-storey and upper-floor dwellings are documented house types. This c. 1346 example illustrates the low type. Its position inland of the modelled canal, dimensions, timber walls and tiled gable are inferred. The historic parcel, lane and ferry landing remain unlocated.",
+          "it": "Un atto del 1242 menziona le case d’affitto del monastero lungo la via per il traghetto. Sono documentati sia il tipo a un piano sia quello con un piano superiore. L’esempio del 1346 circa illustra il tipo basso. Posizione arretrata rispetto al canale del modello, dimensioni, pareti in legno e tetto a due falde con coppi sono ipotesi. L’ubicazione del lotto, il tracciato della via e il punto d’approdo restano incerti."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "med-niero-gregorio",
+          "med-dorigo",
+          "med-paolino",
+          "med-modern-map"
+        ],
+        "site": "medieval-dorsoduro",
+        "material": "timber"
       }
     },
     {
