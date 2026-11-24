@@ -54,9 +54,11 @@ def catalog(stream, boundaries):
     inventories = {edition: {area: [] for area in boundaries} for edition in EDITIONS}
     unassigned = {edition: [] for edition in EDITIONS}
     shared = {edition: {} for edition in EDITIONS}
-    market = json.loads((ROOT / 'data/district-work/san-polo-market-1886-1913.json').read_text())
     pier_ids = json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text())
-    market_volumes = {item['properties']['id'] for item in market['features'] if item['properties']['height'] > 0}
+    modeled_volumes = set()
+    for file in ('san-polo-market-1886-1913.json', 'castello-c1886-arsenale.json'):
+        packet = json.loads((ROOT / 'data' / 'district-work' / file).read_text())
+        modeled_volumes.update(item['properties']['id'] for item in packet['features'] if item['properties']['height'] > 0)
     junghans = json.loads((ROOT / 'data/district-work/giudecca-today-junghans.json').read_text())
     capuzzine = json.loads((ROOT / 'data/district-work/cannaregio-today-capuzzine.json').read_text())
     castello = json.loads((ROOT / 'data/castello-today-ctrn.json').read_text())
@@ -71,7 +73,7 @@ def catalog(stream, boundaries):
     for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
         # The surveyed walls and photographed Dieci Savi chimney are mandatory in Today.
         reviewed_today = edition == 'today' and feature_id in today_mandatory_walls
-        if feature_id.startswith('atlas-transport-') or feature_id in market_volumes or feature_id in pier_ids or reviewed_today:
+        if feature_id.startswith('atlas-transport-') or feature_id in modeled_volumes or feature_id in pier_ids or reviewed_today:
             continue
         if owner is None:
             unassigned[edition].append(feature_id)

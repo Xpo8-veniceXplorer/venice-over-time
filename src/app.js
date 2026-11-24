@@ -336,6 +336,8 @@ async function renderMap() {
           const recordId = properties.building_id || properties.id
           if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
             return showTrace({ id: recordId, area: 'san-polo' }, opener)
+          if (layer === 'city-buildings' && recordId === 'castello-arsenale-corderie-c1886')
+            return showTrace({ id: recordId, area: 'castello' }, opener)
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
           $('dialog-content').innerHTML = layer === 'cadastre-fill'

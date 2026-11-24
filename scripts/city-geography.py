@@ -158,15 +158,31 @@ surface('arsenale-basin-divider', 'land', 0, 3, polygon([
     (51.43, 36.7), (51.59, 37.04), (54.34, 36.4), (56.74, 35.67),
     (56.43, 35.39), (54.22, 35.94), (52.5, 36.37),
 ]))
-# Extend the pre-dock water into the lagoon around the later Piemonte headland.
-# Ughi, the 1846 plan and Ettling show water beyond the old Arsenale enclosure.
-# The outer vertices sit in modern water so the mask removes the surviving strip.
-surface('arsenale-before-dry-docks', 'water', 0, 3, polygon([
+# Close the water revision offshore, with the western end on the existing
+# enclosure edge. The southwest return meets the lagoon above San Pietro.
+# The 1500 woodcut establishes the relationship between the enclosure and the
+# lagoon. Use Ughi's later bank as a schematic guide for its placement.
+pre_dock_offshore = [
     (55.4, 38.06), (55.71, 38.61), (56.968, 38.86), (56.968, 39.16),
     (59.0, 40.4), (62.53, 41.13), (63.49, 39.86), (63.49, 37.94),
-    (62, 37.76), (62, 37.1),
-    (59.97, 36.95), (58.8, 37.08), (58.31, 37.06),
-]), True)
+    (63.0, 36.7), (61.2, 35.98),
+]
+# Ughi, registered z16 tiles. Combatti, Castello's reviewed pre-dock trace.
+# Ettling corroborates the pre-works arrangement with a less certain fit.
+ughi_bank = [
+    (59.04, 35.548), (57.945, 36.376), (58.589, 36.993), (57.302, 37.309),
+]
+combatti_bank = [
+    (59.265, 35.768), (58.902, 36.216), (58.225, 36.692),
+    (58.635, 37.253), (57.56, 37.480),
+]
+for name, edition, bank in [
+    ('arsenale-before-dry-docks', 0, ughi_bank),
+    ('arsenale-before-dry-docks-c1729', 1, ughi_bank),
+    ('arsenale-before-dry-docks-1846', 2, combatti_bank),
+    ('arsenale-before-dry-docks-c1863', 3, combatti_bank),
+]:
+    surface(name, 'water', edition, edition, polygon([*pre_dock_offshore, *bank, (56.5, 37.682)]), True)
 surface('arsenale-darsena-channels', 'water', 0, 3,
         line([(51.37, 36.8), (51.75, 36.23), (51.67, 36.13)]).buffer(5))
 
@@ -801,6 +817,51 @@ def omit_giudecca_1846_stock(ids):
         raise ValueError(f'Expected 1846 Giudecca walls missing: {set(ids) - seen}')
 
 
+def castello_c1886():
+    packet = json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())
+    ropewalk, = (item for item in packet['features'] if item['properties']['disposition'] == 'normal')
+    evidence = ropewalk['properties']
+    edition = evidence['first']
+    footprint = project(shape(ropewalk['geometry']))
+    # Allow for vector tile simplification at the shared edge.
+    clearance = footprint.buffer(0.35)
+    # OSM way 138803198 v8 matches the 1977 Palasport proxy in the pinned extract.
+    palasport = 'osm-20716090-ef67fe18889dc4ab'
+    overlapping_stock = {'osm-20716090-14625f663856f23b', 'osm-20716090-87554dd1f3c183a7'}
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if identifier == palasport:
+            # The sports hall opened in 1977. The 1913 ordinary review omits the
+            # remaining historical proxy and records the reason in its report.
+            if props['last'] >= 5:
+                revised.append(dict(item, properties=dict(props, first=max(props['first'], 5))))
+            continue
+        if identifier not in overlapping_stock or not props['first'] <= edition <= props['last']:
+            revised.append(item)
+            continue
+        geometry = project(shape(item['geometry']))
+        if not clearance.intersects(geometry):
+            revised.append(item)
+            continue
+        if props['first'] < edition:
+            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+        for part in features(make_valid(geometry).difference(clearance), 'Polygon'):
+            clipped = feature(part, coordinate_decimals=8, **dict(props, first=edition, last=edition))
+            if props['tier'] == 'wall':
+                clipped['roof_outline'] = item.get('roof_outline', item['geometry'])
+            revised.append(clipped)
+        if props['last'] > edition:
+            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+    buildings[:] = revised
+    building(edition, edition, footprint, evidence['height'], 3, evidence['id'],
+             footprint.representative_point(), wall_decimals=8, height_grade=evidence['grades']['height'],
+             roof_grade=evidence['grades']['roof'], height_source='castello-c1886-biennale-arsenale')
+
+
+
+
 def transport():
     connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
     # OSM supplies the alignments. Buffer the centrelines for a schematic
@@ -855,6 +916,7 @@ if __name__ == '__main__':
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
     bake_base_water(project, geographic, features)
     pensieri_street()
+    castello_c1886()
     giudecca_1846 = json.loads((ROOT / 'data/district-work/giudecca-1846-scene.json').read_text())
     periods.extend(giudecca_1846['features'])
     persist(OUT / 'revisions.geojson', periods)

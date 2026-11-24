@@ -10,6 +10,28 @@
     "it": "I muri e i tetti generati sono schematici. Ciascun grado indica i riscontri disponibili per il singolo attributo in questa edizione."
   },
   "sources": {
+    "osm-way-138803198-v8": {
+      "url": "https://www.openstreetmap.org/way/138803198/history/8",
+      "title": {
+        "en": "OpenStreetMap way 138803198, version 8",
+        "it": "OpenStreetMap, elemento 138803198, versione 8"
+      },
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0.",
+        "it": "© Contributori di OpenStreetMap, ODbL 1.0."
+      }
+    },
+    "castello-reyer-palasport": {
+      "url": "https://www.reyer.it/storia/",
+      "title": {
+        "en": "Reyer Venezia, history of the Palasport Gianquinto",
+        "it": "Reyer Venezia, storia del Palasport Gianquinto"
+      },
+      "rights": {
+        "en": "Chronology citation.",
+        "it": "Citazione per la cronologia."
+      }
+    },
     "today": {
       "url": "https://www.openstreetmap.org/copyright",
       "title": {
@@ -425,7 +447,6 @@
         "osm-20716090-e6a9746b489478c7",
         "osm-20716090-e8695b285a08cebc",
         "osm-20716090-e8c9080782e40c98",
-        "osm-20716090-ef67fe18889dc4ab",
         "osm-20716090-efebd6483157eb08",
         "osm-20716090-f004040b8edeef5e",
         "osm-20716090-f0e90c81fb673939",
@@ -1500,6 +1521,27 @@
     }
   },
   "omissions": {
+    "osm-20716090-ef67fe18889dc4ab": {
+      "way": 138803198,
+      "version": 8,
+      "name": {
+        "en": "Palasport Gianquinto",
+        "it": "Palasport Gianquinto"
+      },
+      "date": 1977,
+      "note": {
+        "en": "Reyer dates the sports hall to 1977. The modern outline covers about 98% of the inherited wall. The building fabric on this site in 1913 remains unresolved.",
+        "it": "Reyer data il palazzetto al 1977. La sagoma moderna copre circa il 98% del muro ereditato. L’edificato del sito nel 1913 resta da verificare."
+      },
+      "sourceIds": [
+        "osm-way-138803198-v8",
+        "castello-reyer-palasport"
+      ],
+      "match": {
+        "id": "osm-20716090-ef67fe18889dc4ab",
+        "wallCoverage": 0.9789
+      }
+    },
     "osm-19222710-6063f4898fab2e71": {
       "way": 138800546,
       "version": 8,

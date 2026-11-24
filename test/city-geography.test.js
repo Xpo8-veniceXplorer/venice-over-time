@@ -65,18 +65,23 @@ test('early lagoon masks extend across the western ends of the reclaimed islands
   }
 })
 
-test('the pre-dock Arsenale editions replace the Piemonte remnant with water', () => {
+test('the pre-dock Arsenale editions show open lagoon at the later dock mouths', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
-  const water = features.find(({ properties }) => properties.id === 'arsenale-before-dry-docks')
-  assert.deepEqual(water.properties, { id: 'arsenale-before-dry-docks', kind: 'water', first: 0, last: 3 })
-  const ring = water.geometry.coordinates[0]
-  // West shoulder, outer tip, east bank and the surviving part of the modern dock slot.
-  for (const point of [[12.358, 45.4392], [12.3625, 45.4404], [12.3629, 45.4386], [12.3622, 45.4385]]) {
-    assert.ok(insideRing(point, ring), String(point))
-  }
-  // Retain the older enclosure and the opposite lagoon bank.
-  for (const point of [[12.3565, 45.4374], [12.356, 45.4405]]) {
-    assert.ok(!insideRing(point, ring), String(point))
+  for (const [edition, suffix] of ['', '-c1729', '-1846', '-c1863'].entries()) {
+    const id = 'arsenale-before-dry-docks' + suffix
+    const water = features.find(({ properties }) => properties.id === id)
+    assert.deepEqual(water.properties, { id, kind: 'water', first: edition, last: edition })
+    const ring = water.geometry.coordinates[0]
+    for (const point of [
+      [12.358, 45.4392], [12.3625, 45.4404], [12.3629, 45.4386],
+      [12.3618, 45.4392], [12.3622, 45.43803], [12.3595, 45.43694],
+    ]) {
+      assert.ok(insideRing(point, ring), `${id}: ${point}`)
+    }
+    // The neighboring Arsenale enclosure and San Pietro island stay clear.
+    for (const point of [[12.3557, 45.43768], [12.356, 45.4405], [12.3605, 45.43465]]) {
+      assert.ok(!insideRing(point, ring), `${id}: ${point}`)
+    }
   }
 
   const tilePath = new URL('../public/city/tiles/16/35018/23461.pbf', import.meta.url)
