@@ -141,6 +141,15 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 1, 18, 7],
         },
       },
+      ...(id === '1846' && !cadastre && !tracings ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([
+        {
+          id: 'city-filled-streets',
+          type: 'fill',
+          source: 'revisions',
+          filter: ['all', surfaces, ['==', ['get', 'kind'], 'street-fill']],
+          paint: { 'fill-color': '#c9c0af' },
+        },
+      ]) : []),
       // Keep the existing city surfaces visible through the clipped rectangle.
       {
         id: 'lagoon-context',

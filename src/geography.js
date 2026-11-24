@@ -189,7 +189,7 @@ export function mountMap(
         if (landmark) return onInspect('city-landmark', { id: landmark })
       }
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
-      const normalLayers = ['city-buildings', 'city-fire-damaged-footprint',
+      const normalLayers = ['city-buildings', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-shorelines', 'district-volumes', 'district-surfaces']

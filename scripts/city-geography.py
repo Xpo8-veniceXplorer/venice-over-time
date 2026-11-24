@@ -639,6 +639,36 @@ def extract_buildings(extract):
     fenice_fire()
 
 
+def pensieri_street():
+    packet = ROOT / 'data' / 'district-work' / 'santa-croce-pensieri-1846.geojson'
+    street = json.loads(packet.read_text())
+    periods.append(street)
+    outline = shape(street['geometry'])
+    edition = street['properties']['first']
+    proxy = 'osm-20804300-8ce3c9e69bebc9af'
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] != proxy or not props['first'] <= edition <= props['last']:
+            revised.append(item)
+            continue
+        geometry = make_valid(shape(item['geometry']))
+        if geometry.intersection(outline).area == 0:
+            revised.append(item)
+            continue
+        if props['first'] < edition:
+            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+        for part in features(geometry.difference(outline), 'Polygon'):
+            clipped = dict(item, geometry=mapping(part), properties=dict(props, first=edition, last=edition))
+            if props['tier'] == 'wall':
+                # Trim the mesh at the street without refitting the schematic roof planes.
+                clipped['roof_outline'] = item.get('roof_outline', item['geometry'])
+            revised.append(clipped)
+        if props['last'] > edition:
+            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+    buildings[:] = revised
+
+
 def transport():
     connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
     # OSM supplies the alignments. Buffer the centrelines for a schematic
@@ -691,6 +721,7 @@ if __name__ == '__main__':
         building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
     bake_base_water(project, geographic, features)
+    pensieri_street()
     persist(OUT / 'revisions.geojson', periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},

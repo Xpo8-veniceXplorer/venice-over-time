@@ -1,6 +1,7 @@
 import accademiaConnections from '../data/accademia-platform-connections.json' with { type: 'json' }
 import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
+import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 
@@ -75,6 +76,24 @@ addReference('giorgio-teatro-verde-osm', 'Teatro Verde', 'OpenStreetMap · way 8
     limits: bi('Modern outline used to identify the theatre footprint. Its construction date comes from the island history.', 'La sagoma moderna identifica il teatro. La data di costruzione è tratta dalla storia dell’isola.'),
   })
 
+const pensieriGeometry = addReference('pensieri-1808', 'Catasto napoleonico · Rio Terà dei Pensieri',
+  cadastre1808.credit, cadastre1808.doi, {
+    acquisition: 'inspected',
+    rights: bi(`${cadastre1808.credit} · CC BY 4.0 · adapted outline`, `${cadastre1808.credit} · CC BY 4.0 · sagoma adattata`),
+  })
+const pensieriSurvey = addReference('combatti-pensieri-1846', 'Combatti · Nuova planimetria di Venezia', 'Bibliothèque nationale de France',
+  'https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f2', {
+    acquisition: 'inspected',
+    depiction: bi('1846 field survey, canvas 2', 'Rilievo sul luogo del 1846, tavola digitale 2'),
+  })
+const pensieriHistory = addReference('pensieri-fill-history', 'Rio terà dei Pensieri', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=38423', { acquisition: 'inspected' })
+const pensieriFill = datedEvent('pensieri-fill', 1846, 1846,
+  'Street shown by the 1846 survey', 'Strada documentata dal rilievo del 1846', bi(
+    'Combatti depicts the filled canal as a continuous street. Conoscere Venezia reports that it was filled in 1845. The exact date of the works remains unverified.',
+    'Combatti raffigura il rio interrato come una strada continua. Conoscere Venezia indica il 1845 come anno dell’interramento. La data esatta dei lavori resta da verificare.'),
+  [pensieriSurvey, pensieriHistory], 'period-depiction')
+
 const leonardo = datedEvent('leonardo-fill', 1818, 1818, 'Rio di San Leonardo filled', 'Interramento del Rio di San Leonardo',
   bi('The local history dates the fill to 1818. Ughi depicts the channel before the fill.', 'La storia locale data l’interramento al 1818. Ughi documenta il canale prima dell’interramento.'), ['c1729', 's-leonardo-history'])
 const railway = datedEvent('lagoon-railway-bridge', 1846, 1846, 'Railway crosses the lagoon', 'La ferrovia attraversa la laguna',
@@ -140,6 +159,31 @@ export const revisions = {
         'The present wooden footways connect the Dorsoduro quay with both boarding platforms. The deck follows mapped centrelines with an estimated width and no measured elevation. The installation date and 1997 layout remain unresolved.',
         'I passaggi pedonali in legno collegano oggi la riva di Dorsoduro ai due approdi. Il piano di calpestio segue gli assi cartografati con larghezza stimata e quota non rilevata. Restano da verificare la data di posa e la disposizione nel 1997.')),
     grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
+  },
+  'santa-croce-rio-tera-dei-pensieri-fill-1846': {
+    ...revision('santa-croce', 2, 2, 'Rio Terà dei Pensieri · Filled canal', 'Rio Terà dei Pensieri · Rio interrato',
+      [pensieriGeometry, pensieriSurvey], [pensieriFill], bi(
+        'The 1846 survey shows a street on the filled canal. This flat outline follows the 1808 channel and crossing. Paving, street level and the exact limits of the old mouth remain uncertain.',
+        'Il rilievo del 1846 mostra una strada sul rio interrato. La sagoma piana segue il rio e l’attraversamento del 1808. Pavimentazione, quota stradale e limiti esatti dell’antica foce restano incerti.')),
+    grades: { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' },
+    attributes: {
+      position: { grade: 'C', sourceIds: [pensieriGeometry, pensieriSurvey], note: bi(
+        'Combatti locates the filled corridor along the former canal.',
+        'Combatti localizza il tratto interrato lungo l’antico rio.') },
+      footprint: { grade: 'C', sourceIds: [pensieriGeometry], note: bi(
+        'The two 1808 water reaches and their crossing form the approximate outline. The banks at both ends remain uncertain.',
+        'I due tratti d’acqua del 1808 e il loro attraversamento formano la sagoma approssimativa. Le rive alle due estremità restano incerte.') },
+      height: { grade: 'D', sourceIds: [], note: bi(
+        'The surface is flat in the model. The historical street level is unknown.',
+        'Nel modello la superficie è piana. La quota storica della strada è sconosciuta.') },
+      roof: { grade: 'D', sourceIds: [], note: bi(
+        'The open street has no modeled roof.',
+        'La strada è all’aperto e il modello non prevede coperture.') },
+      appearance: { grade: 'B', sourceIds: [pensieriSurvey], note: bi(
+        'The depiction supports the street class. The paving and its finish remain unknown.',
+        'La pianta documenta la presenza della strada. Pavimentazione e finitura restano sconosciute.') },
+      date: { grade: 'B', sourceIds: [pensieriSurvey, pensieriHistory], note: pensieriFill.note },
+    },
   },
   'western-lagoon-before-port': revision('santa-croce', 0, 3, 'Western lagoon before the port', 'Laguna occidentale prima del porto', ['1846', 'c1863', 'c1886'], western),
   'pedestrian-terminal-before-road': revision('santa-croce', 0, 5, 'Water before the present road terminus', 'Acqua prima dell’attuale terminal stradale', ['1913', '1997'], [], bi('The shape compares earlier maps with the late-century extent. Establish the intervening works chronology.', 'La forma confronta le piante precedenti con l’estensione di fine secolo. Accertare la cronologia dei lavori intermedi.')),
