@@ -232,7 +232,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const hex = appearance?.colour?.value ?? ''
     const colour = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) && appearance.colour.sourceIds?.length
       ? new Color(hex) : fallback
-    const trim = Number(!block && appearance?.trim?.value === 'istrian-stone' &&
+    const trim = Number(!block && !matched && appearance?.trim?.value === 'istrian-stone' &&
       ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
     // Choose a single entrance only when the uncut footprint and the
     // surroundings of all its edges can be compared.
