@@ -289,6 +289,11 @@ export const productionAreas = {
 }
 
 const datedCoverageGaps = {
+  'castello/c1729': {
+    note: bi('Ughi shows a working waterfront along today’s Riva dei Sette Martiri. Carlevarijs depicts San Nicolò di Castello and neighbouring fronts in 1703. The exact bank, former church and shipyard footprints, eaves, roofs and colours remain unresolved. The ordinary volumes are provisional.',
+      'Ughi mostra una riva di lavoro lungo l’odierna Riva dei Sette Martiri. Nel 1703 Carlevarijs raffigura San Nicolò di Castello e gli edifici adiacenti. Restano da verificare il tracciato della riva, le sagome della chiesa scomparsa e degli squeri, le gronde, le coperture e i colori. I volumi dell’edilizia comune sono provvisori.'),
+    sources: ['c1729', 'castello-carlevarijs-san-nicolo', 'cadastre-1808'],
+  },
   'cannaregio/today': {
     note: bi('Near Capuzzine, the survey polygons for CTRN 2829697 and 2829702 cross the mapped centerline of Calle Squero. Their alignment and whether the mapped outlines represent walls at ground level or overhangs remain uncertain. The atlas retains the existing massing there.',
       'Presso le Capuzzine, le sagome CTRN 2829697 e 2829702 attraversano l’asse cartografato di Calle Squero. Restano incerti l’allineamento e la distinzione tra muri a terra e aggetti. In quel tratto l’atlante conserva i volumi esistenti.'),
