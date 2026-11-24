@@ -1,6 +1,6 @@
 import { areaReview } from './area-review.js'
 import { copy } from './copy.js'
-import { earlyLandscapeSources, rivoalto540Limit } from './early-landscape.js'
+import { earlyLandscapeSources, rivoalto540Limit } from './early-landscape-sources.js'
 
 const bi = (en, it) => ({ en, it })
 const citation = (en, it, url) => ({ title: bi(en, it), url })
