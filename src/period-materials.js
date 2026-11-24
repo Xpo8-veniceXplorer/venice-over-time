@@ -1,3 +1,4 @@
+import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
@@ -6,7 +7,7 @@ import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
-export const periodAppearanceSources = { ...data.sources, ...domesticSources, ...cannaregioAppearanceSources }
+export const periodAppearanceSources = { ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources }
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */

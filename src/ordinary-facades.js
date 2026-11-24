@@ -25,6 +25,11 @@ const periods = [
   { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
 ]
 const rialtoTypes = { '1500': 'gothic-house', c1729: 'early-modern-house', today: 'modern-house' }
+// The early block runs repeat a simple upper opening, without inferred door locations.
+const earlyBlockPeriods = [
+  { bay: 2.35, rise: 3.05, width: 0.68, height: 1.42, arch: 0, door: 0, bays: 7 },
+  { bay: 2.65, rise: 3.15, width: 0.76, height: 1.48, arch: 0, door: 0, bays: 8 },
+]
 const blockPeriod = { bay: 3.1, rise: 3.0, width: 1.02, height: 1.32, arch: 0, door: 0, bays: 9 }
 const giudeccaPeriod = { bay: 3.2, rise: 3.0, width: 0.9, height: 1.3, arch: 0, door: 0, bays: 9 }
 // At most three draw calls and 2100 wall strips. The largest batch remains
@@ -220,7 +225,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const canalHouse = Boolean(record?.canalHouse)
     const matched = record?.parcelEdges
     if (!appearances.has(id)) {
-      appearances.set(id, record?.canalHouse?.appearance ??
+      appearances.set(id, record?.appearance ?? record?.canalHouse?.appearance ??
         (housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props)))
     }
     const appearance = appearances.get(id)
@@ -436,7 +441,8 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   const fade = { value: 0 }
   /** @type {{batch: Batch, period: Period, material: MeshStandardMaterial, mesh?: Mesh}[]} */
   const batches = [{ batch: 'historic', period: periods[edition], material: facadeMaterial(periods[edition], fade) }]
-  if (edition >= 6) batches.push({ batch: 'block', period: blockPeriod, material: facadeMaterial(blockPeriod, fade) })
+  const block = earlyBlockPeriods[edition] ?? (edition >= 6 ? blockPeriod : undefined)
+  if (block) batches.push({ batch: 'block', period: block, material: facadeMaterial(block, fade) })
   if (eraId === 'today') batches.push({ batch: 'giudecca', period: giudeccaPeriod, material: facadeMaterial(giudeccaPeriod, fade) })
   let signature = ''
   let contextLost = false

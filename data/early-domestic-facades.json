@@ -1,0 +1,481 @@
+{
+  "sources": {
+    "domestic-barbari": {
+      "kind": "monochrome",
+      "title": {
+        "en": "Jacopo de’ Barbari, View of Venice, 1500 (Cleveland 1949.565)",
+        "it": "Jacopo de’ Barbari, Veduta di Venezia, 1500 (Cleveland 1949.565)"
+      },
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "note": {
+        "en": "The first-edition woodcut supports built extent and broad form. Its composite perspective limits individual wall placement.",
+        "it": "La xilografia della prima edizione documenta l’estensione dell’edificato e le forme generali. La prospettiva composita limita la localizzazione dei singoli muri."
+      },
+      "rights": {
+        "en": "Cleveland Museum of Art Open Access, CC0.",
+        "it": "Open Access del Cleveland Museum of Art, CC0."
+      }
+    },
+    "domestic-ughi": {
+      "kind": "map",
+      "title": {
+        "en": "Lodovico Ughi, plan of Venice, c. 1729 (Library of Congress 2006629148)",
+        "it": "Lodovico Ughi, pianta di Venezia, 1729 circa (Library of Congress 2006629148)"
+      },
+      "url": "https://www.loc.gov/item/2006629148/",
+      "note": {
+        "en": "The engraving places lanes, water and built groups. Registration and internal parcel divisions remain approximate.",
+        "it": "L’incisione colloca calli, acque e gruppi edificati. La georeferenziazione e le divisioni particellari interne restano approssimative."
+      },
+      "rights": {
+        "en": "Library of Congress Geography and Map Division. No known restrictions.",
+        "it": "Library of Congress, Geography and Map Division. Nessuna restrizione nota."
+      }
+    },
+    "domestic-mansueti": {
+      "kind": "painting",
+      "title": {
+        "en": "Giovanni Mansueti, The Miracle in Campo San Lio, c. 1496 (Gallerie dell’Accademia 564)",
+        "it": "Giovanni Mansueti, Miracolo in campo San Lio, 1496 circa (Gallerie dell’Accademia 564)"
+      },
+      "url": "https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-in-campo-san-lio/",
+      "note": {
+        "en": "Colour, opening proportions and trim on the depicted domestic fronts guide the period type. The reconstruction transfers them as an analogy.",
+        "it": "Tinte, proporzioni delle aperture e cornici dei fronti raffigurati guidano la tipologia dell’epoca. La ricostruzione li applica per analogia."
+      },
+      "rights": {
+        "en": "Catalogue citation and link. Reproduction terms require separate verification.",
+        "it": "Citazione e collegamento al catalogo. Condizioni di riproduzione da verificare separatamente."
+      }
+    },
+    "domestic-canaletto": {
+      "kind": "painting",
+      "title": {
+        "en": "Canaletto, The Mouth of the Grand Canal looking West, c. 1729–30 (Royal Collection 400519)",
+        "it": "Canaletto, Imbocco del Canal Grande verso ovest, 1729–30 circa (Royal Collection 400519)"
+      },
+      "url": "https://col.rct.uk/collection/400519/the-mouth-of-the-grand-canal-looking-west-towards-the-caritagrave",
+      "note": {
+        "en": "Light plaster tones, warm earth tones and dark window openings on the painted banks guide the illustrative palette. The selected inland walls have no identified elevations in this view.",
+        "it": "I toni chiari dell’intonaco, i colori caldi di terra e le aperture scure sulle rive dipinte guidano la tavolozza indicativa. La veduta non identifica i prospetti interni selezionati."
+      },
+      "rights": {
+        "en": "Catalogue citation and link.",
+        "it": "Citazione e collegamento al catalogo."
+      }
+    }
+  },
+  "swatches": {
+    "pale-lime": {
+      "colour": "#d8cdb7",
+      "wall": "lime-plaster",
+      "study": "doglioni-finishes"
+    },
+    "buff-lime": {
+      "colour": "#c8ad88",
+      "wall": "lime-plaster",
+      "study": "doglioni-finishes"
+    },
+    "rose-lime": {
+      "colour": "#b98677",
+      "wall": "lime-plaster",
+      "study": "doglioni-finishes"
+    },
+    "ochre-lime": {
+      "colour": "#be9a75",
+      "wall": "lime-plaster",
+      "study": "doglioni-finishes"
+    },
+    "brick": {
+      "colour": "#a46e5e",
+      "wall": "gothic-brick",
+      "study": "squassina-finishes"
+    }
+  },
+  "groups": [
+    {
+      "edition": "1500",
+      "area": "cannaregio",
+      "title": {
+        "en": "Upstream bank of the Cannaregio canal",
+        "it": "Sponda a monte del ponte di Cannaregio"
+      },
+      "context": {
+        "en": "De’ Barbari depicts pitched houses along the quay upstream of the timber crossing. The dated bank-group trace covers this stock mass. Its internal divisions are inferred.",
+        "it": "De’ Barbari raffigura case con tetti a falde lungo la fondamenta a monte del ponte in legno. Il tracciato datato di gruppo comprende questa sagoma. Le suddivisioni interne sono inferite."
+      },
+      "map": "domestic-barbari",
+      "view": "rialto-carpaccio-frontages",
+      "walls": [
+        [
+          "osm-20901570-46c4b63645867ef4",
+          "7506, 7507, 7508, 7509",
+          "block",
+          "rose-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "c1729",
+      "area": "cannaregio",
+      "title": {
+        "en": "Built lanes of San Cancian",
+        "it": "Calli edificate di San Cancian"
+      },
+      "context": {
+        "en": "Ughi shows bands of built fabric on the lanes inland of the Fondamente Nove. Approximately located 1740 house entries support the domestic interpretation.",
+        "it": "Ughi mostra fasce edificate lungo le calli all’interno delle Fondamente Nove. Le registrazioni abitative del 1740, localizzate in modo approssimativo, sostengono l’interpretazione residenziale."
+      },
+      "map": "domestic-ughi",
+      "view": "domestic-canaletto",
+      "walls": [
+        [
+          "osm-20223010-9e8cff7b725e71bf",
+          "3093",
+          "historic",
+          "pale-lime"
+        ],
+        [
+          "osm-19269990-44f85b8f93e1def0",
+          "3093",
+          "historic",
+          "buff-lime"
+        ],
+        [
+          "osm-19269990-a0f5f7efc18f2644",
+          "3178",
+          "historic",
+          "ochre-lime"
+        ],
+        [
+          "osm-19269990-7fcab78f26b9bb9f",
+          "3179",
+          "historic",
+          "pale-lime"
+        ],
+        [
+          "osm-19269990-9abca6dc66adf389",
+          "3107",
+          "historic",
+          "buff-lime"
+        ],
+        [
+          "osm-19269990-8961d58f937ebe09",
+          "3109, 3110",
+          "block",
+          "ochre-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "1500",
+      "area": "castello",
+      "title": {
+        "en": "Inland fabric at San Giovanni in Bragora",
+        "it": "Tessuto interno presso San Giovanni in Bragora"
+      },
+      "context": {
+        "en": "The woodcut depicts runs of pitched buildings inland of the Molo, between the Pietà and Arsenale approaches. The map supports the built sector at block scale.",
+        "it": "La xilografia raffigura file di edifici con tetti a falde all’interno del Molo, tra gli accessi alla Pietà e all’Arsenale. La veduta documenta il settore edificato a scala d’isolato."
+      },
+      "map": "domestic-barbari",
+      "view": "domestic-mansueti",
+      "walls": [
+        [
+          "osm-19269990-ff131060c0d0b69a",
+          "4197, 4199, 4200",
+          "block",
+          "brick"
+        ],
+        [
+          "osm-1388002230-3ab07add66575c9e",
+          "4175",
+          "historic",
+          "buff-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "c1729",
+      "area": "castello",
+      "title": {
+        "en": "Housing near Sant’Antonin and Bragora",
+        "it": "Edilizia abitativa presso Sant’Antonin e Bragora"
+      },
+      "context": {
+        "en": "Ughi locates built ranges by the linked lanes and the Bragora waterfront. Approximately located 1740 house entries support habitation at this scale.",
+        "it": "Ughi colloca fasce edificate presso le calli comunicanti e la riva della Bragora. Le registrazioni abitative del 1740, localizzate in modo approssimativo, sostengono la lettura a questa scala."
+      },
+      "map": "domestic-ughi",
+      "view": "domestic-canaletto",
+      "walls": [
+        [
+          "osm-19269990-ff131060c0d0b69a",
+          "4197, 4199, 4200",
+          "block",
+          "buff-lime"
+        ],
+        [
+          "osm-18041640-1fdfa0129a69ae6f",
+          "4163, 4164",
+          "block",
+          "ochre-lime"
+        ],
+        [
+          "osm-20223010-4d073c9cbcd833a1",
+          "4137, 4138, 4139, 4140, 4144",
+          "block",
+          "pale-lime"
+        ],
+        [
+          "osm-20223010-61c4f1d67fff89ec",
+          "4133, 4135",
+          "block",
+          "buff-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "1500",
+      "area": "dorsoduro",
+      "title": {
+        "en": "Built ranges between Santa Margherita and San Pantalon",
+        "it": "Edifici tra Santa Margherita e San Pantalon"
+      },
+      "context": {
+        "en": "De’ Barbari shows built fabric in the interior between the west-bank canals and the Carità. These two stocks represent parts of the housing groups at neighbourhood scale.",
+        "it": "De’ Barbari mostra tessuto edificato verso l’interno tra i rii occidentali e la Carità. Le due sagome rappresentano parti dei gruppi abitativi a scala di quartiere."
+      },
+      "map": "domestic-barbari",
+      "view": "domestic-mansueti",
+      "walls": [
+        [
+          "osm-20901570-76246bef9cc7a54f",
+          "13833, 13835, 13836, 13837",
+          "block",
+          "rose-lime"
+        ],
+        [
+          "osm-20901570-91fafa324e975931",
+          "12805, 12806, 12807",
+          "block",
+          "buff-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "c1729",
+      "area": "dorsoduro",
+      "title": {
+        "en": "San Pantalon and Santa Margherita lanes",
+        "it": "Calli di San Pantalon e Santa Margherita"
+      },
+      "context": {
+        "en": "Ughi shows built fabric along the San Pantalon lanes and on the edge of Santa Margherita. Approximately located house entries of 1740 support the attribution.",
+        "it": "Ughi mostra tessuto edificato presso San Pantalon e sul margine di Santa Margherita. Registrazioni abitative del 1740, localizzate in modo approssimativo, sostengono l’attribuzione."
+      },
+      "map": "domestic-ughi",
+      "view": "domestic-canaletto",
+      "walls": [
+        [
+          "osm-20901570-76246bef9cc7a54f",
+          "13833, 13835, 13836, 13837",
+          "block",
+          "pale-lime"
+        ],
+        [
+          "osm-20901570-91fafa324e975931",
+          "12805, 12806, 12807",
+          "block",
+          "ochre-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "1500",
+      "area": "san-marco",
+      "title": {
+        "en": "Inland San Luca house groups",
+        "it": "Gruppi abitativi interni a San Luca"
+      },
+      "context": {
+        "en": "The print shows rows of pitched roofs in the San Marco interior between the Grand Canal bend and the piazza. The reconstructed treatment represents housing at the scale of a row.",
+        "it": "La stampa mostra file di tetti a falde nell’interno di San Marco tra la curva del Canal Grande e la piazza. Il trattamento ricostruito rappresenta le abitazioni a scala di schiera."
+      },
+      "map": "domestic-barbari",
+      "view": "domestic-mansueti",
+      "walls": [
+        [
+          "osm-19269990-0a66cfcfbd881ba0",
+          "1370, 1371",
+          "block",
+          "brick"
+        ],
+        [
+          "osm-20223010-071b67fde5de4c46",
+          "1422, 1423, 1424, 1425",
+          "block",
+          "rose-lime"
+        ],
+        [
+          "osm-18041640-4a30bd9d6adef691",
+          "1369, 1370",
+          "historic",
+          "buff-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "c1729",
+      "area": "san-marco",
+      "title": {
+        "en": "Housing in the lanes of San Luca and San Salvador",
+        "it": "Abitazioni nelle calli di San Luca e San Salvador"
+      },
+      "context": {
+        "en": "Ughi places built ranges between the Grand Canal bend and the San Salvador route. Approximately located house-use entries of 1740 support the local inference.",
+        "it": "Ughi colloca fasce edificate tra la curva del Canal Grande e il percorso di San Salvador. Registrazioni di uso abitativo del 1740, localizzate in modo approssimativo, sostengono l’ipotesi locale."
+      },
+      "map": "domestic-ughi",
+      "view": "domestic-canaletto",
+      "walls": [
+        [
+          "osm-19269990-0a66cfcfbd881ba0",
+          "1370, 1371",
+          "block",
+          "buff-lime"
+        ],
+        [
+          "osm-18041640-9432c0d4688148a9",
+          "1472, 1473, 1474",
+          "block",
+          "ochre-lime"
+        ],
+        [
+          "osm-18041640-2901cac1b4e02f9b",
+          "1422, 1426",
+          "block",
+          "pale-lime"
+        ],
+        [
+          "osm-18041640-2c0e9018a0f000ab",
+          "1412",
+          "historic",
+          "pale-lime"
+        ],
+        [
+          "osm-20223010-027ca0d67caf02ab",
+          "1422, 1425, 1426",
+          "block",
+          "buff-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "1500",
+      "area": "san-polo",
+      "title": {
+        "en": "House groups north of Campo San Polo",
+        "it": "Gruppi abitativi a nord di Campo San Polo"
+      },
+      "context": {
+        "en": "De’ Barbari distinguishes contiguous roof bands beyond the campo. The inferred house groups are inland of the market and clear of the church and its immediate frontage.",
+        "it": "De’ Barbari distingue fasce continue di tetti oltre il campo. I gruppi abitativi inferiti si trovano all’interno rispetto al mercato, separati dalla chiesa e dal suo fronte immediato."
+      },
+      "map": "domestic-barbari",
+      "view": "rialto-carpaccio-frontages",
+      "walls": [
+        [
+          "osm-20223010-43d4ed3fa41ff253",
+          "10736, 10737, 10738",
+          "block",
+          "buff-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "c1729",
+      "area": "san-polo",
+      "title": {
+        "en": "Housing on the Sant’Agostin and San Boldo lanes",
+        "it": "Abitazioni nelle calli di Sant’Agostin e San Boldo"
+      },
+      "context": {
+        "en": "Ughi separates the built ranges along the routes north and northwest of the campo. Approximately located house entries in 1740 support the domestic reading.",
+        "it": "Ughi distingue le fasce edificate lungo i percorsi a nord e nordovest del campo. Registrazioni abitative del 1740, localizzate in modo approssimativo, sostengono la lettura residenziale."
+      },
+      "map": "domestic-ughi",
+      "view": "domestic-canaletto",
+      "walls": [
+        [
+          "osm-66393180-ac9f027d075e5f18",
+          "10739",
+          "historic",
+          "pale-lime"
+        ]
+      ]
+    },
+    {
+      "edition": "1500",
+      "area": "santa-croce",
+      "title": {
+        "en": "Housing by San Simeon Grande",
+        "it": "Abitazioni presso San Simeon Grande"
+      },
+      "context": {
+        "en": "De’ Barbari depicts a built sector behind the Grand Canal between San Simeon and San Giacomo. The historical reading covers the sector, with position and individual roof groups inferred.",
+        "it": "De’ Barbari raffigura un settore edificato alle spalle del Canal Grande tra San Simeon e San Giacomo. La lettura storica riguarda il settore, con posizione e singoli gruppi di tetti inferiti."
+      },
+      "map": "domestic-barbari",
+      "view": "domestic-mansueti",
+      "walls": [
+        [
+          "osm-20804300-26893a5c4b2e6718",
+          "11459",
+          "historic",
+          "rose-lime"
+        ],
+        [
+          "osm-20901570-3356c4be71ae3630",
+          "11339, 11340, 11341, 11342, 11343",
+          "block",
+          "buff-lime"
+        ],
+        [
+          "osm-20804400-2e3b1cd5c3a6febf",
+          "11403, 11404",
+          "block",
+          "brick"
+        ]
+      ]
+    },
+    {
+      "edition": "c1729",
+      "area": "santa-croce",
+      "title": {
+        "en": "Housing between San Simeon Grande and San Giacomo",
+        "it": "Abitazioni tra San Simeon Grande e San Giacomo"
+      },
+      "context": {
+        "en": "Ughi shows narrow built strips behind the Grand Canal between the two churches. Approximately located 1740 house-use entries support habitation at this scale.",
+        "it": "Ughi mostra fasce edificate strette dietro il Canal Grande tra le due chiese. Registrazioni di uso abitativo del 1740, localizzate in modo approssimativo, sostengono la lettura a questa scala."
+      },
+      "map": "domestic-ughi",
+      "view": "domestic-canaletto",
+      "walls": [
+        [
+          "osm-20804300-e914268fea54670d",
+          "11313",
+          "historic",
+          "buff-lime"
+        ],
+        [
+          "osm-20804400-2e3b1cd5c3a6febf",
+          "11403, 11404",
+          "block",
+          "pale-lime"
+        ]
+      ]
+    }
+  ]
+}
