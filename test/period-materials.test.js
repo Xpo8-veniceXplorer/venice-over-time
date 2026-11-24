@@ -24,7 +24,9 @@ test('the physical palette and bilingual source catalogue are usable without a r
   }
 
   for (const [id, source] of Object.entries(periodAppearanceSources)) {
-    assert.equal(new URL(source.url).protocol, 'https:', id)
+    if (source.kind !== 'reconstruction' || source.url !== '') {
+      assert.equal(new URL(source.url).protocol, 'https:', id)
+    }
     for (const field of ['title', 'note']) {
       for (const locale of ['en', 'it']) assert.ok(source[field][locale].trim(), id)
     }

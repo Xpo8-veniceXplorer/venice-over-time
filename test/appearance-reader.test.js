@@ -149,13 +149,24 @@ test('the Altinum roof label and site record identify the illustration in both l
 
 test('Accademia shows dated bridge materials and keeps the colour swatch inferred', () => {
   const id = 'ponte-dell-accademia'
-  for (const [locale, material, colour, iron, timber, inferred, coating] of [
-    ['en', 'Visible bridge material', 'Bridge colour', 'Iron · B · Depicted', 'Timber · B · Depicted', 'C · Inferred', 'exact colour remain unknown'],
-    ['it', 'Materiale visibile del ponte', 'Colore del ponte', 'Ferro · B · Raffigurato', 'Legno · B · Raffigurato', 'C · Inferito', 'colore esatto restano sconosciuti'],
+  for (const [locale, material, colour, iron, timber, inferred, coating, atlas] of [
+    ['en', 'Visible bridge material', 'Bridge colour', 'Iron · B · Depicted', 'Timber · B · Depicted', 'C · Inferred',
+      'The atlas uses this dark colour for illustration. The historic coating colour is unknown.', 'Venice atlas display palette'],
+    ['it', 'Materiale visibile del ponte', 'Colore del ponte', 'Ferro · B · Raffigurato', 'Legno · B · Raffigurato', 'C · Inferito',
+      'L’atlante usa questa tinta scura a scopo illustrativo. Il colore della verniciatura d’epoca è ignoto.', 'Tavolozza dell’atlante di Venezia'],
   ]) {
-    assert.doesNotMatch(featureCard('1846', id, locale, { id }), section)
-    for (const era of ['c1863', 'c1886', '1913', '1997', 'today']) {
-      const markup = featureCard(era, id, locale, { id }).match(section)?.[1]
+    const timeline = editions(locale)
+    const place = places.find(place => place.id === id)
+    for (const era of ['1846', 'c1863', 'c1886', '1913', '1997', 'today']) {
+      const card = featureCard(era, id, locale, { id })
+      const panel = reviewPanel(timeline.find(edition => edition.id === era), place, places, 'appearance', locale)
+      assert.ok(panel.includes(card), era)
+      if (era === '1846') {
+        assert.doesNotMatch(card, section)
+        assert.doesNotMatch(panel, section)
+        continue
+      }
+      const markup = card.match(section)?.[1]
       assert.ok(markup, era)
       const ironPhase = ['c1863', 'c1886', '1913'].includes(era)
       assert.ok(row(markup, material)?.includes(ironPhase ? iron : timber), era)
@@ -163,7 +174,13 @@ test('Accademia shows dated bridge materials and keeps the colour swatch inferre
       const swatch = row(markup, colour)
       assert.ok(swatch?.includes(inferred), era)
       assert.ok(swatch.includes(ironPhase ? '#555b59' : '#8a684b'), era)
-      if (ironPhase) assert.ok(swatch.includes(coating), era)
+      if (ironPhase) {
+        assert.ok(swatch.includes(`<ul><li>${atlas}</li></ul>`), era)
+        assert.ok(swatch.includes(coating), era)
+      } else {
+        const source = era === '1997' ? 'accademia-revellini' : 'accademia-2015-photo'
+        assert.ok(swatch.includes(`href="${escape(periodAppearanceSources[source].url)}"`), era)
+      }
     }
   }
 })
