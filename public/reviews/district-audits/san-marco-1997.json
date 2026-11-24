@@ -1,0 +1,3944 @@
+{
+  "area": "san-marco",
+  "edition": "1997",
+  "reviewedRevision": "25d631ad2133372cdf3ca1a33899cffd5f2fc883",
+  "reviewer": "Independent San Marco 1997 workpaper reviewer",
+  "date": "2026-11-24",
+  "status": "corrections-required",
+  "note": {
+    "en": "On the audited revision, 106 of 246 ordinary-building attributes had support, 138 remained open and two finished La Fenice roofs failed. Three plans qualify for flat comparison in 1997. The district’s dated footprints, eaves and ordinary roof forms still require evidence.",
+    "it": "Nella versione verificata, su 246 attributi degli edifici ordinari 106 avevano riscontri, 138 restavano aperti e due coperture finite della Fenice non hanno superato la verifica. Tre piante sono ammesse al confronto in piano per il 1997. Per le sagome, le gronde e le forme dei tetti ordinari del sestiere occorrono ancora riscontri datati."
+  },
+  "originalAuditSHA256": "ee6ea37f975e89b37259ea6fdd4f45a45eb8e6616e8649178779c00eded627e0",
+  "originalAudit": {
+    "revision": "25d631ad2133372cdf3ca1a33899cffd5f2fc883",
+    "decision": "approve three flat traces only. District and normal 3D gate open",
+    "ordinaryDraw": {
+      "run": "port-santelena-1",
+      "sampled": 41,
+      "population": 817,
+      "inventoryComplete": false,
+      "detailedRecords": [
+        {
+          "rank": 1,
+          "id": "osm-19269730-f9587f4718ed3b06",
+          "coordinate": [
+            12.337005,
+            45.437307
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small room-sized outline falls on a connected roof strip in both mosaics. Individual wall edge and ridge are indistinct."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Small room-sized outline falls on a connected roof strip in both mosaics. Individual wall edge and ridge are indistinct."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2848795. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small room-sized outline falls on a connected roof strip in both mosaics. Individual wall edge and ridge are indistinct."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small room-sized outline falls on a connected roof strip in both mosaics. Individual wall edge and ridge are indistinct."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "id": "osm-20804210-6c249d44d76adf13",
+          "coordinate": [
+            12.345841,
+            45.428758
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Detached rectangular island roof recurs in both. Current way 138800570 matches strongly. The later red tone gives no exact-date colour."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Detached rectangular island roof recurs in both. Current way 138800570 matches strongly. The later red tone gives no exact-date colour."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 11.00 m and grade D. Strongest later CTRN comparison 2812338. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Detached rectangular island roof recurs in both. Current way 138800570 matches strongly. The later red tone gives no exact-date colour."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Detached rectangular island roof recurs in both. Current way 138800570 matches strongly. The later red tone gives no exact-date colour."
+            }
+          }
+        },
+        {
+          "rank": 3,
+          "id": "osm-19269730-a60b600ca8427fac",
+          "coordinate": [
+            12.338747,
+            45.436124
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Main roof group recurs across the small canal, with multiple ridges inside the asymmetric proxy and weak modern one-way correspondence."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Main roof group recurs across the small canal, with multiple ridges inside the asymmetric proxy and weak modern one-way correspondence."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2848721. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Main roof group recurs across the small canal, with multiple ridges inside the asymmetric proxy and weak modern one-way correspondence."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Main roof group recurs across the small canal, with multiple ridges inside the asymmetric proxy and weak modern one-way correspondence."
+            }
+          }
+        },
+        {
+          "rank": 4,
+          "id": "osm-1388042432-75beac5546a6cbe5",
+          "coordinate": [
+            12.337027,
+            45.437996
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Courtyard-side L-shaped range is locatable in both. The mapped outline is close to way 138804243; CTRN division and eaves vary."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Courtyard-side L-shaped range is locatable in both. The mapped outline is close to way 138804243; CTRN division and eaves vary."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 13.00 m and grade D. Strongest later CTRN comparison 2847870. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Courtyard-side L-shaped range is locatable in both. The mapped outline is close to way 138804243; CTRN division and eaves vary."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Courtyard-side L-shaped range is locatable in both. The mapped outline is close to way 138804243; CTRN division and eaves vary."
+            }
+          }
+        },
+        {
+          "rank": 5,
+          "id": "osm-19269730-677c44c8a9e6f182",
+          "coordinate": [
+            12.337051,
+            45.436389
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Covered runs and dark openings recur inside a compound outline. Multiple ways and roof breaks leave one footprint and modeled roof uncertain."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Covered runs and dark openings recur inside a compound outline. Multiple ways and roof breaks leave one footprint and modeled roof uncertain."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2848660. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Covered runs and dark openings recur inside a compound outline. Multiple ways and roof breaks leave one footprint and modeled roof uncertain."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Covered runs and dark openings recur inside a compound outline. Multiple ways and roof breaks leave one footprint and modeled roof uncertain."
+            }
+          }
+        },
+        {
+          "rank": 6,
+          "id": "osm-1388008450-d1372ee27efcf2ea",
+          "coordinate": [
+            12.336586,
+            45.437336
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal corner and roof group persist. The stepped proxy straddles more than one roof and modern way, so the inferred component boundary is unresolved."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Canal corner and roof group persist. The stepped proxy straddles more than one roof and modern way, so the inferred component boundary is unresolved."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 21.00 m and grade D. Strongest later CTRN comparison 2847759. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal corner and roof group persist. The stepped proxy straddles more than one roof and modern way, so the inferred component boundary is unresolved."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal corner and roof group persist. The stepped proxy straddles more than one roof and modern way, so the inferred component boundary is unresolved."
+            }
+          }
+        },
+        {
+          "rank": 7,
+          "id": "osm-1388013470-c4a4dd6cefccd1fa",
+          "coordinate": [
+            12.333677,
+            45.433658
+          ],
+          "disposition": "finished volume conflict",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Fenice Apollinee range shows a dark divided interior in AIMA and a broad light cover in the later mosaic. Surviving masonry is documented. The normal finished roof conflicts with the fire and construction sequence."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Fenice Apollinee range shows a dark divided interior in AIMA and a broad light cover in the later mosaic. Surviving masonry is documented. The normal finished roof conflicts with the fire and construction sequence."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 26.00 m and grade D. Strongest later CTRN comparison 2845959. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "fail",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic",
+                "fenice-foundation",
+                "fenice-contractor"
+              ],
+              "note": "Fenice Apollinee range shows a dark divided interior in AIMA and a broad light cover in the later mosaic. Surviving masonry is documented. The normal finished roof conflicts with the fire and construction sequence."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic",
+                "fenice-foundation",
+                "fenice-contractor"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "B",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic",
+                "fenice-foundation",
+                "fenice-contractor"
+              ],
+              "note": "Fenice Apollinee range shows a dark divided interior in AIMA and a broad light cover in the later mosaic. Surviving masonry is documented. The normal finished roof conflicts with the fire and construction sequence."
+            }
+          }
+        },
+        {
+          "rank": 8,
+          "id": "osm-1388013470-5134baa0d6344681",
+          "coordinate": [
+            12.333447,
+            45.433468
+          ],
+          "disposition": "finished volume conflict",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Fenice auditorium shows an open or deeply shadowed core in both near-date views. The Foundation documents destruction. Present finished wall-and-roof form requires suppression."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Fenice auditorium shows an open or deeply shadowed core in both near-date views. The Foundation documents destruction. Present finished wall-and-roof form requires suppression."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 26.00 m and grade D. Strongest later CTRN comparison 2845133. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "fail",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic",
+                "fenice-foundation",
+                "fenice-contractor"
+              ],
+              "note": "Fenice auditorium shows an open or deeply shadowed core in both near-date views. The Foundation documents destruction. Present finished wall-and-roof form requires suppression."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic",
+                "fenice-foundation",
+                "fenice-contractor"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "B",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic",
+                "fenice-foundation",
+                "fenice-contractor"
+              ],
+              "note": "Fenice auditorium shows an open or deeply shadowed core in both near-date views. The Foundation documents destruction. Present finished wall-and-roof form requires suppression."
+            }
+          }
+        },
+        {
+          "rank": 9,
+          "id": "osm-19269850-d179f24274977cc1",
+          "coordinate": [
+            12.343892,
+            45.427768
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Tree canopy obscures the small island structure in both panels. Close live OSM way 584779750 supplies modern identity only. No CTRN overlap returned."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Tree canopy obscures the small island structure in both panels. Close live OSM way 584779750 supplies modern identity only. No CTRN overlap returned."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison absent. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Tree canopy obscures the small island structure in both panels. Close live OSM way 584779750 supplies modern identity only. No CTRN overlap returned."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Tree canopy obscures the small island structure in both panels. Close live OSM way 584779750 supplies modern identity only. No CTRN overlap returned."
+            }
+          }
+        },
+        {
+          "rank": 10,
+          "id": "osm-1388418100-98adfcbafd6f69a8",
+          "coordinate": [
+            12.338553,
+            45.43599
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small segment appears inside a continuous roof mass near a dark courtyard. Exact part is obscured."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Small segment appears inside a continuous roof mass near a dark courtyard. Exact part is obscured."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 10.00 m and grade D. Strongest later CTRN comparison 2848718. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small segment appears inside a continuous roof mass near a dark courtyard. Exact part is obscured."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small segment appears inside a continuous roof mass near a dark courtyard. Exact part is obscured."
+            }
+          }
+        },
+        {
+          "rank": 11,
+          "id": "osm-18041640-63e8f9eb71e4736e",
+          "coordinate": [
+            12.336278,
+            45.434991
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal-facing range turns around a dark inset in both panels. Current way 138800540 aligns well. A small modern water-side sliver stays open."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Canal-facing range turns around a dark inset in both panels. Current way 138800540 aligns well. A small modern water-side sliver stays open."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 19.00 m and grade D. Strongest later CTRN comparison 2846959. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal-facing range turns around a dark inset in both panels. Current way 138800540 aligns well. A small modern water-side sliver stays open."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal-facing range turns around a dark inset in both panels. Current way 138800540 aligns well. A small modern water-side sliver stays open."
+            }
+          }
+        },
+        {
+          "rank": 12,
+          "id": "osm-19269730-441100d64bfe7cab",
+          "coordinate": [
+            12.339877,
+            45.435169
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Long lane-side run and roof breaks are legible. One exact stepped ground outline cannot be separated from abutting roofs."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Long lane-side run and roof breaks are legible. One exact stepped ground outline cannot be separated from abutting roofs."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2847459. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Long lane-side run and roof breaks are legible. One exact stepped ground outline cannot be separated from abutting roofs."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Long lane-side run and roof breaks are legible. One exact stepped ground outline cannot be separated from abutting roofs."
+            }
+          }
+        },
+        {
+          "rank": 13,
+          "id": "osm-18041640-e2969aa41c8d605a",
+          "coordinate": [
+            12.336682,
+            45.434961
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Short rectangular roof is visible in both. The current outline matches way 1393504810, while later CTRN only partly covers it."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Short rectangular roof is visible in both. The current outline matches way 1393504810, while later CTRN only partly covers it."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 19.00 m and grade D. Strongest later CTRN comparison 2842220. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Short rectangular roof is visible in both. The current outline matches way 1393504810, while later CTRN only partly covers it."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Short rectangular roof is visible in both. The current outline matches way 1393504810, while later CTRN only partly covers it."
+            }
+          }
+        },
+        {
+          "rank": 14,
+          "id": "osm-1388006700-23c82af9fe860342",
+          "coordinate": [
+            12.336391,
+            45.43755
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Same continuous row and nearby gaps in both. The small proxy cuts across the roof group, and the modern way association is weak."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Same continuous row and nearby gaps in both. The small proxy cuts across the roof group, and the modern way association is weak."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 18.00 m and grade D. Strongest later CTRN comparison 2842514. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Same continuous row and nearby gaps in both. The small proxy cuts across the roof group, and the modern way association is weak."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Same continuous row and nearby gaps in both. The small proxy cuts across the roof group, and the modern way association is weak."
+            }
+          }
+        },
+        {
+          "rank": 15,
+          "id": "osm-66393180-59c63bc21782c11b",
+          "coordinate": [
+            12.337177,
+            45.436897
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Court and surrounding roof remain. Proxy reaches into the shadowed court-side margin and the wall boundary remains ambiguous."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Court and surrounding roof remain. Proxy reaches into the shadowed court-side margin and the wall boundary remains ambiguous."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 8.00 m and grade D. Strongest later CTRN comparison 2848581. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Court and surrounding roof remain. Proxy reaches into the shadowed court-side margin and the wall boundary remains ambiguous."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Court and surrounding roof remain. Proxy reaches into the shadowed court-side margin and the wall boundary remains ambiguous."
+            }
+          }
+        },
+        {
+          "rank": 16,
+          "id": "osm-20658830-43d310f9b869af3f",
+          "coordinate": [
+            12.33623,
+            45.437319
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Matching small quadrangular roof group and neighboring breaks. Way 450089507 is a close match and CTRN gives the strongest unrelated height comparison among ordinary intact sites."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Matching small quadrangular roof group and neighboring breaks. Way 450089507 is a close match and CTRN gives the strongest unrelated height comparison among ordinary intact sites."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 20.00 m and grade D. Strongest later CTRN comparison 2847747. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Matching small quadrangular roof group and neighboring breaks. Way 450089507 is a close match and CTRN gives the strongest unrelated height comparison among ordinary intact sites."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Matching small quadrangular roof group and neighboring breaks. Way 450089507 is a close match and CTRN gives the strongest unrelated height comparison among ordinary intact sites."
+            }
+          }
+        },
+        {
+          "rank": 17,
+          "id": "osm-3321261780-84b466979dde33fe",
+          "coordinate": [
+            12.34476,
+            45.429338
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The small detached islet-side range is distinguishable against pavement and vegetation in both. Modern parcel and eaves subdivisions remain uncertain."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "The small detached islet-side range is distinguishable against pavement and vegetation in both. Modern parcel and eaves subdivisions remain uncertain."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 7.00 m and grade D. Strongest later CTRN comparison 2813418. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The small detached islet-side range is distinguishable against pavement and vegetation in both. Modern parcel and eaves subdivisions remain uncertain."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The small detached islet-side range is distinguishable against pavement and vegetation in both. Modern parcel and eaves subdivisions remain uncertain."
+            }
+          }
+        },
+        {
+          "rank": 18,
+          "id": "osm-1388025550-89f7c35aea513853",
+          "coordinate": [
+            12.336504,
+            45.437336
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small joined set of roof patches at the canal corner, embedded in the wider roof group in both images. Individual boundaries are unresolved."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Small joined set of roof patches at the canal corner, embedded in the wider roof group in both images. Individual boundaries are unresolved."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 23.00 m and grade D. Strongest later CTRN comparison 2847759. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small joined set of roof patches at the canal corner, embedded in the wider roof group in both images. Individual boundaries are unresolved."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small joined set of roof patches at the canal corner, embedded in the wider roof group in both images. Individual boundaries are unresolved."
+            }
+          }
+        },
+        {
+          "rank": 19,
+          "id": "osm-1187146480-1320550f31cff16c",
+          "coordinate": [
+            12.345708,
+            45.428606
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Thin island polygon runs along a much wider roof edge. Anchor lies 0.012 m outside the baked ring, and neither a modern way nor a dated image isolates this sliver."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Thin island polygon runs along a much wider roof edge. Anchor lies 0.012 m outside the baked ring, and neither a modern way nor a dated image isolates this sliver."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2811412. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Thin island polygon runs along a much wider roof edge. Anchor lies 0.012 m outside the baked ring, and neither a modern way nor a dated image isolates this sliver."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Thin island polygon runs along a much wider roof edge. Anchor lies 0.012 m outside the baked ring, and neither a modern way nor a dated image isolates this sliver."
+            }
+          }
+        },
+        {
+          "rank": 20,
+          "id": "osm-19269730-faf6a452842e138d",
+          "coordinate": [
+            12.33291,
+            45.434917
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Long rectangular range and dark inset recur. The broad perimeter is consistent with way 138801995. Several roof planes and setbacks make the generic detailed roof uncertain."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Long rectangular range and dark inset recur. The broad perimeter is consistent with way 138801995. Several roof planes and setbacks make the generic detailed roof uncertain."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2846476. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Long rectangular range and dark inset recur. The broad perimeter is consistent with way 138801995. Several roof planes and setbacks make the generic detailed roof uncertain."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Long rectangular range and dark inset recur. The broad perimeter is consistent with way 138801995. Several roof planes and setbacks make the generic detailed roof uncertain."
+            }
+          }
+        },
+        {
+          "rank": 21,
+          "id": "osm-18041640-ddbc81daf162ba1d",
+          "coordinate": [
+            12.337598,
+            45.434571
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Clear canal-front rectangular roof and adjoining open area in both. The 5.505 m² modern water overlap leaves bank and ground wall accuracy open."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Clear canal-front rectangular roof and adjoining open area in both. The 5.505 m² modern water overlap leaves bank and ground wall accuracy open."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 19.00 m and grade D. Strongest later CTRN comparison 2848039. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Clear canal-front rectangular roof and adjoining open area in both. The 5.505 m² modern water overlap leaves bank and ground wall accuracy open."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Clear canal-front rectangular roof and adjoining open area in both. The 5.505 m² modern water overlap leaves bank and ground wall accuracy open."
+            }
+          }
+        },
+        {
+          "rank": 22,
+          "id": "osm-18041640-4a30bd9d6adef691",
+          "coordinate": [
+            12.335629,
+            45.436169
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Near-square roof and small interior lightwell are visible in both. CTRN links approximately; a positive eaves comparison does not date its measurement."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Near-square roof and small interior lightwell are visible in both. CTRN links approximately; a positive eaves comparison does not date its measurement."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 19.00 m and grade D. Strongest later CTRN comparison 2847536. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Near-square roof and small interior lightwell are visible in both. CTRN links approximately; a positive eaves comparison does not date its measurement."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Near-square roof and small interior lightwell are visible in both. CTRN links approximately; a positive eaves comparison does not date its measurement."
+            }
+          }
+        },
+        {
+          "rank": 23,
+          "id": "osm-19269730-0bc7f5f244825144",
+          "coordinate": [
+            12.332178,
+            45.433673
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Angular roof group and branching lane recur. Ground perimeter is plausible from OSM; the roof changes plane at multiple offsets."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Angular roof group and branching lane recur. Ground perimeter is plausible from OSM; the roof changes plane at multiple offsets."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2840911. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Angular roof group and branching lane recur. Ground perimeter is plausible from OSM; the roof changes plane at multiple offsets."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Angular roof group and branching lane recur. Ground perimeter is plausible from OSM; the roof changes plane at multiple offsets."
+            }
+          }
+        },
+        {
+          "rank": 24,
+          "id": "osm-19269730-9529b7b89f6f6fe4",
+          "coordinate": [
+            12.332131,
+            45.435804
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Substantial L-shaped range wraps the courtyard in both. Boundary and roof mass agree at range scale. Modern water overlap is 4.378 m²."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Substantial L-shaped range wraps the courtyard in both. Boundary and roof mass agree at range scale. Modern water overlap is 4.378 m²."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2841469. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Substantial L-shaped range wraps the courtyard in both. Boundary and roof mass agree at range scale. Modern water overlap is 4.378 m²."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Substantial L-shaped range wraps the courtyard in both. Boundary and roof mass agree at range scale. Modern water overlap is 4.378 m²."
+            }
+          }
+        },
+        {
+          "rank": 25,
+          "id": "osm-4492680980-e0fb09658d728c9d",
+          "coordinate": [
+            12.337133,
+            45.437273
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small roof component is inside a dense interior roof cluster. Neighboring ridge and eave lines cannot be separated confidently."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Small roof component is inside a dense interior roof cluster. Neighboring ridge and eave lines cannot be separated confidently."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 17.00 m and grade D. Strongest later CTRN comparison 2848795. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small roof component is inside a dense interior roof cluster. Neighboring ridge and eave lines cannot be separated confidently."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small roof component is inside a dense interior roof cluster. Neighboring ridge and eave lines cannot be separated confidently."
+            }
+          }
+        },
+        {
+          "rank": 26,
+          "id": "osm-20717560-7cc2d7664e555cf8",
+          "coordinate": [
+            12.337684,
+            45.438166
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Narrow canal-facing range at a bend recurs. Modern OSM is close, and its CTRN association supplies later comparison only."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Narrow canal-facing range at a bend recurs. Modern OSM is close, and its CTRN association supplies later comparison only."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 13.00 m and grade D. Strongest later CTRN comparison 2849517. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Narrow canal-facing range at a bend recurs. Modern OSM is close, and its CTRN association supplies later comparison only."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Narrow canal-facing range at a bend recurs. Modern OSM is close, and its CTRN association supplies later comparison only."
+            }
+          }
+        },
+        {
+          "rank": 27,
+          "id": "osm-1388008450-50509cb743cca490",
+          "coordinate": [
+            12.336882,
+            45.437426
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Several distinct brown roof planes and a stepped inner edge appear in the same block. Neither mosaic isolates the full compound ground polygon."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Several distinct brown roof planes and a stepped inner edge appear in the same block. Neither mosaic isolates the full compound ground polygon."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 21.00 m and grade D. Strongest later CTRN comparison 2848807. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Several distinct brown roof planes and a stepped inner edge appear in the same block. Neither mosaic isolates the full compound ground polygon."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Several distinct brown roof planes and a stepped inner edge appear in the same block. Neither mosaic isolates the full compound ground polygon."
+            }
+          }
+        },
+        {
+          "rank": 28,
+          "id": "osm-19269730-4cea71eac5da45dc",
+          "coordinate": [
+            12.337266,
+            45.437661
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Rectangular roof lies in a continuous row. Modern way is close but its apparent ridgeline merges with abutters in the monochrome panel."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Rectangular roof lies in a continuous row. Modern way is close but its apparent ridgeline merges with abutters in the monochrome panel."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2847880. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Rectangular roof lies in a continuous row. Modern way is close but its apparent ridgeline merges with abutters in the monochrome panel."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Rectangular roof lies in a continuous row. Modern way is close but its apparent ridgeline merges with abutters in the monochrome panel."
+            }
+          }
+        },
+        {
+          "rank": 29,
+          "id": "osm-19269730-79db12b4907a2c1a",
+          "coordinate": [
+            12.328369,
+            45.432469
+          ],
+          "disposition": "hold individual 3D. Use exact cleared Falier plan only",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Palazzo Falier has a recurrent dark inset and stepped canal face. The 1997 z16 proxy is 667.609 m² and only 62.864% of it matches the 419.688 m² cleared plan. The remainder has no clearance."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Palazzo Falier has a recurrent dark inset and stepped canal face. The 1997 z16 proxy is 667.609 m² and only 62.864% of it matches the 419.688 m² cleared plan. The remainder has no clearance."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2834776. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Palazzo Falier has a recurrent dark inset and stepped canal face. The 1997 z16 proxy is 667.609 m² and only 62.864% of it matches the 419.688 m² cleared plan. The remainder has no clearance."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Palazzo Falier has a recurrent dark inset and stepped canal face. The 1997 z16 proxy is 667.609 m² and only 62.864% of it matches the 419.688 m² cleared plan. The remainder has no clearance."
+            }
+          }
+        },
+        {
+          "rank": 30,
+          "id": "osm-19269730-9f4d2c9efbcaf6a0",
+          "coordinate": [
+            12.33912,
+            45.436212
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal-side roof break and light strip are visible in both. The low-IoU outline spans roof fragments and lacks a clean parcel match."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Canal-side roof break and light strip are visible in both. The low-IoU outline spans roof fragments and lacks a clean parcel match."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2847908. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal-side roof break and light strip are visible in both. The low-IoU outline spans roof fragments and lacks a clean parcel match."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Canal-side roof break and light strip are visible in both. The low-IoU outline spans roof fragments and lacks a clean parcel match."
+            }
+          }
+        },
+        {
+          "rank": 31,
+          "id": "osm-19269730-6e07faea85bf5153",
+          "coordinate": [
+            12.338706,
+            45.435608
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small rectangular range is consistently visible. It intersects a separate normal wall proxy by 1.187 m²; no conclusion about a shared wall or period ridge follows."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Small rectangular range is consistently visible. It intersects a separate normal wall proxy by 1.187 m²; no conclusion about a shared wall or period ridge follows."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2848352. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small rectangular range is consistently visible. It intersects a separate normal wall proxy by 1.187 m²; no conclusion about a shared wall or period ridge follows."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small rectangular range is consistently visible. It intersects a separate normal wall proxy by 1.187 m²; no conclusion about a shared wall or period ridge follows."
+            }
+          }
+        },
+        {
+          "rank": 32,
+          "id": "osm-19269730-740773bf919a764c",
+          "coordinate": [
+            12.331499,
+            45.432361
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The broad irregular proxy spans a long roof strip, separate roof planes and open internal spaces. One historical building or roof is unsupported."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "The broad irregular proxy spans a long roof strip, separate roof planes and open internal spaces. One historical building or roof is unsupported."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2836211. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The broad irregular proxy spans a long roof strip, separate roof planes and open internal spaces. One historical building or roof is unsupported."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The broad irregular proxy spans a long roof strip, separate roof planes and open internal spaces. One historical building or roof is unsupported."
+            }
+          }
+        },
+        {
+          "rank": 33,
+          "id": "osm-20658830-696c4dce928bdc64",
+          "coordinate": [
+            12.33129,
+            45.432943
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Wall sits at the edge of a wide open paved or waterside area, with strong relief displacement. Modern overlap reaches 4.659 m² of water. A dated wall edge remains unclear."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Wall sits at the edge of a wide open paved or waterside area, with strong relief displacement. Modern overlap reaches 4.659 m² of water. A dated wall edge remains unclear."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 20.00 m and grade D. Strongest later CTRN comparison 2836155. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Wall sits at the edge of a wide open paved or waterside area, with strong relief displacement. Modern overlap reaches 4.659 m² of water. A dated wall edge remains unclear."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Wall sits at the edge of a wide open paved or waterside area, with strong relief displacement. Modern overlap reaches 4.659 m² of water. A dated wall edge remains unclear."
+            }
+          }
+        },
+        {
+          "rank": 34,
+          "id": "osm-8136903550-8e91ebdf3c17c766",
+          "coordinate": [
+            12.343824,
+            45.428785
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The long narrow island range parallels a row of trees and an open court. No single current way accounts for most of the range."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "The long narrow island range parallels a row of trees and an open court. No single current way accounts for most of the range."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 13.00 m and grade D. Strongest later CTRN comparison 2813430. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The long narrow island range parallels a row of trees and an open court. No single current way accounts for most of the range."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The long narrow island range parallels a row of trees and an open court. No single current way accounts for most of the range."
+            }
+          }
+        },
+        {
+          "rank": 35,
+          "id": "osm-19269730-66c2ac96d2992f71",
+          "coordinate": [
+            12.331482,
+            45.431932
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "A small square roof/projection against a courtyard repeats. The roof detail blends with the adjacent court and ranges."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "A small square roof/projection against a courtyard repeats. The roof detail blends with the adjacent court and ranges."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2834299. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "A small square roof/projection against a courtyard repeats. The roof detail blends with the adjacent court and ranges."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "A small square roof/projection against a courtyard repeats. The roof detail blends with the adjacent court and ranges."
+            }
+          }
+        },
+        {
+          "rank": 36,
+          "id": "osm-21069800-7be572f646791c36",
+          "coordinate": [
+            12.338027,
+            45.434426
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Tiny isolated ring on a long roof-side strip has no individually identifiable structure at either image resolution or a credible exact way match."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Tiny isolated ring on a long roof-side strip has no individually identifiable structure at either image resolution or a credible exact way match."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 3116075. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Tiny isolated ring on a long roof-side strip has no individually identifiable structure at either image resolution or a credible exact way match."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Tiny isolated ring on a long roof-side strip has no individually identifiable structure at either image resolution or a credible exact way match."
+            }
+          }
+        },
+        {
+          "rank": 37,
+          "id": "osm-18041640-794f36f4ebdd980d",
+          "coordinate": [
+            12.337382,
+            45.435559
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "L-shaped range wraps open vegetation or a garden in both. Way 138801818 is close. Water-side displacement leaves the exact wall edge open."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "L-shaped range wraps open vegetation or a garden in both. Way 138801818 is close. Water-side displacement leaves the exact wall edge open."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 19.00 m and grade D. Strongest later CTRN comparison 2848084. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "L-shaped range wraps open vegetation or a garden in both. Way 138801818 is close. Water-side displacement leaves the exact wall edge open."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "L-shaped range wraps open vegetation or a garden in both. Way 138801818 is close. Water-side displacement leaves the exact wall edge open."
+            }
+          }
+        },
+        {
+          "rank": 38,
+          "id": "osm-8136903550-234a3dc4230d5030",
+          "coordinate": [
+            12.34245,
+            45.429007
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "L-shaped island range is legible, with several wings and adjoining terrain. The proxy runs over multiple roof edges and the current-way match is weak."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "L-shaped island range is legible, with several wings and adjoining terrain. The proxy runs over multiple roof edges and the current-way match is weak."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 13.00 m and grade D. Strongest later CTRN comparison 2813555. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "L-shaped island range is legible, with several wings and adjoining terrain. The proxy runs over multiple roof edges and the current-way match is weak."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "L-shaped island range is legible, with several wings and adjoining terrain. The proxy runs over multiple roof edges and the current-way match is weak."
+            }
+          }
+        },
+        {
+          "rank": 39,
+          "id": "osm-20223010-aae9f2d4f2aabcbd",
+          "coordinate": [
+            12.337445,
+            45.436557
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small rectangle has a close live way but is an indistinct mark along a roof edge in both photos."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Small rectangle has a close live way but is an indistinct mark along a roof edge in both photos."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 15.00 m and grade D. Strongest later CTRN comparison 2848572. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small rectangle has a close live way but is an indistinct mark along a roof edge in both photos."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Small rectangle has a close live way but is an indistinct mark along a roof edge in both photos."
+            }
+          }
+        },
+        {
+          "rank": 40,
+          "id": "osm-1388003650-8e8525be43461bb9",
+          "coordinate": [
+            12.328854,
+            45.432527
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The long roof band and inset along the canal are distinct in both. Compound roof planes stay uncertain, and the baked wall overlaps the east candidate by 0.646 m²."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "The long roof band and inset along the canal are distinct in both. Compound roof planes stay uncertain, and the baked wall overlaps the east candidate by 0.646 m²."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 9.00 m and grade D. Strongest later CTRN comparison 2835916. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The long roof band and inset along the canal are distinct in both. Compound roof planes stay uncertain, and the baked wall overlaps the east candidate by 0.646 m²."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "The long roof band and inset along the canal are distinct in both. Compound roof planes stay uncertain, and the baked wall overlaps the east candidate by 0.646 m²."
+            }
+          }
+        },
+        {
+          "rank": 41,
+          "id": "osm-19269730-2119a0c4624206ed",
+          "coordinate": [
+            12.333783,
+            45.433942
+          ],
+          "disposition": "hold individual 3D",
+          "attributes": {
+            "position": {
+              "declaredGrade": "C",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Roof and internal lightwell recur near the Fenice. The modern map query has no comparably bounded simple way and the footprint relationship remains unsettled."
+            },
+            "footprint": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "aima",
+                "colour-mosaic",
+                "ctrn"
+              ],
+              "note": "Roof and internal lightwell recur near the Fenice. The modern map query has no comparably bounded simple way and the footprint relationship remains unsettled."
+            },
+            "height": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "osm-extract",
+                "ctrn"
+              ],
+              "note": "Pinned z16 model 5.00 m and grade D. Strongest later CTRN comparison 2845971. D is disclosed as a placeholder. No independently dated eaves benchmark at this frontage."
+            },
+            "roof": {
+              "declaredGrade": "C",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Roof and internal lightwell recur near the Fenice. The modern map query has no comparably bounded simple way and the footprint relationship remains unsettled."
+            },
+            "appearance": {
+              "declaredGrade": "D",
+              "supportedGrade": "D",
+              "outcome": "hold",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Colour was compared visually. The early mosaic is monochrome and the later mosaic cannot establish the edition-day palette or wall, trim and roof materials."
+            },
+            "date": {
+              "declaredGrade": "D",
+              "supportedGrade": "C",
+              "outcome": "pass",
+              "sourceIds": [
+                "aima",
+                "colour-mosaic"
+              ],
+              "note": "Roof and internal lightwell recur near the Fenice. The modern map query has no comparably bounded simple way and the footprint relationship remains unsettled."
+            }
+          }
+        }
+      ]
+    },
+    "mandatory": [
+      {
+        "id": "campanile-cap-replacement",
+        "category": "past event",
+        "1997Disposition": "The 1489 timber cap was superseded by the 1513 spire, and the predecessor itself collapsed in 1902. Keep the cap out of 1997 geometry.",
+        "sourceIds": [
+          "campanile-procuratoria",
+          "woodcut"
+        ],
+        "conflictCheck": "The 1997 landmark model name and geometry use the 1912 spired form. The timber cap occurs only in the earlier branch.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "woodcut"
+            ]
+          },
+          "footprint": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "woodcut"
+            ]
+          },
+          "height": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "woodcut"
+            ]
+          },
+          "roof": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "woodcut"
+            ]
+          },
+          "appearance": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "woodcut"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "woodcut"
+            ]
+          }
+        }
+      },
+      {
+        "id": "campanile-di-san-marco",
+        "category": "standing detailed site",
+        "1997Disposition": "Document the rebuilt Campanile. Its measured principal dimensions and broad spire form are supported. Detailed finish and belfry colour remain open.",
+        "sourceIds": [
+          "campanile-procuratoria",
+          "osm-campanile",
+          "aima",
+          "colour-mosaic"
+        ],
+        "conflictCheck": "Compare the actual 1997 mesh with the Procuratoria’s 12 m square shaft, 53.75 m shaft height and 98.6 m total, and probe for generic duplicate mass at the site. Published dimensions apply to the main shaft and total, with modelled plinth and belfry details.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "osm-campanile",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "footprint": {
+            "grade": "A",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "osm-campanile",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "height": {
+            "grade": "A",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "osm-campanile",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "roof": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "osm-campanile",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "outcome": "hold",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "osm-campanile",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria",
+              "osm-campanile",
+              "aima",
+              "colour-mosaic"
+            ]
+          }
+        }
+      },
+      {
+        "id": "campanile-di-san-marco-1902",
+        "category": "past event",
+        "1997Disposition": "The predecessor collapsed on 14 July 1902. Keep the event distinct from the standing replacement.",
+        "sourceIds": [
+          "campanile-procuratoria"
+        ],
+        "conflictCheck": "The 1997 mesh uses the post-1912 upper storeys. The collapse is a reader event without a 1997 volume.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "footprint": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "height": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "roof": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "appearance": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          }
+        }
+      },
+      {
+        "id": "campanile-di-san-marco-1912",
+        "category": "past event with standing successor",
+        "1997Disposition": "The successor was inaugurated on 25 April 1912. Use that identity in 1997.",
+        "sourceIds": [
+          "campanile-procuratoria"
+        ],
+        "conflictCheck": "1997 and Today mesh names and dimensions use the successor. The event ID is not an additional asset.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "footprint": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "height": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "roof": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "appearance": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "campanile-procuratoria"
+            ]
+          }
+        }
+      },
+      {
+        "id": "fondaco-1505-fire",
+        "category": "past event",
+        "1997Disposition": "The pre-fire depot is excluded. The rebuilt block is the standing 1997 phase.",
+        "sourceIds": [
+          "fondaco-oma",
+          "fondaco-venice-tourism"
+        ],
+        "conflictCheck": "The 1997 model selects the rebuilt block with court and canal portico. Edition 1500 selects the short pre-fire model.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism"
+            ]
+          },
+          "footprint": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism"
+            ]
+          },
+          "height": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism"
+            ]
+          },
+          "roof": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism"
+            ]
+          },
+          "appearance": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism"
+            ]
+          }
+        }
+      },
+      {
+        "id": "fondaco-2016-intervention",
+        "category": "future event",
+        "1997Disposition": "Exclude the conversion terrace and its parapet from 1997. First installation and 1997 construction of the earlier courtyard cover remain open.",
+        "sourceIds": [
+          "fondaco-oma",
+          "aima",
+          "colour-mosaic"
+        ],
+        "conflictCheck": "OMA describes inherited glazing and the conversion terrace. The 1997 and Today meshes differ at the roof terrace, and the code gates it at 2016.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "footprint": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "height": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "roof": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "appearance": {
+            "grade": null,
+            "outcome": "not-applicable",
+            "sourceIds": [
+              "fondaco-oma",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "aima",
+              "colour-mosaic"
+            ]
+          }
+        }
+      },
+      {
+        "id": "fondaco-dei-tedeschi",
+        "category": "standing detailed site",
+        "1997Disposition": "The rebuilt canal-front block is present. The covered court is a plausible inference and alternative open/lightwell readings remain possible in the earlier mosaic. Exact roof profile, material, height and installation date stay open.",
+        "sourceIds": [
+          "fondaco-oma",
+          "fondaco-venice-tourism",
+          "osm-fondaco",
+          "aima",
+          "colour-mosaic"
+        ],
+        "conflictCheck": "The early mosaic shows a dark central square with a diagonal bright line. The colour view shows facets with differing tones and diagonal bright lines over the same area. Glazed roof planes are the stronger reading, with relief and shadows an alternative in the early view. OMA documents an inherited glass cover, with no installation date. The model’s lead-tone flat slab is a convention and its 21.8 m eaves have no verified period control.",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism",
+              "osm-fondaco",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "footprint": {
+            "grade": "C",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism",
+              "osm-fondaco",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "height": {
+            "grade": "C",
+            "outcome": "hold",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism",
+              "osm-fondaco",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "roof": {
+            "grade": "C",
+            "outcome": "hold",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism",
+              "osm-fondaco",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "appearance": {
+            "grade": "C",
+            "outcome": "hold",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism",
+              "osm-fondaco",
+              "aima",
+              "colour-mosaic"
+            ]
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "sourceIds": [
+              "fondaco-oma",
+              "fondaco-venice-tourism",
+              "osm-fondaco",
+              "aima",
+              "colour-mosaic"
+            ]
+          }
+        }
+      }
+    ],
+    "candidateCensus": [
+      {
+        "id": "san-marco-accademia-upstream-west-1997-district-candidate",
+        "disposition": "provisional flat Period tracings",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "osm-extract",
+              "osm-falier",
+              "aima",
+              "colour-mosaic"
+            ],
+            "note": "AIMA and 2000-series aerial groups agree at the water-to-wall location."
+          },
+          "footprint": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "osm-extract",
+              "osm-falier",
+              "ctrn",
+              "aima",
+              "colour-mosaic"
+            ],
+            "note": "Exact tile polygon and nearest modern way 138842871. Approximate continuity only. 0.248 m² mapped water overlap and 37.136% of the related proxy lies outside the cleared polygon."
+          },
+          "height": {
+            "grade": "D",
+            "outcome": "pass",
+            "scope": "withheld and disclosed",
+            "sourceIds": [
+              "ctrn",
+              "aima",
+              "agea"
+            ],
+            "note": "No 1997 eaves. CTRN parts give differing later measurements. Height zero is an exporter display value."
+          },
+          "roof": {
+            "grade": "B",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "aima",
+              "colour-mosaic",
+              "agea"
+            ],
+            "note": "Stepped roof and dark inset recur. Private plan residuals only. No ridge or eave altitude or roof planes encoded."
+          },
+          "appearance": {
+            "grade": "D",
+            "outcome": "pass",
+            "scope": "withheld and disclosed",
+            "sourceIds": [
+              "aima",
+              "colour-mosaic",
+              "agea"
+            ],
+            "note": "The monochrome view and later tones cannot establish the 1997 materials and colours. No textured appearance encoded."
+          },
+          "date": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "aima",
+              "colour-mosaic",
+              "agea"
+            ],
+            "note": "Near-date series and the later views support persistence. The exact roof exposure and exact-day building identity remain unresolved."
+          }
+        }
+      },
+      {
+        "id": "san-marco-accademia-upstream-east-1997-district-candidate",
+        "disposition": "provisional flat Period tracings",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "osm-extract",
+              "osm-giustinian",
+              "aima",
+              "colour-mosaic"
+            ],
+            "note": "AIMA and 2000-series aerial groups agree beside the separated west range."
+          },
+          "footprint": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "osm-extract",
+              "osm-giustinian",
+              "ctrn",
+              "aima",
+              "colour-mosaic"
+            ],
+            "note": "Exact tile polygon and nearest modern way 138842047. Partial CTRN matches and diagonal eave offsets leave the period wall junction open."
+          },
+          "height": {
+            "grade": "D",
+            "outcome": "pass",
+            "scope": "withheld and disclosed",
+            "sourceIds": [
+              "ctrn",
+              "aima",
+              "agea"
+            ],
+            "note": "No 1997 eaves. CTRN 2834778 overlaps 61.475% of the polygon. Height zero is an exporter display value."
+          },
+          "roof": {
+            "grade": "B",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "aima",
+              "colour-mosaic",
+              "agea"
+            ],
+            "note": "Broad pitched roof is depicted. The picks differ 2.587–3.457 m horizontally and leave the eave geometry open."
+          },
+          "appearance": {
+            "grade": "D",
+            "outcome": "pass",
+            "scope": "withheld and disclosed",
+            "sourceIds": [
+              "aima",
+              "colour-mosaic",
+              "agea"
+            ],
+            "note": "Later colour views leave historical material and colour unresolved. No textured appearance encoded."
+          },
+          "date": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "aima",
+              "colour-mosaic",
+              "agea"
+            ],
+            "note": "Near-date series and later imagery support persistence. The exact roof exposure and exact-day building identity remain unresolved."
+          }
+        }
+      },
+      {
+        "id": "san-marco-giorgio-church-1997-district-candidate",
+        "disposition": "provisional flat Period tracings",
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "osm-giorgio",
+              "bon",
+              "aima"
+            ],
+            "note": "OSM and the period photo fix the site. Position of the specific plan comes from the modern mapped way."
+          },
+          "footprint": {
+            "grade": "C",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "osm-giorgio",
+              "bon",
+              "aima",
+              "colour-mosaic",
+              "regional"
+            ],
+            "note": "Exact ordered OSM v45 ring. Bracketing roof groups support an approximate envelope, with tower base and attached volumes."
+          },
+          "height": {
+            "grade": "D",
+            "outcome": "pass",
+            "scope": "withheld and disclosed",
+            "sourceIds": [
+              "ctrn",
+              "bon",
+              "palladio-museum"
+            ],
+            "note": "Later church-body CTRN overlaps 27.739% and gives 20.49 m relative eaves. The dome and campanile require distinct measured heights. Height zero is an exporter display value."
+          },
+          "roof": {
+            "grade": "B",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "bon",
+              "aima",
+              "colour-mosaic"
+            ],
+            "note": "August 1997 view shows dome and campanile silhouette. Aerials show the major roof group but no scaled 1997 profile."
+          },
+          "appearance": {
+            "grade": "B",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "bon",
+              "colour-mosaic"
+            ],
+            "note": "Photo supports visible pale façade, dark dome and brick-colour tower shaft. Hidden walls, wall and roof material stratigraphy and calibrated colour remain open. No textured appearance encoded."
+          },
+          "date": {
+            "grade": "B",
+            "outcome": "pass",
+            "scope": "depiction or approximate plan",
+            "sourceIds": [
+              "bon",
+              "aima",
+              "regional",
+              "landsat"
+            ],
+            "note": "Photographed August 1997; bracketing aerials confirm broad continuity. Exact-day Landsat resolves only the island-scale context."
+          }
+        }
+      }
+    ],
+    "accounting": {
+      "ordinary": {
+        "units": 41,
+        "attributes": 246,
+        "pass": 106,
+        "hold": 138,
+        "fail": 2,
+        "not-applicable": 0
+      },
+      "mandatory": {
+        "units": 7,
+        "attributes": 42,
+        "pass": 18,
+        "hold": 4,
+        "fail": 0,
+        "not-applicable": 20
+      },
+      "candidate": {
+        "units": 3,
+        "attributes": 18,
+        "pass": 18,
+        "hold": 0,
+        "fail": 0,
+        "not-applicable": 0
+      },
+      "combined": {
+        "units": 51,
+        "attributes": 306,
+        "pass": 142,
+        "hold": 142,
+        "fail": 2,
+        "not-applicable": 20
+      }
+    },
+    "counts": {
+      "nearDateMeasuredEaves": {
+        "value": 0,
+        "denominator": 41,
+        "scope": "ordinary draws"
+      },
+      "nearDateMeasuredCandidateHeights": {
+        "value": 0,
+        "denominator": 3,
+        "scope": "candidate census"
+      },
+      "ctrnPositiveIntersection": 40,
+      "ctrnTopIoUAtLeastHalf": 6,
+      "modernWaysTopIoUAtLeastPointNine": 19,
+      "sampleGroupsWithModernWaterMoreThanPointOneM2": 7,
+      "proxyDecisionCensus": 817
+    }
+  },
+  "sources": {
+    "osm-extract": {
+      "source": "OpenFreeMap Venice z14 building layer, planet 20261115_080022_pt",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Two unmodified components supply geometry.",
+      "identity": "Building feature index 12, grouped feature ID 19269730, west part 874, east part 871. The number is a vector-tile group identifier."
+    },
+    "osm-falier": {
+      "source": "OpenStreetMap way 138842871 v5, Palazzo Falier",
+      "url": "https://www.openstreetmap.org/way/138842871",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Identity comparison.",
+      "identity": "99.226% of candidate west area covered, IoU 0.97998. Separate retrieval of the same mapping lineage."
+    },
+    "osm-giustinian": {
+      "source": "OpenStreetMap way 138842047 v6, Palazzo Giustinian Lolin",
+      "url": "https://www.openstreetmap.org/way/138842047",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Identity comparison.",
+      "identity": "99.423% of candidate east area covered, IoU 0.97327. Separate retrieval of the same mapping lineage."
+    },
+    "osm-giorgio": {
+      "source": "OpenStreetMap way 138804537 v45",
+      "url": "https://www.openstreetmap.org/way/138804537/history/45",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Ordered outline supplies geometry.",
+      "identity": "Retained and live API rings match the candidate exactly, including closure."
+    },
+    "osm-campanile": {
+      "source": "OpenStreetMap locator for the Campanile di San Marco",
+      "url": "https://www.openstreetmap.org/node/7578687313",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern position only."
+    },
+    "osm-fondaco": {
+      "source": "OpenStreetMap way 138803475",
+      "url": "https://www.openstreetmap.org/way/138803475",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern outline comparison."
+    },
+    "aima": {
+      "source": "AIMA national monochrome 1994–98 mosaic, OI.ORTOIMMAGINI.1994.32",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+      "rights": "MASE Geoportale Nazionale. Visual comparison only. WMS image and derivative rights remain unresolved.",
+      "identity": "Archived Accademia 127160w and island/Rialto 128130w date to August 1996. Fresh index requests returned errors, so exact mosaic pixel exposures remain open."
+    },
+    "colour-mosaic": {
+      "source": "MASE national colour orthophoto, OI.ORTOIMMAGINI.2000.32",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": "MASE Geoportale Nazionale. Visual comparison only. WMS image and derivative rights remain unresolved.",
+      "identity": "New comparison independent of the candidate's AGEA 2012 imagery. Series label, with local exposure dates unconfirmed."
+    },
+    "agea": {
+      "source": "AGEA 2012 colour mosaic, OI.ORTOIMMAGINI.2012.32",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "rights": "MASE Geoportale Nazionale. Visual comparison only. WMS image and derivative rights remain unresolved.",
+      "identity": "Nearby recorded date 30 May 2012. Only horizontal comparison to AIMA; no 1997 roof colour or material."
+    },
+    "mase-terms": {
+      "source": "MASE Geoportale Nazionale legal notice",
+      "url": "https://gn.mase.gov.it/portale/note-legali",
+      "rights": "CC BY 4.0 specified for Download service data. Need explicit coverage for WMS panels or traced derivatives."
+    },
+    "landsat": {
+      "source": "USGS Landsat 5 TM LT05_L2SP_191029_19970917_02_T1",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "rights": "USGS public domain. Exact-day basin and island context at native 30 m."
+    },
+    "regional": {
+      "source": "Regione Veneto / CGR–Parma 1999venetocent frame 45_1285, 31 August 1999",
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86992?f=pjson",
+      "rights": "IODL 2.0 covers the Region’s downloadable originals of its own flights. The IUAV preview lacks explicit asset-level terms and remains visual comparison only.",
+      "identity": "Catalogue record 86992. Retained 636 × 600 preview, about 6 m per pixel at nominal film scale, 713 days after the edition. Regional portal timed out; no full-resolution original obtained."
+    },
+    "bon": {
+      "source": "Jerome Bon, Venice (Flickr 178278658), August 1997",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg",
+      "rights": "CC BY 2.0, credit Jerome Bon. Link and factual description only.",
+      "identity": "Inspected Wikimedia JPEG. Foreground Piazzetta lamps and columns, pale church façade, dome and separate brick campanile. Partial occlusion and absence of scale limit vertical and ground-wall measurements."
+    },
+    "ctrn": {
+      "source": "Edifici (CTRN), ARPA Veneto",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0, credit Edifici (CTRN), ARPA Veneto. Numerical comparison only.",
+      "identity": "Pinned extract record marker 2020-05-16Z. Individual field capture, datum and 1997 continuity of selected eaves remain unresolved."
+    },
+    "fenice-foundation": {
+      "source": "Fondazione Teatro La Fenice, history and reconstruction",
+      "url": "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
+      "rights": "Cited historical facts, archive assets link-only.",
+      "identity": "Primary account of 29 January 1996 fire, surviving perimeter, bids judged 30 May 1997 and December 2003 reopening."
+    },
+    "fenice-contractor": {
+      "source": "Sacaim, Teatro La Fenice project",
+      "url": "https://sacaim.it/it/progetti/teatro-la-fenice/",
+      "rights": "Factual citation, photos link-only.",
+      "identity": "Independent testimony from reconstruction participant, distinguishing recovered masonry and new works."
+    },
+    "campanile-procuratoria": {
+      "source": "Procuratoria di San Marco, Campanile",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "rights": "Factual citation, source images link-only.",
+      "identity": "1489 lightning and plank cap, new angel 1513, collapse 14 July 1902, successor inaugurated 25 April 1912. Current tower total 98.6 m, square 12 m shaft 53.75 m high."
+    },
+    "woodcut": {
+      "source": "Jacopo de’ Barbari, View of Venice, Cleveland 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "CC0 image. No image or coordinates in the packet.",
+      "identity": "Independent depiction of temporary capped predecessor."
+    },
+    "fondaco-oma": {
+      "source": "OMA, Il Fondaco dei Tedeschi, conversion dossier",
+      "url": "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
+      "rights": "Architectural drawings and photographs link-only.",
+      "identity": "Architect's evidence for inherited glass cover and 2016 roof terrace. The dossier leaves the installation date of the prior cover open."
+    },
+    "fondaco-venice-tourism": {
+      "source": "Venice Tourism, Fondaco dei Tedeschi",
+      "url": "https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi",
+      "rights": "Factual citation, link-only.",
+      "identity": "History of the 1505 fire and rebuilt building, corroborated by project documentation."
+    },
+    "palladio-museum": {
+      "source": "Palladio Museum, Basilica di San Giorgio Maggiore",
+      "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+      "rights": "Factual citation, artwork and plans link-only.",
+      "identity": "Present church structure complete by 1576 and existing façade 1607–11. No verified 1997 eaves, ridge or dome scale obtained."
+    },
+    "gardens-foundation": {
+      "source": "Venice Gardens Foundation, Royal Gardens of Venice",
+      "url": "https://venicegardensfoundation.org/en/royal-gardens-of-venice/",
+      "rights": "Factual citation, imagery link-only.",
+      "identity": "Foundation documents 2014 undertaking and reopening in December 2019 after substantial works."
+    },
+    "accademia-revellini": {
+      "source": "Rosaria Revellini, IUAV, Accademia bridge, pp. 284–289",
+      "url": "https://air.iuav.it/handle/11578/275735",
+      "rights": "Factual citation, link-only.",
+      "identity": "1986 steel support clad in wood retains the timber silhouette. Post-1997 interventions belong to later scene."
+    },
+    "giorgio-venice-tourism": {
+      "source": "Venice Tourism, island of San Giorgio Maggiore",
+      "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore",
+      "rights": "Factual citation, link-only.",
+      "identity": "Dates the successor campanile to 1791 and Teatro Verde to 1954. Fine construction measurements remain open."
+    }
+  },
+  "followUp": {
+    "en": "At the merged November 2026 revision 6d353e7 the auditorium roof is absent from the 1997 map. The foyer and Sale Apollinee still carry a modeled roof. Their post-fire extent and covering are under separate review.",
+    "it": "Nella versione 6d353e7, integrata nel novembre 2026, la copertura della sala teatrale è assente dalla mappa del 1997. L’atrio e le Sale Apollinee conservano una copertura nel modello. L’estensione e il manto dopo l’incendio sono oggetto di una verifica separata."
+  }
+}

@@ -39,7 +39,7 @@
       "rights": "Wikimedia Commons records the photographer and month and verified the original CC BY 2.0 licence on 19 February 2016 (https://creativecommons.org/licenses/by/2.0/). The Piazzetta columns identify the viewpoint. The imported Flickr camera coordinates were excluded."
     },
     "sm-aima-1996": {
-      "title": "AIMA, frame 128130w, August 1996, MASE Geoportale Nazionale WMS",
+      "title": "AIMA national monochrome 1994–98 mosaic, OI.ORTOIMMAGINI.1994.32",
       "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
       "rights": "Public WMS view. Redistribution and derived tracing clearance remain unconfirmed. Visual comparison."
     },
@@ -57,6 +57,16 @@
       "title": "ARPAV Edifici (CTRN), record 2813553, church-body height",
       "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
       "rights": "Edifici (CTRN), ARPA Veneto, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Later height analogue."
+    },
+    "sm97-mase-colour-mosaic": {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": "MASE Geoportale Nazionale. Visual comparison only. WMS image and derivative rights remain unresolved.",
+      "title": "MASE national colour orthophoto, OI.ORTOIMMAGINI.2000.32"
+    },
+    "sm97-palladio-museum": {
+      "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+      "rights": "Factual citation, artwork and plans link-only.",
+      "title": "Palladio Museum, Basilica di San Giorgio Maggiore"
     }
   },
   "features": [
@@ -134,19 +144,19 @@
         "kind": "building",
         "first": 6,
         "last": 6,
-        "height": 20.49,
+        "height": 0,
         "label": {
-          "en": "San Giorgio Maggiore, church envelope",
-          "it": "San Giorgio Maggiore, ingombro della chiesa"
+          "en": "San Giorgio Maggiore, church and bell tower plan",
+          "it": "San Giorgio Maggiore, pianta della chiesa e del campanile"
         },
         "note": {
-          "en": "The August 1997 photograph shows the façade, dome and bell tower. The 1996 and 1999 aerials support continuity of the main roof group. The modern mapped envelope, including the bell tower base, is inferred for 1997. The 20.49 m is a later church-body height. The massing omits separate roof and bell tower heights.",
-          "it": "La fotografia dell’agosto 1997 mostra facciata, cupola e campanile. Le riprese aeree del 1996 e del 1999 sostengono la continuità del corpo principale. Il perimetro odierno, che comprende la base del campanile, è riportato per inferenza al 1997. I 20,49 m sono una misura posteriore del corpo della chiesa. La volumetria non distingue le altezze del tetto e del campanile."
+          "en": "Jerome Bon’s August 1997 photograph shows the church façade, dome and campanile. The AIMA aerial, the later colour mosaic and the 1999 regional preview support continuity at the scale of the main roof group. The plan approximates the ground outline using a modern OpenStreetMap way that includes the tower base and attached volumes. The flat fill represents the plan. Historical eaves, dome dimensions and separate tower height remain unverified.",
+          "it": "La fotografia di Jerome Bon dell’agosto 1997 mostra la facciata della chiesa, la cupola e il campanile. La ripresa AIMA, il mosaico a colori successivo e l’anteprima regionale del 1999 documentano la continuità del corpo principale delle coperture. La pianta approssima il perimetro a terra mediante una geometria odierna di OpenStreetMap che include la base del campanile e i corpi annessi. Il riempimento piano rappresenta la pianta. Restano da verificare le quote storiche di gronda, le dimensioni della cupola e l’altezza del campanile."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "B",
           "appearance": "B",
           "date": "B"
@@ -157,7 +167,9 @@
           "sm-aima-1996",
           "sm-regione-veneto-1999",
           "sm-usgs-landsat-1997",
-          "sm-arpav-church-2813553"
+          "sm-arpav-church-2813553",
+          "sm97-mase-colour-mosaic",
+          "sm97-palladio-museum"
         ],
         "geometrySourceIds": [
           "osm-giorgio-church-138804537"

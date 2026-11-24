@@ -452,5 +452,21 @@
         "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
       }
     }
+  },
+  "san-marco/1997": {
+    "independent": {
+      "reviewer": "Independent San Marco 1997 workpaper reviewer",
+      "date": "2026-11-24",
+      "status": "corrections-required",
+      "record": "/reviews/district-audits/san-marco-1997.json",
+      "note": {
+        "en": "On the audited revision, 106 of 246 ordinary-building attributes had support, 138 remained open and two finished La Fenice roofs failed. Three plans qualify for flat comparison in 1997. The district’s dated footprints, eaves and ordinary roof forms still require evidence.",
+        "it": "Nella versione verificata, su 246 attributi degli edifici ordinari 106 avevano riscontri, 138 restavano aperti e due coperture finite della Fenice non hanno superato la verifica. Tre piante sono ammesse al confronto in piano per il 1997. Per le sagome, le gronde e le forme dei tetti ordinari del sestiere occorrono ancora riscontri datati."
+      },
+      "followUp": {
+        "en": "At the merged November 2026 revision 6d353e7 the auditorium roof is absent from the 1997 map. The foyer and Sale Apollinee still carry a modeled roof. Their post-fire extent and covering are under separate review.",
+        "it": "Nella versione 6d353e7, integrata nel novembre 2026, la copertura della sala teatrale è assente dalla mappa del 1997. L’atrio e le Sale Apollinee conservano una copertura nel modello. L’estensione e il manto dopo l’incendio sono oggetto di una verifica separata."
+      }
+    }
   }
 }

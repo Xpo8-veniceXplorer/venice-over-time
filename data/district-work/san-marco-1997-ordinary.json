@@ -7,7 +7,7 @@
       "rights": "© OpenStreetMap contributors, ODbL 1.0. OpenMapTiles geometry via OpenFreeMap, planet 20261115_080022_pt. Selected unmodified components from the building layer."
     },
     "san-marco-ordinary-aima-1996": {
-      "title": "AIMA, August 1996 orthophoto at Accademia, MASE – Geoportale Nazionale",
+      "title": "AIMA national monochrome 1994–98 mosaic, OI.ORTOIMMAGINI.1994.32",
       "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
       "rights": "Public WMS view for comparison. Imagery redistribution and imagery-derived geometry rights unconfirmed."
     },
@@ -15,6 +15,26 @@
       "title": "AGEA, 2012 orthophoto at Accademia, MASE – Geoportale Nazionale",
       "url": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0",
       "rights": "Public WMS view for comparison. Imagery redistribution and imagery-derived geometry rights unconfirmed."
+    },
+    "sm97-osm-falier-138842871": {
+      "url": "https://www.openstreetmap.org/way/138842871",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Identity comparison.",
+      "title": "OpenStreetMap way 138842871 v5, Palazzo Falier"
+    },
+    "sm97-mase-colour-mosaic": {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "rights": "MASE Geoportale Nazionale. Visual comparison only. WMS image and derivative rights remain unresolved.",
+      "title": "MASE national colour orthophoto, OI.ORTOIMMAGINI.2000.32"
+    },
+    "sm97-arpav": {
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0, credit Edifici (CTRN), ARPA Veneto. Numerical comparison only.",
+      "title": "Edifici (CTRN), ARPA Veneto"
+    },
+    "sm97-osm-giustinian-138842047": {
+      "url": "https://www.openstreetmap.org/way/138842047",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Identity comparison.",
+      "title": "OpenStreetMap way 138842047 v6, Palazzo Giustinian Lolin"
     }
   },
   "features": [
@@ -27,12 +47,12 @@
         "kind": "building",
         "height": 0,
         "label": {
-          "en": "Western canal-front range upstream of Accademia",
-          "it": "Corpo di fabbrica occidentale sul Canal Grande, a monte dell’Accademia"
+          "en": "Palazzo Falier, canal-front range",
+          "it": "Palazzo Falier, corpo sul Canal Grande"
         },
         "note": {
-          "en": "Both orthophoto mosaics show the stepped canal frontage and a dark inset in the roof on the San Marco bank. The flight index dates a nearby point at Accademia to August 1996 and May 2012. The flight dates at this roof remain unverified. Continuity to 17 September 1997 is inferred. The ground outline is an estimate from OpenStreetMap. Wall height and façade detail remain unverified for this date.",
-          "it": "Entrambi i mosaici di ortofoto mostrano il fronte a gradoni sul canale e una rientranza scura nella copertura, sulla sponda di San Marco. Per un punto vicino, all’Accademia, l’indice dei voli riporta agosto 1996 e maggio 2012. Le date di ripresa in corrispondenza del tetto restano da verificare. La continuità fino al 17 settembre 1997 è dedotta dal confronto. Il perimetro a terra è stimato a partire da OpenStreetMap. L’altezza dei muri e i dettagli delle facciate restano da verificare per questa data."
+          "en": "The stepped frontage and dark roof inset recur in the AIMA and later colour aerials. The August 1996 attribution is from a nearby flight index. The modern OpenStreetMap outline gives an approximate ground plan for 17 September 1997. The narrow overlap with modern mapped water reflects the unresolved wall-to-quay edge. The flat fill represents the plan. Height and historical wall and roof finishes remain unknown.",
+          "it": "Il fronte articolato e la rientranza scura nel tetto ricorrono nelle riprese AIMA e in quelle a colori successive. L’attribuzione all’agosto 1996 si basa su un punto vicino dell’indice di volo. Il perimetro odierno di OpenStreetMap fornisce una pianta approssimativa per il 17 settembre 1997. Il lieve sconfinamento nell’acqua della cartografia odierna riflette l’incertezza sulla linea tra muro e riva. Il riempimento piano rappresenta la pianta. Restano ignote l’altezza e le finiture storiche di muri e tetto."
         },
         "grades": {
           "position": "C",
@@ -45,7 +65,10 @@
         "sourceIds": [
           "san-marco-ordinary-osm-2026",
           "san-marco-ordinary-aima-1996",
-          "san-marco-ordinary-agea-2012"
+          "san-marco-ordinary-agea-2012",
+          "sm97-osm-falier-138842871",
+          "sm97-mase-colour-mosaic",
+          "sm97-arpav"
         ],
         "geometrySourceIds": [
           "san-marco-ordinary-osm-2026"
@@ -104,12 +127,12 @@
         "kind": "building",
         "height": 0,
         "label": {
-          "en": "Eastern canal-front range upstream of Accademia",
-          "it": "Corpo di fabbrica orientale sul Canal Grande, a monte dell’Accademia"
+          "en": "Palazzo Giustinian Lolin, canal-front range",
+          "it": "Palazzo Giustinian Lolin, corpo sul Canal Grande"
         },
         "note": {
-          "en": "The broad pitched roof beside the diagonal gap on the San Marco bank is visible in both orthophoto mosaics. The flight index dates a nearby point at Accademia to August 1996 and May 2012. The flight dates at this roof remain unverified. Continuity to 17 September 1997 is inferred. The OpenStreetMap outline approximates the ground footprint. The adjoining wall lines, wall height and façade detail remain unverified for this date.",
-          "it": "L’ampio tetto a falde accanto al varco obliquo, sulla sponda di San Marco, è visibile in entrambi i mosaici di ortofoto. Per un punto vicino, all’Accademia, l’indice dei voli riporta agosto 1996 e maggio 2012. Le date di ripresa in corrispondenza del tetto restano da verificare. La continuità fino al 17 settembre 1997 è dedotta dal confronto. Il perimetro di OpenStreetMap approssima l’impronta a terra. I muri in aderenza, l’altezza dei muri e i dettagli delle facciate restano da verificare per questa data."
+          "en": "The broad pitched roof beside the diagonal gap appears in the AIMA and later colour aerials. The modern OpenStreetMap outline gives an approximate ground plan for 17 September 1997. The eave endpoints differ between the imagery dates. The flat fill represents the plan. Wall joints, historical eaves and roof finishes remain unknown.",
+          "it": "L’ampio tetto a falde accanto al varco obliquo compare nelle riprese AIMA e in quelle a colori successive. Il perimetro odierno di OpenStreetMap fornisce una pianta approssimativa per il 17 settembre 1997. Gli estremi della gronda variano tra le diverse riprese. Il riempimento piano rappresenta la pianta. Restano ignoti i raccordi tra muri, le quote storiche di gronda e le finiture del tetto."
         },
         "grades": {
           "position": "C",
@@ -122,7 +145,10 @@
         "sourceIds": [
           "san-marco-ordinary-osm-2026",
           "san-marco-ordinary-aima-1996",
-          "san-marco-ordinary-agea-2012"
+          "san-marco-ordinary-agea-2012",
+          "sm97-osm-giustinian-138842047",
+          "sm97-mase-colour-mosaic",
+          "sm97-arpav"
         ],
         "geometrySourceIds": [
           "san-marco-ordinary-osm-2026"
