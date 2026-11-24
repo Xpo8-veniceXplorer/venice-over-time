@@ -116,13 +116,13 @@
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 7d8d76b2",
-      "date": "2026-11-23",
+      "reviewer": "Independent atlas review · Rivoalto 421 re-audit",
+      "date": "2026-11-24",
       "note": {
-        "en": "The review found no dated structures to show in Rivoalto and Olivolo. The two channel routes and the date of each of the 14 modeled terrain cells lack local evidence for 421. The shoreline error is unknown. About 9.8 km² of modeled terrain changes class between the low and high water scenarios. The founding date is legendary.",
-        "it": "La revisione non ha individuato strutture databili da rappresentare a Rivoalto e Olivolo. Mancano riscontri locali riferibili al 421 per il tracciato dei due canali e per la datazione delle 14 aree del terreno modellato. Lo scarto della linea di riva resta ignoto. Tra lo scenario basso e quello alto circa 9,8 km² di superficie modellata cambiano classe. La data di fondazione è leggendaria."
+        "en": "The corrected 421 scene is suitable as a schematic preview. All 14 terrain dates and both illustrative channel positions are graded D. The model shows no settlement structures here. About 9.82 km² of its 11.38 km² of local terrain changes class across the water scenarios. Production release remains open because the principal shoreline lacks local dating and control, the Piazza marker is labelled as a dated observation, and source access and the published review record need correction.",
+        "it": "La scena corretta del 421 è adatta a un’anteprima schematica. Le date delle 14 aree modellate e le posizioni dei due canali schematici hanno grado D. Il modello non mostra strutture insediative in questa zona. Circa 9,82 km² degli 11,38 km² modellati nella zona cambiano classe tra gli scenari. La pubblicazione definitiva resta in sospeso perché mancano datazioni e riscontri locali per la riva principale, la futura piazza è indicata come testimonianza datata e occorre aggiornare l’accesso alle fonti e il documento di revisione pubblicato."
       },
-      "record": "/reviews/district-audits/rivoalto-421.json"
+      "record": "/reviews/district-audits/rivoalto-421-recheck.json"
     }
   },
   "lido-mainland-edge/421": {

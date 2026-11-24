@@ -1,0 +1,150 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Rivoalto 421 re-audit",
+  "date": "2026-11-24",
+  "record": "review.md",
+  "note": {
+    "en": "The corrected 421 scene is suitable as a schematic preview. All 14 terrain dates and both illustrative channel positions are graded D. The model shows no settlement structures here. About 9.82 km² of its 11.38 km² of local terrain changes class across the water scenarios. Production release remains open because the principal shoreline lacks local dating and control, the Piazza marker is labelled as a dated observation, and source access and the published review record need correction.",
+    "it": "La scena corretta del 421 è adatta a un’anteprima schematica. Le date delle 14 aree modellate e le posizioni dei due canali schematici hanno grado D. Il modello non mostra strutture insediative in questa zona. Circa 9,82 km² degli 11,38 km² modellati nella zona cambiano classe tra gli scenari. La pubblicazione definitiva resta in sospeso perché mancano datazioni e riscontri locali per la riva principale, la futura piazza è indicata come testimonianza datata e occorre aggiornare l’accesso alle fonti e il documento di revisione pubblicato."
+  },
+  "reviewedRevision": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "previousReview": {
+    "href": "./rivoalto-421.json",
+    "sha256": "8111432792b4a03c5abf65664d9428286730e5233875d8449d427e16b04486e4"
+  },
+  "decisionSha256": "3ac1891f50235feec5dd9987f887f130b6e4927921adaaa87fdd22f4ebf13af5",
+  "comparesWith": {
+    "reviewId": "7d8d76b2",
+    "revision": "134d656d433ceb6e9e9aebab9e0704cd7d99ddee",
+    "correction": "9d74c0cf00d8682570b3f881a4712118ecae0ff9"
+  },
+  "release": {
+    "status": "open",
+    "schematicPreview": "suitable",
+    "productionStatus": "open"
+  },
+  "provenance": {
+    "reviewerAuthoredProduction": false,
+    "reviewerAuthoredWorkpapersOnly": true,
+    "authoring": {
+      "initial terrain": "84d70cac67ddbb8e6818bc910e4dc4e6734f1d16 FKMS06",
+      "correction draft": "9d74c0cf00d8682570b3f881a4712118ecae0ff9 FKMS06",
+      "integrated correction": "2cacafefaf1a83030be934a0433b556d66af058c FKMS06"
+    },
+    "identicalCandidatePaths": 9
+  },
+  "terrainAudit": {
+    "ordinarySample": null,
+    "datedSites": 0,
+    "terrainCells": 14,
+    "scenarioChecks": 42,
+    "applicableAttributes": 70,
+    "recordedGrades": 84,
+    "roofInapplicable": 14,
+    "failedAttributesBefore": {
+      "date": 14,
+      "position": 2
+    },
+    "failedAttributes": {
+      "date": 0,
+      "position": 0
+    },
+    "failedPercentOfApplicableBefore": 22.8571,
+    "failedPercentOfStoredBefore": 19.0476,
+    "failedPercentOfApplicableAfter": 0,
+    "downgradedPositions": [
+      "421-olivolo-channel-1",
+      "421-rivoalto-channel-1"
+    ],
+    "downgradedDates": [
+      "421-dorsoduro-flats-1",
+      "421-olivolo-1",
+      "421-olivolo-channel-1",
+      "421-rivoalto-channel-1",
+      "421-rivoalto-flats-1",
+      "421-rivoalto-flats-2",
+      "421-rivoalto-flats-3",
+      "421-rivoalto-flats-4",
+      "421-rivoalto-flats-5",
+      "421-rivoalto-flats-6",
+      "421-rivoalto-north-1",
+      "421-rivoalto-north-2",
+      "421-rivoalto-south-1",
+      "421-rivoalto-south-2"
+    ],
+    "independentShorelineCheckpoints": 0,
+    "shorelineResidualM": null,
+    "shorelineP90M": null,
+    "cells": 14,
+    "ownedAreaM2": 11379942.35,
+    "unionAreaM2": 11379942.35,
+    "sensitiveCells": 12,
+    "sensitiveAreaM2": 9815065.39,
+    "percentCellsSensitive": 85.7143,
+    "percentAreaSensitive": 86.2488,
+    "lagoonCells": 56,
+    "lagoonSensitiveCells": 37,
+    "lagoonModeledAreaM2": 558653647.83,
+    "lagoonSensitiveAreaM2": 147459733.21,
+    "percentLagoonAreaSensitive": 26.3956,
+    "percentOfLagoonSensitiveAreaWithinRivoalto": 6.6561,
+    "levelsMZMPS": {
+      "low": -2.2,
+      "working": -1.8,
+      "high": -1.3
+    },
+    "measurements": "measurements.json"
+  },
+  "visitorAcceptance": {
+    "status": "corrections-required",
+    "fixedCameraRendering": "passed",
+    "cameraStatePreserved": true,
+    "browser": "Chrome 158.0.8127.37",
+    "webGL": "SwiftShader",
+    "collection": "d16d921a645de80dd9a2a3815df24745dd0193a45ac31855cd40b905dbc5edb7",
+    "fixedCameraVisits": 14,
+    "locales": [
+      "en",
+      "it"
+    ],
+    "pageErrors": 0,
+    "modernAssetRequests": 0,
+    "failedLocalRequests": 0,
+    "record": "visitor.json",
+    "captures": "camera-contact.png"
+  },
+  "remaining": [
+    {
+      "id": "principal-shoreline",
+      "en": "Obtain independent, dated local bank and shore controls tied to ZMPS. Keep the named routes illustrative until local evidence constrains them.",
+      "it": "Acquisire riscontri indipendenti e datati di rive e sponde con quote sullo ZMPS. Mantenere schematici i tracciati fino a riscontri locali."
+    },
+    {
+      "id": "piazza-evidence-label",
+      "en": "Classify the Piazza as a modern orientation reference. Remove the founding source from the anchor card and fix the secondary-source control label.",
+      "it": "Indicare la futura piazza come riferimento moderno. Correggere il rimando alla fonte della fondazione nella scheda e l’etichetta della fonte secondaria."
+    },
+    {
+      "id": "source-access",
+      "en": "Add the working Cassiodorus edition and open Beltrame copy. Identify abstract-only sources and fix the incorrect Meadows corrigendum link in the earlier evidence trail.",
+      "it": "Aggiungere l’edizione accessibile di Cassiodoro e la copia aperta di Beltrame. Indicare le fonti con solo riassunto e correggere il rinvio alla rettifica di Meadows."
+    },
+    {
+      "id": "published-review",
+      "en": "Publish this pinned revision’s result beside the earlier audit and complete the required research, artist and editor entries.",
+      "it": "Pubblicare il risultato della revisione verificata accanto al rapporto originario e completare i passaggi di ricerca, autore e redazione."
+    }
+  ],
+  "openChecks": {
+    "archaeologyStage": "pending",
+    "nativeItalianReview": "pending",
+    "physicalDevice": "pending",
+    "optionalSpecialist": "pending"
+  },
+  "reviewWorkpaperFiles": [
+    "source-access.json",
+    "decision.json"
+  ]
+}

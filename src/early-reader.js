@@ -68,7 +68,10 @@ const sourceList = (sources, locale) =>
       title: locale === 'it' ? 'Licenza' : 'License', url: source.licenseUrl,
     }, locale)
     const rights = [h(localized(source.rights, locale)), license].filter(Boolean).join(' · ')
-    return `<li>${sourceLink(source, locale)}${source.note ? `<p>${h(localized(source.note, locale))}</p>` : ''}
+    const openCopy = source.openUrl ? ' · ' + sourceLink({
+      title: locale === 'it' ? 'Testo integrale' : 'Full text', url: source.openUrl,
+    }, locale) : ''
+    return `<li>${sourceLink(source, locale)}${openCopy}${source.note ? `<p>${h(localized(source.note, locale))}</p>` : ''}
       ${rights ? `<small>${rights}</small>` : ''}</li>`
   }).join('')}</ul>`
 const option = (key, label, current) =>
@@ -155,6 +158,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       </div>
     </section>`
   const exact = observation.year === era.year
+  const evidenceLabel = place.type === 'future-site' ? t.early.orientationPoint : exact ? t.evidence : t.nearest
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const rivoalto421 = era.id === '421' && ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
@@ -169,7 +173,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `<section class="story-card"><div class="story-copy">
-    ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(exact ? t.evidence : t.nearest)}</p>${note}`}
+    ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}`}
     ${campoRialtoNote}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
@@ -179,7 +183,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       <div class="model-actions">
         <button class="notes" data-review>${h(rt.title)}</button>
         <button class="notes" data-info>${icon('info')}${h(t.notes)}</button>
-        <a class="notes" href="${h(era.url)}" target="_blank" rel="noopener">${icon('book')}${h(t.openSource)}</a>
+        <a class="notes" href="${h(era.url)}" target="_blank" rel="noopener">${icon('book')}${h(era.id === '421' ? t.source : t.openSource)}</a>
         ${terrainLink}
         <button class="notes" data-compare-today>${icon('swap')}${h(t.compareToday)}</button>
       </div>

@@ -95,6 +95,7 @@ export const copy = {
       earlyInventory: 'Download the 30 early area–edition records',
       limits: 'Limits of the depiction',
       archaeology: 'Archaeology review',
+      orientationPoint: 'Modern orientation point',
       legend: '421 · Legendary founding date',
       legendNote: 'Medieval tradition places Venice’s founding on 25 March 421. Martino da Canal’s thirteenth-century account gives the year 421 in its founding passage. Around 1334, Jacopo Dondi tells of Paduans establishing a settlement at Rialto and choosing three consuls. In 1514, Marin Sanudo repeats the tradition that San Giacomo di Rialto was the first church. A published account cites a testament from 1152 that names its parish priest. The scene depicts Altinum, working sites in the northern lagoon and schematic tidal ground around the future Rialto.',
       rivoalto421: {
@@ -223,6 +224,7 @@ export const copy = {
       earlyInventory: 'Scarica le 30 schede zona–edizione anteriori al 1500',
       limits: 'Limiti della ricostruzione',
       archaeology: 'Revisione archeologica',
+      orientationPoint: 'Riferimento sulla mappa attuale',
       legend: '421 · Data leggendaria della fondazione',
       legendNote: 'La tradizione medievale colloca la fondazione di Venezia al 25 marzo 421. Nel passo sulla fondazione della sua cronaca duecentesca, Martino da Canal indica l’anno 421. Intorno al 1334, Jacopo Dondi racconta che alcuni padovani fondarono un insediamento a Rialto e scelsero tre consoli. Nel 1514 Marin Sanudo riprende la tradizione secondo cui San Giacomo di Rialto fu la prima chiesa. Una fonte edita cita un testamento del 1152 che ne menziona il parroco. La scena mostra Altino, i siti di lavoro della laguna settentrionale e una ricostruzione schematica della zona di marea intorno alla futura Rialto.',
       rivoalto421: {
