@@ -35,13 +35,18 @@ test('the reading selector shows each first church interpretation and its citati
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
     const era = eras.find(item => item.id === 'c840')
+    const label = locale === 'it' ? 'Ricostruzione della prima basilica di San Marco' : 'Reconstruction of the first San Marco'
     for (const reading of churchReadings) {
       const state = readState(`?era=c840&place=basilica-di-san-marco&reading=${reading}`, eras, allPlaces)
       const place = placeForEra(era, state.place, locale)
       const markup = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/?era=c840')
       const { properties, sources } = earlySiteRecord(`ducal-first-${reading}`, era.id, reading)
       assert.ok(markup.includes('aria-describedby="early-reading-note"'))
-      assert.ok(markup.includes(`value="${reading}" selected`))
+      assert.ok(markup.includes(`<label>${label}<select id="early-reading"`))
+      for (const option of churchReadings) {
+        const name = option[0].toUpperCase() + option.slice(1)
+        assert.ok(markup.includes(`value="${option}"${option === reading ? ' selected' : ''}>${name}</option>`))
+      }
       assert.ok(markup.includes(`<p id="early-reading-note">${escape(properties.note[locale])}</p>`))
       for (const id of properties.sourceIds) assert.ok(markup.includes(`href="${escape(sources[id].url)}"`))
     }
