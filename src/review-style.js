@@ -1,5 +1,4 @@
-import { evidenceGrade, revisionIds } from './city-evidence.js'
-import { modeledVolumes } from './evidence-revisions.js'
+import { evidenceGrade, inspectedBuildingIds, revisionIds } from './city-evidence.js'
 
 import { gradeColors } from './grade-colors.js'
 export { gradeColors }
@@ -7,7 +6,7 @@ export { gradeColors }
 /** @param {import('maplibre-gl').StyleSpecification} style */
 export function applyReviewStyle(style, eraId, grade) {
   const buildingColor = gradeColors[evidenceGrade(eraId, 'ordinary-building', grade)]
-  const volumeColors = Object.fromEntries(Object.keys(modeledVolumes).map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
+  const volumeColors = Object.fromEntries(inspectedBuildingIds(eraId).map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
   const waterColor = gradeColors[evidenceGrade(eraId, 'modern-water', grade)]
   const revisionColors = revisionIds(eraId).flatMap(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]])
   const revisionColor = revisionColors.length

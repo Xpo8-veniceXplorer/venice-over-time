@@ -23,6 +23,20 @@ const ordinaryNotes = [
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
 
+const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
+const feniceStageHouseId = 'osm-813451654'
+
+// Individually documented walls in the building tiles, in addition to authored volumes.
+const reviewedWallIds = {
+  '1846': [gambaraWallId],
+  today: [feniceStageHouseId, ...giudeccaTodayFeatureIds],
+}
+
+export function inspectedBuildingIds(eraId) {
+  return [...Object.keys(modeledVolumes), ...(reviewedWallIds[eraId] ?? []),
+    ...(dieciSaviChimney.editions.includes(eraId) ? [dieciSaviChimney.featureId] : [])]
+}
+
 const dieciSaviArea = 'san-polo'
 
 function dieciSaviEvidence() {
@@ -115,14 +129,14 @@ export function featureEvidence(eraId, id) {
     Object.assign(record.attributes, revision.attributes)
     return record
   }
-  if (id === 'osm-19269730-c4878cc25064f2d5' && eraId === '1846') {
+  if (id === gambaraWallId && eraId === '1846') {
     return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',
       ['today', 'cadastre-1808', 'dorsoduro-vi'], bi(
         'The 1808 parcel 14634 fixes the approximate courtyard opening. Austrian lot 1942 also shows an open court. The remaining wall and roof are schematic. The local alignment and 1846 height remain uncertain.',
         'Il mappale 14634 del 1808 indica la posizione approssimativa della corte. Anche il mappale austriaco 1942 mostra una corte aperta. I muri e il tetto circostanti sono schematici. Restano incerti l’allineamento locale e l’altezza nel 1846.'), [])
   }
   if (id === dieciSaviChimney.featureId && dieciSaviChimney.editions.includes(eraId)) return dieciSaviEvidence()
-  if (eraId === 'today' && id === 'osm-813451654') {
+  if (eraId === 'today' && id === feniceStageHouseId) {
     const osm = 'fenice-osm-way'
     const agea = 'fenice-agea-2012'
     const height = bi(

@@ -1,3 +1,5 @@
+import { giudeccaTodayFeatureIds } from '../src/giudecca-today-evidence.js'
+import { dieciSaviChimney } from '../src/dieci-savi-chimney.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -44,6 +46,20 @@ test('schematic transport volumes use the evidence grades in their individual fe
   const colors = walls.paint['fill-extrusion-color']
   assert.equal(colors[1][2][1]['atlas-transport-1'], gradeColors.C)
   assert.equal(colors.at(-1), gradeColors.D)
+})
+
+test('individually researched tile walls use the grades in their dated cards', () => {
+  const cases = {
+    '1846': ['osm-19269730-c4878cc25064f2d5'],
+    today: ['osm-813451654', ...giudeccaTodayFeatureIds, dieciSaviChimney.featureId],
+  }
+  for (const [era, ids] of Object.entries(cases)) {
+    for (const grade of ['position', 'footprint', 'roof', 'appearance', 'date']) {
+      const layer = cityStyle(era, { grade }).layers.find(layer => layer.id === 'city-buildings')
+      const colours = layer.paint['fill-extrusion-color'][1][2][1]
+      for (const id of ids) assert.equal(colours[id], gradeColors[evidenceGrade(era, id, grade)], era + '/' + id + '/' + grade)
+    }
+  }
 })
 
 test('Appearance keeps the base water grade on the shoreline over a subdued water fill', () => {
