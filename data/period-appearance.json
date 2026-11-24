@@ -271,9 +271,22 @@
       },
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
       "note": {
-        "en": "Rough Euganean blocks and mortared fill were reported locally in remains near the Molo. Their dating and attribution remain disputed.",
-        "it": "Nei resti presso il Molo sono stati segnalati blocchi euganei irregolari e un nucleo legato con malta. Datazione e attribuzione restano discusse."
+        "en": "Lorenzoni quotes Galli on two stone faces with a core of stones and brick. He quotes Dorigo separately on smaller stones set in mortar in a doorway cut in 1962. The masonry’s date and attribution remain disputed.",
+        "it": "Lorenzoni cita Galli sui due paramenti in pietra con un nucleo di sassi e mattoni. Cita a parte Dorigo sulle pietre minori allettate nella malta, visibili nel vano di una porta aperta nel 1962. Datazione e attribuzione della muratura restano discusse."
       }
+    },
+    "galli-ducal-exposures": {
+      "kind": "study",
+      "title": {
+        "en": "Galli, The discovery of the first Doge’s Palace (1889), pp. 322–327 and plate II",
+        "it": "Galli, La scoperta del primo palazzo ducale in Venezia (1889), pp. 322–327 e tav. II"
+      },
+      "url": "https://archive.org/details/nuovaantologia107romauoft/page/n327/mode/1up",
+      "note": {
+        "en": "Galli assigns the rough blocks of the canal wall to the Euganean Hills on pp. 322–323. Plate II marks this wall x–y–z in the Piazzetta. On pp. 324–327 he describes the palace wall behind column VII and its footing.",
+        "it": "Alle pp. 322–323 Galli attribuisce ai Colli Euganei i massi irregolari del muro del canale, segnato x–y–z in Piazzetta nella tav. II. Alle pp. 324–327 descrive il muro di Palazzo Ducale dietro la colonna VII e la sua fondazione."
+      },
+      "scope": { "buildingId": "ducal-castrum", "eraIds": ["c840"], "fields": ["wall"] }
     },
     "muve-old-castle": {
       "kind": "study",
@@ -1136,7 +1149,7 @@
     "ducal-castrum": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "Rough local stone and mortared fill inform the wall proxy. The attribution and date of the surviving masonry remain disputed.", "it": "Pietra irregolare e nucleo in malta documentati localmente orientano la resa delle mura. L’attribuzione e la datazione dei resti sono discusse." } },
+        "wall": { "value": "masonry", "grade": "C", "sourceIds": ["galli-ducal-exposures", "lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "Galli’s palace-wall exposure provides a local basis for inferring enclosure masonry (C). Galli attributed the rough blocks in the Piazzetta canal wall to the Euganean Hills. The rock type and source of the c. 840 enclosure remain unknown (D).", "it": "Il muro osservato da Galli a Palazzo Ducale offre un riscontro locale per l’ipotesi di una cinta in muratura (C). Galli attribuì ai Colli Euganei i massi irregolari del muro del canale in Piazzetta. Il tipo e la provenienza della pietra della cinta intorno all’840 restano ignoti (D)." } },
         "colour": { "value": "#817a6c", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
         "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The top marks the schematic wall height. The original wall head is unknown.", "it": "La sommità indica l’altezza schematica del muro. Il coronamento originario è ignoto." } },
         "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"] }

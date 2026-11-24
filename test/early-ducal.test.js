@@ -2,11 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Box3 } from 'three'
+import appearanceData from '../data/period-appearance.json' with { type: 'json' }
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
-import { earlyFeatureCard } from '../src/early-reader.js'
+import { allPlaces, editions } from '../src/catalog.js'
+import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
+import { earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
-import { appearanceFor, periodMaterials } from '../src/period-materials.js'
+import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
+import { readState } from '../src/state.js'
 
 const { features, sources } = JSON.parse(readFileSync(new URL('../data/early-ducal.json', import.meta.url)))
 const readings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
@@ -69,6 +73,51 @@ test('the four church readings change the plan and its roof without moving the c
   assert.equal(earlyDucalLandmarks('c840')[0].id, 'ducal-first-dorigo')
   assert.deepEqual(earlyDucalLandmarks('c700'), [])
   assert.deepEqual(earlyDucalLandmarks('1500'), [])
+})
+
+test('the c. 840 enclosure exposes inferred masonry and unknown rock in either language', () => {
+  const id = 'ducal-castrum'
+  const { wall, colour, roof, facade } = appearanceFor('c840', id)
+  assert.deepEqual([wall.value, wall.grade], ['masonry', 'C'])
+  assert.deepEqual([colour.value, colour.grade, roof.value, roof.grade], ['#817a6c', 'D', 'unspecified', 'D'])
+  assert.deepEqual([facade.value, facade.grade], ['none', 'D'])
+  const galli = periodAppearanceSources['galli-ducal-exposures'].url
+  const controlIds = ['ducal-castrum-towers', 'ducal-castrum-hall']
+  for (const control of controlIds) {
+    const { wall } = appearanceFor('c840', control)
+    assert.deepEqual([wall.value, wall.grade], ['unspecified', 'D'], control)
+    assert.ok(!wall.sourceIds.includes('galli-ducal-exposures'), control)
+  }
+  for (const [locale, label, title, placeholder, limits] of [
+    ['en', 'Ducal castrum, enclosure', 'Masonry · C · Inferred', 'D · Placeholder', 'The rock type and source of the c. 840 enclosure remain unknown (D).'],
+    ['it', 'Castrum ducale, cinta', 'Muratura · C · Inferito', 'D · Segnaposto', 'Il tipo e la provenienza della pietra della cinta intorno all’840 restano ignoti (D).'],
+  ]) {
+    const eras = editions(locale)
+    const era = eras.find(item => item.id === 'c840')
+    for (const input of ['', 'invalid', ...readings]) {
+      const state = readState('?era=c840&place=palazzo-ducale' + (input ? '&reading=' + input : ''), eras, allPlaces)
+      const { reading } = state
+      assert.equal(reading, readings.includes(input) ? input : 'dorigo')
+      const { data } = earlyStyle('c840', { reading }).sources['early-sites']
+      const ducal = data.features.filter(feature => feature.properties.site === 'ducal-centre')
+      assert.deepEqual(ducal.map(feature => feature.properties.id).sort(),
+        [id, ...controlIds, 'ducal-first-' + reading, ...(reading === 'dorigo' ? ['ducal-first-dorigo-atrium'] : [])].sort())
+      const enclosure = ducal.find(feature => feature.properties.id === id)
+      assert.deepEqual(enclosure.geometry, features.find(feature => feature.properties.id === id).geometry)
+      const { height, date_grade, material_grade, colour_grade, appearance_grade, roof_grade, wall_colour } = enclosure.properties
+      assert.deepEqual([height, date_grade, material_grade, colour_grade, appearance_grade, roof_grade, wall_colour],
+        [7, 'C', 'C', 'D', 'D', 'D', '#817a6c'])
+      const review = earlyReview(era, state, locale, id)
+      for (const text of [`value="${id}" selected>${label}`, title, limits, galli, placeholder]) {
+        assert.ok(review.includes(text), reading + '/' + locale)
+      }
+      assert.doesNotMatch(review, /Euganean stone ·|Pietra euganea ·/)
+    }
+  }
+  for (const era of Object.keys(appearanceData.editions).filter(era => era !== 'c840')) {
+    assert.deepEqual(appearanceFieldsFor(era, id), [], era)
+    assert.equal(earlySiteRecord(id, era), undefined, era)
+  }
 })
 
 test('the c. 840 church cards show inferred grades and cite the project and consecration separately', () => {

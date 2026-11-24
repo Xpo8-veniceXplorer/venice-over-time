@@ -161,20 +161,20 @@ test('rendered walls follow dated materials and site evidence in plan and volume
   const cases = [
     ['c540', 'torcello-north-timber-houses', 'timber'],
     ['c540', 'torcello-port-warehouse', 'reused-roman-brick'],
-    ['c840', 'ducal-castrum', 'euganean-stone'],
+    ['c840', 'ducal-castrum', 'masonry', '#817a6c'],
     ['c1200', 'ducal-basilica-west', 'altinella-brick'],
     ['c1200', 'medieval-rialto-market-early', 'timber'],
     ['c1346', 'medieval-rialto-market-late', 'gothic-brick'],
     ['c1346', 'medieval-rialto-timber-decks', 'timber'],
   ]
-  for (const [eraId, id, material] of cases) {
+  for (const [eraId, id, material, displayColour = periodMaterials[material].baseColor] of cases) {
     const style = earlyStyle(eraId)
     const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
     for (const layer of style.layers.filter(layer => ['early-site', 'early-site-volume'].includes(layer.id))) {
       const feature = { type: 3, properties }
       assert.ok(featureFilter(layer.filter).filter({ zoom: 17 }, feature), id)
       const { value } = createExpression(layer.paint[layer.type + '-color'])
-      assert.equal(value.evaluate({ zoom: 17 }, feature), periodMaterials[material].baseColor, id)
+      assert.equal(value.evaluate({ zoom: 17 }, feature), displayColour, id)
     }
   }
 })
