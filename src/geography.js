@@ -325,16 +325,17 @@ export function mountMap(
   }
   let markers = createMarkers(places)
   function positionPins() {
-    courtyard.hidden = true
+    let courtyardVisible = false
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
       const { x, y } = primary.project(bovolo.courtyard)
       if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight) {
-        courtyard.hidden = false
+        courtyardVisible = true
         courtyard.style.left = x + 'px'
         courtyard.style.top = y + 'px'
       }
     }
+    courtyard.hidden = !courtyardVisible
     const seen = []
     const sorted = markers
       .slice()

@@ -135,3 +135,23 @@ test('Back dismisses the dated card when returning to a different edition', asyn
   await expect(page.locator('#date')).toHaveValue('c1729')
   await expect(dialog).toBeHidden()
 })
+
+test('locating the courtyard before the map loads focuses its marker on arrival', async ({ page }) => {
+  const chunk = /\/assets\/geography-[^/]+\.js$/
+  let resume
+  const loading = new Promise(resolve => { resume = resolve })
+  await page.route(chunk, async route => {
+    await loading
+    await route.continue()
+  })
+  await page.goto('/?era=1500&view=3d', { waitUntil: 'domcontentloaded' })
+  await page.locator('[data-review]').click()
+  const dialog = page.getByRole('dialog')
+  await dialog.locator('#district-coverage > summary').click()
+  await dialog.locator('[data-bovolo-entry]').press('Enter')
+  await dialog.locator('[data-bovolo-locate]').press('Enter')
+  await expect(dialog).toBeHidden()
+  await expect(page.locator('#bovolo-courtyard')).toHaveCount(0)
+  resume()
+  await expect(page.locator('#bovolo-courtyard')).toBeFocused()
+})

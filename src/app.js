@@ -399,7 +399,7 @@ function refresh() {
   placeList()
   cameraReadout()
   setSheet(expanded)
-  renderMap()
+  return renderMap()
 }
 function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
@@ -550,9 +550,11 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-bovolo-entry')) return openBovolo()
   if (button.hasAttribute('data-bovolo-locate') && state.era === bovolo.edition && state.view === '3d') {
     state.inspection = ''
-    showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
-    $('bovolo-courtyard')?.focus({ preventScroll: true })
-    return
+    const rendered = showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
+    const focusBeforeRender = document.activeElement
+    return rendered.then(() => {
+      if (document.activeElement === focusBeforeRender) $('bovolo-courtyard')?.focus({ preventScroll: true })
+    })
   }
   if (button.dataset.district) {
     const camera = districtCamera(button.dataset.district, button.dataset.approach)
@@ -687,7 +689,7 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   ignoreMove = false
   setSheet(false)
   record(true)
-  refresh()
+  return refresh()
 }
 infoControl.addEventListener('submit', async (event) => {
   const form = event.target
