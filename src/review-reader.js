@@ -109,6 +109,26 @@ function chiovereteFrontageSection(locale) {
     <p>${h(limit)}</p><ul>${sourceLink(chioveretePhoto, locale)}</ul></details>`
 }
 
+const ramoQuintoPhoto = {
+  title: { en: 'Alfonso Bussolin · Ramo Quinto de le Case Nove', it: 'Alfonso Bussolin · Ramo Quinto de le Case Nove' },
+  url: 'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5898.JPG',
+  rights: { en: 'Conoscere Venezia · CC BY-NC-SA 4.0', it: 'Conoscere Venezia · CC BY-NC-SA 4.0' },
+}
+
+function ramoQuintoFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Fotografia successiva · 18 dicembre 2017' : 'Later photograph · 18 December 2017'
+  const observation = it
+    ? 'Sulla facciata est dell’edificio sul lato ovest del Ramo Quinto si vedono quattro file di finestre rettangolari, imposte scure e cornici chiare su una superficie rossastra.'
+    : 'The east face of the block on the west side of Ramo Quinto shows four rows of rectangular windows, dark shutters and light trim against a reddish wall surface.'
+  const limit = it
+    ? 'Al 17 settembre 1997 restano da verificare le aperture, le finiture e l’altezza di questa facciata (grado D).'
+    : 'The openings, finishes and height of this wall on 17 September 1997 remain unverified (grade D).'
+  return `<details data-ramo-quinto-frontage-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p>${h(limit)}</p><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
+}
+
 /** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
 function rightBankFrontageSection({ name, facade, roof }, locale) {
   const it = locale === 'it'
@@ -402,6 +422,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
+  }
+  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.building_id === 'osm-20804300-53dc9ee65759e2ef') {
+    appearance += ramoQuintoFrontageSection(locale)
   }
   const laterFrontage = eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
     properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''
