@@ -283,6 +283,21 @@ body:has(#reader:target) #app {
   border: 2px solid white;
   box-shadow: 0 2px 5px #172f3470;
 }
+.courtyard-pin {
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  z-index: 2;
+}
+.courtyard-pin::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #283037;
+  box-shadow: 0 0 0 1px #283037;
+}
 .pin-dot:after {
   content: '';
   display: block;

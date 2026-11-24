@@ -5,7 +5,8 @@ import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservat
 import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
-import { attributeName, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
+import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
+import { bovolo } from './bovolo.js'
 import { loadTraceRecord } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
@@ -290,6 +291,7 @@ async function renderMap() {
         onSelect: selectPlace,
         onStatus: mapStatus,
         onInspect(layer, properties) {
+          if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
           if (layer === 'early-landscape') return showEarlyReader(
             reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
@@ -397,7 +399,7 @@ function refresh() {
   placeList()
   cameraReadout()
   setSheet(expanded)
-  renderMap()
+  return renderMap()
 }
 function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
@@ -473,6 +475,13 @@ function info() {
     <h4>${t.rights}</h4><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p><h4>${t.osm}</h4><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>`
   infoControl.showModal()
 }
+function openBovolo() {
+  if (state.era !== bovolo.edition || state.view !== '3d') return
+  $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
+  if (!infoControl.open) infoControl.showModal()
+  $('bovolo-card-title').focus()
+}
+
 function openEarlyReview(featureId = '') {
   if (state.terrainReference) return
   return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId))
@@ -538,6 +547,18 @@ document.addEventListener('click', (event) => {
     return map?.move({ center: state.view === '3d' ? sceneLocation(place) : place.coordinate })
   }
   if (button.dataset.camera) return map?.control(button.dataset.camera)
+  if (button.hasAttribute('data-bovolo-entry')) return openBovolo()
+  if (button.hasAttribute('data-bovolo-locate') && state.era === bovolo.edition && state.view === '3d') {
+    state.inspection = ''
+    const rendered = showApproach(nearestPlace(places, bovolo.camera.center), 'route', bovolo.camera)
+    const locateRevision = revision
+    const focusBeforeRender = document.activeElement
+    return rendered.then(() => {
+      if (revision === locateRevision && document.activeElement === focusBeforeRender) {
+        $('bovolo-courtyard')?.focus({ preventScroll: true })
+      }
+    })
+  }
   if (button.dataset.district) {
     const camera = districtCamera(button.dataset.district, button.dataset.approach)
     showApproach(nearestPlace(places, camera.center), 'route', camera)
@@ -671,7 +692,7 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   ignoreMove = false
   setSheet(false)
   record(true)
-  refresh()
+  return refresh()
 }
 infoControl.addEventListener('submit', async (event) => {
   const form = event.target
@@ -797,7 +818,9 @@ $('share').onclick = async () => {
 window.addEventListener('popstate', () => {
   const terrainReference = state.terrainReference
   state = readState(location.search, eras, allPlaces)
-  if (terrainReference !== state.terrainReference && infoControl.open) infoControl.close()
+  const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
+    (state.era !== bovolo.edition || state.view !== '3d')
+  if (infoControl.open && (terrainReference !== state.terrainReference || bovoloOutOfView)) infoControl.close()
   ignoreMove = true
   map?.move(state.camera)
   ignoreMove = false

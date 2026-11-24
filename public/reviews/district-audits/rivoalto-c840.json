@@ -1,0 +1,267 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The c. 840 scene shows a provisional ducal centre and four switchable readings of the first San Marco. The pact records Olivolo’s castle, whose location on the island remains unknown. The palace walls, tower heights and the cathedral’s form remain schematic. About 8.83 km² of modeled terrain changes class across the water scenarios. Shoreline grades, roof and material evidence, and the reason for the default basilica reading still need review.",
+    "it": "La scena dell’840 circa mostra un centro ducale ipotetico e quattro letture selezionabili della prima basilica di San Marco. Il patto ricorda il castello di Olivolo, la cui posizione sull’isola resta ignota. Le mura del palazzo, le altezze delle torri e la forma della cattedrale restano schematiche. Circa 8,83 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano da verificare i gradi di evidenza delle rive, le fonti per coperture e materiali e la scelta della lettura iniziale della basilica."
+  },
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "candidateCommit": "3b349d0cdba58b98b408575b5ba83e1bb38dc4a2",
+  "candidateBase": "a9c6a25d9826256f4d4bbd5d282e846419d72625",
+  "scope": "Schematic review and exact subset of candidate copy. The full district terrain and dated site inventory includes both atlas-owned Dorsoduro cells. The documentary pact markers are counted separately.",
+  "registryEntry": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/rivoalto-c840.json",
+      "note": {
+        "en": "The c. 840 scene shows a provisional ducal centre and four switchable readings of the first San Marco. The pact records Olivolo’s castle, whose location on the island remains unknown. The palace walls, tower heights and the cathedral’s form remain schematic. About 8.83 km² of modeled terrain changes class across the water scenarios. Shoreline grades, roof and material evidence, and the reason for the default basilica reading still need review.",
+        "it": "La scena dell’840 circa mostra un centro ducale ipotetico e quattro letture selezionabili della prima basilica di San Marco. Il patto ricorda il castello di Olivolo, la cui posizione sull’isola resta ignota. Le mura del palazzo, le altezze delle torri e la forma della cattedrale restano schematiche. Circa 8,83 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano da verificare i gradi di evidenza delle rive, le fonti per coperture e materiali e la scelta della lettura iniziale della basilica."
+      }
+    }
+  },
+  "verdicts": {
+    "schematicPreview": "existing schematic context with held evidence and an approved note-only import",
+    "fullProduction": "open"
+  },
+  "gates": {
+    "research": "Open. Dated source and event trace supports local chronology. The prior independent research stage is undocumented and local control, source access and rights for measured traces are open.",
+    "artist": "Open. Metadata and export structure pass. Feature-specific render materials and dates still require the corrections in this decision.",
+    "editor": "Open. Complete local ID census and EN/IT review performed here. Terrain grade failures and missing rights/evidence keep editor acceptance open.",
+    "independent": "Corrections required at district–edition level. Only exact notes identified in the approved patch are cleared for schematic preview.",
+    "specialist": "Optional review unrecorded.",
+    "italian": "Bilingual copy and visitor strings checked in this review. The plan calls for a separate Italian proofing pass.",
+    "archaeology": "Independent evidence comparison performed. Full archaeology stage remains pending while local primary plans, sections or controls needed for acceptance are absent.",
+    "publication": "Pinned scratch build and export verified. Imported release manifest, broad release regression and rollback remain open.",
+    "device": "Physical midrange-phone performance, memory, cold load and interaction were not measured."
+  },
+  "checks": {
+    "siteRecords": 13,
+    "terrainCells": 17,
+    "recordedTerrainGrades": 102,
+    "applicableTerrainGrades": 85,
+    "terrainScenarioChecks": 51,
+    "modeledTerrainAreaM2": 11543861.12,
+    "waterSensitiveCells": 11,
+    "waterSensitiveModelAreaM2": 8825015.04,
+    "waterSensitivePercent": 76.45,
+    "terrainGradeCorrections": {
+      "date": 17,
+      "position": 4
+    },
+    "terrainGradeFailureRatePercentOfApplicable": 24.71,
+    "heldOutShorelineCheckpoints": 0,
+    "shorelineP90M": null,
+    "gradeDRoofOnBuildingIds": [
+      "san-lorenzo-early-church",
+      "olivolo-early-cathedral",
+      "san-zaccaria-early-church"
+    ],
+    "notesReviewed": 13,
+    "notesApproved": 10,
+    "ordinarySample": null,
+    "levelsMZmps": {
+      "low": -1.6,
+      "working": -1.35,
+      "high": -0.8
+    },
+    "visitor": {
+      "en": {
+        "fixedCameraVisits": 6,
+        "mapStates": 14,
+        "successfulPicks": [
+          "olivolo-early-cathedral",
+          "olivolo-castle"
+        ],
+        "viewport": [
+          1280,
+          800
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "it": {
+        "fixedCameraVisits": 6,
+        "mapStates": 14,
+        "successfulPicks": [
+          "olivolo-early-cathedral",
+          "olivolo-castle"
+        ],
+        "viewport": [
+          1280,
+          800
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      }
+    }
+  },
+  "terrainFeatureIds": [
+    "c840-dorsoduro-flats-1",
+    "c840-olivolo-1",
+    "c840-olivolo-channel-1",
+    "c840-rivoalto-channel-1",
+    "c840-rivoalto-flats-1",
+    "c840-rivoalto-flats-2",
+    "c840-rivoalto-flats-3",
+    "c840-rivoalto-flats-4",
+    "c840-rivoalto-flats-5",
+    "c840-rivoalto-flats-6",
+    "c840-rivoalto-north-1",
+    "c840-rivoalto-north-2",
+    "c840-rivoalto-south-1",
+    "c840-rivoalto-south-2",
+    "c840-san-marco-settlement-ground-1",
+    "c840-san-marco-tidal-basin-1",
+    "c840-san-marco-tidal-basin-2"
+  ],
+  "siteFeatureIds": [
+    "san-lorenzo-early-church",
+    "san-lorenzo-vineyards",
+    "olivolo-early-cathedral",
+    "olivolo-castle",
+    "san-zaccaria-early-church",
+    "ducal-castrum",
+    "ducal-castrum-towers",
+    "ducal-castrum-hall",
+    "ducal-first-cattaneo",
+    "ducal-first-forlati",
+    "ducal-first-dorigo",
+    "ducal-first-dorigo-atrium",
+    "ducal-first-herzner"
+  ],
+  "approvedNoteIds": [
+    "san-lorenzo-early-church",
+    "san-lorenzo-vineyards",
+    "olivolo-early-cathedral",
+    "olivolo-castle",
+    "san-zaccaria-early-church",
+    "ducal-castrum-hall",
+    "ducal-first-forlati",
+    "ducal-first-dorigo",
+    "ducal-first-dorigo-atrium",
+    "ducal-first-herzner"
+  ],
+  "withheldNoteIds": [
+    "ducal-castrum",
+    "ducal-castrum-towers",
+    "ducal-first-cattaneo"
+  ],
+  "documentaryLocalities": [
+    "pact:rivoalto",
+    "pact:olivolo"
+  ],
+  "evidenceSHA256": {
+    "verification.json": "d31d347c04bdada0366cece41c34678c3492b62e69748518da5807678779b610",
+    "browser-evidence.json": "b636a67640f2706730dc6a05b181e59daceba219afee0c1021bd6742c8207561",
+    "focused-tests.log": "622c68a1b703fff148a4b93b17f62314040bf94c5192168ffec9198660d8ef1d",
+    "stage-build.log": "d46eebfbabe0cd233f923ca90d4b0cbba5532b6d7141bfc020a47664cc69bea8",
+    "sources.json": "a2e53b3a653da6c125f641c39bbb84e6b10d0817ad07e648ac1bd911710877a4",
+    "approved-import.patch": "c8668cd2ab470abedb5d625077f5ba4e0d4a6eb48c5c19592d9ce785cb912208"
+  },
+  "sources": {
+    "ammerman2017": {
+      "date": "2017",
+      "reference": "Ammerman et al., Beneath the Basilica of San Marco, Antiquity 91, 1620–1629, figs. 1–2, core BS4",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "Publisher text read. Peach stones at −2.77 and −2.75 m elevation; summary calibrated sample ages AD 650–770 at 95%. Inferred canal fill is local."
+    },
+    "central1999": {
+      "date": "1999",
+      "reference": "Ammerman et al., Sea-level change and the archaeology of early Venice, Antiquity 73, 303–312",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "Registered site-local and regional context. A sea-level curve is neither a contemporaneous bank survey nor exact channel alignment."
+    },
+    "datum": {
+      "date": "2026 workpaper, using 1999–2024 literature",
+      "reference": "early-datum/README.md and published-index-points.csv; pinned docs/early-lagoon.md, datum and water-level sections",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "Regional index register reviewed. Sample elevations, present MSL and ZMPS need an explicit local tie. Zero independently dated shoreline check points supplied for these rows."
+    },
+    "di-lenardo": {
+      "date": "2025",
+      "reference": "Di Lenardo et al., Heritage 8, 75, §3.2.4, figs. 2, 4–5",
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "access": "Open publisher PDF read. Compares two detailed hypotheses with extant fabric, favours Dorigo’s atrium plan and challenges redrawn Forlati height. The will attribution in this section is contradicted by the SAAME document."
+    },
+    "gelichi": {
+      "date": "2017",
+      "reference": "Gelichi, Ferri and Moine, Venezia e la laguna tra IX e X secolo, pp. 92, 95–96, 100–102",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "Read retained publisher text. The publisher restricts redistribution. Reviewed workpapers reproduce no source image or extended quotation."
+    },
+    "giustiniano": {
+      "date": "c. 829",
+      "reference": "Giustiniano Particiaco, will, SAAME Venezia 4, text, copy description and nn. 1, 12",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "Edition read directly. Date editorially uncertain; records institution and supply of remaining Equilo stone and Torcello house stone."
+    },
+    "herzner": {
+      "date": "1985",
+      "reference": "Volker Herzner, article DOI and Lorenzoni nn. 39–40",
+      "url": "https://doi.org/10.7767/wjk-1985-0102",
+      "access": "Details verified through Lorenzoni. Full article outside this audit’s access."
+    },
+    "lorenzoni": {
+      "date": "1992",
+      "reference": "Giovanni Lorenzoni, Espressioni d’arte, Storia di Venezia, Palazzo ducale, San Zaccaria, San Marco nn. 36–40 and Olivolo nn. 41–44",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "Treccani text read directly. Secondary discussion of early excavations, documented institutions and alternatives."
+    },
+    "meadows-model": {
+      "date": "2018, updated 2020",
+      "reference": "Meadows, Martinelli and Fozzati, online supplement, site discussion and models 1–2, pp. 2–7, 9–10, 13–14",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "access": "Read retained supplement including ring estimates and updated dating caveats."
+    },
+    "muve": {
+      "date": "2025 guide URL",
+      "reference": "MUVE, Palazzo Ducale visitor guide; registered history of later fortification",
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+      "access": "Guide and museum history endpoint timed out on 2026-11-24. Reported 10th–11th-century alternative in prior secondary atlas record remains an attribution to verify."
+    },
+    "orso": {
+      "date": "February 853",
+      "reference": "Orso, will, SAAME Venezia 5, text and copy description",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "Edition read directly. Eleventh-century surviving copy through an intermediate copy. Contains walled vineyards and claim to have founded the cathedral."
+    },
+    "pact": {
+      "date": "February 840",
+      "reference": "Pactum Lotharii, preamble and apparatus for Rivoalti and castri Olivoli, Banić edition and regest",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "Edition read directly. The pact places its act at Pavia. Modern locator coordinates are independent; cite edition without copying licensed translation."
+    },
+    "palaeochannels": {
+      "date": "2014",
+      "reference": "Madricardo and Donnici, Mapping past and recent landscape modifications in the Lagoon of Venice",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "Invoked in terrain source register for regional palaeochannel analogy. No matched local dated centreline or bank controls identified."
+    },
+    "procuratoria": {
+      "date": "Undated institutional chronology, consulted 2026-11-24",
+      "reference": "Procuratoria di San Marco, Essential Chronology, 829 and 832 entries",
+      "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
+      "access": "Publisher page read. Traditional chronology; primary source for consecration date not identified by page."
+    },
+    "translatio": {
+      "date": "Medieval narrative of ninth-century events",
+      "reference": "Translatio Marci, cenaculi scalam in the passage receiving the relics at Olivolo",
+      "url": "https://historywalksvenice.com/translation/translatio-marci-evangelistae-venetias-latin/",
+      "access": "Latin edition read directly; stair and upper room are narrative details."
+    }
+  },
+  "signature": {
+    "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+    "date": "2026-11-24",
+    "method": "Independent source and bilingual copy review, exact Git blob/patch replay, full local polygon census, and live EN/IT MapLibre controls and picks on the pinned archive with the approved note subset.",
+    "payloadSha256": "aaea35b97761d5b46d8c7c332d992b64c2ab4f1a17470e696e17b060e66b54de"
+  },
+  "followUp": {
+    "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved.",
+    "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati."
+  }
+}

@@ -254,6 +254,41 @@ const lidoTerrainGrades = {
   'c840-western-flats-5': { date: 'D' },
 }
 
+// Terrain dates and local channel positions checked against the Rivoalto excavation record.
+const rivoaltoTerrainGrades = {
+  'c700-dorsoduro-flats-1': { date: 'D' },
+  'c700-olivolo-1': { date: 'D' },
+  'c700-olivolo-channel-1': { date: 'D', position: 'D' },
+  'c700-rivoalto-channel-1': { date: 'D', position: 'D' },
+  'c700-rivoalto-flats-1': { date: 'D' },
+  'c700-rivoalto-flats-2': { date: 'D' },
+  'c700-rivoalto-flats-3': { date: 'D' },
+  'c700-rivoalto-flats-4': { date: 'D' },
+  'c700-rivoalto-flats-5': { date: 'D' },
+  'c700-rivoalto-flats-6': { date: 'D' },
+  'c700-rivoalto-north-1': { date: 'D' },
+  'c700-rivoalto-north-2': { date: 'D' },
+  'c700-rivoalto-south-1': { date: 'D' },
+  'c700-rivoalto-south-2': { date: 'D' },
+  'c840-dorsoduro-flats-1': { date: 'D' },
+  'c840-olivolo-1': { date: 'D' },
+  'c840-olivolo-channel-1': { date: 'D', position: 'D' },
+  'c840-rivoalto-channel-1': { date: 'D', position: 'D' },
+  'c840-rivoalto-flats-1': { date: 'D' },
+  'c840-rivoalto-flats-2': { date: 'D' },
+  'c840-rivoalto-flats-3': { date: 'D' },
+  'c840-rivoalto-flats-4': { date: 'D' },
+  'c840-rivoalto-flats-5': { date: 'D' },
+  'c840-rivoalto-flats-6': { date: 'D' },
+  'c840-rivoalto-north-1': { date: 'D' },
+  'c840-rivoalto-north-2': { date: 'D' },
+  'c840-rivoalto-south-1': { date: 'D' },
+  'c840-rivoalto-south-2': { date: 'D' },
+  'c840-san-marco-settlement-ground-1': { date: 'D' },
+  'c840-san-marco-tidal-basin-1': { date: 'D', position: 'D' },
+  'c840-san-marco-tidal-basin-2': { date: 'D', position: 'D' },
+}
+
 const rivoalto421Zones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
@@ -300,7 +335,7 @@ export function earlyLandscape(eraId, water = 'working') {
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
-          grades: { ...featureGrades, ...lidoTerrainGrades[properties.id] },
+          grades: { ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id] },
           basis: 'schematic',
           ...(lidoTerrainGrades[properties.id] ? { note: {
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',

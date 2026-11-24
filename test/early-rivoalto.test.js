@@ -50,10 +50,21 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
       const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
       for (const pattern of [localArea, shore, controls]) assert.match(story, pattern)
     }
+    for (const dated of [era, later]) {
+      const place = placeForEra(dated, 'piazza-san-marco', locale)
+      const story = earlyStory(dated, place, nearestObservation(place, dated.year), state, locale, '/')
+      assert.match(story, locale === 'it' ? /Riferimento sulla mappa attuale/ : /Modern orientation point/)
+      assert.ok(story.includes(place.coordinateSource))
+    }
     const card = (id, edition = era) => earlyLandscapeCard(id, edition, state, locale)
     assert.match(card('421-rivoalto-channel-1'), channel)
     assert.match(card('421-rivoalto-channel-1'), roof)
     assert.match(card('421-rivoalto-flats-1'), cassiodorus)
+    for (let part = 1; part <= 6; part++) {
+      const flats = card('421-rivoalto-flats-' + part)
+      assert.ok(flats.includes('https://fontesistrie.eu/537_CV3'))
+      assert.ok(flats.includes('https://hdl.handle.net/10278/5093888'))
+    }
     assert.ok(card('421-olivolo-1').includes(forti))
     assert.doesNotMatch(card('c540-rivoalto-channel-1', later), roof)
     assert.doesNotMatch(card('421-altinum-1'), localArea)

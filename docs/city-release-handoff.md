@@ -4,23 +4,23 @@
 
 The preview adds six schematic lagoon editions (421, c. 540, c. 700, c. 840, c. 1200 and c. 1346) to the eight city editions from 1500 through Today. The build publishes **86 area–edition records** at `reviews/coverage.json`, with **30 early records** at `reviews/early-coverage.json` and **56 city records** at `district-tracings/coverage.json`. Paths are relative to the versioned English entry. The early rows link source IDs, modeled features, landscape features, alternate readings and review gaps. The early polygon audit at `reviews/early-polygon-audit.json` records engineering checks for the editions before 900. The **48 bilingual early landmark records** cover eight sites across six editions and distinguish documented presence, supported absence and unresolved states. [Coverage generator](../scripts/early-coverage.mjs) · [Early polygon audit](early-work/polygon-audit.md) · [Early landmark register](early-work/early-landmark-history.md) · [Early lagoon evidence](early-lagoon.md)
 
-The fixed draw `source-verification-8058ed684a30-1` contains **2,788 ordinary samples** and 690 mandatory record appearances in 56 packets for 1500 through Today. These packets define the work for the building audit. All 56 city review rows remain open. [Draw](../public/reviews/building-draws.json) · [Production inventory](city-production-inventory.md) · [Review procedure](city-evidence.md#assemble-a-review)
+The fixed draw `source-verification-8058ed684a30-1` contains **2,788 ordinary samples** and 817 mandatory record appearances in 56 packets for 1500 through Today. These packets define the work for the building audit. All 56 city review rows remain open. [Draw](../public/reviews/building-draws.json) · [Production inventory](city-production-inventory.md) · [Review procedure](city-evidence.md#assemble-a-review)
 
 The fixed-camera plan calls for **384 images**. The city portion has 192 landmark approaches, 112 district views and three Santa Chiara trace details. The 77 early views include area overviews and boundaries, the 421 water scenarios, and matched Altinum, Torcello and ducal basin comparisons, including the four c. 840 San Marco readings. Record the completed capture count and manifest version from the actual dossier run. [Capture plan and generator](../scripts/review-cameras.mjs) · [Camera tests](../test/early-review-cameras.test.js)
 
 ### Period tracing coverage
 
-At revision `547b5b9`, the seven district layers contain 294 distinct tracings. A feature spanning two editions counts in each edition column, giving 312 appearances across the 56 rows. A single outline can represent a whole island or a single roof range. The measured extent report gives the area covered by each district’s tracings and the area still without any tracing. [Publication registry](../data/tracing-publication.json) · [Measured extents](../public/reviews/traced-extents.json)
+At revision `893fd56`, the seven district layers contain 326 distinct tracings. A feature spanning two editions counts in each edition column, giving 344 appearances across the 56 rows. A single outline can represent a whole island or a single roof range. The measured extent report gives the area covered by each district’s tracings and the area still without any tracing. [Publication registry](../data/tracing-publication.json) · [Measured extents](../public/reviews/traced-extents.json)
 
 | District | Distinct tracings | 1500 | c. 1729 | 1846 | c. 1863 | c. 1886 | 1913 | 1997 | Today |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 19 | 3 | 5 | 3 | 3 | 2 | 2 | 2 | 4 |
-| Castello | 46 | 2 | 7 | 5 | 5 | 7 | 8 | 4 | 8 |
-| Dorsoduro | 62 | 15 | 7 | 8 | 7 | 5 | 5 | 7 | 8 |
-| San Marco | 35 | 2 | 9 | 9 | 7 | 6 | 6 | 4 | 5 |
-| San Polo | 69 | 4 | 11 | 9 | 8 | 5 | 7 | 8 | 17 |
+| Cannaregio | 21 | 3 | 5 | 5 | 3 | 2 | 2 | 2 | 4 |
+| Castello | 55 | 2 | 7 | 10 | 5 | 7 | 12 | 4 | 8 |
+| Dorsoduro | 66 | 15 | 7 | 8 | 7 | 5 | 5 | 11 | 8 |
+| San Marco | 43 | 9 | 9 | 10 | 7 | 6 | 6 | 4 | 5 |
+| San Polo | 74 | 4 | 11 | 14 | 8 | 5 | 7 | 8 | 17 |
 | Santa Croce | 26 | 2 | 5 | 2 | 3 | 2 | 2 | 4 | 6 |
-| Giudecca | 37 | 3 | 3 | 3 | 3 | 4 | 6 | 6 | 9 |
+| Giudecca | 41 | 3 | 3 | 4 | 3 | 5 | 6 | 6 | 11 |
 
 In c. 1863 the Santa Croce layer locates the western Rio di Sant’Andrea from Ettling’s plan. Its three held-out checks differ by 6–14 m, comparable to the depicted canal width. In 1997 the new Castello, Dorsoduro, San Marco and Santa Croce records compare roof groups across aerial mosaics. Their modern footprints are approximate and their historical heights remain unresolved. [Rio di Sant’Andrea](../data/district-work/santa-croce-rio-sant-andrea-c1863.json) · [Dorsoduro roof group](../data/district-work/dorsoduro-1997-ordinary.json)
 

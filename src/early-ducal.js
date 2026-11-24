@@ -91,18 +91,18 @@ function horse(g, y) {
   g.box(x, y, 9.96, 2.4, 1.5, plinth - 9.96, 'trim')
   const volume = (dx, dz, width, depth, height) => {
     const body = new SphereGeometry(1, 10, 7)
-    g.add(body.scale(width, depth, height).translate(x + dx, y, plinth + dz), 'iron')
+    g.add(body.scale(width, depth, height).translate(x + dx, y, plinth + dz), 'gilt')
   }
   volume(0, 1.35, 1.04, .37, .44)
   volume(-.62, 1.78, .37, .24, .62)
   volume(-1.02, 2.22, .39, .23, .23)
   for (const side of [-1, 1]) {
     const legY = y + side * .23
-    g.beam([x + .62, legY, plinth + 1.34], [x + .8, legY, plinth], .15, .16, 'iron')
-    g.beam([x - .65, legY, plinth + 1.35], [x - .75 - side * .19, legY, plinth], .14, .16, 'iron')
-    g.beam([x - 1, y + side * .11, plinth + 2.27], [x - .95, y + side * .14, plinth + 2.53], .12, .11, 'iron')
+    g.beam([x + .62, legY, plinth + 1.34], [x + .8, legY, plinth], .15, .16, 'gilt')
+    g.beam([x - .65, legY, plinth + 1.35], [x - .75 - side * .19, legY, plinth], .14, .16, 'gilt')
+    g.beam([x - 1, y + side * .11, plinth + 2.27], [x - .95, y + side * .14, plinth + 2.53], .12, .11, 'gilt')
   }
-  g.beam([x + .85, y, plinth + 1.57], [x + 1.35, y, plinth + .52], .15, .16, 'iron')
+  g.beam([x + .85, y, plinth + 1.57], [x + 1.35, y, plinth + .52], .15, .16, 'gilt')
 }
 
 function westFront(raised, overview) {
@@ -151,7 +151,7 @@ function campanileHead(overview) {
     }
   }
   g.box(0, 0, 67.64, 12.7, 12.7, 1.3, 'trim')
-  g.round(0, 0, 68.9, 8, .18, 17, 'wood', 4, Math.PI / 4)
+  g.round(0, 0, 68.9, 8, .18, 17, 'gilt', 4, Math.PI / 4)
   return g.finish('Medieval belfry and copper-clad spire')
 }
 

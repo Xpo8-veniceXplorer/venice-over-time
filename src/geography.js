@@ -10,6 +10,7 @@ import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
+import { bovolo } from './bovolo.js'
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -281,10 +282,17 @@ export function mountMap(
   }
   edgeLabels.className = 'map-edge-labels'
   edgeLabels.append(edgeColumns.left, edgeColumns.right)
+  const courtyard = document.createElement('button')
+  courtyard.type = 'button'
+  courtyard.id = 'bovolo-courtyard'
+  courtyard.className = 'pin courtyard-pin'
+  courtyard.title = bovolo.locator[locale]
+  courtyard.setAttribute('aria-label', courtyard.title)
+  courtyard.addEventListener('click', () => onInspect('bovolo-courtyard', {}))
   function createMarkers(activePlaces) {
     edgeColumns.left.replaceChildren()
     edgeColumns.right.replaceChildren()
-    pins.replaceChildren(edgeLabels)
+    pins.replaceChildren(edgeLabels, courtyard)
     return activePlaces.map((place) => {
       const pin = document.createElement('button')
       pin.type = 'button'
@@ -317,6 +325,17 @@ export function mountMap(
   }
   let markers = createMarkers(places)
   function positionPins() {
+    let courtyardVisible = false
+    if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
+        !['cadastre', 'tracings'].includes(inspection)) {
+      const { x, y } = primary.project(bovolo.courtyard)
+      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight) {
+        courtyardVisible = true
+        courtyard.style.left = x + 'px'
+        courtyard.style.top = y + 'px'
+      }
+    }
+    courtyard.hidden = !courtyardVisible
     const seen = []
     const sorted = markers
       .slice()

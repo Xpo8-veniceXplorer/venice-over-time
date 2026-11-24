@@ -104,8 +104,8 @@ test('the Contarini roofs rise and the horses and Gothic basin works appear only
     assert.ok(peak(lowDomes) > 25)
     assert.ok(peak(raisedDomes.geometry.attributes.position) - peak(lowDomes) > 5)
   }
-  assert.ok(!low.get('ducal-basilica-west').children.some(mesh => mesh.material.name === 'landmark-iron'))
-  const horses = high.get('ducal-basilica-west-marble').children.find(mesh => mesh.material.name === 'landmark-iron')
+  assert.ok(!low.get('ducal-basilica-west').children.some(mesh => mesh.material.name === 'landmark-gilt'))
+  const horses = high.get('ducal-basilica-west-marble').children.find(mesh => mesh.material.name === 'landmark-gilt')
   const horseVertices = horses.geometry.attributes.position
   for (const y of [-1.6, .8, 3.2, 5.6]) {
     assert.ok(Array.from({ length: horseVertices.count }, (_, i) => i).some(i =>

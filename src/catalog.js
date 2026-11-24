@@ -112,7 +112,8 @@ function buildPlaceLists(locale) {
         district: medieval ? place.district : 'Rivoalto',
         observations: [{
           year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },
-          source: era.credit, url: era.url, ...observation,
+          source: type === 'future-site' ? 'OpenStreetMap · Piazza San Marco' : era.credit,
+          url: type === 'future-site' ? place.coordinateSource : era.url, ...observation,
         }],
       }]
     })

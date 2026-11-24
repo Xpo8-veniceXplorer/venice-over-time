@@ -116,13 +116,17 @@
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 7d8d76b2",
-      "date": "2026-11-23",
+      "reviewer": "Independent atlas review · Rivoalto 421 re-audit",
+      "date": "2026-11-24",
       "note": {
-        "en": "The review found no dated structures to show in Rivoalto and Olivolo. The two channel routes and the date of each of the 14 modeled terrain cells lack local evidence for 421. The shoreline error is unknown. About 9.8 km² of modeled terrain changes class between the low and high water scenarios. The founding date is legendary.",
-        "it": "La revisione non ha individuato strutture databili da rappresentare a Rivoalto e Olivolo. Mancano riscontri locali riferibili al 421 per il tracciato dei due canali e per la datazione delle 14 aree del terreno modellato. Lo scarto della linea di riva resta ignoto. Tra lo scenario basso e quello alto circa 9,8 km² di superficie modellata cambiano classe. La data di fondazione è leggendaria."
+        "en": "The corrected 421 scene is suitable as a schematic preview. All 14 terrain dates and both illustrative channel positions are graded D. The model shows no settlement structures here. About 9.82 km² of its 11.38 km² of local terrain changes class across the water scenarios. Production release remains open because the principal shoreline lacks local dating and control, the Piazza marker is labelled as a dated observation, and source access and the published review record need correction.",
+        "it": "La scena corretta del 421 è adatta a un’anteprima schematica. Le date delle 14 aree modellate e le posizioni dei due canali schematici hanno grado D. Il modello non mostra strutture insediative in questa zona. Circa 9,82 km² degli 11,38 km² modellati nella zona cambiano classe tra gli scenari. La pubblicazione definitiva resta in sospeso perché mancano datazioni e riscontri locali per la riva principale, la futura piazza è indicata come testimonianza datata e occorre aggiornare l’accesso alle fonti e il documento di revisione pubblicato."
       },
-      "record": "/reviews/district-audits/rivoalto-421.json"
+      "record": "/reviews/district-audits/rivoalto-421-recheck.json",
+      "followUp": {
+        "en": "The map now identifies the future Piazza as a modern orientation point. The six Rivoalto tidal-flat cards link to the Latin text of Cassiodorus and the open copy of the northern lagoon survey. Local shoreline dating remains unresolved.",
+        "it": "La mappa indica ora la futura Piazza come riferimento sulla cartografia attuale. Le sei schede delle piane tidali di Rivoalto rimandano al testo latino di Cassiodoro e alla copia ad accesso aperto della ricognizione nella laguna settentrionale. La datazione locale della riva resta incerta."
+      }
     }
   },
   "lido-mainland-edge/421": {
@@ -260,49 +264,65 @@
   "northern-lagoon/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Atlas independent historical auditor NL540 (GPT-6.1 Sol)",
+      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
       "date": "2026-11-24",
       "note": {
-        "en": "The evidence supports approximate Roman-site markers at Altinum, a plausible early episcopal hall, and late antique activity at Torcello, Sparesera, Ammiana and San Francesco del Deserto. It does not establish exact c. 540 shorelines, ground elevations, monument survival or complete building dimensions. Torcello’s timber-house interpretation must name the alternative warehouse reading. Illustrative heights and roofs must remain explicit. Release requires the individually listed grade and wording corrections below.",
-        "it": "Le fonti sostengono indicatori approssimativi dei siti romani di Altino, una ricostruzione plausibile dell’aula episcopale e attività tardoantiche a Torcello, Sparesera, Ammiana e San Francesco del Deserto. Non definiscono con precisione le linee di riva, le quote del terreno, la conservazione dei monumenti o le dimensioni complete degli edifici attorno al 540. L’interpretazione delle case lignee di Torcello deve citare la lettura alternativa come magazzino. Altezze e coperture illustrative devono restare esplicite. Prima della pubblicazione occorrono le correzioni di grado e di testo elencate singolarmente nei documenti allegati."
+        "en": "All 42 grade corrections are integrated, with the Torcello alternative-warehouse wording and dedicated citation. Retain as a schematic research preview; explicitly state that the Altinum survey tiles have no demonstrated association with the hall. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
+        "it": "Le 42 correzioni di grado sono integrate, con il testo sulla lettura alternativa del magazzino a Torcello e la citazione dedicata. Conservare come anteprima di ricerca schematica; precisare che le tegole della ricognizione di Altino non hanno un’associazione dimostrata con l’aula. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-recheck.json",
+      "followUp": {
+        "en": "The hall record and its download now explain that the tile fragments came from the wider Altino survey. Their association with this building remains unproven.",
+        "it": "La scheda dell’aula e la versione scaricabile precisano ora che i frammenti di tegole provengono dalla ricognizione su un’area più ampia di Altino. La loro associazione con questo edificio resta da dimostrare."
+      }
     }
   },
   "lido-mainland-edge/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
       "date": "2026-11-24",
       "note": {
-        "en": "c540: retain only as a schematic research preview. 23 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
-        "it": "c540: mantenere soltanto come anteprima di ricerca schematica. 23 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
+        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-recheck.json",
+      "followUp": {
+        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
+        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
+      }
     }
   },
   "lido-mainland-edge/c700": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
       "date": "2026-11-24",
       "note": {
-        "en": "c700: retain only as a schematic research preview. 23 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
-        "it": "c700: mantenere soltanto come anteprima di ricerca schematica. 23 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
+        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-recheck.json",
+      "followUp": {
+        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
+        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
+      }
     }
   },
   "lido-mainland-edge/c840": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
       "date": "2026-11-24",
       "note": {
-        "en": "c840: retain only as a schematic research preview. 22 landscape polygons pass engineering checks; phase-specific cell dates require D and inlet positions require D. No building volumes are modeled. Low/working/high water are provisional mean-sea-level scenarios, not measured tides. Place evidence and absences are assessed separately.",
-        "it": "c840: mantenere soltanto come anteprima di ricerca schematica. 22 poligoni paesaggistici superano le verifiche tecniche; le date delle singole celle richiedono D e le posizioni delle bocche richiedono D. Non sono modellati volumi edilizi. Gli scenari basso/di lavoro/alto sono stime provvisorie del livello medio del mare, non maree misurate. Le testimonianze dei luoghi e le assenze sono valutate separatamente."
+        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
+        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-recheck.json",
+      "followUp": {
+        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
+        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
+      }
     }
   },
   "castello/1913": {
@@ -315,6 +335,110 @@
         "it": "Il campione comprende 54 dei 1.075 edifici ordinari. Dei 324 controlli sui singoli attributi, 119 hanno dato esito negativo, soprattutto per le sagome in pianta e le coperture. Quattro nuovi tracciati di confronto mostrano il canale di Porta Nuova, l’isola e il canale di San Pietro e la linea di riva. Nel 1913 la configurazione del bacino del Piemonte resta incerta."
       },
       "record": "/reviews/district-audits/castello-1913.json"
+    }
+  },
+  "san-marco/c1200": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent visual and picking reviewer (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The gilt copper spire is readable in three tower views. The two west-facing frames show the low domes and the entrance without horses, consistent with their arrival after 1204. Appearance inspection preserves the grade palette. Spire hue, profile and total height remain inferred. The proposed square boundaries remain outside the accepted subset.",
+        "it": "La cuspide rivestita di rame dorato è leggibile in tre vedute del campanile. Le due vedute occidentali mostrano le cupole basse e la facciata priva dei cavalli, giunti dopo il 1204. La modalità di verifica dell’aspetto conserva i colori dei gradi. Tonalità, profilo e altezza complessiva della cuspide rimangono dedotti. I limiti proposti della piazza restano esclusi dal sottoinsieme accettato."
+      },
+      "record": "/reviews/district-audits/san-marco-c1200.json"
+    }
+  },
+  "san-marco/c1346": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent visual and picking reviewer (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "The gilt copper spire is readable in three tower views. Four horses are visible on the close west front; the Sant’Alipio depiction supports their appearance, and their exact mounting remains inferred. Appearance inspection preserves the grade palette. Spire hue, profile and total height remain inferred. The proposed square boundaries remain outside the accepted subset.",
+        "it": "La cuspide rivestita di rame dorato è leggibile in tre vedute del campanile. Quattro cavalli sono visibili nel dettaglio della facciata occidentale; il mosaico di Sant’Alipio ne sostiene l’aspetto, mentre il montaggio preciso rimane dedotto. La modalità di verifica dell’aspetto conserva i colori dei gradi. Tonalità, profilo e altezza complessiva della cuspide rimangono dedotti. I limiti proposti della piazza restano esclusi dal sottoinsieme accettato."
+      },
+      "record": "/reviews/district-audits/san-marco-c1346.json"
+    }
+  },
+  "san-polo/c1200": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent visual and picking reviewer (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Rialto market and San Polo groups. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
+        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione dei gruppi originali di Rialto e San Polo. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+      },
+      "record": "/reviews/district-audits/san-polo-c1200.json"
+    }
+  },
+  "san-polo/c1346": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent visual and picking reviewer (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Rialto market and San Polo groups. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
+        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione dei gruppi originali di Rialto e San Polo. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+      },
+      "record": "/reviews/district-audits/san-polo-c1346.json"
+    }
+  },
+  "santa-croce/c1200": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent visual and picking reviewer (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Santa Croce parish group. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
+        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione del gruppo parrocchiale originale di Santa Croce. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+      },
+      "record": "/reviews/district-audits/santa-croce-c1200.json"
+    }
+  },
+  "santa-croce/c1346": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent visual and picking reviewer (Codex)",
+      "date": "2026-11-24",
+      "note": {
+        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Santa Croce parish group. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
+        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione del gruppo parrocchiale originale di Santa Croce. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+      },
+      "record": "/reviews/district-audits/santa-croce-c1346.json"
+    }
+  },
+  "rivoalto/c700": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/rivoalto-c700.json",
+      "note": {
+        "en": "Four flat markers locate excavated reclamation work around Rivoalto. Their outlines and the extent of reclaimed land are approximate. The c. 700 scene shows neither the ducal centre nor a reconstructed building at Olivolo. About 9.82 km² of modeled terrain changes class across the water scenarios. The main shoreline and channel courses remain uncertain, and the ex-Cinema timber chronology needs clarification. This edition remains open for corrections.",
+        "it": "Quattro segni in pianta localizzano le bonifiche rinvenute negli scavi di Rivoalto. Le sagome dei segni e l’estensione delle bonifiche sono approssimative. La scena del 700 circa non mostra il centro ducale né edifici ricostruiti a Olivolo. Circa 9,82 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano incerti la riva principale e i tracciati dei canali. Occorre chiarire la datazione del legno dell’ex cinema. L’edizione resta aperta alle correzioni."
+      },
+      "followUp": {
+        "en": "The map now assigns grade D to all 14 terrain dates and 2 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved.",
+        "it": "La mappa assegna ora il grado D alle date delle 14 aree modellate e alle 2 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati."
+      }
+    }
+  },
+  "rivoalto/c840": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent atlas review · Rivoalto c. 700 and c. 840 (Codex)",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/rivoalto-c840.json",
+      "note": {
+        "en": "The c. 840 scene shows a provisional ducal centre and four switchable readings of the first San Marco. The pact records Olivolo’s castle, whose location on the island remains unknown. The palace walls, tower heights and the cathedral’s form remain schematic. About 8.83 km² of modeled terrain changes class across the water scenarios. Shoreline grades, roof and material evidence, and the reason for the default basilica reading still need review.",
+        "it": "La scena dell’840 circa mostra un centro ducale ipotetico e quattro letture selezionabili della prima basilica di San Marco. Il patto ricorda il castello di Olivolo, la cui posizione sull’isola resta ignota. Le mura del palazzo, le altezze delle torri e la forma della cattedrale restano schematiche. Circa 8,83 km² del terreno modellato cambiano classe tra gli scenari del livello del mare. Restano da verificare i gradi di evidenza delle rive, le fonti per coperture e materiali e la scelta della lettura iniziale della basilica."
+      },
+      "followUp": {
+        "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved.",
+        "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati."
+      }
     }
   }
 }

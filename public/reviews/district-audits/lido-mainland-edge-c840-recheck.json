@@ -1,0 +1,54 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c840",
+  "key": "lido-mainland-edge/c840",
+  "status": "corrections-required",
+  "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
+  "date": "2026-11-24",
+  "reviewedRevision": "322a6dc768bbe75a4731f96896c234a721fda02c",
+  "note": {
+    "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
+    "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+  },
+  "scope": "Independent AI integration and visitor recheck; not a human archaeological endorsement",
+  "verdicts": {
+    "schematicPreview": "historical data accepted at schematic scope; visual redraw verification incomplete",
+    "fullProduction": "not cleared"
+  },
+  "sourceHashes": {
+    "src/early-landscape.js": "34d7a5a0080bea5420430923efd41b96207e9689a4e94b5a0ac1482f4f3a3053",
+    "src/early-sites.js": "efdf1e04440fa2e9a9b50dbf484797bb187829d243ec2ff1dc5160bc1e437bdd",
+    "src/early-editions.js": "a01eb8f0c5bbbe999b6ce7856a5c11a2c3e538179975605a0a44b09b4684ef79",
+    "src/early-reader.js": "7a2ce7461a4990e458548c0b5aece8ab62befe83c1de45ca8b2e53d0c07192ea",
+    "data/early-north.json": "1f78f15b930cfa707404cac6d963b82d1f54e92bc9d5ad5e408516b47b874fc6",
+    "docs/early-421-540.md": "a2dbe62c575c9633551c9fa96f1850c02a734ae6b43fba5c9cd0a1f6473bd47f"
+  },
+  "signature": {
+    "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
+    "date": "2026-11-24",
+    "method": "Independent exact feature/attribute replay, retained research comparison, Chromium interaction and DOM checks; no new source fetch or human specialist sign-off"
+  },
+  "reviewWorkpaperFiles": [
+    "verification.json",
+    "integration-checks.json",
+    "browser-evidence.json",
+    "reader-evidence.json",
+    "focused-tests.log"
+  ],
+  "previousReview": {
+    "href": "./lido-mainland-edge-c840.json",
+    "sha256": "4fe46d779e95b1186a13973ea01c101ebf083335e53c7580b4102ffb000b2720",
+    "reviewedRevision": "ed904ebd516d32662d822284d7d88e8b296f2f4b"
+  },
+  "implementationCheck": {
+    "revision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+    "note": {
+      "en": "After the independent historical review, the corrected Lido gallery cameras were checked in both languages at all three water levels. Historical shoreline positions and elevations remain unresolved.",
+      "it": "Dopo la revisione storica indipendente, le viste corrette della galleria del Lido sono state verificate in entrambe le lingue per tutti e tre i livelli dell’acqua. La posizione storica delle rive e le quote restano incerte."
+    }
+  },
+  "followUp": {
+    "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
+    "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
+  }
+}

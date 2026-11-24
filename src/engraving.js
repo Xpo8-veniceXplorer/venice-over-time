@@ -11,6 +11,13 @@ function landmarkFinish(material, eraId, id) {
     material.color.set('#393a35')
     return
   }
+  // Gilded copper surfaces at medieval San Marco; hue is illustrative, not sampled.
+  if (part === 'gilt') {
+    material.color.set('#b49a58')
+    material.roughness = 0.62
+    material.metalness = 0.65
+    return
+  }
   const appearance = appearanceFor(eraId, id)
   const exact = appearanceFieldsFor(eraId, id)
   const wall = appearance.wall.value
