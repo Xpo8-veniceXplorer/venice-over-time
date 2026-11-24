@@ -11,6 +11,7 @@ import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
 import { bovolo } from './bovolo.js'
+import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -210,7 +211,11 @@ export function mountMap(
       if (roof) return onInspect('city-buildings', roof, canvas)
       if (!hits.length) return
       if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
-      const feature = hits.find(item => !roofLayers.includes(item.layer.id) || item.properties.ordinary_review)
+      const front = hits[0]
+      // Preserve the church's proxy roof hit so it cannot open the dated wall evidence.
+      const sanSimeonRoof = current.id === '1913' && roofLayers.includes(front.layer.id) &&
+        sanSimeonWalls.has(front.properties.building_id)
+      const feature = sanSimeonRoof ? front : hits.find(item => !roofLayers.includes(item.layer.id) || item.properties.ordinary_review)
       if (feature) onInspect(roofLayers.includes(feature.layer.id) ? 'city-buildings' : feature.layer.id, feature.properties, canvas)
     }
   })
