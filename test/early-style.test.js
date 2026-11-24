@@ -21,7 +21,7 @@ test('all early editions load only landscape and dated sites in both views', () 
       assert.equal(style.glyphs, undefined)
       assert.deepEqual(style.sources['early-landscape'].data, earlyLandscape(id))
       const sites = style.sources['early-sites'].data.features
-      const original = earlySiteFeatures(id).features
+      const original = earlySiteFeatures(id, undefined, '').features
       assert.equal(sites.length, original.length)
       for (const [index, feature] of original.entries()) {
         assert.deepEqual(sites[index].geometry, feature.geometry)

@@ -2,6 +2,7 @@ import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' wit
 import { earlyLandscape } from './early-landscape.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
+import { arcadeModels } from './grand-canal-arcades.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
 
@@ -36,11 +37,11 @@ function gradeColor(property) {
 
 /**
  * @param {string} eraId
- * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string, terrainReference?: boolean}} [options]
+ * @param {{water?: 'low'|'working'|'high', reading?: 'cattaneo'|'forlati'|'dorigo'|'herzner', flat?: boolean, grade?: string, terrainReference?: boolean, arcades?: string}} [options]
  * @returns {import('maplibre-gl').StyleSpecification}
  */
 export function earlyStyle(eraId, {
-  water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false,
+  water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false, arcades = '',
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
   const banks = !terrainReference && Object.hasOwn(medievalWaterwayBanks, eraId) ? medievalWaterwayBanks[eraId] : null
@@ -102,7 +103,7 @@ export function earlyStyle(eraId, {
     ],
   }
   if (terrainReference) return style
-  const sites = earlySiteFeatures(eraId, reading)
+  const sites = earlySiteFeatures(eraId, reading, arcades)
   style.sources['early-sites'] = {
     type: 'geojson',
     data: {
@@ -156,9 +157,13 @@ export function earlyStyle(eraId, {
     id: 'early-site-waterway-banks', type: 'line', source: 'early-waterway-banks',
     filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const hasExtrusion = eraId === 'c1200'
+    ? ['all', hasVolume, ['!', ['in', ['get', 'id'], ['literal', Object.keys(arcadeModels)]]]]
+    : hasVolume
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
-    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume],
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'height'], 0],

@@ -14,6 +14,7 @@ import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
+import { arcadeReading } from './grand-canal-arcades.js'
 import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
 
 performance.setResourceTimingBufferSize(5000)
@@ -526,10 +527,11 @@ document.addEventListener('change', (event) => {
   const field = event.target
   if (!(field instanceof HTMLSelectElement)) return
   if (field.matches('[data-early-feature]')) {
-    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale)
+    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, state.arcades)
     return
   }
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
+  else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
   else return
   record(true)
@@ -674,7 +676,16 @@ document.addEventListener('click', (event) => {
   }
   if (button.dataset.approach) {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
-    showApproach(findPlace(), button.dataset.approach)
+    const approach = button.dataset.approach
+    if (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto') {
+      state.view = '3d'
+      state.inspection = ''
+      showApproach(findPlace(), approach)
+      const nextControl = small.matches ? $('peek') : $('story').querySelector('[data-approach="grand-canal-arcades"]')
+      if (nextControl instanceof HTMLElement) nextControl.focus({ preventScroll: true })
+      return
+    }
+    showApproach(findPlace(), approach)
     return
   }
   if (button.hasAttribute('data-info')) return info()
@@ -870,7 +881,7 @@ window.addEventListener('popstate', () => {
   state = readState(location.search, eras, allPlaces)
   const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
     (state.era !== bovolo.edition || state.view !== '3d')
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || bovoloOutOfView ||
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || bovoloOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   ignoreMove = true

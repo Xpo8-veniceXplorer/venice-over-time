@@ -1,4 +1,5 @@
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
+import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
@@ -8,7 +9,7 @@ export const periodAppearanceSources = { ...data.sources, ...domesticSources }
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
 /** @typedef {'none' | 'lagoon-house' | 'romanesque-house' | 'gothic-house' |
- * 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge' |
+ * 'veneto-byzantine-arcade' | 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge' |
  * 'fregnan-lot-1-panels' | 'sacca-fisola-housing' | 'nineteenth-century-domestic-frontage' |
  * 'historic-domestic-frontage' | 'residential-block' | 'residential-frontage'} Facade */
 /** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C' | 'D', sourceIds: SourceId[], illustrative?: boolean,
@@ -26,8 +27,30 @@ const overrides = /** @type {Record<string, AppearanceOverride[]>} */ (data.over
 /** @type {(keyof Appearance)[]} */
 const fields = ['wall', 'trim', 'roof', 'colour', 'facade']
 
+const dorigoBuildings = /** @type {SourceId[]} */ (['dorigo-buildings'])
+/** @type {Partial<Appearance>} */
+const palaceArcadeAppearance = {
+  wall: { value: 'altinella-brick', grade: 'C', sourceIds: dorigoBuildings },
+  trim: { value: 'marble', grade: 'C', sourceIds: dorigoBuildings },
+  roof: { value: 'unspecified', grade: 'D', sourceIds: dorigoBuildings, note: {
+    en: 'The palace’s covering is unknown. The plain roof cap has an illustrative profile and colour.',
+    it: 'La copertura del palazzo è ignota. Il volume del tetto ha profilo e tinta indicativi.',
+  } },
+  facade: { value: 'veneto-byzantine-arcade', grade: 'C', sourceIds: dorigoBuildings },
+}
+/** @type {Partial<Appearance>} */
+const timberArcadeAppearance = {
+  wall: { value: 'timber', grade: 'C', sourceIds: dorigoBuildings },
+  roof: { value: 'shingle', grade: 'C', sourceIds: dorigoBuildings, note: {
+    en: 'Documented as a period type. The covering and gable on this example are illustrative.',
+    it: 'Attestata come tipologia dell’epoca. Copertura e falde di questo esempio sono indicative.',
+  } },
+}
+
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
+  if (eraId === 'c1200' && arcadeRecord(buildingId))
+    return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
   return buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))
     : undefined
