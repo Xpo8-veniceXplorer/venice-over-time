@@ -3,7 +3,6 @@ import test from 'node:test'
 import { reader } from '../src/template.js'
 
 const prePortSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf'
-const portSource = 'https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf'
 const excavationSource = 'https://iris.unive.it/handle/10278/43962'
 const cathedralSource = 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/'
 const editions = [
@@ -23,7 +22,7 @@ for (const [locale, prePort, port, transition, episcopal, cathedral] of [
     const observations = [...article.matchAll(/<section><h3>(.*?)<\/h3>.*?<a href="([^"]+)"/gs)]
     assert.deepEqual(observations.map(([, heading, source]) => [heading, source]), [
       [`421 · ${prePort}`, prePortSource],
-      [`540 · ${port}`, portSource],
+      [`540 · ${port}`, excavationSource],
       [`700 · ${transition}`, excavationSource],
       [`840 · ${episcopal}`, excavationSource],
       [`1200 · ${cathedral}`, cathedralSource],
