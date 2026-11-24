@@ -3,7 +3,8 @@ import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-ev
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
-import { bilingual as bi, evidenceSources } from './evidence-sources.js'
+import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
+import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
@@ -46,6 +47,11 @@ export function inspectedBuildingIds(eraId) {
 }
 
 const dieciSaviArea = 'san-polo'
+
+const marketRange = sanPoloMarket.feature.properties
+for (const [id, { title, url, rights, rightsIt }] of Object.entries(sanPoloMarket.sources)) {
+  addReference(id, title, '', url, { rights: bi(rights, rightsIt) })
+}
 
 function dieciSaviEvidence() {
   const { featureId, coordinate: [lon, lat], width, depth, height, bearing, roofZ } = dieciSaviChimney
@@ -99,6 +105,13 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  if (eraId === 'c1729' && id === marketRange.id) {
+    const { label, grades, sourceIds, note, attributes } = marketRange
+    const record = entry(id, 'san-polo', 'present', label,
+      evidenceAttributes.map(attribute => grades[attribute]), sourceIds, note, [])
+    Object.assign(record.attributes, attributes)
+    return record
+  }
   const giudecca = eraId === '1997' ? giudeccaEvidence(id) : eraId === 'today' ? giudeccaTodayEvidence(id) : undefined
   if (giudecca) return giudecca
   if (eraId === 'today') {
@@ -249,6 +262,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
     const surveyWalls = eraId === 'today' ? (todaySurveyWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
       ? [dieciSaviChimney.featureId] : surveyWalls
