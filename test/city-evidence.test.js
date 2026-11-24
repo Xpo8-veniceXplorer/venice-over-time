@@ -24,6 +24,17 @@ test('evidence inventory names 56 distinct area–editions and documents pending
   }
 })
 
+test('the c. 1729 Fabbriche Nuove model is included in the San Polo audit draw', () => {
+  const id = 'san-polo-c1729-fabbriche-bank-range'
+  const { packets } = JSON.parse(readFileSync(new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
+  for (const era of evidenceEditionIds) {
+    const visible = era === 'c1729'
+    assert.equal(Boolean(featureEvidence(era, id)), visible)
+    assert.equal(coverageFor(era, 'san-polo').featureIds.includes(id), visible)
+    assert.equal(packets.find(row => row.area === 'san-polo' && row.eraId === era).mandatory.includes(id), visible)
+  }
+})
+
 test('eight detailed sites trace all six attributes and their dated events', () => {
   assert.equal(detailedSiteIds.length, 8)
   for (const era of evidenceEditionIds) {

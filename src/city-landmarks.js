@@ -3,6 +3,7 @@ import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './la
 import { redentore, salute, sanStae } from './landmark-churches.js'
 import { fondaco } from './landmark-fondaco.js'
 import { scalziDefinition } from './landmark-scalzi.js'
+import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
 
@@ -205,6 +206,7 @@ export function landmarkDefinitions(eraId) {
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview) },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
   ]
+  if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, build: overview => redentore(overview) })
   if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview, eraId === 'c1729') })
   if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })

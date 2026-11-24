@@ -597,6 +597,25 @@ def fenice_pre_theatre():
                            id='fenice-pre-theatre', kind='site-locator', first=0, last=1))
 
 
+def san_polo_market_stock():
+    # The custom c. 1729 mesh replaces the stock Fabbriche Nuove and its roof.
+    # The separate stock fish-market complex represents the 1907–08 buildings.
+    packet = ROOT / 'data' / 'san-polo-market-c1729.json'
+    stock = set(json.loads(packet.read_text())['stockIds'])
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] not in stock or not props['first'] <= 1 <= props['last']:
+            revised.append(item)
+            continue
+        # Split every wall, roof and ridge run around the one affected edition.
+        if props['first'] < 1:
+            revised.append(dict(item, properties=dict(props, last=0)))
+        if props['last'] > 1:
+            revised.append(dict(item, properties=dict(props, first=2)))
+    buildings[:] = revised
+
+
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
     cutouts = [
@@ -801,6 +820,7 @@ if __name__ == '__main__':
     ])
     trim_stock(buildings, project, geographic, features)
     apply_ordinary_reviews(ROOT, buildings)
+    san_polo_market_stock()
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

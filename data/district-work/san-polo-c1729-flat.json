@@ -1,0 +1,1214 @@
+{
+  "type": "FeatureCollection",
+  "area": "san-polo",
+  "sources": {
+    "sp1729-ughi": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729, LOC ct001653",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "No known restrictions",
+      "role": "Geometry, graphic conventions and edition context",
+      "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/full/6000,/0/default.jpg",
+      "rightsIt": "Nessuna restrizione nota"
+    },
+    "sp1729-epfl": {
+      "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan, The 1808 Napoleonic Land Registers of Venice",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0",
+      "role": "Coordinate control and comparison with 1808 parcel and water polygons. The block rings are traced from Ughi and transformed using EPFL control positions.",
+      "method": "https://doi.org/10.5334/johd.371",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "rightsIt": "CC BY 4.0"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33325663,
+              45.44015463
+            ],
+            [
+              12.33276411,
+              45.43960066
+            ],
+            [
+              12.33308551,
+              45.43946504
+            ],
+            [
+              12.33334178,
+              45.43974745
+            ],
+            [
+              12.33355288,
+              45.43999405
+            ],
+            [
+              12.33325663,
+              45.44015463
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-olio-botteghe",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Riva de l’Ogio shops block",
+          "it": "Isolato delle botteghe di Riva de l’Ogio"
+        },
+        "note": {
+          "en": "Approximate block beside Ughi’s “Oglio” label. The 1808 parcels provide a later comparison. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Isolato approssimativo presso la scritta «Oglio» in Ughi. Le particelle del 1808 offrono un confronto posteriore. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33302198,
+              45.44033727
+            ],
+            [
+              12.33276318,
+              45.43997415
+            ],
+            [
+              12.33262392,
+              45.44003091
+            ],
+            [
+              12.33256247,
+              45.43994662
+            ],
+            [
+              12.33246943,
+              45.43998309
+            ],
+            [
+              12.33244916,
+              45.43994944
+            ],
+            [
+              12.33256198,
+              45.43990102
+            ],
+            [
+              12.33243205,
+              45.43974751
+            ],
+            [
+              12.33273791,
+              45.4396318
+            ],
+            [
+              12.33326708,
+              45.44022641
+            ],
+            [
+              12.33302198,
+              45.44033727
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-campaniel-row",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Calle del Campaniel block",
+          "it": "Isolato di Calle del Campaniel"
+        },
+        "note": {
+          "en": "Approximate Calle del Campaniel block, including the recess and the small projection shown on Ughi. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Isolato approssimativo di Calle del Campaniel, con il rientro e il piccolo risalto raffigurati da Ughi. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33366884,
+              45.43977733
+            ],
+            [
+              12.33332603,
+              45.43936492
+            ],
+            [
+              12.33342728,
+              45.43932156
+            ],
+            [
+              12.33354396,
+              45.43942634
+            ],
+            [
+              12.33371485,
+              45.4393546
+            ],
+            [
+              12.33396285,
+              45.43966464
+            ],
+            [
+              12.33366884,
+              45.43977733
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-becarie-long-row",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "First block east of Rio de le Becarie",
+          "it": "Primo isolato a est del Rio de le Becarie"
+        },
+        "note": {
+          "en": "Approximate outline of the first block east of the Rio de le Becarie. A narrow strip crosses water in the modern basemap. The c. 1729 bank line remains unresolved. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Sagoma approssimativa del primo isolato a est del Rio de le Becarie. Una striscia sottile ricade sull’acqua della base cartografica attuale. La linea di riva del 1729 circa resta da definire. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33402939,
+              45.43965725
+            ],
+            [
+              12.33373318,
+              45.43931165
+            ],
+            [
+              12.33387214,
+              45.43925283
+            ],
+            [
+              12.33413249,
+              45.43960545
+            ],
+            [
+              12.33402939,
+              45.43965725
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-becarie-narrow-row",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Second block east of Rio de le Becarie",
+          "it": "Secondo isolato a est del Rio de le Becarie"
+        },
+        "note": {
+          "en": "Approximate perimeter of the narrow block one lane farther east from the Rio de le Becarie on Ughi’s plan. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Perimetro approssimativo dell’isolato stretto, una calle più a est del Rio de le Becarie nella pianta di Ughi. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33417627,
+              45.4395895
+            ],
+            [
+              12.3339083,
+              45.43924787
+            ],
+            [
+              12.334036,
+              45.43919617
+            ],
+            [
+              12.3342955,
+              45.43952189
+            ],
+            [
+              12.33417627,
+              45.4395895
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-donzella-west",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Calle de la Donzella west block",
+          "it": "Isolato occidentale di Calle de la Donzella"
+        },
+        "note": {
+          "en": "Approximate perimeter of the narrow block west of the Donzella lane on Ughi’s plan. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Perimetro approssimativo dell’isolato stretto a ovest della calle della Donzella nella pianta di Ughi. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33448591,
+              45.4394154
+            ],
+            [
+              12.33422187,
+              45.43907967
+            ],
+            [
+              12.33437054,
+              45.43902423
+            ],
+            [
+              12.33453494,
+              45.43911897
+            ],
+            [
+              12.33467209,
+              45.43930094
+            ],
+            [
+              12.33448591,
+              45.4394154
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-donzella-east",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Calle de la Donzella east block",
+          "it": "Isolato orientale di Calle de la Donzella"
+        },
+        "note": {
+          "en": "Approximate outline of the block across the Donzella lane, with a simplified southern end. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Sagoma approssimativa dell’isolato sul lato opposto della calle della Donzella, con l’estremità meridionale semplificata. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33387085,
+              45.43915958
+            ],
+            [
+              12.33371532,
+              45.43904131
+            ],
+            [
+              12.33378679,
+              45.43900448
+            ],
+            [
+              12.33395447,
+              45.43912178
+            ],
+            [
+              12.33387085,
+              45.43915958
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-donzella-inland",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Inland end of the Donzella lanes",
+          "it": "Isolato interno delle calli della Donzella"
+        },
+        "note": {
+          "en": "Small approximate block at the inland end of the Donzella lanes, traced at the scale of Ughi’s plan. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Piccolo isolato approssimativo all’estremità interna delle calli della Donzella, tracciato alla scala della pianta di Ughi. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33478689,
+              45.43918182
+            ],
+            [
+              12.33473735,
+              45.43907375
+            ],
+            [
+              12.33501526,
+              45.43895612
+            ],
+            [
+              12.33511412,
+              45.43902291
+            ],
+            [
+              12.33478689,
+              45.43918182
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-fabbriche-inner-block",
+        "first": 1,
+        "last": 1,
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Block inland of the market range",
+          "it": "Isolato alle spalle degli edifici di mercato"
+        },
+        "note": {
+          "en": "Approximate outline of the short block behind the range labelled “Le Fabbriche” on Ughi’s plan. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Sagoma approssimativa del breve isolato dietro il corpo di fabbrica indicato come «Le Fabbriche» nella pianta di Ughi. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof form is unresolved at this scale.",
+              "it": "La forma del tetto non è definibile a questa scala."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33507727,
+              45.43893872
+            ],
+            [
+              12.33499395,
+              45.43885202
+            ],
+            [
+              12.33493792,
+              45.43878389
+            ],
+            [
+              12.33495292,
+              45.43873913
+            ],
+            [
+              12.33518894,
+              45.43860824
+            ],
+            [
+              12.33532032,
+              45.4386662
+            ],
+            [
+              12.33547322,
+              45.43861872
+            ],
+            [
+              12.33560002,
+              45.43868742
+            ],
+            [
+              12.3355139,
+              45.43875031
+            ],
+            [
+              12.33540215,
+              45.43874265
+            ],
+            [
+              12.33507727,
+              45.43893872
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-polo-c1729-erberia-space",
+        "first": 1,
+        "last": 1,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Open market approach north of San Giacomo",
+          "it": "Spazio aperto del mercato a nord di San Giacomo"
+        },
+        "note": {
+          "en": "Sample of the open market approach as drawn by Ughi. Its perimeter is approximate. A small part crosses water in the modern basemap. The c. 1729 bank line remains unresolved. Six independent comparison points differed by up to 17 m in the plate fit.",
+          "it": "Campione dello spazio aperto di accesso al mercato nella pianta di Ughi. Il perimetro è approssimativo. Una piccola parte ricade sull’acqua della base cartografica attuale. La linea di riva del 1729 circa resta da definire. Nella georeferenziazione, sei punti di confronto indipendenti hanno dato scarti fino a 17 m."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "geometrySourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "sourceIds": [
+          "sp1729-ughi",
+          "sp1729-epfl"
+        ],
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Local affine based on four church bodies. Six held-out marks have a nearest-rank P90 of 17.1 m.",
+              "it": "Adattamento affine su quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "sp1729-ughi",
+              "sp1729-epfl"
+            ],
+            "basis": {
+              "en": "Generalized perimeter picked on Ughi. Later parcel and water intersection is documented in the audit.",
+              "it": "Perimetro generalizzato tratto da Ughi. Le intersezioni con particelle e acque posteriori sono documentate nella verifica."
+            }
+          },
+          "height": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Height is unmeasured and display height zero is the footprint convention.",
+              "it": "L’altezza non è misurata. Lo zero mostra la sola impronta."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Roof evidence is inapplicable to this surface.",
+              "it": "Il tetto non si applica a questa superficie."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Materials, colours and openings are unresolved here.",
+              "it": "Materiali, colori e aperture restano indeterminati."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "sp1729-ughi"
+            ],
+            "basis": {
+              "en": "Presence is depicted in the c. 1729 edition. The observation date of the stroke is unknown.",
+              "it": "La presenza è raffigurata nell’edizione del 1729 circa. La data del rilievo alla base del tratto non è nota."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

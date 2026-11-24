@@ -1,0 +1,227 @@
+{
+  "feature": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            12.33474885,
+            45.43965551
+          ],
+          [
+            12.33468705,
+            45.43958992
+          ],
+          [
+            12.33487083,
+            45.43945906
+          ],
+          [
+            12.33504675,
+            45.43931638
+          ],
+          [
+            12.33522755,
+            45.43916502
+          ],
+          [
+            12.33540615,
+            45.43904079
+          ],
+          [
+            12.33546253,
+            45.43909023
+          ],
+          [
+            12.33528935,
+            45.43923061
+          ],
+          [
+            12.33510581,
+            45.43938427
+          ],
+          [
+            12.33492382,
+            45.43952743
+          ],
+          [
+            12.33474885,
+            45.43965551
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "id": "san-polo-c1729-fabbriche-bank-range",
+      "first": 1,
+      "last": 1,
+      "kind": "block",
+      "height": 11,
+      "label": {
+        "en": "Fabbriche Nuove market frontage",
+        "it": "Fronte di mercato delle Fabbriche Nuove"
+      },
+      "note": {
+        "en": "Sample of the Fabbriche Nuove frontage facing the Grand Canal. Canaletto’s view supports the repeated arcade, the two upper stages and the low roof. The ends, recesses and finishes are an interpretation of the surviving evidence. The open area at the Pescaria marks a gap in the reconstruction. Its earlier buildings, stalls and bank profile remain unresolved.",
+        "it": "Campione del fronte delle Fabbriche Nuove sul Canal Grande. La veduta di Canaletto documenta il portico ripetuto, i due piani superiori e il tetto basso. Estremi, rientranze e finiture sono interpretazioni dei riscontri disponibili. L’area vuota alla Pescaria indica una lacuna della ricostruzione. Gli edifici precedenti, i banchi e il profilo della riva restano da ricostruire."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B"
+      },
+      "geometrySourceIds": [
+        "sp1729-ughi",
+        "sp1729-epfl",
+        "sp1729-osm-fabbriche"
+      ],
+      "sourceIds": [
+        "sp1729-ughi",
+        "sp1729-epfl",
+        "sp1729-osm-fabbriche",
+        "sp1729-canaletto-north",
+        "sp1729-canaletto-look-north",
+        "sp1729-carlevarijs"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-ughi",
+            "sp1729-epfl",
+            "sp1729-osm-fabbriche"
+          ],
+          "note": {
+            "en": "The Ughi fit uses four church bodies. Six held-out controls give a 17.1 m P90. A local translation aligns the sample to the independently identified surviving range, with a 0.85 m landward adjustment to clear the atlas water edge. The exact 1729 wall line remains uncertain.",
+            "it": "L’adattamento di Ughi usa quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m. Una traslazione locale allinea il campione al corpo superstite identificato separatamente, con un arretramento di 0,85 m per rispettare la riva dell’atlante. Il tracciato esatto dei muri nel 1729 resta incerto."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-ughi",
+            "sp1729-epfl",
+            "sp1729-osm-fabbriche"
+          ],
+          "note": {
+            "en": "Ughi’s elongated outline marked Le Fabbriche gives the sample’s perimeter. The local translation preserves its length, width and bends. The cadastre gives later parcel context and the model covers only the sample.",
+            "it": "La sagoma allungata di Ughi, indicata come Le Fabbriche, dà il perimetro del campione. La traslazione locale ne conserva lunghezza, larghezza e pieghe. Il catasto documenta le particelle posteriori e il modello copre il solo campione."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-canaletto-north",
+            "sp1729-canaletto-look-north"
+          ],
+          "note": {
+            "en": "The view shows the ground arcade and two upper storeys. The model uses 11 m at the eaves. The height datum and historic eaves elevation are unmeasured.",
+            "it": "La veduta mostra il portico e due piani superiori. Il modello usa una gronda a 11 m. La quota di riferimento e quella storica di gronda non sono misurate."
+          }
+        },
+        "roof": {
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-canaletto-north",
+            "sp1729-canaletto-look-north"
+          ],
+          "note": {
+            "en": "A low pitched roof runs along the range. The model uses a longitudinal ridge, hipped ends and a 1.55 m rise. Its exact pitch, rear planes and chimney positions remain uncertain.",
+            "it": "Un tetto a falde basse segue il corpo di fabbrica. Il modello usa un colmo longitudinale, testate a padiglione e un rialzo di 1,55 m. Restano incerti la pendenza esatta, le falde posteriori e i punti dei camini."
+          }
+        },
+        "appearance": {
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-canaletto-north",
+            "sp1729-canaletto-look-north",
+            "sp1729-carlevarijs"
+          ],
+          "note": {
+            "en": "Canaletto shows a warm ochre-russet wall, pale base and red-brown roof. Plastered masonry, pale masonry trim and clay tiles are inferred. Round arcade openings and two rows of rectangular windows follow the visible canal front. Spacing, counts and recess depth are schematic.",
+            "it": "Canaletto mostra una parete ocra rossastra, un basamento chiaro e un tetto rosso bruno. Si ipotizzano muratura intonacata, finiture in muratura chiara e coppi. Le arcate a tutto sesto e le due file di finestre rettangolari seguono il fronte visibile dal canale. Interassi, numero e profondità delle aperture sono indicativi."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "sourceIds": [
+            "sp1729-ughi",
+            "sp1729-canaletto-north",
+            "sp1729-carlevarijs"
+          ],
+          "note": {
+            "en": "The range is drawn on Ughi’s c. 1729 plan and appears across the opening from the Palazzo dei Camerlenghi in Canaletto’s c. 1726–27 view. The 1703 engraving corroborates an earlier frontage in the same sequence.",
+            "it": "Il corpo è tracciato nella pianta di Ughi del 1729 circa e si vede oltre lo slargo accanto al Palazzo dei Camerlenghi nella veduta di Canaletto del 1726–27 circa. L’incisione del 1703 documenta un fronte precedente nella stessa sequenza."
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "sp1729-ughi": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, c. 1729, LOC ct001653",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "No known restrictions",
+      "role": "Geometry, graphic conventions and edition context",
+      "image": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/full/6000,/0/default.jpg",
+      "rightsIt": "Nessuna restrizione nota"
+    },
+    "sp1729-epfl": {
+      "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan, The 1808 Napoleonic Land Registers of Venice",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0",
+      "role": "Coordinate control and comparison with 1808 parcel and water polygons. The block rings are traced from Ughi and transformed using EPFL control positions.",
+      "method": "https://doi.org/10.5334/johd.371",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "rightsIt": "CC BY 4.0"
+    },
+    "sp1729-canaletto-north": {
+      "title": "Canaletto, Venice: The Rialto Bridge from the North, c. 1726–1727, Royal Collection RCIN 400668",
+      "url": "https://www.rct.uk/collection/400668/venice-the-rialto-bridge-from-the-north",
+      "rights": "Public-domain reproduction on Wikimedia Commons",
+      "role": "Canal-side frontal observation of roofs, wall and roof colour, quarry or plaster-like light trim and arcade openings. The painted perspective is used for observation.",
+      "image": "canaletto-north.jpg",
+      "imageRecord": "https://commons.wikimedia.org/wiki/File:Canaletto_-_Rialto_Bridge_from_the_North_RCIN_400668.jpg",
+      "rightsIt": "Riproduzione in pubblico dominio su Wikimedia Commons"
+    },
+    "sp1729-canaletto-look-north": {
+      "title": "Canaletto, The Grand Canal from Rialto toward the North, c. 1725, WGA03853",
+      "url": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal,_il_Canaletto_-_The_Grand_Canal_from_Rialto_toward_the_North_-_WGA03853.jpg",
+      "rights": "Public domain",
+      "role": "West-bank depth, varied eaves and visual colour from the opposite sightline",
+      "image": "canaletto-look-north-1725.jpg",
+      "rightsIt": "Pubblico dominio"
+    },
+    "sp1729-carlevarijs": {
+      "title": "Luca Carlevarijs, Altra veduta del ponte di Rialto, 1703, Le fabriche e vedute di Venetia, WGA4237 reproduction",
+      "url": "https://commons.wikimedia.org/wiki/File:Luca_Carlevarijs_-_The_Rialto_Bridge_-_WGA4237.jpg",
+      "rights": "Public domain",
+      "role": "Independent etched observation of the stone crossing, canal-side openings, eaves and silhouette",
+      "image": "carlevarijs-1703.jpg",
+      "book": "https://archive.org/details/gri_33125008240109",
+      "rightsIt": "Pubblico dominio"
+    },
+    "sp1729-osm-fabbriche": {
+      "title": "OpenStreetMap, Fabbriche Nuove, way 129298088 v9",
+      "url": "https://www.openstreetmap.org/way/129298088/history/9",
+      "rights": "ODbL 1.0",
+      "rightsIt": "ODbL 1.0",
+      "role": "Named surviving range identifies the atlas stock polygon used for local translation."
+    }
+  },
+  "stockIds": [
+    "osm-19269730-0e239830214b33d2",
+    "osm-19269730-14165384c0729b4b"
+  ],
+  "roofRise": 1.55,
+  "colours": {
+    "wall": "#ac8060",
+    "trim": "#c9b79a",
+    "roof": "#ad654b",
+    "recess": "#5b5145"
+  }
+}
