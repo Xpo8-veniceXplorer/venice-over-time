@@ -21,7 +21,7 @@ test('all early editions load only landscape and dated sites in both views', () 
       assert.equal(style.glyphs, undefined)
       assert.deepEqual(style.sources['early-landscape'].data, earlyLandscape(id))
       const sites = style.sources['early-sites'].data.features
-      const original = earlySiteFeatures(id, 'forlati').features
+      const original = earlySiteFeatures(id).features
       assert.equal(sites.length, original.length)
       for (const [index, feature] of original.entries()) {
         assert.deepEqual(sites[index].geometry, feature.geometry)
@@ -38,16 +38,16 @@ test('all early editions load only landscape and dated sites in both views', () 
 test('changing water level and church reading replaces the corresponding evidence only', () => {
   const working = earlyStyle('c840')
   const high = earlyStyle('c840', { water: 'high' })
-  const dorigo = earlyStyle('c840', { reading: 'dorigo' })
+  const forlati = earlyStyle('c840', { reading: 'forlati' })
   assert.notDeepEqual(working.sources['early-landscape'].data, high.sources['early-landscape'].data)
   assert.deepEqual(high.sources['early-landscape'].data, earlyLandscape('c840', 'high'))
   assert.deepEqual(working.sources['early-sites'], high.sources['early-sites'])
-  assert.deepEqual(working.sources['early-landscape'], dorigo.sources['early-landscape'])
+  assert.deepEqual(working.sources['early-landscape'], forlati.sources['early-landscape'])
   const ids = style => style.sources['early-sites'].data.features.map(feature => feature.properties.id)
-  assert.ok(ids(working).includes('ducal-first-forlati'))
-  assert.ok(!ids(working).includes('ducal-first-dorigo'))
-  assert.ok(ids(dorigo).includes('ducal-first-dorigo'))
-  assert.ok(!ids(dorigo).includes('ducal-first-forlati'))
+  assert.ok(ids(working).includes('ducal-first-dorigo'))
+  assert.ok(!ids(working).includes('ducal-first-forlati'))
+  assert.ok(ids(forlati).includes('ducal-first-forlati'))
+  assert.ok(!ids(forlati).includes('ducal-first-dorigo'))
   assert.ok(!ids(earlyStyle('c1200', { reading: 'dorigo' })).includes('ducal-first-dorigo'))
 })
 

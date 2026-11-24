@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 const palette = {
   stone: 0xddd0b7,
+  wall: 0xa99e90,
   trim: 0xeee0c5,
   tread: 0x535658,
   brick: 0x9d846b,

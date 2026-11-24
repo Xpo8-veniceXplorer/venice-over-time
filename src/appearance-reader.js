@@ -5,14 +5,14 @@ const words = {
   en: {
     title: 'Materials, colour and façade',
     fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type' },
-    grades: { A: 'Measured', B: 'Depicted', C: 'Inferred' },
+    grades: { A: 'Measured', B: 'Depicted', C: 'Inferred', D: 'Placeholder' },
     inferredColour: 'Illustrative colour inferred from period materials and finishes.',
     illustrativeFinish: 'Illustrative finish inferred from frontage types around Rialto. The finish of this building remains unknown.',
   },
   it: {
     title: 'Materiali, colore e facciata',
     fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata' },
-    grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito' },
+    grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito', D: 'Segnaposto' },
     inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
     illustrativeFinish: 'Finitura indicativa dedotta dai tipi di facciata attorno a Rialto. La finitura di questo edificio resta sconosciuta.',
   },
@@ -20,6 +20,7 @@ const words = {
 
 /** @type {Record<keyof typeof import('./period-materials.js').periodMaterials, [string, string]>} */
 const materialNames = {
+  unspecified: ['Unknown material', 'Materiale ignoto'],
   timber: ['Timber', 'Legno'],
   'wattle-and-daub': ['Wattle and daub', 'Graticcio e terra'],
   'reed-thatch': ['Reed thatch', 'Cannuccia di palude'],

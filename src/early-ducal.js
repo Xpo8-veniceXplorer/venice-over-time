@@ -1,5 +1,6 @@
 import { ExtrudeGeometry, LatheGeometry, Shape, SphereGeometry, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { churchReadings, defaultChurchReading } from './state.js'
 
 /** @type {[number, number]} */
 const ducalAnchor = [12.3397, 45.4345]
@@ -8,15 +9,15 @@ const campanileAnchor = [12.33905, 45.43404]
 const bearing = -16
 
 // The x axis runs from the west front towards the apses. Heights share the polygon layer's datum.
-function westProfile(g, points, x, depth, tone) {
+function westProfile(g, points, x, depth, tone, upperTone = tone) {
   const shape = new Shape(points.map(([y, z]) => new Vector2(y, z)))
   const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false })
-  g.add(geometry.rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(x, 0, 0), tone)
+  g.add(geometry.rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(x, 0, 0), tone, upperTone)
 }
 
-function eastWestRoof(g, west, east, y, eaves, width, rise) {
+function eastWestRoof(g, west, east, y, eaves, width, rise, wall = 'roof') {
   westProfile(g, [[y - width / 2, eaves], [y + width / 2, eaves], [y, eaves + rise]],
-    west, east - west, 'roof')
+    west, east - west, wall, 'roof')
 }
 
 function roundedHead(centre, spring, radius, rise) {
@@ -32,26 +33,27 @@ function archPanel(centre, base, spring, halfSpan, rise) {
 
 function firstChurch(reading, overview) {
   const g = new LandmarkGeometry(overview)
+  const roof = (west, east, y, eaves, width, rise) => eastWestRoof(g, west, east, y, eaves, width, rise, 'wall')
   if (reading === 'cattaneo') {
-    g.box(8, 0, 7.95, 54, 10, 4, 'brick')
-    eastWestRoof(g, -19, 35, 0, 11.95, 10, 3)
-    for (const y of [-8, 8]) eastWestRoof(g, -19, 35, y, 7.95, 6, 1.3)
+    g.box(8, 0, 7.95, 54, 10, 4, 'wall', 'roof')
+    roof(-19, 35, 0, 11.95, 10, 3)
+    for (const y of [-8, 8]) roof(-19, 35, y, 7.95, 6, 1.3)
   } else if (reading === 'forlati') {
-    g.round(20, 3, 9.95, 6.8, 6.8, 2, 'brick')
+    g.round(20, 3, 9.95, 6.8, 6.8, 2, 'wall')
     g.dome(20, 3, 11.95, 6.8, 6, 'roof')
-    eastWestRoof(g, -15, 13, 2.5, 9.95, 16, 2.8)
-    eastWestRoof(g, 27, 38, 1, 9.95, 12, 2.4)
-    for (const y of [-10, 18]) g.gable(17.5, y, 9.95, 23, 12, 2.4)
+    roof(-15, 13, 2.5, 9.95, 16, 2.8)
+    roof(27, 38, 1, 9.95, 12, 2.4)
+    for (const y of [-10, 18]) g.gable(17.5, y, 9.95, 23, 12, 2.4, 'wall', 'roof')
   } else if (reading === 'dorigo') {
-    g.round(27.5, 1, 6.95, 4.7, 4.7, 1.1, 'brick')
+    g.round(27.5, 1, 6.95, 4.7, 4.7, 1.1, 'wall')
     g.dome(27.5, 1, 8.05, 4.7, 4, 'roof')
-    eastWestRoof(g, 14, 23, 1, 6.95, 13, 1.6)
-    eastWestRoof(g, 32, 41, 1, 6.95, 12, 1.6)
+    roof(14, 23, 1, 6.95, 13, 1.6)
+    roof(32, 41, 1, 6.95, 12, 1.6)
   } else {
-    g.box(1, 1, 9.95, 42, 11, 3.5, 'brick')
-    eastWestRoof(g, -20, 36, 1, 9.95, 11, 2)
-    eastWestRoof(g, -20, 22, 1, 13.45, 11, 3)
-    g.gable(18, 2, 10.9, 16, 36, 3.3)
+    g.box(1, 1, 9.95, 42, 11, 3.5, 'wall', 'roof')
+    roof(-20, 36, 1, 9.95, 11, 2)
+    roof(-20, 22, 1, 13.45, 11, 3)
+    g.gable(18, 2, 10.9, 16, 36, 3.3, 'wall', 'roof')
   }
   return g.finish('First San Marco, ' + reading)
 }
@@ -221,12 +223,12 @@ function gothicWorks(overview) {
 
 /**
  * Additive details for the early ducal GeoJSON extrusions, in the engraving layer's local metres.
- * @returns {{id: string, coordinate: [number, number], bearing: number, build: (overview: boolean) => import('three').Group}[]}
+ * @returns {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => import('three').Group}[]}
  */
-export function earlyDucalLandmarks(eraId, reading = 'forlati') {
+export function earlyDucalLandmarks(eraId, reading = defaultChurchReading) {
   if (eraId === 'c840') {
-    const selected = ['cattaneo', 'forlati', 'dorigo', 'herzner'].includes(reading) ? reading : 'forlati'
-    return [{ id: 'ducal-first-' + selected, coordinate: ducalAnchor, bearing,
+    const selected = churchReadings.find(value => value === reading) ?? defaultChurchReading
+    return [{ id: 'ducal-first-' + selected, coordinate: ducalAnchor, bearing, pickable: true,
       build: overview => firstChurch(selected, overview) }]
   }
   if (eraId !== 'c1200' && eraId !== 'c1346') return []

@@ -1,5 +1,6 @@
 {
   "materials": {
+    "unspecified": { "baseColor": "#8b8277", "roughness": 1, "metalness": 0, "firstYear": 421 },
     "timber": { "baseColor": "#8a684b", "roughness": 0.87, "metalness": 0, "firstYear": 421 },
     "wattle-and-daub": { "baseColor": "#b99a75", "roughness": 0.96, "metalness": 0, "firstYear": 421 },
     "reed-thatch": { "baseColor": "#a28a54", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
@@ -151,11 +152,122 @@
     },
     "lorenzoni-ducal-masonry": {
       "kind": "study",
-      "title": { "en": "Lorenzoni, The main architectural monuments (1992)", "it": "Lorenzoni, I principali monumenti architettonici (1992)" },
+      "title": {
+        "en": "Lorenzoni, The main architectural monuments (1992), Il palatium",
+        "it": "Lorenzoni, I principali monumenti architettonici (1992), Il palatium"
+      },
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
       "note": {
-        "en": "Reported rough masonry informs the inferred stone of the c. 840 ducal enclosure. The first church readings supply analogies for masonry. Attribution, dating and the extent of the surviving fabric remain uncertain.",
-        "it": "La muratura grezza documentata orienta la scelta ipotetica della pietra del recinto ducale intorno all’840. Le ricostruzioni della prima chiesa forniscono confronti per la muratura. Attribuzione, datazione ed estensione dei resti murari restano incerte."
+        "en": "Rough Euganean blocks and mortared fill were reported locally in remains near the Molo. Their dating and attribution remain disputed.",
+        "it": "Nei resti presso il Molo sono stati segnalati blocchi euganei irregolari e un nucleo legato con malta. Datazione e attribuzione restano discusse."
+      }
+    },
+    "muve-old-castle": {
+      "kind": "study",
+      "title": {
+        "en": "MUVE, Doge’s Palace guide, The Old Castle",
+        "it": "MUVE, guida di Palazzo Ducale, Il Castello Vecchio"
+      },
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+      "note": {
+        "en": "The guide dates its Old Castle to the tenth and eleventh centuries and calls the ninth-century palace lost.",
+        "it": "La guida colloca il Castello Vecchio nei secoli X e XI e considera perduto il palazzo del IX secolo."
+      }
+    },
+    "translatio-upper-room": {
+      "kind": "study",
+      "title": {
+        "en": "Translatio Marci, stairs and upper room",
+        "it": "Translatio Marci, scala e vano superiore"
+      },
+      "url": "https://historywalksvenice.com/translation/translatio-marci-evangelistae-venetias-latin/",
+      "note": {
+        "en": "The relic translation narrates a stair and an upper room in the palace.",
+        "it": "Il racconto della traslazione menziona una scala e un vano superiore nel palazzo."
+      }
+    },
+    "lorenzoni-first-san-marco": {
+      "kind": "study",
+      "title": {
+        "en": "Lorenzoni (1992), first San Marco, notes 36–40",
+        "it": "Lorenzoni (1992), prima San Marco, note 36–40"
+      },
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "note": {
+        "en": "The study compares the four proposed first-church plans and their evidence.",
+        "it": "Lo studio confronta le quattro ipotesi di pianta della prima chiesa e i relativi indizi."
+      }
+    },
+    "will-equilo-stone": {
+      "kind": "study",
+      "title": {
+        "en": "Giustiniano’s will, SAAME Venezia 4",
+        "it": "Testamento di Giustiniano, SAAME Venezia 4"
+      },
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "note": {
+        "en": "The will attests San Zaccaria and directs supplies of stone from Equilo and Torcello to the San Marco project.",
+        "it": "Il testamento attesta San Zaccaria e destina al cantiere di San Marco pietra proveniente da Equilo e Torcello."
+      }
+    },
+    "di-lenardo-first-san-marco": {
+      "kind": "study",
+      "title": {
+        "en": "Di Lenardo et al. (2025), §3.2.4, figs. 2, 4–5",
+        "it": "Di Lenardo et al. (2025), §3.2.4, figg. 2, 4–5"
+      },
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "note": {
+        "en": "The comparison favours the compact crypt-area footprint with a western atrium and questions the redrawn Forlati elevation.",
+        "it": "Il confronto privilegia la pianta compatta nell’area della cripta con atrio a ovest e solleva dubbi sulla ricostruzione dell’alzato di Forlati."
+      }
+    },
+    "gelichi-castello-excavations": {
+      "kind": "excavation",
+      "title": {
+        "en": "Gelichi, Ferri and Moine (2017), Castello excavations, pp. 95–96, 100–102",
+        "it": "Gelichi, Ferri e Moine (2017), scavi di Castello, pp. 95–96, 100–102"
+      },
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "note": {
+        "en": "The study describes the early church at San Lorenzo and the separate sequence at Olivolo.",
+        "it": "Lo studio descrive la prima chiesa di San Lorenzo e la distinta sequenza di Olivolo."
+      }
+    },
+    "meadows-san-lorenzo": {
+      "kind": "study",
+      "title": {
+        "en": "Meadows et al., updated supplement, San Lorenzo di Castello, p. 4",
+        "it": "Meadows et al., supplemento aggiornato, San Lorenzo di Castello, p. 4"
+      },
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "note": {
+        "en": "The updated San Lorenzo model distinguishes the church phase from earlier ground works.",
+        "it": "Il modello aggiornato di San Lorenzo distingue la fase della chiesa dalle opere di bonifica precedenti."
+      }
+    },
+    "orso-olivolo": {
+      "kind": "study",
+      "title": {
+        "en": "Orso’s will, SAAME Venezia 5",
+        "it": "Testamento di Orso, SAAME Venezia 5"
+      },
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "note": {
+        "en": "Orso states that he built the Olivolo cathedral from its foundations.",
+        "it": "Orso dichiara di aver costruito la cattedrale di Olivolo dalle fondamenta."
+      }
+    },
+    "lorenzoni-san-zaccaria": {
+      "kind": "study",
+      "title": {
+        "en": "Lorenzoni (1992), San Zaccaria and the San Tarasio finds",
+        "it": "Lorenzoni (1992), San Zaccaria e i reperti di San Tarasio"
+      },
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "note": {
+        "en": "A mosaic and a possible wall fragment below San Tarasio are attributed to early phases.",
+        "it": "Un mosaico e un possibile tratto di muro sotto San Tarasio sono attribuiti alle prime fasi."
       }
     },
     "altinum-late-church": {
@@ -440,57 +552,100 @@
     "ducal-castrum": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "Rough local stone and mortared fill inform the wall proxy. The attribution and date of the surviving masonry remain disputed.", "it": "Pietra irregolare e nucleo in malta documentati localmente orientano la resa delle mura. L’attribuzione e la datazione dei resti sono discusse." } },
+        "colour": { "value": "#817a6c", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The top marks the schematic wall height. The original wall head is unknown.", "it": "La sommità indica l’altezza schematica del muro. Il coronamento originario è ignoto." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"] }
       }
     ],
     "ducal-castrum-towers": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "Masonry at the treasury and Molo is tentatively associated with two of the proposed towers. The fabric of the three c. 840 volumes is unknown.", "it": "Resti murari presso il Tesoro e il Molo sono associati in via ipotetica a due delle torri proposte. Il materiale dei tre volumi intorno all’840 è ignoto." } },
+        "colour": { "value": "#938b7d", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-ducal-masonry", "muve-old-castle"] }
       }
     ],
     "ducal-castrum-hall": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "euganean-stone", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry"], "note": { "en": "The relic translation describes a stair to an upper room. The wall fabric and exterior finish of the hall are unknown.", "it": "Il racconto della traslazione descrive una scala verso un vano superiore. Materiale dei muri e finitura esterna della residenza sono ignoti." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["translatio-upper-room", "lorenzoni-ducal-masonry"] }
       }
     ],
     "ducal-first-cattaneo": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The will names supplies from Equilo and Torcello. Their allocation and the visible exterior fabric and finish are unknown.", "it": "Il testamento indica forniture da Equilo e Torcello. Restano ignoti il loro impiego e i materiali e le finiture visibili all’esterno." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The profile visualises this interpretation. The roof covering is unknown.", "it": "Il profilo rende visibile questa interpretazione. Il manto di copertura è ignoto." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"] }
       }
     ],
     "ducal-first-forlati": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The will names supplies from Equilo and Torcello. Their allocation and the visible exterior fabric and finish are unknown.", "it": "Il testamento indica forniture da Equilo e Torcello. Restano ignoti il loro impiego e i materiali e le finiture visibili all’esterno." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "di-lenardo-first-san-marco"], "note": { "en": "The profile visualises this interpretation. The roof covering is unknown.", "it": "Il profilo rende visibile questa interpretazione. Il manto di copertura è ignoto." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"] }
       }
     ],
     "ducal-first-dorigo": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
-      }
-    ],
-    "ducal-first-dorigo-atrium": [
-      {
-        "eraIds": ["c840"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The will names supplies from Equilo and Torcello. Their allocation and the visible exterior fabric and finish are unknown.", "it": "Il testamento indica forniture da Equilo e Torcello. Restano ignoti il loro impiego e i materiali e le finiture visibili all’esterno." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "di-lenardo-first-san-marco"], "note": { "en": "The profile visualises this interpretation. The roof covering is unknown.", "it": "Il profilo rende visibile questa interpretazione. Il manto di copertura è ignoto." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"] }
       }
     ],
     "ducal-first-herzner": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "reused-roman-brick", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] },
-        "facade": { "value": "none", "grade": "C", "sourceIds": ["lorenzoni-ducal-masonry"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The will names supplies from Equilo and Torcello. Their allocation and the visible exterior fabric and finish are unknown.", "it": "Il testamento indica forniture da Equilo e Torcello. Restano ignoti il loro impiego e i materiali e le finiture visibili all’esterno." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco"], "note": { "en": "The profile visualises this interpretation. The roof covering is unknown.", "it": "Il profilo rende visibile questa interpretazione. Il manto di copertura è ignoto." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "will-equilo-stone"] }
+      }
+    ],
+    "ducal-first-dorigo-atrium": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "di-lenardo-first-san-marco"], "note": { "en": "The western atrium belongs to the proposed plan. Its wall fabric and exterior finish are unknown.", "it": "L’atrio occidentale appartiene alla pianta ipotizzata. Materiali dei muri e finitura esterna sono ignoti." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "di-lenardo-first-san-marco"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "di-lenardo-first-san-marco"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-first-san-marco", "di-lenardo-first-san-marco"] }
+      }
+    ],
+    "san-lorenzo-early-church": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"], "note": { "en": "The excavation records structures and pavements associated with the early church. Reeds and woven brush belong to earlier ground works. The exposed wall fabric and finish above ground are unknown.", "it": "Lo scavo documenta strutture e pavimentazioni della prima chiesa. Canne e ramaglie intrecciate appartengono a opere di bonifica precedenti. Materiali e finiture dei muri in alzato sono ignoti." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["gelichi-castello-excavations", "meadows-san-lorenzo"] }
+      }
+    ],
+    "olivolo-early-cathedral": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "Orso records building the cathedral from its foundations. Reused brick footings in the nearby excavation belong to an earlier building. The cathedral’s wall fabric and finish are unknown.", "it": "Orso ricorda di aver costruito la cattedrale dalle fondamenta. Le fondazioni in laterizi di reimpiego nello scavo vicino appartengono a un edificio precedente. Materiali e finiture dei muri della cattedrale sono ignoti." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["orso-olivolo", "gelichi-castello-excavations"] }
+      }
+    ],
+    "san-zaccaria-early-church": [
+      {
+        "eraIds": ["c840"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The will attests the monastery. A mosaic and a possible wall fragment below San Tarasio indicate early fabric. The exterior wall composition and finish are unknown.", "it": "Il testamento attesta il monastero. Un mosaico e un possibile tratto di muro sotto San Tarasio indicano una fase antica. Materiali e finiture delle pareti esterne sono ignoti." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"] }
       }
     ],
     "ducal-basilica": [

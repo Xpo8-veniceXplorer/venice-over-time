@@ -64,20 +64,21 @@ test('dates and source scope hold for every resolved feature and appearance fiel
       }
       assert.match(appearance.colour.value, hex, context)
       if (year < 900) {
-        assert.equal(appearance.roof.grade, 'C', context)
-        assert.equal(appearance.colour.grade, 'C', context)
+        const grade = appearance.roof.value === 'unspecified' ? 'D' : 'C'
+        assert.equal(appearance.roof.grade, grade, context)
+        assert.equal(appearance.colour.grade, grade, context)
         assert.notEqual(appearance.roof.value, 'clay-roof-tile', context)
       }
       if (year < 1250) assert.notEqual(appearance.facade.value, 'gothic-house', context)
 
       for (const [field, evidence] of Object.entries(appearance)) {
-        assert.match(evidence.grade, /^[ABC]$/, context)
+        assert.match(evidence.grade, /^[ABCD]$/, context)
         assert.ok(evidence.sourceIds.length, context)
         for (const sourceId of evidence.sourceIds) {
           const source = periodAppearanceSources[sourceId]
           assert.ok(source, sourceId)
           if (field === 'colour') assert.notEqual(source.kind, 'monochrome', context)
-          if (evidence.grade === 'C') continue
+          if (evidence.grade === 'C' || evidence.grade === 'D') continue
 
           assert.equal(source.scope?.buildingId, buildingId, sourceId)
           assert.ok(source.scope?.eraIds.includes(id), sourceId)

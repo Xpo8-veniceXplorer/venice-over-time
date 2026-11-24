@@ -8,6 +8,7 @@ import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Ter
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { churchReadings } from './state.js'
+import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
 import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
@@ -90,6 +91,7 @@ function earlyControls(era, state, locale) {
       option(key, `${label} · ${number.format(level[key])} m`, state.water)).join('')}</select></label>
     ${showReading ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading${record ? ' aria-describedby="early-reading-note"' : ''}>${churchReadings.map(reading =>
       option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}
+    ${showReading ? `<p>${h(t.readingDefault)} ${sourceLink({ ...ducal.sources['di-lenardo-2025'], title: 'Di Lenardo et al. (2025)' }, locale)}</p>` : ''}
     ${record ? `<div><p id="early-reading-note">${h(record.properties.note[locale])}</p>
       <small>${record.properties.sourceIds.map(key => record.sources[key]).filter(Boolean)
         .map(source => sourceLink(source, locale)).join(' · ')}</small></div>` : ''}</div>`
@@ -210,7 +212,7 @@ export function earlyFeatureCard(id, eraId, reading, locale) {
   const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
     if (field === 'wall' || field === 'colour') return true
     // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
-    if (field === 'roof') return id === 'ducal-basilica' || id === 'altinum-episcopal-church'
+    if (field === 'roof') return eraId === 'c840' || id === 'ducal-basilica' || id === 'altinum-episcopal-church'
     if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
     return false
   }) : []

@@ -30,12 +30,12 @@ function landmarkFinish(material, eraId, id) {
   const materialId = {
     wood: 'timber', iron: 'iron', lead: 'lead', bronze: 'patinated-bronze',
     brick: exact.includes('wall') && wall.endsWith('-brick') ? wall : brick,
-    roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
+    wall, roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
   }[part]
   const finish = periodMaterials[materialId]
   if (!finish) return
   const useWallColour = exact.includes('colour') && materialId === wall &&
-    (['stone', 'brick', 'wood'].includes(part) || (part === 'trim' && stoneWall))
+    (['wall', 'stone', 'brick', 'wood'].includes(part) || (part === 'trim' && stoneWall))
   const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
   material.color.set(surfaceColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
   material.roughness = finish.roughness

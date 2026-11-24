@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs'
 import { Box3 } from 'three'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
+import { earlyStyle } from '../src/early-style.js'
+import { finishLandmarkMesh } from '../src/engraving.js'
+import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 
 const { features, sources } = JSON.parse(readFileSync(new URL('../data/early-ducal.json', import.meta.url)))
 const readings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
@@ -26,7 +29,7 @@ test('ducal volumes have local simple rings, cited evidence and bilingual notes'
     }
     assert.ok(p.label.en && p.label.it && p.note.en && p.note.it, p.id)
     assert.equal(Object.keys(p.grades).length, 6)
-    for (const value of Object.values(p.grades)) assert.match(value, /^[ABC]$/)
+    for (const value of Object.values(p.grades)) assert.match(value, /^[ABCD]$/)
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
     for (const polygon of polygons) {
       for (const [ringIndex, ring] of polygon.entries()) {
@@ -63,7 +66,7 @@ test('the four church readings change the plan and its roof without moving the c
   }
   assert.equal(extents.size, 4)
   assert.equal(peaks.size, 4)
-  assert.equal(earlyDucalLandmarks('c840')[0].id, 'ducal-first-forlati')
+  assert.equal(earlyDucalLandmarks('c840')[0].id, 'ducal-first-dorigo')
   assert.deepEqual(earlyDucalLandmarks('c700'), [])
   assert.deepEqual(earlyDucalLandmarks('1500'), [])
 })
@@ -72,11 +75,47 @@ test('the c. 840 church cards show inferred grades and cite the project and cons
   for (const reading of readings) {
     for (const locale of ['en', 'it']) {
       const card = earlyFeatureCard('ducal-first-' + reading, 'c840', reading, locale)
-      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 6, reading + '/' + locale)
+      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 4, reading + '/' + locale)
+      assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 2, reading + '/' + locale)
       assert.ok(card.includes(sources.lorenzoni.url))
       assert.ok(card.includes(sources['will-829'].url))
       assert.ok(card.includes(sources['will-829'].note[locale]))
       assert.ok(card.includes(sources['procuratoria-chronology'].url))
+    }
+  }
+})
+
+test('the first church roof meshes and massing use the same declared placeholder finishes as their cards', () => {
+  for (const reading of readings) {
+    const [{ id, build }] = earlyDucalLandmarks('c840', reading)
+    const appearance = appearanceFor('c840', id)
+    const style = earlyStyle('c840', { reading })
+    const { properties } = style.sources['early-sites'].data.features.find(site => site.properties.id === id)
+    assert.equal(properties.wall_colour, appearance.colour.value, id)
+    assert.equal(properties.material_grade, 'D', id)
+    assert.equal(properties.colour_grade, 'D', id)
+    for (const overview of [false, true]) {
+      const meshes = build(overview).children
+      assert.deepEqual(meshes.map(mesh => mesh.material.name).sort(), ['landmark-roof', 'landmark-wall'])
+      for (const mesh of meshes) {
+        finishLandmarkMesh(mesh, 'c840', id, undefined)
+        const isRoof = mesh.material.name === 'landmark-roof'
+        const expectedColour = isRoof ? periodMaterials[appearance.roof.value].baseColor : properties.wall_colour
+        assert.equal(mesh.material.color.getHexString(), expectedColour.slice(1), id)
+        mesh.material.dispose()
+        mesh.geometry.dispose()
+      }
+    }
+  }
+  for (const id of ['san-lorenzo-early-church', 'olivolo-early-cathedral', 'san-zaccaria-early-church']) {
+    const { wall, roof, colour } = appearanceFor('c840', id)
+    assert.equal(wall.value, 'unspecified', id)
+    assert.equal(roof.value, 'unspecified', id)
+    assert.equal(colour.grade, 'D', id)
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, 'c840', 'dorigo', locale)
+      assert.match(card, /Unknown material|Materiale ignoto/)
+      assert.ok(card.includes(colour.value), id)
     }
   }
 })
