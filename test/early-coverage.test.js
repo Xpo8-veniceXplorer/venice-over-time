@@ -89,12 +89,14 @@ async function checkDownloads(origin, prefix) {
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath]
     .map(path => json(origin + prefix + path + '?download=1')))
   checkInventories(early, late, combined)
-  const historicalRows = combined.rows.filter(row => row.historicalNote)
-  assert.deepEqual(historicalRows.map(({ areaId, eraId }) => [areaId, eraId]), [
-    ['san-polo', 'c1729'], ['giudecca', '1500'],
+  const historicalNotes = new Map(combined.rows.filter(row => row.historicalNote)
+    .map(({ areaId, eraId, historicalNote }) => [areaId + '/' + eraId, historicalNote]))
+  assert.deepEqual([...historicalNotes.keys()].sort(), [
+    'dorsoduro/1997', 'giudecca/1500', 'san-polo/c1729',
   ])
-  const { historicalNote } = historicalRows[0]
-  const { historicalNote: montorioNote } = historicalRows[1]
+  const historicalNote = historicalNotes.get('san-polo/c1729')
+  const montorioNote = historicalNotes.get('giudecca/1500')
+  const riosaNote = historicalNotes.get('dorsoduro/1997')
   assert.deepEqual(historicalNote.sources.map(source => source.url), [
     'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
     'https://doi.org/10.5281/zenodo.16761169',
@@ -107,6 +109,14 @@ async function checkDownloads(origin, prefix) {
     'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
     'https://www.clevelandart.org/art/1949.565',
   ])
+  assert.deepEqual(riosaNote.sources.map(source => source.url), [
+    'https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72524?f=pjson',
+    'https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86991?f=pjson',
+    'https://ocio-venezia.it/media/pages/report/cura-san-marco-14-novembre-2020/50d4aab630-1728405916/2020-10-17-dossier-c.u.r.a.-santa-marta-e-dorsoduro-alto.pdf#page=3',
+    'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5897.JPG',
+  ])
+  assert.match(riosaNote.note.en, /The street photograph dated 18 December 2017 mainly shows the banded building across Calle Larga Riosa\./)
+  assert.match(riosaNote.note.it, /La fotografia del 18 dicembre 2017 mostra soprattutto l’edificio a fasce sull’altro lato di Calle Larga Riosa\./)
   const reports = new Map()
   for (const [path, inventory, relativePrefix] of [
     [earlyPath, early, './'], [combinedPath, combined, './'], [latePath, late, '../reviews/'],
@@ -155,7 +165,19 @@ async function checkDownloads(origin, prefix) {
       }
       assert.equal(montorioPanel.match(/data-historical-note/g)?.length, 1)
       assert.equal(panel.match(/data-historical-note/g)?.length, 1)
-      assert.doesNotMatch(reviewPanel(editionsById.get('1846'), places[0], places, '', locale), /data-historical-note/)
+      const panel1997 = reviewPanel(editionsById.get('1997'), places[0], places, '', locale)
+      const dorsoduro = panel1997.match(/<section><h4>Dorsoduro<\/h4>.*?<\/section>/s)?.[0]
+      const riosaCard = dorsoduro?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
+      assert.equal(panel1997.match(/data-historical-note/g)?.length, 1)
+      assert.ok(riosaCard?.includes(`<summary>${h(riosaNote.title[locale])}</summary>`))
+      assert.ok(riosaCard.includes(`<p>${h(riosaNote.note[locale])}</p>`))
+      for (const source of riosaNote.sources) {
+        assert.ok(riosaCard.includes(`href="${h(source.url)}"`))
+        assert.ok(riosaCard.includes(h(source.title[locale])))
+      }
+      for (const eraId of ['1846', '1913', 'today']) {
+        assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)
+      }
       for (const [report, { eraId, note }] of reports) {
         const era = editions(locale).find(edition => edition.id === eraId)
         const markup = earlyEditionIds.includes(eraId)

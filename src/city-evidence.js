@@ -15,7 +15,7 @@ import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
-import { ordinaryReviewRecord } from './ordinary-review.js'
+import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 
@@ -383,6 +383,32 @@ const montorioHousingNote = {
   ],
 }
 
+const riosaEvidenceNote = {
+  title: bi('Case Nuove, Santa Marta', 'Case Nuove, Santa Marta'),
+  note: bi('17 September 1997 edition. Aerial photographs from 29 April 1994 and 31 August 1999 show the Case Nuove housing rows. The national mosaics and a housing survey dated 17 October 2020 help locate the block between Calle Formenti and Calle Larga Riosa. Tracings shows its approximate footprint. The street photograph dated 18 December 2017 mainly shows the banded building across Calle Larga Riosa. The openings, materials, colours, storey count and eaves height of the Formenti–Riosa block in September 1997 remain unverified.',
+    'Edizione del 17 settembre 1997. Le fotografie aeree del 29 aprile 1994 e del 31 agosto 1999 mostrano le file di edifici delle Case Nuove. I mosaici nazionali e un’indagine sulle abitazioni del 17 ottobre 2020 aiutano a individuare il corpo di fabbrica tra Calle Formenti e Calle Larga Riosa. Nei Tracciati ne compare la sagoma approssimativa in pianta. La fotografia del 18 dicembre 2017 mostra soprattutto l’edificio a fasce sull’altro lato di Calle Larga Riosa. Per il corpo tra Formenti e Riosa, nel settembre 1997 restano da verificare le aperture, i materiali, i colori, il numero di piani e l’altezza di gronda.'),
+  sources: [
+    {
+      ...ordinaryReviewSource('1997', 'dorsoduro-1997-iuav-1994', 'dorsoduro'),
+      title: bi('1994 aerial record', 'Scheda della ripresa del 1994'),
+    },
+    {
+      ...ordinaryReviewSource('1997', 'dorsoduro-1997-iuav-1999', 'dorsoduro'),
+      title: bi('1999 aerial record', 'Scheda della ripresa del 1999'),
+    },
+    {
+      title: bi('2020 housing survey, p. 3', 'Indagine del 2020, p. 3'),
+      url: 'https://ocio-venezia.it/media/pages/report/cura-san-marco-14-novembre-2020/50d4aab630-1728405916/2020-10-17-dossier-c.u.r.a.-santa-marta-e-dorsoduro-alto.pdf#page=3',
+      rights: bi('C.U.R.A. / OCIO', 'C.U.R.A. / OCIO'),
+    },
+    {
+      title: bi('2017 photograph', 'Fotografia del 2017'),
+      url: 'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5897.JPG',
+      rights: bi('Conoscere Venezia', 'Conoscere Venezia'),
+    },
+  ],
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
@@ -423,6 +449,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
+      ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
     }
   }))
 
