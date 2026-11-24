@@ -1,5 +1,6 @@
 import { areaReview } from './area-review.js'
 import { copy } from './copy.js'
+import { earlyLandscapeSources, rivoalto540Limit } from './early-landscape.js'
 
 const bi = (en, it) => ({ en, it })
 const citation = (en, it, url) => ({ title: bi(en, it), url })
@@ -243,6 +244,8 @@ const areaGaps = {
 }
 const rivoalto421Gaps = ['area', 'sensitivity', 'outlines'].map(key =>
   bi(copy.en.early.rivoalto421[key], copy.it.early.rivoalto421[key]))
+const forti540 = earlyLandscapeSources.fortiOlivolo540
+const forti540Citation = { ...forti540, title: bi(forti540.title, forti540.title) }
 
 const edge421Gap = bi(
   'The coast, inlets and western flats are schematic. The water scenarios show how the modelled terrain changes class. The position of older Metamauco remains unresolved. The Fusina piles and the Sant’Ilario chapel belong to later centuries.',
@@ -253,7 +256,9 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
     gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
-      : [eraId === '421' && areaId === edge ? edge421Gap : areaGaps[areaId], accuracy],
-    citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations])],
+      : [eraId === '421' && areaId === edge ? edge421Gap
+        : eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit : areaGaps[areaId], accuracy],
+    citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations,
+      ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : [])])],
     ...areaReview(areaId, eraId, undefined, true),
   })))

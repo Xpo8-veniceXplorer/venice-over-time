@@ -174,15 +174,16 @@ test('source notes link the license beside localized rights when available', () 
 })
 
 test('early coverage distinguishes required independent review from optional archaeology', () => {
-  for (const [locale, independent, archaeology, pending] of [
-    ['en', 'Independent review', 'Archaeology review (optional)', 'Pending'],
-    ['it', 'Revisione indipendente', 'Revisione archeologica (facoltativa)', 'In attesa'],
+  for (const [locale, independent, reviewed, archaeology, pending] of [
+    ['en', 'Independent review', 'Corrections required', 'Archaeology review (optional)', 'Pending'],
+    ['it', 'Revisione indipendente', 'Correzioni necessarie', 'Revisione archeologica (facoltativa)', 'In attesa'],
   ]) {
     const eras = editions(locale)
     const era = eras.find(item => item.id === 'c540')
     const state = readState('?era=c540', eras, allPlaces)
     const markup = earlyReview(era, state, locale)
-    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${pending}<`))
+    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${reviewed} · Independent atlas review · Rivoalto c. 540 integration recheck`))
+    assert.ok(markup.includes('/reviews/district-audits/rivoalto-c540.json'))
     assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${pending}<`))
   }
 })

@@ -4,7 +4,7 @@ import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
-import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain } from './early-landscape.js'
+import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { churchReadings } from './state.js'
@@ -161,7 +161,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const evidenceLabel = place.type === 'future-site' ? t.early.orientationPoint : exact ? t.evidence : t.nearest
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
-  const rivoalto421 = era.id === '421' && ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
+  const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
+  const rivoalto421 = era.id === '421' && rivoaltoAnchor
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading)
@@ -176,6 +177,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}`}
     ${campoRialtoNote}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
+    ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
     </div></section>
     ${legend && !showScene ? `<section class="model-note">${legend}</section>` : ''}
@@ -238,6 +240,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}
+    ${feature && isRivoalto540Terrain(terrainId, feature.zone) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
     ${feature?.note ? `<p>${h(feature.note[locale])}</p>` : ''}
     ${rivoalto421 ? `<p>${h(t.rivoalto421.terrainDate)}</p>
       ${feature.grades.position === 'D' ? `<p>${h(t.rivoalto421.channel)}</p>` : ''}
