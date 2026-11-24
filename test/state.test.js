@@ -191,3 +191,20 @@ test('legacy links preserve their camera, edition and view across languages', ()
   const invalidComparison = readState('?era=today&view=3d&place=early-altinum&from=1500&water=high&reading=dorigo&cam=' + altinumCamera, en, allPlaces)
   assert.deepEqual(invalidComparison, readState('?era=today&view=3d&cam=' + altinumCamera, en, allPlaces))
 })
+
+test('the retired Ponte de le Scuole audit link opens the corrected Today wall', () => {
+  const retired = 'ctrn-2810851-72d8c70fe3920dc6'
+  const replacement = 'ctrn-2810851-4bb65067ed8aee12'
+  const query = '?view=3d&inspect=height&cam=12.32556,45.42455,18.00,42.0,15.0&building=' + retired
+  const expectedCamera = { center: [12.32556, 45.42455], zoom: 18, pitch: 42, bearing: 15 }
+  for (const [editionList, path] of [[en, '/'], [it, '/it/']]) {
+    const today = readState(query + '&era=today', editionList, allPlaces)
+    assert.equal(today.building, replacement)
+    assert.deepEqual(today.camera, expectedCamera)
+    const shared = stateURL(today, 'https://example.org' + path)
+    assert.equal(shared.pathname, path)
+    assert.equal(shared.searchParams.get('building'), replacement)
+    assert.deepEqual(readState(shared.search, editionList, allPlaces), today)
+    assert.equal(readState(query + '&era=1997', editionList, allPlaces).building, retired)
+  }
+})

@@ -1,5 +1,6 @@
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
+import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
@@ -38,6 +39,7 @@ const todayReviewedWalls = {
   'san-polo': [sanPoloRoof.buildingId],
   cannaregio: cannaregioTodayFeatureIds,
   castello: castelloTodayWallIds,
+  giudecca: [ponteScuole.buildingId],
 }
 
 // Individually documented walls in the building tiles, in addition to authored volumes.
@@ -122,6 +124,25 @@ export function featureEvidence(eraId, id) {
   if (eraId === 'today') {
     const surveyed = cannaregioTodayEvidence(id) ?? castelloTodayEvidence(id)
     if (surveyed) return surveyed
+    if (id === ponteScuole.buildingId) {
+      const record = entry(id, 'giudecca', 'present', bi('Building by Ponte de le Scuole', 'Edificio presso il ponte de le Scuole'),
+        'CCCDDC', ['arpav-ctrn-edifici', 'today'], bi(
+          'The detailed CTRN outline supplies the approximate footprint. The wall uses the survey eaves elevation above the nominal atlas zero.',
+          'La sagoma CTRN di dettaglio documenta la pianta approssimativa. Il muro usa la quota di gronda del rilievo sopra lo zero convenzionale dell’atlante.'), [])
+      record.attributes.height = { grade: 'C', sourceIds: ['arpav-ctrn-edifici'], note: bi(
+        'The survey gives 0.93 m at the foot, 14.63 m at the eaves and a relative height of 13.70 m. The link between the survey datum and the atlas zero remains open.',
+        'Il rilievo indica 0,93 m al piede, 14,63 m alla gronda e un’altezza relativa di 13,70 m. Resta da verificare il raccordo tra il riferimento altimetrico del rilievo e lo zero dell’atlante.') }
+      record.attributes.roof.note = bi(
+        'The atlas generates a schematic roof from the corrected wall outline. Ridge elevation, slope and roof profile remain open.',
+        'L’atlante genera una copertura schematica dalla sagoma muraria corretta. Restano da verificare la quota di colmo, la pendenza e il profilo della copertura.')
+      record.attributes.appearance.note = bi(
+        'The atlas applies its ordinary building palette. Wall and roof finishes remain unverified.',
+        'L’atlante applica la tavolozza degli edifici ordinari. Restano da verificare le finiture di muri e copertura.')
+      record.attributes.date.note = bi(
+        'The CTRN database field reads 2020-05-16Z. The individual capture date and continuity to earlier editions remain open.',
+        'Il campo della banca dati CTRN riporta 2020-05-16Z. Restano da verificare la data del singolo rilievo e la continuità con le edizioni precedenti.')
+      return record
+    }
   }
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)

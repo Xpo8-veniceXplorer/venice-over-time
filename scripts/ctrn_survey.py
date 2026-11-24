@@ -32,6 +32,8 @@ def survey_records(project, snapshot=SNAPSHOT):
     if snapshot == SNAPSHOT:
         packet = json.loads((DATA / 'castello-today-ctrn.json').read_text())
         corrections = {row['sourceId']: row for row in packet['changes']}
+        ponte_scuole = json.loads((DATA / 'district-work/giudecca-today-ponte-scuole.json').read_text())
+        corrections[ponte_scuole['sourceId']] = ponte_scuole
         source = {record['id']: record for record in data['features']}
         for source_id, row in corrections.items():
             record = source[source_id]
@@ -39,7 +41,7 @@ def survey_records(project, snapshot=SNAPSHOT):
             if (sha256(pinned).hexdigest() != row['beforeSourceSha256']
                     or record['properties'] != row['replaceWith']['properties']
                     or row['replaceWith']['id'] != source_id):
-                raise ValueError(f'Castello CTRN source record changed: {source_id}')
+                raise ValueError(f'CTRN source record changed: {source_id}')
 
     for record in data['features']:
         correction = corrections.get(record['id'])

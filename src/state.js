@@ -1,3 +1,4 @@
+import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'
@@ -91,7 +92,9 @@ export function readState(search, eras, places) {
   const attributes = (early || view === '3d') && evidenceAttributes.includes(requestedInspection)
   const legacyLayers = !early && view === '3d' && ['cadastre', 'tracings'].includes(requestedInspection)
   const inspection = attributes || legacyLayers ? requestedInspection : ''
-  const building = params.get('building') || ''
+  const requestedBuilding = params.get('building') || ''
+  const building = era.id === 'today' && requestedBuilding === ponteScuole.retiredBuildingId
+    ? ponteScuole.buildingId : requestedBuilding
   const trace = params.get('trace') || ''
   const split = Number(params.get('split') || 52)
   const water = earlyOptions ? waterLevels.find((level) => level === params.get('water')) : undefined
