@@ -165,6 +165,13 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         },
       },
       {
+        id: 'city-site-locator',
+        type: 'fill',
+        source: 'revisions',
+        filter: ['all', surfaces, ['==', ['get', 'kind'], 'site-locator']],
+        paint: { 'fill-color': '#746853', 'fill-opacity': 0.25, 'fill-outline-color': '#746853' },
+      },
+      {
         id: 'city-fire-damaged-footprint',
         type: 'fill',
         source: 'revisions',
@@ -237,7 +244,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   }
   if (cadastre) {
     style.sources.cadastre = cadastreSource()
-    style.layers = style.layers.filter(layer => layer.type !== 'fill-extrusion' && !layer.id.startsWith('city-fire-damaged-'))
+    style.layers = style.layers.filter(layer => layer.type !== 'fill-extrusion'
+      && layer.id !== 'city-site-locator' && !layer.id.startsWith('city-fire-damaged-'))
     style.layers.push(cadastreLayer)
   } else if (grade) {
     applyReviewStyle(style, id, grade)

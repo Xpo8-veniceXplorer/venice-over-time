@@ -375,6 +375,40 @@ def junghans_volumes():
                      survey_height_m=survey['altezzaM'], gable_across_rise=0, flat_cap=True)
 
 
+def cannaregio_today_volumes():
+    packet = ROOT / 'data' / 'district-work' / 'cannaregio-today-capuzzine.json'
+    evidence = json.loads(packet.read_text())['features']
+    accepted = [(item['properties'], project(shape(item['geometry']))) for item in evidence]
+    survey_ids = {p['idedi'] for p, _ in accepted}
+    replacement = unary_union([footprint for _, footprint in accepted])
+    original = buildings[:]
+    buildings.clear()
+    for item in original:
+        p = item['properties']
+        if p['last'] != 7:
+            buildings.append(item)
+            continue
+        own_survey = p.get('height_source_id') in survey_ids or any(
+            p['building_id'].startswith(f'ctrn-{identifier}-') for identifier in survey_ids)
+        geometry = project(shape(item['geometry']))
+        if not own_survey and not geometry.intersects(replacement):
+            buildings.append(item)
+            continue
+        if p['first'] < 7:
+            buildings.append(dict(item, properties=dict(p, last=6)))
+        if not own_survey:
+            for part in features(geometry.difference(replacement), 'Polygon'):
+                buildings.append(feature(part, coordinate_decimals=8, **dict(p, first=7)))
+    for p, footprint in accepted:
+        survey = p['survey']
+        for part in features(footprint, 'Polygon'):
+            building(7, 7, part, survey['grondaM'], 0, p['id'], part.representative_point(),
+                     wall_decimals=8, height_grade='C', roof_grade='D', gable_across_rise=0, flat_cap=True,
+                     height_source='arpav-ctrn-edifici', height_source_id=p['idedi'],
+                     survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
+                     survey_height_m=survey['altezzaM'])
+
+
 def pescheria_volumes():
     packet = ROOT / 'data' / 'district-work' / 'san-polo-market-1886-1913.json'
     volumes = []
@@ -529,6 +563,40 @@ def fenice_fire():
     surface('fenice-fire-footprint', 'fire-damaged-footprint', 6, 6, MultiPolygon(outlines))
 
 
+def fenice_pre_theatre():
+    # Match the theatre components, not the extract IDs shared with nearby buildings.
+    theatre = {
+        'osm-8134516540-da53e793ec184949',  # Stage tower
+        'osm-4500894290-2f718d4352430e7a',  # West stage range
+        'osm-1388013470-5134baa0d6344681',  # Auditorium
+        'osm-1388013470-c4a4dd6cefccd1fa',  # Inner Apollinee
+        'osm-1388025550-ad30c53bedd0b2e9',  # Northwest wing
+        'osm-1388025550-a5990fdd7724038e',  # Campo entrance
+        'osm-20658830-dbf990945bd22d33',  # Auditorium perimeter
+        'osm-1388006700-0c0262ed8e4aa500',  # South service range
+        'osm-1388003650-8ede0ec5631879f3',  # East service fragment
+    }
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] in theatre and props['first'] < 2:
+            props['first'] = 2  # 1846 is the first atlas edition after the 1792 opening.
+
+    # Locator only. The modern perimeter comes from OSM way 813451645 v3 (ODbL).
+    outline = Polygon([
+        (12.3334819, 45.4336730), (12.3334648, 45.4337041), (12.3338732, 45.4338124),
+        (12.3339679, 45.4336339), (12.3337115, 45.4335669), (12.3337118, 45.4335666),
+        (12.3337410, 45.4335148), (12.3336433, 45.4334891), (12.3336318, 45.4334465),
+        (12.3336568, 45.4334411), (12.3336657, 45.4334260), (12.3336642, 45.4334088),
+        (12.3336562, 45.4333925), (12.3336477, 45.4333829), (12.3335521, 45.4333565),
+        (12.3333804, 45.4333094), (12.3331662, 45.4332539), (12.3331030, 45.4332730),
+        (12.3329763, 45.4334636), (12.3332215, 45.4335468), (12.3331996, 45.4335795),
+        (12.3332071, 45.4336614), (12.3333301, 45.4336496), (12.3333372, 45.4336400),
+        (12.3333811, 45.4336545), (12.3333900, 45.4336424),
+    ])
+    periods.append(feature(project(outline), coordinate_decimals=7,
+                           id='fenice-pre-theatre', kind='site-locator', first=0, last=1))
+
+
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
     cutouts = [
@@ -638,6 +706,7 @@ def extract_buildings(extract):
                                  height_grade='D', height_source='atlas-modern-massing')
     fenice_gable()
     fenice_fire()
+    fenice_pre_theatre()
 
 
 def pensieri_street():
@@ -705,6 +774,7 @@ if __name__ == '__main__':
     market_volumes = pescheria_volumes()
     junghans_volumes()
     extract_buildings(extract)
+    cannaregio_today_volumes()
     # Representative volumes reflect location and use on their documented date. Their
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
     for number, (first, last, points, height) in enumerate([

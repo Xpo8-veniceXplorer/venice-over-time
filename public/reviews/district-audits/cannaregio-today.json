@@ -1,0 +1,208 @@
+{
+  "key": "cannaregio/today",
+  "area": "cannaregio",
+  "edition": "today",
+  "status": "corrections-required",
+  "reviewer": "Independent Capuzzine evidence audit",
+  "date": "2026-11-24",
+  "record": "/reviews/district-audits/cannaregio-today.json",
+  "note": {
+    "en": "Three close-scale survey outlines and provisional eaves at Capuzzine are cleared for Today. Bridge comparisons leave wall positions approximate. Existing building mass remains in the southern court, where ground clearance and access remain uncertain. The two survey outlines crossing the mapped Calle Squero centerline remain on hold. The district review is open.",
+    "it": "Per l’edizione Oggi sono approvate tre sagome a grande scala e quote di gronda provvisorie presso le Capuzzine. I confronti presso i ponti lasciano approssimativa la posizione dei muri. Nella parte meridionale della corte rimane parte del volume esistente e restano incerti lo spazio libero a terra e l’accesso. Le due sagome di rilievo che attraversano l’asse cartografato di Calle Squero restano sospese. La revisione del sestiere è aperta."
+  },
+  "scope": "Three Capuzzine ordinary building envelopes, flat caps, adjacent stock and comparison limits. Independent district sampling remains open.",
+  "reviewedRevision": "6d353e7ddc90831399780590ed56c4253f9a0ef1",
+  "testedImportBase": "c27b8c99674ac508a5fe31d86599846e7ed484dd",
+  "signature": {
+    "asRecorded": "Signed by Codex, independent evidence reviewer, 2026-11-24.",
+    "originalSignedReviewSha256": "72fa87d0e60d93a1607f98355f17dbe980c4ea13675a2d4fcd93ab1502652e0e",
+    "originalReproductionSha256": "2a934a5ba1e096e6f76a079f7bdf5867f95662610e45b241c4d596c083f5f544"
+  },
+  "registryEntry": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Capuzzine evidence audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/cannaregio-today.json",
+      "note": {
+        "en": "Three close-scale survey outlines and provisional eaves at Capuzzine are cleared for Today. Bridge comparisons leave wall positions approximate. Existing building mass remains in the southern court, where ground clearance and access remain uncertain. The two survey outlines crossing the mapped Calle Squero centerline remain on hold. The district review is open.",
+        "it": "Per l’edizione Oggi sono approvate tre sagome a grande scala e quote di gronda provvisorie presso le Capuzzine. I confronti presso i ponti lasciano approssimativa la posizione dei muri. Nella parte meridionale della corte rimane parte del volume esistente e restano incerti lo spazio libero a terra e l’accesso. Le due sagome di rilievo che attraversano l’asse cartografato di Calle Squero restano sospese. La revisione del sestiere è aperta."
+      }
+    }
+  },
+  "newNormalMapGeometryIds": [
+    "cannaregio-today-2829703",
+    "cannaregio-today-2829704",
+    "cannaregio-today-2829705"
+  ],
+  "retiredCoarseTodayWallIds": [
+    "ctrn-2829704-d24752b7ff1ecc96",
+    "ctrn-2829705-1e134f6db00a92e2"
+  ],
+  "sixAttributeGradesById": {
+    "cannaregio-today-2829703": {
+      "position": "C",
+      "footprint": "C",
+      "height": "C",
+      "roof": "D",
+      "appearance": "D",
+      "date": "B"
+    },
+    "cannaregio-today-2829704": {
+      "position": "C",
+      "footprint": "C",
+      "height": "C",
+      "roof": "D",
+      "appearance": "D",
+      "date": "B"
+    },
+    "cannaregio-today-2829705": {
+      "position": "C",
+      "footprint": "C",
+      "height": "C",
+      "roof": "D",
+      "appearance": "D",
+      "date": "B"
+    }
+  },
+  "approvedWalls": [
+    {
+      "id": "cannaregio-today-2829703",
+      "surveyFootprintAreaM2": 240.34463035584457,
+      "maximumNeighborOverlapM2": 0.0003778092066515588
+    },
+    {
+      "id": "cannaregio-today-2829704",
+      "surveyFootprintAreaM2": 169.7219755829706,
+      "maximumNeighborOverlapM2": 0.0
+    },
+    {
+      "id": "cannaregio-today-2829705",
+      "surveyFootprintAreaM2": 155.71369150133248,
+      "maximumNeighborOverlapM2": 0.0
+    }
+  ],
+  "schematicFlatCaps": {
+    "2829703": {
+      "meshZMetres": 9.375,
+      "coverage": 0.9992426227173576,
+      "ridgeMetres": 0.0
+    },
+    "2829704": {
+      "meshZMetres": 7.6875,
+      "coverage": 0.9991146152881123,
+      "ridgeMetres": 0.0
+    },
+    "2829705": {
+      "meshZMetres": 9.4375,
+      "coverage": 0.997388110613621,
+      "ridgeMetres": 0.0
+    }
+  },
+  "remainingSouthernObstruction": {
+    "id": "osm-22910980-3b029b2dcfaf0bbb",
+    "wallAreaM2": 28.779746732798017,
+    "sections": [
+      {
+        "latitude": 45.44639,
+        "surveyGapM": 3.6731131295000954,
+        "priorReviewedBaselineClearM": 2.2708045457659285,
+        "candidateClearM": 2.2707256226151733,
+        "remainingObstructionM": 1.4023875067685714
+      },
+      {
+        "latitude": 45.44643,
+        "surveyGapM": 3.6798492428345995,
+        "priorReviewedBaselineClearM": 2.2040724815541064,
+        "candidateClearM": 2.204210737636071,
+        "remainingObstructionM": 1.4756385051985288
+      },
+      {
+        "latitude": 45.44647,
+        "surveyGapM": 3.68658535611093,
+        "priorReviewedBaselineClearM": 2.1403214482660124,
+        "candidateClearM": 3.085364310868449,
+        "remainingObstructionM": 0.6012210452424812
+      },
+      {
+        "latitude": 45.44651,
+        "surveyGapM": 3.6933214692165173,
+        "priorReviewedBaselineClearM": 1.4102095489567685,
+        "candidateClearM": 3.6933214692165173,
+        "remainingObstructionM": 0.0
+      }
+    ]
+  },
+  "heldCalleSqueroCtrnIdsAndMappedCenterlineOverlapM": {
+    "2829697": 8.712639266603814,
+    "2829702": 35.580972614490356
+  },
+  "bridgeComparisonLimits": {
+    "en": "Six picked features at three bridges give an approximate alignment check. The Capuzzine deck joins are elevated. Image picks and mapped step endpoints have uncertain accuracy. Wall registration, independent P90 and a vertical datum tie remain open.",
+    "it": "Sei punti riconoscibili presso tre ponti permettono un controllo indicativo dell’allineamento. I raccordi dell’impalcato delle Capuzzine sono sopraelevati. L’accuratezza dei punti scelti nell’immagine e degli estremi cartografati dei gradini è incerta. Restano da verificare il posizionamento dei muri, il P90 indipendente e il raccordo altimetrico."
+  },
+  "producerInventory": {
+    "identifiedTodayWallIds": 3201,
+    "mandatoryIds": 69,
+    "draws": [
+      {
+        "seed": "cannaregio-today-capuzzine-v1-first",
+        "drawSize": 50
+      },
+      {
+        "seed": "cannaregio-today-capuzzine-v1-second",
+        "drawSize": 50
+      }
+    ],
+    "independentDistrictAuditStatus": "open",
+    "sourceSha256": "1205e5f3a4585891ab094a202209e41e5b8eb0569bac079955d81113d7d74645"
+  },
+  "sources": {
+    "survey": {
+      "credit": "Edifici (CTRN), ARPA Veneto (ARPAV) / Regione del Veneto",
+      "source": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "licence": "https://creativecommons.org/licenses/by/3.0/",
+      "adaptations": {
+        "en": "Close-scale footprint selection, clipping against local building stock, wall extrusion and schematic roof geometry.",
+        "it": "Selezione delle sagome a grande scala, ritaglio rispetto ai volumi locali, estrusione dei muri e geometria schematica delle coperture."
+      }
+    },
+    "aerial": {
+      "credit": "Vantor / Esri World Imagery",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "depiction": "2025-03-30",
+      "use": {
+        "en": "Cited as corroboration. Imagery redistribution rights remain open.",
+        "it": "Citata come riscontro. Restano da verificare i diritti di ridistribuzione delle immagini."
+      }
+    },
+    "surroundingStock": {
+      "credit": "© OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright",
+      "licence": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "openStreetMapReferenceWays": {
+      "unitComparisons": [
+        {
+          "id": "414602136",
+          "version": "1"
+        },
+        {
+          "id": "414602154",
+          "version": "1"
+        },
+        {
+          "id": "414602156",
+          "version": "1"
+        }
+      ],
+      "calleSquero": "https://www.openstreetmap.org/way/293922827",
+      "fondamentaDeLeCapuzzine": "https://www.openstreetmap.org/way/293922870",
+      "ponteDeLeCapuzzineDeck": "https://www.openstreetmap.org/way/240496231"
+    }
+  },
+  "importVerification": {
+    "earlierDecodedGeometryAttributesAndDrawOrderIdentical": true,
+    "areaExportStatus": "open"
+  }
+}

@@ -1,0 +1,1197 @@
+{
+  "area": "castello",
+  "edition": "1997",
+  "key": "castello/1997",
+  "status": "corrections-required",
+  "reviewer": "Independent Castello 1997 and Today scene audit",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The four registered comparisons support broad land and water extent or provisional building locations. The district review calls for dated footprints, eaves, roof sections and frontage evidence before changing the ordinary 1997 scene. The earlier Campo Ruga candidate remains held.",
+    "it": "I quattro confronti registrati documentano l’estensione generale delle terre e delle acque o la posizione approssimativa degli edifici. Prima di modificare la scena ordinaria del 1997, la revisione del sestiere richiede sagome, quote di gronda, sezioni delle coperture e documentazione datata dei fronti. La proposta precedente per Campo Ruga resta sospesa."
+  },
+  "reviewedRevision": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "testedImportBase": "c27b8c99674ac508a5fe31d86599846e7ed484dd",
+  "registryEntry": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Castello 1997 and Today scene audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/castello-1997.json",
+      "note": {
+        "en": "The four registered comparisons support broad land and water extent or provisional building locations. The district review calls for dated footprints, eaves, roof sections and frontage evidence before changing the ordinary 1997 scene. The earlier Campo Ruga candidate remains held.",
+        "it": "I quattro confronti registrati documentano l’estensione generale delle terre e delle acque o la posizione approssimativa degli edifici. Prima di modificare la scena ordinaria del 1997, la revisione del sestiere richiede sagome, quote di gronda, sezioni delle coperture e documentazione datata dei fronti. La proposta precedente per Campo Ruga resta sospesa."
+      }
+    }
+  },
+  "ordinaryPopulation": 1251,
+  "sampleSize": 63,
+  "ordinaryDraws": [
+    {
+      "seed": "independent-castello-893fd56-1997-1",
+      "candidateOrdinaryCount": 50,
+      "commonWithFresh": 4,
+      "candidateOrdinaryOutsideOwnedPopulation": 0,
+      "candidateOrdinaryAlsoMandatory": 4,
+      "productionMandatoryMissed": 24,
+      "freshLinkedCTRN": 0,
+      "freshMissingIndependentDatedRoof": 63,
+      "sampleIds": [
+        "osm-19269730-35513804e33a1917",
+        "osm-20716090-b6e8421325874462",
+        "osm-19269730-00a6fecee7a9540c",
+        "osm-19269990-75281bf502a3aaea",
+        "osm-23733090-481136880b61bb8b",
+        "osm-20716090-0bccc6fe4121c7e3",
+        "osm-19269990-116dc2be427cc072",
+        "osm-20716090-8cbf4ba0ad8c5a1a",
+        "osm-19269730-4b294d21c7086a7e",
+        "osm-20716090-f7fce9e65ae7d1d9",
+        "osm-19269730-3e668e27bd6256b6",
+        "osm-20223010-4d073c9cbcd833a1",
+        "osm-8147499130-17abc1c4674659db",
+        "osm-20223010-68ceba423a5d4def",
+        "osm-19269730-d75b0a61deeb4291",
+        "osm-19269990-d17231a416ee04ff",
+        "osm-19222710-e2f57a4c13c03c6e",
+        "osm-66393180-92c441bb35a7f4f5",
+        "osm-8201913272-c7f36ff22039708b",
+        "osm-20223010-3e12127373381828",
+        "osm-1692766742-295f95a20d6525f0",
+        "osm-66393180-f754c59b5e1a2824",
+        "osm-19269730-bcd4c68eacdb0518",
+        "osm-18041640-8601a48718e7e066",
+        "osm-20716090-1506ee9f463d0097",
+        "osm-20717560-eab35e350f21e3bb",
+        "osm-20716090-b0d91406fc075e33",
+        "osm-20223010-b422f6c657efba03",
+        "osm-23733150-9d7a5220774b04bd",
+        "osm-20223010-c790d39ed5887798",
+        "osm-19269730-1162f74527c38ff9",
+        "osm-66393180-913706b6c9bb5aad",
+        "osm-8143286092-a5b5961a5cdbf378",
+        "osm-19269730-c407e73ce5a55e2f",
+        "osm-20716090-9e003feaf8844b1a",
+        "osm-1388002230-828d5980f0732789",
+        "osm-19270040-8e253fb32dc28e3c",
+        "osm-20716090-486da2f1a6724569",
+        "osm-19269730-0875ac77ad955c5a",
+        "osm-20658830-9ee7c5e5dddcbdc8",
+        "osm-19269730-9a415f6ff3eaf040",
+        "osm-19222710-e4a99c13e2b9c8b1",
+        "osm-20716090-cb341ce86b49c7f8",
+        "osm-20716090-c8fd3f3969e3091f",
+        "osm-20223010-bf05c7e3ee45f53c",
+        "osm-8202111692-5d18f4f22851d93b",
+        "osm-20716090-74712be7dcbd037d",
+        "osm-19222710-7121c7a5f5feea04",
+        "osm-19269730-1e658dd20ef9c83e",
+        "osm-21069800-3889e52169f4a49e",
+        "osm-19222710-5d10489117e2884e",
+        "osm-19269730-605829d9eb2e7674",
+        "osm-21069800-83bcf2cfcf6fdbf8",
+        "osm-19269730-7d6feb2a0cfe350b",
+        "osm-19269730-3919817b02c6aa09",
+        "osm-19269730-0a2d713b11bb3dbf",
+        "osm-20223010-23f61fcb5f376975",
+        "osm-20716090-0e725af744f04c2e",
+        "osm-19222710-5a7ff7d11e131a98",
+        "osm-20223010-cb89f32f7fe9e2eb",
+        "osm-20716090-1e74fe2424a7e8ce",
+        "osm-23733250-4815f963833e0a86",
+        "osm-19270040-0af22687848a3bc7"
+      ],
+      "productionMandatoryMissedIds": [
+        "arsenale",
+        "arsenale-1579",
+        "arsenale-1980",
+        "arsenale-both-crossings-aerial",
+        "arsenale-crossings-unresolved",
+        "arsenale-early-gateway",
+        "arsenale-inner-iron-photochrom",
+        "arsenale-inner-iron-ponti",
+        "arsenale-later-monuments",
+        "arsenale-outer-iron-publication",
+        "arsenale-outer-timber",
+        "arsenale-standing-crossings",
+        "castello-darsena-grande-water-interior-1997",
+        "castello-palasport-gianquinto-1997",
+        "castello-ramo-terzo-correr-ordinary-1997",
+        "castello-santelena-1997",
+        "giardini-della-biennale-1895",
+        "giardini-della-biennale-1907",
+        "osm-1388002230-a86c8f2c25ac6043",
+        "osm-19269730-0d122d1c31d0507a",
+        "via-garibaldi",
+        "via-garibaldi-1807",
+        "via-garibaldi-1866",
+        "vittorio-emanuele-ii-monument"
+      ]
+    },
+    {
+      "seed": "independent-castello-893fd56-1997-2",
+      "candidateOrdinaryCount": 50,
+      "commonWithFresh": 4,
+      "candidateOrdinaryOutsideOwnedPopulation": 0,
+      "candidateOrdinaryAlsoMandatory": 0,
+      "productionMandatoryMissed": 24,
+      "freshLinkedCTRN": 0,
+      "freshMissingIndependentDatedRoof": 63,
+      "sampleIds": [
+        "osm-20716090-320a742ae4132b0b",
+        "osm-19269730-1417fa6f5bc9f036",
+        "osm-20223010-74edeb21e256f30f",
+        "osm-19269730-4f21b9c67f3d1df1",
+        "osm-19269730-7c8b0bbcb5987f9f",
+        "osm-19269730-11c2729dee75a355",
+        "osm-19269730-78c1d6741b09b167",
+        "osm-20716090-5e99af9e7d322b27",
+        "osm-20716090-3af88f34d5e4a09c",
+        "osm-20716090-bd449dac3b51362d",
+        "osm-19269730-766f96492b9d61f3",
+        "osm-8134516540-ea8c7cc1022ea6d8",
+        "osm-8202111730-2d97f7b8dbf80d68",
+        "osm-19269730-0eb783a5bfcc2ff4",
+        "osm-19269730-05412e8f52f761ad",
+        "osm-18041640-5edd7028aeb0aa8c",
+        "osm-20716090-e875a90a351a9763",
+        "osm-20716090-91ee132fbc876121",
+        "osm-19269730-ce466c0f497a1179",
+        "osm-20716090-dce9e4a8451c97fb",
+        "osm-19269990-fafc73fd1d443650",
+        "osm-19269730-f6512d7715b4c8e9",
+        "osm-19269730-115ae01be4e47248",
+        "osm-19222710-ab3068478fda5649",
+        "osm-20716090-8cbf4ba0ad8c5a1a",
+        "osm-19222710-36576602d4cb3855",
+        "osm-19222710-a14ff3b26eef06fd",
+        "osm-4492680980-ea1dafd12f8e3a41",
+        "osm-19269730-0054734c40442e74",
+        "osm-20223010-6d9d59de49013302",
+        "osm-19269730-0318b373b91b4269",
+        "osm-19222710-71a1b47d57bec0cb",
+        "osm-66393180-48c63f1a15b49b98",
+        "osm-20716090-5856cc5e3ba599b3",
+        "osm-4492680980-c2fcfef44ffa7e07",
+        "osm-19269730-c746a42043226e33",
+        "osm-19222710-238e6b4d4d9c402f",
+        "osm-19269730-a3dbd8cc03271adf",
+        "osm-19222710-1367c087c76c6306",
+        "osm-20716090-464639f54d92bed3",
+        "osm-21069800-00af8c7c98d20e34",
+        "osm-20223010-cea5383fb9a62877",
+        "osm-19222710-0c4a970ec004c5d3",
+        "osm-23733250-958a5ce725454493",
+        "osm-20658890-e96ab3eeaed201d2",
+        "osm-19270040-192708f0a7fa455b",
+        "osm-20223010-ad2bb690f152cc28",
+        "osm-21069800-83bcf2cfcf6fdbf8",
+        "osm-1388002230-8492964f18cef1aa",
+        "osm-19270230-6755f1b49add9b8c",
+        "osm-20716090-2f1e5541ade140e2",
+        "osm-19269730-92ac583c1362ce0f",
+        "osm-20716090-8b669500a9e25c6f",
+        "osm-19269730-29d95c26a37c236e",
+        "osm-19269730-d93edae43347bafe",
+        "osm-20717560-eab35e350f21e3bb",
+        "osm-18041640-d85c6d80bdf95663",
+        "osm-20716090-092ba1fb199b874e",
+        "osm-19269730-1008acfddc5c6ef5",
+        "osm-1388040650-fde7e7f21e0220cf",
+        "osm-19269990-d17231a416ee04ff",
+        "osm-20716090-54a377d8802b44aa",
+        "osm-19269990-73c1c312a967fece"
+      ],
+      "productionMandatoryMissedIds": [
+        "arsenale",
+        "arsenale-1579",
+        "arsenale-1980",
+        "arsenale-both-crossings-aerial",
+        "arsenale-crossings-unresolved",
+        "arsenale-early-gateway",
+        "arsenale-inner-iron-photochrom",
+        "arsenale-inner-iron-ponti",
+        "arsenale-later-monuments",
+        "arsenale-outer-iron-publication",
+        "arsenale-outer-timber",
+        "arsenale-standing-crossings",
+        "castello-darsena-grande-water-interior-1997",
+        "castello-palasport-gianquinto-1997",
+        "castello-ramo-terzo-correr-ordinary-1997",
+        "castello-santelena-1997",
+        "giardini-della-biennale-1895",
+        "giardini-della-biennale-1907",
+        "osm-1388002230-a86c8f2c25ac6043",
+        "osm-19269730-0d122d1c31d0507a",
+        "via-garibaldi",
+        "via-garibaldi-1807",
+        "via-garibaldi-1866",
+        "vittorio-emanuele-ii-monument"
+      ]
+    }
+  ],
+  "mandatoryCount": 113,
+  "mandatoryIdsByDisposition": {
+    "hold-large-wall": [
+      "osm-18041640-26e939cfea3de444",
+      "osm-18041640-3d872dc9b283397d",
+      "osm-18041640-a8e8a47aea3cd3c9",
+      "osm-18041640-e670fa3b00523904",
+      "osm-18041640-e87d35bfc0c10198",
+      "osm-19269730-0054734c40442e74",
+      "osm-19269730-074a625e9c176b45",
+      "osm-19269730-19d7abdc34a16979",
+      "osm-19269730-231ec79721642205",
+      "osm-19269730-352fb9e006ff0297",
+      "osm-19269730-3ef47ecabb140697",
+      "osm-19269730-4d311e349f6484b0",
+      "osm-19269730-5b69f19d7cf282f7",
+      "osm-19269730-5d788696b4110fe6",
+      "osm-19269730-7c87f2fd66012c84",
+      "osm-19269730-85198f5bbbd31cdc",
+      "osm-19269730-86855fb507f04e83",
+      "osm-19269730-8d0259e77eb9c94d",
+      "osm-19269730-8fe749ea5d0dfe60",
+      "osm-19269730-9092c566cf1e19e8",
+      "osm-19269730-92ac583c1362ce0f",
+      "osm-19269730-9eeceed61e81c698",
+      "osm-19269730-a3dbd8cc03271adf",
+      "osm-19269730-a4d4039d9c492b86",
+      "osm-19269730-b567f66fc20bcd37",
+      "osm-19269730-b5a780dbf007d020",
+      "osm-19269730-b5af06ade7152df1",
+      "osm-19269730-b693ff1cf235d15f",
+      "osm-19269730-b8a7484a00b2b7bc",
+      "osm-19269730-bcd4c68eacdb0518",
+      "osm-19269730-c9825cd0caca99a8",
+      "osm-19269730-e28b2667d2d85838",
+      "osm-19269990-c866ac4451fdd30f",
+      "osm-19270180-344d1e5e34a129ff",
+      "osm-19270230-3c4c1be792bf4e7d",
+      "osm-20223010-0df90af845e7f27e",
+      "osm-20223010-21b50a9451f4be60",
+      "osm-20223010-6f3e55785de934b8",
+      "osm-20223010-d3e28eceb84cf1aa",
+      "osm-20223010-e413ea293ccd5317",
+      "osm-20223010-fa532e8263aed58c",
+      "osm-20223010-fd0dd34ccc6d990f",
+      "osm-20658830-4d1ed3a726f9b8fc",
+      "osm-20658830-5fb0637a96cb2d44",
+      "osm-20658830-dcae93b59c1f5624",
+      "osm-20716090-04c19d6cbd8b0029",
+      "osm-20716090-092ba1fb199b874e",
+      "osm-20716090-14625f663856f23b",
+      "osm-20716090-1a34b7243964050c",
+      "osm-20716090-22bec94e001def67",
+      "osm-20716090-2445e884a7f8acbf",
+      "osm-20716090-261c4ab97570af45",
+      "osm-20716090-397107507e3ae1f1",
+      "osm-20716090-464639f54d92bed3",
+      "osm-20716090-47e914823e5dc1cb",
+      "osm-20716090-486da2f1a6724569",
+      "osm-20716090-54da50c65f918609",
+      "osm-20716090-569a6b8e25949422",
+      "osm-20716090-61bc2ad8b33604b7",
+      "osm-20716090-66b4b30539c60a49",
+      "osm-20716090-6dde5f213317fa24",
+      "osm-20716090-71004bbe9c51b817",
+      "osm-20716090-87554dd1f3c183a7",
+      "osm-20716090-99b92ecc6e633c1b",
+      "osm-20716090-a19939f7f0962de6",
+      "osm-20716090-a2b24558eb5e28c7",
+      "osm-20716090-a96f94514010c93f",
+      "osm-20716090-acb031ac982066e0",
+      "osm-20716090-b0fb749da37c5384",
+      "osm-20716090-b3199d0e77227ba8",
+      "osm-20716090-b74a5cf04dee20eb",
+      "osm-20716090-b930c16f09c2018b",
+      "osm-20716090-bcbfacc0a1b4124b",
+      "osm-20716090-c00f9a7b8f3179ec",
+      "osm-20716090-c321fde32221cf02",
+      "osm-20716090-c5b9a3650dc92dde",
+      "osm-20716090-c5bb0b2aa33addd7",
+      "osm-20716090-c91e6599171e6f42",
+      "osm-20716090-c9b4341abd432358",
+      "osm-20716090-d939fa3e1a501c29",
+      "osm-20716090-de943d8aef53acb8",
+      "osm-20716090-ef67fe18889dc4ab",
+      "osm-20716090-f216723e3464ab8b",
+      "osm-20716090-fd3609e9ca215026",
+      "osm-23733150-96db90266d7b6f8f",
+      "osm-23733150-f5ef46eaa27e3adb",
+      "osm-23733250-0fd4bba794338a54",
+      "osm-23733250-77b99367d5d756b3",
+      "osm-23733250-958a5ce725454493"
+    ],
+    "retain-dated-ferry-evidence": [
+      "osm-1388002230-a86c8f2c25ac6043",
+      "osm-19269730-0d122d1c31d0507a"
+    ],
+    "retain-dated-landmark-or-event-evidence": [
+      "arsenale",
+      "arsenale-1579",
+      "arsenale-1980",
+      "arsenale-both-crossings-aerial",
+      "arsenale-crossings-unresolved",
+      "arsenale-early-gateway",
+      "arsenale-inner-iron-photochrom",
+      "arsenale-inner-iron-ponti",
+      "arsenale-later-monuments",
+      "arsenale-outer-iron-publication",
+      "arsenale-outer-timber",
+      "arsenale-standing-crossings",
+      "giardini-della-biennale-1895",
+      "giardini-della-biennale-1907",
+      "via-garibaldi",
+      "via-garibaldi-1807",
+      "via-garibaldi-1866",
+      "vittorio-emanuele-ii-monument"
+    ],
+    "retain-registered-evidence": [
+      "castello-darsena-grande-water-interior-1997",
+      "castello-palasport-gianquinto-1997",
+      "castello-ramo-terzo-correr-ordinary-1997",
+      "castello-santelena-1997"
+    ]
+  },
+  "heldMandatoryIds": [
+    "osm-18041640-26e939cfea3de444",
+    "osm-18041640-3d872dc9b283397d",
+    "osm-18041640-a8e8a47aea3cd3c9",
+    "osm-18041640-e670fa3b00523904",
+    "osm-18041640-e87d35bfc0c10198",
+    "osm-19269730-0054734c40442e74",
+    "osm-19269730-074a625e9c176b45",
+    "osm-19269730-19d7abdc34a16979",
+    "osm-19269730-231ec79721642205",
+    "osm-19269730-352fb9e006ff0297",
+    "osm-19269730-3ef47ecabb140697",
+    "osm-19269730-4d311e349f6484b0",
+    "osm-19269730-5b69f19d7cf282f7",
+    "osm-19269730-5d788696b4110fe6",
+    "osm-19269730-7c87f2fd66012c84",
+    "osm-19269730-85198f5bbbd31cdc",
+    "osm-19269730-86855fb507f04e83",
+    "osm-19269730-8d0259e77eb9c94d",
+    "osm-19269730-8fe749ea5d0dfe60",
+    "osm-19269730-9092c566cf1e19e8",
+    "osm-19269730-92ac583c1362ce0f",
+    "osm-19269730-9eeceed61e81c698",
+    "osm-19269730-a3dbd8cc03271adf",
+    "osm-19269730-a4d4039d9c492b86",
+    "osm-19269730-b567f66fc20bcd37",
+    "osm-19269730-b5a780dbf007d020",
+    "osm-19269730-b5af06ade7152df1",
+    "osm-19269730-b693ff1cf235d15f",
+    "osm-19269730-b8a7484a00b2b7bc",
+    "osm-19269730-bcd4c68eacdb0518",
+    "osm-19269730-c9825cd0caca99a8",
+    "osm-19269730-e28b2667d2d85838",
+    "osm-19269990-c866ac4451fdd30f",
+    "osm-19270180-344d1e5e34a129ff",
+    "osm-19270230-3c4c1be792bf4e7d",
+    "osm-20223010-0df90af845e7f27e",
+    "osm-20223010-21b50a9451f4be60",
+    "osm-20223010-6f3e55785de934b8",
+    "osm-20223010-d3e28eceb84cf1aa",
+    "osm-20223010-e413ea293ccd5317",
+    "osm-20223010-fa532e8263aed58c",
+    "osm-20223010-fd0dd34ccc6d990f",
+    "osm-20658830-4d1ed3a726f9b8fc",
+    "osm-20658830-5fb0637a96cb2d44",
+    "osm-20658830-dcae93b59c1f5624",
+    "osm-20716090-04c19d6cbd8b0029",
+    "osm-20716090-092ba1fb199b874e",
+    "osm-20716090-14625f663856f23b",
+    "osm-20716090-1a34b7243964050c",
+    "osm-20716090-22bec94e001def67",
+    "osm-20716090-2445e884a7f8acbf",
+    "osm-20716090-261c4ab97570af45",
+    "osm-20716090-397107507e3ae1f1",
+    "osm-20716090-464639f54d92bed3",
+    "osm-20716090-47e914823e5dc1cb",
+    "osm-20716090-486da2f1a6724569",
+    "osm-20716090-54da50c65f918609",
+    "osm-20716090-569a6b8e25949422",
+    "osm-20716090-61bc2ad8b33604b7",
+    "osm-20716090-66b4b30539c60a49",
+    "osm-20716090-6dde5f213317fa24",
+    "osm-20716090-71004bbe9c51b817",
+    "osm-20716090-87554dd1f3c183a7",
+    "osm-20716090-99b92ecc6e633c1b",
+    "osm-20716090-a19939f7f0962de6",
+    "osm-20716090-a2b24558eb5e28c7",
+    "osm-20716090-a96f94514010c93f",
+    "osm-20716090-acb031ac982066e0",
+    "osm-20716090-b0fb749da37c5384",
+    "osm-20716090-b3199d0e77227ba8",
+    "osm-20716090-b74a5cf04dee20eb",
+    "osm-20716090-b930c16f09c2018b",
+    "osm-20716090-bcbfacc0a1b4124b",
+    "osm-20716090-c00f9a7b8f3179ec",
+    "osm-20716090-c321fde32221cf02",
+    "osm-20716090-c5b9a3650dc92dde",
+    "osm-20716090-c5bb0b2aa33addd7",
+    "osm-20716090-c91e6599171e6f42",
+    "osm-20716090-c9b4341abd432358",
+    "osm-20716090-d939fa3e1a501c29",
+    "osm-20716090-de943d8aef53acb8",
+    "osm-20716090-ef67fe18889dc4ab",
+    "osm-20716090-f216723e3464ab8b",
+    "osm-20716090-fd3609e9ca215026",
+    "osm-23733150-96db90266d7b6f8f",
+    "osm-23733150-f5ef46eaa27e3adb",
+    "osm-23733250-0fd4bba794338a54",
+    "osm-23733250-77b99367d5d756b3",
+    "osm-23733250-958a5ce725454493"
+  ],
+  "registeredGeometryChecks": {
+    "castello-santelena-1997": {
+      "edition": 6,
+      "kind": "land",
+      "sourceIds": [
+        "1997",
+        "1996-aima"
+      ],
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "A"
+      },
+      "areaM2": 342657.68981,
+      "modernWaterOverlapM2": 40601.49159
+    },
+    "castello-palasport-gianquinto-1997": {
+      "edition": 6,
+      "kind": "building",
+      "sourceIds": [
+        "gianquinto-osm-v8",
+        "palasport-ctrn",
+        "reyer-arsenale-1977",
+        "aima-castello-1996-128130w",
+        "reven-castello-1999-45-1286"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "areaM2": 2580.74945,
+      "modernWaterOverlapM2": 2.16749,
+      "overlapsPublishedWalls": [
+        {
+          "id": "osm-20716090-ef67fe18889dc4ab",
+          "overlapM2": 2566.76931
+        }
+      ]
+    },
+    "castello-darsena-grande-water-interior-1997": {
+      "edition": 6,
+      "kind": "water",
+      "sourceIds": [
+        "darsena-grande-osm-v23",
+        "landsat-castello-1997",
+        "menichelli-darsena-works",
+        "aima-castello-1996-128130w",
+        "reven-castello-1999-45-1286"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "areaM2": 75477.8307,
+      "modernWaterOverlapM2": 75477.8307,
+      "openFreeMapWaterId": "173629659",
+      "comparedWithModernVector": {
+        "areaM2": 75477.8307,
+        "referenceAreaM2": 97958.91126,
+        "intersectionM2": 75477.8307,
+        "modelCovered": 1.0,
+        "referenceCovered": 0.7705,
+        "iou": 0.7705,
+        "symmetricDifferenceM2": 22481.08057
+      }
+    },
+    "castello-ramo-terzo-correr-ordinary-1997": {
+      "edition": 6,
+      "kind": "building",
+      "sourceIds": [
+        "osm-138802451-v4",
+        "osm-138802804-v4",
+        "aima-1996-local",
+        "mase-2012-local",
+        "arpav-edifici-local"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "areaM2": 595.42227,
+      "modernWaterOverlapM2": 0.0,
+      "overlapsPublishedWalls": [
+        {
+          "id": "osm-23733250-bf611be14fa84abe",
+          "overlapM2": 296.99536
+        },
+        {
+          "id": "osm-23733250-e197f008214937bf",
+          "overlapM2": 292.63023
+        }
+      ]
+    }
+  },
+  "registration": {
+    "absoluteIndependentBuildingP90M": null,
+    "rawHeldOutP90M": 3.9759,
+    "relativeHeldOutP90M": 3.0124,
+    "limitations": [
+      "Small exploratory sample with hand-picked deck and shore contacts.",
+      "Pixel interpretation, bank work, resampling and relief can affect the differences.",
+      "World Imagery metadata reports 8.47 m accuracy. This comparison has no independent surveyed ground coordinates."
+    ]
+  },
+  "sources": {
+    "landsat.json": {
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+      "sha256": "46c0030cd143c10459e545fa237da46b6622648d2e276d864bf6832afa26f51b",
+      "bytes": 21994,
+      "release": "Landsat 5 1997-09-17T09:25:01.938062Z; broad 30 m land-water classes"
+    },
+    "aima-1996.png": {
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.352,45.4235,12.3705,45.435&WIDTH=1500&HEIGHT=1325&FORMAT=image/png",
+      "sha256": "940cbfdc7f7c6ffaca17cb7c9027bc75619f512237e618d23f98468ae6955070",
+      "bytes": 2131718
+    },
+    "frame-1286.json": {
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86993?f=pjson",
+      "sha256": "3377e67e860a7172e1e79f11bb97701cd92d57cd8b55cca10f77a211ae16629b",
+      "bytes": 2286,
+      "release": "IUAV 86993, frame 45_1286, 31 August 1999, colour at 1:16,000, nominal preview sampling about 6 m per pixel"
+    },
+    "reyer.html": {
+      "url": "https://www.reyer.it/storia/",
+      "sha256": "08af2daf6f4cbb3edb280fa64517ad7e410980349dfcc000bf20c1a6c02f28cd",
+      "bytes": 108093
+    },
+    "gianquinto-osm.json": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138803198/8.json",
+      "sha256": "f6221f3b3f4ca33767ea9a11ca865f12cf6c74e98d50c7d7d746e9a10f3021dd",
+      "bytes": 942
+    },
+    "ramo-a-osm.json": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138802451/4.json",
+      "sha256": "aade9df7dca6d86ecdf477b2561111838acbe0686b05b3b20d667cd70e29783e",
+      "bytes": 509
+    },
+    "ramo-b-osm.json": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/138802804/4.json",
+      "sha256": "036df350b552c3fb84d94a345666d4ac106b074a9225e2e2ed5339e4ea43e430",
+      "bytes": 509
+    },
+    "darsena-osm.json": {
+      "url": "https://api.openstreetmap.org/api/0.6/way/173629659/23.json",
+      "sha256": "8afe44bc016e98ecb70719e0975a6e2af3cc9500830fc816c45f72575ad097ac",
+      "bytes": 1679
+    }
+  },
+  "auditFilesSha256": {
+    "summary.json": "9e463c942f9066a30b9d38c6d1259fc79ef000a68368959ad09805182b5407be",
+    "mandatory-review.json": "e204df66f7f08fa1777f0556f42dda9565d4e77875423fd7a6291b648472c37f",
+    "ordinary-review.json": "ffcc7652eb8ed67a8b7ae5f3aa880c388f715f2eb0ba689c42c93f2268bb9f7b",
+    "registered-geometry.json": "28730b139b6caab8271a7caf764e6f6c6e29ce56309ecd105746d29c1dadab35",
+    "historical-decisions.json": "8d33473cf6c5a267e06afc4d0cc0c14967362b4280605c8878674623537e125d"
+  },
+  "newNormalMapGeometryIds": [],
+  "retainExistingPeriodTracingIds": [
+    "castello-darsena-grande-water-interior-1997",
+    "castello-palasport-gianquinto-1997",
+    "castello-ramo-terzo-correr-ordinary-1997",
+    "castello-santelena-1997"
+  ],
+  "historicalDecisions": {
+    "castello-santelena-1997": {
+      "sceneComparison": {
+        "edition": 6,
+        "kind": "land",
+        "sourceIds": [
+          "1997",
+          "1996-aima"
+        ],
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "areaM2": 342657.68981,
+        "modernWaterOverlapM2": 40601.49159
+      },
+      "publishedEvidence": {
+        "en": "Generalized dry-land edge read from the 17 September 1997 Landsat land–water transition. The crop resolves the reclaimed district at 30 m ground sampling. The 1996 flight corroborates the broad extent.",
+        "it": "Orlo generalizzato di terra emersa letto sul passaggio terra–acqua di Landsat del 17 settembre 1997. Il ritaglio mostra il quartiere di colmata alla risoluzione al suolo di 30 m. Il volo del 1996 corrobora l’estensione generale."
+      },
+      "approvedChanges": [],
+      "decision": {
+        "en": "Retain the broad reclaimed-land reading. Hold detailed shore, shore elevation and individual stadium or marina edges.",
+        "it": "Si conserva la lettura generale della colmata. Restano sospesi il dettaglio della riva, la sua quota e i singoli margini dello stadio o della marina."
+      }
+    },
+    "castello-palasport-gianquinto-1997": {
+      "sceneComparison": {
+        "edition": 6,
+        "kind": "building",
+        "sourceIds": [
+          "gianquinto-osm-v8",
+          "palasport-ctrn",
+          "reyer-arsenale-1977",
+          "aima-castello-1996-128130w",
+          "reven-castello-1999-45-1286"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "areaM2": 2580.74945,
+        "modernWaterOverlapM2": 2.16749,
+        "overlapsPublishedWalls": [
+          {
+            "id": "osm-20716090-ef67fe18889dc4ab",
+            "overlapM2": 2566.76931
+          }
+        ]
+      },
+      "publishedEvidence": {
+        "en": "The light, angular hall roof beside the Arsenale is recognizable in August 1996 and the regional 31 August 1999 frame. Reyer records the venue’s opening in 1977. Modern OSM way 138803198 v8 supplies the outline. Its geographic agreement with the combined later CTRN units is IoU 0.807. The 1997 wall outline is inferred. Height and roof geometry are unassigned.",
+        "it": "Il tetto chiaro ad angoli del palasport accanto all’Arsenale è riconoscibile nelle riprese dell’agosto 1996 e nel volo regionale del 31 agosto 1999. Reyer documenta l’apertura nel 1977. La sagoma è ripresa da OpenStreetMap, way 138803198 v8. La sovrapposizione con le due unità CTRN successive ha un rapporto intersezione-unione di 0,807. La sagoma muraria del 1997 è dedotta. Altezza e geometria della copertura non sono assegnate."
+      },
+      "frozenSurvey": {
+        "sourceM2": 2339.92121,
+        "sharedM2": 2197.94702,
+        "traceCovered": 0.85167,
+        "iou": 0.80726
+      },
+      "freshSurvey": {
+        "sourceM2": 2316.85664,
+        "sharedM2": 2203.36949,
+        "traceCovered": 0.85377,
+        "iou": 0.81781
+      },
+      "ctrnRecords": {
+        "2857102": {
+          "piede": 0.81,
+          "gronda": 15.59,
+          "altezza": 14.78,
+          "data_ini": "2020-05-16Z"
+        },
+        "2857187": {
+          "piede": 0.72,
+          "gronda": 18.14,
+          "altezza": 17.42,
+          "data_ini": "2020-05-16Z"
+        }
+      },
+      "approvedChanges": [],
+      "decision": {
+        "en": "The 1977 opening and bracketing views support the hall’s presence. Hold a new perimeter, measured frontage and roof section. The later CTRN units need dated continuity and measured frontage evidence.",
+        "it": "L’apertura del 1977 e le immagini precedenti e successive confermano la presenza del palasport. Restano sospesi il nuovo perimetro, la facciata misurata e la sezione della copertura. Per le unità CTRN successive servono continuità documentata e misure della facciata."
+      }
+    },
+    "castello-darsena-grande-water-interior-1997": {
+      "sceneComparison": {
+        "edition": 6,
+        "kind": "water",
+        "sourceIds": [
+          "darsena-grande-osm-v23",
+          "landsat-castello-1997",
+          "menichelli-darsena-works",
+          "aima-castello-1996-128130w",
+          "reven-castello-1999-45-1286"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "areaM2": 75477.8307,
+        "modernWaterOverlapM2": 75477.8307,
+        "openFreeMapWaterId": "173629659",
+        "comparedWithModernVector": {
+          "areaM2": 75477.8307,
+          "referenceAreaM2": 97958.91126,
+          "intersectionM2": 75477.8307,
+          "modelCovered": 1.0,
+          "referenceCovered": 0.7705,
+          "iou": 0.7705,
+          "symmetricDifferenceM2": 22481.08057
+        }
+      },
+      "publishedEvidence": {
+        "en": "The two bracketing flights and the 30 m 17 September 1997 Landsat scene show the broad joined water basin. The geometry is a 12 m inset of OSM way 173629659 v23, limited to its interior. The association with the 1997 edition is inferred. Edges, pontoons, movable objects and individual berths are outside this candidate.",
+        "it": "I due voli prima e dopo il 1997 e la scena Landsat del 17 settembre 1997 a 30 m mostrano l’ampio specchio d’acqua unificato. La geometria arretra di 12 m rispetto a OpenStreetMap, way 173629659 v23, ed è limitata all’interno. L’attribuzione all’edizione 1997 è dedotta. Margini, pontili, oggetti mobili e singoli ormeggi restano fuori da questa proposta."
+      },
+      "approvedChanges": [],
+      "decision": {
+        "en": "Retain the documented open-water interior as registered evidence. The normal water layer already covers the interior. Hold quay and pontoon geometry.",
+        "it": "Si conserva come testimonianza registrata lo specchio d’acqua interno documentato. Il normale livello dell’acqua copre già l’interno. Restano sospese le geometrie delle rive e dei pontili."
+      }
+    },
+    "castello-ramo-terzo-correr-ordinary-1997": {
+      "sceneComparison": {
+        "edition": 6,
+        "kind": "building",
+        "sourceIds": [
+          "osm-138802451-v4",
+          "osm-138802804-v4",
+          "aima-1996-local",
+          "mase-2012-local",
+          "arpav-edifici-local"
+        ],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "areaM2": 595.42227,
+        "modernWaterOverlapM2": 0.0,
+        "overlapsPublishedWalls": [
+          {
+            "id": "osm-23733250-bf611be14fa84abe",
+            "overlapM2": 296.99536
+          },
+          {
+            "id": "osm-23733250-e197f008214937bf",
+            "overlapM2": 292.63023
+          }
+        ]
+      },
+      "publishedEvidence": {
+        "en": "Two rectangular rows flank Calle Giovanni Battista Tiepolo between Ramo Secondo Correra and Ramo Terzo Correr, north of Secco Marina. Their roofs and the lane appear in both orthophoto mosaics. The flight index gives August 1996 and May 2012 at the nearby Giardini. The dates at these roofs remain unverified. The two modern OpenStreetMap building rings approximate the 1997 ground footprints. Roof overhang, relief displacement and shadows limit the comparison. Heights, roof geometry and individual property lines are unassigned.",
+        "it": "Due file rettangolari di edifici ai lati di Calle Giovanni Battista Tiepolo, tra Ramo Secondo Correra e Ramo Terzo Correr, si trovano a nord di Secco Marina. Le coperture e la calle che le separa sono visibili in entrambi i mosaici di ortofoto. Nei vicini Giardini l’indice dei voli riporta agosto 1996 e maggio 2012. Le date di ripresa in corrispondenza degli edifici restano da verificare. I due perimetri odierni di OpenStreetMap approssimano le sagome a terra del 1997. Gli aggetti di gronda, lo spostamento apparente dovuto all’altezza degli edifici e le ombre limitano il confronto. Restano indeterminati l’altezza, la geometria delle coperture e i confini delle singole proprietà."
+      },
+      "frozenSurvey": {
+        "sourceM2": 599.60068,
+        "sharedM2": 444.16767,
+        "traceCovered": 0.74597,
+        "iou": 0.59155
+      },
+      "freshSurvey": {
+        "sourceM2": 687.43303,
+        "sharedM2": 538.47806,
+        "traceCovered": 0.90436,
+        "iou": 0.72339
+      },
+      "ctrnRecords": {
+        "2857752": {
+          "piede": 1.33,
+          "gronda": 14.83,
+          "altezza": 13.5,
+          "data_ini": "2020-05-16Z"
+        },
+        "2857753": {
+          "piede": 1.44,
+          "gronda": 14.53,
+          "altezza": 13.09,
+          "data_ini": "2020-05-16Z"
+        }
+      },
+      "approvedChanges": [],
+      "decision": {
+        "en": "Retain the registered OSM-derived grade C pair as evidence. Hold passage walls and eaves in the normal scene pending a dated footprint and ground-level frontage.",
+        "it": "Si conserva come testimonianza la coppia registrata derivata da OSM, di grado C. I muri del passaggio e le gronde restano sospesi nella scena ordinaria in attesa di una pianta datata e di una veduta da terra."
+      }
+    },
+    "campo-ruga": {
+      "priorCase": {
+        "centroidWGS84": [
+          12.357559937582185,
+          45.433492955607846
+        ],
+        "areaM2": 1054.08,
+        "componentAreasM2": [
+          470.24,
+          583.84
+        ],
+        "wayNodeVersions": [
+          {
+            "way": 138804054,
+            "version": 2,
+            "timestamp": "2015-01-20T20:23:08Z",
+            "nodes": [
+              [
+                1521841016,
+                1
+              ],
+              [
+                3301272031,
+                1
+              ],
+              [
+                1521841506,
+                1
+              ],
+              [
+                1521841510,
+                1
+              ],
+              [
+                1521842366,
+                1
+              ],
+              [
+                1521841512,
+                1
+              ],
+              [
+                1521840451,
+                1
+              ],
+              [
+                1521840011,
+                1
+              ],
+              [
+                1521841016,
+                1
+              ]
+            ]
+          },
+          {
+            "way": 138801882,
+            "version": 3,
+            "timestamp": "2024-09-28T17:18:01Z",
+            "nodes": [
+              [
+                1521840778,
+                1
+              ],
+              [
+                1521840782,
+                1
+              ],
+              [
+                1521840786,
+                1
+              ],
+              [
+                1521841018,
+                1
+              ],
+              [
+                1521840017,
+                1
+              ],
+              [
+                1521839740,
+                1
+              ],
+              [
+                1521839737,
+                1
+              ],
+              [
+                1521839225,
+                1
+              ],
+              [
+                1521839007,
+                1
+              ],
+              [
+                1521839006,
+                1
+              ],
+              [
+                1935858894,
+                2
+              ],
+              [
+                1521838739,
+                1
+              ],
+              [
+                1521838393,
+                1
+              ],
+              [
+                1521839218,
+                1
+              ],
+              [
+                1521839221,
+                1
+              ],
+              [
+                1521839535,
+                1
+              ],
+              [
+                1521839538,
+                1
+              ],
+              [
+                1521839537,
+                1
+              ],
+              [
+                1521839733,
+                1
+              ],
+              [
+                1521839734,
+                1
+              ],
+              [
+                1521840015,
+                1
+              ],
+              [
+                1521840452,
+                1
+              ],
+              [
+                1521840482,
+                1
+              ],
+              [
+                1521840483,
+                1
+              ],
+              [
+                1521840486,
+                1
+              ],
+              [
+                1521840485,
+                1
+              ],
+              [
+                1521840495,
+                1
+              ],
+              [
+                1521840775,
+                1
+              ],
+              [
+                1521840776,
+                1
+              ],
+              [
+                1521840777,
+                1
+              ],
+              [
+                1521840781,
+                1
+              ],
+              [
+                1521840779,
+                1
+              ],
+              [
+                1521840778,
+                1
+              ]
+            ]
+          }
+        ],
+        "pixelScaleM": [
+          0.5010165862404725,
+          0.5000211715075257
+        ],
+        "localRegistration": [
+          {
+            "control": "Campo Ruga upper passage",
+            "reference2012Px": [
+              474,
+              172
+            ],
+            "match1996Px": [
+              480,
+              173
+            ],
+            "deltaPx": [
+              6,
+              1
+            ],
+            "offsetM": 3.05,
+            "gradientCorrelation": 0.75
+          },
+          {
+            "control": "Campo Ruga and Calle Salamon opening",
+            "reference2012Px": [
+              489,
+              226
+            ],
+            "match1996Px": [
+              494,
+              226
+            ],
+            "deltaPx": [
+              5,
+              0
+            ],
+            "offsetM": 2.51,
+            "gradientCorrelation": 0.678
+          },
+          {
+            "control": "Calle Salamon passage east of the opening",
+            "reference2012Px": [
+              514,
+              219
+            ],
+            "match1996Px": [
+              519,
+              218
+            ],
+            "deltaPx": [
+              5,
+              -1
+            ],
+            "offsetM": 2.55,
+            "gradientCorrelation": 0.684
+          }
+        ],
+        "laterSurvey": {
+          "intersectionM2": 238.9,
+          "otherAreaM2": 349.76,
+          "coveredFraction": 0.2266,
+          "iou": 0.2051,
+          "units": [
+            {
+              "id": "2853763",
+              "dataIni": "2020-05-16Z"
+            },
+            {
+              "id": "2853764",
+              "dataIni": "2020-05-16Z"
+            },
+            {
+              "id": "2853766",
+              "dataIni": "2020-05-16Z"
+            },
+            {
+              "id": "2853769",
+              "dataIni": "2020-05-16Z"
+            },
+            {
+              "id": "2858313",
+              "dataIni": "2020-05-16Z"
+            }
+          ]
+        },
+        "publishedOverlapM2": {
+          "castello-santelena-1997": 0.0,
+          "castello-palasport-gianquinto-1997": 0.0,
+          "castello-darsena-grande-water-interior-1997": 0.0
+        },
+        "existingSceneWalls": {
+          "dist": {
+            "intersectionM2": 1042.47,
+            "otherAreaM2": 1063.06,
+            "coveredFraction": 0.989,
+            "iou": 0.97,
+            "intersectingWalls": [
+              {
+                "id": "osm-20716090-3a6600877269c01b",
+                "intersectionM2": 576.88,
+                "firstLastAndSceneHeightM": [
+                  [
+                    0,
+                    6,
+                    5
+                  ]
+                ]
+              },
+              {
+                "id": "osm-20716090-8cbf4ba0ad8c5a1a",
+                "intersectionM2": 465.59,
+                "firstLastAndSceneHeightM": [
+                  [
+                    0,
+                    6,
+                    5
+                  ]
+                ]
+              }
+            ]
+          },
+          "public": {
+            "intersectionM2": 1042.47,
+            "otherAreaM2": 1063.06,
+            "coveredFraction": 0.989,
+            "iou": 0.97,
+            "intersectingWalls": [
+              {
+                "id": "osm-20716090-3a6600877269c01b",
+                "intersectionM2": 576.88,
+                "firstLastAndSceneHeightM": [
+                  [
+                    0,
+                    6,
+                    5
+                  ]
+                ]
+              },
+              {
+                "id": "osm-20716090-8cbf4ba0ad8c5a1a",
+                "intersectionM2": 465.59,
+                "firstLastAndSceneHeightM": [
+                  [
+                    0,
+                    6,
+                    5
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "approvedChanges": [],
+      "decision": {
+        "en": "Hold the prior candidate. The weak later survey agreement gives insufficient support for a 1997 wall or eaves.",
+        "it": "La proposta precedente resta sospesa. La scarsa concordanza con il rilievo successivo dà un sostegno insufficiente a muri o gronde del 1997."
+      }
+    }
+  },
+  "heldHistoricalCaseIds": [
+    "campo-ruga",
+    "castello-darsena-grande-water-interior-1997",
+    "castello-palasport-gianquinto-1997",
+    "castello-ramo-terzo-correr-ordinary-1997",
+    "castello-santelena-1997"
+  ],
+  "priorTestedImportBase": "2cd9fcac872b2cc072af71e1f39124d4839d5d47",
+  "priorSignedProposalSha256": "0219553d03e65c7365617b8ed9ebb4501f4f4a6ba7a2f476b9356058db05a2a1",
+  "importVerification": {
+    "todayScopedWallAndRoofChanges": false,
+    "earlierDecodedGeometryAttributesAndDrawOrderIdentical": true,
+    "areaExportStatus": "open"
+  }
+}

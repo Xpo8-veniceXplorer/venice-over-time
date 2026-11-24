@@ -1,0 +1,482 @@
+{
+  "type": "FeatureCollection",
+  "sources": {
+    "cannaregio-ctrn": {
+      "title": {
+        "en": "ARPAV · CTRN Edifici, 2829703–2829705",
+        "it": "ARPAV · CTRN Edifici, 2829703–2829705"
+      },
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": {
+        "en": "Edifici (CTRN), ARPA Veneto (ARPAV) / Regione del Veneto, CC BY 3.0. Venice Over Time extracted the close-scale polygons, clipped local stock and extruded the walls.",
+        "it": "Edifici (CTRN), ARPA Veneto (ARPAV) / Regione del Veneto, CC BY 3.0. Venice Over Time ha estratto le sagome a grande scala, ritagliato i volumi esistenti ed estruso i muri."
+      }
+    },
+    "cannaregio-wv3": {
+      "title": {
+        "en": "Esri / Vantor · WorldView-3, 30 March 2025, object 2460883",
+        "it": "Esri / Vantor · WorldView-3, 30 marzo 2025, oggetto 2460883"
+      },
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "rights": {
+        "en": "Comparison only; no imagery, derived coordinates or colour samples are published.",
+        "it": "Solo confronto; non si pubblicano immagini, coordinate derivate o campioni cromatici."
+      }
+    },
+    "cannaregio-osm-414602136": {
+      "title": {
+        "en": "OpenStreetMap · way 414602136 v1",
+        "it": "OpenStreetMap · elemento 414602136 v1"
+      },
+      "url": "https://www.openstreetmap.org/way/414602136",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Independent footprint comparison.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Confronto indipendente delle sagome."
+      }
+    },
+    "cannaregio-osm-414602154": {
+      "title": {
+        "en": "OpenStreetMap · way 414602154 v1",
+        "it": "OpenStreetMap · elemento 414602154 v1"
+      },
+      "url": "https://www.openstreetmap.org/way/414602154",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Independent footprint comparison.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Confronto indipendente delle sagome."
+      }
+    },
+    "cannaregio-osm-414602156": {
+      "title": {
+        "en": "OpenStreetMap · way 414602156 v1",
+        "it": "OpenStreetMap · elemento 414602156 v1"
+      },
+      "url": "https://www.openstreetmap.org/way/414602156",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Independent footprint comparison.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Confronto indipendente delle sagome."
+      }
+    },
+    "cannaregio-squero": {
+      "title": {
+        "en": "OpenStreetMap · Calle Squero, way 293922827",
+        "it": "OpenStreetMap · Calle Squero, elemento 293922827"
+      },
+      "url": "https://www.openstreetmap.org/way/293922827",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0. Mapped path centerline used for comparison.",
+        "it": "© Contributori OpenStreetMap, ODbL 1.0. Asse del percorso cartografato usato per confronto."
+      }
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.32597881,
+                45.44634374
+              ],
+              [
+                12.32598514,
+                45.44634266
+              ],
+              [
+                12.32597908,
+                45.44632663
+              ],
+              [
+                12.32605994,
+                45.44630987
+              ],
+              [
+                12.32601892,
+                45.44617785
+              ],
+              [
+                12.32580327,
+                45.44622914
+              ],
+              [
+                12.32583999,
+                45.44633158
+              ],
+              [
+                12.32593845,
+                45.44630981
+              ],
+              [
+                12.32594966,
+                45.44634819
+              ],
+              [
+                12.32597881,
+                45.44634374
+              ],
+              [
+                12.32597881,
+                45.44634374
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "cannaregio-today-2829703",
+        "idedi": "2829703",
+        "label": {
+          "en": "Fondamenta de le Capuzzine · canal-front building",
+          "it": "Fondamenta de le Capuzzine · edificio sul canale"
+        },
+        "note": {
+          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The cap and facade finish are schematic.",
+          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. La superficie sommitale e la finitura delle facciate sono schematiche."
+        },
+        "survey": {
+          "piedeM": 0.88,
+          "grondaM": 9.26,
+          "altezzaM": 8.38,
+          "recordDate": "2020-05-16Z"
+        },
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn",
+              "cannaregio-osm-414602136",
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The regional survey and the dated aerial view agree on the block's location. Approximate comparisons at nearby bridges leave exact wall positions uncertain.",
+              "it": "Il rilievo regionale e la ripresa aerea datata concordano sulla posizione dell’isolato. I confronti indicativi presso i ponti vicini lasciano incerta la posizione esatta dei muri."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn",
+              "cannaregio-osm-414602136"
+            ],
+            "note": {
+              "en": "The close-scale survey supplies this component. OpenStreetMap corroborates the separate courtyard ranges, with differences in their edges.",
+              "it": "Il rilievo a scala ravvicinata fornisce questa unità. OpenStreetMap conferma le ali distinte della corte, con differenze nei bordi."
+            }
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn"
+            ],
+            "note": {
+              "en": "Survey foot 0.88 m, eaves elevation 9.26 m and relative height 8.38 m. The atlas uses the eaves elevation above scene zero. No independent vertical datum tie or dated eaves resurvey was found.",
+              "it": "Piede da rilievo 0,88 m, quota di gronda 9,26 m e altezza relativa 8,38 m. L’atlante usa la quota di gronda sopra lo zero della scena. Mancano un raccordo altimetrico indipendente e un nuovo rilievo datato della gronda."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The canal-side roof has several planes and a ridge broadly parallel to the canal. Exact ridge height and roof-wall junctions remain unresolved. The flat cap marks the model’s eaves only.",
+              "it": "La copertura sul canale mostra più falde e un colmo pressoché parallelo al rio. Altezza esatta del colmo e raccordi fra tetto e muri restano incerti. La superficie piana indica soltanto la gronda del modello."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The aerial view shows contrasting roof tones and shadows. The surfaces use generic colours; finishes and façade details remain unverified.",
+              "it": "La ripresa aerea mostra coperture di toni diversi e ombre. Le superfici hanno colori generici; finiture e dettagli delle facciate restano da verificare."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "cannaregio-wv3",
+              "cannaregio-ctrn"
+            ],
+            "note": {
+              "en": "The group is visible on 30 March 2025. The CTRN field data_ini gives the record date, 16 May 2020. The survey capture date, dates of building works and later alterations remain uncertain.",
+              "it": "Il gruppo è visibile il 30 marzo 2025. Il campo data_ini della CTRN indica la data della registrazione, 16 maggio 2020. Restano incerte la data di rilievo, le date dei lavori e le modifiche successive."
+            }
+          }
+        },
+        "sourceIds": [
+          "cannaregio-ctrn",
+          "cannaregio-osm-414602136",
+          "cannaregio-wv3"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.32608985,
+                45.44653583
+              ],
+              [
+                12.32613284,
+                45.44652738
+              ],
+              [
+                12.32605994,
+                45.44630987
+              ],
+              [
+                12.32597908,
+                45.44632663
+              ],
+              [
+                12.32598514,
+                45.44634266
+              ],
+              [
+                12.32597881,
+                45.44634374
+              ],
+              [
+                12.3260507,
+                45.44654417
+              ],
+              [
+                12.32608985,
+                45.44653583
+              ],
+              [
+                12.32608985,
+                45.44653583
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "cannaregio-today-2829704",
+        "idedi": "2829704",
+        "label": {
+          "en": "Fondamenta de le Capuzzine · east courtyard range",
+          "it": "Fondamenta de le Capuzzine · ala orientale della corte"
+        },
+        "note": {
+          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The cap and facade finish are schematic.",
+          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. La superficie sommitale e la finitura delle facciate sono schematiche."
+        },
+        "survey": {
+          "piedeM": 1.13,
+          "grondaM": 7.54,
+          "altezzaM": 6.41,
+          "recordDate": "2020-05-16Z"
+        },
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn",
+              "cannaregio-osm-414602154",
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The regional survey and the dated aerial view agree on the block's location. Approximate comparisons at nearby bridges leave exact wall positions uncertain.",
+              "it": "Il rilievo regionale e la ripresa aerea datata concordano sulla posizione dell’isolato. I confronti indicativi presso i ponti vicini lasciano incerta la posizione esatta dei muri."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn",
+              "cannaregio-osm-414602154",
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The close-scale survey supplies this component. OpenStreetMap corroborates the separate courtyard ranges, with differences in their edges. The model shows more open space between the ranges toward the north. Part of the atlas's existing building mass remains in the southern court. The aerial view leaves ground clearance and access uncertain.",
+              "it": "Il rilievo a scala ravvicinata fornisce questa unità. OpenStreetMap conferma le ali distinte della corte, con differenze nei bordi. Il modello mostra più spazio libero tra le due ali verso nord. Nella parte meridionale della corte rimane parte del volume già presente nell’atlante. Dalla ripresa aerea restano incerti lo spazio libero a terra e l’accesso."
+            }
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn"
+            ],
+            "note": {
+              "en": "Survey foot 1.13 m, eaves elevation 7.54 m and relative height 6.41 m. The atlas uses the eaves elevation above scene zero. No independent vertical datum tie or dated eaves resurvey was found.",
+              "it": "Piede da rilievo 1,13 m, quota di gronda 7,54 m e altezza relativa 6,41 m. L’atlante usa la quota di gronda sopra lo zero della scena. Mancano un raccordo altimetrico indipendente e un nuovo rilievo datato della gronda."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "Elongated roof planes follow the east side of the courtyard; the wall line beneath the inner slope is partly obscured. Exact ridge height and roof-wall junctions remain unresolved. The flat cap marks the model’s eaves only.",
+              "it": "Le falde allungate seguono il lato orientale della corte; il muro sotto la falda interna è in parte nascosto. Altezza esatta del colmo e raccordi fra tetto e muri restano incerti. La superficie piana indica soltanto la gronda del modello."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The aerial view shows contrasting roof tones and shadows. The surfaces use generic colours; finishes and façade details remain unverified.",
+              "it": "La ripresa aerea mostra coperture di toni diversi e ombre. Le superfici hanno colori generici; finiture e dettagli delle facciate restano da verificare."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "cannaregio-wv3",
+              "cannaregio-ctrn"
+            ],
+            "note": {
+              "en": "The group is visible on 30 March 2025. The CTRN field data_ini gives the record date, 16 May 2020. The survey capture date, dates of building works and later alterations remain uncertain.",
+              "it": "Il gruppo è visibile il 30 marzo 2025. Il campo data_ini della CTRN indica la data della registrazione, 16 maggio 2020. Restano incerte la data di rilievo, le date dei lavori e le modifiche successive."
+            }
+          }
+        },
+        "sourceIds": [
+          "cannaregio-ctrn",
+          "cannaregio-osm-414602154",
+          "cannaregio-wv3"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.32593437,
+                45.44656647
+              ],
+              [
+                12.32600645,
+                45.44655266
+              ],
+              [
+                12.32593753,
+                45.44635935
+              ],
+              [
+                12.32584891,
+                45.44637453
+              ],
+              [
+                12.32592171,
+                45.44656864
+              ],
+              [
+                12.32593437,
+                45.44656647
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "cannaregio-today-2829705",
+        "idedi": "2829705",
+        "label": {
+          "en": "Fondamenta de le Capuzzine · west courtyard range",
+          "it": "Fondamenta de le Capuzzine · ala occidentale della corte"
+        },
+        "note": {
+          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The cap and facade finish are schematic.",
+          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. La superficie sommitale e la finitura delle facciate sono schematiche."
+        },
+        "survey": {
+          "piedeM": 0.95,
+          "grondaM": 9.3,
+          "altezzaM": 8.35,
+          "recordDate": "2020-05-16Z"
+        },
+        "attributes": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn",
+              "cannaregio-osm-414602156",
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The regional survey and the dated aerial view agree on the block's location. Approximate comparisons at nearby bridges leave exact wall positions uncertain.",
+              "it": "Il rilievo regionale e la ripresa aerea datata concordano sulla posizione dell’isolato. I confronti indicativi presso i ponti vicini lasciano incerta la posizione esatta dei muri."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn",
+              "cannaregio-osm-414602156",
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The close-scale survey supplies this component. OpenStreetMap corroborates the separate courtyard ranges, with differences in their edges. The model shows more open space between the ranges toward the north. Part of the atlas's existing building mass remains in the southern court. The aerial view leaves ground clearance and access uncertain.",
+              "it": "Il rilievo a scala ravvicinata fornisce questa unità. OpenStreetMap conferma le ali distinte della corte, con differenze nei bordi. Il modello mostra più spazio libero tra le due ali verso nord. Nella parte meridionale della corte rimane parte del volume già presente nell’atlante. Dalla ripresa aerea restano incerti lo spazio libero a terra e l’accesso."
+            }
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "cannaregio-ctrn"
+            ],
+            "note": {
+              "en": "Survey foot 0.95 m, eaves elevation 9.3 m and relative height 8.35 m. The atlas uses the eaves elevation above scene zero. No independent vertical datum tie or dated eaves resurvey was found.",
+              "it": "Piede da rilievo 0,95 m, quota di gronda 9,3 m e altezza relativa 8,35 m. L’atlante usa la quota di gronda sopra lo zero della scena. Mancano un raccordo altimetrico indipendente e un nuovo rilievo datato della gronda."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The west range has a long roof with an apparent hipped end. Shadow obscures part of its courtyard side. Exact ridge height and roof-wall junctions remain unresolved. The flat cap marks the model’s eaves only.",
+              "it": "L’ala occidentale presenta un tetto lungo con una testata apparentemente a padiglione. L’ombra ne copre parte del lato verso la corte. Altezza esatta del colmo e raccordi fra tetto e muri restano incerti. La superficie piana indica soltanto la gronda del modello."
+            }
+          },
+          "appearance": {
+            "grade": "D",
+            "sourceIds": [
+              "cannaregio-wv3"
+            ],
+            "note": {
+              "en": "The aerial view shows contrasting roof tones and shadows. The surfaces use generic colours; finishes and façade details remain unverified.",
+              "it": "La ripresa aerea mostra coperture di toni diversi e ombre. Le superfici hanno colori generici; finiture e dettagli delle facciate restano da verificare."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "cannaregio-wv3",
+              "cannaregio-ctrn"
+            ],
+            "note": {
+              "en": "The group is visible on 30 March 2025. The CTRN field data_ini gives the record date, 16 May 2020. The survey capture date, dates of building works and later alterations remain uncertain.",
+              "it": "Il gruppo è visibile il 30 marzo 2025. Il campo data_ini della CTRN indica la data della registrazione, 16 maggio 2020. Restano incerte la data di rilievo, le date dei lavori e le modifiche successive."
+            }
+          }
+        },
+        "sourceIds": [
+          "cannaregio-ctrn",
+          "cannaregio-osm-414602156",
+          "cannaregio-wv3"
+        ]
+      }
+    }
+  ]
+}

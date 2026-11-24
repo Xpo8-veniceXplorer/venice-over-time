@@ -76,6 +76,25 @@ addReference('giorgio-teatro-verde-osm', 'Teatro Verde', 'OpenStreetMap · way 8
     limits: bi('Modern outline used to identify the theatre footprint. Its construction date comes from the island history.', 'La sagoma moderna identifica il teatro. La data di costruzione è tratta dalla storia dell’isola.'),
   })
 
+addReference('fenice-building-history', 'La Fenice · Storia', 'Fondazione Teatro La Fenice',
+  'https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/', {
+    acquisition: 'inspected',
+    limits: bi('Records the April 1790 demolition of buildings on the site and the opening on 16 May 1792. The earlier buildings’ dimensions and roof forms remain unresolved.',
+      'Documenta l’avvio delle demolizioni nell’aprile 1790 e l’inaugurazione del 16 maggio 1792. Restano incerte le dimensioni e le forme delle coperture degli edifici precedenti.'),
+  })
+addReference('fenice-modern-perimeter', 'Teatro La Fenice', 'OpenStreetMap · way 813451645 v3',
+  'https://www.openstreetmap.org/way/813451645/history/3', {
+    acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+    limits: bi('The modern theatre perimeter locates the site. Earlier property boundaries remain unresolved.',
+      'Il perimetro del teatro attuale localizza il sito. Restano incerti i confini delle proprietà precedenti.'),
+  })
+addReference('fenice-san-fantin-houses', 'Il teatro La Fenice', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=60253', {
+    acquisition: 'inspected',
+    limits: bi('Reports that the theatre society acquired a group of houses in Campo San Fantin. The proposed association of one house with Vittore Pisani remains tentative.',
+      'Riferisce che la società teatrale acquistò un gruppo di case in campo San Fantin. La proposta di identificare una delle case con quella di Vittore Pisani resta incerta.'),
+  })
+
 const pensieriGeometry = addReference('pensieri-1808', 'Catasto napoleonico · Rio Terà dei Pensieri',
   cadastre1808.credit, cadastre1808.doi, {
     acquisition: 'inspected',
@@ -146,6 +165,14 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
     }))
 
 export const revisions = {
+  'fenice-pre-theatre': {
+    ...revision('san-marco', 0, 1, 'Campo San Fantin · Before La Fenice',
+      'Campo San Fantin · Prima della Fenice',
+      ['fenice-building-history', 'fenice-san-fantin-houses', '1500', 'c1729', 'fenice-modern-perimeter'], [], bi(
+        'The maps place this site within the built neighbourhood of San Fantin. The theatre society acquired a group of houses here. Demolition began in April 1790, and La Fenice opened on 16 May 1792. The outline locates the site using the modern theatre perimeter. The earlier parcel boundaries, wall heights and roofs remain unresolved.',
+        'Le carte collocano il sito nel tessuto edificato di San Fantin. Qui la società teatrale acquistò un gruppo di case. Le demolizioni iniziarono nell’aprile 1790 e la Fenice fu inaugurata il 16 maggio 1792. Il contorno localizza il sito con il perimetro del teatro attuale. Restano incerti i confini delle proprietà precedenti, le altezze dei muri e le coperture.')),
+    grades: { position: 'B', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'B' },
+  },
   'fenice-fire-footprint': {
     ...revision('san-marco', 6, 6, 'La Fenice · Fire-damaged, awaiting reconstruction',
       'La Fenice · Danneggiata dal rogo, in attesa di ricostruzione', ['fenice-reconstruction-history', 'fenice-colour-orthophoto', 'today'], [], bi(

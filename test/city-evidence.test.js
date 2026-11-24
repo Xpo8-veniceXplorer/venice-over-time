@@ -121,6 +121,29 @@ test('the 1997 La Fenice footprint and place notes explain the fire damage in bo
   }
 })
 
+test('the pre-theatre locator gives bilingual evidence only for the two early city editions', () => {
+  const id = 'fenice-pre-theatre'
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const { geometry, properties } = features.find(feature => feature.properties.id === id)
+  assert.equal(geometry.type, 'Polygon')
+  assert.deepEqual(properties, { id, kind: 'site-locator', first: 0, last: 1 })
+  for (const era of evidenceEditionIds) {
+    const early = era === '1500' || era === 'c1729'
+    assert.equal(featureEvidence(era, id).state, early ? 'present' : 'outside-edition')
+    assert.equal(revisionIds(era).includes(id), early)
+    if (!early) continue
+    const en = featureCard(era, id, 'en')
+    const it = featureCard(era, id, 'it')
+    assert.match(en, /group of houses.*April 1790.*16 May 1792.*parcel boundaries/)
+    assert.match(it, /gruppo di case.*aprile 1790.*16 maggio 1792.*confini/)
+    for (const card of [en, it]) {
+      assert.match(card, /813451645\/history\/3/)
+      assert.match(card, /2006629148/)
+      assert.match(card, /1949\.565/)
+    }
+  }
+})
+
 test('revision evidence matches the published geometry and period windows', () => {
   const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
   for (const [index, era] of evidenceEditionIds.entries()) {

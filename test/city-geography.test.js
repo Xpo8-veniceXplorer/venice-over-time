@@ -298,11 +298,11 @@ test('La Fenice omits the burned volumes in 1997 and keeps the Today stage-house
     for (const id of [tower, auditorium, apollinee]) {
       const historical = records.filter(({ building_id, first }) => building_id === id && first < 7)
       assert.deepEqual(new Set(historical.map(({ tier }) => tier)), new Set(['wall', 'roof', 'ridge']), tile)
-      assert.ok(historical.every(({ first, last }) => first === 0 && last === 5), tile)
+      assert.ok(historical.every(({ first, last }) => first === 2 && last === 5), tile)
     }
     assert.ok(records.every(({ building_id, last }) => building_id !== tower || last < 7), tile)
     assert.ok(records.some(({ building_id, tier, first, last }) =>
-      building_id === entrance && tier === 'wall' && first === 0 && last >= 6), tile)
+      building_id === entrance && tier === 'wall' && first === 2 && last >= 6), tile)
     assert.ok(records.some(({ building_id, tier, first, last }) =>
       building_id === gable && tier === 'wall' && first === 7 && last === 7), tile)
   }

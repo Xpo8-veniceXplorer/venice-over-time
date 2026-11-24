@@ -540,5 +540,41 @@
         "it": "Due case lignee rappresentative illustrano la parrocchia di San Gregorio al grado C. I documenti attestano tipologie abitative e la disponibilità locale di tegole. Per le singole particelle, le coperture, le rive e gli altri edifici del sestiere occorrono ancora riscontri spaziali datati."
       }
     }
+  },
+  "castello/today": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Castello 1997 and Today scene audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/castello-today.json",
+      "note": {
+        "en": "Three close-scale CTRN units near the Giardini use approximate grade C ground outlines. The atlas reuses the survey eaves as provisional wall tops and draws schematic roofs. The full 561-unit batch remains held. The source snapshot generalized 551 of those units to triangles. Capture dates, vertical datum, roof measurements and independent district accuracy remain open.",
+        "it": "Tre unità CTRN a grande scala presso i Giardini usano perimetri approssimativi a terra di grado C. L’atlante riutilizza le quote di gronda del rilievo come sommità provvisorie dei muri e mostra coperture schematiche. Il lotto completo di 561 unità resta sospeso. L’estratto di partenza generalizzava 551 unità riducendole a triangoli. Restano da verificare le date di rilievo, il riferimento altimetrico, le misure delle coperture e l’accuratezza del sestiere con controlli indipendenti."
+      }
+    }
+  },
+  "castello/1997": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Castello 1997 and Today scene audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/castello-1997.json",
+      "note": {
+        "en": "The four registered comparisons support broad land and water extent or provisional building locations. The district review calls for dated footprints, eaves, roof sections and frontage evidence before changing the ordinary 1997 scene. The earlier Campo Ruga candidate remains held.",
+        "it": "I quattro confronti registrati documentano l’estensione generale delle terre e delle acque o la posizione approssimativa degli edifici. Prima di modificare la scena ordinaria del 1997, la revisione del sestiere richiede sagome, quote di gronda, sezioni delle coperture e documentazione datata dei fronti. La proposta precedente per Campo Ruga resta sospesa."
+      }
+    }
+  },
+  "cannaregio/today": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Capuzzine evidence audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/cannaregio-today.json",
+      "note": {
+        "en": "Three close-scale survey outlines and provisional eaves at Capuzzine are cleared for Today. Bridge comparisons leave wall positions approximate. Existing building mass remains in the southern court, where ground clearance and access remain uncertain. The two survey outlines crossing the mapped Calle Squero centerline remain on hold. The district review is open.",
+        "it": "Per l’edizione Oggi sono approvate tre sagome a grande scala e quote di gronda provvisorie presso le Capuzzine. I confronti presso i ponti lasciano approssimativa la posizione dei muri. Nella parte meridionale della corte rimane parte del volume esistente e restano incerti lo spazio libero a terra e l’accesso. Le due sagome di rilievo che attraversano l’asse cartografato di Calle Squero restano sospese. La revisione del sestiere è aperta."
+      }
+    }
   }
 }
