@@ -113,8 +113,10 @@ test('the 1846 omission removes entire walls and vector roof tiers while retaini
   const active = (properties, edition) => properties.first <= edition && edition <= properties.last
   for (const id of packet.omitStock) {
     const found = tiles.filter(properties => properties.building_id === id)
-    assert.ok(found.some(properties => properties.tier === 'wall' && active(properties, 3)), id)
-    assert.ok(found.some(properties => properties.tier === 'roof' && active(properties, 3)), id)
+    // The two Palada garden proxies are withheld through c. 1863.
+    const nextEdition = id === 'osm-19269850-a206ae60ff3cfe4c' ? 3 : 4
+    assert.ok(found.some(properties => properties.tier === 'wall' && active(properties, nextEdition)), id)
+    assert.ok(found.some(properties => properties.tier === 'roof' && active(properties, nextEdition)), id)
     assert.ok(!found.some(properties => active(properties, 2)), id)
   }
   assert.ok(tiles.some(properties => properties.building_id === 'osm-23828290-e5d7a6c83c9af12d' &&

@@ -3,6 +3,7 @@ import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
 import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 import arsenale from '../data/district-work/castello-c1886-arsenale.json' with { type: 'json' }
 import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
+import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
@@ -182,9 +183,40 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
         'Cartografa l’asse del passaggio pedonale odierno in legno. Larghezza, quota e data di costruzione restano da verificare.'),
     }))
 
+const redentoreSources = [
+  '1500', 'redentore-angeli', 'redentore-palladio-museum', 'c1729', 'redentore-osm-site',
+]
+
+addReference('redentore-angeli', 'Chiesa e Convento del Santissimo Redentore', 'Flaminio Corner · Notizie storiche, 1763',
+  'https://www.conoscerevenezia.it/?p=24543', {
+    acquisition: 'inspected',
+    limits: bi('Transcribes the 1535 papal permission and reports that the church and hermitage were handed over in 1541.',
+      'Riporta il permesso pontificio del 1535 e la consegna della chiesa e dell’eremo nel 1541.'),
+  })
+addReference('redentore-palladio-museum', 'Chiesa del Redentore', 'Palladio Museum · scheda 9',
+  'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9', {
+    acquisition: 'inspected',
+    limits: bi('Dates the vow to 1576 and the laying of the first stone to May 1577.',
+      'Data il voto al 1576 e la posa della prima pietra al maggio 1577.'),
+  })
+addReference('redentore-osm-site', 'Il Redentore', 'OpenStreetMap · way 154856677 v12',
+  'https://www.openstreetmap.org/way/154856677/history/12', {
+    acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+    limits: bi('The modern church locates the site marker and identifies the two stock fragments omitted in 1500.',
+      'La chiesa attuale localizza il sito e permette di individuare le due porzioni di volume moderno omesse per il 1500.'),
+  })
+
 export const revisions = {
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
+  ...giudecca1863Revisions,
+  'redentore-pre-church-site': {
+    ...revision('giudecca', 0, 0, 'Giudecca waterfront before Il Redentore',
+      'Riva della Giudecca prima del Redentore', redentoreSources, [], bi(
+        'De’ Barbari’s 1500 woodcut shows low buildings along the wider Giudecca waterfront and gardens behind them. Santa Maria degli Angeli and its hermitage are documented in the 1530s and 1540s. Work on Palladio’s church began in 1577. It appears on Ughi’s plan around 1729. The dot locates the entrance of the later church. The exact bank line and earlier buildings at this point are uncertain.',
+        'Nella xilografia del 1500 di de’ Barbari si vedono edifici bassi lungo la riva della Giudecca, con orti alle spalle. Santa Maria degli Angeli e il suo eremo sono documentati negli anni Trenta e Quaranta del Cinquecento. Nel 1577 iniziarono i lavori della chiesa di Palladio, raffigurata nella pianta di Ughi del 1729 circa. Il punto indica l’ingresso della chiesa palladiana. Qui restano incerti il tracciato della riva e gli edifici precedenti.')),
+    grades: { position: 'B', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'B' },
+  },
   'fenice-pre-theatre': {
     ...revision('san-marco', 0, 1, 'Campo San Fantin · Before La Fenice',
       'Campo San Fantin · Prima della Fenice',

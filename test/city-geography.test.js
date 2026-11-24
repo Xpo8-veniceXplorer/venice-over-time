@@ -550,3 +550,35 @@ test('Pescheria uses a flat period projection and only introduces the two market
   assert.deepEqual(wallsAt(stalon, 5), [stalonId])
   for (const edition of [4, 5]) assert.deepEqual(wallsAt(nearbyBuilding, edition), ['osm-18041640-00867737931da28c'])
 })
+
+test('the Redentore locator belongs to the 1500 reconstruction', () => {
+  const locator = style => style.layers.find(layer => layer.id === 'city-redentore-locator')
+  assert.equal(locator(cityStyle('1500')).type, 'circle')
+  assert.equal(locator(cityStyle('1500', { cadastre: true })), undefined)
+  assert.equal(locator(cityStyle('1500', { tracings: true })), undefined)
+  assert.equal(locator(cityStyle('c1729')), undefined)
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const feature = features.find(item => item.properties.id === 'redentore-pre-church-site')
+  assert.deepEqual(feature.geometry, { type: 'Point', coordinates: [12.332519, 45.425252] })
+  assert.deepEqual(feature.properties, { id: 'redentore-pre-church-site', kind: 'site-locator', first: 0, last: 0 })
+  const id = 'osm-19269850-a0fa32e2eb24a983'
+  for (const [lon, lat, early, later] of [[12.3325189, 45.4252525, false, false], [12.3323284, 45.4246265, false, true],
+    [12.3327704, 45.425132, true, true], [12.3331575, 45.4247545, true, true]]) {
+    const zoom = 16
+    const point = maplibregl.MercatorCoordinate.fromLngLat([lon, lat])
+    const x = Math.floor(point.x * 2 ** zoom)
+    const y = Math.floor(point.y * 2 ** zoom)
+    const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(readFileSync(path))).layers.buildings
+    const hit = edition => Array.from({ length: layer.length }, (_, index) => layer.feature(index))
+      .some(row => {
+        const p = row.properties
+        if (p.building_id !== id || p.tier !== 'wall' || p.first > edition || p.last < edition) return false
+        const g = row.toGeoJSON(x, y, zoom).geometry
+        return (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
+          .some(([ring, ...holes]) => insideRing([lon, lat], ring) && !holes.some(hole => insideRing([lon, lat], hole)))
+      })
+    assert.equal(hit(0), early, String([lon, lat]))
+    assert.equal(hit(1), later, String([lon, lat]))
+  }
+})

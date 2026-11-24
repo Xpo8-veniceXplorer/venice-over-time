@@ -163,6 +163,21 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'fill-opacity': 0.8,
         },
       }]) : []),
+      ...(id === 'c1863' && !cadastre && !tracings ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
+        id: 'city-giudecca-c1863-ground',
+        type: 'fill',
+        source: 'revisions',
+        minzoom: 13,
+        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal',
+          ['giudecca-c1863-shore', 'giudecca-c1863-group', 'giudecca-c1863-water']]]],
+        layout: { 'fill-sort-key': ['match', ['get', 'kind'], 'giudecca-c1863-group', 1, 0] },
+        paint: {
+          'fill-color': ['match', ['get', 'kind'],
+            'giudecca-c1863-group', '#9f8e7f',
+            'giudecca-c1863-water', water, land],
+          'fill-antialias': false,
+        },
+      }]) : []),
       // Keep the existing city surfaces visible through the clipped rectangle.
       {
         id: 'lagoon-context',
@@ -236,6 +251,22 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         },
       },
     ],
+  }
+  if (id === '1500' && !cadastre && !tracings) {
+    style.layers.push({
+      id: 'city-redentore-locator',
+      type: 'circle',
+      source: 'revisions',
+      minzoom: 16,
+      filter: ['all', dated, ['==', ['get', 'id'], 'redentore-pre-church-site']],
+      paint: {
+        'circle-radius': 5,
+        'circle-color': '#f2e5c5',
+        'circle-stroke-color': '#746853',
+        'circle-stroke-width': 1.5,
+        'circle-pitch-alignment': 'map',
+      },
+    })
   }
   if (id === '1913' && !cadastre && !grade && !tracings) {
     // The late survey provides the scale for the plate-matched wall. Move

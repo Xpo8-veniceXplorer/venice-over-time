@@ -117,10 +117,6 @@ const landmarks = {
     },
   ],
   'il-redentore': [
-    { from: 1500, evidence: { source: 'Palladio Museum · Chiesa del Redentore', url: 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9' },
-      en: 'Palladio’s church is still absent from the Giudecca waterfront. Work on the Redentore began in 1577.',
-      it: 'La chiesa di Palladio è ancora assente dalla riva della Giudecca. I lavori per il Redentore iniziarono nel 1577.',
-    },
     { from: 1592, evidence: { source: 'Mauro Petrecca · Da Ponte, Antonio, Dizionario Biografico degli Italiani', url: 'https://www.treccani.it/enciclopedia/antonio-da-ponte_(Dizionario-Biografico)/' },
       en: 'Completed in 1592 according to the Dizionario Biografico degli Italiani, Palladio’s church faces the Giudecca Canal. The modeled nave and side chapels span 28.8 m between exterior faces, consistent with the July 1961 survey plan.',
       it: 'La chiesa di Palladio, ultimata nel 1592 secondo il Dizionario Biografico degli Italiani, si affaccia sul Canale della Giudecca. Nel modello il corpo della navata con le cappelle laterali misura 28,8 m tra i paramenti esterni, in accordo con la pianta di rilievo del luglio 1961.',
@@ -196,6 +192,11 @@ export function reconstructionNotes(eraId, placeId, locale) {
       url: 'https://iris.unive.it/bitstream/10579/5624/1/Def.%20EDILIZIAMINOREAVENEZIAXIIIXIVSECOLOMARINANIERO.pdf#page=310',
       credit: 'Marina Niero · Edilizia minore a Venezia, pp. 309–310 · ASVe, P.S.M. de Citra, b. 80, reg. 4, c. 17',
     }
+  }
+  if (era.id === '1500' && placeId === 'il-redentore') {
+    const { note, sourceIds } = revisions['redentore-pre-church-site']
+    const source = evidenceSources[sourceIds[0]]
+    return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }
   if (era.id === '1997' && placeId === 'teatro-la-fenice') {
     const { note, sourceIds } = revisions['fenice-fire-footprint']

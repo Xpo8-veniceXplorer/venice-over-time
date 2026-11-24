@@ -605,6 +605,16 @@ def fenice_fire():
     surface('fenice-fire-footprint', 'fire-damaged-footprint', 6, 6, MultiPolygon(outlines))
 
 
+# Match only the two stock fragments that overlap the post-1500 church.
+def redentore_1500_fragment(identifier, geometry):
+    return identifier == 'osm-19269850-a0fa32e2eb24a983' and any(
+        project(box(*bounds)).covers(geometry) for bounds in (
+            (12.33226, 45.42519, 12.33265, 45.42531),  # Entrance and steps
+            (12.33224, 45.42460, 12.33241, 45.42467),  # Rear of the church
+        )
+    )
+
+
 def fenice_pre_theatre():
     # Match the theatre components, not the extract IDs shared with nearby buildings.
     theatre = {
@@ -774,8 +784,9 @@ def extract_buildings(extract):
                     runs.append((edition, edition, fragment))
             for first, last, fragment in runs:
                 for part in features(fragment, 'Polygon'):
-                    if part.area >= 18:
-                        building(first, last, part, height, index % 6, building_id, anchor,
+                    start = 1 if first == 0 and redentore_1500_fragment(building_id, part) else first
+                    if part.area >= 18 and start <= last:
+                        building(start, last, part, height, index % 6, building_id, anchor,
                                  height_grade='D', height_source='atlas-modern-massing')
     fenice_gable()
     fenice_fire()
@@ -812,7 +823,7 @@ def pensieri_street():
     buildings[:] = revised
 
 
-def omit_giudecca_1846_stock(ids):
+def omit_giudecca_stock(ids, edition):
     seen = set()
     for item in buildings:
         props = item['properties']
@@ -821,18 +832,18 @@ def omit_giudecca_1846_stock(ids):
             continue
         variants = []
         for variant in props.get('ordinary_variants', [{'first': props['first'], 'last': props['last']}]):
-            if not variant['first'] <= 2 <= variant['last']:
+            if not variant['first'] <= edition <= variant['last']:
                 variants.append(variant)
                 continue
             if props['tier'] == 'wall':
                 seen.add(identifier)
-            if variant['first'] < 2:
-                variants.append(dict(variant, last=1))
-            if variant['last'] > 2:
-                variants.append(dict(variant, first=3))
+            if variant['first'] < edition:
+                variants.append(dict(variant, last=edition - 1))
+            if variant['last'] > edition:
+                variants.append(dict(variant, first=edition + 1))
         props['ordinary_variants'] = variants
     if seen != set(ids):
-        raise ValueError(f'Expected 1846 Giudecca walls missing: {set(ids) - seen}')
+        raise ValueError(f'Expected Giudecca walls missing in edition {edition}: {set(ids) - seen}')
 
 
 def castello_c1886():
@@ -945,8 +956,13 @@ if __name__ == '__main__':
     bake_base_water(project, geographic, features)
     pensieri_street()
     castello_c1886()
-    giudecca_1846 = json.loads((ROOT / 'data/district-work/giudecca-1846-scene.json').read_text())
-    periods.extend(giudecca_1846['features'])
+    giudecca_scenes = {
+        index: json.loads((ROOT / f'data/district-work/giudecca-{edition}-scene.json').read_text())
+        for index, edition in [(2, '1846'), (3, 'c1863')]
+    }
+    for scene in giudecca_scenes.values():
+        periods.extend(scene['features'])
+    surface('redentore-pre-church-site', 'site-locator', 0, 0, project(Point(12.332519, 45.425252)))
     persist(OUT / 'revisions.geojson', periods)
     persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
         {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
@@ -956,7 +972,8 @@ if __name__ == '__main__':
     trim_stock(buildings, project, geographic, features)
     apply_ordinary_reviews(ROOT, buildings)
     san_polo_market_stock()
-    omit_giudecca_1846_stock(giudecca_1846['omitStock'])
+    for edition, scene in giudecca_scenes.items():
+        omit_giudecca_stock(scene['omitStock'], edition)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:
