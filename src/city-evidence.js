@@ -1,4 +1,5 @@
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
+import { cadastre1808 } from './cadastre-1808.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
 import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
@@ -324,6 +325,29 @@ const datedCoverageGaps = {
   },
 }
 
+const vitalbaHousingNote = {
+  title: bi('Corte della Vitalba, housing in 1740', 'Corte della Vitalba, abitazioni nel 1740'),
+  note: bi('The 1740 Catastici list a lower apartment, an upper apartment and four further entries for housing at Corte della Vitalba in San Stin. The 1808 cadastre records housing and shop use at Calle e Corte del Calder. The court’s exact layout and the appearance of its façades around 1729 remain uncertain.',
+    'I Catastici del 1740 registrano un appartamento al piano inferiore, uno al piano superiore e altre quattro voci relative ad abitazioni in Corte della Vitalba, a San Stin. Il catasto del 1808 documenta abitazioni e botteghe in Calle e Corte del Calder. La forma esatta della corte e l’aspetto dei prospetti intorno al 1729 restano incerti.'),
+  sources: [
+    {
+      title: bi('Catastici, Vitalba rows', 'Catastici, voci di Vitalba'),
+      url: 'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
+      rights: evidenceSources['catastici-1740'].rights,
+    },
+    {
+      title: bi('Sommarioni, Reg. 6, p. 68', 'Sommarioni, reg. 6, p. 68'),
+      url: cadastre1808.doi,
+      rights: bi(`${cadastre1808.credit} · CC BY 4.0`, `${cadastre1808.credit} · CC BY 4.0`),
+    },
+    {
+      title: evidenceSources.c1729.title,
+      url: evidenceSources.c1729.url,
+      rights: evidenceSources.c1729.rights,
+    },
+  ],
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
@@ -362,6 +386,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
+      ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
     }
   }))
 

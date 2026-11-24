@@ -14,6 +14,7 @@ import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { reviewPanel } from '../src/review-reader.js'
+import { escape as h } from '../src/template.js'
 import { churchReadings } from '../src/state.js'
 import { reviewWithReportLinks } from '../scripts/district-tracings.mjs'
 import { verifyCollection } from '../scripts/release/collection.mjs'
@@ -88,6 +89,14 @@ async function checkDownloads(origin, prefix) {
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath]
     .map(path => json(origin + prefix + path + '?download=1')))
   checkInventories(early, late, combined)
+  const historicalRows = combined.rows.filter(row => row.historicalNote)
+  assert.deepEqual(historicalRows.map(({ areaId, eraId }) => [areaId, eraId]), [['san-polo', 'c1729']])
+  const { historicalNote } = historicalRows[0]
+  assert.deepEqual(historicalNote.sources.map(source => source.url), [
+    'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
+    'https://doi.org/10.5281/zenodo.16761169',
+    'https://www.loc.gov/item/2006629148/',
+  ])
   const reports = new Map()
   for (const [path, inventory, relativePrefix] of [
     [earlyPath, early, './'], [combinedPath, combined, './'], [latePath, late, '../reviews/'],
@@ -114,6 +123,20 @@ async function checkDownloads(origin, prefix) {
       assert.equal(new URL(page.url).pathname, prefix + entry)
       assert.ok((await page.text()).includes(`<html lang="${locale}">`))
       globalThis.location = new URL(page.url)
+      const editionsById = new Map(editions(locale).map(edition => [edition.id, edition]))
+      const panel = reviewPanel(editionsById.get('c1729'), places[0], places, '', locale)
+      const district = panel.match(/<section><h4>San Polo<\/h4>.*?<\/section>/s)?.[0]
+      const card = district?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
+      assert.ok(card?.includes(`<summary>${h(historicalNote.title[locale])}</summary>`))
+      assert.ok(card.includes(`<p>${h(historicalNote.note[locale])}</p>`))
+      for (const source of historicalNote.sources) {
+        assert.ok(card.includes(`href="${h(source.url)}"`))
+        assert.ok(card.includes(h(source.title[locale])))
+      }
+      assert.match(card, /EPFL\) · CC BY 4\.0/)
+      for (const eraId of ['1500', '1846']) {
+        assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)
+      }
       for (const [report, { eraId, note }] of reports) {
         const era = editions(locale).find(edition => edition.id === eraId)
         const markup = earlyEditionIds.includes(eraId)
