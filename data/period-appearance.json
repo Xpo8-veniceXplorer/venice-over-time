@@ -631,6 +631,15 @@
         "it": "Le testimonianze medievali orientano la ricostruzione dei passaggi lignei del 1200 circa e del 1346 circa."
       }
     },
+    "accademia-atlas-swatch": {
+      "kind": "reconstruction",
+      "title": { "en": "Venice atlas display palette", "it": "Tavolozza dell’atlante di Venezia" },
+      "url": "",
+      "note": {
+        "en": "Display colour for the iron Accademia bridge in the c. 1863, c. 1886 and 1913 editions.",
+        "it": "Tinta usata per rappresentare il ponte in ferro dell’Accademia nelle edizioni del 1863 circa, del 1886 circa e del 1913."
+      }
+    },
     "accademia-revellini": {
       "kind": "study",
       "title": { "en": "Rosaria Revellini, Ponte dell’Accademia, pp. 284–289", "it": "Rosaria Revellini, Ponte dell’Accademia, pp. 284–289" },
@@ -1314,10 +1323,10 @@
           }
         },
         "colour": {
-          "value": "#555b59", "grade": "C", "sourceIds": ["period-appearance-plan"],
+          "value": "#555b59", "grade": "C", "sourceIds": ["accademia-atlas-swatch"],
           "note": {
-            "en": "The atlas uses an illustrative dark iron swatch. The original coating and its exact colour remain unknown.",
-            "it": "L’atlante usa un campione indicativo di ferro scuro. La finitura originale e il suo colore esatto restano sconosciuti."
+            "en": "The atlas uses this dark colour for illustration. The historic coating colour is unknown.",
+            "it": "L’atlante usa questa tinta scura a scopo illustrativo. Il colore della verniciatura d’epoca è ignoto."
           }
         }
       },
