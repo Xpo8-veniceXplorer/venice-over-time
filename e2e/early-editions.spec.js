@@ -6,24 +6,24 @@ const editionIds = [...earlyIds, '1500', 'c1729', '1846', 'c1863', 'c1886', '191
 const churchReadings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
 const torcello = 'early-torcello'
 const printSource = 'https://www.clevelandart.org/art/1949.565'
-const torcelloSource = 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/'
+const torcelloSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf'
 const locales = {
   en: {
     path: '/', today: 'Today', flat: 'Flat', city: '3D city',
-    legend: /421.*legendary/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 March 421.*1152/i,
+    legend: /421.*legendary/i, legendNote: /25 March 421.*Martino da Canal.*Jacopo Dondi.*choosing three consuls.*1152/i,
     dondi: 'Treccani · Jacopo Dondi’s account',
-    rialto: 'Rialto tidal flats',
-    water: 'Estimated sea level', reading: 'Reading of the ducal centre',
+    rialto: 'Rialto tidal area',
+    water: 'Provisional mean sea level scenarios', reading: 'Reading of the ducal centre',
     compare: 'Compare with Today', back: 'Back to the historical edition',
     reader: 'Read the landmark index', mapFailed: /historical scene could not load/i,
     print: 'Original print', source: 'View original source',
   },
   it: {
     path: '/it/', today: 'Oggi', flat: 'In piano', city: 'Città 3D',
-    legend: /421.*leggendari[oa]/i, legendNote: /Martino da Canal.*421.*Jacopo Dondi.*25 marzo 421.*1152/i,
+    legend: /421.*leggendari[oa]/i, legendNote: /25 marzo 421.*Martino da Canal.*Jacopo Dondi.*scelsero tre consoli.*1152/i,
     dondi: 'Treccani · Il racconto di Jacopo Dondi',
-    rialto: 'Piane di marea di Rialto',
-    water: 'Livello del mare stimato', reading: 'Interpretazione del centro ducale',
+    rialto: 'Zona di marea di Rialto',
+    water: 'Scenari provvisori del livello medio del mare', reading: 'Interpretazione del centro ducale',
     compare: 'Confronta con oggi', back: 'Torna all’edizione storica',
     reader: 'Leggi l’indice dei luoghi', mapFailed: /scena storica non è disponibile/i,
     print: 'Xilografia originale', source: 'Apri la fonte originale',

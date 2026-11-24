@@ -7,10 +7,11 @@ from subprocess import check_call, check_output
 from sys import argv
 
 from shapely import STRtree, affinity, make_valid, transform
-from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 from ctrn_survey import survey_records
+from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -51,9 +52,9 @@ def line(points):
     return project(LineString(coords(points)))
 
 
-def feature(geometry, **properties):
+def feature(geometry, *, coordinate_decimals=6, **properties):
     geometry = mapping(transform(geometry, geographic, interleaved=False))
-    geometry = json.loads(json.dumps(geometry), parse_float=lambda value: round(float(value), 6))
+    geometry = json.loads(json.dumps(geometry), parse_float=lambda value: round(float(value), coordinate_decimals))
     return dict(type='Feature', geometry=geometry, properties=properties)
 
 
@@ -314,6 +315,8 @@ ferry_platform_first_editions = {
     'osm-19269730-ec1bac521f76099f': 6,  # San Tomà "B", way 138843357
     'osm-19269730-e3e6531d08b1ad99': 6,  # San Zaccaria (Danieli) "E", way 138801183
     'osm-19269730-592515a92fd8c39b': 7,  # San Zaccaria (Danieli) "F", way 267114654
+    'osm-19269730-6e12ab3b56b3506c': 7,  # Riva ferry approach west of Danieli, way 1561045445
+    'osm-19269730-c6487c1d589c225d': 7,  # Riva outer ferry landing west of Danieli, way 1561045446
     'osm-19269730-97c03a65f91397e2': 6,  # San Zaccaria (Jolanda) "D", way 138803027
     'osm-19269730-3adc3aeb98caeb13': 6,  # San Zaccaria - (Jolanda) "C", way 138800792
     'osm-19269730-d5d3fcc20ce3df5a': 6,  # Sant'Angelo, way 232457459
@@ -332,12 +335,14 @@ ferry_platform_first_editions = {
 }
 
 
-def building(first, last, footprint, height, tone, building_id, anchor, **evidence):
+def building(first, last, footprint, height, tone, building_id, anchor, *, wall_decimals=6, flat_cap=False, **evidence):
     lng, lat = geographic(anchor.x, anchor.y)
     body = dict(first=first, last=last, tone=tone, building_id=building_id, roof_grade=evidence.pop('roof_grade', 'C'),
                 height_grade=evidence.pop('height_grade'))
-    buildings.append(feature(footprint, tier='wall', base=0, height=height, **body,
+    buildings.append(feature(footprint, coordinate_decimals=wall_decimals, tier='wall', base=0, height=height, **body,
                              building_lon=round(lng, 6), building_lat=round(lat, 6), **evidence))
+    if flat_cap:
+        return
     # Inset raised terraces suggest the roof slope and leave crisp eaves.
     cap = footprint.buffer(-min(1.1, footprint.minimum_clearance / 2)).simplify(0.28)
     for roof in features(cap, 'Polygon'):
@@ -348,6 +353,25 @@ def building(first, last, footprint, height, tone, building_id, anchor, **eviden
         for roof in features(ridge, 'Polygon'):
             buildings.append(feature(roof, tier='ridge', base=height + 0.95,
                                      height=height + 1.8, **body))
+
+
+def junghans_volumes():
+    packet = ROOT / 'data' / 'district-work' / 'giudecca-today-junghans.json'
+    data = json.loads(packet.read_text())
+    mask = data['cityMask']
+    build_masks.append((7, 7, project(shape(mask['geometry']))))
+    for item in data['features']:
+        props = item['properties']
+        footprint = project(shape(item['geometry']))
+        for part in features(footprint, 'Polygon'):
+            survey = props['survey']
+            # The city layer uses the eaves elevation above its zero plane.
+            # Keep the component's relative height available in the evidence.
+            building(7, 7, part, survey['grondaM'], 0, props['id'], part.representative_point(),
+                     wall_decimals=8, height_grade=props['grades']['height'], roof_grade='D',
+                     height_source='arpav-ctrn-edifici', height_source_id=props['idedi'],
+                     survey_foot_m=survey['piedeM'], survey_eaves_m=survey['grondaM'],
+                     survey_height_m=survey['altezzaM'], gable_across_rise=0, flat_cap=True)
 
 
 def pescheria_volumes():
@@ -435,6 +459,70 @@ def footprint_digest(footprint):
     return sha256(footprint.normalize().wkb).hexdigest()[:16]
 
 
+def fenice_gable():
+    # La Fenice stage house: way 813451654 v1, © OpenStreetMap contributors (ODbL).
+    # Keep the four source corners. The generalized tile ID groups several parts.
+    outline = Polygon([
+        (12.3332215, 45.4335468), (12.3333804, 45.4333094),
+        (12.3331662, 45.4332539), (12.3330181, 45.4334775),
+    ])
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['last'] != 7:
+            revised.append(item)
+            continue
+        # Retire every Today tier of this local proxy. The other footprints
+        # grouped under extract ID 8134516540 still use their original geometry.
+        if props['building_id'] == 'osm-8134516540-da53e793ec184949':
+            if props['first'] < 7:
+                revised.append(dict(item, properties=dict(props, last=6)))
+            continue
+        geometry = shape(item['geometry'])
+        if not geometry.intersects(outline):
+            revised.append(item)
+            continue
+        geometry = make_valid(geometry)
+        visible = geometry.difference(outline)
+        if visible.equals(geometry):
+            revised.append(item)
+            continue
+        if props['first'] < 7:
+            revised.append(dict(item, properties=dict(props, last=6)))
+        for part in features(visible, 'Polygon'):
+            clipped = dict(item, geometry=mapping(part), properties=dict(props, first=7))
+            if props['tier'] == 'wall':
+                # Retain the original roof planes above the neighboring walls.
+                clipped['roof_outline'] = item['geometry']
+            revised.append(clipped)
+    buildings[:] = revised
+    # The mapped total is 35.6 m, including a 7.6 m rise above the eaves.
+    footprint = project(outline)
+    building(7, 7, footprint, 28, 0, 'osm-813451654', footprint.representative_point(), wall_decimals=7,
+             height_grade='D', height_source='atlas-modern-massing', gable_across_rise=7.6)
+
+
+def fenice_fire():
+    # The auditorium and stage tower were awaiting reconstruction in September
+    # 1997. Use the modern OSM-derived outlines to locate them on the ground.
+    damaged = {'osm-1388013470-5134baa0d6344681', 'osm-8134516540-da53e793ec184949'}
+    revised = []
+    outlines = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] not in damaged or not props['first'] <= 6 <= props['last']:
+            revised.append(item)
+            continue
+        if props['tier'] == 'wall':
+            outlines.append(project(shape(item['geometry'])))
+        if props['first'] < 6:
+            revised.append(dict(item, properties=dict(props, last=5)))
+        if props['last'] > 6:
+            revised.append(dict(item, properties=dict(props, first=7)))
+    buildings[:] = revised
+    surface('fenice-fire-footprint', 'fire-damaged-footprint', 6, 6, MultiPolygon(outlines))
+
+
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
     cutouts = [
@@ -506,6 +594,10 @@ def extract_buildings(extract):
             digest = footprint_digest(footprint)
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
+            # OSM way 555624958 is Ferrari's equestrian monument. The city
+            # landmark layer draws the sculpture from 1913 onward.
+            if building_id == 'osm-19269730-7406b4fccb78317e':
+                continue
             anchor = footprint.representative_point()
             # Keep the restored Today part in its own run so earlier roof batches
             # retain their geometry and draw order.
@@ -538,6 +630,8 @@ def extract_buildings(extract):
                     if part.area >= 18:
                         building(first, last, part, height, index % 6, building_id, anchor,
                                  height_grade='D', height_source='atlas-modern-massing')
+    fenice_gable()
+    fenice_fire()
 
 
 def transport():
@@ -573,6 +667,7 @@ if __name__ == '__main__':
     extract = json.loads(check_output(['node', str(ROOT / 'scripts' / 'city-extract.mjs')]))
     transport()
     market_volumes = pescheria_volumes()
+    junghans_volumes()
     extract_buildings(extract)
     # Representative volumes reflect location and use on their documented date. Their
     # dimensions are schematic, and only the better-surveyed modern extract is reused after 1913.
@@ -589,7 +684,14 @@ if __name__ == '__main__':
     for first, last, footprint, height, identifier, grades in market_volumes:
         building(first, last, footprint, height, 4, identifier, footprint.representative_point(),
                  height_grade=grades['height'], roof_grade=grades['roof'], height_source='atlas-historic-market')
+    bake_base_water(project, geographic, features)
     persist(OUT / 'revisions.geojson', periods)
+    persist(OUT / 'giudecca-1997.geojson', dated_surfaces(), edition='1997-09-17', attribution=[
+        {'credit': '© OpenStreetMap contributors', 'licence': 'https://opendatacommons.org/licenses/odbl/1-0/'},
+        {'credit': 'Edifici (CTRN), ARPA Veneto (ARPAV)', 'licence': 'https://creativecommons.org/licenses/by/3.0/',
+         'changes': 'Vertex normalization and inferred 1997 edition assignment'},
+    ])
+    trim_stock(buildings, project, geographic, features)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

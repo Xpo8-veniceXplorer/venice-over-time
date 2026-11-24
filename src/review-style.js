@@ -1,12 +1,12 @@
-import { evidenceGrade, revisionIds } from './city-evidence.js'
-import { modeledVolumes } from './evidence-revisions.js'
+import { evidenceGrade, inspectedBuildingIds, revisionIds } from './city-evidence.js'
 
-export const gradeColors = { A: '#167d75', B: '#5477ad', C: '#c69338', D: '#a74661' }
+import { gradeColors } from './grade-colors.js'
+export { gradeColors }
 
 /** @param {import('maplibre-gl').StyleSpecification} style */
 export function applyReviewStyle(style, eraId, grade) {
   const buildingColor = gradeColors[evidenceGrade(eraId, 'ordinary-building', grade)]
-  const volumeColors = Object.fromEntries(Object.keys(modeledVolumes).map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
+  const volumeColors = Object.fromEntries(inspectedBuildingIds(eraId).map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
   const waterColor = gradeColors[evidenceGrade(eraId, 'modern-water', grade)]
   const revisionColors = revisionIds(eraId).flatMap(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]])
   const revisionColor = revisionColors.length
@@ -25,7 +25,11 @@ export function applyReviewStyle(style, eraId, grade) {
       }
       const color = layer.source === 'revisions' ? revisionColor :
         ['city-water', 'city-quays'].includes(layer.id) ? waterColor : undefined
-      if (color && layer.type === 'fill') layer.paint['fill-color'] = color
+      if (layer.type === 'fill' && layer.id === 'city-water' && grade === 'appearance') {
+        // Keep the grade on the shoreline so equally graded structures stand out over water.
+        layer.paint['fill-color'] = '#f4f9fb'
+        layer.paint['fill-outline-color'] = waterColor
+      } else if (color && layer.type === 'fill') layer.paint['fill-color'] = color
       if (color && layer.type === 'line') layer.paint['line-color'] = color
     }
   }

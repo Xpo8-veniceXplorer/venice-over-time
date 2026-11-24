@@ -1,47 +1,72 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
-import { gradeColors } from './review-style.js'
+import { gradeColors } from './grade-colors.js'
+import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
+import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 
-// Compute the hatch phase in the city's local meter grid. Derivatives soften
-// the strokes and fade them when their spacing falls below a screen pixel.
-function engrave(/** @type {THREE.MeshStandardMaterial} */ material) {
-  material.polygonOffset = true
-  material.polygonOffsetFactor = 1
-  material.polygonOffsetUnits = 1
-  material.onBeforeCompile = (shader) => {
-    shader.vertexShader = `varying vec3 vEngravingPosition;\n${shader.vertexShader}`.replace(
-      '#include <project_vertex>',
-      `#include <project_vertex>
-      vEngravingPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
-    )
-    shader.fragmentShader = `varying vec3 vEngravingPosition;
-    float engravingStroke(float phase) {
-      float rate = fwidth(phase);
-      float width = max(0.025, rate * 0.5);
-      float strokeDistance = abs(fract(phase) - 0.5);
-      return (1.0 - smoothstep(0.07 - width, 0.07 + width, strokeDistance))
-        * (1.0 - smoothstep(0.18, 0.52, rate));
-    }
-    ${shader.fragmentShader}`.replace(
-      '#include <opaque_fragment>',
-      `vec3 engravingNormal = normalize(cross(dFdx(vEngravingPosition), dFdy(vEngravingPosition)));
-      float engravingLight = max(0.0, dot(engravingNormal, normalize(vec3(-0.5, -0.4, 0.8))));
-      float hatching = engravingStroke(dot(vEngravingPosition, vec3(0.42, 0.61, -0.72)));
-      float crosshatching = engravingStroke(dot(vEngravingPosition, vec3(-0.58, 0.43, -0.54)));
-      outgoingLight *= 1.0 - hatching * mix(0.27, 0.07, engravingLight)
-        - crosshatching * (1.0 - smoothstep(0.05, 0.55, engravingLight)) * 0.13;
-      #include <opaque_fragment>`,
-    )
+// The geometry names the physical part. Recessed openings keep their shadow colour.
+function landmarkFinish(material, eraId, id) {
+  const part = material.name.replace('landmark-', '')
+  if (part === 'ink') {
+    material.color.set('#393a35')
+    return
   }
+  const appearance = appearanceFor(eraId, id)
+  const exact = appearanceFieldsFor(eraId, id)
+  const wall = appearance.wall.value
+  const early = ['421', 'c540', 'c700', 'c840'].includes(eraId)
+  const brick = early ? 'reused-roman-brick' : eraId === 'c1200' ? 'altinella-brick' : 'gothic-brick'
+  // Generic house trim can be timber. Keep the authored stone of an early
+  // monument when its own masonry has no more specific identification.
+  const trim = exact.includes('trim') || appearance.trim.value !== 'timber' ? appearance.trim.value : undefined
+  const stoneWall = exact.includes('wall') && ['istrian-stone', 'euganean-stone', 'marble', 'verona-red-stone'].includes(wall)
+  const materialId = {
+    wood: 'timber', iron: 'iron', lead: 'lead', bronze: 'patinated-bronze',
+    brick: exact.includes('wall') && wall.endsWith('-brick') ? wall : brick,
+    roof: appearance.roof.value, trim, stone: stoneWall ? wall : trim,
+  }[part]
+  const finish = periodMaterials[materialId]
+  if (!finish) return
+  const useWallColour = exact.includes('colour') && materialId === wall &&
+    (['stone', 'brick', 'wood'].includes(part) || (part === 'trim' && stoneWall))
+  const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
+  material.color.set(surfaceColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
+  material.roughness = finish.roughness
+  material.metalness = finish.metalness
+}
+
+// Named painted surfaces share the physical material's draw and lighting properties.
+export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
+  const material = mesh.material
+  if (gradeFor) {
+    material.vertexColors = false
+    material.color.set(gradeColors[gradeFor(id)])
+    return
+  }
+  landmarkFinish(material, eraId, id)
+  const ranges = mesh.geometry.userData.surfaceRanges
+  if (!ranges) return
+  const colour = mesh.geometry.getAttribute('color')
+  const finish = material.clone()
+  for (const { surface, start, count } of ranges) {
+    finish.userData.surface = surface
+    landmarkFinish(finish, eraId, id)
+    for (let i = start; i < start + count; i++) colour.setXYZ(i, finish.color.r, finish.color.g, finish.color.b)
+  }
+  finish.dispose()
+  colour.needsUpdate = true
+  material.vertexColors = true
+  material.color.set(0xffffff)
 }
 
 /**
  * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
- * @param {(id: string) => keyof typeof gradeColors} [gradeFor]
- * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number, materialStyle: typeof engrave) => () => void} [attachRoofs]
+ * @param {((id: string) => keyof typeof gradeColors) | undefined} gradeFor
+ * @param {string} eraId
+ * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
  * @returns {import('maplibre-gl').CustomLayerInterface & { pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement): string | undefined }}
  */
-export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
+export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -53,7 +78,6 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
   /** @type {THREE.WebGLRenderer | undefined} */
   let renderer
   let hasRendered = false
-  let edgeInk
   let disposeLandmarks
   let disposeRoofs
 
@@ -69,7 +93,6 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
       // Model space is east/north/up, whereas Mercator y increases southward.
       localToMercator.makeScale(scale, -scale, scale)
       localToMercator.setPosition(origin.x, origin.y, 0)
-      edgeInk = new THREE.LineBasicMaterial({ color: '#46352b' })
       function buildLandmark({ id, coordinate, bearing, pickable = false, build }, overview) {
         const model = build(overview)
         const anchor = maplibregl.MercatorCoordinate.fromLngLat(coordinate)
@@ -87,14 +110,9 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
           for (const material of materials) {
             if (material instanceof THREE.MeshStandardMaterial) {
-              if (gradeFor) material.color.set(gradeColors[gradeFor(id)])
-              else if (!overview) engrave(material)
+              finishLandmarkMesh({ geometry: mesh.geometry, material }, eraId, id, gradeFor)
             }
           }
-          if (overview) continue
-          const contour = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 27), edgeInk)
-          contour.renderOrder = 1
-          mesh.add(contour)
         }
         scene.add(model)
         return model
@@ -118,15 +136,15 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
       updateLandmarks()
       map.on('move', updateLandmarks)
       disposeLandmarks = () => map.off('move', updateLandmarks)
-      const key = new THREE.DirectionalLight('#fff1d7', 1.48)
+      const key = new THREE.DirectionalLight('#fff9f0', 1.48)
       key.position.set(-0.5, -0.4, 0.8)
-      const ambient = new THREE.HemisphereLight('#fff6e6', '#aa8872', 1.62)
+      const ambient = new THREE.HemisphereLight('#eef5fc', '#a99b8c', 1.62)
       ambient.position.set(0, 0, 1)
       scene.add(ambient, key)
 
       renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
-      disposeRoofs = attachRoofs?.(map, scene, origin, scale, engrave)
+      disposeRoofs = attachRoofs?.(map, scene, origin, scale)
       map.triggerRepaint()
     },
     render(gl, { defaultProjectionData, projectionMatrix }) {
@@ -170,7 +188,6 @@ export function createEngravingLayer(landmarks, gradeFor, attachRoofs) {
       disposeRoofs = undefined
       /** @type {Set<THREE.Material>} */
       const materials = new Set()
-      if (edgeInk) materials.add(edgeInk)
       /** @type {Set<THREE.BufferGeometry>} */
       const geometries = new Set()
       scene.traverse((part) => {

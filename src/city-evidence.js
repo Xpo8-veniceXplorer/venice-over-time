@@ -1,8 +1,12 @@
-import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
+import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
+import { areaReview } from './area-review.js'
+export { reviewStages } from './area-review.js'
 import { bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
+import { dieciSaviChimney } from './dieci-savi-chimney.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -19,10 +23,76 @@ const ordinaryNotes = [
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
 
-/** @param {string} eraId @param {string} id */
+const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
+const feniceStageHouseId = 'osm-813451654'
+
+// Individually documented walls in the building tiles, in addition to authored volumes.
+const reviewedWallIds = {
+  '1846': [gambaraWallId],
+  today: [feniceStageHouseId, ...giudeccaTodayFeatureIds],
+}
+
+export function inspectedBuildingIds(eraId) {
+  return [...Object.keys(modeledVolumes), ...(reviewedWallIds[eraId] ?? []),
+    ...(dieciSaviChimney.editions.includes(eraId) ? [dieciSaviChimney.featureId] : [])]
+}
+
+const dieciSaviArea = 'san-polo'
+
+function dieciSaviEvidence() {
+  const { featureId, coordinate: [lon, lat], width, depth, height, bearing, roofZ } = dieciSaviChimney
+  const en = new Intl.NumberFormat('en', { maximumFractionDigits: 7 }).format
+  const it = new Intl.NumberFormat('it', { maximumFractionDigits: 7 }).format
+  const photos = ['dieci-savi-arendt-2024', 'dieci-savi-kallerna-2024']
+  const aerial = 'dieci-savi-agea-2012'
+  const record = entry(featureId, dieciSaviArea, 'present', bi('Palazzo dei Dieci Savi', 'Palazzo dei Dieci Savi'),
+    'CCDCDC', ['today'], bi(
+      'The supporting wall and roof use the atlas’s modern massing. The documented chimney stands on the canal-facing slope nearest the Rialto Bridge.',
+      'Il muro e il tetto di sostegno riprendono i volumi moderni dell’atlante. Il camino documentato si trova sulla falda verso il Canal Grande, vicino al ponte di Rialto.'), [])
+  record.attributes.appearance.note = bi('The finish and façade details of the supporting wall remain unresolved.',
+    'La finitura e i dettagli della facciata del muro di sostegno restano da verificare.')
+  return {
+    ...record,
+    sourceIds: [...record.sourceIds, ...photos, aerial],
+    roofFitting: {
+      title: bi('Bridge-end chimney evidence', 'Riscontri sul camino più vicino al ponte'),
+      attributes: [
+        {
+          label: bi('Visible form, colour and date', 'Forma, colore visibile e data'),
+          grade: 'B', sourceIds: photos,
+          note: bi(
+            'The September and December 2024 photographs show the same chimney with a square shaft, flared square head, narrow relief band and reddish buff finish.',
+            'Le fotografie di settembre e dicembre 2024 mostrano lo stesso camino con fusto quadrato, testa quadrata svasata, sottile fascia in rilievo e finitura ocra rossastra.'),
+        },
+        {
+          label: bi('Placement, dimensions and bearing', 'Posizione, dimensioni e orientamento'),
+          grade: 'C', sourceIds: [aerial, ...photos],
+          note: bi(
+            `The 2012 AGEA aerial and roof edge give an approximate centre at ${en(lon)}° E, ${en(lat)}° N. Model estimates are ${en(width)} m wide, ${en(depth)} m deep and ${en(height)} m high, with a bearing of ${bearing}° clockwise from north. The photos also inform estimates of the finish composition and flue interior.`,
+            `L’ortofoto AGEA del 2012 e il bordo del tetto indicano un centro approssimativo a ${it(lon)}° E, ${it(lat)}° N. Il modello stima ${it(width)} m di larghezza, ${it(depth)} m di profondità e ${it(height)} m di altezza, con un orientamento di ${bearing}° in senso orario da nord. Anche la composizione della finitura e l’interno della canna fumaria sono dedotti dalle immagini.`),
+        },
+        {
+          label: bi('Mounting elevation', 'Quota di appoggio'),
+          grade: 'D', sourceIds: [],
+          note: bi(
+            `Interpolation on the Today roof mesh in chunk 0_0 gives a mounting elevation of ${en(roofZ)} local m. The supporting atlas massing has a D wall-height grade.`,
+            `L’interpolazione sulla maglia del tetto dell’edizione Oggi nel settore 0_0 dà una quota di appoggio di ${it(roofZ)} m locali. L’altezza dei muri del volume dell’atlante è di grado D.`),
+        },
+      ],
+    },
+  }
+}
+
+/**
+ * @param {string} eraId
+ * @param {string} id
+ * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>>) | undefined}
+ */
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const giudecca = eraId === '1997' ? giudeccaEvidence(id) : eraId === 'today' ? giudeccaTodayEvidence(id) : undefined
+  if (giudecca) return giudecca
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
   const revision = volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
@@ -55,13 +125,33 @@ export function featureEvidence(eraId, id) {
     const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCCCC'
-    return entry(id, area, state, label, grades, sourceIds, note, events)
+    const record = entry(id, area, state, label, grades, sourceIds, note, events)
+    Object.assign(record.attributes, revision.attributes)
+    return record
   }
-  if (id === 'osm-19269730-c4878cc25064f2d5' && eraId === '1846') {
+  if (id === gambaraWallId && eraId === '1846') {
     return entry(id, 'dorsoduro', 'proxy', bi('Calle Gambara courtyard', 'Corte di Calle Gambara'), 'CCDDDD',
       ['today', 'cadastre-1808', 'dorsoduro-vi'], bi(
         'The 1808 parcel 14634 fixes the approximate courtyard opening. Austrian lot 1942 also shows an open court. The remaining wall and roof are schematic. The local alignment and 1846 height remain uncertain.',
         'Il mappale 14634 del 1808 indica la posizione approssimativa della corte. Anche il mappale austriaco 1942 mostra una corte aperta. I muri e il tetto circostanti sono schematici. Restano incerti l’allineamento locale e l’altezza nel 1846.'), [])
+  }
+  if (id === dieciSaviChimney.featureId && dieciSaviChimney.editions.includes(eraId)) return dieciSaviEvidence()
+  if (eraId === 'today' && id === feniceStageHouseId) {
+    const osm = 'fenice-osm-way'
+    const agea = 'fenice-agea-2012'
+    const height = bi(
+      'The 28.0 m eaves and 7.6 m rise are schematic, based on the heights mapped in OpenStreetMap. The height datum and independent measurements remain unverified.',
+      'La gronda a 28,0 m e il rialzo al colmo di 7,6 m sono schematici e derivano dalle altezze cartografate in OpenStreetMap. Restano da verificare il riferimento altimetrico e le misure indipendenti.')
+    const roof = bi(
+      'OpenStreetMap tags a gable with its ridge along the short axis. The AGEA 2012 orthophoto corroborates the ridge direction. The acquisition day at La Fenice remains unverified.',
+      'I tag di OpenStreetMap indicano un tetto a due falde con il colmo lungo l’asse corto. L’ortofoto AGEA 2012 conferma la direzione del colmo. Il giorno della ripresa alla Fenice resta da verificare.')
+    const record = entry(id, 'san-marco', 'present', bi('La Fenice stage house', 'Torre scenica della Fenice'), 'BBDBDD', [osm, agea], bi(
+      'OpenStreetMap way 813451654 v1 (ODbL 1.0) supplies the footprint and gable tags. The AGEA 2012 orthophoto corroborates the ridge direction. The 28.0 m eaves and 7.6 m rise are schematic values derived from the OSM tags.',
+      'L’elemento lineare 813451654 v1 di OpenStreetMap (ODbL 1.0) fornisce la sagoma e i tag del tetto a due falde. L’ortofoto AGEA 2012 conferma la direzione del colmo. La gronda a 28,0 m e il rialzo al colmo di 7,6 m sono valori schematici ricavati dai tag OSM.'), [])
+    for (const attribute of ['position', 'footprint', 'height']) record.attributes[attribute].sourceIds = [osm]
+    record.attributes.height.note = height
+    record.attributes.roof.note = roof
+    return record
   }
   if (id === 'ordinary-building') {
     return entry(id, null, 'proxy', bi('Ordinary buildings', 'Edifici ordinari'), edition === 7 ? 'CCCCCC' : 'CCCCDD',
@@ -86,7 +176,7 @@ export function evidenceGrade(eraId, id, attribute) {
   const record = featureEvidence(eraId, id)
   if (!record) return 'D'
   if (attribute) return record.attributes[attribute]?.grade ?? 'D'
-  return Object.values(record.attributes).reduce((weakest, { grade }) => grade > weakest ? grade : weakest, 'A')
+  return Object.values(record.attributes).reduce((weakest, { grade }) => grade !== 'N' && grade > weakest ? grade : weakest, 'A')
 }
 
 export function revisionIds(eraId) {
@@ -121,8 +211,8 @@ const datedCoverageGaps = {
     sources: ['1500'],
   },
   'giudecca/1997': {
-    note: bi('The architect’s pre-conversion plan shows a continuous range at the Junghans factory. The passage through buildings A2–A3 dates to the 1998–2002 conversion. The 1997 south wall and eastern junction remain unresolved.',
-      'La pianta dello stato di fatto mostra un corpo continuo alla fabbrica Junghans. Il passaggio attraverso gli edifici A2–A3 risale al recupero del 1998–2002. Restano da verificare il muro meridionale e il raccordo orientale nel 1997.'),
+    note: bi('The architect’s pre-conversion plan shows a continuous range at the Junghans factory. The passage through buildings A2–A3 dates to the 1998–2002 conversion. The 1997 south wall and eastern junction remain unresolved. In the modern comparison, 66 shortlisted building ways remain on hold and 376 are outside the shortlist.',
+      'La pianta dello stato di fatto mostra un corpo continuo alla fabbrica Junghans. Il passaggio attraverso gli edifici A2–A3 risale al recupero del 1998–2002. Restano da verificare il muro meridionale e il raccordo orientale nel 1997. Nel confronto con la cartografia moderna, 66 elementi edilizi selezionati restano in sospeso e 376 sono fuori dalla selezione.'),
     sources: ['junghans-existing-plan', 'junghans-a2-a3'],
   },
 }
@@ -133,20 +223,6 @@ const candidateIds = [
   ['mase-orthophoto-1994-1998', 'veneto-1999-strip45', 'aerofototeca', 'arpav-ctrn-edifici'], ['arpav-ctrn-edifici', 'lidar', 'aerofototeca'],
 ]
 
-// Published attestations are empty until review records are supplied. Pending
-// material remains visible in every row of the public inventory.
-export const reviewStages = ['research', 'artist', 'editor', 'specialist', 'italian']
-function documentedReview(record) {
-  if (!record) return pendingReview()
-  if (!['passed', 'corrections-required'].includes(record.status) ||
-    ![record.reviewer, record.record].every(field => typeof field === 'string' && field.trim()) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || !Number.isFinite(Date.parse(record.date)) ||
-    new Date(record.date).toISOString().slice(0,10) !== record.date) {
-    throw new Error('A review decision requires its reviewer, date and evidence record')
-  }
-  return record
-}
-const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
 export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
   evidenceEditionIds.map((eraId, index) => {
     const geometry = featureEvidence(eraId, 'ordinary-building')
@@ -154,17 +230,18 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
+      ? [dieciSaviChimney.featureId] : []
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
+    const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
-      ...[...detailed, ...relatedRevisions, ...activeVolumes].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
-    const recorded = reviewRecords[`${areaId}/${eraId}`]
-    const review = Object.fromEntries(reviewStages.map((stage) => [stage, documentedReview(recorded?.[stage])]))
+      ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     return {
       area: name, areaId, eraId, extent, owner: name,
-      status: Object.values(review).every(({ status }) => status === 'passed') ? 'reviewed' : 'open',
-      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes], sourceIds,
+      ...areaReview(areaId, eraId),
+      geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
       candidateSourceIds: [...candidateIds[index],
@@ -173,7 +250,6 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
-      review,
     }
   }))
 

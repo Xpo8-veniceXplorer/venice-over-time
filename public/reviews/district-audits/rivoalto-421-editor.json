@@ -1,0 +1,741 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "status": "passed",
+  "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
+  "date": "2026-11-24",
+  "note": {
+    "en": "421 is a legendary date. The map shows schematic tidal ground around the future Rialto and Olivolo. The channel routes and the fifth-century shoreline are uncertain. About 9.8 km² of terrain changes class between the model’s low and high mean sea-level scenarios. No structures are shown for this date.",
+    "it": "Il 421 è una data leggendaria. La mappa mostra in modo schematico il paesaggio di marea attorno ai futuri siti di Rialto e Olivolo. Il tracciato dei canali e la linea di riva del V secolo restano incerti. Tra lo scenario basso e quello alto del livello medio del mare, circa 9,8 km² di superficie modellata cambiano classe. Per questa data non sono raffigurate strutture."
+  },
+  "reviewedRevision": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "gradeScore": {
+    "storedSlots": 84,
+    "applicable": 70,
+    "notApplicable": 14,
+    "supported": 70,
+    "corrections": 0,
+    "correctionPct": 0,
+    "byAttribute": {
+      "position": {
+        "supported": 14,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "footprint": {
+        "supported": 14,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "height": {
+        "supported": 14,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "roof": {
+        "supported": 0,
+        "corrections": 0,
+        "notApplicable": 14
+      },
+      "appearance": {
+        "supported": 14,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "date": {
+        "supported": 14,
+        "corrections": 0,
+        "notApplicable": 0
+      }
+    }
+  },
+  "terrainScenarioChecksPassed": 42,
+  "sensitiveAreaM2": 9815065.39,
+  "measuredShorelineP90M": null,
+  "findings": [
+    {
+      "id": "421-dorsoduro-flats-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "supplementalSources": [
+        "caFoscari"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Ammerman’s central lagoon records support possible tidal ground near Dorsoduro at broad scale."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local Ca’ Foscari reclamation timbers are later. Neither the cited central records nor the later timbers date this cell."
+        }
+      }
+    },
+    {
+      "id": "421-olivolo-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999",
+        "landscape/fortiOlivolo"
+      ],
+      "supplementalSources": [
+        "forti"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C17 and Forti pp. 88–89 support a wet locality and later archaeological use near present San Pietro di Castello."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Published earliest-level and reported revised chronologies both leave the low island cell, shore and structures in 421 unresolved."
+        }
+      }
+    },
+    {
+      "id": "421-olivolo-channel-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Central cores and Madricardo and Donnici support tidal drainage and buried channels regionally. The drawn Olivolo route is illustrative."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neither survey dates this route, width or depth to 421."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-channel-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Central cores and Madricardo and Donnici support tidal drainage and buried channels regionally. The present crossing is a locator and the drawn course is illustrative."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Neither survey dates this route, width or depth to 421."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-flats-1",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "supplementalSources": [
+        "cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C99 and C17 support a broad tidal setting in the future city centre. The six partition parts inherit that context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local sources leave these cell phases open. Cassiodorus XII.24 belongs to 537–538 and supplies later, unlocated regional context only."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-flats-2",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "supplementalSources": [
+        "cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C99 and C17 support a broad tidal setting in the future city centre. The six partition parts inherit that context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local sources leave these cell phases open. Cassiodorus XII.24 belongs to 537–538 and supplies later, unlocated regional context only."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-flats-3",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "supplementalSources": [
+        "cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C99 and C17 support a broad tidal setting in the future city centre. The six partition parts inherit that context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local sources leave these cell phases open. Cassiodorus XII.24 belongs to 537–538 and supplies later, unlocated regional context only."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-flats-4",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "supplementalSources": [
+        "cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C99 and C17 support a broad tidal setting in the future city centre. The six partition parts inherit that context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local sources leave these cell phases open. Cassiodorus XII.24 belongs to 537–538 and supplies later, unlocated regional context only."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-flats-5",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "supplementalSources": [
+        "cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C99 and C17 support a broad tidal setting in the future city centre. The six partition parts inherit that context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local sources leave these cell phases open. Cassiodorus XII.24 belongs to 537–538 and supplies later, unlocated regional context only."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-flats-6",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "supplementalSources": [
+        "cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "C99 and C17 support a broad tidal setting in the future city centre. The six partition parts inherit that context."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The local sources leave these cell phases open. Cassiodorus XII.24 belongs to 537–538 and supplies later, unlocated regional context only."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-north-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Central cores and relative sea-level research support possible low marsh ground at the scale of the vicinity."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The two authored components lack a dated 421 shape or elevation."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-north-2",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "supplementalSources": [],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Central cores and relative sea-level research support possible low marsh ground at the scale of the vicinity."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The two authored components lack a dated 421 shape or elevation."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-south-1",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "supplementalSources": [
+        "sanMarcoCorrection"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Local San Marco cores and central lagoon research support the broad tidal setting. The future Piazza is a modern locator."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The infill evidence in C17 is largely seventh–eighth century. It leaves both 421 cells unresolved."
+        }
+      }
+    },
+    {
+      "id": "421-rivoalto-south-2",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "supplementalSources": [
+        "sanMarcoCorrection"
+      ],
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Local San Marco cores and central lagoon research support the broad tidal setting. The future Piazza is a modern locator."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No edition-date registered outline or horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured 421 ground or bed at this cell with a surveyed datum tie."
+        },
+        "roof": {
+          "stored": "D",
+          "editor": "NA",
+          "outcome": "not-applicable",
+          "basis": "Terrain and water cells have no roof attribute."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The map palette encodes model classes, with no period finish or colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The infill evidence in C17 is largely seventh–eighth century. It leaves both 421 cells unresolved."
+        }
+      }
+    }
+  ],
+  "sources": {
+    "landscape/cassiodorus": "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm",
+    "landscape/central1999": "https://doi.org/10.1017/S0003598X00088268",
+    "landscape/central2017": "https://doi.org/10.15184/aqy.2017.164",
+    "landscape/fortiOlivolo": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+    "landscape/palaeochannels": "https://doi.org/10.1016/j.ancene.2014.11.001"
+  },
+  "supplementalSources": {
+    "caFoscari": "https://repository.arizona.edu/handle/10150/654830",
+    "cassiodorus": "https://fontesistrie.eu/537_CV3",
+    "forti": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+    "sanMarcoCorrection": "https://doi.org/10.15184/aqy.2020.53"
+  }
+}

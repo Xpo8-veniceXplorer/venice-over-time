@@ -1,0 +1,219 @@
+{
+  "area": "san-marco",
+  "sources": {
+    "epfl-1808-colonne": {
+      "title": "Napoleonic cadastre vector release, Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso & Frédéric Kaplan (EPFL)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. The tracing adapts two reaches of the canal banks from the 1808 vector data.",
+      "rightsIt": "CC BY 4.0. Il tracciato adatta due tratti delle sponde del rio dai dati vettoriali del 1808."
+    },
+    "asve-san-marco-iv": {
+      "title": "Archivio di Stato di Venezia, San Marco IV, ASVE_MA_003231",
+      "url": "https://asve.arianna4.cloud/patrimonio/63a398b6-1f67-4582-81ba-bf042b2e8fa7",
+      "rights": "Archive reproduction. Manifest supplies no reuse licence. ASVe publication clearance for the candidate traces is unresolved."
+    },
+    "tassini-colonne-1872": {
+      "title": "Giuseppe Tassini, Curiosità veneziane (1872), p. 197",
+      "url": "https://archive.org/details/bub_gb_O6jAykzH6-sC/page/n209/mode/1up",
+      "rights": "Historical citation.",
+      "rightsIt": "Citazione storica."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3362772,
+                45.4351133
+              ],
+              [
+                12.3363283,
+                45.4350621
+              ],
+              [
+                12.3364855,
+                45.4350279
+              ],
+              [
+                12.3365711,
+                45.4350257
+              ],
+              [
+                12.3365957,
+                45.4350393
+              ],
+              [
+                12.3366697,
+                45.4350763
+              ],
+              [
+                12.3368341,
+                45.4351611
+              ],
+              [
+                12.3368647,
+                45.4351361
+              ],
+              [
+                12.3368048,
+                45.4351132
+              ],
+              [
+                12.3367063,
+                45.4350414
+              ],
+              [
+                12.3366776,
+                45.43503209999999
+              ],
+              [
+                12.3365718,
+                45.4349959
+              ],
+              [
+                12.3365556,
+                45.4349939
+              ],
+              [
+                12.3363669,
+                45.4350204
+              ],
+              [
+                12.3362661,
+                45.4350602
+              ],
+              [
+                12.3362772,
+                45.4351133
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3376824,
+                45.4355938
+              ],
+              [
+                12.3376042,
+                45.4354819
+              ],
+              [
+                12.3376154,
+                45.4354762
+              ],
+              [
+                12.3376019,
+                45.4354545
+              ],
+              [
+                12.3375659,
+                45.43540809999999
+              ],
+              [
+                12.3375199,
+                45.4353504
+              ],
+              [
+                12.3374716,
+                45.435313
+              ],
+              [
+                12.3374601,
+                45.4353062
+              ],
+              [
+                12.3373659,
+                45.4352602
+              ],
+              [
+                12.337063,
+                45.4352042
+              ],
+              [
+                12.3369275,
+                45.4351553
+              ],
+              [
+                12.3369021,
+                45.4351823
+              ],
+              [
+                12.3370757,
+                45.4352387
+              ],
+              [
+                12.3372718,
+                45.4352642
+              ],
+              [
+                12.3372925,
+                45.4352731
+              ],
+              [
+                12.3373641,
+                45.4353213
+              ],
+              [
+                12.337451,
+                45.4353551
+              ],
+              [
+                12.3375607,
+                45.4354776
+              ],
+              [
+                12.3375742,
+                45.4354755
+              ],
+              [
+                12.3376318,
+                45.4355855
+              ],
+              [
+                12.3376824,
+                45.4355938
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-rio-tera-de-le-colonne-1846",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Rio Terà de le Colonne",
+          "it": "Rio Terà de le Colonne"
+        },
+        "note": {
+          "en": "The Austrian sheet shows a street along the former canal. Giuseppe Tassini reports that the canal was filled in 1837 and that Ponte delle Campane was demolished. The tracing adapts two reaches of the banks mapped in 1808. It leaves a gap between them and both ends are approximate. The street’s surface and level are unknown.",
+          "it": "Il foglio austriaco mostra una strada lungo il tracciato dell’ex rio. Giuseppe Tassini riferisce che il rio fu interrato nel 1837 e che il ponte delle Campane fu demolito. Il tracciato adatta due tratti delle sponde rilevate nel 1808, lasciando un’interruzione fra i due. Le estremità sono approssimative. La pavimentazione e la quota stradale restano sconosciute."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "sourceIds": [
+          "epfl-1808-colonne",
+          "asve-san-marco-iv",
+          "tassini-colonne-1872"
+        ],
+        "geometrySourceIds": [
+          "epfl-1808-colonne"
+        ]
+      }
+    }
+  ]
+}

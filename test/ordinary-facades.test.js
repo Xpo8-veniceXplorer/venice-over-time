@@ -1,0 +1,460 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import { createExpression } from '@maplibre/maplibre-gl-style-spec'
+import maplibregl from 'maplibre-gl'
+import Pbf from 'pbf'
+import { Color, Scene, ShaderLib } from 'three'
+import { cityStyle } from '../src/city-style.js'
+import { fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
+import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
+import { featureCard, traceCard } from '../src/review-reader.js'
+
+globalThis.location ??= new URL('https://example.com')
+
+const { LngLatBounds, MercatorCoordinate } = maplibregl
+const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
+const scale = origin.meterInMercatorCoordinateUnits()
+const nearby = new LngLatBounds([12.3350, 45.4373], [12.3369, 45.4388])
+const gradeC = (value, sourceIds = ['trial-source']) => ({ value, grade: 'C', sourceIds })
+const profiles = { '1500': 'gothic-house', c1729: 'early-modern-house', today: 'modern-house' }
+const appearanceFor = (era) => ({
+  wall: gradeC('lime-plaster'),
+  trim: gradeC('istrian-stone'),
+  roof: gradeC('clay-roof-tile'),
+  colour: gradeC('#c59f76'),
+  facade: gradeC(profiles[era]),
+})
+
+function mapWith(features, zoom = 17) {
+  const listeners = new Map()
+  return {
+    zoom,
+    bounds: nearby,
+    queries: 0,
+    features,
+    listeners,
+    getZoom() { return this.zoom },
+    getBounds() { return this.bounds },
+    getSource(id) { assert.equal(id, 'buildings'); return {} },
+    querySourceFeatures(id, { sourceLayer }) {
+      assert.equal(id, 'buildings')
+      assert.equal(sourceLayer, 'buildings')
+      this.queries++
+      return this.features
+    },
+    on(type, listener) { listeners.set(type, listener) },
+    off(type, listener) {
+      assert.equal(listeners.get(type), listener)
+      listeners.delete(type)
+    },
+    triggerRepaint() {},
+    emit(type, event) { listeners.get(type)?.(event) },
+  }
+}
+
+const west = { x: 35013, y: 23461, z: 16 }
+const east = { ...west, x: west.x + 1 }
+const extent = 4096 * 2 ** west.z
+
+// Fixture coordinates refer to the west tile's grid, including the shared buffer.
+function lngLat(x, y) {
+  return new MercatorCoordinate((west.x * 4096 + x) / extent, (west.y * 4096 + y) / extent).toLngLat().toArray()
+}
+
+function wall(tile, left, right, props = {}, south = 3030, north = 2900) {
+  return {
+    tile,
+    properties: {
+      tier: 'wall', base: 0, height: 9, first: 0, last: 7,
+      building_id: 'osm-trial-house', building_lon: 12.3369, building_lat: 45.438,
+      height_source: 'atlas-modern-massing', ...props,
+    },
+    geometry: {
+      type: 'Polygon',
+      coordinates: [[lngLat(left, north), lngLat(right, north), lngLat(right, south),
+        lngLat(left, south), lngLat(left, north)]],
+    },
+  }
+}
+
+function compile(material) {
+  const shader = { ...ShaderLib.standard, uniforms: {} }
+  material.onBeforeCompile(shader)
+  assert.match(shader.vertexShader, /vFacadePosition = facadePosition;/)
+  assert.match(shader.fragmentShader, /diffuseColor = facadeColour\(diffuseColor\.rgb\);/)
+  assert.match(shader.fragmentShader, /if \(alpha \* detail == 0\.0\) discard;/)
+  assert.equal(material.transparent, true)
+  assert.equal(material.depthWrite, false)
+  return shader.uniforms
+}
+
+function wallLayouts(geometry) {
+  const { position, facadeLayout } = geometry.attributes
+  return Array.from({ length: position.count / 4 }, (_, i) => {
+    const offset = i * 4
+    return {
+      start: [position.getX(offset), position.getY(offset)],
+      end: [position.getX(offset + 1), position.getY(offset + 1)],
+      spacing: facadeLayout.getX(offset),
+      bays: facadeLayout.getZ(offset),
+      entrance: facadeLayout.getW(offset),
+    }
+  }).sort((a, b) => a.start[0] - b.start[0] || a.start[1] - b.start[1] || a.end[0] - b.end[0] || a.end[1] - b.end[1])
+}
+
+test('complete canonical wall edges are rendered once through a buffered tile seam', () => {
+  const left = 4080
+  const right = 4210
+  const clipped = wall(west, left, 4096 + 64)
+  const complete = wall(east, left, right)
+  const reversed = { ...complete, geometry: { ...complete.geometry, coordinates: [complete.geometry.coordinates[0].toReversed()] } }
+  const map = mapWith([clipped, complete, reversed])
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, '1500', origin, scale, appearanceFor)
+  assert.equal(scene.children.length, 1)
+  const { geometry, material } = scene.children[0]
+  assert.equal(geometry.attributes.position.count, 16)
+  assert.equal(geometry.index.count, 24)
+  const expectedLength = (right - left) / extent / scale
+  const { facadePosition, facadeLayout, facadeTrim, position, normal, color } = geometry.attributes
+  const expectedColour = new Color('#c59f76')
+  assert.ok(Math.abs(color.getX(0) - expectedColour.r) < 1e-6)
+
+  const centre = MercatorCoordinate.fromLngLat(lngLat((left + right) / 2, (2900 + 3030) / 2))
+  const centreX = (centre.x - origin.x) / scale
+  const centreY = (origin.y - centre.y) / scale
+  for (let i = 0; i < position.count; i += 4) {
+    assert.ok(Math.abs(facadePosition.getX(i + 1) - facadePosition.getX(i) - expectedLength) < 1e-5)
+    assert.equal(facadePosition.getY(i + 2), 9)
+    assert.equal(facadeLayout.getY(i), 3)
+    assert.equal(facadeTrim.getX(i), 1)
+    const edgeX = (position.getX(i) + position.getX(i + 1)) / 2 - centreX
+    const edgeY = (position.getY(i) + position.getY(i + 1)) / 2 - centreY
+    assert.ok(normal.getX(i) * edgeX + normal.getY(i) * edgeY > 0)
+  }
+  const uniforms = compile(material)
+  assert.ok(uniforms.facadePeriod.value.z > 0)
+  assert.ok(uniforms.facadeStone.value.equals(new Color(periodMaterials['istrian-stone'].baseColor)))
+  const snapshot = wallLayouts(geometry)
+  assert.equal(snapshot.filter(wall => wall.entrance).length, 1)
+  dispose()
+
+  map.features = [reversed, complete, clipped]
+  const rebuilt = attachOrdinaryFacades(map, scene, '1500', origin, scale, appearanceFor)
+  assert.deepEqual(wallLayouts(scene.children[0].geometry), snapshot)
+  rebuilt()
+})
+
+test('dated footprints leave party and courtyard walls blank and limit alley frontage', () => {
+  const house = wall(west, 2660, 2910, {}, 3050)
+  house.geometry.coordinates.push(wall(west, 2720, 2760, {}, 3010, 2950).geometry.coordinates[0].toReversed())
+  const party = wall(west, 2580, 2660, { building_id: 'party' }, 3050)
+  const acrossAlley = wall(west, 2932, 2990, { building_id: 'alley' }, 3050)
+  const later = wall(west, 2660, 2910, { building_id: 'later', first: 7 }, 2900, 2850)
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(mapWith([house, party, acrossAlley, later]), scene, '1500', origin, scale, appearanceFor)
+  const walls = wallLayouts(scene.children[0].geometry)
+  assert.equal(walls.length, 3)
+  const [alley] = walls.filter(({ start, end }) => start[0] === end[0])
+  const eastEdge = MercatorCoordinate.fromLngLat(lngLat(2910, 2900))
+  assert.ok(Math.abs(alley.start[0] - (eastEdge.x - origin.x) / scale) < 1e-4)
+  assert.equal(alley.bays, 2)
+  assert.equal(alley.entrance, 0)
+  const broad = walls.filter(({ start, end }) => start[1] === end[1])
+  assert.equal(broad.length, 2)
+  assert.ok(broad.every(({ bays, spacing }) => bays === 3 && spacing > 2.5))
+  assert.equal(broad.filter(({ entrance }) => entrance).length, 1)
+  dispose()
+})
+
+test('zoom, loaded tiles, edition, category, and evidence control attachment and disposal', () => {
+  const map = mapWith([], 16)
+  const scene = new Scene()
+  const eligible = wall(west, 2830, 2950)
+  const other = (id, props = {}) => wall(west, 2550, 2650, { building_id: id, ...props })
+  const asked = new Set()
+  const appearance = (era, buildingId) => {
+    asked.add(buildingId)
+    const record = appearanceFor(era)
+    if (buildingId === 'osm-none') record.facade.value = 'none'
+    if (buildingId === 'osm-documented') record.facade.grade = 'B'
+    if (buildingId === 'osm-unsourced') record.facade.sourceIds = []
+    return record
+  }
+
+  const unsupported = attachOrdinaryFacades(map, scene, 'c1346', origin, scale, appearance)
+  assert.equal(map.listeners.size, 0)
+  unsupported()
+  const dispose = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, appearance)
+  assert.equal(map.queries, 0)
+  map.zoom = 16.75
+  map.emit('zoom')
+  assert.equal(map.queries, 0)
+  map.zoom = 16.76
+  map.emit('zoom')
+  assert.equal(scene.children.length, 0)
+  map.features = [
+    { ...eligible, tile: { ...west, z: 15 } }, eligible,
+    other('osm-later', { first: 7 }), other('osm-roof', { tier: 'roof' }),
+    other('osm-19269730-cb867f47dd06c397'), other('atlas-transport-1'),
+    other('osm-retired', { last: 0 }), other('osm-outside-trial', { building_lon: 12.33 }),
+    other('osm-none'), other('osm-documented'), other('osm-unsourced'),
+  ]
+  map.emit('sourcedata', { sourceId: 'roads', isSourceLoaded: true })
+  assert.equal(scene.children.length, 0)
+  map.emit('sourcedata', { sourceId: 'buildings', isSourceLoaded: true })
+
+  const [mesh] = scene.children
+  assert.equal(mesh.geometry.attributes.position.count, 16)
+  const uniforms = compile(mesh.material)
+  assert.equal(uniforms.facadePeriod.value.z, 0)
+  assert.ok(uniforms.facadeFade.value > 0 && uniforms.facadeFade.value < 0.001)
+  assert.deepEqual(asked, new Set(['osm-trial-house', 'osm-none', 'osm-documented', 'osm-unsourced']))
+  map.emit('moveend')
+  assert.equal(scene.children[0], mesh)
+
+  let geometryDisposals = 0
+  let materialDisposals = 0
+  mesh.geometry.addEventListener('dispose', () => geometryDisposals++)
+  mesh.material.addEventListener('dispose', () => materialDisposals++)
+  const queries = map.queries
+  const strengths = [16.99, 17.01, 17.20, 17.65, 18].map(zoom => {
+    map.zoom = zoom
+    map.emit('zoom')
+    assert.equal(scene.children[0], mesh)
+    return uniforms.facadeFade.value
+  })
+  const [before, after, halfway, full, close] = strengths
+  assert.ok(before > 0 && after > before && after - before < 0.04)
+  assert.ok(Math.abs(halfway - 0.5) < 1e-6)
+  assert.equal(full, 1)
+  assert.equal(close, 1)
+  assert.equal(map.queries, queries)
+  map.zoom = 16.75
+  map.emit('zoom')
+  assert.equal(uniforms.facadeFade.value, 0)
+  assert.equal(scene.children.length, 0)
+  assert.equal(geometryDisposals, 1)
+  assert.equal(materialDisposals, 0)
+  map.zoom = 17
+  map.emit('zoom')
+  assert.equal(scene.children.length, 1)
+  scene.children[0].geometry.addEventListener('dispose', () => geometryDisposals++)
+  dispose()
+  assert.equal(scene.children.length, 0)
+  assert.equal(map.listeners.size, 0)
+  assert.equal(geometryDisposals, 2)
+  assert.equal(materialDisposals, 1)
+})
+
+function buildingTile(tile) {
+  const { x, y, z } = tile
+  const path = new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)
+  const layer = new VectorTile(new Pbf(readFileSync(path))).layers.buildings
+  return Array.from({ length: layer.length }, (_, i) => ({
+    ...layer.feature(i).toGeoJSON(x, y, z), tile,
+  }))
+}
+
+test('the shipped Giudecca walls draw one documented edge and two inferred ranges in Today', () => {
+  const tile = { x: 35010, y: 23464, z: 16 }
+  const features = [buildingTile(tile), buildingTile({ ...tile, x: tile.x - 1 })].flat()
+  const map = mapWith(features, 16.5)
+  map.bounds = new LngLatBounds([12.3152, 45.4265], [12.3172, 45.4285])
+  assert.deepEqual([...new Set(features.filter(f => giudeccaFacadeWall(f.properties))
+    .map(f => f.properties.building_id))].sort(), [
+    fregnanWallId, 'osm-490573610-5e96c721866bda42', 'osm-490573610-cb093ed2024a5ba9',
+  ])
+  const scene = new Scene()
+  const remove = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 0)
+  assert.equal(map.queries, 0)
+  map.zoom = 18
+  map.emit('zoom')
+  assert.equal(map.queries, 1)
+  assert.equal(scene.children.length, 1)
+  const [{ geometry, material }] = scene.children
+  const walls = wallLayouts(geometry)
+  assert.equal(walls.filter(wall => wall.entrance === 2).length, 1)
+  assert.ok(walls.some(wall => wall.entrance === 0 && wall.bays > 4))
+  assert.ok(walls.every(wall => [0, 2].includes(wall.entrance)))
+  assert.equal(compile(material).facadeFade.value, 1)
+  assert.equal(material.customProgramCacheKey(), 'giudecca-facades')
+  map.zoom = 16.5
+  map.emit('zoom')
+  assert.equal(scene.children.length, 0)
+  remove()
+  map.zoom = 18
+  const remove1997 = attachOrdinaryFacades(map, scene, '1997', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 0)
+  assert.equal(map.queries, 1)
+  remove1997()
+})
+
+test('Giudecca evidence is bilingual and scoped to the supported dated wall or trace', () => {
+  const features = buildingTile({ x: 35010, y: 23464, z: 16 })
+  const wall = features.find(({ properties: p }) => p.building_id === fregnanWallId && giudeccaFacadeWall(p))
+  const estate = features.find(({ properties: p }) => p.building_id === 'osm-490573610-5e96c721866bda42' && giudeccaFacadeWall(p))
+  const trace = {
+    id: 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', label: { en: 'Southwest range', it: 'Corpo sud-occidentale' },
+    note: { en: 'Project trace', it: 'Tracciato del progetto' }, grades: {}, sourceIds: [],
+  }
+  for (const [locale, material, facade, roof, colour] of [
+    ['en', 'Prefabricated reinforced concrete', 'Sacca Fisola estate housing', 'Roof material', 'Wall colour'],
+    ['it', 'Calcestruzzo armato prefabbricato', 'Edilizia residenziale di Sacca Fisola', 'Materiale della copertura', 'Colore dei muri'],
+  ]) {
+    const actual = featureCard('today', 'ordinary-building', locale, wall.properties)
+    const housing = featureCard('today', 'ordinary-building', locale, estate.properties)
+    const historic = traceCard('1997', trace, {}, locale)
+    assert.ok(actual.includes(material) && historic.includes(material))
+    assert.match(actual, /NP069743/)
+    assert.match(historic, /NP071805/)
+    assert.ok(housing.includes(facade))
+    assert.match(housing, /\?p=42565/)
+    for (const html of [actual, historic, housing]) assert.ok(!html.includes(roof) && !html.includes(colour))
+    assert.doesNotMatch(traceCard('1913', trace, {}, locale), /NP069743/)
+  }
+  for (const mismatch of [
+    { building_id: 'osm-20804210-7fffe6c949b2c3d5' }, // held Lot 2 envelope
+    { building_id: 'ctrn-2826089-50b43dfb8db4f620' }, // raised canal range
+    { building_id: 'osm-20804210-f6726d0537930a01' }, // Stucky
+    { building_id: 'osm-20804210-9012c7bd7c0d2a73' }, // Junghans
+    { building_id: 'il-redentore' }, { tier: 'roof' }, { base: 3.41 },
+    { last: 6 }, { first: 8 }, { height: 28 },
+  ]) assert.equal(giudeccaFacadeWall({ ...wall.properties, ...mismatch }), undefined)
+})
+
+test('the shipped Rialto tile supplies distinct ordinary walls and profiles for the trial editions', () => {
+  const features = buildingTile(west)
+  const counts = new Map()
+  const periods = new Map()
+  for (const era of Object.keys(profiles)) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(mapWith(features, 17.5), scene, era, origin, scale, periodAppearance)
+    assert.equal(scene.children.length, 1)
+    const [{ geometry, material }] = scene.children
+    counts.set(era, geometry.index.count)
+    periods.set(era, compile(material).facadePeriod.value.toArray())
+    const walls = wallLayouts(geometry)
+    assert.ok(walls.filter(({ entrance }) => entrance).length > 10)
+    assert.ok(walls.length > 100)
+    assert.ok(walls.every(({ bays }) => bays <= (era === '1500' ? 3 : 4)))
+    dispose()
+  }
+  assert.notEqual(counts.get('1500'), counts.get('today'))
+  assert.notDeepEqual(periods.get('1500'), periods.get('c1729'))
+  assert.notDeepEqual(periods.get('c1729'), periods.get('today'))
+})
+
+
+function cityWallPaint(era, options) {
+  return cityStyle(era, options).layers.find(({ id }) => id === 'city-buildings').paint['fill-extrusion-color']
+}
+
+function paintFor(era, options) {
+  const expression = createExpression(cityWallPaint(era, options))
+  assert.equal(expression.result, 'success')
+  return (properties, zoom) => expression.value.evaluate({ zoom }, { type: 3, properties })
+}
+
+function featureFor(features, id, edition, tier = 'wall') {
+  const feature = features.find(({ properties: p }) =>
+    p.building_id === id && p.tier === tier && p.first <= edition && p.last >= edition)
+  assert.ok(feature, id)
+  return feature
+}
+
+test('Rialto wall finishes match the close shader, extrusion and bilingual evidence card', () => {
+  const features = buildingTile(west)
+  const eastLanding = 'osm-1388022190-dc6844bdc5aecf3c'
+  const marketBank = 'osm-18041640-ad1ed85fce4e8716'
+  for (const [era, edition, reference, samples] of [
+    ['1500', 0, 'gallerieaccademia.it/opera/miracolo-della-reliquia', [
+      [eastLanding, '#ddd0b3', 'Lime plaster', 'Intonaco a calce'],
+      ['osm-4494298920-31d0cd4733efcb23', '#ab6354', 'Regalzier', 'Regalzier'],
+    ]],
+    ['c1729', 1, 'philamuseum.org/objects/103599', [
+      [eastLanding, '#ded7c8', 'Lime plaster', 'Intonaco a calce'],
+      [marketBank, '#ba8e6d', 'Lime plaster', 'Intonaco a calce'],
+    ]],
+    ['today', 7, 'Ponte_di_Rialto_Venice_1.jpg', [
+      [eastLanding, '#e1dacb', 'Lime plaster', 'Intonaco a calce'],
+      ['ctrn-2847706-b8a06ac0a8b1d60b', '#b56a51', 'Lime plaster', 'Intonaco a calce'],
+    ]],
+  ]) {
+    const paint = paintFor(era)
+    for (const [id, hex, materialEn, materialIt] of samples) {
+      const feature = featureFor(features, id, edition)
+      const { properties } = feature
+      assert.equal(paint(properties, 15.5), hex, id)
+      assert.equal(paint(properties, 17.5), hex, id)
+
+      const scene = new Scene()
+      const dispose = attachOrdinaryFacades(mapWith([feature], 17.5), scene, era, origin, scale, periodAppearance)
+      assert.equal(scene.children.length, 1, id)
+      const attribute = scene.children[0].geometry.attributes.color
+      const expected = new Color(hex).toArray().map(Math.fround)
+      for (let vertex = 0; vertex < attribute.count; vertex++) {
+        assert.deepEqual([attribute.getX(vertex), attribute.getY(vertex), attribute.getZ(vertex)], expected, id)
+      }
+      dispose()
+
+      const english = featureCard(era, 'ordinary-building', 'en', properties)
+      const italian = featureCard(era, 'ordinary-building', 'it', properties)
+      assert.ok(english.includes(`${materialEn} · C · Inferred`))
+      assert.ok(italian.includes(`${materialIt} · C · Inferito`))
+      assert.match(english, /Illustrative finish inferred from frontage types around Rialto/)
+      assert.match(italian, /Finitura indicativa dedotta dai tipi di facciata attorno a Rialto/)
+      assert.ok(english.includes(`style="background:${hex}"`))
+      assert.ok(italian.includes(`style="background:${hex}"`))
+      assert.ok(english.includes(reference))
+      assert.ok(italian.includes(reference))
+      const study = era === 'today' ? 'comune.venezia.it' : materialEn === 'Regalzier' ? 'air.iuav.it' : 'ilprato.com'
+      assert.ok(english.includes(study))
+      assert.ok(italian.includes(study))
+    }
+  }
+})
+
+test('a real footprint keeps its finish across buffered tile fragments and lower-zoom tiles', () => {
+  const id = 'osm-20658890-f098128518a0a95e'
+  const tiles = [west, { ...west, y: west.y + 1 }, { x: 17506, y: 11730, z: 15 }]
+  const parts = tiles.map(tile => featureFor(buildingTile(tile), id, 0))
+  assert.notDeepEqual(parts[0].geometry, parts[1].geometry)
+  const paint = paintFor('1500')
+  for (const { properties, tile } of parts) {
+    assert.equal(periodAppearance('1500', id, properties).colour.value, '#c38b7c')
+    assert.equal(paint(properties, tile.z), '#c38b7c')
+  }
+})
+
+test('the finish trial skips named non-house forms, roofs, outside walls and other editions', () => {
+  const features = buildingTile(west)
+  const outside = featureFor(features, 'osm-20223010-34168c03afb53da1', 0)
+  const sanBartolomeo = featureFor(features, 'osm-1388006700-23c82af9fe860342', 0)
+  const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7)
+  const rialtoFerry = featureFor(features, 'osm-1388002230-18500f85a49267fe', 7)
+  const eastLanding = 'osm-1388022190-dc6844bdc5aecf3c'
+  const roof = featureFor(features, eastLanding, 0, 'roof')
+  const ordinary = featureFor(features, eastLanding, 0)
+
+  for (const [era, { properties }] of [
+    ['1500', outside], ['1500', sanBartolomeo], ['1500', roof], ['1500', camerlenghi],
+    ['today', camerlenghi], ['today', rialtoFerry], ['1846', ordinary], ['1997', ordinary],
+  ]) {
+    assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
+    assert.equal(paintFor(era)(properties, 17.5), periodAppearance(era).colour.value)
+  }
+  for (const [era, feature] of [['1500', sanBartolomeo], ['today', camerlenghi], ['today', rialtoFerry]]) {
+    const scene = new Scene()
+    const remove = attachOrdinaryFacades(mapWith([feature], 18), scene, era, origin, scale, periodAppearance)
+    assert.equal(scene.children.length, 0)
+    assert.doesNotMatch(featureCard(era, 'ordinary-building', 'en', feature.properties), /data-appearance-evidence/)
+    remove()
+  }
+  assert.notEqual(paintFor('1500', { grade: 'appearance' })(ordinary.properties, 17.5), '#ddd0b3')
+  assert.equal(periodAppearance('1500', 'ponte-di-rialto', ordinary.properties).colour.grade, 'B')
+})

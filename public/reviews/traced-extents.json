@@ -2,12 +2,12 @@
   "crs": "EPSG:32633",
   "productionAreasSHA256": "e930b456f13b40349503cd4f9df4489758c04fde663f2159c3e30e46d0880ea5",
   "geometrySHA256": {
-    "cannaregio.geojson": "db7b77d2d3be7656b45a8f2e625c6f94f2147c454110070bbe9b13148f878976",
-    "castello.geojson": "91cfb7279ca4368e874723946e80e9fecf71dbce40ba69f7a18cf4b73f8a86c5",
-    "dorsoduro.geojson": "7c87ca9339fe68f0abf3951dfcbd14b374a4c53b9d733474ec72806c39dc20aa",
-    "giudecca.geojson": "74ee27562e18e5bdaca89ad41dc4387fcae6ca3b341bfe984435d734f3cfc073",
-    "san-marco.geojson": "9185109af456b74034a0acfdff1a1c57190e71cbfcfc21b17db5c36be9652f93",
-    "san-polo.geojson": "fc250daa81876f9b74bf532777d8eb776903ef7cd3520b225de85969027f0b70",
+    "cannaregio.geojson": "3f3dfedda63f7865ca208ee9ad72d32e02a4cd2956b851cc3db619095232064d",
+    "castello.geojson": "3422a915aa30d6db7972d5dec754e9fc5b41634d4ab2ab8ba424a26ec935c70d",
+    "dorsoduro.geojson": "12976a0617dee881b8b3f21e035ae0b8c7c09f748724c689561b7f330f8d6832",
+    "giudecca.geojson": "2f04bddfa434a71f5581deded38b7311813fc1c23bb00b96f8736b34f6a15085",
+    "san-marco.geojson": "ac7f48b3f909ec2fe9cf334e82d4d8441f7db24213d1f251a35c7ce36aec8571",
+    "san-polo.geojson": "ab9912e5ad15b1a430cc6a8d49f934b34d5c4c8f4186f83d2380724eaf2fb4c5",
     "santa-croce.geojson": "35de45304152a8516d8fc8a04ad030981aba0031ae5608192ff8c04b252c112e"
   },
   "rows": [
@@ -38,13 +38,13 @@
     {
       "area": "cannaregio",
       "edition": "1846",
-      "candidates": 3,
+      "candidates": 5,
       "buildingCandidates": 0,
       "blockCandidates": 0,
-      "tracedM2": 72144,
+      "tracedM2": 75608,
       "modernAreaM2": 1424123,
-      "tracedInsideModernAreaM2": 70047,
-      "modernAreaWithoutTracingsM2": 1354076,
+      "tracedInsideModernAreaM2": 73511,
+      "modernAreaWithoutTracingsM2": 1350612,
       "tracedOutsideModernAreaM2": 2097
     },
     {
@@ -134,14 +134,14 @@
     {
       "area": "castello",
       "edition": "1846",
-      "candidates": 5,
+      "candidates": 10,
       "buildingCandidates": 0,
       "blockCandidates": 0,
-      "tracedM2": 200732,
+      "tracedM2": 971545,
       "modernAreaM2": 1808082,
-      "tracedInsideModernAreaM2": 187536,
-      "modernAreaWithoutTracingsM2": 1620546,
-      "tracedOutsideModernAreaM2": 13196
+      "tracedInsideModernAreaM2": 613025,
+      "modernAreaWithoutTracingsM2": 1195057,
+      "tracedOutsideModernAreaM2": 358520
     },
     {
       "area": "castello",
@@ -170,14 +170,14 @@
     {
       "area": "castello",
       "edition": "1913",
-      "candidates": 8,
+      "candidates": 12,
       "buildingCandidates": 0,
       "blockCandidates": 0,
-      "tracedM2": 333790,
+      "tracedM2": 432916,
       "modernAreaM2": 1808082,
-      "tracedInsideModernAreaM2": 329372,
-      "modernAreaWithoutTracingsM2": 1478710,
-      "tracedOutsideModernAreaM2": 4418
+      "tracedInsideModernAreaM2": 418100,
+      "modernAreaWithoutTracingsM2": 1389983,
+      "tracedOutsideModernAreaM2": 14816
     },
     {
       "area": "castello",
@@ -278,14 +278,14 @@
     {
       "area": "dorsoduro",
       "edition": "1997",
-      "candidates": 7,
-      "buildingCandidates": 6,
+      "candidates": 11,
+      "buildingCandidates": 9,
       "blockCandidates": 0,
-      "tracedM2": 186527,
+      "tracedM2": 196783,
       "modernAreaM2": 970944,
-      "tracedInsideModernAreaM2": 182436,
-      "modernAreaWithoutTracingsM2": 788507,
-      "tracedOutsideModernAreaM2": 4091
+      "tracedInsideModernAreaM2": 183101,
+      "modernAreaWithoutTracingsM2": 787843,
+      "tracedOutsideModernAreaM2": 13682
     },
     {
       "area": "dorsoduro",
@@ -302,13 +302,13 @@
     {
       "area": "san-marco",
       "edition": "1500",
-      "candidates": 2,
+      "candidates": 9,
       "buildingCandidates": 1,
       "blockCandidates": 0,
-      "tracedM2": 2318,
+      "tracedM2": 26520,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 1894,
-      "modernAreaWithoutTracingsM2": 637064,
+      "tracedInsideModernAreaM2": 26097,
+      "modernAreaWithoutTracingsM2": 612862,
       "tracedOutsideModernAreaM2": 423
     },
     {
@@ -326,13 +326,13 @@
     {
       "area": "san-marco",
       "edition": "1846",
-      "candidates": 9,
+      "candidates": 10,
       "buildingCandidates": 2,
       "blockCandidates": 1,
-      "tracedM2": 138675,
+      "tracedM2": 139149,
       "modernAreaM2": 638959,
-      "tracedInsideModernAreaM2": 105214,
-      "modernAreaWithoutTracingsM2": 533745,
+      "tracedInsideModernAreaM2": 105687,
+      "modernAreaWithoutTracingsM2": 533271,
       "tracedOutsideModernAreaM2": 33462
     },
     {
@@ -422,13 +422,13 @@
     {
       "area": "san-polo",
       "edition": "1846",
-      "candidates": 9,
-      "buildingCandidates": 6,
+      "candidates": 14,
+      "buildingCandidates": 10,
       "blockCandidates": 0,
-      "tracedM2": 14554,
+      "tracedM2": 15012,
       "modernAreaM2": 342007,
-      "tracedInsideModernAreaM2": 14554,
-      "modernAreaWithoutTracingsM2": 327453,
+      "tracedInsideModernAreaM2": 15012,
+      "modernAreaWithoutTracingsM2": 326995,
       "tracedOutsideModernAreaM2": 0
     },
     {
@@ -614,13 +614,13 @@
     {
       "area": "giudecca",
       "edition": "1846",
-      "candidates": 3,
+      "candidates": 4,
       "buildingCandidates": 0,
       "blockCandidates": 1,
-      "tracedM2": 58616,
+      "tracedM2": 62180,
       "modernAreaM2": 864650,
-      "tracedInsideModernAreaM2": 56968,
-      "modernAreaWithoutTracingsM2": 807682,
+      "tracedInsideModernAreaM2": 60532,
+      "modernAreaWithoutTracingsM2": 804118,
       "tracedOutsideModernAreaM2": 1648
     },
     {
@@ -638,14 +638,14 @@
     {
       "area": "giudecca",
       "edition": "c1886",
-      "candidates": 4,
+      "candidates": 5,
       "buildingCandidates": 0,
-      "blockCandidates": 0,
-      "tracedM2": 152410,
+      "blockCandidates": 1,
+      "tracedM2": 152759,
       "modernAreaM2": 864650,
-      "tracedInsideModernAreaM2": 140839,
-      "modernAreaWithoutTracingsM2": 723811,
-      "tracedOutsideModernAreaM2": 11571
+      "tracedInsideModernAreaM2": 141148,
+      "modernAreaWithoutTracingsM2": 723502,
+      "tracedOutsideModernAreaM2": 11611
     },
     {
       "area": "giudecca",
@@ -674,13 +674,13 @@
     {
       "area": "giudecca",
       "edition": "today",
-      "candidates": 9,
-      "buildingCandidates": 8,
+      "candidates": 11,
+      "buildingCandidates": 10,
       "blockCandidates": 0,
-      "tracedM2": 171198,
+      "tracedM2": 171614,
       "modernAreaM2": 864650,
-      "tracedInsideModernAreaM2": 171041,
-      "modernAreaWithoutTracingsM2": 693610,
+      "tracedInsideModernAreaM2": 171456,
+      "modernAreaWithoutTracingsM2": 693194,
       "tracedOutsideModernAreaM2": 158
     }
   ]

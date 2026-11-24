@@ -1,13 +1,14 @@
 import maplibregl from 'maplibre-gl'
 import {
-  BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
+  BufferAttribute, BufferGeometry, Color, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, DoubleSide,
 } from 'three'
+import { appearanceFor, periodMaterials } from './period-materials.js'
 import { evidenceEditionIds } from './city-evidence.js'
 import { releasePath } from './release-path.js'
+import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
-const roofTones = ['#b78360', '#ad7657', '#c1906a', '#b3805b', '#bd865f', '#c49671'].map(hex => new Color(hex))
 
 /** @typedef {[string, number, number, number, number, number, number]} Chunk */
 /** @typedef {[number, number, number, number[], number[]]} RoofBatch */
@@ -49,9 +50,10 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const positions = []
   const colors = []
   const ridges = []
-  for (const [first, last, tone, vertices, lines] of batches) {
+  const roof = appearanceFor(evidenceEditionIds[edition]).roof.value
+  const color = new Color(periodMaterials[roof].baseColor)
+  for (const [first, last, , vertices, lines] of batches) {
     if (edition < first || edition > last) continue
-    const color = roofTones[tone]
     for (let i = 0; i < vertices.length; i += 9) {
       const ax = vertices[i + 3] - vertices[i]
       const ay = vertices[i + 4] - vertices[i + 1]
@@ -64,11 +66,8 @@ export function roofscapeBuffers(batches, edition, quantization) {
       const nz = ax * by - ay * bx
       const norm = Math.hypot(nx, ny, nz)
       if (!norm) continue
-      // Slopes facing the northwest key are left lighter, and fascia is ink-dark.
-      const facing = (-0.66 * nx + 0.53 * ny) / norm
-      const shadow = nz === 0 ? 0.55 : 0.79 + 0.40 * facing
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)
-      for (let j = 0; j < 3; j++) colors.push(color.r * shadow, color.g * shadow, color.b * shadow)
+      for (let j = 0; j < 3; j++) colors.push(color.r, color.g, color.b)
     }
     for (const coordinate of lines) ridges.push(coordinate / quantization)
   }
@@ -93,7 +92,7 @@ function chunkGroup(buffers, material, lineMaterial) {
 }
 
 /**
- * Add ordinary pitched roofs to the existing engraved Three scene.
+ * Add ordinary pitched roofs to the lit Three scene.
  * @param {import('maplibre-gl').Map} map
  * @param {import('three').Scene} scene
  * @param {string} eraId
@@ -106,13 +105,25 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
   const edition = evidenceEditionIds.indexOf(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
   engrave?.(material)
-  const ridgeMaterial = new LineBasicMaterial({ color: '#624632', opacity: 0.62, transparent: true })
+  const roofFinish = periodMaterials[appearanceFor(eraId).roof.value]
+  const ridgeMaterial = new LineBasicMaterial({ color: roofFinish.baseColor, opacity: 0.45, transparent: true })
   /** @type {Map<string, Group>} */
   const mounted = new Map()
   let sequence = 0
+  const coppi = !engrave && hasRialtoCoppi(eraId) ? rialtoCoppiMaterial(material) : undefined
+  /** @type {Mesh | undefined} */
+  let coppiSurface
+
+  function updateCoppiZoom() {
+    if (!coppiSurface || !coppi) return
+    const progress = Math.min(1, Math.max(0, (map.getZoom() - 16.85) / 0.70))
+    coppi.fade.value = progress * progress * (3 - 2 * progress)
+    coppiSurface.material = progress ? coppi.material : material
+  }
 
   function detachChunk(id, group) {
     for (const part of group.children) {
+      if (part === coppiSurface) coppiSurface = undefined
       if (part instanceof Mesh || part instanceof LineSegments) part.geometry.dispose()
     }
     scene.remove(group)
@@ -172,16 +183,31 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       group.position.set(x * ratio + dx, y * ratio + dy, 0)
       mounted.set(id, group)
       scene.add(group)
+      const surface = group.children[0]
+      if (coppi && id === rialtoCoppiChunk && surface instanceof Mesh) {
+        const positions = /** @type {Float32Array} */ (surface.geometry.getAttribute('position').array)
+        const coordinates = rialtoCoppiCoordinates(positions, data, eraId, edition, index.quantization)
+        if (coordinates) {
+          surface.geometry.setAttribute('coppi', new BufferAttribute(coordinates, 3))
+          coppiSurface = surface
+          updateCoppiZoom()
+        }
+      }
       map.triggerRepaint()
     }))
     if (current === sequence) onBusy?.(false)
   }
 
   map.on('moveend', update)
+  if (coppi) map.on('zoom', updateCoppiZoom)
   update()
   return () => {
     sequence++
     map.off('moveend', update)
+    if (coppi) {
+      map.off('zoom', updateCoppiZoom)
+      coppi.material.dispose()
+    }
     for (const [id, group] of mounted) detachChunk(id, group)
     material.dispose()
     ridgeMaterial.dispose()

@@ -1,9 +1,22 @@
+import { areaReview } from './area-review.js'
+import { copy } from './copy.js'
+
 const bi = (en, it) => ({ en, it })
 const citation = (en, it, url) => ({ title: bi(en, it), url })
 const sources = {
   legend: citation('Treccani · The foundation tradition', 'Treccani · La tradizione della fondazione', 'https://www.treccani.it/enciclopedia/le-rappresentazioni-della-comunita_(Storia-di-Venezia)/'),
   daCanal: citation('Martino da Canal · Les Estoires de Venise · Polidori, p. 274', 'Martino da Canal · Les Estoires de Venise · Polidori, p. 274', 'https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up'),
   dondi: citation('Treccani · Jacopo Dondi’s account', 'Treccani · Il racconto di Jacopo Dondi', 'https://www.treccani.it/enciclopedia/iacopo-dondi-dall-orologio_(Dizionario-Biografico)/'),
+  annals: {
+    ...citation('Simonsfeld · Venetian annals', 'Simonsfeld · Annali veneziani', 'https://www.dmgh.de/mgh_ss_14/index.htm#page/1/mode/1up'),
+    note: bi('The Metz Annales Veneti and the Annales Venetici breves are reported as earlier witnesses to the tradition. Which account came first remains open. A fifth-century witness has yet to be established.',
+      'Gli Annales Veneti di Metz e gli Annales Venetici breves sono segnalati come attestazioni precedenti della tradizione. Resta da stabilire quale racconto sia il più antico. Manca un’attestazione accertata del V secolo.'),
+  },
+  sanGiacomo: {
+    ...citation('Veneziamuseo · Marin Sanudo and the reported 1152 testament', 'Veneziamuseo · Marin Sanudo e la menzione del testamento del 1152', 'https://www.veneziamuseo.it/terra/San_Polo/Zuane/zuane_cie_giacometo.htm'),
+    note: bi('Marin Sanudo, Diarii, vol. 17, col. 461, January 1514. The same account cites Piero Zusto’s testament of 1152, which names Enrico Navigaioso as parish priest of San Giovanni and San Giacomo at Rialto. The primary testament record awaits verification. Its reported reference concerns the parish. The dates of construction and consecration remain open.',
+      'Marin Sanudo, Diarii, vol. 17, col. 461, gennaio 1514. La stessa fonte cita il testamento di Piero Zusto del 1152, che nomina Enrico Navigaioso come parroco di San Giovanni e San Giacomo a Rialto. Il documento originale è ancora da verificare. La menzione riportata riguarda la parrocchia. Le date di costruzione e consacrazione restano incerte.'),
+  },
   altinum: citation('Ninfo et al. · Aerial survey of Altinum', 'Ninfo et al. · Rilievo aereo di Altino', 'https://doi.org/10.1126/science.1174206'),
   cassiodorus: citation('Cassiodorus · Variae XII.24', 'Cassiodoro · Variae XII.24', 'https://fontesistrie.eu/537_CV3'),
   foscari: citation('Meadows et al. · Early medieval structures at Ca’ Foscari', 'Meadows et al. · Strutture altomedievali a Ca’ Foscari', 'https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D'),
@@ -29,9 +42,9 @@ const editionData = [
   {
     id: '421', year: 421, label: bi('421 · legendary', '421 · data leggendaria'),
     title: bi('The lagoon before Venice', 'La laguna prima di Venezia'), source: sources.legend,
-    depiction: bi('The scene depicts Altinum, working sites in the northern lagoon and tidal ground at Rialto in the early fifth century. The foundation passage in Martino da Canal’s 13th-century chronicle gives only the year 421. Jacopo Dondi’s 14th-century account attributes the founding to three Paduan consuls at Rialto on 25 March 421. A later tradition names San Giacomo di Rialto as the first church. The earliest certain reference to the church dates to 1152.',
-      'La scena mostra Altino, i siti di lavoro nella laguna settentrionale e i terreni soggetti alle maree a Rialto all’inizio del V secolo. Nel passo sulla fondazione della sua cronaca duecentesca, Martino da Canal indica soltanto l’anno 421. Nel Trecento Jacopo Dondi attribuisce la fondazione a tre consoli padovani a Rialto il 25 marzo 421. Una tradizione successiva indica San Giacomo di Rialto come prima chiesa. La prima attestazione certa della chiesa risale al 1152.'),
-    accuracy: noPicture, citations: [sources.legend, sources.daCanal, sources.dondi, sources.altinum, sources.coast, sources.palaeogeography],
+    depiction: bi(copy.en.early.legendNote, copy.it.early.legendNote),
+    accuracy: noPicture, citations: [sources.legend, sources.daCanal, sources.dondi, sources.annals, sources.sanGiacomo,
+      sources.altinum, sources.coast, sources.palaeogeography],
   },
   {
     id: 'c540', year: 540, label: bi('c. 540', '540 circa'),
@@ -105,13 +118,14 @@ const observation = (year, title, text, source) => ({ year, title, text, source:
 /** @param {[number, number]} coordinate @param {'site' | 'edge' | 'locator'} type @param {'C' | 'D'} positionGrade */
 function place(id, name, aliases, area, coordinate, coordinateSource, type, year, title, text, source, positionGrade = 'C', ...laterObservations) {
   return {
-    id: `early-${id}`, name, aliases, district: areas[area].it, coordinate, coordinateSource, type, positionGrade,
+    id: `early-${id}`, name, aliases, district: areas[area].en, districtIt: areas[area].it,
+    coordinate, coordinateSource, type, positionGrade,
     observations: [observation(year, title, text, source), ...laterObservations],
   }
 }
 
 const altinumChurch = citation('Calaon and Possenti · Excavations at Altino', 'Calaon e Possenti · Scavi ad Altino', 'https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/')
-const torcelloEarlyActivity = citation('Lellia Cracco Ruggini · Treccani', 'Lellia Cracco Ruggini · Treccani', 'https://www.treccani.it/enciclopedia/acque-e-lagune-da-periferia-del-mondo-a-fulcro-di-una-nuova-civilitas_(Storia-di-Venezia)/')
+const torcelloEarlyActivity = citation('Housley et al. · That Sinking Feeling', 'Housley et al. · That Sinking Feeling', 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf')
 const torcelloInscription = citation('Locus Globus · Readings of the 639 inscription', 'Locus Globus · Letture dell’epigrafe del 639', 'https://locusglobus.it/index.php/storia-economia-societa/le-origini-di-venezia/255-le-origini-di-venezia-l-epigrafe-lapidea-del-639-nella-chiesa-di-santa-maria-madre-di-dio-a-torcello')
 const torcelloCathedral = citation('Lorenzoni · Medieval monuments', 'Lorenzoni · Monumenti medievali', 'https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/')
 const ammianaExcavations = citation('Gelichi and Moine · Excavations at San Lorenzo di Ammiana', 'Gelichi e Moine · Scavi a San Lorenzo di Ammiana', 'https://iris.unive.it/handle/10278/40762')
@@ -124,8 +138,8 @@ const desertChapel = citation('Friars Minor · History of San Francesco del Dese
 export const earlyPlaces = [
   place('altinum', 'Altinum', ['Altino', 'Roman Altinum'], north, [12.3989, 45.5464], 'https://en.wikipedia.org/wiki/Altinum', 'site', 421,
     bi('The Roman city on the mainland edge', 'La città romana sul margine di terraferma'),
-    bi('Aerial survey locates streets, walls, canals and public buildings. The seven Roman monument markers give approximate positions. Near Via Sant’Eliodoro, excavators identified an early episcopal church that may still have been under construction around 421. Its ground marker indicates the approximate site.',
-      'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. I sette simboli dei monumenti romani indicano posizioni approssimative. Presso via Sant’Eliodoro, gli scavi hanno individuato una prima chiesa episcopale, forse ancora in costruzione intorno al 421. Il simbolo a terra ne indica la posizione approssimativa.'), altinumChurch, 'C',
+    bi('Aerial survey locates streets, walls, canals and public buildings. The seven Roman monument markers give approximate positions. Near Via Sant’Eliodoro, excavators identified an early episcopal church that may still have been under construction around 421. Its ground marker indicates the approximate site. Ground elevations around 421 remain uncertain at all eight sites.',
+      'Il rilievo aereo localizza strade, mura, canali ed edifici pubblici. I sette simboli dei monumenti romani indicano posizioni approssimative. Presso via Sant’Eliodoro, gli scavi hanno individuato una prima chiesa episcopale, forse ancora in costruzione intorno al 421. Il simbolo a terra ne indica la posizione approssimativa. Le quote del suolo intorno al 421 restano incerte in tutti e otto i siti.'), altinumChurch, 'C',
     observation(540, bi('The episcopal church', 'La chiesa episcopale'),
       bi('The hall near Via Sant’Eliodoro uses the excavated dimensions of 30 × 20 m and an approximate center. Comparable halls at Aquileia and Poreč inform the two-pitched roof. The 7 m eaves and 3 m rise to the ridge are estimates. The Campo Rialto marker gives an approximate location.',
         'L’aula presso via Sant’Eliodoro riprende le dimensioni di scavo di 30 × 20 m e ha una posizione approssimativa. Il tetto a due falde si ispira ad aule analoghe di Aquileia e Parenzo. La quota di gronda di 7 m e il dislivello di 3 m fino al colmo sono ipotetici. Il simbolo di Campo Rialto indica una posizione approssimativa.'), altinumChurch),
@@ -136,9 +150,9 @@ export const earlyPlaces = [
       bi('The point locates Altinum. The atlas stops showing archaeological features here after the c. 700 edition.',
         'Il punto indica Altino. Dopo l’edizione del 700 circa, l’atlante non mostra strutture archeologiche in questo sito.'), sources.altinum)),
   place('torcello', 'Torcello', ['Torcèlo'], north, [12.4173, 45.4966], 'https://en.wikipedia.org/wiki/Torcello', 'site', 421,
-    bi('Torcello before the port quarter', 'Torcello prima del quartiere portuale'),
-    bi('Evidence for activity around 421 is sparse. The ground marker shows the area of finds around the later cathedral. The excavated port quarter belongs to a later phase.',
-      'Le testimonianze di attività intorno al 421 sono scarse. Il simbolo a terra indica l’area dei ritrovamenti attorno alla futura cattedrale. Il quartiere portuale rinvenuto negli scavi appartiene a una fase successiva.'), torcelloEarlyActivity, 'C',
+    bi('Late Roman activity at Torcello', 'Frequentazione tardoromana a Torcello'),
+    bi('Fifth-century walls and other finds attest to sparse activity near the later cathedral. The marker gives the approximate location of the finds. The excavated port quarter belongs to a later phase.',
+      'Muri del V secolo e altri reperti attestano una frequentazione sporadica presso la futura cattedrale. Il simbolo indica la posizione approssimativa dei ritrovamenti. Il quartiere portuale rinvenuto negli scavi appartiene a una fase successiva.'), torcelloEarlyActivity, 'C',
     observation(540, bi('The early port quarter', 'Il primo quartiere portuale'),
       bi('The excavated bank, warehouse foundations and nearby timber houses document port activity. Excavators found about 3 m of the warehouse foundation and a plinth about 0.8 × 0.8 m. The displayed warehouse plan of 25 × 11 m is inferred.',
         'La sponda, le fondazioni del magazzino e le vicine case lignee rinvenute negli scavi documentano l’attività portuale. Sono emersi circa 3 m di fondazione e un plinto di circa 0,8 × 0,8 m. La pianta di 25 × 11 m del magazzino è ipotetica.'), sources.torcello),
@@ -166,8 +180,8 @@ export const earlyPlaces = [
         'Dal 1185 la chiesa faceva parte di un monastero benedettino femminile. Il simbolo a terra ne indica il sito. Il perimetro e l’altezza degli edifici restano incerti.'), ammianaExcavations)),
   place('lio-piccolo', 'Lio Piccolo', ['Canale Rigà'], north, [12.4825, 45.4935], sources.coast.url, 'site', 421,
     bi('Timber foundation at Sparesera', 'Fondazione lignea a Sparesera'),
-    bi('A short ground strip represents seven oak posts excavated in the productive wing of the villa at Sparesera. The strip is approximate, and the full plan remains uncertain.',
-      'Una breve fascia a terra rappresenta sette pali di quercia rinvenuti nel settore produttivo della villa di Sparesera. La fascia è approssimativa e la pianta complessiva resta incerta.'), sparesera, 'C',
+    bi('Seven oak posts were found in the villa’s productive wing, on ground raised with clay fill in a coastal wetland. The strip gives their approximate location. The full building plan, local shoreline and ground elevation around 421 remain uncertain. The surrounding colours show regional water scenarios.',
+      'Nel settore produttivo della villa sono stati rinvenuti sette pali di quercia, su un terreno rialzato con riporti d’argilla in una zona umida costiera. Il tratto ne indica la posizione approssimativa. La pianta complessiva dell’edificio, la linea di riva locale e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali.'), sparesera, 'C',
     observation(540, bi('Brick courtyard walls at Sparesera', 'Muri in laterizio del cortile di Sparesera'),
       bi('Excavators interpret two later brick walls as part of an open courtyard that followed the timber building. The diagram places the walls approximately at Sparesera.',
         'Gli archeologi interpretano due muri in laterizio di una fase successiva come parte di un cortile aperto, realizzato dopo l’edificio ligneo. Lo schema colloca i muri in modo approssimativo a Sparesera.'), sparesera),
@@ -196,7 +210,7 @@ export const earlyPlaces = [
       'Il punto indica il borgo attuale sul Lido. Gli scavi nel borgo hanno raggiunto depositi del XII secolo. L’abitato più antico, Metamauco, compare come Madamauci nel patto dell’840. La sua ubicazione resta ignota e il registro del patto lo elenca tra i luoghi non localizzati.'), sources.metamauco, 'D'),
   place('fusina', 'Fusina', ['Medoacus', 'Brenta'], edge, [12.2567, 45.4192], 'https://it.wikipedia.org/wiki/Fusina', 'site', 840,
     bi('An early landing at the mainland margin', 'Un primo approdo al margine di terraferma'),
-    bi('Excavated piles date local activity to the eighth century. The historical river mouth and landing extent remain uncertain.', 'I pali rinvenuti datano l’attività locale all’VIII secolo. La foce storica e l’estensione dell’approdo restano incerte.'), sources.metamauco),
+    bi('Excavated piles are reported as eighth-century evidence of local activity; continued use in 840 is unproven. The marker gives a broad locality only. The exact position, historical river mouth, landing extent and dimensions remain uncertain.', 'I pali rinvenuti sono riferiti all’VIII secolo come testimonianza di attività locale; la continuità d’uso nell’840 non è dimostrata. Il simbolo indica soltanto la località generale. La posizione esatta, la foce storica, l’estensione dell’approdo e le dimensioni restano incerte.'), sources.metamauco),
   place('cittanova', 'Cittanova', ['Eraclea', 'Heracliana'], north, [12.6586, 45.6383], 'https://it.wikipedia.org/wiki/Cittanova_(Eraclea)', 'edge', 700,
     bi('Early settlement at the northeastern edge', 'Insediamento antico al margine nord-orientale'),
     bi('This edge label uses the modern village as a reference. Excavations distinguish former fields from the island-like patterns in aerial photographs. The point gives no position for a medieval centre or government building.', 'Questa etichetta marginale usa il borgo attuale come riferimento. Gli scavi distinguono i campi antichi dalle forme simili a isole nelle fotografie aeree. Il punto non localizza un centro medievale o un edificio di governo.'), sources.northSites),
@@ -205,7 +219,7 @@ export const earlyPlaces = [
     bi('This edge label points approximately to the excavated district at Le Mure. Fifth-century structures document local activity. The point gives no surveyed position for the trench or the full extent of Equilo.', 'Questa etichetta marginale indica in modo approssimativo la zona degli scavi alle Mure. Le strutture del V secolo documentano attività locali. Il punto non fornisce la posizione rilevata della trincea né l’estensione di Equilo.'), sources.northSites),
   place('sant-ilario', 'Sant’Ilario', ['Abbazia di Sant’Ilario', 'Sant Ilario'], edge, [12.198, 45.417], 'https://it.wikipedia.org/wiki/Abbazia_di_Sant%27Ilario', 'edge', 819,
     bi('The documented chapel of Sant’Ilario', 'La cappella documentata di Sant’Ilario'),
-    bi('The May 819 donation names a chapel by the river Una. This edge label marks the approximate area of the later abbey. The chapel’s footprint and exact location remain unresolved.', 'La donazione del maggio 819 nomina una cappella presso il fiume Una. Questa etichetta marginale indica la zona approssimativa dell’abbazia successiva. La sagoma e la posizione esatta della cappella restano incerte.'), sources.ilario),
+    bi('The May 819 donation names a chapel by the river Una. This edge label marks the approximate area of the later abbey. The label lies west of the modeled terrain. Presence in 840 is a continuity inference from 819; the chapel’s footprint, exact location and dimensions remain unresolved.', 'La donazione del maggio 819 nomina una cappella presso il fiume Una. Questa etichetta marginale indica la zona approssimativa dell’abbazia successiva. L’etichetta si trova a ovest del terreno modellato. La presenza nell’840 è un’inferenza di continuità dall’819; la sagoma, la posizione esatta e le dimensioni della cappella restano incerte.'), sources.ilario),
 ]
 
 const earlyAreaIds = ['rivoalto', north, edge]
@@ -227,11 +241,19 @@ const areaGaps = {
   'santa-croce': bi('Resolve the western settlement edge, canal routes and marsh boundaries.', 'Precisare il margine occidentale dell’abitato, i percorsi dei canali e i limiti palustri.'),
   giudecca: bi('Identify dated settlement and gardens along the medieval bank.', 'Identificare abitati e orti datati lungo la riva medievale.'),
 }
+const rivoalto421Gaps = ['area', 'sensitivity', 'outlines'].map(key =>
+  bi(copy.en.early.rivoalto421[key], copy.it.early.rivoalto421[key]))
+
+const edge421Gap = bi(
+  'The coast, inlets and western flats are schematic. The water scenarios show how the modelled terrain changes class. The position of older Metamauco remains unresolved. The Fusina piles and the Sant’Ilario chapel belong to later centuries.',
+  'La costa, le bocche lagunari e le piane di marea occidentali sono schematiche. Gli scenari del livello del mare mostrano come cambia la classificazione del terreno ricostruito. L’ubicazione dell’antica Metamauco resta incerta. I pali di Fusina e la cappella di Sant’Ilario appartengono a secoli successivi.',
+)
 
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
-    gaps: [areaGaps[areaId], accuracy],
+    gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
+      : [eraId === '421' && areaId === edge ? edge421Gap : areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations])],
-    review: { archaeology: { status: 'pending', reviewer: null, date: null, record: null } },
+    ...areaReview(areaId, eraId, undefined, true),
   })))

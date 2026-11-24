@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "note": {
+    "en": "The geological, archaeological and river records support a schematic barrier, tidal flats and mainland margin for the 421 edition. The three sea-level scenarios illustrate how the modeled terrain changes class. The fifth-century shore, inlet positions and local levels remain unresolved. The scene shows no settlement or route attributed to 421 in this area.",
+    "it": "Le fonti geologiche, archeologiche e fluviali sostengono una rappresentazione schematica del cordone litoraneo, delle velme e del margine di terraferma nell’edizione del 421. I tre scenari del livello del mare illustrano come cambia la classificazione del terreno nel modello. Restano incerti la linea di riva del V secolo, la posizione delle bocche lagunari e le quote locali. La scena non mostra insediamenti o percorsi attribuiti al 421 in quest’area."
+  },
+  "verifiedSources": [
+    {
+      "id": "landscape/north1983",
+      "record": "Favero and Serandrei Barbero, pp. 84–87",
+      "scope": "Sediment types, littoral barrier development and regional late Roman transgression.",
+      "url": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf"
+    },
+    {
+      "id": "landscape/north2017",
+      "record": "Fontana et al., §3 and table 2",
+      "scope": "Regional geomorphology and datum/indicative-range comparison, without a dated edge trace.",
+      "url": "https://doi.org/10.1016/j.quaint.2016.12.038"
+    },
+    {
+      "id": "landscape/rivers",
+      "record": "Bondesan and Furlanetto, §§11–14, figs. 2, 4–5",
+      "scope": "Dated river courses and later diversions. Historic route interpretations do not locate a fifth-century Brenta mouth at Fusina.",
+      "url": "https://doi.org/10.4000/geomorphologie.9815"
+    },
+    {
+      "id": "landscape/works",
+      "record": "D’Alpaos, pp. 18–23 and Sabbadino reproductions",
+      "scope": "Much later human works and inlet geometries. Comparison only.",
+      "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf"
+    },
+    {
+      "id": "landscape/datum",
+      "record": "Zanchettin et al., §2.1 and fig. 2",
+      "scope": "Common ZMPS reference. The three levels are lagoon-wide scenarios.",
+      "url": "https://doi.org/10.5194/nhess-21-2643-2021"
+    }
+  ],
+  "gaps": [
+    "The modeled partition contains 21 schematic terrain cells. It lacks a dated fifth-century shore or inlet control and has no defensible southern or western correction to the common water level.",
+    "The 819 chapel act, the 840 Pact names and the reported eighth-century Fusina piles are later. Alberoni wreck finds establish Roman activity at broader scale but do not locate a 421 wreck or route. The newer tree-ring tables were unavailable."
+  ],
+  "acquisitions": [
+    {
+      "action": "Use the public Vacchi workbook (rows 585, 613 and 617) as a screening comparison. Acquire dated west and south transects with benchmark and indicative ranges from the survey holders before estimating spatial water offsets.",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+    },
+    {
+      "action": "Request the Fusina 1 excavation plan and radiocarbon lab table, and the Alberoni dendrochronology tables. Compare them with the published Calaon lecture and the Pact witness before introducing named features.",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf"
+    },
+    {
+      "action": "Use Sabbadino’s 1546 and 1556 maps as dated later comparisons. Request reproduction terms from ASVe before publishing registered excerpts.",
+      "url": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf"
+    }
+  ],
+  "stage": "research",
+  "areaId": "lido-mainland-edge",
+  "eraId": "421",
+  "sourceCommit": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "reviewer": "Atlas research review R421",
+  "date": "2026-11-23",
+  "scopeInventory": {
+    "siteFeatureIds": [],
+    "terrainFeatureIds": [
+      "421-adriatic-1",
+      "421-east-barrier-1",
+      "421-lagoon-1",
+      "421-lagoon-2",
+      "421-lagoon-3",
+      "421-lagoon-4",
+      "421-lagoon-5",
+      "421-landward-marsh-1",
+      "421-landward-marsh-2",
+      "421-landward-marsh-3",
+      "421-lido-barrier-1",
+      "421-lido-barrier-2",
+      "421-mainland-1",
+      "421-malamocco-inlet-1",
+      "421-san-nicolo-inlet-1",
+      "421-western-flats-1",
+      "421-western-flats-2",
+      "421-western-flats-3",
+      "421-western-flats-4",
+      "421-western-flats-5",
+      "421-western-flats-6"
+    ],
+    "seaLevelScenariosMZMPS": {
+      "low": -2.2,
+      "working": -1.8,
+      "high": -1.3
+    }
+  }
+}

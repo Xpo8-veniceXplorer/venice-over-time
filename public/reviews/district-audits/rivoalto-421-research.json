@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "note": {
+    "en": "The evidence supports showing the future Rialto, Piazza San Marco and Olivolo as a schematic tidal landscape in the 421 edition, with no reconstructed settlement. The year belongs to the founding tradition. The exact banks and channel courses remain uncertain, as does any local activity at that date.",
+    "it": "Le fonti consentono di rappresentare l’area dei futuri Rialto, piazza San Marco e Olivolo come un paesaggio tidale schematico nell’edizione del 421, senza ricostruire insediamenti. L’anno appartiene alla tradizione della fondazione. Restano incerti il tracciato delle rive e dei canali e l’eventuale frequentazione locale in quella data."
+  },
+  "verifiedSources": [
+    {
+      "id": "landscape/central2017",
+      "record": "Ammerman et al., figs. 1–2 and discussion",
+      "scope": "San Marco core sequence and chiefly seventh- to eighth-century canal infilling. The paper reports the earliest San Pietro levels as sixth-century or later.",
+      "url": "https://doi.org/10.15184/aqy.2017.164"
+    },
+    {
+      "id": "landscape/central1999",
+      "record": "Ammerman et al., fig. 3 as reproduced in the 2017 paper’s discussion",
+      "scope": "Long-term relative-water-level context. Full earlier article unavailable in the retained copy.",
+      "url": "https://doi.org/10.1017/S0003598X00088268"
+    },
+    {
+      "id": "landscape/fortiOlivolo",
+      "record": "Forti, pp. 88–89",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "scope": "Published account of an unpublished reassessment dating first activity at San Pietro from the mid-fifth to mid-sixth century."
+    },
+    {
+      "id": "landscape/cassiodorus",
+      "record": "Variae XII.24, 537–538",
+      "scope": "Later regional tidal landscape and settlements. Geographic application to this lagoon remains debated.",
+      "url": "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm"
+    },
+    {
+      "id": "landscape/datum",
+      "record": "Zanchettin et al., §2.1 and fig. 2",
+      "scope": "Tide-gauge zero and datum history.",
+      "url": "https://doi.org/10.5194/nhess-21-2643-2021"
+    }
+  ],
+  "gaps": [
+    "The lagoon-scale buried-channel literature supplies no dated Rivoalto or Olivolo centerline. The two channel cells are positional and chronological grade D at the pin. All 14 cells have grade D dates.",
+    "The public scan’s OCR for Canal’s Estoires I.IV (Polidori p. 274) contains CCCCXXI in the opening foundation passage. Annalistic priority, Dondi’s critical text and the edition or shelfmark for the May 1152 San Giacomo mention remain open. The model uses these only for retrospective and legendary context.",
+    "The dated San Marco sequence, the contested later phases at Olivolo and the later documentary record for the Rialto crossing support omitting reconstructed structures. They leave earlier activity unresolved."
+  ],
+  "acquisitions": [
+    {
+      "action": "Compare Canal p. 274 with Cessi’s critical annal editions and request the May 1152 act’s edition or shelfmark from the relevant Venetian archive before dating San Giacomo from it.",
+      "url": "https://archive.org/details/archiviostorico04patrgoog/page/274/mode/1up"
+    },
+    {
+      "action": "Request the Procuratoria’s San Marco core logs and the Soprintendenza’s San Pietro excavation phase plans and Dadà–Negrelli reassessment. Require independently dated local sections and benchmark ties before upgrading shape or position.",
+      "url": "https://doi.org/10.15184/aqy.2017.164"
+    }
+  ],
+  "stage": "research",
+  "areaId": "rivoalto",
+  "eraId": "421",
+  "sourceCommit": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "reviewer": "Atlas research review R421",
+  "date": "2026-11-23",
+  "scopeInventory": {
+    "siteFeatureIds": [],
+    "terrainFeatureIds": [
+      "421-dorsoduro-flats-1",
+      "421-olivolo-1",
+      "421-olivolo-channel-1",
+      "421-rivoalto-channel-1",
+      "421-rivoalto-flats-1",
+      "421-rivoalto-flats-2",
+      "421-rivoalto-flats-3",
+      "421-rivoalto-flats-4",
+      "421-rivoalto-flats-5",
+      "421-rivoalto-flats-6",
+      "421-rivoalto-north-1",
+      "421-rivoalto-north-2",
+      "421-rivoalto-south-1",
+      "421-rivoalto-south-2"
+    ],
+    "seaLevelScenariosMZMPS": {
+      "low": -2.2,
+      "working": -1.8,
+      "high": -1.3
+    }
+  }
+}

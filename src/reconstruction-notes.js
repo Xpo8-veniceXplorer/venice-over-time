@@ -1,5 +1,6 @@
 import { editions, places } from './catalog.js'
 import { arsenaleCrossings } from './evidence-landmarks.js'
+import { revisions } from './evidence-revisions.js'
 import { evidenceSources } from './evidence-sources.js'
 
 const editionNotes = {
@@ -185,6 +186,11 @@ export function reconstructionNotes(eraId, placeId, locale) {
   if (era.mode === 'early') {
     const description = language === 'it' ? era.depictionIt : era.depiction
     return { edition: description, place: description, credit: era.credit, url: era.url }
+  }
+  if (era.id === '1997' && placeId === 'teatro-la-fenice') {
+    const { note, sourceIds } = revisions['fenice-fire-footprint']
+    const source = evidenceSources[sourceIds[0]]
+    return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }
   const crossings = placeId === 'arsenale' ? arsenaleCrossings[era.id] : undefined
   if (crossings) {

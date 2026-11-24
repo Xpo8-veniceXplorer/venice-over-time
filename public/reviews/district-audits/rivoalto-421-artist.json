@@ -1,0 +1,73 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "status": "passed",
+  "reviewer": "Codex, artist metadata QA",
+  "date": "2026-11-23",
+  "note": {
+    "en": "All 14 Rivoalto and Olivolo terrain cells have evidence grades and linked sources. The two channel courses are illustrative and cell dates remain uncertain. The model shows no settlement structures here. Twelve cells change class between the low and high water scenarios, covering 9.82 km².",
+    "it": "Tutte le 14 unità di terreno di Rivoalto e Olivolo hanno gradi di evidenza e fonti consultabili tramite collegamento. I tracciati dei due canali sono schematici e la datazione delle singole unità resta incerta. Il modello non rappresenta strutture insediative. Tra lo scenario basso e quello alto cambiano classe 12 unità, per una superficie di 9,82 km²."
+  },
+  "reviewedRevision": "2cacafefaf1a83030be934a0433b556d66af058c",
+  "terrainIds": [
+    "421-dorsoduro-flats-1",
+    "421-olivolo-1",
+    "421-olivolo-channel-1",
+    "421-rivoalto-channel-1",
+    "421-rivoalto-flats-1",
+    "421-rivoalto-flats-2",
+    "421-rivoalto-flats-3",
+    "421-rivoalto-flats-4",
+    "421-rivoalto-flats-5",
+    "421-rivoalto-flats-6",
+    "421-rivoalto-north-1",
+    "421-rivoalto-north-2",
+    "421-rivoalto-south-1",
+    "421-rivoalto-south-2"
+  ],
+  "siteIds": [],
+  "distinctFeatureSources": [
+    "landscape/cassiodorus",
+    "landscape/central1999",
+    "landscape/central2017",
+    "landscape/fortiOlivolo",
+    "landscape/palaeochannels"
+  ],
+  "gradeSlots": 84,
+  "scenarioClassifications": 42,
+  "sensitiveIds": [
+    "421-dorsoduro-flats-1",
+    "421-olivolo-1",
+    "421-rivoalto-flats-1",
+    "421-rivoalto-flats-2",
+    "421-rivoalto-flats-3",
+    "421-rivoalto-flats-4",
+    "421-rivoalto-flats-5",
+    "421-rivoalto-flats-6",
+    "421-rivoalto-north-1",
+    "421-rivoalto-north-2",
+    "421-rivoalto-south-1",
+    "421-rivoalto-south-2"
+  ],
+  "sensitiveAreaM2": 9815065.39,
+  "scenarioCounts": {
+    "low": {
+      "channel": 2,
+      "mudflat": 0,
+      "marsh": 7,
+      "land": 5
+    },
+    "working": {
+      "channel": 2,
+      "mudflat": 7,
+      "marsh": 5,
+      "land": 0
+    },
+    "high": {
+      "channel": 9,
+      "mudflat": 5,
+      "marsh": 0,
+      "land": 0
+    }
+  }
+}

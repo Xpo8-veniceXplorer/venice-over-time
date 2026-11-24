@@ -1,3 +1,5 @@
+import { giudeccaTodaySources } from './giudecca-today-evidence.js'
+import { giudeccaSources } from './giudecca-evidence.js'
 import surveys from '../data/surveys.json' with { type: 'json' }
 
 export const bilingual = (en, it) => ({ en, it })
@@ -33,6 +35,9 @@ const archives = {
 }
 /** @type {Record<string, EvidenceSource>} */
 export const evidenceSources = {
+  ...Object.fromEntries(Object.entries({ ...giudeccaSources, ...giudeccaTodaySources }).map(([id, details]) => [
+    id, source(details.title.en, '', '', details.url, details),
+  ])),
   '1500': source('Veduta di Venezia', 'Cleveland Museum of Art', '1949.565', 'https://www.clevelandart.org/art/1949.565', {
     depiction: bilingual('Venice around 1500', 'Venezia intorno al 1500'),
     publication: bilingual('1500, first state', '1500, primo stato'),
@@ -52,6 +57,44 @@ export const evidenceSources = {
     rights: bilingual('ODbL 1.0', 'ODbL 1.0'),
     limits: bilingual('Modern cartographic reference. OSM height tags have mixed provenance and coverage.', 'Riferimento cartografico contemporaneo. Provenienza e copertura delle altezze OSM sono variabili.'),
   }),
+  'fenice-osm-way': source('OpenStreetMap · way 813451654 v1', 'OpenStreetMap contributors', '813451654 v1',
+    'https://api.openstreetmap.org/api/0.6/way/813451654/1', {
+      title: bilingual('OpenStreetMap · way 813451654 v1', 'OpenStreetMap · elemento lineare 813451654 v1'),
+      publication: bilingual('6 June 2020', '6 giugno 2020'),
+      rights: bilingual('ODbL 1.0', 'ODbL 1.0'), acquisition: 'atlas',
+      limits: bilingual('The way supplies the footprint and gable tags. The mapped heights give schematic dimensions. The height datum and independent measurements remain unverified.',
+        'L’elemento fornisce la sagoma e i tag del tetto a due falde. Le altezze cartografate forniscono dimensioni schematiche. Restano da verificare il riferimento altimetrico e le misure indipendenti.'),
+    }),
+  'fenice-agea-2012': source('AGEA 2012 orthophoto', 'MASE Geoportale Nazionale', 'OI.ORTOIMMAGINI.2012.32',
+    'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities', {
+      title: bilingual('AGEA 2012 orthophoto', 'Ortofoto AGEA 2012'),
+      depiction: bilingual('2012 campaign. The acquisition day at La Fenice remains unverified.', 'Campagna 2012. Il giorno della ripresa alla Fenice resta da verificare.'),
+      acquisition: 'inspected',
+      limits: bilingual('The image corroborates the direction of the ridge across the short axis.', 'L’immagine conferma la direzione del colmo lungo l’asse corto.'),
+    }),
+  'dieci-savi-arendt-2024': source('Gerda Arendt · Rialto Bridge from the Fondaco terrace', 'Wikimedia Commons',
+    'Rialto Bridge from roof terrace, Venice.jpg', 'https://commons.wikimedia.org/wiki/File:Rialto_Bridge_from_roof_terrace,_Venice.jpg', {
+      title: bilingual('Gerda Arendt · Rialto Bridge from the Fondaco terrace', 'Gerda Arendt · Ponte di Rialto dalla terrazza del Fondaco'),
+      depiction: bilingual('20 September 2024', '20 settembre 2024'),
+      rights: bilingual('CC0 1.0', 'CC0 1.0'), acquisition: 'inspected',
+      limits: bilingual('The view places the bridge-end chimney beside the canal-facing corner of Palazzo dei Dieci Savi.',
+        'La veduta colloca il camino più vicino al ponte accanto all’angolo sul Canal Grande di Palazzo dei Dieci Savi.'),
+    }),
+  'dieci-savi-kallerna-2024': source('kallerna · Rialto Bridge from the south', 'Wikimedia Commons',
+    'Ponte di Rialto Venice 2.jpg', 'https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_2.jpg', {
+      title: bilingual('kallerna · Rialto Bridge from the south', 'kallerna · Ponte di Rialto da sud'),
+      depiction: bilingual('11 December 2024', '11 dicembre 2024'),
+      rights: bilingual('CC BY-SA 4.0', 'CC BY-SA 4.0'), acquisition: 'inspected',
+      limits: bilingual('The closer view shows the chimney profile and visible colour above the bridge approach.',
+        'La veduta ravvicinata mostra il profilo e il colore visibile del camino sopra l’accesso al ponte.'),
+    }),
+  'dieci-savi-agea-2012': source('AGEA 2012 orthophoto · Rialto', 'ARPAV GeoServer', 'geonode:Ortofoto2012',
+    'https://gaia.arpa.veneto.it/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=geonode%3AOrtofoto2012&STYLES=&SRS=EPSG%3A4326&BBOX=12.33502%2C45.43772%2C12.33670%2C45.43865&WIDTH=1200&HEIGHT=950&FORMAT=image%2Fpng', {
+      title: bilingual('AGEA 2012 orthophoto · Rialto', 'Ortofoto AGEA 2012 · Rialto'),
+      depiction: bilingual('2012 aerial survey', 'Ripresa aerea del 2012'), acquisition: 'inspected',
+      limits: bilingual('The crop supports approximate plan registration. Roof relief and image resolution limit accuracy.',
+        'Il ritaglio permette un allineamento approssimativo in pianta. Il rilievo del tetto e la risoluzione dell’immagine limitano la precisione.'),
+    }),
   'cadastre-1808': source('Catasto napoleonico', 'Archivio di Stato di Venezia / EPFL', '10.5281/zenodo.16761169', 'https://doi.org/10.5281/zenodo.16761169', {
     depiction: bilingual('1808 cadastre', 'Catasto del 1808'),
     publication: bilingual('EPFL dataset release, 2025', 'Pubblicazione dei dati EPFL, 2025'), acquisition: 'atlas',

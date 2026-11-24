@@ -43,11 +43,16 @@ def components(geometry, kind):
             yield from components(item, kind)
 
 
-def roof_planes(polygon):
-    vertices = list(polygon.minimum_rotated_rectangle.exterior.coords)[:4]
+def roof_planes(polygon, gable_across_rise=None, roof_outline=None):
+    reference = polygon if roof_outline is None else roof_outline
+    rectangle = reference.minimum_rotated_rectangle
+    vertices = list(rectangle.exterior.coords)[:4]
     length, index = max((math.dist(vertices[i], vertices[(i + 1) % 4]), i) for i in range(4))
     width = math.dist(vertices[index - 1], vertices[index])
-    midpoint = polygon.minimum_rotated_rectangle.centroid
+    if gable_across_rise is not None:
+        index = (index + 1) % 4
+        length, width = width, length
+    midpoint = rectangle.centroid
     cos = (vertices[(index + 1) % 4][0] - vertices[index][0]) / length
     sin = (vertices[(index + 1) % 4][1] - vertices[index][1]) / length
 
@@ -62,9 +67,9 @@ def roof_planes(polygon):
     # Buffer only the analytical rectangle by a small fraction so exact rim
     # vertices stay on the roof when the clipping lines meet at floating precision.
     half_x, half_y = length / 2 + 1e-6, width / 2 + 1e-6
-    rise = min(4.4, max(0.65, width * 0.26))
+    rise = gable_across_rise if gable_across_rise is not None else min(4.4, max(0.65, width * 0.26))
     outline = transform(polygon, flat, interleaved=False)
-    gabled = length / max(width, 0.01) > 2.8
+    gabled = gable_across_rise is not None or length / max(width, 0.01) > 2.8
     ridge = half_x if gabled else max(half_x * 0.25, half_x - half_y * 0.83)
     for side in (-1, 1):
         if gabled:
@@ -78,7 +83,7 @@ def roof_planes(polygon):
             yield outline.intersection(face), outline.boundary, world, lambda x, y: max(0, rise * (half_x - abs(x)) / (half_x - ridge))
 
 
-def roof_mesh(polygon, eaves, offset_x, offset_y):
+def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_outline=None):
     faces = []
     strokes = []
     eaves += 0.13
@@ -87,7 +92,7 @@ def roof_mesh(polygon, eaves, offset_x, offset_y):
         x, y = world(x, y)
         return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
 
-    for clipped, rim, world, rise in roof_planes(polygon):
+    for clipped, rim, world, rise in roof_planes(polygon, gable_across_rise, roof_outline):
         for panel in components(clipped, 'Polygon'):
             if panel.area < 0.025:
                 continue
@@ -111,6 +116,8 @@ def roof_mesh(polygon, eaves, offset_x, offset_y):
                     b1 = encode(world, x2, y2, eaves + rise(x2, y2))
                     faces.extend(a0 + b0 + a1 + b0 + b1 + a1)
 
+            if gable_across_rise == 0:
+                continue
             # The flat-frame line y=0 crosses the two principal pitched slopes.
             left, _, right, _ = panel.bounds
             line = panel.intersection(LineString([(left, 0), (right, 0)]))
@@ -133,6 +140,9 @@ def main():
         props = item['properties']
         if props['tier'] != 'wall':
             continue
+        roof_outline = None
+        if 'roof_outline' in item:
+            roof_outline = transform(shape(item['roof_outline']), local, interleaved=False)
         for polygon in components(make_valid(transform(shape(item['geometry']), local, interleaved=False)), 'Polygon'):
             if polygon.area < 1:
                 continue
@@ -140,7 +150,8 @@ def main():
             cx = math.floor(centroid.x / CHUNK_SIZE) * CHUNK_SIZE
             cy = math.floor(centroid.y / CHUNK_SIZE) * CHUNK_SIZE
             chunk = cx, cy
-            positions, strokes = roof_mesh(polygon, props['height'], cx, cy)
+            positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
+                                           props.get('gable_across_rise'), roof_outline)
             if not positions:
                 continue
             batch = chunks[chunk][props['first'], props['last'], props['tone'] % 6]

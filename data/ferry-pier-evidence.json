@@ -13,5 +13,23 @@
     "area": "cannaregio", "first": 7, "last": 7, "way": "175849763/history/1",
     "label": {"en":"Ferrovia ferry platform by Ponte degli Scalzi","it":"Pontile di Ferrovia presso il Ponte degli Scalzi"},
     "note": {"en":"The OpenStreetMap record of 13 August 2012 identifies a roofed boarding platform here. Its configuration in 1997 remains unresolved. The modern outline and height are approximate.","it":"La scheda OpenStreetMap del 13 agosto 2012 identifica qui un pontile coperto. La sua configurazione nel 1997 resta incerta. La sagoma e l’altezza moderne sono approssimative."}
+  },
+  "osm-19269730-6e12ab3b56b3506c": {
+    "area": "castello", "first": 7, "last": 7, "way": "1561045445/history/1",
+    "imageryPoint": "12.341484,45.433449",
+    "label": {"en":"West of San Zaccaria (Danieli) · shore approach","it":"A ovest di San Zaccaria (Danieli) · accesso dalla riva"},
+    "note": {
+      "en": "The AIMA 1994–98 mosaic shows a broader shore-connected structure offset to the west. The 2006 and 2012 MASE mosaics show no matching outline. Vantor’s WorldView-3 imagery of 30 March 2025 shows the narrow approach with its flared head.",
+      "it": "Il mosaico AIMA 1994–98 mostra una struttura più larga collegata alla riva e spostata verso ovest. Nei mosaici MASE del 2006 e del 2012 non si vede una sagoma corrispondente. Nell’immagine WorldView-3 di Vantor del 30 marzo 2025 si distinguono l’accesso stretto e la sua estremità allargata."
+    }
+  },
+  "osm-19269730-c6487c1d589c225d": {
+    "area": "castello", "first": 7, "last": 7, "way": "1561045446/history/1",
+    "imageryPoint": "12.341549,45.433276",
+    "label": {"en":"West of San Zaccaria (Danieli) · outer landing","it":"A ovest di San Zaccaria (Danieli) · approdo esterno"},
+    "note": {
+      "en": "The AIMA 1994–98 mosaic shows a vessel with a tapered bow crossing the later landing footprint. The 2006 and 2012 MASE mosaics show open water at the footprint. Vantor’s WorldView-3 imagery of 30 March 2025 shows the separate rectangular roof beside the shore approach.",
+      "it": "Nel mosaico AIMA 1994–98 un’imbarcazione dalla prua affusolata attraversa l’area del futuro approdo. Nei mosaici MASE del 2006 e del 2012 nello stesso punto si vede acqua libera. Nell’immagine WorldView-3 di Vantor del 30 marzo 2025 si distingue la copertura rettangolare separata dall’accesso dalla riva."
+    }
   }
 }

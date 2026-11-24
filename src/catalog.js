@@ -27,7 +27,16 @@ const medievalBridge = {
   url: 'https://www.conoscerevenezia.it/?p=22584',
 }
 const earlyCityAnchors = {
-  421: { 'ponte-di-rialto': tidalRialto, 'piazza-san-marco': futurePiazza },
+  421: {
+    'ponte-di-rialto': anchor('Rialto tidal area', 'Zona di marea di Rialto', 'locator'),
+    'piazza-san-marco': {
+      ...futurePiazza,
+      observation: { text: {
+        en: 'The marker locates the future square as an orientation point. The shoreline here in 421 is unknown.',
+        it: 'Il punto indica la posizione della futura piazza come riferimento. La linea di riva in questo punto nel 421 è ignota.',
+      } },
+    },
+  },
   c540: { 'ponte-di-rialto': tidalRialto, 'piazza-san-marco': futurePiazza },
   c700: {
     'ponte-di-rialto': rivoalto,
@@ -113,7 +122,7 @@ function buildPlaceLists(locale) {
       const observation = place.observations.findLast(({ year }) => year <= era.year)
       if (!observation) return []
 
-      const entry = { ...place, observations: [observation] }
+      const entry = { ...place, district: locale === 'it' ? place.districtIt : place.district, observations: [observation] }
       if (place.id === 'early-torcello' && era.year <= 540) {
         return [{
           ...entry, coordinate: torcelloArchaeology,

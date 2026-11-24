@@ -8,6 +8,13 @@ addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Vene
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
 addReference('railway-1846', 'Railway bridge chronology', 'Ferrovie.it', 'https://www.ferrovie.it/portale/leggi.php?id=4527')
 
+addReference('fenice-reconstruction-history', 'La Fenice · Storia', 'Fondazione Teatro La Fenice',
+  'https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/', {
+    acquisition: 'inspected',
+    limits: bi('Documents the 1996 fire, surviving masonry and the reconstruction chronology. The September 1997 wall heights and temporary cover remain uncertain.',
+      'Documenta il rogo del 1996, le murature superstiti e la cronologia della ricostruzione. Restano incerte le altezze dei muri e le eventuali coperture provvisorie nel settembre 1997.'),
+  })
+
 addReference('basso-opening-1846', 'Felicitazioni a Venezia per l’apertura del ponte sulla laguna', 'Biblioteca Nazionale Centrale di Firenze · ark:/13960/t8x951t4g',
   'https://archive.org/details/bub_gb_zz3e2wlZxi0C', {
     publication: bi('1846, Tipografia Andrea Santini e figlio, Venice', '1846, Tipografia Andrea Santini e figlio, Venezia'),
@@ -80,6 +87,13 @@ const accademiaConnectionSources = accademiaConnections.map(({ id, version }) =>
     }))
 
 export const revisions = {
+  'fenice-fire-footprint': {
+    ...revision('san-marco', 6, 6, 'La Fenice · Fire-damaged, awaiting reconstruction',
+      'La Fenice · Danneggiata dal rogo, in attesa di ricostruzione', ['fenice-reconstruction-history', 'today'], [], bi(
+        'The fire of 29 January 1996 severely damaged La Fenice. On 17 September 1997 the auditorium and stage tower were still awaiting reconstruction. The outline uses modern OpenStreetMap footprints to locate them. Part of the entrance range on Campo San Fantin survived. The surrounding wings and their roofs are shown schematically. The extent and height of surviving masonry and any temporary cover remain uncertain.',
+        'Il rogo del 29 gennaio 1996 danneggiò gravemente la Fenice. Il 17 settembre 1997 la sala teatrale e la torre scenica erano ancora da ricostruire. Il contorno usa le sagome attuali di OpenStreetMap per localizzarle. Parte dell’avancorpo su campo San Fantin era rimasta in piedi. Le ali circostanti e i loro tetti sono rappresentati in modo schematico. Restano incerte l’estensione e l’altezza delle murature superstiti e le eventuali coperture provvisorie.')),
+    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'C' },
+  },
   'accademia-platform-connections': {
     ...revision('dorsoduro', 7, 7, 'Accademia boarding platform connections', 'Passerelle degli approdi di Accademia',
       accademiaConnectionSources, [], bi(
@@ -137,12 +151,46 @@ revisions['rio-terra-san-leonardo'] = revision('cannaregio', 2, 7, 'Street over 
 revisions['via-eugenia'] = revision('castello', 2, 3, 'Via Eugenia', 'Via Eugenia', ['1846', 'c1863'], placeEvents['via-garibaldi'])
 revisions['via-garibaldi'] = revision('castello', 4, 7, 'Via Garibaldi', 'Via Garibaldi', ['c1886', 'today'], placeEvents['via-garibaldi'])
 
+const monumentSources = [
+  addReference('vittorio-emanuele-osm', 'Monumento a Vittorio Emanuele II', 'OpenStreetMap · way 555624958 v7',
+    'https://www.openstreetmap.org/way/555624958/history/7', {
+      acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+      limits: bi('The modern outline locates the monument and gives its long axis. It does not measure the plinth or the sculpture.',
+        'La sagoma attuale localizza il monumento e ne indica l’asse maggiore. Non fornisce misure del basamento o della scultura.'),
+    }),
+  addReference('vittorio-emanuele-ferrari', 'Ferrari, Ettore', 'Treccani · Dizionario Biografico degli Italiani',
+    'https://www.treccani.it/enciclopedia/ettore-ferrari_(Dizionario-Biografico)/', {
+      acquisition: 'inspected',
+      limits: bi('Identifies the sculptor and dates the inauguration to 1887.',
+        'Identifica lo scultore e data l’inaugurazione al 1887.'),
+    }),
+  addReference('vittorio-emanuele-photochrom', 'Equestrian monument, Victor Emmanuel II, Venice, Italy',
+    'Library of Congress · 2001701075 / ppmsc.06735', 'https://www.loc.gov/pictures/item/2001701075/', {
+      acquisition: 'inspected', depiction: bi('c. 1890–1900', '1890–1900 circa'),
+      rights: bi('No known restrictions on reproduction', 'Nessuna restrizione nota alla riproduzione'),
+      limits: bi('Shows the stepped plinth, bronze groups and equestrian silhouette. The view is unscaled.',
+        'Mostra il basamento a gradini, i gruppi bronzei e il profilo equestre. La veduta è priva di scala.'),
+    }),
+  addReference('vittorio-emanuele-prieur', 'Monument à Victor Emmanuel II (Venise)', 'Benoît Prieur · Wikimedia Commons',
+    'https://commons.wikimedia.org/wiki/File:Monument_%C3%A0_Victor_Emmanuel_II_(Venise)_-_vue_lat%C3%A9rale_en_d%C3%A9cembre_2022.JPG', {
+      acquisition: 'inspected', depiction: bi('31 December 2022', '31 dicembre 2022'), rights: bi('CC0 1.0', 'CC0 1.0'),
+      limits: bi('Shows the standing monument from the west and the alignment with the quay. The view is unscaled.',
+        'Mostra il monumento da ovest e il suo allineamento con la riva. La veduta è priva di scala.'),
+    }),
+]
+
 export const modeledVolumes = {
   'atlas-transport-1': revision('cannaregio', 2, 2, 'Schematic early station volume', 'Volume schematico della prima stazione', ['1846', 'c1863'], western),
   'atlas-transport-2': revision('cannaregio', 3, 5, 'Schematic railway terminus volume', 'Volume schematico del capolinea ferroviario', ['c1863', '1913'], western),
   'atlas-transport-3': revision('cannaregio', 3, 5, 'Schematic railway yard volume', 'Volume schematico dello scalo ferroviario', ['c1863', '1913'], western),
   'atlas-transport-4': revision('castello', 5, 5, 'Schematic exhibition building', 'Edificio espositivo schematico', ['1913'], giardini),
   'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
+  'vittorio-emanuele-ii-monument': {
+    ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
+      'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups. Dimensions are schematic.',
+      'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori. Le dimensioni sono schematiche.')),
+    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'B', appearance: 'C', date: 'B' },
+  },
 }
 
 for (const [id, source] of Object.entries(fishMarket.sources)) {
@@ -163,9 +211,64 @@ const rivaMosaic = addReference('aima-riva-mosaic', 'San Zaccaria · AIMA orthop
     rights: bi('WMS visual comparison. Frame redistribution terms remain unconfirmed.',
       'Confronto visivo tramite WMS. Le condizioni per la ridistribuzione dei fotogrammi restano da verificare.'),
   })
-for (const [id, { area, first, last, way, label, note }] of Object.entries(ferryPiers)) {
-  const source = addReference('osm-way-' + way.split('/')[0], label.en, 'OpenStreetMap contributors',
-    'https://www.openstreetmap.org/way/' + way, { title: label, rights: bi('ODbL 1.0', 'ODbL 1.0'), acquisition: 'inspected' })
-  const sourceIds = first === 6 ? [rivaMosaic, source] : [source, 'today']
-  modeledVolumes[id] = revision(area, first, last, label.en, label.it, sourceIds, [], note)
+const rivaCropBounds = '12.34108%2C45.43304%2C12.34245%2C45.43381'
+const imageryRights = bi('Citation only. Imagery redistribution rights remain unconfirmed.',
+  'Solo citazione. I diritti di ridistribuzione delle immagini restano da verificare.')
+const rivaPlatformMosaics = [
+  ['1994', 'ortofoto_bn_94', 'AIMA · MASE Geoportale Nazionale', 'MASE / AIMA · 1994–98 orthophoto mosaic', 'MASE / AIMA · mosaico di ortofoto 1994–98'],
+  ['2006', 'ortofoto_colore_06', 'MASE Geoportale Nazionale', 'MASE · 2006 orthophoto mosaic', 'MASE · mosaico di ortofoto 2006'],
+  ['2012', 'ortofoto_colore_12', 'AGEA · MASE Geoportale Nazionale', 'MASE / AGEA · 2012 orthophoto mosaic', 'MASE / AGEA · mosaico di ortofoto 2012'],
+].map(([year, map, archive, en, it]) => {
+  const title = bi(en, it)
+  const record = `OI.ORTOIMMAGINI.${year}.32`
+  return addReference(`mase-riva-platforms-${year}`, title.en, archive,
+    `https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2F${map}.map&service=WMS&version=1.1.1&styles=&srs=EPSG%3A4326&bbox=${rivaCropBounds}&width=300&height=240&format=image%2Fpng&request=GetMap&layers=${record}`, {
+      title, record, acquisition: 'inspected', rights: imageryRights,
+      limits: bi('Visual comparison at the two footprints. The local acquisition date remains unresolved.',
+        'Confronto visivo in corrispondenza delle due sagome. La data locale di ripresa resta da verificare.'),
+    })
+})
+const rivaHeight = bi('The 5 m model height is schematic. The actual height is unmeasured.',
+  'L’altezza di 5 m nel modello è schematica. L’altezza reale non è stata misurata.')
+const rivaRoof = bi('The roof profile remains unverified.', 'Il profilo della copertura resta da verificare.')
+const rivaDateLimits = bi(
+  'The modern outline appears in the Today edition. The exact MASE acquisition dates at this footprint are unresolved. The installation date remains unknown.',
+  'La sagoma moderna compare nell’edizione Oggi. Le date esatte delle riprese MASE in questo punto restano incerte. La data di posa resta sconosciuta.')
+for (const [id, pier] of Object.entries(ferryPiers)) {
+  const { area, first, last, way, label, note } = pier
+  const imageryPoint = 'imageryPoint' in pier ? pier.imageryPoint : undefined
+  const wayId = way.split('/')[0]
+  const osmTitle = imageryPoint ? bi(`OpenStreetMap contributors · way ${wayId} v1`, `Contributori di OpenStreetMap · elemento lineare ${wayId} v1`) : label
+  const osm = addReference('osm-way-' + wayId, osmTitle.en, 'OpenStreetMap contributors',
+    'https://www.openstreetmap.org/way/' + way, { title: osmTitle, rights: bi('ODbL 1.0', 'ODbL 1.0'), acquisition: 'inspected' })
+  if (!imageryPoint) {
+    const sourceIds = first === 6 ? [rivaMosaic, osm] : [osm, 'today']
+    modeledVolumes[id] = revision(area, first, last, label.en, label.it, sourceIds, [], note)
+    continue
+  }
+
+  const satellite = addReference(`vantor-riva-${wayId}`, 'Vantor WorldView-3 · Esri World Imagery · 2460883', 'Vantor · Esri World Imagery',
+    `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=${encodeURIComponent(imageryPoint)}&geometryType=esriGeometryPoint&sr=4326&mapExtent=${rivaCropBounds}&imageDisplay=600%2C480%2C96&tolerance=0&layers=all%3A0&returnGeometry=false&f=json`, {
+      record: '2460883', acquisition: 'inspected', rights: imageryRights,
+      depiction: bi('30 March 2025', '30 marzo 2025'),
+      scale: bi('0.31 m source resolution and 8.47 m stated positional accuracy',
+        'Risoluzione della fonte di 0,31 m e accuratezza posizionale dichiarata di 8,47 m'),
+    })
+  const dateSources = [...rivaPlatformMosaics, satellite]
+  const date = bi(`${note.en} ${rivaDateLimits.en}`, `${note.it} ${rivaDateLimits.it}`)
+  const summary = bi(`${date.en} ${rivaHeight.en} ${rivaRoof.en}`, `${date.it} ${rivaHeight.it} ${rivaRoof.it}`)
+  modeledVolumes[id] = {
+    ...revision(area, first, last, label.en, label.it, [osm, ...dateSources], [], summary),
+    attributes: {
+      position: { grade: 'C', sourceIds: [osm], note: bi('OpenStreetMap supplies the approximate mapped position.',
+        'OpenStreetMap fornisce la posizione cartografica approssimativa.') },
+      footprint: { grade: 'C', sourceIds: [osm, satellite], note: bi(
+        'OpenStreetMap supplies the approximate outline, mapped on 21 September 2026. The Vantor image corroborates the layout in plan.',
+        'OpenStreetMap fornisce la sagoma approssimativa, cartografata il 21 settembre 2026. L’immagine Vantor conferma la disposizione in pianta.') },
+      height: { grade: 'D', sourceIds: [], note: rivaHeight },
+      roof: { grade: 'D', sourceIds: [], note: rivaRoof },
+      appearance: { grade: 'D', sourceIds: [], note: bi('Materials and colours remain unverified.', 'Materiali e colori restano da verificare.') },
+      date: { grade: 'C', sourceIds: dateSources, note: date },
+    },
+  }
 }

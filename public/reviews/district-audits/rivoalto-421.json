@@ -1,0 +1,69 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review 7d8d76b2",
+  "date": "2026-11-23",
+  "note": {
+    "en": "The review found no dated structures to show in Rivoalto and Olivolo. The two channel routes and the date of each of the 14 modeled terrain cells lack local evidence for 421. The shoreline error is unknown. About 9.8 km² of modeled terrain changes class between the low and high water scenarios. The founding date is legendary.",
+    "it": "La revisione non ha individuato strutture databili da rappresentare a Rivoalto e Olivolo. Mancano riscontri locali riferibili al 421 per il tracciato dei due canali e per la datazione delle 14 aree del terreno modellato. Lo scarto della linea di riva resta ignoto. Tra lo scenario basso e quello alto circa 9,8 km² di superficie modellata cambiano classe. La data di fondazione è leggendaria."
+  },
+  "reviewedRevision": "134d656d433ceb6e9e9aebab9e0704cd7d99ddee",
+  "scope": "Census of dated sites and terrain under the low, working and high water scenarios.",
+  "checks": {
+    "ordinarySample": null,
+    "datedSites": 0,
+    "terrainCells": 14,
+    "scenarioChecks": 42,
+    "failedAttributes": {
+      "date": 14,
+      "position": 2
+    },
+    "failedPositionCells": [
+      "421-rivoalto-channel-1",
+      "421-olivolo-channel-1"
+    ],
+    "applicableAttributes": 70,
+    "recordedGrades": 84,
+    "shorelineResidualM": null,
+    "shorelineP90M": null,
+    "ownedTerrainAreaM2": 11379942.35,
+    "scenarioSensitiveCells": 12,
+    "scenarioSensitiveAreaM2": 9815065.39
+  },
+  "terrainFeatureIds": [
+    "421-dorsoduro-flats-1",
+    "421-olivolo-1",
+    "421-olivolo-channel-1",
+    "421-rivoalto-channel-1",
+    "421-rivoalto-flats-1",
+    "421-rivoalto-flats-2",
+    "421-rivoalto-flats-3",
+    "421-rivoalto-flats-4",
+    "421-rivoalto-flats-5",
+    "421-rivoalto-flats-6",
+    "421-rivoalto-north-1",
+    "421-rivoalto-north-2",
+    "421-rivoalto-south-1",
+    "421-rivoalto-south-2"
+  ],
+  "sources": {
+    "landscape/cassiodorus": {
+      "title": "Cassiodorus, Variae XII.24, Hodgkin translation",
+      "url": "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm"
+    },
+    "landscape/central1999": {
+      "title": "Ammerman et al. (1999), Sea-level change and the archaeology of early Venice",
+      "url": "https://doi.org/10.1017/S0003598X00088268"
+    },
+    "landscape/central2017": {
+      "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
+      "url": "https://doi.org/10.15184/aqy.2017.164"
+    },
+    "landscape/palaeochannels": {
+      "title": "Madricardo and Donnici (2014), Mapping past and recent landscape modifications in the Lagoon of Venice through geophysical surveys and historical maps",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001"
+    }
+  },
+  "censusSha256": "1b3f8b816e7cfb1fea94e9c511c615250a35af5f357e686848e7a1aa1fe501aa"
+}

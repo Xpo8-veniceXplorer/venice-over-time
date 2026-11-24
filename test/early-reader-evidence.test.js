@@ -3,8 +3,8 @@ import test from 'node:test'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
-import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
-import { earlySiteRecord } from '../src/early-sites.js'
+import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, readState } from '../src/state.js'
 import { escape } from '../src/template.js'
 
@@ -50,6 +50,7 @@ test('northern place notes open the edition’s archaeological record and retain
           assert.ok(!records[index])
           continue
         }
+        assert.equal(place.district, locale === 'it' ? 'Laguna settentrionale' : 'Northern lagoon')
         const state = readState(`?era=${era.id}&place=${placeId}`, eras, allPlaces)
         const observation = nearestObservation(place, era.year)
         const markup = earlyStory(era, place, observation, state, locale, '/')
@@ -65,6 +66,57 @@ test('northern place notes open the edition’s archaeological record and retain
         for (const sourceId of properties.sourceIds) assert.ok(review.includes(`href="${escape(sources[sourceId].url)}"`))
       }
     }
+  }
+})
+
+test('Torcello terrain cards distinguish 421 occupation from the later port', () => {
+  for (const [locale, occupation, port] of [
+    ['en', 'Torcello occupation vicinity', 'Torcello settlement and port shore'],
+    ['it', 'Area della frequentazione a Torcello', 'Abitato e riva portuale di Torcello'],
+  ]) {
+    const era = id => editions(locale).find(edition => edition.id === id)
+    for (const water of ['low', 'working', 'high']) {
+      const options = { water, terrainReference: false }
+      const early = earlyLandscapeCard('421-torcello-occupation-1', era('421'), options, locale)
+      const later = earlyLandscapeCard('c540-torcello-port-1', era('c540'), options, locale)
+      assert.ok(early.includes(`<h2>${occupation}</h2>`))
+      assert.ok(early.includes(earlyLandscapeSources['torcello-occupation'].url))
+      assert.ok(later.includes(`<h2>${port}</h2>`))
+    }
+  }
+})
+
+test('the 421 Altinum place card shows the Campo Rialto evidence and excavation report', () => {
+  const report = 'https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf'
+  const notes = {
+    en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
+    it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
+  }
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    for (const [eraId, placeId] of [['421', 'early-altinum'], ['c540', 'early-altinum'], ['421', 'early-torcello']]) {
+      const state = readState(`?era=${eraId}&place=${placeId}`, eras, allPlaces)
+      const era = eras.find(item => item.id === state.era)
+      const place = placeForEra(era, state.place, locale)
+      const markup = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
+      const showNote = eraId === '421' && placeId === 'early-altinum'
+      assert.equal(markup.includes(`<p>${escape(notes[locale])}</p>`), showNote)
+      assert.equal(markup.includes(`href="${report}"`), showNote)
+    }
+  }
+  assert.ok(!earlySiteFeatures('421').features.some(({ properties }) => properties.id.includes('campo-rialto')))
+})
+
+test('the c. 540 Campo Rialto card presents continued road use as an interpretation', () => {
+  const id = 'altinum-campo-rialto-late'
+  const { sources } = earlySiteRecord(id, 'c540')
+  for (const [locale, road] of [
+    ['en', 'The excavators suggest that the road may have remained in use into the sixth century.'],
+    ['it', 'Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo.'],
+  ]) {
+    const markup = earlyFeatureCard(id, 'c540', 'forlati', locale)
+    assert.ok(markup.includes(road))
+    assert.ok(markup.includes(`href="${sources['altinum-campo-rialto'].url}"`))
   }
 })
 
@@ -118,5 +170,41 @@ test('source notes link the license beside localized rights when available', () 
     const era = editions(locale).find(item => item.id === 'c540')
     const markup = earlyEditionNotes({ ...era, citations: [citation] }, locale)
     assert.ok(markup.includes(`<small>${citation.rights[locale]} · <a href="${escape(citation.licenseUrl)}" target="_blank" rel="noopener">${licenseLabel}</a></small>`))
+  }
+})
+
+test('early coverage distinguishes required independent review from optional archaeology', () => {
+  for (const [locale, independent, archaeology, pending] of [
+    ['en', 'Independent review', 'Archaeology review (optional)', 'Pending'],
+    ['it', 'Revisione indipendente', 'Revisione archeologica (facoltativa)', 'In attesa'],
+  ]) {
+    const eras = editions(locale)
+    const era = eras.find(item => item.id === 'c540')
+    const state = readState('?era=c540', eras, allPlaces)
+    const markup = earlyReview(era, state, locale)
+    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${pending}<`))
+    assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${pending}<`))
+  }
+})
+
+test('early appearance evidence follows exact dated volumes and modeled finishes', () => {
+  for (const [locale, wall, trim, roof, colour] of [
+    ['en', 'Wall material', 'Trim material', 'Roof material', 'Wall colour'],
+    ['it', 'Materiale dei muri', 'Materiale delle cornici', 'Materiale della copertura', 'Colore dei muri'],
+  ]) {
+    const fields = (id, era, reading = 'forlati') => {
+      const markup = earlyFeatureCard(id, era, reading, locale)
+      const evidence = markup.split('<details data-appearance-evidence>')[1]
+      return [...(evidence ?? '').split('</dl>')[0].matchAll(/<dt>([^<]+)<[/]dt>/g)].map(match => match[1])
+    }
+    assert.deepEqual(fields('torcello-port-warehouse', 'c540'), [wall, colour])
+    assert.deepEqual(fields('torcello-north-timber-houses', 'c540'), [wall, colour])
+    assert.deepEqual(fields('ducal-basilica', 'c1200'), [wall, roof, colour])
+    assert.deepEqual(fields('ducal-basilica', 'c1346'), [wall, trim, roof, colour])
+    assert.deepEqual(fields('ducal-basilica-west-marble', 'c1346'), [wall, trim, colour])
+    assert.deepEqual(fields('ducal-first-forlati', 'c840', 'dorigo'), [])
+    assert.deepEqual(fields('lio-piccolo-brick-courtyard', 'c540'), [])
+    assert.deepEqual(fields('ducal-gothic-basin-works', 'c1346'), [])
+    assert.deepEqual(fields('ducal-basilica-west-marble', 'c1200'), [])
   }
 })

@@ -5,14 +5,13 @@ import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings, waterLevels } from '../src/state.js'
-import { readPublishedTracings, traceAssets } from './district-tracings.mjs'
+import { readPublishedTracings, reviewWithReportLinks, traceAssets } from './district-tracings.mjs'
 
 const earlyPath = 'reviews/early-coverage.json'
 const combinedPath = 'reviews/coverage.json'
 const latePath = 'district-tracings/coverage.json'
 const publicationFile = new URL('../data/tracing-publication.json', import.meta.url)
 const districtDirectory = new URL('../data/district-work/', import.meta.url)
-const pendingReview = () => ({ status: 'pending', reviewer: null, date: null, record: null })
 
 const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
@@ -86,6 +85,7 @@ const landscapeAreas = {
   'sile-inflow': [north],
   'torcello-channel': [north],
   'torcello-delta': [north],
+  'torcello-occupation': [north],
   'torcello-port': [north],
   'torcello-shore': [north],
   'treporti-flats': [north],
@@ -143,12 +143,12 @@ export function earlyInventory() {
   const sources = {}
   const rows = earlyCoverageRows.map(row => ({
     ...row,
+    review: reviewWithReportLinks(row.review, './'),
     featureIds: [],
     landscapeFeatureIds: [],
     alternatives: {},
     featureSources: {},
     sourceIds: [],
-    review: { specialist: pendingReview(), italian: pendingReview(), ...row.review },
   }))
   const byKey = new Map(rows.map(row => [`${row.eraId}/${row.areaId}`, row]))
   function add(eraId, properties, areaIds, records, landscape = false) {
@@ -204,6 +204,7 @@ export function combinedInventory(early, late) {
     },
     rows: [...early.rows, ...late.rows.map(row => ({
       ...row,
+      review: reviewWithReportLinks(row.review, './'),
       assets: {
         traceRecord: row.traceRecord ? '../district-tracings/' + row.traceRecord : null,
         traceGeometry: row.traceGeometry ? '../district-tracings/' + row.traceGeometry : null,

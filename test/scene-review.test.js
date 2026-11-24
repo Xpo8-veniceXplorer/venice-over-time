@@ -1,3 +1,5 @@
+import { giudeccaTodayFeatureIds } from '../src/giudecca-today-evidence.js'
+import { dieciSaviChimney } from '../src/dieci-savi-chimney.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -8,7 +10,7 @@ import { places, legacyEditions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { gradeColors } from '../src/review-style.js'
-import { evidenceAttributes } from '../src/city-evidence.js'
+import { evidenceAttributes, evidenceGrade } from '../src/city-evidence.js'
 import { readState, stateURL } from '../src/state.js'
 import { reviewCamera, reviewRoute } from '../src/review-cameras.js'
 import { featureCard, reviewPanel } from '../src/review-reader.js'
@@ -44,6 +46,37 @@ test('schematic transport volumes use the evidence grades in their individual fe
   const colors = walls.paint['fill-extrusion-color']
   assert.equal(colors[1][2][1]['atlas-transport-1'], gradeColors.C)
   assert.equal(colors.at(-1), gradeColors.D)
+})
+
+test('individually researched tile walls use the grades in their dated cards', () => {
+  const cases = {
+    '1846': ['osm-19269730-c4878cc25064f2d5'],
+    today: ['osm-813451654', ...giudeccaTodayFeatureIds, dieciSaviChimney.featureId],
+  }
+  for (const [era, ids] of Object.entries(cases)) {
+    for (const grade of ['position', 'footprint', 'roof', 'appearance', 'date']) {
+      const layer = cityStyle(era, { grade }).layers.find(layer => layer.id === 'city-buildings')
+      const colours = layer.paint['fill-extrusion-color'][1][2][1]
+      for (const id of ids) assert.equal(colours[id], gradeColors[evidenceGrade(era, id, grade)], era + '/' + id + '/' + grade)
+    }
+  }
+})
+
+test('Appearance keeps the base water grade on the shoreline over a subdued water fill', () => {
+  for (const era of eras) {
+    const layer = (id, grade = '') => cityStyle(era, {grade}).layers.find(layer => layer.id === id)
+    const water = grade => layer('city-water', grade).paint
+    const appearance = water('appearance')
+    const outline = appearance['fill-outline-color']
+    assert.equal(outline, gradeColors[evidenceGrade(era.id, 'modern-water', 'appearance')])
+    assert.equal(layer('city-quays', 'appearance').paint['line-color'], outline)
+    assert.equal(appearance['fill-color'], '#f4f9fb')
+    assert.equal(water()['fill-color'], '#709b98')
+    for (const grade of evidenceAttributes.filter(attribute => attribute !== 'appearance')) {
+      assert.equal(water(grade)['fill-color'], gradeColors[evidenceGrade(era.id, 'modern-water', grade)])
+      assert.equal(water(grade)['fill-outline-color'], water()['fill-outline-color'])
+    }
+  }
 })
 
 function projectAtAltitude(camera, width, height, coordinate, altitude = 0) {

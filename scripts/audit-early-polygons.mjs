@@ -70,7 +70,9 @@ function checkRecord(feature, era, rowSet, sources, { reading = 'forlati', lands
     errors.push('missing-or-different-source')
   }
   if (!label?.en || !label.it || (!landscape && (!note?.en || !note.it))) errors.push('missing-translation')
-  if (evidenceAttributes.some(attribute => !/^[ACD]$/.test(grades[attribute]))) errors.push('invalid-pre-900-grade')
+  const invalidGrade = evidenceAttributes.some(attribute =>
+    !(landscape && attribute === 'roof' && grades.roof === 'N') && !/^[ACD]$/.test(grades[attribute]))
+  if (invalidGrade) errors.push('invalid-pre-900-grade')
   const polygons = checkParts(feature.geometry)
   if (!polygons.length) errors.push('missing-polygon')
   const placeholderAttributes = evidenceAttributes.filter(attribute => grades[attribute] === 'D')
@@ -230,7 +232,8 @@ export function auditEarlyPolygons() {
       A: 'Measurement cited for this attribute; measurement acceptance is outside this audit.',
       B: 'Period depiction; unavailable for these editions.',
       C: 'Inferred or approximate attribute.',
-      D: 'Unresolved, schematic or inapplicable attribute.',
+      D: 'Unresolved or schematic attribute.',
+      N: 'Not applicable to this feature.',
     },
     extent: earlyLandscapeBounds, extentAreaM2: rounded(extentAreaM2),
     sources: sourcesFor([...allSourceIds].sort(), { ...inventory.sources, ...waterSources }),

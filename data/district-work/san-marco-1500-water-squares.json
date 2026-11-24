@@ -1,0 +1,1533 @@
+{
+  "area": "san-marco",
+  "sources": {
+    "sm1500-barbari": {
+      "title": "Jacopo de’ Barbari, View of Venice, Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "rights": "Cleveland Museum of Art Open Access, CC0 1.0.",
+      "rightsIt": "Accesso aperto del Cleveland Museum of Art, CC0 1.0."
+    },
+    "sm1500-epfl": {
+      "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan (EPFL), Venice 1808 Land Register",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Selected, joined and clipped features, with rounded WGS84 coordinates.",
+      "rightsIt": "CC BY 4.0. Elementi selezionati, uniti e ritagliati, con coordinate WGS84 arrotondate."
+    },
+    "sm1500-ughi": {
+      "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia, Library of Congress 2006629148",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "Library of Congress World Digital Library, no known restrictions. Used for comparison.",
+      "rightsIt": "World Digital Library della Library of Congress. Nessuna restrizione nota. Usata per confronto."
+    },
+    "sm1500-bellini": {
+      "title": "Gentile Bellini, Processione in piazza San Marco, Gallerie dell’Accademia inv. 567",
+      "url": "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/",
+      "rights": "Catalogue citation and internal comparison. Reproduction clearance for publication from the holding institution remains open.",
+      "rightsIt": "Citazione del catalogo e confronto interno. L’autorizzazione dell’istituto conservatore alla pubblicazione della riproduzione resta da verificare."
+    },
+    "sm1500-carpaccio": {
+      "title": "Vittore Carpaccio, Miracolo della reliquia della Croce a Rialto, Gallerie dell’Accademia",
+      "url": "https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/",
+      "rights": "Catalogue citation and internal comparison. Reproduction clearance for publication from the holding institution remains open.",
+      "rightsIt": "Citazione del catalogo e confronto interno. L’autorizzazione dell’istituto conservatore alla pubblicazione della riproduzione resta da verificare."
+    },
+    "sm1500-dorigo": {
+      "title": "Wladimiro Dorigo, Le espressioni d’arte: gli edifici, Storia di Venezia",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "rights": "Text cited, no figures reproduced.",
+      "rightsIt": "Testo citato. Le figure non sono riprodotte."
+    },
+    "sm1500-fortuny": {
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Pesaro: From its Origins to the 19th Century",
+      "url": "https://fortuny.visitmuve.it/en/building-and-history/",
+      "rights": "Text cited, no image or plan reproduced.",
+      "rightsIt": "Testo citato. Le immagini e le piante non sono riprodotte."
+    },
+    "sm1500-accademia": {
+      "title": "Rosaria Revellini, Ponte dell’Accademia, Università Iuav di Venezia",
+      "url": "https://air.iuav.it/handle/11578/275735",
+      "rights": "Text cited.",
+      "rightsIt": "Testo citato."
+    },
+    "sm1500-moise": {
+      "title": "Meadows et al., Wiggle-Match Dating of Medieval Structural Timbers from Venice (Italy)",
+      "url": "https://doi.org/10.1017/S0033822200047251",
+      "rights": "Paper cited.",
+      "rightsIt": "Articolo citato."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-grand-canal-mouth-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Grand Canal at the basin approach",
+          "it": "Canal Grande verso il Bacino"
+        },
+        "note": {
+          "en": "De’ Barbari shows an open reach from the Accademia bend toward the basin. The later registered water supplies the inner district strip. The eastern edge stops before the changed Royal Gardens shore. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 1867.96 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "De’ Barbari mostra un tratto aperto dalla curva dell’Accademia verso il bacino. La ricostruzione riprende una fascia interna dal catasto successivo e si arresta prima della riva modificata dei Giardini Reali. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 1867,96 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Land-register water along the open approach and within the production boundary. The basin fit is an eastern diagnostic and its residuals cannot be transferred west."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "This is a clipped strip of 1808 water inside the reach that the woodcut and Ughi show as open. Its exterior closing lines are work limits and it omits the later Royal Gardens shore. Keep the largest connected part after clipping."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open navigable water is depicted, with no historical colour assigned."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "sm1500-barbari",
+              "sm1500-accademia"
+            ],
+            "reason": "The reach is visibly open in the original edition. Revellini dates the Accademia crossing much later. The strip is a conservative carry-back."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-ughi",
+          "sm1500-accademia"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "water": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open-water surface"
+          },
+          "colour": null
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3335896,
+              45.4316693
+            ],
+            [
+              12.3335813,
+              45.4317181
+            ],
+            [
+              12.3335425,
+              45.432022
+            ],
+            [
+              12.3335359,
+              45.4321139
+            ],
+            [
+              12.3334598,
+              45.4321141
+            ],
+            [
+              12.3334989,
+              45.4316558
+            ],
+            [
+              12.3330377,
+              45.4316398
+            ],
+            [
+              12.3330358,
+              45.4316612
+            ],
+            [
+              12.3329616,
+              45.4316546
+            ],
+            [
+              12.332873,
+              45.4316423
+            ],
+            [
+              12.3328566,
+              45.4316281
+            ],
+            [
+              12.3328329,
+              45.4316294
+            ],
+            [
+              12.3327887,
+              45.4316239
+            ],
+            [
+              12.3327592,
+              45.4316091
+            ],
+            [
+              12.3326909,
+              45.4316103
+            ],
+            [
+              12.3326581,
+              45.4316104
+            ],
+            [
+              12.3324814,
+              45.4316063
+            ],
+            [
+              12.3324927,
+              45.4319848
+            ],
+            [
+              12.3324929,
+              45.432042
+            ],
+            [
+              12.3324956,
+              45.4321174
+            ],
+            [
+              12.3324357,
+              45.4321177
+            ],
+            [
+              12.3324183,
+              45.4317728
+            ],
+            [
+              12.3324186,
+              45.4316048
+            ],
+            [
+              12.3320554,
+              45.4315853
+            ],
+            [
+              12.332055,
+              45.4317838
+            ],
+            [
+              12.3320813,
+              45.432027
+            ],
+            [
+              12.33209,
+              45.4321176
+            ],
+            [
+              12.3320904,
+              45.4321188
+            ],
+            [
+              12.3320236,
+              45.4321191
+            ],
+            [
+              12.3320004,
+              45.4319394
+            ],
+            [
+              12.3319904,
+              45.4316854
+            ],
+            [
+              12.3319524,
+              45.4316829
+            ],
+            [
+              12.3319513,
+              45.4315727
+            ],
+            [
+              12.331574,
+              45.431553
+            ],
+            [
+              12.3313456,
+              45.4315386
+            ],
+            [
+              12.3313116,
+              45.4315388
+            ],
+            [
+              12.3312581,
+              45.4315357
+            ],
+            [
+              12.3312034,
+              45.4315575
+            ],
+            [
+              12.3310024,
+              45.4315723
+            ],
+            [
+              12.3309861,
+              45.4315563
+            ],
+            [
+              12.3309571,
+              45.4315627
+            ],
+            [
+              12.3307425,
+              45.4315857
+            ],
+            [
+              12.3305876,
+              45.4316029
+            ],
+            [
+              12.3306178,
+              45.4317067
+            ],
+            [
+              12.330646,
+              45.431771
+            ],
+            [
+              12.3307218,
+              45.4319368
+            ],
+            [
+              12.3307331,
+              45.4319673
+            ],
+            [
+              12.3307426,
+              45.4319925
+            ],
+            [
+              12.3307653,
+              45.4320451
+            ],
+            [
+              12.3307853,
+              45.4321018
+            ],
+            [
+              12.3307104,
+              45.4321004
+            ],
+            [
+              12.3307046,
+              45.4320833
+            ],
+            [
+              12.330558,
+              45.4317486
+            ],
+            [
+              12.3305145,
+              45.4316077
+            ],
+            [
+              12.3303514,
+              45.4316234
+            ],
+            [
+              12.3303141,
+              45.4316273
+            ],
+            [
+              12.3302894,
+              45.4316093
+            ],
+            [
+              12.330027,
+              45.4316715
+            ],
+            [
+              12.3298483,
+              45.4316821
+            ],
+            [
+              12.3296538,
+              45.431744
+            ],
+            [
+              12.3298035,
+              45.4320503
+            ],
+            [
+              12.329821,
+              45.4320836
+            ],
+            [
+              12.3297653,
+              45.4320826
+            ],
+            [
+              12.3295959,
+              45.4317547
+            ],
+            [
+              12.3295737,
+              45.4317532
+            ],
+            [
+              12.3294993,
+              45.4317764
+            ],
+            [
+              12.3293811,
+              45.4318087
+            ],
+            [
+              12.3293984,
+              45.4318491
+            ],
+            [
+              12.329284,
+              45.4318878
+            ],
+            [
+              12.3292457,
+              45.4318471
+            ],
+            [
+              12.3291,
+              45.4319055
+            ],
+            [
+              12.3291,
+              45.431733
+            ],
+            [
+              12.3295,
+              45.43157
+            ],
+            [
+              12.33,
+              45.43149
+            ],
+            [
+              12.3305,
+              45.43143
+            ],
+            [
+              12.332,
+              45.4314
+            ],
+            [
+              12.3335,
+              45.43143
+            ],
+            [
+              12.33564,
+              45.43174
+            ],
+            [
+              12.33577,
+              45.43187
+            ],
+            [
+              12.33577,
+              45.4320541
+            ],
+            [
+              12.3356004,
+              45.4320062
+            ],
+            [
+              12.3355729,
+              45.432
+            ],
+            [
+              12.3354075,
+              45.4319523
+            ],
+            [
+              12.3351655,
+              45.4318864
+            ],
+            [
+              12.3350947,
+              45.4318722
+            ],
+            [
+              12.3350626,
+              45.4318664
+            ],
+            [
+              12.3349659,
+              45.4318522
+            ],
+            [
+              12.3349136,
+              45.4318455
+            ],
+            [
+              12.3348953,
+              45.4318442
+            ],
+            [
+              12.3348246,
+              45.4318332
+            ],
+            [
+              12.3347761,
+              45.4318291
+            ],
+            [
+              12.3347414,
+              45.4318243
+            ],
+            [
+              12.3346906,
+              45.4318178
+            ],
+            [
+              12.334518,
+              45.4317969
+            ],
+            [
+              12.3342935,
+              45.4317695
+            ],
+            [
+              12.3341575,
+              45.4317517
+            ],
+            [
+              12.3340055,
+              45.4317316
+            ],
+            [
+              12.3339,
+              45.4317179
+            ],
+            [
+              12.3338499,
+              45.4317143
+            ],
+            [
+              12.3335896,
+              45.4316693
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-rio-san-moise-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio di San Moisè",
+          "it": "Rio di San Moisè"
+        },
+        "note": {
+          "en": "Ughi names the Rio di San Moisè near the older church site. The 1808 water gives its approximate location. The woodcut depicts the tributaries at the basin end without fixing each mouth’s width. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 164.23 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Ughi indica il rio di San Moisè presso il sito della chiesa precedente. L’acqua del catasto del 1808 ne suggerisce la posizione. La veduta mostra i rii verso il bacino con imbocchi di larghezza incerta. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 164,23 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Named in Ughi beside San Moisè and compared with the historic embankment site. The held-out church site in the Ughi Piazza fit is 16.52 m away. Neither fit supplies the width."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Short reach of later canal water. It ends before the outer Grand Canal join and its covers are omitted from the surface. The exact 1500 sides are unresolved."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open navigable water is depicted, with no historical colour assigned."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "sm1500-barbari",
+              "sm1500-moise"
+            ],
+            "reason": "Water and bank works are attested around San Moisè well before the edition. Identifying this specific branch in de’ Barbari remains approximate."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-ughi",
+          "sm1500-moise"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "water": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open-water surface"
+          },
+          "colour": null
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3356116,
+                45.4326058
+              ],
+              [
+                12.335622,
+                45.4325856
+              ],
+              [
+                12.335694,
+                45.4324547
+              ],
+              [
+                12.3358075,
+                45.4322413
+              ],
+              [
+                12.335928,
+                45.4322669
+              ],
+              [
+                12.3359031,
+                45.4323168
+              ],
+              [
+                12.3358509,
+                45.4324131
+              ],
+              [
+                12.3358395,
+                45.4324343
+              ],
+              [
+                12.3357583,
+                45.4325994
+              ],
+              [
+                12.3356552,
+                45.4327981
+              ],
+              [
+                12.3355504,
+                45.4327612
+              ],
+              [
+                12.3355461,
+                45.4327473
+              ],
+              [
+                12.3356116,
+                45.4326058
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3356386,
+                45.4328472
+              ],
+              [
+                12.3356246,
+                45.4329016
+              ],
+              [
+                12.3355925,
+                45.4330133
+              ],
+              [
+                12.3355728,
+                45.4330649
+              ],
+              [
+                12.3354826,
+                45.4330539
+              ],
+              [
+                12.3354307,
+                45.4330333
+              ],
+              [
+                12.3354699,
+                45.4328827
+              ],
+              [
+                12.3355248,
+                45.432785
+              ],
+              [
+                12.3356457,
+                45.432825
+              ],
+              [
+                12.3356386,
+                45.4328472
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-grand-canal-rialto-reach-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Grand Canal below Rialto",
+          "it": "Canal Grande a valle di Rialto"
+        },
+        "note": {
+          "en": "The print and Carpaccio show the open bend below the timber bridge. This San Marco-side strip uses later cadastral water and stops before the bridge approaches. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 0.00 m² of overlap with prior model walls. This zero is specific to that wall test and does not clear the ordinary scene; the fixed-camera review reports differing banks/buildings or coverage of open spaces. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "La veduta e il dipinto di Carpaccio mostrano la curva aperta sotto il ponte ligneo. La fascia sul lato di San Marco segue l’acqua catastale successiva e si arresta prima degli accessi al ponte. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 0,00 m² di sovrapposizione con i muri del modello precedente. Lo zero riguarda solo quel controllo dei muri e non approva la scena ordinaria; la revisione a camera fissa segnala differenze nelle rive e negli edifici o la copertura di spazi aperti. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Conservative inside-bank strip of the main cadastral water reach controlled by the two mouths and the landing. Landside built edges lie outside its nominal crop."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Canal continuity and turn are depicted. Exact bank widths and the clipped district-side limits are inferred."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open navigable water is depicted, with no historical colour assigned."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "sm1500-barbari",
+              "sm1500-carpaccio"
+            ],
+            "reason": "Large open-water reach visible below the timber bridge in both late-fifteenth-century views."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-ughi",
+          "sm1500-carpaccio"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "water": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open-water surface"
+          },
+          "colour": null
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33295,
+              45.43656
+            ],
+            [
+              12.3329,
+              45.43655
+            ],
+            [
+              12.3329,
+              45.43638
+            ],
+            [
+              12.33336,
+              45.43658
+            ],
+            [
+              12.33413,
+              45.43679
+            ],
+            [
+              12.33481,
+              45.43703
+            ],
+            [
+              12.33512,
+              45.43724
+            ],
+            [
+              12.33517,
+              45.43734
+            ],
+            [
+              12.335,
+              45.437403
+            ],
+            [
+              12.33462,
+              45.437184
+            ],
+            [
+              12.33382,
+              45.436874
+            ],
+            [
+              12.33295,
+              45.43656
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-rio-san-luca-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio di San Luca at the Grand Canal",
+          "it": "Rio di San Luca verso il Canal Grande"
+        },
+        "note": {
+          "en": "A channel breaks the San Marco bank east of the labelled San Beneto complex in the print. Ughi identifies the later Rio di San Luca. The 1808 water supplies the short corridor. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 288.43 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Un rio interrompe la riva di San Marco a est del complesso indicato come San Beneto. Ughi identifica il rio di San Luca. Il breve tratto riprende l’acqua del 1808. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 288,43 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "The strip matches the first clear eastward mouth after labelled S. Beneto, the named Ughi channel, and the cadastral water at that site."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Clipped cadastral mouth and reach. The upper and lower clipped ends are work limits. Edge-level continuity to 1500 remains inferred."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open navigable water is depicted, with no historical colour assigned."
+          },
+          "date": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "The mouth is visible in the print and the 1500 identification is supported by the 1729 and 1808 geography."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-ughi"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "water": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open-water surface"
+          },
+          "colour": null
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3333821,
+              45.4356687
+            ],
+            [
+              12.3334127,
+              45.4356487
+            ],
+            [
+              12.333424,
+              45.4356322
+            ],
+            [
+              12.3335357,
+              45.4356708
+            ],
+            [
+              12.3335162,
+              45.4356892
+            ],
+            [
+              12.3334369,
+              45.4357419
+            ],
+            [
+              12.3333722,
+              45.4357693
+            ],
+            [
+              12.333264,
+              45.4358406
+            ],
+            [
+              12.3330935,
+              45.4359728
+            ],
+            [
+              12.3329534,
+              45.4360928
+            ],
+            [
+              12.3328471,
+              45.4362324
+            ],
+            [
+              12.3330048,
+              45.4362828
+            ],
+            [
+              12.33286,
+              45.43642
+            ],
+            [
+              12.33254,
+              45.43641
+            ],
+            [
+              12.3326845,
+              45.4361955
+            ],
+            [
+              12.3327317,
+              45.4362139
+            ],
+            [
+              12.3327683,
+              45.4361595
+            ],
+            [
+              12.3328821,
+              45.4359864
+            ],
+            [
+              12.3328936,
+              45.4359745
+            ],
+            [
+              12.3330788,
+              45.4358449
+            ],
+            [
+              12.3332148,
+              45.4357561
+            ],
+            [
+              12.3333636,
+              45.4356771
+            ],
+            [
+              12.3333821,
+              45.4356687
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-rio-san-salvador-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "Rio di San Salvador at Riva del Carbon",
+          "it": "Rio di San Salvador alla Riva del Carbon"
+        },
+        "note": {
+          "en": "A second transverse opening below Rialto appears in the woodcut. Ughi shows the branch near the Riva del Carbon. The retained reach follows later cadastral water with uncertain 1500 banks. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 83.20 m² of overlap with prior model walls. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Una seconda apertura trasversale a valle di Rialto compare nella veduta. Ughi mostra il ramo presso la Riva del Carbon. Il tratto riprende l’acqua catastale successiva con rive del 1500 incerte. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 83,20 m² di sovrapposizione con i muri del modello precedente. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "The mouth is the last main inlet on the San Marco bank before the depicted bridge. Ughi locates the nearby Riva del Carbon. The EPFL way retains the reach."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "The later survey separates adjacent water at crossings. The inland polygon is a constrained proxy for the strip below the crossing."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open navigable water is depicted, with no historical colour assigned."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "Period presence inferred from the second clear opening on this bank and the later channel identification."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-ughi"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "water": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open-water surface"
+          },
+          "colour": null
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3352499,
+              45.437085
+            ],
+            [
+              12.3352029,
+              45.4370609
+            ],
+            [
+              12.335497,
+              45.4368079
+            ],
+            [
+              12.3355599,
+              45.4367542
+            ],
+            [
+              12.3356627,
+              45.4366569
+            ],
+            [
+              12.3357035,
+              45.4366182
+            ],
+            [
+              12.3357203,
+              45.4366038
+            ],
+            [
+              12.3357863,
+              45.4365474
+            ],
+            [
+              12.3358171,
+              45.4365717
+            ],
+            [
+              12.3357832,
+              45.436605
+            ],
+            [
+              12.335629,
+              45.4367621
+            ],
+            [
+              12.3355899,
+              45.4368196
+            ],
+            [
+              12.3352601,
+              45.4370785
+            ],
+            [
+              12.3352499,
+              45.437085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-piazza-open-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Piazza San Marco, open interior",
+          "it": "Piazza San Marco, spazio aperto"
+        },
+        "note": {
+          "en": "Bellini and de’ Barbari show the open Piazza. This bounded interior uses later street geometry and leaves the 1500 façades, western closure and Campanile cut outside. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 0.00 m² of overlap with prior model walls. This zero is specific to that wall test and does not clear the ordinary scene; the fixed-camera review reports differing banks/buildings or coverage of open spaces. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "Bellini e de’ Barbari mostrano la Piazza aperta. La porzione interna riprende la viabilità catastale successiva e lascia fuori le facciate del 1500, la chiusura occidentale e il campanile. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 0,00 m² di sovrapposizione con i muri del modello precedente. Lo zero riguarda solo quel controllo dei muri e non approva la scena ordinaria; la revisione a camera fissa segnala differenze nelle rive e negli edifici o la copertura di spazi aperti. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-ughi"
+            ],
+            "reason": "An interior carried back from the later square between the basilica, belfry and northern range, beyond the area of exact woodcut agreement."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-bellini",
+              "sm1500-ughi"
+            ],
+            "reason": "Clipped interior of the cadastral open space. The earlier outer pavement lines and the closure by San Geminiano are outside the cut."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-bellini"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-bellini",
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-bellini",
+              "sm1500-barbari"
+            ],
+            "reason": "Both depict paving and open ground; Bellini supplies the approximate painted paving hue."
+          },
+          "date": {
+            "grade": "B",
+            "sources": [
+              "sm1500-bellini",
+              "sm1500-barbari"
+            ],
+            "reason": "Open square in both 1496 painting and original edition of the woodcut."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-ughi",
+          "sm1500-bellini"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "material": {
+            "grade": "C",
+            "sources": [
+              "sm1500-bellini"
+            ],
+            "reason": "Paved ground with warm brick-like field and pale lines in the painting. Material inferred from the depiction."
+          },
+          "colour": {
+            "grade": "B",
+            "sources": [
+              "sm1500-bellini"
+            ],
+            "reason": "Warm reddish ochre is painted over much of the visible square. No RGB measurement or rendering tint assigned."
+          },
+          "facade": null
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.33922,
+              45.43457
+            ],
+            [
+              12.33891,
+              45.43462
+            ],
+            [
+              12.33751,
+              45.43404
+            ],
+            [
+              12.33765,
+              45.43378
+            ],
+            [
+              12.33892,
+              45.43425
+            ],
+            [
+              12.33916,
+              45.43425
+            ],
+            [
+              12.33924,
+              45.43441
+            ],
+            [
+              12.33922,
+              45.43457
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san-marco-campo-san-beneto-1500",
+        "first": 0,
+        "last": 0,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Campo San Beneto, open interior",
+          "it": "Campo San Beneto, spazio aperto"
+        },
+        "note": {
+          "en": "The woodcut depicts an open court by the labelled San Beneto church. The candidate covers the interior beside the later surveyed Pesaro palace and avoids the rebuilt church. Height D: zero is a flat display convention; the historical surface level is unknown, with no measured eaves, tide or depth asserted. Roof D: not applicable (open surface); D is the schema placeholder, not a roof reconstruction. The audit records 0.00 m² of overlap with prior model walls. This zero is specific to that wall test and does not clear the ordinary scene; the fixed-camera review reports differing banks/buildings or coverage of open spaces. Ordinary-scene use remains on hold. This record supports only the isolated flat tracing.",
+          "it": "La veduta mostra uno spazio aperto accanto alla chiesa indicata come San Beneto. La porzione interna affianca il palazzo Pesaro rilevato più tardi ed evita la chiesa ricostruita. Altezza D: lo zero è una convenzione di visualizzazione piana; la quota storica della superficie è ignota, senza misure di gronda, marea o profondità. Tetto D: non applicabile (superficie aperta); D è il segnaposto dello schema, non una ricostruzione della copertura. La verifica registra 0,00 m² di sovrapposizione con i muri del modello precedente. Lo zero riguarda solo quel controllo dei muri e non approva la scena ordinaria; la revisione a camera fissa segnala differenze nelle rive e negli edifici o la copertura di spazi aperti. L’uso nella scena ordinaria resta sospeso. Questa scheda sostiene solo il tracciato piano isolato."
+        },
+        "attributeEvidence": {
+          "position": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari",
+              "sm1500-fortuny"
+            ],
+            "reason": "The labelled church and open space establish adjacency. The palace and campo retained a recognizable position even after the church rebuild."
+          },
+          "footprint": {
+            "grade": "C",
+            "sources": [
+              "sm1500-epfl",
+              "sm1500-barbari"
+            ],
+            "reason": "Clipped later street interior around the documented site, with historical margins unresolved."
+          },
+          "height": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Display convention only: zero is not a measured period level, depth, tide or eaves height. Historical level unknown."
+          },
+          "roof": {
+            "grade": "D",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Not applicable to an open surface. D is the tracing schema placeholder, not evidence of roofing; depicted openness is recorded under appearance."
+          },
+          "appearance": {
+            "grade": "B",
+            "sources": [
+              "sm1500-barbari"
+            ],
+            "reason": "Open space depicted. Paving material and colour unresolved."
+          },
+          "date": {
+            "grade": "C",
+            "sources": [
+              "sm1500-barbari",
+              "sm1500-fortuny"
+            ],
+            "reason": "Open space inferred by the labelled church and the recorded late Gothic palace precinct."
+          }
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sm1500-epfl",
+          "sm1500-barbari",
+          "sm1500-fortuny"
+        ],
+        "geometrySourceIds": [
+          "sm1500-epfl"
+        ],
+        "appearanceEvidence": {
+          "material": null,
+          "colour": null,
+          "facade": null
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.332293,
+              45.4355443
+            ],
+            [
+              12.3322906,
+              45.4355541
+            ],
+            [
+              12.3322336,
+              45.4355372
+            ],
+            [
+              12.332227,
+              45.43546
+            ],
+            [
+              12.3322589,
+              45.435462
+            ],
+            [
+              12.3322386,
+              45.4354967
+            ],
+            [
+              12.3324087,
+              45.4355202
+            ],
+            [
+              12.3324137,
+              45.4355161
+            ],
+            [
+              12.3324426,
+              45.4355594
+            ],
+            [
+              12.332293,
+              45.4355443
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

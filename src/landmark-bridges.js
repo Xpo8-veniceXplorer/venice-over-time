@@ -24,12 +24,12 @@ function continuousDeck(g, half, width, segments, top, bottom, tone) {
   g.profile([...xs.map(x => [x, bottom(x)]), ...xs.toReversed().map(x => [x, top(x)])], 0, width, tone)
 }
 
-function treads(g, half, width, count, deck, tone = 'trim') {
+function treads(g, half, width, count, deck, tone = 'trim', upperTone = tone, thickness = 0.19) {
   const step = half / count
   for (let i = 0; i < count; i++) {
     const x = step * (i + 0.5)
     for (const sign of [-1, 1]) {
-      g.box(sign * x, 0, deck(x) - 0.19, step + 0.02, width, 0.19, tone)
+      g.box(sign * x, 0, deck(x) - thickness, step + 0.02, width, thickness, tone, upperTone)
     }
   }
 }
@@ -83,7 +83,7 @@ export function timberRialto(overview = false) {
   return g.finish('Timber Rialto with raised leaves and boarded shop ranges')
 }
 
-export function stoneRialto(overview = false) {
+export function stoneRialto(overview = false, today = false) {
   const g = new LandmarkGeometry(overview)
   const half = 24
   const width = 21.5
@@ -97,10 +97,12 @@ export function stoneRialto(overview = false) {
   })
   const upper = Array.from({ length: 49 }, (_, i) => {
     const x = half * (1 - i / 24)
-    return [x, deck(x)]
+    // The ramp rises up to 0.19 m across half a tread. Bed the entire
+    // photographed pavement in the stone support, including its downhill lip.
+    return [x, deck(x) - (today ? 0.20 : 0)]
   })
   g.profile([[-half, underside(-half)], [-span / 2, -0.35], ...inner, [span / 2, -0.35], [half, -0.35], ...upper], 0, width)
-  treads(g, half, width - 0.5, 28, deck)
+  treads(g, half, width - 0.5, 28, deck, 'trim', today ? 'tread' : 'trim', today ? 0.40 : 0.19)
   for (const y of [-10.82, 10.82]) g.arch(0, y, 0.36, span, 6.6, 0.75, 0.36, 'trim', 32)
   rail(g, half, width, 24, deck, { tone: 'trim', height: 1.15 })
 
@@ -118,7 +120,7 @@ export function stoneRialto(overview = false) {
     }
     for (const x of [-2.9, 2.9]) g.box(x, y, 8.15, 0.8, 4.8, 4.1, 'trim')
     g.arch(0, y, 10.62, 5.0, 2.25, 0.65, 4.8)
-    g.gable(0, y, 13.47, 7.25, 5.25, 1.7, 'trim')
+    g.gable(0, y, 13.47, 7.25, 5.25, 1.7, 'trim', today ? 'roof' : 'trim')
   }
   return g.finish('Stone Rialto with shop rows')
 }

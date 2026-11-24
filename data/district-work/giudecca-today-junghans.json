@@ -1,0 +1,460 @@
+{
+  "type": "FeatureCollection",
+  "area": "giudecca",
+  "sources": {
+    "giudecca-today-ctrn": {
+      "title": "Edifici (CTRN) regional building survey",
+      "holder": "ARPA Veneto, with Regione Veneto technical-map source",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "ARPA Veneto / Regione Veneto CTRN · CC BY 3.0 · derived ground walls. https://creativecommons.org/licenses/by/3.0/",
+      "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "date": "Building observation dates and vertical datum are unconfirmed. data_ini is a database field and commonly reads 2020-05-16Z.",
+      "locator": "geonode:v_edifici, join by idedi. The atlas snapshot and close-source WMS responses expose the same survey; they are one height source.",
+      "rightsIt": "ARPA Veneto / Regione Veneto CTRN · CC BY 3.0 · muri a terra derivati. https://creativecommons.org/licenses/by/3.0/"
+    },
+    "giudecca-today-osm": {
+      "title": "OpenStreetMap building outlines and district waterways",
+      "holder": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/178848043/history/2",
+      "rights": "© OpenStreetMap contributors · ODbL 1.0 · way 178848043 v2 supplies the edited replacement mask. https://www.openstreetmap.org/copyright",
+      "rightsUrl": "https://www.openstreetmap.org/copyright",
+      "date": "November 2026 extracts. Each building way and relation retains version and edit timestamp. Edit date is a record event.",
+      "locator": "Giudecca ownership relation 2683672, Sacca Fisola way 216882427, and versioned OSM building and waterway records in the crosswalk and domains. Geometry reused from the 1997 Giudecca workpaper was derived from current OSM, with connector edits documented there.",
+      "rightsIt": "© OpenStreetMap contributors · ODbL 1.0 · elemento 178848043 v2 per la maschera modificata di sostituzione. https://www.openstreetmap.org/copyright"
+    },
+    "giudecca-today-wv3": {
+      "title": "World Imagery, Venice WV03 Vivid Advanced block",
+      "holder": "Vantor and Esri",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "rights": "Factual text citation only. Exact swatches, raster images and crops withheld pending reuse permission.",
+      "rightsUrl": "https://www.esri.com/en-us/legal/terms/data-attributions",
+      "date": "2025-03-30 at identified sites. Service revision Raster Basemaps 2025.R10. Export is a later rendering of the dated acquisition.",
+      "locator": "World Imagery layer 0 OBJECTID 2460883, DYNAMIC_ESRI_Venice_25Q3; 0.31 m catalogued resolution and 8.47 m stated source accuracy. Exact point responses and returned frame extents are pinned in site-imagery.json and service-frames.json.",
+      "rightsIt": "Solo citazione testuale di fatti. Campioni cromatici esatti, immagini raster e ritagli esclusi in attesa del permesso di riutilizzo."
+    },
+    "giudecca-today-cza": {
+      "title": "Junghans A2–A3 residential conversion",
+      "holder": "Cino Zucchi Architetti",
+      "url": "https://www.zucchiarchitetti.com/projects/residential/er007/",
+      "rights": "Factual text citation only. Drawings and photographs require separate reuse permission.",
+      "date": "1998–2002 conversion project. Urban design competition 1996–1997.",
+      "locator": "A2–A3 text, plans and photographs; the architect describes a pedestrian underpass, added canopy and recessed upper loggias. The accompanying precinct masterplan is https://www.zucchiarchitetti.com/projects/urban-design/pu002/.",
+      "rightsIt": "Solo citazione testuale di fatti. Disegni e fotografie richiedono un permesso di riutilizzo distinto."
+    }
+  },
+  "cityMask": {
+    "id": "giudecca-junghans-generic-mask-today",
+    "type": "Feature",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            12.3264087,
+            45.4245285
+          ],
+          [
+            12.3261005,
+            45.4245865
+          ],
+          [
+            12.3261059,
+            45.4245925
+          ],
+          [
+            12.326125649343409,
+            45.42461413023326
+          ],
+          [
+            12.32609877,
+            45.42462014
+          ],
+          [
+            12.32616696,
+            45.42469287
+          ],
+          [
+            12.32643873,
+            45.42464084
+          ],
+          [
+            12.326434154662078,
+            45.42462861647109
+          ],
+          [
+            12.32646518778992,
+            45.42462249571582
+          ],
+          [
+            12.32646904,
+            45.42463455
+          ],
+          [
+            12.32664988,
+            45.42460138
+          ],
+          [
+            12.32664458929958,
+            45.424587111827336
+          ],
+          [
+            12.32667,
+            45.4245821
+          ],
+          [
+            12.3266324,
+            45.424486
+          ],
+          [
+            12.3264087,
+            45.4245285
+          ]
+        ]
+      ]
+    },
+    "properties": {
+      "first": 7,
+      "last": 7,
+      "sourceIds": [
+        "giudecca-today-osm",
+        "giudecca-today-ctrn"
+      ],
+      "osmVersion": 2,
+      "osmId": "w178848043"
+    }
+  },
+  "features": [
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3264084,
+                45.42455981
+              ],
+              [
+                12.32640096,
+                45.42454202
+              ],
+              [
+                12.32634912,
+                45.42455164
+              ],
+              [
+                12.32635661,
+                45.42457032
+              ],
+              [
+                12.3263187,
+                45.42457773
+              ],
+              [
+                12.32631121,
+                45.42455904
+              ],
+              [
+                12.32613302,
+                45.42459394
+              ],
+              [
+                12.32614041,
+                45.42461083
+              ],
+              [
+                12.32609877,
+                45.42462014
+              ],
+              [
+                12.32616696,
+                45.42469287
+              ],
+              [
+                12.32643873,
+                45.42464084
+              ],
+              [
+                12.3264084,
+                45.42455981
+              ],
+              [
+                12.3264084,
+                45.42455981
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-junghans-a2-a3-ctrn-2826137-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 11.47,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "site": "junghans",
+        "lot": null,
+        "use": "import-main-ground-component",
+        "idedi": "2826137",
+        "label": {
+          "en": "Former Junghans A2–A3 factory, CTRN 2826137",
+          "it": "Ex fabbrica Junghans A2–A3, CTRN 2826137"
+        },
+        "sourceIds": [
+          "giudecca-today-ctrn",
+          "giudecca-today-wv3",
+          "giudecca-today-cza"
+        ],
+        "geometrySourceIds": [
+          "giudecca-today-ctrn"
+        ],
+        "note": {
+          "en": "Former Junghans industrial range converted to housing in 1998–2002. The two principal surveyed ground components preserve the pedestrian passage. Modern imagery shows overhead cover; the raised parts and canopy require separate dimensional evidence.",
+          "it": "Ex corpo industriale Junghans convertito in abitazioni nel 1998–2002. I due corpi principali rilevati a terra conservano il passaggio pedonale. La ripresa moderna mostra una copertura; corpi rialzati e pensilina richiedono misure distinte."
+        },
+        "evidence": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "giudecca-today-ctrn",
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "Survey location with aerial agreement at group scale.",
+              "it": "Posizione di rilievo con riscontro aereo alla scala del gruppo."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "giudecca-today-ctrn",
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "CTRN ground component checked against the modern roof group; wall exactness is unresolved.",
+              "it": "Componente CTRN a terra verificato con il gruppo di coperture moderno; la precisione del muro rimane aperta."
+            }
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "giudecca-today-ctrn"
+            ],
+            "reason": {
+              "en": "Survey foot 1.94 m, eaves elevation 13.41 m and relative eaves height 11.47 m are distinct. City walls run from scene zero to 13.41 m; tracing uses 11.47 m. The survey day, vertical datum tie and independent eaves check remain unverified. The database marker 2020-05-16Z is not a capture date.",
+              "it": "Il piede rilevato di 1,94 m, la quota di gronda di 13,41 m e l’altezza relativa di 11,47 m sono valori distinti. I muri della città vanno dallo zero della scena a 13,41 m; il tracciato usa 11,47 m. Restano da verificare il giorno del rilievo, il collegamento al riferimento altimetrico e le gronde con un rilievo indipendente. Il valore di banca dati 2020-05-16Z non è una data di ripresa."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "The light roof range is observed in the 30 March 2025 image (B). The rendered flat cap at survey eaves is schematic (D), with no measured pitch, ridge, loggia or canopy. Horizontal ground separation does not establish overhead clearance or accessibility.",
+              "it": "Il corpo di coperture chiare è visibile nella ripresa del 30 marzo 2025 (B). La chiusura piana alla quota di gronda rilevata è schematica (D), senza misure di falde, colmi, logge o pensilina. La separazione orizzontale a terra non determina l’altezza libera del passaggio né l’accessibilità."
+            }
+          },
+          "appearance": {
+            "grade": "B",
+            "sourceIds": [
+              "giudecca-today-wv3",
+              "giudecca-today-cza"
+            ],
+            "reason": {
+              "en": "Grade B describes the observed overhead range and documented conversion character. Façades, intrinsic colour, roof material and the November 2026 state remain unresolved. Exact sampled colours and source media are withheld pending reuse permission; the city uses a schematic finish.",
+              "it": "Il grado B descrive il corpo visibile dall’alto e il carattere documentato del recupero. Restano da verificare facciate, colore intrinseco, materiale del tetto e stato nel novembre 2026. I colori campionati esatti e i materiali visivi di fonte restano esclusi in attesa del permesso di riutilizzo; la città usa una finitura schematica."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "giudecca-today-cza",
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "Cino Zucchi Architetti dates the conversion to 1998–2002 and documents the passage, recessed upper loggias and canopy. Presence is observed on 30 March 2025; continuity to November 2026 is inferred. The 1997 industrial footprint remains held.",
+              "it": "Cino Zucchi Architetti data il recupero al 1998–2002 e documenta il passaggio, le logge superiori arretrate e la pensilina. La presenza è osservata il 30 marzo 2025; la continuità fino al novembre 2026 è dedotta. Il perimetro industriale del 1997 resta sospeso."
+            }
+          }
+        },
+        "survey": {
+          "piedeM": 1.94,
+          "grondaM": 13.41,
+          "altezzaM": 11.47,
+          "arithmeticResidualM": 0,
+          "dataIni": "2020-05-16Z"
+        },
+        "waterOverlapM2": 0
+      }
+    },
+    {
+      "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3264565,
+                45.42459531
+              ],
+              [
+                12.32646904,
+                45.42463455
+              ],
+              [
+                12.32664988,
+                45.42460138
+              ],
+              [
+                12.3266195,
+                45.42451945
+              ],
+              [
+                12.32657903,
+                45.42452693
+              ],
+              [
+                12.32657287,
+                45.42450911
+              ],
+              [
+                12.3264376,
+                45.42453465
+              ],
+              [
+                12.3264565,
+                45.42459531
+              ],
+              [
+                12.3264565,
+                45.42459531
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-junghans-a2-a3-ctrn-2826139-today",
+        "first": 7,
+        "last": 7,
+        "kind": "building",
+        "height": 11.47,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "site": "junghans",
+        "lot": null,
+        "use": "import-main-ground-component",
+        "idedi": "2826139",
+        "label": {
+          "en": "Former Junghans A2–A3 factory, CTRN 2826139",
+          "it": "Ex fabbrica Junghans A2–A3, CTRN 2826139"
+        },
+        "sourceIds": [
+          "giudecca-today-ctrn",
+          "giudecca-today-wv3",
+          "giudecca-today-cza"
+        ],
+        "geometrySourceIds": [
+          "giudecca-today-ctrn"
+        ],
+        "note": {
+          "en": "Former Junghans industrial range converted to housing in 1998–2002. The two principal surveyed ground components preserve the pedestrian passage. Modern imagery shows overhead cover; the raised parts and canopy require separate dimensional evidence.",
+          "it": "Ex corpo industriale Junghans convertito in abitazioni nel 1998–2002. I due corpi principali rilevati a terra conservano il passaggio pedonale. La ripresa moderna mostra una copertura; corpi rialzati e pensilina richiedono misure distinte."
+        },
+        "evidence": {
+          "position": {
+            "grade": "C",
+            "sourceIds": [
+              "giudecca-today-ctrn",
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "Survey location with aerial agreement at group scale.",
+              "it": "Posizione di rilievo con riscontro aereo alla scala del gruppo."
+            }
+          },
+          "footprint": {
+            "grade": "C",
+            "sourceIds": [
+              "giudecca-today-ctrn",
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "CTRN ground component checked against the modern roof group; wall exactness is unresolved.",
+              "it": "Componente CTRN a terra verificato con il gruppo di coperture moderno; la precisione del muro rimane aperta."
+            }
+          },
+          "height": {
+            "grade": "C",
+            "sourceIds": [
+              "giudecca-today-ctrn"
+            ],
+            "reason": {
+              "en": "Survey foot 1.94 m, eaves elevation 13.41 m and relative eaves height 11.47 m are distinct. City walls run from scene zero to 13.41 m; tracing uses 11.47 m. The survey day, vertical datum tie and independent eaves check remain unverified. The database marker 2020-05-16Z is not a capture date.",
+              "it": "Il piede rilevato di 1,94 m, la quota di gronda di 13,41 m e l’altezza relativa di 11,47 m sono valori distinti. I muri della città vanno dallo zero della scena a 13,41 m; il tracciato usa 11,47 m. Restano da verificare il giorno del rilievo, il collegamento al riferimento altimetrico e le gronde con un rilievo indipendente. Il valore di banca dati 2020-05-16Z non è una data di ripresa."
+            }
+          },
+          "roof": {
+            "grade": "D",
+            "sourceIds": [
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "The light roof range is observed in the 30 March 2025 image (B). The rendered flat cap at survey eaves is schematic (D), with no measured pitch, ridge, loggia or canopy. Horizontal ground separation does not establish overhead clearance or accessibility.",
+              "it": "Il corpo di coperture chiare è visibile nella ripresa del 30 marzo 2025 (B). La chiusura piana alla quota di gronda rilevata è schematica (D), senza misure di falde, colmi, logge o pensilina. La separazione orizzontale a terra non determina l’altezza libera del passaggio né l’accessibilità."
+            }
+          },
+          "appearance": {
+            "grade": "B",
+            "sourceIds": [
+              "giudecca-today-wv3",
+              "giudecca-today-cza"
+            ],
+            "reason": {
+              "en": "Grade B describes the observed overhead range and documented conversion character. Façades, intrinsic colour, roof material and the November 2026 state remain unresolved. Exact sampled colours and source media are withheld pending reuse permission; the city uses a schematic finish.",
+              "it": "Il grado B descrive il corpo visibile dall’alto e il carattere documentato del recupero. Restano da verificare facciate, colore intrinseco, materiale del tetto e stato nel novembre 2026. I colori campionati esatti e i materiali visivi di fonte restano esclusi in attesa del permesso di riutilizzo; la città usa una finitura schematica."
+            }
+          },
+          "date": {
+            "grade": "B",
+            "sourceIds": [
+              "giudecca-today-cza",
+              "giudecca-today-wv3"
+            ],
+            "reason": {
+              "en": "Cino Zucchi Architetti dates the conversion to 1998–2002 and documents the passage, recessed upper loggias and canopy. Presence is observed on 30 March 2025; continuity to November 2026 is inferred. The 1997 industrial footprint remains held.",
+              "it": "Cino Zucchi Architetti data il recupero al 1998–2002 e documenta il passaggio, le logge superiori arretrate e la pensilina. La presenza è osservata il 30 marzo 2025; la continuità fino al novembre 2026 è dedotta. Il perimetro industriale del 1997 resta sospeso."
+            }
+          }
+        },
+        "survey": {
+          "piedeM": 1.94,
+          "grondaM": 13.41,
+          "altezzaM": 11.47,
+          "arithmeticResidualM": 0,
+          "dataIni": "2020-05-16Z"
+        },
+        "waterOverlapM2": 0
+      }
+    }
+  ]
+}

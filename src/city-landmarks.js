@@ -152,10 +152,46 @@ function arsenale(year, overview = false) {
   return g.finish('Arsenale water gate and Porta Magna')
 }
 
+function vittorioEmanueleMonument() {
+  // OSM supplies the site axis. The Library of Congress photochroms show the
+  // stepped plinth, horse, rider and lower bronze groups. Sizes are schematic.
+  const g = new LandmarkGeometry()
+  g.box(0, 0, 0, 8.9, 6.2, 0.28)
+  g.box(0, 0, 0.28, 8.35, 5.65, 0.28)
+  g.box(0, 0, 0.56, 7.75, 5.1, 0.28)
+  g.box(0, 0, 0.84, 4.85, 3.72, 0.36)
+  g.box(0, 0, 1.2, 4.3, 3.2, 3.48)
+  g.box(0, 0, 4.68, 4.72, 3.58, 0.24, 'trim')
+  g.box(0, 0, 4.92, 4.98, 3.8, 0.22, 'trim')
+
+  // The horse faces west along the quay. Keep the open space between its legs.
+  g.profile([[-1.62, 7.32], [-1.23, 7.67], [-0.9, 7.92], [-0.85, 7.53],
+    [-0.53, 6.8], [0.65, 6.69], [1.19, 6.4], [1.36, 5.96],
+    [0.98, 5.69], [0.26, 5.64], [-0.58, 5.89], [-0.92, 6.38],
+    [-1.18, 7.08], [-1.67, 7.08]], 0, 0.83, 'bronze')
+  g.beam([-0.63, -0.33, 6.06], [-1.19, -0.38, 5.14], 0.26, 0.29, 'bronze')
+  g.beam([-0.64, 0.33, 6.15], [-1.26, 0.48, 5.81], 0.25, 0.24, 'bronze')
+  g.beam([-1.26, 0.48, 5.81], [-1.13, 0.48, 5.56], 0.19, 0.2, 'bronze')
+  g.beam([0.95, -0.33, 6], [0.63, -0.45, 5.14], 0.26, 0.26, 'bronze')
+  g.beam([1, 0.32, 5.98], [1.06, 0.43, 5.14], 0.26, 0.26, 'bronze')
+  g.beam([1.2, 0, 6.24], [1.87, 0.07, 5.68], 0.24, 0.24, 'bronze')
+  g.profile([[-0.39, 6.5], [-0.37, 6.96], [-0.2, 7.62], [-0.27, 7.98],
+    [-0.14, 8.22], [0.18, 8.23], [0.33, 8.05], [0.24, 7.77],
+    [0.49, 7.56], [0.51, 6.93], [0.27, 6.52]], 0, 0.68, 'bronze')
+  g.beam([-0.09, 0.2, 7.49], [-0.72, 0.65, 7.82], 0.24, 0.25, 'bronze')
+  g.beam([-0.72, 0.65, 7.82], [-0.85, 0.7, 8.72], 0.1, 0.1, 'bronze')
+
+  g.profile([[-4.05, 0.84], [-3.86, 1.41], [-3.2, 1.52], [-2.85, 2.31],
+    [-2.54, 2.64], [-2.27, 2.32], [-2.16, 1.48], [-2.33, 0.84]], 0, 1.9, 'bronze')
+  g.profile([[2.16, 0.84], [2.24, 2.2], [2.52, 2.57], [2.84, 2.34],
+    [3.16, 1.48], [3.82, 1.46], [4.03, 0.84]], 0, 1.84, 'bronze')
+  return g.finish('Monument to Vittorio Emanuele II')
+}
+
 /**
  * Detailed landmarks in local meters, with east, north and vertical axes.
  * Positive bearings rotate clockwise around the anchor.
- * @returns {{id:string,coordinate:[number,number],bearing:number,build:(overview:boolean)=>import('three').Group}[]}
+ * @returns {{id:string,coordinate:[number,number],bearing:number,pickable?:boolean,build:(overview:boolean)=>import('three').Group}[]}
  */
 export function landmarkDefinitions(eraId) {
   const year = years.get(eraId)
@@ -163,15 +199,17 @@ export function landmarkDefinitions(eraId) {
   /** @type {ReturnType<typeof landmarkDefinitions>} */
   const landmarks = [
     { id: 'fondaco-dei-tedeschi', coordinate: [12.33669, 45.438257], bearing: -75, build: overview => fondaco(year, overview) },
-    { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, build: overview => year < 1592 ? timberRialto(overview) : stoneRialto(overview) },
+    { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, build: overview => year < 1592 ? timberRialto(overview) : stoneRialto(overview, eraId === 'today') },
     { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, build: overview => campanile(year, overview) },
     { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, build: overview => guglie(year, overview) },
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview) },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
   ]
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, build: overview => redentore(overview) })
-  if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview) })
+  if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview, eraId === 'c1729') })
   if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })
+  if (year >= 1887) landmarks.push({ id: 'vittorio-emanuele-ii-monument', coordinate: [12.3433444, 45.433896], bearing: -4.4,
+    pickable: true, build: vittorioEmanueleMonument })
   const scalzi = scalziDefinition(year)
   if (scalzi) landmarks.push(scalzi)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })

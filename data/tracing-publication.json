@@ -13,6 +13,13 @@
       "openfreemap-20261115-early-anchor": "ODbL 1.0"
     }
   },
+  "cannaregio-1846-flat-tracings.json": {
+    "sha256": "11af8d61d4e6bb94c07b6c198248ff69e7bd6b907998f3551e4f3da718c40054",
+    "geometrySources": {
+      "cannaregio-epfl-1808": "CC BY 4.0",
+      "cannaregio-production-area": "ODbL 1.0"
+    }
+  },
   "cannaregio-ca-doro.json": {
     "sha256": "55135c754fd2bcf28194196914e3341b846dea6663de2f76a358b99076efb34e",
     "geometrySources": {
@@ -23,12 +30,12 @@
   "cannaregio.json": {
     "sha256": "3cc9d05f3705087706479e69849ccdc426e05d97e6acc7880a48468ed635f4ba",
     "geometrySources": {
-      "c1729": "No known restrictions",
       "1846": "No known restrictions",
-      "c1863": "No known restrictions",
-      "c1886": "No known restrictions",
       "1913": "Public domain",
       "1997": "Public domain",
+      "c1729": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
       "epfl-1808": "CC BY 4.0",
       "ctrn": "CC BY 3.0"
     }
@@ -38,6 +45,13 @@
     "geometrySources": {
       "epfl-1808-early-anchor": "CC BY 4.0",
       "openfreemap-20261115-early-anchor": "ODbL 1.0"
+    }
+  },
+  "castello-1846-flat.json": {
+    "sha256": "a33ed1f29605be109f771dfb722f5db9b13a219ccbccab1b0ecd5a1ceadb1713",
+    "geometrySources": {
+      "castello-1846-combatti": "No known restrictions",
+      "castello-1846-epfl": "CC BY 4.0"
     }
   },
   "castello-1997-ordinary.json": {
@@ -55,15 +69,15 @@
     }
   },
   "castello.json": {
-    "sha256": "40a85dc898f022119f08d5d84884fdaec477aca9c3a4628e224599da6466e44c",
+    "sha256": "6548f05754c8be6fa6e85716b6fed96d0faa347ef9b9b0676c31c839f82eff0d",
     "geometrySources": {
       "1500": "CC0 1.0",
-      "c1729": "No known restrictions",
       "1846": "No known restrictions",
-      "c1863": "No known restrictions",
-      "c1886": "No known restrictions",
       "1913": "Public domain",
       "1997": "Public domain",
+      "c1729": "No known restrictions",
+      "c1863": "No known restrictions",
+      "c1886": "No known restrictions",
       "osm-2026": "ODbL 1.0",
       "ctrn-edifici": "CC BY 3.0"
     }
@@ -81,6 +95,12 @@
       "dorsoduro-ordinary-osm-2026": "ODbL 1.0"
     }
   },
+  "dorsoduro-1997-santa-marta.json": {
+    "sha256": "3e7323e3ff9e0e178c207d757d0206343a7f3654d4a1c32a059596009be0a151",
+    "geometrySources": {
+      "dorsoduro-1997-west-osm": "ODbL 1.0"
+    }
+  },
   "dorsoduro-1997.json": {
     "sha256": "eb76cd49def493a86dec25c40126f3270e2f3e840618c46ab57b3e29bd272174",
     "geometrySources": {
@@ -90,15 +110,21 @@
   "dorsoduro.json": {
     "sha256": "5f03c03dd743f0922cf10f42fab25b32402b459ab97cd57cc123aa8d6d6d5d82",
     "geometrySources": {
+      "1846": "No known restrictions",
+      "1913": "Public domain",
       "barbari-1500": "CC0 1.0",
       "epfl-1808": "CC BY 4.0",
       "landsat-1997": "Public domain",
       "ct-rn": "CC BY 3.0",
       "c1729": "No known restrictions",
-      "1846": "No known restrictions",
       "c1863": "No known restrictions",
-      "c1886": "No known restrictions",
-      "1913": "Public domain"
+      "c1886": "No known restrictions"
+    }
+  },
+  "giudecca-1846-lot221-tracing.json": {
+    "sha256": "e3bc4d11ccb4410129b15e064f488bcdec5de7143370f28d3e8805ad9f6a7904",
+    "geometrySources": {
+      "bnf-combatti-1846-ge-d-25454-f3": "Public domain"
     }
   },
   "giudecca-early.json": {
@@ -120,6 +146,20 @@
     "sha256": "d859e5664e0df1478cf4697dba034ca5b848c53b76fa9186e3b9e5adcc6b6351",
     "geometrySources": {
       "giudecca-ex-fregnan-ctrn": "CC BY 3.0"
+    }
+  },
+  "giudecca-molini-stucky-c1886.json": {
+    "sha256": "ea5f6405bb4e7eddb2054564e9951675179d5ae47c4edc8d13ad3b4f8d4e521a",
+    "geometrySources": {
+      "wagner-debes-c1886": "No known restrictions",
+      "osm-giudecca-controls": "ODbL 1.0"
+    }
+  },
+  "giudecca-today-junghans.json": {
+    "sha256": "5558956069b3d43ed590490f8877be7a399688486b26cabb163919c67a97bb97",
+    "geometrySources": {
+      "giudecca-today-ctrn": "CC BY 3.0",
+      "giudecca-today-osm": "ODbL 1.0"
     }
   },
   "giudecca.json": {
@@ -167,6 +207,18 @@
       "osm-giorgio-church-138804537": "ODbL 1.0"
     }
   },
+  "san-marco-1500-water-squares.json": {
+    "sha256": "771befc333ac2c6f536d53f756cf5f6342b1fac64608fb80e4c05722cf654734",
+    "geometrySources": {
+      "sm1500-epfl": "CC BY 4.0"
+    }
+  },
+  "san-marco-1846-colonne.json": {
+    "sha256": "31addf4fda97a362c0fe97e1062e656604f1e47617361834e00f44e5c6d8207e",
+    "geometrySources": {
+      "epfl-1808-colonne": "CC BY 4.0"
+    }
+  },
   "san-marco-1997-ordinary.json": {
     "sha256": "4badb61e21c1277044b7d3547bd291430e39b9f6f30c4339f62b9aaf4d8f1c75",
     "geometrySources": {
@@ -198,6 +250,18 @@
       "epfl-1808-san-polo-split": "CC BY 4.0"
     }
   },
+  "san-polo-1846-courtyard.json": {
+    "sha256": "5f6b05535efbaee148be49defd7c6cdd0d853a4d40dabd26f4f794f0be2aa8a8",
+    "geometrySources": {
+      "epfl-1808-san-polo-10410-court": "CC BY 4.0"
+    }
+  },
+  "san-polo-1846-sheet-ii.json": {
+    "sha256": "1d57199f92b08896189b81bc3fafc46ea0c761c96e2a77aac91ea0e635329a44",
+    "geometrySources": {
+      "epfl-1808-san-polo-sheet-ii": "CC BY 4.0"
+    }
+  },
   "san-polo-market-1886-1913.json": {
     "sha256": "a30b00ef484e2bf0aafb764c28f31a55cdd1fb1e1569cb12e015e163f576671b",
     "geometrySources": {
@@ -211,11 +275,11 @@
   "san-polo.json": {
     "sha256": "2c6e83f94ff3b8fc895d0ec0bfa0731cd570de8dfbfbf70c54df54d055e58251",
     "geometrySources": {
-      "c1729": "No known restrictions",
       "1846": "No known restrictions",
+      "1913": "Public domain",
+      "c1729": "No known restrictions",
       "c1863": "No known restrictions",
       "c1886": "No known restrictions",
-      "1913": "Public domain",
       "wood": "CC0 1.0",
       "osm": "ODbL 1.0",
       "epfl": "CC BY 4.0",

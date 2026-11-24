@@ -1,10 +1,67 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import pact from '../data/early-pact.json' with { type: 'json' }
-import { earlyEditions } from '../src/early-editions.js'
-import { earlyEditionNotes } from '../src/early-reader.js'
+import { earlyInventory } from '../scripts/early-coverage.mjs'
+import { nearestObservation, placeForEra } from '../src/catalog.js'
+import { earlyCoverageRows, earlyEditions } from '../src/early-editions.js'
+import { earlyLandscape } from '../src/early-landscape.js'
+import { earlyEditionNotes, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyBounds } from '../src/state.js'
+
+test('the 14 Rivoalto and Olivolo cells in 421 have the audited date and position grades', () => {
+  const { rows } = earlyInventory()
+  const row = rows.find(({ eraId, areaId }) => eraId === '421' && areaId === 'rivoalto')
+  assert.deepEqual(row.featureIds, [])
+  assert.equal(row.landscapeFeatureIds.length, 14)
+  const channelIds = ['421-rivoalto-channel-1', '421-olivolo-channel-1']
+  for (const water of ['low', 'working', 'high']) {
+    const features = earlyLandscape('421', water).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
+    assert.equal(features.length, 14)
+    for (const { properties: { id, grades, classification } } of features) {
+      assert.equal(grades.date, 'D', id)
+      assert.equal(grades.roof, 'N', id)
+      assert.equal(grades.position, channelIds.includes(id) ? 'D' : 'C', id)
+      if (channelIds.includes(id)) assert.equal(classification, 'channel')
+    }
+  }
+  assert.ok(earlyLandscape('1500').features.some(({ properties }) => properties.grades.date === 'B'))
+})
+
+test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify the historical evidence', () => {
+  const examples = {
+    en: [/9\.82 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
+      /Provisional mean sea level scenarios/, /Illustrative Rivoalto tidal channel/, /Not applicable/, /later regional comparison/],
+    it: [/9,82 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
+      /Scenari provvisori del livello medio del mare/, /Canale di marea schematico di Rivoalto/, /Non applicabile/, /confronto regionale successivo/],
+  }
+  const forti = 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf'
+  for (const [locale, patterns] of Object.entries(examples)) {
+    const [localArea, shore, consuls, lagoon, controls, channel, roof, cassiodorus] = patterns
+    const [era, later] = earlyEditions(locale)
+    const state = { water: 'working', reading: 'forlati', terrainReference: false }
+    const markup = earlyEditionNotes(era, locale)
+    for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
+    assert.match(markup, /147[,.]46 km²/)
+    assert.match(markup, /Sanudo.*1514.*1152/)
+    assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
+    for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {
+      const place = placeForEra(era, id, locale)
+      const story = earlyStory(era, place, nearestObservation(place, era.year), state, locale, '/')
+      for (const pattern of [localArea, shore, controls]) assert.match(story, pattern)
+    }
+    const card = (id, edition = era) => earlyLandscapeCard(id, edition, state, locale)
+    assert.match(card('421-rivoalto-channel-1'), channel)
+    assert.match(card('421-rivoalto-channel-1'), roof)
+    assert.match(card('421-rivoalto-flats-1'), cassiodorus)
+    assert.ok(card('421-olivolo-1').includes(forti))
+    assert.doesNotMatch(card('c540-rivoalto-channel-1', later), roof)
+    assert.doesNotMatch(card('421-altinum-1'), localArea)
+    assert.doesNotMatch(earlyEditionNotes(later, locale), localArea)
+    const gaps = earlyCoverageRows.find(({ areaId, eraId }) => areaId === 'rivoalto' && eraId === '421').gaps
+    assert.match(gaps.map(gap => gap[locale]).join(' '), localArea)
+  }
+})
 
 test('Rivoalto locators and church diagrams load only in their editions with modern anchor credit', () => {
   const reclamation = [

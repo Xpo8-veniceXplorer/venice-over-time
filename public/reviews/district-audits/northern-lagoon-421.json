@@ -1,0 +1,112 @@
+{
+  "area": "northern-lagoon",
+  "edition": "421",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas re-review, Northern Lagoon 421",
+  "date": "2026-11-24",
+  "note": {
+    "en": "The 421 schematic preview contains 12 site markers and 30 terrain cells. Eight markers locate archaeological evidence at Altinum approximately. At Torcello, finds indicate sparse activity before the later port quarter. At Sparesera, the timber marker locates the excavation and the surrounding colours show regional water scenarios. Eighteen cells covering about 79.0 km² change class between the low and high modeled mean sea levels. Fifth-century shorelines and site elevations remain uncertain. The independent review remains open while the saved overview zoom and older review summaries are corrected.",
+    "it": "L’anteprima schematica del 421 comprende 12 indicatori di sito e 30 unità di terreno. Otto indicatori localizzano in modo approssimativo le testimonianze archeologiche di Altino. A Torcello i reperti indicano una frequentazione sporadica, precedente al quartiere portuale. A Sparesera il simbolo della struttura lignea indica l’area dello scavo e i colori circostanti rappresentano gli scenari idrici regionali. Diciotto unità, per circa 79,0 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare. Le linee di riva del V secolo e le quote dei siti restano incerte. La revisione indipendente resta aperta in attesa di correggere lo zoom dell’inquadratura d’insieme e aggiornare i riepiloghi delle revisioni precedenti."
+  },
+  "reviewedRevision": "9e80efe44a60721ab1f498bb911cc0db00dafdbf",
+  "collectionVersion": "1c3cedf0bee13afea9ab5e4f5beacf0659ee816d37bcff7305b6c6a6bde23148",
+  "supersedesRevision": "ebc6a2628da6e7f9b123e1002737f1c131b70e4f",
+  "scope": "Exact northern-lagoon 421 site and terrain census, three model water levels and English and Italian saved-view checks. Schematic preview retained. Full production acceptance remains open.",
+  "siteFeatureIds": [
+    "altinum-amphitheatre",
+    "altinum-canal-alignment",
+    "altinum-city-wall",
+    "altinum-episcopal-church-site",
+    "altinum-forum",
+    "altinum-harbour-gate",
+    "altinum-odeon",
+    "altinum-theatre",
+    "ammiana-late-roman-villa",
+    "lio-piccolo-timber-building",
+    "san-francesco-north-bank-palisades",
+    "torcello-late-roman-occupation"
+  ],
+  "terrainFeatureIds": [
+    "421-altinum-1",
+    "421-ammiana-1",
+    "421-ammiana-motta-1",
+    "421-costanziaco-1",
+    "421-costanziaco-la-cura-1",
+    "421-east-barrier-1",
+    "421-lagoon-1",
+    "421-lagoon-2",
+    "421-lagoon-3",
+    "421-lagoon-4",
+    "421-lagoon-5",
+    "421-landward-marsh-1",
+    "421-landward-marsh-2",
+    "421-landward-marsh-3",
+    "421-mainland-1",
+    "421-murano-flats-1",
+    "421-northern-margin-1",
+    "421-san-francesco-bank-1",
+    "421-san-francesco-marsh-1",
+    "421-sant-erasmo-1",
+    "421-sant-erasmo-2",
+    "421-sant-erasmo-inlet-1",
+    "421-sant-erasmo-inlet-2",
+    "421-sile-inflow-1",
+    "421-torcello-channel-1",
+    "421-torcello-delta-1",
+    "421-torcello-delta-2",
+    "421-torcello-occupation-1",
+    "421-torcello-shore-1",
+    "421-treporti-flats-1"
+  ],
+  "scenarioChecks": 90,
+  "scenarioSensitiveAreaM2": 79001916.89,
+  "scenarioSensitiveCells": 18,
+  "gradeChecks": {
+    "applicable": 215,
+    "matched": 215,
+    "notApplicable": 37,
+    "northCorrectionsApplied": 38,
+    "uniqueNorthAndEdgeCorrectionsApplied": 51
+  },
+  "cameraChecks": {
+    "passedExact": 56,
+    "total": 64,
+    "failedNorthernOverview": 8,
+    "savedZoom": 11.7,
+    "observedZoom": 11.82,
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "openCriteria": [
+    "Current bilingual review summaries and attribution",
+    "Deterministic wide overview across supported viewports",
+    "Equilo excavation citation, language proof and physical device checks",
+    "Altinum registration within stated error and grade C elevations",
+    "Dated local shoreline and occupational controls and source reuse permissions"
+  ],
+  "sources": [
+    {
+      "title": "Delpozzo and Balletti, mapping ancient Altinum (2023)",
+      "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023"
+    },
+    {
+      "title": "Delpozzo, Paiano and Sperti, Campo Rialto excavations (2023)",
+      "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf"
+    },
+    {
+      "title": "Housley et al., Torcello and San Francesco del Deserto (2004)",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf"
+    },
+    {
+      "title": "Cottica et al., Sparesera excavation",
+      "url": "https://iris.unive.it/handle/10278/5101855"
+    },
+    {
+      "title": "Gelichi and Moine, Ammiana excavations",
+      "url": "https://iris.unive.it/handle/10278/40762"
+    }
+  ],
+  "censusSha256": "f76d6d4c06e057f112d09b2306da6b0ce177a758defedd9f12f7274efded994c"
+}

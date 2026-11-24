@@ -1,20 +1,24 @@
+import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './city-evidence.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
-import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from './early-landscape.js'
+import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain } from './early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
+import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { churchReadings } from './state.js'
+import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
-import { attributeName, gradeLegend, reviewWords } from './review-reader.js'
+import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
 import { escape as h, icon } from './template.js'
 import { releasePath } from './release-path.js'
 
-const sanGiacomoSource = {
-  title: 'San Giacomo di Rialto · 1152',
-  url: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto',
+const campoRialto421 = {
+  en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
+  it: 'Nelle sezioni di scavo sotto il quartiere romano di Campo Rialto sono documentati almeno 70 cm di riporti di livellamento, datati in via preliminare alla prima età imperiale. Il rialzamento precede il 421. L’estensione dei riporti e la quota del piano di calpestio nel 421 restano incerte.',
 }
+const campoRialtoSource = north.sources['altinum-campo-rialto']
 
 const northernPlaceRecords = {
   'early-altinum': {
@@ -54,6 +58,8 @@ const northernPlaceRecords = {
 }
 
 const localized = (value, locale) => typeof value === 'string' ? value : value?.[locale] || ''
+const storyCitation = (url, title) =>
+  `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`
 const sourceLink = (source, locale) =>
   `<a href="${h(source.url)}" target="_blank" rel="noopener">${h(localized(source.title, locale))}</a>`
 const sourceList = (sources, locale) =>
@@ -72,11 +78,12 @@ const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
 function earlyControls(era, state, locale) {
   const t = copy[locale].early
   const level = earlySeaLevels[state.terrainReference ? '1500' : era.id]
+  const waterLabel = era.id === '421' && !state.terrainReference && !state.area ? t.rivoalto421.water : t.water
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   const showReading = era.id === 'c840' && !state.terrainReference
   const record = showReading ? earlySiteRecord(`ducal-first-${state.reading}`, era.id, state.reading) : undefined
   return `<div class="early-controls">
-    <label>${h(t.water)}<select id="early-water" data-early-water>${Object.entries(t.waterOptions).map(([key, label]) =>
+    <label>${h(waterLabel)}<select id="early-water" data-early-water>${Object.entries(t.waterOptions).map(([key, label]) =>
       option(key, `${label} · ${number.format(level[key])} m`, state.water)).join('')}</select></label>
     ${showReading ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading${record ? ' aria-describedby="early-reading-note"' : ''}>${churchReadings.map(reading =>
       option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}
@@ -90,8 +97,13 @@ function waterEvidence(eraId, locale) {
   const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   return `<p>${h(t.waterDatum)}</p>
-    <p>${h(t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
     ${sourceList(sourceIds.map(id => earlyLandscapeSources[id]).filter(Boolean), locale)}`
+}
+
+function rivoalto421Notes(locale) {
+  const { area, sensitivity, outlines } = copy[locale].early.rivoalto421
+  return `<p>${h(area)}</p><p>${h(sensitivity)}</p><p>${h(outlines)}</p>`
 }
 
 function pactRegister(locale) {
@@ -108,17 +120,17 @@ export function earlyEditionNotes(era, locale) {
   const limits = (locale === 'it' && era.accuracyIt) || era.accuracy
   const depiction = (locale === 'it' && era.depictionIt) || era.depiction
   const legendary = era.id === '421'
-  const sources = legendary ? [...era.citations, sanGiacomoSource] : era.citations
   return `<div class="review-panel"><h2>${h(t.notes)}</h2><p class="date-pill">${h(era.label)}</p><h3>${h(era.title)}</h3>
-    ${legendary ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : `<p>${h(depiction)}</p>`}
+    ${legendary ? `<h3>${h(t.early.legend)}</h3>` : ''}<p>${h(depiction)}</p>
+    ${legendary ? rivoalto421Notes(locale) : ''}
     ${limits ? `<h3>${h(t.early.limits)}</h3><p>${h(limits)}</p>` : ''}
-    <h3>${h(t.early.sources)}</h3>${sourceList(sources, locale)}
+    <h3>${h(t.early.sources)}</h3>${sourceList(era.citations, locale)}
     <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
     ${era.id === pact.era ? pactRegister(locale) : ''}
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`
 }
 
-export function earlyStory(era, place, observation, state, locale, terrainHref) {
+export function earlyStory(era, place, observation, state, locale, terrainHref, area = undefined) {
   const t = copy[locale]
   const terrainLink = `<a class="notes" data-early-reference href="${h(terrainHref)}">${icon('swap')}${
     h(state.terrainReference ? t.early.backFromTerrain + ' ' + era.label : t.early.terrainReference)
@@ -131,19 +143,35 @@ export function earlyStory(era, place, observation, state, locale, terrainHref) 
       <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
     </div></section>`
   const rt = reviewWords(locale)
+  if (area) return `<section class="story-card"><div class="story-copy">
+    <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
+    ${area.gaps.map(note => `<p>${h(note[locale])}</p>`).join('')}
+    ${sourceList(area.citations, locale)}
+    </div></section>
+    <section class="model-note">${earlyControls(era, state, locale)}
+      <div class="model-actions">
+        <button class="notes" data-review>${h(rt.title)}</button>
+        ${terrainLink}
+      </div>
+    </section>`
   const exact = observation.year === era.year
   const oldAnchor = !place.id.startsWith('early-') && !exact
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
-  const showScene = oldAnchor || (legend && place.id === 'ponte-di-rialto')
+  const rivoalto421 = era.id === '421' && ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
+  const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading)
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
-    <a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>
+    ${storyCitation(observation.url, observation.source)}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
+  const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
+    ? `<p>${h(campoRialto421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(exact ? t.evidence : t.nearest)}</p>${note}`}
+    ${campoRialtoNote}
+    ${rivoalto421 ? rivoalto421Notes(locale) : ''}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
     </div></section>
     ${legend && !showScene ? `<section class="model-note">${legend}</section>` : ''}
@@ -171,8 +199,18 @@ export function earlyFeatureCard(id, eraId, reading, locale) {
   const record = id && earlySiteRecord(id, eraId, reading)
   if (!record) return `<p>${h(t.noFeature)}</p>`
   const { properties: f, sources } = record
+  const base = 'base' in f ? f.base : 0
+  const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
+  const fields = volume ? appearanceFieldsFor(eraId, id).filter(field => {
+    if (field === 'wall' || field === 'colour') return true
+    // San Marco's sculpted domes, raised drums and west-front mouldings carry their own finishes.
+    if (field === 'roof') return id === 'ducal-basilica' || id === 'altinum-episcopal-church'
+    if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
+    return false
+  }) : []
   return `<section><h3>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
+    ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
     ${gradesList(f.grades, locale)}
     <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
 }
@@ -181,14 +219,26 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const t = copy[locale].early
   const terrainId = terrainReference ? '1500' : era.id
   const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
-  const sources = feature?.sourceIds.map(key => earlyLandscapeSources[key]).filter(Boolean) || []
-  const terrainClass = feature && [t.landscapeKinds[feature.classification], feature.uncertain && t.landscapeKinds.uncertain]
+  const rivoalto421 = feature && isRivoalto421Terrain(terrainId, feature.zone)
+  const sources = feature?.sourceIds.map(key => rivoalto421 && key === 'cassiodorus'
+    ? { ...earlyLandscapeSources[key], note: t.rivoalto421.cassiodorus }
+    : earlyLandscapeSources[key]).filter(Boolean) || []
+  const classLabel = terrainId === '421' && feature?.zone === 'adriatic'
+    ? (locale === 'en' ? 'Open sea' : 'Mare aperto')
+    : t.landscapeKinds[feature?.classification]
+  const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
     .filter(Boolean).join(' · ')
+  const grades = feature?.grades.roof === 'N' ? { ...feature.grades, roof: reviewWords(locale).notApplicable } : feature?.grades
   return `<div class="review-panel"><h2>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
     <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
-    ${feature ? `<p>${h(terrainClass)}</p>${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
+    ${feature ? `<p>${h(terrainClass)}</p>` : ''}
+    ${feature?.note ? `<p>${h(feature.note[locale])}</p>` : ''}
+    ${rivoalto421 ? `<p>${h(t.rivoalto421.terrainDate)}</p>
+      ${feature.grades.position === 'D' ? `<p>${h(t.rivoalto421.channel)}</p>` : ''}
+      ${rivoalto421Notes(locale)}` : ''}
+    ${feature ? `${gradesList(grades, locale)}${sourceList(sources, locale)}` : ''}
     ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
       ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
@@ -223,7 +273,7 @@ export function earlyReview(era, state, locale, featureId = '') {
       ${era.year <= 840 ? `<p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(t.polygonAudit)}</a></p>` : ''}
       ${rows.map(row => `<section data-area-id="${h(row.areaId)}"><h4>${h(row.name[locale])}</h4>
         <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
-        <p>${h(t.archaeology)} · ${h(row.review.archaeology.status === 'pending' ? rt.pending : row.review.archaeology.status)}</p>
+        ${areaReviewNotes(row.review, locale)}
         <details><summary>${h(rt.sources)}</summary>${sourceList(row.citations, locale)}</details></section>`).join('')}</details>
     ${era.id === pact.era ? pactRegister(locale) : ''}
   </div>`

@@ -1,4 +1,5 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
+import { grandCanalMouthSource } from './grand-canal-mouth.js'
 
 const iuav = (id, title, record, handle, year, limits, rights) => addReference(id, title, 'Università Iuav di Venezia',
   `https://air.iuav.it/handle/11578/${handle}`, {
@@ -47,10 +48,11 @@ art('campanile-canaletto', 'Piazza San Marco looking East towards the Basilica a
   'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg',
   bi('Canaletto, 1720s', 'Canaletto, anni 1720'), publicDomain,
   bi('Shows the earlier spired tower and belfry from the piazza. The proportions are pictorial.', 'Mostra dalla piazza il campanile precedente con cuspide e cella campanaria. Le proporzioni sono pittoriche.'))
-art('salute-canaletto', 'The Molo towards the Dogana and S. Maria della Salute', 'Royal Collection', 'RCIN 400977',
-  'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Venice,_The_Molo_towards_the_Dogana_and_S._Maria_della_Salute_-_RCIN_400977_-_Royal_Collection.jpg',
-  bi('Canaletto, 1730s', 'Canaletto, anni 1730'), publicDomain,
-  bi('Both domes are visible. The Dogana and waterfront conceal parts of the church’s ground-level outline.', 'Entrambe le cupole sono visibili. La Dogana e la riva nascondono parte della sagoma al suolo della chiesa.'))
+art(grandCanalMouthSource.id, grandCanalMouthSource.title, 'Royal Collection Trust', 'RCIN 400519',
+  grandCanalMouthSource.url, bi('Canaletto, c. 1729–30', 'Canaletto, 1729–30 circa'),
+  bi('Catalogue link. Image reuse subject to the Royal Collection Trust terms.', 'Collegamento al catalogo. Riproduzione dell’immagine soggetta alle condizioni del Royal Collection Trust.'),
+  bi('The Dogana stands before the Salute. The painting shows both dome shells, the main drum and the canal-facing entrance. Canaletto widened the view to show more of both canal banks.',
+    'La Dogana si trova davanti alla Salute. Si vedono entrambe le calotte, il tamburo principale e l’ingresso verso il canale. Canaletto amplia la veduta per mostrare una porzione maggiore delle due rive.'))
 art('san-stae-photo', 'Chiesa di San Stae, facciata', 'Wikimedia Commons · Didier Descouens', 'Chiesa di San Stae Venezia Facciata.jpg',
   'https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Stae_Venezia_Facciata.jpg',
   bi('15 May 2012', '15 maggio 2012'), bi('CC BY-SA 4.0', 'CC BY-SA 4.0'),
@@ -104,7 +106,7 @@ export const landmarkDepictions = {
   'ponte-di-rialto': { c1729: { appearance: 'rialto-canaletto' } },
   'ponte-dell-accademia': { today: { appearance: 'accademia-2015-photo' } },
   'campanile-di-san-marco': { c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' } },
-  'santa-maria-della-salute': { c1729: { roof: 'salute-canaletto', appearance: 'salute-canaletto' } },
+  'santa-maria-della-salute': { c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id } },
   'san-stae': { today: { appearance: 'san-stae-photo' } },
   'ponte-delle-guglie': { c1729: { appearance: 'guglie-sayer' } },
   arsenale: { c1729: { appearance: 'arsenale-canaletto' } },

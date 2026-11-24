@@ -1,5 +1,10 @@
 {
   "sources": {
+    "torcello-house-reinterpretation-2014": {
+      "title": "Calaon, Torcello Scavata 2 (2014), pp. 36–37 and 217–218",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": "Interpretive discussion cited; no figure reuse permission asserted."
+    },
     "altca3d-2023": {
       "title": "E. Delpozzo and C. Balletti, Bridging the Gap: An Open-Source GIS+BIM System for Archaeological Data. The Case Study of Altinum, Italy (2023), fig. 5",
       "url": "https://doi.org/10.5194/isprs-archives-XLVIII-M-2-2023-491-2023",
@@ -22,11 +27,19 @@
       "rights": "ArcheoVeneto catalogue. Used for stated dimensions, materials and chronology."
     },
     "altinum-late-church": {
-      "title": "Calaon and Possenti, 2025–2026 Altino excavation findings reported by Archeomedia",
+      "title": "Diego Calaon and Federica Ferraris, 2025–2026 Altino excavation findings reported by Archeomedia (2026)",
       "url": "https://www.archeomedia.net/altino-ve-la-chiesa-piu-antica-del-territorio-veneziano-riemerge-dallo-scavo-di-ca-foscari/",
       "rights": {
         "en": "Excavation team findings cited in a published report. Used for location description, dimensions and chronology.",
         "it": "Risultati del gruppo di scavo citati in un resoconto pubblicato. Fonte per la descrizione del luogo, le dimensioni e la cronologia."
+      }
+    },
+    "altinum-survey-flanged-tiles": {
+      "title": "Greta Minato, Elementi pavimentali, in Prima dello scavo. Il survey 2012 ad Altino (2018), p. 204",
+      "url": "https://doi.org/10.30687/978-88-6969-284-0/010",
+      "rights": {
+        "en": "Cited for tesserae made from the flanges of Roman roof tiles found in the Altino survey. Used as local material context for the illustration.",
+        "it": "Fonte per i cubetti ricavati dalle alette di tegole romane, rinvenuti nella ricognizione di Altino. Citata come riscontro locale per il materiale illustrato."
       }
     },
     "aquileia-early-halls": {
@@ -57,7 +70,7 @@
     "altinum-campo-rialto": {
       "title": "Delpozzo, Paiano and Sperti, Excavation of a residential quarter at Campo Rialto (2023)",
       "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf",
-      "rights": "Fasti Online excavation report. Used for the locality description and the late occupation and road chronology."
+      "rights": "Fasti Online excavation report. Cited for the locality, the stratigraphy and preliminary dating of the levelling fill (pp. 5–7, 17), and the late occupation and road chronology (pp. 16, 19)."
     },
     "osm-altino": {
       "title": "OpenStreetMap, waterways and roads at Altino",
@@ -585,8 +598,8 @@
           "it": "Altino · Frequentazione tarda a Campo Rialto"
         },
         "note": {
-          "en": "The marker locates the general Ghiacciaia/Campo Rialto area east of the monumental quarter. Excavation documents a phase from the late fifth to the early sixth century. The road remained in use into the sixth century.",
-          "it": "Il simbolo indica l’area generale di Ghiacciaia/Campo Rialto, a est del quartiere monumentale. Gli scavi documentano una fase tra la fine del V e la prima metà del VI secolo. La strada rimase in uso nel VI secolo."
+          "en": "The marker locates the general Ghiacciaia/Campo Rialto area east of the monumental quarter. Excavation documents a phase from the late fifth to the early sixth century. The excavators suggest that the road may have remained in use into the sixth century.",
+          "it": "Il simbolo indica l’area generale di Ghiacciaia/Campo Rialto, a est del quartiere monumentale. Gli scavi documentano una fase tra la fine del V e la prima metà del VI secolo. Secondo gli scavatori, la strada potrebbe essere stata ancora in uso nel VI secolo."
         },
         "grades": {
           "position": "C",
@@ -678,8 +691,8 @@
           "it": "Altino · Chiesa episcopale"
         },
         "note": {
-          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall. The c. 540 model uses these dimensions and an approximate centre at the Via Sant’Eliodoro crossing. The excavators compare its apse-less plan to Aquileia. Comparable timber-roofed halls at Aquileia and the exterior gable at Poreč inform the inferred two-pitched roof. The 7 m eaves and 3 m roof rise are illustrative.",
-          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est. Il modello del 540 circa usa queste dimensioni e un centro approssimativo nel punto in cui passa via Sant’Eliodoro. Gli scavatori accostano la pianta senza abside a quelle di Aquileia. Le aule con copertura lignea di Aquileia e il frontone della basilica di Parenzo suggeriscono un tetto a due falde. I 7 m alla gronda e i 3 m dalla gronda al colmo sono indicativi."
+          "en": "The 2025–26 excavations identified a 30 × 20 m east-facing hall. The c. 540 model uses these dimensions and an approximate centre at the Via Sant’Eliodoro crossing. The excavators compare its apse-less plan to Aquileia. Comparable timber-roofed halls at Aquileia and the exterior gable at Poreč inform the inferred two-pitched roof. The 7 m eaves and 3 m roof rise are illustrative. The published excavation account leaves the hall’s exterior covering unresolved. The model illustrates flat, flanged Roman terracotta tiles (tegulae) based on Greta Minato’s account of reused tile fragments in the Altino survey (2018, p. 204).",
+          "it": "Gli scavi del 2025–26 hanno individuato un’aula di 30 × 20 m orientata a est. Il modello del 540 circa usa queste dimensioni e un centro approssimativo nel punto in cui passa via Sant’Eliodoro. Gli scavatori accostano la pianta senza abside a quelle di Aquileia. Le aule con copertura lignea di Aquileia e il frontone della basilica di Parenzo suggeriscono un tetto a due falde. I 7 m alla gronda e i 3 m dalla gronda al colmo sono indicativi. Il resoconto di scavo lascia incerto il manto di copertura dell’aula. Per la ricostruzione illustrativa si sono scelte tegole romane ad alette (tegulae) sulla base dei frammenti reimpiegati descritti da Greta Minato nella ricognizione di Altino (2018, p. 204)."
         },
         "grades": {
           "position": "C",
@@ -694,6 +707,7 @@
           "aquileia-early-halls",
           "aquileia-timber-roof",
           "porec-exterior-gable",
+          "altinum-survey-flanged-tiles",
           "osm-altino"
         ],
         "site": "altinum"
@@ -774,8 +788,8 @@
           "it": "Torcello · Frequentazione tardoromana"
         },
         "note": {
-          "en": "Finds around the later cathedral indicate activity again after a third- and fourth-century contraction. The pad marks the excavation vicinity. Built forms at 421 remain uncertain.",
-          "it": "I reperti presso la futura cattedrale indicano una ripresa della frequentazione dopo la contrazione del III e IV secolo. Il riquadro indica la zona indagata. Le forme edilizie nel 421 restano incerte."
+          "en": "Fifth-century walls and finds dating from the second half of the fourth century indicate activity near the later cathedral. The pad marks the excavation vicinity. The date of the walls within the fifth century and the layout around 421 remain uncertain.",
+          "it": "Muri del V secolo e reperti databili dalla seconda metà del IV secolo attestano una frequentazione presso la futura cattedrale. Il riquadro indica l’area degli scavi. Restano incerte la datazione precisa dei muri entro il V secolo e la disposizione delle strutture intorno al 421."
         },
         "grades": {
           "position": "C",
@@ -926,8 +940,8 @@
           "it": "Torcello · Case lignee a nord della basilica"
         },
         "note": {
-          "en": "Excavations found small timber houses with hearths and stone and tile footings. These volumes represent the documented type. Their count, exact plans and heights are uncertain.",
-          "it": "Gli scavi hanno individuato piccole case lignee con focolari e basamenti in pietra e laterizi. I volumi rappresentano il tipo documentato. Numero, piante esatte e altezze restano incerti."
+          "en": "These illustrative volumes follow the earlier interpretation of sixth-century timber houses north of the basilica. Calaon later proposed identifying the earlier reused-brick structures with the warehouse, pending wider excavation. The number, exact plans, heights and simultaneous existence of these houses and the warehouse remain uncertain.",
+          "it": "Questi volumi illustrativi seguono la precedente interpretazione di case lignee del VI secolo a nord della basilica. Calaon ha successivamente proposto di identificare le strutture più antiche in laterizi di reimpiego con il magazzino, in attesa di scavi più estesi. Numero, piante esatte, altezze e contemporaneità delle case e del magazzino restano incerti."
         },
         "grades": {
           "position": "C",
@@ -938,6 +952,7 @@
           "date": "C"
         },
         "sourceIds": [
+          "torcello-house-reinterpretation-2014",
           "housley-2004",
           "calaon-2019",
           "osm-torcello"
@@ -1294,8 +1309,8 @@
           "it": "Lio Piccolo · Fondazione lignea a Sparesera"
         },
         "note": {
-          "en": "A short strip represents the excavated alignment of seven oak posts in the villa’s productive wing. The building remained in use into the fifth century. The strip’s placement and length are approximate. The full building plan is unresolved.",
-          "it": "Un breve tratto rappresenta l’allineamento scavato di sette pali di quercia nel settore produttivo della villa. L’edificio rimase in uso fino al V secolo. Collocazione e lunghezza del tratto sono approssimative. La pianta completa resta da ricostruire."
+          "en": "A short strip marks the approximate location of seven oak posts in the productive wing, where clay fill had raised the ground in a coastal wetland. The building was repaired in the fourth century and the excavators place this phase into the fifth century. The full plan, shoreline and ground elevation around 421 remain uncertain. The surrounding colours show the regional water scenarios.",
+          "it": "Un breve tratto indica la posizione approssimativa di sette pali di quercia nel settore produttivo, dove riporti d’argilla avevano rialzato il terreno in una zona umida costiera. L’edificio fu riparato nel IV secolo e secondo gli archeologi questa fase proseguì nel V. La pianta complessiva, la linea di riva e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali."
         },
         "grades": {
           "position": "C",

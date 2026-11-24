@@ -1,0 +1,237 @@
+{
+  "note": {
+    "en": "The 1913 guidebook is dated by publication. Its survey date is unknown. Four eastern check points give a 46.8 m P90 alignment error. Period tracings show district-scale evidence, including the offshore study cut, the paired island and channel of San Pietro, and a shoreline line at the Riva. The location of the San Marco seam and exact historical landings remain open. The 1912 autochromes show open arches and visible frontages. The modern canal outlines are comparisons. The Piemonte slot follows modern mapping and its 1913 state is unknown. The four modern Danieli and Jolanda volumes first appear in 1997. The ordinary scene still requires corrections. The independent audit found 119 failures in 324 checks on 54 sampled buildings.",
+    "it": "La guida è datata all’anno di pubblicazione, il 1913. La data del rilievo è ignota. Nei quattro punti di verifica orientali lo scarto al 90º percentile è di 46,8 m. I tracciati storici mostrano riscontri alla scala del sestiere, tra cui il limite di studio al largo, l’isola e il canale di San Pietro e la linea della Riva. Restano da verificare il raccordo con San Marco e le posizioni esatte degli approdi storici. Le autocromie del 1912 mostrano archi aperti e facciate visibili. I contorni attuali dei rii servono al confronto. Il bacino del Piemonte segue la cartografia odierna e il suo stato nel 1913 è ignoto. I quattro volumi moderni del Danieli e della Jolanda compaiono a partire dal 1997. La scena ordinaria richiede ancora correzioni. La verifica indipendente ha rilevato 119 esiti negativi su 324 controlli relativi a 54 edifici campionati."
+  },
+  "records": [
+    {
+      "id": "castello-rio-grana-reach-1913",
+      "label": {
+        "en": "Canal at Ponte de la Grana",
+        "it": "Rio presso il Ponte de la Grana"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "B"
+      },
+      "sourceIds": [
+        "osm-2026",
+        "leon-a4017",
+        "1913"
+      ],
+      "modernWaterId": 322743636,
+      "note": {
+        "en": "Inspector comparison using modern bank coordinates. Léon’s autochrome shows an open arch, tall chimney stacks, shutters, water doors and walls directly on the bank. The matched reach uses modern bank coordinates as an inferred proxy.",
+        "it": "Confronto nella scheda con coordinate delle sponde odierne. L’autocromia di Léon mostra un arco libero, alti comignoli, imposte, porte d’acqua e muri direttamente sulla sponda. Il tratto proposto usa le coordinate odierne delle sponde come riferimento inferito."
+      }
+    },
+    {
+      "id": "castello-rio-mendicanti-zanipolo-1913",
+      "label": {
+        "en": "Rio dei Mendicanti at San Zanipolo",
+        "it": "Rio dei Mendicanti a San Zanipolo"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "B"
+      },
+      "sourceIds": [
+        "osm-2026",
+        "leon-a4021",
+        "1913"
+      ],
+      "modernWaterId": 322711379,
+      "note": {
+        "en": "Inspector comparison using modern bank coordinates. The 1912 autochrome shows the San Zanipolo reach, an open arch, a low campo-side quay, and opposite walls that meet the water. The modern outline supplies a candidate for the visible reach. Its ends are analytic clips.",
+        "it": "Confronto nella scheda con coordinate delle sponde odierne. L’autocromia del 1912 mostra il tratto di San Zanipolo, un arco libero, una riva bassa sul lato del campo e i muri che toccano l’acqua sulla sponda opposta. Il contorno odierno propone la posizione del tratto visibile. Le estremità sono limiti di analisi."
+      }
+    },
+    {
+      "id": "castello-rio-pieta-south-reach-1913",
+      "label": {
+        "en": "Rio della Pietà, southern reach",
+        "it": "Rio della Pietà, tratto meridionale"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "B"
+      },
+      "sourceIds": [
+        "osm-2026",
+        "leon-a4015",
+        "1913"
+      ],
+      "modernWaterId": 322937615,
+      "note": {
+        "en": "Inspector comparison using modern bank coordinates. The 1912 autochrome records the open rio, houses built to the bank and the view to Sant’Antonin. The modern outline gives a candidate for the reach behind the Riva. The photograph constrains relative form and visible colour. Its oblique view leaves exact widths and elevations open.",
+        "it": "Confronto nella scheda con coordinate delle sponde odierne. L’autocromia del 1912 documenta il rio aperto, le case a filo d’acqua e la vista verso Sant’Antonin. Il contorno odierno propone la posizione del tratto alle spalle della Riva. La fotografia documenta le forme relative e il colore visibile. La prospettiva obliqua lascia incerte le larghezze e le quote esatte."
+      }
+    },
+    {
+      "id": "castello-piemonte-1913-modern-slot",
+      "label": {
+        "en": "Modern Piemonte outline used by the gallery",
+        "it": "Contorno moderno del Piemonte usato nella galleria"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sourceIds": [
+        "osm-2026",
+        "1913",
+        "menichelli"
+      ],
+      "modernWaterId": 138999284,
+      "note": {
+        "en": "The ordinary map displays the modern Piemonte slot. The footprint lies outside the readable main-plan window in the nominal fit. The 1903–17 works chronology leaves the exact 1913 state of land, water and dock unresolved (date D).",
+        "it": "La mappa ordinaria mostra il bacino odierno del Piemonte. Nell’allineamento adottato la sagoma ricade fuori dalla parte leggibile della pianta principale. La cronologia dei lavori del 1903–17 lascia incerto lo stato esatto di terre, acque e bacino nel 1913 (data D)."
+      }
+    },
+    {
+      "id": "castello-piemonte-1913-review-extent",
+      "label": {
+        "en": "Piemonte construction-state review extent",
+        "it": "Area di verifica dello stato dei lavori del Piemonte"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sourceIds": [
+        "gallery",
+        "osm-2026",
+        "1913",
+        "menichelli"
+      ],
+      "note": {
+        "en": "The study area uses the c. 1886 display mask as a reference for the 1903–17 works zone. Land, water and dock configuration in 1913 remain open (date D).",
+        "it": "L’area di studio usa la maschera del 1886 circa come riferimento per la zona dei lavori del 1903–17. La configurazione di terre, acque e bacino nel 1913 resta da accertare (data D)."
+      }
+    },
+    {
+      "id": "castello-riva-danieli-1913-exclude",
+      "label": {
+        "en": "Exclude the modern Danieli platform proxy in 1913",
+        "it": "Escludere il pontile moderno Danieli nel 1913"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sourceIds": [
+        "gallery",
+        "osm-2026",
+        "1996-aima",
+        "loc-riva",
+        "1913"
+      ],
+      "note": {
+        "en": "The modern proxy is already filtered out through 1913. It first appears in 1997. The exact gallery building footprint matches a mapped modern platform. The late-1990s comparison supports later schematic use. The period photochrom shows older landing activity, with individual historical structures still unlocated.",
+        "it": "Il volume moderno è già escluso fino al 1913 compreso. Compare a partire dal 1997. L’impronta esatta del volume in galleria coincide con un pontile moderno in carta. Il confronto con la fine degli anni Novanta sostiene un uso schematico nelle edizioni successive. Il fotocromo documenta approdi più antichi, la cui forma e posizione esatta restano da definire."
+      }
+    },
+    {
+      "id": "castello-riva-jolanda-1913-exclude",
+      "label": {
+        "en": "Exclude the modern Jolanda platform proxy in 1913",
+        "it": "Escludere il pontile moderno Jolanda nel 1913"
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "sourceIds": [
+        "gallery",
+        "osm-2026",
+        "1996-aima",
+        "loc-riva",
+        "1913"
+      ],
+      "note": {
+        "en": "The modern proxy is already filtered out through 1913. It first appears in 1997. The exact gallery building footprint matches a mapped modern platform. The late-1990s comparison supports later schematic use. The period photochrom shows older landing activity, with individual historical structures still unlocated.",
+        "it": "Il volume moderno è già escluso fino al 1913 compreso. Compare a partire dal 1997. L’impronta esatta del volume in galleria coincide con un pontile moderno in carta. Il confronto con la fine degli anni Novanta sostiene un uso schematico nelle edizioni successive. Il fotocromo documenta approdi più antichi, la cui forma e posizione esatta restano da definire."
+      }
+    }
+  ],
+  "sources": {
+    "1913": {
+      "title": "Wagner & Debes, Venezia, Baedeker’s Northern Italy, 1913",
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+      "rights": "Public domain. Source scan from the Perry-Castañeda Library Map Collection."
+    },
+    "osm-2026": {
+      "title": "OpenFreeMap extract, OpenStreetMap contributors, 15 November 2026",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "Open Database License 1.0. © OpenStreetMap contributors."
+    },
+    "leon-a4017": {
+      "title": "Auguste Léon, Rio San Martin et pont de la grana",
+      "url": "https://opendata.hauts-de-seine.fr/explore/dataset/archives-de-la-planete/table/?q=IF56344",
+      "rights": "CC0 1.0, item record marked CC-00 / Domaine Public. Credit Auguste Léon, musée départemental Albert-Kahn, Archives de la Planète.",
+      "rightsIt": "CC0 1.0. Auguste Léon, Musée départemental Albert-Kahn, Archives de la Planète."
+    },
+    "leon-a4021": {
+      "title": "Auguste Léon, Canal des Medicanti et Scuola Grande",
+      "url": "https://opendata.hauts-de-seine.fr/explore/dataset/archives-de-la-planete/table/?q=IF56348",
+      "rights": "CC0 1.0, item record marked CC-00 / Domaine Public. Credit Auguste Léon, musée départemental Albert-Kahn, Archives de la Planète.",
+      "rightsIt": "CC0 1.0. Auguste Léon, Musée départemental Albert-Kahn, Archives de la Planète."
+    },
+    "leon-a4015": {
+      "title": "Auguste Léon, Rio della Pietà et campanile Sant'Antonin",
+      "url": "https://opendata.hauts-de-seine.fr/explore/dataset/archives-de-la-planete/table/?q=IF56342",
+      "rights": "CC0 1.0, item record marked CC-00 / Domaine Public. Credit Auguste Léon, musée départemental Albert-Kahn, Archives de la Planète.",
+      "rightsIt": "CC0 1.0. Auguste Léon, Musée départemental Albert-Kahn, Archives de la Planète."
+    },
+    "menichelli": {
+      "title": "Claudio Menichelli, Le trasformazioni dell’Arsenale di Venezia durante il Regno d’Italia (1867–1885), 2021",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf",
+      "rights": "Published scholarly text and ISCAG plan reproductions. No reuse licence identified. Cited for chronology and corroboration."
+    },
+    "gallery": {
+      "title": "Castello gallery and frozen vector geometry",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "Underlying OSM-derived review geometry is ODbL 1.0. The output also cites individual period sources.",
+      "rightsIt": "Geometria di controllo derivata da OpenStreetMap, ODbL 1.0. Il modello è un confronto, privo di valore documentario autonomo."
+    },
+    "1996-aima": {
+      "title": "MASE national orthophoto service, AIMA frame 128130w, August 1996",
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "rights": "Publicly viewable WMS. No redistribution licence identified. Visual corroboration only."
+    },
+    "loc-riva": {
+      "title": "Riva degli Schiavoni, Venice, Italy, photochrom print 6982",
+      "url": "https://www.loc.gov/pictures/item/2001701013/",
+      "rights": "LOC reports no known restrictions on reproduction. Colour from photochrom is interpretive.",
+      "rightsIt": "La Library of Congress non segnala restrizioni note alla riproduzione. I colori del fotocromo sono interpretativi."
+    }
+  }
+}

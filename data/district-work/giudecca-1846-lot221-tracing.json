@@ -1,0 +1,90 @@
+{
+  "area": "giudecca",
+  "sources": {
+    "bnf-combatti-1846-ge-d-25454-f3": {
+      "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. città di Venezia, surveyed 1846, issued 1847. BnF, département Cartes et plans, GE D-25454, frame 3.",
+      "url": "https://commons.wikimedia.org/?curid=121225966",
+      "rights": "Wikimedia Commons reproduction marked Public domain. Credit Bernardo and Gaetano Combatti and the Bibliothèque nationale de France, département Cartes et plans. Adapted as an approximate traced core.",
+      "rightsIt": "Riproduzione su Wikimedia Commons indicata come di pubblico dominio. Crediti a Bernardo e Gaetano Combatti e alla Bibliothèque nationale de France, département Cartes et plans. Il tracciato individua approssimativamente parte del terreno aperto."
+    },
+    "osm-giudecca-1846-registration": {
+      "title": "OpenStreetMap contributors, modern registration points for Combatti frame 3",
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Registration and comparison points. The ring is traced from the Combatti plan.",
+      "rightsIt": "© contributori di OpenStreetMap, ODbL 1.0. Punti di registrazione e confronto. Il contorno è tracciato sulla pianta dei Combatti."
+    },
+    "asve-giudecca-rettifica-1841-sheet-2": {
+      "title": "Archivio di Stato di Venezia, Catasto austriaco, Rettifica 1841, Giudecca sheet 2, ASVE_MA_001972",
+      "url": "https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8",
+      "rights": "Catalogue citation and contextual comparison. Rights for reproduction of the archive image and its traced coordinates remain open.",
+      "rightsIt": "Scheda di catalogo per il confronto. Il riuso dell’immagine d’archivio e delle coordinate da essa ricalcate resta da autorizzare."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.330246167693959,
+              45.425383622640375
+            ],
+            [
+              12.330039383676219,
+              45.42465496341736
+            ],
+            [
+              12.33052891225947,
+              45.42460427153725
+            ],
+            [
+              12.330702035127745,
+              45.42497295412164
+            ],
+            [
+              12.330840004296716,
+              45.42531569374511
+            ],
+            [
+              12.330246167693959,
+              45.425383622640375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "giudecca-1846-san-giacomo-open-extension",
+        "first": 2,
+        "last": 2,
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Open ground west of Campo San Giacomo",
+          "it": "Area aperta a ovest di Campo San Giacomo"
+        },
+        "note": {
+          "en": "The 1846 Combatti survey shows planted ground behind the built quay west of Campo San Giacomo. The Austrian correction of 1841 shows the open interior of lot 221. This flat tracing outlines an approximate part of the ground visible on Combatti frame 3. The exact lot limits, rear walls and later infill date remain uncertain. In the Palada–Redentore comparison the largest of three held-out offsets was 10.40 m. Part of the outline lies beyond the registration controls. In the close 1846 view, four modeled wall footprints cover 2,268.87 m² of the 3,563.91 m² traced area (63.7%).",
+          "it": "Il rilievo dei Combatti del 1846 mostra un terreno coltivato dietro gli edifici della riva a ovest di Campo San Giacomo. La rettifica austriaca del 1841 mostra l’interno libero della particella 221. Questa sagoma in pianta delimita approssimativamente una parte del terreno visibile nel fotogramma 3 dei Combatti. Restano incerti i confini esatti della particella, i muri sul retro e la data dell’edificazione successiva. Nel confronto Palada–Redentore il maggiore scarto tra i tre punti di verifica esclusi dalla registrazione è di 10,40 m. Parte della sagoma si trova al di fuori dell’area dei punti di controllo. Nella vista ravvicinata del 1846 le sagome di quattro edifici del modello occupano 2.268,87 m² dei 3.563,91 m² tracciati (63,7%)."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "B",
+          "date": "B"
+        },
+        "sourceIds": [
+          "bnf-combatti-1846-ge-d-25454-f3",
+          "osm-giudecca-1846-registration",
+          "asve-giudecca-rettifica-1841-sheet-2"
+        ],
+        "geometrySourceIds": [
+          "bnf-combatti-1846-ge-d-25454-f3"
+        ]
+      }
+    }
+  ]
+}
