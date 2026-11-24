@@ -12,7 +12,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 /** @typedef {Appearance['facade']} Facade */
 /** @typedef {import('./period-materials.js').SourceId} SourceId */
 /** @typedef {'historic' | 'block' | 'giudecca' | 'rialto'} Variant */
-/** @typedef {[district: string, editionMask: number, parcel: string, way: number, version: number, precedent?: keyof typeof developments]} Cohort */
+/** @typedef {[district: string, editionMask: number, parcel: string, way: number, version: number, precedent?: keyof typeof developments | null, survey?: string]} Cohort */
 // Endpoints are ordered global grid coordinates at z16 and extent 4096.
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse, parcelEdges?: ParcelEdge[]}} DomesticFacade */
@@ -45,9 +45,10 @@ const developments = {
     it: 'Il quartiere di Sacca Fisola fu costruito a partire dagli anni Sessanta. I primi corpi residenziali qui considerati sono fuori dai lotti ex Fregnan.' },
 }
 
-/** @param {number} edition @param {Cohort} cohort @returns {Facade} */
-function inferredFacade(edition, [, , parcel, way, version, precedent]) {
+/** @param {number} edition @param {Cohort} cohort @param {Record<string, unknown>} properties @returns {Facade} */
+function inferredFacade(edition, [, , parcel, way, version, precedent, survey], properties) {
   const historic = parcel && edition < 7
+  const continuity = edition === 6 && !parcel && !precedent
   const ground = historic
     ? { en: `The 1808 register identifies housing at parcel reference ${parcel}. Its association with this mapped wall and continuity to the selected date are inferred.`,
       it: `Il catasto del 1808 indica l’uso abitativo alla particella ${parcel}. La corrispondenza con questo muro cartografato e la continuità alla data scelta sono inferite.` }
@@ -60,10 +61,20 @@ function inferredFacade(edition, [, , parcel, way, version, precedent]) {
   /** @type {SourceId[]} */
   const sourceIds = [historic ? 'domestic-1808-sommarioni' : 'domestic-osm-use',
     parcel ? (edition >= 6 ? 'domestic-trincanato' : 'domestic-morse') : 'sacca-fisola-housing-photos']
+  if (continuity) sourceIds.push('domestic-2025-aerial')
   const period = periodSources[edition]
   if (!historic && parcel) sourceIds.push('domestic-1808-sommarioni')
   if (period) sourceIds.push(period)
+  if (edition === 6) sourceIds.push('domestic-1999-aerial')
+  const surveyId = survey ?? (edition === 7 && properties.height_source === 'arpav-ctrn-edifici'
+    ? properties.height_source_id : undefined)
+  const surveyNote = surveyId ? {
+    en: `ARPAV CTRN unit ${surveyId} supplies a footprint comparison. Its individual survey date is unresolved.`,
+    it: `L’unità CTRN ARPAV ${surveyId} offre un confronto per la sagoma. La data del singolo rilievo resta da accertare.`,
+  } : undefined
+  if (surveyId) sourceIds.push('domestic-arpav-buildings')
   if (precedent) sourceIds.push(`domestic-${precedent}`)
+  if (precedent === 'sacca-fisola') sourceIds.push('domestic-sacca-fisola-street-2011')
   const context = precedent ? developments[precedent] : edition === 1
     ? { en: 'An approximately located house-use entry in the 1740 register supports the inference back to c. 1729.',
       it: 'Una registrazione di uso abitativo localizzata in modo approssimativo nei Catastici del 1740 sostiene l’inferenza per il 1729 circa.' }
@@ -75,15 +86,22 @@ function inferredFacade(edition, [, , parcel, way, version, precedent]) {
     en: 'The regular openings use Sacca Fisola as a comparison. The photographs show housing there.',
     it: 'Le aperture regolari prendono a confronto gli edifici di Sacca Fisola, documentati dalle fotografie.',
   }
-  const unknownDate = !parcel && !precedent ? {
+  const aerial = edition === 6 ? {
+    en: 'Nearby AIMA flight-index samples date to August 1996. The local exposure date in the mosaic remains unresolved. The 1999 CIRCE flight provides district context. The exact September 1997 appearance remains unknown.',
+    it: 'I fotogrammi AIMA indicizzati nelle vicinanze risalgono all’agosto 1996. La data di ripresa locale nel mosaico resta da accertare. Il volo CIRCE del 1999 documenta il contesto del quartiere. L’aspetto esatto nel settembre 1997 resta da verificare.',
+  } : undefined
+  const date = continuity ? {
+    en: 'Recurring roof outlines in the AIMA mosaic and the 30 March 2025 image support continuity of the mapped range. Residential use in 1997 is inferred from the current classification.',
+    it: 'I profili delle coperture ricorrenti nel mosaico AIMA e nella ripresa del 30 marzo 2025 sostengono la continuità del corpo cartografato. L’uso abitativo nel 1997 è dedotto dalla classificazione attuale.',
+  } : !parcel && !precedent ? {
     en: 'The footprint’s construction date is unverified.',
     it: 'La data di costruzione dell’edificio resta da verificare.',
   } : undefined
   return {
     value, grade: 'C', sourceIds,
     note: {
-      en: [ground.en, context?.en, comparison?.en, unknownDate?.en, 'The layout and openings are illustrative. Storey count and individual elevations remain unverified.'].filter(Boolean).join(' '),
-      it: [ground.it, context?.it, comparison?.it, unknownDate?.it, 'La disposizione e le aperture sono indicative. Restano da verificare il numero di piani e i singoli prospetti.'].filter(Boolean).join(' '),
+      en: [ground.en, context?.en, comparison?.en, aerial?.en, surveyNote?.en, date?.en, 'The layout and openings are illustrative. Storey count and individual elevations remain unverified.'].filter(Boolean).join(' '),
+      it: [ground.it, context?.it, comparison?.it, aerial?.it, surveyNote?.it, date?.it, 'La disposizione e le aperture sono indicative. Restano da verificare il numero di piani e i singoli prospetti.'].filter(Boolean).join(' '),
     },
   }
 }
@@ -141,7 +159,7 @@ export function domesticFacadeFor(eraId, properties) {
   }
   if (Object.hasOwn(domesticCohorts, id)) {
     const cohort = domesticCohorts[id].find(([, mask]) => mask & (1 << edition))
-    if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort) }
+    if (cohort) return { variant: cohort[2] ? 'historic' : 'block', facade: inferredFacade(edition, cohort, properties) }
   }
   if (Object.hasOwn(rialtoFacadeEditions, eraId) && isRialtoFacadeWall(properties, edition)) return { variant: 'rialto' }
 }
