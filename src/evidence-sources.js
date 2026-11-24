@@ -1,3 +1,4 @@
+import { cannaregioTodaySources } from './cannaregio-today-evidence.js'
 import { giudeccaTodaySources } from './giudecca-today-evidence.js'
 import { giudeccaSources } from './giudecca-evidence.js'
 import surveys from '../data/surveys.json' with { type: 'json' }
@@ -35,7 +36,7 @@ const archives = {
 }
 /** @type {Record<string, EvidenceSource>} */
 export const evidenceSources = {
-  ...Object.fromEntries(Object.entries({ ...giudeccaSources, ...giudeccaTodaySources }).map(([id, details]) => [
+  ...Object.fromEntries(Object.entries({ ...giudeccaSources, ...giudeccaTodaySources, ...cannaregioTodaySources }).map(([id, details]) => [
     id, source(details.title.en, '', '', details.url, details),
   ])),
   '1500': source('Veduta di Venezia', 'Cleveland Museum of Art', '1949.565', 'https://www.clevelandart.org/art/1949.565', {

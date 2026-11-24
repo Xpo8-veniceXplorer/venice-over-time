@@ -476,20 +476,24 @@
         "it": "Nella versione verificata, su 246 attributi degli edifici ordinari 106 avevano riscontri, 138 restavano aperti e due coperture finite della Fenice non hanno superato la verifica. Tre piante sono ammesse al confronto in piano per il 1997. Per le sagome, le gronde e le forme dei tetti ordinari del sestiere occorrono ancora riscontri datati."
       },
       "followUp": {
-        "en": "The 1997 scene marks the burned auditorium and the inner Apollinee range with flat outlines based on their modern locations. The extent and height of the masonry that survived the fire remain uncertain, as does the presence of temporary roof cover on 17 September 1997.",
-        "it": "La scena del 1997 localizza la sala teatrale incendiata e il corpo interno delle Sale Apollinee con contorni in piano ricavati dalle posizioni attuali. Restano incerte l’estensione e l’altezza delle murature superstiti, così come l’eventuale presenza di coperture provvisorie il 17 settembre 1997."
+        "en": "The 1997 scene marks the burned auditorium and the inner Apollinee range with flat outlines based on their modern locations. The extent and height of the masonry that survived the fire remain uncertain, as does the presence of temporary roof cover on 17 September 1997. All three provisional flat plans opened their own records in English and Italian. Twenty clicks inside the San Giorgio church plan selected the church within the larger island outline.",
+        "it": "La scena del 1997 localizza la sala teatrale incendiata e il corpo interno delle Sale Apollinee con contorni in piano ricavati dalle posizioni attuali. Restano incerte l’estensione e l’altezza delle murature superstiti, così come l’eventuale presenza di coperture provvisorie il 17 settembre 1997. Tutte e tre le planimetrie provvisorie hanno aperto la propria scheda in italiano e in inglese. Venti clic dentro la pianta della chiesa di San Giorgio hanno selezionato la chiesa all’interno del più ampio contorno dell’isola."
       }
     }
   },
   "santa-croce/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Santa Croce 1997 audit /root (audit-sc97-20261124)",
+      "reviewer": "Independent atlas review SC97-ordinary-2f6717e",
       "date": "2026-11-24",
-      "record": "/reviews/district-audits/santa-croce-1997.json",
+      "record": "/reviews/district-audits/santa-croce-1997-ordinary-reaudit.json",
       "note": {
-        "en": "Hold the normal 1997 scene: 148 of 222 sampled attribute claims require evidence (66.67%); 74 checks accept disclosed unknowns. Four approximate flat traces pass static export and licensed coordinate checks. Their live bilingual render remains unverified. Apron and housing intersect existing normal walls; no normal-scene additions are cleared.",
-        "it": "Sospendere l’autorizzazione della scena normale 1997: 148 attributi campionati su 222 richiedono prove (66,67%); 74 verifiche accettano lacune dichiarate. Quattro tracciati piani approssimati superano esportazione statica e verifica delle coordinate autorizzate. La resa bilingue dal vivo resta da verificare. Piazzale ed edificio intersecano muri esistenti; nessuna aggiunta alla scena normale è autorizzata."
+        "en": "Accept the ordinary-building evidence corrections for the working preview. All 148 returned claims now display grade D. A new draw of 37 walls found no unsupported grades in 222 checks. The full district review remains open for exact 1997 wall lines, eaves, roofs, finishes, banks and bridge decks.",
+        "it": "Le correzioni ai riscontri sugli edifici ordinari sono approvate per l’anteprima di lavoro. Tutti i 148 riscontri restituiti sono ora di grado D. Un nuovo campione di 37 muri non ha rilevato gradi privi di riscontro in 222 verifiche. La revisione dell’intero settore resta aperta per fili dei muri, gronde, tetti, finiture, rive e impalcati nel 1997."
+      },
+      "followUp": {
+        "en": "All four flat comparisons opened their own records in English and Italian. Reload and browser history restored the saved 1997 selections. The bus apron and Rio Marin housing still overlap schematic walls or roofs in the normal map.",
+        "it": "Tutti e quattro i confronti planimetrici hanno aperto la propria scheda in italiano e in inglese. Il ricaricamento e la cronologia del browser hanno ripristinato le selezioni salvate per il 1997. Nella mappa ordinaria il piazzale degli autobus e il gruppo di case di Rio Marin si sovrappongono ancora a muri o tetti schematici."
       }
     }
   },
@@ -538,6 +542,42 @@
       "note": {
         "en": "Two representative timber houses illustrate the San Gregorio parish at grade C. Documents support house types and a local tile supply. The parcels, individual roofs, canal banks and other district buildings still need dated spatial evidence.",
         "it": "Due case lignee rappresentative illustrano la parrocchia di San Gregorio al grado C. I documenti attestano tipologie abitative e la disponibilità locale di tegole. Per le singole particelle, le coperture, le rive e gli altri edifici del sestiere occorrono ancora riscontri spaziali datati."
+      }
+    }
+  },
+  "castello/today": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Castello 1997 and Today scene audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/castello-today.json",
+      "note": {
+        "en": "Three close-scale CTRN units near the Giardini use approximate grade C ground outlines. The atlas reuses the survey eaves as provisional wall tops and draws schematic roofs. The full 561-unit batch remains held. The source snapshot generalized 551 of those units to triangles. Capture dates, vertical datum, roof measurements and independent district accuracy remain open.",
+        "it": "Tre unità CTRN a grande scala presso i Giardini usano perimetri approssimativi a terra di grado C. L’atlante riutilizza le quote di gronda del rilievo come sommità provvisorie dei muri e mostra coperture schematiche. Il lotto completo di 561 unità resta sospeso. L’estratto di partenza generalizzava 551 unità riducendole a triangoli. Restano da verificare le date di rilievo, il riferimento altimetrico, le misure delle coperture e l’accuratezza del sestiere con controlli indipendenti."
+      }
+    }
+  },
+  "castello/1997": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Castello 1997 and Today scene audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/castello-1997.json",
+      "note": {
+        "en": "The four registered comparisons support broad land and water extent or provisional building locations. The district review calls for dated footprints, eaves, roof sections and frontage evidence before changing the ordinary 1997 scene. The earlier Campo Ruga candidate remains held.",
+        "it": "I quattro confronti registrati documentano l’estensione generale delle terre e delle acque o la posizione approssimativa degli edifici. Prima di modificare la scena ordinaria del 1997, la revisione del sestiere richiede sagome, quote di gronda, sezioni delle coperture e documentazione datata dei fronti. La proposta precedente per Campo Ruga resta sospesa."
+      }
+    }
+  },
+  "cannaregio/today": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent Capuzzine evidence audit",
+      "date": "2026-11-24",
+      "record": "/reviews/district-audits/cannaregio-today.json",
+      "note": {
+        "en": "Three close-scale survey outlines and provisional eaves at Capuzzine are cleared for Today. Bridge comparisons leave wall positions approximate. Existing building mass remains in the southern court, where ground clearance and access remain uncertain. The two survey outlines crossing the mapped Calle Squero centerline remain on hold. The district review is open.",
+        "it": "Per l’edizione Oggi sono approvate tre sagome a grande scala e quote di gronda provvisorie presso le Capuzzine. I confronti presso i ponti lasciano approssimativa la posizione dei muri. Nella parte meridionale della corte rimane parte del volume esistente e restano incerti lo spazio libero a terra e l’accesso. Le due sagome di rilievo che attraversano l’asse cartografato di Calle Squero restano sospese. La revisione del sestiere è aperta."
       }
     }
   }

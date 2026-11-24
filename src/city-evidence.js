@@ -1,3 +1,5 @@
+import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
+import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
@@ -27,10 +29,15 @@ const ordinaryNotes = [
 const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
 const feniceStageHouseId = 'osm-813451654'
 
+const todaySurveyWalls = {
+  cannaregio: cannaregioTodayFeatureIds,
+  castello: castelloTodayWallIds,
+}
+
 // Individually documented walls in the building tiles, in addition to authored volumes.
 const reviewedWallIds = {
   '1846': [gambaraWallId],
-  today: [feniceStageHouseId, ...giudeccaTodayFeatureIds],
+  today: [feniceStageHouseId, ...giudeccaTodayFeatureIds, ...Object.values(todaySurveyWalls).flat()],
 }
 
 export function inspectedBuildingIds(eraId) {
@@ -94,6 +101,10 @@ export function featureEvidence(eraId, id) {
   if (edition < 0) return undefined
   const giudecca = eraId === '1997' ? giudeccaEvidence(id) : eraId === 'today' ? giudeccaTodayEvidence(id) : undefined
   if (giudecca) return giudecca
+  if (eraId === 'today') {
+    const surveyed = cannaregioTodayEvidence(id) ?? castelloTodayEvidence(id)
+    if (surveyed) return surveyed
+  }
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
   const revision = volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined
@@ -198,6 +209,11 @@ export const productionAreas = {
 }
 
 const datedCoverageGaps = {
+  'cannaregio/today': {
+    note: bi('Near Capuzzine, the survey polygons for CTRN 2829697 and 2829702 cross the mapped centerline of Calle Squero. Their alignment and whether the mapped outlines represent walls at ground level or overhangs remain uncertain. The atlas retains the existing massing there.',
+      'Presso le Capuzzine, le sagome CTRN 2829697 e 2829702 attraversano l’asse cartografato di Calle Squero. Restano incerti l’allineamento e la distinzione tra muri a terra e aggetti. In quel tratto l’atlante conserva i volumi esistenti.'),
+    sources: ['arpav-ctrn-edifici', 'cannaregio-squero'],
+  },
   'dorsoduro/1500': {
     note: bi('The woodcut shows pitched roofs at Santissima Trinità, on the future Salute site. Their individual wall lines remain unresolved.',
       'La xilografia mostra tetti a falde alla Santissima Trinità, sul futuro sito della Salute. Il tracciato dei muri dei singoli edifici resta da verificare.'),
@@ -233,8 +249,9 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
+    const surveyWalls = eraId === 'today' ? (todaySurveyWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
-      ? [dieciSaviChimney.featureId] : []
+      ? [dieciSaviChimney.featureId] : surveyWalls
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
@@ -245,7 +262,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       area: name, areaId, eraId, extent, owner: name,
       ...areaReview(areaId, eraId),
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
-      eventIds: [...new Set([...detailed, ...relatedRevisions].flatMap((id) =>
+      eventIds: [...new Set([...detailed, ...relatedRevisions, ...surveyWalls].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
       candidateSourceIds: [...candidateIds[index],
         ...(index <= 1 ? ['gianighian-pavanini-housing','morse-calle-rielo'] : []),

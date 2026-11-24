@@ -1,0 +1,222 @@
+{
+  "imageryURL": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=12.356701,45.429743&geometryType=esriGeometryPoint&sr=4326&mapExtent=12.3548,45.4282,12.3607,45.4315&imageDisplay=1200,950,96&layers=all&tolerance=0&returnGeometry=false&f=json",
+  "imageryDate": "2025-03-30",
+  "imageryObject": "2460883",
+  "imageryMetadataSha256": "6f95c1cf29e42fb963df8c92e1b596802a8ead6b099c80d36a6b558e4308c8ab",
+  "auditBase": "893fd569e7421c20d9768af2dfd5114b52d51f45",
+  "geometryAttribution": "Edifici (CTRN), ARPA Veneto (ARPAV) / Regione del Veneto, CC BY 3.0. Adapted by selecting ground records and clipping their footprints in the normal scene.",
+  "geometryLicense": "https://creativecommons.org/licenses/by/3.0/",
+  "changes": [
+    {
+      "sourceId": "2855984",
+      "beforeSourceSha256": "d20e06521ecf2c0ca2f7f4f5bb8c0928c75d331da2570d3227005935115c284d",
+      "oldBuildingIds": [
+        "ctrn-2855984-3aa0e607cbfe12c3"
+      ],
+      "newBuildingId": "ctrn-2855984-f589220f2e2d7ee2",
+      "sourceURL": "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.356917%2C45.429041999999995%2C12.357857%2C45.429722&width=420&height=420&x=210&y=210&buffer=129&format=image%2Fpng&info_format=application%2Fjson&feature_count=25000",
+      "sourceResponseSha256": "66b3e2067bfc7eb3af4cc0887162a9d403ee32a64bbad143944e5dd44da9ca8f",
+      "replaceWith": {
+        "type": "Feature",
+        "id": "2855984",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  12.3574926,
+                  45.42941474
+                ],
+                [
+                  12.35735301,
+                  45.42934594
+                ],
+                [
+                  12.35726386,
+                  45.42943768
+                ],
+                [
+                  12.35739191,
+                  45.42950592
+                ],
+                [
+                  12.3574926,
+                  45.42941474
+                ],
+                [
+                  12.3574926,
+                  45.42941474
+                ]
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "piede": 1.71,
+          "gronda": 8.98,
+          "altezza": 7.27,
+          "data_ini": "2020-05-16Z"
+        }
+      },
+      "label": {
+        "en": "Giardini · Detached building",
+        "it": "Giardini · Edificio isolato"
+      },
+      "positionNote": {
+        "en": "The image shows a small separate building in the surveyed position.",
+        "it": "L’immagine mostra un piccolo edificio isolato nella posizione indicata dal rilievo."
+      },
+      "note": {
+        "en": "The close-scale CTRN shows the perimeter of this Giardini unit. The March 2025 image shows a small separate building in the same position. The rendered top carries the recorded eaves elevation forward. The datum tie, roof geometry and finishes remain unresolved.",
+        "it": "La CTRN a grande scala mostra il perimetro di questa unità dei Giardini. Nell’immagine del marzo 2025 si vede un piccolo edificio isolato nella stessa posizione. La quota di gronda del rilievo è riportata nel modello. Restano da verificare il riferimento altimetrico, la geometria del tetto e le finiture."
+      }
+    },
+    {
+      "sourceId": "2857613",
+      "beforeSourceSha256": "a2a0a878617c2a8e761f03c58589ecdd1eeaa7cff7cd5ae62c565ba08d0adcb9",
+      "oldBuildingIds": [
+        "ctrn-2857613-6e0a54ba667b9df0"
+      ],
+      "newBuildingId": "ctrn-2857613-70523b44da9f93bc",
+      "sourceURL": "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.355804000000001%2C45.430248%2C12.356744%2C45.430928&width=420&height=420&x=210&y=210&buffer=129&format=image%2Fpng&info_format=application%2Fjson&feature_count=25000",
+      "sourceResponseSha256": "7eb5956b40aebee40d6f7bcf72900e7ced4d5b046fb4e65ba84f45de4d7fc954",
+      "replaceWith": {
+        "type": "Feature",
+        "id": "2857613",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  12.35628506,
+                  45.43063034
+                ],
+                [
+                  12.35627985,
+                  45.43062869
+                ],
+                [
+                  12.35631175,
+                  45.43056294
+                ],
+                [
+                  12.35616892,
+                  45.43052574
+                ],
+                [
+                  12.35612921,
+                  45.43061062
+                ],
+                [
+                  12.35627837,
+                  45.43064674
+                ],
+                [
+                  12.35628506,
+                  45.43063034
+                ],
+                [
+                  12.35628506,
+                  45.43063034
+                ]
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "piede": 1.3,
+          "gronda": 9.54,
+          "altezza": 8.24,
+          "data_ini": "2020-05-16Z"
+        }
+      },
+      "label": {
+        "en": "Rio dei Giardini · North-bank building",
+        "it": "Rio dei Giardini · Edificio sulla riva nord"
+      },
+      "positionNote": {
+        "en": "A roof on the north bank appears in the surveyed position.",
+        "it": "Una copertura sulla riva nord compare nella posizione indicata dal rilievo."
+      },
+      "note": {
+        "en": "The close-scale CTRN shows this wall unit on the northern bank of the Rio dei Giardini. The March 2025 image shows a roof in the same position. The rendered top carries the recorded eaves elevation forward. The datum tie, roof geometry and finishes remain unresolved.",
+        "it": "La CTRN a grande scala mostra questa unità muraria sulla riva nord del Rio dei Giardini. Nell’immagine del marzo 2025 si vede una copertura nella stessa posizione. La quota di gronda del rilievo è riportata nel modello. Restano da verificare il riferimento altimetrico, la geometria del tetto e le finiture."
+      }
+    },
+    {
+      "sourceId": "2857740",
+      "beforeSourceSha256": "e0dcc2ce6b40873215b99eb4e4b9f8c877d5786039a00ed42f4b62bfd418d47a",
+      "oldBuildingIds": [
+        "ctrn-2857740-cdb04f3273130386"
+      ],
+      "newBuildingId": "ctrn-2857740-0ab06e37dfd93415",
+      "sourceURL": "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.356791%2C45.430758%2C12.357731%2C45.431438&width=420&height=420&x=210&y=210&buffer=129&format=image%2Fpng&info_format=application%2Fjson&feature_count=25000",
+      "sourceResponseSha256": "2604becf88cb956c8830e16efb5d7f50c4cee131567fee624b99824a985c8b74",
+      "replaceWith": {
+        "type": "Feature",
+        "id": "2857740",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  12.35729556,
+                  45.43109208
+                ],
+                [
+                  12.35724095,
+                  45.43107658
+                ],
+                [
+                  12.35720183,
+                  45.43114975
+                ],
+                [
+                  12.35722262,
+                  45.43115544
+                ],
+                [
+                  12.35722374,
+                  45.4311527
+                ],
+                [
+                  12.35726011,
+                  45.43116243
+                ],
+                [
+                  12.35729556,
+                  45.43109208
+                ],
+                [
+                  12.35729556,
+                  45.43109208
+                ]
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "piede": 1.08,
+          "gronda": 4.06,
+          "altezza": 2.98,
+          "data_ini": "2020-05-16Z"
+        }
+      },
+      "label": {
+        "en": "West of the Giardini · Wall unit",
+        "it": "A ovest dei Giardini · Unità muraria"
+      },
+      "positionNote": {
+        "en": "The image corroborates the position at block scale.",
+        "it": "L’immagine conferma la posizione alla scala dell’isolato."
+      },
+      "note": {
+        "en": "The close-scale CTRN resolves a small wall unit from the adjoining roof group west of the Giardini. The March 2025 image supports the location at block scale. The rendered top carries the recorded eaves elevation forward. The datum tie, roof geometry and finishes remain unresolved.",
+        "it": "La CTRN a grande scala distingue una piccola unità muraria nel gruppo di edifici a ovest dei Giardini. L’immagine del marzo 2025 conferma la posizione alla scala dell’isolato. La quota di gronda del rilievo è riportata nel modello. Restano da verificare il riferimento altimetrico, la geometria del tetto e le finiture."
+      }
+    }
+  ]
+}

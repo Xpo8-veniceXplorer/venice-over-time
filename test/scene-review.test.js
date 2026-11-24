@@ -145,3 +145,20 @@ test('the Campanile first approach faces the piazza and frames both tower forms'
     }
   }
 })
+
+test('1997 ordinary cards link their district download and the edition panel offers both', () => {
+  const districtCases = [
+    ['santa-croce', 'osm-19269730-ce80a21211d73f72'],
+    ['dorsoduro', 'osm-20804300-16cd6fba9e7834f1'],
+  ]
+  for (const locale of ['en', 'it']) {
+    const era = legacyEditions(locale).find(item => item.id === '1997')
+    const panel = reviewPanel(era, places[0], places, '', locale)
+    for (const [district, buildingId] of districtCases) {
+      const card = featureCard(era.id, 'ordinary-building', locale, { building_id: buildingId })
+      const download = '/reviews/ordinary/' + district + '-1997.json'
+      assert.deepEqual([...card.matchAll(/href="([^"]*\/reviews\/ordinary\/[^"]+)"/g)].map(match => match[1]), [download])
+      assert.ok(panel.includes('href="' + download + '"'))
+    }
+  }
+})
