@@ -48,6 +48,9 @@ test('all approved Giudecca forms keep exact geometry, one edition, and bilingua
   assert.notEqual(areaReview('giudecca', 'today').review.independent.record, review.review.independent.record)
   const coverage = coverageFor('1997', 'giudecca')
   assert.ok(approved.features.every(({ id }) => coverage.featureIds.includes(id)))
+  for (const { id } of approved.features) {
+    for (const source of featureEvidence('1997', id).sourceIds) assert.ok(coverage.sourceIds.includes(source), source)
+  }
   for (const locale of ['en', 'it']) {
     assert.ok(coverage.gaps.some(note => note[locale].includes('66') && note[locale].includes('376')))
   }

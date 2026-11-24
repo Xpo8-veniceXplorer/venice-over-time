@@ -1,12 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { featureEvidence, evidenceSources } from '../src/city-evidence.js'
+import { coverageFor, featureEvidence, evidenceSources } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import packet from '../data/district-work/giudecca-today-junghans.json' with { type: 'json' }
 
 for (const { properties: p } of packet.features) {
   test(`${p.id} resolves exact bilingual evidence before generic measured fallback`, () => {
     const record = featureEvidence('today', p.id)
+    const coverage = coverageFor('today', 'giudecca')
+    for (const source of record.sourceIds) assert.ok(coverage.sourceIds.includes(source), source)
     assert.equal(record.id, p.id)
     assert.equal(featureEvidence('1997', p.id), undefined)
     assert.equal(record.attributes.roof.grade, 'D')

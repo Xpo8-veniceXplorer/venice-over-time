@@ -237,7 +237,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
     const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
-      ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+      ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     return {
       area: name, areaId, eraId, extent, owner: name,
       ...areaReview(areaId, eraId),
