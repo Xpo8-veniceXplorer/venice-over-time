@@ -1,3 +1,4 @@
+import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
@@ -277,6 +278,13 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       properties.first <= bragoraEdition && properties.last >= bragoraEdition &&
       properties.building_id === 'osm-19269730-85198f5bbbd31cdc') {
     appearance = bragoraFrontageSection(locale)
+  } else if (featureId === 'ordinary-building' && properties.building_id === dieciSaviChimney.featureId &&
+      (eraId === '1500' || eraId === 'c1729')) {
+    const { roof } = appearanceFor(eraId, properties.building_id)
+    appearance = appearanceSection({ roof: { ...roof, note: {
+      en: 'The selected roof slopes use the clay tiles inferred for this edition. The historical covering at this footprint is unknown.',
+      it: 'Le falde selezionate usano i coppi ipotizzati per questa edizione. Il manto storico in questo punto resta sconosciuto.',
+    } } }, locale, ['roof'])
   } else if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
   } else if (domestic?.canalHouse) {
