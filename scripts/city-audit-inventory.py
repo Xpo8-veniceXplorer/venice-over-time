@@ -60,7 +60,9 @@ def catalog(stream, boundaries):
     junghans = json.loads((ROOT / 'data/district-work/giudecca-today-junghans.json').read_text())
     capuzzine = json.loads((ROOT / 'data/district-work/cannaregio-today-capuzzine.json').read_text())
     castello = json.loads((ROOT / 'data/castello-today-ctrn.json').read_text())
+    san_polo_roof = json.loads((ROOT / 'data/district-work/san-polo-today-roof.json').read_text())
     today_mandatory_walls = {
+        san_polo_roof['buildingId'],
         'osm-20223010-54bfc881731a438c',
         *(item['properties']['id'] for item in junghans['features']),
         *(item['properties']['id'] for item in capuzzine['features']),

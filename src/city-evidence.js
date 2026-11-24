@@ -31,7 +31,8 @@ const ordinaryNotes = [
 const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
 const feniceStageHouseId = 'osm-813451654'
 
-const todaySurveyWalls = {
+const todayReviewedWalls = {
+  'san-polo': [sanPoloRoof.buildingId],
   cannaregio: cannaregioTodayFeatureIds,
   castello: castelloTodayWallIds,
 }
@@ -39,7 +40,7 @@ const todaySurveyWalls = {
 // Individually documented walls in the building tiles, in addition to authored volumes.
 const reviewedWallIds = {
   '1846': [gambaraWallId],
-  today: [feniceStageHouseId, sanPoloRoof.buildingId, ...giudeccaTodayFeatureIds, ...Object.values(todaySurveyWalls).flat()],
+  today: [feniceStageHouseId, ...giudeccaTodayFeatureIds, ...Object.values(todayReviewedWalls).flat()],
 }
 
 export function inspectedBuildingIds(eraId) {
@@ -269,9 +270,9 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const activeVolumes = Object.keys(modeledVolumes).filter((id) =>
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
-    const surveyWalls = eraId === 'today' ? (todaySurveyWalls[areaId] ?? []) : []
+    const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []
     const localWalls = areaId === dieciSaviArea && dieciSaviChimney.editions.includes(eraId)
-      ? [dieciSaviChimney.featureId] : surveyWalls
+      ? [dieciSaviChimney.featureId, ...reviewedWalls] : reviewedWalls
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
@@ -282,7 +283,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       area: name, areaId, eraId, extent, owner: name,
       ...areaReview(areaId, eraId),
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
-      eventIds: [...new Set([...detailed, ...relatedRevisions, ...surveyWalls].flatMap((id) =>
+      eventIds: [...new Set([...detailed, ...relatedRevisions, ...reviewedWalls].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],
       candidateSourceIds: [...candidateIds[index],
         ...(index <= 1 ? ['gianighian-pavanini-housing','morse-calle-rielo'] : []),

@@ -355,6 +355,25 @@ test('district release requires the sample audit and a reviewer independent of t
   assert.equal(areaReview('san-polo', '1846', { research: batch.research, artist: batch.artist, independent }).status, 'open')
 })
 
+test('the documented San Polo gable is a Today-only roof observation in the district record', () => {
+  const id = 'osm-20223010-ab252193576053e7'
+  const today = coverageFor('today', 'san-polo')
+  assert.ok(today.featureIds.includes(id))
+  assert.equal(evidenceGrade('today', id, 'height'), 'D')
+  assert.equal(evidenceGrade('today', id, 'roof'), 'C')
+  for (const sourceId of ['san-polo-roof-osm', 'san-polo-roof-agea']) {
+    assert.ok(today.sourceIds.includes(sourceId))
+    for (const locale of ['en', 'it']) {
+      assert.ok(featureCard('today', id, locale, { id }).includes(evidenceSources[sourceId].title[locale]))
+    }
+  }
+  for (const era of evidenceEditionIds.filter(era => era !== 'today')) {
+    const row = coverageFor(era, 'san-polo')
+    assert.ok(!row.featureIds.includes(id))
+    assert.ok(!row.sourceIds.includes('san-polo-roof-agea'))
+  }
+})
+
 test('the published building packets cover the current mandatory IDs', () => {
   const { inventoryComplete, packets } = JSON.parse(readFileSync(
     new URL('../public/reviews/building-draws.json', import.meta.url), 'utf8'))
