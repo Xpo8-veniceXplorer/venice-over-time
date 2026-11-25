@@ -78,7 +78,7 @@ test('Appearance keeps the base water grade on the shoreline over a subdued wate
     assert.equal(outline, gradeColors[evidenceGrade(era.id, 'modern-water', 'appearance')])
     assert.equal(layer('city-quays', 'appearance').paint['line-color'], outline)
     assert.equal(appearance['fill-color'], '#f4f9fb')
-    assert.equal(water()['fill-color'], '#709b98')
+    assert.equal(water()['fill-color'], '#5d918d')
     for (const grade of evidenceAttributes.filter(attribute => attribute !== 'appearance')) {
       assert.equal(water(grade)['fill-color'], gradeColors[evidenceGrade(era.id, 'modern-water', grade)])
       assert.equal(water(grade)['fill-outline-color'], water()['fill-outline-color'])

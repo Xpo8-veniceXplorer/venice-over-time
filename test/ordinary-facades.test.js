@@ -9,6 +9,7 @@ import { Color, Raycaster, Scene, ShaderLib, Vector3 } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
+import { wallTone } from '../src/city-tones.js'
 import { domesticCohorts, domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
@@ -1300,7 +1301,7 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
     ['today', camerlenghi], ['today', rialtoFerry], ['1846', ordinary], ['1997', ordinary],
   ]) {
     assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
-    assert.equal(paintFor(era)(properties, 17.5), periodAppearance(era).colour.value)
+    assert.equal(paintFor(era)(properties, 17.5), wallTone(periodAppearance(era).colour.value, properties.building_id))
   }
   for (const [era, feature] of [['1500', sanBartolomeo], ['today', camerlenghi], ['today', rialtoFerry]]) {
     const scene = new Scene()

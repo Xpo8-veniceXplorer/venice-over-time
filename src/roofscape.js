@@ -8,6 +8,7 @@ import { liftCamerlenghiRoof } from './camerlenghi-1913.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import { releasePath } from './release-path.js'
 import { hasRialtoCoppi, rialtoCoppiChunk, rialtoCoppiCoordinates, rialtoCoppiMaterial } from './rialto-coppi.js'
+import { roofTones } from './city-tones.js'
 
 export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
@@ -45,6 +46,49 @@ function roofAsset(id) {
 }
 
 /**
+ * Group triangles that share a quantized vertex, so each pitched roof gets one
+ * illustrative tile tone and an eaves-to-ridge position for its shading.
+ * @param {number[]} keys Quantized vertex keys, three per triangle.
+ * @param {number[]} heights Vertex heights in metres.
+ */
+function roofComponents(keys, heights) {
+  const triangles = keys.length / 3
+  const parent = new Int32Array(triangles).map((_, i) => i)
+  const find = (/** @type {number} */ i) => {
+    while (parent[i] !== i) i = parent[i] = parent[parent[i]]
+    return i
+  }
+  /** @type {Map<number, number>} */
+  const owners = new Map()
+  for (let i = 0; i < keys.length; i++) {
+    const triangle = Math.floor(i / 3)
+    const owner = owners.get(keys[i])
+    if (owner === undefined) owners.set(keys[i], triangle)
+    else parent[find(owner)] = find(triangle)
+  }
+  /** @type {Map<number, {key: number, low: number, high: number}>} */
+  const roofs = new Map()
+  for (let i = 0; i < keys.length; i++) {
+    const root = find(Math.floor(i / 3))
+    const roof = roofs.get(root)
+    if (!roof) roofs.set(root, { key: keys[i], low: heights[i], high: heights[i] })
+    else {
+      roof.key = Math.min(roof.key, keys[i])
+      roof.low = Math.min(roof.low, heights[i])
+      roof.high = Math.max(roof.high, heights[i])
+    }
+  }
+  return { roofs, find }
+}
+
+/** @param {number} key A stable vertex key. @param {number} count */
+function toneIndex(key, count) {
+  const high = Math.floor(key / 2 ** 26)
+  const low = key - high * 2 ** 26
+  return ((Math.imul(high ^ 0x5bd1e995, 0x27d4eb2d) ^ Math.imul(low, 0x165667b1)) >>> 0) % count
+}
+
+/**
  * Mesh positions, color attributes and ridge vertices for one edition's chunk.
  * @param {RoofBatch[]} batches
  * @param {number} edition
@@ -55,9 +99,13 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const colors = []
   const ridges = []
   const ordinaryReviews = []
+  const keys = []
+  /** @type {(Color | undefined)[]} */
+  const fixed = []
   const eraId = evidenceEditionIds[edition]
   const roof = appearanceFor(eraId).roof.value
   const fallback = new Color(periodMaterials[roof].baseColor)
+  const tones = roofTones(periodMaterials[roof].baseColor).map(tone => new Color(tone))
   const ridgeColors = batches.some(([first, last, , , lines, id]) =>
     first <= edition && edition <= last && lines.length && typeof id === 'string' && giudeccaRoofColour(eraId, id),
   ) ? [] : undefined
@@ -97,15 +145,79 @@ export function roofscapeBuffers(batches, edition, quantization) {
         }
       }
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)
-      for (let j = 0; j < 3; j++) colors.push(faceColor.r, faceColor.g, faceColor.b)
+      for (let j = i; j < i + 9; j += 3) {
+        keys.push(((vertices[j] + 65536) * 131072 + vertices[j + 1] + 65536) * 8192 + vertices[j + 2])
+      }
+      // Family and surface colours are evidence; only the period fallback varies.
+      fixed.push(faceColor === fallback ? undefined : faceColor)
     }
     for (const coordinate of lines) ridges.push(coordinate / quantization)
     if (ridgeColors) {
       for (let i = 0; i < lines.length; i += 3) ridgeColors.push(color.r, color.g, color.b)
     }
   }
-  return { positions, colors, ridges, ...(ordinaryReviews.length && { ordinaryReviews }),
+  const heights = positions.filter((_, i) => i % 3 === 2)
+  const { roofs, find } = roofComponents(keys, heights)
+  const rise = []
+  for (let i = 0; i < keys.length; i++) {
+    const triangle = Math.floor(i / 3)
+    const { key, low, high } = roofs.get(find(triangle))
+    const color = fixed[triangle] ?? tones[toneIndex(key, tones.length)]
+    colors.push(color.r, color.g, color.b)
+    rise.push(high - low > 0.2 ? (heights[i] - low) / (high - low) : 1)
+  }
+  return { positions, colors, rise, ridges, ...(ordinaryReviews.length && { ordinaryReviews }),
     ...(ridgeColors && { ridgeColors }) }
+}
+
+// Illustrative weathering: tile mottling in two sizes that fades before it can
+// shimmer, darker eaves, lighter ridges and firmer sun and shade on the slopes.
+const roofShading = `
+  varying vec3 vRoofWorld;
+  varying float vRoofRise;
+
+  float roofHash(vec2 cell) {
+    vec3 value = fract(vec3(cell.xyx) * 0.1031);
+    value += dot(value, value.yzx + 33.33);
+    return fract((value.x + value.y) * value.z);
+  }
+
+  float roofNoise(vec2 point) {
+    vec2 cell = floor(point);
+    vec2 blend = smoothstep(0.0, 1.0, fract(point));
+    return mix(mix(roofHash(cell), roofHash(cell + vec2(1.0, 0.0)), blend.x),
+      mix(roofHash(cell + vec2(0.0, 1.0)), roofHash(cell + 1.0), blend.x), blend.y);
+  }
+
+  vec3 roofWeathering(vec3 colour) {
+    float pixel = max(length(fwidth(vRoofWorld.xy)), 1e-4);
+    float fine = (roofNoise(vRoofWorld.xy / 1.4) - 0.5) * (1.0 - smoothstep(0.25, 0.7, pixel / 1.4));
+    float broad = (roofNoise(vRoofWorld.xy / 5.5 + 19.0) - 0.5) * (1.0 - smoothstep(0.25, 0.7, pixel / 5.5));
+    float eaves = mix(0.8, 1.06, smoothstep(0.0, 0.9, vRoofRise));
+    return colour * eaves * (1.0 + 0.2 * fine + 0.24 * broad);
+  }
+`
+
+/** @param {import('three').MeshStandardMaterial} material @param {string} [key] */
+function shadeRoofs(material, key) {
+  const previous = material.onBeforeCompile
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer)
+    shader.vertexShader = `attribute float roofRise;
+      varying vec3 vRoofWorld;
+      varying float vRoofRise;
+      ${shader.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vRoofWorld = (modelMatrix * vec4(position, 1.0)).xyz;
+      vRoofRise = roofRise;`)
+    shader.fragmentShader = (roofShading + shader.fragmentShader)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      diffuseColor.rgb = roofWeathering(diffuseColor.rgb);`)
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+      reflectedLight.directDiffuse *= 1.22;
+      reflectedLight.indirectDiffuse *= 0.78;`)
+  }
+  if (key) material.customProgramCacheKey = () => key
+  return material
 }
 
 function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
@@ -114,6 +226,7 @@ function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
     const surface = new BufferGeometry()
     surface.setAttribute('position', new Float32BufferAttribute(buffers.positions, 3))
     surface.setAttribute('color', new Float32BufferAttribute(buffers.colors, 3))
+    surface.setAttribute('roofRise', new Float32BufferAttribute(buffers.rise, 1))
     surface.computeVertexNormals()
     const mesh = new Mesh(surface, material)
     mesh.userData.ordinaryReviews = buffers.ordinaryReviews ?? []
@@ -141,8 +254,9 @@ function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
  */
 export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy, onSurfaces) {
   const edition = evidenceEditionIds.indexOf(eraId)
-  const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
-  engrave?.(material)
+  const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 0.92 })
+  if (engrave) engrave(material)
+  else shadeRoofs(material, 'ordinary-roofs')
   const roofFinish = periodMaterials[appearanceFor(eraId).roof.value]
   const ridgeMaterial = new LineBasicMaterial({ color: roofFinish.baseColor, opacity: 0.45, transparent: true })
   let colouredRidgeMaterial
@@ -150,6 +264,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
   const mounted = new Map()
   let sequence = 0
   const coppi = !engrave && hasRialtoCoppi(eraId) ? rialtoCoppiMaterial(material) : undefined
+  if (coppi) shadeRoofs(coppi.material)
   /** @type {Mesh | undefined} */
   let coppiSurface
 

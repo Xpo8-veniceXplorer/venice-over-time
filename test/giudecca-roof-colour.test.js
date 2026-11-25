@@ -7,6 +7,7 @@ import { cityStyle } from '../src/city-style.js'
 import { featureCard } from '../src/review-reader.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
+import { roofTone, roofTones, wallToneExpression } from '../src/city-tones.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -22,14 +23,15 @@ test('distant Giudecca roof and ridge paint follows the exact dated building ID'
     const paint = style.layers.find(item => item.id === layer).paint['fill-extrusion-color']
     const result = createPropertyExpression(paint, latest['paint_fill-extrusion']['fill-extrusion-color'])
     assert.equal(result.result, 'success')
-    for (const [id, colour] of [[paintedId, data.familyColour], [held, fallback], [undefined, fallback]]) {
+    for (const [id, colour] of [[paintedId, data.familyColour], [held, roofTone(fallback, held)], [undefined, fallback]]) {
       const value = result.value.evaluate({ zoom: 14.8 }, { properties: id ? { building_id: id } : {} })
       assert.deepEqual(value, StyleColor.parse(colour))
     }
-    assert.equal(cityStyle('1913').layers.find(item => item.id === layer).paint['fill-extrusion-color'], fallback)
+    const late = cityStyle('1913').layers.find(item => item.id === layer).paint['fill-extrusion-color']
+    assert.doesNotMatch(JSON.stringify(late), new RegExp(data.familyColour))
   }
-  assert.equal(cityStyle('1997').layers.find(item => item.id === 'city-buildings').paint['fill-extrusion-color'],
-    appearanceFor('1997').colour.value)
+  assert.deepEqual(cityStyle('1997').layers.find(item => item.id === 'city-buildings').paint['fill-extrusion-color'],
+    wallToneExpression(appearanceFor('1997').colour.value))
 })
 
 test('close roof and ridge buffers preserve geometry and the legacy and historical colours', () => {
@@ -39,12 +41,15 @@ test('close roof and ridge buffers preserve geometry and the legacy and historic
   const base = batches.map(batch => batch.slice(0, 5))
   const prior = roofscapeBuffers(base, 6, 16)
   const candidate = roofscapeBuffers(batches, 6, 16)
-  const original = new Color(fallback).toArray()
+  // The unkeyed roof keeps one illustrative tone of the period tile.
+  const original = prior.colors.slice(0, 3)
+  assert.ok(roofTones(fallback).some(tone => new Color(tone).toArray().every((value, i) => value === original[i])))
   const family = new Color(data.familyColour).toArray()
   assert.deepEqual(candidate.positions, prior.positions)
   assert.deepEqual(candidate.ridges, prior.ridges)
   assert.deepEqual(candidate.colors, [...original, ...original, ...original, ...family, ...family, ...family])
-  assert.deepEqual(candidate.ridgeColors, [...original, ...original, ...family, ...family])
+  const legacyRidge = new Color(fallback).toArray()
+  assert.deepEqual(candidate.ridgeColors, [...legacyRidge, ...legacyRidge, ...family, ...family])
   for (const edition of [0, 5, 7]) assert.deepEqual(roofscapeBuffers(batches, edition, 16), roofscapeBuffers(base, edition, 16))
 })
 

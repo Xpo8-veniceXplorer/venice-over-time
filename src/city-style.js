@@ -11,11 +11,15 @@ import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from 
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
+import { roofToneExpression, wallToneExpression } from './city-tones.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-const water = '#709b98'
-const land = '#c6bcab'
+const water = '#5d918d'
+const land = '#c9c1b2'
 const shore = '#637a6d'
+// Wet stone at the water line and the Istrian stone kerbs above it.
+const waterShade = '#2f5e5c'
+const kerb = '#efe9dc'
 const road = '#b1a99c'
 const garden = '#829264'
 const reclamation = '#d8c89a'
@@ -34,7 +38,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const detailed1846 = id === '1846' && !cadastre && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
-  const roofColour = ordinaryRoofColour(id, periodMaterials[appearance.roof.value].baseColor)
+  // The helpers accept an expression wherever they place the period fallback.
+  const asFallback = (/** @type {unknown} */ paint) => /** @type {string} */ (paint)
+  const roofColour = ordinaryRoofColour(id, asFallback(roofToneExpression(periodMaterials[appearance.roof.value].baseColor)))
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */
@@ -42,6 +48,40 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (id === '1913' && !tracings) walls.push(['!', ['has', 'landmark_anchor']])
   /** @type {import('maplibre-gl').FilterSpecification} */
   const surfaces = ['all', dated, ['==', ['geometry-type'], 'Polygon']]
+  const plain = !cadastre && !grade && !tracings
+  /** @type {import('maplibre-gl').LayerSpecification[]} */
+  const waterEdges = [
+    {
+      id: 'city-water-depth',
+      type: 'line',
+      source: baseWater,
+      'source-layer': 'water',
+      ...(giudecca ? { filter: ['!=', ['get', 'dated'], true] } : {}),
+      minzoom: 13,
+      paint: {
+        'line-color': waterShade,
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.16, 16, 0.32],
+        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 3, 15, 8, 18, 34],
+        'line-offset': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 1.5, 15, 4, 18, 17],
+        'line-blur': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 3, 15, 8, 18, 34],
+      },
+    },
+    {
+      id: 'city-water-line',
+      type: 'line',
+      source: baseWater,
+      'source-layer': 'water',
+      ...(giudecca ? { filter: ['!=', ['get', 'dated'], true] } : {}),
+      minzoom: 14,
+      paint: {
+        'line-color': waterShade,
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.2, 17, 0.5],
+        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 1, 18, 5],
+        'line-offset': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 0.5, 18, 2.5],
+        'line-blur': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 1, 18, 3],
+      },
+    },
+  ]
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
     version: 8,
@@ -72,7 +112,10 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         bounds: cityModelBounds,
       },
     },
-    light: { anchor: 'map', color: cadastre || grade || tracings ? '#fff9ef' : '#ffffff', intensity: 0.33, position: [1.4, 320, 52] },
+    // In the normal render, match the Three.js key light: afternoon sun from the south-west.
+    light: cadastre || grade || tracings
+      ? { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] }
+      : { anchor: 'map', color: '#ffffff', intensity: 0.38, position: [1.5, 51, 39] },
     layers: [
       {
         id: 'city-paper',
@@ -86,6 +129,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'water',
         paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': shore },
       },
+      ...(plain ? waterEdges : []),
       {
         id: 'city-quays',
         type: 'line',
@@ -94,9 +138,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         ...(giudecca ? { filter: ['!=', ['get', 'dated'], true] } : {}),
         minzoom: 13,
         paint: {
-          'line-color': shore,
-          'line-opacity': 0.56,
-          'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.4, 17, 1.7],
+          'line-color': kerb,
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.35, 16, 0.9],
+          'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 0.4, 16, 1.2, 18, 3],
         },
       },
       {
@@ -252,7 +296,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: walls,
         paint: {
-          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, appearance.colour.value)),
+          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, asFallback(wallToneExpression(appearance.colour.value)))),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
           'fill-extrusion-vertical-gradient': false,

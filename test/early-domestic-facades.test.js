@@ -12,6 +12,8 @@ import { cityStyle } from '../src/city-style.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
+import { wallTone } from '../src/city-tones.js'
+import { appearanceFor } from '../src/period-materials.js'
 
 globalThis.location ??= new URL('https://example.org')
 const colourProperty = latest['paint_fill-extrusion']['fill-extrusion-color']
@@ -57,9 +59,13 @@ test('early cohort paint, façade and bilingual card share the selected stock id
   }
 })
 
+// Walls outside a cohort take the illustrative period tone for their own ID.
+const periodTone = edition => createPropertyExpression(wallTone(appearanceFor(edition).colour.value, tileWall.building_id),
+  colourProperty).value.evaluate({ zoom: 16 }, { properties: {} }).toString()
+
 test('early cohorts respect stock dates, later walls, review records and the Rialto pilot', () => {
   const color = wallColour('1500')
-  const fallback = color({ ...tileWall, building_id: 'osm-unlisted' })
+  const fallback = periodTone('1500')
   for (const changes of [
     { first: 1 }, { first: 0.5 }, { last: -1 }, { last: 6.5 }, { tier: 'roof' },
     { base: 1 }, { height: 24.1 }, { height_source: 'regional-review' }, { ordinary_review: true },
@@ -71,7 +77,7 @@ test('early cohorts respect stock dates, later walls, review records and the Ria
   }
   assert.equal(color({ ...tileWall, tier: 'roof' }), fallback)
   assert.equal(domesticFacadeFor('c1729', tileWall)?.appearance, undefined)
-  assert.equal(wallColour('c1729')(tileWall), wallColour('c1729')({ ...tileWall, building_id: 'osm-unlisted' }))
+  assert.equal(wallColour('c1729')(tileWall), periodTone('c1729'))
   assert.ok(!earlyDomesticGroups.some(({ edition }) => edition === '1846'))
   assert.doesNotMatch(featureCard('1846', 'ordinary-building', 'en', tileWall), /Upstream bank of the Cannaregio canal/)
 })
