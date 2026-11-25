@@ -16,6 +16,7 @@ import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
+import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
@@ -125,6 +126,11 @@ export function featureEvidence(eraId, id) {
   }
   const balbi = balbiEvidenceFor(eraId, id)
   if (balbi) return balbi
+  if (eraId === doganaEvidence.edition && id === doganaEvidence.id) {
+    const { label, note, attributes } = doganaEvidence
+    const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+    return { id, area: 'dorsoduro', state: 'present', form: label, note, attributes, sourceIds, events: [] }
+  }
   if (eraId === 'c1729' && id === marketRange.id) {
     const { label, grades, sourceIds, note, attributes } = marketRange
     const record = entry(id, 'san-polo', 'present', label,

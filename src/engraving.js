@@ -269,7 +269,14 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     pickCityLandmark(point, map) {
       const hit = pickLandmarkHit(point, map.getCanvas())
       if (!hit) return
-      const { id } = pickableMeshes.get(hit.object)
+      const { id, checkExtrusions } = pickableMeshes.get(hit.object)
+      if (checkExtrusions) {
+        const layers = ['city-buildings', 'city-roofs', 'city-ridges'].filter(layer => map.getLayer(layer))
+        const foreground = map.queryRenderedFeatures([point.x, point.y], { layers })
+        if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+        const roof = pick(point, map.getCanvas(), part => part.userData.ordinaryReviews)
+        if (roof && roof.distance < hit.distance) return
+      }
       // Resolve the dated foreground geometry before opening the Rialto card.
       const foreground = id === 'ponte-di-rialto' ? rialtoForeground(point, map, hit) : undefined
       return foreground ? { layer: 'city-buildings', properties: foreground.properties }
