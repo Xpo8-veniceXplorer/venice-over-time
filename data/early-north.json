@@ -1011,7 +1011,7 @@
           "osm-torcello"
         ],
         "site": "torcello",
-        "surfaceColour": "#8e8273"
+        "solidSurface": true
       }
     },
     {
@@ -1114,7 +1114,7 @@
           "osm-torcello"
         ],
         "site": "torcello",
-        "surfaceColour": "#a0774e"
+        "solidSurface": true
       }
     },
     {
@@ -1160,7 +1160,7 @@
           "osm-torcello"
         ],
         "site": "torcello",
-        "surfaceColour": "#ba9465"
+        "solidSurface": true
       }
     },
     {
@@ -1204,7 +1204,7 @@
           "torcello-scavata-area-5000"
         ],
         "site": "torcello",
-        "surfaceColour": "#784737",
+        "solidSurface": true,
         "surfaceDetail": true
       }
     },
@@ -1254,7 +1254,7 @@
           "osm-torcello"
         ],
         "site": "torcello",
-        "surfaceColour": "#bd8270"
+        "solidSurface": true
       }
     },
     {

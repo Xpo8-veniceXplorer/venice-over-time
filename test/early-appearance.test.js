@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
 import { ordinaryEarlyRoof } from '../src/early-appearance.js'
@@ -9,7 +9,7 @@ import { earlyStyle } from '../src/early-style.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
 import { earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { appearanceFor, periodMaterials } from '../src/period-materials.js'
+import { appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
 
 test('one representative roof per ordinary group uses the eaves, dated material and water gate', () => {
   for (const era of earlyEditionIds) {
@@ -67,10 +67,11 @@ test('the warehouse keeps its ground plan and top, with a rendered mixed wall an
   assert.equal(rendered(cap, 'height'), 4)
   assert.equal(rendered(lower, 'color'), periodMaterials['reused-roman-brick'].baseColor)
   assert.equal(rendered(upper, 'color'), periodMaterials['plastered-timber'].baseColor)
-  assert.equal(rendered(cap, 'color'), periodMaterials.unspecified.baseColor)
+  const { roof } = appearanceFor(era, id)
+  assert.equal(rendered(cap, 'color'), periodMaterials[roof.value].baseColor)
   const gradeCap = earlyStyle(era, { grade: 'appearance' }).layers.find(layer => layer.id === cap.id)
   assert.deepEqual(rendered(gradeCap, 'color'), createExpression(gradeColors.D).value.evaluate({ zoom: 17 }, shaped))
-  assert.equal(appearanceFor(era, id).roof.grade, 'D')
+  assert.equal(roof.grade, 'D')
   assert.match(earlyFeatureCard(id, era, undefined, 'en'), /Plastered timber · C/)
   assert.match(earlyFeatureCard(id, era, undefined, 'it'), /Legno intonacato · C/)
   assert.ok(featureFilter(upper.filter).filter({ zoom: 17 }, shaped))
@@ -101,7 +102,7 @@ test('Sparesera describes the measured oak foundation and keeps the later courty
 test('excavation indications stay at grade and Murano and Malamocco keep unknown coverings', () => {
   for (const [era, id, material] of [
     ['421', 'lio-piccolo-timber-building', 'timber'],
-    ['c700', 'ca-foscari-reclamation', 'timber'],
+    ['c700', 'ca-foscari-reclamation', 'woven-branches'],
     ['c700', 'torcello-cathedral-first', 'cocciopesto'],
     ['c840', 'torcello-canal-timber-houses', 'compacted-clay'],
   ]) {
@@ -121,6 +122,45 @@ test('excavation indications stay at grade and Murano and Malamocco keep unknown
       assert.equal(appearance.wall.grade, 'D')
       assert.match(earlyFeatureCard(id, era, undefined, 'en'), /Unknown material · D/)
       assert.match(earlyFeatureCard(id, era, undefined, 'it'), /Materiale ignoto · D/)
+    }
+  }
+})
+
+test('early surface paint and its bilingual record follow the same dated material evidence', () => {
+  const cases = [
+    ['421', 'san-francesco-north-bank-palisades', 'timber', 'san-francesco-revetment-timber', 0.16],
+    ['c540', 'altinum-campo-rialto-late', 'roman-road-paving', 'altinum-campo-rialto', 0.16],
+    ['c540', 'torcello-port-bank', 'reused-marly-limestone', 'torcello-scavata-surfaces', 0.16],
+    ['c700', 'ca-foscari-reclamation', 'woven-branches', 'rivoalto-reclamation-materials', 0.16],
+    ['c700', 'torcello-port-bank-evidence', 'reused-marly-limestone', 'torcello-scavata-surfaces', 1],
+    ['c700', 'torcello-canal-housing-evidence', 'compacted-clay', 'torcello-scavata-surfaces', 1],
+    ['c840', 'torcello-canal-timber-houses', 'compacted-clay', 'torcello-scavata-surfaces', 1],
+    ['c840', 'torcello-canal-house-hearth', 'hearth-stone-brick-clay', 'torcello-scavata-surfaces', 1],
+  ]
+  for (const [era, id, material, sourceId, alpha] of cases) {
+    const { surface } = appearanceFor(era, id)
+    assert.equal(surface.value, material, id)
+    assert.equal(surface.grade, 'C', id)
+    assert.ok(surface.sourceIds.includes(sourceId), id)
+    for (const water of ['low', 'working', 'high']) {
+      const style = earlyStyle(era, { water })
+      const { properties } = style.sources['early-sites'].data.features.find(f => f.properties.id === id)
+      const fill = style.layers.find(layer => layer.id === 'early-site')
+      const feature = { type: 3, properties }
+      const globals = { zoom: 17 }
+      assert.ok(featureFilter(fill.filter).filter(globals, feature), id)
+      assert.equal(properties.height, 0, id)
+      assert.equal(properties.roof_grade, 'D', id)
+      assert.equal(properties.material_grade, surface.grade, id)
+      assert.equal(properties.colour_grade, 'C', id)
+      const actual = Color.parse(createExpression(fill.paint['fill-color']).value.evaluate(globals, feature))
+      const swatch = Color.parse(periodMaterials[material].baseColor)
+      assert.deepEqual(actual, new Color(swatch.r * alpha, swatch.g * alpha, swatch.b * alpha, alpha), id)
+    }
+    for (const locale of ['en', 'it']) {
+      const card = earlyFeatureCard(id, era, undefined, locale)
+      assert.ok(card.includes(surface.note[locale]), id)
+      assert.ok(card.includes(periodAppearanceSources[sourceId].url), id)
     }
   }
 })
