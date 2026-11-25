@@ -110,6 +110,34 @@ function strokePath(context, size, points, offset = [0, 0]) {
   })
 }
 
+/**
+ * Stroke tapering paths. Each pass is drawn opaque on its own layer and then laid down
+ * at its alpha, so overlapping segments do not bead where they meet.
+ * @param {{path: number[][], width: number}[]} paths
+ * @param {{colour: string, alpha: number, scale: number, add?: number, offset?: number[]}[]} passes
+ */
+function taperedStrokes(context, size, ratio, paths, passes, taper = 0.75) {
+  for (const { colour, alpha, scale, add = 0, offset } of passes) {
+    const layer = new OffscreenCanvas(size * ratio, size * ratio)
+    const layerContext = layer.getContext('2d')
+    layerContext.scale(ratio, ratio)
+    layerContext.lineCap = 'round'
+    layerContext.lineJoin = 'round'
+    layerContext.strokeStyle = colour
+    for (const { path, width } of paths) {
+      for (let k = 1; k < path.length; k++) {
+        layerContext.lineWidth = width * (1 - (k / path.length) * taper) * scale + add
+        strokePath(layerContext, size, [path[k - 1], path[k]], offset)
+      }
+    }
+    context.save()
+    context.setTransform(1, 0, 0, 1, 0, 0)
+    context.globalAlpha = alpha
+    context.drawImage(layer, 0, 0)
+    context.restore()
+  }
+}
+
 const textures = {
   water: {
     size: 256,
@@ -135,12 +163,12 @@ const textures = {
         const dy = Math.sin(angle) * length / 2
         wrapped(size, x, y, length, (cx, cy) => {
           context.lineWidth = 0.7 + next() * 0.5
-          context.strokeStyle = `rgba(238, 248, 242, ${0.16 + next() * 0.2})`
+          context.strokeStyle = `rgba(232, 244, 238, ${0.1 + next() * 0.16})`
           context.beginPath()
           context.moveTo(cx - dx, cy - dy)
           context.quadraticCurveTo(cx, cy - bend, cx + dx, cy + dy)
           context.stroke()
-          context.strokeStyle = `rgba(22, 56, 58, ${0.08 + next() * 0.1})`
+          context.strokeStyle = `rgba(22, 56, 58, ${0.05 + next() * 0.07})`
           context.beginPath()
           context.moveTo(cx - dx, cy - dy + 1.1)
           context.quadraticCurveTo(cx, cy - bend + 1.1, cx + dx, cy + dy + 1.1)
@@ -174,30 +202,20 @@ const textures = {
       context.lineCap = 'round'
       context.lineJoin = 'round'
       // Tapering drainage rills with a pale sheen on their wet beds.
+      const rills = []
       for (let i = 0; i < (near ? 7 : 0); i++) {
         const trunk = meander(next, next() * size, next() * size, next() * Math.PI * 2, 90 + next() * 140, 3, 0.1)
-        const branches = [{ path: trunk, width: 1.3 + next() * 0.8 }]
+        rills.push({ path: trunk, width: 1.3 + next() * 0.8 })
         for (let b = 0; b < 4; b++) {
-          const at = Math.floor(next() * trunk.length * 0.8)
-          const [bx, by] = trunk[at]
-          branches.push({ path: meander(next, bx, by, next() * Math.PI * 2, 20 + next() * 45, 2.5, 0.16), width: 0.7 })
-        }
-        for (const { path, width } of branches) {
-          for (let k = 1; k < path.length; k++) {
-            const taper = width * (1 - (k / path.length) * 0.75)
-            const segment = [path[k - 1], path[k]]
-            context.lineWidth = taper * 3 + 2
-            context.strokeStyle = 'rgba(62, 60, 50, 0.07)'
-            strokePath(context, size, segment)
-            context.lineWidth = taper * 1.5
-            context.strokeStyle = 'rgba(66, 70, 62, 0.13)'
-            strokePath(context, size, segment)
-            context.lineWidth = taper * 0.7
-            context.strokeStyle = 'rgba(200, 216, 214, 0.32)'
-            strokePath(context, size, segment, [-0.25, -0.35])
-          }
+          const [bx, by] = trunk[Math.floor(next() * trunk.length * 0.8)]
+          rills.push({ path: meander(next, bx, by, next() * Math.PI * 2, 20 + next() * 45, 2.5, 0.16), width: 0.7 })
         }
       }
+      taperedStrokes(context, size, ratio, rills, [
+        { colour: '#3e3c32', alpha: 0.08, scale: 3, add: 2 },
+        { colour: '#424639', alpha: 0.16, scale: 1.5 },
+        { colour: '#c8d8d6', alpha: 0.32, scale: 0.7, offset: [-0.25, -0.35] },
+      ])
     },
   },
   marsh: {
@@ -210,15 +228,15 @@ const textures = {
       const spartina = hex('#2c4424')
       const salicornia = hex('#9b6a42')
       const pool = hex('#3f625f')
-      const rim = hex('#cfc79c')
+      const rim = hex('#c3c49c')
       paintField(context, size, ratio, (x, y) => {
         const p = near ? pans(x, y) : 0
         if (p > 0.76) return [pool, Math.min(0.85, (p - 0.76) * 9)]
-        if (p > 0.72) return [rim, (p - 0.72) * 9]
+        if (p > 0.73) return [rim, (p - 0.73) * 4]
         const v = community(x, y)
-        if (v < 0.45) return [spartina, Math.min(0.42, (0.45 - v) * 1.7)]
+        if (v < 0.45) return [spartina, Math.min(0.3, (0.45 - v) * 1.4)]
         const r = red(x, y)
-        if (r > 0.6) return [salicornia, Math.min(0.3, (r - 0.6) * 1.4)]
+        if (r > 0.6) return [salicornia, Math.min(0.2, (r - 0.6) * 1.1)]
         return null
       })
       // Vegetation grain: thousands of small clumps, each with a shaded side.
@@ -245,24 +263,14 @@ const textures = {
       }
       context.globalAlpha = 1
       // A few smooth tidal creeks (ghebi) with silty banks.
-      context.lineCap = 'round'
-      context.lineJoin = 'round'
-      for (let i = 0; i < (near ? 3 : 0); i++) {
-        const path = meander(next, next() * size, next() * size, next() * Math.PI * 2, 120 + next() * 160, 3, 0.14)
-        for (let k = 1; k < path.length; k++) {
-          const taper = 2.2 * (1 - (k / path.length) * 0.7)
-          const segment = [path[k - 1], path[k]]
-          context.lineWidth = taper + 2.2
-          context.strokeStyle = 'rgba(196, 184, 140, 0.32)'
-          strokePath(context, size, segment)
-          context.lineWidth = taper
-          context.strokeStyle = 'rgba(58, 92, 90, 0.75)'
-          strokePath(context, size, segment)
-          context.lineWidth = taper * 0.4
-          context.strokeStyle = 'rgba(176, 206, 202, 0.4)'
-          strokePath(context, size, segment, [-0.3, -0.3])
-        }
-      }
+      const creeks = Array.from({ length: near ? 3 : 0 }, () => ({
+        path: meander(next, next() * size, next() * size, next() * Math.PI * 2, 120 + next() * 160, 3, 0.14), width: 2.2,
+      }))
+      taperedStrokes(context, size, ratio, creeks, [
+        { colour: '#c4b88c', alpha: 0.3, scale: 1, add: 2.2 },
+        { colour: '#3a5c5a', alpha: 0.75, scale: 1 },
+        { colour: '#b0ceca', alpha: 0.35, scale: 0.4, offset: [-0.3, -0.3] },
+      ], 0.7)
     },
   },
   land: {

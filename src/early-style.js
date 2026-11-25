@@ -108,9 +108,10 @@ export function earlyStyle(eraId, {
   const classColor = ['match', ['get', 'classification'],
     'land', colors.land, 'marsh', colors.marsh, 'mudflat', colors.mudflat, channelColor]
   const medieval = terrainReference || eraId === 'c1200' || eraId === 'c1346'
+  // Altinum was still a Roman town until the sixth century.
+  const settledZones = [...settlementZones, ...(medieval ? cityZones : []), ...(eraId === '421' || eraId === 'c540' ? ['altinum'] : [])]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const settled = ['all', ['==', ['get', 'classification'], 'land'],
-    ['in', ['get', 'zone'], ['literal', medieval ? [...settlementZones, ...cityZones] : settlementZones]]]
+  const settled = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', settledZones]]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const groundColor = ['case', settled, colors.settled, classColor]
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
@@ -159,16 +160,17 @@ export function earlyStyle(eraId, {
       id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
       paint: { 'fill-color': groundColor },
     },
-    // Each ground class bleeds a few metres past its outline, so shores read as soft.
-    {
-      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: ground,
-      layout: { 'line-join': 'round' },
-      paint: { 'line-color': groundColor, 'line-width': metres(14, 1.5), 'line-blur': metres(14, 1.5), 'line-opacity': 0.9 },
-    },
     textureLayer('mudflat', ['==', ['get', 'classification'], 'mudflat'], 0.9),
     textureLayer('marsh', ['==', ['get', 'classification'], 'marsh'], 1),
     textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled]], 0.85),
     textureLayer('settled', settled, 0.9),
+    // Each ground class bleeds past its outline over its neighbours' texture, so
+    // shores and class boundaries blend instead of meeting on a hard edge.
+    {
+      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: ground,
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': groundColor, 'line-width': metres(26, 2), 'line-blur': metres(26, 2), 'line-opacity': 0.75 },
+    },
   ] : []
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
@@ -331,6 +333,17 @@ export function earlyStyle(eraId, {
     {
       id: 'early-site-footprint', type: 'fill', source: 'early-sites', filter: hasVolume,
       paint: { 'fill-color': ['get', 'wall_colour'] },
+    },
+    // Evidence markers: a pale halo lifts each outline off textured ground.
+    {
+      id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: siteMarker,
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#f6eedb', 'line-width': metres(9, 3), 'line-blur': metres(9, 3), 'line-opacity': 0.55 },
+    },
+    {
+      id: 'early-site-marker-edge', type: 'line', source: 'early-sites', filter: siteMarker,
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#6a5641', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 17, 1.6], 'line-opacity': 0.7 },
     },
     // A soft contact shadow seats each structure on its ground.
     {
