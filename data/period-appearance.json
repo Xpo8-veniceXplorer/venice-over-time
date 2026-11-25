@@ -1361,7 +1361,10 @@
     "ducal-basilica-west": [
       {
         "eraIds": ["c1200"],
-        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"] },
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["period-appearance-plan"], "note": {
+          "en": "Schematic exposed brick for the lower west front. The extent and finish of individual areas of facing around 1200 remain unknown.",
+          "it": "Il registro inferiore della facciata occidentale è reso schematicamente in laterizio a vista. Estensione e finitura dei singoli tratti di rivestimento intorno al 1200 restano ignote."
+        } },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
       }
     ],
@@ -1369,7 +1372,10 @@
       {
         "eraIds": ["c1346"],
         "wall": { "value": "marble", "grade": "B", "sourceIds": ["san-marco-facade"] },
-        "trim": { "value": "marble", "grade": "B", "sourceIds": ["san-marco-facade"] },
+        "trim": { "value": "marble", "grade": "B", "sourceIds": ["san-marco-facade"], "note": {
+          "en": "The Procuratoria dates the main portal’s three stepped archivolts to around the middle of the 13th century (B). The model uses the west-front marble finish. The widths, setbacks and profiles are schematic (C). Individual stone colours remain unknown (D).",
+          "it": "La Procuratoria data i tre archivolti a strombo del portale maggiore alla metà circa del XIII secolo (B). Il modello riprende la finitura marmorea della facciata occidentale. Larghezze, arretramenti e profili sono schematici (C). Le tinte delle singole pietre restano ignote (D)."
+        } },
         "colour": { "value": "#dfd0b7", "grade": "B", "sourceIds": ["san-marco-sant-alipio"] },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["period-appearance-plan"] }
       }

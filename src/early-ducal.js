@@ -117,11 +117,30 @@ function westFront(raised, overview) {
     const rise = central ? 3.8 : 2.4
     westProfile(g, archPanel(y, .15, spring, width, rise), -25.55, .12, 'ink')
     if (raised) {
-      const trim = [...roundedHead(y, spring, width + .52, rise + .52),
-        ...roundedHead(y, spring, width, rise).reverse()]
-      westProfile(g, trim, -25.78, .68, 'trim')
-      for (const side of [-1, 1]) {
-        g.box(-25.43, y + side * (width + .24), .15, .66, .47, spring - .15, 'trim')
+      if (central) {
+        // The Procuratoria dates three stepped archivolts to the mid-13th century.
+        // The widths and setbacks fit the schematic opening.
+        const offsets = [0, .20, .43, .68]
+        for (let band = 0; band < offsets.length - 1; band++) {
+          const inner = offsets[band]
+          const outer = offsets[band + 1]
+          const front = -25.66 - band * .24
+          const depth = -24.98 - front
+          const trim = [...roundedHead(y, spring, width + outer, rise + outer),
+            ...roundedHead(y, spring, width + inner, rise + inner).reverse()]
+          westProfile(g, trim, front, depth, 'trim')
+          for (const side of [-1, 1]) {
+            g.box(front + depth / 2, y + side * (width + (inner + outer) / 2), .15,
+              depth, outer - inner, spring - .15, 'trim')
+          }
+        }
+      } else {
+        const trim = [...roundedHead(y, spring, width + .52, rise + .52),
+          ...roundedHead(y, spring, width, rise).reverse()]
+        westProfile(g, trim, -25.78, .68, 'trim')
+        for (const side of [-1, 1]) {
+          g.box(-25.43, y + side * (width + .24), .15, .66, .47, spring - .15, 'trim')
+        }
       }
       // The silhouette of the upper front precedes its late-medieval Gothic crowning.
       westProfile(g, archPanel(y, 10, 11.6, width, central ? 3.3 : 2.5), -20.2, .45, 'trim')

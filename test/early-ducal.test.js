@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { Box3 } from 'three'
+import { Box3, Raycaster, Vector3 } from 'three'
 import appearanceData from '../data/period-appearance.json' with { type: 'json' }
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { allPlaces, editions } from '../src/catalog.js'
@@ -165,6 +165,62 @@ test('the first church roof meshes and massing use the same declared placeholder
       const card = earlyFeatureCard(id, 'c840', 'dorigo', locale)
       assert.match(card, /Unknown material|Materiale ignoto/)
       assert.ok(card.includes(colour.value), id)
+    }
+  }
+})
+
+test('the main portal has three visible marble setbacks in c. 1346', () => {
+  const west = (era, overview) => {
+    const id = era === 'c1346' ? 'ducal-basilica-west-marble' : 'ducal-basilica-west'
+    const meshes = earlyDucalLandmarks(era).find(item => item.id === id).build(overview).children
+    for (const mesh of meshes) finishLandmarkMesh(mesh, era, id, undefined)
+    return meshes
+  }
+  const firstHit = (meshes, y, z) =>
+    new Raycaster(new Vector3(-30, y, z), new Vector3(1, 0, 0)).intersectObjects(meshes)[0]
+
+  for (const overview of [false, true]) {
+    const late = west('c1346', overview)
+    const early = west('c1200', overview)
+    for (const [y, z] of [[2, 9], [2, 4]]) {
+      for (const meshes of [early, late]) {
+        assert.equal(firstHit(meshes, y, z).object.material.name, 'landmark-ink')
+      }
+    }
+    for (const locations of [[[2, 9.3], [2, 9.5], [2, 9.75]], [[5.1, 4], [5.3, 4], [5.56, 4]]]) {
+      const fronts = locations.map(([y, z]) => {
+        assert.equal(firstHit(early, y, z), undefined)
+        const hit = firstHit(late, y, z)
+        assert.ok(hit, `Missing marble face at ${y}, ${z}`)
+        const { material } = hit.object
+        assert.equal(material.name, 'landmark-trim')
+        assert.equal(material.color.getHexString(), 'dfd0b7')
+        assert.equal(material.roughness, periodMaterials.marble.roughness)
+        return hit.point.x
+      })
+      assert.ok(fronts[0] - fronts[1] > .2 && fronts[1] - fronts[2] > .2)
+    }
+    const sidePortal = firstHit(late, 8.7, 7.4)
+    assert.equal(sidePortal.object.material.name, 'landmark-trim')
+    assert.ok(Math.abs(sidePortal.point.x + 25.78) < .001)
+    for (const mesh of [...early, ...late]) {
+      mesh.geometry.dispose()
+      mesh.material.dispose()
+    }
+  }
+})
+
+test('the west-front material card gives the dated trim and its limits in both languages', () => {
+  for (const [locale, brick, marble, portal, colourLimit] of [
+    ['en', 'Schematic exposed brick', 'Marble · B · Depicted', 'three stepped archivolts', 'Individual stone colours remain unknown (D)'],
+    ['it', 'laterizio a vista', 'Marmo · B · Raffigurato', 'tre archivolti a strombo', 'Le tinte delle singole pietre restano ignote (D)'],
+  ]) {
+    const early = earlyFeatureCard('ducal-basilica-west', 'c1200', undefined, locale)
+    assert.ok(early.includes(brick))
+    assert.ok(!early.includes(portal))
+    const late = earlyFeatureCard('ducal-basilica-west-marble', 'c1346', undefined, locale)
+    for (const text of [marble, portal, colourLimit, periodAppearanceSources['san-marco-facade'].url]) {
+      assert.ok(late.includes(text), locale + '/' + text)
     }
   }
 })
