@@ -75,25 +75,33 @@ export function rialtoTodayMesh(originX, originY, metresPerUnit, fade) {
     paint([[left, bottom], [left, top], [right, top], [right, bottom]], colour, offset)
   }
 
-  // Carry the illustrative backing down to the foot of the proxy. All
-  // modeled openings and trim stay within the visible upper strip.
+  // Keep the proxy wall continuous beneath the photographed detail. The
+  // coping in the April view is a foreground occlusion, not a wall boundary.
   rectangle(.005, .995, .05, height - .05, wall, .06)
-  rectangle(.025, .975, .20, .43, trim, .10)
-  for (const centre of [.28, .74]) {
-    rectangle(centre - .105, centre + .105, 1.05, 2.38, shutter, .10)
-    rectangle(centre - .027, centre + .027, 1.12, 2.31, shadow, .13)
-    const left = centre - .066
-    const right = centre + .066
-    paint([[left, 5.55], [left, 4.15], [centre - .048, 3.76], [centre, 3.57],
-      [centre + .048, 3.76], [right, 4.15], [right, 5.55]], shadow, .10)
-    rectangle(centre - .108, centre - .052, 4.20, 5.57, shutter, .14)
-    rectangle(centre + .052, centre + .108, 4.20, 5.57, shutter, .14)
-    rectangle(centre - .080, centre + .080, 5.56, 5.69, trim, .18)
+  rectangle(.015, .985, .20, .90, trim, .10)
+
+  // The April image registers from right to left along the tile edge.
+  // Drops are below the proxy eaves; the common tiers fit both visible bays.
+  for (const centre of [.257, .713]) {
+    rectangle(centre - .107, centre + .107, 1.21, 2.93, shutter, .10)
+    rectangle(centre - .027, centre + .027, 1.28, 2.86, shadow, .13)
+    const left = centre - .062
+    const right = centre + .062
+    paint([[left, 8.88], [left, 6.28], [centre - .045, 5.53], [centre, 5.22],
+      [centre + .045, 5.53], [right, 6.28], [right, 8.88]], shadow, .10)
+    rectangle(centre - .109, centre - .052, 6.45, 8.81, shutter, .14)
+    rectangle(centre + .052, centre + .109, 6.45, 8.81, shutter, .14)
+    rectangle(centre - .080, centre + .080, 9.02, 9.19, trim, .18)
     for (const offset of [-.063, -.021, .021, .063]) {
-      rectangle(centre + offset - .009, centre + offset + .009, 5.69, 6.40, trim, .18)
+      rectangle(centre + offset - .009, centre + offset + .009, 9.19, 10.76, trim, .18)
     }
-    rectangle(centre - .085, centre + .085, 6.40, 6.53, trim, .18)
+    rectangle(centre - .085, centre + .085, 10.76, 10.95, trim, .18)
   }
+
+  // Trace only the lower crown and the short sides visible above the coping.
+  // The diagonal cutoff follows the photographed occlusion across this bay.
+  paint([[.662, 12.63], [.662, 12.52], [.678, 12.02], [.697, 11.73],
+    [.716, 11.64], [.737, 11.77], [.757, 12.12], [.770, 12.63], [.770, 13.28]], shadow, .10)
 
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))

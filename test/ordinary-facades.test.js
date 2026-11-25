@@ -935,15 +935,20 @@ test('Today places the photographed windows and trim on the short Rialto edge in
     const [hit] = new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(face)
     return hit && new Color().fromBufferAttribute(face.geometry.attributes.color, hit.face.a).getHexString()
   }
-  for (const u of [.28, .74]) {
-    assert.equal(swatch(u, 1.7), '4c473d')
-    assert.equal(swatch(u, 4.5), '4c473d')
-    assert.equal(swatch(u - .082, 4.5), '6d7355')
-    assert.equal(swatch(u, 6.45), 'e0d6c0')
+  for (const u of [.257, .713]) {
+    assert.equal(swatch(u, 2), '4c473d')
+    assert.equal(swatch(u, 5.4), '4c473d')
+    assert.equal(swatch(u, 7.5), '4c473d')
+    assert.equal(swatch(u - .09, 7.5), '6d7355')
+    assert.equal(swatch(u, 10.85), 'e0d6c0')
   }
-  assert.equal(swatch(.5, 4.5), 'd6c6a9')
-  assert.equal(swatch(.5, 0.3), 'e0d6c0')
-  assert.equal(swatch(.28, 10), 'd6c6a9')
+  assert.equal(swatch(.5, 7.5), 'd6c6a9')
+  assert.equal(swatch(.5, .6), 'e0d6c0')
+  assert.equal(swatch(.713, 11.35), 'd6c6a9')
+  assert.equal(swatch(.716, 11.8), '4c473d')
+  assert.equal(swatch(.716, 12.8), '4c473d')
+  assert.equal(swatch(.716, 13.2), 'd6c6a9')
+  assert.equal(swatch(.257, 11.8), 'd6c6a9')
   for (const [u, below, side] of [[.5, -.2, 1], [.5, house.height + .1, 1], [-.01, 4, 1], [1.01, 4, 1], [.5, 4, -1]]) {
     assert.equal(swatch(u, below, side), undefined)
   }
@@ -973,8 +978,8 @@ test('the photographed Rialto elevation has bilingual evidence for one surface a
   const dolfin = featureFor(features, dolfin1913.wallId, 5).properties
   const named = /data-rialto-today-frontage/
   for (const [locale, text] of [
-    ['en', ['B · Depicted', 'C · Inferred', 'D · Unresolved', '5 April 2024', '11 December 2024', 'uses of individual floors']],
-    ['it', ['B · Raffigurato', 'C · Inferito', 'D · Da verificare', '5 aprile 2024', '11 dicembre 2024', 'usi dei singoli piani']],
+    ['en', ['B · Depicted', 'C · Inferred', 'D · Unresolved', '5 April 2024', '11 December 2024', 'crown of a lower arch', 'the rest of the lower arch', 'uses of individual floors']],
+    ['it', ['B · Raffigurato', 'C · Inferito', 'D · Da verificare', '5 aprile 2024', '11 dicembre 2024', 'la sommità di un altro arco', 'il resto dell’arco inferiore', 'usi dei singoli piani']],
   ]) {
     const render = (era, properties) => featureCard(era, 'ordinary-building', locale, properties)
     const pick = { ...wall, facade_id: id }
