@@ -392,8 +392,8 @@
       },
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
       "note": {
-        "en": "A mosaic and a possible wall fragment below San Tarasio are attributed to early phases.",
-        "it": "Un mosaico e un possibile tratto di muro sotto San Tarasio sono attribuiti alle prime fasi."
+        "en": "Lorenzoni tentatively dates a mosaic below the San Tarasio chapel floor to the ninth century and mentions a possible short stretch of wall.",
+        "it": "Lorenzoni attribuisce in via ipotetica al IX secolo un mosaico sotto il pavimento della cappella di San Tarasio e menziona un possibile breve tratto di muro."
       }
     },
     "altinum-late-church": {
@@ -1248,10 +1248,10 @@
     "san-zaccaria-early-church": [
       {
         "eraIds": ["c840"],
-        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The will attests the monastery. A mosaic and a possible wall fragment below San Tarasio indicate early fabric. The exterior wall composition and finish are unknown.", "it": "Il testamento attesta il monastero. Un mosaico e un possibile tratto di muro sotto San Tarasio indicano una fase antica. Materiali e finiture delle pareti esterne sono ignoti." } },
-        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
-        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
-        "facade": { "value": "none", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"] }
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["will-equilo-stone", "lorenzoni-san-zaccaria"], "note": { "en": "The will allocates Equilo stone first to Sant’Ilario and the surplus, together with other stone including material from Teofilato’s house at Torcello, to San Marco. The possible wall reported by Lorenzoni has uncertain attribution. San Zaccaria’s exterior wall materials and finish are unknown.", "it": "Il testamento destina la pietra di Equilo prima a Sant’Ilario e poi assegna a San Marco quella avanzata e altre pietre, tra cui quelle della casa di Teofilato a Torcello. Il possibile tratto di muro segnalato da Lorenzoni resta di attribuzione incerta. I materiali e le finiture dei muri esterni di San Zaccaria sono ignoti." } },
+        "colour": { "value": "#a99e90", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"], "note": { "en": "The swatch is an illustrative render colour. The historic exterior colour is unknown.", "it": "Il campione indica una tinta di resa schematica. Il colore storico dell’esterno è ignoto." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"], "note": { "en": "The flat top closes the schematic volume. The period covering is unknown.", "it": "La sommità piana chiude il volume schematico. La copertura dell’epoca è ignota." } },
+        "facade": { "value": "none", "grade": "D", "sourceIds": ["lorenzoni-san-zaccaria"] }
       }
     ],
     "ducal-basilica": [

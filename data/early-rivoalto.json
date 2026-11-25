@@ -25,6 +25,22 @@
       "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
       "rights": "Citation only."
     },
+    "barral-san-zaccaria-pavement": {
+      "title": {
+        "en": "Xavier Barral i Altet · The medieval pavement of San Zaccaria (1978), pp. 93–94",
+        "it": "Xavier Barral i Altet · Il pavimento medievale di San Zaccaria (1978), pp. 93–94"
+      },
+      "url": "https://doi.org/10.3406/bsnaf.1978.8449",
+      "rights": { "en": "Citation only.", "it": "Solo citazione." }
+    },
+    "venturi-san-zaccaria-pavement": {
+      "title": {
+        "en": "Valentina Venturi · San Zaccaria pavement (2018), pp. 40–41, fig. 111",
+        "it": "Valentina Venturi · Il pavimento di San Zaccaria (2018), pp. 40–41, fig. 111"
+      },
+      "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf#page=41",
+      "rights": { "en": "Citation only.", "it": "Solo citazione." }
+    },
     "justinian-will": {
       "title": "Will of Giustiniano Particiaco ([829]), 14th-century copy · SAAME, Venezia 4",
       "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
@@ -482,8 +498,8 @@
           "it": "San Zaccaria · chiesa del monastero"
         },
         "note": {
-          "en": "Giustiniano Particiaco’s will, dated c. 829 and preserved in a 14th-century copy, attests the monastery. A mosaic fragment under the later San Tarasio chapel gives evidence of early fabric. The c. 840 church form is inferred and the volume marks the vicinity of the present church. The original plan, wall height and roof are unknown. The mosaic fragment is evidence of early fabric, not a measured plan of the c. 840 monastery or proof of its external cladding.",
-          "it": "Il testamento di Giustiniano Particiaco, datato intorno all’829 e conservato in una copia del XIV secolo, attesta il monastero. Un frammento di mosaico sotto la successiva cappella di San Tarasio testimonia una fase antica. La forma della chiesa intorno all’840 è ipotetica e il volume indica l’area della chiesa attuale. Pianta, altezza dei muri e copertura della prima chiesa sono ignote. Il frammento musivo testimonia una fase antica, non una pianta misurata del monastero nell’840 circa né il suo rivestimento esterno."
+          "en": "Giustiniano Particiaco’s will, usually dated to 829 and preserved in a 14th-century copy, attests the monastery and records earlier gifts of land and liturgical furnishings. Lorenzoni tentatively dates a mosaic fragment below the San Tarasio chapel floor to the ninth century and mentions a possible short stretch of wall. Venturi assigns the wave-pattern mosaic beside the crypt to the Romanesque floor. The identity of Lorenzoni’s fragment remains uncertain. The volume marks the vicinity of the present church. The c. 840 plan, wall height and fabric, and roof remain unknown.",
+          "it": "Il testamento di Giustiniano Particiaco, datato di solito all’829 e conservato in una copia del XIV secolo, attesta il monastero e registra precedenti donazioni di terre e arredi liturgici. Lorenzoni attribuisce in via ipotetica al IX secolo un frammento di mosaico sotto il pavimento della cappella di San Tarasio e menziona un possibile breve tratto di muro. Venturi assegna al pavimento romanico il mosaico a onde accanto alla cripta. L’identificazione del frammento citato da Lorenzoni resta incerta. Il volume indica l’area della chiesa attuale. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura della chiesa intorno all’840."
         },
         "grades": {
           "position": "C",
@@ -496,6 +512,8 @@
         "sourceIds": [
           "justinian-will",
           "lorenzoni-1992",
+          "venturi-san-zaccaria-pavement",
+          "barral-san-zaccaria-pavement",
           "gelichi-ferri-moine-2017",
           "osm-san-zaccaria"
         ],
