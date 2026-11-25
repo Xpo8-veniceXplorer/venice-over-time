@@ -8,6 +8,7 @@ import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
+import { mosto1913 } from './mosto-1913-frontage.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
@@ -391,16 +392,20 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         feature.layer.id === 'city-buildings' && feature.properties.building_id === dolfin1913.wallId)
       const benvenutiWall = eraId === benvenuti1913.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === benvenuti1913.wallId)
+      const mostoWall = eraId === mosto1913.edition && features.find(feature =>
+        feature.layer.id === 'city-buildings' && feature.properties.building_id === mosto1913.wallId)
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews || part.userData.mendicantiWall ||
-        (dolfinWall && part.userData.dolfinFrontage) || (benvenutiWall && part.userData.benvenutiFrontage))
+        (dolfinWall && part.userData.dolfinFrontage) ||
+        (benvenutiWall && part.userData.benvenutiFrontage) || (mostoWall && part.userData.mostoFrontage))
       if (!hit) return
       const { mendicantiWall } = hit.object.userData
-      const foreground = dolfinWall || benvenutiWall || mendicantiWall ? features : features.slice(0, 1)
+      const foreground = dolfinWall || benvenutiWall || mostoWall || mendicantiWall ? features : features.slice(0, 1)
       if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
 
       if (mendicantiWall) return { ...mendicantiWall, facade_id: mendicantiFrontage.id }
       if (dolfinWall && hit.object.userData.dolfinFrontage) return { ...dolfinWall.properties, dolfinFrontage: true }
       if (benvenutiWall && hit.object.userData.benvenutiFrontage) return { ...benvenutiWall.properties, benvenutiFrontage: true }
+      if (mostoWall && hit.object.userData.mostoFrontage) return { ...mostoWall.properties, mostoFrontage: true }
       const review = hit.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
       if (eraId === 'c1863' || !review) {
@@ -425,7 +430,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       }
       // Resolve unreviewed roofs where the ordinary wall fallback would select a photographed frontage.
       const firstBuilding = features.find(feature => feature.layer.id === 'city-buildings')
-      if (firstBuilding && (firstBuilding === dolfinWall || firstBuilding === benvenutiWall)) {
+      if (firstBuilding && (firstBuilding === dolfinWall || firstBuilding === benvenutiWall || firstBuilding === mostoWall)) {
         return { building_id: wallUnderRoof(hit, map)?.properties.building_id, tier: 'roof' }
       }
     },
