@@ -19,6 +19,8 @@ import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-c1863.js'
+import { carminiEdition, carminiTowerId } from './carmini-1846.js'
+import { carminiEvidence } from './carmini-1846-evidence.js'
 import { fondacoTurchiEvidence } from './fondaco-turchi-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
@@ -187,6 +189,11 @@ export function featureEvidence(eraId, id) {
     record.attributes.date = { grade: 'B', sourceIds: photo, note: bi('The museum dates A 4 007 to October 1912. The 1913 edition carries the visible appearance forward from that plate.',
       'Il museo data A 4 007 all’ottobre 1912. L’edizione del 1913 ripropone l’aspetto visibile nella lastra.') }
     return record
+  }
+  if (eraId === carminiEdition && id === carminiTowerId) {
+    const { label, note, attributes } = carminiEvidence
+    const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+    return { id, area: 'dorsoduro', state: 'present', form: label, note, attributes, sourceIds, events: [] }
   }
   if (eraId === fondacoTurchiEdition && id === fondacoTurchiId) {
     const { label, note, attributes } = fondacoTurchiEvidence
@@ -600,6 +607,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       modeledVolumes[id].area === areaId && featureEvidence(eraId, id).state === 'present')
     if (areaId === 'san-polo' && eraId === 'c1729') activeVolumes.push(marketRange.id)
     if (areaId === 'dorsoduro' && eraId === 'c1729') activeVolumes.push(balbiId)
+    if (areaId === 'dorsoduro' && eraId === carminiEdition) activeVolumes.push(carminiTowerId)
     if (areaId === 'san-marco' && eraId === '1500') activeVolumes.push(procuratie1500Id)
     if (areaId === 'castello' && eraId === sanLorenzo1500.edition) activeVolumes.push(sanLorenzo1500.id)
     const reviewedWalls = eraId === 'today' ? (todayReviewedWalls[areaId] ?? []) : []

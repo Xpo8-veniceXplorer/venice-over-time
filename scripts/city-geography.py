@@ -1077,6 +1077,13 @@ if __name__ == '__main__':
         omit_stock(scene['omitStock'], edition)
     dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
+    # Retire the old lantern proxy and any surviving 1846 shaft fragments.
+    # The current extract drops the shaft remnant below the area threshold.
+    carmini_parts = {'osm-8180401322-029202a202400220'}
+    carmini_parts.update(props['building_id'] for item in buildings if
+                         (props := item['properties'])['building_id'].startswith('osm-8180401312-')
+                         and props['tier'] == 'wall' and props['first'] <= 2 <= props['last'])
+    omit_stock(carmini_parts, 2)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:
