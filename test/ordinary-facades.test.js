@@ -573,7 +573,7 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
   let tileWalls = 0
   for (const [area, wallCount, photoDates] of [
     ['dorsoduro', 16, Array(4).fill('2017-12-18')],
-    ['santa-croce', 6, ['2006-09-21', '2007-08-13', '2015-05-08']],
+    ['santa-croce', 6, ['2006-09-21', '2007-08-13', '2015-05']],
   ]) {
     const name = area + '-1997'
     const packet = JSON.parse(readFileSync(new URL(`../data/district-work/${name}-ordinary-review.json`, import.meta.url)))
@@ -633,15 +633,15 @@ test('Condulmer’s 2015 evidence is limited to the registered canal face of the
   const section = /<details data-santa-croce-frontage-evidence>[\s\S]*?<\/details>/
   const picked = { ...wall.properties, facade_id: edge.id }
   for (const [locale, date, depicted, held, works] of [
-    ['en', '8 May 2015', 'B · Depicted', '17 September 1997 remains unverified (grade D)', 'rebuilding and raising'],
-    ['it', '8 maggio 2015', 'B · Raffigurato', '17 settembre 1997 resta da verificare (grado D)', 'rifacimento e il rialzo'],
+    ['en', 'May 2015', 'B · Depicted', '17 September 1997 remains unverified (grade D)', 'rebuilding and raising'],
+    ['it', 'maggio 2015', 'B · Raffigurato', '17 settembre 1997 resta da verificare (grado D)', 'rifacimento e il rialzo'],
   ]) {
     const card = featureCard('1997', 'ordinary-building', locale, picked)
     const evidence = card.match(section)?.[0]
     assert.ok(evidence)
     for (const detail of [date, depicted, held, works, '264', 'Didier Descouens', 'CC BY-SA 4.0',
       'Q02-05.pdf#page=4', 'Q02-06.pdf#page=2']) assert.ok(evidence.includes(detail), detail)
-    assert.doesNotMatch(evidence, /263|<img/)
+    assert.doesNotMatch(evidence, /263|<img|\d+ (?:May|maggio) 2015/)
     assert.doesNotMatch(card, /data-appearance-evidence/)
     assert.match(card, /\/reviews\/ordinary\/santa-croce-1997\.json" download/)
     for (const field of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {

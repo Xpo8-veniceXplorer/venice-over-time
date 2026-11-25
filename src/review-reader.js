@@ -198,7 +198,10 @@ function formentiSouthFrontageSection(locale) {
 const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
 
 function photographDate(date, locale) {
-  return new Intl.DateTimeFormat(locale === 'it' ? 'it' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+  const language = locale === 'it' ? 'it' : 'en-GB'
+  const value = new Date(date)
+  if (/^\d{4}-\d{2}$/.test(date)) return value.toLocaleDateString(language, { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  return value.toLocaleDateString(language, { dateStyle: 'long', timeZone: 'UTC' })
 }
 
 function caseNuoveFrontageSection({ date, grade, note, sourceIds }, locale) {
