@@ -5,9 +5,10 @@ import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditions } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { earlyEditionNotes, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
+import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { earlyBounds } from '../src/state.js'
+import { earlyStyle } from '../src/early-style.js'
+import { churchReadings, earlyBounds } from '../src/state.js'
 
 test('the 14 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audited terrain grades', () => {
   const { rows } = earlyInventory()
@@ -110,6 +111,59 @@ test('Rivoalto locators and church diagrams load only in their editions with mod
           assert.ok(Math.abs((ring[0][0] + opposite[0]) / 2 - lon) < 1e-7)
           assert.equal(ring[0][1], lat)
         }
+      }
+    }
+  }
+})
+
+test('Olivolo distinguishes the western sector and revised c. 700 phases from the c. 840 features', () => {
+  for (const locale of ['en', 'it']) {
+    const [year700, year840] = earlyEditions(locale).filter(({ id }) => ['c700', 'c840'].includes(id))
+    const story = era => {
+      const place = placeForEra(era.id, 'early-olivolo', locale)
+      const observation = nearestObservation(place, era.year)
+      assert.equal(observation.year, era.year)
+      return earlyStory(era, place, observation, { water: 'working', reading: 'dorigo' }, locale, '#terrain')
+    }
+    const excavation = story(year700)
+    assert.match(excavation, locale === 'en'
+      ? /Fozzati and Bortoletto.*western part of the excavation.*mid-seventh century/
+      : /Fozzati e Bortoletto.*parte occidentale dello scavo.*metà del VII secolo/)
+    assert.match(excavation, locale === 'en'
+      ? /Period 1.*mid-sixth century.*Period 2.*late seventh century.*Period 3.*early eighth to early ninth century/
+      : /Periodo 1.*metà del VI secolo.*Periodo 2.*fine del VII secolo.*Periodo 3.*inizio dell’VIII all’inizio del IX secolo/)
+    assert.match(excavation, locale === 'en'
+      ? /brick, roof tile and reused stone.*probable timber superstructure.*transition between Periods 2 and 3.*remain uncertain.*approximate locator/
+      : /mattoni, tegole e pietra di reimpiego.*probabile elevato ligneo.*passaggio tra i Periodi 2 e 3.*Rimane incerto.*riferimento approssimativo/)
+    assert.match(excavation, /doi\.org\/10\.1007\/s12520-025-02317-0/)
+    const notes = earlyEditionNotes(year700, locale)
+    assert.match(notes, /Fozzati-Bortoletto\.pdf/)
+    assert.match(notes, /anteprima-MONOARC-162-LIBRO\.pdf/)
+    const cathedral = story(year840)
+    assert.match(cathedral, locale === 'en' ? /will of 853.*840 pact.*island as a whole/ : /testamento.*853.*patto dell’840.*isola nel suo insieme/)
+    assert.match(cathedral, /saame\.it\/fonte\/documenti-veneziani-venezia-5/)
+    const cathedralRecord = earlyFeatureCard('olivolo-early-cathedral', 'c840', 'dorigo', locale)
+    const castleRecord = earlyFeatureCard('olivolo-castle', 'c840', 'dorigo', locale)
+    assert.match(cathedralRecord, locale === 'en' ? /plan, elevation and materials are unknown/ : /Pianta, alzato e materiali.*ignoti/)
+    assert.match(cathedralRecord, /saame\.it\/fonte\/documenti-veneziani-venezia-5/)
+    assert.doesNotMatch(cathedralRecord, /deposit|trench|lacuna/i)
+    assert.match(castleRecord, /fontesistrie\.eu\/840_PL/)
+  }
+})
+
+test('ordinary 3D keeps c. 700 excavation evidence off the terrain and c. 840 Olivolo distinct across controls', () => {
+  for (const reading of churchReadings) {
+    for (const water of ['low', 'working', 'high']) {
+      for (const era of ['c700', 'c840']) {
+        const { sources } = earlyStyle(era, { water, reading })
+        const sites = sources['early-sites'].data.features.filter(({ properties }) => properties.site === 'olivolo')
+        assert.deepEqual(sites.map(({ properties }) => [properties.id, properties.height, properties.material_grade]),
+          era === 'c700' ? [] : [['olivolo-early-cathedral', 8, 'D'], ['olivolo-castle', 0, undefined]])
+        const terrain = sources['early-landscape'].data.features.filter(({ properties }) =>
+          ['olivolo', 'olivolo-channel'].includes(properties.zone))
+        assert.deepEqual(terrain.map(({ properties }) => [properties.zone, properties.classification]), [
+          ['olivolo', era === 'c700' && water === 'high' ? 'marsh' : 'land'], ['olivolo-channel', 'channel'],
+        ])
       }
     }
   }
