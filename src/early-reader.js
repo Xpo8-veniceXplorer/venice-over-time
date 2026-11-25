@@ -5,6 +5,7 @@ import { copy } from './copy.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
+import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
@@ -335,6 +336,8 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   return `<section><h3>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
+    ${id === earlyPiazzaId ? `<dl class="attribute-grades">${Object.values(earlyPiazzaFindings).map(({ label, grade, note }) =>
+      `<div><dt>${h(label[locale])}</dt><dd><b>${h(grade)}</b> · ${h(note[locale])}</dd></div>`).join('')}</dl>` : ''}
     ${gradesList(f.grades, locale)}
     ${arcade?.evidence.length ? `<h4>${locale === 'it' ? 'Parti conservate e ricostruzione' : 'Surviving fabric and reconstruction'}</h4>
       <ul>${arcade.evidence.map(({ grade, sourceId, label, note }) =>

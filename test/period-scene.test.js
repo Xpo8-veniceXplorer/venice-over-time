@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import { Color } from 'three'
+import { earlyPiazzaId, earlyPiazzaPattern } from '../src/early-piazza.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { installSceneDoubles } from './support/scene-entry.js'
@@ -86,11 +87,23 @@ test('app mounts period materials across the timeline and retains evidence, pick
         previousMaterial = material(scene, 'Low masonry domes', 'brick')
         assertFinish(previousMaterial, periodMaterials['altinella-brick'])
         break
-      case 'c1346':
+      case 'c1346': {
         previousMaterial = material(scene, 'Lead-covered outer domes', 'lead')
         assertFinish(previousMaterial, periodMaterials.lead)
         assertFinish(material(scene, 'Marble west front', 'trim'), periodMaterials.marble, '#dfd0b7')
+        map.fire('styleimagemissing', { id: earlyPiazzaPattern })
+        const { data, width, height } = map.images.get(earlyPiazzaPattern)
+        assert.equal(data.length, width * height * 4)
+        assert.equal(new Set(data.filter((_, index) => index % 4 === 0)).size, 3)
+        app.draw([12.33904, 45.43434])
+        assert.equal(layer.pickLandmark(app.click, map.getCanvas()), undefined)
+        const site = map.getSource('early-sites').data.features.find(f => f.properties.id === earlyPiazzaId)
+        map.foreground = [{ ...site, source: 'early-sites', layer: map.getLayer('early-site') }]
+        map.fire('click', { point: app.click, lngLat: map.getCenter() })
+        await waitFor(() => app.get('dialog-content').innerHTML?.includes('c1346 / ' + earlyPiazzaId))
+        map.foreground = []
         break
+      }
       case '1500': {
         previousMaterial = material(scene, 'Timber Rialto', 'wood')
         assertFinish(previousMaterial, periodMaterials.timber, '#665448')
