@@ -1,4 +1,5 @@
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
+import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
@@ -495,6 +496,8 @@ const geometryUseStatusIt = new Map([
 export function traceCard(eraId, trace, sources, locale) {
   const t = words[locale]
   const appearance = giudeccaFacadeEvidence(eraId, trace.id)
+  const group = eraId === '1500' && Object.hasOwn(giudecca1500GroupEvidence, trace.id)
+    ? giudecca1500GroupEvidence[trace.id] : undefined
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -515,6 +518,12 @@ export function traceCard(eraId, trace, sources, locale) {
         return `<li><a href="${h(source.url)}">${h(source.title)}</a>
           ${role}<br>${h(rights)}</li>`
       }).join('')}</ul>${appearance ? appearanceSection(appearance, locale) : ''}
+      ${group ? `<details data-giudecca-1500-group-evidence>
+        <summary>${locale === 'it' ? 'Il gruppo nella xilografia del 1500' : 'The group in the 1500 woodcut'}</summary>
+        <p><strong>B · ${h(t.grades[1])}</strong> · ${h(group.depicted[locale])}</p>
+        <p>${h(group.limits[locale])}</p>
+        <p><a href="${h(releasePath('/prints/1500-v1/details/' + trace.id + '.png'))}">${locale === 'it' ? 'Apri il dettaglio della xilografia (Cleveland, CC0)' : 'Open the woodcut detail (Cleveland, CC0)'}</a></p>
+      </details>` : ''}
       ${giudeccaRoofColourSection(eraId, trace.id, locale)}</div>`
 }
 
