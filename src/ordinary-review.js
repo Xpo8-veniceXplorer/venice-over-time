@@ -43,6 +43,14 @@ export function dorsoduroLaterPhoto(id) {
   return disposition && 'laterPhoto' in disposition ? disposition.laterPhoto : undefined
 }
 
+const condulmerBuildingId = 'osm-20804300-d46b7fcfd1c8b99a'
+export const condulmer1997 = {
+  buildingId: condulmerBuildingId,
+  edition: santaCroce.edition,
+  editionIndex: santaCroce.editionIndex,
+  ...santaCroce.wallDispositions[condulmerBuildingId],
+}
+
 export function ordinaryReviewDownload(eraId, area) {
   const packet = packets.find(packet => packet.edition === eraId && (area === undefined || packet.area === area))
   if (packet) return '/reviews/ordinary/' + packet.area + '-' + eraId + '.json'

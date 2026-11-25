@@ -37,7 +37,7 @@ import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
-import { dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
+import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
@@ -197,10 +197,14 @@ function formentiSouthFrontageSection(locale) {
 
 const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
 
+function photographDate(date, locale) {
+  return new Intl.DateTimeFormat(locale === 'it' ? 'it' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+}
+
 function caseNuoveFrontageSection({ date, grade, note, sourceIds }, locale) {
   const it = locale === 'it'
   const title = it ? 'Fotografia successiva' : 'Later photograph'
-  const taken = new Intl.DateTimeFormat(it ? 'it' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+  const taken = photographDate(date, locale)
   const limit = it
     ? 'L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D).'
     : 'The frontage appearance on 17 September 1997 remains unverified (grade D).'
@@ -258,6 +262,14 @@ function gradenigoFrontageSection(locale) {
     <p><strong>C · ${h(grades[2])}</strong> · ${h(inference[locale])}</p>
     <p><strong>D · ${unresolved}</strong> · ${h(limits[locale])}</p>
     <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
+function condulmerFrontageSection(locale) {
+  const { laterPhoto, research, edition } = condulmer1997
+  const title = locale === 'it' ? 'Fotografia successiva' : 'Later photograph'
+  return `<details data-santa-croce-frontage-evidence><summary>${h(title)} · ${h(photographDate(laterPhoto.date, locale))}</summary>
+    <p><strong>${h(laterPhoto.grade)} · ${h(words[locale].grades[1])}</strong> · ${h(laterPhoto.note[locale])}</p>
+    <p>${h(research.note[locale])}</p><ul>${sourceLinks([...laterPhoto.sourceIds, ...research.sourceIds], locale, edition, 'santa-croce')}</ul></details>`
 }
 
 /** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
@@ -869,6 +881,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     if (properties.building_id === gradenigo1997.wallId && properties.gradenigoFrontage) {
       appearance += gradenigoFrontageSection(locale)
     }
+    if (properties.building_id === condulmer1997.buildingId &&
+        properties.first === santaCroceEdition && properties.last === santaCroceEdition &&
+        properties.facade_id === condulmer1997.laterPhoto.edge.id) appearance += condulmerFrontageSection(locale)
   }
   if (eraId === '1913' && featureId === 'ordinary-building' &&
       properties.building_id === 'osm-19269730-e441812e00ec301d' && properties.tier === 'wall' && properties.base === 0 &&

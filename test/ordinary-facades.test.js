@@ -12,6 +12,7 @@ import { cityStyle } from '../src/city-style.js'
 import { domesticCohorts, domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { condulmer1997 } from '../src/ordinary-review.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
 import { featureCard, traceCard } from '../src/review-reader.js'
 import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
@@ -572,7 +573,7 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
   let tileWalls = 0
   for (const [area, wallCount, photoDates] of [
     ['dorsoduro', 16, Array(4).fill('2017-12-18')],
-    ['santa-croce', 6, ['2006-09-21', '2007-08-13']],
+    ['santa-croce', 6, ['2006-09-21', '2007-08-13', '2015-05-08']],
   ]) {
     const name = area + '-1997'
     const packet = JSON.parse(readFileSync(new URL(`../data/district-work/${name}-ordinary-review.json`, import.meta.url)))
@@ -586,13 +587,14 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
       assert.ok(!seen.has(id), id)
       seen.add(id)
       assert.ok(domesticCohorts[id].some(([district, mask]) => district === area && (mask & (1 << edition))), id)
-      assert.equal(Number(Boolean(research)) + Number(Boolean(laterPhoto)), 1, id)
+      assert.equal(Number(Boolean(research)) + Number(Boolean(laterPhoto)), id === condulmer1997.buildingId ? 2 : 1, id)
       if (laterPhoto) assert.equal(laterPhoto.grade, 'B')
-      const detail = research ?? laterPhoto
-      assert.ok(detail.note.en && detail.note.it && detail.sourceIds.length, id)
-      for (const sourceId of detail.sourceIds) {
-        assert.ok(packet.sources[sourceId]?.url, sourceId)
-        assert.deepEqual(download.sources[sourceId], packet.sources[sourceId])
+      for (const detail of [research, laterPhoto].filter(Boolean)) {
+        assert.ok(detail.note.en && detail.note.it && detail.sourceIds.length, id)
+        for (const sourceId of detail.sourceIds) {
+          assert.ok(packet.sources[sourceId]?.url, sourceId)
+          assert.deepEqual(download.sources[sourceId], packet.sources[sourceId])
+        }
       }
       const { profile } = download.records[id]
       assert.ok(packet.profiles[profile].ids.includes(id), id)
@@ -605,7 +607,8 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
         assert.equal(wall.appearance_grade, 'D', id)
         assert.equal(domesticFacadeFor('1997', wall), undefined, id)
         for (const locale of ['en', 'it']) {
-          const card = featureCard('1997', 'ordinary-building', locale, wall)
+          const selected = laterPhoto?.edge ? { ...wall, facade_id: laterPhoto.edge.id } : wall
+          const card = featureCard('1997', 'ordinary-building', locale, selected)
           assert.equal(card.match(photoSection)?.length ?? 0, Number(Boolean(laterPhoto)), id)
         }
       }
@@ -614,6 +617,43 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
   assert.equal(tileWalls, 28)
   for (const id of ['osm-20804300-16cd6fba9e7834f1', 'osm-18047380-aa91d5a16d30a405']) {
     assert.ok(!seen.has(id), id)
+  }
+})
+
+test('Condulmer’s 2015 evidence is limited to the registered canal face of the signed 1997 wall', () => {
+  const { buildingId, editionIndex, laterPhoto: { edge } } = condulmer1997
+  const features = buildingTile({ x: 35010, y: 23461, z: 16 })
+  const signed = p => p.first === editionIndex && p.last === editionIndex
+  const wall = features.find(({ properties: p }) => p.building_id === buildingId && p.tier === 'wall' && signed(p))
+  const roof = features.find(({ properties: p }) => p.building_id === buildingId && p.tier === 'roof' && signed(p))
+  const neighbor = features.find(({ properties: p }) => p.building_id === 'osm-20804300-3fdd99c3d0fb8a43' &&
+    p.tier === 'wall' && signed(p))
+  assert.equal(edge.id, 'e3')
+  assert.deepEqual(edge.endpoints, wall.geometry.coordinates[0].slice(3, 5))
+  const section = /<details data-santa-croce-frontage-evidence>[\s\S]*?<\/details>/
+  const picked = { ...wall.properties, facade_id: edge.id }
+  for (const [locale, date, depicted, held, works] of [
+    ['en', '8 May 2015', 'B · Depicted', '17 September 1997 remains unverified (grade D)', 'rebuilding and raising'],
+    ['it', '8 maggio 2015', 'B · Raffigurato', '17 settembre 1997 resta da verificare (grado D)', 'rifacimento e il rialzo'],
+  ]) {
+    const card = featureCard('1997', 'ordinary-building', locale, picked)
+    const evidence = card.match(section)?.[0]
+    assert.ok(evidence)
+    for (const detail of [date, depicted, held, works, '264', 'Didier Descouens', 'CC BY-SA 4.0',
+      'Q02-05.pdf#page=4', 'Q02-06.pdf#page=2']) assert.ok(evidence.includes(detail), detail)
+    assert.doesNotMatch(evidence, /263|<img/)
+    assert.doesNotMatch(card, /data-appearance-evidence/)
+    assert.match(card, /\/reviews\/ordinary\/santa-croce-1997\.json" download/)
+    for (const field of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
+      assert.equal(wall.properties[field + '_grade'], 'D', field)
+    }
+    for (const properties of [wall.properties, { ...picked, facade_id: 'e2' }, { ...picked, base: 1 },
+      { ...picked, last: 7 }, { ...roof.properties, facade_id: edge.id }, { ...neighbor.properties, facade_id: edge.id }]) {
+      assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, properties), section)
+    }
+    for (const era of evidenceEditionIds.filter(era => era !== '1997')) {
+      assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, picked), section)
+    }
   }
 })
 
