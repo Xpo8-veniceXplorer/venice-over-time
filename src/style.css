@@ -570,6 +570,23 @@ body:has(#reader:target) #app {
   line-height: 1.18;
   margin-top: 4px;
 }
+@media (min-width: 761px) and (min-height: 44em) {
+  #detail:has(#story > header > [data-review]) {
+    /* Keep keyboard-focused story links below the sticky heading. */
+    scroll-padding-top: 11rem;
+  }
+  #story > header:has(> [data-review]) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: -17px -15px 15px;
+    padding: 17px 17px 8px;
+    background: #fff;
+  }
+}
+#story > header > [data-review] {
+  margin-top: 9px;
+}
 .story-card {
   border-radius: 16px;
   overflow: hidden;
