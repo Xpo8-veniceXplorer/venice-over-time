@@ -78,6 +78,69 @@ test('coverage adds local report URLs to any review stage and preserves other ci
   assert.equal(review.italian.recordHref, undefined)
 })
 
+const fixedPacketCounts = {
+  'santa-croce': [616, 31, 14],
+  'san-polo': [317, 30, 10],
+}
+
+async function checkFixedPacketAudits(origin, prefix, inventories, json) {
+  const drawPath = '/reviews/building-draws.json'
+  const drawBytes = await (await fetch(origin + prefix + drawPath)).text()
+  const draws = JSON.parse(drawBytes)
+  const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+  const audits = new Map()
+  for (const [path, inventory] of inventories) {
+    const rows = inventory.rows.filter(row => row.fixedPacketAudit)
+    assert.deepEqual(rows.map(row => row.areaId).sort(), Object.keys(fixedPacketCounts).sort())
+    for (const { areaId, eraId, fixedPacketAudit: link } of rows) {
+      assert.equal(eraId, '1913')
+      const url = new URL(link.recordHref, origin + prefix + path)
+      assert.equal(url.pathname, prefix + link.record)
+      if (audits.has(areaId)) continue
+      const audit = await json(url)
+      const draw = draws.packets.find(packet => packet.area === areaId && packet.eraId === eraId)
+      const [population, ordinaryCount, mandatoryCount] = fixedPacketCounts[areaId]
+      assert.deepEqual(audit.draw, {
+        run: draws.run, sha256: createHash('sha256').update(drawBytes).digest('hex'),
+        recordHref: '../building-draws.json', inventoryComplete: false,
+        population, ordinaryCount, mandatoryCount,
+      })
+      assert.equal(draw.population, population)
+      assert.equal(draws.inventoryComplete, audit.draw.inventoryComplete)
+      assert.equal(new URL(audit.draw.recordHref, url).pathname, prefix + drawPath)
+      assert.equal(audit.area, areaId)
+      assert.equal(audit.edition, eraId)
+      assert.equal(audit.status, 'corrections-required')
+      assert.deepEqual(audit.note, link.note)
+      assert.equal(audit.ordinary.length, ordinaryCount)
+      assert.equal(audit.mandatory.length, mandatoryCount)
+      assert.deepEqual(audit.ordinary.map(({ id, anchor }) => [id, ...anchor]), draw.ordinary)
+      assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
+
+      const fixed = [...audit.ordinary, ...audit.mandatory]
+      const all = [...fixed, ...audit.controls]
+      assert.equal(new Set(all.map(row => row.id)).size, all.length)
+      for (const row of all) {
+        assert.deepEqual(Object.keys(row.grades), attributes)
+        assert.ok(Object.values(row.grades).every(grade => /^[ABCDN]$/.test(grade)))
+        assert.ok(row.note.en && row.note.it && row.note.en !== row.note.it)
+        assert.ok(row.sourceIds.length && row.sourceIds.every(id => audit.sources[id]?.url))
+      }
+      const grades = {}
+      for (const row of fixed) {
+        for (const grade of Object.values(row.grades)) grades[grade] = (grades[grade] ?? 0) + 1
+      }
+      assert.deepEqual(audit.historicalScore, {
+        status: 'pending', expectedAttributes: fixed.length * attributes.length,
+        recordedAttributes: fixed.length * attributes.length, grades,
+      })
+      assert.ok(audit.corrections.length && audit.corrections.every(note => note.en && note.it))
+      audits.set(areaId, { path: url.pathname, note: audit.note })
+    }
+  }
+  return audits
+}
+
 async function checkDownloads(origin, prefix) {
   async function json(url) {
     const response = await fetch(url)
@@ -89,6 +152,9 @@ async function checkDownloads(origin, prefix) {
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath]
     .map(path => json(origin + prefix + path + '?download=1')))
   checkInventories(early, late, combined)
+  const fixedPacketAudits = await checkFixedPacketAudits(origin, prefix, [
+    [latePath, late], [combinedPath, combined],
+  ], json)
   const historicalNotes = new Map(combined.rows.filter(row => row.historicalNote)
     .map(({ areaId, eraId, historicalNote }) => [areaId + '/' + eraId, historicalNote]))
   assert.deepEqual([...historicalNotes.keys()].sort(), [
@@ -212,6 +278,14 @@ async function checkDownloads(origin, prefix) {
         assert.ok(riosaCard.includes(`href="${h(source.url)}"`))
         assert.ok(riosaCard.includes(h(source.title[locale])))
       }
+      const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
+      for (const [area, { path, note }] of fixedPacketAudits) {
+        const name = late.rows.find(row => row.areaId === area).area
+        const district = panel1913.match(new RegExp(`<section><h4>${name}</h4>.*?</section>`, 's'))?.[0]
+        const label = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+        assert.ok(district?.includes(`href="${path}" download>${label}</a>`))
+        assert.ok(district.includes(h(note[locale])))
+      }
       for (const eraId of ['1846', '1913', 'today']) {
         assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)
       }
@@ -246,6 +320,7 @@ test('the built atlas stages coverage and report links under the pinned release 
   await mkdir(join(publicDir, 'modern'), { recursive: true })
   await cp('public/modern/lagoon-context.geojson', join(publicDir, 'modern/lagoon-context.geojson'))
   await cp('public/reviews/district-audits', join(publicDir, 'reviews/district-audits'), { recursive: true })
+  await cp('public/reviews/building-draws.json', join(publicDir, 'reviews/building-draws.json'))
   await build({ publicDir, logLevel: 'silent', build: { outDir: out } })
   const readAsset = path => readFile(join(out, path))
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath].map(readAsset))

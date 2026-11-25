@@ -572,6 +572,19 @@ const riosaEvidenceNote = {
   ],
 }
 
+const fixedPacketAudits = {
+  'san-polo/1913': {
+    record: '/reviews/district-audits/san-polo-1913.json',
+    note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',
+      'Il campione fissato per il 1913 comprende 30 muri ordinari e 10 elementi o eventi obbligatori. Vedute datate documentano le facce visibili dei Camerlenghi e parti della Pescaria. Restano da verificare le date dei singoli volumi, i tracciati murari, i manti di copertura e le quote. Il punteggio storico è provvisorio.'),
+  },
+  'santa-croce/1913': {
+    record: '/reviews/district-audits/santa-croce-1913.json',
+    note: bi('The 1913 fixed packet covers 31 ordinary walls and 14 mandatory features and events. The 1911 photoplan locates roof groups and one approximate Fondaco del Megio roof outline. Individual 1913 wall lines, dates, elevations and finishes remain unresolved. The historical score is provisional.',
+      'Il campione fissato per il 1913 comprende 31 muri ordinari e 14 elementi o eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e una sagoma approssimativa della copertura del Fondaco del Megio. Restano da accertare per il 1913 i singoli tracciati murari, le date, le quote e le finiture. Il punteggio storico è provvisorio.'),
+  },
+}
+
 const candidateIds = [
   [], ['catastici-1740', 'cadastre-1808'], ['cadastre-1808', 'cadastre-austrian'],
   ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian', 'cadastre-italian'],
@@ -595,12 +608,14 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const relatedRevisions = Object.keys(revisions).filter((id) => revisions[id].area === areaId
       && (activeRevisions.includes(id) || revisions[id].first === index + 1 || revisions[id].last === index - 1))
     const datedGap = datedCoverageGaps[areaId + '/' + eraId]
+    const fixedPacketAudit = fixedPacketAudits[areaId + '/' + eraId]
     const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
     return {
       area: name, areaId, eraId, extent, owner: name,
       ...areaReview(areaId, eraId),
+      ...(fixedPacketAudit && { fixedPacketAudit }),
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions, ...reviewedWalls].flatMap((id) =>
         featureEvidence(eraId, id).events.map((event) => event.id)))],

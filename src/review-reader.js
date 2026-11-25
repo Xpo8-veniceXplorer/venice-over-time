@@ -1000,6 +1000,8 @@ export function reviewPanel(era, place, places, inspection, locale) {
         ${row.additionalHistoricalNotes?.map(note => historicalNoteCard(note, locale)).join('') ?? ''}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
+        ${row.fixedPacketAudit ? `<p>${h(row.fixedPacketAudit.note[locale])}</p>
+          <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>` : ''}
         ${areaReviewNotes(row.review, locale)}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>
