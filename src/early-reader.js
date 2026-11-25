@@ -9,6 +9,7 @@ import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
+import { donatoEras } from './murano-donato.js'
 import { churchReadings } from './state.js'
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
@@ -276,11 +277,14 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading)
+  const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
+    ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
     ${storyCitation(observation.url, observation.source)}
     ${era.id === 'c840' && place.id === 'early-ammiana' ?
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}
-    ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}`
+    ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
+    ${donatoView}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&

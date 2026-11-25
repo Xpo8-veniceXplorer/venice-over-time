@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
+import { Raycaster, Vector3 } from 'three'
+import { earlyEditions, earlyPlaces } from '../src/early-editions.js'
+import { earlyFeatureCard, earlyStory } from '../src/early-reader.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
+import { donatoId, donatoPlinth } from '../src/murano-donato.js'
+import { reviewCamera } from '../src/review-cameras.js'
+
+const channel = 'medieval-murano-donato-channel'
+const stock = 'medieval-murano-donato-blocks'
+const ground = 'medieval-murano-donato-ground'
+const medieval = ['c1200', 'c1346']
+
+function inside(ring, [x, y]) {
+  let contained = false
+  for (let i = 1; i < ring.length; i++) {
+    const [a, b] = ring[i - 1]
+    const [c, d] = ring[i]
+    if ((b > y) !== (d > y) && x < a + (c - a) * (y - b) / (d - b)) contained = !contained
+  }
+  return contained
+}
+
+test('both medieval editions register the apse off the canal and apart from adjacent stock', () => {
+  for (const era of medieval) {
+    const features = earlySiteFeatures(era).features
+    const geometry = id => features.find(({ properties }) => properties.id === id).geometry.coordinates
+    const [outline] = geometry(donatoId)
+    const [bank] = geometry(ground)
+    const [water] = geometry(channel)
+    const blocks = geometry(stock)
+    for (const point of outline) {
+      assert.ok(inside(bank, point))
+      assert.ok(!inside(water, point))
+      assert.ok(blocks.every(([ring]) => !inside(ring, point)))
+    }
+    assert.ok(inside(outline, [12.3574321, 45.4574686]))
+    assert.ok(!inside(outline, [12.357660, 45.4574686]))
+    for (const [locale, label] of [['en', 'Canal-facing apse'], ['it', 'Abside sul canale']]) {
+      const card = earlyFeatureCard(donatoId, era, undefined, locale)
+      assert.ok(card.includes(label))
+      for (const source of Object.values(earlySiteRecord(donatoId, era).sources)) assert.ok(card.includes(source.url))
+    }
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840', '1500', 'today']) {
+    assert.equal(earlySiteRecord(donatoId, era), undefined)
+    assert.ok(!earlySceneLandmarks(era, earlySiteFeatures(era).features).some(({ id }) => id === donatoId))
+  }
+})
+
+test('ordinary view retains the pickable arcade and leaves the stock extrusion selectable', () => {
+  for (const era of medieval) {
+    for (const water of ['low', 'working', 'high']) {
+      const style = earlyStyle(era, { water })
+      const { features } = style.sources['early-sites'].data
+      const feat = id => ({ type: 3, properties: features.find(f => f.properties.id === id).properties })
+      const volume = featureFilter(style.layers.find(layer => layer.id === 'early-site-volume').filter)
+      assert.ok(!volume.filter({ zoom: 17.5 }, feat(donatoId)))
+      assert.ok(!volume.filter({ zoom: 17.5 }, feat(channel)))
+      assert.ok(volume.filter({ zoom: 17.5 }, feat(stock)))
+      assert.ok(!earlyStyle(era, { water, terrainReference: true }).sources['early-sites'])
+      const landmark = earlySceneLandmarks(era, features, undefined, '', water).find(({ id }) => id === donatoId)
+      assert.ok(landmark.pickable && landmark.checkExtrusions)
+      for (const overview of [true, false]) {
+        const model = landmark.build(overview)
+        const towardsChurch = new Vector3(0, -1, 0)
+        const hit = (x, z) => new Raycaster(new Vector3(x, 16, z), towardsChurch).intersectObject(model)[0]
+        const brick = hit(0, 1.4)
+        // The blind bay is recessed. A ray through the open gallery meets the backing wall.
+        assert.equal(brick.object.material.name, 'landmark-donato-brick')
+        assert.ok(brick.point.y < donatoPlinth[3][1] - 0.45)
+        assert.ok(hit(0, 6).point.y < brick.point.y - 0.5)
+        assert.equal(hit(0.97, 1.4).object.material.name, 'landmark-donato-marble')
+        assert.equal(hit(14, 2), undefined)
+        for (const mesh of model.children) {
+          mesh.geometry.dispose()
+          mesh.material.dispose()
+        }
+      }
+    }
+  }
+})
+
+test('Murano offers the canal approach in both languages for the two modeled editions', () => {
+  const place = earlyPlaces.find(({ id }) => id === 'early-murano')
+  for (const locale of ['en', 'it']) {
+    for (const era of earlyEditions(locale)) {
+      const story = earlyStory(era, place, place.observations[0], { water: 'working' }, locale, '#')
+      assert.equal(story.includes('data-approach="murano-donato"'), medieval.includes(era.id))
+    }
+  }
+  const camera = reviewCamera(place, 'murano-donato')
+  assert.ok(camera.zoom > 17 && camera.zoom <= 18 && camera.bearing < 0)
+  assert.ok(Math.abs(camera.center[0] - 12.357391) < 0.0001)
+})

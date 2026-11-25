@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2 } from 'three'
 import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
+import { earlyDonatoLandmarks } from './early-donato.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
@@ -126,6 +127,7 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
     ...earlyDucalLandmarks(eraId, reading),
     ...earlyAltinumLandmarks(features),
     ...earlyDorsoduroRoofs(features),
+    ...earlyDonatoLandmarks(features),
     ...earlyArcadeLandmarks(eraId, arcades),
     ...earlyOrdinaryRoofs(eraId, features, water),
   ]
