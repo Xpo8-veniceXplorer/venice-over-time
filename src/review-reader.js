@@ -9,6 +9,7 @@ import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from '.
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
+import { gradenigo1997 } from './gradenigo-1997-evidence.js'
 import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
 import { bragora1913 } from './bragora-1913-frontage.js'
 import { pieta1913Frontage } from './pieta-1913-frontage.js'
@@ -245,6 +246,17 @@ function santaCroceFrontageSection({ date, observation, source }, locale) {
 }
 
 const santaCroceEdition = evidenceEditionIds.indexOf('1997')
+
+function gradenigoFrontageSection(locale) {
+  const { title, depicted, inference, limits, sources } = gradenigo1997
+  const { grades } = words[locale]
+  const unresolved = locale === 'it' ? 'Da verificare' : 'Unresolved'
+  return `<details data-gradenigo-frontage-evidence><summary>${h(title[locale])}</summary>
+    <p><strong>B · ${h(grades[1])}</strong> · ${h(depicted[locale])}</p>
+    <p><strong>C · ${h(grades[2])}</strong> · ${h(inference[locale])}</p>
+    <p><strong>D · ${unresolved}</strong> · ${h(limits[locale])}</p>
+    <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
 
 /** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
 function rightBankFrontageSection({ name, facade, roof, model, identitySource }, locale) {
@@ -842,6 +854,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       properties.base === 0 && properties.first <= santaCroceEdition && properties.last >= santaCroceEdition) {
     const frontage = santaCroceFrontages.get(properties.building_id)
     if (frontage) appearance += santaCroceFrontageSection(frontage, locale)
+    if (properties.building_id === gradenigo1997.wallId && properties.gradenigoFrontage) {
+      appearance += gradenigoFrontageSection(locale)
+    }
   }
   if (eraId === '1913' && featureId === 'ordinary-building' &&
       properties.building_id === 'osm-19269730-e441812e00ec301d' && properties.tier === 'wall' && properties.base === 0 &&

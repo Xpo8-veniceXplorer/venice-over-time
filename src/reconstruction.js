@@ -5,6 +5,7 @@ import { balbiFrontageFor } from './balbi-frontage.js'
 import { attachBenvenutiFrontage } from './benvenuti-frontage.js'
 import { appearanceFor } from './period-materials.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from './ordinary-facades.js'
+import { attachGradenigoFrontage } from './gradenigo-1997-frontage.js'
 import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
 import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
@@ -55,7 +56,9 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeGrana = attachGranaFrontage(map, scene, eraId, origin, scale)
       const removePontePiccolo = attachPontePiccoloFrontage(map, scene, eraId, origin, scale)
       const removeGhettoNuovo = attachGhettoNuovoFrontage(map, scene, eraId, origin, scale)
+      const removeGradenigo = attachGradenigoFrontage(map, scene, eraId, origin, scale)
       return () => {
+        removeGradenigo?.()
         removeGhettoNuovo?.()
         removePontePiccolo?.()
         removeGrana?.()
