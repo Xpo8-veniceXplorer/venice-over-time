@@ -479,31 +479,32 @@ const vitalbaHousingNote = {
 
 const historicalReferenceRights = bi('Reference citation only. Reproduction rights unconfirmed.',
   'Solo citazione bibliografica. Diritti di riproduzione da verificare.')
+const giudeccaUghi = {
+  title: evidenceSources.c1729.title,
+  url: evidenceSources.c1729.url,
+  rights: evidenceSources.c1729.rights,
+}
+const montorioAccount = {
+  title: bi('Giuseppe Tassini, p. 485', 'Giuseppe Tassini, p. 485'),
+  url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
+  rights: historicalReferenceRights,
+}
+const giudeccaPaganuzzi = {
+  title: bi('Paganuzzi, 1821 plan', 'Paganuzzi, pianta del 1821'),
+  url: 'https://www.conoscerevenezia.it/?p=39953',
+  rights: historicalReferenceRights,
+}
+const giudeccaSheet1 = {
+  title: bi('Giudecca e isole, Rettifica 1841 · ASVE_MA_001971', 'Giudecca e isole, Rettifica 1841 · ASVE_MA_001971'),
+  url: 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
+  rights: historicalReferenceRights,
+}
 const montorioHousingNote = {
   title: bi('Corte de Ca’ Montorio', 'Corte de Ca’ Montorio'),
   note: bi('Giuseppe Tassini reports that in 1514 Zuanantonio Montorio declared one principal dwelling and eight other houses in the Corte de Ca’ Montorio, in the Sant’Eufemia contrada of Giudecca. Later plans locate the named route east of the church, on the east bank of the Rio di Sant’Eufemia. The 1500 woodcut shows roofs in the area. The identity of individual Montorio houses and façades in that edition remains unresolved.',
     'Giuseppe Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case nella Corte de Ca’ Montorio, nella contrada di Sant’Eufemia alla Giudecca. Le piante successive collocano la calle a est della chiesa, sulla riva orientale del rio di Sant’Eufemia. La xilografia del 1500 mostra alcuni tetti nella zona. Resta incerta l’identificazione delle singole case e facciate dei Montorio per questa edizione.'),
   sources: [
-    {
-      title: bi('Giuseppe Tassini, p. 485', 'Giuseppe Tassini, p. 485'),
-      url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/485/mode/1up',
-      rights: historicalReferenceRights,
-    },
-    {
-      title: evidenceSources.c1729.title,
-      url: evidenceSources.c1729.url,
-      rights: evidenceSources.c1729.rights,
-    },
-    {
-      title: bi('Paganuzzi, 1821 plan', 'Paganuzzi, pianta del 1821'),
-      url: 'https://www.conoscerevenezia.it/?p=39953',
-      rights: historicalReferenceRights,
-    },
-    {
-      title: bi('Giudecca e isole, Rettifica 1841 · ASVE_MA_001971', 'Giudecca e isole, Rettifica 1841 · ASVE_MA_001971'),
-      url: 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b',
-      rights: historicalReferenceRights,
-    },
+    montorioAccount, giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet1,
     {
       title: evidenceSources['1500'].title,
       url: evidenceSources['1500'].url,
@@ -512,27 +513,37 @@ const montorioHousingNote = {
   ],
 }
 
+const giudeccaParishGuide = {
+  title: bi('ASVe · Tiepolo, guide to the parish registers, pp. 15–16', 'ASVe · Tiepolo, guida ai libretti delle parrocchie, pp. 15–16'),
+  url: 'https://archiviodistatovenezia.it/wp-content/uploads/2026/11/Tiepolo-Fonti-per-la-storia-dellarchitettura.pdf#page=16',
+  rights: historicalReferenceRights,
+}
+const giudeccaSheet2 = {
+  title: bi('ASVe Rettifica 1841, sheet 2 · ASVE_MA_001972', 'ASVe Rettifica 1841, foglio 2 · ASVE_MA_001972'),
+  url: 'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
+  rights: historicalReferenceRights,
+}
+
 const cordamiEvidenceNote = {
   title: bi('Corte dei Cordami', 'Corte dei Cordami'),
-  note: bi('Around 1729, Ughi names today’s Corte dei Cordami as Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built range west of Campo de’ Nicoli. The 1841 cadastral revision shows a row of built parcels on the east side of Corte dei Cordami. The construction dates of the individual houses and the appearance of their façades around 1729 remain unverified.',
-    'Intorno al 1729, Ughi indica l’odierna Corte dei Cordami con il nome di Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una schiera di edifici a ovest del Campo de’ Nicoli. La rettifica catastale del 1841 mostra una fila di particelle edificate sul lato orientale della Corte dei Cordami. Restano da verificare le date di costruzione delle singole case e l’aspetto delle loro facciate intorno al 1729.'),
-  sources: [
-    {
-      title: bi('Ughi', 'Ughi'),
-      url: evidenceSources.c1729.url,
-      rights: evidenceSources.c1729.rights,
-    },
-    {
-      title: bi('Paganuzzi, 1821', 'Paganuzzi, 1821'),
-      url: 'https://www.conoscerevenezia.it/?p=39953',
-      rights: historicalReferenceRights,
-    },
-    {
-      title: bi('ASVe Rettifica 1841, sheet 2', 'ASVe Rettifica 1841, foglio 2'),
-      url: 'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
-      rights: historicalReferenceRights,
-    },
-  ],
+  note: bi('Around 1729, Ughi names the Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built strip, and the 1841 cadastral revision shows parcels 459 and 460 in the row east of the passage. This is a plausible match for the later row. Both alignments of Ughi’s map place the modeled wall east of the drawn court edge. The original 1711 and 1740 Sant’Eufemia entries in the Dorsoduro parish registers remain unexamined. The dates, dimensions and appearance of individual houses around 1729 remain unverified.',
+    'Intorno al 1729 Ughi indica la Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una fascia edificata e la rettifica catastale del 1841 riporta le particelle 459 e 460 nella schiera a est del passaggio. La corrispondenza con la schiera ottocentesca è plausibile. Entrambi gli allineamenti della pianta di Ughi collocano il muro del modello a est del margine della corte disegnato. Le voci originali del 1711 e del 1740 per Sant’Eufemia, nei libretti delle parrocchie di Dorsoduro, restano da consultare. Restano da verificare datazione, dimensioni e aspetto delle singole case intorno al 1729.'),
+  sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet2, giudeccaParishGuide],
+}
+
+export const giudeccaC1729TraceNotes = {
+  'giudecca-corte-grande-block-c1729': {
+    title: bi('Corte Grande', 'Corte Grande'),
+    note: bi('Ughi locates the Corte Grande and the ranges around it. The short wall facing the court projects into open Campo de’ Nicoli on Paganuzzi’s 1821 plan and onto uncoloured ground south of parcel 466 in the nominal 1841 alignment. Omitting one control point moves part of the projected wall into parcel 466. The 1841 register lookups are built plots 466 and 482 and open plot 483. The original 1711 and 1740 Sant’Eufemia entries remain unexamined. The plans show the court and its built surroundings at group scale. The identity and appearance of any c. 1729 house wall remain unresolved.',
+      'Ughi colloca la Corte Grande e i corpi di fabbrica circostanti. Il breve muro rivolto verso la corte ricade nello spazio aperto del Campo de’ Nicoli nella pianta di Paganuzzi del 1821 e nello scoperto a sud della particella 466 nell’allineamento del catasto del 1841. Escludendo un punto di controllo, parte del muro proiettato ricade nella particella 466. Nei registri del 1841 si possono cercare i lotti edificati 466 e 482 e lo scoperto 483. Le voci originali del 1711 e del 1740 per Sant’Eufemia restano da consultare. Le piante documentano la corte e i corpi circostanti nel loro insieme. Restano da verificare l’identità e l’aspetto delle singole pareti esterne delle case intorno al 1729.'),
+    sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet2, giudeccaParishGuide],
+  },
+  'giudecca-calle-del-mortorio-block-c1729': {
+    title: bi('Calle del Mortorio / Montorio', 'Calle del Mortorio / Montorio'),
+    note: bi('Ughi names the lane east of Sant’Eufemia. Tassini reports a principal dwelling and eight other houses declared by Zuanantonio Montorio in 1514. The 1841 revision gives separate lookup numbers for the west and east sides of the passage at the quay (567 and 565) and for the built plots farther inland on its east side (563, 562 and 560). The modeled block spans several later plots and open areas. The original 1514 declaration and the 1711 and 1740 Sant’Eufemia entries remain unexamined. Which house, if any, stood on a specific edge around 1729 and how it looked remain unresolved.',
+      'Ughi indica la calle a est di Sant’Eufemia. Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case. La rettifica del 1841 consente di cercare nei registri le particelle sui due lati del passaggio alla fondamenta (567 a ovest e 565 a est) e i lotti edificati più all’interno, sul lato orientale (563, 562 e 560). Il volume del modello comprende più particelle ottocentesche e spazi aperti. La dichiarazione originale del 1514 e le voci del 1711 e del 1740 per Sant’Eufemia restano da consultare. Restano da stabilire la posizione delle singole case intorno al 1729 e il loro aspetto.'),
+    sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet1, montorioAccount, giudeccaParishGuide],
+  },
 }
 
 const riosaEvidenceNote = {
@@ -601,7 +612,9 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
-      ...(areaId === 'giudecca' && eraId === 'c1729' ? { historicalNote: cordamiEvidenceNote } : {}),
+      ...(areaId === 'giudecca' && eraId === 'c1729' ? {
+        historicalNote: cordamiEvidenceNote, additionalHistoricalNotes: Object.values(giudeccaC1729TraceNotes),
+      } : {}),
       ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
     }
   }))
