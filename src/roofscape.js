@@ -193,7 +193,7 @@ const roofShading = `
     float pixel = max(length(fwidth(vRoofWorld.xy)), 1e-4);
     float fine = (roofNoise(vRoofWorld.xy / 1.4) - 0.5) * (1.0 - smoothstep(0.25, 0.7, pixel / 1.4));
     float broad = (roofNoise(vRoofWorld.xy / 5.5 + 19.0) - 0.5) * (1.0 - smoothstep(0.25, 0.7, pixel / 5.5));
-    float eaves = mix(0.8, 1.06, smoothstep(0.0, 0.9, vRoofRise));
+    float eaves = mix(0.86, 1.06, smoothstep(0.0, 0.9, vRoofRise));
     return colour * eaves * (1.0 + 0.2 * fine + 0.24 * broad);
   }
 `
@@ -213,8 +213,8 @@ function shadeRoofs(material, key) {
       .replace('#include <color_fragment>', `#include <color_fragment>
       diffuseColor.rgb = roofWeathering(diffuseColor.rgb);`)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
-      reflectedLight.directDiffuse *= 1.22;
-      reflectedLight.indirectDiffuse *= 0.78;`)
+      reflectedLight.directDiffuse *= 1.2;
+      reflectedLight.indirectDiffuse *= 0.86;`)
   }
   if (key) material.customProgramCacheKey = () => key
   return material
