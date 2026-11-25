@@ -211,6 +211,12 @@ test('Ca’ da Mosto generates five lower bays, nine upper openings and graded f
     }
 
     const ray = new Raycaster()
+    for (const [x, y] of [[0.2, 5], [0.2, 1.5], [8.1, 1.5]]) {
+      ray.set(new Vector3(x, y, 20), new Vector3(0, 0, -1))
+      const hits = ray.intersectObjects(group.children)
+      const nearest = hits.filter(hit => hit.distance <= hits[0].distance + 0.005)
+      assert.deepEqual([...new Set(nearest.map(hit => hit.object.material.name))], ['landmark-roof'])
+    }
     const across = new Vector3(0, 1, 0)
     const hit = (x, z) => {
       ray.set(new Vector3(x, -1, z), across)

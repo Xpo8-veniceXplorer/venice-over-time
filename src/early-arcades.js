@@ -1,4 +1,4 @@
-import { ExtrudeGeometry, PlaneGeometry, Shape } from 'three'
+import { ExtrudeGeometry, Shape } from 'three'
 import { caDaMosto } from './ca-da-mosto.js'
 import { arcadeModelsFor, arcadeReading, loredan, timberHouse } from './grand-canal-arcades.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
@@ -87,7 +87,8 @@ function palace(geometry, id, model, overview) {
     const cap = new ExtrudeGeometry(profile, { depth: width, bevelEnabled: false })
     geometry.add(cap.rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(-width / 2, 0, eaves), 'brick', 'roof')
   } else {
-    geometry.add(new PlaneGeometry(width, depth).translate(0, depth / 2, eaves), 'roof')
+    // Give the schematic cap thickness so the brick wall tops stay beneath its surface.
+    geometry.box(0, depth / 2, eaves, width, depth, 0.08, 'roof')
   }
   if (overview) {
     geometry.box(0, 1.5, 0, width, 3, eaves, 'brick')
