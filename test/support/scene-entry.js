@@ -11,6 +11,7 @@ const click = { x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }
 class TestMap {
   listeners = new Map()
   layers = new Map()
+  images = new Map()
   foreground = []
 
   constructor(options) {
@@ -65,6 +66,7 @@ class TestMap {
   getCanvas() { return canvas }
   getSource(id) { return this.style.sources[id] }
   getLayer(id) { return this.layers.get(id) ?? this.style.layers.find(layer => layer.id === id) }
+  addImage(id, image) { this.images.set(id, image) }
   isStyleLoaded() { return true }
   project() { return click }
   querySourceFeatures() { return [] }

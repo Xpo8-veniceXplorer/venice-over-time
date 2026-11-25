@@ -14,6 +14,7 @@ import { giudeccaWaterURL } from './giudecca-water.js'
 import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
+import { earlyPiazzaImage } from './early-piazza.js'
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -146,11 +147,11 @@ export function mountMap(
   primary.on('movestart', () => {
     if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
+  primary.on('styleimagemissing', ({ id }) => {
+    const image = cityPavingImage(id) ?? earlyPiazzaImage(id)
+    if (image) primary.addImage(id, image)
+  })
   if (city) {
-    primary.on('styleimagemissing', ({ id }) => {
-      const image = cityPavingImage(id)
-      if (image) primary.addImage(id, image)
-    })
     primary.on('style.load', () => {
       if (!renderers.createPeriodSceneLayer || primaryContextLost || pendingStyle || primary.getLayer('period-scene')) return
       const early = current.mode === 'early'

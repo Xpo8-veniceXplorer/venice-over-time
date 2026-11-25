@@ -3,17 +3,20 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import { GeoJSONVT } from '@maplibre/geojson-vt'
-import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibre from 'maplibre-gl'
 import Pbf from 'pbf'
 import sanMarco from '../data/district-work/san-marco.json' with { type: 'json' }
 import earlySanMarco from '../data/district-work/san-marco-1500-water-squares.json' with { type: 'json' }
 import { cityStyle } from '../src/city-style.js'
+import { earlyPiazzaId, earlyPiazzaPattern } from '../src/early-piazza.js'
+import { earlyFeatureCard } from '../src/early-reader.js'
 import { earlyStyle } from '../src/early-style.js'
 import { cityPavingFor, cityPavingId, cityPavingImage, cityPavingLayerId } from '../src/city-paving.js'
 import { evidenceEditionIds, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 import { gradeColors } from '../src/grade-colors.js'
+import { waterLevels } from '../src/state.js'
 
 globalThis.location ??= new URL('https://example.org')
 
@@ -176,4 +179,93 @@ test('the existing feature inspector shows the selected material, appearance gra
     }
   }
   assert.equal(featureCard('c1729', cityPavingId, 'en', { id: cityPavingId }), '')
+})
+
+test('the medieval paving is a pickable c. 1346 ground surface in both normal views', () => {
+  const center = [12.33904, 45.43434]
+  for (const era of earlyEras) {
+    const style = earlyStyle(era)
+    assert.equal(style.layers.some(layer => layer.id === earlyPiazzaPattern), era === 'c1346', era)
+    assert.equal(style.sources['early-sites'].data.features.some(f => f.properties.id === earlyPiazzaId), era === 'c1346', era)
+  }
+  for (const flat of [false, true]) {
+    const style = earlyStyle('c1346', { flat })
+    const layer = id => style.layers.find(layer => layer.id === id)
+    const surface = style.sources['early-sites'].data.features.find(f => f.properties.id === earlyPiazzaId)
+    const feature = { type: 3, properties: surface.properties }
+    const zoom = { zoom: 16 }
+    assert.ok(featureFilter(layer('early-site').filter).filter(zoom, feature))
+    assert.ok(featureFilter(layer(earlyPiazzaPattern).filter).filter(zoom, feature))
+    assert.equal(layer(earlyPiazzaPattern).paint['fill-pattern'], earlyPiazzaPattern)
+    assert.equal(layer(earlyPiazzaPattern).minzoom, 16)
+    const paint = createExpression(layer('early-site').paint['fill-color']).value
+    assert.deepEqual(Color.parse(paint.evaluate(zoom, feature)), Color.parse('#a96953'))
+    if (!flat) {
+      const volume = layer('early-site-volume')
+      assert.ok(!featureFilter(volume.filter).filter(zoom, feature))
+      assert.ok(style.layers.indexOf(layer(earlyPiazzaPattern)) < style.layers.indexOf(volume))
+    }
+    const index = new GeoJSONVT({ type: 'FeatureCollection', features: [surface] },
+      { extent: maplibre.EXTENT, maxZoom: 18, tolerance: maplibre.EXTENT * 0.375 / 512 })
+    for (const level of [14, 16, 18]) {
+      for (const [coordinate, expected] of [[center, true], [[12.33850, 45.43427], false], [molo, false]]) {
+        const { x, y, offset } = tileAt(coordinate, level)
+        const tile = index.getTile(level, x, y)
+        assert.equal(tile?.features.some(f => f.tags.id === earlyPiazzaId &&
+          f.geometry.some(ring => insideRing(offset.map(value => value * maplibre.EXTENT), ring))) ?? false, expected)
+      }
+    }
+  }
+  const audit = earlyStyle('c1346', { grade: 'footprint' })
+  assert.ok(!audit.layers.some(layer => layer.id === earlyPiazzaPattern))
+  const reference = earlyStyle('c1346', { terrainReference: true })
+  assert.ok(!reference.layers.some(layer => layer.id === earlyPiazzaPattern))
+  assert.equal(reference.sources['early-sites'], undefined)
+  for (const [locale, material, pattern, position, swatch] of [
+    ['en', 'Paving material', 'Laying pattern', 'Position', 'Exact colour swatch'],
+    ['it', 'Materiale della pavimentazione', 'Schema di posa', 'Posizione', 'Campione cromatico esatto'],
+  ]) {
+    const card = earlyFeatureCard(earlyPiazzaId, 'c1346', 'dorigo', locale)
+    for (const [label, grade] of [[material, 'C'], [pattern, 'C'], [position, 'C'], [swatch, 'D']])
+      assert.match(card, new RegExp(`<dt>${label}</dt><dd>(?:<b>)?${grade}`))
+    assert.match(card, /https:\/\/doi.org\/10.3390\/heritage8020075/)
+    assert.match(card, /https:\/\/en.wikipedia.org\/wiki\/Piazza_San_Marco#Pavement/)
+  }
+})
+
+test('the medieval sample lies inside the open area of fig. 1 and stays clear of the Batario controls, buildings and water', () => {
+  // Fig. 1, PDF page 4 at 160 dpi. Campanile centre and 100 m scale bar match the Batario study.
+  const metresPerDegree = Math.PI * 6371008.8 / 180
+  const [lon, lat] = [12.33905, 45.43404]
+  const metresPerLongitude = metresPerDegree * Math.cos(lat * Math.PI / 180)
+  const location = ([x, y]) => [lon + (x - 799) / (1.5 * metresPerLongitude), lat + (1183 - y) / (1.5 * metresPerDegree)]
+  const openArea = [[765, 1113], [818, 1084], [826, 1152], [780, 1164], [765, 1113]].map(location)
+  const transects = [[726, 1105], [738, 1145], [746, 1170]].map(([x, y]) =>
+    [location([x - 30, y]), location([x + 30, y])])
+
+  const { sources } = earlyStyle('c1346')
+  const { geometry } = sources['early-sites'].data.features.find(f => f.properties.id === earlyPiazzaId)
+  const [interior] = geometry.coordinates
+  assert.ok(interior.every(point => insideRing(point, openArea)))
+  assert.ok(!ringsCross(interior, openArea))
+  const avoids = rings => rings.every(ring => !ringsCross(interior, ring) &&
+    ring.every(point => !insideRing(point, interior)))
+  assert.ok(avoids(transects))
+  for (const water of waterLevels) {
+    const { sources } = earlyStyle('c1346', { water })
+    const terrain = sources['early-landscape'].data.features
+    const land = terrain.find(f => f.id === 'c1346-rivoalto-south-1')
+    assert.equal(land.properties.classification, 'land', water)
+    assert.ok(interior.every(point => covers(point, land.geometry)), water)
+    assert.ok(!land.geometry.coordinates.some(ring => ringsCross(interior, ring)), water)
+    assert.ok(avoids(land.geometry.coordinates.slice(1)), water)
+    assert.ok(terrain.some(f => f.properties.zone === 'san-marco-basin' &&
+      f.properties.classification === 'channel' && covers([12.3405, 45.43325], f.geometry)), water)
+    const sites = sources['early-sites'].data.features.filter(({ properties: p }) => p.kind === 'water' || p.height > 0)
+    for (const site of sites) {
+      const polygons = site.geometry.type === 'Polygon' ? [site.geometry.coordinates] : site.geometry.coordinates
+      assert.ok(avoids(polygons.flat()), site.properties.id)
+      assert.ok(interior.every(point => !covers(point, site.geometry)), site.properties.id)
+    }
+  }
 })

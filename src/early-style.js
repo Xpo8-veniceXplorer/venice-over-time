@@ -1,5 +1,6 @@
 import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { earlyLandscape } from './early-landscape.js'
+import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModels } from './grand-canal-arcades.js'
@@ -154,7 +155,8 @@ export function earlyStyle(eraId, {
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const naturalSiteColor = ['case', hasVolume, ['get', 'wall_colour'],
     siteMarker, ['coalesce', ['get', 'surfaceColour'], 'rgba(121, 94, 80, 0.16)'],
-    ['match', ['get', 'kind'], 'water', channelColor, 'marsh', marshColor, landColor]]
+    ['match', ['get', 'kind'], 'water', channelColor, 'marsh', marshColor,
+      'surface', ['get', 'surfaceColour'], landColor]]
   const gradeProperty = grade + '_grade'
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteColor = materialOrColourGrade ? ['case', ['has', gradeProperty], gradeColor(gradeProperty), naturalSiteColor]
@@ -173,6 +175,14 @@ export function earlyStyle(eraId, {
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
     },
+  })
+  if (eraId === 'c1346' && !grade) style.layers.push({
+    id: earlyPiazzaPattern,
+    type: 'fill',
+    source: 'early-sites',
+    minzoom: 16,
+    filter: ['==', ['get', 'id'], earlyPiazzaId],
+    paint: { 'fill-pattern': earlyPiazzaPattern },
   })
   if (banks) style.layers.push({
     id: 'early-site-waterway-banks', type: 'line', source: 'early-waterway-banks',

@@ -2,6 +2,7 @@ import north from '../data/early-north.json' with { type: 'json' }
 import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
+import { earlyPiazzaPacket } from './early-piazza.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
 import { defaultChurchReading } from './state.js'
 
@@ -18,7 +19,7 @@ const timberRecord = {
   site: 'medieval-san-marco-mercatoria',
   material: 'timber',
 }
-const packets = [north, rivoalto, ducal, medieval, {
+const packets = [north, rivoalto, ducal, medieval, earlyPiazzaPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {
