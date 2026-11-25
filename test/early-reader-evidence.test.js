@@ -122,6 +122,29 @@ test('the northern 421 reader labels inapplicable roofs and keeps current notes 
   }
 })
 
+test('Sparesera distinguishes the possible warehouse, later court and schematic terrain', () => {
+  const timber = 'lio-piccolo-timber-building'
+  const court = 'lio-piccolo-brick-courtyard'
+  const bank = 'c540-lio-piccolo-bank-1'
+  for (const [eraId, expected] of [['421', [timber]], ['c540', [court]], ['c700', []], ['c840', []]]) {
+    assert.deepEqual(earlySiteFeatures(eraId).features
+      .filter(({ properties }) => properties.site === 'lio-piccolo').map(({ properties }) => properties.id), expected)
+  }
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const era540 = eras.find(era => era.id === 'c540')
+    const italian = locale === 'it'
+    const courtCard = earlyFeatureCard(court, 'c540', undefined, locale)
+    assert.match(courtCard, italian ? /possibile magazzino/ : /possible warehouse/)
+    assert.match(courtCard, italian ? /<dt>Tetto<\/dt><dd>Non applicabile/ : /<dt>Roof<\/dt><dd>Not applicable/)
+    for (const water of waterLevels) {
+      const card = earlyLandscapeCard(bank, era540, { water }, locale)
+      assert.match(card, italian ? /Dintorni del sito di Lio Piccolo/ : /Lio Piccolo site vicinity/)
+      assert.match(card, italian ? /Il poligono è schematico/ : /The terrain patch is schematic/)
+    }
+  }
+})
+
 test('northern place notes open the edition’s archaeological record and retain the report link', () => {
   const cases = [
     ['altinum', ['altinum-episcopal-church-site', 'altinum-episcopal-church', 'altinum-episcopal-spoliation']],

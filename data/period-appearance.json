@@ -12,6 +12,7 @@
     "plastered-timber": { "baseColor": "#b4a28a", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "masonry": { "baseColor": "#9b7966", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "compacted-clay": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
+    "yellow-clay-make-up": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 700 },
     "hearth-stone-brick-clay": { "baseColor": "#885140", "roughness": 0.97, "metalness": 0, "firstYear": 840 },
     "shingle": { "baseColor": "#78634e", "roughness": 0.92, "metalness": 0, "firstYear": 421 },
     "reused-roman-brick": { "baseColor": "#a1654f", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
@@ -286,8 +287,8 @@
       "title": { "en": "Cottica, Calaon et al., Lio Piccolo, Sparesera excavation (2026), pp. 193–205", "it": "Cottica, Calaon et al., Lio Piccolo, scavo a Sparesera (2026), pp. 193–205" },
       "url": "https://iris.unive.it/handle/10278/5101855",
       "note": {
-        "en": "Page 203 describes two measured wall foundations, interpreted as the bounds of an open courtyard. Page 202 documents reused brick in a separate wall from the earlier warehouse phase.",
-        "it": "A p. 203 si descrivono due fondazioni rilevate, interpretate come limiti di un cortile aperto. A p. 202 si documentano laterizi di reimpiego in un altro muro della precedente fase del magazzino."
+        "en": "Page 203 describes two measured wall foundations, interpreted as the bounds of an open courtyard. Page 202 documents reused brick in a separate wall that may have supported the cistern lining or a raised floor during the earlier timber-building phase.",
+        "it": "A p. 203 si descrivono due fondazioni rilevate, interpretate come limiti di un cortile aperto. A p. 202 si documentano laterizi di reimpiego in un altro muro che potrebbe aver sostenuto il rivestimento della cisterna o un pavimento sopraelevato nella precedente fase dell’edificio ligneo."
       },
       "scope": { "buildingId": "lio-piccolo-brick-courtyard", "eraIds": ["c540"], "fields": ["wall"] }
     },
@@ -968,14 +969,14 @@
             "c700"
           ],
           "surface": {
-            "value": "compacted-clay",
+            "value": "yellow-clay-make-up",
             "grade": "C",
             "sourceIds": [
               "torcello-scavata-surfaces"
             ],
             "note": {
-              "en": "The tint refers to clay layers beneath domestic surfaces. The transition from warehouse to houses around 700 is uncertain.",
-              "it": "La tinta rimanda agli strati di argilla sotto i piani abitativi. La transizione da magazzino ad abitazioni intorno al 700 resta incerta."
+              "en": "The illustrative tint refers to yellow clay make-up alternating with dark domestic occupation layers. The first house’s finished floor remains unknown.",
+              "it": "La tinta indicativa rimanda ai riporti di argilla gialla alternati a strati scuri di frequentazione domestica. Il piano di calpestio della prima casa resta ignoto."
             }
           }
         }
@@ -1165,8 +1166,8 @@
           "grade": "D",
           "sourceIds": ["lio-cottica-2026"],
           "note": {
-            "en": "The published measurements identify the courtyard foundations. The reused-brick wall described in the report belongs to the earlier warehouse phase.",
-            "it": "Le misure pubblicate riguardano le fondazioni del cortile. Il muro in laterizi di reimpiego descritto nella relazione appartiene alla precedente fase del magazzino."
+            "en": "The measurements refer to the courtyard foundations, whose material is unknown. The separate reused-brick wall belongs to the earlier phase of the timber building interpreted as a possible warehouse.",
+            "it": "Le misure si riferiscono alle fondazioni del cortile, di materiale ignoto. Il muro in laterizi di reimpiego appartiene alla fase precedente, quella dell’edificio ligneo interpretato come possibile magazzino."
           }
         },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["lio-cottica-2026"] }

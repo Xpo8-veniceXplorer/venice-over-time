@@ -97,12 +97,18 @@
     "calaon-2019": {
       "title": "Calaon, Cipolato, Bergamo and Paiano, Torcello tra Tardoantico e Medioevo (2019), pp. 55–59",
       "url": "https://iris.unive.it/handle/10278/3725838",
-      "rights": "Antiga Edizioni. Excavation findings cited. The illustrated excavation plan was consulted for context."
+      "rights": {
+        "en": "Antiga Edizioni. The photo-plan of the 2018 excavation (p. 57) shows warehouses cut by early medieval houses. It provides context for the sequence. Ties to individual cuts in the 2012–2013 Area 5000 excavation remain unverified.",
+        "it": "Antiga Edizioni. Il fotopiano dello scavo del 2018 (p. 57) mostra i magazzini tagliati dalle case altomedievali e illustra la successione delle fasi. Resta da verificare la corrispondenza con i singoli tagli dello scavo 2012–2013 nell’Area 5000."
+      }
     },
     "torcello-scavata-area-5000": {
-      "title": "Torcello Scavata. Patrimonio Condiviso 2 (2014), §§ 2.3.2.3–5, pp. 56–60",
+      "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 56–60, figs. 2–3 and 6–9",
       "url": "https://iris.unive.it/handle/10278/43962",
-      "rights": "Regione Veneto excavation report. Used for observed dimensions and stratigraphic phasing."
+      "rights": {
+        "en": "Regione Veneto excavation report. Cited for recorded dimensions, the post cuts and the alternation of clay make-up and domestic deposits.",
+        "it": "Relazione di scavo della Regione Veneto. Citata per le misure rilevate, i tagli delle buche di palo e l’alternanza di riporti d’argilla e depositi di frequentazione domestica."
+      }
     },
     "torcello-classe-warehouse-comparison": {
       "title": "Calaon, Torcello Scavata 2 (2014), § 4.1, pp. 214–215 and fig. 2.2, p. 221",
@@ -149,9 +155,12 @@
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "lio-cottica-2026": {
-      "title": "Cottica, Calaon et al., Lio Piccolo – località Sparesera: una villa romana sul litorale altinate (2026), pp. 193–205",
+      "title": "Cottica, Calaon et al., Lio Piccolo – località Sparesera: una villa romana sul litorale altinate (2026), § 3, pp. 199–204, figs. 2–3",
       "url": "https://iris.unive.it/handle/10278/5101855",
-      "rights": "Antichità Altoadriatiche 98. Excavated dimensions, relative orientation and phase interpretations cited."
+      "rights": {
+        "en": "Antichità Altoadriatiche 98. Cited for the excavated dimensions, relative alignment and interpretation of the phases.",
+        "it": "Antichità Altoadriatiche 98. Citato per le misure di scavo, l’orientamento relativo e l’interpretazione delle fasi."
+      }
     },
     "lio-excavation-2022": {
       "title": "Ca’ Foscari, 2022 excavation at Lio Piccolo",
@@ -245,11 +254,27 @@
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "torcello-scavata-quay": {
-      "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 55–60",
+      "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 56–60, figs. 2, 6–7",
       "url": "https://iris.unive.it/handle/10278/43962",
       "rights": {
         "en": "Excavation report cited for the stone quay, reused brick and clay, and relative phase order.",
         "it": "Relazione di scavo citata per il molo in pietra, i laterizi di reimpiego, l’argilla e la successione delle fasi."
+      }
+    },
+    "torcello-warehouse-stripping": {
+      "title": "Trombin, Torcello Scavata 2 (2014), § 3.1, pp. 151–152",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-a21f-7180-e053-3705fe0a3322/Cap%203%264%20from%20Torcello%20scavata.%20Patrimonio%20Condiviso_2_Calaon_Biscontin_Zendri_reduced%20208_393-2.pdf",
+      "rights": {
+        "en": "Study of the reused inscribed brick and wall 5119. It places the wall’s stripping between the seventh and eighth centuries.",
+        "it": "Studio del laterizio iscritto di reimpiego e del muro 5119. Colloca la rasatura del muro tra il VII e l’VIII secolo."
+      }
+    },
+    "torcello-warehouse-use-deposit": {
+      "title": "Malaguti, Torcello Scavata 2 (2014), § 3.2.3, pp. 170–171",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-a21f-7180-e053-3705fe0a3322/Cap%203%264%20from%20Torcello%20scavata.%20Patrimonio%20Condiviso_2_Calaon_Biscontin_Zendri_reduced%20208_393-2.pdf",
+      "rights": {
+        "en": "The pottery study provisionally dates use deposit US 5155 to the second half of the seventh century.",
+        "it": "Lo studio delle ceramiche data in via preliminare il deposito d’uso US 5155 alla seconda metà del VII secolo."
       }
     },
     "torcello-scavata-church-sequence": {
@@ -1018,8 +1043,8 @@
           "it": "Torcello · Testimonianze del molo precedente"
         },
         "note": {
-          "en": "Area 5000 excavations found a quay built of reused marly limestone on imported compact clay. Deposits from the later warehouse with reused-brick foundations run into the second half of the seventh century. The small grey marker gives an approximate find location. The quay’s full course and its condition around 700 remain unresolved.",
-          "it": "Nell’Area 5000 gli scavi hanno individuato un molo in calcare marnoso di reimpiego su argilla compatta di riporto. I depositi d’uso del successivo magazzino, con fondazioni in laterizi di reimpiego, arrivano alla seconda metà del VII secolo. Il piccolo simbolo grigio indica l’area approssimativa dei rinvenimenti. Restano incerti l’intero tracciato del molo e il suo stato intorno al 700."
+          "en": "Area 5000 exposed part of an earlier quay in reused marly limestone over 30–40 cm of imported compact clay. The later warehouse’s use deposit US 5155 dates provisionally to the second half of the seventh century. The study of wall 5119 places its stripping between the seventh and eighth centuries. The octagonal symbol marks the approximate find area. The quay’s course, use and exposure around 700 remain uncertain.",
+          "it": "Nell’Area 5000 è stato rinvenuto un tratto di un molo precedente in calcare marnoso di reimpiego, posato su 30–40 cm di argilla compatta di riporto. Il deposito d’uso US 5155 del magazzino successivo è datato in via preliminare alla seconda metà del VII secolo. Lo studio del muro 5119 ne colloca la rasatura tra il VII e l’VIII secolo. Il simbolo ottagonale indica la zona approssimativa dei rinvenimenti. Tracciato, uso e visibilità del molo intorno al 700 restano incerti."
         },
         "grades": {
           "position": "C",
@@ -1031,6 +1056,8 @@
         },
         "sourceIds": [
           "torcello-scavata-quay",
+          "torcello-warehouse-use-deposit",
+          "torcello-warehouse-stripping",
           "calaon-2019",
           "osm-torcello"
         ],
@@ -1167,8 +1194,8 @@
           "it": "Torcello · Testimonianze delle prime abitazioni lignee"
         },
         "note": {
-          "en": "Postholes cut the stripped warehouse remains. Bricks from the warehouse were reused as wedges for timber posts. Yellow clay layers lay beneath domestic surfaces. The transition may still have been under way around 700. The small clay-coloured marker gives the approximate location of this sequence. The early house’s full plan, wall finish and roof remain unresolved.",
-          "it": "Le buche di palo tagliano i resti del magazzino spogliato. Alcuni laterizi del magazzino furono riutilizzati come zeppe per i pali lignei. Strati di argilla gialla si trovavano sotto i piani d’uso domestici. Intorno al 700 il passaggio poteva essere ancora in corso. Il piccolo simbolo color argilla indica la posizione approssimativa della sequenza. Pianta completa, finitura delle pareti e copertura della prima casa restano incerte."
+          "en": "Postholes cut the stripped warehouse remains, and reused bricks wedged the timber posts. Yellow clay make-up alternated with dark domestic occupation layers. The rectangular symbol locates the sequence approximately. The first house’s occupation around 700, outline, finished floor, wall finish and roof remain uncertain.",
+          "it": "Le buche per i pali lignei tagliano i resti del magazzino spogliato. Laterizi di reimpiego servivano da zeppe per i pali. Riporti di argilla gialla si alternavano a strati scuri di frequentazione domestica. Il simbolo rettangolare indica la posizione approssimativa della sequenza. Restano incerti l’uso della prima casa intorno al 700, il suo perimetro, il piano di calpestio, la finitura delle pareti e la copertura."
         },
         "grades": {
           "position": "C",
@@ -1564,8 +1591,8 @@
           "it": "Lio Piccolo · Fondazione lignea a Sparesera"
         },
         "note": {
-          "en": "A short strip marks the approximate location of seven oak posts in the productive wing, where clay fill had raised the ground in a coastal wetland. The building was repaired in the fourth century and the excavators place this phase into the fifth century. The full plan, shoreline and ground elevation around 421 remain uncertain. The surrounding colours show the regional water scenarios.",
-          "it": "Un breve tratto indica la posizione approssimativa di sette pali di quercia nel settore produttivo, dove riporti d’argilla avevano rialzato il terreno in una zona umida costiera. L’edificio fu riparato nel IV secolo e secondo gli archeologi questa fase proseguì nel V. La pianta complessiva, la linea di riva e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali."
+          "en": "A short strip marks the approximate location of seven oak posts in the productive wing, where clay fill had raised the ground in a coastal wetland. The building was repaired in the fourth century and the excavators place this phase into the fifth century. The heavy foundations suggest a warehouse. Its contents are unknown. The full plan, shoreline and ground elevation around 421 remain uncertain. The surrounding colours show the regional water scenarios.",
+          "it": "Un breve tratto indica la posizione approssimativa di sette pali di quercia nel settore produttivo, dove riporti d’argilla avevano rialzato il terreno in una zona umida costiera. L’edificio fu riparato nel IV secolo e secondo gli archeologi questa fase proseguì nel V. Le robuste fondazioni suggeriscono la funzione di magazzino. Resta ignoto che cosa vi si conservasse. La pianta complessiva, la linea di riva e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali."
         },
         "grades": {
           "position": "C",
@@ -1620,14 +1647,14 @@
           "it": "Lio Piccolo · Fondazioni dei muri del cortile"
         },
         "note": {
-          "en": "Two parallel walls measured 8.2 and 12.8 m, roughly 12 m apart. The excavators interpret them as part of an open courtyard after the timber warehouse was removed. The relative turn is schematic. The material of these two walls and their condition around 540 remain uncertain.",
-          "it": "Due muri paralleli misuravano 8,2 e 12,8 m ed erano distanti circa 12 m. Gli scavatori li interpretano come parte di un cortile aperto dopo lo smantellamento del magazzino ligneo. Il cambio di orientamento è schematico. Restano incerti il materiale dei due muri e il loro stato intorno al 540."
+          "en": "Two parallel walls measured 8.2 and 12.8 m, roughly 12 m apart. The excavators interpret them as part of an open courtyard built after the dismantling of a timber building identified as a possible warehouse. The change in alignment is schematic. The surrounding terrain illustrates regional water scenarios. The courtyard’s full extent, wall material and condition around 540 remain uncertain.",
+          "it": "Due muri paralleli misuravano 8,2 e 12,8 m ed erano distanti circa 12 m. Secondo gli archeologi, facevano parte di un cortile aperto realizzato dopo lo smantellamento di un edificio ligneo interpretato come possibile magazzino. Il cambio di orientamento è schematico. Il terreno circostante illustra gli scenari idrici regionali. Restano incerti l’estensione complessiva del cortile, il materiale dei muri e il loro stato intorno al 540."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
