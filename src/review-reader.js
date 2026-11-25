@@ -281,6 +281,53 @@ function bragoraFrontageSection(locale) {
     <ul>${sourceLink(bragoraAutochrome, locale)}</ul></details>`
 }
 
+const barbarigoEdition = evidenceEditionIds.indexOf('1913')
+const barbarigoAutochromeCredit = 'Archives de la Planète, Département des Hauts-de-Seine, Musée départemental Albert-Kahn · CC0'
+const barbarigoSources = [
+  {
+    title: {
+      en: 'Auguste Léon · October 1912 · A 4 020 S (IF56347)',
+      it: 'Auguste Léon · ottobre 1912 · A 4 020 S (IF56347)',
+    },
+    url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/un-palais/617a7a43cf8b8968b337e72a',
+    rights: { en: barbarigoAutochromeCredit, it: barbarigoAutochromeCredit },
+  },
+  {
+    title: {
+      en: 'A 71 252 XS (IF59412) · second record of the same exposure',
+      it: 'A 71 252 XS (IF59412) · seconda scheda della stessa ripresa',
+    },
+    url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/un-palais/617a7a43cf8b8968b337f6e3',
+    rights: { en: barbarigoAutochromeCredit, it: barbarigoAutochromeCredit },
+  },
+  {
+    title: {
+      en: 'Didier Descouens · 11 May 2015 · comparison of the Rio di San Polo façade',
+      it: 'Didier Descouens · 11 maggio 2015 · confronto del prospetto sul Rio di San Polo',
+    },
+    url: 'https://commons.wikimedia.org/wiki/File:Palazzo_Barbarigo_della_Terrazza_(Venice)_rio_san_Polo.jpg',
+    rights: { en: 'Wikimedia Commons', it: 'Wikimedia Commons' },
+  },
+]
+
+function barbarigoFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Palazzo Barbarigo della Terrazza sul Rio di San Polo' : 'Palazzo Barbarigo della Terrazza on the Rio di San Polo'
+  const scope = it
+    ? 'L’autocromia di Auguste Léon dell’ottobre 1912 mostra la parte bassa del prospetto principale, guardando lungo il rio verso l’interno. La lastra offre un confronto per l’edizione del 1913. L’atlante rappresenta un isolato più esteso, con un muro di altezza convenzionale pari a 5 m.'
+    : 'Auguste Léon’s October 1912 autochrome shows the lower main façade looking inland along the rio. The plate provides a comparison for the 1913 edition. The atlas uses a larger block with a schematic 5 m wall.'
+  const observation = it
+    ? 'Nei tratti visibili si vedono il portale ad arco sull’acqua, le aperture ovali ai lati, il balcone su mensole, le cornici chiare, la finitura grigio-bruna smorzata e le grate scure.'
+    : 'The visible details include the arched water portal, flanking oval openings, bracketed balcony, pale trim, muted grey-brown wall finish and dark grilles.'
+  const limits = it
+    ? 'Restano da verificare le tinte esatte, la composizione dei materiali, l’altezza e l’aspetto nel 1913. La parte alta del prospetto, la copertura e l’ala sul Canal Grande sono fuori campo.'
+    : 'Exact colours, material composition, height and appearance in 1913 remain unresolved. The upper façade, the roof and the Grand Canal wing are outside the frame.'
+  return `<details data-barbarigo-1913-evidence><summary>${h(title)}</summary>
+    <p>${h(scope)}</p><p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
+    <ul>${barbarigoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
 const roofComparisonSource = {
   title: { en: 'MASE / Blom CGR colour orthophoto · 2000 series', it: 'Ortofoto a colori MASE / Blom CGR · serie 2000' },
   url: 'https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550',
@@ -529,6 +576,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
   }
+  if (eraId === '1913' && featureId === 'ordinary-building' && properties.building_id === 'osm-19269730-b2739173ca103e06' &&
+      properties.tier === 'wall' && properties.base === 0 &&
+      properties.first <= barbarigoEdition && properties.last >= barbarigoEdition) appearance += barbarigoFrontageSection(locale)
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.building_id === 'osm-20804300-53dc9ee65759e2ef') {
     appearance += ramoQuintoFrontageSection(locale)
