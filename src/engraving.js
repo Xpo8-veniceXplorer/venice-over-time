@@ -78,7 +78,8 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
   const material = mesh.material
   if (gradeFor) {
     material.vertexColors = false
-    material.color.set(gradeColors[gradeFor(id, material.name.replace('landmark-', ''))])
+    const grade = gradeFor(id, material.name.replace('landmark-', ''))
+    material.color.set(grade === 'N' ? '#dedcd4' : gradeColors[grade])
     return
   }
   landmarkFinish(material, eraId, id)
