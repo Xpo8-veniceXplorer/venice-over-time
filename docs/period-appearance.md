@@ -6,7 +6,7 @@ The 3D atlas shows each date in its own materials and colours, from reed and tim
 
 | Material | What it is | Earliest supported use in the atlas | Source |
 | --- | --- | --- | --- |
-| Timber, wattle and daub | Posts, beams and woven withies, often plastered with clay or lime | 421 onward. Cassiodorus describes wattle-built ground in 537–538. Timber houses with plastered walls and clay floors are excavated at Torcello and Ca' Vendramin. | [c. 700 and c. 840](early-700-840.md) · [421 and c. 540](early-421-540.md) |
+| Timber, wattle and daub | Posts, beams and woven withies, often plastered with clay or lime | 421 onward. Cassiodorus describes wattle-built ground in 537–538. Torcello has evidence of plastered walls and clay floors. At Ca' Vendramin, Gelichi reports horizontal timbers and built hearths. Floor material and wall finish remain unresolved there. | [c. 700 and c. 840](early-700-840.md) · [421 and c. 540](early-421-540.md) |
 | Reed thatch and shingle | Roofs of straw, reed or wooden shingles | No roof has been excavated. Calaon's reconstruction drawings show thatch. Straw and shingle roofs fed the fires of 1106–1167. San Salvador's dome was tiled only in 1365, *cum primo esset cooperta palleis*. | [c. 700 and c. 840](early-700-840.md) · [c. 1200 and c. 1346](early-1200-1346.md) |
 | Reused Roman brick | Bricks and stone stripped from Altinum and other mainland sites | Torcello's port warehouses (6th–7th centuries) and the Lio Piccolo rebuild (5th–6th century) | [421 and c. 540](early-421-540.md) |
 | *Altinella* brick | Small brick of about 18 × 9 × 4.5 cm | Dominant until the end of the 13th century | [c. 1200 and c. 1346](early-1200-1346.md) |
