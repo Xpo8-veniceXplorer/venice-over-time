@@ -19,6 +19,7 @@ import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
+import { clockTower1500 } from './landmark-clock-tower.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 
@@ -39,6 +40,25 @@ const ordinaryNotes = [
 
 const gambaraWallId = 'osm-19269730-c4878cc25064f2d5'
 const feniceStageHouseId = 'osm-813451654'
+
+const clockOutline = addReference('san-marco-clock-core-osm', 'OpenStreetMap · way 812556579 v3',
+  'OpenStreetMap contributors', 'https://www.openstreetmap.org/way/812556579/history/3', {
+    rights: bi('ODbL 1.0', 'ODbL 1.0'),
+  })
+const clockFaces = addReference('san-marco-muve-clock-faces', 'Clock Tower · Clock faces',
+  'Fondazione Musei Civici di Venezia', 'https://torreorologio.visitmuve.it/en/il-museo/building-and-history/first-floor-2/', {
+    title: bi('Clock Tower · Clock faces', 'Torre dell’Orologio · Quadranti'),
+    acquisition: 'inspected',
+    limits: bi('MUVE describes the surviving enamelled dial and the more complex late fifteenth-century original.',
+      'MUVE descrive il quadrante smaltato attuale e il più complesso originale di fine Quattrocento.'),
+  })
+const clockStrikers = addReference('san-marco-muve-clock-strikers', 'Clock Tower · The Moors and the bell',
+  'Fondazione Musei Civici di Venezia', 'https://torreorologio.visitmuve.it/en/il-museo/percorsi-e-collezioni/the-moors-and-the-bell/', {
+    title: bi('Clock Tower · The Moors and the bell', 'Torre dell’Orologio · I Mori e la campana'),
+    acquisition: 'inspected',
+    limits: bi('The two bronze strikers and bell were cast in 1497 and raised in the nineteenth century.',
+      'I due battitori in bronzo e la campana furono fusi nel 1497 e rialzati nell’Ottocento.'),
+  })
 
 const todayReviewedWalls = {
   'san-polo': [sanPoloRoof.buildingId],
@@ -252,6 +272,30 @@ export function featureEvidence(eraId, id) {
     record.attributes.roof = { grade: sanLorenzoDeck.grade, sourceIds: views, note: sanLorenzoDeck.note }
     record.attributes.appearance = { grade: 'C', sourceIds: views, note: materials.note }
     record.attributes.date = { grade: 'B', sourceIds: views, note: form.note }
+    return record
+  }
+  if (eraId === '1500' && id === clockTower1500.id) {
+    const history = 'san-marco-muve-clock-phases'
+    const depiction = ['1500', history]
+    const record = entry(id, 'san-marco', 'present', bi('Clock Tower, central body', 'Torre dell’Orologio, corpo centrale'),
+      'CCCCBB', [clockOutline, ...depiction, clockFaces, clockStrikers], bi(
+        'Marin Sanudo records the unveiling on 1 February 1499. The 1500 woodcut shows the central tower with a dial above the Merceria arch. The side wings followed decisions in 1500 and 1503.',
+        'Marin Sanudo registra l’inaugurazione il 1º febbraio 1499. La xilografia del 1500 mostra il corpo centrale con il quadrante sopra l’arco delle Mercerie. Le ali laterali seguirono le delibere del 1500 e del 1503.'), [])
+    const placement = bi('The present central outline orients the model. MUVE gives the rectangular base as about 9 × 6 m. The historic wall lines and passage width are approximate.',
+      'La sagoma odierna del corpo centrale orienta il modello. MUVE indica una base rettangolare di circa 9 × 6 m. Le linee dei muri storici e la larghezza del passaggio sono indicative.')
+    for (const attribute of ['position', 'footprint']) {
+      record.attributes[attribute] = { grade: 'C', sourceIds: [clockOutline, ...depiction], note: placement }
+    }
+    record.attributes.height = { grade: 'C', sourceIds: [clockOutline, ...depiction], note: bi(
+      'The overall 24 m height and the individual tier levels are schematic.',
+      'L’altezza complessiva di 24 m e le quote dei singoli ordini sono schematiche.') }
+    record.attributes.roof = { grade: 'C', sourceIds: [history, clockStrikers], note: bi(
+      'MUVE describes a terrace with a bell and two bronze strikers. The model approximates the parapet and their original levels, before the nineteenth-century raising.',
+      'MUVE descrive una terrazza con una campana e due battitori in bronzo. Il modello approssima il parapetto e le quote originarie, anteriori al rialzo ottocentesco.') }
+    record.attributes.appearance = { grade: 'B', sourceIds: [...depiction, clockFaces, clockStrikers], note: bi(
+      'An open arch and a schematic astronomical dial face the Piazza. The dial colours are indicative, and the original arrangement of planetary rings is unresolved.',
+      'Un arco passante e un quadrante astronomico schematico si affacciano sulla piazza. I colori del quadrante sono indicativi e la disposizione originaria degli anelli planetari resta da verificare.') }
+    record.attributes.date.sourceIds = [history, clockStrikers, '1500']
     return record
   }
   if (eraId === '1500' && id === procuratie1500Id) {
