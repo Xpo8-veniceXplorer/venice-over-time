@@ -7,6 +7,7 @@ import { carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846.j
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
+import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
@@ -121,7 +122,8 @@ function sourceLinks(ids, locale, eraId = '', area = undefined) {
 }
 
 function sourceLink(source, locale) {
-  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+  const credit = source.rights?.[locale] ?? source.credit
+  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''}</li>`
 }
 
 const dorsoduroTodayAuditPath = '/reviews/district-audits/dorsoduro-today.json'
@@ -816,6 +818,21 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <h3>${h(t.sources)}</h3>
       <ul>${sourceLink({ ...garden.history, url: garden.historyUrl[locale] }, locale)}${sourceLink(garden.photoplan, locale)}</ul>
       <p><a href="${h(releasePath('/reviews/building-draws.json'))}" download>${h(t.draws)}</a></p>`
+  }
+  if (eraId === sanPolo1913Audit.edition) {
+    const index = sanPolo1913Audit.ordinary.findIndex(row => row.id === sampleId && row.title)
+    if (index >= 0) {
+      const { title, note, grades, sourceIds } = sanPolo1913Audit.ordinary[index]
+      const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+      const auditLink = releasePath('/reviews/district-audits/san-polo-1913.json')
+      return `<h3>${h(title[locale])}</h3>
+        <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${index + 1}</p>
+        <p>${h(note[locale])}</p>
+        <dl class="attribute-grades">${evidenceAttributes.map((attr, i) =>
+          `<div><dt>${h(t.attrs[i])}</dt><dd>${h(grades[attr])} · ${h(t.grades[['A', 'B', 'C', 'D'].indexOf(grades[attr])])}</dd></div>`).join('')}</dl>
+        <h3>${h(t.sources)}</h3><ul>${sourceIds.map(id => sourceLink(sanPolo1913Audit.sources[id], locale)).join('')}</ul>
+        <p><a href="${h(auditLink)}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>`
+    }
   }
   const disposition = dorsoduro1846Disposition(eraId, sampleId)
   if (disposition) {

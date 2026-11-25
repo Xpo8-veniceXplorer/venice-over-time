@@ -13,7 +13,7 @@ import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { reviewPanel, traceCard } from '../src/review-reader.js'
+import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
 import { santaLucia1913Locator } from '../src/santa-lucia-frontage-evidence.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings } from '../src/state.js'
@@ -177,7 +177,7 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
         recordedAttributes: fixed.length * attributes.length, grades,
       })
       assert.ok(audit.corrections.length && audit.corrections.every(note => note.en && note.it))
-      audits.set(areaId, { path: url.pathname, note: audit.note })
+      audits.set(areaId, { path: url.pathname, note: audit.note, audit })
     }
   }
   return audits
@@ -410,6 +410,26 @@ async function checkDownloads(origin, prefix) {
           assert.ok(sampleChooser?.includes(`href="${path}" download>${label} · ${name}</a>`))
           assert.ok(!reviewPanel(editionsById.get('1846'), places[0], places, '', locale).includes(path))
         }
+      }
+      const { path: sanPoloPath, audit: sanPolo } = fixedPacketAudits.get('san-polo')
+      for (const draw of [4, 9, 13, 22]) {
+        const row = sanPolo.ordinary[draw - 1]
+        const properties = { building_id: row.id, tier: 'wall' }
+        const card = featureCard('1913', 'ordinary-building', locale, properties)
+        assert.ok(card.includes(h(row.title[locale])))
+        assert.ok(card.includes(h(row.note[locale])))
+        assert.ok(card.includes(locale === 'it' ? '25 maggio 1982' : '25 May 1982'))
+        assert.ok(card.includes(locale === 'it' ? '28 giugno 1982' : '28 June 1982'))
+        assert.ok(card.includes(` / ${locale === 'it' ? 'Estrazione n.' : 'Draw'} ${draw}</p>`))
+        assert.ok(card.includes(`href="${sanPoloPath}" download`))
+        assert.equal((card.match(/<dd>D · /g) ?? []).length, 6)
+        for (const id of row.sourceIds) {
+          const { title, url } = sanPolo.sources[id]
+          assert.ok(card.includes(`href="${h(url)}"`))
+          assert.ok(card.includes(h(title[locale])))
+        }
+        const otherEdition = featureCard('c1886', 'ordinary-building', locale, properties)
+        assert.ok(!otherEdition.includes(h(row.note[locale])))
       }
       for (const eraId of ['1846', '1913', 'today']) {
         assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)

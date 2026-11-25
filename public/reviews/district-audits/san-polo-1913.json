@@ -166,14 +166,23 @@
         "appearance": "D",
         "date": "D"
       },
+      "title": {
+        "en": "Calle de Mezo / Calle del Campazzo",
+        "it": "Calle de Mezo e Calle del Campazzo"
+      },
       "note": {
-        "en": "Calle de Mezo / Calle del Campazzo. Parcel 11725 was an uncultivated vegetable garden. The position falls inside the 1913 dotted open-ground symbol. Hold the building date and check the first cadastral infill before retaining this extrusion.",
-        "it": "Calle de Mezo e Calle del Campazzo. La particella 11725 era un orto incolto. Il punto cade nel simbolo tratteggiato di terreno aperto nella guida. Cercare la prima rettifica che documenti l’inserimento del volume."
+        "en": "Most of the proxy overlies the 1808 garden 11725. Austrian sheet I shows open lot 1611 and a separate built strip toward the canal. Both guidebook plates place the site in the stippled garden, favoring an open garden-side area in 1913. The aerial photograph of 25 May 1982 shows the principal angled Campazzo roof group, and the 28 June 1982 frame also shows its return and the adjoining roof run. The May image establishes roof presence by that date. The construction date for the 1913 edition remains D. A dated cadastral revision or as-built plan for lots 1611 and 1619 and the 1621–1622 edge is needed to date the garden-side infill. The small structure and individual walls need separate evidence.",
+        "it": "Gran parte della sagoma moderna ricade nell’ortaglia 11725 del 1808. Il foglio austriaco I mostra la particella 1611 aperta e una fascia edificata distinta verso il rio. Entrambe le piante delle guide collocano il sito nell’ortaglia punteggiata, a sostegno della lettura di quest’area come terreno aperto nel 1913. La fotografia aerea del 25 maggio 1982 mostra il gruppo principale di tetti del Campazzo, disposto ad angolo. Nel fotogramma del 28 giugno 1982 si vedono anche il risvolto e la fila di tetti adiacente. La foto di maggio attesta che a quella data i tetti erano già presenti. La datazione della costruzione per l’edizione del 1913 resta D. Per datare l’edificazione verso l’ortaglia serve una rettifica catastale datata o una pianta dello stato realizzato per le particelle 1611 e 1619 e il margine 1621–1622. Il piccolo corpo e i singoli muri richiedono riscontri separati."
       },
       "sourceIds": [
         "baedeker-plan",
         "cadastre-1808",
-        "atlas-modern-massing"
+        "atlas-modern-massing",
+        "wagner-debes-c1886",
+        "austrian-sheet-i",
+        "iuav-1982-35-398-record",
+        "iuav-1982-35-398",
+        "iuav-1982-35-460"
       ],
       "anchor": [
         12.323639,
@@ -342,14 +351,25 @@
         "appearance": "D",
         "date": "D"
       },
+      "title": {
+        "en": "Calle drio l’Archivio",
+        "it": "Calle drio l’Archivio"
+      },
       "note": {
-        "en": "Calle drio l’Archivio. The anchor falls in 1808 kitchen-garden parcel 11703. The Baedeker pick is near dotted open ground and the San Giovanni Evangelista label. Locate a dated infill or service-range outline before assigning continuity to the composite wall.",
-        "it": "Calle drio l’Archivio. Il punto cade nell’orto 11703 del 1808, presso il simbolo di terreno aperto e la scritta di San Giovanni Evangelista nella guida. Cercare una sagoma datata del corpo di servizio o del riempimento."
+        "en": "The anchor lies in the 1808 garden 11703, and 52.61% of the full proxy overlaps ground mapped as built in 1808. Austrian sheets I and II distinguish the open lot 1612 under the wider western end from the built strip at the eastern end. The guidebook plates are ambiguous at the garden edge and San Giovanni Evangelista lettering. The aerial photograph of 25 May 1982 shows the long roof beside a tree-filled strip and its wider western end. The 28 June 1982 frames show the same arrangement. The May image establishes roof presence by that date. The construction date of the joined wing remains D for 1913. A dated ground-floor or service-range plan spanning the sheet join is needed to date the westward extension and establish which earlier walls survive.",
+        "it": "Il punto ricade nell’orto 11703 del 1808 e il 52,61% dell’intera sagoma moderna coincide con suolo già cartografato come edificato nel 1808. I fogli austriaci I e II distinguono la particella aperta 1612 sotto l’estremità occidentale più larga dalla fascia edificata a est. Le piante delle guide sono ambigue al margine dell’orto e presso la scritta di San Giovanni Evangelista. La fotografia aerea del 25 maggio 1982 mostra il tetto lungo accanto a una fascia alberata e la sua estremità occidentale più larga. I fotogrammi del 28 giugno 1982 mostrano la stessa configurazione. La foto di maggio attesta che a quella data il tetto era già presente. La datazione della costruzione del corpo unitario resta D per il 1913. Serve una pianta datata del piano terra o dei locali di servizio che copra la giunzione dei fogli, per datare l’ampliamento a ovest e accertare quali muri precedenti siano conservati."
       },
       "sourceIds": [
         "baedeker-plan",
         "cadastre-1808",
-        "atlas-modern-massing"
+        "atlas-modern-massing",
+        "wagner-debes-c1886",
+        "austrian-sheet-i",
+        "austrian-sheet-ii",
+        "iuav-1982-35-398-record",
+        "iuav-1982-35-398",
+        "iuav-1982-35-460",
+        "iuav-1982-35-458"
       ],
       "anchor": [
         12.325083,
@@ -485,14 +505,23 @@
         "appearance": "D",
         "date": "D"
       },
+      "title": {
+        "en": "Fondamenta de le Sechere / Rio delle Muneghete",
+        "it": "Fondamenta de le Sechere e Rio delle Muneghete"
+      },
       "note": {
-        "en": "Fondamenta de le Sechere / Rio delle Muneghete. The whole sampled outline falls in pre-existing garden parcel 11725. The 1913 pick lies at the hatching/bank transition. Hold the modern apartment volume until the infill phase is dated.",
-        "it": "Fondamenta de le Sechere e Rio delle Muneghete. Tutta la sagoma campionata ricade nell’orto 11725. Il punto nella guida cade al margine fra tratteggio e riva. Datare l’inserimento del volume moderno."
+        "en": "The full proxy lies in the 1808 garden 11725. Austrian sheet I shows open lot 1611 at the bank, north of the built range at 1622. On the guidebook plates, placement uncertainty at the transition between bank, stipple and hatching is about the width of the modern roof. The aerial photographs of 25 May and 28 June 1982 show a separate compact roof at the bend, north of the older cross-range. The May image establishes roof presence by that date. The construction date for the 1913 edition remains D. A dated construction or cadastral plan must distinguish the bank-side footprint from lot 1622 and establish the quay line.",
+        "it": "L’intera sagoma moderna ricade nell’ortaglia 11725 del 1808. Il foglio austriaco I mostra la particella aperta 1611 lungo la riva, a nord del corpo edificato sulla 1622. Nelle piante delle guide l’incertezza di posizionamento nel passaggio fra riva, punteggiatura e tratteggio è circa pari alla larghezza del tetto moderno. Le fotografie aeree del 25 maggio e del 28 giugno 1982 mostrano un piccolo tetto isolato alla curva, a nord del corpo trasversale più antico. La foto di maggio attesta che a quella data il tetto era già presente. La datazione della costruzione per l’edizione del 1913 resta D. Serve una pianta edilizia o catastale datata che distingua la sagoma lungo il rio dalla particella 1622 e precisi il tracciato della riva."
       },
       "sourceIds": [
         "baedeker-plan",
         "cadastre-1808",
-        "atlas-modern-massing"
+        "atlas-modern-massing",
+        "wagner-debes-c1886",
+        "austrian-sheet-i",
+        "iuav-1982-35-398-record",
+        "iuav-1982-35-398",
+        "iuav-1982-35-460"
       ],
       "anchor": [
         12.323324,
@@ -804,14 +833,24 @@
         "appearance": "D",
         "date": "D"
       },
+      "title": {
+        "en": "Calle del Pistor",
+        "it": "Calle del Pistor"
+      },
       "note": {
-        "en": "Calle del Pistor. The anchor falls in the geometry of 1808 courtyard 10688, whose register includes house and shop uses. The map lettering obscures this small modern volume. A courtyard entry cannot date the present infill.",
-        "it": "Calle del Pistor. Il punto cade nella corte 10688, il cui registro comprende casa e bottega. Le scritte nella pianta coprono il volume. Datare l’inserimento con una fonte più precisa."
+        "en": "The 1808 survey distinguishes courtyard 10688 from the house and shop on the same parcel, the Calle del Pistor passage and the range opposite. Austrian sheet II shows a recess at lot 1471 opening toward the calle across from built lot 1470. Hatching and lettering in the guidebook plates leave the small opening unreadable. The aerial photographs of 25 May and 28 June 1982 show a dark recess beside adjoining roofs. The extent of any covering, whether the passage continued beneath a covering, and whether there was a continuous ground-floor wall remain unresolved. The 1913 construction date remains D. A dated cadastral revision or ground-floor plan is needed to distinguish the courtyard, roof projection and public passage.",
+        "it": "Il rilievo del 1808 distingue la corte 10688 dalla casa con bottega sulla stessa particella, dal passaggio di Calle del Pistor e dal corpo di fronte. Il foglio austriaco II mostra una rientranza sulla particella 1471 aperta verso la calle, di fronte alla particella edificata 1470. Il tratteggio e le scritte delle guide rendono il piccolo varco illeggibile. Le fotografie aeree del 25 maggio e del 28 giugno 1982 mostrano una rientranza scura accanto ai tetti contigui. Restano da accertare l’estensione di un’eventuale copertura, l’eventuale continuità del passaggio sotto una copertura e la presenza di un muro continuo al piano terra. La datazione della costruzione al 1913 resta D. Serve una rettifica catastale o una pianta del piano terra datata che distingua la corte, la proiezione del tetto e il passaggio pubblico."
       },
       "sourceIds": [
         "baedeker-plan",
         "cadastre-1808",
-        "atlas-modern-massing"
+        "atlas-modern-massing",
+        "wagner-debes-c1886",
+        "austrian-sheet-ii",
+        "iuav-1982-35-398-record",
+        "iuav-1982-35-398",
+        "iuav-1982-35-458-record",
+        "iuav-1982-35-458"
       ],
       "anchor": [
         12.32859,
@@ -1322,8 +1361,8 @@
   ],
   "corrections": [
     {
-      "en": "Date the garden and court infill at draws 4, 9, 13 and 22 from locally fitted cadastral revisions. Check the court and component boundaries at draws 11 and 12 and match individual faces at 5–7 and 14 before assigning named details.",
-      "it": "Datare i riempimenti di orti e corti ai nn. 4, 9, 13 e 22 con rettifiche catastali registrate localmente. Verificare corti e corpi ai nn. 11 e 12 e associare i singoli fronti ai nn. 5–7 e 14 prima di attribuire dettagli."
+      "en": "The aerial of 25 May 1982 establishes roof presence by that date at draws 4, 9 and 13. For all four holds, seek a dated local cadastral revision or plan to establish the construction phases, including the extent of any covering over the court and passage at draw 22. Check the court and component boundaries at draws 11 and 12 and match individual faces at 5–7 and 14 before assigning named details.",
+      "it": "La foto aerea del 25 maggio 1982 attesta che a quella data i tetti dei nn. 4, 9 e 13 erano già presenti. Per tutti e quattro i casi in sospeso, cercare una rettifica catastale locale o una pianta datata per accertare le fasi edilizie e l’estensione di un’eventuale copertura sulla corte e sul passaggio al n. 22. Verificare corti e corpi ai nn. 11 e 12 e associare i singoli fronti ai nn. 5–7 e 14 prima di attribuire dettagli."
     },
     {
       "en": "Give the Frari tower separate base, shaft, belfry and crown measurements tied to a dated elevation and a defined vertical datum.",
@@ -1339,6 +1378,62 @@
     }
   ],
   "sources": {
+    "wagner-debes-c1886": {
+      "title": {
+        "en": "Wagner & Debes, guidebook plan of Venice, c. 1886",
+        "it": "Wagner & Debes, pianta di Venezia per la guida, ca. 1886"
+      },
+      "url": "https://www.loc.gov/item/2001620482/"
+    },
+    "austrian-sheet-i": {
+      "title": {
+        "en": "Archivio di Stato di Venezia, Austrian cadastre, San Polo sheet I (ASVE_MA_003270)",
+        "it": "Archivio di Stato di Venezia, catasto austriaco, San Polo foglio I (ASVE_MA_003270)"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/2d0e0e7c-7fb6-4211-9897-852a4a40c4d7"
+    },
+    "austrian-sheet-ii": {
+      "title": {
+        "en": "Archivio di Stato di Venezia, Austrian cadastre, San Polo sheet II (ASVE_MA_003271)",
+        "it": "Archivio di Stato di Venezia, catasto austriaco, San Polo foglio II (ASVE_MA_003271)"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/b9adecb3-a772-4ebc-b059-797bf6d21864"
+    },
+    "iuav-1982-35-398-record": {
+      "title": {
+        "en": "IUAV, catalogue record for aerial frame 35_398, 25 May 1982",
+        "it": "IUAV, scheda del fotogramma aereo 35_398, 25 maggio 1982"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/42412?f=pjson"
+    },
+    "iuav-1982-35-398": {
+      "title": {
+        "en": "IUAV, aerial frame 35_398, 25 May 1982",
+        "it": "IUAV, fotogramma aereo 35_398, 25 maggio 1982"
+      },
+      "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziacol/1982veneziacol_35_398.jpg"
+    },
+    "iuav-1982-35-460": {
+      "title": {
+        "en": "IUAV, aerial frame 35_460, 28 June 1982",
+        "it": "IUAV, fotogramma aereo 35_460, 28 giugno 1982"
+      },
+      "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziabn/1982veneziabn_35_460.jpg"
+    },
+    "iuav-1982-35-458-record": {
+      "title": {
+        "en": "IUAV, catalogue record for aerial frame 35_458, 28 June 1982",
+        "it": "IUAV, scheda del fotogramma aereo 35_458, 28 giugno 1982"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/41764?f=pjson"
+    },
+    "iuav-1982-35-458": {
+      "title": {
+        "en": "IUAV, aerial frame 35_458, 28 June 1982",
+        "it": "IUAV, fotogramma aereo 35_458, 28 giugno 1982"
+      },
+      "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziabn/1982veneziabn_35_458.jpg"
+    },
     "baedeker-plan": {
       "title": {
         "en": "Baedeker, Venice guidebook plan, 1913",
