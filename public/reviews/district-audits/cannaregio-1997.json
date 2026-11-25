@@ -22,7 +22,8 @@
     "ordinaryCount": 87,
     "mandatoryCount": 12,
     "activeWallFragments": 102,
-    "alsoActiveToday": 44
+    "sampleIdsWith1997WallVersionActiveToday": 44,
+    "sampleIdsWithAnyTodayWallVersion": 82
   },
   "registration": {
     "sourceChecks": [
@@ -44,8 +45,8 @@
       },
       {
         "note": {
-          "en": "Replayed sample. Decoded the pinned z16 tiles, selected active walls (first ≤ 6 ≤ last), clipped tile buffers to their cores and used the repository's production-area overlap and inventory exclusions. Recomputed 1,726 distinct Cannaregio candidates and ranked SHA-256 hashes of compact JSON arrays [\"cannaregio\",\"1997\",run,id]. The top 87 match the frozen order (ceil(1726 × 0.05) = 87). The 87 IDs join to 102 decoded active wall fragments, with 44 IDs also active for Today, all atlas-modern-massing, height grade D and existing roof grade C. The exact draw point matches the tile's stored anchor for every ID. Draw 38 falls just outside its clipped polygon union by less than 0.1 m in the local positional check. The signed draw is retained verbatim here.",
-          "it": "Sono stati decodificati i tasselli z16 fissati, selezionando i muri attivi (first ≤ 6 ≤ last). Sono state ritagliate le fasce di sovrapposizione dei tasselli ai loro limiti interni e applicati i criteri di intersezione con le zone di produzione e le esclusioni d’inventario del repository. Risultano 1.726 candidati distinti per Cannaregio. L’ordinamento per SHA-256 degli array JSON compatti [\"cannaregio\",\"1997\",run,id] restituisce i primi 87 nello stesso ordine fissato (ceil(1726 × 0,05) = 87). Gli 87 ID corrispondono a 102 frammenti murari attivi decodificati. 44 ID sono attivi anche nell’edizione attuale. Tutti gli 87 sono atlas-modern-massing, con grado D per l’altezza e C per il tetto nel modello esistente. Ogni punto coincide esattamente con l’ancora memorizzata nel tassello. Il punto 38 cade meno di 0,1 m fuori dall’unione dei poligoni ritagliati nel controllo locale. Il campione firmato è riportato fedelmente."
+          "en": "Replayed sample. Decoded the pinned z16 tiles, selected active walls (first ≤ 6 ≤ last), clipped tile buffers to their cores and used the repository's production-area overlap and inventory exclusions. Recomputed 1,726 distinct Cannaregio candidates and ranked SHA-256 hashes of compact JSON arrays [\"cannaregio\",\"1997\",run,id]. The top 87 match the frozen order (ceil(1726 × 0.05) = 87). The 87 IDs join to 102 decoded active wall fragments. All 87 sampled walls use atlas-modern-massing, with grade D for height and grade C for the modeled roof. In Today, 44 IDs retain their 1997 wall version and 38 have a separate version, for 82 sampled IDs in total. The exact draw point matches the tile's stored anchor for every ID. The anchor for draw 38 lies 0.0071 m outside the union of its wall polygons after clipping them to the tile cores. The signed draw is retained verbatim here.",
+          "it": "Sono stati decodificati i tasselli z16 fissati, selezionando i muri attivi (first ≤ 6 ≤ last). Sono state ritagliate le fasce di sovrapposizione dei tasselli ai loro limiti interni e applicati i criteri di intersezione con le zone di produzione e le esclusioni d’inventario del repository. Risultano 1.726 candidati distinti per Cannaregio. L’ordinamento per SHA-256 degli array JSON compatti [\"cannaregio\",\"1997\",run,id] restituisce i primi 87 nello stesso ordine fissato (ceil(1726 × 0,05) = 87). Gli 87 ID corrispondono a 102 frammenti murari attivi decodificati. Nell’edizione Oggi, 44 ID conservano la versione del muro del 1997 e altri 38 hanno una versione distinta, per un totale di 82 ID del campione. Tutti gli 87 sono atlas-modern-massing, con grado D per l’altezza e C per il tetto nel modello esistente. Ogni punto coincide esattamente con l’ancora memorizzata nel tassello. Il punto del campione 38 cade 0,0071 m fuori dall’unione dei poligoni del muro ritagliati ai limiti interni dei tasselli. Il campione firmato è riportato fedelmente."
         },
         "sources": [
           {
@@ -975,8 +976,8 @@
       "modelWallTopM": 11,
       "disposition": "P",
       "observationAndCheck": {
-        "en": "Tiny warm southwest end is plausible. Long narrow extension overlays the break between ranges and clips across the scene. Require separate evidence for the extension. The draw anchor falls just outside the union of the tile cores. Check the selection point independently of the roof hold.",
-        "it": "La minuscola estremità sud-occidentale di tonalità calda è plausibile. La lunga e stretta estensione si sovrappone al varco fra i corpi e attraversa l’inquadratura. Cercare un riscontro separato per l’estensione. Il punto del campione cade appena fuori dall’unione delle parti interne ai tasselli. Verificare il punto di selezione indipendentemente dalla sospensione del tetto."
+        "en": "Tiny warm southwest end is plausible. Long narrow extension overlays the break between ranges and clips across the scene. Require separate evidence for the extension. The frozen draw anchor lies 0.0071 m outside the union of the wall polygons clipped to the tile cores. Check the selection point independently of the roof hold.",
+        "it": "La minuscola estremità sud-occidentale di tonalità calda è plausibile. La lunga e stretta estensione si sovrappone al varco fra i corpi e attraversa l’inquadratura. Cercare un riscontro separato per l’estensione. Il punto del campione fissato cade 0,0071 m fuori dall’unione dei poligoni del muro ritagliati ai limiti interni dei tasselli. Verificare il punto di selezione indipendentemente dalla sospensione del tetto."
       }
     },
     {
