@@ -22,7 +22,6 @@ test('visible early sites resolve to their dated, localized evidence and coordin
           assert.equal(p[attr + '_grade'], record.properties.grades[attr])
         }
         assert.ok(p.height >= (p.base ?? 0), p.id)
-        if (p.grades.height === 'D') assert.equal(p.height, 0, p.id)
       }
     }
   }

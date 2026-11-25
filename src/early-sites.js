@@ -84,7 +84,8 @@ function propertiesForEra(properties, era) {
   if (era === 'c1346' && Object.hasOwn(palmieriNotes, properties.id)) return {
     ...properties, note: palmieriNotes[properties.id], grades: { ...properties.grades, roof: 'D' },
   }
-  const medievalEvidence = era === 'c1200' && medieval.c1200SiteEvidence[properties.id]
+  const medievalEvidence = era === 'c1200' ? medieval.c1200SiteEvidence[properties.id]
+    : era === 'c1346' ? medieval.c1346SiteEvidence[properties.id] : undefined
   if (medievalEvidence) return { ...properties, ...medievalEvidence }
   const correction = era === '421' ? site421Grades[properties.id] : era === 'c540' ? site540Grades[properties.id] : null
   return correction ? { ...properties, grades: { ...properties.grades, ...correction } } : properties

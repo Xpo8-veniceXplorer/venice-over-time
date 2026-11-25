@@ -8,8 +8,9 @@ import { earlyDorsoduroRoofs } from '../src/early-reconstruction.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
+import { gradeColors } from '../src/grade-colors.js'
 
-const { features, sources, modernAnchors, c1200SiteEvidence } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
+const { features, sources, modernAnchors, c1200SiteEvidence, c1346SiteEvidence } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
 const byId = new Map(features.map(feature => [feature.properties.id, feature]))
 const get = id => byId.get('medieval-' + id)
 const appears = (id, era) => get(id).properties.eras.includes(era)
@@ -64,7 +65,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     if (grades.height === 'D' || ['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
     assert.ok(label.en.trim() && label.it.trim() && note.en.trim() && note.it.trim(), id)
     assert.ok(sourceIds.length && sourceIds.length === new Set(sourceIds).size, id)
-    for (const sourceId of new Set([...sourceIds, ...(c1200SiteEvidence[id]?.sourceIds ?? [])])) {
+    for (const sourceId of new Set([...sourceIds, ...(c1200SiteEvidence[id]?.sourceIds ?? []), ...(c1346SiteEvidence[id]?.sourceIds ?? [])])) {
       const source = sources[sourceId]
       assert.ok(source?.title.trim() && source.rights.trim(), sourceId)
       assert.equal(new URL(source.url).protocol, 'https:', sourceId)
@@ -83,7 +84,34 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     }
   }
   for (const id of Object.keys(c1200SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1200'), id)
+  for (const id of Object.keys(c1346SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1346'), id)
   assert.deepEqual([...cited].sort(), Object.keys(sources).sort())
+})
+
+test('c. 1346 Malamocco grades location and date at village scale in the map and both cards', () => {
+  for (const [kind, grades, height, layerId, notes] of [
+    ['ground', ['C', 'D', 'D', 'N', 'D', 'C'], 0, 'early-site', [/street layout, fill and paving remain unknown/, /il tracciato delle vie, i riporti e la pavimentazione/]],
+    ['blocks', ['C', 'D', 'D', 'D', 'D', 'C'], 4, 'early-site-volume', [/flat tops of the blocks are schematic/, /sommità piana dei volumi sono schematici/]],
+  ]) {
+    const id = 'medieval-new-malamocco-' + kind
+    const attrs = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+    for (const [i, attr] of attrs.entries()) {
+      const style = earlyStyle('c1346', { grade: attr })
+      const { geometry, properties } = style.sources['early-sites'].data.features.find(f => f.properties.id === id)
+      assert.deepEqual(geometry, byId.get(id).geometry)
+      assert.equal(properties.height, height)
+      const { paint, type } = style.layers.find(layer => layer.id === layerId)
+      const { value } = createExpression(paint[type + '-color'], { type: 'color' })
+      assert.equal(value.evaluate({ zoom: 17 }, { properties }).toString(), Color.parse(gradeColors[grades[i]] ?? '#dedcd4').toString())
+    }
+    for (const [i, locale] of ['en', 'it'].entries()) {
+      const card = earlyFeatureCard(id, 'c1346', undefined, locale)
+      assert.match(card, notes[i])
+      assert.deepEqual([...card.matchAll(/<dd>(.*?)<\/dd>/g)].map(match => match[1]),
+        grades.map(grade => grade === 'N' ? ['Not applicable', 'Non applicabile'][i] : grade))
+    }
+    assert.deepEqual(earlySiteRecord(id, 'c1200').properties, byId.get(id).properties)
+  }
 })
 
 test('every medieval site has a local anchor and carries the modern extract credit', () => {

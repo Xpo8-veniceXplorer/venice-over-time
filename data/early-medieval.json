@@ -135,6 +135,21 @@
       "url": "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-malamocco-castagnetti": {
+      "title": "Andrea Castagnetti, Insediamenti e “populi”, Storia di Venezia, nn. 88–90, 192–193",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-malamocco-calaon": {
+      "title": "Diego Calaon, Ateneo Veneto lecture transcript, pp. 16–17",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf#page=16",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-malamocco-parish": {
+      "title": "Patriarcato di Venezia, visita pastorale a Malamocco (2005)",
+      "url": "https://www.patriarcatovenezia.it/il-patriarca-in-visita-pastorale-a-malamocco-domenica-20-novembre/",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
     "med-lido": {
       "title": "San Nicolò al Lido, site and Romanesque predecessor",
       "url": "https://en.wikipedia.org/wiki/San_Nicol%C3%B2_al_Lido",
@@ -237,6 +252,24 @@
     "medieval-san-silvestro-palace": {
       "note": {"en": "Dorigo dates construction of the patriarch of Grado’s palace to 1156–1164 (note 45). In 1182 Patriarch Dandolo granted the parish priest commercial rooms beneath the palace and church (Archivio di Stato di Venezia, Codice diplomatico veneziano, nos. 3484–3485, cited in note 157). Dorigo reads the main range, corner towers, portico, loggia and merlons from Carpaccio’s 1496 painting and de’ Barbari’s 1500 view. He treats the surviving portico fragments at Ca’ del Papa as part of a probable mid-thirteenth-century addition. The single volume locates the earlier palace. Its footprint, 11 m height, roof and brown finish are model approximations. The c. 1200 façade and its openings remain unresolved.", "it": "Dorigo data la costruzione del palazzo del patriarca di Grado al 1156–1164 (nota 45). Nel 1182 il patriarca Dandolo concesse al pievano locali commerciali sotto il palazzo e la chiesa (Archivio di Stato di Venezia, Codice diplomatico veneziano, nn. 3484–3485, citati nella nota 157). Dorigo legge il corpo principale, le torri angolari, il portico, la loggia e i merli nel dipinto di Carpaccio del 1496 e nella veduta di de’ Barbari del 1500. Interpreta i frammenti del portico di Ca’ del Papa come parte di un probabile ampliamento della metà del Duecento. Il volume unico indica la posizione del palazzo originario. Impronta, altezza di 11 m, copertura e finitura bruna sono approssimazioni del modello. La facciata e le sue aperture nel 1200 circa restano incerte."},
       "sourceIds": ["med-dorigo", "med-carpaccio", "med-barbari", "med-modern-map"]
+    }
+  },
+  "c1346SiteEvidence": {
+    "medieval-new-malamocco-ground": {
+      "note": {
+        "en": "Twelfth-century deposits, records of waters used by the community and the reported parish foundation in 1300 support a settlement on the lagoon side of the Lido around 1346. Position and date (C) refer to the village as a whole. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
+        "it": "I depositi del XII secolo, le testimonianze sull’uso delle acque da parte della comunità e la fondazione della parrocchia, datata al 1300, indicano un abitato sul lato lagunare del Lido intorno al 1346. Posizione e data (C) si riferiscono al borgo nel suo insieme. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
+      },
+      "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
+      "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
+    },
+    "medieval-new-malamocco-blocks": {
+      "note": {
+        "en": "The two low blocks mark the approximate locality of the replacement village. Position and date (C) refer to the village as a whole around 1346. The number, placement, outlines, heights and flat tops of the blocks are schematic. The medieval streets, wall materials and finishes, roof forms and coverings, trim, and the position and form of doors and windows remain unknown.",
+        "it": "I due volumi bassi indicano la zona in cui sorse il nuovo borgo. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1346. Numero, posizione, sagoma, altezza e sommità piana dei volumi sono schematici. Restano ignoti il tracciato delle vie medievali, i materiali e le finiture delle pareti, la forma e il manto dei tetti, gli elementi decorativi, nonché la posizione e la forma di porte e finestre."
+      },
+      "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+      "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
     }
   },
   "features": [
