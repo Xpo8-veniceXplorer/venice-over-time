@@ -1,3 +1,4 @@
+import { caDaMosto, mostoSources } from './ca-da-mosto.js'
 import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
@@ -7,7 +8,7 @@ import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
-export const periodAppearanceSources = { ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources }
+export const periodAppearanceSources = { ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources, ...mostoSources }
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
@@ -46,6 +47,24 @@ const palaceArcadeAppearance = {
   } },
   facade: { value: 'veneto-byzantine-arcade', grade: 'C', sourceIds: dorigoBuildings },
 }
+const mostoNote = (en, it) => ({ en, it })
+/** @type {Partial<Appearance>} */
+const mostoAppearance = {
+  wall: { value: 'altinella-brick', grade: 'C', sourceIds: dorigoBuildings, note: mostoNote(
+    'Small medieval brick is a period analogy for the mid-thirteenth-century core. Brick sizes, exposed finish and colour at Ca’ da Mosto in c. 1346 are uncertain.',
+    'Il piccolo mattone medievale è un’analogia d’epoca per il nucleo di metà Duecento. Misure dei mattoni, finitura a vista e tinta di Ca’ da Mosto intorno al 1346 restano incerte.',
+  ) },
+  trim: { value: 'marble', grade: 'C', sourceIds: ['mosto-malgarotto'], note: mostoNote(
+    'Malgarotto records surviving marble facing. Pale marble is an approximation for the reconstructed canal-front arcades. The stone of each arch and capital and its c. 1346 finish are uncertain.',
+    'Malgarotto registra rivestimenti marmorei conservati. Il marmo chiaro è indicativo per le arcate ricostruite sul canale. Restano incerti il materiale dei singoli archi e capitelli e la loro finitura intorno al 1346.',
+  ) },
+  roof: { value: 'unspecified', grade: 'D', sourceIds: dorigoBuildings, note: mostoNote(
+    'The plain cap closes the modeled volume. The c. 1346 roof profile and covering are unknown.',
+    'La sommità piana chiude il volume indicativo. Profilo e manto del tetto intorno al 1346 sono ignoti.',
+  ) },
+  facade: { value: 'veneto-byzantine-arcade', grade: 'C', sourceIds: dorigoBuildings },
+}
+
 /** @type {Partial<Appearance>} */
 const timberArcadeAppearance = {
   wall: { value: 'timber', grade: 'C', sourceIds: dorigoBuildings },
@@ -57,7 +76,8 @@ const timberArcadeAppearance = {
 
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
-  if (eraId === 'c1200' && arcadeRecord(buildingId))
+  if (eraId === 'c1346' && buildingId === caDaMosto) return mostoAppearance
+  if (eraId === 'c1200' && arcadeRecord(buildingId, eraId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
   const observed = buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))

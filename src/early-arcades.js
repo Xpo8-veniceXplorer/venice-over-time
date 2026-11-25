@@ -1,5 +1,6 @@
-import { ExtrudeGeometry, Shape } from 'three'
-import { arcadeModels, arcadeReading, loredan, timberHouse } from './grand-canal-arcades.js'
+import { ExtrudeGeometry, PlaneGeometry, Shape } from 'three'
+import { caDaMosto } from './ca-da-mosto.js'
+import { arcadeModelsFor, arcadeReading, loredan, timberHouse } from './grand-canal-arcades.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
 function bays(width, sections, counts, centralBayWeight = 1) {
@@ -23,7 +24,9 @@ function bays(width, sections, counts, centralBayWeight = 1) {
 }
 
 function arcade(geometry, model, { below, top, counts, paired, portico }) {
-  const { width, sections } = model
+  const { width } = model
+  const sections = portico ? model.porticoSections ?? model.sections : model.sections
+  const cusped = !portico && model.cuspedLoggia
   const stoneDepth = portico ? 0.44 : 0.32
   const thickness = portico ? 0.23 : 0.13
   const floor = below + (portico ? 0.20 : 0.48)
@@ -37,11 +40,22 @@ function arcade(geometry, model, { below, top, counts, paired, portico }) {
     }
     const half = span / 2 - thickness
     const rise = half * (portico ? 1.02 : 1.17)
-    geometry.arch(x, 0.18, spring, half * 2, rise, thickness, stoneDepth)
     const curve = Array.from({ length: 17 }, (_, i) => {
       const angle = Math.PI - Math.PI * i / 16
-      return [x + (half + thickness) * Math.cos(angle), spring + (rise + thickness) * Math.sin(angle)]
+      const across = Math.cos(angle)
+      const cusp = cusped ? 0.20 * (1 - Math.abs(across)) ** 3 : 0
+      return [x + (half + thickness) * across, spring + (rise + thickness) * Math.sin(angle) + cusp]
     })
+    if (cusped) {
+      // The loggia arch has a cusped extrados around a rounded opening.
+      const inner = Array.from({ length: 17 }, (_, i) => {
+        const angle = Math.PI * i / 16
+        return [x + half * Math.cos(angle), spring + rise * Math.sin(angle)]
+      })
+      geometry.profile([...curve, ...inner], 0.18, stoneDepth, 'trim')
+    } else {
+      geometry.arch(x, 0.18, spring, half * 2, rise, thickness, stoneDepth)
+    }
     geometry.profile([[left, spring], ...curve, [left + span, spring], [left + span, top], [left, top]], 0.30, 0.5, 'brick')
   }
 
@@ -53,7 +67,8 @@ function arcade(geometry, model, { below, top, counts, paired, portico }) {
     for (const offset of double ? [-0.10, 0.10] : [0]) {
       const x = edge + offset
       geometry.round(x, 0.18, floor, radius, radius * 0.82, spring - floor - 0.13)
-      geometry.box(x, 0.18, spring - 0.13, radius * 2.45, radius * 2.45, 0.15, 'trim')
+      if (cusped) geometry.round(x, 0.18, spring - 0.13, radius * 0.9, radius * 1.5, 0.15, 'trim', 4, Math.PI / 4)
+      else geometry.box(x, 0.18, spring - 0.13, radius * 2.45, radius * 2.45, 0.15, 'trim')
     }
   }
   geometry.box(0, 1.51, below, width, 3.02, floor - below, 'brick')
@@ -66,10 +81,14 @@ function palace(geometry, id, model, overview) {
   for (const side of [-1, 1]) {
     geometry.box(side * (width / 2 - 0.18), 1.5, 0, 0.36, 3, eaves, 'brick')
   }
-  // The pitched cap runs parallel to the canal front. The covering is a neutral placeholder.
-  const profile = new Shape().moveTo(0, 0).lineTo(depth, 0).lineTo(depth / 2, ridgeRise)
-  const cap = new ExtrudeGeometry(profile, { depth: width, bevelEnabled: false })
-  geometry.add(cap.rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(-width / 2, 0, eaves), 'brick', 'roof')
+  if (ridgeRise) {
+    // The pitched cap runs parallel to the canal front. The covering is a neutral placeholder.
+    const profile = new Shape().moveTo(0, 0).lineTo(depth, 0).lineTo(depth / 2, ridgeRise)
+    const cap = new ExtrudeGeometry(profile, { depth: width, bevelEnabled: false })
+    geometry.add(cap.rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(-width / 2, 0, eaves), 'brick', 'roof')
+  } else {
+    geometry.add(new PlaneGeometry(width, depth).translate(0, depth / 2, eaves), 'roof')
+  }
   if (overview) {
     geometry.box(0, 1.5, 0, width, 3, eaves, 'brick')
     return
@@ -77,7 +96,8 @@ function palace(geometry, id, model, overview) {
   const floor = 5.2
   geometry.box(0, 3.01, 0.2, width - 0.72, 0.12, eaves - 0.2, 'ink')
   arcade(geometry, model, { below: 0, top: floor, counts: portico, paired: '', portico: true })
-  arcade(geometry, model, { below: floor, top: eaves, counts: loggia, paired: id === loredan ? 'ends' : 'all', portico: false })
+  const paired = id === caDaMosto ? '' : id === loredan ? 'ends' : 'all'
+  arcade(geometry, model, { below: floor, top: eaves, counts: loggia, paired, portico: false })
 }
 
 function house(geometry, model, overview) {
@@ -93,8 +113,7 @@ function house(geometry, model, overview) {
 }
 
 export function earlyArcadeLandmarks(eraId, reading) {
-  if (eraId !== 'c1200') return []
-  return Object.entries(arcadeModels).filter(([id]) => id !== loredan || reading === arcadeReading).map(([id, model]) => ({
+  return Object.entries(arcadeModelsFor(eraId)).filter(([id]) => id !== loredan || reading === arcadeReading).map(([id, model]) => ({
     id,
     coordinate: /** @type {[number, number]} */ (model.front),
     bearing: model.bearing,

@@ -3,7 +3,7 @@ import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
-import { arcadeModels } from './grand-canal-arcades.js'
+import { arcadeModelsFor } from './grand-canal-arcades.js'
 import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
@@ -190,14 +190,10 @@ export function earlyStyle(eraId, {
     id: 'early-site-waterway-banks', type: 'line', source: 'early-waterway-banks',
     filter: ['==', ['get', 'kind'], 'water'], paint: { 'line-color': bankColor, 'line-width': 1 },
   })
-  /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const hasExtrusion = eraId === 'c1200'
-    ? ['all', hasVolume, ['!', ['in', ['get', 'id'], ['literal', Object.keys(arcadeModels)]]]]
-    : hasVolume
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
-    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion,
-      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId]]]]],
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
+      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, ...Object.keys(arcadeModelsFor(eraId))]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],
