@@ -64,6 +64,22 @@
         "it": "Citazione e collegamento al catalogo."
       }
     },
+    "domestic-bellini-san-lorenzo": {
+      "kind": "painting",
+      "title": {
+        "en": "Gentile Bellini, Miracle of the Relic of the Cross at San Lorenzo, 1500 (Gallerie dell’Accademia 568)",
+        "it": "Gentile Bellini, Miracolo della reliquia della Croce al ponte di San Lorenzo, 1500 (Gallerie dell’Accademia 568)"
+      },
+      "url": "https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-san-lorenzo/",
+      "note": {
+        "en": "Closely spaced upper openings on the pale wall at the right of the painting provide a comparison for the grouping.",
+        "it": "Le aperture superiori ravvicinate sulla parete chiara a destra nel dipinto offrono un confronto per il raggruppamento."
+      },
+      "rights": {
+        "en": "Catalogue citation and link.",
+        "it": "Citazione e collegamento al catalogo."
+      }
+    },
     "domestic-canaletto": {
       "kind": "painting",
       "title": {
@@ -117,11 +133,16 @@
         "it": "Sponda a monte del ponte di Cannaregio"
       },
       "context": {
-        "en": "De’ Barbari depicts pitched houses along the quay upstream of the timber crossing. The dated bank-group trace covers this stock mass. Its internal divisions are inferred.",
-        "it": "De’ Barbari raffigura case con tetti a falde lungo la fondamenta a monte del ponte in legno. Il tracciato datato di gruppo comprende questa sagoma. Le suddivisioni interne sono inferite."
+        "en": "De’ Barbari depicts pitched houses and clustered openings along the quay upstream of the timber crossing. The dated bank-group trace covers this stock mass. The atlas places one illustrative pair of pointed upper windows on the canal-facing edge, using Carpaccio’s Rialto and Bellini’s San Lorenzo as period comparisons. Individual window shapes, positions, dimensions and house divisions remain unresolved.",
+        "it": "De’ Barbari raffigura case con tetti a falde e aperture raggruppate lungo la fondamenta a monte del ponte in legno. Il tracciato datato di gruppo comprende questa sagoma. L’atlante colloca una coppia indicativa di finestre a sesto acuto al piano superiore sul lato verso il canale, per confronto con le vedute coeve di Rialto di Carpaccio e di San Lorenzo di Bellini. Restano da verificare la forma, la posizione e le misure delle singole aperture e la suddivisione delle case."
       },
       "map": "domestic-barbari",
       "view": "rialto-carpaccio-frontages",
+      "windowPair": {
+        "buildingId": "osm-20901570-46c4b63645867ef4",
+        "comparison": "domestic-bellini-san-lorenzo",
+        "edge": [143407796, 96092696, 143407956, 96092820]
+      },
       "walls": [
         [
           "osm-20901570-46c4b63645867ef4",

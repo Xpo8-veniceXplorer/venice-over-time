@@ -257,7 +257,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     // Codes 2 and 3 carry San Polo's window shape and trim treatment to the shader.
     const trim = record?.openingDetail === 'pointed-window-pairs' ? 2
       : record?.openingDetail === 'stone-window-sills' ? 3
-        : Number((!block || lane) && !matched && appearance?.trim?.value === 'istrian-stone' &&
+        : Number((!block || Boolean(lane)) && !matched && appearance?.trim?.value === 'istrian-stone' &&
           ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
     // Choose a single entrance only when the uncut footprint and the
     // surroundings of all its edges can be compared.

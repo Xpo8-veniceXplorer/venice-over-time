@@ -12,9 +12,9 @@ import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 /** @typedef {[ax: number, ay: number, bx: number, by: number]} GridEdge */
 /** @typedef {[[number, number], [number, number]]} FrontageEdge */
 /** @typedef {{ buildingId: string, edge: FrontageEdge, source: SourceId, note: Bilingual }} Frontage */
+/** @typedef {{ buildingId: string, edge: GridEdge } & ({ parcel: string } | { comparison: SourceId })} WindowPair */
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
- *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: { buildingId: string, parcel: string, edge: GridEdge },
- *   frontage?: Frontage }} Group */
+ *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: WindowPair, frontage?: Frontage }} Group */
 
 /** @type {Record<string, {edition: Group['edition'], opening: OpeningDetail, source: SourceId, facade: Bilingual, trim: Bilingual}>} */
 const sanPoloOpenings = {
@@ -86,14 +86,17 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
   if (detail) evidence.push(detail.source)
   if (sanPolo && !evidence.includes(sanPolo.source)) evidence.push(sanPolo.source)
   const windowPair = group.windowPair?.buildingId === id ? group.windowPair : undefined
-  const openings = windowPair ? {
-    en: `The west-facing atlas edge runs beside the 1808 canal frontage of parcel ${windowPair.parcel}. The paired pointed upper windows use Mansueti’s Campo San Lio painting as a comparison. The window dimensions and spacing, doorway position, storey count and date of this individual elevation remain unverified.`,
-    it: `Il lato occidentale della sagoma dell’atlante corre accanto al fronte sul rio della particella ${windowPair.parcel} del 1808. La coppia di finestre a sesto acuto al piano superiore si ispira al dipinto di Mansueti ambientato in Campo San Lio. Restano da verificare le misure e la distanza tra le finestre, la posizione dell’ingresso, il numero di piani e la data del singolo prospetto.`,
+  const parcel = windowPair && 'parcel' in windowPair ? windowPair.parcel : undefined
+  const comparison = windowPair && 'comparison' in windowPair ? windowPair.comparison : undefined
+  if (comparison) evidence.push(comparison)
+  const openings = parcel ? {
+    en: `The west-facing atlas edge runs beside the 1808 canal frontage of parcel ${parcel}. The paired pointed upper windows use Mansueti’s Campo San Lio painting as a comparison. The window dimensions and spacing, doorway position, storey count and date of this individual elevation remain unverified.`,
+    it: `Il lato occidentale della sagoma dell’atlante corre accanto al fronte sul rio della particella ${parcel} del 1808. La coppia di finestre a sesto acuto al piano superiore si ispira al dipinto di Mansueti ambientato in Campo San Lio. Restano da verificare le misure e la distanza tra le finestre, la posizione dell’ingresso, il numero di piani e la data del singolo prospetto.`,
   } : detail?.note ?? {
     en: 'The openings and storeys are illustrative, and the building’s elevation and date remain unverified.',
     it: 'Aperture e piani sono indicativi. Restano da verificare il prospetto e la data del singolo edificio.',
   }
-  const roofLimits = windowPair ? {
+  const roofLimits = parcel ? {
     en: ' Carpaccio’s Rialto painting shows flared chimneys and a raised terrace. The presence, form and position of any chimney or altana on this roof remain unknown.',
     it: ' La veduta di Rialto dipinta da Carpaccio mostra comignoli svasati e una terrazza rialzata. Restano ignote la presenza, la forma e la posizione di eventuali comignoli o altane su questo tetto.',
   } : { en: '', it: '' }
@@ -124,11 +127,11 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
         en: 'Illustrative colour drawn from the range of the comparative painting and finish study. The original pigment remains unknown.',
         it: 'Tinta indicativa dedotta dalla gamma del dipinto di confronto e dallo studio delle finiture. Il pigmento originale resta ignoto.',
       } },
-      roof: { value: 'clay-roof-tile', grade, sourceIds: windowPair
+      ...(!comparison && { roof: { value: /** @type {const} */ ('clay-roof-tile'), grade, sourceIds: parcel
         ? ['dorigo-buildings', group.view, 'rialto-carpaccio-frontages'] : ['dorigo-buildings', group.view], note: {
         en: `Clay tiles are an inferred covering. The atlas retains the stock roof profile.${roofLimits.en}`,
         it: `La copertura in coppi è ipotetica. L’atlante conserva il profilo del tetto di base.${roofLimits.it}`,
-      } },
+      } } }),
       ...((variant === 'historic' || lane || sanPolo) && { trim: {
         value: /** @type {const} */ ('istrian-stone'), grade,
         sourceIds: sanPolo ? ['lazzarini-istrian-stone', sanPolo.source] : ['lazzarini-istrian-stone'],
