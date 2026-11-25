@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { setTimeout } from 'node:timers/promises'
+import { copy } from '../src/copy.js'
+import { editions } from '../src/catalog.js'
+import { earlyFeatureCard, earlyLandscapeCard } from '../src/early-reader.js'
+import { insideFootprint } from '../src/state.js'
+import { installSceneDoubles } from './support/scene-entry.js'
+
+const overlaps = [
+  ['medieval-grand-canal', 'c1200-medieval-grand-canal-1'],
+  ['medieval-rialto-west-bank', 'c1200-rialto-west-bank-1'],
+]
+const waters = ['low', 'working', 'high']
+
+async function waitFor(predicate) {
+  for (let i = 0; i < 100 && !predicate(); i++) await setTimeout(10)
+  assert.ok(predicate())
+}
+
+test('ordinary map selection opens both layers of c. 1200 Rialto evidence', async t => {
+  const app = installSceneDoubles()
+  t.after(() => app.hooks.deregister())
+  const dialog = app.get('dialog-content')
+  const previousElement = globalThis.Element
+  globalThis.Element = dialog.constructor
+  t.after(() => { globalThis.Element = previousElement })
+
+  let focus
+  dialog.querySelector('.review-panel > h2').focus = () => { focus = 'terrain' }
+  dialog.querySelector('#early-feature-record h3').focus = () => { focus = 'site' }
+  function follow(attribute, id) {
+    const button = new globalThis.Element()
+    button.dataset[attribute] = id
+    button.hasAttribute = () => false
+    button.closest = selector => selector === 'button' || selector === '#info' ? button : null
+    const event = new Event('click')
+    Object.defineProperty(event, 'target', { value: button })
+    document.dispatchEvent(event)
+  }
+
+  for (const water of waters) {
+    const loads = app.maps.at(-1)?.styleLoads ?? 0
+    await app.open('/?era=c1200&view=3d&cam=12.3359,45.438,16,40,0&water=' + water)
+    await waitFor(() => app.maps.at(-1)?.styleLoads > loads)
+    const map = app.maps.at(-1)
+    const hit = (source, layer, id) => {
+      const feature = map.getSource(source).data.features.find(f => f.properties.id === id)
+      assert.ok(feature, id)
+      return { ...feature, source, layer: map.getLayer(layer) }
+    }
+    for (const [siteId, terrainId] of overlaps) {
+      dialog.innerHTML = ''
+      map.foreground = [hit('early-sites', 'early-site', siteId), hit('early-landscape', 'early-landscape', terrainId)]
+      map.fire('click', { point: app.click, lngLat: map.getCenter() })
+      await waitFor(() => dialog.innerHTML.includes('c1200 / ' + siteId))
+      assert.ok(dialog.innerHTML.includes(`data-early-terrain="${terrainId}"`), terrainId)
+      follow('earlyTerrain', terrainId)
+      await waitFor(() => focus === 'terrain')
+      assert.ok(dialog.innerHTML.includes(`class="record-id">${terrainId}</p>`))
+      assert.ok(dialog.innerHTML.includes(copy.en.early.waterOptions[water]))
+      assert.ok(dialog.innerHTML.includes('ZMPS'))
+      assert.ok(dialog.innerHTML.includes(`data-review-feature="${siteId}"`))
+      follow('reviewFeature', siteId)
+      await waitFor(() => focus === 'site')
+      assert.ok(dialog.innerHTML.includes('c1200 / ' + siteId))
+      app.get('info').close()
+    }
+
+    const parish = hit('early-sites', 'early-site-volume', 'medieval-san-polo-early')
+    const flats = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-1')
+    const stableGround = hit('early-landscape', 'early-landscape', 'c1200-rivoalto-north-2')
+    const classify = coordinate => [flats, stableGround].find(({ geometry: { coordinates: [outer, ...holes] } }) =>
+      insideFootprint(coordinate, outer) && holes.every(hole => !insideFootprint(coordinate, hole)))?.properties
+    assert.deepEqual(parish.geometry.coordinates.map(([ring]) => {
+      const vertices = ring.slice(0, -1)
+      const centre = [0, 1].map(axis => vertices.reduce((sum, p) => sum + p[axis], 0) / vertices.length)
+      const { id, classification } = classify(centre)
+      return [id, classification]
+    }), [
+      ...Array(3).fill([flats.id, water === 'high' ? 'marsh' : 'land']),
+      [stableGround.id, 'land'],
+    ])
+    map.foreground = [parish, flats]
+    map.fire('click', { point: app.click, lngLat: map.getCenter() })
+    await waitFor(() => dialog.innerHTML.includes('c1200 / medieval-san-polo-early'))
+    app.get('info').close()
+
+    for (const fragment of [flats, hit('early-landscape', 'early-landscape', 'c1200-rivoalto-flats-2')]) {
+      map.foreground = [fragment]
+      map.fire('click', { point: app.click, lngLat: map.getCenter() })
+      await waitFor(() => dialog.innerHTML.includes(`class="record-id">${fragment.id}</p>`))
+      app.get('info').close()
+    }
+  }
+})
+
+test('c. 1200 San Polo cards name the source readings and distinguish terrain fragments in English and Italian', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const era = eras.find(e => e.id === 'c1200')
+    const later = eras.find(e => e.id === 'c1346')
+    const site = id => earlyFeatureCard('medieval-' + id, era.id, undefined, locale)
+    const landscape = (id, water) => earlyLandscapeCard(id, era, { water, terrainReference: false }, locale)
+    assert.match(site('rialto-boats'), /1180.*1173.*1255.*burchielle/)
+    assert.match(site('san-silvestro-palace'), /1156–1164.*1182.*3484–3485.*Ca’ del Papa/)
+    assert.match(site('san-polo-early'), /591.*c1200-rivoalto-flats-1/)
+    for (const water of waters) {
+      for (const [index, [siteId, terrainId]] of overlaps.entries()) {
+        const card = landscape(terrainId, water)
+        assert.ok(earlyFeatureCard(siteId, era.id, undefined, locale).includes(`data-early-terrain="${terrainId}"`))
+        assert.ok(!earlyFeatureCard(siteId, later.id, undefined, locale).includes('data-early-terrain'))
+        assert.ok(card.includes(`data-review-feature="${siteId}"`))
+        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-2.3, -0.15][index]) + ' m ZMPS'))
+      }
+      for (const [zone, count] of [['flats', 7], ['south', 2]]) {
+        for (let part = 1; part <= count; part++) {
+          const id = `c1200-rivoalto-${zone}-${part}`
+          assert.ok(landscape(id, water).includes(`class="record-id">${id}</p>`))
+        }
+      }
+    }
+  }
+})

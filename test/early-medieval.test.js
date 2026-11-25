@@ -9,7 +9,7 @@ import { earlyFeatureCard } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 
-const { features, sources, modernAnchors } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
+const { features, sources, modernAnchors, c1200SiteEvidence } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
 const byId = new Map(features.map(feature => [feature.properties.id, feature]))
 const get = id => byId.get('medieval-' + id)
 const appears = (id, era) => get(id).properties.eras.includes(era)
@@ -64,7 +64,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     if (grades.height === 'D' || ['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
     assert.ok(label.en.trim() && label.it.trim() && note.en.trim() && note.it.trim(), id)
     assert.ok(sourceIds.length && sourceIds.length === new Set(sourceIds).size, id)
-    for (const sourceId of sourceIds) {
+    for (const sourceId of new Set([...sourceIds, ...(c1200SiteEvidence[id]?.sourceIds ?? [])])) {
       const source = sources[sourceId]
       assert.ok(source?.title.trim() && source.rights.trim(), sourceId)
       assert.equal(new URL(source.url).protocol, 'https:', sourceId)
@@ -82,6 +82,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
       }
     }
   }
+  for (const id of Object.keys(c1200SiteEvidence)) assert.ok(byId.get(id)?.properties.eras.includes('c1200'), id)
   assert.deepEqual([...cited].sort(), Object.keys(sources).sort())
 })
 
