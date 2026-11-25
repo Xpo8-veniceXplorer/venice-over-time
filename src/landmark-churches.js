@@ -147,7 +147,7 @@ export function redentore(overview = false, periodFrontage = false) {
   return g.finish('Il Redentore')
 }
 
-export function sanStae(earlier, overview = false) {
+export function sanStae(earlier, overview = false, portal = false) {
   const g = new LandmarkGeometry(overview)
   if (earlier) {
     g.box(0, -1.0, 0, 15, 30, 10.4, 'brick')
@@ -179,6 +179,16 @@ export function sanStae(earlier, overview = false) {
     finial(g, x, 20.4, 5.02, 0.84)
   }
   g.arch(0, 20.05, 5.7, 4.11, 2.48, 0.42, 0.45)
+  if (portal) {
+    // Lovisa, plate 46. The smaller order ends below the split pediment over the arch.
+    for (const side of [-1, 1]) {
+      column(g, side * 2.95, 20.28, 0.2, 0.39, 8.7)
+      g.profile([[3.64, 9.83], [3.64, 10.1], [1.12, 11.28], [1.12, 10.37]]
+        .map(([x, z]) => [side * x, z]), 20.34, 1.08, 'trim')
+    }
+    g.box(0, 20.29, 8.9, 6.95, 0.95, 0.65, 'stone')
+    g.box(0, 20.34, 9.55, 7.45, 1.23, 0.28, 'trim')
+  }
   pediment(g, 19.9, 16.92, 21.32, 4.4, 1.93)
   for (const x of [-10, 0, 10]) finial(g, x, 19.9, x === 0 ? 21.42 : 17.04, 1.2)
 

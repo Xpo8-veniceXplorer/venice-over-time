@@ -220,7 +220,7 @@ export function landmarkDefinitions(eraId) {
     { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, build: overview => year < 1592 ? timberRialto(overview) : stoneRialto(overview, eraId === 'today') },
     { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, build: overview => campanile(year, overview) },
     { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, build: overview => guglie(year, overview) },
-    { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview) },
+    { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview, eraId === 'c1729') },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
   ]
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
