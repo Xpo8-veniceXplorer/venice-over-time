@@ -327,7 +327,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const { properties: f, sources } = record
   const base = 'base' in f ? f.base : 0
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
-  const arcade = eraId === 'c1200' ? arcadeRecord(id) : undefined
+  const arcade = arcadeRecord(id, eraId)
   const fields = appearanceFieldsFor(eraId, id).filter(field => {
     if (!volume) return field === 'surface' || (id === 'lio-piccolo-brick-courtyard' && field === 'wall')
     if (arcade) return true

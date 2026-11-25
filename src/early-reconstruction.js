@@ -1,5 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2 } from 'three'
+import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
@@ -144,6 +145,12 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (grade === 'colour') return 'C'
       const appearance = appearanceFor(eraId, id)
       return tone === 'roof' ? appearance.roof.grade : appearance.wall.grade
+    }
+    if (id === caDaMosto && ['appearance', 'material', 'colour'].includes(grade)) {
+      const appearance = appearanceFor(eraId, id)
+      if (tone === 'roof') return appearance.roof.grade
+      if (grade === 'colour') return appearance.colour.grade
+      return (tone === 'trim' ? appearance.trim : appearance.wall).grade
     }
     if (id === altinumHall && hallAppearance) {
       const member = { foundation: hallAppearance.foundation, wall: hallAppearance.wall, roof: hallAppearance.roof }[tone]

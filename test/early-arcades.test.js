@@ -1,21 +1,24 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Raycaster, Vector3 } from 'three'
+import { caDaMosto } from '../src/ca-da-mosto.js'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyArcadeLandmarks } from '../src/early-arcades.js'
 import { earlyFeatureCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlyStyle } from '../src/early-style.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
 import { arcadeReading, arcadeView, farsetti, loredan, timberHouse } from '../src/grand-canal-arcades.js'
-import { appearanceFor, periodMaterials } from '../src/period-materials.js'
+import { appearanceFieldsFor, appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { reviewCamera } from '../src/review-cameras.js'
 import { defaultChurchReading, readState, stateURL } from '../src/state.js'
 
 const siteIds = [farsetti, loredan, timberHouse]
 const approach = 'grand-canal-arcades'
 const cameraValue = '12.33386,45.43648,18.00,57.0,148.0'
-const laterLandmarks = ['medieval-ca-da-mosto', 'medieval-ca-palmieri-pesaro', 'medieval-ca-palmieri-towers',
+const laterLandmarks = [caDaMosto, 'medieval-ca-palmieri-pesaro', 'medieval-ca-palmieri-towers',
   'medieval-san-gregorio-canal-house', 'medieval-san-gregorio-low-house']
 
 test('the bilingual Rialto control and saved camera retain the chosen c. 1200 reading', () => {
@@ -114,7 +117,7 @@ test('both map views and the landmark meshes apply the same optional frontage', 
   }
   assert.ok(earlySiteFeatures('c1200').features.some(f => f.properties.id === loredan))
   assert.ok(earlySiteRecord(loredan, 'c1200'))
-  assert.deepEqual(earlyArcadeLandmarks('c1346', arcadeReading), [])
+  assert.deepEqual(earlyArcadeLandmarks('c1346', arcadeReading).map(model => model.id), [caDaMosto])
   assert.ok(laterLandmarks.every(id => earlySiteFeatures('c1346').features.some(f => f.properties.id === id)))
   assert.deepEqual(earlyStyle('c1346', { arcades: arcadeReading }), earlyStyle('c1346'))
 })
@@ -147,5 +150,104 @@ test('bilingual evidence cards distinguish restoration records from the model gr
     const record = earlySiteRecord(id, 'c1200', defaultChurchReading, arcadeReading)
     assert.ok(record.properties.sourceIds.every(key => record.sources[key]?.url))
     assert.deepEqual(Object.values(record.properties.grades), ['C', 'C', 'C', id === timberHouse ? 'C' : 'D', 'C', 'C'])
+  }
+})
+
+test('Ca’ da Mosto uses the measured core and the same site in both c. 1346 views', () => {
+  for (const era of ['c1200', '1500', '1913']) {
+    assert.equal(earlySiteRecord(caDaMosto, era), undefined)
+    assert.deepEqual(appearanceFieldsFor(era, caDaMosto), [])
+  }
+
+  const features = earlySiteFeatures('c1346').features
+  const model = earlySceneLandmarks('c1346', features).find(({ id }) => id === caDaMosto)
+  assert.ok(model.pickable)
+  assert.deepEqual(model.coordinate, [12.335873, 45.439648])
+  const { geometry, properties } = features.find(f => f.properties.id === caDaMosto)
+  const [a, b, c] = geometry.coordinates[0]
+  const distance = (p, q) => Math.hypot((p[0] - q[0]) * 78023, (p[1] - q[1]) * 111195)
+  assert.ok(Math.abs(distance(a, b) - 16.69) < 0.03)
+  assert.ok(Math.abs(distance(b, c) - 10.43) < 0.03)
+  assert.equal(properties.roof_grade, 'D')
+  for (const flat of [false, true]) {
+    const style = earlyStyle('c1346', { flat })
+    assert.deepEqual(validateStyleMin(style), [])
+    const shown = style.sources['early-sites'].data.features.find(f => f.properties.id === caDaMosto)
+    assert.deepEqual(shown.geometry, geometry)
+    assert.equal(shown.properties.wall_colour, '#ac7054')
+    if (flat) continue
+    const filter = style.layers.find(layer => layer.id === 'early-site-volume').filter
+    assert.ok(!featureFilter(filter).filter({ zoom: 18 }, { type: 3, properties: shown.properties }))
+  }
+  for (const locale of ['en', 'it']) {
+    const card = earlyFeatureCard(caDaMosto, 'c1346', undefined, locale)
+    assert.match(card, /48 × 30/)
+    assert.match(card, /1 \+ 7 \+ 1/)
+    assert.match(card, /Scattolin/)
+    assert.match(card, /50102/)
+    assert.match(card, /Palazzo_Ca%27_da_Mosto/)
+    assert.match(card, locale === 'en' ? /two replaced portico capitals/ : /sostituzione di due capitelli/)
+  }
+})
+
+test('Ca’ da Mosto generates five lower bays, nine upper openings and graded finishes', () => {
+  const [model] = earlyArcadeLandmarks('c1346')
+  const { trim, wall, roof } = appearanceFor('c1346', caDaMosto)
+  assert.deepEqual([wall.value, trim.value, roof.value], ['altinella-brick', 'marble', 'unspecified'])
+  assert.deepEqual([wall.grade, trim.grade, roof.grade], ['C', 'C', 'D'])
+
+  for (const overview of [false, true]) {
+    const group = model.build(overview)
+    group.updateMatrixWorld(true)
+    const parts = Object.fromEntries(group.children.map(mesh => {
+      finishLandmarkMesh(mesh, 'c1346', caDaMosto)
+      return [mesh.material.name, mesh]
+    }))
+    const finishes = overview ? { brick: wall, roof } : { brick: wall, roof, trim }
+    for (const [name, finish] of Object.entries(finishes)) {
+      const mesh = parts['landmark-' + name]
+      assert.equal('#' + mesh.material.color.getHexString(), periodMaterials[finish.value].baseColor)
+      assert.equal(mesh.material.roughness, periodMaterials[finish.value].roughness)
+    }
+
+    const ray = new Raycaster()
+    for (const [x, y] of [[0.2, 5], [0.2, 1.5], [8.1, 1.5]]) {
+      ray.set(new Vector3(x, y, 20), new Vector3(0, 0, -1))
+      const hits = ray.intersectObjects(group.children)
+      const nearest = hits.filter(hit => hit.distance <= hits[0].distance + 0.005)
+      assert.deepEqual([...new Set(nearest.map(hit => hit.object.material.name))], ['landmark-roof'])
+    }
+    const across = new Vector3(0, 1, 0)
+    const hit = (x, z) => {
+      ray.set(new Vector3(x, -1, z), across)
+      return ray.intersectObjects(group.children)[0]?.object.material.name
+    }
+    if (!overview) {
+      // Count connected runs of recessed openings against the wall and its supports.
+      const openings = z => {
+        const runs = []
+        for (let i = -105; i <= 105; i += 1) {
+          if (hit(i * 0.08, z) !== 'landmark-ink') continue
+          if (runs.at(-1)?.at(-1) === i - 1) runs.at(-1).push(i)
+          else runs.push([i])
+        }
+        return runs
+      }
+      const portico = openings(2.2)
+      assert.equal(portico.length, 5)
+      assert.ok(portico.every((bay, index) => index === 2 || bay.length < portico[2].length))
+      assert.equal(hit(0, 4), 'landmark-ink')
+      const loggia = openings(7.3)
+      assert.equal(loggia.length, 9)
+      assert.equal(hit(-4.8, 7.3), 'landmark-brick')
+      assert.equal(hit(4.8, 7.3), 'landmark-brick')
+      assert.equal(hit(0, 9.7), 'landmark-trim')
+      assert.equal(hit(0.2, 9.7), 'landmark-brick')
+      assert.equal(hit(0, 10.2), undefined)
+    }
+    for (const mesh of group.children) {
+      mesh.material.dispose()
+      mesh.geometry.dispose()
+    }
   }
 })

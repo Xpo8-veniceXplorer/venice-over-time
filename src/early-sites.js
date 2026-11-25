@@ -12,9 +12,9 @@ const timberRecord = {
   id: timberHouse,
   eras: ['c1200'],
   kind: 'building',
-  height: arcadeRecord(timberHouse).eaves,
+  height: arcadeRecord(timberHouse, 'c1200').eaves,
   label: { en: 'Representative timber house', it: 'Casa tipo in legno' },
-  note: arcadeRecord(timberHouse).summary,
+  note: arcadeRecord(timberHouse, 'c1200').summary,
   grades: { position: 'C', footprint: 'C', height: 'C', roof: 'C', appearance: 'C', date: 'C' },
   sourceIds: ['med-dorigo', 'med-modern-map'],
   site: 'medieval-san-marco-mercatoria',
@@ -25,7 +25,7 @@ const packets = [north, rivoalto, ducal, medieval, earlyPiazzaPacket, donatoPack
   features: [{
     geometry: {
       type: 'Polygon',
-      coordinates: [arcadeFootprint(arcadeRecord(timberHouse))],
+      coordinates: [arcadeFootprint(arcadeRecord(timberHouse, 'c1200'))],
     },
     properties: timberRecord,
   }],
@@ -69,7 +69,7 @@ const site540Grades = {
 }
 
 function propertiesForEra(properties, era) {
-  const arcade = era === 'c1200' && arcadeRecord(properties.id)
+  const arcade = arcadeRecord(properties.id, era)
   if (arcade) return {
     ...properties,
     height: arcade.eaves,
@@ -93,7 +93,7 @@ export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades
       properties.id === id && visible(properties, era, reading, arcades))
     if (feature) return {
       properties: propertiesForEra(feature.properties, era),
-      sources: era === 'c1200' && arcadeRecord(id) ? arcadeReferences : packet.sources,
+      sources: arcadeRecord(id, era) ? arcadeReferences : packet.sources,
     }
   }
 }
@@ -106,7 +106,7 @@ export function earlySiteFeatures(era, reading = defaultChurchReading, arcades =
     const properties = propertiesForEra(stored, era)
     const grades = Object.fromEntries(Object.entries(properties.grades)
       .map(([attribute, grade]) => [attribute + '_grade', grade]))
-    const arcade = era === 'c1200' && arcadeRecord(properties.id)
+    const arcade = arcadeRecord(properties.id, era)
     const shape = arcade ? { type: 'Polygon', coordinates: [arcadeFootprint(arcade)] } : geometry
     features.push({ type: 'Feature', geometry: shape, properties: { ...properties, ...grades } })
   }

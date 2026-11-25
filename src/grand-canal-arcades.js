@@ -1,3 +1,5 @@
+import { caDaMosto, mostoModel, mostoSources } from './ca-da-mosto.js'
+
 const bi = (en, it) => ({ en, it })
 const romanFoot = 0.2968
 
@@ -17,6 +19,7 @@ const malgarotto = 'med-farsetti-1930'
 const photograph = 'med-farsetti-2018'
 
 export const arcadeSources = {
+  ...mostoSources,
   [photograph]: {
     title: 'Canale grande Venedig 2018-04-16 – 2 6, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:Canale_grande_Venedig_2018-04-16_-_2_6.jpg',
@@ -45,7 +48,7 @@ export const arcadeSources = {
 
 // Frontage midpoints and orientation use the local OpenFreeMap building outlines.
 // Width and depth are Dorigo's Roman-foot dimensions. Elevations are in metres.
-export const arcadeModels = {
+const c1200Models = {
   [farsetti]: {
     front: [12.333798, 45.436482], bearing: 149,
     width: 79 * romanFoot, depth: 100 * romanFoot,
@@ -127,8 +130,16 @@ export const arcadeModels = {
   },
 }
 
-export function arcadeRecord(id) {
-  return Object.hasOwn(arcadeModels, id) ? arcadeModels[id] : undefined
+const modelsByEra = { c1200: c1200Models, c1346: { [caDaMosto]: mostoModel } }
+const noArcadeModels = {}
+
+export function arcadeModelsFor(eraId) {
+  return Object.hasOwn(modelsByEra, eraId) ? modelsByEra[eraId] : noArcadeModels
+}
+
+export function arcadeRecord(id, eraId) {
+  const models = arcadeModelsFor(eraId)
+  return Object.hasOwn(models, id) ? models[id] : undefined
 }
 
 export function arcadeFootprint(model) {

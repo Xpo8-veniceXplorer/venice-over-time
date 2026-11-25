@@ -51,7 +51,8 @@ const finishDigits = ['048c', '159d', '26ae', '37bf']
  * @returns {Pick<Appearance, 'wall' | 'colour'>}
  */
 function finish(material, hex, view, study) {
-  const evidence = { grade: /** @type {const} */ ('C'), illustrative: true, sourceIds: [study, view] }
+  const sourceIds = /** @type {SourceId[]} */ ([study, view])
+  const evidence = { grade: /** @type {const} */ ('C'), illustrative: true, sourceIds }
   return {
     wall: { ...evidence, value: material },
     colour: { ...evidence, value: hex },
