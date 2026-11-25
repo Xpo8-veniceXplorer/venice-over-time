@@ -35,8 +35,8 @@ export const sanSimeonWalls = new Map([
         grade: 'C',
         label: { en: 'Modern plan used in the atlas', it: 'Sagoma moderna usata nell’atlante' },
         note: {
-          en: 'The rectangular model footprint locates the portico. Its closed volume simplifies the open colonnade and stair.',
-          it: 'La sagoma rettangolare del modello individua il portico. Il volume chiuso semplifica il colonnato aperto e la scalinata.',
+          en: 'The rectangular model footprint locates the portico. Its closed volume simplifies the open colonnade and stair. The 3D view suggests the pale stone of the steps and trim with schematic bands on the front and near parts of the returns.',
+          it: 'La sagoma rettangolare del modello individua il portico. Il volume chiuso semplifica il colonnato aperto e la scalinata. La vista 3D suggerisce la pietra chiara dei gradini e delle cornici con fasce schematiche sul fronte e sulle parti più vicine dei fianchi.',
         },
       },
       {
@@ -80,8 +80,8 @@ export const sanSimeonWalls = new Map([
         grade: 'C',
         label: { en: 'Modern plan used in the atlas', it: 'Sagoma moderna usata nell’atlante' },
         note: {
-          en: 'The polygon locates the rotunda. Its facets and roof tiers approximate the mass and give a wall pick for this record.',
-          it: 'Il poligono individua la rotonda. Le facce e i livelli della copertura approssimano il volume. Selezionando la parete si apre questa scheda.',
+          en: 'The polygon locates the rotunda. Its facets and roof tiers approximate the mass and give a wall pick for this record. The 3D view uses illustrative greys and a lighter cornice on the canal-facing wall above the portico.',
+          it: 'Il poligono individua la rotonda. Le facce e i livelli della copertura approssimano il volume. Selezionando la parete si apre questa scheda. La vista 3D usa toni grigi indicativi e un cornicione più chiaro sulla parete verso il canale sopra il portico.',
         },
       },
       {
