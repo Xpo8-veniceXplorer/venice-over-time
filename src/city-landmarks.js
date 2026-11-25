@@ -158,6 +158,13 @@ function arsenale(year, overview = false) {
       g.profile(rim, -2.24, 0.12, 'trim')
       g.beam([x, -2.32, dialHeight], [x + 0.47, -2.32, dialHeight + 0.28], 0.10, 0.08, 'iron')
       g.beam([x, -2.32, dialHeight], [x - 0.30, -2.32, dialHeight + 0.72], 0.08, 0.08, 'iron')
+    } else if (year === 1886 && x < 0) {
+      // Ponti, Naya and the LOC photochrom bound the dial relative to the campo face.
+      const dial = Array.from({ length: 24 }, (_, i) => {
+        const angle = i * Math.PI / 12
+        return [x + 1.2 * Math.cos(angle), height - 3.8 + 1.2 * Math.sin(angle)]
+      })
+      g.profile(dial, -2.24, 0.12, 'trim')
     } else {
       g.archedPanel(x, -2.24, height - 6.9, 1.2, 2.3)
     }

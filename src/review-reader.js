@@ -1338,6 +1338,12 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       properties.building_id === ghettoNuovoFrontage.wallId && properties.facade_id === ghettoNuovoFrontage.id) {
     appearance += ghettoNuovoFrontageSection(eraId, locale)
   }
+  if (f.arsenaleDial) {
+    const { title, grade, note, sourceIds } = f.arsenaleDial
+    appearance += `<details data-arsenale-dial-evidence open><summary>${h(title[locale])}</summary>
+      <p><strong>${h(grade)} · ${h(t.grades[1])}</strong> · ${h(note[locale])}</p>
+      <ul>${sourceLinks(sourceIds, locale)}</ul></details>`
+  }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
