@@ -20,6 +20,7 @@ import { attachDolfinFrontage } from './dolfin-frontage.js'
 import { attachGhettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { attachPontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santaLuciaFrontage } from './santa-lucia-frontage.js'
+import { pietaFrontageFor } from './pieta-1913-frontage.js'
 
 export { cityStyle } from './city-style.js'
 
@@ -28,6 +29,8 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   if (eraId === 'c1886') landmarks.push(santaLuciaFrontage)
   const balbi = grade ? undefined : balbiFrontageFor(eraId)
   if (balbi) landmarks.push(balbi)
+  const pietaFrontage = grade ? undefined : pietaFrontageFor(eraId)
+  if (pietaFrontage) landmarks.push(pietaFrontage)
   if (!grade && eraId === doganaEvidence.edition) landmarks.push(doganaC1729)
   const gate = giustinianGateFor(eraId, grade)
   if (gate) landmarks.push(gate)

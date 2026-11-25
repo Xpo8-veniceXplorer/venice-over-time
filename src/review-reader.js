@@ -11,6 +11,7 @@ import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
 import { bragora1913 } from './bragora-1913-frontage.js'
+import { pieta1913Frontage } from './pieta-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
 import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
@@ -572,6 +573,15 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <p><strong>B · ${h(grades[1])}</strong> · ${h(depicted[locale])}</p>
       <p><strong>C · ${h(grades[2])}</strong> · ${h(registration[locale])}</p>
       <p><strong>D · ${locale === 'it' ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits[locale])}</p>
+      <h3>${h(sourceHeading)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
+  }
+  if (eraId === pieta1913Frontage.edition && featureId === pieta1913Frontage.id) {
+    const { id, wallId, title, depicted, registration, limits, sources } = pieta1913Frontage
+    const { grades, sources: sourceHeading } = words[locale]
+    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(id)} / ${h(wallId)}</p>
+      <p><strong>B · ${h(grades[1])}</strong> · ${h(depicted[locale])}</p>
+      <p><strong>C · ${h(grades[2])}</strong> · ${h(registration[locale])}</p>
+      <p><strong>D · ${h(grades[3])}</strong> · ${h(limits[locale])}</p>
       <h3>${h(sourceHeading)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
   }
   if (eraId === sanLorenzo1500.edition && featureId === sanLorenzo1500.id) {
