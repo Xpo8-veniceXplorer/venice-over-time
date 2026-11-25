@@ -277,6 +277,8 @@ san_marco_first_editions = {
     # Renaissance Procuratie Vecchie along the north side of the Piazza.
     'osm-20658830-5d3d78397fd95275': 1,
     'osm-20658830-806df2c8340f5f49': 1,
+    # The authored Clock Tower core replaces its stock wall and roof only in 1500.
+    'osm-4310036220-0596725981fdf3ca': 1,
     # Clock Tower side wings and their joined front component.
     'osm-4316137040-2d5efd84780dbb8f': 1,
     'osm-1388006700-d7f8725196e1e5f5': 1,

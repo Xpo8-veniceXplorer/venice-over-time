@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { registerHooks } from 'node:module'
 import maplibregl from 'maplibre-gl'
-import { Matrix4 } from 'three'
+import { MathUtils, Matrix4, PerspectiveCamera } from 'three'
 
 const { LngLat, MercatorCoordinate } = maplibregl
 const canvas = { clientWidth: 800, clientHeight: 600 }
@@ -75,6 +75,22 @@ class TestMap {
   }
 
   triggerRepaint() {}
+  drawCamera() {
+    const focus = MercatorCoordinate.fromLngLat(this.getCenter())
+    const size = 512 * 2 ** this.getZoom()
+    const { clientWidth: width, clientHeight: height } = canvas
+    // MapLibre's default field of view subtends one third of the camera distance on each side.
+    const camera = new PerspectiveCamera(MathUtils.radToDeg(2 * Math.atan(1 / 3)), width / height, height / 50, height * 10)
+    const projection = camera.projectionMatrix
+    const view = new Matrix4().makeScale(1, -1, 1)
+      .multiply(new Matrix4().makeTranslation(0, 0, -1.5 * height))
+      .multiply(new Matrix4().makeRotationX(MathUtils.degToRad(this.getPitch())))
+      .multiply(new Matrix4().makeRotationZ(-MathUtils.degToRad(this.getBearing())))
+      .multiply(new Matrix4().makeScale(size, size, size))
+      .multiply(new Matrix4().makeTranslation(-focus.x, -focus.y, 0))
+    this.renderLayers(projection.clone().multiply(view), projection)
+  }
+
   drawAt(coordinate = this.getCenter()) {
     const focus = MercatorCoordinate.fromLngLat(coordinate)
     const scale = focus.meterInMercatorCoordinateUnits()
@@ -82,8 +98,13 @@ class TestMap {
     const span = 150 * scale
     const mainMatrix = new Matrix4().makeScale(1 / span, -1 / span, -1 / span)
       .setPosition(-focus.x / span, focus.y / span, 1)
-    for (const layer of this.layers.values())
-      layer.render(gl, { defaultProjectionData: { mainMatrix: mainMatrix.elements }, projectionMatrix: new Matrix4().elements })
+    this.renderLayers(mainMatrix, new Matrix4())
+  }
+
+  renderLayers(mainMatrix, projection) {
+    for (const layer of this.layers.values()) {
+      layer.render(gl, { defaultProjectionData: { mainMatrix: mainMatrix.elements }, projectionMatrix: projection.elements })
+    }
   }
 }
 
@@ -139,9 +160,10 @@ export function installSceneDoubles() {
       WebGLRenderer: class {
         resetState() {}
         setViewport() {}
-        render(scene) {
+        render(scene, camera) {
           scene.updateMatrixWorld(true)
           this.scene = scene
+          this.camera = camera
           draws.push(this)
         }
         dispose() { this.disposed = true }
@@ -177,6 +199,10 @@ export function installSceneDoubles() {
   })
   return {
     get, maps, prints, click, hooks,
+    drawCamera() {
+      maps.at(-1).drawCamera()
+      return draws.at(-1)
+    },
     draw(coordinate) {
       maps.at(-1).drawAt(coordinate)
       return draws.at(-1)
