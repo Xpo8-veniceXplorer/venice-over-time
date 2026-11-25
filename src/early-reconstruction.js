@@ -5,6 +5,7 @@ import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
+import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
@@ -130,6 +131,7 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
     ...earlyDorsoduroRoofs(features),
     ...earlyDonatoLandmarks(features),
     ...earlyArcadeLandmarks(eraId, arcades),
+    ...earlyPalmieriLandmarks(features),
     ...earlyOrdinaryRoofs(eraId, features, water),
   ]
 }
@@ -146,7 +148,7 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       const appearance = appearanceFor(eraId, id)
       return tone === 'roof' ? appearance.roof.grade : appearance.wall.grade
     }
-    if (id === caDaMosto && ['appearance', 'material', 'colour'].includes(grade)) {
+    if ([caDaMosto, palmieriHouse, palmieriTowers].includes(id) && ['appearance', 'material', 'colour'].includes(grade)) {
       const appearance = appearanceFor(eraId, id)
       if (tone === 'roof') return appearance.roof.grade
       if (grade === 'colour') return appearance.colour.grade

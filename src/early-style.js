@@ -4,6 +4,7 @@ import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
+import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
 import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
@@ -193,7 +194,8 @@ export function earlyStyle(eraId, {
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
-      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, ...Object.keys(arcadeModelsFor(eraId))]]]]],
+      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers,
+        ...Object.keys(arcadeModelsFor(eraId))]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],

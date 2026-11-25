@@ -4,6 +4,7 @@ import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
+import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
@@ -49,6 +50,8 @@ const palaceArcadeAppearance = {
   } },
   facade: { value: 'veneto-byzantine-arcade', grade: 'C', sourceIds: dorigoBuildings },
 }
+/** @type {Partial<Appearance>} */
+const palmieriTowerAppearance = { wall: palaceArcadeAppearance.wall, roof: palaceArcadeAppearance.roof }
 const mostoNote = (en, it) => ({ en, it })
 /** @type {Partial<Appearance>} */
 const mostoAppearance = {
@@ -79,6 +82,8 @@ const timberArcadeAppearance = {
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
   if (eraId === 'c1346' && buildingId === caDaMosto) return mostoAppearance
+  if (eraId === 'c1346' && buildingId === palmieriHouse) return palaceArcadeAppearance
+  if (eraId === 'c1346' && buildingId === palmieriTowers) return palmieriTowerAppearance
   if (eraId === 'c1200' && arcadeRecord(buildingId, eraId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
   const observed = buildingId && Object.hasOwn(overrides, buildingId)
