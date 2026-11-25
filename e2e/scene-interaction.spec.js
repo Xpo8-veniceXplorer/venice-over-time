@@ -207,7 +207,7 @@ for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 334,
     await page.goto(`${path}?era=c1729&view=3d&place=campo-san-polo&cam=12.32845,45.43920,18,55,0`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
     const dialog = page.getByRole('dialog')
-    for (const [x, y, wall] of [[604, wallY, true], [596, slopeY, false], [588, ridgeY, false]]) {
+    for (const [x, y, wall] of [[604, wallY, true], [596, slopeY, false], [588, ridgeY, false], [663, slopeY - 2, false]]) {
       await page.mouse.click(x, y)
       await expect(dialog.locator('.record-id')).toHaveText('c1729 / osm-66393180-ac9f027d075e5f18')
       const note = dialog.getByText(/horizontal sills and fine surrounds|davanzali chiari e le cornici sottili/)

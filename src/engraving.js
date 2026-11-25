@@ -395,6 +395,11 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         // A neighbor can be first along the click ray behind the visible ridge.
         const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
         if (!laneEdition) {
+          if (!owner) {
+            // Quantized eaves can project just outside the footprint. Use the visible vector roof.
+            const vectorRoof = features.find(feature => ['city-roofs', 'city-ridges'].includes(feature.layer.id))
+            if (vectorRoof?.properties.building_id) return { ...vectorRoof.properties, schematicRoof: true }
+          }
           return { building_id: owner, tier: 'roof', schematicRoof: true }
         }
         const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
