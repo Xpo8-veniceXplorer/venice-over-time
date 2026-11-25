@@ -212,7 +212,8 @@ export function mountMap(
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-shorelines', 'district-volumes', 'district-surfaces']
         : !inspection ? normalLayers
-        : [...normalLayers, 'city-raised-ground', 'city-historic-ground', 'city-streets', 'city-track-beds', 'city-water']
+        : [...normalLayers, 'city-raised-ground', 'city-raised-ground-1846', 'city-historic-ground',
+          'city-streets', 'city-track-beds', 'city-track-beds-1846', 'city-water']
       ).filter(id => primary.getLayer(id))
       if (!layers.length) return
       const hits = primary.queryRenderedFeatures(event.point, { layers })

@@ -8,6 +8,7 @@ import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
 import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import { railwayOpeningIds } from './railway-1846-evidence.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const water = '#709b98'
@@ -28,6 +29,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
   const giudecca = id === '1997' && !cadastre && !tracings
+  const railway = id === '1846' && !cadastre && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
   const roofColour = ordinaryRoofColour(id, periodMaterials[appearance.roof.value].baseColor)
@@ -54,6 +56,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         },
       } : {}),
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
+      ...(railway ? { 'railway-1846': { type: 'geojson', data: location.origin + releasePath('/city/railway-1846.geojson') } } : {}),
       'lagoon-context': lagoonContextSource(),
       buildings: {
         type: 'vector',
@@ -322,6 +325,17 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     style.layers.push(cadastreLayer)
   } else if (grade) {
     applyReviewStyle(style, id, grade)
+  }
+  if (railway) {
+    // Substitute the approaches on either side of the elevated mesh, with the
+    // same dated paint and evidence grades as the base ground and track layers.
+    for (const layer of [...style.layers]) {
+      if (layer.type !== 'fill' && layer.type !== 'line') continue
+      if (layer.id !== 'city-raised-ground' && layer.id !== 'city-track-beds') continue
+      const filter = /** @type {import('maplibre-gl').ExpressionSpecification} */ (layer.filter)
+      style.layers.splice(style.layers.indexOf(layer) + 1, 0, { ...layer, id: layer.id + '-1846', source: 'railway-1846' })
+      layer.filter = ['all', filter, ['!', ['in', ['get', 'id'], ['literal', railwayOpeningIds]]]]
+    }
   }
   if (giudecca) {
     const quays = style.layers.find(layer => layer.id === 'city-quays')

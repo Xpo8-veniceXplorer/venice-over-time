@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+from math import cos, radians, sin
 from pathlib import Path
 from subprocess import check_call, check_output
 from sys import argv
@@ -966,6 +967,29 @@ def castello_c1886():
 
 
 
+def railway_approach_1846(causeway):
+    approach = json.loads((ROOT / 'data' / 'railway-1846-approach.json').read_text())
+    angle = radians(approach['bearing'])
+    east, north = metric(*approach['colombola'])
+
+    def along_approach(distance):
+        return east + distance * cos(angle), north - distance * sin(angle)
+
+    # The ordinary scene supplies the elevated reach between these two ends.
+    # Leave the ground clear beneath the timber span and the masonry openings.
+    paths = [
+        LineString([*causeway.coords[:2], along_approach(-900), along_approach(approach['masonryStart'] + 0.4)]),
+        LineString([along_approach(approach['rampEnd'] - 0.4), along_approach(380), causeway.coords[-1]]),
+    ]
+    half_width = approach['masonryWidth'] / 2
+    rail = unary_union([path.buffer(half_width, cap_style='flat') for path in paths])
+    tracks = [unary_union([path.offset_curve(offset) for path in paths]) for offset in approach['trackCentres']]
+    return [feature(rail, id='railway-1846', kind='rail', first=2, last=2), *[
+        feature(track, id=f'railway-track-{index}', kind='track', first=2, last=2)
+        for index, track in enumerate(tracks)
+    ]]
+
+
 def transport():
     connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
     # OSM supplies the alignments. Buffer the centrelines for a schematic
@@ -1002,6 +1026,7 @@ def transport():
             line([(50.68, 31.96), (52.7, 32.218), (54.18, 32.389), (55.52, 32.487)]))
     surface('via-garibaldi', 'street', 4, 7,
             line([(50.68, 31.96), (52.7, 32.218), (54.18, 32.389), (55.52, 32.487)]))
+    persist(OUT / 'railway-1846.geojson', railway_approach_1846(causeway))
 
 
 if __name__ == '__main__':

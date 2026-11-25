@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { VectorTile } from '@mapbox/vector-tile'
-import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { editions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
+import approach from '../data/railway-1846-approach.json' with { type: 'json' }
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -26,6 +27,41 @@ function insideRing([x, y], ring) {
   }
   return inside
 }
+
+test('the 1846 ordinary ground leaves Colombola and the water beside it open', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/city/revisions.geojson', import.meta.url), 'utf8'))
+  const opening = JSON.parse(readFileSync(new URL('../public/city/railway-1846.geojson', import.meta.url), 'utf8')).features
+  const at = (era, layerId, type) => {
+    return cityStyle(era).layers.filter(({ id }) => id === layerId || id === layerId + '-1846').flatMap(({ source, filter }) => {
+      const matches = featureFilter(filter).filter
+      return (source === 'railway-1846' ? opening : features).filter(({ geometry, properties }) => geometry.type.includes(type) &&
+        matches({ zoom: 16 }, { type: type === 'Polygon' ? 3 : 2, properties }))
+    })
+  }
+  const ordinary = at('1846', 'city-raised-ground', 'Polygon')
+  const water = at('1846', 'city-historic-ground', 'Polygon')
+  const contains = ({ geometry }, point) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+    .some(([outline, ...holes]) => insideRing(point, outline) && !holes.some(hole => insideRing(point, hole)))
+  const angle = approach.bearing * Math.PI / 180
+  const point = (x, y = 0) => [
+    approach.colombola[0] + (x * Math.cos(angle) + y * Math.sin(angle)) / 78100,
+    approach.colombola[1] + (-x * Math.sin(angle) + y * Math.cos(angle)) / 111100,
+  ]
+  for (const sample of [point(0), point(0, -18), point(0, 18), point(-43)]) {
+    assert.ok(water.some(feature => contains(feature, sample)), String(sample))
+    assert.ok(!ordinary.some(feature => contains(feature, sample)), String(sample))
+  }
+  const rail = ordinary.find(({ properties }) => properties.id === 'railway-1846')
+  assert.ok(contains(rail, point(approach.masonryStart - 2)))
+  assert.ok(contains(rail, point(approach.rampEnd + 2)))
+  for (const [era, expected] of [['c1729', 0], ['1846', 2], ['c1863', 2], ['c1886', 2], ['1913', 2], ['1997', 0], ['today', 0]]) {
+    const tracks = at(era, 'city-track-beds', 'LineString').filter(({ properties }) => properties.id.startsWith('railway-track-'))
+    assert.equal(tracks.length, expected, era)
+    assert.ok(tracks.every(({ geometry }) => geometry.type === (era === '1846' ? 'MultiLineString' : 'LineString')), era)
+    const road = at(era, 'city-raised-ground', 'Polygon').some(({ properties }) => properties.id === 'rome-causeway')
+    assert.equal(road, era === '1997' || era === 'today', era)
+  }
+})
 
 test('the Rialto arch, its outer edge and the Redentore entrance are clear of generic masonry', () => {
   const zoom = 16

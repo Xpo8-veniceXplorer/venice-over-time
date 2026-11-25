@@ -25,6 +25,7 @@ import { procuratie1500Id } from './landmark-procuratie.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
+import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -241,7 +242,7 @@ export function featureEvidence(eraId, id) {
   }
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
-  const revision = santaLuciaFrontageEvidence(eraId, id) ??
+  const revision = railwayOpeningEvidence(eraId, id) ?? santaLuciaFrontageEvidence(eraId, id) ??
     (volume ? modeledVolumes[id] : Object.hasOwn(revisions, id) ? revisions[id] : undefined)
   if (site) {
     const current = site.forms.findLast(({ first }) => first <= edition)
