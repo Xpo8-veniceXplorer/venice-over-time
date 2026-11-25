@@ -7,6 +7,12 @@ import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
+import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
+
+const todayFacadeWalls = new Map([
+  [fregnanCourtyard.id, fregnanWallId],
+  [pontePiccoloFrontage.id, pontePiccoloFrontage.wallId],
+])
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
 function landmarkFinish(material, eraId, id) {
@@ -204,15 +210,16 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return features
   }
 
-  function pickFregnanCourtyard(point, map) {
+  function pickTodayFacade(point, map) {
     if (eraId !== 'today' || gradeFor) return
-    const hit = pick(point, map.getCanvas(), part => part.userData.facadeId === fregnanCourtyard.id)
+    const hit = pick(point, map.getCanvas(), part => todayFacadeWalls.has(part.userData.facadeId))
     if (!hit) return
+    const facadeId = hit.object.userData.facadeId
     const wall = extrusionsForVisibleMesh(point, map, hit)?.find(feature =>
-      feature.layer.id === 'city-buildings' && feature.properties.building_id === fregnanWallId)
+      feature.layer.id === 'city-buildings' && feature.properties.building_id === todayFacadeWalls.get(facadeId))
     if (!wall) return
     return { layer: /** @type {const} */ ('city-buildings'),
-      properties: { ...wall.properties, facade_id: fregnanCourtyard.id } }
+      properties: { ...wall.properties, facade_id: facadeId } }
   }
 
   return {
@@ -308,7 +315,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     },
     pickCityLandmark(point, map) {
       const hit = pickLandmarkHit(point, map.getCanvas())
-      if (!hit) return pickFregnanCourtyard(point, map)
+      if (!hit) return pickTodayFacade(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
       // Resolve the dated foreground geometry before opening the Rialto card.
