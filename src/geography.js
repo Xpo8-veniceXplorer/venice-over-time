@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { calleOrbiWallId } from './domestic-facades.js'
+import { calleOrbiWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle } from './modern.js'
@@ -206,7 +206,8 @@ export function mountMap(
       const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const pick1500Roof = current.id === '1500' && !inspection
-      const roofLayers = pick1500Roof || ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
+      const pickLaneRoof = !inspection && ['1846', 'c1863', 'c1886', '1913', '1997'].includes(current.id)
+      const roofLayers = pick1500Roof || pickLaneRoof || ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
       normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId)
       const layers = (inspection === 'cadastre'
@@ -224,7 +225,7 @@ export function mountMap(
       if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
       const front = hits[0]
       const feature = hits.find(item => !roofLayers.includes(item.layer.id) ||
-        (current.id !== 'c1863' && item.properties.ordinary_review))
+        (['1913', '1997', '1500'].includes(current.id) && item.properties.ordinary_review))
       if (roofLayers.includes(front.layer.id)) {
         if (pick1500Roof) return onInspect('city-buildings', front.properties, canvas)
         const owner = front.properties.building_id
@@ -232,6 +233,9 @@ export function mountMap(
         if (current.id === 'c1863' && (!inspection || owner === calleOrbiWallId ||
             feature?.properties.building_id === calleOrbiWallId)) {
           return onInspect('city-buildings', { ...front.properties, schematicRoof: true }, canvas)
+        }
+        if (pickLaneRoof && (owner === parcel2091WallId || feature?.properties.building_id === parcel2091WallId)) {
+          return onInspect('city-buildings', front.properties, canvas)
         }
         if (current.id === '1913' && (sanSimeonWalls.has(owner) || owner === 'osm-19269730-b2739173ca103e06')) {
           return onInspect('city-buildings', front.properties, canvas)

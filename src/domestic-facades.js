@@ -16,7 +16,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 // Endpoints are ordered global grid coordinates at z16 and extent 4096.
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse,
- *   parcelEdges?: ParcelEdge[], pairedWindows?: import('./early-domestic-facades.js').GridEdge,
+ *   parcelEdges?: ParcelEdge[], narrowLaneEdge?: ParcelEdge, pairedWindows?: import('./early-domestic-facades.js').GridEdge,
  *   frontageEdge?: import('./early-domestic-facades.js').FrontageEdge,
  *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage}} DomesticFacade */
 
@@ -25,6 +25,7 @@ export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886'
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
 
 const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @type {unknown} */ (periodEdges))
+export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
 const heldWalls = new Set([
@@ -115,12 +116,36 @@ function parcelFacade(edition, edges) {
   const parcels = [...new Set(edges.map(([, parcel]) => parcel))]
   const reference = parcels.join(', ')
   return {
-    value: edition === 5 ? 'historic-domestic-frontage' : 'nineteenth-century-domestic-frontage',
+    value: edition >= 5 ? 'historic-domestic-frontage' : 'nineteenth-century-domestic-frontage',
     grade: 'C',
     sourceIds: ['domestic-1808-sommarioni', periodSources[edition], 'domestic-morse', 'period-appearance-plan'],
     note: {
       en: `The 1808 Sommarioni records housing at parcel reference ${reference}. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.`,
       it: `I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento ${reference}. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data.`,
+    },
+  }
+}
+
+/** @param {number} edition @returns {Facade} */
+function parcel2091Facade(edition) {
+  const late = edition === 6
+  /** @type {SourceId[]} */
+  const sourceIds = ['domestic-1808-sommarioni', 'domestic-2091-austrian-cadastre', periodSources[edition]]
+  if (late) sourceIds.push('domestic-1999-aerial')
+  const context = late ? {
+    en: 'A narrow trace in the AIMA mosaic follows the lane. The local flight index points to August 1996, and the mosaic exposure date remains unresolved. The August 1999 CIRCE preview supplies neighbourhood context. Continuity to September 1997 is inferred.',
+    it: 'Una traccia stretta nel mosaico AIMA segue il percorso della calle. L’indice di volo locale rimanda all’agosto 1996 e la data di ripresa nel mosaico resta da accertare. L’anteprima CIRCE dell’agosto 1999 documenta il contesto del quartiere. La continuità fino al settembre 1997 è ipotizzata.',
+  } : {
+    en: 'The selected plan shows the surrounding district at a broader scale. Continuity to this edition is inferred.',
+    it: 'La pianta dell’edizione mostra il quartiere a una scala più ampia. La continuità fino alla data rappresentata è ipotizzata.',
+  }
+  return {
+    value: edition >= 5 ? 'historic-domestic-frontage' : 'nineteenth-century-domestic-frontage',
+    grade: 'C',
+    sourceIds,
+    note: {
+      en: `The 1808 Sommarioni record a rental house and shop at parcel 2091. The cadastral maps support a west face onto Ramo Calle de Mezo. ${context.en} The model places illustrative windows only along this lane face. The individual openings, storeys, height and finishes remain unverified.`,
+      it: `I Sommarioni del 1808 registrano una casa e una bottega in affitto alla particella 2091. Le mappe catastali documentano un fronte occidentale su Ramo Calle de Mezo. ${context.it} Il modello dispone finestre indicative soltanto sul fronte lungo la calle. Restano da verificare le singole aperture, il numero di piani, l’altezza e le finiture.`,
     },
   }
 }
@@ -144,8 +169,8 @@ export function domesticFacadeFor(eraId, properties) {
   if (height >= 5.5 && eraId === 'today' && giudeccaFacadeWall(properties)) return { variant: 'giudecca' }
   const evidence = featureEvidence(eraId, id)
   if (!evidence && eraId === 'c1863' && height >= 5.5 && id === cannaregioHouse.id) return { variant: 'historic', canalHouse: cannaregioHouse }
-  if (edition >= 2 && edition <= 5) {
-    if (reservedFrontages.has(id)) return
+  if (edition >= 2 && edition <= 6) {
+    if (edition <= 5 && reservedFrontages.has(id)) return
     const edges = Object.hasOwn(domesticPeriodEdges, id)
       ? domesticPeriodEdges[id].filter(([mask]) => mask & (1 << edition))
       : undefined
@@ -153,8 +178,12 @@ export function domesticFacadeFor(eraId, properties) {
     // inference where the audit already corroborates the block location.
     const blockLocated = evidence?.ordinaryReview && evidence.attributes.position.grade === 'C' &&
       evidence.attributes.appearance.grade === 'D'
-    if (edges?.length && (!evidence || blockLocated))
+    if (edges?.length && (!evidence || blockLocated)) {
+      // The sole registered edge of parcel 2091 fronts a documented narrow lane.
+      if (id === parcel2091WallId && edges.length === 1)
+        return { variant: 'historic', facade: parcel2091Facade(edition), parcelEdges: edges, narrowLaneEdge: edges[0] }
       return { variant: 'historic', facade: parcelFacade(edition, edges), parcelEdges: edges }
+    }
   }
   if (height < 5.5 || evidence) return
   if (edition < 2 && !Object.hasOwn(properties, 'ordinary_review') && !isRialtoFacadeWall(properties, edition)) {
