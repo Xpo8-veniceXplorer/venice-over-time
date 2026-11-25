@@ -48,6 +48,22 @@
         "it": "Citazione e collegamento al catalogo. Condizioni di riproduzione da verificare separatamente."
       }
     },
+    "domestic-san-vidal": {
+      "kind": "painting",
+      "title": {
+        "en": "Canaletto, The Stonemason’s Yard, c. 1725 (National Gallery NG127)",
+        "it": "Canaletto, Il cantiere dei tagliapietra, 1725 circa (National Gallery NG127)"
+      },
+      "url": "https://www.nationalgallery.org.uk/paintings/canaletto-the-stonemason-s-yard",
+      "note": {
+        "en": "The houses at Campo San Vidal show dark rectangular window openings with pale sills. The painting provides a comparison for the period, at a different site.",
+        "it": "Le case di Campo San Vidal mostrano finestre rettangolari scure con davanzali chiari. Il dipinto offre un confronto coevo in un altro luogo."
+      },
+      "rights": {
+        "en": "Catalogue citation and link.",
+        "it": "Citazione e collegamento al catalogo."
+      }
+    },
     "domestic-canaletto": {
       "kind": "painting",
       "title": {
@@ -208,6 +224,15 @@
       },
       "map": "domestic-ughi",
       "view": "domestic-canaletto",
+      "frontage": {
+        "buildingId": "osm-18041640-1fdfa0129a69ae6f",
+        "edge": [[143422956, 96101804], [143423068, 96101856]],
+        "source": "domestic-san-vidal",
+        "note": {
+          "en": "On the atlas edge along today’s Salizada dei Greci, the model adds a plain doorway and pale window sills by analogy with Venetian row housing and Canaletto’s c. 1725 view of Campo San Vidal. The positions and number of openings and storeys, the sill material and the elevation of this range in c. 1729 remain unknown.",
+          "it": "Sul lato del modello lungo l’attuale Salizada dei Greci, l’atlante aggiunge un ingresso semplice e davanzali chiari per analogia con le case veneziane a schiera e la veduta di Campo San Vidal dipinta da Canaletto intorno al 1725. Restano da accertare la disposizione delle aperture, il numero di piani, il materiale dei davanzali e il prospetto di questo edificio nel 1729 circa."
+        }
+      },
       "walls": [
         [
           "osm-19269990-ff131060c0d0b69a",

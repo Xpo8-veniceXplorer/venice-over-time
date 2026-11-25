@@ -205,10 +205,11 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : undefined
   }
 
-  function extrusionsForVisibleMesh(point, map, hit) {
+  function extrusionsForVisibleMesh(point, map, hit, wallId) {
     const layers = ['city-buildings', 'city-roofs', 'city-ridges'].filter(layer => map.getLayer(layer))
     const features = map.queryRenderedFeatures([point.x, point.y], { layers })
-    if (features.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+    if (features.some(feature => !(wallId && feature.layer.id === 'city-buildings' &&
+      feature.properties.building_id === wallId) && extrusionBeforeMesh(feature, hit, localToMercator))) return
     const roof = pick(point, map.getCanvas(), part => part.userData.ordinaryReviews)
     if (roof && roof.distance < hit.distance) return
     return features
@@ -232,6 +233,20 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     if (!wall) return
     return { layer: /** @type {const} */ ('city-buildings'),
       properties: { ...wall.properties, facade_id: facadeId } }
+  }
+
+  function pickEarlyDomesticFrontage(point, map) {
+    if (eraId !== 'c1729' || gradeFor) return
+    const hit = pick(point, map.getCanvas(), part => part instanceof THREE.Mesh && part.geometry.userData.frontageFaces)
+    if (!hit || !(hit.object instanceof THREE.Mesh)) return
+    const id = hit.object.geometry.userData.frontageFaces[hit.faceIndex]
+    if (!id) return
+    const wall = extrusionsForVisibleMesh(point, map, hit, id)?.find(feature =>
+      feature.layer.id === 'city-buildings' && feature.properties.building_id === id)
+    if (wall) return {
+      layer: /** @type {const} */ ('city-buildings'),
+      properties: { ...wall.properties, facade_id: id },
+    }
   }
 
   return {
@@ -327,7 +342,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     },
     pickCityLandmark(point, map) {
       const hit = pickLandmarkHit(point, map.getCanvas())
-      if (!hit) return pickTodayFacade(point, map)
+      if (!hit) return pickEarlyDomesticFrontage(point, map) ?? pickTodayFacade(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
       // Resolve the dated foreground geometry before opening the Rialto card.

@@ -834,6 +834,69 @@ test('dated Castello façades use the same inference in the scene, card and grad
   assert.equal(grade(house.properties, 18), '#c69338')
 })
 
+test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Greci edge', () => {
+  const features = buildingTile({ x: 35015, y: 23462, z: 16 })
+  const id = 'osm-18041640-1fdfa0129a69ae6f'
+  const wall = featureFor(features, id, 1)
+  const roof = featureFor(features, id, 1, 'roof')
+  const neighbour = featureFor(features, 'osm-20223010-441d38e403698df0', 1)
+  const otherRange = featureFor(features, 'osm-20223010-4d073c9cbcd833a1', 1)
+  const edge = [[143422956, 96101804], [143423068, 96101856]]
+  const grid = ([lng, lat]) => {
+    const { x, y } = MercatorCoordinate.fromLngLat([lng, lat])
+    return [Math.round(x * extent), Math.round(y * extent)]
+  }
+  const [ring] = wall.geometry.coordinates
+  assert.ok(ring.some((point, i) => i > 0 &&
+    JSON.stringify([grid(ring[i - 1]), grid(point)]) === JSON.stringify(edge)))
+
+  const map = mapWith(features, 18)
+  map.bounds = new LngLatBounds([12.3449, 45.43545], [12.3459, 45.4361])
+  const scene = new Scene()
+  const toGrid = ([x, y]) => [
+    Math.round((origin.x + x * scale) * extent),
+    Math.round((origin.y - y * scale) * extent),
+  ]
+  for (const era of ['1500', 'c1729', '1846', '1913']) {
+    const remove = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
+    const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'block')
+    const detailed = block ? wallLayouts(block.geometry).filter(({ entrance }) => entrance === 1) : []
+    if (era === 'c1729') {
+      assert.equal(block.material.customProgramCacheKey(), 'c1729-block-facades')
+      assert.ok(block.geometry.userData.domesticFacades.buildings.includes(otherRange.properties.building_id))
+      assert.equal(detailed.length, 1)
+      assert.deepEqual([toGrid(detailed[0].start), toGrid(detailed[0].end)], edge)
+      assert.equal(detailed[0].bays, 4)
+      assert.deepEqual(Object.values(block.geometry.userData.frontageFaces), [id, id])
+    } else {
+      assert.equal(detailed.length, 0, era)
+    }
+    remove()
+  }
+
+  for (const [locale, grade, text] of [
+    ['en', 'C · Inferred', /plain doorway and pale window sills/],
+    ['it', 'C · Inferito', /ingresso semplice e davanzali chiari/],
+  ]) {
+    const facadePick = { ...wall.properties, facade_id: id }
+    const html = featureCard('c1729', 'ordinary-building', locale, facadePick)
+    assert.match(html, text)
+    assert.ok(html.includes(grade))
+    assert.match(html, /Salizada dei Greci/)
+    assert.match(html, /2006629148/)
+    assert.match(html, /10\.1017\/chr\.2025\.10014/)
+    assert.match(html, /1903\/4127/)
+    assert.match(html, /NG127/)
+    for (const properties of [wall.properties, { ...roof.properties, facade_id: id },
+      neighbour.properties, otherRange.properties]) {
+      assert.doesNotMatch(featureCard('c1729', 'ordinary-building', locale, properties), /NG127/)
+    }
+    for (const era of ['1500', '1846', '1913']) {
+      assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, facadePick), /NG127/)
+    }
+  }
+})
+
 test('Querena’s house adds one exact canal front only at close range in c. 1863', () => {
   const tile = { x: 35012, y: 23460, z: 16 }
   const features = [...buildingTile(tile), ...buildingTile({ ...tile, x: tile.x - 1 })]

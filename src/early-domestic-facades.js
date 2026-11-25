@@ -7,10 +7,13 @@ import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 /** @typedef {{ en: string, it: string }} Bilingual */
 /** @typedef {'historic' | 'block'} Variant */
 /** @typedef {[buildingId: string, parcels: string, variant: Variant, swatch: keyof typeof data.swatches]} Wall */
-// Exterior edge endpoints in the canonical z16 tile grid, ordered by x then y.
+// Exterior edge endpoints in the canonical z16 tile grid (extent 4096), ordered by x then y.
 /** @typedef {[ax: number, ay: number, bx: number, by: number]} GridEdge */
+/** @typedef {[[number, number], [number, number]]} FrontageEdge */
+/** @typedef {{ buildingId: string, edge: FrontageEdge, source: SourceId, note: Bilingual }} Frontage */
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
- *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: { buildingId: string, parcel: string, edge: GridEdge } }} Group */
+ *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: { buildingId: string, parcel: string, edge: GridEdge },
+ *   frontage?: Frontage }} Group */
 
 export const earlyDomesticSources = { ...data.sources, ...santaCroceFrontageSources, ...sanLucaSources }
 export const earlyDomesticGroups = /** @type {Group[]} */ (/** @type {unknown} */ (data.groups))
@@ -28,8 +31,14 @@ export function earlyDomesticIds(edition) {
 
 /** @typedef {{edge: number[], pointed: boolean}} LaneFrontage */
 
-/** @param {string} edition @param {string} id @param {boolean} [includeLane] @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, laneFrontage?: LaneFrontage} | undefined} */
-export function earlyDomesticFacade(edition, id, includeLane = true) {
+/**
+ * @param {string} edition
+ * @param {string} id
+ * @param {boolean} [includeLane]
+ * @param {boolean} [selectedFrontage]
+ * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontageEdge?: FrontageEdge, laneFrontage?: LaneFrontage} | undefined}
+ */
+export function earlyDomesticFacade(edition, id, includeLane = true, selectedFrontage = false) {
   const entry = records.get(/** @type {Group['edition']} */ (edition))?.get(id)
   if (!entry) return
   const { group, wall: [, parcels, variant, swatch] } = entry
@@ -40,11 +49,14 @@ export function earlyDomesticFacade(edition, id, includeLane = true) {
   const pointControl = edition === 'c1729' ? ['domestic-1740-study'] : []
   const evidence = /** @type {SourceId[]} */ ([group.map, 'domestic-1808-sommarioni', ...pointControl, 'domestic-morse', group.view])
   if (lane) evidence.push('san-luca-calle-dei-fabbri')
+  const frontage = group.frontage?.buildingId === id ? group.frontage : undefined
+  const detail = selectedFrontage ? frontage : undefined
+  if (detail) evidence.push(detail.source)
   const windowPair = group.windowPair?.buildingId === id ? group.windowPair : undefined
   const openings = windowPair ? {
     en: `The west-facing atlas edge runs beside the 1808 canal frontage of parcel ${windowPair.parcel}. The paired pointed upper windows use Mansueti’s Campo San Lio painting as a comparison. The window dimensions and spacing, doorway position, storey count and date of this individual elevation remain unverified.`,
     it: `Il lato occidentale della sagoma dell’atlante corre accanto al fronte sul rio della particella ${windowPair.parcel} del 1808. La coppia di finestre a sesto acuto al piano superiore si ispira al dipinto di Mansueti ambientato in Campo San Lio. Restano da verificare le misure e la distanza tra le finestre, la posizione dell’ingresso, il numero di piani e la data del singolo prospetto.`,
-  } : {
+  } : detail?.note ?? {
     en: 'The openings and storeys are illustrative, and the building’s elevation and date remain unverified.',
     it: 'Aperture e piani sono indicativi. Restano da verificare il prospetto e la data del singolo edificio.',
   }
@@ -61,6 +73,7 @@ export function earlyDomesticFacade(edition, id, includeLane = true) {
     variant,
     ...(windowPair && { pairedWindows: windowPair.edge }),
     ...(lane && { laneFrontage: { edge: sanLucaFrontage.edge, pointed: lane.pointed } }),
+    ...(frontage && { frontageEdge: frontage.edge }),
     appearance: {
       facade: {
         value: form, grade, sourceIds: evidence,
