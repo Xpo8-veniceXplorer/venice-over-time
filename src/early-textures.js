@@ -1,0 +1,427 @@
+import maplibregl from 'maplibre-gl'
+
+// Illustrative ground and water textures for the early lagoon scenes. They are drawn
+// in the browser and served as a sprite through a local protocol, so no file loads.
+const protocol = 'early-texture'
+/** @type {import('maplibre-gl').SpriteSpecification} */
+export const earlyTextureSprite = [{ id: 'lagoon', url: protocol + '://lagoon' }]
+export const texture = name => 'lagoon:' + name
+
+/** @param {number} seed */
+function random(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Value noise that repeats every `size` pixels, so the texture tiles without seams.
+function noise(size, cells, seed, octaves = 3) {
+  const layers = Array.from({ length: octaves }, (_, octave) => {
+    const n = cells << octave
+    const next = random(seed + octave * 101)
+    return { n, values: Float32Array.from({ length: n * n }, next) }
+  })
+  const smooth = t => t * t * (3 - 2 * t)
+  return (x, y) => {
+    let total = 0
+    let weight = 0
+    let amplitude = 1
+    for (const { n, values } of layers) {
+      const u = (x / size) * n
+      const v = (y / size) * n
+      const x0 = Math.floor(u)
+      const y0 = Math.floor(v)
+      const fx = smooth(u - x0)
+      const fy = smooth(v - y0)
+      const at = (i, j) => values[((j % n + n) % n) * n + ((i % n + n) % n)]
+      const top = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * fx
+      const bottom = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * fx
+      total += (top + (bottom - top) * fy) * amplitude
+      weight += amplitude
+      amplitude *= 0.5
+    }
+    return total / weight
+  }
+}
+
+const hex = colour => [1, 3, 5].map(i => Number.parseInt(colour.slice(i, i + 2), 16))
+
+/** Paint a per-pixel overlay. `shade` returns [colour, alpha] for a point in CSS pixels. */
+function paintField(context, size, ratio, shade) {
+  const pixels = size * ratio
+  const image = context.getImageData(0, 0, pixels, pixels)
+  const { data } = image
+  for (let y = 0; y < pixels; y++) {
+    for (let x = 0; x < pixels; x++) {
+      const result = shade(x / ratio, y / ratio)
+      if (!result) continue
+      const [rgb, alpha] = result
+      const i = (y * pixels + x) * 4
+      // Composite over what is already there.
+      const below = data[i + 3] / 255
+      const out = alpha + below * (1 - alpha)
+      if (out <= 0) continue
+      for (let c = 0; c < 3; c++) data[i + c] = (rgb[c] * alpha + data[i + c] * below * (1 - alpha)) / out
+      data[i + 3] = out * 255
+    }
+  }
+  context.putImageData(image, 0, 0)
+}
+
+/** Draw a shape again across each edge it touches, so it wraps around the tile. */
+function wrapped(size, x, y, reach, draw) {
+  for (const dx of [-size, 0, size]) {
+    for (const dy of [-size, 0, size]) {
+      if (x + dx + reach < 0 || x + dx - reach > size || y + dy + reach < 0 || y + dy - reach > size) continue
+      draw(x + dx, y + dy)
+    }
+  }
+}
+
+/** A meandering path as a list of points, for creeks and rills. */
+function meander(next, x, y, heading, length, step = 2, wander = 0.35) {
+  const points = [[x, y]]
+  let turn = 0
+  for (let travelled = 0; travelled < length; travelled += step) {
+    turn = turn * 0.8 + (next() - 0.5) * wander
+    heading += turn
+    x += Math.cos(heading) * step
+    y += Math.sin(heading) * step
+    points.push([x, y])
+  }
+  return points
+}
+
+function strokePath(context, size, points, offset = [0, 0]) {
+  const [x0, y0] = points[0]
+  const reach = points.reduce((max, [x, y]) => Math.max(max, Math.abs(x - x0), Math.abs(y - y0)), 0) + 4
+  wrapped(size, x0, y0, reach, (x, y) => {
+    context.beginPath()
+    for (const [index, [px, py]] of points.entries()) {
+      const tx = px - x0 + x + offset[0]
+      const ty = py - y0 + y + offset[1]
+      if (index) context.lineTo(tx, ty)
+      else context.moveTo(tx, ty)
+    }
+    context.stroke()
+  })
+}
+
+const textures = {
+  water: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(11)
+      const swell = noise(size, 3, 12)
+      const light = hex('#e4f1ea')
+      const dark = hex('#1d4447')
+      paintField(context, size, ratio, (x, y) => {
+        const v = swell(x, y)
+        return v > 0.52 ? [light, (v - 0.52) * 0.42] : v < 0.48 ? [dark, (0.48 - v) * 0.42] : null
+      })
+      context.lineCap = 'round'
+      for (let i = 0; i < (near ? 260 : 120); i++) {
+        const x = next() * size
+        const y = next() * size
+        const gust = swell(x, y)
+        if (next() > gust * 1.35) continue
+        const length = near ? 4 + next() * 11 : 3 + next() * 5
+        const angle = (next() - 0.5) * 0.45
+        const bend = (next() - 0.5) * 3
+        const dx = Math.cos(angle) * length / 2
+        const dy = Math.sin(angle) * length / 2
+        wrapped(size, x, y, length, (cx, cy) => {
+          context.lineWidth = 0.7 + next() * 0.5
+          context.strokeStyle = `rgba(238, 248, 242, ${0.16 + next() * 0.2})`
+          context.beginPath()
+          context.moveTo(cx - dx, cy - dy)
+          context.quadraticCurveTo(cx, cy - bend, cx + dx, cy + dy)
+          context.stroke()
+          context.strokeStyle = `rgba(22, 56, 58, ${0.08 + next() * 0.1})`
+          context.beginPath()
+          context.moveTo(cx - dx, cy - dy + 1.1)
+          context.quadraticCurveTo(cx, cy - bend + 1.1, cx + dx, cy + dy + 1.1)
+          context.stroke()
+        })
+      }
+    },
+  },
+  mudflat: {
+    size: 512,
+    draw(context, size, ratio, near) {
+      const next = random(21)
+      const mottle = noise(size, 3, 22, 5)
+      const sheen = noise(size, 6, 24, 3)
+      const ripple = noise(size, 2, 25, 2)
+      const grain = random(23)
+      const wet = hex('#3f3a30')
+      const dry = hex('#f1e9d4')
+      const sky = hex('#c9d7d4')
+      paintField(context, size, ratio, (x, y) => {
+        const v = mottle(x, y) + (grain() - 0.5) * 0.05
+        // Faint ripple marks whose direction drifts across the flat.
+        const angle = ripple(x, y) * Math.PI * 2
+        const wave = Math.sin((x * Math.cos(angle) + y * Math.sin(angle)) * 0.9)
+        const s = sheen(x, y)
+        if (s > 0.66) return [sky, Math.min(0.2, (s - 0.66) * 1.6)]
+        if (v < 0.47) return [wet, Math.min(0.3, (0.47 - v) * 0.9) + Math.max(0, wave) * 0.035]
+        if (v > 0.53) return [dry, Math.min(0.26, (v - 0.53) * 0.7)]
+        return wave > 0.6 ? [wet, (wave - 0.6) * 0.1] : null
+      })
+      context.lineCap = 'round'
+      context.lineJoin = 'round'
+      // Tapering drainage rills with a pale sheen on their wet beds.
+      for (let i = 0; i < (near ? 7 : 0); i++) {
+        const trunk = meander(next, next() * size, next() * size, next() * Math.PI * 2, 90 + next() * 140, 3, 0.1)
+        const branches = [{ path: trunk, width: 1.3 + next() * 0.8 }]
+        for (let b = 0; b < 4; b++) {
+          const at = Math.floor(next() * trunk.length * 0.8)
+          const [bx, by] = trunk[at]
+          branches.push({ path: meander(next, bx, by, next() * Math.PI * 2, 20 + next() * 45, 2.5, 0.16), width: 0.7 })
+        }
+        for (const { path, width } of branches) {
+          for (let k = 1; k < path.length; k++) {
+            const taper = width * (1 - (k / path.length) * 0.75)
+            const segment = [path[k - 1], path[k]]
+            context.lineWidth = taper * 3 + 2
+            context.strokeStyle = 'rgba(62, 60, 50, 0.07)'
+            strokePath(context, size, segment)
+            context.lineWidth = taper * 1.5
+            context.strokeStyle = 'rgba(66, 70, 62, 0.13)'
+            strokePath(context, size, segment)
+            context.lineWidth = taper * 0.7
+            context.strokeStyle = 'rgba(200, 216, 214, 0.32)'
+            strokePath(context, size, segment, [-0.25, -0.35])
+          }
+        }
+      }
+    },
+  },
+  marsh: {
+    size: 512,
+    draw(context, size, ratio, near) {
+      const next = random(31)
+      const community = noise(size, 4, 32, 4)
+      const red = noise(size, 7, 33, 3)
+      const pans = noise(size, 10, 34, 2)
+      const spartina = hex('#2c4424')
+      const salicornia = hex('#9b6a42')
+      const pool = hex('#3f625f')
+      const rim = hex('#cfc79c')
+      paintField(context, size, ratio, (x, y) => {
+        const p = near ? pans(x, y) : 0
+        if (p > 0.76) return [pool, Math.min(0.85, (p - 0.76) * 9)]
+        if (p > 0.72) return [rim, (p - 0.72) * 9]
+        const v = community(x, y)
+        if (v < 0.45) return [spartina, Math.min(0.42, (0.45 - v) * 1.7)]
+        const r = red(x, y)
+        if (r > 0.6) return [salicornia, Math.min(0.3, (r - 0.6) * 1.4)]
+        return null
+      })
+      // Vegetation grain: thousands of small clumps, each with a shaded side.
+      const tones = ['#2a3f22', '#465f32', '#647b43', '#8c9a5b', '#b0b273', '#8f7448']
+      for (let i = 0; i < 14000; i++) {
+        const x = next() * size
+        const y = next() * size
+        if (near && pans(x, y) > 0.71) continue
+        const r = near ? 0.45 + next() * 0.9 : 0.35 + next() * 0.45
+        const tone = tones[Math.floor(next() * tones.length)]
+        const alpha = 0.22 + next() * 0.38
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.globalAlpha = alpha * 0.45
+          context.fillStyle = '#1d2a17'
+          context.beginPath()
+          context.arc(cx + r * 0.55, cy - r * 0.5, r, 0, Math.PI * 2)
+          context.fill()
+          context.globalAlpha = alpha
+          context.fillStyle = tone
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+      // A few smooth tidal creeks (ghebi) with silty banks.
+      context.lineCap = 'round'
+      context.lineJoin = 'round'
+      for (let i = 0; i < (near ? 3 : 0); i++) {
+        const path = meander(next, next() * size, next() * size, next() * Math.PI * 2, 120 + next() * 160, 3, 0.14)
+        for (let k = 1; k < path.length; k++) {
+          const taper = 2.2 * (1 - (k / path.length) * 0.7)
+          const segment = [path[k - 1], path[k]]
+          context.lineWidth = taper + 2.2
+          context.strokeStyle = 'rgba(196, 184, 140, 0.32)'
+          strokePath(context, size, segment)
+          context.lineWidth = taper
+          context.strokeStyle = 'rgba(58, 92, 90, 0.75)'
+          strokePath(context, size, segment)
+          context.lineWidth = taper * 0.4
+          context.strokeStyle = 'rgba(176, 206, 202, 0.4)'
+          strokePath(context, size, segment, [-0.3, -0.3])
+        }
+      }
+    },
+  },
+  land: {
+    size: 512,
+    draw(context, size, ratio, near) {
+      const next = random(41)
+      const mottle = noise(size, 5, 42, 5)
+      const grain = random(43)
+      const sand = hex('#f2e8cc')
+      const grass = hex('#5f6b3c')
+      paintField(context, size, ratio, (x, y) => {
+        const v = mottle(x, y) + (grain() - 0.5) * 0.06
+        return v > 0.54 ? [sand, Math.min(0.3, (v - 0.54) * 0.9)] : v < 0.46 ? [grass, Math.min(0.34, (0.46 - v) * 1.1)] : null
+      })
+      for (let i = 0; i < (near ? 5000 : 7000); i++) {
+        const x = next() * size
+        const y = next() * size
+        const r = near ? 0.4 + next() * 0.9 : 0.3 + next() * 0.4
+        const alpha = 0.2 + next() * 0.35
+        const tone = next() > 0.35 ? '#56633a' : '#a39a64'
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.globalAlpha = alpha
+          context.fillStyle = tone
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      // A few shrubs with a shadow cast to the north-east.
+      for (let i = 0; i < (near ? 160 : 0); i++) {
+        const x = next() * size
+        const y = next() * size
+        const r = 1.4 + next() * 2.2
+        wrapped(size, x, y, r + 3, (cx, cy) => {
+          context.globalAlpha = 0.28
+          context.fillStyle = '#2a2c18'
+          context.beginPath()
+          context.arc(cx + r * 0.7, cy - r * 0.6, r, 0, Math.PI * 2)
+          context.fill()
+          context.globalAlpha = 0.55
+          context.fillStyle = '#4c5a2f'
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+          context.globalAlpha = 0.35
+          context.fillStyle = '#9fa865'
+          context.beginPath()
+          context.arc(cx - r * 0.3, cy + r * 0.25, r * 0.45, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+    },
+  },
+  settled: {
+    size: 512,
+    draw(context, size, ratio, near) {
+      const next = random(51)
+      const mottle = noise(size, 3, 52, 5)
+      const dust = noise(size, 7, 53, 3)
+      const grain = random(54)
+      const earth = hex('#5f5140')
+      const pale = hex('#efe6d0')
+      const brick = hex('#9d6a50')
+      paintField(context, size, ratio, (x, y) => {
+        const v = mottle(x, y) + (grain() - 0.5) * 0.06
+        const d = dust(x, y)
+        if (d > 0.66) return [brick, Math.min(0.12, (d - 0.66) * 0.7)]
+        return v > 0.54 ? [pale, Math.min(0.18, (v - 0.54) * 0.6)] : v < 0.46 ? [earth, Math.min(0.16, (0.46 - v) * 0.6)] : null
+      })
+      if (!near) return
+      context.lineCap = 'round'
+      context.lineJoin = 'round'
+      // Worn tracks across open ground.
+      for (let i = 0; i < 5; i++) {
+        const path = meander(next, next() * size, next() * size, next() * Math.PI * 2, 160 + next() * 200, 4, 0.05)
+        context.lineWidth = 3
+        context.strokeStyle = 'rgba(236, 226, 202, 0.28)'
+        strokePath(context, size, path)
+        context.lineWidth = 1
+        context.strokeStyle = 'rgba(112, 96, 72, 0.12)'
+        strokePath(context, size, path, [0.8, 1.2])
+      }
+      // Scattered kitchen gardens and orchards, each with a few trees beside it.
+      for (let i = 0; i < 9; i++) {
+        const x = next() * size
+        const y = next() * size
+        const w = 12 + next() * 26
+        const h = 9 + next() * 18
+        const angle = (next() - 0.5) * 0.7
+        const tone = ['rgba(108, 124, 70, 0.42)', 'rgba(132, 128, 76, 0.36)', 'rgba(124, 104, 70, 0.3)'][Math.floor(next() * 3)]
+        wrapped(size, x, y, Math.hypot(w, h), (cx, cy) => {
+          context.save()
+          context.translate(cx, cy)
+          context.rotate(angle)
+          context.fillStyle = tone
+          context.fillRect(-w / 2, -h / 2, w, h)
+          context.fillStyle = 'rgba(64, 56, 38, 0.14)'
+          for (let r = -h / 2 + 1.5; r < h / 2; r += 3) context.fillRect(-w / 2, r, w, 0.8)
+          context.restore()
+        })
+        for (let t = 0; t < 3 + next() * 5; t++) {
+          const tx = x + (next() - 0.5) * (w + 22)
+          const ty = y + (next() - 0.5) * (h + 22)
+          const r = 1.4 + next() * 2.2
+          wrapped(size, tx, ty, r + 4, (cx, cy) => {
+            context.globalAlpha = 0.26
+            context.fillStyle = '#2b2a1c'
+            context.beginPath()
+            context.arc(cx + r * 0.8, cy - r * 0.7, r, 0, Math.PI * 2)
+            context.fill()
+            context.globalAlpha = 0.62
+            context.fillStyle = '#4f6034'
+            context.beginPath()
+            context.arc(cx, cy, r, 0, Math.PI * 2)
+            context.fill()
+            context.globalAlpha = 0.35
+            context.fillStyle = '#93a061'
+            context.beginPath()
+            context.arc(cx - r * 0.3, cy + r * 0.3, r * 0.5, 0, Math.PI * 2)
+            context.fill()
+          })
+        }
+      }
+      context.globalAlpha = 1
+    },
+  },
+}
+
+/** @type {Map<number, Promise<{index: object, png: ArrayBuffer}>>} */
+const atlases = new Map()
+
+async function atlas(ratio) {
+  // Each texture has a detailed close-up version and a calmer one for wider views.
+  /** @type {[string, {size: number, draw: (...args: any[]) => void}, boolean][]} */
+  const entries = Object.entries(textures).flatMap(([name, texture]) =>
+    [[name, texture, true], [name + '-far', texture, false]])
+  const column = Math.max(...entries.map(([, { size }]) => size)) * ratio
+  const sheet = new OffscreenCanvas(column * 2, column * Math.ceil(entries.length / 2))
+  const context = sheet.getContext('2d')
+  const index = {}
+  for (const [i, [name, { size, draw }, near]] of entries.entries()) {
+    const pixels = size * ratio
+    const x = (i % 2) * column
+    const y = Math.floor(i / 2) * column
+    const tile = new OffscreenCanvas(pixels, pixels)
+    const tileContext = tile.getContext('2d', { willReadFrequently: true })
+    tileContext.scale(ratio, ratio)
+    draw(tileContext, size, ratio, near)
+    context.drawImage(tile, x, y)
+    index[name] = { x, y, width: pixels, height: pixels, pixelRatio: ratio }
+  }
+  const blob = await sheet.convertToBlob({ type: 'image/png' })
+  return { index, png: await blob.arrayBuffer() }
+}
+
+maplibregl.addProtocol(protocol, async ({ url }) => {
+  const ratio = url.includes('@2x') ? 2 : 1
+  if (!atlases.has(ratio)) atlases.set(ratio, atlas(ratio))
+  const { index, png } = await atlases.get(ratio)
+  return { data: url.endsWith('.json') ? index : png.slice(0) }
+})

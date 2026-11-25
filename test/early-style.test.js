@@ -7,6 +7,7 @@ import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-r
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
+import { earlyTextureSprite } from '../src/early-textures.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 
@@ -19,7 +20,8 @@ test('all early editions load only landscape and dated sites in both views', () 
       assert.deepEqual(Object.keys(style.sources), ['early-landscape',
         ...(['c1200', 'c1346'].includes(id) ? ['early-waterway-banks'] : []), 'early-sites'])
       assert.equal(style.layers[0].id, 'early-water')
-      assert.equal(style.sprite, undefined)
+      // Only the locally generated texture sprite; no basemap sprite or glyphs load.
+      assert.deepEqual(style.sprite, earlyTextureSprite)
       assert.equal(style.glyphs, undefined)
       assert.deepEqual(style.sources['early-landscape'].data, earlyLandscape(id))
       const sites = style.sources['early-sites'].data.features
