@@ -1,5 +1,6 @@
 import data from '../data/early-domestic-facades.json' with { type: 'json' }
 import { santaCroceFrontageSources } from './santa-croce-c1729-frontage.js'
+import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {import('./period-materials.js').SourceId} SourceId */
@@ -11,7 +12,7 @@ import { santaCroceFrontageSources } from './santa-croce-c1729-frontage.js'
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
  *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: { buildingId: string, parcel: string, edge: GridEdge } }} Group */
 
-export const earlyDomesticSources = { ...data.sources, ...santaCroceFrontageSources }
+export const earlyDomesticSources = { ...data.sources, ...santaCroceFrontageSources, ...sanLucaSources }
 export const earlyDomesticGroups = /** @type {Group[]} */ (/** @type {unknown} */ (data.groups))
 
 const records = new Map(earlyDomesticGroups.map(({ edition }) => [edition, new Map()]))
@@ -25,16 +26,20 @@ export function earlyDomesticIds(edition) {
   return [...(records.get(/** @type {Group['edition']} */ (edition))?.keys() ?? [])]
 }
 
-/** @param {string} edition @param {string} id @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge} | undefined} */
-export function earlyDomesticFacade(edition, id) {
+/** @typedef {{edge: number[], pointed: boolean}} LaneFrontage */
+
+/** @param {string} edition @param {string} id @param {boolean} [includeLane] @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, laneFrontage?: LaneFrontage} | undefined} */
+export function earlyDomesticFacade(edition, id, includeLane = true) {
   const entry = records.get(/** @type {Group['edition']} */ (edition))?.get(id)
   if (!entry) return
   const { group, wall: [, parcels, variant, swatch] } = entry
   const { colour, wall, study } = data.swatches[swatch]
-  const form = /** @type {Appearance['facade']['value']} */ (variant === 'block' ? 'residential-block'
+  const lane = includeLane && id === sanLucaFrontage.wallId ? sanLucaFrontage.editions[group.edition] : undefined
+  const form = /** @type {Appearance['facade']['value']} */ (variant === 'block' && !lane ? 'residential-block'
     : edition === '1500' ? 'gothic-house' : 'early-modern-house')
   const pointControl = edition === 'c1729' ? ['domestic-1740-study'] : []
   const evidence = /** @type {SourceId[]} */ ([group.map, 'domestic-1808-sommarioni', ...pointControl, 'domestic-morse', group.view])
+  if (lane) evidence.push('san-luca-calle-dei-fabbri')
   const windowPair = group.windowPair?.buildingId === id ? group.windowPair : undefined
   const openings = windowPair ? {
     en: `The west-facing atlas edge runs beside the 1808 canal frontage of parcel ${windowPair.parcel}. The paired pointed upper windows use Mansueti’s Campo San Lio painting as a comparison. The window dimensions and spacing, doorway position, storey count and date of this individual elevation remain unverified.`,
@@ -48,15 +53,20 @@ export function earlyDomesticFacade(edition, id) {
     it: ' La veduta di Rialto dipinta da Carpaccio mostra comignoli svasati e una terrazza rialzata. Restano ignote la presenza, la forma e la posizione di eventuali comignoli o altane su questo tetto.',
   } : { en: '', it: '' }
   const grade = /** @type {const} */ ('C')
+  const limit = lane ? {
+    en: `${lane.note.en} The positions, storeys and pale stonework are inferred by analogy. The elevation and date of this individual house remain unverified.`,
+    it: `${lane.note.it} La disposizione, i piani e le finiture in pietra chiara sono ipotizzati per analogia. Restano da verificare il prospetto e la data del singolo edificio.`,
+  } : openings
   return {
     variant,
     ...(windowPair && { pairedWindows: windowPair.edge }),
+    ...(lane && { laneFrontage: { edge: sanLucaFrontage.edge, pointed: lane.pointed } }),
     appearance: {
       facade: {
         value: form, grade, sourceIds: evidence,
         note: {
-          en: `${group.title.en}. ${group.context.en} The 1808 housing parcels ${parcels} support a domestic reading of the stock wall. ${openings.en}`,
-          it: `${group.title.it}. ${group.context.it} Le particelle abitative ${parcels} del 1808 sostengono la lettura residenziale della sagoma di base. ${openings.it}`,
+          en: `${group.title.en}. ${group.context.en} The 1808 housing parcels ${parcels} support a domestic reading of the stock wall. ${limit.en}`,
+          it: `${group.title.it}. ${group.context.it} Le particelle abitative ${parcels} del 1808 sostengono la lettura residenziale della sagoma di base. ${limit.it}`,
         },
       },
       wall: { value: /** @type {Appearance['wall']['value']} */ (wall), grade, sourceIds: [study], note: {
@@ -72,8 +82,11 @@ export function earlyDomesticFacade(edition, id) {
         en: `Clay tiles are an inferred covering. The atlas retains the stock roof profile.${roofLimits.en}`,
         it: `La copertura in coppi è ipotetica. L’atlante conserva il profilo del tetto di base.${roofLimits.it}`,
       } },
-      ...(variant === 'historic' && { trim: {
-        value: /** @type {const} */ ('istrian-stone'), grade, sourceIds: ['lazzarini-istrian-stone'], note: {
+      ...((variant === 'historic' || lane) && { trim: {
+        value: /** @type {const} */ ('istrian-stone'), grade, sourceIds: ['lazzarini-istrian-stone'], note: lane ? {
+          en: 'Pale stone frames the windows and doorway and forms the low threshold. Istrian stone is inferred from regional building practice.',
+          it: 'La pietra chiara incornicia finestre e porta e forma la bassa soglia. L’uso della pietra d’Istria è ipotizzato dalla pratica edilizia locale.',
+        } : {
           en: 'Pale window surrounds are an inferred treatment for the ordinary house type.',
           it: 'Le cornici chiare delle finestre sono ipotizzate per la tipologia abitativa ordinaria.',
         },
