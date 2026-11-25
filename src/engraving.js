@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
 import { gradeColors } from './grade-colors.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
+import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
@@ -24,6 +25,17 @@ function landmarkFinish(material, eraId, id) {
     material.color.set('#b49a58')
     material.roughness = 0.62
     material.metalness = 0.65
+    return
+  }
+  if (part === 'facade') {
+    const frontage = giudeccaEarlyFrontage(eraId, id)
+    if (frontage) {
+      const { wall, colour } = frontage.appearance
+      const { roughness, metalness } = periodMaterials[wall.value]
+      material.color.set(colour.value)
+      material.roughness = roughness
+      material.metalness = metalness
+    }
     return
   }
   const appearance = appearanceFor(eraId, id)

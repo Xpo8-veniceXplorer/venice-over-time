@@ -1,0 +1,152 @@
+{
+  "sources": {
+    "giudecca-eufemia-woodcut": {
+      "title": {
+        "en": "Jacopo de’ Barbari, View of Venice (1500), Cleveland 1949.565",
+        "it": "Jacopo de’ Barbari, Veduta di Venezia (1500), Cleveland 1949.565"
+      },
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "kind": "print",
+      "note": { "en": "The depicted tower face has paired openings and long blind arches.", "it": "Il lato raffigurato del campanile ha aperture binate e arcate cieche allungate." }
+    },
+    "giudecca-eufemia-tower-plan": {
+      "title": {
+        "en": "OpenStreetMap, Sant’Eufemia bell tower, way 410344947 v1",
+        "it": "OpenStreetMap, campanile di Sant’Eufemia, elemento 410344947 v1"
+      },
+      "url": "https://www.openstreetmap.org/way/410344947/history/1",
+      "kind": "map",
+      "note": { "en": "Modern position and footprint comparison.", "it": "Confronto per posizione e sagoma odierne." }
+    },
+    "giudecca-eufemia-tower-photo": {
+      "title": {
+        "en": "Didier Descouens, Sant’Eufemia from the Giudecca Canal (2013)",
+        "it": "Didier Descouens, Sant’Eufemia dal Canale della Giudecca (2013)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Sant%27Eufemia_(Venice).jpg",
+      "kind": "colour-photo",
+      "note": { "en": "Modern exposed masonry is a material comparison.", "it": "La muratura a vista odierna offre un confronto per il materiale." }
+    },
+    "giudecca-redentore-carlevarijs": {
+      "title": {
+        "en": "Luca Carlevarijs, Redentore, plate 3 (1703), Getty Research Institute",
+        "it": "Luca Carlevarijs, Redentore, tavola 3 (1703), Getty Research Institute"
+      },
+      "url": "https://archive.org/details/gri_33125008240109/page/n12/mode/1up",
+      "kind": "monochrome",
+      "note": { "en": "The plate shows the principal façade from the canal.", "it": "La tavola raffigura il prospetto principale dal canale." }
+    },
+    "giudecca-redentore-canaletto": {
+      "title": {
+        "en": "Canaletto, The Church of the Redentore, Venice (c. 1740), Manchester 1984.31",
+        "it": "Canaletto, La chiesa del Redentore, Venezia (1740 circa), Manchester 1984.31"
+      },
+      "url": "https://artuk.org/discover/artworks/the-church-of-the-redentore-venice-204641",
+      "kind": "painting",
+      "note": { "en": "Later colour comparison for the entrance elevation.", "it": "Confronto cromatico successivo per il prospetto d’ingresso." }
+    },
+    "giudecca-redentore-berardi": {
+      "title": {
+        "en": "Fabio Berardi after Canaletto, Redentore (1742), NGA 104630",
+        "it": "Fabio Berardi da Canaletto, Redentore (1742), NGA 104630"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Fabio_Berardi_after_Canaletto,_Veduta_del_Prospetto_della_Chiesa_del_SS._Redentore,_1742,_NGA_104630.jpg",
+      "kind": "monochrome",
+      "note": { "en": "The entrance elevation is depicted. The print labels the surroundings as inventions.", "it": "Il prospetto d’ingresso è raffigurato. La stampa dichiara immaginario il contesto." }
+    },
+    "giudecca-redentore-appearance-plan": {
+      "title": {
+        "en": "Citywide 3D delivery plan, c. 1729 material palette",
+        "it": "Piano del modello 3D della città, materiali per il 1729 circa"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/f2092795d60966e1c312a3595de501b1bbbd574a/docs/citywide-3d-delivery-plan.md#how-each-date-looks",
+      "kind": "reconstruction",
+      "note": { "en": "The edition palette attributes Istrian stone to the Redentore.", "it": "La tavolozza dell’edizione attribuisce al Redentore la pietra d’Istria." }
+    },
+    "giudecca-redentore-palladio": {
+      "title": {
+        "en": "Palladio Museum, Chiesa del Redentore, work 9",
+        "it": "Palladio Museum, Chiesa del Redentore, scheda 9"
+      },
+      "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=9",
+      "kind": "study",
+      "note": { "en": "The catalogue explains the intersecting temple fronts.", "it": "La scheda illustra i fronti di tempio intersecati." }
+    }
+  },
+  "frontages": {
+    "sant-eufemia-bell-tower": {
+      "edition": "1500",
+      "title": { "en": "Sant’Eufemia · bell tower", "it": "Sant’Eufemia · campanile" },
+      "scope": {
+        "en": "The woodcut shows one face of Sant’Eufemia’s tower, east of the rio crossing. The mapped standing tower gives the model its position and approximate width. The three other faces and the lower part hidden by the wind figure are plain closures. Dimensions and the covering of the depicted spire are uncertain.",
+        "it": "La xilografia mostra un lato del campanile di Sant’Eufemia a est del ponte sul rio. Il campanile attuale cartografato suggerisce la posizione e la larghezza approssimativa del modello. Gli altri tre lati e la parte inferiore nascosta dalla figura del vento sono rappresentati come volumi semplici. Le dimensioni e il manto della cuspide raffigurata restano incerti."
+      },
+      "appearance": {
+        "wall": {
+          "value": "masonry",
+          "grade": "C",
+          "sourceIds": ["giudecca-eufemia-tower-photo", "period-appearance-plan"],
+          "note": {
+            "en": "The standing tower’s exposed brick is a material comparison for the depicted face. The 1500 wall coating and mortar remain unverified.",
+            "it": "Il laterizio a vista del campanile attuale offre un confronto per il lato raffigurato. Restano da verificare il rivestimento e la malta del muro nel 1500."
+          }
+        },
+        "colour": {
+          "value": "#9b7966",
+          "grade": "C",
+          "sourceIds": ["period-appearance-plan"],
+          "note": {
+            "en": "Illustrative masonry colour from the atlas palette. The monochrome woodcut leaves the historic hue unknown.",
+            "it": "Tinta indicativa della muratura, tratta dalla tavolozza dell’atlante. La xilografia monocroma lascia ignota la tinta storica."
+          }
+        },
+        "facade": {
+          "value": "recessed-campanile-face",
+          "grade": "B",
+          "sourceIds": ["giudecca-eufemia-woodcut"],
+          "note": {
+            "en": "On the visible south-facing side, the print shows two tall blind arches beneath paired belfry openings. Their sizes and recess depths are schematic.",
+            "it": "Sul lato visibile rivolto a sud, la stampa mostra due alte arcate cieche sotto la coppia di aperture della cella campanaria. Misure e profondità delle rientranze sono schematiche."
+          }
+        }
+      }
+    },
+    "il-redentore": {
+      "edition": "c1729",
+      "title": { "en": "Il Redentore · canal-facing façade", "it": "Il Redentore · facciata verso il canale" },
+      "scope": {
+        "en": "This treatment covers the church’s principal entrance elevation from the Giudecca Canal. Carlevarijs in 1703 and the later views support the composition across the c. 1729 edition. Berardi labels the surroundings as inventions. The visible neighboring fronts in the other views lack a dated match to individual atlas walls.",
+        "it": "Il trattamento riguarda il prospetto principale della chiesa verso il Canale della Giudecca. L’incisione di Carlevarijs del 1703 e le vedute successive documentano la composizione per l’edizione del 1729 circa. Berardi dichiara immaginario il contesto. I fronti adiacenti visibili nelle altre vedute sono privi di una corrispondenza datata con i singoli muri dell’atlante."
+      },
+      "appearance": {
+        "wall": {
+          "value": "istrian-stone",
+          "grade": "C",
+          "sourceIds": ["giudecca-redentore-appearance-plan", "giudecca-redentore-palladio"],
+          "note": {
+            "en": "The atlas’s Istrian-stone attribution applies to the pale facing of the principal elevation. The material grade records the attribution, without assigning individual stone blocks.",
+            "it": "L’attribuzione alla pietra d’Istria dell’atlante riguarda il paramento chiaro del prospetto principale. Il grado indica l’attribuzione del materiale senza identificare i singoli blocchi."
+          }
+        },
+        "colour": {
+          "value": "#d8cdb4",
+          "grade": "C",
+          "sourceIds": ["giudecca-redentore-canaletto", "period-appearance-plan"],
+          "note": {
+            "en": "Canaletto’s c. 1740 comparison shows a pale warm stone front against darker lateral masonry. The displayed tint is illustrative. The exact colour around 1729 remains unknown.",
+            "it": "Nella veduta di Canaletto del 1740 circa il prospetto in pietra chiara e calda si distingue dalla muratura laterale più scura. La tinta visualizzata è indicativa. Il colore esatto intorno al 1729 resta ignoto."
+          }
+        },
+        "facade": {
+          "value": "palladian-temple-front",
+          "grade": "B",
+          "sourceIds": ["giudecca-redentore-carlevarijs", "giudecca-redentore-berardi", "giudecca-redentore-palladio"],
+          "note": {
+            "en": "The views show intersecting temple fronts, a small pediment over the central portal and a recessed niche on either side. The model uses schematic relief and dimensions.",
+            "it": "Le vedute mostrano fronti di tempio intersecati, un piccolo frontone sopra il portale centrale e una nicchia incassata su ciascun lato. Aggetti e dimensioni del modello sono schematici."
+          }
+        }
+      }
+    }
+  }
+}

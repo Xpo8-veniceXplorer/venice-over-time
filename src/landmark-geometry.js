@@ -8,6 +8,8 @@ const palette = {
   stone: 0xddd0b7,
   wall: 0xa99e90,
   foundation: 0x645f59,
+  facade: 0xa99e90,
+  undetermined: 0x9a8b7c,
   trim: 0xeee0c5,
   tread: 0x535658,
   brick: 0x9d846b,

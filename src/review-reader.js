@@ -21,6 +21,7 @@ import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, 
 import { cadastre1808 } from './cadastre-1808.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
+import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
@@ -601,6 +602,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       en: 'The covering illustrates the period roof type. The slope, ridge and covering of this individual roof remain unverified.',
       it: 'Il manto illustra la tipologia di copertura del periodo. Restano da verificare la pendenza, il colmo e il manto di questo singolo tetto.',
     } } }, locale)
+  }
+  const giudeccaFrontage = properties.id === f.id && giudeccaEarlyFrontage(eraId, f.id)
+  if (giudeccaFrontage) {
+    appearance = appearanceSection(giudeccaFrontage.appearance, locale)
+    if (f.id === 'il-redentore') appearance = `<p>${h(giudeccaFrontage.scope[locale])}</p>${appearance}`
   }
   if (f.id === balbiId) {
     const heading = locale === 'it' ? 'Fronte sul Canal Grande e tetto' : 'Grand Canal façade and roof'

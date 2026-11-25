@@ -1,4 +1,5 @@
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { redentoreEntranceDetails } from './giudecca-early-frontages.js'
 
 function plinth(g, x, y, width, depth, levels, rise) {
   for (let i = 0; i < levels; i++) {
@@ -6,17 +7,17 @@ function plinth(g, x, y, width, depth, levels, rise) {
   }
 }
 
-function column(g, x, y, z, radius, height) {
-  g.box(x, y, z, radius * 2.65, radius * 2.65, 0.45, 'trim')
-  g.round(x, y, z + 0.45, radius, radius * 0.78, height - 0.9, 'trim', 12)
-  g.box(x, y, z + height - 0.45, radius * 2.35, radius * 2.35, 0.45, 'trim')
+function column(g, x, y, z, radius, height, tone = 'trim') {
+  g.box(x, y, z, radius * 2.65, radius * 2.65, 0.45, tone)
+  g.round(x, y, z + 0.45, radius, radius * 0.78, height - 0.9, tone, 12)
+  g.box(x, y, z + height - 0.45, radius * 2.35, radius * 2.35, 0.45, tone)
 }
 
-function pediment(g, y, z, width, rise, depth, tone = 'stone') {
+function pediment(g, y, z, width, rise, depth, tone = 'stone', trim = 'trim') {
   g.gable(0, y, z, width, depth, rise, tone)
-  g.box(0, y, z - 0.55, width + 0.6, depth + 0.48, 0.65, 'trim')
+  g.box(0, y, z - 0.55, width + 0.6, depth + 0.48, 0.65, trim)
   for (const sign of [-1, 1]) {
-    g.beam([sign * (width / 2 + 0.35), y, z], [0, y, z + rise + 0.38], 0.56, depth + 0.48, 'trim')
+    g.beam([sign * (width / 2 + 0.35), y, z], [0, y, z + rise + 0.38], 0.56, depth + 0.48, trim)
   }
 }
 
@@ -110,18 +111,23 @@ export function salute(overview = false, depictedSurfaces = false) {
   return g.finish('Santa Maria della Salute')
 }
 
-export function redentore(overview = false) {
+export function redentore(overview = false, periodFrontage = false) {
   const g = new LandmarkGeometry(overview)
+  const facing = periodFrontage ? 'facade' : 'stone'
+  const facingTrim = periodFrontage ? 'facade' : 'trim'
   plinth(g, 0, 34, 27, 10, 8, 0.26)
   g.box(0, 12, 1.5, 28.8, 46, 17.0, 'brick')
   g.box(0, 12, 1.5, 18.2, 46.4, 21.4, 'stone')
   g.gable(0, 12, 22.9, 19.0, 45.5, 4.1)
-  g.box(0, 34.8, 1.6, 26.6, 1.95, 16.1, 'trim')
-  pediment(g, 35.1, 17.7, 27.4, 5.1, 1.9)
-  g.box(0, 36.0, 1.6, 16.25, 1.23, 20.75, 'stone')
-  g.archedPanel(0, 36.7, 2.15, 4.9, 9.65)
-  for (const x of [-6.74, -3.42, 3.42, 6.74]) column(g, x, 37.0, 2.1, 0.78, 19.15)
-  pediment(g, 36.7, 21.65, 17.2, 4.7, 1.47)
+  g.box(0, 34.8, 1.6, 26.6, 1.95, 16.1, facingTrim)
+  pediment(g, 35.1, 17.7, 27.4, 5.1, 1.9, facing, facingTrim)
+  if (periodFrontage) redentoreEntranceDetails(g)
+  else {
+    g.box(0, 36.0, 1.6, 16.25, 1.23, 20.75, facing)
+    g.archedPanel(0, 36.7, 2.15, 4.9, 9.65)
+  }
+  for (const x of [-6.74, -3.42, 3.42, 6.74]) column(g, x, 37.0, 2.1, 0.78, 19.15, facingTrim)
+  pediment(g, 36.7, 21.65, 17.2, 4.7, 1.47, facing, facingTrim)
   cross(g, 0, 36.65, 26.45, 2.05)
   for (const x of [-11.7, 11.7]) finial(g, x, 35.8, 17.65, 1.12)
 
