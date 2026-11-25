@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
-import { churchReadings, readState, stateURL } from '../src/state.js'
+import { churchReadings, readState, stateURL, waterLevels } from '../src/state.js'
 import { escape } from '../src/template.js'
 
 test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transcribed by Fontes Istrie', () => {
@@ -131,6 +133,44 @@ test('northern place notes open the edition’s archaeological record and retain
         assert.ok(review.includes(`<p>${escape(properties.note[locale])}</p>`))
         for (const sourceId of properties.sourceIds) assert.ok(review.includes(`href="${escape(sources[sourceId].url)}"`))
       }
+    }
+  }
+})
+
+test('Ammiana’s first two editions show dated locators with source limits in both languages', () => {
+  const placeId = 'early-ammiana'
+  const phases = [
+    ['421', 'ammiana-late-roman-villa', ['ammiana-2007-early-layers', 'ammiana-rosada-zabeo'],
+      /beaten-lime surface.*exposure in 421 are uncertain.*tesserae.*redeposited.*grade D/,
+      /battuto di calce.*se fosse in vista nel 421.*tessere musive.*ridepositati.*grado D/],
+    ['c540', 'ammiana-reclamation', ['ammiana-reclamation-summary', 'ammiana-castratium-gelichi'],
+      /reclamation followed flooding.*around 540 uncertain \(grade D\).*later building on pillars/,
+      /bonifica del VI secolo seguì.*intorno al 540 \(grado D\).*successivo edificio su pilastri/],
+  ]
+  for (const [eraId, id, sourceIds, en, it] of phases) {
+    const { properties, sources } = earlySiteRecord(id, eraId)
+    assert.deepEqual(properties.grades, {
+      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
+    })
+    assert.deepEqual(appearanceFieldsFor(eraId, id), [])
+    const eras = editions('en')
+    for (const water of waterLevels) {
+      const state = readState(`?era=${eraId}&view=3d&place=${placeId}&water=${water}`, eras, allPlaces)
+      assert.deepEqual([state.era, state.place, state.view, state.water], [eraId, placeId, '3d', water])
+      const style = earlyStyle(state.era, { water: state.water })
+      const sites = style.sources['early-sites'].data.features
+      const local = sites.filter(feature => feature.properties.site === 'san-lorenzo-di-ammiana')
+      assert.deepEqual(local.map(feature => feature.properties.id), [id])
+      assert.equal(local[0].properties.height, 0)
+      const polygon = { type: 3, properties: local[0].properties }
+      const layers = style.layers
+      assert.ok(featureFilter(layers.find(layer => layer.id === 'early-site').filter).filter({ zoom: 17 }, polygon))
+      assert.ok(!featureFilter(layers.find(layer => layer.id === 'early-site-volume').filter).filter({ zoom: 17 }, polygon))
+    }
+    for (const [locale, evidence] of [['en', en], ['it', it]]) {
+      const card = earlyFeatureCard(id, eraId, undefined, locale)
+      assert.match(card, evidence)
+      for (const sourceId of sourceIds) assert.ok(card.includes(`href="${escape(sources[sourceId].url)}"`))
     }
   }
 })

@@ -128,7 +128,10 @@ test('the northern place notes follow the evidence available in each edition', (
       [/rebuilding Santa Maria Assunta in 1008/, /ricostruzione di Santa Maria Assunta nel 1008/],
     ],
     ammiana: [
-      [/interpreted as a villa/, /interpretata come villa/], [/reclamation followed flooding/, /inondazioni furono seguite da colmate/],
+      [/possibly a villa.*beaten-lime surface.*visible in 421 remain uncertain/,
+        /forse una villa.*battuto di calce.*ciò che era visibile nel 421/],
+      [/reclamation followed flooding.*what lay above water around 540 remain uncertain/,
+        /inondazioni furono seguite da colmate.*terreni emersi intorno al 540/],
       [/Burials/, /sepolture/], [/840 pact.*gap in known occupation/, /patto dell’840.*lacuna nei livelli di frequentazione/],
       [/1185.*Benedictine nunnery/, /1185.*monastero benedettino femminile/],
       [/Benedictine nuns.*around 1346.*1438/, /Intorno al 1346.*monache benedettine.*1438/],

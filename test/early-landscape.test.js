@@ -128,6 +128,7 @@ test('northern occupation anchors have local surfaces independently of the surro
     ['421', [12.417115, 45.47384], 'san-francesco-bank', ['land', 'land', 'mudflat']],
     ['421', [12.4169, 45.4731], 'san-francesco-marsh', ['land', 'marsh', 'mudflat']],
     ['c1346', [12.41717, 45.47359], 'san-francesco-monastery-ground', ['land', 'land', 'land']],
+    ['421', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'marsh']],
     ['c540', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'marsh', 'mudflat']],
     ['c840', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'marsh']],
     ['c1200', [12.4375, 45.503056], 'costanziaco', ['land', 'land', 'land']],
