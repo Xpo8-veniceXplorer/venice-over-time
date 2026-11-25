@@ -37,8 +37,8 @@
     "it": "Tutti i 30 punti fissati ricadono in muri attivi alla base. Ciascun tassello del punto contiene un livello di copertura, con colmi per 25 punti e senza colmi per cinque. Tutte le altezze dei muri sono D e derivano da atlas-modern-massing. Il grado C nei livelli di copertura descrive il disegno schematico. Restano D 19 perimetri, 29 coperture e 13 date. Materiale e colore dei muri, aperture e cornici sono D salvo i trattamenti documentati o illustrativi delimitati nella scheda. Il trattamento C della particella 9731 riguarda il tratto corrispondente e le finestre illustrative. Aperture effettive e finiture in quel tratto restano D."
   },
   "sourceLimits": {
-    "en": "The Baedeker plan was published in 1913. The field survey date remains unknown. The five-control fit gives 4.34 m RMS with held-out offsets of 21.91 m at the Frari bridge, 7.45 m at San Polo and 16.25 m at San Rocco. The 1808 overlay gives 24 building, four courtyard and two street-mask anchor hits. Overlap uses the model polygon in the anchor tile against the anchor parcel, rounded to whole percentages. Parcel boundaries, camera stations and adjoining façades require local checks.",
-    "it": "La pianta Baedeker uscì nel 1913. La data del rilievo resta ignota. L’adattamento su cinque punti dà un RMS di 4,34 m e scarti indipendenti di 21,91 m al ponte dei Frari, 7,45 m a San Polo e 16,25 m a San Rocco. Nel catasto del 1808 i punti ricadono in 24 edifici, quattro corti e due maschere stradali. La sovrapposizione riguarda il poligono nel tassello rispetto alla particella del punto, arrotondata a percentuali intere. Limiti delle particelle, stazioni fotografiche e facciate contigue richiedono controlli locali."
+    "en": "The Baedeker plan was published in 1913. The field survey date remains unknown. The five-control fit gives 4.34 m RMS with held-out offsets of 21.91 m at the Frari bridge, 7.45 m at San Polo and 16.25 m at San Rocco. The 1808 overlay gives 24 building, four courtyard and two street-mask anchor hits. Overlap is the percentage of the wall polygon in the anchor tile covered by the original EPFL anchor parcel, measured in WGS 84 / UTM zone 33N and rounded to the nearest whole percent. Parcel boundaries, camera stations and adjoining façades require local checks.",
+    "it": "La pianta Baedeker uscì nel 1913. La data del rilievo resta ignota. L’adattamento su cinque punti dà un RMS di 4,34 m e scarti indipendenti di 21,91 m al ponte dei Frari, 7,45 m a San Polo e 16,25 m a San Rocco. Nel catasto del 1808 i punti ricadono in 24 edifici, quattro corti e due maschere stradali. La sovrapposizione indica la percentuale del poligono del muro nel tassello di ancoraggio coperta dalla particella originale EPFL che contiene il punto, misurata in WGS 84 / UTM zona 33N e arrotondata all’intero più vicino. Limiti delle particelle, stazioni fotografiche e facciate contigue richiedono controlli locali."
   },
   "ordinary": [
     {
@@ -187,7 +187,7 @@
         782
       ],
       "cadastreParcel": "9645",
-      "cadastreOverlapPercent": 84,
+      "cadastreOverlapPercent": 85,
       "releasedModel": {
         "tile": "35012/23462",
         "wallMeters": 5.0,
@@ -258,7 +258,7 @@
         582
       ],
       "cadastreParcel": "10269",
-      "cadastreOverlapPercent": 67,
+      "cadastreOverlapPercent": 68,
       "releasedModel": {
         "tile": "35013/23461",
         "wallMeters": 5.0,
@@ -293,7 +293,7 @@
         752
       ],
       "cadastreParcel": "9543",
-      "cadastreOverlapPercent": 72,
+      "cadastreOverlapPercent": 73,
       "releasedModel": {
         "tile": "35013/23461",
         "wallMeters": 5.0,
@@ -436,7 +436,7 @@
         678
       ],
       "cadastreParcel": "9053",
-      "cadastreOverlapPercent": 35,
+      "cadastreOverlapPercent": 36,
       "releasedModel": {
         "tile": "35013/23461",
         "wallMeters": 13.0,
@@ -682,7 +682,7 @@
         692
       ],
       "cadastreParcel": "9731",
-      "cadastreOverlapPercent": 53,
+      "cadastreOverlapPercent": 54,
       "releasedModel": {
         "tile": "35013/23461",
         "wallMeters": 5.0,
@@ -755,7 +755,7 @@
         780
       ],
       "cadastreParcel": "10581",
-      "cadastreOverlapPercent": 13,
+      "cadastreOverlapPercent": 12,
       "releasedModel": {
         "tile": "35012/23462",
         "wallMeters": 5.0,
@@ -790,7 +790,7 @@
         687
       ],
       "cadastreParcel": "10688 (court)",
-      "cadastreOverlapPercent": 51,
+      "cadastreOverlapPercent": 53,
       "releasedModel": {
         "tile": "35012/23461",
         "wallMeters": 5.0,
@@ -860,7 +860,7 @@
         745
       ],
       "cadastreParcel": "9601",
-      "cadastreOverlapPercent": 74,
+      "cadastreOverlapPercent": 73,
       "releasedModel": {
         "tile": "35012/23461",
         "wallMeters": 5.0,
@@ -895,7 +895,7 @@
         830
       ],
       "cadastreParcel": "11906",
-      "cadastreOverlapPercent": 72,
+      "cadastreOverlapPercent": 71,
       "releasedModel": {
         "tile": "35012/23462",
         "wallMeters": 5.0,
@@ -1035,7 +1035,7 @@
         765
       ],
       "cadastreParcel": "10526",
-      "cadastreOverlapPercent": 67,
+      "cadastreOverlapPercent": 66,
       "releasedModel": {
         "tile": "35012/23462",
         "wallMeters": 5.0,
