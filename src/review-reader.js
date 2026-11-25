@@ -92,6 +92,17 @@ function sourceLink(source, locale) {
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
 }
 
+const sanGiorgioTowerNote = {
+  en: 'Two sheets from Silvio Mazzoleni’s 1970 survey put the roof seat around 56–57 m and the cladding apex around 69–70.5 m above the respective drawn church grades. The reading envelopes are 54–59 m for the seat and 66–73 m for the apex. The two readings give a rise of 13.3–13.5 m within a 12–15 m envelope. The model uses a 13.3 m rise and an approximate local zero transferred from the drawn church grade. The tower threshold, vertical offset and tie to ZMPS remain unknown. Bon’s August 1997 photograph shows green cladding, a pale open belfry, a balustrade and the summit angel. Exact hues and member dimensions remain unverified. The model omits the replacement bronze, collar and mount because their dimensions are unverified.',
+  it: 'Due tavole del rilievo di Silvio Mazzoleni del 1970 collocano l’imposta della copertura a circa 56–57 m e la punta del rivestimento a circa 69–70,5 m sopra i rispettivi piani di campagna disegnati per la chiesa. Gli intervalli di lettura sono 54–59 m per l’imposta e 66–73 m per la punta. Le due letture danno un rialzo di 13,3–13,5 m entro un intervallo di 12–15 m. Il modello usa un rialzo di 13,3 m e uno zero locale ricavato in modo approssimativo dal piano di campagna disegnato per la chiesa. Restano ignoti la quota della soglia del campanile, lo scarto altimetrico e il raccordo allo ZMPS. La fotografia di Bon dell’agosto 1997 mostra il rivestimento verde, la cella campanaria chiara e aperta, la balaustra e l’angelo sommitale. Le tinte esatte e le dimensioni degli elementi restano da verificare. Il modello omette la copia in bronzo, il collare e il supporto perché le loro dimensioni non sono verificate.',
+}
+
+const sanGiorgioTowerPhoto = {
+  title: { en: 'Bon · San Giorgio Maggiore, August 1997', it: 'Bon · San Giorgio Maggiore, agosto 1997' },
+  url: 'https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg',
+  rights: { en: 'CC BY 2.0', it: 'CC BY 2.0' },
+}
+
 const chioveretePhoto = {
   title: { en: 'Lothar John · Ramo de le Chioverete', it: 'Lothar John · Ramo de le Chioverete' },
   url: 'https://commons.wikimedia.org/wiki/File:Santa_Croce,_30100_Venezia,_Italy_-_panoramio_(52).jpg',
@@ -644,18 +655,23 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
   const ordinaryArea = ordinaryDownload ? f.area : undefined
+  const towerNote = eraId === '1997' && properties.height_source === 'san-giorgio-1970-local-model'
+    ? sanGiorgioTowerNote[locale] : undefined
   const modelHeight = properties.wall_height
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
   return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
-    <p>${h(genericMeasured ? t.measured : f.note[locale])}</p>
+    <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
+    ${towerNote ? `<ul>${sourceLink(sanGiorgioTowerPhoto, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const inferred = attr === 'appearance' && !f.ordinaryReview && !domestic?.parcelEdges
         ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
-      const grade = inferred?.grade ?? (attr === 'height' && f.id !== balbiId && properties.height_grade ? properties.height_grade : f.attributes[attr].grade)
+      const observedGrade = attr === 'height' && f.id !== balbiId ? properties.height_grade :
+        attr === 'roof' && towerNote ? properties.roof_grade : undefined
+      const grade = inferred?.grade ?? observedGrade ?? f.attributes[attr].grade
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
       const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds

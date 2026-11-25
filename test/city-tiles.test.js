@@ -43,6 +43,6 @@ test('city building tiles cover the style bounds and retain dated extrusion data
       }
     }
   }
-  assert.deepEqual(tiers, new Set(['wall', 'roof', 'ridge']))
+  assert.deepEqual(tiers, new Set(['wall', 'roof', 'ridge', 'spire-overview', 'belfry-overview', 'belfry-detail']))
   assert.ok(hasDatedVolume)
 })

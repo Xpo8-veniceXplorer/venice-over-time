@@ -222,6 +222,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         paint: {
           'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, appearance.colour.value)),
           'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
           'fill-extrusion-vertical-gradient': false,
         },
       },
@@ -238,6 +239,33 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'fill-extrusion-vertical-gradient': false,
         },
       },
+      ...(giudecca ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
+        id: 'city-spire-overview',
+        type: 'fill-extrusion',
+        source: 'buildings',
+        'source-layer': 'buildings',
+        ...(grade ? {} : { maxzoom: 15 }),
+        filter: ['all', dated, ['==', ['get', 'tier'], 'spire-overview']],
+        paint: {
+          'fill-extrusion-color': ['get', 'surface_colour'],
+          'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': ['get', 'base'],
+          'fill-extrusion-vertical-gradient': false,
+        },
+      }, ...['belfry-overview', 'belfry-detail'].map(tier => ({
+        id: 'city-' + tier,
+        type: 'fill-extrusion',
+        source: 'buildings',
+        'source-layer': 'buildings',
+        ...(tier === 'belfry-overview' ? { maxzoom: 15 } : { minzoom: 15 }),
+        filter: ['all', dated, ['==', ['get', 'tier'], tier]],
+        paint: {
+          'fill-extrusion-color': ['get', 'surface_colour'],
+          'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': ['get', 'base'],
+          'fill-extrusion-vertical-gradient': false,
+        },
+      }))]) : []),
       {
         id: 'city-ridges',
         type: 'fill-extrusion',

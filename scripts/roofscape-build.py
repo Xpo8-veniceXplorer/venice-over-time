@@ -133,6 +133,16 @@ def roof_mesh(polygon, eaves, offset_x, offset_y, gable_across_rise=None, roof_o
     return faces, [v for edge in edges for vertex in edge for v in vertex]
 
 
+def tapered_roof(polygon, seat, rise, offset_x, offset_y):
+    def encode(x, y, z):
+        return [round(value * QUANTIZATION) for value in (x - offset_x, y - offset_y, z)]
+
+    center = polygon.centroid
+    apex = encode(center.x, center.y, seat + rise)
+    rim = [encode(x, y, seat) for x, y in orient_polygons(polygon).exterior.coords]
+    return [v for a, b in zip(rim, rim[1:]) for v in a + b + apex], []
+
+
 def main():
     colour = json.loads((ROOT / 'data/giudecca-roof-colour.json').read_text())
     painted_ids = set(colour['paintedIds'])
@@ -145,7 +155,7 @@ def main():
     shelter_ids = {landing['buildingId'] for landing in landings.values()}
     for item in footprints:
         props = item['properties']
-        if props['tier'] != 'wall':
+        if props['tier'] != 'wall' or props.get('roofless'):
             continue
         building_id = props.get('building_id')
         gable_along = building_id == san_polo_roof and props['first'] == props['last'] == 7
@@ -159,8 +169,11 @@ def main():
             cx = math.floor(centroid.x / CHUNK_SIZE) * CHUNK_SIZE
             cy = math.floor(centroid.y / CHUNK_SIZE) * CHUNK_SIZE
             chunk = cx, cy
-            positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
-                                           props.get('gable_across_rise'), roof_outline, gable_along=gable_along)
+            if 'taper_rise' in props:
+                positions, strokes = tapered_roof(polygon, props['height'], props['taper_rise'], cx, cy)
+            else:
+                positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
+                                               props.get('gable_across_rise'), roof_outline, gable_along=gable_along)
             if not positions:
                 continue
             for variant in props.get('ordinary_variants', [props]):
@@ -174,9 +187,13 @@ def main():
                     runs.append(([], [], keyed_id, []))
                 faces, ridges, _, references = runs[-1]
                 review = variant.get('ordinary_review')
-                if review or (first <= 6 <= last and building_id in shelter_ids):
-                    references.append([building_id, len(faces), len(positions),
-                                       len(ridges), len(strokes), review, props['height']])
+                taper_colour = props.get('taper_colour')
+                if review or taper_colour or (first <= 6 <= last and building_id in shelter_ids):
+                    reference = [building_id, len(faces), len(positions), len(ridges), len(strokes), review, props['height']]
+                    if taper_colour:
+                        reference.append(dict(surface_colour=taper_colour, height_source=props['height_source'],
+                                              height_grade=props['height_grade'], roof_grade=props['roof_grade']))
+                    references.append(reference)
                 faces.extend(positions)
                 ridges.extend(strokes)
             previous = bounds.setdefault(chunk, list(polygon.bounds))

@@ -32,6 +32,17 @@ const staging = mkdtempSync(join(root, '.tiles-'))
 let count = 0
 let bytes = 0
 
+function spireHeights(features) {
+  const tiers = features.filter(feature => feature.tags.tier === 'spire-overview' &&
+    feature.geometry.some(ring => ring.reduce((area, [x, y], i) => {
+      const [px, py] = ring.at(i - 1)
+      return area + px * y - x * py
+    }, 0) !== 0)).sort((a, b) => a.tags.base - b.tags.base)
+  // At z12 and z13 the grid can collapse the narrowest rings. Carry the
+  // smallest surviving footprint up to the apex without widening any ring.
+  return new Map(tiers.map((tier, i) => [tier, tiers[i + 1]?.tags.base ?? tier.tags.spire_apex]))
+}
+
 try {
   for (let z = minZoom; z <= maxZoom; z++) {
     const world = 2 ** z
@@ -40,13 +51,18 @@ try {
       mkdirSync(column, { recursive: true })
       for (let y = Math.floor(northwest.y * world); y < Math.ceil(southeast.y * world); y++) {
         const tile = index.getTile(z, x, y) ?? { features: [] }
+        const heights = z <= 13 ? spireHeights(tile.features) : undefined
         // Resolve dated evidence after clipping so an edition split leaves
         // the spatial index and simplification of every other wall intact.
         const features = tile.features.flatMap(feature => {
-          const { ordinary_variants, ...tags } = feature.tags
+          const { ordinary_variants, spire_apex, ...tags } = feature.tags
+          if (spire_apex !== undefined && heights) {
+            if (!heights.has(feature)) return []
+            tags.height = heights.get(feature)
+          }
           return ordinary_variants
             ? ordinary_variants.map(variant => ({ ...feature, tags: { ...tags, ...variant } }))
-            : [feature]
+            : spire_apex === undefined ? [feature] : [{ ...feature, tags }]
         })
         const buffer = fromGeojsonVt({ buildings: { features } }, { extent, version: 2 })
         writeFileSync(join(column, `${y}.pbf`), buffer)
