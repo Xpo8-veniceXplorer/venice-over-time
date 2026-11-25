@@ -23,14 +23,14 @@ const draw = JSON.parse(readFileSync(new URL('../public/reviews/building-draws.j
   .packets.find(packet => packet.area === 'dorsoduro' && packet.eraId === edition)
 const disputeDraws = [2, 9, 13, 15, 17, 28]
 
-function tileParts(drawNumber) {
+function tileParts(drawNumber, zoom = 16, edition = editionIndex) {
   const [id, lon, lat] = draw.ordinary[drawNumber - 1]
   const world = maplibregl.MercatorCoordinate.fromLngLat([lon, lat])
-  const [x, y] = [world.x, world.y].map(n => Math.floor(n * 2 ** 16))
-  const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
+  const [x, y] = [world.x, world.y].map(n => Math.floor(n * 2 ** zoom))
+  const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
   const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
   return Array.from({ length: layer.length }, (_, i) => layer.feature(i).properties).filter(properties =>
-    properties.building_id === id && properties.first <= editionIndex && properties.last >= editionIndex)
+    properties.building_id === id && properties.first <= edition && properties.last >= edition)
 }
 
 function gradesIn(card) {
@@ -55,15 +55,19 @@ test('Dorsoduro 1846 download matches the frozen ordinary draw and the reader gr
   assert.deepEqual(Object.keys(report.records), draw.ordinary.map(([id]) => id))
   for (const [i, [id]] of draw.ordinary.entries()) {
     const record = featureEvidence(edition, id)
-    assert.deepEqual(record.attributes, report.profiles[report.records[id].profile], id)
+    const sample = report.records[id]
+    const disputed = disputeDraws.includes(i + 1)
+    assert.deepEqual(record.attributes, report.profiles[sample.profile], id)
     assert.equal(evidenceAttributes.map(attr => record.attributes[attr].grade).join(''),
-      disputeDraws.includes(i + 1) ? 'DDDDDD' : 'CDDDDD', id)
+      disputed ? 'DDDDDD' : 'CDDDDD', id)
+    assert.equal(record.state, disputed ? 'absent' : 'proxy', id)
+    assert.equal(sample.disposition?.draw, disputed ? i + 1 : undefined, id)
   }
 })
 
 test('normal cards and grade colors agree for the released wall, roof and ridge tiers', () => {
-  for (const drawNumber of [1, 2, 5, 9]) {
-    const expected = disputeDraws.includes(drawNumber) ? 'DDDDDD' : 'CDDDDD'
+  for (const drawNumber of [1, 5, 10, 19]) {
+    const expected = 'CDDDDD'
     const parts = tileParts(drawNumber)
     assert.ok(parts.some(properties => properties.tier === 'wall'))
     assert.ok(parts.some(properties => properties.tier === 'roof'))
@@ -119,4 +123,44 @@ test('attributable 1846 site and courtyard evidence and other editions keep thei
   const generic = { ...roof, building_id: 'unreviewed-wall' }
   assert.equal(gradesIn(featureCard(edition, 'ordinary-building', 'en', generic)), 'CCDCDD')
   assert.deepEqual(gradeColour(edition, 'roof', generic), Color.parse(gradeColors.C))
+})
+
+
+test('all six modern proxies clear the 1846 wall, roof and ridge tiles at every zoom', () => {
+  for (const drawNumber of disputeDraws) {
+    for (const zoom of [12, 13, 14, 15, 16]) {
+      assert.deepEqual(tileParts(drawNumber, zoom), [], `draw ${drawNumber} at z${zoom}`)
+      for (const edition of [editionIndex - 1, editionIndex + 1]) {
+        const tiers = tileParts(drawNumber, zoom, edition).map(({ tier }) => tier)
+        assert.ok(tiers.includes('wall') && tiers.includes('roof'), `draw ${drawNumber} at z${zoom} in edition ${edition}`)
+      }
+    }
+  }
+})
+
+test('the six absence cards and the two plan symbols cite the sheets and use the frozen IDs', () => {
+  const { features } = cityStyle(edition).sources['dorsoduro-1846-plan'].data
+  assert.equal(cityStyle('c1729').sources['dorsoduro-1846-plan'], undefined)
+  assert.equal(cityStyle('c1863').sources['dorsoduro-1846-plan'], undefined)
+  const result = []
+  for (const drawNumber of disputeDraws) {
+    const [id] = draw.ordinary[drawNumber - 1]
+    const { disposition } = report.records[id]
+    for (const locale of ['en', 'it']) {
+      const card = featureCard(edition, id, locale)
+      assert.ok(card.includes(disposition.note[locale]))
+      assert.ok(card.includes(id) && card.includes(downloadPath))
+      assert.ok(card.includes(report.sources[disposition.sourceIds[0]].url))
+      assert.doesNotMatch(card, /class="attribute-grades"/)
+      assert.doesNotMatch(featureCard('c1863', 'ordinary-building', locale, { building_id: id }), /ASVE_MA_00327[689]|ASVE_MA_003283/)
+    }
+    assert.equal(disposition.volume, 'omitted')
+    for (const { geometry } of features.filter(feature => feature.properties.id === id)) {
+      result.push([drawNumber, geometry.type, geometry.coordinates])
+    }
+  }
+  assert.deepEqual(result, [
+    [9, 'LineString', report.records[draw.ordinary[8][0]].disposition.shoreline],
+    [28, 'Point', report.records[draw.ordinary[27][0]].disposition.locator],
+  ])
 })
