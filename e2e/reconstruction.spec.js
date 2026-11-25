@@ -191,6 +191,32 @@ test('a sampled building reopens at its recorded camera with a readable feature 
   await expect(page.getByRole('dialog')).toContainText(id)
 })
 
+test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
+  const id = 'osm-1388413090-8089bb8fb4fe4e99'
+  const city = page.locator('#geography')
+  const record = page.getByRole('dialog')
+  await page.goto('/?era=1846&view=3d')
+  await page.locator('[data-review]').click()
+  await page.locator('#sample-chooser summary').click()
+  await page.locator('#sample-form select').selectOption(id)
+  await page.locator('#sample-form button').click()
+
+  const shared = new URL(page.url())
+  expect(shared.searchParams.get('building')).toBe(id)
+  expect(shared.searchParams.get('cam')).toBe('12.31462,45.43173,18.00,42.0,15.0')
+  await page.reload()
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await page.locator('[data-open-building]').click()
+  await expect(record).toContainText(id)
+
+  shared.searchParams.delete('inspect')
+  shared.searchParams.delete('building')
+  await page.goto(shared.href)
+  await expect(city).toHaveAttribute('aria-busy', 'false')
+  await city.locator('.maplibregl-canvas').click()
+  await expect(record).toContainText(id)
+})
+
 test('a phone-sized map frames a dated tracing and opens its Italian source record', async ({page}) => {
   await page.setViewportSize({width:390,height:844})
   await page.goto('/it/?era=c1729&view=3d')

@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import sys
 
-from shapely import make_valid, union_all
-from shapely.geometry import box, shape
+from shapely import get_parts, make_valid, union_all
+from shapely.geometry import Point, box, shape
 from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ def load_areas():
     return {area_id: union_all(parts) for area_id, parts in sorted(boundaries.items())}
 
 
-def identify_buildings(stream, boundaries):
+def identify_buildings(stream, boundaries, anchor_footprints=None):
     areas, geoms = tuple(boundaries), tuple(boundaries.values())
     spatial = STRtree(geoms)
     weights = defaultdict(lambda: defaultdict(float))
@@ -38,6 +38,8 @@ def identify_buildings(stream, boundaries):
         first, last = fragment['first'], fragment['last']
         if not (isinstance(first, int) and isinstance(last, int) and 0 <= first <= last < len(EDITIONS)):
             raise ValueError(f'Invalid edition range for {feature_id}')
+        if anchor_footprints is not None and first <= EDITIONS.index('1846') <= last:
+            anchor_footprints[feature_id].append(footprint)
         for edition in EDITIONS[first:last + 1]:
             overlap = weights[(feature_id, edition)]
             for area, amount in intersections:
@@ -50,7 +52,7 @@ def identify_buildings(stream, boundaries):
         yield feature_id, edition, owner, sorted(overlap)
 
 
-def catalog(stream, boundaries):
+def catalog(stream, boundaries, anchor_footprints=None):
     inventories = {edition: {area: [] for area in boundaries} for edition in EDITIONS}
     unassigned = {edition: [] for edition in EDITIONS}
     shared = {edition: {} for edition in EDITIONS}
@@ -74,7 +76,7 @@ def catalog(stream, boundaries):
         *(item['properties']['id'] for item in capuzzine['features']),
         *(item['newBuildingId'] for item in castello['changes']),
     }
-    for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries):
+    for feature_id, edition, owner, intersects in identify_buildings(stream, boundaries, anchor_footprints):
         # The surveyed walls and photographed Dieci Savi chimney are mandatory in Today.
         reviewed_today = edition == 'today' and feature_id in today_mandatory_walls
         # Palazzo Balbi's c. 1729 record covers the underlying wall.
@@ -91,6 +93,18 @@ def catalog(stream, boundaries):
                     'alsoIntersects': [area for area in intersects if area != owner],
                 }
     return inventories, unassigned, shared
+
+
+def wall_anchor(anchor, fragments):
+    wall = union_all(fragments)
+    # A clipped fragment can contribute both polygons and linework.
+    polygons = [part for part in get_parts(get_parts(wall)) if part.area > 0]
+    if any(polygon.contains(Point(anchor)) for polygon in polygons):
+        return anchor
+    polygon = max(polygons, key=lambda part: part.area)
+    point = polygon.representative_point()
+    rounded = [round(point.x, 8), round(point.y, 8)]
+    return rounded if polygon.contains(Point(rounded)) else [point.x, point.y]
 
 
 def main():
@@ -110,11 +124,19 @@ def main():
             anchors[record['id']] = record['anchor']
             yield line
 
-    inventories, unassigned, shared = catalog(with_anchors() if args.packets else sys.stdin, boundaries)
+    anchor_footprints = defaultdict(list) if args.packets else None
+    inventories, unassigned, shared = catalog(with_anchors() if args.packets else sys.stdin, boundaries, anchor_footprints)
     if not any(unassigned.values()) and not any(any(values.values()) for values in inventories.values()):
         parser.error('No building wall features arrived from the tile decoder')
     if args.packets:
-        report = {'populations': inventories, 'anchors': anchors}
+        # The Dorsoduro 1846 review checked the anchors against the active walls.
+        corrections = {}
+        for feature_id in inventories['1846']['dorsoduro']:
+            original = anchors[feature_id]
+            anchor = wall_anchor(original, anchor_footprints[feature_id])
+            if anchor != original:
+                corrections[feature_id] = anchor
+        report = {'populations': inventories, 'anchors': anchors, 'anchorOverrides': {'1846': corrections}}
     elif args.area:
         report = {
             'eraId': args.era, 'area': args.area, 'run': args.run, 'inventoryComplete': False,

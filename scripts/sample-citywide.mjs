@@ -6,11 +6,11 @@ import { auditPlan } from './evidence-audit.mjs'
 import { coverageRows } from '../src/city-evidence.js'
 const run = argv[2]
 if (!run) throw new Error('Usage: city-audit-inventory.py --packets | node scripts/sample-citywide.mjs <run-id>')
-const {populations, anchors} = JSON.parse(await text(stdin))
+const {populations, anchors, anchorOverrides = {}} = JSON.parse(await text(stdin))
 const packets = coverageRows.map(({eraId,areaId}) => {
   const {ordinary, mandatory, population} = auditPlan({eraId,area:areaId,run,ordinaryIds:populations[eraId][areaId]})
   return {eraId,area:areaId,population,mandatory,ordinary:ordinary.map(id => {
-    const point = anchors[id]
+    const point = anchorOverrides[eraId]?.[id] ?? anchors[id]
     if (point?.length !== 2 || !point.every(Number.isFinite)) throw new Error('Missing building anchor: ' + id)
     return [id,...point]
   })}
