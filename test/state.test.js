@@ -47,13 +47,30 @@ const it = editions('it')
 const altinumCamera = '12.395,45.537,10.75,40,-30'
 const reopen = (state) => readState(stateURL(state, 'https://example.org/it/').search, it, allPlaces)
 
+const lagoonOpening = { center: [12.33593, 45.43804], zoom: 14.6, pitch: 45, bearing: 45 }
+const cityOpening = { center: [12.3363, 45.43831], zoom: 17.75, pitch: 60, bearing: 45 }
+
 test('fresh visits in both languages open the legendary 421 edition over the Rialto tidal flats', () => {
   for (const eras of [en, it]) {
     const initial = readState('', eras, allPlaces)
     assert.deepEqual([initial.era, initial.place, initial.view], ['421', 'ponte-di-rialto', '3d'])
-    assert.deepEqual(initial.camera, { center: [12.33593, 45.43804], zoom: 16.25, pitch: 35, bearing: 22 })
+    assert.deepEqual(initial.camera, lagoonOpening)
     assert.deepEqual(readState('?utm_source=atlas', eras, allPlaces), initial)
     assert.deepEqual(reopen(initial), initial)
+  }
+})
+
+test('each edition opens on the Rialto, in the lagoon before the first crossing and in the city after it', () => {
+  const lagoonEditions = ['421', 'c540', 'c700', 'c840']
+  for (const eras of [en, it]) {
+    for (const { id } of eras) {
+      for (const query of [`?era=${id}&view=3d`, `?era=${id}&view=3d&place=ponte-di-rialto`, `?era=${id}&view=3d&place=unknown`]) {
+        const state = readState(query, eras, allPlaces)
+        assert.deepEqual([state.era, state.place, state.view], [id, 'ponte-di-rialto', '3d'], query)
+        assert.deepEqual(state.camera, lagoonEditions.includes(id) ? lagoonOpening : cityOpening, query)
+        assert.deepEqual(reopen(state), state, query)
+      }
+    }
   }
 })
 

@@ -120,7 +120,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await expect(date).toHaveValue('421')
       await expect(page.getByRole('button', { name: t.city, exact: true })).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('#geography .pin.selected')).toHaveAccessibleName(t.rialto)
-      await expectCamera(page, '12.33593,45.43804,16.25,35.0,22.0')
+      await expectCamera(page, '12.33593,45.43804,14.60,45.0,45.0')
       expect(await date.locator('option').evaluateAll((options) =>
         options.map((option) => option.value))).toEqual(editionIds)
       await expect(date.locator('option[value="421"]')).toHaveText(t.legend)
