@@ -28,10 +28,10 @@ const periods = [
   { bay: 2.55, rise: 3.15, width: 0.88, height: 1.40, arch: 0, door: 2.16, bays: 4 },
 ]
 const rialtoTypes = { '1500': 'gothic-house', c1729: 'early-modern-house', today: 'modern-house' }
-// The early block runs repeat a simple upper opening, without inferred door locations.
+// Early block runs repeat upper openings. A doorway requires a registered frontage.
 const earlyBlockPeriods = [
   { bay: 2.35, rise: 3.05, width: 0.68, height: 1.42, arch: 0, door: 0, bays: 7 },
-  { bay: 2.65, rise: 3.15, width: 0.76, height: 1.48, arch: 0, door: 0, bays: 8 },
+  { bay: 2.65, rise: 3.15, width: 0.76, height: 1.48, arch: 0, door: 2.26, bays: 8 },
 ]
 const blockPeriod = { bay: 3.1, rise: 3.0, width: 1.02, height: 1.32, arch: 0, door: 0, bays: 9 }
 const giudeccaPeriod = { bay: 3.2, rise: 3.0, width: 0.9, height: 1.3, arch: 0, door: 0, bays: 9 }
@@ -193,7 +193,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const appearances = new Map()
   /** @type {Map<string, Edge>} */
   const edges = new Map()
-  /** @type {Map<string, {key: string, length: number}>} */
+  /** @type {Map<string, {key: string, length: number, frontageId?: string}>} */
   const doors = new Map()
   const fallback = new Color(ordinaryAppearance(eraId).colour.value)
   const metresPerUnit = 1 / (scale * worldExtent)
@@ -273,6 +273,11 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
           parcelMatched: Boolean(matched), campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
         drawn.add(id)
       }
+      const frontage = record?.frontageEdge
+      if (frontage && sameGridPoint(edge.start, frontage[0]) && sameGridPoint(edge.end, frontage[1])) {
+        doors.set(id, { key, length: edge.length, frontageId: id })
+        continue
+      }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
       const current = doors.get(id)
       if (!current || edge.length > current.length || (edge.length === current.length && key < current.key)) {
@@ -281,7 +286,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     }
   }
 
-  const doorEdges = new Set([...doors.values()].map(({ key }) => key))
+  const doorEdges = new Map([...doors.values()].map(door => [door.key, door]))
+  /** @type {Record<number, string>} */
+  const frontageFaces = {}
   for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
@@ -307,6 +314,11 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
     }
+    const frontageId = doorEdges.get(key)?.frontageId
+    if (frontageId) {
+      const firstFace = indices.length / 3
+      frontageFaces[firstFace] = frontageFaces[firstFace + 1] = frontageId
+    }
     if (flip) indices.push(offset, offset + 2, offset + 1, offset, offset + 3, offset + 2)
     else indices.push(offset, offset + 1, offset + 2, offset, offset + 2, offset + 3)
   }
@@ -321,6 +333,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   geometry.userData.domesticFacades = { buildings: [...drawn], edges: edges.size, batch }
   if (pairedWindowFace !== undefined) geometry.userData.pairedWindowFace = pairedWindowFace
   if (laneFrontageFace !== undefined) geometry.userData.laneFrontageFace = laneFrontageFace
+  if (Object.keys(frontageFaces).length) geometry.userData.frontageFaces = frontageFaces
   geometry.setIndex(indices)
   geometry.computeVertexNormals()
   return geometry
@@ -358,15 +371,16 @@ const fragment = `
     float principal = 1.0 - step(0.5, abs(floorIndex - 1.0));
     float windowHeight = facadePeriod.y * mix(0.71, 1.0, principal);
     float sill = (storey - windowHeight) * 0.47;
-    float window = facadeOpening(vec2(windowX, floorY - sill),
-      facadePeriod.x * mix(0.43, 0.5, principal), windowHeight, facadePeriod.z);
+    float windowHalfWidth = facadePeriod.x * mix(0.43, 0.5, principal);
+    float window = facadeOpening(vec2(windowX, floorY - sill), windowHalfWidth, windowHeight, facadePeriod.z);
     // The paired pointed lights replace the central bay of the first upper row.
     if (vFacadeLayout.w == 4.0 && principal == 1.0 && abs(bay - halfGroup) < 0.5) {
       window = facadeOpening(vec2(abs(windowX) - 0.43, floorY - sill), 0.33, windowHeight, 0.32);
     }
     float door = vFacadeLayout.w == 1.0 ? facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0) : 2.0;
     // Leave a clear top margin rather than cutting openings at the eaves.
-    if (floorIndex * storey + sill + windowHeight > vFacadePosition.z - 0.25) window = 2.0;
+    bool windowFits = floorIndex * storey + sill + windowHeight <= vFacadePosition.z - 0.25;
+    if (!windowFits) window = 2.0;
     float opening = min(window, door);
 
     #ifdef CANNAREGIO_HOUSE
@@ -431,6 +445,12 @@ const fragment = `
     float detail = facadeFade * (1.0 - smoothstep(0.60, 1.35, max(fwidth(p.x), fwidth(p.y))));
     float inside = facadeCoverage(opening);
     float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * vFacadeTrim * stoneOpacity;
+    #ifdef CASTELLO_LANE
+      if (vFacadeLayout.w == 1.0 && windowFits) {
+        float ledge = facadeOpening(vec2(windowX, floorY - sill + 0.11), windowHalfWidth + 0.13, 0.11, 0.0);
+        surround = facadeCoverage(ledge) * 0.82 * (1.0 - inside);
+      }
+    #endif
     float recess = inside * mix(0.46, 0.69, facadeCoverage(opening + 0.08));
     #ifdef GIUDECCA_PANELS
       if (panelJoint > 0.0) return vec4(wall * 1.22, panelJoint * detail);
@@ -444,6 +464,7 @@ const fragment = `
 /** @param {Period} period @param {{value: number}} fade */
 function facadeMaterial(period, fade) {
   const hasCanalHouse = period === periods[domesticFacadeEditions.indexOf('c1863')]
+  const hasCastelloLane = period === earlyBlockPeriods[domesticFacadeEditions.indexOf('c1729')]
   // Blend only the openings over the existing lit wall, with its depth intact.
   const material = new MeshStandardMaterial({
     vertexColors: true, roughness: 0.98, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
@@ -464,14 +485,14 @@ function facadeMaterial(period, fade) {
       vFacadeLayout = facadeLayout;
       vFacadeTrim = facadeTrim;`)
     const definitions = period === giudeccaPeriod ? '#define GIUDECCA_PANELS\n'
-      : hasCanalHouse ? '#define CANNAREGIO_HOUSE\n' : ''
+      : hasCanalHouse ? '#define CANNAREGIO_HOUSE\n' : hasCastelloLane ? '#define CASTELLO_LANE\n' : ''
     shader.fragmentShader = (definitions + fragment + shader.fragmentShader).replace(
       '#include <color_fragment>',
       '#include <color_fragment>\n diffuseColor = facadeColour(diffuseColor.rgb);',
     )
   }
   material.customProgramCacheKey = () => period === giudeccaPeriod ? 'giudecca-facades'
-    : hasCanalHouse ? 'c1863-ordinary-facades' : 'ordinary-facades'
+    : hasCanalHouse ? 'c1863-ordinary-facades' : hasCastelloLane ? 'c1729-block-facades' : 'ordinary-facades'
   return material
 }
 

@@ -16,7 +16,9 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 // Endpoints are ordered global grid coordinates at z16 and extent 4096.
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse,
- *   parcelEdges?: ParcelEdge[], pairedWindows?: import('./early-domestic-facades.js').GridEdge, laneFrontage?: import('./early-domestic-facades.js').LaneFrontage}} DomesticFacade */
+ *   parcelEdges?: ParcelEdge[], pairedWindows?: import('./early-domestic-facades.js').GridEdge,
+ *   frontageEdge?: import('./early-domestic-facades.js').FrontageEdge,
+ *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage}} DomesticFacade */
 
 export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -156,7 +158,7 @@ export function domesticFacadeFor(eraId, properties) {
   }
   if (height < 5.5 || evidence) return
   if (edition < 2 && !Object.hasOwn(properties, 'ordinary_review') && !isRialtoFacadeWall(properties, edition)) {
-    const earlyDomestic = earlyDomesticFacade(eraId, id)
+    const earlyDomestic = earlyDomesticFacade(eraId, id, true, properties.facade_id === id)
     if (earlyDomestic) return { ...earlyDomestic, facade: earlyDomestic.appearance.facade }
   }
   if (Object.hasOwn(domesticCohorts, id)) {
