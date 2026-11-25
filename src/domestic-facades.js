@@ -17,6 +17,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse, parcelEdges?: ParcelEdge[]}} DomesticFacade */
 
+export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
 
