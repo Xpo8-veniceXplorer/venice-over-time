@@ -130,6 +130,34 @@ function ramoQuintoFrontageSection(locale) {
     <p>${h(limit)}</p><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
 }
 
+const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
+const formentiSouthPhotos = [
+  {
+    title: { en: 'Alfonso Bussolin · Case Nuove, looking west', it: 'Alfonso Bussolin · Case Nuove, vista verso ovest' },
+    url: ramoQuintoPhoto.url,
+    rights: ramoQuintoPhoto.rights,
+  },
+  {
+    title: { en: 'Alfonso Bussolin · Case Nuove, looking east', it: 'Alfonso Bussolin · Case Nuove, vista verso est' },
+    url: 'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5892.JPG',
+    rights: ramoQuintoPhoto.rights,
+  },
+]
+
+function formentiSouthFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Fotografie successive · 18 dicembre 2017' : 'Later photographs · 18 December 2017'
+  const observation = it
+    ? 'Guardando verso ovest lungo Calle de le Case Nuove, l’edificio oltre il corpo rosso del Ramo Quinto mostra aperture rettangolari con cornici chiare su una superficie giallo chiaro presso l’angolo nord-est. La ripresa in senso opposto mostra un tratto del prospetto ovest con aperture rettangolari.'
+    : 'Looking west along Calle de le Case Nuove, the block beyond the red Ramo Quinto building shows rectangular openings with light surrounds against a pale yellow wall surface near its northeast corner. The reverse view shows a strip of the west façade with rectangular openings.'
+  const limit = it
+    ? 'Al 17 settembre 1997 restano da verificare le aperture, i materiali e i colori di muri e cornici, il numero di piani e la quota di gronda (grado D).'
+    : 'The openings, wall and trim materials and colours, storey count and eaves height on 17 September 1997 remain unverified (grade D).'
+  return `<details data-formenti-south-frontage-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p>${h(limit)}</p><ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
 const santaCroceFrontages = new Map([
   ['osm-20223010-fe01fa54505a6669', {
     date: { en: '21 September 2006', it: '21 settembre 2006' },
@@ -582,6 +610,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.building_id === 'osm-20804300-53dc9ee65759e2ef') {
     appearance += ramoQuintoFrontageSection(locale)
+  }
+  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.building_id === 'osm-20804300-22dc23d32e279751' &&
+      properties.first === formentiSouthEdition && properties.last === formentiSouthEdition) {
+    appearance += formentiSouthFrontageSection(locale)
   }
   const laterFrontage = eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
     properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''
