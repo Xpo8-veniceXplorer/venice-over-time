@@ -49,26 +49,78 @@ function noise(size, cells, seed, octaves = 3) {
 
 const hex = colour => [1, 3, 5].map(i => Number.parseInt(colour.slice(i, i + 2), 16))
 
-/** Paint a per-pixel overlay. `shade` returns [colour, alpha] for a point in CSS pixels. */
-function paintField(context, size, ratio, shade) {
-  const pixels = size * ratio
-  const image = context.getImageData(0, 0, pixels, pixels)
-  const { data } = image
-  for (let y = 0; y < pixels; y++) {
-    for (let x = 0; x < pixels; x++) {
-      const result = shade(x / ratio, y / ratio)
+/**
+ * Paint a smooth overlay. `shade` returns [rgb, alpha] for a point in CSS pixels. It is
+ * sampled once per `cell` pixels and the canvas smooths it up; a wrapped border keeps
+ * the smoothed edges seamless.
+ */
+function paintField(context, size, cell, shade) {
+  const cells = size / cell
+  const coarse = new OffscreenCanvas(cells + 2, cells + 2)
+  const coarseContext = coarse.getContext('2d')
+  const image = coarseContext.createImageData(cells + 2, cells + 2)
+  for (let j = 0; j < cells + 2; j++) {
+    for (let i = 0; i < cells + 2; i++) {
+      const result = shade(((i - 0.5) * cell + size) % size, ((j - 0.5) * cell + size) % size)
       if (!result) continue
-      const [rgb, alpha] = result
-      const i = (y * pixels + x) * 4
-      // Composite over what is already there.
-      const below = data[i + 3] / 255
-      const out = alpha + below * (1 - alpha)
-      if (out <= 0) continue
-      for (let c = 0; c < 3; c++) data[i + c] = (rgb[c] * alpha + data[i + c] * below * (1 - alpha)) / out
-      data[i + 3] = out * 255
+      const [[r, g, b], alpha] = result
+      image.data.set([r, g, b, Math.round(Math.min(1, alpha) * 255)], (j * (cells + 2) + i) * 4)
     }
   }
-  context.putImageData(image, 0, 0)
+  coarseContext.putImageData(image, 0, 0)
+  context.save()
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'high'
+  context.drawImage(coarse, 1, 1, cells, cells, 0, 0, size, size)
+  context.restore()
+}
+
+/** Fine light and dark speckle from a small repeating tile. */
+function paintGrain(context, size, ratio, strength, seed) {
+  const next = random(seed)
+  const pixels = 64 * ratio
+  const tile = new OffscreenCanvas(pixels, pixels)
+  const tileContext = tile.getContext('2d')
+  const image = tileContext.createImageData(pixels, pixels)
+  for (let i = 0; i < pixels * pixels; i++) {
+    const tone = next() > 0.5 ? 255 : 30
+    image.data.set([tone, tone, tone * 0.9, next() * strength * 255], i * 4)
+  }
+  tileContext.putImageData(image, 0, 0)
+  context.save()
+  context.setTransform(1, 0, 0, 1, 0, 0)
+  context.fillStyle = context.createPattern(tile, 'repeat')
+  context.fillRect(0, 0, size * ratio, size * ratio)
+  context.restore()
+}
+
+/** Sets of short parallel crests, for ripple marks on mud and sand. */
+function ripples(context, size, next, sets, { spacing, length, colour, highlight }) {
+  context.lineCap = 'round'
+  for (let i = 0; i < sets; i++) {
+    const x = next() * size
+    const y = next() * size
+    const angle = 0.4 + (next() - 0.5) * 0.6
+    const along = [Math.cos(angle), Math.sin(angle)]
+    const across = [-along[1], along[0]]
+    const crests = 4 + Math.floor(next() * 6)
+    for (let c = 0; c < crests; c++) {
+      const reach = length * (0.5 + next() * 0.5) * (1 - Math.abs(c - crests / 2) / crests)
+      const ox = x + across[0] * c * spacing
+      const oy = y + across[1] * c * spacing
+      const wobble = (next() - 0.5) * spacing
+      wrapped(size, ox, oy, reach + spacing, (cx, cy) => {
+        for (const [style, shift] of [[colour, 0], [highlight, 0.7]]) {
+          context.strokeStyle = style
+          context.beginPath()
+          context.moveTo(cx - along[0] * reach + across[0] * shift, cy - along[1] * reach + across[1] * shift)
+          context.quadraticCurveTo(cx + across[0] * (wobble + shift), cy + across[1] * (wobble + shift),
+            cx + along[0] * reach + across[0] * shift, cy + along[1] * reach + across[1] * shift)
+          context.stroke()
+        }
+      })
+    }
+  }
 }
 
 /** Draw a shape again across each edge it touches, so it wraps around the tile. */
@@ -146,7 +198,7 @@ const textures = {
       const swell = noise(size, 3, 12)
       const light = hex('#e4f1ea')
       const dark = hex('#1d4447')
-      paintField(context, size, ratio, (x, y) => {
+      paintField(context, size, 4, (x, y) => {
         const v = swell(x, y)
         return v > 0.52 ? [light, (v - 0.52) * 0.42] : v < 0.48 ? [dark, (0.48 - v) * 0.42] : null
       })
@@ -183,20 +235,21 @@ const textures = {
       const next = random(21)
       const mottle = noise(size, 3, 22, 5)
       const sheen = noise(size, 6, 24, 3)
-      const ripple = noise(size, 2, 25, 2)
-      const grain = random(23)
       const wet = hex('#3f3a30')
       const dry = hex('#f1e9d4')
       const sky = hex('#c9d7d4')
-      paintField(context, size, ratio, (x, y) => {
-        const v = mottle(x, y) + (grain() - 0.5) * 0.05
-        // Faint, gently wavering ripple marks in patches across the flat.
-        const wave = Math.sin(Math.PI * 2 * (90 * y / size + ripple(x, y) * 2.5)) * Math.max(0, mottle(y, x) - 0.45) * 3
+      paintField(context, size, 4, (x, y) => {
+        const v = mottle(x, y)
         const s = sheen(x, y)
         if (s > 0.66) return [sky, Math.min(0.2, (s - 0.66) * 1.6)]
-        if (v < 0.47) return [wet, Math.min(0.3, (0.47 - v) * 0.9) + Math.max(0, wave) * 0.035]
+        if (v < 0.47) return [wet, Math.min(0.3, (0.47 - v) * 0.9)]
         if (v > 0.53) return [dry, Math.min(0.26, (v - 0.53) * 0.7)]
-        return wave > 0.6 ? [wet, (wave - 0.6) * 0.1] : null
+        return null
+      })
+      paintGrain(context, size, ratio, 0.07, 23)
+      context.lineWidth = 0.7
+      if (near) ripples(context, size, next, 30, {
+        spacing: 2.6, length: 9, colour: 'rgba(58, 52, 40, 0.08)', highlight: 'rgba(240, 236, 222, 0.09)',
       })
       context.lineCap = 'round'
       context.lineJoin = 'round'
@@ -228,7 +281,7 @@ const textures = {
       const salicornia = hex('#9b6a42')
       const pool = hex('#3f625f')
       const rim = hex('#c3c49c')
-      paintField(context, size, ratio, (x, y) => {
+      paintField(context, size, 2, (x, y) => {
         const p = near ? pans(x, y) : 0
         if (p > 0.76) return [pool, Math.min(0.85, (p - 0.76) * 9)]
         if (p > 0.73) return [rim, (p - 0.73) * 4]
@@ -277,13 +330,13 @@ const textures = {
     draw(context, size, ratio, near) {
       const next = random(41)
       const mottle = noise(size, 5, 42, 5)
-      const grain = random(43)
       const sand = hex('#f2e8cc')
       const grass = hex('#5f6b3c')
-      paintField(context, size, ratio, (x, y) => {
-        const v = mottle(x, y) + (grain() - 0.5) * 0.06
+      paintField(context, size, 4, (x, y) => {
+        const v = mottle(x, y)
         return v > 0.54 ? [sand, Math.min(0.3, (v - 0.54) * 0.9)] : v < 0.46 ? [grass, Math.min(0.34, (0.46 - v) * 1.1)] : null
       })
+      paintGrain(context, size, ratio, 0.06, 43)
       for (let i = 0; i < (near ? 3600 : 6000); i++) {
         const x = next() * size
         const y = next() * size
@@ -329,20 +382,22 @@ const textures = {
     draw(context, size, ratio, near) {
       const next = random(61)
       const mottle = noise(size, 3, 62, 5)
-      const ridges = noise(size, 2, 63, 2)
-      const grain = random(64)
       const sand = hex('#f6eedb')
       const hollow = hex('#7f7459')
-      paintField(context, size, ratio, (x, y) => {
-        const v = mottle(x, y) + (grain() - 0.5) * 0.08
-        // Wind ripples across the dunes.
-        const wind = Math.sin(Math.PI * 2 * (60 * (x + y) / size / 2 + ridges(x, y) * 2)) * 0.5 + 0.5
-        if (v > 0.52) return [sand, Math.min(0.32, (v - 0.52) * 0.9) + wind * 0.04]
+      paintField(context, size, 4, (x, y) => {
+        const v = mottle(x, y)
+        if (v > 0.52) return [sand, Math.min(0.32, (v - 0.52) * 0.9)]
         if (v < 0.46) return [hollow, Math.min(0.2, (0.46 - v) * 0.7)]
-        return [sand, wind * 0.05]
+        return null
+      })
+      paintGrain(context, size, ratio, 0.07, 64)
+      // Wind ripples across the dunes.
+      context.lineWidth = 0.8
+      if (near) ripples(context, size, next, 22, {
+        spacing: 3.6, length: 16, colour: 'rgba(110, 98, 72, 0.08)', highlight: 'rgba(255, 250, 236, 0.12)',
       })
       // Marram grass in loose clumps, and a few dark shrubs in the hollows.
-      for (let i = 0; i < (near ? 2600 : 3600); i++) {
+      for (let i = 0; i < (near ? 4400 : 3600); i++) {
         const x = next() * size
         const y = next() * size
         if (mottle(x, y) > 0.5 && next() > 0.25) continue
@@ -384,16 +439,16 @@ const textures = {
       const next = random(51)
       const mottle = noise(size, 3, 52, 5)
       const dust = noise(size, 7, 53, 3)
-      const grain = random(54)
       const earth = hex('#5f5140')
       const pale = hex('#efe6d0')
       const brick = hex('#9d6a50')
-      paintField(context, size, ratio, (x, y) => {
-        const v = mottle(x, y) + (grain() - 0.5) * 0.06
+      paintField(context, size, 4, (x, y) => {
+        const v = mottle(x, y)
         const d = dust(x, y)
         if (d > 0.66) return [brick, Math.min(0.12, (d - 0.66) * 0.7)]
         return v > 0.54 ? [pale, Math.min(0.18, (v - 0.54) * 0.6)] : v < 0.46 ? [earth, Math.min(0.16, (0.46 - v) * 0.6)] : null
       })
+      paintGrain(context, size, ratio, 0.05, 54)
       if (!near) return
       context.lineCap = 'round'
       context.lineJoin = 'round'
@@ -453,10 +508,10 @@ const textures = {
   },
 }
 
-/** @type {Map<number, Promise<{index: object, png: ArrayBuffer}>>} */
+/** @type {Map<number, {index: object, sheet: OffscreenCanvas}>} */
 const atlases = new Map()
 
-async function atlas(ratio) {
+function atlas(ratio) {
   // Each texture has a detailed close-up version and a calmer one for wider views.
   /** @type {[string, {size: number, draw: (...args: any[]) => void}, boolean][]} */
   const entries = Object.entries(textures).flatMap(([name, texture]) =>
@@ -466,23 +521,22 @@ async function atlas(ratio) {
   const context = sheet.getContext('2d')
   const index = {}
   for (const [i, [name, { size, draw }, near]] of entries.entries()) {
-    const pixels = size * ratio
     const x = (i % 2) * column
     const y = Math.floor(i / 2) * column
-    const tile = new OffscreenCanvas(pixels, pixels)
-    const tileContext = tile.getContext('2d', { willReadFrequently: true })
+    const tile = new OffscreenCanvas(size * ratio, size * ratio)
+    const tileContext = tile.getContext('2d')
     tileContext.scale(ratio, ratio)
     draw(tileContext, size, ratio, near)
     context.drawImage(tile, x, y)
-    index[name] = { x, y, width: pixels, height: pixels, pixelRatio: ratio }
+    index[name] = { x, y, width: size * ratio, height: size * ratio, pixelRatio: ratio }
   }
-  const blob = await sheet.convertToBlob({ type: 'image/png' })
-  return { index, png: await blob.arrayBuffer() }
+  return { index, sheet }
 }
 
 maplibregl.addProtocol(protocol, async ({ url }) => {
   const ratio = url.includes('@2x') ? 2 : 1
   if (!atlases.has(ratio)) atlases.set(ratio, atlas(ratio))
-  const { index, png } = await atlases.get(ratio)
-  return { data: url.endsWith('.json') ? index : png.slice(0) }
+  const { index, sheet } = atlases.get(ratio)
+  // An ImageBitmap skips encoding and decoding a PNG.
+  return { data: url.endsWith('.json') ? index : await createImageBitmap(sheet) }
 })
