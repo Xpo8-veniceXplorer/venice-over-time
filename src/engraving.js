@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
 import { gradeColors } from './grade-colors.js'
+import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 
@@ -181,6 +182,26 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : undefined
   }
 
+  function extrusionsForVisibleMesh(point, map, hit) {
+    const layers = ['city-buildings', 'city-roofs', 'city-ridges'].filter(layer => map.getLayer(layer))
+    const features = map.queryRenderedFeatures([point.x, point.y], { layers })
+    if (features.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+    const roof = pick(point, map.getCanvas(), part => part.userData.ordinaryReviews)
+    if (roof && roof.distance < hit.distance) return
+    return features
+  }
+
+  function pickFregnanCourtyard(point, map) {
+    if (eraId !== 'today' || gradeFor) return
+    const hit = pick(point, map.getCanvas(), part => part.userData.facadeId === fregnanCourtyard.id)
+    if (!hit) return
+    const wall = extrusionsForVisibleMesh(point, map, hit)?.find(feature =>
+      feature.layer.id === 'city-buildings' && feature.properties.building_id === fregnanWallId)
+    if (!wall) return
+    return { layer: /** @type {const} */ ('city-buildings'),
+      properties: { ...wall.properties, facade_id: fregnanCourtyard.id } }
+  }
+
   return {
     id: 'period-scene',
     type: 'custom',
@@ -274,15 +295,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     },
     pickCityLandmark(point, map) {
       const hit = pickLandmarkHit(point, map.getCanvas())
-      if (!hit) return
+      if (!hit) return pickFregnanCourtyard(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
-      if (checkExtrusions) {
-        const layers = ['city-buildings', 'city-roofs', 'city-ridges'].filter(layer => map.getLayer(layer))
-        const foreground = map.queryRenderedFeatures([point.x, point.y], { layers })
-        if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
-        const roof = pick(point, map.getCanvas(), part => part.userData.ordinaryReviews)
-        if (roof && roof.distance < hit.distance) return
-      }
+      if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
       // Resolve the dated foreground geometry before opening the Rialto card.
       const foreground = id === 'ponte-di-rialto' ? rialtoForeground(point, map, hit) : undefined
       return foreground ? { layer: 'city-buildings', properties: foreground.properties }

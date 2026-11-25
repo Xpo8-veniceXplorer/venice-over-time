@@ -336,3 +336,54 @@ test('foreground 1997 San Giorgio crown owns clicks through the vector and mesh 
     }
   }
 })
+
+for (const locale of ['en', 'it']) {
+  test(`Fregnan evidence follows the visible courtyard face in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    const italian = locale === 'it'
+    const root = italian ? '/it/' : '/'
+    const map = page.locator('#geography')
+    const card = page.locator('dialog[open]')
+    const lot1 = 'osm-20804210-d6f167d0264d1558'
+    const courtyard = '12.31679,45.42677,17.90,55,210'
+    const canal = '12.31694,45.42644,17.90,50,105'
+    const hue = italian ? 'La tinta storica del pastellone resta da verificare' : 'The historical pastellone hue remains unverified'
+
+    async function open(camera, era = 'today', inspection = '') {
+      await page.goto(`${root}?era=${era}&view=3d&cam=${camera}${inspection}`)
+      await expect(map).toHaveAttribute('aria-busy', 'false')
+      await expect(page.locator('#map-status')).toBeHidden()
+    }
+
+    async function select(x, y, id, hasEvidence = false) {
+      await page.mouse.click(x, y)
+      await expect(card.locator('.record-id')).toContainText(id)
+      if (hasEvidence) {
+        await expect(card).toContainText(italian ? 'Calcestruzzo armato prefabbricato · B · Raffigurato' : 'Prefabricated reinforced concrete · B · Depicted')
+        await expect(card).toContainText(hue)
+        await expect(card).toContainText('NP069743')
+        await expect(card).toContainText('NP071805')
+      } else {
+        await expect(card).not.toContainText(/NP069743|NP071805/)
+        await expect(card).not.toContainText(hue)
+      }
+      await page.keyboard.press('Escape')
+      await expect(card).toHaveCount(0)
+    }
+
+    await open(courtyard)
+    await select(625, 343, lot1, true)
+    await select(600, 442, lot1) // Outer face of the same polygon.
+    await select(698, 389, lot1) // Roof.
+    await select(662, 542, 'osm-1388412270-6bd10960692c2b5b')
+    await open('12.31679,45.42677,15.50,55,210')
+    await select(638, italian ? 357 : 366, lot1, true)
+    await open(canal)
+    await select(italian ? 559 : 560, italian ? 341 : 350, lot1) // Detached polygon with the same id.
+    await select(525, italian ? 305 : 313, 'ctrn-2826089-50b43dfb8db4f620')
+    await open(courtyard, '1997')
+    await select(632, italian ? 360 : 369, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997')
+    await open('12.31679,45.42677,17.90,45,210', '1997', '&inspect=tracings')
+    await select(656, italian ? 346 : 355, 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', true)
+  })
+}

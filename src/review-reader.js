@@ -14,7 +14,7 @@ import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
-import { giudeccaFacadeEvidence, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence } from './city-evidence.js'
@@ -508,6 +508,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   let appearance = ''
   const domestic = featureId === 'ordinary-building' && (f.id === 'ordinary-building' || f.ordinaryReview)
     ? domesticFacadeFor(eraId, properties) : undefined
+  const giudeccaFacade = domestic?.variant === 'giudecca' ? giudeccaFacadeEvidence(eraId,
+    properties.building_id === fregnanWallId ? properties.facade_id : properties.building_id) : undefined
   const inferredFacade = domestic?.facade
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
@@ -540,8 +542,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance = appearanceSection(domestic.appearance, locale)
   } else if (domestic?.canalHouse) {
     appearance = appearanceSection(domestic.canalHouse.appearance, locale)
-  } else if (domestic?.variant === 'giudecca') {
-    appearance = appearanceSection(giudeccaFacadeWall(properties), locale)
+  } else if (giudeccaFacade) {
+    appearance = appearanceSection(giudeccaFacade, locale)
   } else if (domestic?.variant === 'rialto') {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
   } else if (inferredFacade) {
