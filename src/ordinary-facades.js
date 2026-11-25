@@ -6,6 +6,7 @@ import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoin
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
+import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodayMesh } from './rialto-today-frontage.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 
@@ -182,8 +183,9 @@ function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, max
  * @param {GridBounds} bounds
  * @param {Batch} batch
  * @param {boolean} hasCalleOrbi
+ * @param {boolean} hasRialtoToday
  */
-function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi) {
+function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi, hasRialtoToday) {
   const positions = []
   const colours = []
   const coordinates = []
@@ -260,6 +262,8 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     // surroundings of all its edges can be compared.
     const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
     for (const edge of exposedEdges(footprint, neighbours, metresPerUnit, record?.narrowLaneEdge)) {
+      if (hasRialtoToday && id === rialtoTodayFrontage.wallId &&
+          sameGridPoint(edge.start, rialtoTodayFrontage.start) && sameGridPoint(edge.end, rialtoTodayFrontage.end)) continue
       if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
           edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
       if (canalHouse && (edge.start[0] !== canalHouseStart[0] || edge.start[1] !== canalHouseStart[1] ||
@@ -586,9 +590,11 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let mendicanti
   /** @type {ReturnType<typeof santElenaFrontageMesh> | undefined} */
   let santElena
+  /** @type {ReturnType<typeof rialtoTodayMesh> | undefined} */
+  let rialtoToday
 
   function clear() {
-    for (const frontage of [orbi, mendicanti, santElena]) {
+    for (const frontage of [orbi, mendicanti, santElena, rialtoToday]) {
       if (!frontage) continue
       scene.remove(frontage)
       frontage.geometry.dispose()
@@ -597,6 +603,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     orbi = undefined
     mendicanti = undefined
     santElena = undefined
+    rialtoToday = undefined
     for (const batch of batches) {
       if (!batch.mesh) continue
       scene.remove(batch.mesh)
@@ -663,8 +670,17 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
         scene.add(santElena)
       }
     }
+    if (eraId === rialtoTodayFrontage.edition) {
+      const { start, end, tileKey } = rialtoTodayFrontage
+      if (end[0] >= viewport.minX && start[0] <= viewport.maxX && start[1] >= viewport.minY && end[1] <= viewport.maxY &&
+          tiles.get(tileKey)?.some(({ feature, rings: [ring] }) => isRialtoTodayWall(eraId, feature.properties) &&
+            ring.slice(1).some((point, i) => sameGridPoint(ring[i], start) && sameGridPoint(point, end)))) {
+        rialtoToday = rialtoTodayMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        scene.add(rialtoToday)
+      }
+    }
     for (const batch of batches) {
-      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi))
+      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi), Boolean(rialtoToday))
       if (!geometry) continue
       batch.mesh = new Mesh(geometry, batch.material)
       scene.add(batch.mesh)
@@ -678,6 +694,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     fade.value = progress * progress * (3 - 2 * progress)
     if (orbi) orbi.material.opacity = fade.value
     if (santElena) santElena.material.opacity = fade.value
+    if (rialtoToday) rialtoToday.material.opacity = fade.value
     if (!wasClose && fade.value) update()
     if (wasClose && !fade.value) {
       signature = ''

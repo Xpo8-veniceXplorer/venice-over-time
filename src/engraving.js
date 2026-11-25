@@ -12,6 +12,7 @@ import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-ma
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
+import { isRialtoTodayWall, rialtoTodayFrontage } from './rialto-today-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
@@ -23,6 +24,7 @@ const registeredFacadeWalls = new Map([
   [santElenaFrontage.id, santElenaFrontage.wallId],
   [grana1913Frontage.id, grana1913Frontage.wallId],
   [ghettoNuovoFrontage.id, ghettoNuovoFrontage.wallId],
+  [rialtoTodayFrontage.id, rialtoTodayFrontage.wallId],
 ])
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
@@ -237,7 +239,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     if (!hit) return
     const facadeId = hit.object.userData.facadeId
     const wall = extrusionsForVisibleMesh(point, map, hit)?.find(feature =>
-      feature.layer.id === 'city-buildings' && feature.properties.building_id === registeredFacadeWalls.get(facadeId))
+      feature.layer.id === 'city-buildings' && (facadeId === rialtoTodayFrontage.id
+        ? isRialtoTodayWall(eraId, feature.properties) : feature.properties.building_id === registeredFacadeWalls.get(facadeId)))
     if (!wall) return
     return { layer: /** @type {const} */ ('city-buildings'),
       properties: { ...wall.properties, facade_id: facadeId } }
@@ -356,6 +359,10 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
       // Resolve the dated foreground geometry before opening the Rialto card.
       const foreground = id === 'ponte-di-rialto' ? rialtoForeground(point, map, hit) : undefined
+      if (foreground?.properties.building_id === rialtoTodayFrontage.wallId) {
+        const facade = pickRegisteredFacade(point, map)
+        if (facade) return facade
+      }
       return foreground ? { layer: 'city-buildings', properties: foreground.properties }
         : { layer: 'city-landmark', properties: { id } }
     },

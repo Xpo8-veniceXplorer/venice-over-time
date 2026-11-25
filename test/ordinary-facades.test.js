@@ -5,7 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import { createExpression } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
-import { Color, Scene, ShaderLib } from 'three'
+import { Color, Raycaster, Scene, ShaderLib, Vector3 } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
@@ -14,6 +14,8 @@ import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giud
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
 import { featureCard, traceCard } from '../src/review-reader.js'
+import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
+import { rialtoTodayFrontage } from '../src/rialto-today-frontage.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -767,7 +769,7 @@ test('the shipped Rialto tile supplies distinct ordinary walls and profiles for 
   for (const era of Object.keys(profiles)) {
     const scene = new Scene()
     const dispose = attachOrdinaryFacades(mapWith(features, 17.5), scene, era, origin, scale, periodAppearance)
-    const historic = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'historic')
+    const historic = scene.children.find(mesh => mesh.geometry.userData.domesticFacades?.batch === 'historic')
     assert.ok(historic)
     const { geometry, material } = historic
     counts.set(era, geometry.index.count)
@@ -895,6 +897,103 @@ test('Rialto wall finishes match the close shader, extrusion and bilingual evide
       const study = era === 'today' ? 'comune.venezia.it' : materialEn === 'Regalzier' ? 'air.iuav.it' : 'ilprato.com'
       assert.ok(english.includes(study))
       assert.ok(italian.includes(study))
+    }
+  }
+})
+
+test('Today places the photographed windows and trim on the short Rialto edge in the normal scene', () => {
+  const house = rialtoTodayFrontage
+  const features = buildingTile(west)
+  const wall = featureFor(features, house.wallId, 7)
+  assert.deepEqual(wall.geometry.coordinates[0].slice(0, 2), [lngLat(2923, 3231), lngLat(3029, 3188)])
+  assert.equal(paintFor('today')(wall.properties, 18), '#b56a51')
+
+  const scene = new Scene()
+  const map = mapWith(features, 16)
+  const release = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.children.length, 0)
+  map.zoom = 18
+  map.emit('zoom')
+  const face = scene.getObjectByName(house.id)
+  assert.ok(face)
+  assert.equal(face.userData.facadeId, house.id)
+  assert.equal(face.material.opacity, 1)
+
+  const local = ([x, y]) => new Vector3((x / extent - origin.x) / scale, (origin.y - y / extent) / scale, 0)
+  const start = local(house.start)
+  const along = local(house.end).sub(start)
+  const outward = new Vector3(-along.y, along.x, 0).normalize()
+  const batch = scene.children.filter(mesh => mesh.geometry.userData.domesticFacades)
+  assert.ok(batch.length)
+  const spans = batch.flatMap(mesh => wallLayouts(mesh.geometry))
+  assert.ok(!spans.some(({ start: a, end: b }) =>
+    start.distanceTo(new Vector3(...a)) < .001 && start.clone().add(along).distanceTo(new Vector3(...b)) < .001))
+
+  function swatch(u, belowEaves, side = 1) {
+    const from = start.clone().addScaledVector(along, u).addScaledVector(outward, side * 2)
+    from.z = house.height - belowEaves
+    const [hit] = new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(face)
+    return hit && new Color().fromBufferAttribute(face.geometry.attributes.color, hit.face.a).getHexString()
+  }
+  for (const u of [.257, .713]) {
+    assert.equal(swatch(u, 2), '4c473d')
+    assert.equal(swatch(u, 5.4), '4c473d')
+    assert.equal(swatch(u, 7.5), '4c473d')
+    assert.equal(swatch(u - .09, 7.5), '6d7355')
+    assert.equal(swatch(u, 10.85), 'e0d6c0')
+  }
+  assert.equal(swatch(.5, 7.5), 'd6c6a9')
+  assert.equal(swatch(.5, .6), 'e0d6c0')
+  assert.equal(swatch(.713, 11.35), 'd6c6a9')
+  assert.equal(swatch(.716, 11.8), '4c473d')
+  assert.equal(swatch(.716, 12.8), '4c473d')
+  assert.equal(swatch(.716, 13.2), 'd6c6a9')
+  assert.equal(swatch(.257, 11.8), 'd6c6a9')
+  for (const [u, below, side] of [[.5, -.2, 1], [.5, house.height + .1, 1], [-.01, 4, 1], [1.01, 4, 1], [.5, 4, -1]]) {
+    assert.equal(swatch(u, below, side), undefined)
+  }
+  map.zoom = 16
+  map.emit('zoom')
+  assert.equal(scene.children.length, 0)
+  release()
+
+  for (const era of evidenceEditionIds.filter(id => id !== 'today')) {
+    const release = attachOrdinaryFacades(mapWith(features, 18), scene, era, origin, scale, periodAppearance)
+    assert.equal(scene.getObjectByName(house.id), undefined)
+    release()
+  }
+  const roof = featureFor(features, house.wallId, 7, 'roof')
+  const releaseRoof = attachOrdinaryFacades(mapWith([roof], 18), scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.getObjectByName(house.id), undefined)
+  releaseRoof()
+})
+
+test('the photographed Rialto elevation has bilingual evidence for one surface and edition', () => {
+  const { id, wallId } = rialtoTodayFrontage
+  const features = buildingTile(west)
+  const wall = featureFor(features, wallId, 7).properties
+  const roof = featureFor(features, wallId, 7, 'roof').properties
+  const hotel = featureFor(features, 'osm-1388022190-95b07b2addc3ff60', 7).properties
+  const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7).properties
+  const dolfin = featureFor(features, dolfin1913.wallId, 5).properties
+  const named = /data-rialto-today-frontage/
+  for (const [locale, text] of [
+    ['en', ['B · Depicted', 'C · Inferred', 'D · Unresolved', '5 April 2024', '11 December 2024', 'crown of a lower arch', 'the rest of the lower arch', 'uses of individual floors']],
+    ['it', ['B · Raffigurato', 'C · Inferito', 'D · Da verificare', '5 aprile 2024', '11 dicembre 2024', 'la sommità di un altro arco', 'il resto dell’arco inferiore', 'usi dei singoli piani']],
+  ]) {
+    const render = (era, properties) => featureCard(era, 'ordinary-building', locale, properties)
+    const pick = { ...wall, facade_id: id }
+    const card = render('today', pick)
+    assert.match(card, named)
+    for (const phrase of [...text, '2847779', 'openstreetmap.org/way/450089509', 'Pont_du_Rialto_vu_depuis_le_grand_canal.jpg', 'Ponte_di_Rialto_Venice_1.jpg']) {
+      assert.ok(card.includes(phrase), phrase)
+    }
+    assert.doesNotMatch(render('today', wall), named)
+    for (const properties of [roof, hotel, camerlenghi, dolfin]) {
+      assert.doesNotMatch(render('today', { ...properties, facade_id: id }), named)
+    }
+    for (const era of evidenceEditionIds.filter(id => id !== 'today')) {
+      assert.doesNotMatch(render(era, pick), named)
     }
   }
 })
