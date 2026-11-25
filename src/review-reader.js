@@ -10,6 +10,7 @@ import { appearanceSection } from './appearance-reader.js'
 import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
 import { bragora1913 } from './bragora-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
+import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
@@ -751,6 +752,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale, { id: place.id })}
+    ${era.id === '1913' && place.id === 'piazza-san-marco' ? `<details>
+      <summary>${h(featureEvidence(era.id, alaNapoleonicaId).form[locale])}</summary>
+      ${featureCard(era.id, alaNapoleonicaId, locale)}</details>` : ''}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row => {
       const sanMarco1500 = row.areaId === 'san-marco' && era.id === '1500'
       const sourceIds = sanMarco1500

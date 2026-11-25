@@ -20,6 +20,7 @@ import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
+import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -60,6 +61,15 @@ export function inspectedBuildingIds(eraId) {
 const dieciSaviArea = 'san-polo'
 
 const marketRange = sanPoloMarket.feature.properties
+const alaNapoleonicaDepiction = bi(
+  'The autochrome shows fifteen ground-floor arches, fifteen upper arched window bays with a balustrade, and a sculpted attic with a broad central relief. The visible face is pale grey against the dark openings. The relief panels and window recesses are schematic.',
+  'L’autocromia mostra quindici archi al piano terra, quindici campate di finestre ad arco con balaustra al piano superiore e un attico scolpito con un ampio rilievo centrale. Il prospetto visibile è grigio chiaro a contrasto con le aperture scure. I pannelli a rilievo e gli arretramenti delle finestre sono schematici.',
+)
+addReference(alaNapoleonicaSourceId, 'Auguste Léon · A 4 007 · Musée départemental Albert-Kahn', 'Archives de la Planète', alaNapoleonicaSourceUrl, {
+  record: 'A 4 007', depiction: bi('October 1912', 'Ottobre 1912'), acquisition: 'inspected',
+  rights: bi('CC0 1.0 · Public domain', 'CC0 1.0 · Pubblico dominio'), limits: alaNapoleonicaDepiction,
+})
+
 for (const [id, { title, url, rights, rightsIt }] of Object.entries(sanPoloMarket.sources)) {
   addReference(id, title, '', url, { rights: bi(rights, rightsIt) })
 }
@@ -123,6 +133,28 @@ export function featureEvidence(eraId, id) {
     const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
     return { id, area: 'san-marco', state: 'present', form: cityPavingLabel, note: attributes.position.note,
       attributes, sourceIds, events: [] }
+  }
+  if (eraId === '1913' && id === alaNapoleonicaId) {
+    const photo = [alaNapoleonicaSourceId]
+    const record = entry(id, 'san-marco', 'present', bi('Ala Napoleonica · Piazza façade', 'Ala Napoleonica · prospetto sulla Piazza'),
+      'CCDDBB', [...photo, 'today'], bi(
+        'The west end of Piazza San Marco is identifiable between the Procuratie Nuove and Vecchie in Auguste Léon’s autochrome. The model covers the face towards the Piazza. Other elevations, arcade depth, interior details and roof fabric remain unverified.',
+        'L’estremità occidentale di Piazza San Marco è riconoscibile tra le Procuratie Nuove e Vecchie nell’autocromia di Auguste Léon. Il modello riguarda il prospetto verso la Piazza. Restano da verificare gli altri prospetti, la profondità del portico, i dettagli interni e il manto di copertura.'), [])
+    const placement = bi('The straight Piazza-facing edge in the atlas’s modern-outline tiles gives the alignment and approximate span.',
+      'Il lato rettilineo verso la Piazza, nei tasselli dell’atlante ricavati dalle sagome moderne, indica l’allineamento e la larghezza approssimativa.')
+    record.attributes.position = { grade: 'C', sourceIds: ['today'], note: placement }
+    record.attributes.footprint = { grade: 'C', sourceIds: ['today'], note: placement }
+    record.attributes.height = { grade: 'D', sourceIds: [...photo, 'today'], note: bi(
+      'The two levels and attic guide the proportions. The 18 m top follows the existing schematic extrusion. Absolute heights and opening dimensions remain unverified.',
+      'I due livelli e l’attico suggeriscono le proporzioni. La sommità a 18 m segue l’estrusione schematica esistente. Restano da verificare le altezze assolute e le dimensioni delle aperture.') }
+    record.attributes.roof = { grade: 'D', sourceIds: [], note: bi('The roof behind the attic uses the ordinary scene’s schematic massing.',
+      'La copertura dietro l’attico riprende il volume schematico della scena ordinaria.') }
+    record.attributes.appearance = { grade: 'B', sourceIds: photo, note: bi(
+      `${alaNapoleonicaDepiction.en} Pale stone facing is inferred (C). The stone type and exact shade remain unresolved (D).`,
+      `${alaNapoleonicaDepiction.it} Il rivestimento in pietra chiara è dedotto (C). Restano da verificare il tipo di pietra e la tinta esatta (D).`) }
+    record.attributes.date = { grade: 'B', sourceIds: photo, note: bi('The museum dates A 4 007 to October 1912. The 1913 edition carries the visible appearance forward from that plate.',
+      'Il museo data A 4 007 all’ottobre 1912. L’edizione del 1913 ripropone l’aspetto visibile nella lastra.') }
+    return record
   }
   const balbi = balbiEvidenceFor(eraId, id)
   if (balbi) return balbi

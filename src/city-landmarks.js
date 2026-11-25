@@ -5,6 +5,7 @@ import { redentore, salute, sanStae } from './landmark-churches.js'
 import { fondaco } from './landmark-fondaco.js'
 import { scalziDefinition } from './landmark-scalzi.js'
 import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
+import { alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
@@ -206,7 +207,7 @@ function vittorioEmanueleMonument() {
 /**
  * Detailed landmarks in local meters, with east, north and vertical axes.
  * Positive bearings rotate clockwise around the anchor.
- * @returns {{id:string,coordinate:[number,number],bearing:number,pickable?:boolean,build:(overview:boolean)=>import('three').Group}[]}
+ * @returns {{id:string,coordinate:[number,number],bearing:number,pickable?:boolean,checkExtrusions?:boolean,build:(overview:boolean)=>import('three').Group}[]}
  */
 export function landmarkDefinitions(eraId) {
   const year = years.get(eraId)
@@ -224,6 +225,7 @@ export function landmarkDefinitions(eraId) {
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
   if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
+  if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark)
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, build: overview => redentore(overview) })
   if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview, eraId === 'c1729') })
   if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })

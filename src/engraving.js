@@ -1,5 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
+import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
 import { gradeColors } from './grade-colors.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
@@ -9,6 +10,11 @@ function landmarkFinish(material, eraId, id) {
   const part = material.name.replace('landmark-', '')
   if (part === 'ink') {
     material.color.set('#393939')
+    return
+  }
+  if (eraId === '1913' && id === alaNapoleonicaId && part === 'wall') {
+    material.color.set(alaNapoleonicaStoneSwatch)
+    material.roughness = periodMaterials.masonry.roughness
     return
   }
   // Gilded copper surfaces at medieval San Marco; hue is illustrative, not sampled.
