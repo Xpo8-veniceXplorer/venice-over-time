@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { editions } from '../src/catalog.js'
+import { donatoId } from '../src/murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
 
 const timeline = editions('en')
@@ -57,7 +58,7 @@ test('dates and source scope hold for every resolved feature and appearance fiel
   }
 
   for (const { id, year } of timeline) {
-    for (const buildingId of [undefined, ...Object.keys(data.overrides)]) {
+    for (const buildingId of [undefined, donatoId, ...Object.keys(data.overrides)]) {
       const context = [id, buildingId].filter(Boolean).join(' / ')
       const appearance = appearanceFor(id, buildingId)
       for (const field of [...materials, 'foundation', 'floor'].filter(field => appearance[field])) {

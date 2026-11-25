@@ -9,7 +9,7 @@ import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
 import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
-import { donatoEras } from './murano-donato.js'
+import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
 import { churchReadings } from './state.js'
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
@@ -279,12 +279,14 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const record = id && earlySiteRecord(id, era.id, state.reading)
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
+  const donatoCard = donatoView && era.id === 'c1200'
+    ? `<button class="notes" data-review-feature="${donatoId}">${locale === 'it' ? 'Scheda dell’abside e del pavimento' : 'Apse and pavement record'}</button>` : ''
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
     ${storyCitation(observation.url, observation.source)}
     ${era.id === 'c840' && place.id === 'early-ammiana' ?
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
-    ${donatoView}`
+    ${donatoCard}${donatoView}`
   const campoRialtoNote = era.id === '421' && place.id === 'early-altinum'
     ? `<p>${h(campoRialto421[locale])}</p><p>${h(campoRialtoRoad421[locale])}</p>${storyCitation(campoRialtoSource.url, campoRialtoSource.title)}` : ''
   const campoRialto540 = era.id === 'c540' && place.id === 'early-altinum' &&
@@ -341,19 +343,24 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
   const terrain = eraId === 'c1200' && rialtoTerrainPairs.find(pair => pair.siteId === id)
   const arcade = arcadeRecord(id, eraId)
+  const donato1200 = eraId === 'c1200' && id === donatoId
+  const donatoBlocks1200 = eraId === 'c1200' && id === donatoBlocksId
   const fields = appearanceFieldsFor(eraId, id).filter(field => {
     if (!volume) return field === 'surface' || (id === 'lio-piccolo-brick-courtyard' && field === 'wall')
     if (arcade) return true
     if (['wall', 'colour', 'foundation', 'foundationColour', 'floor', 'upperWall'].includes(field)) return true
     // Recorded roof fields also describe placeholder caps and representative samples.
     if (field === 'roof') return true
-    if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
+    if (field === 'trim') return donato1200 || donatoBlocks1200 ||
+      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble'))
+    if (field === 'facade') return donatoBlocks1200
     return false
   })
   return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${terrain ? `<button type="button" class="notes" data-early-terrain="${h(terrain.terrainId)}">${locale === 'it' ? 'Scheda del terreno sottostante' : 'Underlying terrain record'}</button>` : ''}
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
+    ${donato1200 ? `<h4>${h(donatoPavement.label[locale])}</h4><p>${h(donatoPavement.note[locale])}</p>` : ''}
     ${id === earlyPiazzaId ? `<dl class="attribute-grades">${Object.values(earlyPiazzaFindings).map(({ label, grade, note }) =>
       `<div><dt>${h(label[locale])}</dt><dd><b>${h(grade)}</b> · ${h(note[locale])}</dd></div>`).join('')}</dl>` : ''}
     ${gradesList(f.grades, locale)}

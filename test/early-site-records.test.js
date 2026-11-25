@@ -18,11 +18,11 @@ test('visible early sites resolve to their dated, localized evidence and coordin
         assert.ok(p.label.en && p.label.it && p.note.en && p.note.it)
         assert.ok(p.sourceIds.length && p.sourceIds.every(id => record.sources[id]?.url.startsWith('https://') && record.sources[id].rights), p.id)
         for (const attr of evidenceAttributes) {
-          assert.match(p[attr + '_grade'], attr === 'roof' ? /^[ABCDN]$/ : /^[ABCD]$/, p.id)
+          const allowsNotApplicable = attr === 'roof' || (attr === 'height' && p.kind === 'land')
+          assert.match(p[attr + '_grade'], allowsNotApplicable ? /^[ABCDN]$/ : /^[ABCD]$/, p.id)
           assert.equal(p[attr + '_grade'], record.properties.grades[attr])
         }
         assert.ok(p.height >= (p.base ?? 0), p.id)
-        if (p.grades.height === 'D') assert.equal(p.height, 0, p.id)
       }
     }
   }

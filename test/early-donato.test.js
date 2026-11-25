@@ -8,6 +8,7 @@ import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { donatoId, donatoPlinth } from '../src/murano-donato.js'
+import { appearanceFor } from '../src/period-materials.js'
 import { reviewCamera } from '../src/review-cameras.js'
 
 const channel = 'medieval-murano-donato-channel'
@@ -40,9 +41,14 @@ test('both medieval editions register the apse off the canal and apart from adja
     }
     assert.ok(inside(outline, [12.3574321, 45.4574686]))
     assert.ok(!inside(outline, [12.357660, 45.4574686]))
-    for (const [locale, label] of [['en', 'Canal-facing apse'], ['it', 'Abside sul canale']]) {
+    for (const [locale, label, pavement, date] of [
+      ['en', 'Canal-facing apse', 'Interior mosaic pavement', 'September 1141'],
+      ['it', 'Abside sul canale', 'Pavimento musivo interno', 'settembre 1141'],
+    ]) {
       const card = earlyFeatureCard(donatoId, era, undefined, locale)
       assert.ok(card.includes(label))
+      assert.equal(card.includes(`<h4>${pavement}</h4>`), era === 'c1200')
+      assert.ok(card.includes(date))
       for (const source of Object.values(earlySiteRecord(donatoId, era).sources)) assert.ok(card.includes(source.url))
     }
   }
@@ -67,6 +73,7 @@ test('ordinary view retains the pickable arcade and leaves the stock extrusion s
       assert.ok(landmark.pickable && landmark.checkExtrusions)
       for (const overview of [true, false]) {
         const model = landmark.build(overview)
+        assert.equal(model.children.some(mesh => mesh.material.name === 'landmark-donato-nave'), era === 'c1200')
         const towardsChurch = new Vector3(0, -1, 0)
         const hit = (x, z) => new Raycaster(new Vector3(x, 16, z), towardsChurch).intersectObject(model)[0]
         const brick = hit(0, 1.4)
@@ -91,9 +98,28 @@ test('Murano offers the canal approach in both languages for the two modeled edi
     for (const era of earlyEditions(locale)) {
       const story = earlyStory(era, place, place.observations[0], { water: 'working' }, locale, '#')
       assert.equal(story.includes('data-approach="murano-donato"'), medieval.includes(era.id))
+      assert.equal(story.includes(`data-review-feature="${donatoId}"`), era.id === 'c1200')
     }
   }
   const camera = reviewCamera(place, 'murano-donato')
   assert.ok(camera.zoom > 17 && camera.zoom <= 18 && camera.bearing < 0)
   assert.ok(Math.abs(camera.center[0] - 12.357391) < 0.0001)
+})
+
+test('c. 1200 distinguishes apse fabric from nearby housing and the schematic ground', () => {
+  const era = 'c1200'
+  const { wall, trim, colour, roof } = appearanceFor(era, donatoId)
+  assert.deepEqual([wall.grade, trim.grade, colour.grade, roof.grade], ['B', 'B', 'C', 'D'])
+  const style = earlyStyle(era, { grade: 'appearance' })
+  const properties = id => style.sources['early-sites'].data.features.find(f => f.properties.id === id).properties
+  assert.equal(properties(donatoId).material_grade, 'B')
+  assert.deepEqual([properties(ground).height_grade, properties(ground).roof_grade, properties(ground).appearance_grade], ['N', 'N', 'D'])
+  assert.deepEqual([properties(stock).height, properties(stock).roof_grade, properties(stock).appearance_grade, properties(stock).wall_colour],
+    [4.5, 'D', 'D', '#8b8277'])
+  for (const field of ['wall', 'trim', 'colour', 'roof', 'facade']) assert.equal(appearanceFor(era, stock)[field].grade, 'D', field)
+  assert.equal(appearanceFor(era, stock).facade.value, 'none')
+  assert.equal(earlySiteRecord(stock, 'c1346').properties.grades.roof, 'C')
+  assert.equal(earlySiteRecord('medieval-murano-furnace-workshops', era), undefined)
+  assert.match(earlyFeatureCard(stock, era, undefined, 'en'), /No façade type assigned · D · Placeholder/)
+  assert.match(earlyFeatureCard(stock, era, undefined, 'it'), /Nessun tipo di facciata assegnato · D · Segnaposto/)
 })
