@@ -13,7 +13,6 @@ import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { wallTone } from '../src/city-tones.js'
-import { appearanceFor } from '../src/period-materials.js'
 
 globalThis.location ??= new URL('https://example.org')
 const colourProperty = latest['paint_fill-extrusion']['fill-extrusion-color']

@@ -1113,13 +1113,13 @@ test('both shipped Fregnan polygons retain the city paint and only the courtyard
     assert.equal(face.visible, true)
     for (const { properties } of walls) {
       assert.equal(properties.height, fregnanCourtyard.height)
-      assert.equal(paint1997(properties, zoom), periodAppearance('1997').colour.value)
+      assert.equal(paint1997(properties, zoom), wallTone(periodAppearance('1997').colour.value, properties.building_id))
     }
     for (const properties of [
       ...walls.map(wall => wall.properties),
       featureFor(features, fregnanWallId, 7, 'roof').properties,
       featureFor(features, 'osm-20804210-7fffe6c949b2c3d5', 7).properties, // Lot 2
-    ]) assert.equal(paint(properties, zoom), periodAppearance('today').colour.value)
+    ]) assert.equal(paint(properties, zoom), wallTone(periodAppearance('today').colour.value, properties.building_id))
   }
   dispose()
   assert.equal(scene.children.length, 0)
