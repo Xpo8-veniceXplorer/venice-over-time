@@ -7,6 +7,7 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
+import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
@@ -353,6 +354,51 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
     }
     for (const { properties } of today) {
       assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+  }
+})
+
+test('Formenti South’s later photographs appear only on its signed 1997 wall card', () => {
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
+  const wallId = 'osm-20804300-22dc23d32e279751'
+  const edition = evidenceEditionIds.indexOf('1997')
+  const signed = p => p.first === edition && p.last === edition
+  const parts = tile.filter(p => p.building_id === wallId)
+  const walls = parts.filter(p => signed(p) && p.tier === 'wall' && p.base === 0)
+  assert.equal(walls.length, 1)
+  const [wall] = walls
+  assert.deepEqual(parts.filter(signed).map(p => p.tier).sort(), ['ridge', 'roof', 'wall'])
+  assert.ok(parts.some(p => p.tier === 'wall' && p.last === evidenceEditionIds.indexOf('today')))
+  const nearbyIds = [
+    'osm-20804300-79e53a76693123da', 'osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c',
+    'osm-20804300-53dc9ee65759e2ef', 'osm-20804300-c6dcfc52e02f8f33', 'osm-20804300-16cd6fba9e7834f1',
+    'osm-23758210-5a87741a9a27bc49',
+  ]
+  const nearbyWalls = tile.filter(p => signed(p) && p.tier === 'wall' && nearbyIds.includes(p.building_id))
+  assert.deepEqual(nearbyWalls.map(p => p.building_id).sort(), nearbyIds.sort())
+  const section = /<details data-formenti-south-frontage-evidence>[\s\S]*?<\/details>/
+  for (const [locale, date, depiction, corner, west, hold] of [
+    ['en', '18 December 2017', 'B · Depicted', 'northeast corner', 'west façade', '17 September 1997'],
+    ['it', '18 dicembre 2017', 'B · Raffigurato', 'angolo nord-est', 'prospetto ovest', '17 settembre 1997'],
+  ]) {
+    const card = featureCard('1997', 'ordinary-building', locale, wall)
+    const evidence = card.match(section)?.[0]
+    assert.ok(evidence)
+    for (const detail of [date, depiction, corner, west, hold, 'Alfonso Bussolin', 'CC BY-NC-SA 4.0', 'DSC_5898.JPG', 'DSC_5892.JPG']) {
+      assert.ok(evidence.includes(detail), detail)
+    }
+    assert.match(evidence, /\((?:grade|grado) D\)/)
+    assert.doesNotMatch(card, /data-appearance-evidence|<img/)
+    assert.match(card, /\/reviews\/ordinary\/dorsoduro-1997\.json" download/)
+    const grades = Array.from(card.split(evidence)[0].matchAll(/<summary>([CD]) · /g), match => match[1])
+    assert.deepEqual(grades, ['C', 'C', 'D', 'D', 'D', 'C'])
+    for (const p of [...parts.filter(p => p !== wall), ...nearbyWalls, { ...wall, base: 1 }]) {
+      assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, p), section)
+    }
+    for (const era of evidenceEditionIds.filter(era => era !== '1997')) {
+      for (const p of parts) {
+        assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, p), section)
+      }
     }
   }
 })
