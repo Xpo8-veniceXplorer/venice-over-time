@@ -240,7 +240,7 @@ function santaCroceFrontageSection({ date, observation, source }, locale) {
 const santaCroceEdition = evidenceEditionIds.indexOf('1997')
 
 /** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
-function rightBankFrontageSection({ name, facade, roof, model }, locale) {
+function rightBankFrontageSection({ name, facade, roof, model, identitySource }, locale) {
   const it = locale === 'it'
   const title = it ? `${name} nell’autocromia del 1912` : `${name} in the 1912 autochrome`
   const scope = it
@@ -255,7 +255,7 @@ function rightBankFrontageSection({ name, facade, roof, model }, locale) {
       <div><dt>${it ? 'Prospetto visibile' : 'Visible elevation'}</dt><dd><strong>${depicted}</strong> · ${h(facade[locale])}</dd></div>
       ${roof ? `<div><dt>${it ? 'Sagoma visibile del tetto' : 'Visible roof silhouette'}</dt><dd><strong>${depicted}</strong> · ${h(roof[locale])}</dd></div>` : ''}
       <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
-    </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}</ul></details>`
+    </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}${identitySource ? sourceLink(identitySource, locale) : ''}</ul></details>`
 }
 
 const queriniEdition = evidenceEditionIds.indexOf('1913')

@@ -7,14 +7,19 @@ export const benvenuti1913 = {
     [12.336262464523315, 45.43907478266988],
   ]),
   evidence: {
-    name: 'Palazzo Benvenuti',
+    name: 'Casa Sernagiotto',
+    identitySource: {
+      title: { en: 'Giuseppe Tassini, Curiosità veneziane (1872), p. 712', it: 'Giuseppe Tassini, Curiosità veneziane (1872), p. 712' },
+      url: 'https://archive.org/details/bub_gb_O6jAykzH6-sC/page/712/mode/1up',
+      rights: { en: 'Public domain', it: 'Pubblico dominio' },
+    },
     facade: {
       en: 'Toward the right of the plate, pale piers frame the shadowed canal-level portico, with rows of narrow openings above. The 1927 view corroborates the bays and upper openings. The full extent on the right is uncertain.',
       it: 'Verso il margine destro della lastra, pilastri chiari scandiscono il portico in ombra a livello del canale, con file di aperture strette ai piani superiori. La veduta del 1927 conferma le campate e le aperture superiori. L’estensione del prospetto verso destra resta incerta.',
     },
     model: {
-      en: 'The 3D view fits the visible strip to the canal-facing edge of the schematic 15 m atlas wall. The shades and dimensions are illustrative.',
-      it: 'La vista 3D adatta il tratto visibile al lato sul canale del muro schematico di 15 m dell’atlante. Le tinte e le dimensioni sono indicative.',
+      en: 'Tassini identifies the Sernagiotto family as the builders and Giovanni Battista Benvenuti as the designer. The 3D view fits the visible strip to the canal-facing edge of the schematic 15 m atlas wall. The shades and dimensions are illustrative.',
+      it: 'Tassini attribuisce la costruzione alla famiglia Sernagiotto e il progetto a Giovanni Battista Benvenuti. La vista 3D adatta il tratto visibile al lato sul canale del muro schematico di 15 m dell’atlante. Le tinte e le dimensioni sono indicative.',
     },
   },
 }

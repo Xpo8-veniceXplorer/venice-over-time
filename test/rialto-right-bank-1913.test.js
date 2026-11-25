@@ -22,7 +22,7 @@ const walls = wallFeatures.map(({ properties }) => properties)
 const frontages = [
   ['osm-19269730-c711f427fe6cb9bd', 'Ca’ da Mosto', 5, false],
   ['osm-19269730-821931ceb79590b1', 'Palazzo Dolfin', 5, true],
-  [benvenuti1913.wallId, 'Palazzo Benvenuti', 15, false],
+  [benvenuti1913.wallId, 'Casa Sernagiotto', 15, false],
 ]
 const section = /data-rialto-right-bank-evidence/
 
@@ -46,7 +46,8 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
       for (const value of [name, date, depicted, unresolved]) assert.ok(html.includes(value), value)
       assert.match(html, /A 4 012 \(IF56339\)/)
       assert.match(html, /617a7a43cf8b8968b337e65a/)
-      assert.match(html, /Fortepan_6842\.jpg/)
+      assert.match(html, /fortepan\.hu\/en\/photos\/\?id=11916/)
+      assert.equal(html.includes('Giovanni Battista Benvenuti'), id === benvenuti1913.wallId)
       assert.equal(/Visible roof silhouette|Sagoma visibile del tetto/.test(html), roof)
       assert.equal(/The shades and dimensions are illustrative|Le tinte e le dimensioni sono indicative/.test(html), [dolfin1913.wallId, benvenuti1913.wallId].includes(id))
     }

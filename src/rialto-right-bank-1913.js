@@ -3,7 +3,7 @@ import { camerlenghiSource } from './camerlenghi-1913.js'
 import { evidenceEditionIds } from './city-evidence.js'
 
 /** @typedef {{en: string, it: string}} Localized */
-/** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized}} RightBankFrontage */
+/** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized, identitySource?: {title: Localized, url: string, rights: Localized}}} RightBankFrontage */
 
 const edition = evidenceEditionIds.indexOf('1913')
 
@@ -35,7 +35,7 @@ export const rightBankComparison = {
     en: 'Grand Canal from Rialto Bridge, 1927 · comparison of the façades',
     it: 'Canal Grande dal ponte di Rialto, 1927 · confronto dei prospetti',
   },
-  url: 'https://commons.wikimedia.org/wiki/File:Kil%C3%A1t%C3%A1s_a_Rialto_h%C3%ADdr%C3%B3l_a_Canal_Grande-ra,_h%C3%A1tt%C3%A9rben_a_Santi_Apostoli_templom_tornya._Fortepan_6842.jpg',
+  url: 'https://fortepan.hu/en/photos/?id=11916',
   rights: {
     en: 'FOTO:FORTEPAN / Kurutz Márton · CC BY-SA 3.0',
     it: 'FOTO:FORTEPAN / Kurutz Márton · CC BY-SA 3.0',
