@@ -6,6 +6,7 @@ import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
 import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
+import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } from './city-paving.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
@@ -114,6 +115,14 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  if (id === cityPavingId) {
+    const paving = cityPavingFor(eraId)
+    if (!paving) return undefined
+    const attributes = cityPavingAttributes(paving)
+    const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+    return { id, area: 'san-marco', state: 'present', form: cityPavingLabel, note: attributes.position.note,
+      attributes, sourceIds, events: [] }
+  }
   const balbi = balbiEvidenceFor(eraId, id)
   if (balbi) return balbi
   if (eraId === 'c1729' && id === marketRange.id) {

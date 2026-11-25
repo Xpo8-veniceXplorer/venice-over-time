@@ -12,6 +12,7 @@ import { releasePath } from './release-path.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
 import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
+import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -145,6 +146,10 @@ export function mountMap(
     if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
   if (city) {
+    primary.on('styleimagemissing', ({ id }) => {
+      const image = cityPavingImage(id)
+      if (image) primary.addImage(id, image)
+    })
     primary.on('style.load', () => {
       if (!renderers.createPeriodSceneLayer || primaryContextLost || pendingStyle || primary.getLayer('period-scene')) return
       const early = current.mode === 'early'
@@ -198,7 +203,7 @@ export function mountMap(
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const roofLayers = ['1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
-      normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground')
+      normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId)
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-shorelines', 'district-volumes', 'district-surfaces']
         : !inspection ? normalLayers
