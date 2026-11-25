@@ -35,6 +35,31 @@ test('the c. 1729 Fabbriche Nuove model is included in the San Polo audit draw',
   }
 })
 
+test('the c. 1729 Fabbriche Nuove card distinguishes its placement from the pictured Vecchie', () => {
+  const id = 'san-polo-c1729-fabbriche-bank-range'
+  const { attributes, sourceIds } = featureEvidence('c1729', id)
+  assert.deepEqual(attributes.position.sourceIds, ['sp1729-ughi', 'sp1729-epfl', 'sp1729-osm-fabbriche'])
+  assert.equal(attributes.position.grade, 'C')
+  assert.equal(attributes.date.grade, 'B')
+  assert.deepEqual(attributes.date.sourceIds, ['sp1729-ughi', 'sp1729-canaletto-look-north'])
+  assert.ok(sourceIds.includes('sp1729-canaletto-north'))
+  for (const attribute of ['height', 'roof', 'appearance']) {
+    assert.equal(attributes[attribute].grade, 'D')
+    assert.deepEqual(attributes[attribute].sourceIds, [])
+  }
+  for (const [locale, length, limit] of [
+    ['en', '84.09 m', /apron perimeter/],
+    ['it', '84,09 m', /perimetro dello spazio aperto/],
+  ]) {
+    const card = featureCard('c1729', id, locale)
+    assert.ok(card.includes(length))
+    assert.match(card, /RCIN 400668.*Fabbriche Vecchie/)
+    assert.match(card, limit)
+    assert.ok(card.includes(evidenceSources['sp1729-canaletto-north'].url))
+    assert.ok(coverageFor('c1729', 'san-polo').gaps.some(gap => limit.test(gap[locale])))
+  }
+})
+
 test('eight detailed sites trace all six attributes and their dated events', () => {
   assert.equal(detailedSiteIds.length, 8)
   for (const era of evidenceEditionIds) {

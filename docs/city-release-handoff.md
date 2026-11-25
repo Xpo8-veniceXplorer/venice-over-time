@@ -24,7 +24,7 @@ The seven district layers contain 352 distinct tracings. A feature spanning mult
 | Santa Croce | 30 | 2 | 5 | 2 | 3 | 2 | 2 | 8 | 6 |
 | Giudecca | 41 | 3 | 3 | 4 | 3 | 5 | 6 | 6 | 11 |
 
-The c. 1729 San Polo scene includes an 84 m sample of the Fabbriche Nuove canal frontage. Nine Ughi outlines bring this edition to 20 flat tracings. The earlier Pescaria apron, bank and canal mouth remain unresolved. [District audit](../public/reviews/district-audits/san-polo-c1729.json)
+The c. 1729 San Polo scene includes a locally aligned 84.09 m sample of the Fabbriche Nuove canal frontage. The arcade, upper storeys and roof are schematic. Nine Ughi outlines bring this edition to 20 flat tracings. Ughi depicts the Pescaria bank, open market ground and Rio de le Becarie mouth. At the mouth, the cross-channel fit error exceeds the span between the two points read from the engraving. The exact bank, apron perimeter and both mouth returns remain unresolved. [District audit](../public/reviews/district-audits/san-polo-c1729.json)
 
 Four flat comparisons show the northern lagoon approach, the Vecchia and Nuova basins and the Arsenale divider in 1500 Castello. Ten further woodcut observations are available in the inspector. The four new 1997 Santa Croce comparisons cover the Marittima basin, Piazzale Roma apron, western Rio Novo and a recessed housing range. The three revised San Marco plans retain their original feature IDs and rings. District 3D approval remains open. [Castello audit](../public/reviews/district-audits/castello-1500.json) · [Santa Croce audit](../public/reviews/district-audits/santa-croce-1997.json) · [San Marco audit](../public/reviews/district-audits/san-marco-1997.json)
 
