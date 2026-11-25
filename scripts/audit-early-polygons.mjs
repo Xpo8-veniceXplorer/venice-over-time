@@ -71,7 +71,7 @@ function checkRecord(feature, era, rowSet, sources, { reading = defaultChurchRea
   }
   if (!label?.en || !label.it || (!landscape && (!note?.en || !note.it))) errors.push('missing-translation')
   const invalidGrade = evidenceAttributes.some(attribute =>
-    !(landscape && attribute === 'roof' && grades.roof === 'N') && !/^[ACD]$/.test(grades[attribute]))
+    !(attribute === 'roof' && grades.roof === 'N') && !/^[ACD]$/.test(grades[attribute]))
   if (invalidGrade) errors.push('invalid-pre-900-grade')
   const polygons = checkParts(feature.geometry)
   if (!polygons.length) errors.push('missing-polygon')

@@ -1,10 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import maplibregl from 'maplibre-gl'
 import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalog.js'
 import { coverageRows } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
+import { earlySiteFeatures } from '../src/early-sites.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
+import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { districtCamera } from '../src/review-cameras.js'
 import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
 
@@ -104,6 +107,37 @@ test('northern review frames follow the published sites and describe the dated e
       assert.equal(port?.place, 'early-torcello')
       assert.match(port.caption, row.eraId === 'c700' ? /quay and housing find locations/ : /house floor.*hearth/)
       assert.equal(row.photos.find(photo => photo.approach === 'ammiana')?.place, 'early-ammiana')
+    }
+  }
+})
+
+test('the northern 421 overview fits every locator inside the bounded map', () => {
+  const overview = early.find(row => row.area === 'northern-lagoon' && row.eraId === '421')
+    .photos.find(photo => photo.approach === 'overview')
+  const { center, zoom, pitch, bearing } = overview.camera
+  assert.deepEqual([pitch, bearing], [0, 0])
+  const sites = earlySiteFeatures('421').features
+  assert.equal(sites.length, 12)
+
+  const { MercatorCoordinate } = maplibregl
+  const [west, south, east, north] = lagoonBounds
+  const nw = MercatorCoordinate.fromLngLat([west, north])
+  const se = MercatorCoordinate.fromLngLat([east, south])
+  const focus = MercatorCoordinate.fromLngLat(center)
+  const clamp = (value, lo, hi) => Math.min(Math.max(value, lo), hi)
+  for (const [width, height] of [[320, 568], [390, 844], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440], [3440, 1440]]) {
+    // MapLibre zooms in and shifts the center to keep the viewport within maxBounds.
+    const world = Math.max(512 * 2 ** zoom, width / (se.x - nw.x), height / (se.y - nw.y))
+    const halfWidth = width / (2 * world)
+    const halfHeight = height / (2 * world)
+    const x = clamp(focus.x, nw.x + halfWidth, se.x - halfWidth)
+    const y = clamp(focus.y, nw.y + halfHeight, se.y - halfHeight)
+    for (const { properties, geometry } of sites) {
+      for (const vertex of geometry.coordinates.flat()) {
+        const point = MercatorCoordinate.fromLngLat(vertex)
+        assert.ok(Math.abs(point.x - x) <= halfWidth && Math.abs(point.y - y) <= halfHeight,
+          `${properties.id} at ${width} × ${height}`)
+      }
     }
   }
 })

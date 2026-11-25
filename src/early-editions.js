@@ -266,6 +266,13 @@ const rivoalto421Gaps = ['area', 'sensitivity', 'outlines'].map(key =>
 const forti540 = earlyLandscapeSources.fortiOlivolo540
 const forti540Citation = { ...forti540, title: bi(forti540.title, forti540.title) }
 
+const north421ReleaseNotes = [
+  bi('The schematic preview contains 12 site markers and 30 terrain cells. Eight markers give approximate locations at Altinum. At Torcello the occupation marker and its terrain cell represent sparse late Roman activity before the later port quarter. Ammiana marks the site of a possible villa. Timber tint marks the excavation evidence at Sparesera and the north-bank revetment site at San Francesco del Deserto.',
+    'L’anteprima schematica comprende 12 indicatori di sito e 30 unità di terreno. Otto indicatori individuano posizioni approssimative ad Altino. A Torcello il simbolo e la relativa unità di terreno indicano una frequentazione tardoromana sporadica, precedente al quartiere portuale. Ad Ammiana è indicato il sito di una possibile villa. Il colore del legno distingue le testimonianze di scavo a Sparesera e il sito delle opere spondali a nord di San Francesco del Deserto.'),
+  bi('With the former Sparesera bank removed, the surrounding colours show regional water scenarios. Eighteen cells covering about 79.0 km² change class between the low and high modelled mean sea levels. The Altinum plan needs surveyed control points and elevations. At Sparesera, the strip’s registration to the excavated trench and independent evidence of the local shoreline remain open. Fifth-century shorelines, elevations and the extent of occupation remain uncertain. Independent review of the current release remains open.',
+    'Rimossa la precedente sponda di Sparesera, i colori circostanti mostrano gli scenari idrici regionali. Diciotto unità, per circa 79,0 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. Restano da acquisire punti di controllo e quote rilevati per la pianta di Altino, da verificare la corrispondenza tra il simbolo di Sparesera e la trincea scavata e da reperire riscontri indipendenti sulla linea di riva locale. Le linee di riva del V secolo, le quote e l’estensione della frequentazione restano incerte. La revisione indipendente dell’edizione attuale resta aperta.'),
+]
+
 const northPhaseGaps = {
   c700: bi('The Torcello markers locate evidence of successive phases. The warehouse-to-housing transition and the presence of the early church and baptistery around 700 remain uncertain. The Altinum marker locates the former episcopal hall and the Ammiana marker locates the islet with burials.',
     'I simboli di Torcello localizzano testimonianze di fasi successive. Restano incerti il passaggio dal magazzino alle abitazioni e la presenza della prima chiesa e del battistero intorno al 700. Il simbolo di Altino localizza l’antica aula episcopale e quello di Ammiana l’isolotto con le sepolture.'),
@@ -287,5 +294,6 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
         : (areaId === north && northPhaseGaps[eraId]) || areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations,
       ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : [])])],
+    ...(eraId === '421' && areaId === north ? { releaseNotes: north421ReleaseNotes } : {}),
     ...areaReview(areaId, eraId, undefined, true),
   })))

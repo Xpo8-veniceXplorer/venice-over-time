@@ -315,8 +315,9 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
 }
 
 function gradesList(grades, locale) {
+  const { notApplicable } = reviewWords(locale)
   return `<dl class="attribute-grades">${evidenceAttributes.map(attr =>
-    `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr])}</dd></div>`).join('')}</dl>`
+    `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr] === 'N' ? notApplicable : grades[attr])}</dd></div>`).join('')}</dl>`
 }
 
 const rialtoTerrainPairs = [
@@ -378,7 +379,6 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     : t.landscapeKinds[feature?.classification]
   const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
     .filter(Boolean).join(' · ')
-  const grades = feature?.grades.roof === 'N' ? { ...feature.grades, roof: reviewWords(locale).notApplicable } : feature?.grades
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 2 })
   return `<div class="review-panel"><h2${rialtoSite ? ' tabindex="-1"' : ''}>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
     <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
@@ -395,7 +395,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     ${rivoalto421 ? `<p>${h(t.rivoalto421.terrainDate)}</p>
       ${feature.grades.position === 'D' ? `<p>${h(t.rivoalto421.channel)}</p>` : ''}
       ${rivoalto421Notes(locale)}` : ''}
-    ${feature ? `${gradesList(grades, locale)}${sourceList(sources, locale)}` : ''}
+    ${feature ? `${gradesList(feature.grades, locale)}${sourceList(sources, locale)}` : ''}
     ${terrainReference && !feature ? `<h3>${h(t.terrainSources)}</h3>
       ${sourceList(['woodcut1500', 'sabbadino1546', 'sabbadino1556', 'sabbadino1557']
         .map(key => earlyLandscapeSources[key]).filter(Boolean), locale)}` : ''}
@@ -430,7 +430,9 @@ export function earlyReview(era, state, locale, featureId = '') {
       ${era.year <= 840 ? `<p><a href="${h(releasePath('/reviews/early-polygon-audit.json'))}" download>${h(t.polygonAudit)}</a></p>` : ''}
       ${rows.map(row => `<section data-area-id="${h(row.areaId)}"><h4>${h(row.name[locale])}</h4>
         <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
-        ${areaReviewNotes(row.review, locale)}
+        ${row.releaseNotes ? `<h5>${locale === 'it' ? 'Edizione attuale' : 'Current release'}</h5>
+          ${row.releaseNotes.map(note => `<p>${h(note[locale])}</p>`).join('')}` : ''}
+        ${areaReviewNotes(row.review, locale, { showNotes: !row.releaseNotes })}
         <details><summary>${h(rt.sources)}</summary>${sourceList(row.citations, locale)}</details></section>`).join('')}</details>
     ${era.id === pact.era ? pactRegister(locale) : ''}
   </div>`

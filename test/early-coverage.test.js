@@ -141,7 +141,7 @@ async function checkDownloads(origin, prefix) {
       assert.deepEqual({ reviewer, date, status, note }, {
         reviewer: report.reviewer, date: report.date, status: report.status, note: report.note,
       })
-      reports.set(url.pathname, { eraId: row.eraId, note })
+      reports.set(url.pathname, { eraId: row.eraId, note, releaseNotes: row.releaseNotes })
     }
   }
   assert.ok(reports.has(prefix + '/reviews/district-audits/san-polo-1846.json'))
@@ -196,15 +196,22 @@ async function checkDownloads(origin, prefix) {
       for (const eraId of ['1846', '1913', 'today']) {
         assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)
       }
-      for (const [report, { eraId, note }] of reports) {
+      for (const [report, { eraId, note, releaseNotes }] of reports) {
         const era = editions(locale).find(edition => edition.id === eraId)
         const markup = earlyEditionIds.includes(eraId)
           ? earlyReview(era, { water: 'working', reading: 'forlati', inspection: '' }, locale)
           : reviewPanel(era, places[0], places, '', locale)
         const download = markup.match(/href="([^"]+\/coverage\.json)" download/)[1]
         assert.equal(download, prefix + combinedPath)
-        assert.ok(markup.includes(`href="${report}">${reportLabel}</a>`))
-        assert.ok(markup.includes(note[locale]))
+        if (releaseNotes) {
+          const historicalLabel = locale === 'it' ? 'Rapporto storico' : 'Historical review report'
+          assert.ok(markup.includes(`href="${report}">${historicalLabel}</a>`))
+          assert.ok(releaseNotes.every(item => markup.includes(h(item[locale]))))
+          assert.ok(!markup.includes(h(note[locale])))
+        } else {
+          assert.ok(markup.includes(`href="${report}">${reportLabel}</a>`))
+          assert.ok(markup.includes(note[locale]))
+        }
       }
     }
   } finally {
