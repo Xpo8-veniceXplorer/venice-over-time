@@ -25,7 +25,7 @@ export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886'
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))
 
 const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @type {unknown} */ (periodEdges))
-const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
+export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
 const heldWalls = new Set([

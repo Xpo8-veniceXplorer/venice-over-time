@@ -182,3 +182,22 @@ for (const fail of [false, true]) {
     await expect(page.getByRole('dialog')).toContainText('421')
   })
 }
+
+for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
+  for (const [path, roofY] of [['/', 291], ['/it/', 287]]) {
+    test(`${era} parcel 2091 keeps its lane evidence on the wall (${path})`, async ({ page }) => {
+      await page.goto(`${path}?era=${era}&view=3d&cam=12.33739,45.43659,18,60,44`)
+      await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+      const dialog = page.getByRole('dialog')
+      for (const [x, y, wall] of [[627, 350, true], [640, roofY, false]]) {
+        await page.mouse.click(x, y)
+        await expect(dialog.locator('.record-id')).toHaveText(`${era} / osm-4492680980-d07a8da04fae4d6d`)
+        const note = dialog.getByText(/Ramo Calle de Mezo/)
+        if (wall) await expect(note.first()).toBeAttached()
+        else await expect(note).toHaveCount(0)
+        await page.keyboard.press('Escape')
+        await expect(dialog).toBeHidden()
+      }
+    })
+  }
+}
