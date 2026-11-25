@@ -59,7 +59,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean, pairedWindows: boolean}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -255,8 +255,11 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         if (edges.size >= edgeBudget) break
         const campoCorner = hasCalleOrbi && id === calleOrbiWallId &&
           sameGridPoint(edge.start, calleOrbiFrontage.campoEnd) && sameGridPoint(edge.end, calleOrbiFrontage.corner)
+        const [ax, ay, bx, by] = record.pairedWindows ?? []
+        const pairedWindows = ax === edge.start[0] && ay === edge.start[1] &&
+          bx === edge.end[0] && by === edge.end[1]
         edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
-          parcelMatched: Boolean(matched), campoCorner })
+          parcelMatched: Boolean(matched), campoCorner, pairedWindows })
         drawn.add(id)
       }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
@@ -268,7 +271,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   }
 
   const doorEdges = new Set([...doors.values()].map(({ key }) => key))
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner, pairedWindows }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -284,7 +287,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const spacing = Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     // A negative layout value marks the start of the sourced fragment in the campo strip.
     const detail = campoCorner ? calleOrbiFrontage.dimensions.campoSpan - length / 2
-      : panels ? 2 : Number(doorEdges.has(key))
+      : panels ? 2 : pairedWindows ? 4 : Number(doorEdges.has(key))
     for (let v = 0; v < 4; v++) {
       colours.push(colour.r, colour.g, colour.b)
       if (canalHouse) layouts.push(length, storey, 2, 3)
@@ -342,7 +345,11 @@ const fragment = `
     float sill = (storey - windowHeight) * 0.47;
     float window = facadeOpening(vec2(windowX, floorY - sill),
       facadePeriod.x * mix(0.43, 0.5, principal), windowHeight, facadePeriod.z);
-    float door = mix(2.0, facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0), max(0.0, vFacadeLayout.w));
+    // The paired pointed lights replace the central bay of the first upper row.
+    if (vFacadeLayout.w == 4.0 && principal == 1.0 && abs(bay - halfGroup) < 0.5) {
+      window = facadeOpening(vec2(abs(windowX) - 0.43, floorY - sill), 0.33, windowHeight, 0.32);
+    }
+    float door = vFacadeLayout.w == 1.0 ? facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0) : 2.0;
     // Leave a clear top margin rather than cutting openings at the eaves.
     if (floorIndex * storey + sill + windowHeight > vFacadePosition.z - 0.25) window = 2.0;
     float opening = min(window, door);

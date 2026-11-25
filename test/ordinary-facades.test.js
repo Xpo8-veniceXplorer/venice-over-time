@@ -292,6 +292,81 @@ function buildingTile(tile) {
   }))
 }
 
+const santaMargheritaWall = 'osm-20901570-76246bef9cc7a54f'
+const dorsoduroTile = { x: 35011, y: 23462, z: 16 }
+
+test('Santa Margherita’s pointed pair replaces only the central upper bay of the 1500 canal-facing edge', () => {
+  const features = buildingTile(dorsoduroTile)
+  const house = featureFor(features, santaMargheritaWall, 0)
+  const neighbour = featureFor(features, 'osm-20804300-8dabc2798fe59aa9', 0)
+  const sanPantalon = featureFor(features, 'osm-20901570-91fafa324e975931', 0)
+  const grid = ({ x, y }) => [Math.round(x * extent), Math.round(y * extent)]
+  const wallRing = house.geometry.coordinates[0].map(point => grid(MercatorCoordinate.fromLngLat(point)))
+  const matchingEdge = [[143406616, 96102380], [143406632, 96102252]]
+  const wallIndex = wallRing.findIndex(([x, y]) => x === matchingEdge[0][0] && y === matchingEdge[0][1])
+  assert.ok(wallIndex >= 0)
+  assert.deepEqual(wallRing.slice(wallIndex, wallIndex + 2), matchingEdge)
+
+  const draw = (era, tileFeatures) => {
+    const scene = new Scene()
+    const map = mapWith(tileFeatures, 18)
+    map.bounds = new LngLatBounds([12.3227, 45.4349], [12.3237, 45.4363])
+    const dispose = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
+    return { scene, dispose }
+  }
+  const { scene, dispose } = draw('1500', features)
+  const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'block')
+  const { geometry, material } = block
+  assert.ok(geometry.userData.domesticFacades.buildings.includes(sanPantalon.properties.building_id))
+  const paired = wallLayouts(geometry).filter(({ entrance }) => entrance === 4)
+  assert.equal(paired.length, 1)
+  const [{ start, end, bays, spacing }] = paired
+  assert.deepEqual([start, end].map(([x, y]) => grid({ x: origin.x + x * scale, y: origin.y - y * scale })), matchingEdge)
+  assert.equal(bays, 5)
+  assert.ok(spacing / 2 > 0.43 + 0.33)
+  const { facadeLayout, normal } = geometry.attributes
+  for (let i = 0; i < facadeLayout.count; i++) {
+    if (facadeLayout.getW(i) === 4) assert.ok(normal.getX(i) < -0.98)
+  }
+  const shader = { ...ShaderLib.standard, uniforms: {} }
+  material.onBeforeCompile(shader)
+  assert.match(shader.fragmentShader, /vFacadeLayout\.w == 4\.0 && principal == 1\.0 && abs\(bay - halfGroup\) < 0\.5/)
+  assert.match(shader.fragmentShader, /facadeOpening\(vec2\(abs\(windowX\) - 0\.43, floorY - sill\), 0\.33, windowHeight, 0\.32\)/)
+  assert.match(shader.fragmentShader, /float door = vFacadeLayout\.w == 1\.0/)
+  dispose()
+
+  const upper = ['roof', 'ridge'].map(tier => featureFor(features, santaMargheritaWall, 0, tier))
+  for (const [era, parts] of [['1500', [neighbour, sanPantalon, ...upper]], ['c1729', features]]) {
+    const { scene, dispose } = draw(era, parts)
+    assert.ok(scene.children.length)
+    assert.ok(scene.children.every(mesh => wallLayouts(mesh.geometry).every(({ entrance }) => entrance !== 4)))
+    dispose()
+  }
+})
+
+test('Santa Margherita’s 1500 wall card links the comparison and keeps parcel and roof details unresolved', () => {
+  const features = buildingTile(dorsoduroTile)
+  const wall = featureFor(features, santaMargheritaWall, 0)
+  const controls = ['roof', 'ridge'].map(tier => featureFor(features, santaMargheritaWall, 0, tier))
+  controls.push(featureFor(features, 'osm-20804300-8dabc2798fe59aa9', 0),
+    featureFor(features, 'osm-20901570-91fafa324e975931', 0))
+  for (const [locale, grade, pair, dimensions, roof] of [
+    ['en', 'C · Inferred', 'paired pointed upper windows', 'window dimensions and spacing, doorway position', 'form and position of any chimney or altana'],
+    ['it', 'C · Inferito', 'coppia di finestre a sesto acuto', 'misure e la distanza tra le finestre, la posizione dell’ingresso', 'forma e la posizione di eventuali comignoli o altane'],
+  ]) {
+    const card = featureCard('1500', 'ordinary-building', locale, wall.properties)
+    for (const phrase of [grade, '13837', pair, dimensions, roof, '10.5281/zenodo.16761169', 'in-campo-san-lio/', 'al-ponte-di-rialto/']) {
+      assert.ok(card.includes(phrase), phrase)
+    }
+    for (const { properties } of controls) {
+      const other = featureCard('1500', 'ordinary-building', locale, properties)
+      assert.ok(!other.includes(pair) && !other.includes(roof))
+    }
+    const later = featureCard('c1729', 'ordinary-building', locale, wall.properties)
+    assert.ok(!later.includes(pair) && !later.includes(roof))
+  }
+})
+
 test('Ramo de le Chioverete’s later photograph appears only on the exact 1997 wall card', () => {
   const tile = buildingTile({ x: 35011, y: 23461, z: 16 })
   const wallId = 'osm-18047380-aa91d5a16d30a405'
