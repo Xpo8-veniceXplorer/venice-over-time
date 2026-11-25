@@ -332,6 +332,10 @@ body:has(#reader:target) #app {
 .map-wash {
   background: linear-gradient(to bottom, #faf6ef30, transparent 24%);
 }
+.pictorial .stage {
+  /* Paper tone around the woodcut instead of the lagoon blue. */
+  background: #e6dcc6;
+}
 .pictorial .map-wash {
   display: none;
 }
