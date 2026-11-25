@@ -127,6 +127,14 @@ function placeList() {
 function citations(observation) {
   return `<a class="citation" href="${h(observation.url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(observation.source)}</span><span aria-hidden="true">↗</span></a>`
 }
+function positionReviewButton() {
+  const story = $('story')
+  const review = story.querySelector('[data-review]')
+  const source = story.querySelector('.model-note [data-source]')
+  if (!review || !source) return
+  if (small.matches) source.before(review)
+  else story.querySelector('header').append(review)
+}
 function renderStory() {
   const p = findPlace(),
     era = findEra()
@@ -178,6 +186,7 @@ function renderStory() {
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>`
+  positionReviewButton()
 }
 function divider(value) {
   state.split = Math.max(5, Math.min(95, value))
@@ -907,6 +916,7 @@ function positionSheet() {
 }
 small.addEventListener('change', () => {
   positionSheet()
+  positionReviewButton()
   setList(false)
   setSheet(false)
 })
