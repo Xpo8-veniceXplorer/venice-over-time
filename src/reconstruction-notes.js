@@ -2,6 +2,7 @@ import { editions, places } from './catalog.js'
 import { arsenaleCrossings } from './evidence-landmarks.js'
 import { revisions } from './evidence-revisions.js'
 import { evidenceSources } from './evidence-sources.js'
+import { salute1913DrumEvidence } from './landmark-references.js'
 
 const editionNotes = {
   '1500': {
@@ -226,6 +227,15 @@ export function reconstructionNotes(eraId, placeId, locale) {
   const landmark = Object.hasOwn(landmarks, placeId)
     ? landmarks[placeId].findLast(({ from }) => from <= era.year)
     : undefined
+  if (era.id === '1913' && placeId === 'santa-maria-della-salute') {
+    const guide = evidenceSources[salute1913DrumEvidence.sourceIds[0]]
+    return {
+      edition: editionNotes[era.id][language],
+      place: landmark[language] + ' ' + salute1913DrumEvidence.note[language],
+      url: guide.url,
+      credit: 'Karl Baedeker · Northern Italy · p. 408',
+    }
+  }
   const source = landmark?.evidence ?? placesById.get(placeId)?.observations.find(
     ({ year }) => year === landmark?.sourceYear,
   )

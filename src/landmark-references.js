@@ -40,6 +40,27 @@ const art = (id, title, archive, record, url, date, rights, note, publication) =
   record, depiction: date, rights, limits: note, acquisition: 'inspected', ...(publication && { publication }),
 })
 const publicDomain = bi('Public domain digital reference on Wikimedia Commons', 'Riferimento digitale di pubblico dominio su Wikimedia Commons')
+const saluteDrumGuide = addReference('salute-baedeker-1913', 'Northern Italy · 14th edition', 'Karl Baedeker · Internet Archive',
+  'https://archive.org/details/northernitalyi00karl/page/408/mode/1up', {
+    record: 'p. 408', publication: bi('1913', '1913'), acquisition: 'inspected',
+    rights: bi('Public domain', 'Pubblico dominio'),
+    limits: bi('Page 408 describes sixteen large round-arched windows in the principal drum.',
+      'La pagina 408 descrive sedici grandi finestre ad arco a tutto sesto nel tamburo principale.'),
+  })
+const saluteDrumPhoto = art('salute-photochrom-2001701070', 'Church of Salute, Venice, Italy', 'Library of Congress · Photochrom Print Collection', 'LCCN 2001701070 · print 1121',
+  'https://commons.wikimedia.org/wiki/File:Church_of_Salute,_Venice,_Italy-LCCN2001701070.jpg',
+  bi('c. 1890–1900', '1890–1900 circa'), publicDomain,
+  bi('The canal-side view shows tall round-headed openings paired between the visible buttresses. The photochrom uses applied colour and its perspective limits measurement.',
+    'La veduta dal canale mostra alte aperture a tutto sesto disposte a coppie tra i contrafforti visibili. Il fotocromo è colorato e la prospettiva limita le misurazioni.'))
+
+export const salute1913DrumEvidence = {
+  grade: 'B',
+  sourceIds: [saluteDrumGuide, saluteDrumPhoto],
+  note: bi(
+    'Baedeker (1913, p. 408) counts sixteen round-headed windows in the principal drum. The c. 1890–1900 photochrom shows the visible openings in pairs between buttresses. The model repeats the arrangement around the drum with schematic opening dimensions and recess depth. Glazing, mouldings and details on hidden faces remain unverified.',
+    'Baedeker (1913, p. 408) conta sedici finestre a tutto sesto nel tamburo principale. Il fotocromo del 1890–1900 circa mostra le aperture visibili a coppie tra i contrafforti. Il modello ripete la disposizione lungo il tamburo con dimensioni delle aperture e profondità degli imbotti schematiche. Restano da verificare le vetrate, le modanature e i dettagli dei lati nascosti.'),
+}
+
 art('rialto-canaletto', 'The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge', 'Wallace Collection', 'P511',
   'https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768)_-_Venice,_the_Grand_Canal_from_the_Palazzo_Dolfin-Manin_to_the_Rialto_Bridge_-_P511_-_The_Wallace_Collection.jpg',
   bi('Canaletto, 1740s', 'Canaletto, anni 1740'), publicDomain,
