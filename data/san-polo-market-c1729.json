@@ -63,15 +63,15 @@
         "it": "Fronte di mercato delle Fabbriche Nuove"
       },
       "note": {
-        "en": "Sample of the Fabbriche Nuove frontage facing the Grand Canal. Canaletto’s view supports the repeated arcade, the two upper stages and the low roof. The ends, recesses and finishes are an interpretation of the surviving evidence. The open area at the Pescaria marks a gap in the reconstruction. Its earlier buildings, stalls and bank profile remain unresolved.",
-        "it": "Campione del fronte delle Fabbriche Nuove sul Canal Grande. La veduta di Canaletto documenta il portico ripetuto, i due piani superiori e il tetto basso. Estremi, rientranze e finiture sono interpretazioni dei riscontri disponibili. L’area vuota alla Pescaria indica una lacuna della ricostruzione. Gli edifici precedenti, i banchi e il profilo della riva restano da ricostruire."
+        "en": "An 84.09 m sample of the Fabbriche Nuove frontage on the Grand Canal, placed from Ughi’s plan and the surviving named range. The Royal Collection identifies the arcade in Canaletto’s RCIN 400668 as the Fabbriche Vecchie and records changes to its painted proportions. The Nuove model’s arcade, upper storeys and roof are schematic. Ughi depicts the Pescaria bank, open market ground and the Rio de le Becarie reaching its first clear inland crossing. The exact bank, apron perimeter and both sides of the mouth remain unresolved.",
+        "it": "Campione di 84,09 m del fronte delle Fabbriche Nuove sul Canal Grande, collocato in base alla pianta di Ughi e al corpo superstite identificato per nome. La Royal Collection identifica il portico nella veduta di Canaletto RCIN 400668 come quello delle Fabbriche Vecchie e segnala le alterazioni delle proporzioni nel dipinto. Portico, piani superiori e tetto delle Nuove sono resi in modo schematico. Ughi raffigura la riva della Pescaria, lo spazio aperto del mercato e il Rio de le Becarie fino al primo attraversamento ben leggibile verso l’interno. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due lati della foce."
       },
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
-        "roof": "C",
-        "appearance": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
         "date": "B"
       },
       "geometrySourceIds": [
@@ -96,8 +96,8 @@
             "sp1729-osm-fabbriche"
           ],
           "note": {
-            "en": "The Ughi fit uses four church bodies. Six held-out controls give a 17.1 m P90. A local translation aligns the sample to the independently identified surviving range, with a 0.85 m landward adjustment to clear the atlas water edge. The exact 1729 wall line remains uncertain.",
-            "it": "L’adattamento di Ughi usa quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m. Una traslazione locale allinea il campione al corpo superstite identificato separatamente, con un arretramento di 0,85 m per rispettare la riva dell’atlante. Il tracciato esatto dei muri nel 1729 resta incerto."
+            "en": "The Ughi fit uses four church bodies. Six held-out controls give a 17.1 m P90. A local translation aligns the 84.09 m sample to the independently identified surviving range, with a 0.85 m landward adjustment to clear the atlas water edge. This alignment applies to the frontage sample alone. The exact c. 1729 wall line remains uncertain.",
+            "it": "La georeferenziazione di Ughi usa quattro corpi di chiesa. Su sei punti indipendenti il P90 è di 17,1 m. Una traslazione locale allinea il campione di 84,09 m al corpo superstite identificato separatamente, con un arretramento di 0,85 m rispetto alla riva dell’atlante. L’allineamento vale per il solo campione del fronte. Il tracciato esatto dei muri intorno al 1729 resta incerto."
           }
         },
         "footprint": {
@@ -113,49 +113,38 @@
           }
         },
         "height": {
-          "grade": "C",
-          "sourceIds": [
-            "sp1729-canaletto-north",
-            "sp1729-canaletto-look-north"
-          ],
+          "grade": "D",
+          "sourceIds": [],
           "note": {
-            "en": "The view shows the ground arcade and two upper storeys. The model uses 11 m at the eaves. The height datum and historic eaves elevation are unmeasured.",
-            "it": "La veduta mostra il portico e due piani superiori. Il modello usa una gronda a 11 m. La quota di riferimento e quella storica di gronda non sono misurate."
+            "en": "The model uses an arcade, two upper storeys and 11 m at the eaves as schematic dimensions. The c. 1729 storey count, height datum and eaves elevation for this range remain unverified.",
+            "it": "Il modello usa un portico, due piani superiori e una gronda a 11 m come riferimenti schematici. Restano da verificare il numero di piani, la quota di riferimento e la quota di gronda di questo corpo intorno al 1729."
           }
         },
         "roof": {
-          "grade": "C",
-          "sourceIds": [
-            "sp1729-canaletto-north",
-            "sp1729-canaletto-look-north"
-          ],
+          "grade": "D",
+          "sourceIds": [],
           "note": {
-            "en": "A low pitched roof runs along the range. The model uses a longitudinal ridge, hipped ends and a 1.55 m rise. Its exact pitch, rear planes and chimney positions remain uncertain.",
-            "it": "Un tetto a falde basse segue il corpo di fabbrica. Il modello usa un colmo longitudinale, testate a padiglione e un rialzo di 1,55 m. Restano incerti la pendenza esatta, le falde posteriori e i punti dei camini."
+            "en": "The model uses a longitudinal ridge, hipped ends and a 1.55 m rise as schematic geometry. The Nuove roof form, pitch and chimney positions around 1729 remain unverified.",
+            "it": "Il modello usa un colmo longitudinale, testate a padiglione e un rialzo di 1,55 m come geometria schematica. Restano da verificare la forma della copertura, la pendenza e la posizione dei camini delle Nuove intorno al 1729."
           }
         },
         "appearance": {
-          "grade": "C",
-          "sourceIds": [
-            "sp1729-canaletto-north",
-            "sp1729-canaletto-look-north",
-            "sp1729-carlevarijs"
-          ],
+          "grade": "D",
+          "sourceIds": [],
           "note": {
-            "en": "Canaletto shows a warm ochre-russet wall, pale base and red-brown roof. Plastered masonry, pale masonry trim and clay tiles are inferred. Round arcade openings and two rows of rectangular windows follow the visible canal front. Spacing, counts and recess depth are schematic.",
-            "it": "Canaletto mostra una parete ocra rossastra, un basamento chiaro e un tetto rosso bruno. Si ipotizzano muratura intonacata, finiture in muratura chiara e coppi. Le arcate a tutto sesto e le due file di finestre rettangolari seguono il fronte visibile dal canale. Interassi, numero e profondità delle aperture sono indicativi."
+            "en": "The round arches, two rows of rectangular windows and ochre walls with pale trim and red-brown roofing are illustrative. The Nuove openings, recesses, materials and colours around 1729 remain unverified.",
+            "it": "Le arcate a tutto sesto, le due file di finestre rettangolari, le pareti ocra con finiture chiare e la copertura rosso bruna sono illustrative. Restano da verificare le aperture, i rientri, i materiali e i colori delle Nuove intorno al 1729."
           }
         },
         "date": {
           "grade": "B",
           "sourceIds": [
             "sp1729-ughi",
-            "sp1729-canaletto-north",
-            "sp1729-carlevarijs"
+            "sp1729-canaletto-look-north"
           ],
           "note": {
-            "en": "The range is drawn on Ughi’s c. 1729 plan and appears across the opening from the Palazzo dei Camerlenghi in Canaletto’s c. 1726–27 view. The 1703 engraving corroborates an earlier frontage in the same sequence.",
-            "it": "Il corpo è tracciato nella pianta di Ughi del 1729 circa e si vede oltre lo slargo accanto al Palazzo dei Camerlenghi nella veduta di Canaletto del 1726–27 circa. L’incisione del 1703 documenta un fronte precedente nella stessa sequenza."
+            "en": "Ughi draws the range within the frontage labelled Le Fabbriche. The catalogue for Canaletto’s c. 1725 view looking north identifies the Nuove next to the Vecchie, with the fish market farther along the bank.",
+            "it": "Ughi disegna il corpo nel fronte indicato come Le Fabbriche. La scheda della veduta di Canaletto verso nord del 1725 circa identifica le Nuove accanto alle Vecchie, con la Pescaria più avanti lungo la riva."
           }
         }
       }
@@ -181,26 +170,27 @@
     },
     "sp1729-canaletto-north": {
       "title": "Canaletto, Venice: The Rialto Bridge from the North, c. 1726–1727, Royal Collection RCIN 400668",
-      "url": "https://www.rct.uk/collection/400668/venice-the-rialto-bridge-from-the-north",
+      "url": "https://col.rct.uk/collection/400668/venice-the-rialto-bridge-from-the-north",
       "rights": "Public-domain reproduction on Wikimedia Commons",
-      "role": "Canal-side frontal observation of roofs, wall and roof colour, quarry or plaster-like light trim and arcade openings. The painted perspective is used for observation.",
+      "role": "The Royal Collection identifies the arcade as the Fabbriche Vecchie. The scene provides context for waterfront activity. Its rearranged perspective and altered proportions preclude metric control, and the Pescaria apron and Rio de le Becarie mouth are outside the identifiable sequence.",
       "image": "canaletto-north.jpg",
       "imageRecord": "https://commons.wikimedia.org/wiki/File:Canaletto_-_Rialto_Bridge_from_the_North_RCIN_400668.jpg",
       "rightsIt": "Riproduzione in pubblico dominio su Wikimedia Commons"
     },
     "sp1729-canaletto-look-north": {
       "title": "Canaletto, The Grand Canal from Rialto toward the North, c. 1725, WGA03853",
-      "url": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal,_il_Canaletto_-_The_Grand_Canal_from_Rialto_toward_the_North_-_WGA03853.jpg",
+      "url": "https://www.wga.hu/html/c/canalett/2/canal202.html",
       "rights": "Public domain",
-      "role": "West-bank depth, varied eaves and visual colour from the opposite sightline",
+      "role": "The catalogue identifies both Fabbriche and the fish market farther along the bank. Shadows, scaffolding, boats and recession obscure the apron boundary and mouth.",
       "image": "canaletto-look-north-1725.jpg",
-      "rightsIt": "Pubblico dominio"
+      "rightsIt": "Pubblico dominio",
+      "imageRecord": "https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal,_il_Canaletto_-_The_Grand_Canal_from_Rialto_toward_the_North_-_WGA03853.jpg"
     },
     "sp1729-carlevarijs": {
       "title": "Luca Carlevarijs, Altra veduta del ponte di Rialto, 1703, Le fabriche e vedute di Venetia, WGA4237 reproduction",
       "url": "https://commons.wikimedia.org/wiki/File:Luca_Carlevarijs_-_The_Rialto_Bridge_-_WGA4237.jpg",
       "rights": "Public domain",
-      "role": "Independent etched observation of the stone crossing, canal-side openings, eaves and silhouette",
+      "role": "Earlier context for the west bridge landing, Camerlenghi and quay activity. Boats obscure the shoreline and the fish-market mouth is unlocated.",
       "image": "carlevarijs-1703.jpg",
       "book": "https://archive.org/details/gri_33125008240109",
       "rightsIt": "Pubblico dominio"

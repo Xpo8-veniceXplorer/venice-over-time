@@ -417,6 +417,11 @@ export const productionAreas = {
 }
 
 const datedCoverageGaps = {
+  'san-polo/c1729': {
+    note: bi('Ughi depicts the Pescaria bank, open market ground and Rio de le Becarie mouth. The local fit misses the later mouth centre by more than the span between the lip picks on the engraving. The exact bank, apron perimeter and both mouth returns remain unresolved.',
+      'Ughi raffigura la riva della Pescaria, lo spazio aperto del mercato e la foce del Rio de le Becarie. Lo scarto locale al centro della foce rilevata in epoca successiva supera la distanza tra i due punti di sbocco letti nell’incisione. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due risvolti della foce.'),
+    sources: ['sp1729-ughi', 'sp1729-epfl'],
+  },
   'castello/c1729': {
     note: bi('Ughi shows a working waterfront along today’s Riva dei Sette Martiri. Carlevarijs depicts San Nicolò di Castello and neighbouring fronts in 1703. The exact bank, former church and shipyard footprints, eaves, roofs and colours remain unresolved. The ordinary volumes are provisional.',
       'Ughi mostra una riva di lavoro lungo l’odierna Riva dei Sette Martiri. Nel 1703 Carlevarijs raffigura San Nicolò di Castello e gli edifici adiacenti. Restano da verificare il tracciato della riva, le sagome della chiesa scomparsa e degli squeri, le gronde, le coperture e i colori. I volumi dell’edilizia comune sono provvisori.'),

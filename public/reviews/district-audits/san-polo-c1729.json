@@ -28,5 +28,40 @@
   "tracedExtentM2": 25685,
   "locallyAdjustedFrontageM": 84.091,
   "fittedRmsM": 6.683,
-  "heldOutP90M": 17.136
+  "heldOutP90M": 17.136,
+  "pescariaEvidence": {
+    "date": "2026-11-25",
+    "disposition": "geometry-held",
+    "depiction": {
+      "grade": "B",
+      "note": {
+        "en": "Ughi shows the market-side bank between the mouth and the northwest end of the Fabbriche sample, hatched open ground with interruptions, and the Rio de le Becarie joining the Grand Canal and reaching the first clear inland crossing. The c. 1725 Canaletto view supports the order of the two ranges and the fish market.",
+        "it": "Ughi mostra la riva dalla foce all’estremità nord-occidentale del campione delle Fabbriche, lo spazio aperto tratteggiato con alcune interruzioni e il Rio de le Becarie che sbocca nel Canal Grande e raggiunge il primo attraversamento ben leggibile verso l’interno. La veduta di Canaletto del 1725 circa conferma la successione dei due corpi di fabbrica e della Pescaria."
+      }
+    },
+    "approximatePosition": {
+      "grade": "C",
+      "note": {
+        "en": "A five-church fit to 1808 cadastral controls gives a broad location. It misses the held-out 1808 mouth centre by 10.32 m across-channel. The other local fits still miss by at least 7.64 m, more than the 6.27–6.39 m span between the two lip picks on the engraving across the three fits. These comparisons leave the historical width open. The separately aligned 84.09 m Nuove frontage provides placement control for that range alone.",
+        "it": "Un adattamento basato su cinque chiese e sul catasto del 1808 dà una posizione approssimativa. Al centro della foce del 1808, escluso dall’adattamento, lo scarto trasversale è di 10,32 m. Negli altri adattamenti locali lo scarto è comunque di almeno 7,64 m, superiore ai 6,27–6,39 m tra i due punti di sbocco letti nell’incisione con i tre adattamenti. La larghezza storica resta incerta. Il campione delle Nuove di 84,09 m, allineato separatamente, fornisce un riferimento per il solo fronte."
+      }
+    },
+    "unresolvedGeometry": {
+      "grade": "D",
+      "note": {
+        "en": "The exact bank line and quay projections, the apron’s inland cut, paving and stalls, and both mouth returns, clear width and crossing structure remain unresolved. The 1808 cadastre confirms a later canal corridor. RCIN 400668 shows the Vecchie in a rearranged view and supplies only general quay context. The 1884 iron canopy and 1907–08 market buildings belong to later phases. The narrow strip of the published Becarie block over modern water remains an unresolved overlap.",
+        "it": "Restano da definire il tracciato esatto della riva e le sue sporgenze, il limite interno dello spazio aperto, la pavimentazione e i banchi, i due risvolti della foce, la larghezza libera e la struttura dell’attraversamento. Il catasto del 1808 conferma il percorso del rio in epoca successiva. RCIN 400668 mostra le Vecchie in una veduta rielaborata e documenta il contesto generale della riva. La tettoia in ferro del 1884 e gli edifici del mercato del 1907–08 appartengono a fasi successive. Rimane da chiarire la sovrapposizione di una stretta fascia dell’isolato pubblicato delle Becarie con l’acqua della cartografia attuale."
+      }
+    },
+    "sources": {
+      "ughi": "https://www.loc.gov/item/2006629148/",
+      "cadastre1808": "https://doi.org/10.5281/zenodo.16761169",
+      "canalettoRCIN400668": "https://col.rct.uk/collection/400668/venice-the-rialto-bridge-from-the-north",
+      "canalettoWGA03853": "https://www.wga.hu/html/c/canalett/2/canal202.html",
+      "carlevarijs1703": "https://commons.wikimedia.org/wiki/File:Luca_Carlevarijs_-_The_Rialto_Bridge_-_WGA4237.jpg",
+      "survivingRange": "https://www.openstreetmap.org/way/129298088/history/9",
+      "beltrami1901": "https://archive.org/details/lediliziamoderna10unse/page/n22/mode/1up",
+      "breda1908": "https://archive.org/details/lediliziamoderna17unse/page/n14/mode/1up"
+    }
+  }
 }
