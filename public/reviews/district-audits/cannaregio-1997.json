@@ -1,0 +1,2672 @@
+{
+  "area": "cannaregio",
+  "edition": "1997",
+  "editionDate": "1997-09-17",
+  "title": {
+    "en": "Cannaregio fixed-area audit",
+    "it": "Verifica a campione fisso di Cannaregio"
+  },
+  "status": "corrections-required",
+  "note": {
+    "en": "The 17 September 1997 Cannaregio audit covers all 87 frozen ordinary draws from 1,726 candidates and all 12 mandatory entries. The August 1996 and July 1998 mosaics support 29 approximate principal roof or wing correspondences and 33 partial or compound correspondences. Hold 25 independent caps. The aerials verify no ground-wall perimeters, measured eaves, exact roof coverings or colours, wall materials, trim or façade openings. The 2014 Ghetto Nuovo face is a separate control. The district requires corrections before independent sign-off.",
+    "it": "La verifica di Cannaregio per il 17 settembre 1997 copre tutti gli 87 elementi ordinari del campione fisso su 1.726 candidati e tutte le 12 voci obbligatorie. I mosaici di agosto 1996 e luglio 1998 consentono 29 corrispondenze approssimative di tetti principali o ali e 33 corrispondenze parziali o di complessi. Tenere in sospeso 25 coperture autonome. Le riprese aeree lasciano senza riscontro perimetri murari a terra, quote di gronda misurate, manti e colori esatti, materiali dei muri, modanature e aperture di facciata. Il fronte di Ghetto Nuovo del 2014 è un controllo separato. Servono correzioni prima dell’approvazione indipendente del distretto."
+  },
+  "reviewedRevision": "2e7b9a00f52da0d6884de79456a2826df6071bb9",
+  "population": 1726,
+  "frozenDraw": {
+    "run": "source-verification-8058ed684a30-1",
+    "inventoryComplete": false,
+    "blob": "418f9e672c693c39cdc40256e9667d9e24ee8373",
+    "sha256": "c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4",
+    "source": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/public/reviews/building-draws.json",
+    "ordinaryCount": 87,
+    "mandatoryCount": 12,
+    "activeWallFragments": 102,
+    "alsoActiveToday": 44
+  },
+  "registration": {
+    "sourceChecks": [
+      {
+        "note": {
+          "en": "Pinned origin. Read origin/main at 2e7b9a00f52da0d6884de79456a2826df6071bb9 using git show. The merge object contains a PGP signature. Local Git reported signature status E, so signer authentication was unavailable locally. The draw file is Git blob 418f9e672c693c39cdc40256e9667d9e24ee8373, SHA-256 c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4. The exact selection is packets[area=cannaregio,eraId=1997] in run source-verification-8058ed684a30-1. The register gives inventoryComplete: false.",
+          "it": "La fonte fissata è origin/main a 2e7b9a00f52da0d6884de79456a2826df6071bb9, letta con git show. Il commit di merge contiene una firma PGP. Lo stato locale E indica che non è stato possibile autenticare il firmatario. Il blob Git è 418f9e672c693c39cdc40256e9667d9e24ee8373 e lo SHA-256 è c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4. La selezione è packets[area=cannaregio,eraId=1997] nell’esecuzione source-verification-8058ed684a30-1. Il registro indica inventoryComplete: false."
+        },
+        "sources": [
+          {
+            "title": "Signed merge object",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/commit/2e7b9a00f52da0d6884de79456a2826df6071bb9"
+          },
+          {
+            "title": "Draw generator",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/scripts/sample-citywide.mjs"
+          }
+        ]
+      },
+      {
+        "note": {
+          "en": "Replayed sample. Decoded the pinned z16 tiles, selected active walls (first ≤ 6 ≤ last), clipped tile buffers to their cores and used the repository's production-area overlap and inventory exclusions. Recomputed 1,726 distinct Cannaregio candidates and ranked SHA-256 hashes of compact JSON arrays [\"cannaregio\",\"1997\",run,id]. The top 87 match the frozen order (ceil(1726 × 0.05) = 87). The 87 IDs join to 102 decoded active wall fragments, with 44 IDs also active for Today, all atlas-modern-massing, height grade D and existing roof grade C. The exact draw point matches the tile's stored anchor for every ID. Draw 38 falls just outside its clipped polygon union by less than 0.1 m in the local positional check. The signed draw is retained verbatim here.",
+          "it": "Sono stati decodificati i tasselli z16 fissati, selezionando i muri attivi (first ≤ 6 ≤ last). Sono state ritagliate le fasce di sovrapposizione dei tasselli ai loro limiti interni e applicati i criteri di intersezione con le zone di produzione e le esclusioni d’inventario del repository. Risultano 1.726 candidati distinti per Cannaregio. L’ordinamento per SHA-256 degli array JSON compatti [\"cannaregio\",\"1997\",run,id] restituisce i primi 87 nello stesso ordine fissato (ceil(1726 × 0,05) = 87). Gli 87 ID corrispondono a 102 frammenti murari attivi decodificati. 44 ID sono attivi anche nell’edizione attuale. Tutti gli 87 sono atlas-modern-massing, con grado D per l’altezza e C per il tetto nel modello esistente. Ogni punto coincide esattamente con l’ancora memorizzata nel tassello. Il punto 38 cade meno di 0,1 m fuori dall’unione dei poligoni ritagliati nel controllo locale. Il campione firmato è riportato fedelmente."
+        },
+        "sources": [
+          {
+            "title": "Production boundaries",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/production-areas.geojson"
+          },
+          {
+            "title": "Inventory code",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/scripts/city-audit-inventory.py"
+          },
+          {
+            "title": "Ranking code",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/scripts/evidence-audit.mjs"
+          },
+          {
+            "title": "Tile inventory",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/tree/2e7b9a00f52da0d6884de79456a2826df6071bb9/public/city/tiles/16"
+          }
+        ]
+      },
+      {
+        "note": {
+          "en": "A96. The MASE AIMA monochrome WMS renders layer OI.ORTOIMMAGINI.1994.32. Its OI.DATEVOLO.1994 flight index gave August 1996 (8/1996) at 21 tested points, 382–412 days before the target. 127160w occurred at ordinary rows 1, 5, 12, 20, 22, 42, 48, 57, 66, 78 and 87 and at all five control locations below. 128130w occurred at ordinary rows 3, 29, 36, 47 and 61. The exact day is unresolved.",
+          "it": "Il WMS monocromatico MASE AIMA pubblica il livello OI.ORTOIMMAGINI.1994.32. L’indice di volo OI.DATEVOLO.1994 ha restituito agosto 1996 (8/1996) in tutti i 21 punti interrogati, da 382 a 412 giorni prima della data obiettivo. 127160w compare ai campioni 1, 5, 12, 20, 22, 42, 48, 57, 66, 78, 87 e nei cinque punti di controllo. 128130w compare ai campioni 3, 29, 36, 47, 61. Il giorno esatto resta da accertare."
+        },
+        "sources": [
+          {
+            "title": "Flight metadata and query method",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/scripts/venice-aerial-dates.py"
+          },
+          {
+            "title": "AIMA metadata",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/venice-aerial-dates.json"
+          }
+        ]
+      },
+      {
+        "note": {
+          "en": "C98. The national WMS catalogue calls layer OI.ORTOIMMAGINI.2000.32 the 2000 series. The OI.DATEVOLO.2000 index returned data_princ=09/07/98 at all 21 tested points, 295 days after the target. 127160 alone occurred at rows 1, 12, 42, 57, 66, 78 and 87 and all five controls. Rows 5, 20, 22 and 48 returned 127120 and 127160. Rows 3, 29, 36 and 61 returned 128130 alone. Row 47 returned 127160 and 128130. The frame index describes intersecting source coverage. Which frame supplies an individual mosaic pixel and the seam positions remain unresolved.",
+          "it": "Il catalogo WMS nazionale chiama il livello OI.ORTOIMMAGINI.2000.32 serie 2000. L’indice OI.DATEVOLO.2000 riporta data_princ=09/07/98 in tutti i 21 punti interrogati, 295 giorni dopo la data obiettivo. Solo 127160 compare ai campioni 1, 12, 42, 57, 66, 78, 87 e nei cinque controlli. I campioni 5, 20, 22, 48 riportano 127120 e 127160. I campioni 3, 29, 36, 61 riportano solo 128130. Il campione 47 riporta 127160 e 128130. L’indice indica le coperture dei fotogrammi che si intersecano. Restano ignoti il fotogramma di origine dei singoli pixel del mosaico e le linee di giunzione."
+        },
+        "sources": [
+          {
+            "title": "Colour series metadata",
+            "url": "https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550"
+          }
+        ]
+      },
+      {
+        "note": {
+          "en": "17 September 1997. Landsat 5 TM LT05_L2SP_191029_19970917_02_T1, 09:25 UTC, records broad land, water and rail-yard occupation at 30 m. No building-scale observations at the target date were established. The two closer flights bracket possible changes. The repository's separate CIRCE search returned zero 1997 frames in its atlas envelope. Its 31 August 1999 previews give later context at about 6 m per pixel before rectification.",
+          "it": "Il 17 settembre 1997 alle 09:25 UTC, Landsat 5 TM LT05_L2SP_191029_19970917_02_T1 registra la distribuzione generale di terre, acqua e aree ferroviarie a 30 m. Manca un riscontro alla scala dei singoli edifici alla data obiettivo. I due voli più vicini delimitano l’intervallo dei possibili cambiamenti. La ricerca CIRCE del repository non ha trovato fotogrammi del 1997 nell’area dell’atlante. Le anteprime del 31 agosto 1999 offrono un contesto successivo a circa 6 m per pixel prima della rettifica."
+        },
+        "sources": [
+          {
+            "title": "Landsat scene",
+            "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1"
+          },
+          {
+            "title": "CIRCE results and survey limits",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/city-survey-evidence.md#regional-color-coverage-after-1997"
+          }
+        ]
+      }
+    ],
+    "wmsMethod": {
+      "en": "Use WMS 1.1.1 SRS=EPSG:4326 with west, south, east, north bounds. Pixel coordinates below are zero-based column and row of the draw point in each panel, east and south from the upper-left corner. Compute floor(width × (lon − west)/(east − west)) and floor(height × (north − lat)/(north − south)). Both flight panels use the same coordinates. For the index, query the relevant OI.DATEVOLO layer in a 101 × 101 grid with a point-centred box extending ±0.001° each way, X=50&Y=50&INFO_FORMAT=text/plain&FEATURE_COUNT=10.",
+      "it": "Usare WMS 1.1.1 con SRS=EPSG:4326 e limiti ovest, sud, est, nord. I pixel sono colonna e riga del punto del campione, con origine 0 e direzioni est e sud dall’angolo in alto a sinistra. Calcolare floor(larghezza × (lon − ovest)/(est − ovest)) e floor(altezza × (nord − lat)/(nord − sud)). I riquadri di entrambi i voli usano le stesse coordinate. Per l’indice interrogare il livello OI.DATEVOLO relativo in una griglia di 101 × 101, centrata sul punto ed estesa di ±0,001° per lato, con X=50&Y=50&INFO_FORMAT=text/plain&FEATURE_COUNT=10."
+    },
+    "panels": {
+      "W": {
+        "bbox": [
+          12.3168,
+          45.438,
+          12.3278,
+          45.4487
+        ],
+        "sizePx": [
+          1250,
+          1650
+        ],
+        "sources": [
+          {
+            "title": "A96",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3168,45.4380,12.3278,45.4487&WIDTH=1250&HEIGHT=1650&FORMAT=image/png"
+          },
+          {
+            "title": "C98",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3168,45.4380,12.3278,45.4487&WIDTH=1250&HEIGHT=1650&FORMAT=image/png"
+          }
+        ]
+      },
+      "C": {
+        "bbox": [
+          12.3251,
+          45.438,
+          12.3367,
+          45.4487
+        ],
+        "sizePx": [
+          1320,
+          1650
+        ],
+        "sources": [
+          {
+            "title": "A96",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3251,45.4380,12.3367,45.4487&WIDTH=1320&HEIGHT=1650&FORMAT=image/png"
+          },
+          {
+            "title": "C98",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3251,45.4380,12.3367,45.4487&WIDTH=1320&HEIGHT=1650&FORMAT=image/png"
+          }
+        ]
+      },
+      "E": {
+        "bbox": [
+          12.3346,
+          45.438,
+          12.3429,
+          45.4487
+        ],
+        "sizePx": [
+          950,
+          1650
+        ],
+        "sources": [
+          {
+            "title": "A96",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3346,45.4380,12.3429,45.4487&WIDTH=950&HEIGHT=1650&FORMAT=image/png"
+          },
+          {
+            "title": "C98",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3346,45.4380,12.3429,45.4487&WIDTH=950&HEIGHT=1650&FORMAT=image/png"
+          }
+        ]
+      },
+      "rail": {
+        "bbox": [
+          12.3124,
+          45.4403,
+          12.3219,
+          45.4463
+        ],
+        "sizePx": [
+          1000,
+          900
+        ],
+        "sources": [
+          {
+            "title": "A96 rail crop",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3124,45.4403,12.3219,45.4463&WIDTH=1000&HEIGHT=900&FORMAT=image/png"
+          },
+          {
+            "title": "C98 rail crop",
+            "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3124,45.4403,12.3219,45.4463&WIDTH=1000&HEIGHT=900&FORMAT=image/png"
+          }
+        ]
+      }
+    },
+    "limits": {
+      "en": "The panel grid is about 0.68–0.72 m per pixel at this latitude. Native resolving power and horizontal accuracy need separate evidence. Modern proxy wall outlines and rendered ridges were overlaid in WMS coordinates. Bridges, canals, the station sheds, Campo del Ghetto Nuovo, dark lanes and green courts provided visual checks on group position and separations. No adjustment, local control-point fit, held-out residual or height correction was applied. Roof relief, overhang, occlusion, blocked views, tile seams, shadows and interpolated pixels limit comparisons with wall bases. Even a clean roof edge leaves the ground wall and eaves unresolved. Some pale or dark edges adjoin pavements and courtyards. Warm exposed slopes can be consistent with clay tile. Per-roof material, calibrated colour and hidden slopes require separate evidence. Public WMS access supports comparison. Reuse of crops, native frames or digitized derivatives needs its own rights decision.",
+      "it": "A questa latitudine la griglia dei riquadri è circa 0,68–0,72 m per pixel. Potere risolutivo nativo e accuratezza planimetrica richiedono prove separate. Le sagome moderne di riferimento e i colmi del modello sono stati sovrapposti nelle coordinate WMS. Ponti, canali, tettoie della stazione, Campo del Ghetto Nuovo, calli scure e corti verdi hanno dato riscontri visivi per posizione e separazioni di gruppo. Mancano correzioni, un adattamento su punti locali di controllo, residui su punti indipendenti e correzioni per l’altezza. Rilievo delle coperture, sporti, occlusioni, visuali bloccate, giunzioni, ombre e interpolazione limitano il confronto con il piede dei muri. Un bordo di tetto anche nitido lascia irrisolti il muro a terra e le gronde. Alcuni margini chiari o scuri si affacciano su pavimentazioni e corti. Le falde esposte di tonalità calda possono essere compatibili con il laterizio. Materiale del singolo tetto, colore calibrato e falde nascoste richiedono altri riscontri. Il WMS pubblico consente il confronto. Il riuso di ritagli, fotogrammi originali o elaborati digitalizzati richiede una verifica separata dei diritti."
+    },
+    "sources": [
+      {
+        "title": "District comparison limits",
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md#registration"
+      },
+      {
+        "title": "Survey and rights notes",
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/city-survey-evidence.md"
+      }
+    ]
+  },
+  "ordinaryDispositions": {
+    "counts": {
+      "R": 29,
+      "P": 33,
+      "H": 25
+    },
+    "definitions": {
+      "R": {
+        "en": "Approximate correspondence of the principal roof or separable wing in both aerials. Use as a candidate roof-scale trace. Grade C for approximate position and inferred presence through the bracket. Hold exact roof section.",
+        "it": "Corrispondenza approssimativa del tetto principale o di un’ala separabile in entrambe le riprese. Usare come ipotesi di tracciato alla scala del tetto. Grado C per posizione approssimativa e presenza inferita fra le due date. Tenere in sospeso la sezione esatta."
+      },
+      "P": {
+        "en": "Partial or group correspondence. Trace branches, breaks and open ground before assigning a separate roof. Grade C for approximate group position and inferred group persistence. Hold independent roof and date assignment.",
+        "it": "Corrispondenza parziale o di gruppo. Tracciare diramazioni, interruzioni e spazi aperti prima di attribuire un tetto separato. Grado C per posizione approssimativa e persistenza inferita del gruppo. Sospendere l’attribuzione del tetto e della data alla singola unità."
+      },
+      "H": {
+        "en": "Hold a standalone roof or volume pending a better dated sightline or footprint source. Grade D for individual position, presence on the target date and roof.",
+        "it": "Sospendere tetto o volume autonomo in attesa di una vista datata più leggibile o di una fonte planimetrica. Grado D per posizione individuale, presenza alla data obiettivo e copertura."
+      }
+    },
+    "allRowsGradeD": [
+      "groundWallPerimeter",
+      "measuredHeight",
+      "measuredEaves",
+      "exactRoofSection",
+      "exactRoofCovering",
+      "roofColour",
+      "wallMaterials",
+      "trim",
+      "facadeOpenings"
+    ],
+    "limits": {
+      "en": "The metres reported per row are the atlas wall-top parameter. Colour words describe exposed C98 pixels. Warm tones carry no individual product attribution.",
+      "it": "I metri nelle singole righe sono il parametro della sommità muraria dell’atlante. I termini cromatici descrivono i pixel esposti di C98. Le tonalità calde non identificano alcun prodotto specifico."
+    }
+  },
+  "ordinary": [
+    {
+      "draw": 1,
+      "id": "osm-22910980-5b7c729fcac38d47",
+      "anchor": [
+        12.319039,
+        45.446117
+      ],
+      "panel": "W",
+      "pixel": [
+        254,
+        398
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Short diagonal warm roof reads inside a larger row in C98. A96 shows the row more clearly than the individual ends. Trace the short run with adjacent party-wall control.",
+        "it": "In C98 si distingue un breve tetto diagonale di tonalità calda all’interno di una fila più ampia. A96 mostra la fila più chiaramente delle singole estremità. Tracciare il segmento breve con un riscontro sui muri divisori adiacenti."
+      }
+    },
+    {
+      "draw": 2,
+      "id": "osm-19269730-5d0718352aece026",
+      "anchor": [
+        12.332643,
+        45.44447
+      ],
+      "panel": "C",
+      "pixel": [
+        858,
+        652
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Warm southwest corner mass at a dark diagonal canal edge fits broadly. The long thin line to the northeast crosses the adjoining fabric. Keep the corner roof separate from that line.",
+        "it": "Il volume d’angolo sud-occidentale, di tonalità calda, coincide a grandi linee con il margine scuro del canale in diagonale. La sottile linea verso nord-est attraversa gli edifici adiacenti. Tenere distinta la copertura d’angolo da quella linea."
+      }
+    },
+    {
+      "draw": 3,
+      "id": "osm-19269730-06517627dde72a47",
+      "anchor": [
+        12.339609,
+        45.441224
+      ],
+      "panel": "E",
+      "pixel": [
+        573,
+        1152
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Narrow stepped strip crosses adjoining pale and warm roof pixels and stops at green court. Split the strip against the observed east-side break before defining a roof.",
+        "it": "La stretta fascia a gradoni attraversa pixel chiari e caldi di coperture adiacenti e termina presso una corte verde. Dividere la fascia in corrispondenza dell’interruzione visibile a est prima di definire la copertura."
+      }
+    },
+    {
+      "draw": 4,
+      "id": "osm-20223010-c9f96a48013d6a6c",
+      "anchor": [
+        12.341148,
+        45.442141
+      ],
+      "panel": "E",
+      "pixel": [
+        749,
+        1011
+      ],
+      "modelWallTopM": 15,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Broad warm hipped-looking mass beside the dark southwest open edge. Retain the main mass and register the southwest margin before assigning a wall.",
+        "it": "Ampio volume di tonalità calda, in apparenza a padiglione, accanto al margine scuro dello spazio aperto a sud-ovest. Mantenere il volume principale e registrare il margine sud-occidentale prima di attribuire un muro."
+      }
+    },
+    {
+      "draw": 5,
+      "id": "osm-22910980-ac2dec5cce76e5f2",
+      "anchor": [
+        12.326729,
+        45.446559
+      ],
+      "panel": "C",
+      "pixel": [
+        185,
+        330
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Long north–south warm strip is legible between adjacent roof runs. Retain its axis and independently locate both party-wall ends.",
+        "it": "Una lunga fascia calda nord–sud è leggibile tra coperture adiacenti. Mantenere l’asse e individuare separatamente entrambi i limiti in corrispondenza dei muri divisori."
+      }
+    },
+    {
+      "draw": 6,
+      "id": "osm-918676790-ed691f65146b1cde",
+      "anchor": [
+        12.321297,
+        45.444529
+      ],
+      "panel": "W",
+      "pixel": [
+        511,
+        643
+      ],
+      "modelWallTopM": 7.2,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Compact warm west portion against garden corroborates a mass. The southeast tail falls toward a dark margin. Check the attachment and wall return.",
+        "it": "Il settore occidentale, compatto e di tonalità calda, contro il giardino conferma la presenza di un volume. La coda a sud-est ricade verso un margine scuro. Verificare l’attacco e il risvolto del muro."
+      }
+    },
+    {
+      "draw": 7,
+      "id": "osm-8158546910-25947115b8edbbc4",
+      "anchor": [
+        12.325367,
+        45.442756
+      ],
+      "panel": "W",
+      "pixel": [
+        973,
+        916
+      ],
+      "modelWallTopM": 28,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Pale and warm surfaces converge near San Geremia. The angular proxy does not isolate a coherent roof. Register church, tower and adjoining wall independently.",
+        "it": "Superfici chiare e calde convergono presso San Geremia. La sagoma angolare di riferimento non isola un tetto coerente. Registrare separatamente chiesa, campanile e muro adiacente."
+      }
+    },
+    {
+      "draw": 8,
+      "id": "osm-19269730-07c2fb5ddf50c058",
+      "anchor": [
+        12.341348,
+        45.440595
+      ],
+      "panel": "E",
+      "pixel": [
+        772,
+        1249
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Tiny outline lies at a dark court and bright junction in a connected row. Hold its independent cap pending a ground or oblique control.",
+        "it": "Una sagoma molto piccola ricade fra una corte scura e un raccordo chiaro in una fila continua. Sospendere la copertura autonoma in attesa di un riscontro a terra o di una ripresa obliqua."
+      }
+    },
+    {
+      "draw": 9,
+      "id": "osm-23257520-6bf8eb569783a7a8",
+      "anchor": [
+        12.320024,
+        45.44571
+      ],
+      "panel": "W",
+      "pixel": [
+        366,
+        461
+      ],
+      "modelWallTopM": 11,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "The elongated outline crosses a warm end and a dark diagonal break beside the north-side lane or quay. Trace the adjoining masses before assigning a separate roof.",
+        "it": "La sagoma allungata attraversa un’estremità calda e un’interruzione obliqua scura presso la calle o la riva a nord. Tracciare i volumi adiacenti prima di assegnare un tetto autonomo."
+      }
+    },
+    {
+      "draw": 10,
+      "id": "osm-18047380-a074bb5714cbcc36",
+      "anchor": [
+        12.32359,
+        45.442874
+      ],
+      "panel": "W",
+      "pixel": [
+        771,
+        898
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Small warm mass along the diagonal canal has a distinct tonal edge in both views. Keep the broad mass, check the short returns against a ground line.",
+        "it": "Il piccolo volume di tonalità calda lungo il canale diagonale ha un bordo tonale distinto in entrambe le riprese. Mantenere il volume di massima e controllare i brevi risvolti sul perimetro a terra."
+      }
+    },
+    {
+      "draw": 11,
+      "id": "osm-19269730-5fab956bc7caaf5f",
+      "anchor": [
+        12.33906,
+        45.441499
+      ],
+      "panel": "E",
+      "pixel": [
+        510,
+        1110
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Three-sided warm mass along the narrow north–south passage wraps an open eastern court. Preserve the opening and record the pale upper arm separately.",
+        "it": "Un volume caldo su tre lati lungo lo stretto passaggio nord–sud circonda una corte aperta a est. Mantenere l’apertura e registrare separatamente il braccio superiore chiaro."
+      }
+    },
+    {
+      "draw": 12,
+      "id": "osm-23757980-14b5bc63c0ae0bf4",
+      "anchor": [
+        12.321866,
+        45.441633
+      ],
+      "panel": "W",
+      "pixel": [
+        575,
+        1089
+      ],
+      "modelWallTopM": 12,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Station-side narrow rectangle overlies a pale lip and dark ground or vegetation. Hold it as a standalone roof and locate the station and forecourt surfaces separately.",
+        "it": "Il rettangolo stretto presso la stazione si sovrappone a un bordo chiaro e a terreno scuro o vegetazione. Sospendere il tetto autonomo e individuare separatamente le superfici della stazione e del piazzale."
+      }
+    },
+    {
+      "draw": 13,
+      "id": "osm-19269730-485b6aa1e9b749d5",
+      "anchor": [
+        12.338036,
+        45.439255
+      ],
+      "panel": "E",
+      "pixel": [
+        393,
+        1456
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Warm canal-edge core is visible with a pale strip and a dark edge. Check where the core ends and the bright canal-side return starts.",
+        "it": "Il nucleo caldo sulla riva è leggibile tra una fascia chiara e un bordo scuro. Verificare dove finisce il nucleo e inizia il risvolto chiaro sul canale."
+      }
+    },
+    {
+      "draw": 14,
+      "id": "osm-19269730-d2d4cf8877bed01b",
+      "anchor": [
+        12.340876,
+        45.441879
+      ],
+      "panel": "E",
+      "pixel": [
+        718,
+        1051
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Compact light-warm mass between dark parallel separations is identifiable in both flights. Establish the wall line and actual roof section separately.",
+        "it": "Il piccolo volume chiaro di tonalità calda è riconoscibile fra due separazioni scure parallele in entrambe le riprese. Determinare separatamente il filo del muro e la sezione reale della copertura."
+      }
+    },
+    {
+      "draw": 15,
+      "id": "osm-19269730-9909606dfd8d670e",
+      "anchor": [
+        12.336652,
+        45.441589
+      ],
+      "panel": "E",
+      "pixel": [
+        234,
+        1096
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Long narrow strip follows a warm range but crosses two tones, including a pale east edge. Trace adjoining units before making a continuous roof.",
+        "it": "La lunga fascia stretta segue un corpo di tonalità calda ma attraversa due toni, fra cui un bordo chiaro a est. Tracciare le unità adiacenti prima di rappresentare un tetto continuo."
+      }
+    },
+    {
+      "draw": 16,
+      "id": "osm-22910980-ffa8723258388eff",
+      "anchor": [
+        12.322427,
+        45.44583
+      ],
+      "panel": "W",
+      "pixel": [
+        639,
+        442
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Tiny proxy sits at pale pixels in a mixed back-court patch west of the long tiled row. Require oblique or ground evidence for an independent volume.",
+        "it": "La sagoma molto piccola ricade su pixel chiari in una zona eterogenea di retrocorte a ovest della lunga fila coperta. Esigere una ripresa obliqua o un riscontro a terra per un volume autonomo."
+      }
+    },
+    {
+      "draw": 17,
+      "id": "osm-18041640-e2deef2b02c12d01",
+      "anchor": [
+        12.340432,
+        45.43951
+      ],
+      "panel": "E",
+      "pixel": [
+        667,
+        1417
+      ],
+      "modelWallTopM": 19,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Compact roof centre fits within a warm field broken by courts and lanes. Register the adjacent pale edge separately before interpreting it as cover.",
+        "it": "Il centro della copertura compatta corrisponde a una zona di tonalità calda interrotta da corti e calli. Registrare il bordo chiaro adiacente prima di interpretarlo come copertura."
+      }
+    },
+    {
+      "draw": 18,
+      "id": "osm-22910980-bc3a90138fc34c0b",
+      "anchor": [
+        12.322967,
+        45.445722
+      ],
+      "panel": "W",
+      "pixel": [
+        700,
+        459
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Tiny rectilinear proxy sits beside green court and partly over dark pixels. Hold a standalone roof, check whether this is a court structure.",
+        "it": "Una piccola sagoma rettilinea è accanto a una corte verde e in parte su pixel scuri. Sospendere un tetto autonomo e verificare se si tratta di una struttura della corte."
+      }
+    },
+    {
+      "draw": 19,
+      "id": "osm-22985720-c9517f54f6f213ba",
+      "anchor": [
+        12.323064,
+        45.445133
+      ],
+      "panel": "W",
+      "pixel": [
+        711,
+        550
+      ],
+      "modelWallTopM": 15,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Warm elongated roof runs away from the Cannaregio Canal quay between two dark seams. Preserve the quay gap and separate the roof from the pale ground frontage.",
+        "it": "Un tetto allungato di tonalità calda si allontana dalla fondamenta del canale di Cannaregio fra due separazioni scure. Mantenere lo spazio della riva e distinguere il tetto dalla fascia chiara a terra."
+      }
+    },
+    {
+      "draw": 20,
+      "id": "osm-19225260-464fdf9d12130778",
+      "anchor": [
+        12.328945,
+        45.446879
+      ],
+      "panel": "C",
+      "pixel": [
+        437,
+        280
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "The two long wings are visible around a darker interspace. A small southern island or return falls on pale mixed pixels. Trace each wing and keep the offshoot provisional.",
+        "it": "Si vedono due lunghe ali ai lati di uno spazio più scuro. A sud, un piccolo corpo isolato o risvolto ricade su pixel chiari eterogenei. Tracciare ciascuna ala e tenere provvisoria la diramazione."
+      }
+    },
+    {
+      "draw": 21,
+      "id": "osm-22910980-5036d292828f9990",
+      "anchor": [
+        12.323081,
+        45.445438
+      ],
+      "panel": "W",
+      "pixel": [
+        713,
+        503
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Irregular north–south composite crosses warm roofs, dark recesses and a green slit. Segment the observed units and retain the recesses.",
+        "it": "La sagoma composta, irregolare e orientata nord–sud attraversa tetti caldi, rientranze scure e una fessura verde. Suddividere le unità visibili e mantenere le rientranze."
+      }
+    },
+    {
+      "draw": 22,
+      "id": "osm-22910980-a0167adaeb249e24",
+      "anchor": [
+        12.322689,
+        45.447893
+      ],
+      "panel": "W",
+      "pixel": [
+        669,
+        124
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Angled outline intersects green and diffuse roof or ground at the north edge of a warm row. Hold the L-shaped cap pending a clearer dated view.",
+        "it": "La sagoma angolata interseca verde e pixel indistinti di tetto o terreno al margine settentrionale della fila calda. Sospendere la copertura a L in attesa di una vista datata più chiara."
+      }
+    },
+    {
+      "draw": 23,
+      "id": "osm-19225260-da7d9b09b0025fe2",
+      "anchor": [
+        12.332542,
+        45.445699
+      ],
+      "panel": "C",
+      "pixel": [
+        846,
+        462
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "The small quadrangle falls at a bright and dark junction between larger roofs. Locate the pass-through or small covering on a dated oblique before retaining it as a roof.",
+        "it": "Il piccolo quadrilatero ricade in un raccordo chiaro e scuro fra tetti più grandi. Individuare il passaggio o la piccola copertura in una ripresa obliqua datata prima di confermare un tetto."
+      }
+    },
+    {
+      "draw": 24,
+      "id": "osm-19269990-5d46da65154837df",
+      "anchor": [
+        12.339592,
+        45.441307
+      ],
+      "panel": "E",
+      "pixel": [
+        571,
+        1140
+      ],
+      "modelWallTopM": 11,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Long warm strip with a coherent linear top fits the local narrow run. Compare the two ends and retain the separation from #3.",
+        "it": "La lunga fascia calda dal profilo superiore lineare e coerente coincide con lo stretto corpo locale. Confrontare le due estremità e mantenere la separazione dal campione 3."
+      }
+    },
+    {
+      "draw": 25,
+      "id": "osm-8166372230-c423e991e92ed120",
+      "anchor": [
+        12.320242,
+        45.444707
+      ],
+      "panel": "W",
+      "pixel": [
+        391,
+        615
+      ],
+      "modelWallTopM": 10,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Small proxy falls on the dark corner where pale roofs or paving meet. Identify the ground or possible corner attachment before modeling.",
+        "it": "La piccola sagoma ricade sull’angolo scuro dove si incontrano tetti chiari o pavimentazioni. Identificare il suolo o l’eventuale struttura addossata all’angolo prima di modellare."
+      }
+    },
+    {
+      "draw": 26,
+      "id": "osm-22985720-7d91bc6738b9d6e6",
+      "anchor": [
+        12.322721,
+        45.445118
+      ],
+      "panel": "W",
+      "pixel": [
+        672,
+        552
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Small warm end at the quay is legible as part of a row. The pale margin leads directly to the canal-side pavement. Check the ground return before closing the roof.",
+        "it": "La piccola estremità di tonalità calda sulla riva è leggibile come parte di una fila. Il margine chiaro dà direttamente sulla pavimentazione della fondamenta. Controllare il risvolto a terra prima di chiudere il tetto."
+      }
+    },
+    {
+      "draw": 27,
+      "id": "osm-3435437080-9409321b67a85635",
+      "anchor": [
+        12.336559,
+        45.439421
+      ],
+      "panel": "E",
+      "pixel": [
+        224,
+        1430
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Narrow east–west strip crosses a dark or pale seam within dense warm roofs. Hold a separately pitched strip.",
+        "it": "La stretta fascia est–ovest attraversa una separazione scura o chiara fra tetti fitti di tonalità calda. Sospendere l’attribuzione di una falda autonoma alla fascia."
+      }
+    },
+    {
+      "draw": 28,
+      "id": "osm-18047380-ce03e30f580d37e3",
+      "anchor": [
+        12.321376,
+        45.441992
+      ],
+      "panel": "W",
+      "pixel": [
+        520,
+        1034
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Thin diagonal outline crosses green and dark pixels adjoining the station-side yard or garden. Hold the cap and recheck the 1996/98 edge against a dated ground plan.",
+        "it": "La sottile sagoma diagonale attraversa pixel verdi e scuri presso il piazzale o il giardino lato stazione. Sospendere la copertura e ricontrollare il margine 1996–1998 su una pianta datata a terra."
+      }
+    },
+    {
+      "draw": 29,
+      "id": "osm-2409196972-089fd60e37ea45e9",
+      "anchor": [
+        12.336346,
+        45.439701
+      ],
+      "panel": "E",
+      "pixel": [
+        199,
+        1387
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Warm parts follow the canal-parallel run with a bright middle and east end. Retain the range silhouette and subdivide at the bright breaks before assigning individual roofs.",
+        "it": "I settori di tonalità calda seguono il corpo parallelo al canale, con un tratto centrale e un’estremità orientale chiari. Mantenere il profilo d’insieme e suddividerlo presso le interruzioni chiare prima di attribuire i singoli tetti."
+      }
+    },
+    {
+      "draw": 30,
+      "id": "osm-1388002230-09b2cf16f9341447",
+      "anchor": [
+        12.3402,
+        45.438911
+      ],
+      "panel": "E",
+      "pixel": [
+        640,
+        1509
+      ],
+      "modelWallTopM": 7.2,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Small cool or pale patch sits beside a dark north–south passage. Hold its independent roof and identify which side of the passage the attachment belongs to.",
+        "it": "Piccola zona fredda o chiara accanto a un passaggio scuro nord–sud. Sospendere il tetto autonomo e individuare il lato del passaggio a cui appartiene l’annesso."
+      }
+    },
+    {
+      "draw": 31,
+      "id": "osm-22910980-6e36a6bc2b42e582",
+      "anchor": [
+        12.324345,
+        45.446192
+      ],
+      "panel": "W",
+      "pixel": [
+        857,
+        386
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Small outline crosses a pale roof or path and a vegetated court edge. Hold the individual cap pending a readable separation.",
+        "it": "La piccola sagoma attraversa un tetto chiaro o un sentiero e il bordo vegetato di una corte. Sospendere la copertura autonoma finché la separazione è leggibile."
+      }
+    },
+    {
+      "draw": 32,
+      "id": "osm-19269730-c0083b79eb36d9c1",
+      "anchor": [
+        12.332121,
+        45.442367
+      ],
+      "panel": "C",
+      "pixel": [
+        798,
+        976
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Compact warm angular roof sits at the turn in the dark passage. Preserve the passage and check the bright southeast margin separately.",
+        "it": "Il piccolo tetto angolare di tonalità calda si trova alla svolta del passaggio scuro. Preservare il passaggio e controllare separatamente il margine chiaro a sud-est."
+      }
+    },
+    {
+      "draw": 33,
+      "id": "osm-19269730-c2f7ca437c15276a",
+      "anchor": [
+        12.340834,
+        45.441181
+      ],
+      "panel": "E",
+      "pixel": [
+        713,
+        1159
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Outline spans a pale bar in the run and a dark northeast edge. Check whether the cap is continuous across the seam before tracing it.",
+        "it": "La sagoma attraversa una fascia chiara nella fila e un bordo scuro a nord-est. Verificare se la copertura è continua oltre la discontinuità prima di tracciarla."
+      }
+    },
+    {
+      "draw": 34,
+      "id": "osm-20804300-fa7f9de0f1f1e304",
+      "anchor": [
+        12.325826,
+        45.444049
+      ],
+      "panel": "W",
+      "pixel": [
+        1025,
+        717
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Irregular warm roofs and bright fittings ring a small dark court. Preserve the court and trace the branches rather than a joined cap.",
+        "it": "Tetti irregolari di tonalità calda ed elementi chiari circondano una piccola corte scura. Mantenere la corte e tracciare i singoli bracci prima di ipotizzare una copertura unitaria."
+      }
+    },
+    {
+      "draw": 35,
+      "id": "osm-19269730-9808c42b808b8fa7",
+      "anchor": [
+        12.334095,
+        45.444408
+      ],
+      "panel": "C",
+      "pixel": [
+        1023,
+        661
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Warm square at the canal bend is legible. The thin western tail crosses the water or quay margin on the overlay. Check the exact corner and hold the tail.",
+        "it": "Il quadrato di tonalità calda presso la curva del canale è leggibile. Nella sovrapposizione la sottile coda occidentale attraversa il margine dell’acqua o della riva. Verificare l’angolo esatto e sospendere la coda."
+      }
+    },
+    {
+      "draw": 36,
+      "id": "osm-20223010-18475ac6f038ced5",
+      "anchor": [
+        12.338206,
+        45.44377
+      ],
+      "panel": "E",
+      "pixel": [
+        412,
+        760
+      ],
+      "modelWallTopM": 15,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Long slim warm roof is legible between pale lanes or yards and near a dark east end. Retain the linear range and keep the end break.",
+        "it": "Si legge un tetto lungo e stretto di tonalità calda fra calli o corti chiare, presso un’estremità orientale scura. Mantenere il corpo lineare e l’interruzione terminale."
+      }
+    },
+    {
+      "draw": 37,
+      "id": "osm-19269730-9f28d05eeb109b5c",
+      "anchor": [
+        12.337593,
+        45.442551
+      ],
+      "panel": "E",
+      "pixel": [
+        342,
+        948
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Angled warm roof group corresponds beside vegetated space and a dark east passage. Check the stepped return before imposing a roof profile.",
+        "it": "Il gruppo angolare di tetti caldi corrisponde in prossimità di uno spazio vegetato e di un passaggio scuro a est. Verificare il risvolto a gradoni prima di attribuire un profilo di copertura."
+      }
+    },
+    {
+      "draw": 38,
+      "id": "osm-20901570-a5f69e05549990a9",
+      "anchor": [
+        12.321707,
+        45.444642
+      ],
+      "panel": "W",
+      "pixel": [
+        557,
+        625
+      ],
+      "modelWallTopM": 11,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Tiny warm southwest end is plausible. Long narrow extension overlays the break between ranges and clips across the scene. Require separate evidence for the extension. The draw anchor falls just outside the union of the tile cores. Check the selection point independently of the roof hold.",
+        "it": "La minuscola estremità sud-occidentale di tonalità calda è plausibile. La lunga e stretta estensione si sovrappone al varco fra i corpi e attraversa l’inquadratura. Cercare un riscontro separato per l’estensione. Il punto del campione cade appena fuori dall’unione delle parti interne ai tasselli. Verificare il punto di selezione indipendentemente dalla sospensione del tetto."
+      }
+    },
+    {
+      "draw": 39,
+      "id": "osm-19269730-e5203233394869ca",
+      "anchor": [
+        12.336799,
+        45.439259
+      ],
+      "panel": "E",
+      "pixel": [
+        251,
+        1455
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Small stepped proxy centres on the dark slot with tiled neighbors. Hold a separate roof and preserve the slot pending oblique evidence.",
+        "it": "La piccola sagoma a gradoni è centrata sulla fessura scura fra tetti adiacenti. Sospendere il tetto autonomo e mantenere la fessura in attesa di una ripresa obliqua."
+      }
+    },
+    {
+      "draw": 40,
+      "id": "osm-20901570-283c8df40f799544",
+      "anchor": [
+        12.326422,
+        45.443575
+      ],
+      "panel": "C",
+      "pixel": [
+        150,
+        790
+      ],
+      "modelWallTopM": 11,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Narrow outline crosses a warm or pale north portion and a dark south opening. Locate the court before closing the modeled range.",
+        "it": "La sagoma stretta attraversa un settore settentrionale caldo o chiaro e un’apertura scura a sud. Individuare la corte prima di chiudere il corpo modellato."
+      }
+    },
+    {
+      "draw": 41,
+      "id": "osm-1388412070-78c43714f9b6a6fa",
+      "anchor": [
+        12.329704,
+        45.444498
+      ],
+      "panel": "C",
+      "pixel": [
+        523,
+        647
+      ],
+      "modelWallTopM": 11,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Tiny triangular shape is inside a larger warm row beside a seam. Keep the larger row and hold the independent triangle.",
+        "it": "Una minuscola forma triangolare è interna a una più ampia fila di tonalità calda presso una discontinuità. Mantenere la fila e sospendere il triangolo come unità autonoma."
+      }
+    },
+    {
+      "draw": 42,
+      "id": "osm-19269990-02d5095da1e18b87",
+      "anchor": [
+        12.327893,
+        45.444316
+      ],
+      "panel": "C",
+      "pixel": [
+        317,
+        676
+      ],
+      "modelWallTopM": 11,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Small warm end adjoins the green courtyard. Position agrees at group scale. Check the party line and the court-side return.",
+        "it": "La piccola estremità di tonalità calda è adiacente alla corte verde. La posizione corrisponde alla scala del gruppo. Verificare il limite divisorio e il risvolto verso la corte."
+      }
+    },
+    {
+      "draw": 43,
+      "id": "osm-20901570-9920ef7f7ba15be8",
+      "anchor": [
+        12.321596,
+        45.444069
+      ],
+      "panel": "W",
+      "pixel": [
+        544,
+        714
+      ],
+      "modelWallTopM": 11,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Compact rectangular warm cap is separated from the next block by a dark edge. Check eaves and court-side return independently.",
+        "it": "Una piccola copertura rettangolare di tonalità calda è separata dal corpo successivo da un bordo scuro. Verificare indipendentemente gronde e risvolto verso la corte."
+      }
+    },
+    {
+      "draw": 44,
+      "id": "osm-19269730-c45eac276faac01b",
+      "anchor": [
+        12.340576,
+        45.440919
+      ],
+      "panel": "E",
+      "pixel": [
+        684,
+        1199
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Narrow stepped polygon coincides with pale and dark center of a row break. Hold an independent cover until the adjoining roofs are registered.",
+        "it": "Il poligono stretto a gradoni coincide con la zona chiara e scura al centro di un’interruzione nella fila. Sospendere una copertura autonoma finché non sono registrati i tetti adiacenti."
+      }
+    },
+    {
+      "draw": 45,
+      "id": "osm-19269730-ab12a937d18545d8",
+      "anchor": [
+        12.339804,
+        45.44278
+      ],
+      "panel": "E",
+      "pixel": [
+        595,
+        912
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "The compact warm rooftop is distinguishable beside a green recess and warm adjoining planes. Retain its broad mass and verify the end.",
+        "it": "Si distingue il piccolo tetto di tonalità calda accanto a una rientranza verde e a falde adiacenti di tonalità calda. Mantenere il volume di massima e verificare l’estremità."
+      }
+    },
+    {
+      "draw": 46,
+      "id": "osm-918676790-a68d4577e9231409",
+      "anchor": [
+        12.326136,
+        45.443866
+      ],
+      "panel": "C",
+      "pixel": [
+        117,
+        745
+      ],
+      "modelWallTopM": 7.2,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Short warm range and its dark parallel gap are legible. Record the range segment, with the pale south end held for ground confirmation.",
+        "it": "Si distinguono il breve corpo di tonalità calda e un varco scuro parallelo. Registrare il segmento e tenere in sospeso l’estremità chiara a sud fino al riscontro a terra."
+      }
+    },
+    {
+      "draw": 47,
+      "id": "osm-19269730-256e661b6ea044ac",
+      "anchor": [
+        12.335182,
+        45.440402
+      ],
+      "panel": "C",
+      "pixel": [
+        1147,
+        1279
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Broad warm canal-front block fits, with an irregular north cluster and dark recesses. Trace principal planes and check the canal overhang before locating wall corners.",
+        "it": "L’ampio blocco caldo sul canale corrisponde, con un insieme irregolare a nord e rientranze scure. Tracciare le falde principali e controllare lo sporto sul canale prima di individuare gli angoli dei muri."
+      }
+    },
+    {
+      "draw": 48,
+      "id": "osm-19225260-6761b7a9c40f129e",
+      "anchor": [
+        12.330965,
+        45.448014
+      ],
+      "panel": "C",
+      "pixel": [
+        667,
+        105
+      ],
+      "modelWallTopM": 5,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "At the northern waterfront the little outline meets green and dark pixels and a pale shoreline edge. Hold the independent volume and confirm the bank and dated use.",
+        "it": "Sulla riva settentrionale la piccola sagoma incontra pixel verdi e scuri e un margine chiaro di sponda. Sospendere il volume autonomo e verificare la riva e l’uso alla data."
+      }
+    },
+    {
+      "draw": 49,
+      "id": "osm-8158546910-279bbc2ac400d567",
+      "anchor": [
+        12.325251,
+        45.442617
+      ],
+      "panel": "W",
+      "pixel": [
+        960,
+        938
+      ],
+      "modelWallTopM": 28,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Angular component at San Geremia overlaps a small dark opening and adjacent warm and pale planes. Register it to the church and tower pieces before assigning a roof.",
+        "it": "Il componente angolare presso San Geremia si sovrappone a un piccolo varco scuro e a superfici adiacenti calde e chiare. Registrarlo rispetto alle parti di chiesa e campanile prima di attribuire un tetto."
+      }
+    },
+    {
+      "draw": 50,
+      "id": "osm-19269730-fc8d0a08642a3cab",
+      "anchor": [
+        12.335631,
+        45.440106
+      ],
+      "panel": "C",
+      "pixel": [
+        1198,
+        1325
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Island-like canal-end block corresponds broadly. Warm planes, pale border and roof interruptions need individual traces. Keep canal or landing pixels outside the cap.",
+        "it": "Il blocco quasi isolato al termine del canale corrisponde a grandi linee. Tracciare separatamente le falde calde, il bordo chiaro e le interruzioni del tetto. Escludere dalla copertura i pixel del canale o dell’approdo."
+      }
+    },
+    {
+      "draw": 51,
+      "id": "osm-22910980-3c374437c6c47dc0",
+      "anchor": [
+        12.319879,
+        45.445319
+      ],
+      "panel": "W",
+      "pixel": [
+        349,
+        521
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Angled narrow run matches portions of a warm or pale row along vegetation. Trace the elbow and isolate the light edge before drawing a continuous roof.",
+        "it": "Il corpo stretto ad angolo coincide in parte con una fila calda o chiara lungo la vegetazione. Tracciare il gomito e isolare il bordo chiaro prima di disegnare un tetto continuo."
+      }
+    },
+    {
+      "draw": 52,
+      "id": "osm-19269730-1e010f7dbfdb70d9",
+      "anchor": [
+        12.33724,
+        45.442651
+      ],
+      "panel": "E",
+      "pixel": [
+        302,
+        932
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Three-sided arrangement is plausible with a dark east opening and warm runs. Check the north and southeast attachments against the neighboring roofs.",
+        "it": "È plausibile una disposizione su tre lati con un varco scuro a est e corpi di tonalità calda. Verificare gli attacchi a nord e sud-est rispetto ai tetti adiacenti."
+      }
+    },
+    {
+      "draw": 53,
+      "id": "osm-19269990-965fadd73dde0890",
+      "anchor": [
+        12.341641,
+        45.44148
+      ],
+      "panel": "E",
+      "pixel": [
+        805,
+        1113
+      ],
+      "modelWallTopM": 11,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "The warm angular roof follows the outline between lane edges. Retain its broad turn and check the lower and outer edges before final geometry.",
+        "it": "Il tetto angolare di tonalità calda segue la sagoma fra i margini della calle. Mantenere la svolta di massima e controllare i bordi inferiore ed esterno prima di fissare la geometria."
+      }
+    },
+    {
+      "draw": 54,
+      "id": "osm-22910980-86d35b1fb161bb8c",
+      "anchor": [
+        12.325638,
+        45.447009
+      ],
+      "panel": "W",
+      "pixel": [
+        1004,
+        260
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Narrow bent roof by the canal tracks warm and bright surfaces. Hold the northern light patch and register each bend separately.",
+        "it": "Il tetto stretto e piegato presso il canale segue superfici calde e chiare. Sospendere la zona chiara settentrionale e registrare separatamente ogni svolta."
+      }
+    },
+    {
+      "draw": 55,
+      "id": "osm-1741865510-3e7b1bafeec1c5dd",
+      "anchor": [
+        12.32535,
+        45.446025
+      ],
+      "panel": "W",
+      "pixel": [
+        971,
+        412
+      ],
+      "modelWallTopM": 22,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Long warm canal-parallel range fits well and has a pale east segment. Keep the range and trace that end before assigning covering.",
+        "it": "Il lungo corpo di tonalità calda parallelo al canale corrisponde bene e presenta un settore chiaro a est. Mantenere il corpo e tracciare quell’estremità prima di attribuire il manto."
+      }
+    },
+    {
+      "draw": 56,
+      "id": "osm-20223010-473a50e5ae10757d",
+      "anchor": [
+        12.340122,
+        45.441113
+      ],
+      "panel": "E",
+      "pixel": [
+        632,
+        1169
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Short oblique strip spans a pale run and shoulder in dense roofs. Distinguish the actual roof from the lane or pale cover before accepting the cross-section.",
+        "it": "Una breve fascia obliqua attraversa un corpo chiaro e il suo margine fra tetti fitti. Distinguere il tetto effettivo dalla calle o dalla superficie chiara prima di accettarne la sezione."
+      }
+    },
+    {
+      "draw": 57,
+      "id": "osm-20901570-9907d057b3ac8c79",
+      "anchor": [
+        12.31786,
+        45.444028
+      ],
+      "panel": "W",
+      "pixel": [
+        120,
+        720
+      ],
+      "modelWallTopM": 11,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Square warm cap has a visible outline inside garden grounds. Keep the separate top and check the ground walls and context before carrying it across editions.",
+        "it": "La copertura quadrata di tonalità calda ha un contorno visibile all’interno del giardino. Mantenere il tetto separato e controllare i muri a terra e il contesto prima di estenderlo ad altre edizioni."
+      }
+    },
+    {
+      "draw": 58,
+      "id": "osm-19225260-f0e284079d78cb2e",
+      "anchor": [
+        12.334713,
+        45.446412
+      ],
+      "panel": "C",
+      "pixel": [
+        1093,
+        352
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Narrow outline follows the garden edge of a large roof, with pale pixels between warm tile and vegetation. Hold a separate lean-to until the return is located.",
+        "it": "La sagoma stretta segue il lato giardino di un grande tetto, con pixel chiari tra il tetto caldo e la vegetazione. Sospendere una tettoia autonoma finché non si individua il risvolto."
+      }
+    },
+    {
+      "draw": 59,
+      "id": "osm-23257520-45743b80c343bfbc",
+      "anchor": [
+        12.324263,
+        45.444642
+      ],
+      "panel": "W",
+      "pixel": [
+        848,
+        625
+      ],
+      "modelWallTopM": 11,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Projected cap crosses a small bright spot at a dark lane between warm rows. Preserve the break and verify any independent attachment.",
+        "it": "La copertura proposta attraversa una piccola macchia chiara in una calle scura fra file di tonalità calda. Mantenere l’interruzione e verificare eventuali annessi autonomi."
+      }
+    },
+    {
+      "draw": 60,
+      "id": "osm-20223010-4bf3ddb79200aafb",
+      "anchor": [
+        12.338909,
+        45.443279
+      ],
+      "panel": "E",
+      "pixel": [
+        493,
+        835
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Thin bar traverses a pale ridge or lane beside a wider roof and green courtyard. Trace its western attachment and confirm the eastern limit.",
+        "it": "Una fascia sottile attraversa un colmo chiaro o una calle presso un tetto più largo e una corte verde. Tracciarne l’attacco a ovest e confermare il limite orientale."
+      }
+    },
+    {
+      "draw": 61,
+      "id": "osm-19269730-074fa51309aa2601",
+      "anchor": [
+        12.342113,
+        45.441598
+      ],
+      "panel": "E",
+      "pixel": [
+        859,
+        1095
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Warm L-shaped canal-side roof follows the visible bend and the open space behind it. Keep the waterside and interior edges distinct.",
+        "it": "Il tetto a L di tonalità calda presso il canale segue la svolta visibile e lo spazio aperto retrostante. Tenere distinti i bordi verso l’acqua e verso l’interno."
+      }
+    },
+    {
+      "draw": 62,
+      "id": "osm-1388412070-49625600a485c05d",
+      "anchor": [
+        12.32783,
+        45.444579
+      ],
+      "panel": "C",
+      "pixel": [
+        310,
+        635
+      ],
+      "modelWallTopM": 11,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Angled warm roof components are legible, but bright junction and green southeast recess cut into the outline. Segment the roof and preserve the void.",
+        "it": "Si leggono parti angolari di tetto di tonalità calda. Un raccordo chiaro e una rientranza verde a sud-est incidono sulla sagoma. Suddividere il tetto e mantenere il vuoto."
+      }
+    },
+    {
+      "draw": 63,
+      "id": "osm-20223010-54c95ad7c42a1a44",
+      "anchor": [
+        12.3292,
+        45.4438
+      ],
+      "panel": "C",
+      "pixel": [
+        466,
+        755
+      ],
+      "modelWallTopM": 15,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Small four-sided outline sits on a diffuse warm or grey junction among roofs. Hold an independent cap and register the backs of the neighboring ranges.",
+        "it": "La piccola sagoma quadrangolare è su un raccordo indistinto, caldo o grigio, fra tetti. Sospendere una copertura autonoma e registrare il retro dei corpi adiacenti."
+      }
+    },
+    {
+      "draw": 64,
+      "id": "osm-19225260-221281b1dd3dbfc1",
+      "anchor": [
+        12.329029,
+        45.445739
+      ],
+      "panel": "C",
+      "pixel": [
+        447,
+        456
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Several warm north–south wings are visible with dark cuts between them. Retain individual runs as candidates and check crosspieces before joining the top.",
+        "it": "Si vedono diverse ali calde orientate nord–sud, separate da tagli scuri. Conservare i singoli corpi come ipotesi e verificare gli elementi trasversali prima di unire le coperture."
+      }
+    },
+    {
+      "draw": 65,
+      "id": "osm-918676790-b08d4c022c215cec",
+      "anchor": [
+        12.317945,
+        45.444143
+      ],
+      "panel": "W",
+      "pixel": [
+        130,
+        702
+      ],
+      "modelWallTopM": 7.2,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Long thin outline crosses pale and vegetated edges outside the square cap of #57. Seek evidence for a wall or path before retaining volume.",
+        "it": "La sagoma lunga e sottile interseca margini chiari e vegetati fuori dal tetto quadrato del campione 57. Cercare riscontri per un muro o un sentiero prima di mantenere un volume."
+      }
+    },
+    {
+      "draw": 66,
+      "id": "osm-23690900-657da2c452f1a440",
+      "anchor": [
+        12.327379,
+        45.445334
+      ],
+      "panel": "C",
+      "pixel": [
+        259,
+        519
+      ],
+      "modelWallTopM": 19,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Warm west portion is identifiable, while the east half reaches into the dark passage at the Ghetto cluster. Register its edge individually and keep the west-front photo tied to its own ID.",
+        "it": "La parte occidentale di tonalità calda è riconoscibile, mentre la metà orientale invade il passaggio scuro presso il complesso del Ghetto. Registrarne il margine separatamente e riferire la fotografia del fronte occidentale al suo ID."
+      }
+    },
+    {
+      "draw": 67,
+      "id": "osm-3321261780-74de14807ab37c47",
+      "anchor": [
+        12.335325,
+        45.443923
+      ],
+      "panel": "C",
+      "pixel": [
+        1163,
+        736
+      ],
+      "modelWallTopM": 7,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Thin proxy fronts the canal and follows a pale bankside strip alongside a larger warm roof. Hold separate mass pending ground-line evidence.",
+        "it": "La sagoma sottile fronteggia il canale e segue una fascia chiara di riva presso un tetto caldo più grande. Sospendere un volume autonomo in attesa di un riscontro sul filo a terra."
+      }
+    },
+    {
+      "draw": 68,
+      "id": "osm-18047380-ea8479cf5c3d5f85",
+      "anchor": [
+        12.326411,
+        45.444087
+      ],
+      "panel": "C",
+      "pixel": [
+        149,
+        711
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Warm narrow plane meets the pale east and southeast junction. Keep a route through the adjoining roofs open until the thin extension and ends are identified.",
+        "it": "La falda stretta di tonalità calda incontra il raccordo chiaro a est e sud-est. Mantenere aperto il passaggio tra le coperture adiacenti fino all’identificazione dell’estensione sottile e delle estremità."
+      }
+    },
+    {
+      "draw": 69,
+      "id": "osm-20223010-b14b06529a30fc87",
+      "anchor": [
+        12.338999,
+        45.443448
+      ],
+      "panel": "E",
+      "pixel": [
+        503,
+        809
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Long thin strip lies on a large warm roof field between dark north and green south spaces. Check evidence of a discrete ridge or wing before assigning a separate form.",
+        "it": "La lunga fascia sottile è su un’ampia superficie di tetti caldi fra uno spazio scuro a nord e uno verde a sud. Verificare la presenza di un colmo o di un’ala distinta prima di attribuire una forma autonoma."
+      }
+    },
+    {
+      "draw": 70,
+      "id": "osm-23757980-f48bc2dfc161f3d3",
+      "anchor": [
+        12.32523,
+        45.442378
+      ],
+      "panel": "W",
+      "pixel": [
+        957,
+        974
+      ],
+      "modelWallTopM": 12,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Warm rectangular range runs back from a pale Grand Canal edge. Retain broad roof alignment and ground the waterfront return separately.",
+        "it": "Il corpo rettangolare di tonalità calda si sviluppa verso l’interno dal margine chiaro sul Canal Grande. Mantenere l’allineamento di massima del tetto e verificare a terra, separatamente, il risvolto verso l’acqua."
+      }
+    },
+    {
+      "draw": 71,
+      "id": "osm-20223010-8f24d0ddfe4cf79b",
+      "anchor": [
+        12.339185,
+        45.441642
+      ],
+      "panel": "E",
+      "pixel": [
+        524,
+        1088
+      ],
+      "modelWallTopM": 15,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Small north–south part is visible within the larger warm group around the pale cross-lane. Hold its independent ends and verify the group join.",
+        "it": "Un piccolo settore nord–sud è visibile nel gruppo caldo più ampio presso la calle trasversale chiara. Sospendere i limiti autonomi alle estremità e verificare il raccordo con il gruppo."
+      }
+    },
+    {
+      "draw": 72,
+      "id": "osm-20901590-97514b370e50f94c",
+      "anchor": [
+        12.321946,
+        45.441328
+      ],
+      "panel": "W",
+      "pixel": [
+        584,
+        1136
+      ],
+      "modelWallTopM": 19,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Station-front proxy falls on a dark angular patch within the terminal and forecourt complex. Require a station drawing or oblique before treating it as a discrete pavilion.",
+        "it": "La sagoma davanti alla stazione cade su una zona angolare scura del complesso terminale e del piazzale. Cercare un disegno della stazione o una ripresa obliqua prima di trattarla come padiglione distinto."
+      }
+    },
+    {
+      "draw": 73,
+      "id": "osm-20901570-b25032a50b50a298",
+      "anchor": [
+        12.326538,
+        45.443597
+      ],
+      "panel": "C",
+      "pixel": [
+        163,
+        786
+      ],
+      "modelWallTopM": 11,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Compact warm centre at a narrowing is plausible. Overlapping fragment edges and pale corner prevent a separate roof closure without a return check.",
+        "it": "È plausibile un nucleo caldo compatto in corrispondenza di una strettoia. I margini sovrapposti dei frammenti e l’angolo chiaro impediscono di chiudere una copertura autonoma senza verificare il risvolto."
+      }
+    },
+    {
+      "draw": 74,
+      "id": "osm-22910980-66466dad2b7fc7d4",
+      "anchor": [
+        12.320209,
+        45.447507
+      ],
+      "panel": "W",
+      "pixel": [
+        387,
+        183
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "U-shaped warm range flanks a pronounced dark opening. Keep the open center and verify roof boundaries at both ends and at the west offshoot.",
+        "it": "Un corpo a U di tonalità calda fiancheggia un marcato varco scuro. Mantenere aperto il centro e verificare i limiti del tetto a entrambe le estremità e presso la diramazione occidentale."
+      }
+    },
+    {
+      "draw": 75,
+      "id": "osm-918676790-43f988531c6efa10",
+      "anchor": [
+        12.322059,
+        45.44094
+      ],
+      "panel": "W",
+      "pixel": [
+        597,
+        1196
+      ],
+      "modelWallTopM": 7.2,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Pale oblong projects from the Grand Canal bank in both aerials. Check its relation to boarding infrastructure. The separately indexed 2012 Ferrovia platform has a different ID. Hold a land-building roof and the exact 1997 pontoon setup.",
+        "it": "In entrambe le riprese sporge dalla riva del Canal Grande una forma oblunga chiara. Verificarne il rapporto con le strutture d’imbarco. L’approdo Ferrovia del 2012 è censito con un altro ID. Sospendere il tetto di un fabbricato a terra e la configurazione esatta del pontile nel 1997."
+      }
+    },
+    {
+      "draw": 76,
+      "id": "osm-19269730-b80d85c6a14f1c1c",
+      "anchor": [
+        12.340494,
+        45.438674
+      ],
+      "panel": "E",
+      "pixel": [
+        674,
+        1546
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Warm canal-side L follows the same broad bend in both flights. Preserve the northern recess and check the exact bank-side return.",
+        "it": "Il tetto a L di tonalità calda lungo il canale segue la stessa svolta di massima in entrambe le riprese. Mantenere la rientranza settentrionale e verificare il risvolto esatto verso la sponda."
+      }
+    },
+    {
+      "draw": 77,
+      "id": "osm-19269730-92cdf7c5a6605c60",
+      "anchor": [
+        12.332714,
+        45.444318
+      ],
+      "panel": "C",
+      "pixel": [
+        866,
+        675
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Angular warm roof wraps the dark inside corner on the canal. Keep the recess and register the pale quay strip separately.",
+        "it": "Il tetto angolare di tonalità calda avvolge l’angolo interno scuro sul canale. Mantenere la rientranza e registrare separatamente la fascia chiara della fondamenta."
+      }
+    },
+    {
+      "draw": 78,
+      "id": "osm-18047380-b7e9a87423c9c16b",
+      "anchor": [
+        12.319829,
+        45.442063
+      ],
+      "panel": "W",
+      "pixel": [
+        344,
+        1023
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Parallel A96 and C98 structures confirm the rail shed and track alignment at group scale. Separate each covered span from exposed tracks and platform strips, and hold the single 5 m envelope as a surveyed form.",
+        "it": "Le strutture parallele in A96 e C98 confermano a scala di gruppo l’allineamento della tettoia ferroviaria e dei binari. Separare ogni campata coperta dai binari scoperti e dalle fasce di banchina. Sospendere l’attribuzione dell’unico involucro di 5 m a una forma rilevata."
+      }
+    },
+    {
+      "draw": 79,
+      "id": "osm-4487048562-fc72749343f61681",
+      "anchor": [
+        12.33704,
+        45.439749
+      ],
+      "panel": "E",
+      "pixel": [
+        279,
+        1380
+      ],
+      "modelWallTopM": 19,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Long warm or light roof is coherent between darker gaps. Retain the linear run and check whether the pale end is roof or land.",
+        "it": "La lunga copertura di tonalità calda o chiara è coerente fra varchi più scuri. Mantenere il corpo lineare e verificare se l’estremità chiara è tetto o suolo."
+      }
+    },
+    {
+      "draw": 80,
+      "id": "osm-19269730-311f643ef416756c",
+      "anchor": [
+        12.327687,
+        45.444211
+      ],
+      "panel": "C",
+      "pixel": [
+        294,
+        692
+      ],
+      "modelWallTopM": 5,
+      "disposition": "P",
+      "observationAndCheck": {
+        "en": "Bent warm strip lies among tight dark seams. Check the north tip against the neighboring roof and leave the west gap open.",
+        "it": "Una fascia piegata di tonalità calda si trova fra strette separazioni scure. Controllare la punta settentrionale rispetto al tetto vicino e mantenere aperto il varco a ovest."
+      }
+    },
+    {
+      "draw": 81,
+      "id": "osm-18047380-5dc5d37965c458db",
+      "anchor": [
+        12.326608,
+        45.443987
+      ],
+      "panel": "C",
+      "pixel": [
+        171,
+        726
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Small long warm run lies between two dark breaks. Preserve the separations and verify the lower return and eaves.",
+        "it": "Un piccolo corpo allungato di tonalità calda si trova fra due interruzioni scure. Mantenere le separazioni e verificare il risvolto inferiore e le gronde."
+      }
+    },
+    {
+      "draw": 82,
+      "id": "osm-20901570-ce71b348096e833e",
+      "anchor": [
+        12.322343,
+        45.441474
+      ],
+      "panel": "W",
+      "pixel": [
+        629,
+        1114
+      ],
+      "modelWallTopM": 11,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Warm oblique cap backs onto a pale open or quay edge east of the terminal. Retain the roof-scale mass and identify the actual wall and place relationship.",
+        "it": "La copertura obliqua di tonalità calda è adiacente a uno spazio aperto chiaro o alla riva a est del terminale. Mantenere il volume a scala del tetto e individuare il muro effettivo e il rapporto con il luogo."
+      }
+    },
+    {
+      "draw": 83,
+      "id": "osm-19269990-2158cfb4ee15fd8f",
+      "anchor": [
+        12.336977,
+        45.440573
+      ],
+      "panel": "E",
+      "pixel": [
+        272,
+        1253
+      ],
+      "modelWallTopM": 11,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "The small square is inside a much larger warm roof field near a dark separation. Hold an independent cap pending evidence of a distinct unit.",
+        "it": "Il piccolo quadrato è interno a una distesa molto più ampia di tetti caldi, presso una separazione scura. Sospendere la copertura autonoma in attesa di riscontri su un’unità distinta."
+      }
+    },
+    {
+      "draw": 84,
+      "id": "osm-22985720-b10e8c230d817f8c",
+      "anchor": [
+        12.317699,
+        45.44499
+      ],
+      "panel": "W",
+      "pixel": [
+        102,
+        572
+      ],
+      "modelWallTopM": 15,
+      "disposition": "H",
+      "observationAndCheck": {
+        "en": "Short outline sits over a dark or green court margin with brighter neighbors. Hold the volume and verify the court boundary.",
+        "it": "La sagoma breve è sul margine scuro o verde di una corte presso elementi adiacenti più chiari. Sospendere il volume e verificare il confine della corte."
+      }
+    },
+    {
+      "draw": 85,
+      "id": "osm-22985720-10c9125157e4c8a3",
+      "anchor": [
+        12.321039,
+        45.445682
+      ],
+      "panel": "W",
+      "pixel": [
+        481,
+        465
+      ],
+      "modelWallTopM": 15,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Compact warm roof at the canal bend fits broadly, with a pale quay to its south. Retain the mass and avoid closing the dark canalside return by inference.",
+        "it": "Il piccolo tetto di tonalità calda presso la curva del canale corrisponde a grandi linee, con una riva chiara a sud. Mantenere il volume e lasciare aperto il risvolto scuro sul canale fino a verifica."
+      }
+    },
+    {
+      "draw": 86,
+      "id": "osm-19269730-1c789dc784a60408",
+      "anchor": [
+        12.333361,
+        45.441794
+      ],
+      "panel": "C",
+      "pixel": [
+        940,
+        1064
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Large inclined warm roof with a distinct light margin fits the broad pose. Check the north recess and southeast bright part independently.",
+        "it": "Un’ampia falda di tonalità calda con margine chiaro distinto corrisponde nell’orientamento generale. Verificare separatamente la rientranza nord e la parte chiara a sud-est."
+      }
+    },
+    {
+      "draw": 87,
+      "id": "osm-22910980-da9e31c5fab0043d",
+      "anchor": [
+        12.326931,
+        45.444544
+      ],
+      "panel": "C",
+      "pixel": [
+        208,
+        640
+      ],
+      "modelWallTopM": 5,
+      "disposition": "R",
+      "observationAndCheck": {
+        "en": "Small warm endpoint fits a long roof run behind the Ghetto approaches. Keep the dark side break and verify the party line before assigning individual materials.",
+        "it": "Una piccola estremità di tonalità calda corrisponde a una lunga copertura dietro gli accessi al Ghetto. Mantenere l’interruzione laterale scura e verificare il limite divisorio prima di attribuire materiali alle singole unità."
+      }
+    }
+  ],
+  "photographedControls": {
+    "ghettoNuovo": {
+      "wallId": "osm-22985720-c726e98f86a3f8f3",
+      "tile": "16/35011/23459",
+      "osmWay": 138841474,
+      "observationDate": "2014-05-22",
+      "wallFractionsFromSouth": [
+        0.53,
+        0.99
+      ],
+      "separateFromDraws": [
+        66,
+        87
+      ],
+      "observed2014Face": {
+        "openingPatternGrade": "B",
+        "title": {
+          "en": "Campo del Ghetto Nuovo, west apartments",
+          "it": "Campo del Ghetto Nuovo, appartamenti sul lato occidentale"
+        },
+        "note": {
+          "en": "Marc Ryckaert's R05 (4732 × 3235, EXIF 09:50:57) and R06 (4605 × 3243, EXIF 09:50:30) were both captured 22 May 2014. The two upper rows of four rectangular openings with pale surrounds are visible in combination, in the memorial-side portion of the warm wall. The approximate upper-wall search boxes in the full images are R05 x 2180–3300, y 1270–1980 and R06 x 2100–3350, y 910–1620. The tree masks part of the right-hand view. The change in frontage plane at left, the roof terrace silhouette and the memorial-side termination locate the subject. These are perspective images with no metric rectification, camera survey or verified per-window axes. The visible warm render-like field, dark shutters or openings and pale surround tone are observations from 2014. Whether the substrate is brick, whether the surrounds are stone, exact colours, restorations and the aperture dimensions are unresolved.",
+          "it": "Le fotografie R05 (4732 × 3235, EXIF 09:50:57) e R06 (4605 × 3243, EXIF 09:50:30) di Marc Ryckaert furono entrambe scattate il 22 maggio 2014. Insieme mostrano due ordini superiori di quattro aperture rettangolari con cornici chiare, nella parte della parete di tonalità calda rivolta verso il memoriale. Nelle immagini intere le aree approssimative da consultare sono R05 x 2180–3300, y 1270–1980 e R06 x 2100–3350, y 910–1620. L’albero copre parte della vista a destra. Il cambio di piano del fronte a sinistra, il profilo della terrazza e il limite verso il memoriale individuano il soggetto. Sono riprese prospettiche prive di rettifica metrica, rilievo della fotocamera o verifica degli assi delle singole finestre. La superficie calda simile a intonaco, gli scuri o le aperture scure e il tono chiaro delle cornici sono osservazioni del 2014. Restano incerti il supporto in laterizio, la pietra delle cornici, i colori esatti, i restauri e le dimensioni delle aperture."
+        },
+        "sources": [
+          {
+            "title": "R05, CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Campo_del_Ghetto_Nuovo_R05.jpg"
+          },
+          {
+            "title": "R06, CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Campo_del_Ghetto_Nuovo_R06.jpg"
+          }
+        ]
+      },
+      "september1997Limits": {
+        "grades": {
+          "approximateRoofRangePosition": "C",
+          "inferredPresenceThroughAerialBracket": "C",
+          "groundWallPerimeter": "D",
+          "measuredEaves": "D",
+          "exactRoof": "D",
+          "wallMaterials": "D",
+          "trim": "D",
+          "facadeOpenings": "D"
+        },
+        "title": {
+          "en": "Wall limits",
+          "it": "Limiti della parete"
+        },
+        "note": {
+          "en": "The protected ID is osm-22985720-c726e98f86a3f8f3, tile 16/35011/23459, OSM way 138841474. The east-facing campo edge of this west-side range runs from 12.326402664, 45.445401774 toward 12.326542139, 45.445537264. The selection is restricted to fractions 0.53–0.99 from its southern end, roughly 12.326476586, 45.445473583 to 12.326540744, 45.445535909 (about 8.6 m along the 18.6 m model edge). The 15 m wall top is schematic. The A96/C98 sample at 12.326477, 45.445475 (C 156, 497) shows the west-side roof range on both dates, with a nearby pale campo and shade or foliage. Both flight-index hits are 127160w / 127160. Retain the local range as approximate corroboration of position and bracketed presence. Hold the wall base, exact eaves and roof, wall materials, trims and openings for September 1997. The photos do support the observed 2014 opening pattern on the specified face.",
+          "it": "L’ID protetto è osm-22985720-c726e98f86a3f8f3, tassello 16/35011/23459, elemento OSM 138841474. Il margine rivolto a est verso il campo di questo corpo occidentale va da 12.326402664, 45.445401774 verso 12.326542139, 45.445537264. La selezione è limitata alle frazioni 0,53–0,99 dall’estremità meridionale, da circa 12.326476586, 45.445473583 a 12.326540744, 45.445535909 (circa 8,6 m sul lato di 18,6 m del modello). La sommità a 15 m è schematica. Il punto A96/C98 a 12.326477, 45.445475 (C 156, 497) mostra in entrambe le date il corpo di tetti occidentale, vicino al campo chiaro e a ombra o vegetazione. I due riscontri nell’indice di volo sono 127160w / 127160. Mantenere il corpo come riscontro approssimativo di posizione e presenza fra le due date. Per settembre 1997 tenere in sospeso il piede del muro, gronde e copertura esatte, materiali murari, modanature e aperture. Le foto documentano la disposizione delle aperture osservata nel 2014 sulla sola faccia indicata."
+        },
+        "sources": [
+          {
+            "title": "On-map wall limits",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/ghetto-nuovo-frontage.js"
+          },
+          {
+            "title": "Bilingual evidence card",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/review-reader.js#L398"
+          },
+          {
+            "title": "OSM way",
+            "url": "https://www.openstreetmap.org/way/138841474"
+          }
+        ]
+      },
+      "adjacentSurfaces": {
+        "title": {
+          "en": "Adjacent controls",
+          "it": "Controlli adiacenti"
+        },
+        "note": {
+          "en": "R05/R06 show the pale weathered range entering the left of the frame, the warmer field to the left of the treated upper openings, lower storeys, the tree, the low memorial wall and campo paving. R01/R02 show their relationships across the campo on the same date. Keep the southern part of the selected edge, lower wall, side and back faces, neighbouring range, memorial, roof and terrace outside the photographed opening treatment. Draw 66 sits on a separate roof group about 70 m east of the photographed wall. Row 87 is about 110 m south on the Ghetto approach. Neither receives the frontage treatment. The contemporary-looking paint and trim at the adjoining face are no proxy for September 1997.",
+          "it": "R05 e R06 mostrano a sinistra il corpo chiaro e alterato, il campo di tonalità più calda a sinistra delle aperture trattate, i piani inferiori, l’albero, il muretto del memoriale e la pavimentazione del campo. R01 e R02 mostrano i loro rapporti attraverso il campo alla stessa data. Escludere dal trattamento delle aperture la parte meridionale del lato selezionato, la parete inferiore, i fianchi e il retro, il corpo vicino, il memoriale, il tetto e la terrazza. Il campione 66 ricade su un gruppo di tetti distinto circa 70 m a est della parete fotografata. Il campione 87 è circa 110 m a sud, sull’accesso al Ghetto. Escludere entrambi dal trattamento del fronte. La tinteggiatura e le modanature di aspetto recente sul fronte adiacente non documentano settembre 1997."
+        },
+        "sources": [
+          {
+            "title": "R01",
+            "url": "https://commons.wikimedia.org/wiki/File:Campo_del_Ghetto_Nuovo_R01.jpg"
+          },
+          {
+            "title": "R02",
+            "url": "https://commons.wikimedia.org/wiki/File:Campo_del_Ghetto_Nuovo_R02.jpg"
+          },
+          {
+            "title": "Existing wall and roof selection checks",
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/e2e/ghetto-nuovo-frontage.spec.js"
+          }
+        ]
+      }
+    },
+    "scalzi": {
+      "title": {
+        "en": "Scalzi bridge and station-facing controls",
+        "it": "Controlli sul ponte degli Scalzi e verso la stazione"
+      },
+      "note": {
+        "en": "The photograph catalogued to 1934 places the old iron crossing on the station side of the stone successor. Its oblique view supports relative placement and the contrast between the flat lattice deck and the single stone arch. The 2017 photo documents the visible stone side, open balustrade and widened steps. Apply each photo to the depicted bridge elevation. The canal water, quays, ferry floats, station and church frontage are separate surfaces. The 1996/98 span matches the later alignment at plan scale. Neither aerial measures the soffit, stair risers or quays. The reference span of 40 m in Palaoro p. 130 is a published structural dimension with separate limits on rise, datum and model fit.",
+        "it": "La fotografia catalogata al 1934 colloca il vecchio ponte in ferro dal lato della stazione rispetto al successore in pietra. La vista obliqua documenta la posizione relativa e la differenza tra l’impalcato piano a traliccio e l’arco unico in pietra. La foto del 2017 documenta il fianco visibile in pietra, la balaustra traforata e i gradini allargati. Applicare ciascuna foto solo al prospetto del ponte raffigurato. L’acqua del canale, le fondamenta, i pontili galleggianti, la stazione e il fronte della chiesa sono superfici distinte. La campata del 1996–1998 coincide alla scala planimetrica con l’allineamento del ponte più recente. Le riprese aeree lasciano senza misura intradosso, alzate e banchine. La luce di 40 m a p. 130 di Palaoro è una dimensione strutturale pubblicata, con limiti distinti per monta, riferimento altimetrico e adattamento al modello."
+      },
+      "sources": [
+        {
+          "title": "1934 dual-span view",
+          "url": "https://commons.wikimedia.org/wiki/File:Scalzi_1934.jpg"
+        },
+        {
+          "title": "2017 stone-bridge view",
+          "url": "https://commons.wikimedia.org/wiki/File:Ponte_degli_Scalzi_Venezia_07_2017_4297.jpg"
+        },
+        {
+          "title": "Palaoro, p. 130",
+          "url": "https://hdl.handle.net/11572/367845"
+        },
+        {
+          "title": "Atlas alignment and sections",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/landmark-scalzi.js"
+        }
+      ]
+    },
+    "stationAndSanGeremia": {
+      "title": {
+        "en": "Station and San Geremia controls",
+        "it": "Controlli su stazione e San Geremia"
+      },
+      "note": {
+        "en": "Bonaldi's 1861 monochrome view records the old church's visible canal face before its demolition. Bertoja's 7 November 1866 photograph records seven broad round-headed openings on the first passenger frontage behind the boats. Singley's stereograph carries an 1896 copyright, with its capture day unresolved, and shows the flat arcade, raised ends and steps by the Scalzi church. The front, the adjoining church and the rail sheds represent separate subjects. No colour, historic masonry recipe or 1997 wall attribution follows from these monochrome views. Positions from the older plans are approximate. Apply the photographed arcade only to its historical station phase. Near San Geremia, keep #7 and #49 out of the bridge wall and roof treatments and register the church and tower components against a separate period plan.",
+        "it": "La ripresa monocromatica di Bonaldi del 1861 documenta il fronte visibile sul canale della vecchia chiesa prima della demolizione. La fotografia di Bertoja del 7 novembre 1866 mostra sette ampie aperture a tutto sesto sul primo fronte passeggeri dietro le barche. La stereografia di Singley reca il copyright 1896, mentre la data di scatto resta incerta, e mostra il portico dal profilo piatto, le estremità rialzate e i gradini presso la chiesa degli Scalzi. Fronte, chiesa adiacente e tettoie ferroviarie sono soggetti distinti. Queste vedute monocromatiche non permettono di attribuire colore, composizione storica della muratura o caratteristiche dei muri nel 1997. Le posizioni sulle piante più antiche sono approssimative. Applicare l’arcata fotografata solo alla fase storica della stazione corrispondente. Presso San Geremia, escludere i campioni 7 e 49 dai trattamenti murari e di copertura del ponte e registrare chiesa e campanile su una pianta d’epoca distinta."
+      },
+      "sources": [
+        {
+          "title": "Bonaldi",
+          "url": "https://commons.wikimedia.org/wiki/File:Chiesa_Santa_Lucia_Venezia_foto_Bonaldi_1861.jpg"
+        },
+        {
+          "title": "Bertoja",
+          "url": "https://commons.wikimedia.org/wiki/File:Pietro_Bertoja_-_L%27arrivo_di_Vittorio_Emanuele_II_a_Venezia_il_7_novembre_1866.jpg"
+        },
+        {
+          "title": "Singley, LOC 2020684170",
+          "url": "https://www.loc.gov/pictures/item/2020684170/"
+        },
+        {
+          "title": "Station source comparisons",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/santa-lucia-frontage-evidence.js"
+        },
+        {
+          "title": "San Geremia and the old church",
+          "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia"
+        }
+      ]
+    }
+  },
+  "mandatoryContext": {
+    "limits": {
+      "en": "Mandatory IDs have no coordinates in the frozen array. For physical locators the anchors below come from the pinned place register or the district traces. Event rows inherit the subject locator as orientation. Exact event-time positions and associated building components can differ. Roof height, wall footprint, finish, trim and openings are held where the further evidence specified below is missing. Crossings and street or rail routes also have inapplicable building-roof and façade fields. The dates of construction, alterations and depictions are separate from September surface condition.",
+      "it": "L’elenco fissato degli ID obbligatori è privo di coordinate. Per i luoghi fisici i punti sotto provengono dal registro dei luoghi fissato o dai tracciati del distretto. Per gli eventi si usa come orientamento il luogo del soggetto. Posizioni esatte al momento dell’evento e parti edilizie associate possono variare. Altezza della copertura, perimetro murario, finitura, modanature e aperture restano in sospeso dove mancano i riscontri indicati sotto. I campi di copertura e facciata edilizia sono inapplicabili a ponti, strade e ferrovia. Distinguere le date di costruzione, modifica e raffigurazione dallo stato delle superfici nel settembre 1997."
+    },
+    "sources": [
+      {
+        "title": "Place register",
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/places.json"
+      },
+      {
+        "title": "Landmark events",
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/evidence-landmarks.js"
+      },
+      {
+        "title": "Revision events",
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/evidence-revisions.js"
+      },
+      {
+        "title": "District traces",
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/district-work/cannaregio.json"
+      }
+    ],
+    "locators": {
+      "guglie": {
+        "title": {
+          "en": "Guglie bridge",
+          "it": "Ponte delle Guglie"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.32546,
+              45.44363
+            ],
+            "panel": "W",
+            "pixel": [
+              984,
+              781
+            ]
+          }
+        ],
+        "aerialObservation": {
+          "en": "Pale crossing and both landings interrupt the water. Evidence for placement at crossing scale.",
+          "it": "L’attraversamento chiaro e i due approdi interrompono l’acqua, documentandone la posizione alla scala del ponte."
+        }
+      },
+      "scalzi": {
+        "title": {
+          "en": "Scalzi bridge",
+          "it": "Ponte degli Scalzi"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.32273,
+              45.441146
+            ],
+            "panel": "W",
+            "pixel": [
+              673,
+              1164
+            ]
+          }
+        ],
+        "aerialObservation": {
+          "en": "One bridge in both comparisons. The light deck band joins both quays.",
+          "it": "Un ponte in entrambe le riprese. La fascia chiara dell’impalcato collega le due rive."
+        }
+      },
+      "neville": {
+        "title": {
+          "en": "Neville's earlier bridge",
+          "it": "Ponte precedente di Neville"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.322565,
+              45.441077
+            ],
+            "panel": "W",
+            "pixel": [
+              655,
+              1175
+            ]
+          }
+        ],
+        "aerialObservation": {
+          "en": "Model centre inferred about 15 m toward the station from the stone successor. The 1934 photograph is the earlier alignment control.",
+          "it": "Centro del modello inferito circa 15 m verso la stazione rispetto al ponte in pietra. La foto del 1934 controlla l’allineamento precedente."
+        }
+      },
+      "san-leonardo": {
+        "title": {
+          "en": "San Leonardo corridor",
+          "it": "Tracciato di San Leonardo"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.326,
+              45.44365
+            ],
+            "panel": "C",
+            "pixel": [
+              102,
+              778
+            ]
+          },
+          {
+            "anchor": [
+              12.326963,
+              45.443895
+            ],
+            "panel": "C",
+            "pixel": [
+              211,
+              740
+            ],
+            "origin": {
+              "en": "District trace bounds centre",
+              "it": "Centro dei limiti del tracciato del distretto"
+            }
+          }
+        ],
+        "aerialObservation": {
+          "en": "Both show the land corridor continuing from Guglie. Roof fringes and changes in surface tone obscure exact lines against the rows.",
+          "it": "Entrambe le riprese mostrano la prosecuzione del percorso a terra dalle Guglie. Margini dei tetti e variazioni di tono nascondono i confini esatti contro gli edifici."
+        }
+      },
+      "rail": {
+        "title": {
+          "en": "Rail approach",
+          "it": "Accesso ferroviario"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.3174,
+              45.443
+            ],
+            "panel": "W",
+            "pixel": [
+              68,
+              878
+            ],
+            "origin": {
+              "en": "Flight index query",
+              "it": "Interrogazione dell’indice di volo"
+            }
+          },
+          {
+            "anchor": [
+              12.314468,
+              45.44471
+            ],
+            "panel": "rail",
+            "pixel": [
+              217,
+              238
+            ],
+            "origin": {
+              "en": "Earlier landfall trace bounds centre",
+              "it": "Centro dei limiti del tracciato dello storico approdo ferroviario"
+            }
+          }
+        ],
+        "aerialObservation": {
+          "en": "Parallel rail and road approaches, divergence and spreading tracks are visible. The two crosshairs are locator points. Individual spans or original fabric are unresolved.",
+          "it": "Si vedono gli accessi paralleli di ferrovia e strada, la loro divergenza e il ventaglio dei binari. I due punti servono da riferimento. Restano ignoti i limiti delle singole campate e la struttura originaria."
+        }
+      },
+      "terminal": {
+        "title": {
+          "en": "Santa Lucia modern terminal",
+          "it": "Terminale moderno di Santa Lucia"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.32103,
+              45.44108
+            ],
+            "panel": "W",
+            "pixel": [
+              480,
+              1175
+            ]
+          }
+        ],
+        "aerialObservation": {
+          "en": "Both show the passenger front at the station complex. The rail-shed body at #78 is inland of it.",
+          "it": "Entrambe le riprese mostrano il fronte passeggeri nel complesso della stazione. Il corpo delle tettoie del campione 78 è più interno."
+        }
+      },
+      "church": {
+        "title": {
+          "en": "Former Santa Lucia church",
+          "it": "Ex chiesa di Santa Lucia"
+        },
+        "points": [
+          {
+            "anchor": [
+              12.321102,
+              45.44061
+            ],
+            "panel": "W",
+            "pixel": [
+              488,
+              1247
+            ],
+            "origin": {
+              "en": "EPFL/Austrian comparison bounds centre",
+              "it": "Centro dei limiti nel confronto EPFL e catasto austriaco"
+            }
+          }
+        ],
+        "aerialObservation": {
+          "en": "Historical locator with approximate geometry. The near-date aerials show the redeveloped station and waterfront.",
+          "it": "Riferimento storico con geometria approssimativa. Le riprese vicine alla data mostrano la stazione e la riva trasformate."
+        }
+      }
+    },
+    "railComparison": {
+      "en": "The flight indexes at the approach point return A96 127160w and C98 127160. Frame-level provenance at the historical landfall is open. The rail crop follows the same pixel convention as the main panels.",
+      "it": "Al punto dell’accesso gli indici di volo restituiscono A96 127160w e C98 127160. Resta aperta la provenienza dei fotogrammi presso l’approdo storico. Il riquadro ferroviario usa la stessa convenzione dei pixel dei riquadri principali."
+    }
+  },
+  "mandatory": [
+    {
+      "id": "guglie-stone-replacement",
+      "category": "event",
+      "locator": "guglie",
+      "disposition": {
+        "en": "1580 works event. Tassini's historical account dates the stone rebuilding and records later restorations. Sayer's 1750 published view shows the masonry arch before the pinnacles.",
+        "it": "Lavori del 1580. La cronaca di Tassini data la ricostruzione in muratura e registra restauri successivi. La veduta pubblicata da Sayer nel 1750 mostra l’arco in muratura prima delle guglie."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Use Guglie site, masonry crossing phase and earlier timber predecessor in chronology. Hold 1580 landings, section, rise and any transfer of the existing geometry to 1580.",
+        "it": "Usare nella cronologia il sito delle Guglie, la fase in muratura e il precedente ponte ligneo. Tenere in sospeso gli approdi, la sezione e la monta del 1580 e qualsiasi trasferimento della geometria attuale a quell’anno."
+      },
+      "materialTrimAndOpenings": {
+        "en": "Stone and brick are supported for the construction family. The 1750 visible face controls that phase. Exact 1580 facing, carving and arch fabric sequence are open.",
+        "it": "Pietra e laterizio sono documentati per questa tipologia costruttiva. Il fronte visibile nel 1750 documenta la fase corrispondente. Restano aperti il paramento, le decorazioni scolpite e la sequenza costruttiva esatti del 1580."
+      },
+      "sources": [
+        {
+          "title": "Tassini",
+          "url": "https://www.conoscerevenezia.it/?p=37190"
+        },
+        {
+          "title": "Rijksmuseum RP-P-1932-467",
+          "url": "https://www.rijksmuseum.nl/en/collection/RP-P-1932-467"
+        }
+      ]
+    },
+    {
+      "id": "lagoon-railway-bridge",
+      "category": "event",
+      "locator": "rail",
+      "disposition": {
+        "en": "1846 opening event. Basso's 1846 ode documents opening. Combatti shows the rail link and early urban landfall. A96/C98 corroborate continued rail access at the later date.",
+        "it": "Inaugurazione del 1846. L’ode di Basso del 1846 documenta l’apertura. Combatti mostra il collegamento ferroviario e il primo approdo urbano. A96 e C98 confermano la continuità dell’accesso ferroviario alla loro data."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Keep the older event with the railway alignment. Keep rail and road causeways distinct in the 1997 approach. Hold exact early and late pier, abutment and deck limits, levels and cross-sections.",
+        "it": "Associare l’evento storico al tracciato ferroviario. Distinguere gli accessi ferroviario e stradale nel 1997. Tenere in sospeso i limiti esatti, le quote e le sezioni di pile, spalle e impalcati antichi e successivi."
+      },
+      "materialTrimAndOpenings": {
+        "en": "The contemporary ode and plan supply no element-level finish, trim or opening schedule. Secure bridge records before transferring historic masonry to the 1997 arrangement.",
+        "it": "L’ode e la pianta coeve non danno dettagli di finitura, modanature o aperture per ciascun elemento. Acquisire i documenti del ponte prima di trasferire la muratura storica all’assetto del 1997."
+      },
+      "sources": [
+        {
+          "title": "Basso, 1846",
+          "url": "https://archive.org/details/bub_gb_zz3e2wlZxi0C"
+        },
+        {
+          "title": "Combatti, sheet I",
+          "url": "https://gallica.bnf.fr/ark:/12148/btv1b53075148q/f1"
+        },
+        {
+          "title": "Railway chronology",
+          "url": "https://www.ferrovie.it/portale/leggi.php?id=4527"
+        }
+      ]
+    },
+    {
+      "id": "leonardo-fill",
+      "category": "event",
+      "locator": "san-leonardo",
+      "disposition": {
+        "en": "1818 fill event. Ughi shows the open rio. The local history dates the fill to 1818. The Austrian cadastral sheet VIII depicts the successor street.",
+        "it": "Interramento del 1818. Ughi mostra il rio aperto. La storia locale data l’interramento al 1818. Il foglio VIII del catasto austriaco rappresenta la strada successiva."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Use its route as a phase boundary. Exact fill volume, old bank or stair extents and later elevations remain open.",
+        "it": "Usare il tracciato come limite di fase. Restano da verificare il volume esatto di interro, l’estensione delle rive o scale antiche e le quote successive."
+      },
+      "materialTrimAndOpenings": {
+        "en": "The event does not assign paving material or the adjacent house surfaces. Hold trim and openings, and retain the separate street record.",
+        "it": "L’evento non documenta il materiale della pavimentazione né le superfici delle case adiacenti. Tenere in sospeso modanature e aperture e conservare la scheda distinta della strada."
+      },
+      "sources": [
+        {
+          "title": "Ughi",
+          "url": "https://www.loc.gov/item/2006629148/"
+        },
+        {
+          "title": "Local history",
+          "url": "https://www.conoscerevenezia.it/?p=37830"
+        },
+        {
+          "title": "Cadastral sheet evidence",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md"
+        }
+      ]
+    },
+    {
+      "id": "ponte-degli-scalzi",
+      "category": "crossing",
+      "locator": "scalzi",
+      "disposition": {
+        "en": "One standing stone bridge. Miozzi's bridge opened 28 October 1934 and appears at this crossing in A96 and C98.",
+        "it": "Un ponte in pietra ancora esistente. Il ponte di Miozzi fu inaugurato il 28 ottobre 1934 e compare nello stesso attraversamento in A96 e C98."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Retain one stone arch and broad landings. The 40 m published span applies to the arch. Hold exact 1997 bank interfaces, crown, soffit, stair section, heights and datum.",
+        "it": "Conservare un arco in pietra e gli ampi approdi. La luce pubblicata di 40 m si riferisce all’arco. Tenere in sospeso i raccordi esatti con le rive nel 1997, la chiave, l’intradosso, la sezione dei gradini, le altezze e il riferimento altimetrico."
+      },
+      "materialTrimAndOpenings": {
+        "en": "Istrian stone is documented. The balustrade apertures, masonry joints and flared steps are visible in the 2017 view. Hold September repair finish, individual joints and trim dimensions.",
+        "it": "La pietra d’Istria è documentata. Nella veduta del 2017 si vedono i vuoti della balaustra, i giunti di muratura e i gradini allargati. Tenere in sospeso le finiture dei ripristini a settembre, i singoli giunti e le dimensioni delle modanature."
+      },
+      "sources": [
+        {
+          "title": "Bridge history",
+          "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"
+        },
+        {
+          "title": "Palaoro",
+          "url": "https://hdl.handle.net/11572/367845"
+        },
+        {
+          "title": "2017 photo",
+          "url": "https://commons.wikimedia.org/wiki/File:Ponte_degli_Scalzi_Venezia_07_2017_4297.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ponte-degli-scalzi-1858",
+      "category": "event",
+      "locator": "neville",
+      "disposition": {
+        "en": "Neville crossing event. The 1858 opening establishes the earlier railway crossing. The 1934 photograph shows its position relative to the new arch.",
+        "it": "Evento dell’attraversamento di Neville. L’inaugurazione del 1858 attesta il precedente ponte presso la ferrovia. La fotografia del 1934 mostra la sua posizione rispetto al nuovo arco."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Use the old site for chronology and the preceding editions. The standard about 15 m offset is an estimate from the two-span depiction. Hold old landings, support depth, deck level and stair dimensions. Omit its earlier deck in 1997.",
+        "it": "Usare il sito antico per la cronologia e le edizioni precedenti. Lo scarto di circa 15 m è una stima tratta dalla veduta dei due ponti. Tenere in sospeso gli approdi antichi, la profondità dei sostegni, la quota dell’impalcato e le dimensioni delle scale. Omettere il vecchio impalcato nel 1997."
+      },
+      "materialTrimAndOpenings": {
+        "en": "The old photo shows a straight lattice-sided metal span, masonry supports and stairs. Exposure date, coating and material details remain open.",
+        "it": "La vecchia foto mostra una campata metallica rettilinea con parapetti a traliccio, sostegni in muratura e scale. Restano incerti la data di scatto, il rivestimento e i dettagli dei materiali."
+      },
+      "sources": [
+        {
+          "title": "Old span, exposure date unresolved",
+          "url": "https://commons.wikimedia.org/wiki/File:Scalzi_Neville_1858.jpg"
+        },
+        {
+          "title": "1934 photograph",
+          "url": "https://commons.wikimedia.org/wiki/File:Scalzi_1934.jpg"
+        },
+        {
+          "title": "Bridge history",
+          "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"
+        }
+      ]
+    },
+    {
+      "id": "ponte-degli-scalzi-1934",
+      "category": "event",
+      "locator": "scalzi",
+      "disposition": {
+        "en": "Replacement opening event. The photograph shows both forms in 1934. The opening is dated 28 October.",
+        "it": "Inaugurazione del nuovo ponte. La fotografia mostra i due ponti nel 1934. L’apertura è datata 28 ottobre."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Retain the station-side relationship as a relative observation. One successor span represents 1997. Seek the executed drawing for rise, bank levels and abutment geometry.",
+        "it": "Conservare come osservazione relativa la posizione verso la stazione. Per il 1997 rappresentare una sola campata del ponte successivo. Cercare il disegno esecutivo per la monta, le quote di riva e la geometria delle spalle."
+      },
+      "materialTrimAndOpenings": {
+        "en": "Istrian stone pertains to the stone successor. Exact finish at opening, altered balusters and 1997 repairs remain open.",
+        "it": "La pietra d’Istria riguarda il ponte successivo. Restano da verificare la finitura esatta all’inaugurazione, le modifiche ai balaustri e i ripristini del 1997."
+      },
+      "sources": [
+        {
+          "title": "1934 photograph",
+          "url": "https://commons.wikimedia.org/wiki/File:Scalzi_1934.jpg"
+        },
+        {
+          "title": "Bridge history",
+          "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"
+        }
+      ]
+    },
+    {
+      "id": "ponte-delle-guglie",
+      "category": "crossing",
+      "locator": "guglie",
+      "disposition": {
+        "en": "One standing masonry crossing. A96/C98 corroborate the crossing after the 1987 intervention.",
+        "it": "Un attraversamento in muratura ancora esistente. A96 e C98 confermano l’attraversamento dopo l’intervento del 1987."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Retain an open deck over one arch, with two landings at approximate scale. Keep facade/roof geometry for the adjacent rows separate. Obtain the measured span and deck, crown and ramp profile for exact modeling.",
+        "it": "Conservare il passaggio scoperto sopra un solo arco e due approdi a scala approssimativa. Tenere distinte facciate e coperture degli edifici adiacenti. Acquisire la luce misurata e il profilo di impalcato, chiave e rampe per la modellazione esatta."
+      },
+      "materialTrimAndOpenings": {
+        "en": "Tassini's cited account records brick and stone construction, Istrian stone bands and arms. Four pinnacles belong to the later bridge. Hold exact 1997 repairs, paving, material surfaces and carved trim.",
+        "it": "La cronaca citata di Tassini documenta la costruzione in pietra e laterizio, le fasce in pietra d’Istria e gli stemmi. Le quattro guglie appartengono alla fase successiva. Tenere in sospeso i ripristini esatti, la pavimentazione, le superfici e gli elementi scolpiti nel 1997."
+      },
+      "sources": [
+        {
+          "title": "Bridge history and materials",
+          "url": "https://www.conoscerevenezia.it/?p=37190"
+        },
+        {
+          "title": "Structural survey lead",
+          "url": "https://air.iuav.it/handle/11578/281093"
+        }
+      ]
+    },
+    {
+      "id": "ponte-delle-guglie-1823",
+      "category": "event",
+      "locator": "guglie",
+      "disposition": {
+        "en": "Pinnacle addition event. The local tourism account dates the restoration and addition of the pinnacles to 1823.",
+        "it": "Aggiunta delle guglie. La scheda turistica locale data il restauro e l’aggiunta al 1823."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Use the standing bridge locator. The four approach markers belong to the later silhouette. Exact historical positions, finial heights and sections remain open.",
+        "it": "Usare il punto di riferimento del ponte esistente. I quattro elementi presso gli accessi appartengono al profilo più tardo. Restano aperte le posizioni storiche esatte, le quote dei coronamenti e le sezioni."
+      },
+      "materialTrimAndOpenings": {
+        "en": "Stone pinnacles are described. Exact mouldings, beds, repairs and surface condition in 1997 require finer evidence.",
+        "it": "Le fonti descrivono guglie in pietra. Modanature precise, letti di posa, ripristini e stato delle superfici nel 1997 richiedono riscontri più dettagliati."
+      },
+      "sources": [
+        {
+          "title": "Venice Tourism chronology",
+          "url": "https://www.venice-tourism.com/en/places/cannaregio-district/guglie-bridge"
+        },
+        {
+          "title": "1750 earlier view",
+          "url": "https://www.rijksmuseum.nl/en/collection/RP-P-1932-467"
+        }
+      ]
+    },
+    {
+      "id": "ponte-delle-guglie-1987",
+      "category": "event",
+      "locator": "guglie",
+      "disposition": {
+        "en": "Access intervention event. Tatano's profile, carried in the atlas, identifies two opposite ramps with assisted steps.",
+        "it": "Intervento di accessibilità. Il profilo di Tatano, ripreso nell’atlante, identifica due rampe contrapposte con gradini agevolati."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Carry the existence of the adaptation into 1997. The aerials corroborate the route at crossing scale. Exact step and ramp edges, heights and gradient await the works record.",
+        "it": "Riportare al 1997 la presenza dell’adattamento. Le riprese aeree confermano il percorso alla scala dell’attraversamento. Per margini di rampe e gradini, quote e pendenza esatti, reperire il fascicolo dei lavori."
+      },
+      "materialTrimAndOpenings": {
+        "en": "Ramp finish and connections to earlier stonework need an as-built schedule. The IUAV handle returned HTTP 403 during the direct check.",
+        "it": "Per la finitura delle rampe e i raccordi con la pietra storica serve la documentazione di quanto realizzato. Il riferimento IUAV ha restituito HTTP 403 durante il controllo diretto."
+      },
+      "sources": [
+        {
+          "title": "Tatano, chap. 10",
+          "url": "https://hdl.handle.net/11578/274793"
+        },
+        {
+          "title": "Atlas source description",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/src/evidence-landmarks.js#L128"
+        }
+      ]
+    },
+    {
+      "id": "rio-terra-san-leonardo",
+      "category": "street",
+      "locator": "san-leonardo",
+      "disposition": {
+        "en": "Street retained through 1997. The nineteenth-century cadastral route and both near-date aerials give the continuous predecessor-to-street sequence.",
+        "it": "Strada mantenuta nel 1997. Il percorso catastale ottocentesco ed entrambe le riprese aeree vicine alla data documentano la continuità del tracciato dal rio alla strada."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Retain the broad passage, open on land. Keep exact curb, wall lines, grades, alley mouths and rear boundaries provisional. The C crop samples the western reach near Guglie.",
+        "it": "Conservare il passaggio di massima, aperto a terra. Lasciare provvisori cordoli, fili dei muri, pendenze, imbocchi delle calli e confini sul retro. Il riquadro C campiona il tratto occidentale presso le Guglie."
+      },
+      "materialTrimAndOpenings": {
+        "en": "The aerials show tonal bands, paving and shade at street scale. Set the individual paving, wall coating, trim and openings to D.",
+        "it": "Le riprese mostrano fasce tonali, pavimentazione e ombre alla scala della strada. Assegnare D alla pavimentazione puntuale, ai rivestimenti murari, alle modanature e alle aperture."
+      },
+      "sources": [
+        {
+          "title": "Local history",
+          "url": "https://www.conoscerevenezia.it/?p=37830"
+        },
+        {
+          "title": "District trace and registration",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md"
+        }
+      ]
+    },
+    {
+      "id": "santa-lucia-1861",
+      "category": "event",
+      "locator": "church",
+      "disposition": {
+        "en": "Church demolition event. Bonaldi's 1861 view records the pre-demolition front. The old church is omitted from 1997.",
+        "it": "Demolizione della chiesa. La veduta di Bonaldi del 1861 documenta il fronte prima della demolizione. Omettere la vecchia chiesa nel 1997."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Use the old church parcel comparison only as a historic locator. Preserve the distinction between its approximate ground extent and the later terminus and rail-yard areas. Hold the complete section and roof.",
+        "it": "Usare il confronto particellare della vecchia chiesa solo come riferimento storico. Distinguere il suo ingombro approssimativo a terra dal terminale e dagli spazi ferroviari successivi. Tenere in sospeso sezione completa e tetto."
+      },
+      "materialTrimAndOpenings": {
+        "en": "The old photo controls the monochrome street-facing composition and visible openings at capture. Its historic material and original colour remain unresolved. These openings belong to the church phase.",
+        "it": "La fotografia monocromatica documenta la composizione del fronte verso la strada e le aperture visibili alla data dello scatto. Restano incerti il materiale storico e il colore originale. Le aperture appartengono alla fase della chiesa."
+      },
+      "sources": [
+        {
+          "title": "Bonaldi",
+          "url": "https://commons.wikimedia.org/wiki/File:Chiesa_Santa_Lucia_Venezia_foto_Bonaldi_1861.jpg"
+        },
+        {
+          "title": "Demolition chronology",
+          "url": "https://www.venice-tourism.com/en/places/cannaregio-district/church-san-geremia-and-grave-santa-lucia"
+        }
+      ]
+    },
+    {
+      "id": "santa-lucia-1934",
+      "category": "event",
+      "locator": "terminal",
+      "disposition": {
+        "en": "Station redesign event. The 1934 competition went to Vallot. Grandi Stazioni describes the suspension, variations and eventual post-war solution. Treat 1934 as a design milestone.",
+        "it": "Evento di riprogettazione della stazione. Vallot vinse il concorso del 1934. Grandi Stazioni descrive la sospensione, le varianti e la soluzione del dopoguerra. Trattare il 1934 come tappa progettuale."
+      },
+      "positionFormHeightAndRoof": {
+        "en": "Use the terminal site and rail-shed outlines at group scale from A96/C98. Retain the compiled Today survey heights for their own components and datum. Hold 1997 component wall polygons, roof pitches, sections and heights.",
+        "it": "Usare il sito del terminale e le sagome delle tettoie ferroviarie a scala di gruppo da A96 e C98. Conservare le quote rilevate per l’edizione attuale con i rispettivi elementi e riferimento altimetrico. Tenere in sospeso i perimetri dei muri dei singoli corpi, le pendenze dei tetti, le sezioni e le altezze del 1997."
+      },
+      "materialTrimAndOpenings": {
+        "en": "The chronology and top views cannot specify 1997 finishes, trim or apertures on the passenger front. Use the earlier arcade photos for their own phase. Obtain post-war as-built drawings and a near-date face.",
+        "it": "La cronologia e le viste zenitali lasciano aperte finiture, modanature e aperture del fronte passeggeri nel 1997. Usare le foto dell’arcata antica solo per la loro fase. Acquisire gli elaborati del dopoguerra di quanto realizzato e una ripresa del fronte vicina alla data."
+      },
+      "sources": [
+        {
+          "title": "Grandi Stazioni chronology",
+          "url": "https://www.grandistazioni.it/it/le-nostre-stazioni/venezia-s--lucia.html"
+        },
+        {
+          "title": "Station footprint and survey components",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/district-work/cannaregio.json"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "note": {
+        "en": "Start with the 25 holds and the rail or water edge. Rows 12, 28 and 72 need station component identification before a separate cap is accepted. In row 75 distinguish the pale near-date projecting structure from the separately indexed 2012 Ferrovia platform osm-918676790-688a86f8f30d2e0f. Classify by shore access, deck and water footprint before deciding how to represent the structure. Row 78 supports the aggregate cover and track pattern. Keep roofed platforms, shed spans, and open tracks and walkways distinct. The Today station CTRN eaves for 2826868 / 2826872 / 2831328 are 9.87 / 7.31 / 12.58 m. Those component figures provide modern comparators for a dated fit and give no September height for the sampled proxies.",
+        "it": "Iniziare dalle 25 voci sospese e dai margini ferroviari o d’acqua. Per i campioni 12, 28 e 72 identificare i singoli elementi della stazione prima di accettare una copertura autonoma. Nel campione 75 distinguere la struttura chiara sporgente delle riprese vicine alla data dall’approdo Ferrovia del 2012, censito separatamente come osm-918676790-688a86f8f30d2e0f. Classificare per accesso da riva, piano di calpestio e ingombro sull’acqua prima di decidere la rappresentazione. Il campione 78 documenta l’insieme di coperture e binari. Distinguere banchine coperte, campate delle tettoie, binari scoperti e percorsi pedonali. Nell’edizione attuale le quote di gronda CTRN delle componenti 2826868 / 2826872 / 2831328 sono 9,87 / 7,31 / 12,58 m. Servono come confronti moderni per la registrazione d’epoca. L’altezza delle sagome campionate a settembre resta ignota."
+      },
+      "sources": [
+        {
+          "title": "Ferrovia evidence",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/ferry-pier-evidence.json"
+        },
+        {
+          "title": "Station comparison",
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md"
+        }
+      ]
+    },
+    {
+      "note": {
+        "en": "Trace roof units before closing the compounds at rows 20, 21, 34, 47, 50, 52, 62, 64, 74 and 78. Preserve waterside gaps at rows 13, 19, 26, 35, 48, 54, 59, 61, 67, 70, 76, 77 and 85. Check the viewer anchor on row 38 at tile-core precision. The existing 1997 shore and street records stay usable at the scale of their sources.",
+        "it": "Tracciare le singole coperture prima di chiudere i complessi ai campioni 20, 21, 34, 47, 50, 52, 62, 64, 74 e 78. Mantenere i varchi presso l’acqua ai campioni 13, 19, 26, 35, 48, 54, 59, 61, 67, 70, 76, 77 e 85. Verificare il punto di selezione del campione 38 con la precisione dei limiti interni dei tasselli. Le schede di rive e strade del 1997 restano utilizzabili alla scala delle rispettive fonti."
+      },
+      "sources": []
+    },
+    {
+      "note": {
+        "en": "Keep dates and surfaces explicit. Carry the 2014 Ghetto openings only on the registered wall interval at their documented modern date. Prefer pre- and post-target oblique views or restoration files for individually attributed surfaces. A building-scale source closer to 17 September 1997, native photo exposure and seam provenance, a local surveyed fit at ground level, sections with a vertical datum, measured eaves, and individual roof, wall, trim and opening evidence remain open. Independently compare the executed bridge drawings and treatment records with the aerial positions before upgrading grades. Settle aerial image and derived tracing reuse with the producers before copying those assets into a published collection.",
+        "it": "Esplicitare date e superfici. Applicare le aperture del Ghetto rilevate nel 2014 solo all’intervallo registrato della parete alla data moderna documentata. Cercare riprese oblique anteriori e posteriori alla data obiettivo o fascicoli di restauro per attribuire le singole superfici. Restano da trovare una fonte a scala edilizia più vicina al 17 settembre 1997, la provenienza dei fotogrammi originali e delle giunzioni, una registrazione locale su punti rilevati al suolo, sezioni con riferimento altimetrico, gronde misurate e riscontri per singole coperture, muri, modanature e aperture. Confrontare in modo indipendente i disegni esecutivi e i registri degli interventi sui ponti con le posizioni aeree prima di elevare i gradi. Chiarire con i produttori il riuso delle immagini e dei tracciati derivati prima di copiarli in una raccolta pubblica."
+      },
+      "sources": []
+    }
+  ]
+}
