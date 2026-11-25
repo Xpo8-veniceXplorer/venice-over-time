@@ -202,8 +202,8 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   }
   locator.addEventListener('toggle', showLocator)
-  // Phones keep the print clear; the locator opens on request.
-  locator.open = root.clientHeight >= 390 && root.clientWidth >= 600
+  // The locator opens by itself only where print.css gives it a column of its own.
+  locator.open = window.matchMedia('(min-width: 761px) and (min-height: 50em)').matches
   updateLocator()
   report()
 

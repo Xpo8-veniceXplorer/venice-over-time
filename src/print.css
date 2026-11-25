@@ -94,11 +94,11 @@
   border-radius: 16px;
 }
 @media (min-width: 761px) {
-  .woodcut-locator { inset-block-end: 16px; inset-inline-start: calc(var(--left) + 42px); }
+  .woodcut-locator { inset-block-end: 54px; inset-inline-start: calc(var(--left) + 42px); }
 }
 /* Tall screens leave room under the place list: the locator joins that column. */
 @media (min-width: 761px) and (min-height: 50em) {
-  .woodcut-locator { inset-inline-start: 16px; width: var(--left); }
+  .woodcut-locator { inset-block-end: 16px; inset-inline-start: 16px; width: var(--left); }
 }
 .woodcut-locator summary {
   display: flex; align-items: center; gap: 7px; padding: 10px 13px; list-style: none;
