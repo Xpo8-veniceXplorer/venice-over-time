@@ -17,6 +17,7 @@ import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
+import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence } from './city-evidence.js'
@@ -510,6 +511,16 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <h3>${h(words[locale].sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
   }
   const t = words[locale]
+  if (eraId === mendicantiFrontage.edition && featureId === 'ordinary-building' &&
+      properties.tier === 'wall' && properties.building_id === mendicantiFrontage.wallId &&
+      properties.facade_id === mendicantiFrontage.id) {
+    const { id, wallId, title, findings, sources } = mendicantiFrontage
+    const grades = { B: t.grades[1], C: t.grades[2], D: t.grades[3] }
+    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(wallId)} / ${h(id)}</p>
+      <dl class="attribute-grades">${findings.map(({ label, grade, note }) =>
+        `<div><dt>${h(label[locale])}</dt><dd><strong>${h(grade)} · ${h(grades[grade])}</strong> · ${h(note[locale])}</dd></div>`).join('')}</dl>
+      <h3>${h(t.sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
+  }
   const registeredFrontage = [pontePiccoloFrontage, grana1913Frontage].find(frontage =>
     eraId === frontage.edition && properties.building_id === frontage.wallId && properties.facade_id === frontage.id)
   if (registeredFrontage && featureId === 'ordinary-building' && properties.tier === 'wall') {
