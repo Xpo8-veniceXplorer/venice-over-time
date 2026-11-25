@@ -38,6 +38,7 @@ const materialNames = {
   'plastered-timber': ['Plastered timber', 'Legno intonacato'],
   masonry: ['Masonry', 'Muratura'],
   'compacted-clay': ['Compacted clay', 'Argilla battuta'],
+  'yellow-clay-make-up': ['Yellow clay make-up', 'Riporto di argilla gialla'],
   shingle: ['Wood shingles', 'Scandole di legno'],
   'reused-roman-brick': ['Reused Roman brick', 'Laterizi romani di reimpiego'],
   'roman-road-paving': ['Roman stone paving', 'Basolato romano'],

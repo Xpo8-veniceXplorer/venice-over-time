@@ -126,6 +126,22 @@ test('excavation indications stay at grade and Murano and Malamocco keep unknown
   }
 })
 
+test('Torcello separates the c. 700 clay make-up from the later beaten-clay floor', () => {
+  for (const locale of ['en', 'it']) {
+    const italian = locale === 'it'
+    const quay = earlyFeatureCard('torcello-port-bank-evidence', 'c700', undefined, locale)
+    const firstHouse = earlyFeatureCard('torcello-canal-housing-evidence', 'c700', undefined, locale)
+    const lastHouse = earlyFeatureCard('torcello-canal-timber-houses', 'c840', undefined, locale)
+    assert.match(quay, /US 5155.*5119/)
+    assert.match(quay, /Trombin/)
+    assert.match(quay, /Malaguti/)
+    assert.match(firstHouse, italian ? /fotopiano dello scavo del 2018/ : /photo-plan of the 2018 excavation/)
+    assert.match(firstHouse, italian ? /Riporto di argilla gialla · C/ : /Yellow clay make-up · C/)
+    assert.match(lastHouse, italian ? /Argilla battuta · C/ : /Compacted clay · C/)
+    assert.match(lastHouse, /Area 1000/)
+  }
+})
+
 test('early surface paint and its bilingual record follow the same dated material evidence', () => {
   const cases = [
     ['421', 'san-francesco-north-bank-palisades', 'timber', 'san-francesco-revetment-timber', 0.16],
@@ -133,7 +149,7 @@ test('early surface paint and its bilingual record follow the same dated materia
     ['c540', 'torcello-port-bank', 'reused-marly-limestone', 'torcello-scavata-surfaces', 0.16],
     ['c700', 'ca-foscari-reclamation', 'woven-branches', 'rivoalto-reclamation-materials', 0.16],
     ['c700', 'torcello-port-bank-evidence', 'reused-marly-limestone', 'torcello-scavata-surfaces', 1],
-    ['c700', 'torcello-canal-housing-evidence', 'compacted-clay', 'torcello-scavata-surfaces', 1],
+    ['c700', 'torcello-canal-housing-evidence', 'yellow-clay-make-up', 'torcello-scavata-surfaces', 1],
     ['c840', 'torcello-canal-timber-houses', 'compacted-clay', 'torcello-scavata-surfaces', 1],
     ['c840', 'torcello-canal-house-hearth', 'hearth-stone-brick-clay', 'torcello-scavata-surfaces', 1],
   ]

@@ -12,6 +12,7 @@
     "plastered-timber": { "baseColor": "#b4a28a", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "masonry": { "baseColor": "#9b7966", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "compacted-clay": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
+    "yellow-clay-make-up": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 700 },
     "hearth-stone-brick-clay": { "baseColor": "#885140", "roughness": 0.97, "metalness": 0, "firstYear": 840 },
     "shingle": { "baseColor": "#78634e", "roughness": 0.92, "metalness": 0, "firstYear": 421 },
     "reused-roman-brick": { "baseColor": "#a1654f", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
@@ -968,14 +969,14 @@
             "c700"
           ],
           "surface": {
-            "value": "compacted-clay",
+            "value": "yellow-clay-make-up",
             "grade": "C",
             "sourceIds": [
               "torcello-scavata-surfaces"
             ],
             "note": {
-              "en": "The tint refers to clay layers beneath domestic surfaces. The transition from warehouse to houses around 700 is uncertain.",
-              "it": "La tinta rimanda agli strati di argilla sotto i piani abitativi. La transizione da magazzino ad abitazioni intorno al 700 resta incerta."
+              "en": "The illustrative tint refers to yellow clay make-up alternating with dark domestic occupation layers. The first house’s finished floor remains unknown.",
+              "it": "La tinta indicativa rimanda ai riporti di argilla gialla alternati a strati scuri di frequentazione domestica. Il piano di calpestio della prima casa resta ignoto."
             }
           }
         }
