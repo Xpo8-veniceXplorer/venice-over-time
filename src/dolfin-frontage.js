@@ -55,6 +55,7 @@ export function attachDolfinFrontage(map, scene, eraId, origin, scale) {
   const material = new MeshBasicMaterial({ vertexColors: true })
   const frontage = new Mesh(geometry, material)
   frontage.name = 'dolfin-1913-frontage'
+  frontage.userData.dolfinFrontage = true
 
   function update() {
     frontage.visible = map.getZoom() >= 16

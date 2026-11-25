@@ -35,7 +35,8 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
       ['en', 'October 1912', 'B · Depicted', 'D · Unresolved'],
       ['it', 'ottobre 1912', 'B · Raffigurato', 'D · Da verificare'],
     ]) {
-      const html = featureCard('1913', 'ordinary-building', locale, wall)
+      const pick = id === dolfin1913.wallId ? { ...wall, dolfinFrontage: true } : wall
+      const html = featureCard('1913', 'ordinary-building', locale, pick)
       assert.match(html, section)
       for (const value of [name, date, depicted, unresolved]) assert.ok(html.includes(value), value)
       assert.match(html, /A 4 012 \(IF56339\)/)
@@ -109,6 +110,8 @@ test('the normal 3D overlay fits the two arched rows on the registered Dolfin wa
 
 test('other editions, roof picks and neighbouring walls keep their original evidence', () => {
   for (const locale of ['en', 'it']) {
+    const dolfinWall = walls.find(({ building_id }) => building_id === dolfin1913.wallId)
+    assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, dolfinWall), section)
     for (const [id] of frontages) {
       const wall = walls.find(({ building_id }) => building_id === id)
       for (const pick of [{ ...wall, tier: 'roof' }, { ...wall, base: 5 }, { ...wall, first: edition + 1 }]) {

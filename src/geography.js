@@ -15,6 +15,7 @@ import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
 import { earlyPiazzaImage } from './early-piazza.js'
+import { dolfin1913 } from './rialto-right-bank-1913.js'
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -215,8 +216,8 @@ export function mountMap(
       if (!layers.length) return
       const hits = primary.queryRenderedFeatures(event.point, { layers })
       const canvas = primary.getCanvas()
-      const roof = !inspection && periodLayer?.pickOrdinaryRoof?.(event.point, canvas, hits[0], primary)
-      if (roof) return onInspect('city-buildings', roof, canvas)
+      const surface = !inspection && periodLayer?.pickOrdinarySurface?.(event.point, canvas, hits, primary)
+      if (surface) return onInspect('city-buildings', surface, canvas)
       if (!hits.length) return
       if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
       const front = hits[0]
@@ -230,6 +231,10 @@ export function mountMap(
           return onInspect('city-buildings', { ...front.properties, schematicRoof: true }, canvas)
         }
         if (current.id === '1913' && (sanSimeonWalls.has(owner) || owner === 'osm-19269730-b2739173ca103e06')) {
+          return onInspect('city-buildings', front.properties, canvas)
+        }
+        if (current.id === dolfin1913.edition && !inspection &&
+            (owner === dolfin1913.wallId || feature?.properties.building_id === dolfin1913.wallId)) {
           return onInspect('city-buildings', front.properties, canvas)
         }
       }

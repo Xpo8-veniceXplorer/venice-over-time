@@ -77,9 +77,10 @@ const frontages = new Map([
 
 /**
  * @param {string} eraId
- * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number}} properties
+ * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean}} properties
  */
-export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last }) {
+export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage }) {
   if (eraId !== '1913' || tier !== 'wall' || base !== 0 || !(first <= edition && last >= edition)) return undefined
+  if (building_id === dolfin1913.wallId && !dolfinFrontage) return undefined
   return frontages.get(building_id)
 }
