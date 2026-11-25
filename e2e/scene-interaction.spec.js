@@ -201,3 +201,20 @@ for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
     })
   }
 }
+
+for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 334, 286, 293]]) {
+  test(`c. 1729 San Polo keeps the sill comparison on the wall (${path})`, async ({ page }) => {
+    await page.goto(`${path}?era=c1729&view=3d&place=campo-san-polo&cam=12.32845,45.43920,18,55,0`)
+    await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+    const dialog = page.getByRole('dialog')
+    for (const [x, y, wall] of [[604, wallY, true], [596, slopeY, false], [588, ridgeY, false]]) {
+      await page.mouse.click(x, y)
+      await expect(dialog.locator('.record-id')).toHaveText('c1729 / osm-66393180-ac9f027d075e5f18')
+      const note = dialog.getByText(/horizontal sills and fine surrounds|davanzali chiari e le cornici sottili/)
+      if (wall) await expect(note.first()).toBeAttached()
+      else await expect(note).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+    }
+  })
+}

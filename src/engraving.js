@@ -367,13 +367,14 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         }
         return pickDomesticFrontage(point, canvas, wall, sanLucaFrontage.id, 'laneFrontageFace', roof)
       }
-      if (eraId === santaCroceFrontage.edition) {
-        if (wall?.layer.id !== 'city-buildings' || wall.properties.building_id !== santaCroceFrontage.wallId) return
+      if (eraId === santaCroceFrontage.edition && wall?.layer.id === 'city-buildings' &&
+          wall.properties.building_id === santaCroceFrontage.wallId) {
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
-        return pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
+        const frontage = pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
+        if (frontage) return frontage
       }
       const laneEdition = ['1846', 'c1886', '1913', '1997'].includes(eraId)
-      if (!laneEdition && !['1500', 'c1863'].includes(eraId)) return
+      if (!laneEdition && !['1500', 'c1729', 'c1863'].includes(eraId)) return
       const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === dolfin1913.wallId)
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews ||
@@ -393,9 +394,11 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (eraId === 'c1863' || !review) {
         // A neighbor can be first along the click ray behind the visible ridge.
         const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
+        if (!laneEdition) {
+          return { building_id: owner, tier: 'roof', schematicRoof: true }
+        }
         const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
-        if (eraId === '1500' || eraId === 'c1863' ||
-            (owner && (owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId))) {
+        if (owner && (owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId)) {
           return { building_id: owner, tier: 'roof', schematicRoof: true }
         }
       }
