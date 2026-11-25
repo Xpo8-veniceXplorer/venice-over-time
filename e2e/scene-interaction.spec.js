@@ -49,6 +49,10 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
   ]) {
     await page.goto(`/?era=c1863&view=3d&cam=12.34165,45.43714,14.6,55,${bearing}`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+    // These one-pixel roof overlaps were surveyed on a 1280 × 576 map canvas.
+    await page.addStyleTag({ content: '#geography { width: 1280px; height: 576px; }' })
+    const canvas = map(page).locator('canvas').first()
+    await expect(canvas).toHaveAttribute('height', '576')
     await page.mouse.click(x, 369)
     await expect(dialog.locator('.record-id')).toHaveText(`c1863 / ${owner}`)
     await expect(dialog.getByText(roofNote)).toHaveCount(1)
@@ -58,7 +62,7 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
   }
 
   // An exposed wall on the second building still opens that building's wall card.
-  await page.mouse.click(650, 371)
+  await page.mouse.click(651, 372)
   await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-19269730-0eb783a5bfcc2ff4')
   await expect(dialog.getByText(roofNote)).toHaveCount(0)
   await page.keyboard.press('Escape')
