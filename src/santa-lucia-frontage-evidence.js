@@ -2,6 +2,7 @@ import { modeledVolumes } from './evidence-revisions.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 const terminusId = 'atlas-transport-2'
+export const santaLuciaFrontageId = 'santa-lucia-passenger-frontage'
 const bertoja = 'santa-lucia-bertoja-1866'
 const singley = addReference('santa-lucia-singley-1896', 'View of railway station, Venice, Italy',
   'Library of Congress · 2020684170', 'https://www.loc.gov/pictures/item/2020684170/', {
@@ -70,7 +71,39 @@ const editions = {
   },
 }
 
+const frontageSources = ['c1886', 'scalzi-iron-photo', bertoja, singley]
+const frontage = {
+  area: 'cannaregio',
+  first: 4,
+  last: 4,
+  label: bi('Santa Lucia station · Grand Canal frontage', 'Stazione di Santa Lucia · Fronte sul Canal Grande'),
+  note: bi(
+    'The original passenger building faced the Grand Canal southwest of the Scalzi church. The atlas models the photographed entrance rhythm and the relative heights of the end blocks.',
+    'Il fabbricato viaggiatori originario si affacciava sul Canal Grande a sud-ovest della chiesa degli Scalzi. L’atlante ricostruisce il ritmo degli ingressi documentato dalle fotografie e le altezze relative dei corpi terminali.'),
+  attributes: {
+    position: { grade: 'C', sourceIds: frontageSources, note: bi(
+      'The c. 1886 guide plan locates the front. The Scalzi church and the landing of Neville’s iron bridge orient its schematic alignment on the canal bank.',
+      'La pianta della guida del 1886 circa individua il fronte. La chiesa degli Scalzi e l’imbocco del ponte in ferro di Neville orientano l’allineamento schematico sulla riva.') },
+    footprint: { grade: 'D', sourceIds: ['c1886'], note: bi(
+      'The modeled frontage is about 96 m wide and closes with returns about 4–6 m deep. The exact wall line, side depths and rear plan remain unmeasured.',
+      'Il fronte del modello è largo circa 96 m e si chiude con fianchi profondi circa 4–6 m. Restano da misurare il filo di facciata, le profondità laterali e la sagoma posteriore.') },
+    height: { grade: 'D', sourceIds: [bertoja, singley], note: bi(
+      'The photographs depict end blocks above the arcade. The 10.5 m central wall and 15 m end blocks give that relative silhouette schematic dimensions.',
+      'Le fotografie raffigurano due corpi terminali emergenti sopra il fronte ad arcate. Il modello assegna a quel profilo altezze schematiche di 10,5 m al centro e 15 m alle estremità.') },
+    roof: { grade: 'D', sourceIds: [bertoja, singley], note: bi(
+      'The model ends at the upper outline of the elevation. Roof profiles, coverings and the structures behind the front remain unresolved.',
+      'Il modello termina al coronamento del prospetto. Restano da verificare i profili e i manti delle coperture e le strutture dietro il fronte.') },
+    appearance: { grade: 'C', sourceIds: [bertoja, singley], note: bi(
+      'Bertoja depicts seven wide round-headed openings. Singley corroborates the arcade and shows narrower openings towards the ends. Recess depths, pale surfaces and dark opening tones are illustrative. Materials and historic colours remain unknown (D).',
+      'Bertoja raffigura sette ampie aperture a tutto sesto. Singley conferma il fronte ad arcate e mostra aperture più strette verso le estremità. La profondità dei vani, i toni chiari delle superfici e quelli scuri delle aperture sono indicativi. Materiali e colori storici restano da accertare (D).') },
+    date: { grade: 'C', sourceIds: frontageSources, note: editions.c1886.date },
+  },
+  sourceIds: frontageSources,
+  events: [],
+}
+
 export function santaLuciaFrontageEvidence(eraId, id) {
+  if (eraId === 'c1886' && id === santaLuciaFrontageId) return frontage
   if (id !== terminusId || !Object.hasOwn(editions, eraId)) return undefined
   const { photographs, planSources = [], note, date, footprint: editionFootprint = footprint } = editions[eraId]
   const positionSources = [eraId, ...planSources]

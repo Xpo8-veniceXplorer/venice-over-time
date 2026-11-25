@@ -747,7 +747,7 @@ async function benchmark(kind) {
     if (measuring === controller) measuring = undefined
   }
 }
-function showApproach(place, approach, fixedCamera = reviewCamera(place, approach), selection = {building:'', trace:''}) {
+function showApproach(place, approach, fixedCamera = reviewCamera(place, approach, state.era), selection = {building:'', trace:''}) {
   state.building = selection.building
   state.trace = selection.trace
   infoControl.close()

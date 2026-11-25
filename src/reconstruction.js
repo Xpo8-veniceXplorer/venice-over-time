@@ -16,11 +16,13 @@ import { doganaC1729 } from './dogana-c1729.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { giustinianGateFor } from './giustinian-recanati-gate.js'
 import { attachDolfinFrontage } from './dolfin-frontage.js'
+import { santaLuciaFrontage } from './santa-lucia-frontage.js'
 
 export { cityStyle } from './city-style.js'
 
 export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   const landmarks = landmarkDefinitions(eraId).map(model => ({ ...model, pickable: true }))
+  if (eraId === 'c1886') landmarks.push(santaLuciaFrontage)
   const balbi = grade ? undefined : balbiFrontageFor(eraId)
   if (balbi) landmarks.push(balbi)
   if (!grade && eraId === doganaEvidence.edition) landmarks.push(doganaC1729)

@@ -2,13 +2,30 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
-import { santaLuciaFrontageEvidence } from '../src/santa-lucia-frontage-evidence.js'
+import { santaLuciaFrontageEvidence, santaLuciaFrontageId } from '../src/santa-lucia-frontage-evidence.js'
 
 const terminus = 'atlas-transport-2'
 const singley = 'santa-lucia-singley-1896'
 const postcard = 'santa-lucia-postcard-1909'
 const photoplan = 'santa-lucia-photoplan-1911'
 const bertoja = 'santa-lucia-bertoja-1866'
+
+test('the modeled canal elevation has its own c. 1886 evidence card', () => {
+  const record = featureEvidence('c1886', santaLuciaFrontageId)
+  assert.equal(record.state, 'present')
+  assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['C', 'D', 'D', 'D', 'C', 'C'])
+  assert.deepEqual(record.attributes.appearance.sourceIds, [bertoja, singley])
+  assert.ok(record.attributes.position.sourceIds.includes('c1886'))
+  for (const edition of ['1846', 'c1863', '1913', '1997', 'today']) {
+    assert.equal(featureEvidence(edition, santaLuciaFrontageId), undefined)
+  }
+  const en = featureCard('c1886', santaLuciaFrontageId, 'en')
+  const it = featureCard('c1886', santaLuciaFrontageId, 'it')
+  assert.match(en, /Grand Canal frontage/)
+  assert.match(en, /seven wide round-headed openings/)
+  assert.match(it, /Fronte sul Canal Grande/)
+  assert.match(it, /sette ampie aperture a tutto sesto/)
+})
 
 test('Santa Lucia uses independent source chains for the c. 1886 and 1913 inferences', () => {
   for (const [edition, photos] of [['c1886', [bertoja, singley]], ['1913', [singley, postcard]]]) {
