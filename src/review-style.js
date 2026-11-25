@@ -3,12 +3,17 @@ import { evidenceGrade, inspectedBuildingIds, revisionIds } from './city-evidenc
 import { gradeColors } from './grade-colors.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { domesticIdsFor } from './domestic-facades.js'
+import { ordinaryReviewIds } from './ordinary-review.js'
 export { gradeColors }
 
 /** @param {import('maplibre-gl').StyleSpecification} style */
 export function applyReviewStyle(style, eraId, grade) {
   const buildingColor = gradeColors[evidenceGrade(eraId, 'ordinary-building', grade)]
-  const volumeColors = Object.fromEntries(inspectedBuildingIds(eraId).map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
+  const auditedIds = eraId === '1846' ? ordinaryReviewIds(eraId) : []
+  const volumeColors = Object.fromEntries([...inspectedBuildingIds(eraId), ...auditedIds]
+    .map(id => [id, gradeColors[evidenceGrade(eraId, id, grade)]]))
+  const auditedHeightColors = grade === 'height' && auditedIds.length
+    ? Object.fromEntries(auditedIds.map(id => [id, volumeColors[id]])) : undefined
   const waterColor = gradeColors[evidenceGrade(eraId, 'modern-water', grade)]
   const revisionColors = revisionIds(eraId).flatMap(id => {
     const revisionGrade = evidenceGrade(eraId, id, grade)
@@ -27,6 +32,10 @@ export function applyReviewStyle(style, eraId, grade) {
       layer.paint['fill-extrusion-color'] = ['1913', '1997'].includes(eraId) ? ['case', ['has', 'ordinary_review'],
         ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, gradeColors.D],
         fallback] : fallback
+      if (auditedHeightColors) {
+        layer.paint['fill-extrusion-color'] = ['coalesce',
+          ['get', ['get', 'building_id'], ['literal', auditedHeightColors]], fallback]
+      }
       if (layer.id === 'city-buildings' && domestic.length) {
         layer.paint['fill-extrusion-color'] = ['case',
           ['all', ['!', ['has', 'ordinary_review']], ['==', ['get', 'base'], 0], ['>=', ['get', 'height'], 5.5], ['<=', ['get', 'height'], 24],
