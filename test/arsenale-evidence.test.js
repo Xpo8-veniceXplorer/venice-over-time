@@ -77,8 +77,11 @@ test('Arsenale bridge records preserve gate chronology and attribute sources', (
     assert.deepEqual(monuments.sourceIds, ['arsenale-gates', 'arsenale-lions'])
     assert.deepEqual(evidence.attributes.roof.sourceIds,
       eraId === '1500' ? ['1500', 'arsenale-gates'] : ['arsenale-gates'])
-    assert.deepEqual(evidence.attributes.appearance.sourceIds, eraId === 'c1729'
-      ? ['arsenale-canaletto'] : evidence.attributes.roof.sourceIds)
+    const appearanceSources = {
+      c1729: ['arsenale-canaletto'],
+      '1913': ['arsenale-gates', 'arsenale-ponti', 'arsenale-naya', 'arsenale-cotterill'],
+    }
+    assert.deepEqual(evidence.attributes.appearance.sourceIds, appearanceSources[eraId] ?? evidence.attributes.roof.sourceIds)
   }
 })
 
@@ -91,4 +94,13 @@ test('early editions use their own context for Arsenale', () => {
       assert.equal(note.url, era.url)
     }
   }
+})
+
+test('the 1913 clock note dates its photographs and retains the gate-wide limits', () => {
+  const { grade, note } = featureEvidence('1913', 'arsenale').attributes.appearance
+  assert.equal(grade, 'C')
+  assert.match(note.en, /1860–70.*by 1882.*Brogi.*1919/)
+  assert.match(note.it, /1860–70 circa.*entro il 1882.*Brogi.*1919/)
+  assert.match(note.en, /installation date remain unknown.*tower heights/s)
+  assert.match(note.it, /installazione dell’orologio.*altezze delle torri/s)
 })

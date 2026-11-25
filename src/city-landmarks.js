@@ -99,7 +99,19 @@ function arsenale(year, overview = false) {
         g.box(x + side * 2.15, delta, height + 0.45, 0.68, 0.92, 1.0, 'brick')
       }
     }
-    g.archedPanel(x, -2.24, height - 6.9, 1.2, 2.3)
+    if (year === 1913 && x < 0) {
+      // Ponti and Naya, corroborated by Cotterill plate 35, show the west tower dial.
+      const dialHeight = height - 5.75
+      const rim = Array.from({ length: 8 }, (_, i) => {
+        const angle = (i + 0.5) * Math.PI / 4
+        return [x + 1.25 * Math.cos(angle), dialHeight + 1.25 * Math.sin(angle)]
+      })
+      g.profile(rim, -2.24, 0.12, 'trim')
+      g.beam([x, -2.32, dialHeight], [x + 0.47, -2.32, dialHeight + 0.28], 0.10, 0.08, 'iron')
+      g.beam([x, -2.32, dialHeight], [x - 0.30, -2.32, dialHeight + 0.72], 0.08, 0.08, 'iron')
+    } else {
+      g.archedPanel(x, -2.24, height - 6.9, 1.2, 2.3)
+    }
     g.archedPanel(x, 2.24, height - 6.9, 1.2, 2.3)
     g.box(x - 0.65, -2.24, height - 10.4, 0.3, 0.12, 1.8, 'ink')
     g.gable(x, 0, height + 0.38, 3.73, 3.74, 1.8)

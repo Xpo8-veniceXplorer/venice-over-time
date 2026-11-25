@@ -170,6 +170,14 @@ export function featureEvidence(eraId, id) {
     for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
       record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
     }
+    if (id === 'arsenale' && eraId === '1913') {
+      const appearance = record.attributes.appearance
+      appearance.sourceIds = [...appearance.sourceIds, 'arsenale-ponti', 'arsenale-naya', 'arsenale-cotterill']
+      appearance.note = bi(
+        'Photographs by Ponti (c. 1860–70) and Naya (by 1882), and a Brogi photograph published in 1919, show the pale dial below the gallery on the campo side of the west water-gate tower. The date of the Brogi exposure and the clock’s installation date remain unknown. The 1913 reconstruction carries the dial forward with schematic dimensions and hands. The tower heights, rooflines, cornices, crenellations and the monuments’ details and exact dates still require drawings or works records.',
+        'Le fotografie di Ponti (1860–70 circa) e Naya (entro il 1882) e una fotografia di Brogi pubblicata nel 1919 mostrano il quadrante chiaro sotto il ballatoio, sul lato verso il campo della torre occidentale della porta d’acqua. Restano ignote la data dello scatto di Brogi e quella di installazione dell’orologio. La ricostruzione del 1913 ripropone il quadrante con dimensioni e lancette schematiche. Restano da verificare su disegni o documenti di cantiere le altezze delle torri, i profili delle coperture, i cornicioni, le merlature, nonché i dettagli e le date precise dei monumenti.',
+      )
+    }
     record.sourceIds = [...new Set([
       ...Object.values(record.attributes).flatMap(({ sourceIds }) => sourceIds),
       ...(landmarkResearch[id] ?? []),
