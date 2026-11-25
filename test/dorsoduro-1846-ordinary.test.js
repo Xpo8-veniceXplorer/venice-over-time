@@ -90,7 +90,9 @@ test('matched wall edges keep the grade-C domestic comparison and roof cards sho
     assert.equal(facade.grade, 'C')
     assert.deepEqual(report.records[wall.building_id], { profile: 'block', facade, parcelEdges })
     for (const locale of ['en', 'it']) {
-      const wallCard = featureCard(edition, 'ordinary-building', locale, wall)
+      const wallCard = featureCard(edition, 'ordinary-building', locale, { ...wall, facade_id: wall.building_id })
+      const unmatchedWall = featureCard(edition, 'ordinary-building', locale, wall)
+      assert.doesNotMatch(unmatchedWall, /(?:19th-century domestic frontage|Fronte residenziale ottocentesco)/)
       assert.match(wallCard, /(?:19th-century domestic frontage|Fronte residenziale ottocentesco) · C ·/)
       assert.ok(wallCard.includes(parcels[0]))
       for (const roof of parts.filter(properties => properties.tier !== 'wall')) {

@@ -3,7 +3,7 @@ import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMateri
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
-import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
@@ -64,7 +64,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -235,6 +235,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const record = eligibility.get(id)
     const canalHouse = Boolean(record?.canalHouse)
     const matched = record?.parcelEdges
+    const parcelFrontageId = parcelFrontageRequiresHit(eraId, matched) ? id : undefined
     const santaCroce = eraId === santaCroceFrontage.edition && id === santaCroceFrontage.wallId
     const lane = record?.laneFrontage
     if (!appearances.has(id)) {
@@ -278,7 +279,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         const santaCroceWindows = santaCroce && sameGridPoint(edge.start, santaCroceFrontage.start) &&
           sameGridPoint(edge.end, santaCroceFrontage.end)
         edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
-          parcelMatched: Boolean(matched), campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
+          parcelMatched: Boolean(matched), parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
         drawn.add(id)
       }
       const frontage = record?.frontageEdge
@@ -297,7 +298,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const doorEdges = new Map([...doors.values()].map(door => [door.key, door]))
   /** @type {Record<number, string>} */
   const frontageFaces = {}
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -324,7 +325,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
     }
-    const frontageId = doorEdges.get(key)?.frontageId
+    const frontageId = doorEdges.get(key)?.frontageId ?? parcelFrontageId
     if (frontageId) {
       const firstFace = indices.length / 3
       frontageFaces[firstFace] = frontageFaces[firstFace + 1] = frontageId

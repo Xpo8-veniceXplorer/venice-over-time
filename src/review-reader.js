@@ -5,7 +5,7 @@ import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
@@ -605,7 +605,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ? domesticFacadeFor(eraId, properties) : undefined
   const giudeccaFacade = domestic?.variant === 'giudecca' ? giudeccaFacadeEvidence(eraId,
     properties.building_id === fregnanWallId ? properties.facade_id : properties.building_id) : undefined
-  const inferredFacade = domestic?.facade
+  const inferredFacade = parcelFrontageRequiresHit(eraId, domestic?.parcelEdges) &&
+    properties.facade_id !== properties.building_id ? undefined : domestic?.facade
   const auditedDorsoduro1846 = eraId === '1846' && f.area === 'dorsoduro' && f.ordinaryReview
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
@@ -700,8 +701,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const roof = earlyDomesticFacade(eraId, sanLucaFrontage.wallId)?.appearance.roof
     if (roof) appearance = appearanceSection({ roof }, locale)
   }
-  if (eraId === 'c1863' && featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
-      (properties.building_id === calleOrbiWallId || properties.schematicRoof)) {
+  if (featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
+      ((eraId === '1846' && !auditedDorsoduro1846) ||
+       (eraId === 'c1863' && (properties.building_id === calleOrbiWallId || properties.schematicRoof)))) {
     const roof = appearanceFor(eraId).roof
     appearance = appearanceSection({ roof: { ...roof, note: {
       en: 'The covering illustrates the period roof type. The slope, ridge and covering of this individual roof remain unverified.',
