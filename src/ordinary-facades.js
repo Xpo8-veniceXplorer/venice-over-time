@@ -4,7 +4,7 @@ import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-m
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
-import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -41,14 +41,13 @@ const maxBlockWalls = 210
 const maxBlockEdges = 650
 const viewportStep = 256
 const viewportPadding = 1024
-// The 2826081 courtyard frontage on the compound's Today wall (z16/35010/23464).
-const fregnanCourtyardStart = gridPoint([12.31669306755066, 45.42679515899155])
-const fregnanCourtyardEnd = gridPoint([12.31692910194397, 45.426727391546564])
+const [fregnanCourtyardStart, fregnanCourtyardEnd] = fregnanCourtyard.edge.map(gridPoint)
 
 const canalHouseStart = gridPoint(cannaregioHouse.start)
 const canalHouseEnd = gridPoint(cannaregioHouse.end)
 const apron = 4.2
 const stone = new Color(periodMaterials['istrian-stone'].baseColor)
+const fregnanConcrete = new Color(fregnanWallSwatch)
 
 /** @typedef {{value: string, grade: string, sourceIds: readonly string[]}} AppearanceAttribute */
 /** @typedef {{wall: AppearanceAttribute, trim: AppearanceAttribute, roof: AppearanceAttribute,
@@ -256,7 +255,8 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         if (edges.size >= edgeBudget) break
         const campoCorner = hasCalleOrbi && id === calleOrbiWallId &&
           sameGridPoint(edge.start, calleOrbiFrontage.campoEnd) && sameGridPoint(edge.end, calleOrbiFrontage.corner)
-        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse, parcelMatched: Boolean(matched), campoCorner })
+        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
+          parcelMatched: Boolean(matched), campoCorner })
         drawn.add(id)
       }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
@@ -432,6 +432,49 @@ function facadeMaterial(period, fade) {
   material.customProgramCacheKey = () => period === giudeccaPeriod ? 'giudecca-facades'
     : hasCanalHouse ? 'c1863-ordinary-facades' : 'ordinary-facades'
   return material
+}
+
+/**
+ * @param {import('maplibre-gl').Map} map
+ * @param {import('three').Scene} scene
+ * @param {import('maplibre-gl').MercatorCoordinate} origin
+ * @param {number} scale
+ */
+export function attachFregnanCourtyard(map, scene, origin, scale) {
+  const [a, b] = fregnanCourtyard.edge.map(([lng, lat]) =>
+    MercatorCoordinate.fromLngLat([lng, lat], fregnanCourtyard.height))
+  const ax = (a.x - origin.x) / scale
+  const ay = (origin.y - a.y) / scale
+  const bx = (b.x - origin.x) / scale
+  const by = (origin.y - b.y) / scale
+  const length = Math.hypot(bx - ax, by - ay)
+  // Keep the backing a few centimetres in front of the extrusion's depth.
+  // The close panel strip can still depth-test against the original wall.
+  const dx = (ay - by) / length * 0.04
+  const dy = (bx - ax) / length * 0.04
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute([
+    ax + dx, ay + dy, 0, bx + dx, by + dy, 0,
+    bx + dx, by + dy, b.z / scale, ax + dx, ay + dy, a.z / scale,
+  ], 3))
+  geometry.setIndex([0, 2, 1, 0, 3, 2])
+  geometry.computeVertexNormals()
+  const material = new MeshStandardMaterial({ color: fregnanConcrete, roughness: 0.98, depthWrite: false })
+  const backing = new Mesh(geometry, material)
+  backing.userData.facadeId = fregnanCourtyard.id
+
+  function update() {
+    backing.visible = map.getZoom() >= 14
+  }
+  update()
+  map.on('zoom', update)
+  scene.add(backing)
+  return () => {
+    map.off('zoom', update)
+    scene.remove(backing)
+    geometry.dispose()
+    material.dispose()
+  }
 }
 
 /**

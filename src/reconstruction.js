@@ -3,7 +3,7 @@ import { landmarkDefinitions } from './city-landmarks.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { balbiFrontageFor } from './balbi-frontage.js'
 import { appearanceFor } from './period-materials.js'
-import { attachOrdinaryFacades } from './ordinary-facades.js'
+import { attachFregnanCourtyard, attachOrdinaryFacades } from './ordinary-facades.js'
 import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
 import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
@@ -27,6 +27,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
     grade ? undefined : (map, scene, origin, scale) => {
       const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy)
       const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor)
+      const removeFregnan = eraId === 'today' ? attachFregnanCourtyard(map, scene, origin, scale) : undefined
       const removeFittings = attachRoofFittings(map, scene, eraId, origin, scale, rialtoRoofFittings)
       const removeCamerlenghi = eraId === '1913' ? attachCamerlenghiFrontage(map, scene, origin, scale) : undefined
       const removeBarbarigo = attachBarbarigoFrontage(map, scene, eraId, origin, scale)
@@ -42,6 +43,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         removeBarbarigo?.()
         removeCamerlenghi?.()
         removeFittings()
+        removeFregnan?.()
         removeFacades()
         removeRoofs()
       }

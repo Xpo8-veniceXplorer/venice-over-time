@@ -9,8 +9,8 @@ import { Color, Scene, ShaderLib } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
-import { fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
-import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
+import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
 import { featureCard, traceCard } from '../src/review-reader.js'
 
@@ -486,6 +486,12 @@ test('the shipped Giudecca walls draw one documented edge and two inferred range
   assert.equal(walls.filter(wall => wall.entrance === 2).length, 1)
   assert.ok(walls.some(wall => wall.entrance === 0 && wall.bays > 4))
   assert.ok(walls.every(wall => [0, 2].includes(wall.entrance)))
+  const { color, facadeLayout } = geometry.attributes
+  const concrete = periodMaterials['prefabricated-reinforced-concrete'].baseColor
+  for (let vertex = 0; vertex < color.count; vertex++) {
+    const expected = facadeLayout.getW(vertex) === 2 ? concrete : periodAppearance('today').colour.value
+    assert.equal('#' + new Color().fromBufferAttribute(color, vertex).getHexString(), expected)
+  }
   assert.equal(compile(material).facadeFade.value, 1)
   assert.equal(material.customProgramCacheKey(), 'giudecca-facades')
   map.zoom = 16.5
@@ -501,22 +507,32 @@ test('the shipped Giudecca walls draw one documented edge and two inferred range
 
 test('Giudecca evidence is bilingual and scoped to the supported dated wall or trace', () => {
   const features = buildingTile({ x: 35010, y: 23464, z: 16 })
-  const wall = features.find(({ properties: p }) => p.building_id === fregnanWallId && giudeccaFacadeWall(p))
+  const walls = features.filter(({ properties: p }) => p.building_id === fregnanWallId && giudeccaFacadeWall(p))
+  assert.equal(walls.length, 2)
+  const [wall] = walls
   const estate = features.find(({ properties: p }) => p.building_id === 'osm-490573610-5e96c721866bda42' && giudeccaFacadeWall(p))
   const trace = {
     id: 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', label: { en: 'Southwest range', it: 'Corpo sud-occidentale' },
     note: { en: 'Project trace', it: 'Tracciato del progetto' }, grades: {}, sourceIds: [],
   }
-  for (const [locale, material, facade, roof, colour] of [
-    ['en', 'Prefabricated reinforced concrete', 'Sacca Fisola estate housing', 'Roof material', 'Wall colour'],
-    ['it', 'Calcestruzzo armato prefabbricato', 'Edilizia residenziale di Sacca Fisola', 'Materiale della copertura', 'Colore dei muri'],
+  for (const [locale, material, hue, facade, roof, colour] of [
+    ['en', 'Prefabricated reinforced concrete · B · Depicted', 'The historical pastellone hue remains unverified',
+      'Sacca Fisola estate housing', 'Roof material', 'Wall colour'],
+    ['it', 'Calcestruzzo armato prefabbricato · B · Raffigurato', 'La tinta storica del pastellone resta da verificare',
+      'Edilizia residenziale di Sacca Fisola', 'Materiale della copertura', 'Colore dei muri'],
   ]) {
-    const actual = featureCard('today', 'ordinary-building', locale, wall.properties)
+    const selected = { ...wall.properties, facade_id: fregnanCourtyard.id }
+    const actual = featureCard('today', 'ordinary-building', locale, selected)
     const housing = featureCard('today', 'ordinary-building', locale, estate.properties)
     const historic = traceCard('1997', trace, {}, locale)
     assert.ok(actual.includes(material) && historic.includes(material))
+    assert.ok(actual.includes(hue) && historic.includes(hue))
     assert.match(actual, /NP069743/)
     assert.match(historic, /NP071805/)
+    for (const { properties } of walls) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), /NP069743|NP071805/)
+    }
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, selected), /NP069743|NP071805/)
     assert.ok(housing.includes(facade))
     assert.match(housing, /\?p=42565/)
     for (const html of [actual, historic, housing]) assert.ok(!html.includes(roof) && !html.includes(colour))
@@ -572,6 +588,52 @@ function featureFor(features, id, edition, tier = 'wall') {
   assert.ok(feature, id)
   return feature
 }
+
+test('both shipped Fregnan polygons retain the city paint and only the courtyard edge receives concrete backing', () => {
+  const tiles = [{ x: 17505, y: 11732, z: 15 }, { x: 35010, y: 23464, z: 16 }]
+  const paint = paintFor('today')
+  const paint1997 = paintFor('1997')
+  const [start, end] = fregnanCourtyard.edge
+  const scene = new Scene()
+  const map = mapWith([], 13.9)
+  const dispose = attachFregnanCourtyard(map, scene, origin, scale)
+  const [face] = scene.children
+  assert.equal(face.visible, false)
+  assert.equal('#' + face.material.color.getHexString(), periodMaterials['prefabricated-reinforced-concrete'].baseColor)
+  assert.equal(face.geometry.index.count, 6)
+  const vertices = face.geometry.attributes.position
+  for (const [corner, point] of [start, end].entries()) {
+    const m = MercatorCoordinate.fromLngLat(point, fregnanCourtyard.height)
+    const dx = vertices.getX(corner) - (m.x - origin.x) / scale
+    const dy = vertices.getY(corner) - (origin.y - m.y) / scale
+    assert.ok(Math.abs(Math.hypot(dx, dy) - 0.04) < 0.001)
+    assert.ok(Math.abs(vertices.getZ(3 - corner) - m.z / scale) < 0.001)
+  }
+  for (const tile of tiles) {
+    const features = buildingTile(tile)
+    const walls = features.filter(({ properties: p }) => p.building_id === fregnanWallId && p.tier === 'wall')
+    assert.equal(walls.length, 2)
+    const hasCourtyardEdge = ({ geometry: { coordinates: [ring] } }) =>
+      ring.slice(1).some((point, i) => [ring[i], point].every(([lng, lat], j) =>
+        Math.abs(lng - [start, end][j][0]) < 1e-10 && Math.abs(lat - [start, end][j][1]) < 1e-10))
+    assert.equal(walls.filter(hasCourtyardEdge).length, 1)
+    const zoom = tile.z === 15 ? 15.5 : 17.9
+    map.zoom = zoom
+    map.emit('zoom')
+    assert.equal(face.visible, true)
+    for (const { properties } of walls) {
+      assert.equal(properties.height, fregnanCourtyard.height)
+      assert.equal(paint1997(properties, zoom), periodAppearance('1997').colour.value)
+    }
+    for (const properties of [
+      ...walls.map(wall => wall.properties),
+      featureFor(features, fregnanWallId, 7, 'roof').properties,
+      featureFor(features, 'osm-20804210-7fffe6c949b2c3d5', 7).properties, // Lot 2
+    ]) assert.equal(paint(properties, zoom), periodAppearance('today').colour.value)
+  }
+  dispose()
+  assert.equal(scene.children.length, 0)
+})
 
 test('Rialto wall finishes match the close shader, extrusion and bilingual evidence card', () => {
   const features = buildingTile(west)
