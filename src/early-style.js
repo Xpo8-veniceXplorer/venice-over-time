@@ -1,6 +1,7 @@
 import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
+import { sanNicoloId } from './early-san-nicolo.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
@@ -194,7 +195,7 @@ export function earlyStyle(eraId, {
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
-      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers,
+      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
         ...Object.keys(arcadeModelsFor(eraId))]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
