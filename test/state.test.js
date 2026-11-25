@@ -50,11 +50,11 @@ const reopen = (state) => readState(stateURL(state, 'https://example.org/it/').s
 const lagoonOpening = { center: [12.33593, 45.43804], zoom: 14.6, pitch: 45, bearing: 45 }
 const cityOpening = { center: [12.3363, 45.43831], zoom: 17.75, pitch: 60, bearing: 45 }
 
-test('fresh visits in both languages open the legendary 421 edition over the Rialto tidal flats', () => {
+test('fresh visits in both languages open the 1500 city looking up the Grand Canal at the timber Rialto', () => {
   for (const eras of [en, it]) {
     const initial = readState('', eras, allPlaces)
-    assert.deepEqual([initial.era, initial.place, initial.view], ['421', 'ponte-di-rialto', '3d'])
-    assert.deepEqual(initial.camera, lagoonOpening)
+    assert.deepEqual([initial.era, initial.place, initial.view], ['1500', 'ponte-di-rialto', '3d'])
+    assert.deepEqual(initial.camera, cityOpening)
     assert.deepEqual(readState('?utm_source=atlas', eras, allPlaces), initial)
     assert.deepEqual(reopen(initial), initial)
   }

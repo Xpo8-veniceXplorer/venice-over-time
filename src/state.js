@@ -49,9 +49,7 @@ export function readState(search, eras, places) {
   const city = fresh || requested === '3d'
   const initialMode = city ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
-  // Inspection-only links used the 1500 default even without an explicit view.
-  const openingLagoon = fresh && !params.has('inspect')
-  const era = eras.find((era) => era.id === (openingLagoon ? '421' : params.get('era'))) || fallback
+  const era = eras.find((era) => era.id === params.get('era')) || fallback
   const compareFrom = params.get('from')
   const early = earlyEditionIds.includes(era.id)
   const view = editionView(era, city ? '3d' : requested)
