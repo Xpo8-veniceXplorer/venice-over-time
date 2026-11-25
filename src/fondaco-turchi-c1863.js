@@ -38,7 +38,8 @@ function canalFront(overview) {
     g.archedPanel(x, .27, .26, span, spring - .26 + span / 2)
     g.arch(x, face, spring, span, span / 2, .15, .21, 'trim', steps)
   }
-  for (let i = 0; i <= 10; i++) {
+  // Nine columns divide the ten central bays between the flanking walls.
+  for (let i = 1; i < 10; i++) {
     const x = (i - 5) * pitch
     g.round(x, face, .26, .19, .15, spring - .26, 'trim', steps)
     g.box(x, face, spring - .20, .44, .39, .20, 'trim')
@@ -47,6 +48,7 @@ function canalFront(overview) {
   // The three arches on each flanking wall read as blind bays above a plinth.
   for (const side of [-1, 1]) {
     const wing = side * (width / 2 - wingWidth / 2)
+    g.box(side * 5 * pitch, .39, .26, .36, .25, spring - .26, 'trim')
     g.box(wing, .32, .26, wingWidth, .27, sill - .26, 'trim')
     for (let bay = -1; bay <= 1; bay++) {
       const x = wing + bay * wingPitch
