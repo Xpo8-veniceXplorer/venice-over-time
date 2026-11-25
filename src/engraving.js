@@ -8,15 +8,17 @@ import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
+import { grana1913Frontage } from './grana-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { hasSanLucaFrontage, sanLucaFrontage } from './san-luca-frontage.js'
 
-const todayFacadeWalls = new Map([
+const registeredFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
   [pontePiccoloFrontage.id, pontePiccoloFrontage.wallId],
   [santElenaFrontage.id, santElenaFrontage.wallId],
+  [grana1913Frontage.id, grana1913Frontage.wallId],
 ])
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
@@ -225,13 +227,13 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return { ...wall.properties, facade_id: id }
   }
 
-  function pickTodayFacade(point, map) {
-    if (eraId !== 'today' || gradeFor) return
-    const hit = pick(point, map.getCanvas(), part => todayFacadeWalls.has(part.userData.facadeId))
+  function pickRegisteredFacade(point, map) {
+    if (gradeFor || (eraId !== 'today' && eraId !== grana1913Frontage.edition)) return
+    const hit = pick(point, map.getCanvas(), part => registeredFacadeWalls.has(part.userData.facadeId))
     if (!hit) return
     const facadeId = hit.object.userData.facadeId
     const wall = extrusionsForVisibleMesh(point, map, hit)?.find(feature =>
-      feature.layer.id === 'city-buildings' && feature.properties.building_id === todayFacadeWalls.get(facadeId))
+      feature.layer.id === 'city-buildings' && feature.properties.building_id === registeredFacadeWalls.get(facadeId))
     if (!wall) return
     return { layer: /** @type {const} */ ('city-buildings'),
       properties: { ...wall.properties, facade_id: facadeId } }
@@ -344,7 +346,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     },
     pickCityLandmark(point, map) {
       const hit = pickLandmarkHit(point, map.getCanvas())
-      if (!hit) return pickEarlyDomesticFrontage(point, map) ?? pickTodayFacade(point, map)
+      if (!hit) return pickEarlyDomesticFrontage(point, map) ?? pickRegisteredFacade(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
       // Resolve the dated foreground geometry before opening the Rialto card.

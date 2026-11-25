@@ -31,6 +31,7 @@ import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
 import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
+import { grana1913Frontage } from './grana-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
@@ -509,11 +510,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <h3>${h(words[locale].sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
   }
   const t = words[locale]
-  if (eraId === pontePiccoloFrontage.edition && featureId === 'ordinary-building' &&
-      properties.tier === 'wall' && properties.building_id === pontePiccoloFrontage.wallId &&
-      properties.facade_id === pontePiccoloFrontage.id) {
-    const { id, title, depicted, registration, limits, sources } = pontePiccoloFrontage
-    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(pontePiccoloFrontage.wallId)} / ${h(id)}</p>
+  const registeredFrontage = [pontePiccoloFrontage, grana1913Frontage].find(frontage =>
+    eraId === frontage.edition && properties.building_id === frontage.wallId && properties.facade_id === frontage.id)
+  if (registeredFrontage && featureId === 'ordinary-building' && properties.tier === 'wall') {
+    const { id, wallId, title, depicted, registration, limits, sources } = registeredFrontage
+    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(wallId)} / ${h(id)}</p>
       <p><strong>B · ${h(t.grades[1])}</strong> · ${h(depicted[locale])}</p>
       <p><strong>C · ${h(t.grades[2])}</strong> · ${h(registration[locale])}</p>
       <p><strong>D · ${h(t.grades[3])}</strong> · ${h(limits[locale])}</p>
