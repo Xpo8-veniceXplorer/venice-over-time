@@ -22,9 +22,9 @@ export const cityPavingLayerId = 'city-piazza-paving'
 export const cityPavingLabel = bi('Piazza San Marco · paving', 'Piazza San Marco · pavimentazione')
 const position = {
   grade: 'C',
-  sourceIds: [placement, '1500'],
-  note: bi('The model shades a common interior part of the square, set inside the mapped edges. The full extent of the paving, the historic frontage lines and the layout of individual courses remain unresolved here.',
-    'Il modello colora una porzione interna della piazza, comune alle diverse epoche e arretrata rispetto ai margini cartografati. Qui restano da definire l’estensione complessiva della pavimentazione, il tracciato dei fronti storici e la disposizione dei singoli corsi.'),
+  sourceIds: ['1500', '1846', placement],
+  note: bi('The model shades an interior part of the square within the outlines from the 1500 view, the atlas’s 1846 tracing and the modern map. The full extent of the paving, the historic frontage lines and the layout of individual courses remain unresolved here.',
+    'Il modello colora una porzione interna della piazza compresa nei perimetri della veduta del 1500, del tracciato del 1846 dell’atlante e della mappa attuale. Qui restano da definire l’estensione complessiva della pavimentazione, il tracciato dei fronti storici e la disposizione dei singoli corsi.'),
 }
 const height = {
   grade: 'D',
@@ -38,12 +38,13 @@ const roof = {
   note: bi('The paving is open to the sky.', 'La pavimentazione è a cielo aperto.'),
 }
 
+// The north edge follows the shared overlap with the 1846 tracing, with clearance for tile simplification.
 /** @type {GeoJSON.Polygon} */
 const interior = {
   type: 'Polygon',
   coordinates: [[
     [12.33759, 45.434035], [12.33770, 45.433825], [12.33888, 45.434258],
-    [12.33886, 45.434567], [12.33759, 45.434035],
+    [12.33886574, 45.43447834], [12.33776769, 45.43410943], [12.33759, 45.434035],
   ]],
 }
 const brick = { image: 'piazza-brick-paving', color: '#a96953', rgb: [169, 105, 83], slab: 8, course: 4 }

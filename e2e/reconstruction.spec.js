@@ -74,6 +74,24 @@ test('a survey source is accessible when WebGL is unavailable at startup', async
     .toHaveAttribute('href', surveys.find(era => era.id === 'c1729').url)
 })
 
+test('the Italian 1846 paving card opens only inside the traced Piazza', async ({ page }) => {
+  const map = page.locator('#geography')
+  const canvas = map.locator('.maplibregl-canvas')
+  const card = page.locator('#info[open]')
+  async function clickAt(lngLat) {
+    await page.goto('/it/?era=1846&view=3d&place=piazza-san-marco&cam=' + lngLat + ',17.65,54,-18')
+    await expect(map).toHaveAttribute('aria-busy', 'false')
+    const { width, height } = await canvas.boundingBox()
+    await canvas.click({ position: { x: width / 2, y: height / 2 } })
+  }
+  await clickAt('12.33817,45.43418')
+  await expect(card).toContainText('1846 / san-marco-piazza-paving')
+  await expect(card).toContainText('trachite')
+  await expect(card).toContainText('tracciato del 1846')
+  await clickAt('12.33883,45.43453')
+  await expect(card.filter({ hasText: '1846 / san-marco-piazza-paving' })).toHaveCount(0)
+})
+
 test('a lost city context permits date changes, retry and the original woodcut', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
