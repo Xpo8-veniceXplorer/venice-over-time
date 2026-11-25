@@ -61,7 +61,28 @@ const palaceArcadeAppearance = {
   facade: { value: 'veneto-byzantine-arcade', grade: 'C', sourceIds: dorigoBuildings },
 }
 /** @type {Partial<Appearance>} */
-const palmieriTowerAppearance = { wall: palaceArcadeAppearance.wall, roof: palaceArcadeAppearance.roof }
+const palmieriAppearance = {
+  ...palaceArcadeAppearance,
+  /** @type {Appearance['trim']} */
+  trim: {
+    ...palaceArcadeAppearance.trim,
+    note: {
+      en: 'Pale marble is a period analogy for the modeled arcade trim. Dorigo’s reconstruction supports the two tiers. The material and finish of individual arches and columns remain uncertain.',
+      it: 'Il marmo chiaro è un’analogia d’epoca per le cornici delle arcate. La ricostruzione di Dorigo sostiene la lettura dei due ordini. Restano incerti il materiale e la finitura dei singoli archi e delle colonne.',
+    },
+  },
+}
+/** @type {Partial<Appearance>} */
+const palmieriTowerAppearance = {
+  wall: palaceArcadeAppearance.wall,
+  roof: {
+    ...palaceArcadeAppearance.roof,
+    note: {
+      en: 'The neutral tops close the schematic tower volumes. The medieval crowns and coverings are unknown.',
+      it: 'Le sommità di tinta neutra chiudono i volumi schematici delle torri. Restano ignoti i coronamenti e le coperture medievali.',
+    },
+  },
+}
 const mostoNote = (en, it) => ({ en, it })
 /** @type {Partial<Appearance>} */
 const mostoAppearance = {
@@ -123,7 +144,7 @@ const donatoBlocksDetails = {
 function overrideFor(eraId, buildingId) {
   if (buildingId === sanNicoloId && sanNicoloEras.includes(eraId)) return sanNicoloAppearance
   if (eraId === 'c1346' && buildingId === caDaMosto) return mostoAppearance
-  if (eraId === 'c1346' && buildingId === palmieriHouse) return palaceArcadeAppearance
+  if (eraId === 'c1346' && buildingId === palmieriHouse) return palmieriAppearance
   if (eraId === 'c1346' && buildingId === palmieriTowers) return palmieriTowerAppearance
   if (eraId === 'c1200' && arcadeRecord(buildingId, eraId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance

@@ -2,7 +2,7 @@ import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' wit
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
-import { earlySiteFeatures } from './early-sites.js'
+import { earlySiteFeatures, santaCroceGround, santaCroceHousing } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
@@ -115,6 +115,7 @@ export function earlyStyle(eraId, {
   }
   if (terrainReference) return style
   const sites = earlySiteFeatures(eraId, reading, arcades)
+  const lateMedieval = eraId === 'c1346'
   style.sources['early-sites'] = {
     type: 'geojson',
     // At regional zoom GeoJSON simplification drops the narrow Sparesera alignment.
@@ -123,6 +124,9 @@ export function earlyStyle(eraId, {
       ...sites,
       features: sites.features.map(feature => {
         const { properties } = feature
+        if (lateMedieval && properties.id === santaCroceGround) return {
+          ...feature, properties: { ...properties, terrainOverlay: true },
+        }
         const volume = properties.height > (properties.base ?? 0)
         const fields = appearanceFieldsFor(eraId, properties.id)
         const exactColour = fields.includes('colour')
@@ -135,8 +139,13 @@ export function earlyStyle(eraId, {
           properties.material === 'brick' ? (eraId === 'c1346' ? 'gothic-brick' : 'altinella-brick') : undefined
         return {
           ...feature,
+          ...(properties.id === santaCroceHousing && water === 'high' && feature.geometry.type === 'MultiPolygon'
+            // Both western examples overlap terrain classified as marsh in this scenario.
+            ? { geometry: { ...feature.geometry, coordinates: feature.geometry.coordinates.slice(2) } } : {}),
           properties: {
             ...properties,
+            // The separately rendered gable carries the group's grade-C roof evidence.
+            ...(grade === 'roof' && properties.id === santaCroceHousing && { roof_grade: 'D' }),
             wall_colour: properties.id === donatoId ? donatoBrickColour :
               material && !exactColour ? periodMaterials[material].baseColor : colour.value,
             material_grade: surface?.grade ?? wall.grade,
@@ -179,6 +188,7 @@ export function earlyStyle(eraId, {
     },
     paint: {
       'fill-color': siteColor,
+      ...(lateMedieval && { 'fill-opacity': ['case', ['boolean', ['get', 'terrainOverlay'], false], grade ? 0.5 : 0.16, 1] }),
       'fill-outline-color': ['case', basinWaterway, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
@@ -241,5 +251,15 @@ export function earlyStyle(eraId, {
       },
     },
   )
+  if (lateMedieval) style.layers.push({
+    id: 'early-site-locator', type: 'circle', source: 'early-sites',
+    filter: ['==', ['get', 'kind'], 'locator'],
+    paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 18, 7],
+      'circle-color': grade && !materialOrColourGrade ? gradeColor(gradeProperty) : '#e4d5b9',
+      'circle-stroke-color': '#64513e',
+      'circle-stroke-width': 1.5,
+    },
+  })
   return style
 }

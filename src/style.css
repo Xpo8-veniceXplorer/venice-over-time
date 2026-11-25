@@ -337,7 +337,7 @@ body:has(#reader:target) #app {
   font-weight: 800;
   display: none;
 }
-.selected .pin-name,
+.selected:not(.pin-with-camera) .pin-name,
 .pin:focus-visible .pin-name {
   display: block;
 }

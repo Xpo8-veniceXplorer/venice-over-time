@@ -80,6 +80,16 @@
       "url": "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-megio-rio": {
+      "title": "Conoscere Venezia, Rio del Megio",
+      "url": "https://www.conoscerevenezia.it/?p=5489",
+      "rights": "Present-day canal relationship used for orientation. Citation only."
+    },
+    "med-querena": {
+      "title": "Luigi Querena, Fondaco dei Turchi (1860)",
+      "url": "https://commons.wikimedia.org/wiki/File:Luigi_Querena_Fondaco_dei_Turchi.jpg",
+      "rights": "Public-domain painting. Citation only."
+    },
     "med-turchi": {
       "title": "Museo di Storia Naturale di Venezia, Ca’ Palmieri-Pesaro, building and history",
       "url": "https://msn.visitmuve.it/en/building-and-history/",
@@ -98,11 +108,6 @@
     "med-olivolo": {
       "title": "Venezia Turismo, San Pietro di Castello: the Olivolo episcopal site",
       "url": "https://www.venice-tourism.com/en/places/castello-district/saint-peters-basilica-castello-district",
-      "rights": "Citation only. Text and images retain their original rights."
-    },
-    "med-giacomo": {
-      "title": "Chorus Venezia, Chiesa di San Giacomo dall’Orio: rebuilding in 1225",
-      "url": "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/",
       "rights": "Citation only. Text and images retain their original rights."
     },
     "med-donato": {
@@ -526,8 +531,8 @@
         "kind": "marsh",
         "height": 0,
         "label": {"en": "Badoer wetland remnant", "it": "Residuo della zona umida dei Badoer"},
-        "note": {"en": "Dorigo reads a remnant on Paolino’s plan. Its reduced outline illustrates the loss of wet ground around the developing Frari precinct. The amount and timing of individual fills are uncertain.", "it": "Dorigo legge un residuo nella pianta di Paolino. Il perimetro ridotto illustra la contrazione delle zone umide attorno al complesso dei Frari. L’entità e la data delle singole bonifiche restano incerte."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "note": {"en": "Dorigo reads Paolino as showing a wetland remnant between San Giacomo and the Frari. The shape is schematic. Its area, the amount of wetland lost and the dates of the fill edges remain unresolved.", "it": "Dorigo legge nella pianta di Paolino un residuo della zona umida fra San Giacomo e i Frari. La sagoma è schematica. Restano ignote la sua estensione, la superficie bonificata e le date dei margini delle colmate."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-frari", "med-paolino", "med-modern-map"],
         "site": "medieval-frari"
       }
@@ -1547,7 +1552,7 @@
         "kind": "block",
         "height": 6.5,
         "label": {"en": "Luprio and San Giacomo blocks", "it": "Isolati di Luprio e San Giacomo"},
-        "note": {"en": "The parish church was rebuilt in 1225. The nearby low ground remained an uneven limit on the housing. Tighter rows and taller mixed masonry volumes illustrate the later density.", "it": "La chiesa parrocchiale fu ricostruita nel 1225. Le bassure vicine continuarono a condizionare l’espansione delle case. File più serrate e volumi misti in muratura più alti illustrano la maggiore densità."},
+        "note": {"en": "Rebuilding of San Giacomo dall’Orio began in 1225. These five generic volumes illustrate denser housing at Luprio. The 6.5 m wall height is a type assumption and individual parcels and dates remain unknown (D). One gabled example illustrates clay tiles (C). The four flat tops are massing placeholders (D). The two western examples are omitted in the high-water scenario, where the model puts marsh under all or most of their plans. Their placement and the western settlement edge remain uncertain.", "it": "La ricostruzione di San Giacomo dall’Orio iniziò nel 1225. Questi cinque volumi generici illustrano un abitato più fitto a Luprio. L’altezza muraria di 6,5 m è un’ipotesi tipologica. Le singole particelle e datazioni restano ignote (D). Un esempio a due falde illustra il manto in coppi (C). Le quattro sommità piane sono chiusure volumetriche indicative (D). Nello scenario di livello alto sono omessi i due esempi occidentali, perché il modello classifica come palude tutta o gran parte della loro pianta. Restano incerti la loro posizione e il margine occidentale dell’abitato."},
         "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-giacomo", "med-modern-map"],
         "site": "medieval-santa-croce",
@@ -1570,7 +1575,7 @@
         "label": {"en": "Ca’ Palmieri-Pesaro", "it": "Ca’ Palmieri-Pesaro"},
         "note": {"en": "Dorigo reconstructs a frontage of about 43 m with a portico, loggia and end towers. This mass uses the frontage width and an inferred depth. The extent and silhouette of the house around 1346 remain uncertain.", "it": "Dorigo ricostruisce un fronte di circa 43 m con portico, loggia e torri d’angolo. Il volume usa tale larghezza e una profondità ipotetica. L’estensione e il profilo della casa intorno al 1346 restano incerti."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-turchi", "med-barbari", "med-modern-map"],
+        "sourceIds": ["med-dorigo", "med-turchi", "med-querena", "med-barbari", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
     },
@@ -1601,21 +1606,16 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [[12.328374, 45.440937], [12.328656, 45.440948], [12.328646, 45.441083], [12.328364, 45.441072], [12.328374, 45.440937]]
-        ]
-      },
+      "geometry": {"type": "Point", "coordinates": [12.329084, 45.441872]},
       "properties": {
         "id": "medieval-santa-croce-public-store",
         "eras": ["c1346"],
-        "kind": "block",
-        "height": 8,
-        "label": {"en": "Public salt storage near the Megio", "it": "Deposito del sale presso il Megio"},
-        "note": {"en": "Dorigo relates the later Megio site to public salt houses attested before 1321. The generic warehouse volume infers the form of this activity near the canal around 1346.", "it": "Dorigo collega il successivo Megio alle case pubbliche del sale attestate prima del 1321. Il volume generico propone la forma del deposito vicino al canale intorno al 1346."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Public salt storage · Megio locality", "it": "Deposito pubblico del sale · zona del Megio"},
+        "note": {"en": "Dorigo (note 80, Liber Fronesis, fols. 68, 112v and 135v) connects the later Megio warehouse with public salt houses that predate 1321. Salt storage around 1346 is inferred from that account. The point uses the later warehouse to orient visitors to the wider locality. Today the Rio del Megio leads from the Grand Canal between that warehouse and the Fondaco dei Turchi toward Ponte del Megio. The 1500 print provides later context. Where the medieval branch reached the Grand Canal, which bank the salt houses stood on, and their parcels and forms remain unresolved.", "it": "Dorigo (nota 80, Liber Fronesis, cc. 68, 112v e 135v) collega il successivo deposito del Megio alle case pubbliche del sale anteriori al 1321. Da questa lettura si desume l’attività di deposito intorno al 1346. Il punto usa il deposito successivo come riferimento per la zona. Oggi il Rio del Megio parte dal Canal Grande tra quel deposito e il Fondaco dei Turchi e va verso il Ponte del Megio. La veduta del 1500 offre un riscontro più tardo. Restano incerti lo sbocco del rio medievale sul Canal Grande, la sponda delle case del sale, le loro particelle e le loro forme."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-barbari", "med-megio-rio", "med-modern-map"],
         "site": "medieval-santa-croce"
       }
     },

@@ -2,6 +2,7 @@ import north from '../data/early-north.json' with { type: 'json' }
 import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
+import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
 import { earlyPiazzaPacket } from './early-piazza.js'
 import { palmieriNotes } from './early-palmieri.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
@@ -22,7 +23,11 @@ const timberRecord = {
   site: 'medieval-san-marco-mercatoria',
   material: 'timber',
 }
-const packets = [north, rivoalto, ducal, medieval, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
+const medievalPacket = {
+  features: [...medieval.features, ...santaCroce.features],
+  sources: { ...medieval.sources, ...santaCroce.sources },
+}
+const packets = [north, rivoalto, ducal, medievalPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {
@@ -72,6 +77,26 @@ const site540Grades = {
   }
 }
 
+export const santaCroceGround = 'medieval-santa-croce-parish-ground'
+export const santaCroceHousing = 'medieval-santa-croce-late'
+
+const site1346Corrections = {
+  [santaCroceGround]: {
+    grades: { footprint: 'D', date: 'D' },
+    note: {
+      en: 'Paolino and Dorigo place settlement near the Grand Canal and wet ground near Luprio. The shaded envelope indicates the area of the parish groups. Its edge, reclamation date and level are uncertain. The terrain shows dry ground under the western margin in the low and working scenarios and marsh in the high scenario.',
+      it: 'Paolino e Dorigo collocano l’abitato presso il Canal Grande e le bassure umide presso Luprio. L’area semitrasparente indica la zona delle contrade. Restano incerti il suo limite, la data della bonifica e la quota. Sotto il margine occidentale il modello mostra terreno asciutto negli scenari di livello basso e di riferimento e una palude nello scenario di livello alto.',
+    },
+  },
+  'medieval-grand-canal': {
+    grades: { footprint: 'D' },
+    note: {
+      en: 'The broad bends connect the Rialto banks, the Cannaregio mouth and the south entrance (C). The two schematic bank lines, channel width and bed section are unresolved (D). The medieval mouth and bank of the Megio branch are also uncertain.',
+      it: 'Le anse principali collegano le rive di Rialto, lo sbocco di Cannaregio e l’imbocco meridionale (C). I due tratti di riva sono schematici. Restano incerti i margini, la larghezza e la sezione del canale (D), come pure lo sbocco e la sponda del rio medievale del Megio.',
+    },
+  },
+}
+
 function propertiesForEra(properties, era) {
   const arcade = arcadeRecord(properties.id, era)
   if (arcade) return {
@@ -82,7 +107,12 @@ function propertiesForEra(properties, era) {
     sourceIds: [...properties.sourceIds, ...arcade.sourceIds],
   }
   if (era === 'c1346' && Object.hasOwn(palmieriNotes, properties.id)) return {
-    ...properties, note: palmieriNotes[properties.id], grades: { ...properties.grades, roof: 'D' },
+    ...properties, note: palmieriNotes[properties.id],
+    grades: { ...properties.grades, footprint: 'D', height: 'D', roof: 'D' },
+  }
+  const medievalCorrection = era === 'c1346' && site1346Corrections[properties.id]
+  if (medievalCorrection) return {
+    ...properties, ...medievalCorrection, grades: { ...properties.grades, ...medievalCorrection.grades },
   }
   if (era === 'c1200' && properties.id === donatoId) return { ...properties, note: donato1200Note }
   const medievalEvidence = era === 'c1200' ? medieval.c1200SiteEvidence[properties.id]

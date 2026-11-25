@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { editions, placeForEra } from '../src/catalog.js'
 import { earlyEditionIds } from '../src/early-editions.js'
+import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
@@ -232,5 +234,80 @@ test('the northern 421 roof map distinguishes inapplicable roof subjects from un
     assert.equal(properties[key], grade)
     assert.equal(expr.value.evaluate({ zoom: 14 }, { properties }).toString(),
       Color.parse(grade === 'N' ? '#dedcd4' : gradeColors.D).toString())
+  }
+})
+
+test('Santa Croce presence markers open bilingual records and carry no building shape', () => {
+  const locators = [
+    ['medieval-santa-croce-public-store', '', [/1321.*medieval branch/, /1321.*rio medievale/]],
+    ['medieval-san-giacomo-dallorio', 'san-giacomo-dallorio', [/rebuilding to 1225/, /1225 l’inizio della ricostruzione/]],
+    ['medieval-san-stae', 'san-stae', [/1127.*1331.*1709/, /1127.*1331.*1709/]],
+    ['medieval-san-zan-degola', 'san-giovanni-decollato', [/1007.*twelfth.*thirteenth/, /1007.*XII.*XIII/]],
+  ]
+  for (const flat of [false, true]) {
+    const style = earlyStyle('c1346', { flat })
+    const features = style.sources['early-sites'].data.features
+    const marker = featureFilter(style.layers.find(layer => layer.id === 'early-site-locator').filter)
+    for (const [id, placeId, expected] of locators) {
+      const { geometry, properties } = features.find(feature => feature.properties.id === id)
+      assert.equal(geometry.type, 'Point')
+      assert.equal(properties.height, 0)
+      assert.ok(marker.filter({ zoom: 18 }, { type: 1, properties }))
+      assert.equal(earlySiteRecord(id, 'c1200'), undefined)
+      assert.equal(earlySiteRecord(id, '1500'), undefined)
+      for (const [index, locale] of ['en', 'it'].entries()) {
+        const card = earlyFeatureCard(id, 'c1346', undefined, locale)
+        assert.match(card, expected[index])
+        assert.doesNotMatch(card, /data-appearance-evidence/)
+        if (!placeId) continue
+        const place = placeForEra('c1346', placeId, locale)
+        assert.deepEqual(place.coordinate, geometry.coordinates)
+        const [observation] = place.observations
+        const era = editions(locale).find(({ id }) => id === 'c1346')
+        const story = earlyStory(era, place, observation, { water: 'working' }, locale, '#terrain')
+        assert.match(story, expected[index])
+        assert.ok(story.includes('data-review-feature="' + id + '"'))
+      }
+    }
+  }
+})
+
+test('Santa Croce shows high-water marsh through the parish envelope and omits the two western examples', () => {
+  const ground = (style, id) => style.sources['early-landscape'].data.features.find(feature => feature.id === id)
+  const site = (style, id) => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+  const working = earlyStyle('c1346')
+  for (const water of ['low', 'working', 'high']) {
+    const style = earlyStyle('c1346', { water })
+    const layer = style.layers.find(({ id }) => id === 'early-site')
+    const opacity = createExpression(layer.paint['fill-opacity']).value
+    const parish = site(style, santaCroceGround)
+    const houses = site(style, santaCroceHousing)
+    const parts = site(working, santaCroceHousing).geometry.coordinates
+    assert.deepEqual(houses.geometry.coordinates, water === 'high' ? parts.slice(2) : parts)
+    assert.equal(parish.properties.terrainOverlay, true)
+    assert.ok(opacity.evaluate({ zoom: 18 }, { type: 3, properties: parish.properties }) < 1)
+    assert.deepEqual([parish.properties.footprint_grade, parish.properties.date_grade], ['D', 'D'])
+    assert.deepEqual([houses.properties.footprint_grade, houses.properties.date_grade], ['D', 'D'])
+    const flat = ground(style, 'c1346-rivoalto-flats-1').properties
+    assert.equal(flat.classification, water === 'high' ? 'marsh' : 'land')
+    assert.deepEqual([flat.grades.position, flat.grades.footprint, flat.grades.date], ['C', 'D', 'D'])
+    const canal = 'medieval-grand-canal'
+    const bed = ground(style, 'c1346-medieval-grand-canal-1').properties
+    assert.equal(site(style, canal).properties.footprint_grade, bed.grades.footprint)
+    assert.equal(bed.grades.footprint, 'D')
+  }
+  assert.equal(site(earlyStyle('c1346', { grade: 'roof' }), santaCroceHousing).properties.roof_grade, 'D')
+  assert.equal(earlySiteRecord(santaCroceHousing, 'c1346').properties.grades.roof, 'C')
+  const c1200 = site(earlyStyle('c1200', { water: 'high' }), santaCroceGround).properties
+  assert.equal(c1200.terrainOverlay, undefined)
+  assert.deepEqual([c1200.footprint_grade, c1200.date_grade], ['C', 'C'])
+  for (const locale of ['en', 'it']) {
+    const era = editions(locale).find(({ id }) => id === 'c1346')
+    assert.match(earlyFeatureCard(santaCroceGround, 'c1346', undefined, locale),
+      locale === 'en' ? /western margin.*marsh/ : /margine occidentale.*palude/)
+    assert.match(earlyFeatureCard(santaCroceHousing, 'c1346', undefined, locale),
+      locale === 'en' ? /6[.]5 m.*clay tiles.*four flat tops/ : /6,5 m.*coppi.*quattro sommità/)
+    assert.match(earlyLandscapeCard('c1346-rivoalto-flats-1', era, { water: 'high' }, locale),
+      locale === 'en' ? /across the lagoon/ : /tutta la laguna/)
   }
 })
