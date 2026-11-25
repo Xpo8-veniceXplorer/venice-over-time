@@ -339,9 +339,7 @@ async function renderMap() {
         onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
-          if (layer === 'early-landscape') return showEarlyReader(
-            reader => reader.earlyLandscapeCard(properties.id, findEra(), state, locale),
-          )
+          if (layer === 'early-landscape') return openEarlyTerrain(properties.id)
           if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id
           if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
@@ -498,7 +496,7 @@ function selectPlace(id) {
   setSheet(false)
   refresh()
 }
-async function showEarlyReader(render) {
+async function showEarlyReader(render, focusSelector = undefined) {
   if (findEra().mode !== 'early') return
   const currentRevision = revision
   const action = ++earlyReaderAction
@@ -506,6 +504,14 @@ async function showEarlyReader(render) {
   if (currentRevision !== revision || action !== earlyReaderAction) return
   $('dialog-content').innerHTML = reader ? render(reader) : earlyReaderFallback()
   if (!infoControl.open) infoControl.showModal()
+  if (focusSelector) {
+    const heading = /** @type {HTMLElement | null} */ ($('dialog-content').querySelector(focusSelector))
+    heading?.focus()
+  }
+}
+function openEarlyTerrain(id, focus = false) {
+  return showEarlyReader(reader => reader.earlyLandscapeCard(id, findEra(), state, locale),
+    focus ? '.review-panel > h2' : undefined)
 }
 function info() {
   const era = findEra()
@@ -531,9 +537,10 @@ function openBovolo() {
   $('bovolo-card-title').focus()
 }
 
-function openEarlyReview(featureId = '') {
+function openEarlyReview(featureId = '', focus = false) {
   if (state.terrainReference) return
-  return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId))
+  return showEarlyReader(reader => reader.earlyReview(findEra(), state, locale, featureId),
+    focus ? '#early-feature-record h3' : undefined)
 }
 document.addEventListener('change', (event) => {
   const field = event.target
@@ -620,7 +627,8 @@ document.addEventListener('click', (event) => {
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
   }
-  if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature)
+  if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
+  if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
   if (button.hasAttribute('data-review')) {
     if (findEra().mode === 'early') return openEarlyReview()
     $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)

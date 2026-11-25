@@ -319,6 +319,17 @@ function gradesList(grades, locale) {
     `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(grades[attr])}</dd></div>`).join('')}</dl>`
 }
 
+const rialtoTerrainPairs = [
+  {
+    siteId: 'medieval-grand-canal', terrainId: 'c1200-medieval-grand-canal-1',
+    levelLabel: { en: 'Illustrative channel bed', it: 'Quota indicativa del fondo del canale' },
+  },
+  {
+    siteId: 'medieval-rialto-west-bank', terrainId: 'c1200-rialto-west-bank-1',
+    levelLabel: { en: 'Illustrative ground level', it: 'Quota indicativa del suolo' },
+  },
+]
+
 export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
@@ -327,6 +338,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const { properties: f, sources } = record
   const base = 'base' in f ? f.base : 0
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
+  const terrain = eraId === 'c1200' && rialtoTerrainPairs.find(pair => pair.siteId === id)
   const arcade = arcadeRecord(id, eraId)
   const fields = appearanceFieldsFor(eraId, id).filter(field => {
     if (!volume) return field === 'surface' || (id === 'lio-piccolo-brick-courtyard' && field === 'wall')
@@ -337,8 +349,9 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
     if (field === 'trim') return eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble')
     return false
   })
-  return `<section><h3>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
+  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
+    ${terrain ? `<button type="button" class="notes" data-early-terrain="${h(terrain.terrainId)}">${locale === 'it' ? 'Scheda del terreno sottostante' : 'Underlying terrain record'}</button>` : ''}
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
     ${id === earlyPiazzaId ? `<dl class="attribute-grades">${Object.values(earlyPiazzaFindings).map(({ label, grade, note }) =>
       `<div><dt>${h(label[locale])}</dt><dd><b>${h(grade)}</b> · ${h(note[locale])}</dd></div>`).join('')}</dl>` : ''}
@@ -354,6 +367,8 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const t = copy[locale].early
   const terrainId = terrainReference ? '1500' : era.id
   const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
+  const rialtoSite = feature && terrainId === 'c1200' && rialtoTerrainPairs.find(pair => pair.terrainId === id)
+  const rivoalto1200 = terrainId === 'c1200' && ['rivoalto-flats', 'rivoalto-south'].includes(feature?.zone)
   const rivoalto421 = feature && isRivoalto421Terrain(terrainId, feature.zone)
   const sources = feature?.sourceIds.map(key => rivoalto421 && key === 'cassiodorus'
     ? { ...earlyLandscapeSources[key], note: t.rivoalto421.cassiodorus }
@@ -364,12 +379,18 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
     .filter(Boolean).join(' · ')
   const grades = feature?.grades.roof === 'N' ? { ...feature.grades, roof: reviewWords(locale).notApplicable } : feature?.grades
-  return `<div class="review-panel"><h2>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
+  const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 2 })
+  return `<div class="review-panel"><h2${rialtoSite ? ' tabindex="-1"' : ''}>${h(terrainReference ? t.terrainReference : feature?.label[locale] || t.landscape)}</h2>
     <p>${h(terrainReference ? terrainId : era.label)} · ${h(t.waterOptions[water])}</p>
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}
-    ${feature && isRivoalto540Terrain(terrainId, feature.zone) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
+    ${feature && (terrainId === 'c1200' || isRivoalto540Terrain(terrainId, feature.zone)) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
+    ${rialtoSite ? `<p>${h(rialtoSite.levelLabel[locale])} · ${number.format(feature.surfaceM)} m ZMPS</p>
+      <button type="button" class="notes" data-review-feature="${h(rialtoSite.siteId)}">${locale === 'it' ? 'Scheda del sito' : 'Site record'}</button>` : ''}
+    ${rivoalto1200 ? `<p>${locale === 'it'
+      ? 'I limiti delle celle e le quote appartengono al modello. Il grado C della data indica l’attribuzione generale al 1200 circa. I tempi di emersione, consolidamento e bonifica delle singole celle restano incerti.'
+      : 'Cell boundaries and elevations belong to the model. Date grade C refers to the broad c. 1200 assignment. The timing of emergence, consolidation and reclamation of individual cells remains uncertain.'}</p>` : ''}
     ${feature?.note ? `<p>${h(feature.note[locale])}</p>` : ''}
     ${rivoalto421 ? `<p>${h(t.rivoalto421.terrainDate)}</p>
       ${feature.grades.position === 'D' ? `<p>${h(t.rivoalto421.channel)}</p>` : ''}

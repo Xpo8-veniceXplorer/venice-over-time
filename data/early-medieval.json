@@ -20,6 +20,11 @@
       "url": "https://www.clevelandart.org/art/1949.565",
       "rights": "Cleveland Museum of Art Open Access, CC0. Citation only."
     },
+    "med-carpaccio": {
+      "title": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto (1496), Gallerie dell’Accademia di Venezia, cat. 566",
+      "url": "https://www.gallerieaccademia.it/miracolo-della-reliquia-della-croce-al-ponte-di-rialto",
+      "rights": "Museum catalogue. Citation only."
+    },
     "med-niero": {
       "title": "Marina Niero, Edilizia minore a Venezia tra il XIII e il XIV secolo (2015)",
       "url": "https://iris.unive.it/handle/10579/5624",
@@ -217,6 +222,21 @@
         "Campo San Polo, atlas place campo-san-polo": [12.32989, 45.43757],
         "San Silvestro": [12.333403, 45.437426]
       }
+    }
+  },
+  "c1200SiteEvidence": {
+    "medieval-rialto-west-bank": {
+      "note": {"en": "The market and the approach from San Silvestro put this ground on Rialto’s west bank. Footprint grade C applies to the approximate ground patch. The modern location, Paolino and de’ Barbari leave the c. 1200 bank edge, height, quay construction and surface finish unresolved.", "it": "Il mercato e l’accesso da San Silvestro collocano quest’area sulla riva occidentale di Rialto. Il grado C dell’impronta riguarda l’area di terreno approssimativa. Il riferimento moderno, Paolino e de’ Barbari lasciano incerti il margine della riva, la quota, la struttura della banchina e la finitura del suolo nel 1200 circa."}
+    },
+    "medieval-grand-canal": {
+      "note": {"en": "The principal bends link the two Rialto banks, the Cannaregio mouth and the south entrance. The ribbon shows connectivity and an illustrative width. The c. 1200 bank edges, channel bed, crossing clearance and bank construction remain unresolved.", "it": "Le anse principali collegano le due rive di Rialto, lo sbocco di Cannaregio e l’imbocco meridionale. La fascia rappresenta la continuità del corso con una larghezza indicativa. Restano incerti i margini, il fondo del canale, la luce libera sotto il ponte e la struttura delle rive nel 1200 circa."}
+    },
+    "medieval-rialto-market-open": {
+      "note": {"en": "The market grew around San Giacomo and the old ruga. The 1051 deed and 1097 donation cited by Dorigo (notes 55–56) attest stalls and trading activity. The polygon suggests space between the stalls. Its perimeter, paving and stall layout remain unresolved.", "it": "Il mercato crebbe attorno a San Giacomo e alla ruga vecchia. L’atto del 1051 e la donazione del 1097 citati da Dorigo (note 55–56) attestano botteghe e attività di scambio. Il poligono suggerisce uno spazio fra le botteghe. Perimetro, pavimentazione e disposizione delle botteghe restano incerti."}
+    },
+    "medieval-san-silvestro-palace": {
+      "note": {"en": "Dorigo dates construction of the patriarch of Grado’s palace to 1156–1164 (note 45). In 1182 Patriarch Dandolo granted the parish priest commercial rooms beneath the palace and church (Archivio di Stato di Venezia, Codice diplomatico veneziano, nos. 3484–3485, cited in note 157). Dorigo reads the main range, corner towers, portico, loggia and merlons from Carpaccio’s 1496 painting and de’ Barbari’s 1500 view. He treats the surviving portico fragments at Ca’ del Papa as part of a probable mid-thirteenth-century addition. The single volume locates the earlier palace. Its footprint, 11 m height, roof and brown finish are model approximations. The c. 1200 façade and its openings remain unresolved.", "it": "Dorigo data la costruzione del palazzo del patriarca di Grado al 1156–1164 (nota 45). Nel 1182 il patriarca Dandolo concesse al pievano locali commerciali sotto il palazzo e la chiesa (Archivio di Stato di Venezia, Codice diplomatico veneziano, nn. 3484–3485, citati nella nota 157). Dorigo legge il corpo principale, le torri angolari, il portico, la loggia e i merli nel dipinto di Carpaccio del 1496 e nella veduta di de’ Barbari del 1500. Interpreta i frammenti del portico di Ca’ del Papa come parte di un probabile ampliamento della metà del Duecento. Il volume unico indica la posizione del palazzo originario. Impronta, altezza di 11 m, copertura e finitura bruna sono approssimazioni del modello. La facciata e le sue aperture nel 1200 circa restano incerte."},
+      "sourceIds": ["med-dorigo", "med-carpaccio", "med-barbari", "med-modern-map"]
     }
   },
   "features": [
@@ -439,7 +459,7 @@
         "kind": "marsh",
         "height": 0,
         "label": {"en": "Badoer low ground", "it": "Bassure dei Badoer"},
-        "note": {"en": "The Badoer lake and low ground occupied part of the belt between San Giacomo and the future Frari. The boundary and waterlogged fraction are approximate.", "it": "Il lago dei Badoer e le bassure occupavano una parte della fascia fra San Giacomo e il futuro sito dei Frari. Il perimetro e la parte soggetta a ristagno sono indicativi."},
+        "note": {"en": "Dorigo (note 88) places the Badoer lake and low ground in this belt, and the Franciscan account describes low marshy ground at the grant around 1231. The overlay represents a hypothesis about the c. 1200 landscape and stays fixed in all three water scenarios. The lake shore, the share of waterlogged ground and the extent of fill remain uncertain.", "it": "Dorigo (nota 88) colloca in questa fascia il lago e le bassure dei Badoer. Il racconto francescano descrive un terreno basso e paludoso alla concessione del 1231 circa. L’area rappresenta un’ipotesi sul paesaggio del 1200 circa e rimane fissa nei tre scenari idrici. Restano incerti la riva del lago, la porzione di terreno soggetta a ristagno e l’estensione dei riporti."},
         "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-frari", "med-paolino", "med-modern-map"],
         "site": "medieval-frari"
@@ -999,7 +1019,7 @@
         "kind": "building",
         "height": 1.3,
         "label": {"en": "Rialto crossing on boats", "it": "Passaggio di Rialto su barche"},
-        "note": {"en": "The early crossing is drawn as a low narrow deck with boat-like projections. The sources disagree on its date and the use of piles. The plan dimensions are indicative.", "it": "Il primo passaggio è rappresentato da un impalcato basso e stretto con sporgenze che evocano le barche. Le fonti divergono sulla data e sull’uso di pali. Le dimensioni sono indicative."},
+        "note": {"en": "Dorigo reports a bridge around 1180. Malgarotto’s account implies 1173, four months after the December 1172 accident, and describes a crossing on large boats (burchi) and timber piles. The chronicle attributed to Tiepolo that he quotes describes the wider 1255 rebuild on piles and places the earlier crossing on boats (burchielle). This model follows the boat-supported reading. For this open crossing, roof grade C refers to the inferred timber deck. The modeled height of 1.3 m, deck width and profile, number and shape of the boats, landing ramps and clearance are conjectural.", "it": "Dorigo riferisce di un ponte intorno al 1180. Il racconto di Malgarotto implica una data nel 1173, quattro mesi dopo l’incidente del dicembre 1172, e lo descrive su grossi burchi e pali di legno. La cronaca attribuita al Tiepolo che egli cita descrive il rifacimento più largo su pali del 1255 e colloca il passaggio precedente su barche (burchielle). Il modello segue la lettura del passaggio su barche. Per questo attraversamento scoperto il grado C della copertura si riferisce all’impalcato ligneo ipotizzato. L’altezza di 1,3 m, la larghezza e il profilo dell’impalcato, il numero e la forma delle barche, le rampe e la luce libera sono congetturali."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-rialto", "med-dorigo", "med-modern-map"],
         "site": "medieval-rialto",
@@ -1126,7 +1146,7 @@
         "kind": "block",
         "height": 4,
         "label": {"en": "Rialto market rows", "it": "File di botteghe a Rialto"},
-        "note": {"en": "Deeds describe small stationes and wooden stalls around the old ruga. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Gli atti descrivono piccole stationes e banchi di legno attorno alla ruga vecchia. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
+        "note": {"en": "The 1051 deed and 1097 donation cited by Dorigo (notes 55–56) attest stationes and trading around the old ruga. The three low volumes, their 4 m height and the timber and shingle examples illustrate possible market buildings. The deeds leave the footprint, date, materials and finish of individual stalls unresolved.", "it": "L’atto del 1051 e la donazione del 1097 citati da Dorigo (note 55–56) attestano stationes e attività di scambio attorno alla ruga vecchia. I tre volumi bassi, l’altezza di 4 m e gli esempi di legno e scandole illustrano possibili edifici del mercato. Gli atti lasciano incerti impronta, data, materiali e finiture delle singole botteghe."},
         "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-rialto-market",
@@ -1190,7 +1210,7 @@
         "kind": "block",
         "height": 4,
         "label": {"en": "San Polo parish blocks", "it": "Isolati parrocchiali di San Polo"},
-        "note": {"en": "The 1121 San Tomà deed includes a house, a well, an oven and a fishpond. This is a parish-scale impression. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "L’atto del 1121 di San Tomà comprende una casa, un pozzo, un forno e una peschiera. La rappresentazione è a scala di contrada. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
+        "note": {"en": "A March 1121 deed for San Tomà describes land and a house with a well, oven, lane and access to a pond (Archivio di Stato di Venezia, Codice diplomatico veneziano, no. 591, cited by Dorigo in note 83). The four volumes illustrate parish-scale land use. Their exact locations, dates, fabric and roofs are unknown. At high water the model classifies the terrain under the centres of three volumes as marsh (c1200-rivoalto-flats-1). The volumes remain visible across all three scenarios because they illustrate land use at parish scale. The terrain model leaves ground levels, dry occupation and flooding at individual sites unresolved. The fourth volume, which carries the illustrative shingle roof, stands on terrain classified as land in all three scenarios.", "it": "Un atto del marzo 1121 per San Tomà descrive terreno e casa con pozzo, forno, calle e accesso a una peschiera (Archivio di Stato di Venezia, Codice diplomatico veneziano, n. 591, citato da Dorigo alla nota 83). I quattro volumi illustrano l’uso del suolo a scala di contrada. Restano ignoti posizione esatta, data, materiali e copertura. Nello scenario di acqua alta il modello classifica come barena il terreno sotto il centro di tre volumi (c1200-rivoalto-flats-1). I volumi restano visibili nei tre scenari perché illustrano l’uso del suolo a scala di contrada. Il modello del terreno lascia incerti le quote, l’occupazione su terreno asciutto e gli allagamenti nei singoli siti. Il quarto volume, con l’esempio di copertura in scandole, sorge su terreno classificato come emerso in tutti e tre gli scenari."},
         "grades": {"position": "C", "footprint": "D", "height": "C", "roof": "C", "appearance": "C", "date": "D"},
         "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
         "site": "medieval-san-polo",
