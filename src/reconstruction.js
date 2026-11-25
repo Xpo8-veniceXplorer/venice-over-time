@@ -2,6 +2,7 @@ import { evidenceGrade } from './city-evidence.js'
 import { landmarkDefinitions } from './city-landmarks.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { balbiFrontageFor } from './balbi-frontage.js'
+import { attachBenvenutiFrontage } from './benvenuti-frontage.js'
 import { appearanceFor } from './period-materials.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from './ordinary-facades.js'
 import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
@@ -43,6 +44,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeFittings = attachRoofFittings(map, scene, eraId, origin, scale, rialtoRoofFittings)
       const removeCamerlenghi = eraId === '1913' ? attachCamerlenghiFrontage(map, scene, origin, scale) : undefined
       const removeBarbarigo = attachBarbarigoFrontage(map, scene, eraId, origin, scale)
+      const removeBenvenuti = attachBenvenutiFrontage(map, scene, eraId, origin, scale)
       const removeBragora = attachBragoraFrontage(map, scene, eraId, origin, scale)
       const removeParadiso = attachParadisoFrontage(map, scene, eraId, origin, scale)
       const removeQuerini = attachQueriniFrontage(map, scene, eraId, origin, scale)
@@ -60,6 +62,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         removeQuerini?.()
         removeParadiso?.()
         removeBragora?.()
+        removeBenvenuti?.()
         removeBarbarigo?.()
         removeCamerlenghi?.()
         removeFittings()

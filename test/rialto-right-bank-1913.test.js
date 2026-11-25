@@ -5,6 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Raycaster, Scene, Vector3 } from 'three'
+import { benvenuti1913 } from '../src/benvenuti-1913.js'
 import { camerlenghiId } from '../src/camerlenghi-1913.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { attachDolfinFrontage } from '../src/dolfin-frontage.js'
@@ -21,7 +22,7 @@ const walls = wallFeatures.map(({ properties }) => properties)
 const frontages = [
   ['osm-19269730-c711f427fe6cb9bd', 'Ca’ da Mosto', 5, false],
   ['osm-19269730-821931ceb79590b1', 'Palazzo Dolfin', 5, true],
-  ['osm-20223010-6caf6755ebc17357', 'Palazzo Benvenuti', 15, false],
+  [benvenuti1913.wallId, 'Casa Sernagiotto', 15, false],
 ]
 const section = /data-rialto-right-bank-evidence/
 
@@ -35,15 +36,20 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
       ['en', 'October 1912', 'B · Depicted', 'D · Unresolved'],
       ['it', 'ottobre 1912', 'B · Raffigurato', 'D · Da verificare'],
     ]) {
-      const pick = id === dolfin1913.wallId ? { ...wall, dolfinFrontage: true } : wall
+      const pick = {
+        ...wall,
+        dolfinFrontage: id === dolfin1913.wallId,
+        benvenutiFrontage: id === benvenuti1913.wallId,
+      }
       const html = featureCard('1913', 'ordinary-building', locale, pick)
       assert.match(html, section)
       for (const value of [name, date, depicted, unresolved]) assert.ok(html.includes(value), value)
       assert.match(html, /A 4 012 \(IF56339\)/)
       assert.match(html, /617a7a43cf8b8968b337e65a/)
-      assert.match(html, /Fortepan_6842\.jpg/)
+      assert.match(html, /fortepan\.hu\/en\/photos\/\?id=11916/)
+      assert.equal(html.includes('Giovanni Battista Benvenuti'), id === benvenuti1913.wallId)
       assert.equal(/Visible roof silhouette|Sagoma visibile del tetto/.test(html), roof)
-      assert.equal(/The shades and dimensions are illustrative|Le tinte e le dimensioni sono indicative/.test(html), id === dolfin1913.wallId)
+      assert.equal(/The shades and dimensions are illustrative|Le tinte e le dimensioni sono indicative/.test(html), [dolfin1913.wallId, benvenuti1913.wallId].includes(id))
     }
   }
 })
@@ -110,11 +116,14 @@ test('the normal 3D overlay fits the two arched rows on the registered Dolfin wa
 
 test('other editions, roof picks and neighbouring walls keep their original evidence', () => {
   for (const locale of ['en', 'it']) {
-    const dolfinWall = walls.find(({ building_id }) => building_id === dolfin1913.wallId)
-    assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, dolfinWall), section)
-    for (const [id] of frontages) {
+    for (const id of [dolfin1913.wallId, benvenuti1913.wallId]) {
       const wall = walls.find(({ building_id }) => building_id === id)
-      for (const pick of [{ ...wall, tier: 'roof' }, { ...wall, base: 5 }, { ...wall, first: edition + 1 }]) {
+      assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, wall), section)
+    }
+    for (const [id] of frontages) {
+      const wall = { ...walls.find(({ building_id }) => building_id === id), dolfinFrontage: true, benvenutiFrontage: true }
+      for (const pick of [{ ...wall, tier: 'roof' }, { ...wall, tier: 'ridge' },
+        { ...wall, base: 5 }, { ...wall, first: edition + 1 }]) {
         assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, pick), section)
       }
       for (const era of evidenceEditionIds.filter(id => id !== '1913')) {

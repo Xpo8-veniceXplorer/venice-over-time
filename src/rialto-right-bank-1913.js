@@ -1,8 +1,9 @@
+import { benvenuti1913 } from './benvenuti-1913.js'
 import { camerlenghiSource } from './camerlenghi-1913.js'
 import { evidenceEditionIds } from './city-evidence.js'
 
 /** @typedef {{en: string, it: string}} Localized */
-/** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized}} RightBankFrontage */
+/** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized, identitySource?: {title: Localized, url: string, rights: Localized}}} RightBankFrontage */
 
 const edition = evidenceEditionIds.indexOf('1913')
 
@@ -34,7 +35,7 @@ export const rightBankComparison = {
     en: 'Grand Canal from Rialto Bridge, 1927 · comparison of the façades',
     it: 'Canal Grande dal ponte di Rialto, 1927 · confronto dei prospetti',
   },
-  url: 'https://commons.wikimedia.org/wiki/File:Kil%C3%A1t%C3%A1s_a_Rialto_h%C3%ADdr%C3%B3l_a_Canal_Grande-ra,_h%C3%A1tt%C3%A9rben_a_Santi_Apostoli_templom_tornya._Fortepan_6842.jpg',
+  url: 'https://fortepan.hu/en/photos/?id=11916',
   rights: {
     en: 'FOTO:FORTEPAN / Kurutz Márton · CC BY-SA 3.0',
     it: 'FOTO:FORTEPAN / Kurutz Márton · CC BY-SA 3.0',
@@ -66,21 +67,15 @@ const frontages = new Map([
       it: 'Sopra la gronda si staglia la sagoma di una struttura rialzata e coperta. Restano incerti la posizione esatta, le dimensioni, la struttura e il manto di copertura.',
     },
   }],
-  ['osm-20223010-6caf6755ebc17357', {
-    name: 'Palazzo Benvenuti',
-    facade: {
-      en: 'Toward the right of the plate, pale piers frame the shadowed canal-level portico. Narrow upper openings are visible above these bays. The full extent on the right is uncertain.',
-      it: 'Verso il margine destro della lastra, pilastri chiari scandiscono il portico in ombra a livello del canale. Sopra queste campate si vedono aperture strette. L’estensione del prospetto verso destra resta incerta.',
-    },
-  }],
 ])
 
 /**
  * @param {string} eraId
- * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean}} properties
+ * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean, benvenutiFrontage?: boolean}} properties
  */
-export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage }) {
+export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage, benvenutiFrontage }) {
   if (eraId !== '1913' || tier !== 'wall' || base !== 0 || !(first <= edition && last >= edition)) return undefined
   if (building_id === dolfin1913.wallId && !dolfinFrontage) return undefined
+  if (building_id === benvenuti1913.wallId) return benvenutiFrontage ? benvenuti1913.evidence : undefined
   return frontages.get(building_id)
 }
