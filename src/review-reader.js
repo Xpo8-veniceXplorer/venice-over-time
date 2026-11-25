@@ -1,3 +1,4 @@
+import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
@@ -644,6 +645,16 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <p>${h(note[locale])}</p>
       <ul>${sourceLinks(sourceIds, locale, eraId, 'dorsoduro')}</ul>
       <p><a href="${h(download)}" download>${h(locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence')}</a></p>`
+  }
+  if (eraId === castello5136Frontage.edition && featureId === 'ordinary-building' &&
+      properties.tier === 'wall' && properties.building_id === castello5136Frontage.wallId &&
+      properties.facade_id === castello5136Frontage.id) {
+    const { id, wallId, title, inference, observation, limits, sources } = castello5136Frontage
+    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(wallId)} / ${h(id)}</p>
+      <p><strong>C · ${h(t.grades[2])}</strong> · ${h(inference[locale])}</p>
+      <p><strong>B · ${h(t.grades[1])}</strong> · ${h(observation[locale])}</p>
+      <p><strong>D · ${h(t.grades[3])}</strong> · ${h(limits[locale])}</p>
+      <h3>${h(t.sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
   }
   if (eraId === mendicantiFrontage.edition && featureId === 'ordinary-building' &&
       properties.tier === 'wall' && properties.building_id === mendicantiFrontage.wallId &&

@@ -3,6 +3,7 @@ import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMateri
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
+import { castello5136Frontage, castello5136Meshes } from './castello-5136-1846-frontage.js'
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
@@ -586,6 +587,8 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let contextLost = false
   /** @type {ReturnType<typeof calleOrbiMesh> | undefined} */
   let orbi
+  /** @type {ReturnType<typeof castello5136Meshes> | undefined} */
+  let castello5136
   /** @type {ReturnType<typeof mendicantiFrontageMesh> | undefined} */
   let mendicanti
   /** @type {ReturnType<typeof santElenaFrontageMesh> | undefined} */
@@ -594,13 +597,14 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let rialtoToday
 
   function clear() {
-    for (const frontage of [orbi, mendicanti, santElena, rialtoToday]) {
+    for (const frontage of [orbi, castello5136?.relief, castello5136?.pickBand, mendicanti, santElena, rialtoToday]) {
       if (!frontage) continue
       scene.remove(frontage)
       frontage.geometry.dispose()
       frontage.material.dispose()
     }
     orbi = undefined
+    castello5136 = undefined
     mendicanti = undefined
     santElena = undefined
     rialtoToday = undefined
@@ -645,6 +649,17 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
             containsCalleOrbiCorner(ring))) {
         orbi = calleOrbiMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
         scene.add(orbi)
+      }
+    }
+    if (eraId === castello5136Frontage.edition) {
+      const { edge: [west, east], tileKey, wallId, proxyHeight } = castello5136Frontage
+      const match = tiles.get(tileKey)?.find(({ feature, rings: [ring] }) =>
+        feature.properties.building_id === wallId && feature.properties.height === proxyHeight &&
+        ring.slice(1).some((point, index) => sameGridPoint(ring[index], east) && sameGridPoint(point, west)))
+      if (match) {
+        castello5136 = castello5136Meshes(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        castello5136.pickBand.userData.castello5136Wall = match.feature.properties
+        scene.add(castello5136.relief, castello5136.pickBand)
       }
     }
     if (eraId === mendicantiFrontage.edition) {
@@ -693,6 +708,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     const progress = Math.min(1, Math.max(0, (map.getZoom() - fadeStart) / (fadeEnd - fadeStart)))
     fade.value = progress * progress * (3 - 2 * progress)
     if (orbi) orbi.material.opacity = fade.value
+    if (castello5136) castello5136.relief.material.opacity = fade.value
     if (santElena) santElena.material.opacity = fade.value
     if (rialtoToday) rialtoToday.material.opacity = fade.value
     if (!wasClose && fade.value) update()

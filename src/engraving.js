@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
+import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { gradeColors } from './grade-colors.js'
 import { parcel2091WallId } from './domestic-facades.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
@@ -397,16 +398,18 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         feature.layer.id === 'city-buildings' && feature.properties.building_id === mosto1913.wallId)
       const gradenigoWall = eraId === gradenigo1997.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === gradenigo1997.wallId)
-      const hit = pick(point, canvas, part => part.userData.ordinaryReviews || part.userData.mendicantiWall ||
+      const hit = pick(point, canvas, part => part.userData.ordinaryReviews ||
+        part.userData.castello5136Wall || part.userData.mendicantiWall ||
         (dolfinWall && part.userData.dolfinFrontage) ||
         (benvenutiWall && part.userData.benvenutiFrontage) || (mostoWall && part.userData.mostoFrontage) ||
         (gradenigoWall && part.userData.gradenigoFrontage))
       if (!hit) return
-      const { mendicantiWall } = hit.object.userData
-      const foreground = dolfinWall || benvenutiWall || mostoWall || gradenigoWall || mendicantiWall
+      const { castello5136Wall, mendicantiWall } = hit.object.userData
+      const foreground = dolfinWall || benvenutiWall || mostoWall || gradenigoWall || castello5136Wall || mendicantiWall
         ? features : features.slice(0, 1)
       if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
 
+      if (castello5136Wall) return { ...castello5136Wall, facade_id: castello5136Frontage.id }
       if (mendicantiWall) return { ...mendicantiWall, facade_id: mendicantiFrontage.id }
       if (dolfinWall && hit.object.userData.dolfinFrontage) return { ...dolfinWall.properties, dolfinFrontage: true }
       if (benvenutiWall && hit.object.userData.benvenutiFrontage) return { ...benvenutiWall.properties, benvenutiFrontage: true }
