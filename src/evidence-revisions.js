@@ -10,6 +10,18 @@ import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
+const maggioreContract = addReference('arsenale-maggiore-contract-1887', 'Camera dei deputati · Allegato n. 8', '1887 · cap. 37, pp. 52–53',
+  'https://books.google.fr/books?id=d0KRaLkRc7AC&pg=RA3-PA52', {
+    acquisition: 'inspected',
+    limits: bi('Reports an existing length of 125.51 m and a contract for 160 m at yard level. The exact completion date remains unknown.',
+      'Indica una lunghezza esistente di 125,51 m e un appalto per portarla a 160 m al livello del piazzale. La data esatta di completamento resta sconosciuta.'),
+  })
+const maggioreRegister = addReference('arsenale-maggiore-lloyds-1890', 'Lloyd’s Register · Dry docks', '1890 · p. 28',
+  'https://books.google.ch/books?id=GcYzAQAAMAAJ&pg=RA7-PA28', {
+    acquisition: 'inspected',
+    limits: bi('Lists an extreme length of 525 ft. The measurement level and endpoints are unspecified.',
+      'Riporta una lunghezza estrema di 525 piedi. La quota e gli estremi della misura non sono specificati.'),
+  })
 addReference('s-leonardo-history', 'Rio di San Leonardo', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37830')
 addReference('castello-carlevarijs-san-nicolo', 'Veduta di San Nicolò di Castello', 'Luca Carlevarijs · Bibliothèque nationale de France',
   'https://commons.wikimedia.org/wiki/File:Veduta_di_San_Nicol%C3%B2_di_Castello.jpg', {
@@ -132,8 +144,12 @@ const railway = datedEvent('lagoon-railway-bridge', 1846, 1846, 'Railway crosses
   ['basso-opening-1846', combattiRailway, '1846', 'railway-1846', 'c1863'], 'contemporary-record')
 const basin = datedEvent('join-darsena-grande', 1874, 1880, 'Joining of the Nuova and Novissima basins', 'Unione delle darsene Nuova e Novissima',
   bi('Work started in 1874, demolition on the divider followed in 1875, and dredging reached the project depth in 1880. The Vecchia basin remained separate.', 'I lavori iniziarono nel 1874, con le prime demolizioni sull’isola divisoria nel 1875. Il dragaggio raggiunse la profondità di progetto nel 1880. La darsena Vecchia rimase separata.'), ['c1863', 'c1886', 'arsenale-works'])
-const docks = datedEvent('arsenale-north-docks', 1880, 1880, 'Completion of the northern dry dock works', 'Completamento dei lavori ai bacini di carenaggio settentrionali',
-  bi('These works ended in May 1880 and were separate from the joining of the Nuova and Novissima.', 'Questi lavori terminarono nel maggio del 1880 ed erano distinti dall’unione delle darsene Nuova e Novissima.'), ['arsenale-works', 'c1886'])
+const docks = datedEvent('arsenale-north-docks', 1880, 1880,
+  'Completion of the original northern dry-dock complex', 'Completamento del complesso originario dei bacini di carenaggio settentrionali',
+  bi(
+    'Bacino Maggiore entered service with temporary pumps in late 1879. The original northern dry-dock complex was completed in May 1880 with the permanent pumping building. A later extension contract documented in 1887 specified a length of 160 m at yard level. In 1890 Lloyd’s Register listed an extreme length of 525 ft (about 160 m).',
+    'Il bacino Maggiore entrò in servizio alla fine del 1879 con pompe provvisorie. Il complesso originario dei bacini di carenaggio settentrionali fu completato nel maggio 1880 con l’edificio delle macchine di esaurimento definitive. Un appalto successivo di allungamento, documentato nel 1887, prevedeva una lunghezza di 160 m al livello del piazzale. Nel 1890 il Lloyd’s Register riportava una lunghezza estrema di 525 piedi (circa 160 m).'),
+  ['arsenale-works', 'c1886', maggioreContract, maggioreRegister])
 const fisola = datedEvent('sacca-fisola-housing-construction', 1960, 1974, 'Construction of public housing', 'Costruzione delle abitazioni popolari',
   bi('The 1956 proposal precedes IACP construction reported between 1960 and 1974. Earlier reclamation footprints remain unresolved.', 'La proposta del 1956 precede gli interventi IACP segnalati tra il 1960 e il 1974. L’estensione delle prime bonifiche resta incerta.'), ['sacca-fisola-1956'])
 const giorgioHarbor = datedEvent('giorgio-harbor-wall-depictions', 1729, 1841,
@@ -305,8 +321,8 @@ export const revisions = {
     'Combatti’s plan, revised through 1846, shows the outer enclosure and lagoon toward Porta Nuova and San Pietro. The scene follows the approximate bank from that plan. The 1808 cadastre corroborates the broad land–water arrangement. Survey date, quay position and exact mouth width remain uncertain.',
     'La pianta di Combatti, riveduta fino al 1846, mostra il recinto esterno e la laguna verso Porta Nuova e San Pietro. La scena segue la riva approssimativa di quella pianta. Il catasto del 1808 conferma l’assetto generale di terre e acque. Restano incerte la data del rilievo, la posizione della riva e la larghezza esatta dello sbocco.')),
   'arsenale-before-dry-docks-c1863': preDockWater(3, ['c1863', '1846', 'today'], 'C', 'C', bi(
-    'Ettling still shows the lagoon outside the old enclosure, before the northern dry docks were completed in 1880. The scene carries forward the approximate bank from the plan revised through 1846. The exact quay and mouth profile remain uncertain.',
-    'Ettling mostra ancora la laguna oltre il vecchio recinto, prima del completamento dei bacini di carenaggio settentrionali nel 1880. La scena riprende la riva approssimativa della pianta riveduta fino al 1846. La posizione della riva e il profilo esatto dello sbocco restano incerti.')),
+    'Ettling still shows the lagoon outside the old enclosure, before the original northern dry-dock complex was completed in 1880. The scene carries forward the approximate bank from the plan revised through 1846. The exact quay and mouth profile remain uncertain.',
+    'Ettling mostra ancora la laguna oltre il vecchio recinto, prima del completamento del complesso originario dei bacini di carenaggio settentrionali nel 1880. La scena riprende la riva approssimativa della pianta riveduta fino al 1846. La posizione della riva e il profilo esatto dello sbocco restano incerti.')),
   'arsenale-piemonte-before-expansion': {
     ...revision('castello', 4, 4, 'Open water east of the paired dry docks', 'Acque aperte a est dei due bacini di carenaggio',
       ['arsenale-works', 'c1886', 'today'], [], bi(
