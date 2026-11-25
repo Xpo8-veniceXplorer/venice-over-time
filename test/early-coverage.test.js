@@ -78,7 +78,10 @@ test('coverage adds local report URLs to any review stage and preserves other ci
   assert.equal(review.italian.recordHref, undefined)
 })
 
-const fixedPacketCounts = { 'santa-croce': [616, 31, 14] }
+const fixedPacketCounts = {
+  'santa-croce': [616, 31, 14],
+  'san-polo': [317, 30, 10],
+}
 
 async function checkFixedPacketAudits(origin, prefix, inventories, json) {
   const drawPath = '/reviews/building-draws.json'

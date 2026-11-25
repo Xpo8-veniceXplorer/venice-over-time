@@ -1,0 +1,1560 @@
+{
+  "area": "san-polo",
+  "edition": "1913",
+  "date": "2026-11-25",
+  "reviewer": "Independent fixed-packet research",
+  "status": "corrections-required",
+  "draw": {
+    "run": "source-verification-8058ed684a30-1",
+    "sha256": "c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4",
+    "recordHref": "../building-draws.json",
+    "inventoryComplete": false,
+    "population": 317,
+    "ordinaryCount": 30,
+    "mandatoryCount": 10
+  },
+  "historicalScore": {
+    "status": "pending",
+    "expectedAttributes": 240,
+    "recordedAttributes": 240,
+    "grades": {
+      "B": 20,
+      "C": 67,
+      "D": 121,
+      "N": 32
+    }
+  },
+  "note": {
+    "en": "The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.",
+    "it": "Il campione fissato per il 1913 comprende 30 muri ordinari e 10 elementi o eventi obbligatori. Vedute datate documentano le facce visibili dei Camerlenghi e parti della Pescaria. Restano da verificare le date dei singoli volumi, i tracciati murari, i manti di copertura e le quote. Il punteggio storico è provvisorio."
+  },
+  "gradeKey": {
+    "en": "B marks a dated observation or documentary attribution within the stated scope. C marks approximate correspondence, a continuity inference or an illustrative interpretation. D marks an unresolved claim. N means the attribute is inapplicable to the feature or event in this edition. Grades describe the evidence in this report. The frozen inventory is incomplete, so the historical score is pending.",
+    "it": "B indica un’osservazione datata o un’attribuzione documentaria nei limiti indicati. C indica una corrispondenza approssimativa, una continuità dedotta o una lettura illustrativa. D indica un’attribuzione da verificare. N indica un attributo non pertinente all’elemento o all’evento in questa edizione. I gradi descrivono i riscontri del rapporto. L’inventario fissato è incompleto e il punteggio storico resta in sospeso."
+  },
+  "ordinaryLimits": {
+    "en": "All 30 frozen anchors land inside active base walls. Each anchor tile has one matching roof tier, with ridge tiers at 25 anchors and none at five. All stock wall heights are grade D atlas-modern-massing. Roof tier C describes schematic rendering. Historical grades below identify 19 footprint gaps, 29 roof gaps and 13 exact date gaps. Wall material, colour, openings and trim are D except where the record scopes a documented or illustrative treatment. Parcel 9731’s C treatment covers the matched edge and illustrative windows. Actual openings and finishes there stay D.",
+    "it": "Tutti i 30 punti fissati ricadono in muri attivi alla base. Ciascun tassello del punto contiene un livello di copertura, con colmi per 25 punti e senza colmi per cinque. Tutte le altezze dei muri sono D e derivano da atlas-modern-massing. Il grado C nei livelli di copertura descrive il disegno schematico. Restano D 19 perimetri, 29 coperture e 13 date. Materiale e colore dei muri, aperture e cornici sono D salvo i trattamenti documentati o illustrativi delimitati nella scheda. Il trattamento C della particella 9731 riguarda il tratto corrispondente e le finestre illustrative. Aperture effettive e finiture in quel tratto restano D."
+  },
+  "sourceLimits": {
+    "en": "The Baedeker plan was published in 1913. The field survey date remains unknown. The five-control fit gives 4.34 m RMS with held-out offsets of 21.91 m at the Frari bridge, 7.45 m at San Polo and 16.25 m at San Rocco. The 1808 overlay gives 24 building, four courtyard and two street-mask anchor hits. Overlap uses the model polygon in the anchor tile against the anchor parcel, rounded to whole percentages. Parcel boundaries, camera stations and adjoining façades require local checks.",
+    "it": "La pianta Baedeker uscì nel 1913. La data del rilievo resta ignota. L’adattamento su cinque punti dà un RMS di 4,34 m e scarti indipendenti di 21,91 m al ponte dei Frari, 7,45 m a San Polo e 16,25 m a San Rocco. Nel catasto del 1808 i punti ricadono in 24 edifici, quattro corti e due maschere stradali. La sovrapposizione riguarda il poligono nel tassello rispetto alla particella del punto, arrotondata a percentuali intere. Limiti delle particelle, stazioni fotografiche e facciate contigue richiedono controlli locali."
+  },
+  "ordinary": [
+    {
+      "id": "osm-20223010-ab252193576053e7",
+      "baedekerPixel": [
+        1003,
+        661
+      ],
+      "cadastreParcel": "9767",
+      "cadastreOverlapPercent": 29,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 15.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Calle de Ca’ Raspi / Calle dei Boteri. 1808 parcel 9767 records a house and warehouse. The modern outline spans other ground too. Baedeker supports the built range.",
+        "it": "Calle de Ca’ Raspi e Calle dei Boteri. La particella 9767 registra casa e magazzino. La sagoma moderna si estende oltre la particella. Baedeker documenta il tessuto costruito."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.33235,
+        45.438952
+      ]
+    },
+    {
+      "id": "osm-19269990-9d6ec9168e2d7a56",
+      "baedekerPixel": [
+        836,
+        659
+      ],
+      "cadastreParcel": "10695",
+      "cadastreOverlapPercent": 46,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 11.0,
+        "ridgeTiers": 2
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Rio de San Giacomo dell’Orio near Corte del Tagiapiera. Parcel 10695 records a house and court. The guidebook pick sits close to the drawn bank and bridge. Confirm the bank-side return.",
+        "it": "Rio de San Giacomo dell’Orio presso Corte del Tagiapiera. La particella 10695 registra casa e corte. Il punto cade presso riva e ponte nella guida. Verificare il risvolto sulla riva."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327913,
+        45.439028
+      ]
+    },
+    {
+      "id": "osm-19269730-5bc3b20299c1e7d2",
+      "baedekerPixel": [
+        804,
+        699
+      ],
+      "cadastreParcel": "Street mask",
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de la Vida / Sotoportego San Rocco. The 1808 anchor falls on the street mask. The guidebook supports the neighboring built block. Check the wall and passage limits.",
+        "it": "Calle de la Vida e Sotoportego San Rocco. Il punto del 1808 cade nella maschera stradale. La guida localizza l’isolato vicino. Verificare parete e passaggio."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327049,
+        45.438262
+      ]
+    },
+    {
+      "id": "osm-18047380-39d9feeb2e0c289a",
+      "baedekerPixel": [
+        675,
+        708
+      ],
+      "cadastreParcel": "11725 (court)",
+      "cadastreOverlapPercent": 82,
+      "releasedModel": {
+        "tile": "35011/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de Mezo / Calle del Campazzo. Parcel 11725 was an uncultivated vegetable garden. The position falls inside the 1913 dotted open-ground symbol. Hold the building date and check the first cadastral infill before retaining this extrusion.",
+        "it": "Calle de Mezo e Calle del Campazzo. La particella 11725 era un orto incolto. Il punto cade nel simbolo tratteggiato di terreno aperto nella guida. Cercare la prima rettifica che documenti l’inserimento del volume."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.323639,
+        45.438121
+      ]
+    },
+    {
+      "id": "osm-19269730-385e5a9de4919207",
+      "baedekerPixel": [
+        977,
+        782
+      ],
+      "cadastreParcel": "9645",
+      "cadastreOverlapPercent": 84,
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Calle Tiepolo / Madoneta. Parcel 9645 records a house and court. The anchor falls in modern Palazzo Donà a Sant’Aponal (way 138842327). Baedeker’s Romanesque Pal. Donà may refer to the adjoining Donà della Madoneta. Secure the palace and face correspondence before applying that description.",
+        "it": "Calle Tiepolo e Madoneta. La particella 9645 registra casa e corte. Il punto cade nell’odierno Palazzo Donà a Sant’Aponal. Il palazzo romanico della guida potrebbe essere il Donà della Madoneta adiacente. Identificare palazzo e fronte prima di applicare la descrizione."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.331563,
+        45.436581
+      ]
+    },
+    {
+      "id": "osm-18047380-e93e5167771a4be5",
+      "baedekerPixel": [
+        804,
+        803
+      ],
+      "cadastreParcel": "11872",
+      "cadastreOverlapPercent": 98,
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 0
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Corner of Calle dei Corli and Calle Prima Larga. The triangular modeled fragment lies in 1808 parcel 11872 (house, shop and school) and in the modern Scoletta outline (way 138842623). Baedeker p. 403 names the guild building and describes the colour on the relief over its Campo San Tomà portal. This small fragment needs a face match before the portal, relief or finish can be assigned to it.",
+        "it": "Angolo tra Calle dei Corli e Calle Prima Larga. Il frammento triangolare cade nella particella 11872, casa, bottega e scuola, e nella sagoma odierna della Scoletta. Baedeker descrive il rilievo policromo del portale su Campo San Tomà. Occorre localizzare il fronte del frammento prima di attribuirgli portale, rilievo o finitura."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing",
+        "baedeker-frari"
+      ],
+      "anchor": [
+        12.326981,
+        45.436218
+      ]
+    },
+    {
+      "id": "osm-19269730-b01ec28d62872147",
+      "baedekerPixel": [
+        1012,
+        582
+      ],
+      "cadastreParcel": "10269",
+      "cadastreOverlapPercent": 67,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Rio de San Cassian at the Teatro Vecchio range. Parcel 10269 records a house. Modern Palazzetto Iona (way 1533912726) contains the anchor. Iona and neighboring Foroni need independent frontage registration. The market photographs do not resolve these faces.",
+        "it": "Rio de San Cassian, Teatro Vecchio. La particella 10269 registra una casa. Il punto cade nell’odierno Palazzetto Iona. Verificare separatamente i fronti Iona e Foroni."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.332629,
+        45.440503
+      ]
+    },
+    {
+      "id": "osm-19269730-552dd31a7d01460e",
+      "baedekerPixel": [
+        1007,
+        752
+      ],
+      "cadastreParcel": "9543",
+      "cadastreOverlapPercent": 72,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 3
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Corte Barzizza / Calle de Ca’ Businello. Parcel 9543 records a house. Respect the courtyard and the separate canal fronts of Barzizza and Lanfranchi.",
+        "it": "Corte Barzizza e Calle de Ca’ Businello. La particella 9543 registra una casa. Verificare la corte e tenere distinti i fronti sul canale di Barzizza e Lanfranchi."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.332387,
+        45.437155
+      ]
+    },
+    {
+      "id": "osm-18047380-580d9f4a47a39ad0",
+      "baedekerPixel": [
+        730,
+        712
+      ],
+      "cadastreParcel": "11703 (court)",
+      "cadastreOverlapPercent": 27,
+      "releasedModel": {
+        "tile": "35011/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle drio l’Archivio. The anchor falls in 1808 kitchen-garden parcel 11703. The Baedeker pick is near dotted open ground and the San Giovanni Evangelista label. Locate a dated infill or service-range outline before assigning continuity to the composite wall.",
+        "it": "Calle drio l’Archivio. Il punto cade nell’orto 11703 del 1808, presso il simbolo di terreno aperto e la scritta di San Giovanni Evangelista nella guida. Cercare una sagoma datata del corpo di servizio o del riempimento."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.325083,
+        45.438026
+      ]
+    },
+    {
+      "id": "osm-19269990-0f41ec2fda59daaa",
+      "baedekerPixel": [
+        1135,
+        681
+      ],
+      "cadastreParcel": "9039",
+      "cadastreOverlapPercent": 18,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 11.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "B"
+      },
+      "note": {
+        "en": "Palazzo dei Camerlenghi, way 138800761. Baedeker p. 381 and the October 1912 A 4 012 positive control identify this exact wall. The dedicated surface findings below apply to the Grand Canal face and visible return. The 1808 anchor in 9039 supplies market context. October 1912 A 4 012 shows a pale warm-grey masonry family, lighter bands and surrounds, arcades and dark openings, shutters and grilles on the Grand Canal face and visible return. B applies to those faces and relative tones. Composition, exact colours and relief, hidden faces and roof remain D. The tile wall is 11 m. A separate close relief uses 16.43 m from a modern scale reference. The 1913 measurement stays D.",
+        "it": "Palazzo dei Camerlenghi. L’autocromia A 4 012 dell’ottobre 1912 mostra muratura chiara grigio-calda, fasce chiare, arcate, aperture e scuri o grate scure sul Canal Grande e sul risvolto visibile. Il grado B si limita a queste facce e ai toni relativi. Restano D colore esatto, composizione, rilievi misurati, facciate nascoste, falde e manto. Il muro nei tasselli è di 11 m. Il dettaglio ravvicinato adotta 16,43 m da una scala moderna. La misura del 1913 resta D."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing",
+        "camerlenghi",
+        "baedeker-rialto",
+        "camerlenghi-model"
+      ],
+      "anchor": [
+        12.335828,
+        45.438523
+      ]
+    },
+    {
+      "id": "osm-20223010-6c71da7327feea01",
+      "baedekerPixel": [
+        886,
+        745
+      ],
+      "cadastreParcel": "10466",
+      "cadastreOverlapPercent": 17,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 15.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "West of Campo San Polo, adjoining the rio. Parcel 10466 covers part of a multi-parcel stock envelope with four mapped voids. Baedeker’s square and Corner-Mocenigo label locate the setting. Recover individual courts and boundaries before assigning the present aggregate to 1913.",
+        "it": "A ovest di Campo San Polo, presso il rio. La particella 10466 copre parte di un aggregato con quattro vuoti. Campo e denominazione Corner-Mocenigo localizzano il contesto. Ricostruire corti e divisioni prima di attribuire l’aggregato al 1913."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.329187,
+        45.437324
+      ]
+    },
+    {
+      "id": "osm-20717560-863167b90d968d29",
+      "baedekerPixel": [
+        1122,
+        678
+      ],
+      "cadastreParcel": "9053",
+      "cadastreOverlapPercent": 35,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 13.0,
+        "ridgeTiers": 0
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Within the San Giacomo di Rialto church outline (way 138800508), a separate small modeled part. The 1808 anchor instead intersects 9053, a house/shop entry. The plan and Baedeker’s Rialto route establish the church. Identify the part and its historic limits before importing the church façade, bell gable, roof or a domestic finish.",
+        "it": "Piccolo volume distinto entro la chiesa di San Giacomo di Rialto. Il punto cade nella particella 9053, casa e bottega. Guida e pianta documentano la chiesa. Identificare questo corpo prima di assegnargli facciata, vela campanaria, tetto o finiture domestiche."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.335469,
+        45.438585
+      ]
+    },
+    {
+      "id": "osm-18047380-6053d891e41d40d8",
+      "baedekerPixel": [
+        663,
+        692
+      ],
+      "cadastreParcel": "11725 (court)",
+      "cadastreOverlapPercent": 100,
+      "releasedModel": {
+        "tile": "35011/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Fondamenta de le Sechere / Rio delle Muneghete. The whole sampled outline falls in pre-existing garden parcel 11725. The 1913 pick lies at the hatching/bank transition. Hold the modern apartment volume until the infill phase is dated.",
+        "it": "Fondamenta de le Sechere e Rio delle Muneghete. Tutta la sagoma campionata ricade nell’orto 11725. Il punto nella guida cade al margine fra tratteggio e riva. Datare l’inserimento del volume moderno."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.323324,
+        45.438441
+      ]
+    },
+    {
+      "id": "osm-19269730-5f0bb5db7e8641ad",
+      "baedekerPixel": [
+        1025,
+        590
+      ],
+      "cadastreParcel": "10260",
+      "cadastreOverlapPercent": 50,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 2
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Palazzo Morosini Brandolin (way 129298100), Calle del Campaniel / Riva de l’Ogio. Baedeker p. 382 names it and describes it as Gothic. That verifies the palace’s presence and a broad style. Its openings, finishes and trim require a matched view. 1808 parcel 10260 locates a housing predecessor at the anchor.",
+        "it": "Palazzo Morosini Brandolin. Baedeker identifica il palazzo e ne descrive il carattere gotico. Verificare aperture, finiture e cornici su un prospetto corrispondente. La particella 10260 documenta un precedente uso abitativo."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing",
+        "baedeker-market"
+      ],
+      "anchor": [
+        12.33296,
+        45.44033
+      ]
+    },
+    {
+      "id": "osm-19269730-9274534fe0fdf8fe",
+      "baedekerPixel": [
+        809,
+        790
+      ],
+      "cadastreParcel": "Street mask",
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Corte de le Scale / Calle dei Corli. The 1808 anchor is on the street mask. Baedeker locates the built environs of the Frari and San Tomà. Check the court-side wall and passage before carrying it back.",
+        "it": "Corte de le Scale e Calle dei Corli. Il punto del 1808 cade nella maschera stradale. La guida localizza l’edificato dei Frari e di San Tomà. Verificare il muro della corte e il passaggio."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327113,
+        45.436468
+      ]
+    },
+    {
+      "id": "osm-18047380-b0c96d9fb5c3140d",
+      "baedekerPixel": [
+        760,
+        798
+      ],
+      "cadastreParcel": "11791",
+      "cadastreOverlapPercent": 35,
+      "releasedModel": {
+        "tile": "35011/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Campiello San Rocco. Parcel 11791 records a house and court. The nearby church and Scuola shown in the guide locate the block. Their elevations cannot be assigned to the sampled edge.",
+        "it": "Campiello San Rocco. La particella 11791 registra casa e corte. Chiesa e Scuola nella guida localizzano l’isolato. Il fronte campionato richiede una sua fonte."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.325824,
+        45.436323
+      ]
+    },
+    {
+      "id": "osm-19269730-2ee5a655c3b0029b",
+      "baedekerPixel": [
+        1030,
+        725
+      ],
+      "cadastreParcel": "9486",
+      "cadastreOverlapPercent": 4,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 2
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Campo / Rio Terà San Silvestro. Parcel 9486 records a house and warehouse at the anchor but accounts for very little of this modern block. Recover the complete set of frontages before treating the sample as a single historic unit.",
+        "it": "Campo e Rio Terà San Silvestro. La particella 9486 registra casa e magazzino al punto, ma copre poco dell’isolato moderno. Verificare la serie dei fronti prima di attribuire una sola unità storica."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.333013,
+        45.437671
+      ]
+    },
+    {
+      "id": "osm-19270230-1b4206e05e4392df",
+      "baedekerPixel": [
+        904,
+        753
+      ],
+      "cadastreParcel": "SA",
+      "cadastreOverlapPercent": 93,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 16.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "note": {
+        "en": "Chiesa di San Polo (way 138842011). Baedeker p. 402 places the church opposite its separate campanile. Parcel SA and the Austrian comparison support a principal church envelope. The sampled part is a strip of the larger church outline. Keep the 16 m height and cap as schematic. Hold the strip’s eaves, roof and surfaces.",
+        "it": "Chiesa di San Polo. Baedeker la colloca di fronte al campanile distinto. La particella SA e il confronto austriaco sostengono l’ingombro generale. Il campione è una fascia dell’edificio. Muro di 16 m e sommità sono schematici. Restano da verificare gronde, tetto e superfici della fascia."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing",
+        "baedeker-san-polo"
+      ],
+      "anchor": [
+        12.329667,
+        45.437155
+      ]
+    },
+    {
+      "id": "osm-19269730-d9ec16e7f0903d17",
+      "baedekerPixel": [
+        1008,
+        692
+      ],
+      "cadastreParcel": "9731",
+      "cadastreOverlapPercent": 53,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 0
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "note": {
+        "en": "Calle Molin o dell’Orso / Rio Terà Sant’Aponal. Parcel 9731 records a house and court. The atlas registers one exterior edge with 1913 enabled. The single edge supports the grade-C domestic interpretation and the illustrative windows. Actual openings, material and trim stay D. See the edge coordinates below. The registered edge is [60, \"9731\", 143413464, 96098864, 143413512, 96098900]. C applies to the edge and its illustrative type. Storeys, exact windows, render, trim and covering remain D.",
+        "it": "Calle Molin o dell’Orso e Rio Terà Sant’Aponal. La particella 9731, casa e corte, corrisponde a un tratto esterno abilitato nel 1913. Continuità domestica e finestre illustrative sono C su quel tratto. Restano D aperture effettive, numero di piani, materiali, cornici e copertura."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing",
+        "parcel-edge"
+      ],
+      "anchor": [
+        12.332444,
+        45.438337
+      ]
+    },
+    {
+      "id": "osm-8154422202-d4c62db875f9a624",
+      "baedekerPixel": [
+        783,
+        780
+      ],
+      "cadastreParcel": "TF",
+      "cadastreOverlapPercent": 53,
+      "releasedModel": {
+        "tile": "35011/23462",
+        "wallMeters": 38.0,
+        "ridgeTiers": 0
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "B",
+        "appearance": "B",
+        "date": "B"
+      },
+      "note": {
+        "en": "Frari campanile. The anchor matches the standing bell tower (way 157571079) within church parcel TF. The documented 70 m overall height and post-1490 polygonal drum require a correction to the 38 m wall and shallow cap. The basilica documents brick and white trim with belfry and upper loggia. Exact dimensions and finishes still need dated checks. The tower phase dates to 1361–1396, and the polygonal drum follows the 1490 lightning strike. The source describes brick, pale stone bands, arches and columns. Its 70 m refer to the overall height. The atlas has a 38 m wall and 38.95 m cap. A dated elevation should establish the shaft, belfry, drum and datum separately. Period colour, stone type and covering remain D.",
+        "it": "Campanile dei Frari. La basilica documenta la costruzione del 1361–1396, il tamburo poligonale dopo il fulmine del 1490, il laterizio, le fasce di pietra chiara, le arcate e le colonnine. I 70 m indicano l’altezza complessiva. Nel modello il muro raggiunge 38 m e la sommità 38,95 m. Servono prospetto datato, datum e quote distinte di fusto, cella e tamburo, oltre a riscontri per manto, colore e dettagli."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing",
+        "frari",
+        "baedeker-frari"
+      ],
+      "anchor": [
+        12.326444,
+        45.436668
+      ]
+    },
+    {
+      "id": "osm-19269730-b2c221aebdd69899",
+      "baedekerPixel": [
+        857,
+        780
+      ],
+      "cadastreParcel": "10581",
+      "cadastreOverlapPercent": 13,
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle dei Saoneri / Calle de la Malvasia. 1808 parcel 10581 records housing but covers little of the modeled footprint. Baedeker locates the built block. Match the street divisions before grading the individual unit.",
+        "it": "Calle dei Saoneri e Calle de la Malvasia. La particella 10581 registra abitazioni e copre poco della sagoma. Baedeker localizza l’isolato. Verificare le divisioni sulla via."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.328399,
+        45.436639
+      ]
+    },
+    {
+      "id": "osm-19269730-38f2478c00ec5973",
+      "baedekerPixel": [
+        862,
+        687
+      ],
+      "cadastreParcel": "10688 (court)",
+      "cadastreOverlapPercent": 51,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 0
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle del Pistor. The anchor falls in the geometry of 1808 courtyard 10688, whose register includes house and shop uses. The map lettering obscures this small modern volume. A courtyard entry cannot date the present infill.",
+        "it": "Calle del Pistor. Il punto cade nella corte 10688, il cui registro comprende casa e bottega. Le scritte nella pianta coprono il volume. Datare l’inserimento con una fonte più precisa."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.32859,
+        45.438471
+      ]
+    },
+    {
+      "id": "osm-19269730-88cff33fcd6a707d",
+      "baedekerPixel": [
+        963,
+        702
+      ],
+      "cadastreParcel": "9711",
+      "cadastreOverlapPercent": 8,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Corte dei Bianchi. Parcel 9711 records a house and courtyard but covers little of the aggregate. Baedeker p. 402 identifies Palazzo Albrizzi nearby. Keep the courtyard wall and palace interiors apart.",
+        "it": "Corte dei Bianchi. La particella 9711 registra casa e corte, con poca sovrapposizione all’aggregato. Baedeker identifica il vicino Palazzo Albrizzi. Distinguere il muro di corte dagli interni del palazzo."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.331263,
+        45.438156
+      ]
+    },
+    {
+      "id": "osm-19269730-1a5c000a1d7d7121",
+      "baedekerPixel": [
+        980,
+        745
+      ],
+      "cadastreParcel": "9601",
+      "cadastreOverlapPercent": 74,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Calle de la Malvasia / Rio dei Meloni. Parcel 9601 records housing and court. The calendar range runs through Today for this wall. It supplies no historical continuity on its own.",
+        "it": "Calle de la Malvasia e Rio dei Meloni. La particella 9601 registra abitazioni e corte. L’intervallo del modello arriva a Oggi. Verificare la continuità su fonti storiche."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.331668,
+        45.437296
+      ]
+    },
+    {
+      "id": "osm-19269730-1a69e8cfe281283f",
+      "baedekerPixel": [
+        811,
+        830
+      ],
+      "cadastreParcel": "11906",
+      "cadastreOverlapPercent": 72,
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Calle del Campaniel detta Civran / Calle Dandolo. Modern Palazetto Madonna (way 902737387) contains the anchor. Parcel 11906 records house and courtyard. Baedeker helps locate the built range toward San Tomà. Confirm the individual structure and orientation before assigning a canal-front appearance.",
+        "it": "Calle del Campaniel detta Civran e Calle Dandolo. Il punto cade nell’odierno Palazzetto Madonna. La particella 11906 registra casa e corte. La guida localizza l’edificato verso San Tomà. Verificare il singolo corpo e l’orientamento."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327141,
+        45.43568
+      ]
+    },
+    {
+      "id": "osm-19269730-ee4be349c1032d4e",
+      "baedekerPixel": [
+        1007,
+        593
+      ],
+      "cadastreParcel": "10265",
+      "cadastreOverlapPercent": 77,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Calle del Teatro Vechio / Corte Ca’ Michiel. Parcel 10265 records house and warehouse. Test the lane-side frontage on its own. The nearby canal-facing Iona and Foroni names do not identify it.",
+        "it": "Calle del Teatro Vechio e Corte Ca’ Michiel. La particella 10265 registra casa e magazzino. Verificare il fronte della calle separatamente dai fronti sul canale Iona e Foroni."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.332481,
+        45.440292
+      ]
+    },
+    {
+      "id": "osm-20223010-997559174a5f4716",
+      "baedekerPixel": [
+        857,
+        666
+      ],
+      "cadastreParcel": "10699",
+      "cadastreOverlapPercent": 16,
+      "releasedModel": {
+        "tile": "35012/23461",
+        "wallMeters": 15.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Rio Terà Primo del Parucheta. Parcel 10699 records housing at the point but covers little of the roof-and-wall aggregate. Baedeker locates the built block by Sant’Agostin. Individual continuity stays open.",
+        "it": "Rio Terà Primo del Parucheta. La particella 10699 registra abitazioni ma copre poco dell’aggregato. Baedeker localizza l’isolato di Sant’Agostin. La continuità del singolo corpo resta aperta."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.32848,
+        45.43889
+      ]
+    },
+    {
+      "id": "osm-20223010-34168c03afb53da1",
+      "baedekerPixel": [
+        1065,
+        657
+      ],
+      "cadastreParcel": "9936",
+      "cadastreOverlapPercent": 30,
+      "releasedModel": {
+        "tile": "35013/23461",
+        "wallMeters": 15.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle dei Do Mori / Ramo Primo de la Galeazza. Parcel 9936 records shop and house. Its partial overlap and the 1913 block give landward market context. No Pescaria observation applies to this wall.",
+        "it": "Calle dei Do Mori e Ramo Primo de la Galeazza. La particella 9936 registra bottega e casa. La sovrapposizione parziale e la pianta del 1913 documentano il contesto del mercato verso terra. Per questo muro servono riscontri propri."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.33398,
+        45.439003
+      ]
+    },
+    {
+      "id": "osm-19269730-2ff527968b379930",
+      "baedekerPixel": [
+        873,
+        765
+      ],
+      "cadastreParcel": "10526",
+      "cadastreOverlapPercent": 67,
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 1
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Ramo Moro Lin / Ramo del Luganegher. Parcel 10526 records a house. The clip reaches the tile seam. Verify the complete parcel bounds before deducing the precise footprint or projecting the nearby San Polo church evidence.",
+        "it": "Ramo Moro Lin e Ramo del Luganegher. La particella 10526 registra una casa. Il ritaglio raggiunge il bordo del tassello. Verificare l’intero perimetro e tenere distinti i riscontri della chiesa vicina."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.328843,
+        45.436946
+      ]
+    },
+    {
+      "id": "osm-19269730-87d97b67c43dc098",
+      "baedekerPixel": [
+        812,
+        774
+      ],
+      "cadastreParcel": "11850",
+      "cadastreOverlapPercent": 8,
+      "releasedModel": {
+        "tile": "35012/23462",
+        "wallMeters": 5.0,
+        "ridgeTiers": 3
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Calle de la Passion / Campo dei Frari. Parcel 11850 records house and warehouse at the anchor but accounts for little of this multi-ridge mass. The Frari’s own listing supplies district context. Check returns, subdivision and roofing separately.",
+        "it": "Calle de la Passion e Campo dei Frari. La particella 11850 registra casa e magazzino, con scarsa sovrapposizione al volume con più colmi. Verificare risvolti, divisioni e tetti separatamente."
+      },
+      "sourceIds": [
+        "baedeker-plan",
+        "cadastre-1808",
+        "atlas-modern-massing"
+      ],
+      "anchor": [
+        12.327218,
+        45.436777
+      ]
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "ponte-di-rialto",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B"
+      },
+      "note": {
+        "en": "The 1913 guide describes the stone arch and shops and gives about 47.9 × 21.9 m overall, a 27.4 m span and 7.6 m arch height. Check datum and endpoints before using the figures. The c. 1890–1900 photochroms show the balustrade, central crown, arched shops and pitched shop roofs. B applies to form on the plates and C to continuity. Print colours are illustrative. Exact stone, metal attribution, covering and seams stay open.",
+        "it": "La guida del 1913 descrive l’arco in pietra e le botteghe e indica circa 47,9 × 21,9 m complessivi, luce di 27,4 m e freccia di 7,6 m. Verificare datum ed estremi prima di usare le misure. I fotocromi ca. 1890–1900 mostrano balaustra, sommità, arcate e tetti a falde delle botteghe. Le forme valgono B sulle tavole e C per continuità. I colori di stampa sono indicativi. Restano da verificare pietra esatta, metallo, manto e giunzioni."
+      },
+      "sourceIds": [
+        "baedeker-rialto",
+        "rialto-photochrom-1185",
+        "rialto-photochrom-1101"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1500",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Predecessor observation. De’ Barbari shows sloping approaches and central span in 1500. Carpaccio shows boards, lattice rail and shops around 1496. Hidden parts, clearance and exact materials and covering remain open for that phase.",
+        "it": "Osservazione del predecessore. Nel 1500 de’ Barbari raffigura rampe e campata centrale. Verso il 1496 Carpaccio mostra tavole, parapetto a graticcio e botteghe. Restano da verificare parti nascoste, luce, materiali e manto di quella fase."
+      },
+      "sourceIds": [
+        "de-barbari",
+        "carpaccio"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1588",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Construction start. Antonio da Ponte’s works began in 1588, within Baedeker’s 1588–92 range. This event establishes chronology.",
+        "it": "Avvio del cantiere. I lavori di Antonio da Ponte iniziarono nel 1588, entro l’intervallo 1588–92 di Baedeker. L’evento documenta la cronologia."
+      },
+      "sourceIds": [
+        "italia-rialto",
+        "baedeker-rialto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "note": {
+        "en": "Malgarotto’s quotation reports pedestrian use in August 1590. Verify the original manuscript and the condition of the shops and roof at that date.",
+        "it": "La citazione di Malgarotto colloca il passaggio pedonale nell’agosto 1590. Verificare il manoscritto e lo stato di botteghe e coperture a quella data."
+      },
+      "sourceIds": [
+        "malgarotto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "C"
+      },
+      "note": {
+        "en": "Shop completion. Malgarotto records 24 shops in four groups. Baedeker corroborates the construction interval. Individual shop records, roof covering, fronts and trim at completion remain open.",
+        "it": "Completamento delle botteghe. Malgarotto ne conta 24 in quattro gruppi. Baedeker corrobora l’intervallo dei lavori. Restano da verificare registri delle singole botteghe, manto, fronti e cornici al completamento."
+      },
+      "sourceIds": [
+        "malgarotto",
+        "baedeker-rialto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1729",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Ughi shows the stone crossing with lanes between shop blocks and steps to both banks. Canaletto corroborates the arch, roofed shops and balustrades around 1730. Covering and measured dimensions remain open for that phase.",
+        "it": "Ughi mostra il ponte in pietra, i percorsi fra i gruppi di botteghe e le scale sulle due rive. Canaletto corrobora arco, botteghe coperte e balaustre verso il 1730. Manto e misure restano da verificare per quella fase."
+      },
+      "sourceIds": [
+        "ughi",
+        "canaletto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-2016",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Later restoration, completed in the second half of 2016. Work photographs and post-restoration finishes document their own date.",
+        "it": "Restauro successivo, concluso nella seconda metà del 2016. Fotografie del cantiere e finiture del restauro documentano la loro epoca."
+      },
+      "sourceIds": [
+        "otb"
+      ]
+    },
+    {
+      "id": "san-polo-pescaria-cleared-campo-1913",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "N",
+        "roof": "N",
+        "appearance": "B",
+        "date": "B"
+      },
+      "note": {
+        "en": "Cleared campo. Breda reports removal of the canopy during the new works and the 1915 view shows the opened frontage. The modern square and the 1901 design provide an approximate geometry. Roof and building height are N. Exact removal day, paving, water steps, banks and ground levels remain open.",
+        "it": "Campo liberato. Breda documenta la rimozione della tettoia durante i lavori e la veduta del 1915 mostra il fronte aperto. Campo moderno e progetto del 1901 offrono una geometria approssimativa. Tetto e altezza edilizia sono N. Restano da verificare giorno della rimozione, pavimentazione, gradini, rive e quote del suolo."
+      },
+      "sourceIds": [
+        "beltrami",
+        "breda",
+        "pescaria-1915",
+        "square"
+      ]
+    },
+    {
+      "id": "san-polo-pescaria-stalon-1913",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "B",
+        "date": "B"
+      },
+      "note": {
+        "en": "Stalon retail loggia. Breda documents a nearly complete rebuild with stone reused, two storeys and retail use on the smaller canal. The 12 m wall and 13.8 m cap are schematic. The modern roof outline is a C proxy. Exact wall line, roof slopes and covering, arcades, finish and trim remain open.",
+        "it": "Loggia del commercio al minuto dello Stalon. Breda documenta la ricostruzione quasi totale con riuso di pietra, due piani e vendita al minuto sul rio minore. Il muro di 12 m e la sommità di 13,8 m sono schematici. La sagoma di copertura moderna vale C. Restano da verificare tracciato murario, falde, manto, arcate, finiture e cornici."
+      },
+      "sourceIds": [
+        "breda",
+        "salviati",
+        "baedeker-market",
+        "stalon"
+      ]
+    },
+    {
+      "id": "san-polo-pescaria-wholesale-loggia-1913",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "B",
+        "appearance": "B",
+        "date": "B"
+      },
+      "note": {
+        "en": "Wholesale loggia. The built 1908 plate and the 1915 view support B for the exposed pointed arcade, pilasters, upper loggia, projecting eaves and hipped roof with visible seams and dormers. Breda describes bracketed timber eaves and carved fishing capitals. The design supplies only an approximate 12 m eave scale. Exact stone, roof composition and colour, opening depth, hidden faces and measured levels remain open. Baedeker gives 1907 for the market and Breda distinguishes inauguration from pending finishes.",
+        "it": "Loggia all’ingrosso. La tavola dell’opera costruita del 1908 e la veduta del 1915 sostengono B per arcate a sesto acuto, pilastri, loggia superiore, gronde aggettanti e tetto a padiglione con giunti e abbaini visibili. Breda descrive mensole lignee e capitelli con motivi della pesca. Il progetto offre una scala di gronda di circa 12 m. Restano da verificare pietra, composizione e colore del manto, profondità delle aperture, facce nascoste e quote misurate. Baedeker indica il 1907 e Breda distingue inaugurazione e lavori di finitura."
+      },
+      "sourceIds": [
+        "beltrami",
+        "breda",
+        "salviati",
+        "pescaria-1915",
+        "baedeker-market",
+        "wholesale"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "osm-19269730-b2739173ca103e06",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "B",
+        "date": "C"
+      },
+      "note": {
+        "en": "Palazzo Barbarigo della Terrazza. A 4 020 S and A 71 252 XS are scans of one October 1912 exposure. B covers the lower Rio di San Polo face, including the arched water portal, oval and rectangular openings, dark grilles, bracketed balcony, muted grey-brown finish and pale surrounds. The 5 m wall and 4.88 m relief are schematic. Exact construction, colour, lithology, historical levels, upper face, roof, Grand Canal wing and adjoining walls remain D.",
+        "it": "Palazzo Barbarigo della Terrazza. A 4 020 S e A 71 252 XS riproducono un’unica esposizione dell’ottobre 1912. Il grado B riguarda il fronte basso sul Rio di San Polo, con portale ad arco, aperture ovali e rettangolari, grate scure, balcone su mensole, finitura grigio-bruna e cornici chiare. Il muro di 5 m e il rilievo di 4,88 m sono schematici. Restano D costruzione, colore preciso, litologia, quote storiche, fronte alto, tetto, ala sul Canal Grande e muri adiacenti."
+      },
+      "sourceIds": [
+        "barbarigo-a",
+        "barbarigo-b",
+        "barbarigo-model"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "en": "Date the garden and court infill at draws 4, 9, 13 and 22 from locally fitted cadastral revisions. Check the court and component boundaries at draws 11 and 12 and match individual faces at 5–7 and 14 before assigning named details.",
+      "it": "Datare i riempimenti di orti e corti ai nn. 4, 9, 13 e 22 con rettifiche catastali registrate localmente. Verificare corti e corpi ai nn. 11 e 12 e associare i singoli fronti ai nn. 5–7 e 14 prima di attribuire dettagli."
+    },
+    {
+      "en": "Give the Frari tower separate base, shaft, belfry and crown measurements tied to a dated elevation and a defined vertical datum.",
+      "it": "Misurare separatamente base, fusto, cella e sommità del campanile dei Frari con un prospetto datato e un datum altimetrico definito."
+    },
+    {
+      "en": "Check Rialto’s roof covering and trim against the 1913 guide and the near-date photographs. Retain six chronology entries apart from the stone bridge. Record the Pescaria cleared ground, retail Stalon and wholesale loggia separately, with open ground height and roof inapplicable.",
+      "it": "Verificare manto e cornici del ponte di Rialto con la guida del 1913 e le fotografie vicine alla data. Tenere i sei eventi cronologici distinti dal ponte in pietra. Distinguere campo liberato, Stalon al minuto e loggia all’ingrosso. Nel campo, altezza edilizia e copertura non sono pertinenti."
+    },
+    {
+      "en": "Measure period wall lines and eaves, verify the visible and hidden façades, and extend the inventory before scoring historical approval.",
+      "it": "Misurare tracciati murari e gronde dell’epoca, verificare facciate visibili e nascoste e completare l’inventario prima di assegnare il punteggio di approvazione storica."
+    }
+  ],
+  "sources": {
+    "baedeker-plan": {
+      "title": {
+        "en": "Baedeker, Venice guidebook plan, 1913",
+        "it": "Baedeker, pianta di Venezia, 1913"
+      },
+      "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg"
+    },
+    "cadastre-1808": {
+      "title": {
+        "en": "EPFL / ASVe, Napoleonic cadastre, 1808",
+        "it": "EPFL / ASVe, catasto napoleonico, 1808"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "credit": "CC BY 4.0"
+    },
+    "atlas-modern-massing": {
+      "title": {
+        "en": "Atlas city bake and generated roofs",
+        "it": "Elaborazione urbana e tetti generati dell’atlante"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/docs/city-geography.md"
+    },
+    "baedeker-rialto": {
+      "title": {
+        "en": "Baedeker, 1913, p. 381, Rialto and Camerlenghi",
+        "it": "Baedeker, 1913, p. 381, Rialto e Camerlenghi"
+      },
+      "url": "https://archive.org/details/northernitalyi00karl/page/381/mode/1up"
+    },
+    "baedeker-market": {
+      "title": {
+        "en": "Baedeker, 1913, p. 382, market and Brandolin",
+        "it": "Baedeker, 1913, p. 382, mercato e Brandolin"
+      },
+      "url": "https://archive.org/details/northernitalyi00karl/page/382/mode/1up"
+    },
+    "baedeker-san-polo": {
+      "title": {
+        "en": "Baedeker, 1913, p. 402, San Polo",
+        "it": "Baedeker, 1913, p. 402, San Polo"
+      },
+      "url": "https://archive.org/details/northernitalyi00karl/page/402/mode/1up"
+    },
+    "baedeker-frari": {
+      "title": {
+        "en": "Baedeker, 1913, p. 403, Frari and Scoletta",
+        "it": "Baedeker, 1913, p. 403, Frari e Scoletta"
+      },
+      "url": "https://archive.org/details/northernitalyi00karl/page/403/mode/1up"
+    },
+    "camerlenghi": {
+      "title": {
+        "en": "Auguste Léon, Palazzo dei Camerlenghi, October 1912, A 4 012",
+        "it": "Auguste Léon, Palazzo dei Camerlenghi, ottobre 1912, A 4 012"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/grand-canal-et-palais-des-camerlenghi/617a7a43cf8b8968b337e65a",
+      "credit": "Archives de la Planète, musée Albert-Kahn, CC0"
+    },
+    "camerlenghi-model": {
+      "title": {
+        "en": "Atlas, Camerlenghi relief and modern scale",
+        "it": "Atlante, dettaglio dei Camerlenghi e scala moderna"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/src/camerlenghi-1913.js"
+    },
+    "parcel-edge": {
+      "title": {
+        "en": "Edition-masked domestic parcel edges",
+        "it": "Bordi di particella degli edifici ordinari per edizione"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/data/domestic-period-edges.json"
+    },
+    "frari": {
+      "title": {
+        "en": "Basilica dei Frari, campanile history",
+        "it": "Basilica dei Frari, storia del campanile"
+      },
+      "url": "https://www.basilicadeifrari.it/il-campanile/"
+    },
+    "rialto-photochrom-1185": {
+      "title": {
+        "en": "Photoglob / Detroit, photochrom 1185, c. 1890–1900",
+        "it": "Photoglob / Detroit, fotocromo 1185, ca. 1890–1900"
+      },
+      "url": "https://www.loc.gov/item/2001701016/"
+    },
+    "rialto-photochrom-1101": {
+      "title": {
+        "en": "Photoglob / Detroit, photochrom 1101, c. 1890–1900",
+        "it": "Photoglob / Detroit, fotocromo 1101, ca. 1890–1900"
+      },
+      "url": "https://www.loc.gov/item/2001701017/"
+    },
+    "de-barbari": {
+      "title": {
+        "en": "Jacopo de’ Barbari, View of Venice, 1500",
+        "it": "Jacopo de’ Barbari, Veduta di Venezia, 1500"
+      },
+      "url": "https://www.clevelandart.org/art/1949.565"
+    },
+    "carpaccio": {
+      "title": {
+        "en": "Carpaccio, Miracle of the Relic of the Cross at the Rialto Bridge, c. 1496",
+        "it": "Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, ca. 1496"
+      },
+      "url": "https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/"
+    },
+    "italia-rialto": {
+      "title": {
+        "en": "Italia.it, Rialto Bridge chronology",
+        "it": "Italia.it, cronologia del ponte di Rialto"
+      },
+      "url": "https://www.italia.it/it/veneto/venezia/ponte-di-rialto"
+    },
+    "malgarotto": {
+      "title": {
+        "en": "Malgarotto, Rialto chronology with chronicle excerpts",
+        "it": "Malgarotto, cronologia di Rialto con citazioni di cronaca"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=22584"
+    },
+    "ughi": {
+      "title": {
+        "en": "Ughi, detail of Rialto, c. 1729",
+        "it": "Ughi, particolare di Rialto, ca. 1729"
+      },
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/10135,6280,800,800/800,/0/default.jpg"
+    },
+    "canaletto": {
+      "title": {
+        "en": "Canaletto, Rialto Bridge, c. 1730",
+        "it": "Canaletto, Ponte di Rialto, ca. 1730"
+      },
+      "url": "https://www.philamuseum.org/objects/103599"
+    },
+    "otb": {
+      "title": {
+        "en": "OTB Foundation, 2016 Rialto restoration",
+        "it": "Fondazione OTB, restauro di Rialto del 2016"
+      },
+      "url": "https://www.otbfoundation.org/en/projects/rialto-bridge"
+    },
+    "beltrami": {
+      "title": {
+        "en": "Beltrami, 1901 market design",
+        "it": "Beltrami, progetto del mercato, 1901"
+      },
+      "url": "https://archive.org/details/lediliziamoderna10unse/page/n22/mode/1up"
+    },
+    "breda": {
+      "title": {
+        "en": "Breda, 1908 market report, pp. 7–10",
+        "it": "Breda, relazione sul mercato, 1908, pp. 7–10"
+      },
+      "url": "https://archive.org/details/lediliziamoderna17unse/page/n14/mode/1up"
+    },
+    "salviati": {
+      "title": {
+        "en": "Salviati, 1908 built market photograph, plate XI",
+        "it": "Salviati, fotografia del mercato costruito, 1908, tavola XI"
+      },
+      "url": "https://archive.org/download/lediliziamoderna17unse/page/n116.jpg"
+    },
+    "pescaria-1915": {
+      "title": {
+        "en": "Library of Congress, Pescaria view, 1915",
+        "it": "Library of Congress, veduta della Pescaria, 1915"
+      },
+      "url": "https://www.loc.gov/pictures/item/2006686185/"
+    },
+    "square": {
+      "title": {
+        "en": "OpenStreetMap, modern market square",
+        "it": "OpenStreetMap, campo del mercato moderno"
+      },
+      "url": "https://www.openstreetmap.org/way/175025541/history/15",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "stalon": {
+      "title": {
+        "en": "OpenStreetMap, modern Stalon roof outline",
+        "it": "OpenStreetMap, sagoma moderna della copertura dello Stalon"
+      },
+      "url": "https://www.openstreetmap.org/way/138801085/history/9",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "wholesale": {
+      "title": {
+        "en": "OpenStreetMap, modern wholesale loggia footprint",
+        "it": "OpenStreetMap, pianta moderna della loggia all’ingrosso"
+      },
+      "url": "https://www.openstreetmap.org/way/489951057/history/7",
+      "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "barbarigo-a": {
+      "title": {
+        "en": "Auguste Léon, October 1912, A 4 020 S",
+        "it": "Auguste Léon, ottobre 1912, A 4 020 S"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/un-palais/617a7a43cf8b8968b337e72a",
+      "credit": "Archives de la Planète, musée Albert-Kahn, CC0"
+    },
+    "barbarigo-b": {
+      "title": {
+        "en": "Auguste Léon, October 1912, A 71 252 XS",
+        "it": "Auguste Léon, ottobre 1912, A 71 252 XS"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/un-palais/617a7a43cf8b8968b337f6e3",
+      "credit": "Archives de la Planète, musée Albert-Kahn, CC0"
+    },
+    "barbarigo-model": {
+      "title": {
+        "en": "Atlas, Barbarigo frontage scope",
+        "it": "Atlante, fronte documentato di Barbarigo"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/src/barbarigo-1913-evidence.js"
+    }
+  }
+}

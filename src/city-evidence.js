@@ -573,6 +573,11 @@ const riosaEvidenceNote = {
 }
 
 const fixedPacketAudits = {
+  'san-polo/1913': {
+    record: '/reviews/district-audits/san-polo-1913.json',
+    note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',
+      'Il campione fissato per il 1913 comprende 30 muri ordinari e 10 elementi o eventi obbligatori. Vedute datate documentano le facce visibili dei Camerlenghi e parti della Pescaria. Restano da verificare le date dei singoli volumi, i tracciati murari, i manti di copertura e le quote. Il punteggio storico è provvisorio.'),
+  },
   'santa-croce/1913': {
     record: '/reviews/district-audits/santa-croce-1913.json',
     note: bi('The 1913 fixed packet covers 31 ordinary walls and 14 mandatory features and events. The 1911 photoplan locates roof groups and one approximate Fondaco del Megio roof outline. Individual 1913 wall lines, dates, elevations and finishes remain unresolved. The historical score is provisional.',
