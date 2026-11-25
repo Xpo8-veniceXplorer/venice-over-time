@@ -25,7 +25,8 @@ import { cadastre1808 } from './cadastre-1808.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
-import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
+import { appearanceFieldsFor, appearanceFor, periodAppearanceSources } from './period-materials.js'
+import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
@@ -378,6 +379,52 @@ function calleOrbiFrontageSection(locale) {
     <ul>${sourceLink(calleOrbiSource, locale)}</ul></details>`
 }
 
+const ghettoNuovoPhotos = ['R05', 'R06'].map(frame => ({
+  title: { en: `Marc Ryckaert · 22 May 2014, ${frame}`, it: `Marc Ryckaert · 22 maggio 2014, ${frame}` },
+  url: `https://commons.wikimedia.org/wiki/File:Campo_del_Ghetto_Nuovo_${frame}.jpg`,
+  rights: { en: 'CC BY-SA 4.0', it: 'CC BY-SA 4.0' },
+}))
+
+const ghettoNuovoFootprint = {
+  title: { en: 'OpenStreetMap · building footprint 138841474', it: 'OpenStreetMap · sagoma dell’edificio 138841474' },
+  url: 'https://www.openstreetmap.org/way/138841474',
+  rights: { en: 'ODbL 1.0', it: 'ODbL 1.0' },
+}
+
+function ghettoNuovoFrontageSection(eraId, locale) {
+  const it = locale === 'it'
+  const modern = eraId === 'today'
+  const title = it ? 'Campo del Ghetto Nuovo · abitazioni sul lato occidentale' : 'Campo del Ghetto Nuovo · west-side apartments'
+  const photograph = it
+    ? 'Le fotografie del 22 maggio 2014 mostrano due file superiori di quattro aperture rettangolari con cornici chiare nel tratto vicino al memoriale.'
+    : 'The 22 May 2014 photographs show two upper rows of four rectangular openings with pale surrounds in the section nearest the memorial.'
+  const placement = it
+    ? 'L’estremità presso il memoriale e l’allineamento sul campo collocano le aperture sul tratto settentrionale del prospetto orientale della sagoma 138841474.'
+    : 'The end beside the memorial and the alignment along the campo place the openings on the northern section of the east-facing wall of footprint 138841474.'
+  const aerial = it
+    ? 'Il mosaico AIMA mostra il corpo di fabbrica sul lato occidentale del campo. L’indice al centro del prospetto restituisce il fotogramma 127160w, datato agosto 1996. Le fotografie del 2014 servono da confronto moderno.'
+    : 'The AIMA mosaic shows the range on the west side of the campo. The index at the frontage returns frame 127160w, dated August 1996. The 2014 photos provide a modern comparison.'
+  const model = it ? 'Le proporzioni e le tinte del modello sono indicative.' : 'The modeled proportions and shades are illustrative.'
+  const limits = modern
+    ? it ? 'Restano da verificare dimensioni, materiale delle cornici e colori esatti.'
+      : 'Dimensions, surround material and exact colours remain unresolved.'
+    : it ? 'Restano da verificare aperture, finiture e colori del prospetto al 17 settembre 1997.'
+      : 'The openings, finishes and colours of the elevation on 17 September 1997 remain unresolved.'
+  const sources = modern ? [ghettoNuovoFootprint, ...ghettoNuovoPhotos] : [
+    {
+      title: periodAppearanceSources['domestic-1996-aerial'].title,
+      url: periodAppearanceSources['domestic-1996-aerial'].url,
+      rights: { en: 'Reference citation', it: 'Citazione della fonte' },
+    },
+    ...ghettoNuovoPhotos,
+  ]
+  return `<details data-ghetto-nuovo-frontage><summary>${h(title)}</summary>
+    ${modern ? `<p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(photograph)}</p>` : ''}
+    <p><strong>C · ${h(words[locale].grades[2])}</strong> · ${h(modern ? placement + ' ' + model : aerial)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
+    <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
 const roofComparisonSource = {
   title: { en: 'MASE / Blom CGR colour orthophoto · 2000 series', it: 'Ortofoto a colori MASE / Blom CGR · serie 2000' },
   url: 'https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550',
@@ -727,6 +774,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <p><strong>C</strong> · ${h(placement[locale])}</p>
       <p><strong>D</strong> · ${h(limits[locale])}</p>
       <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+  }
+  if (['today', '1997'].includes(eraId) && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.building_id === ghettoNuovoFrontage.wallId && properties.facade_id === ghettoNuovoFrontage.id) {
+    appearance += ghettoNuovoFrontageSection(eraId, locale)
   }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
