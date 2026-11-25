@@ -434,6 +434,44 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
   }
 })
 
+test('Formenti–Riosa ties the later plan to one 1997 building and retains the east façade hold', () => {
+  const wallId = 'osm-20804300-16cd6fba9e7834f1'
+  const edition = evidenceEditionIds.indexOf('1997')
+  const walls = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
+    .filter(p => p.tier === 'wall' && p.base === 0 && p.first === edition && p.last === edition)
+  const wall = walls.find(p => p.building_id === wallId)
+  assert.ok(wall)
+  const controlIds = ['osm-20804300-d25f92ec62ccd8de', 'osm-20804300-22dc23d32e279751', 'osm-23758210-5a87741a9a27bc49']
+  const controls = walls.filter(p => controlIds.includes(p.building_id))
+  assert.equal(controls.length, controlIds.length)
+
+  const packet = JSON.parse(readFileSync(new URL('../data/district-work/dorsoduro-1997-ordinary-review.json', import.meta.url)))
+  const download = JSON.parse(readFileSync(new URL('../public/reviews/ordinary/dorsoduro-1997.json', import.meta.url)))
+  const { attributes } = packet.profiles['formenti-riosa']
+  assert.deepEqual(download.profiles['formenti-riosa'], attributes)
+  assert.deepEqual(download.sources, packet.sources)
+  assert.equal(attributes.appearance.grade, 'D')
+  assert.equal(attributes.position.grade, 'C')
+  const sources = ['santa-marta-dalla-mora-2021', 'santa-marta-circe-h2'].map(id => packet.sources[id])
+  for (const [locale, direction, hold] of [
+    ['en', 'The east face of building 35 onto Calle Larga Riosa', '17 September 1997 remain unverified'],
+    ['it', 'il prospetto est dell’edificio 35 su Calle Larga Riosa', '17 settembre 1997 restano da verificare'],
+  ]) {
+    const html = featureCard('1997', 'ordinary-building', locale, wall)
+    assert.ok(html.includes(direction))
+    assert.ok(html.includes(hold))
+    assert.doesNotMatch(html, /data-appearance-evidence|<img/)
+    for (const source of sources) {
+      assert.ok(html.includes(source.title[locale]))
+      assert.ok(html.includes(source.url))
+      assert.ok(!featureCard('today', 'ordinary-building', locale, wall).includes(source.url))
+      for (const other of controls) {
+        assert.ok(!featureCard('1997', 'ordinary-building', locale, other).includes(source.url))
+      }
+    }
+  }
+})
+
 test('Formenti South’s later photographs appear only on its signed 1997 wall card', () => {
   const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
   const wallId = 'osm-20804300-22dc23d32e279751'

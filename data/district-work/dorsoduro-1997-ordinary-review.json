@@ -130,6 +130,28 @@
         "en": "© OpenStreetMap contributors, ODbL 1.0.",
         "it": "© Contributori di OpenStreetMap, ODbL 1.0."
       }
+    },
+    "santa-marta-dalla-mora-2021": {
+      "url": "https://mdpi-res.com/d_attachment/energies/energies-14-05164/article_deploy/energies-14-05164-v2.pdf#page=11",
+      "title": {
+        "en": "Dalla Mora et al., Santa Marta housing survey, 2021, fig. 3",
+        "it": "Dalla Mora et al., rilievo delle case di Santa Marta, 2021, fig. 3"
+      },
+      "rights": {
+        "en": "© 2021 the authors, CC BY 4.0.",
+        "it": "© 2021 gli autori, CC BY 4.0."
+      }
+    },
+    "santa-marta-circe-h2": {
+      "url": "https://circe.iuav.it/Venetotra2guerre/02/image/h2.jpg",
+      "title": {
+        "en": "IUAV CIRCE, oblique view of Santa Marta, undated",
+        "it": "IUAV CIRCE, veduta obliqua di Santa Marta, senza data"
+      },
+      "rights": {
+        "en": "Citation for comparison. Photograph credit and reuse terms are unconfirmed.",
+        "it": "Citazione per confronto. Restano da verificare l’attribuzione della fotografia e i termini di riuso."
+      }
     }
   },
   "profiles": {
@@ -1052,11 +1074,13 @@
         "appearance": {
           "grade": "D",
           "sourceIds": [
-            "atlas-modern-massing"
+            "atlas-modern-massing",
+            "santa-marta-circe-h2",
+            "santa-marta-dalla-mora-2021"
           ],
           "note": {
-            "en": "The palette and any façade details are illustrative. The individual wall, trim and roof materials and colours are unknown at this date.",
-            "it": "La tavolozza e gli eventuali dettagli di facciata sono indicativi. Materiali e colori di muri, cornici e coperture del singolo edificio restano ignoti a questa data."
+            "en": "The undated CIRCE oblique view shows rows of openings on Santa Marta housing. The east face of building 35 onto Calle Larga Riosa cannot be isolated in that view. The 2021 study shows its plan and describes materials for the district as a whole. The openings and finishes of this wall on 17 September 1997 remain unverified.",
+            "it": "Nella veduta obliqua CIRCE senza data si vedono file di aperture nelle case di Santa Marta. In quella veduta non si riesce a isolare il prospetto est dell’edificio 35 su Calle Larga Riosa. Lo studio del 2021 ne mostra la pianta e descrive i materiali alla scala del quartiere. Le aperture e le finiture di questo muro al 17 settembre 1997 restano da verificare."
           }
         },
         "position": {
@@ -1064,11 +1088,12 @@
           "sourceIds": [
             "osm-way-138842565-v3",
             "mase-orthophoto-1994-1998",
-            "dorsoduro-1997-national-colour"
+            "dorsoduro-1997-national-colour",
+            "santa-marta-dalla-mora-2021"
           ],
           "note": {
-            "en": "The distinct Case Nuove roof range between Formenti and Riosa recurs in the local mosaics. Held-out ground-control P90 values are 3.08 m and 3.27 m.",
-            "it": "Il corpo distinto delle Case Nuove tra Formenti e Riosa ricorre nei mosaici locali. Nei punti di controllo a terra il P90 è di 3,08 m e 3,27 m."
+            "en": "The distinct Case Nuove roof range between Formenti and Riosa recurs in the local mosaics. Held-out ground-control P90 values are 3.08 m and 3.27 m. The survey published in 2021 identifies this plan as building 35, north of Calle de le Case Nuove between buildings 32 and 3314.",
+            "it": "Il corpo distinto delle Case Nuove tra Formenti e Riosa ricorre nei mosaici locali. Nei punti di controllo a terra il P90 è di 3,08 m e 3,27 m. Il rilievo pubblicato nel 2021 identifica questa sagoma come edificio 35, a nord di Calle de le Case Nuove tra gli edifici 32 e 3314."
           }
         },
         "footprint": {
