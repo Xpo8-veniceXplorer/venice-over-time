@@ -214,7 +214,7 @@ function santaCroceFrontageSection({ date, observation, source }, locale) {
 const santaCroceEdition = evidenceEditionIds.indexOf('1997')
 
 /** @param {import('./rialto-right-bank-1913.js').RightBankFrontage} frontage */
-function rightBankFrontageSection({ name, facade, roof }, locale) {
+function rightBankFrontageSection({ name, facade, roof, model }, locale) {
   const it = locale === 'it'
   const title = it ? `${name} nell’autocromia del 1912` : `${name} in the 1912 autochrome`
   const scope = it
@@ -225,7 +225,7 @@ function rightBankFrontageSection({ name, facade, roof }, locale) {
     : 'Exact colours, materials, eaves height, returns and unseen roof surfaces remain unresolved.'
   const depicted = it ? 'B · Raffigurato' : 'B · Depicted'
   return `<details data-rialto-right-bank-evidence><summary>${h(title)}</summary>
-    <p>${h(scope)}</p><dl class="attribute-grades">
+    <p>${h(scope)}</p>${model ? `<p>${h(model[locale])}</p>` : ''}<dl class="attribute-grades">
       <div><dt>${it ? 'Prospetto visibile' : 'Visible elevation'}</dt><dd><strong>${depicted}</strong> · ${h(facade[locale])}</dd></div>
       ${roof ? `<div><dt>${it ? 'Sagoma visibile del tetto' : 'Visible roof silhouette'}</dt><dd><strong>${depicted}</strong> · ${h(roof[locale])}</dd></div>` : ''}
       <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>

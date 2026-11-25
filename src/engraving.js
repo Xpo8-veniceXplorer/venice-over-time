@@ -5,6 +5,7 @@ import { gradeColors } from './grade-colors.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
+import { dolfin1913 } from './rialto-right-bank-1913.js'
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
 function landmarkFinish(material, eraId, id) {
@@ -119,7 +120,7 @@ function extrusionBeforeMesh(feature, hit, localToMercator) {
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
  *     layer: 'city-landmark' | 'city-buildings', properties: object
  *   } | undefined,
- *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground: import('maplibre-gl').MapGeoJSONFeature | undefined, map: import('maplibre-gl').Map): object | undefined
+ *   pickOrdinarySurface(point: { x: number, y: number }, canvas: HTMLCanvasElement, features: import('maplibre-gl').MapGeoJSONFeature[], map: import('maplibre-gl').Map): object | undefined
  * }}
  */
 export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) {
@@ -303,19 +304,30 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       return foreground ? { layer: 'city-buildings', properties: foreground.properties }
         : { layer: 'city-landmark', properties: { id } }
     },
-    pickOrdinaryRoof(point, canvas, foreground, map) {
+    pickOrdinarySurface(point, canvas, features, map) {
       if (gradeFor || !['c1863', '1913', '1997'].includes(eraId)) return
-      const hit = pick(point, canvas, part => part.userData.ordinaryReviews)
-      const review = hit?.object.userData.ordinaryReviews.find(range =>
+      const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>
+        feature.layer.id === 'city-buildings' && feature.properties.building_id === dolfin1913.wallId)
+      const hit = pick(point, canvas, part => part.userData.ordinaryReviews || (dolfinWall && part.userData.dolfinFrontage))
+      if (!hit) return
+      const foreground = dolfinWall ? features : features.slice(0, 1)
+      if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+
+      if (dolfinWall && hit.object.userData.dolfinFrontage) return { ...dolfinWall.properties, dolfinFrontage: true }
+      const review = hit.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
       if (eraId === 'c1863') {
-        if (!hit || extrusionBeforeMesh(foreground, hit, localToMercator)) return
         // Resolve the owner at the mesh hit. The click ray can meet a different wall behind it.
         const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
         return { building_id: owner, tier: 'roof', schematicRoof: true }
       }
-      if (review && !extrusionBeforeMesh(foreground, hit, localToMercator)) {
+      if (review) {
         return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
+      }
+      // An unreviewed roof can hide Dolfin's wall. Resolve its owner only where
+      // the ordinary wall fallback would otherwise select Dolfin.
+      if (dolfinWall && features.find(feature => feature.layer.id === 'city-buildings') === dolfinWall) {
+        return { building_id: wallUnderRoof(hit, map)?.properties.building_id, tier: 'roof' }
       }
     },
     onRemove() {

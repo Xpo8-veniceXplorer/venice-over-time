@@ -2,9 +2,20 @@ import { camerlenghiSource } from './camerlenghi-1913.js'
 import { evidenceEditionIds } from './city-evidence.js'
 
 /** @typedef {{en: string, it: string}} Localized */
-/** @typedef {{name: string, facade: Localized, roof?: Localized}} RightBankFrontage */
+/** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized}} RightBankFrontage */
 
 const edition = evidenceEditionIds.indexOf('1913')
+
+export const dolfin1913 = {
+  edition: '1913',
+  wallId: 'osm-19269730-821931ceb79590b1',
+  // Canal edge matched to OSM way 240919686 in the A 4 012 sightline study.
+  // Exact endpoints of the 1913 proxy in canonical tile 16/35013/23461.
+  edge: /** @type {[[number, number], [number, number]]} */ ([
+    [12.335963398218155, 45.43962244735374],
+    [12.336058616638184, 45.439503881223544],
+  ]),
+}
 
 export const rightBankAutochrome = {
   title: {
@@ -40,11 +51,15 @@ const frontages = new Map([
       it: 'Sopra le arcate dei piani inferiori si vedono aperture rettangolari scure e fasce orizzontali chiare. L’ombra e le imbarcazioni nascondono in parte il piede del prospetto.',
     },
   }],
-  ['osm-19269730-821931ceb79590b1', {
+  [dolfin1913.wallId, {
     name: 'Palazzo Dolfin',
     facade: {
       en: 'The visible strip beside Ca’ da Mosto shows tall, narrow arched openings in two rows, a muted brown-grey surface and a pale corner strip.',
       it: 'Il tratto visibile accanto a Ca’ da Mosto mostra due file di aperture alte e strette ad arco, una superficie di tono grigio-bruno smorzato e una fascia chiara all’angolo.',
+    },
+    model: {
+      en: 'The 3D view fits these details to the registered canal-facing strip of the schematic atlas wall. The shades and dimensions are illustrative.',
+      it: 'La vista 3D riproduce questi dettagli sul tratto del muro schematico dell’atlante corrispondente al prospetto sul canale. Le tinte e le dimensioni sono indicative.',
     },
     roof: {
       en: 'The silhouette of a raised, roofed structure is visible above the eaves. Its exact position, dimensions, construction and covering are uncertain.',
@@ -62,9 +77,10 @@ const frontages = new Map([
 
 /**
  * @param {string} eraId
- * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number}} properties
+ * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean}} properties
  */
-export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last }) {
+export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage }) {
   if (eraId !== '1913' || tier !== 'wall' || base !== 0 || !(first <= edition && last >= edition)) return undefined
+  if (building_id === dolfin1913.wallId && !dolfinFrontage) return undefined
   return frontages.get(building_id)
 }

@@ -73,6 +73,40 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
   await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(1)
 })
 
+for (const [path, roofY, wallY, title] of [
+  ['/', 334, 358, 'Palazzo Dolfin in the 1912 autochrome'],
+  ['/it/', 326, 350, 'Palazzo Dolfin nell’autocromia del 1912'],
+]) {
+  test(`1913 Dolfin roof and photographed strip open distinct evidence (${path})`, async ({ page }) => {
+    await page.goto(`${path}?era=1913&view=3d&cam=12.33602,45.43957,18.00,60.0,58.0`)
+    await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+    const dialog = page.getByRole('dialog')
+    const record = dialog.locator('.record-id')
+    const frontage = dialog.locator('[data-rialto-right-bank-evidence]')
+
+    await page.mouse.click(650, roofY)
+    await expect(record).toHaveText('1913 / osm-19269730-821931ceb79590b1')
+    await expect(frontage).toHaveCount(0)
+    await expect(dialog.locator('[data-appearance-evidence]')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+
+    await page.mouse.click(621, wallY)
+    await expect(record).toHaveText('1913 / osm-19269730-821931ceb79590b1')
+    await expect(frontage.locator('summary')).toHaveText(title)
+    await expect(frontage.locator('a[href$="/617a7a43cf8b8968b337e65a"]')).toHaveCount(1)
+  })
+}
+
+test('1913 Dolfin vector roofs keep their owner at overview zoom', async ({ page }) => {
+  await page.goto('/?era=1913&view=3d&cam=12.33602,45.43957,14.90,60.0,58.0')
+  await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+  await page.mouse.click(640, 362)
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('.record-id')).toHaveText('1913 / osm-19269730-821931ceb79590b1')
+  await expect(dialog.locator('[data-rialto-right-bank-evidence], [data-appearance-evidence]')).toHaveCount(0)
+})
+
 test('only the displayed edition can open map evidence and select pins', async ({ page }) => {
   const load = await delayEarlyDetails(page)
   const dialog = page.getByRole('dialog')

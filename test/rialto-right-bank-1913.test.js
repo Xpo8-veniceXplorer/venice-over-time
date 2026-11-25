@@ -2,17 +2,22 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
+import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
+import { Color, Raycaster, Scene, Vector3 } from 'three'
 import { camerlenghiId } from '../src/camerlenghi-1913.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
+import { attachDolfinFrontage } from '../src/dolfin-frontage.js'
 import { appearanceFieldsFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
+import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
 
 const edition = evidenceEditionIds.indexOf('1913')
 const tile = new URL('../public/city/tiles/16/35013/23461.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
-const walls = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index).properties)
-  .filter(({ tier, base, first, last }) => tier === 'wall' && base === 0 && first <= edition && last >= edition)
+const wallFeatures = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index))
+  .filter(({ properties: { tier, base, first, last } }) => tier === 'wall' && base === 0 && first <= edition && last >= edition)
+const walls = wallFeatures.map(({ properties }) => properties)
 const frontages = [
   ['osm-19269730-c711f427fe6cb9bd', 'Ca’ da Mosto', 5, false],
   ['osm-19269730-821931ceb79590b1', 'Palazzo Dolfin', 5, true],
@@ -30,19 +35,83 @@ test('the 1913 wall cards link the dated and comparison photographs in both lang
       ['en', 'October 1912', 'B · Depicted', 'D · Unresolved'],
       ['it', 'ottobre 1912', 'B · Raffigurato', 'D · Da verificare'],
     ]) {
-      const html = featureCard('1913', 'ordinary-building', locale, wall)
+      const pick = id === dolfin1913.wallId ? { ...wall, dolfinFrontage: true } : wall
+      const html = featureCard('1913', 'ordinary-building', locale, pick)
       assert.match(html, section)
       for (const value of [name, date, depicted, unresolved]) assert.ok(html.includes(value), value)
       assert.match(html, /A 4 012 \(IF56339\)/)
       assert.match(html, /617a7a43cf8b8968b337e65a/)
       assert.match(html, /Fortepan_6842\.jpg/)
       assert.equal(/Visible roof silhouette|Sagoma visibile del tetto/.test(html), roof)
+      assert.equal(/The shades and dimensions are illustrative|Le tinte e le dimensioni sono indicative/.test(html), id === dolfin1913.wallId)
     }
   }
 })
 
+test('the normal 3D overlay fits the two arched rows on the registered Dolfin wall edge', () => {
+  const feature = wallFeatures.find(({ properties }) => properties.building_id === dolfin1913.wallId)
+  const ring = feature.toGeoJSON(35013, 23461, 16).geometry.coordinates[0]
+  const [start, end] = dolfin1913.edge
+  const index = ring.findIndex(([lng, lat]) => lng === end[0] && lat === end[1])
+  assert.deepEqual(ring.slice(index, index + 2), [end, start])
+
+  const { MercatorCoordinate } = maplibregl
+  const origin = MercatorCoordinate.fromLngLat(start)
+  const b = MercatorCoordinate.fromLngLat(end)
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const edge = new Vector3((b.x - origin.x) / scale, (origin.y - b.y) / scale, 0)
+  const outward = new Vector3(edge.y, -edge.x, 0).normalize()
+  const scene = new Scene()
+  const listeners = new Set()
+  let zoom = 15.9
+  const map = {
+    getZoom: () => zoom,
+    on: (type, fn) => { assert.equal(type, 'zoom'); listeners.add(fn) },
+    off: (type, fn) => { assert.equal(type, 'zoom'); assert.ok(listeners.delete(fn)) },
+  }
+  for (const era of evidenceEditionIds.filter(id => id !== '1913')) {
+    assert.equal(attachDolfinFrontage(map, scene, era, origin, scale), undefined)
+  }
+  assert.equal(scene.children.length, 0)
+  assert.equal(listeners.size, 0)
+  const remove = attachDolfinFrontage(map, scene, '1913', origin, scale)
+  assert.equal(scene.children.length, 1)
+  const [mesh] = scene.children
+  assert.equal(mesh.visible, false)
+  zoom = 18
+  for (const update of listeners) update()
+  assert.equal(mesh.visible, true)
+
+  // Cast from the canal at the emitted faces and read their actual vertex colours.
+  function swatch(u, z, side = 1) {
+    const from = edge.clone().multiplyScalar(u).addScaledVector(outward, side * 2)
+    from.z = z
+    const [hit] = new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(mesh)
+    return hit && new Color().fromBufferAttribute(mesh.geometry.attributes.color, hit.face.a).getHexString()
+  }
+  const field = swatch(.35, 3)
+  const shadow = swatch(.49, 3)
+  assert.ok(new Color(`#${shadow}`).r < new Color(`#${field}`).r)
+  assert.ok(new Color(`#${swatch(.055, 3)}`).r > new Color(`#${field}`).r)
+  for (const u of [.23, .49, .66, .81]) {
+    assert.equal(swatch(u, 1.4), shadow)
+    assert.equal(swatch(u, 3.1), shadow)
+    assert.equal(swatch(u, 2.4), field)
+  }
+  assert.equal(swatch(.49, 4.05), shadow)
+  assert.equal(swatch(.507, 4.05), field)
+  for (const [u, z, side] of [[.02, 3], [.96, 3], [.49, .1], [.49, feature.properties.height], [.49, 3, -1]]) {
+    assert.equal(swatch(u, z, side), undefined)
+  }
+  remove()
+  assert.equal(scene.children.length, 0)
+  assert.equal(listeners.size, 0)
+})
+
 test('other editions, roof picks and neighbouring walls keep their original evidence', () => {
   for (const locale of ['en', 'it']) {
+    const dolfinWall = walls.find(({ building_id }) => building_id === dolfin1913.wallId)
+    assert.doesNotMatch(featureCard('1913', 'ordinary-building', locale, dolfinWall), section)
     for (const [id] of frontages) {
       const wall = walls.find(({ building_id }) => building_id === id)
       for (const pick of [{ ...wall, tier: 'roof' }, { ...wall, base: 5 }, { ...wall, first: edition + 1 }]) {
