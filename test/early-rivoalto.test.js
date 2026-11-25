@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import pact from '../data/early-pact.json' with { type: 'json' }
 import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { nearestObservation, placeForEra } from '../src/catalog.js'
-import { earlyCoverageRows, earlyEditions } from '../src/early-editions.js'
+import { earlyCoverageRows, earlyEditionIds, earlyEditions } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
+import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { churchReadings, earlyBounds } from '../src/state.js'
@@ -114,6 +116,42 @@ test('Rivoalto locators and church diagrams load only in their editions with mod
       }
     }
   }
+})
+
+test('the c. 840 Vendramin excavation is a pickable site locator across water scenarios', () => {
+  const id = 'vendramin-calergi-house-site'
+  for (const water of ['low', 'working', 'high']) {
+    const style = earlyStyle('c840', { water })
+    const { features } = style.sources['early-sites'].data
+    const { properties } = features.find(f => f.properties.id === id)
+    const tileFeature = { type: 3, properties }
+    const matches = layerId => featureFilter(style.layers.find(layer => layer.id === layerId).filter)
+      .filter({ zoom: 17 }, tileFeature)
+    assert.ok(matches('early-site'))
+    assert.ok(!matches('early-site-volume'))
+    assert.ok(!earlySceneLandmarks('c840', features, 'dorigo', '', water).some(f => f.id === id))
+    assert.deepEqual(properties.grades, {
+      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'D',
+    })
+    const { classification } = style.sources['early-landscape'].data.features
+      .find(f => f.id === 'c840-rivoalto-north-1').properties
+    assert.equal(classification, water === 'high' ? 'marsh' : 'land')
+    assert.ok(!earlyStyle('c840', { water, terrainReference: true }).sources['early-sites'])
+  }
+  for (const era of earlyEditionIds.filter(era => era !== 'c840')) {
+    assert.equal(earlySiteRecord(id, era), undefined, era)
+    assert.ok(!earlyStyle(era).sources['early-sites'].data.features.some(f => f.properties.id === id), era)
+  }
+  const { properties, sources } = earlySiteRecord(id, 'c840')
+  for (const locale of ['en', 'it']) {
+    const card = earlyFeatureCard(id, 'c840', undefined, locale)
+    assert.match(card, locale === 'en'
+      ? /west garden.*horizontal timbers and built hearths.*Gobbo.*ninth-century.*around 700 or 840 is uncertain/
+      : /giardino occidentale.*elementi lignei orizzontali e focolari strutturati.*IX secolo.*intorno al 700 o all’840/)
+    for (const key of properties.sourceIds) assert.ok(card.includes(sources[key].url), key)
+  }
+  const row = earlyInventory().rows.find(({ eraId, areaId }) => eraId === 'c840' && areaId === 'rivoalto')
+  assert.ok(row.featureIds.includes(id))
 })
 
 test('Olivolo distinguishes the western sector and revised c. 700 phases from the c. 840 features', () => {

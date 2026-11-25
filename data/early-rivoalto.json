@@ -15,6 +15,16 @@
       "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
       "rights": "Citation only."
     },
+    "gelichi-vendramin-2010": {
+      "title": "Sauro Gelichi · L’archeologia nella laguna veneziana e la nascita di una nuova città (2010), p. 9 and figs. 6–8",
+      "url": "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311#page=9",
+      "rights": "Citation only."
+    },
+    "gelichi-vendramin-2015": {
+      "title": "Sauro Gelichi · Venice in the Early Middle Ages (2015), figs. 3–5, from Fozzati (ed.), Ca’ Vendramin Calergi (2005)",
+      "url": "https://web.archive.org/web/20231125222058id_/https://iris.unive.it/bitstream/10278/3674674/1/SAAME5_Intro-Gelichi-Color%20Plates.pdf#page=40",
+      "rights": "Citation only. The publisher restricts redistribution of the PDF."
+    },
     "gelichi-ferri-moine-2017": {
       "title": "Sauro Gelichi, Margherita Ferri and Cecilia Moine · Venezia e la laguna tra IX e X secolo (2017), pp. 95–96 and 100–106",
       "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
@@ -66,6 +76,11 @@
       "url": "https://www.openstreetmap.org/way/138800352",
       "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern site anchor."
     },
+    "osm-vendramin-calergi": {
+      "title": "OpenStreetMap · Ca’ Vendramin Calergi",
+      "url": "https://www.openstreetmap.org/way/835241186",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern palace used to locate the adjacent west garden approximately."
+    },
     "osm-san-moise": {
       "title": "OpenStreetMap · San Moisè",
       "url": "https://www.openstreetmap.org/way/138804072",
@@ -93,6 +108,55 @@
     }
   },
   "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.329531, 45.44254],
+            [12.329516, 45.442565],
+            [12.32948, 45.442576],
+            [12.329444, 45.442565],
+            [12.329429, 45.44254],
+            [12.329444, 45.442515],
+            [12.32948, 45.442504],
+            [12.329516, 45.442515],
+            [12.329531, 45.44254]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "vendramin-calergi-house-site",
+        "eras": ["c840"],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Ca’ Vendramin Calergi · Timber house excavation",
+          "it": "Ca’ Vendramin Calergi · Scavo della casa lignea"
+        },
+        "note": {
+          "en": "The marker locates the west garden in Cannaregio. Gelichi reports horizontal timbers and built hearths in the timber dwelling. He places the start of the sequence no earlier than the eighth century and later captions Gobbo’s excavated plan as ninth-century. Fozzati and Bortoletto date the first dwelling on a natural rise by the Grand Canal to the seventh or eighth century. Which remains were in use around 700 or 840 is uncertain. The published figures leave the mapped positions of individual timbers and hearths unresolved. The floor material, wall finish and roof are unresolved. The marker’s size and position are schematic, and it remains visible when the high-water model shows marsh in the vicinity.",
+          "it": "Il simbolo localizza il giardino occidentale a Cannaregio. Gelichi segnala elementi lignei orizzontali e focolari strutturati nell’abitazione lignea. Colloca l’inizio della sequenza non prima dell’VIII secolo e in seguito attribuisce al IX secolo la pianta di scavo di Gobbo. Fozzati e Bortoletto datano al VII o all’VIII secolo la prima abitazione, posta su un rialzo naturale presso il Canal Grande. Resta incerto quali strutture fossero in uso intorno al 700 o all’840. La posizione dei singoli elementi lignei e focolari resta incerta nelle figure pubblicate. Il materiale del pavimento, la finitura delle pareti e la copertura restano incerti. Le dimensioni e la posizione del simbolo sono schematiche. Il simbolo resta visibile anche quando lo scenario di acqua alta mostra una barena nei dintorni."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "D"
+        },
+        "sourceIds": [
+          "gelichi-vendramin-2010",
+          "gelichi-vendramin-2015",
+          "gelichi-ferri-moine-2017",
+          "fozzati-bortoletto-2022",
+          "osm-vendramin-calergi"
+        ],
+        "site": "vendramin-calergi"
+      }
+    },
     {
       "type": "Feature",
       "geometry": {

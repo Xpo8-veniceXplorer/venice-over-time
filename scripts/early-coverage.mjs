@@ -27,6 +27,7 @@ const siteAreas = {
   'san-francesco-del-deserto': [north],
   'ca-foscari': ['dorsoduro'],
   malibran: ['cannaregio'],
+  'vendramin-calergi': ['cannaregio'],
   'ex-cinema': ['san-marco'],
   'san-lorenzo': ['castello'],
   olivolo: ['castello'],
