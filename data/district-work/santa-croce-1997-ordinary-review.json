@@ -163,6 +163,83 @@
         "en": "Check the capture date and the base and eaves fields before using a height.",
         "it": "Verificare la data di acquisizione e le quote di base e gronda prima di usare le altezze."
       }
+    },
+    "campo-san-giacomo-2006": {
+      "url": "https://commons.wikimedia.org/wiki/File:Venice_Campo_S._Giacomo_dell_Orio.jpg",
+      "title": {
+        "en": "Manfred Heyde · Campo San Giacomo dall’Orio",
+        "it": "Manfred Heyde · Campo San Giacomo dall’Orio"
+      },
+      "rights": {
+        "en": "Wikimedia Commons · CC BY-SA 4.0",
+        "it": "Wikimedia Commons · CC BY-SA 4.0"
+      }
+    },
+    "rio-novo-2007": {
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Arlecchino_Venezia_-_Rio_Nuovo_-_panoramio.jpg",
+      "title": {
+        "en": "Michael Paraskevas · Rio Novo at Tre Ponti",
+        "it": "Michael Paraskevas · Rio Novo ai Tre Ponti"
+      },
+      "rights": {
+        "en": "Panoramio / Wikimedia Commons · CC BY-SA 3.0",
+        "it": "Panoramio / Wikimedia Commons · CC BY-SA 3.0"
+      }
+    },
+    "due-torri-2006": {
+      "url": "https://commons.wikimedia.org/wiki/File:Rio_delle_due_torri_behind_ca_pesaro.jpg",
+      "title": {
+        "en": "Rio delle Due Torri · 28 August 2006",
+        "it": "Rio delle Due Torri · 28 agosto 2006"
+      },
+      "rights": {
+        "en": "Wikimedia Commons · See file for attribution and licence",
+        "it": "Wikimedia Commons · Attribuzione e licenza nella scheda del file"
+      }
+    },
+    "mater-domini-works": {
+      "url": "https://sezione-storica.insula.it/interventi/insula-di-santa-maria-mater-domini/",
+      "title": {
+        "en": "Insula · Santa Maria Mater Domini works, 2002–04",
+        "it": "Insula · Lavori a Santa Maria Mater Domini, 2002–04"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "san-giacomo-works": {
+      "url": "https://sezione-storica.insula.it/interventi/insula-di-san-giacomo-dellorio/",
+      "title": {
+        "en": "Insula · San Giacomo dell’Orio works, 2001–03",
+        "it": "Insula · Lavori a San Giacomo dell’Orio, 2001–03"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "condulmer-1998": {
+      "url": "https://insula.it/images/pdf/resource/quadernipdf/Q02-05.pdf#page=4",
+      "title": {
+        "en": "Insula · Condulmer bank photograph, May 1998",
+        "it": "Insula · Fotografia della riva Condulmer, maggio 1998"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "tolentini-works-1997": {
+      "url": "https://insula.it/images/pdf/resource/quadernipdf/Q02-06.pdf#page=2",
+      "title": {
+        "en": "Insula · Tolentini first-phase plan and chronology",
+        "it": "Insula · Pianta e cronologia del primo lotto ai Tolentini"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
     }
   },
   "profiles": {
@@ -1408,5 +1485,81 @@
   "note": {
     "en": "The atlas uses modern massing for this 1997 proxy. Each attribute below describes the evidence for the individual wall.",
     "it": "Per questo volume indicativo del 1997 l’atlante usa la volumetria recente. Ogni attributo descrive i riscontri per il singolo muro."
+  },
+  "wallDispositions": {
+    "osm-1388002230-fa9bb0105ef722ab": {
+      "research": {
+        "note": {
+          "en": "At Ramo del Correggio near number 2212, the 28 August 2006 photo looks along the adjacent canal-side row. Seek a numbered view of the northwest alley face or a sheet from the 2002–04 Mater Domini works tied to the door.",
+          "it": "In ramo del Correggio, presso il civico 2212, la foto del 28 agosto 2006 riprende la schiera vicina lungo il rio. Cercare una vista con civico del prospetto nord-ovest sulla calle oppure una tavola dei lavori del 2002–04 a Mater Domini riferita alla porta."
+        },
+        "sourceIds": [
+          "due-torri-2006",
+          "mater-domini-works"
+        ]
+      }
+    },
+    "osm-19269990-d997bc708fa2d474": {
+      "research": {
+        "note": {
+          "en": "At Ramo de la Vida, numbers 1494a–1496, seek a ramo view of the south–southwest frontage or a pre-works San Giacomo survey. Heyde’s 2006 view depicts number 1501 from the campo side.",
+          "it": "In ramo de la Vida, ai civici 1494a–1496, cercare una vista dal ramo del prospetto sud–sud-ovest oppure un rilievo di San Giacomo anteriore ai lavori. Nella veduta di Heyde del 2006 si vede il civico 1501 dal lato del campo."
+        },
+        "sourceIds": [
+          "campo-san-giacomo-2006",
+          "san-giacomo-works"
+        ]
+      }
+    },
+    "osm-20223010-afa2e347bd0690a5": {
+      "research": {
+        "note": {
+          "en": "On the east bank of Rio delle Due Torri near numbers 2207–2209, the 28 August 2006 photo shows the row. Its perspective compresses the boundaries between the houses. Check the exact canal face and water-door threshold against the Mater Domini works elevations.",
+          "it": "Sulla riva est del rio delle Due Torri, presso i civici 2207–2209, la foto del 28 agosto 2006 mostra la schiera. La prospettiva comprime le separazioni tra le case. Verificare il prospetto preciso sul rio e la soglia della porta d’acqua sui rilievi dei lavori di Mater Domini."
+        },
+        "sourceIds": [
+          "due-torri-2006",
+          "mater-domini-works"
+        ]
+      }
+    },
+    "osm-20223010-fe01fa54505a6669": {
+      "laterPhoto": {
+        "date": "2006-09-21",
+        "grade": "B",
+        "note": {
+          "en": "The visible upper openings above the Capitan Uncino awning at number 1501 are rectangular. The awning masks the base and trees hide part of the south façade.",
+          "it": "Le aperture superiori visibili sopra la tenda del Capitan Uncino, al civico 1501, sono rettangolari. La tenda copre la base e gli alberi nascondono parte del prospetto sud."
+        },
+        "sourceIds": [
+          "campo-san-giacomo-2006"
+        ]
+      }
+    },
+    "osm-20804300-8ce3c9e69bebc9af": {
+      "laterPhoto": {
+        "date": "2007-08-13",
+        "grade": "B",
+        "note": {
+          "en": "The visible part of the Rio Novo face south of Sotoportego de Cà Bernardo shows rectangular upper openings. The bridge masks the base, and the hotel sign is on a separate plane.",
+          "it": "Nel tratto visibile del prospetto sul rio Novo, a sud del sotoportego de Cà Bernardo, le aperture superiori sono rettangolari. Il ponte copre la base e l’insegna dell’albergo si trova su un altro piano."
+        },
+        "sourceIds": [
+          "rio-novo-2007"
+        ]
+      }
+    },
+    "osm-20804300-d46b7fcfd1c8b99a": {
+      "research": {
+        "note": {
+          "en": "At Fondamenta Condulmer, the May 1998 works photo identifies the bank by the arcaded range and water steps. Both ends of the east-facing wall at numbers 263–264 remain unresolved. The works began in September 1997. Look for the original frame, a reverse view or the pre-works survey, and establish the work sequence and sill-to-quay relation at that door.",
+          "it": "A fondamenta Condulmer, la foto di cantiere del maggio 1998 identifica la riva grazie al portico e ai gradini sull’acqua. Restano da verificare entrambi gli estremi del muro rivolto a est ai civici 263–264. I lavori iniziarono nel settembre 1997. Cercare il fotogramma originale, una vista opposta o il rilievo dello stato di fatto, e accertare la sequenza del cantiere e il rapporto tra soglia e riva a quella porta."
+        },
+        "sourceIds": [
+          "condulmer-1998",
+          "tolentini-works-1997"
+        ]
+      }
+    }
   }
 }

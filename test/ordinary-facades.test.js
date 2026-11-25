@@ -9,7 +9,7 @@ import { Color, Scene, ShaderLib } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
-import { domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
+import { domesticCohorts, domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
@@ -514,6 +514,104 @@ test('Formenti South’s later photographs appear only on its signed 1997 wall c
         assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, p), section)
       }
     }
+  }
+})
+
+test('the two Case Nuove observations stay with their dated 1997 wall cards in both languages', () => {
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
+  const edition = evidenceEditionIds.indexOf('1997')
+  const signed = p => p.first === edition && p.last === edition
+  const section = /<details data-case-nuove-frontage-evidence>[\s\S]*?<\/details>/
+  const cases = [
+    ['osm-20804300-54775d1d87447d9a', 'Entrance steps are visible at its north end', 'All’estremità nord si vedono i gradini'],
+    ['osm-20804300-4e946e77c3432c3c', 'beside the northwest downpipe', 'accanto al pluviale dell’angolo nord-ovest'],
+  ]
+
+  for (const [id, en, it] of cases) {
+    const parts = tile.filter(p => p.building_id === id)
+    const walls = parts.filter(p => signed(p) && p.tier === 'wall' && p.base === 0)
+    assert.equal(walls.length, 1, id)
+    const [wall] = walls
+    assert.deepEqual(parts.filter(signed).map(p => p.tier).sort(), ['ridge', 'roof', 'wall'])
+    assert.ok(parts.some(p => p.tier === 'wall' && p.last === evidenceEditionIds.indexOf('today')))
+    for (const locale of ['en', 'it']) {
+      const card = featureCard('1997', 'ordinary-building', locale, wall)
+      const evidence = card.match(section)?.[0]
+      assert.ok(evidence)
+      const labels = locale === 'it'
+        ? ['18 dicembre 2017', 'B · Raffigurato', it, '17 settembre 1997 resta da verificare (grado D)']
+        : ['18 December 2017', 'B · Depicted', en, '17 September 1997 remains unverified (grade D)']
+      for (const detail of [...labels, 'Alfonso Bussolin', 'CC BY-NC-SA 4.0', 'DSC_5892.JPG']) {
+        assert.ok(evidence.includes(detail), detail)
+      }
+      assert.doesNotMatch(card, /data-appearance-evidence|<img/)
+      assert.match(card, /\/reviews\/ordinary\/dorsoduro-1997\.json" download/)
+      const other = cases.find(([otherId]) => id !== otherId)
+      assert.ok(!evidence.includes(other[locale === 'it' ? 2 : 1]))
+      for (const p of [...parts.filter(p => p !== wall), { ...wall, base: 1 }]) {
+        assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, p), section)
+      }
+      for (const era of evidenceEditionIds.filter(era => era !== '1997')) {
+        assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, wall), section)
+      }
+    }
+  }
+})
+
+test('all 22 September 1997 wall dispositions match their shipped wall and district download', () => {
+  const edition = evidenceEditionIds.indexOf('1997')
+  const tiles = [[35009, 23462], [35009, 23463], [35010, 23461], [35010, 23462],
+    [35011, 23462], [35012, 23460], [35012, 23461]]
+  const signedWalls = tiles.flatMap(([x, y]) => buildingTile({ x, y, z: 16 }))
+    .map(feature => feature.properties)
+    .filter(p => p.first === edition && p.last === edition && p.tier === 'wall' && p.base === 0)
+  const photoSection = /<details data-(?:case-nuove|formenti-south|ramo-quinto|santa-croce)-frontage-evidence>/g
+  const seen = new Set()
+  let tileWalls = 0
+  for (const [area, wallCount, photoDates] of [
+    ['dorsoduro', 16, Array(4).fill('2017-12-18')],
+    ['santa-croce', 6, ['2006-09-21', '2007-08-13']],
+  ]) {
+    const name = area + '-1997'
+    const packet = JSON.parse(readFileSync(new URL(`../data/district-work/${name}-ordinary-review.json`, import.meta.url)))
+    const download = JSON.parse(readFileSync(new URL(`../public/reviews/ordinary/${name}.json`, import.meta.url)))
+    const dispositions = Object.entries(packet.wallDispositions)
+    assert.deepEqual(download.wallDispositions, packet.wallDispositions)
+    assert.equal(dispositions.length, wallCount)
+    assert.deepEqual(dispositions.flatMap(([, row]) => row.laterPhoto ? [row.laterPhoto.date] : []).sort(), photoDates)
+
+    for (const [id, { research, laterPhoto }] of dispositions) {
+      assert.ok(!seen.has(id), id)
+      seen.add(id)
+      assert.ok(domesticCohorts[id].some(([district, mask]) => district === area && (mask & (1 << edition))), id)
+      assert.equal(Number(Boolean(research)) + Number(Boolean(laterPhoto)), 1, id)
+      if (laterPhoto) assert.equal(laterPhoto.grade, 'B')
+      const detail = research ?? laterPhoto
+      assert.ok(detail.note.en && detail.note.it && detail.sourceIds.length, id)
+      for (const sourceId of detail.sourceIds) {
+        assert.ok(packet.sources[sourceId]?.url, sourceId)
+        assert.deepEqual(download.sources[sourceId], packet.sources[sourceId])
+      }
+      const { profile } = download.records[id]
+      assert.ok(packet.profiles[profile].ids.includes(id), id)
+      assert.equal(download.profiles[profile].appearance.grade, 'D', id)
+      const walls = signedWalls.filter(p => p.building_id === id)
+      assert.ok(walls.length, id)
+      tileWalls += walls.length
+      for (const wall of walls) {
+        assert.equal(wall.ordinary_review, profile, id)
+        assert.equal(wall.appearance_grade, 'D', id)
+        assert.equal(domesticFacadeFor('1997', wall), undefined, id)
+        for (const locale of ['en', 'it']) {
+          const card = featureCard('1997', 'ordinary-building', locale, wall)
+          assert.equal(card.match(photoSection)?.length ?? 0, Number(Boolean(laterPhoto)), id)
+        }
+      }
+    }
+  }
+  assert.equal(tileWalls, 28)
+  for (const id of ['osm-20804300-16cd6fba9e7834f1', 'osm-18047380-aa91d5a16d30a405']) {
+    assert.ok(!seen.has(id), id)
   }
 })
 
