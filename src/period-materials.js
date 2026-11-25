@@ -5,13 +5,17 @@ import domesticSources from '../data/domestic-facade-sources.json' with { type: 
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
+import { sanNicoloAppearance, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from './early-san-nicolo.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
-export const periodAppearanceSources = { ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources,
-  ...mostoSources, ...giudeccaEarlyFrontages.sources }
+export const periodAppearanceSources = {
+  ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources, ...mostoSources,
+  ...giudeccaEarlyFrontages.sources,
+  'san-nicolo-survey': sanNicoloSurvey,
+}
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
 /** @typedef {keyof typeof periodAppearanceSources} SourceId */
@@ -81,6 +85,7 @@ const timberArcadeAppearance = {
 
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
+  if (buildingId === sanNicoloId && sanNicoloEras.includes(eraId)) return sanNicoloAppearance
   if (eraId === 'c1346' && buildingId === caDaMosto) return mostoAppearance
   if (eraId === 'c1346' && buildingId === palmieriHouse) return palaceArcadeAppearance
   if (eraId === 'c1346' && buildingId === palmieriTowers) return palmieriTowerAppearance
