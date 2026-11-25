@@ -5,6 +5,7 @@ import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -42,6 +43,7 @@ const maxBlockEdges = 650
 const viewportStep = 256
 const viewportPadding = 1024
 const [fregnanCourtyardStart, fregnanCourtyardEnd] = fregnanCourtyard.edge.map(gridPoint)
+const [santElenaStart, santElenaEnd] = santElenaFrontage.edge.map(gridPoint)
 
 const canalHouseStart = gridPoint(cannaregioHouse.start)
 const canalHouseEnd = gridPoint(cannaregioHouse.end)
@@ -507,14 +509,18 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let contextLost = false
   /** @type {ReturnType<typeof calleOrbiMesh> | undefined} */
   let orbi
+  /** @type {ReturnType<typeof santElenaFrontageMesh> | undefined} */
+  let santElena
 
   function clear() {
-    if (orbi) {
-      scene.remove(orbi)
-      orbi.geometry.dispose()
-      orbi.material.dispose()
-      orbi = undefined
+    for (const frontage of [orbi, santElena]) {
+      if (!frontage) continue
+      scene.remove(frontage)
+      frontage.geometry.dispose()
+      frontage.material.dispose()
     }
+    orbi = undefined
+    santElena = undefined
     for (const batch of batches) {
       if (!batch.mesh) continue
       scene.remove(batch.mesh)
@@ -558,6 +564,17 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
         scene.add(orbi)
       }
     }
+    if (eraId === santElenaFrontage.edition) {
+      const [x, y] = santElenaStart
+      if (x >= viewport.minX && x <= viewport.maxX && y >= viewport.minY && y <= viewport.maxY &&
+          tiles.get(santElenaFrontage.tileKey)?.some(({ feature, rings: [ring] }) =>
+            feature.properties.building_id === santElenaFrontage.wallId && feature.properties.height === santElenaFrontage.proxyHeight &&
+            ring.slice(1).some((point, index) => sameGridPoint(ring[index], santElenaEnd) &&
+              sameGridPoint(point, santElenaStart)))) {
+        santElena = santElenaFrontageMesh(origin, scale, fade.value)
+        scene.add(santElena)
+      }
+    }
     for (const batch of batches) {
       const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi))
       if (!geometry) continue
@@ -572,6 +589,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     const progress = Math.min(1, Math.max(0, (map.getZoom() - fadeStart) / (fadeEnd - fadeStart)))
     fade.value = progress * progress * (3 - 2 * progress)
     if (orbi) orbi.material.opacity = fade.value
+    if (santElena) santElena.material.opacity = fade.value
     if (!wasClose && fade.value) update()
     if (wasClose && !fade.value) {
       signature = ''

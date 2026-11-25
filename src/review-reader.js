@@ -15,6 +15,7 @@ import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from '
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
+import { santElenaFrontage } from './sant-elena-frontage.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
 import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence } from './city-evidence.js'
@@ -680,6 +681,15 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === 'c1863' && featureId === 'ordinary-building' &&
       properties.building_id === calleOrbiWallId && domestic?.parcelEdges) {
     appearance += calleOrbiFrontageSection(locale)
+  }
+  if (eraId === santElenaFrontage.edition && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.facade_id === santElenaFrontage.id && properties.building_id === santElenaFrontage.wallId) {
+    const { title, observation, placement, limits, sources } = santElenaFrontage
+    appearance += `<details data-sant-elena-frontage open><summary>${h(title[locale])}</summary>
+      <p><strong>B</strong> · ${h(observation[locale])}</p>
+      <p><strong>C</strong> · ${h(placement[locale])}</p>
+      <p><strong>D</strong> · ${h(limits[locale])}</p>
+      <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
   }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)

@@ -8,10 +8,12 @@ import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
+import { santElenaFrontage } from './sant-elena-frontage.js'
 
 const todayFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
   [pontePiccoloFrontage.id, pontePiccoloFrontage.wallId],
+  [santElenaFrontage.id, santElenaFrontage.wallId],
 ])
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
