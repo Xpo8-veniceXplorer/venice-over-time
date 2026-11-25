@@ -121,3 +121,21 @@ export function earlySiteFeatures(era, reading = defaultChurchReading, arcades =
   }
   return { type: 'FeatureCollection', features }
 }
+
+/** @returns {import('maplibre-gl').LngLatBoundsLike} */
+export function northernLagoonSiteBounds() {
+  let west = Infinity
+  let south = Infinity
+  let east = -Infinity
+  let north = -Infinity
+  for (const { geometry } of earlySiteFeatures('421').features) {
+    if (geometry.type !== 'Polygon') continue
+    for (const [lng, lat] of geometry.coordinates.flat()) {
+      west = Math.min(west, lng)
+      south = Math.min(south, lat)
+      east = Math.max(east, lng)
+      north = Math.max(north, lat)
+    }
+  }
+  return [[west, south], [east, north]]
+}

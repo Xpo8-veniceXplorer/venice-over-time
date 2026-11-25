@@ -3,7 +3,7 @@ import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
-import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, readState, stateURL, waterLevels } from './state.js'
+import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
@@ -319,6 +319,7 @@ async function renderMap() {
       }
       const renderers = {
         earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
+        northernLagoonSiteBounds: early ? earlyRenderer.northernLagoonSiteBounds : undefined,
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
         createPeriodSceneLayer: legacyCity ? reconstruction.createPeriodSceneLayer
           : earlyDetails ? earlyReconstruction.createPeriodSceneLayer : undefined,
@@ -353,11 +354,11 @@ async function renderMap() {
             : `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
           infoControl.showModal()
         },
-        onCamera(camera, end) {
-          if (ignoreMove) return
-          state.camera = camera
+        onCamera(camera, end, fit) {
+          if (ignoreMove && !fit) return
+          state.camera = fit ? { ...camera, fit } : camera
           cameraReadout()
-          if (end && !scrubbing) record(false)
+          if (end && !scrubbing && !ignoreMove) record(false)
         },
       })
     }
@@ -448,12 +449,17 @@ function refresh() {
   setSheet(expanded)
   return renderMap()
 }
+function clearFrame() {
+  state.frame = ''
+  delete state.camera.fit
+}
 function chooseEra(id, preview = false, compareFrom = '') {
   const era = eras.find(item => item.id === id)
   if (!era) return
   const prior = state.view
   const nextView = prior === 'flat' && era.mode !== 'early' ? '3d' : prior === 'today' ? 'split' : prior
   const returningView = state.compareFrom === id ? state.compareView : ''
+  if (state.era !== id) clearFrame()
   state.era = id
   if (!lidoMainlandAreaEditions.includes(id)) state.area = ''
   state.compareFrom = compareFrom
@@ -478,6 +484,7 @@ function selectPlace(id) {
     state.compareFrom = ''
     state.compareView = ''
   }
+  clearFrame()
   state.place = id
   state.area = ''
   state.trace = ''
@@ -490,7 +497,7 @@ function selectPlace(id) {
   state.camera = { ...state.camera, center }
   record(true)
   ignoreMove = true
-  map?.move(state.camera)
+  map?.move(state.camera, state.frame)
   ignoreMove = false
   setList(false)
   setSheet(false)
@@ -599,6 +606,7 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.dataset.camera === 'fit') {
+    if (state.frame) return map?.move(northernLagoonOverview, state.frame)
     if (state.area) return map?.move(lidoMainlandOverview)
     const place = findPlace()
     return map?.move({ center: state.view === '3d' ? sceneLocation(place) : place.coordinate })
@@ -759,11 +767,12 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   state.building = selection.building
   state.trace = selection.trace
   infoControl.close()
+  clearFrame()
   state.place = place.id
   state.area = ''
   state.camera = fixedCamera
   ignoreMove = true
-  map?.move(state.camera)
+  map?.move(state.camera, state.frame)
   ignoreMove = false
   setSheet(false)
   record(true)
@@ -906,7 +915,7 @@ window.addEventListener('popstate', () => {
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   ignoreMove = true
-  map?.move(state.camera)
+  map?.move(state.camera, state.frame)
   ignoreMove = false
   refresh()
   record(false)

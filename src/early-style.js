@@ -10,6 +10,8 @@ import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
 
+export { northernLagoonSiteBounds } from './early-sites.js'
+
 const waterColor = '#84a8a3'
 const channelColor = '#6a9691'
 const bankColor = '#597f79'
@@ -115,6 +117,8 @@ export function earlyStyle(eraId, {
   const sites = earlySiteFeatures(eraId, reading, arcades)
   style.sources['early-sites'] = {
     type: 'geojson',
+    // At regional zoom GeoJSON simplification drops the narrow Sparesera alignment.
+    ...(eraId === '421' && { tolerance: 0 }),
     data: {
       ...sites,
       features: sites.features.map(feature => {
@@ -178,6 +182,15 @@ export function earlyStyle(eraId, {
       'fill-outline-color': ['case', basinWaterway, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
+    },
+  })
+  if (eraId === '421') style.layers.push({
+    id: 'early-site-outline', type: 'line', source: 'early-sites', maxzoom: 14,
+    layout: { 'line-join': 'round' },
+    paint: {
+      'line-color': grade ? siteColor : ['case', ['has', 'surfaceColour'], '#8a684b', '#5b4f3f'],
+      'line-width': 1.5,
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.85, 14, 0],
     },
   })
   if (eraId === 'c1346' && !grade) style.layers.push({

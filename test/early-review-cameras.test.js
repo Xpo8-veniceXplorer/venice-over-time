@@ -1,13 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import maplibregl from 'maplibre-gl'
 import { plannedReviewRecords } from '../scripts/review-cameras.mjs'
 import { allPlaces, editions, legacyEditions, placesForEra } from '../src/catalog.js'
 import { coverageRows } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
-import { earlySiteFeatures } from '../src/early-sites.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
-import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { districtCamera } from '../src/review-cameras.js'
 import { churchReadings, defaultChurchReading, readState, stateURL } from '../src/state.js'
 
@@ -35,7 +32,7 @@ test('early overview and boundary cameras repeat by area', () => {
   for (const row of early) {
     for (const approach of ['overview','boundary']) {
       const photo = row.photos.find(photo => photo.approach === approach)
-      const scope = photo.area ? '/area' : row.eraId === '421' && row.area === 'northern-lagoon' && approach === 'overview' ? '/421' : ''
+      const scope = photo.area ? '/area' : photo.frame ? '/frame' : ''
       const key = row.area + '/' + approach + scope
       if (cameras.has(key)) assert.deepEqual(photo.camera, cameras.get(key), key)
       else cameras.set(key, photo.camera)
@@ -49,7 +46,7 @@ test('every gallery link reopens its dated camera and active place', () => {
   for (const photo of records.flatMap(row => row.photos)) {
     if (photo.area) assert.deepEqual([photo.area, photo.place], ['lido-mainland-edge', ''])
     else assert.ok(placesForEra(photo.eraId).some(place => place.id === photo.place), photo.file)
-    const url = stateURL({era:photo.eraId, place:photo.place, area:photo.area, view:'3d', camera:photo.camera,
+    const url = stateURL({era:photo.eraId, place:photo.place, area:photo.area, view:'3d', camera:photo.camera, frame:photo.frame,
       inspection:photo.trace ? 'tracings' : '', trace:photo.trace, water:photo.water, reading:photo.reading, arcades:photo.arcades}, 'https://example.org/')
     const state = readState(url.search, editions('en'), allPlaces)
     const savedCenter = photo.camera.center.map(coordinate => Number(coordinate.toFixed(5)))
@@ -57,6 +54,8 @@ test('every gallery link reopens its dated camera and active place', () => {
     assert.equal(state.era, photo.eraId, photo.file)
     assert.equal(state.place, photo.place, photo.file)
     assert.equal(state.area, photo.area ?? '', photo.file)
+    assert.equal(state.frame, photo.frame ?? '', photo.file)
+    assert.equal(url.searchParams.has('cam'), !photo.frame, photo.file)
     assert.equal(state.view, '3d', photo.file)
     assert.equal(state.trace, photo.trace ?? '', photo.file)
     assert.equal(state.arcades, photo.arcades ?? '', photo.file)
@@ -111,34 +110,23 @@ test('northern review frames follow the published sites and describe the dated e
   }
 })
 
-test('the northern 421 overview fits every locator inside the bounded map', () => {
+test('the northern 421 overview can share a fitted frame or a navigated camera', () => {
   const overview = early.find(row => row.area === 'northern-lagoon' && row.eraId === '421')
     .photos.find(photo => photo.approach === 'overview')
-  const { center, zoom, pitch, bearing } = overview.camera
-  assert.deepEqual([pitch, bearing], [0, 0])
-  const sites = earlySiteFeatures('421').features
-  assert.equal(sites.length, 12)
+  const base = 'https://example.org/it/'
+  const fitted = stateURL({ ...overview, era:'421', view:'3d' }, base)
+  assert.equal(fitted.searchParams.get('frame'), 'northern-lagoon')
+  assert.equal(fitted.searchParams.get('cam'), null)
+  const exact = { center:[12.46167,45.50336], zoom:13.2, pitch:22, bearing:0 }
+  const shared = stateURL({ ...overview, era:'421', view:'3d', camera:exact }, base)
+  const state = readState(shared.search, editions('it'), allPlaces)
+  assert.deepEqual(state.camera, exact)
+  assert.equal(state.frame, 'northern-lagoon')
 
-  const { MercatorCoordinate } = maplibregl
-  const [west, south, east, north] = lagoonBounds
-  const nw = MercatorCoordinate.fromLngLat([west, north])
-  const se = MercatorCoordinate.fromLngLat([east, south])
-  const focus = MercatorCoordinate.fromLngLat(center)
-  const clamp = (value, lo, hi) => Math.min(Math.max(value, lo), hi)
-  for (const [width, height] of [[320, 568], [390, 844], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440], [3440, 1440]]) {
-    // MapLibre zooms in and shifts the center to keep the viewport within maxBounds.
-    const world = Math.max(512 * 2 ** zoom, width / (se.x - nw.x), height / (se.y - nw.y))
-    const halfWidth = width / (2 * world)
-    const halfHeight = height / (2 * world)
-    const x = clamp(focus.x, nw.x + halfWidth, se.x - halfWidth)
-    const y = clamp(focus.y, nw.y + halfHeight, se.y - halfHeight)
-    for (const { properties, geometry } of sites) {
-      for (const vertex of geometry.coordinates.flat()) {
-        const point = MercatorCoordinate.fromLngLat(vertex)
-        assert.ok(Math.abs(point.x - x) <= halfWidth && Math.abs(point.y - y) <= halfHeight,
-          `${properties.id} at ${width} × ${height}`)
-      }
-    }
+  for (const [key, value] of [['era','c540'], ['place','early-ammiana']]) {
+    const unrelated = new URL(shared)
+    unrelated.searchParams.set(key, value)
+    assert.equal(readState(unrelated.search, editions('it'), allPlaces).frame, '')
   }
 })
 
