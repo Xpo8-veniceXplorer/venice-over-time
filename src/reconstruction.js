@@ -12,6 +12,8 @@ import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
+import { doganaC1729 } from './dogana-c1729.js'
+import { doganaEvidence } from './dogana-c1729-evidence.js'
 
 export { cityStyle } from './city-style.js'
 
@@ -19,6 +21,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   const landmarks = landmarkDefinitions(eraId).map(model => ({ ...model, pickable: true }))
   const balbi = grade ? undefined : balbiFrontageFor(eraId)
   if (balbi) landmarks.push(balbi)
+  if (!grade && eraId === doganaEvidence.edition) landmarks.push(doganaC1729)
   return renderLandmarks(landmarks,
     grade ? id => evidenceGrade(eraId, id, grade) : undefined, eraId,
     grade ? undefined : (map, scene, origin, scale) => {
