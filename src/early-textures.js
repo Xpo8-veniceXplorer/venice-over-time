@@ -190,9 +190,8 @@ const textures = {
       const sky = hex('#c9d7d4')
       paintField(context, size, ratio, (x, y) => {
         const v = mottle(x, y) + (grain() - 0.5) * 0.05
-        // Faint ripple marks whose direction drifts across the flat.
-        const angle = ripple(x, y) * Math.PI * 2
-        const wave = Math.sin((x * Math.cos(angle) + y * Math.sin(angle)) * 0.9)
+        // Faint, gently wavering ripple marks in patches across the flat.
+        const wave = Math.sin(Math.PI * 2 * (90 * y / size + ripple(x, y) * 2.5)) * Math.max(0, mottle(y, x) - 0.45) * 3
         const s = sheen(x, y)
         if (s > 0.66) return [sky, Math.min(0.2, (s - 0.66) * 1.6)]
         if (v < 0.47) return [wet, Math.min(0.3, (0.47 - v) * 0.9) + Math.max(0, wave) * 0.035]
@@ -285,7 +284,7 @@ const textures = {
         const v = mottle(x, y) + (grain() - 0.5) * 0.06
         return v > 0.54 ? [sand, Math.min(0.3, (v - 0.54) * 0.9)] : v < 0.46 ? [grass, Math.min(0.34, (0.46 - v) * 1.1)] : null
       })
-      for (let i = 0; i < (near ? 5000 : 7000); i++) {
+      for (let i = 0; i < (near ? 3600 : 6000); i++) {
         const x = next() * size
         const y = next() * size
         const r = near ? 0.4 + next() * 0.9 : 0.3 + next() * 0.4
@@ -300,7 +299,7 @@ const textures = {
         })
       }
       // A few shrubs with a shadow cast to the north-east.
-      for (let i = 0; i < (near ? 160 : 0); i++) {
+      for (let i = 0; i < (near ? 90 : 0); i++) {
         const x = next() * size
         const y = next() * size
         const r = 1.4 + next() * 2.2
@@ -319,6 +318,60 @@ const textures = {
           context.fillStyle = '#9fa865'
           context.beginPath()
           context.arc(cx - r * 0.3, cy + r * 0.25, r * 0.45, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+    },
+  },
+  dune: {
+    size: 512,
+    draw(context, size, ratio, near) {
+      const next = random(61)
+      const mottle = noise(size, 3, 62, 5)
+      const ridges = noise(size, 2, 63, 2)
+      const grain = random(64)
+      const sand = hex('#f6eedb')
+      const hollow = hex('#7f7459')
+      paintField(context, size, ratio, (x, y) => {
+        const v = mottle(x, y) + (grain() - 0.5) * 0.08
+        // Wind ripples across the dunes.
+        const wind = Math.sin(Math.PI * 2 * (60 * (x + y) / size / 2 + ridges(x, y) * 2)) * 0.5 + 0.5
+        if (v > 0.52) return [sand, Math.min(0.32, (v - 0.52) * 0.9) + wind * 0.04]
+        if (v < 0.46) return [hollow, Math.min(0.2, (0.46 - v) * 0.7)]
+        return [sand, wind * 0.05]
+      })
+      // Marram grass in loose clumps, and a few dark shrubs in the hollows.
+      for (let i = 0; i < (near ? 2600 : 3600); i++) {
+        const x = next() * size
+        const y = next() * size
+        if (mottle(x, y) > 0.5 && next() > 0.25) continue
+        const r = near ? 0.35 + next() * 0.7 : 0.3 + next() * 0.35
+        const alpha = 0.25 + next() * 0.35
+        const tone = next() > 0.4 ? '#7d8450' : '#a6a066'
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.globalAlpha = alpha
+          context.fillStyle = tone
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      for (let i = 0; i < (near ? 40 : 0); i++) {
+        const x = next() * size
+        const y = next() * size
+        if (mottle(x, y) > 0.48) continue
+        const r = 1.2 + next() * 1.8
+        wrapped(size, x, y, r + 3, (cx, cy) => {
+          context.globalAlpha = 0.22
+          context.fillStyle = '#2a2c18'
+          context.beginPath()
+          context.arc(cx + r * 0.7, cy - r * 0.6, r, 0, Math.PI * 2)
+          context.fill()
+          context.globalAlpha = 0.55
+          context.fillStyle = '#56633a'
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
           context.fill()
         })
       }

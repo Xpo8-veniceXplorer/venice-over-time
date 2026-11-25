@@ -17,15 +17,17 @@ export { northernLagoonSiteBounds } from './early-sites.js'
 // Each water scenario shifts the lagoon's tone: paler and siltier at low water,
 // deeper and cooler at high water. Ground classes keep one hue across all three.
 const palettes = {
-  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#ada189', settled: '#b9ad90' },
-  working: { water: '#5d8c88', sea: '#44767d', shallows: '#93b5a6', land: '#b4af89', marsh: '#82905d', mudflat: '#a2967f', settled: '#b5a98c' },
-  high: { water: '#518280', sea: '#3c6e78', shallows: '#83aba2', land: '#afab87', marsh: '#7a8a5b', mudflat: '#988d7a', settled: '#b0a488' },
+  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#ada189', settled: '#b9ad90', dune: '#cbbf9c' },
+  working: { water: '#5d8c88', sea: '#44767d', shallows: '#93b5a6', land: '#b4af89', marsh: '#82905d', mudflat: '#a2967f', settled: '#b5a98c', dune: '#c7bb98' },
+  high: { water: '#518280', sea: '#3c6e78', shallows: '#83aba2', land: '#afab87', marsh: '#7a8a5b', mudflat: '#988d7a', settled: '#b0a488', dune: '#c2b694' },
 }
 const bankColor = '#56786f'
 
 // Ground shown as lived-on rather than wild: dated settlement cells in every edition,
 // and the Rivoalto islands once the medieval city covers them.
 const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-ground', 'torcello-port', 'san-francesco-monastery-ground']
+// The barrier islands between the lagoon and the sea read as dunes.
+const dunes = ['lido-barrier', 'east-barrier']
 const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
 
 /** Blend two hex colours. */
@@ -35,12 +37,12 @@ function mix(from, to, share) {
     .toString(16).padStart(2, '0')).join('')
 }
 
-/** World-scaled width: `metres` wide at every zoom, but never thinner than `minimum` pixels. */
+/** A world-scaled length in pixels: `value` metres at every zoom, never under `minimum` pixels. */
 function metres(value, minimum = 0) {
   // At this latitude one pixel at zoom 0 covers about 54.9 km.
+  const at = zoom => Math.sign(value) * Math.max(minimum, Math.abs(value) * 2 ** zoom / 54900)
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const width = ['interpolate', ['exponential', 2], ['zoom'],
-    9, Math.max(minimum, value * 2 ** 9 / 54900), 18, Math.max(minimum, value * 2 ** 18 / 54900)]
+  const width = ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), 18, at(18)]
   return width
 }
 
@@ -113,7 +115,9 @@ export function earlyStyle(eraId, {
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const settled = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', settledZones]]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const groundColor = ['case', settled, colors.settled, classColor]
+  const dune = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', dunes]]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const groundColor = ['case', settled, colors.settled, dune, colors.dune, classColor]
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
   const landscapeEdge = {
     'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
@@ -162,7 +166,8 @@ export function earlyStyle(eraId, {
     },
     textureLayer('mudflat', ['==', ['get', 'classification'], 'mudflat'], 0.9),
     textureLayer('marsh', ['==', ['get', 'classification'], 'marsh'], 1),
-    textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled]], 0.85),
+    textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled], ['!', dune]], 0.85),
+    textureLayer('dune', dune, 0.9),
     textureLayer('settled', settled, 0.9),
     // Each ground class bleeds past its outline over its neighbours' texture, so
     // shores and class boundaries blend instead of meeting on a hard edge.
@@ -325,6 +330,16 @@ export function earlyStyle(eraId, {
       id: 'early-site-water', type: 'fill', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
       paint: { 'fill-color': channelColor, 'fill-outline-color': ['case', separateBank, 'transparent', bankColor] },
     },
+    // Canals and basins pale towards their banks, drawn inside each outline only.
+    ...[12, 7, 3].map((reach, index, bands) => /** @type {import('maplibre-gl').LineLayerSpecification} */ ({
+      id: 'early-site-shallows-' + index, type: 'line', source: 'early-sites',
+      filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': mix(channelColor, colors.shallows, (index + 1) / (bands.length + 1)),
+        'line-width': metres(reach, 0.5), 'line-offset': metres(-reach / 2, 0.25), 'line-blur': metres(2, 0.5),
+      },
+    })),
     textureLayer('water', ['all', siteKind, ['==', ['get', 'kind'], 'water']], 0.75, 'early-sites'),
     {
       id: 'early-site-surface', type: 'fill', source: 'early-sites', filter: ['==', ['get', 'kind'], 'surface'],
@@ -338,7 +353,10 @@ export function earlyStyle(eraId, {
     {
       id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: siteMarker,
       layout: { 'line-join': 'round' },
-      paint: { 'line-color': '#f6eedb', 'line-width': metres(9, 3), 'line-blur': metres(9, 3), 'line-opacity': 0.55 },
+      paint: {
+        'line-color': '#f6eedb', 'line-width': metres(10, 3), 'line-offset': metres(5, 1.5),
+        'line-blur': metres(10, 3), 'line-opacity': 0.6,
+      },
     },
     {
       id: 'early-site-marker-edge', type: 'line', source: 'early-sites', filter: siteMarker,
@@ -349,7 +367,10 @@ export function earlyStyle(eraId, {
     {
       id: 'early-site-shadow', type: 'line', source: 'early-sites', filter: hasVolume,
       layout: { 'line-join': 'round' },
-      paint: { 'line-color': '#2b2519', 'line-width': metres(7, 2), 'line-blur': metres(7, 2), 'line-opacity': 0.38 },
+      paint: {
+        'line-color': '#2b2519', 'line-width': metres(8, 2), 'line-offset': metres(4, 1),
+        'line-blur': metres(8, 2), 'line-opacity': 0.42,
+      },
     },
   )
   if (eraId === 'c1346' && !grade) style.layers.push({
