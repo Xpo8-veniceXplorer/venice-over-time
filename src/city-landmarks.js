@@ -1,3 +1,4 @@
+import { eufemiaBellTower1500, giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { sanLorenzoBridge } from './san-lorenzo-1500.js'
 import { editions } from './catalog.js'
 import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
@@ -222,13 +223,14 @@ export function landmarkDefinitions(eraId) {
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview) },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
   ]
-  if (eraId === '1500') landmarks.push(sanLorenzoBridge)
+  if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
   if (eraId === '1500') landmarks.push(clockTower1500)
   if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
   if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark)
-  if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9, build: overview => redentore(overview) })
+  if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9,
+    build: overview => redentore(overview, Boolean(giudeccaEarlyFrontage(eraId, 'il-redentore'))) })
   if (year >= 1687) landmarks.push({ id: 'santa-maria-della-salute', coordinate: [12.33472, 45.43057], bearing: 1, build: overview => salute(overview, eraId === 'c1729') })
   if (year >= 1854) landmarks.push({ id: 'ponte-dell-accademia', coordinate: [12.328944, 45.431685], bearing: -62, build: overview => accademia(year < 1933, overview) })
   if (year >= 1887) landmarks.push({ id: 'vittorio-emanuele-ii-monument', coordinate: [12.3433444, 45.433896], bearing: -4.4,

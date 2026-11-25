@@ -1,3 +1,4 @@
+import { eufemiaBellTower1500, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontages.js'
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
@@ -26,6 +27,14 @@ import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } fro
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+
+const eufemiaPlan = 'giudecca-eufemia-tower-plan'
+const { title: towerPlanTitle, url: towerPlanUrl } = giudeccaEarlyFrontageSources[eufemiaPlan]
+addReference(eufemiaPlan, towerPlanTitle.en, 'OpenStreetMap', towerPlanUrl, {
+  title: towerPlanTitle, record: '410344947 v1', acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+  limits: bi('Maps the standing tower. Placement and width in 1500 are approximate.',
+    'Cartografa il campanile attuale. Posizione e larghezza nel 1500 sono approssimative.'),
+})
 
 const ordinaryNotes = [
   bi('Modern-outline proxies give a rough block pattern. Views inform some relative silhouettes.', 'Le sagome moderne suggeriscono la trama degli isolati. Le vedute documentano alcuni profili relativi.'),
@@ -215,6 +224,14 @@ export function featureEvidence(eraId, id) {
       return record
     }
   }
+  const frontage = giudeccaEarlyFrontage(eraId, id)
+  if (frontage && id === eufemiaBellTower1500.id) {
+    const record = entry(id, 'giudecca', 'present', frontage.title, 'CCDCBB', ['1500', eufemiaPlan], frontage.scope, [])
+    for (const attribute of ['position', 'footprint']) record.attributes[attribute].sourceIds = [eufemiaPlan]
+    for (const attribute of ['height', 'roof', 'appearance', 'date']) record.attributes[attribute].sourceIds = ['1500']
+    record.attributes.appearance.note = frontage.appearance.facade.note
+    return record
+  }
   const site = Object.hasOwn(sites, id) ? sites[id] : undefined
   const volume = Object.hasOwn(modeledVolumes, id)
   const revision = santaLuciaFrontageEvidence(eraId, id) ??
@@ -225,7 +242,7 @@ export function featureEvidence(eraId, id) {
     const dateIds = [...new Set(events.flatMap(({ sourceIds }) => sourceIds))]
     const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
-    const record = entry(id, site.area, current.state, current.label, current.grades, sourceIds, site.gap, events)
+    const record = entry(id, site.area, current.state, frontage?.title ?? current.label, current.grades, sourceIds, site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds

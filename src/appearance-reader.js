@@ -65,6 +65,8 @@ const materialNames = {
 }
 
 const facadeNames = {
+  'recessed-campanile-face': ['Bell-tower face with blind arches', 'Prospetto di campanile con arcate cieche'],
+  'palladian-temple-front': ['Palladian temple front', 'Fronte di tempio palladiano'],
   none: ['No façade type assigned', 'Nessun tipo di facciata assegnato'],
   'lagoon-house': ['Early lagoon house', 'Casa delle prime epoche lagunari'],
   'veneto-byzantine-arcade': ['Veneto-Byzantine arcade', 'Arcata veneto-bizantina'],
