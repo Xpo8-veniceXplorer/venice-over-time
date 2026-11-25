@@ -9,7 +9,7 @@ import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { addDistrictTraces, findEditionTrace, loadTraceRecord, traceFromHits } from '../src/district-tracings.js'
-import { traceCard } from '../src/review-reader.js'
+import { featureCard, traceCard } from '../src/review-reader.js'
 import { escape as h } from '../src/template.js'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 
@@ -133,6 +133,51 @@ test('unknown tracing rights fall back to the escaped original text', () => {
   assert.match(traceCard('1500', trace, { unknown: source }, 'it'), /<br>Source credit &lt;A &amp; B&gt;<\/li>/)
   source.rights = 'toString'
   assert.match(traceCard('1500', trace, { unknown: source }, 'it'), /<br>toString<\/li>/)
+})
+
+test('the Giudecca woodcut details belong only to their published 1500 group selections', async t => {
+  mockPublishedTraceFetch(t)
+  const { records, sources } = await loadTraceRecord('giudecca')
+  const cases = [
+    ['giudecca-san-biagio-east-frontage-block-1500', /pitched roof silhouettes.*arcade facing a paved courtyard/, /profili di tetti a falde.*portico affacciato su una corte lastricata/],
+    ['giudecca-sant-eufemia-west-frontage-block-1500', /canal-facing wall.*22\.08 m from the traced group.*footprint comes within 13\.75 m/s,
+      /muro chiaro sul rio.*dista 22,08 m dal gruppo tracciato.*sagoma del relativo edificio arriva a 13,75 m/s],
+  ]
+  const marker = /data-giudecca-1500-group-evidence/
+  for (const [id, enDetail, itDetail] of cases) {
+    const trace = records[id]
+    assert.equal((await findEditionTrace(id, 0)).id, id)
+    assert.equal(trace.kind, 'block', id)
+    assert.equal(trace.height, 0, id)
+    assert.deepEqual(trace.grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'B', date: 'B' }, id)
+    const path = `/prints/1500-v1/details/${id}.png`
+    assert.ok(readFileSync(new URL('../public' + path, import.meta.url)).length > 0)
+    for (const [locale, detail, grade, limits] of [
+      ['en', enDetail, 'B · Depicted', /positions of individual walls.*building heights/],
+      ['it', itDetail, 'B · Raffigurato', /posizione dei singoli muri.*altezze degli edifici/],
+    ]) {
+      const card = traceCard('1500', trace, sources, locale)
+      assert.match(card, marker)
+      assert.match(card, detail)
+      assert.match(card, limits)
+      assert.ok(card.includes(`<strong>${grade}</strong>`))
+      assert.ok(card.includes(`href="${path}"`))
+      for (const era of evidenceEditionIds.slice(1)) {
+        assert.equal(await findEditionTrace(id, evidenceEditionIds.indexOf(era)), undefined)
+        assert.doesNotMatch(traceCard(era, trace, sources, locale), marker)
+      }
+    }
+  }
+  for (const id of ['giudecca-calle-del-mortorio-block-c1729', 'giudecca-corte-grande-block-c1729']) {
+    for (const locale of ['en', 'it']) assert.doesNotMatch(traceCard('c1729', records[id], sources, locale), marker)
+  }
+  for (const buildingId of ['osm-1388412270-311173ca3e88306d', 'osm-1388412270-e41d0b0cb6aeb89e', 'osm-20804210-428b9e5b07123364']) {
+    for (const locale of ['en', 'it']) {
+      const card = featureCard('1500', 'ordinary-building', locale, { building_id: buildingId, tier: 'wall', first: 0, base: 0 })
+      assert.ok(card.includes(`1500 / ${buildingId}`))
+      assert.doesNotMatch(card, marker)
+    }
+  }
 })
 
 test('map hits prefer nested plans and shorelines while preserving unrelated layer order', async t => {

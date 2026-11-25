@@ -81,6 +81,20 @@ The local project history dates the 44-home first lot to 1989 and the 38-home se
 
 The woodcut places built groups east of San Biagio and west of Sant’Eufemia. Their approximate positions use canal mouths on Ughi’s later plan. The study has no independent 1500 control at those frontages. For c. 1729, Ughi shows groups at Calle del Mortorio and Corte Grande. Nearby held-out offsets range from 2 to 20 m, reaching 47 m at the rear San Biagio mouth. The four flat outlines record apparent built groups with unresolved heights and internal divisions. [Feature records and geometry sources](../../data/district-work/giudecca-early.json) · [Cleveland woodcut](https://www.clevelandart.org/art/1949.565) · [Ughi](https://www.loc.gov/item/2006629148/)
 
+### What the woodcut shows in the two 1500 groups
+
+- **East of San Biagio.** Two pitched roof silhouettes have distinct eaves lines. The taller range shows upper openings and an arcade facing a paved court with a wellhead. The adjoining range shows narrow openings facing the next court. The roofs obscure the elevations toward the Giudecca Canal. Individual wall positions, roof dimensions, heights and building uses remain unknown. [San Biagio detail](../../public/prints/1500-v1/details/giudecca-san-biagio-east-frontage-block-1500.png)
+- **West of Sant’Eufemia.** The courtyard ranges have several distinct pitched roof silhouettes. A pale wall with narrow upright openings faces the rio at the west bridge landing. The roofs and gardens overlap inland, obscuring roof divisions and parcel continuity. The stock footprint of `osm-20804210-428b9e5b07123364` approaches within 13.75 m of the traced group. Its canal-facing edge is 22.08 m away. The edge is `(1640,2340) → (1524,2699)` in tile `16/35011/23464` at extent 4,096. Its correspondence to the depicted wall remains unverified. [Sant’Eufemia detail](../../public/prints/1500-v1/details/giudecca-sant-eufemia-west-frontage-block-1500.png)
+
+Grade **B** applies to the visible features in the dated print. The flat group outlines carry **C** for placement and footprint and **D** for roof and height. Individual walls and building heights remain unresolved in both groups. [Bilingual selection notes](../../data/district-work/giudecca-1500-group-evidence.json)
+
+The details reproduce native RGB pixels from the 31,686 × 15,253 Cleveland master (1949.565, CC0). Crop boxes are `[left, top, right, bottom)` from the upper left. The hashes cover the row-major RGB bytes before PNG encoding. [Master TIFF](https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif) · [Master checksum](../woodcut-1500.md#image-release)
+
+| Detail | Master crop | RGB SHA-256 |
+| --- | --- | --- |
+| San Biagio | `[2088,12069,3153,12863)` | `84408f54c1739322d3fd00c924ad76eb48bfb8b4091a21bb74c01bb8e0ecb1f6` |
+| Sant’Eufemia | `[5183,12997,6402,13578)` | `7496914436eebcedadde55e424465927ccb09c261d1bfe15cca40625e7e6fdbe` |
+
 ## Former Junghans factory in 1997
 
 The architect’s plan of the existing factory shows a continuous industrial range at the western end of blocks A2–A3, north of what became Campo Junghans. The 1998–2002 conversion cut a pedestrian passage through that range. The opening shown by the later CTRN survey belongs to the conversion. Four picks on the earlier orthophoto lie 3.38–6.32 m from the nearest modern survey boundary. The roof and its shadow identify the range at this scale. The south wall and the junction with the adjoining building still need a dated, dimensioned pre-conversion plan with survey control and reuse terms before a 1997 footprint can be published. [Architect’s existing-state plan](https://www.zucchiarchitetti.com/wp-content/uploads/2017/06/PU-002_Esistente1-1280x943.jpg) · [A2–A3 conversion](https://www.zucchiarchitetti.com/projects/residential/er007/) · [ARPAV survey](https://gaia.arpa.veneto.it/layers/geonode:v_edifici)
