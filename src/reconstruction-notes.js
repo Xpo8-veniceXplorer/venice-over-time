@@ -198,6 +198,16 @@ export function reconstructionNotes(eraId, placeId, locale) {
     const source = evidenceSources[sourceIds[0]]
     return { edition: editionNotes[era.id][language], place: note[language], credit: source.archive, url: source.url }
   }
+  if (era.id === 'c1729' && placeId === 'san-stae') {
+    return {
+      edition: editionNotes[era.id][language],
+      place: language === 'it'
+        ? 'L’incisione di Lovisa del 1720 circa raffigura la facciata di Domenico Rossi, progettata nel 1709 e compiuta nel 1713. Il modello riprende la cornice architettonica del portale, con due colonne minori e un timpano spezzato sopra l’arco centrale. Le proporzioni sono approssimative e i colori indicativi.'
+        : 'Lovisa’s engraving of about 1720 shows Domenico Rossi’s 1709 design as built by 1713. The model depicts the architectural frame of the entrance, with two smaller columns and a broken pediment above the central arch. Proportions are approximate and colours are illustrative.',
+      url: 'https://commons.wikimedia.org/wiki/File:Veduta_della_facciata_della_chiesa_di_S._Eustachio_spora_il_canal_grande_di_venetia_LCCN2003671463.jpg',
+      credit: 'Domenico Lovisa · Library of Congress · LCCN 2003671463',
+    }
+  }
   if (era.id === '1997' && placeId === 'teatro-la-fenice') {
     const { note, sourceIds } = revisions['fenice-fire-footprint']
     const source = evidenceSources[sourceIds[0]]

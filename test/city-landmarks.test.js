@@ -48,6 +48,23 @@ test('bridge meshes expose a navigable main channel below their decks', () => {
   }
 })
 
+test('the c. 1729 San Stae entrance projects with paired columns and a split pediment', () => {
+  const portal = models('c1729')['san-stae']
+  const previous = models('1500')['san-stae']
+  const next = models('1846')['san-stae']
+  const front = (model, x, z) => new Raycaster(new Vector3(x, 24, z), new Vector3(0, -1, 0))
+    .intersectObject(model)[0]
+
+  for (const side of [-1, 1]) {
+    assert.ok(front(portal, side * 2.95, 4.5).point.y > 20.6)
+    assert.ok(front(portal, side * 2.05, 10.43).point.y > 20.8)
+    assert.ok(front(previous, side * 2.95, 4.5).point.y < 20)
+    assert.ok(front(next, side * 2.95, 4.5).point.y < 20)
+  }
+  assert.ok(front(portal, 0, 10.43).point.y < 20)
+  assert.equal(front(portal, 0, 4.5).object.material.name, 'landmark-ink')
+})
+
 test('edition landmarks have unique IDs, finite geometry and merged material geometry', () => {
   for (const era of ['1500', ...surveys.map(({ id }) => id), 'today']) {
     const landmarks = landmarkModels(era)
