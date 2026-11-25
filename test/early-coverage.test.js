@@ -13,7 +13,7 @@ import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
-import { reviewPanel } from '../src/review-reader.js'
+import { reviewPanel, traceCard } from '../src/review-reader.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings } from '../src/state.js'
 import { reviewWithReportLinks } from '../scripts/district-tracings.mjs'
@@ -98,15 +98,19 @@ async function checkDownloads(origin, prefix) {
   const montorioNote = historicalNotes.get('giudecca/1500')
   const riosaNote = historicalNotes.get('dorsoduro/1997')
   const cordamiNote = historicalNotes.get('giudecca/c1729')
-  assert.deepEqual(cordamiNote.note, {
-    en: 'Around 1729, Ughi names today’s Corte dei Cordami as Corte dei Cordarioli. Paganuzzi’s 1821 plan shows a built range west of Campo de’ Nicoli. The 1841 cadastral revision shows a row of built parcels on the east side of Corte dei Cordami. The construction dates of the individual houses and the appearance of their façades around 1729 remain unverified.',
-    it: 'Intorno al 1729, Ughi indica l’odierna Corte dei Cordami con il nome di Corte dei Cordarioli. La pianta di Paganuzzi del 1821 mostra una schiera di edifici a ovest del Campo de’ Nicoli. La rettifica catastale del 1841 mostra una fila di particelle edificate sul lato orientale della Corte dei Cordami. Restano da verificare le date di costruzione delle singole case e l’aspetto delle loro facciate intorno al 1729.',
-  })
+  const giudecca1729 = late.rows.find(row => row.areaId === 'giudecca' && row.eraId === 'c1729')
+  const [corteGrandeNote, mortorio1729Note] = giudecca1729.additionalHistoricalNotes
+  assert.equal(giudecca1729.additionalHistoricalNotes.length, 2)
+  assert.deepEqual(late.rows.filter(row => row.additionalHistoricalNotes), [giudecca1729])
   assert.deepEqual(cordamiNote.sources.map(source => source.url), [
     'https://www.loc.gov/item/2006629148/',
     'https://www.conoscerevenezia.it/?p=39953',
     'https://asve.arianna4.cloud/patrimonio/907915d2-6eb9-42d3-a97a-1df0751467a8',
+    'https://archiviodistatovenezia.it/wp-content/uploads/2026/11/Tiepolo-Fonti-per-la-storia-dellarchitettura.pdf#page=16',
   ])
+  assert.equal(corteGrandeNote.sources[2].url, cordamiNote.sources[2].url)
+  assert.equal(mortorio1729Note.sources[2].url, 'https://asve.arianna4.cloud/patrimonio/a6224609-6ab9-42c7-976e-ade30742eb0b')
+  const giudeccaTraces = await json(origin + prefix + '/district-tracings/' + giudecca1729.traceRecord)
   assert.deepEqual(historicalNote.sources.map(source => source.url), [
     'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301',
     'https://doi.org/10.5281/zenodo.16761169',
@@ -174,15 +178,30 @@ async function checkDownloads(origin, prefix) {
         assert.ok(montorioCard.includes(h(source.title[locale])))
       }
       assert.equal(montorioPanel.match(/data-historical-note/g)?.length, 1)
-      const cordamiDistrict = panel.match(/<section><h4>Giudecca<\/h4>.*?<\/section>/s)?.[0]
-      const cordamiCard = cordamiDistrict?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
-      assert.ok(cordamiCard?.includes('<summary>Corte dei Cordami</summary>'))
-      assert.ok(cordamiCard.includes(`<p>${h(cordamiNote.note[locale])}</p>`))
-      for (const source of cordamiNote.sources) {
-        assert.ok(cordamiCard.includes(`href="${h(source.url)}"`))
-        assert.ok(cordamiCard.includes(h(source.title[locale])))
+      const giudeccaDistrict = panel.match(/<section><h4>Giudecca<\/h4>.*?<\/section>/s)?.[0]
+      const giudeccaCards = giudeccaDistrict?.match(/<details data-historical-note>.*?<\/details>/gs)
+      assert.equal(giudeccaCards?.length, 3)
+      for (const [index, [note, title, lots, traceId]] of [
+        [cordamiNote, 'Corte dei Cordami', /459.*460/],
+        [corteGrandeNote, 'Corte Grande', /466.*482.*483/, 'giudecca-corte-grande-block-c1729'],
+        [mortorio1729Note, 'Calle del Mortorio / Montorio', /567.*565.*563.*562.*560/, 'giudecca-calle-del-mortorio-block-c1729'],
+      ].entries()) {
+        const card = giudeccaCards[index]
+        assert.ok(card.includes(`<summary>${title}</summary>`))
+        assert.ok(card.includes(`<p>${h(note.note[locale])}</p>`))
+        assert.match(note.note[locale], lots)
+        assert.match(note.note[locale], locale === 'en' ? /1711 and 1740.*remain unexamined/ : /1711 e del 1740.*restano da consultare/)
+        for (const source of note.sources) {
+          assert.ok(card.includes(`href="${h(source.url)}"`))
+          assert.ok(card.includes(h(source.title[locale])))
+        }
+        if (traceId) {
+          const trace = giudeccaTraces.records[traceId]
+          assert.ok(traceCard('c1729', trace, giudeccaTraces.sources, locale).includes(card))
+          assert.doesNotMatch(traceCard('1500', trace, giudeccaTraces.sources, locale), /data-historical-note/)
+        }
       }
-      assert.equal(panel.match(/data-historical-note/g)?.length, 2)
+      assert.equal(panel.match(/data-historical-note/g)?.length, 4)
       const panel1997 = reviewPanel(editionsById.get('1997'), places[0], places, '', locale)
       const dorsoduro = panel1997.match(/<section><h4>Dorsoduro<\/h4>.*?<\/section>/s)?.[0]
       const riosaCard = dorsoduro?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]

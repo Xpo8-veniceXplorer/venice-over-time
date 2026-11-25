@@ -23,7 +23,7 @@ import { santElenaFrontage } from './sant-elena-frontage.js'
 import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
-import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence } from './city-evidence.js'
+import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence, giudeccaC1729TraceNotes } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
@@ -105,6 +105,12 @@ function sourceLinks(ids, locale, eraId = '', area = undefined) {
 
 function sourceLink(source, locale) {
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+}
+
+function historicalNoteCard(note, locale) {
+  return `<details data-historical-note><summary>${h(note.title[locale])}</summary>
+    <p>${h(note.note[locale])}</p>
+    <ul>${note.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
 const sanGiorgioTowerNote = {
@@ -534,6 +540,8 @@ export function traceCard(eraId, trace, sources, locale) {
   const appearance = giudeccaFacadeEvidence(eraId, trace.id)
   const group = eraId === '1500' && Object.hasOwn(giudecca1500GroupEvidence, trace.id)
     ? giudecca1500GroupEvidence[trace.id] : undefined
+  const historicalNote = eraId === 'c1729' && Object.hasOwn(giudeccaC1729TraceNotes, trace.id)
+    ? giudeccaC1729TraceNotes[trace.id] : undefined
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -560,7 +568,7 @@ export function traceCard(eraId, trace, sources, locale) {
         <p>${h(group.limits[locale])}</p>
         <p><a href="${h(releasePath('/prints/1500-v1/details/' + trace.id + '.png'))}">${locale === 'it' ? 'Apri il dettaglio della xilografia (Cleveland, CC0)' : 'Open the woodcut detail (Cleveland, CC0)'}</a></p>
       </details>` : ''}
-      ${giudeccaRoofColourSection(eraId, trace.id, locale)}</div>`
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}</div>`
 }
 
 function paradisoCard(locale) {
@@ -973,9 +981,8 @@ export function reviewPanel(era, place, places, inspection, locale) {
           ? `<button class="notes" data-bovolo-entry>${h(bovolo.entry[locale])}</button>` : ''}
         ${row.gaps.filter(gap => gap[locale] !== row.geometry[locale]).map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         ${sanMarco1500 ? `<p>${h(sanMarco1500FootprintNote[locale])}</p>` : ''}
-        ${row.historicalNote ? `<details data-historical-note><summary>${h(row.historicalNote.title[locale])}</summary>
-          <p>${h(row.historicalNote.note[locale])}</p>
-          <ul>${row.historicalNote.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>` : ''}
+        ${row.historicalNote ? historicalNoteCard(row.historicalNote, locale) : ''}
+        ${row.additionalHistoricalNotes?.map(note => historicalNoteCard(note, locale)).join('') ?? ''}
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${areaReviewNotes(row.review, locale)}
