@@ -4,7 +4,7 @@ import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-m
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
-import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -49,6 +49,7 @@ const canalHouseStart = gridPoint(cannaregioHouse.start)
 const canalHouseEnd = gridPoint(cannaregioHouse.end)
 const apron = 4.2
 const stone = new Color(periodMaterials['istrian-stone'].baseColor)
+const fregnanConcrete = new Color(fregnanWallSwatch)
 
 /** @typedef {{value: string, grade: string, sourceIds: readonly string[]}} AppearanceAttribute */
 /** @typedef {{wall: AppearanceAttribute, trim: AppearanceAttribute, roof: AppearanceAttribute,
@@ -256,7 +257,8 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         if (edges.size >= edgeBudget) break
         const campoCorner = hasCalleOrbi && id === calleOrbiWallId &&
           sameGridPoint(edge.start, calleOrbiFrontage.campoEnd) && sameGridPoint(edge.end, calleOrbiFrontage.corner)
-        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse, parcelMatched: Boolean(matched), campoCorner })
+        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
+          parcelMatched: Boolean(matched), campoCorner })
         drawn.add(id)
       }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue

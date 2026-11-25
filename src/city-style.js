@@ -2,6 +2,7 @@ import { camerlenghiId, camerlenghiRise } from './camerlenghi-1913.js'
 import { addCityPaving } from './city-paving.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
+import { fregnanWallPaint } from './giudecca-domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
 import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
@@ -30,6 +31,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const giudecca = id === '1997' && !cadastre && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
+  const wallColour = domesticWallPaint(id, ordinaryWallColour(id, appearance.colour.value))
   const roofColour = ordinaryRoofColour(id, periodMaterials[appearance.roof.value].baseColor)
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
@@ -220,7 +222,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: ['all', dated, ['==', ['get', 'tier'], 'wall']],
         paint: {
-          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, appearance.colour.value)),
+          'fill-extrusion-color': fregnanWallPaint(id, wallColour),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
           'fill-extrusion-vertical-gradient': false,

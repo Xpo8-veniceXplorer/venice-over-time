@@ -486,6 +486,12 @@ test('the shipped Giudecca walls draw one documented edge and two inferred range
   assert.equal(walls.filter(wall => wall.entrance === 2).length, 1)
   assert.ok(walls.some(wall => wall.entrance === 0 && wall.bays > 4))
   assert.ok(walls.every(wall => [0, 2].includes(wall.entrance)))
+  const { color, facadeLayout } = geometry.attributes
+  const concrete = periodMaterials['prefabricated-reinforced-concrete'].baseColor
+  for (let vertex = 0; vertex < color.count; vertex++) {
+    const expected = facadeLayout.getW(vertex) === 2 ? concrete : periodAppearance('today').colour.value
+    assert.equal('#' + new Color().fromBufferAttribute(color, vertex).getHexString(), expected)
+  }
   assert.equal(compile(material).facadeFade.value, 1)
   assert.equal(material.customProgramCacheKey(), 'giudecca-facades')
   map.zoom = 16.5
@@ -507,16 +513,20 @@ test('Giudecca evidence is bilingual and scoped to the supported dated wall or t
     id: 'giudecca-ex-fregnan-lot-1-ctrn-2826081-1997', label: { en: 'Southwest range', it: 'Corpo sud-occidentale' },
     note: { en: 'Project trace', it: 'Tracciato del progetto' }, grades: {}, sourceIds: [],
   }
-  for (const [locale, material, facade, roof, colour] of [
-    ['en', 'Prefabricated reinforced concrete', 'Sacca Fisola estate housing', 'Roof material', 'Wall colour'],
-    ['it', 'Calcestruzzo armato prefabbricato', 'Edilizia residenziale di Sacca Fisola', 'Materiale della copertura', 'Colore dei muri'],
+  for (const [locale, material, hue, facade, roof, colour] of [
+    ['en', 'Prefabricated reinforced concrete · B · Depicted', 'The historical pastellone hue remains unverified',
+      'Sacca Fisola estate housing', 'Roof material', 'Wall colour'],
+    ['it', 'Calcestruzzo armato prefabbricato · B · Raffigurato', 'La tinta storica del pastellone resta da verificare',
+      'Edilizia residenziale di Sacca Fisola', 'Materiale della copertura', 'Colore dei muri'],
   ]) {
     const actual = featureCard('today', 'ordinary-building', locale, wall.properties)
     const housing = featureCard('today', 'ordinary-building', locale, estate.properties)
     const historic = traceCard('1997', trace, {}, locale)
     assert.ok(actual.includes(material) && historic.includes(material))
+    assert.ok(actual.includes(hue) && historic.includes(hue))
     assert.match(actual, /NP069743/)
     assert.match(historic, /NP071805/)
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, wall.properties), /NP069743|NP071805/)
     assert.ok(housing.includes(facade))
     assert.match(housing, /\?p=42565/)
     for (const html of [actual, historic, housing]) assert.ok(!html.includes(roof) && !html.includes(colour))
@@ -572,6 +582,28 @@ function featureFor(features, id, edition, tier = 'wall') {
   assert.ok(feature, id)
   return feature
 }
+
+test('the Fregnan backing extrusion uses the concrete swatch only on the eligible Today wall', () => {
+  const tiles = [{ x: 17505, y: 11732, z: 15 }, { x: 35010, y: 23464, z: 16 }]
+  const paint = paintFor('today')
+  const paint1997 = paintFor('1997')
+  const concrete = periodMaterials['prefabricated-reinforced-concrete'].baseColor
+  for (const tile of tiles) {
+    const features = buildingTile(tile)
+    const { properties } = featureFor(features, fregnanWallId, 7)
+    const zoom = tile.z === 15 ? 15.5 : 17.9
+    assert.equal(paint(properties, zoom), concrete)
+    assert.equal(paint1997(properties, zoom), periodAppearance('1997').colour.value)
+    for (const other of [
+      featureFor(features, fregnanWallId, 7, 'roof').properties,
+      featureFor(features, 'osm-20804210-7fffe6c949b2c3d5', 7).properties, // Lot 2
+      { ...properties, building_id: 'ctrn-2826089-50b43dfb8db4f620' }, // Raised canal range
+      { ...properties, base: 3.41 }, { ...properties, height: 28 },
+      { ...properties, first: 8 }, { ...properties, last: 6 }, { ...properties, first: 6.5 },
+      { ...properties, height_source: 'arpav-ctrn-edifici' },
+    ]) assert.equal(paint(other, zoom), periodAppearance('today').colour.value)
+  }
+})
 
 test('Rialto wall finishes match the close shader, extrusion and bilingual evidence card', () => {
   const features = buildingTile(west)
