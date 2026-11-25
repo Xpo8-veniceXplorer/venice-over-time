@@ -16,6 +16,7 @@ import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
 import { earlyPiazzaImage } from './early-piazza.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
+import { benvenuti1913 } from './benvenuti-1913.js'
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -251,6 +252,10 @@ export function mountMap(
           return onInspect('city-buildings', front.properties, canvas)
         }
         if (current.id === '1913' && (sanSimeonWalls.has(owner) || owner === 'osm-19269730-b2739173ca103e06')) {
+          return onInspect('city-buildings', front.properties, canvas)
+        }
+        if (current.id === benvenuti1913.edition && !inspection &&
+            (owner === benvenuti1913.wallId || feature?.properties.building_id === benvenuti1913.wallId)) {
           return onInspect('city-buildings', front.properties, canvas)
         }
         if (current.id === dolfin1913.edition && !inspection &&

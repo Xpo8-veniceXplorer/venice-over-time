@@ -1,3 +1,4 @@
+import { benvenuti1913 } from './benvenuti-1913.js'
 import { camerlenghiSource } from './camerlenghi-1913.js'
 import { evidenceEditionIds } from './city-evidence.js'
 
@@ -66,21 +67,15 @@ const frontages = new Map([
       it: 'Sopra la gronda si staglia la sagoma di una struttura rialzata e coperta. Restano incerti la posizione esatta, le dimensioni, la struttura e il manto di copertura.',
     },
   }],
-  ['osm-20223010-6caf6755ebc17357', {
-    name: 'Palazzo Benvenuti',
-    facade: {
-      en: 'Toward the right of the plate, pale piers frame the shadowed canal-level portico. Narrow upper openings are visible above these bays. The full extent on the right is uncertain.',
-      it: 'Verso il margine destro della lastra, pilastri chiari scandiscono il portico in ombra a livello del canale. Sopra queste campate si vedono aperture strette. L’estensione del prospetto verso destra resta incerta.',
-    },
-  }],
 ])
 
 /**
  * @param {string} eraId
- * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean}} properties
+ * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean, benvenutiFrontage?: boolean}} properties
  */
-export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage }) {
+export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage, benvenutiFrontage }) {
   if (eraId !== '1913' || tier !== 'wall' || base !== 0 || !(first <= edition && last >= edition)) return undefined
   if (building_id === dolfin1913.wallId && !dolfinFrontage) return undefined
+  if (building_id === benvenuti1913.wallId) return benvenutiFrontage ? benvenuti1913.evidence : undefined
   return frontages.get(building_id)
 }
