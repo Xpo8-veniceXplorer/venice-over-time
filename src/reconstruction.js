@@ -14,6 +14,7 @@ import { attachRoofscape } from './roofscape.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 import { doganaC1729 } from './dogana-c1729.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
+import { giustinianGateFor } from './giustinian-recanati-gate.js'
 
 export { cityStyle } from './city-style.js'
 
@@ -22,8 +23,10 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   const balbi = grade ? undefined : balbiFrontageFor(eraId)
   if (balbi) landmarks.push(balbi)
   if (!grade && eraId === doganaEvidence.edition) landmarks.push(doganaC1729)
+  const gate = giustinianGateFor(eraId, grade)
+  if (gate) landmarks.push(gate)
   return renderLandmarks(landmarks,
-    grade ? id => evidenceGrade(eraId, id, grade) : undefined, eraId,
+    grade ? id => id === gate?.id ? 'B' : evidenceGrade(eraId, id, grade) : undefined, eraId,
     grade ? undefined : (map, scene, origin, scale) => {
       const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy)
       const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor)
