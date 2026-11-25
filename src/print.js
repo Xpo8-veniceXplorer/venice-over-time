@@ -79,7 +79,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     element: plane, drawer: 'canvas', showNavigationControl: false,
     keyboardNavEnabled: true, constrainDuringPan: true, visibilityRatio: 0.7,
     animationTime: reduced ? 0 : 0.6, springStiffness: 7.5, blendTime: reduced ? 0 : 0.25,
-    minZoomImageRatio: 0.9, maxZoomPixelRatio: 2, viewportMargins: margins(),
+    minZoomImageRatio: 0.9, maxZoomPixelRatio: 2,
     tileSources: {
       width: 8192, height: 3943, tileSize: 1024, tileOverlap: 0, minLevel: 9, maxLevel: 13,
       getTileUrl: (z, x, y) => releasePath(`/prints/1500-v1/${z}/${x}_${y}.webp`),
@@ -122,6 +122,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   }
 
   viewer.addOnceHandler('open', () => {
+    viewer.viewport.setMargins(margins())
     for (const button of buttons) button.disabled = false
     const image = viewer.world.getItemAt(0)
     const sheet = document.createElement('div')
