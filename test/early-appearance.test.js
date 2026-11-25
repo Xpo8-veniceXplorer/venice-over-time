@@ -80,9 +80,18 @@ test('the warehouse keeps its ground plan and top, with a rendered mixed wall an
   assert.ok(!earlyStyle(era, { flat: true }).layers.find(layer => layer.id === cap.id))
 })
 
-test('Sparesera cites the oak phase and keeps the later courtyard material unresolved', () => {
-  const oak = appearanceFor('421', 'lio-piccolo-timber-building').surface
+test('Sparesera describes the measured oak foundation and keeps the later courtyard material unresolved', () => {
+  const timber = 'lio-piccolo-timber-building'
+  const oak = appearanceFor('421', timber).surface
   assert.deepEqual(oak.sourceIds, ['lio-cottica-timber'])
+  const english = earlyFeatureCard(timber, '421', undefined, 'en')
+  assert.match(english, /seven oak foundation posts about 40–50 cm in diameter/)
+  assert.match(english, /submerged finds in the Rigà canal come from a separate excavation/)
+  assert.match(english, /standing walls, roof and use of the timber building around 421 remain uncertain/)
+  const italian = earlyFeatureCard(timber, '421', undefined, 'it')
+  assert.match(italian, /sette pali di fondazione in quercia, del diametro di circa 40–50 cm/)
+  assert.match(italian, /resti sommersi del canale Rigà provengono da un’altra indagine/)
+  assert.match(italian, /Restano incerti l’alzato delle pareti, la copertura e l’uso dell’edificio ligneo intorno al 421/)
   const id = 'lio-piccolo-brick-courtyard'
   assert.equal(appearanceFor('c540', id).wall.grade, 'D')
   assert.match(earlyFeatureCard(id, 'c540', undefined, 'en'), /Unknown material · D · Placeholder/)
