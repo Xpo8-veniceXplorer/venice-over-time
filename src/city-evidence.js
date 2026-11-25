@@ -18,6 +18,8 @@ import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
+import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-c1863.js'
+import { fondacoTurchiEvidence } from './fondaco-turchi-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
@@ -184,6 +186,11 @@ export function featureEvidence(eraId, id) {
     record.attributes.date = { grade: 'B', sourceIds: photo, note: bi('The museum dates A 4 007 to October 1912. The 1913 edition carries the visible appearance forward from that plate.',
       'Il museo data A 4 007 all’ottobre 1912. L’edizione del 1913 ripropone l’aspetto visibile nella lastra.') }
     return record
+  }
+  if (eraId === fondacoTurchiEdition && id === fondacoTurchiId) {
+    const { label, note, attributes } = fondacoTurchiEvidence
+    const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+    return { id, area: 'santa-croce', state: 'present', form: label, note, attributes, sourceIds, events: [] }
   }
   const balbi = balbiEvidenceFor(eraId, id)
   if (balbi) return balbi

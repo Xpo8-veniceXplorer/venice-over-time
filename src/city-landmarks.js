@@ -4,6 +4,7 @@ import { editions } from './catalog.js'
 import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
 import { redentore, salute, sanStae } from './landmark-churches.js'
 import { fondaco } from './landmark-fondaco.js'
+import { fondacoTurchiEdition, fondacoTurchiLandmark } from './fondaco-turchi-c1863.js'
 import { scalziDefinition } from './landmark-scalzi.js'
 import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
 import { alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
@@ -228,6 +229,7 @@ export function landmarkDefinitions(eraId) {
     bearing: procuratie1500Bearing, build: medievalProcuratie })
   if (eraId === '1500') landmarks.push(clockTower1500)
   if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
+  if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)
   if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark)
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9,
     build: overview => redentore(overview, Boolean(giudeccaEarlyFrontage(eraId, 'il-redentore'))) })
