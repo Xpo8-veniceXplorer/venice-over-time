@@ -8,6 +8,7 @@ import { calleOrbiWallId, domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
+import { bragora1913 } from './bragora-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { bovolo } from './bovolo.js'
@@ -265,7 +266,7 @@ function queriniFrontageSection(locale) {
 }
 
 const sanSimeonEdition = evidenceEditionIds.indexOf('1913')
-const bragoraEdition = evidenceEditionIds.indexOf('1913')
+const bragoraEdition = evidenceEditionIds.indexOf(bragora1913.edition)
 const bragoraAutochrome = {
   title: {
     en: 'Auguste Léon, Place Bandiera et Moro, October 1912 · A 4 010 (IF56337)',
@@ -281,7 +282,7 @@ const bragoraAutochrome = {
 const bragoraFrontage = {
   en: {
     title: 'Domestic frontage at Campo Bandiera e Moro',
-    scope: 'The October 1912 autochrome shows the northern part of the west elevation on the east side of the campo, across the alley from Palazzo Gritti Badoer. The atlas uses a larger schematic block with a placeholder wall height of 5 m.',
+    scope: `The October 1912 autochrome shows the northern part of the west elevation on the east side of the campo, across the alley from Palazzo Gritti Badoer. The 1913 detail uses approximate positions and dimensions on the larger schematic block, whose placeholder wall height is ${bragora1913.height} m.`,
     findings: [
       ['Visible wall finish and colour', 'B · Depicted', 'The plate shows a weathered, muted reddish-brown finish with pale worn patches near the ground, light narrow surrounds and darker shutters around some rectangular openings.'],
       ['Façade and roof details', 'B · Depicted', 'The plate shows three upper window rows over the ground floor, two clear entrances and three dormer-like projections on the visible tiled-looking roof slope. Laundry obscures several openings and the right edge cuts off the rest of the frontage.'],
@@ -291,7 +292,7 @@ const bragoraFrontage = {
   },
   it: {
     title: 'Fronte residenziale in Campo Bandiera e Moro',
-    scope: 'L’autocromia dell’ottobre 1912 mostra il tratto nord del prospetto ovest, sul lato orientale del campo, oltre la calle che lo separa da Palazzo Gritti Badoer. L’atlante rappresenta un isolato schematico più esteso, con muri di altezza convenzionale pari a 5 m.',
+    scope: `L’autocromia dell’ottobre 1912 mostra il tratto nord del prospetto ovest, sul lato orientale del campo, oltre la calle che lo separa da Palazzo Gritti Badoer. I dettagli del 1913 hanno posizioni e dimensioni indicative sull’isolato schematico più esteso, con muri di altezza convenzionale pari a ${bragora1913.height} m.`,
     findings: [
       ['Finitura e colore visibili', 'B · Raffigurato', 'La lastra mostra una finitura bruno-rossastra attenuata e degradata, con chiazze chiare vicino a terra, cornici sottili e chiare e imposte più scure in corrispondenza di alcune aperture rettangolari.'],
       ['Dettagli della facciata e del tetto', 'B · Raffigurato', 'La lastra mostra tre file di finestre sopra il piano terra, due ingressi ben visibili e tre sporgenze simili ad abbaini sulla falda che appare rivestita di tegole. Il bucato nasconde alcune aperture e il margine destro taglia il resto del prospetto.'],
@@ -510,9 +511,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
           <summary>${h(grade)} · ${h(grades[grade])}</summary>
           <p>${h(note[locale])}</p></details></dd></div>`).join('')}</dl>
       <h3>${h(t.sources)}</h3><ul>${sanSimeonPlates.map(source => sourceLink(source, locale)).join('')}</ul></details>`
-  } else if (eraId === '1913' && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
+  } else if (eraId === bragora1913.edition && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
       properties.first <= bragoraEdition && properties.last >= bragoraEdition &&
-      properties.building_id === 'osm-19269730-85198f5bbbd31cdc') {
+      properties.building_id === bragora1913.wallId) {
     appearance = bragoraFrontageSection(locale)
   } else if (featureId === 'ordinary-building' && properties.building_id === dieciSaviChimney.featureId &&
       (eraId === '1500' || eraId === 'c1729')) {
