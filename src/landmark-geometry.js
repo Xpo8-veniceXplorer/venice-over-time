@@ -134,7 +134,8 @@ export class LandmarkGeometry {
     this.add(geometry.rotateX(Math.PI / 2).translate(x, y, z), tone)
   }
 
-  finish(name) {
+  /** @param {string} name @param {Record<string, import('three').ColorRepresentation>} [colors] */
+  finish(name, colors = palette) {
     const group = new Group()
     group.name = name
     const batches = new Map()
@@ -154,13 +155,13 @@ export class LandmarkGeometry {
           start += count
           return range
         })
-        const colour = new Color(palette[tone])
+        const colour = new Color(colors[tone])
         const colours = new Float32Array(start * 3)
         for (let i = 0; i < start; i++) colour.toArray(colours, i * 3)
         merged.setAttribute('color', new Float32BufferAttribute(colours, 3))
       }
       for (const part of parts) part.dispose()
-      const material = new MeshStandardMaterial({ color: palette[tone], roughness: 1 })
+      const material = new MeshStandardMaterial({ color: colors[tone], roughness: 1 })
       material.name = 'landmark-' + tone
       group.add(new Mesh(merged, material))
     }

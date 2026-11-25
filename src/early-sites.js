@@ -4,6 +4,7 @@ import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
 import { earlyPiazzaPacket } from './early-piazza.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
+import { donatoPacket } from './murano-donato.js'
 import { defaultChurchReading } from './state.js'
 
 const arcadeReferences = { ...medieval.sources, ...arcadeSources }
@@ -19,7 +20,7 @@ const timberRecord = {
   site: 'medieval-san-marco-mercatoria',
   material: 'timber',
 }
-const packets = [north, rivoalto, ducal, medieval, earlyPiazzaPacket, {
+const packets = [north, rivoalto, ducal, medieval, earlyPiazzaPacket, donatoPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {

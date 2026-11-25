@@ -14,6 +14,9 @@ export const reviewRoute = [
 export function reviewCamera(place, approach) {
   if (place.id === 'ponte-di-rialto' && approach === 'grand-canal-arcades') return arcadeView.camera
   if (place.id === 'santa-maria-della-salute' && approach === 'grand-canal-mouth') return grandCanalMouthView.camera
+  if (place.id === 'early-murano' && approach === 'murano-donato') {
+    return { center: [12.35736, 45.45746], zoom: 17.9, pitch: 39, bearing: -82 }
+  }
   const route = reviewRoute.find(([id]) => id === place.id)
   const bearing = Number(route?.[2] ?? 25)
   // Center the route stop between the c. 1886 patches so both fit on a phone.

@@ -689,11 +689,12 @@ document.addEventListener('click', (event) => {
   if (button.dataset.approach) {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     const approach = button.dataset.approach
-    if (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto') {
+    if (approach === 'murano-donato' ||
+        (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto')) {
       state.view = '3d'
       state.inspection = ''
       showApproach(findPlace(), approach)
-      const nextControl = small.matches ? $('peek') : $('story').querySelector('[data-approach="grand-canal-arcades"]')
+      const nextControl = small.matches ? $('peek') : $('story').querySelector(`[data-approach="${approach}"]`)
       if (nextControl instanceof HTMLElement) nextControl.focus({ preventScroll: true })
       return
     }

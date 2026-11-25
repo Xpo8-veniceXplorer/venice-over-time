@@ -4,6 +4,7 @@ import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModels } from './grand-canal-arcades.js'
+import { donatoBrickColour, donatoId } from './murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { defaultChurchReading } from './state.js'
 
@@ -130,7 +131,8 @@ export function earlyStyle(eraId, {
           ...feature,
           properties: {
             ...properties,
-            wall_colour: material && !exactColour ? periodMaterials[material].baseColor : colour.value,
+            wall_colour: properties.id === donatoId ? donatoBrickColour :
+              material && !exactColour ? periodMaterials[material].baseColor : colour.value,
             material_grade: surface?.grade ?? wall.grade,
             colour_grade: surface ? 'C' : colour.grade,
             ...(!volume && {
@@ -194,8 +196,8 @@ export function earlyStyle(eraId, {
     : hasVolume
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
-    // The hall's base, walls and roof share one pickable landmark mesh.
-    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion, ['!=', ['get', 'id'], 'altinum-episcopal-church']],
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasExtrusion,
+      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],
