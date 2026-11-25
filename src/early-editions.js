@@ -285,10 +285,16 @@ const edge421Gap = bi(
   'La costa, le bocche lagunari e le piane di marea occidentali sono schematiche. Gli scenari del livello del mare mostrano come cambia la classificazione del terreno ricostruito. L’ubicazione dell’antica Metamauco resta incerta. I pali di Fusina e la cappella di Sant’Ilario appartengono a secoli successivi.',
 )
 
+const edge540Limit = bi(
+  'Twenty-three schematic terrain polygons represent the coast, marshes, tidal flats and lagoon inlets. The water scenarios show how the terrain classification can change. Local archaeological evidence has yet to identify any dwellings here from around 540 or establish how they were built and finished.',
+  'Ventitré poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Gli scenari del livello del mare mostrano come può cambiare la classificazione del terreno. I riscontri archeologici locali non permettono di individuare eventuali abitazioni risalenti al 540 circa né di stabilire come fossero costruite e rifinite.',
+)
+
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
     gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
+      : eraId === 'c540' && areaId === edge ? [edge540Limit, areaGaps[edge]]
       : [eraId === '421' && areaId === edge ? edge421Gap
         : eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit
         : (areaId === north && northPhaseGaps[eraId]) || areaGaps[areaId], accuracy],

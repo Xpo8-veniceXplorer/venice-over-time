@@ -123,7 +123,8 @@ function earlyRecord(row, era) {
   for (const approach of ['overview','boundary']) {
     let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
     if (area && approach === 'boundary') camera = { ...camera, zoom:13.75 }
-    let caption = area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
+    let caption = area && eraId === 'c540' ? `${row.gaps[0].en} ${marsh}`
+      : area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
     if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview') {
       // Leave room for the eastern Sparesera strip on a narrow map and the southern San Francesco locator.
       camera = { ...camera, center:[12.437,45.512], zoom:11.10 }
