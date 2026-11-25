@@ -6,6 +6,7 @@ import { parcel2091WallId } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
+import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
@@ -375,8 +376,14 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (!laneEdition && !['1500', 'c1863'].includes(eraId)) return
       const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === dolfin1913.wallId)
-      const hit = pick(point, canvas, part => part.userData.ordinaryReviews || (dolfinWall && part.userData.dolfinFrontage))
+      const hit = pick(point, canvas, part => part.userData.ordinaryReviews ||
+        part.userData.mendicantiWall || (dolfinWall && part.userData.dolfinFrontage))
       if (!hit) return
+      const { mendicantiWall } = hit.object.userData
+      if (mendicantiWall) {
+        if (features.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+        return { ...mendicantiWall, facade_id: mendicantiFrontage.id }
+      }
       const foreground = dolfinWall ? features : features.slice(0, 1)
       if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
 

@@ -5,6 +5,7 @@ import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
+import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 
@@ -44,6 +45,7 @@ const maxBlockEdges = 650
 const viewportStep = 256
 const viewportPadding = 1024
 const [fregnanCourtyardStart, fregnanCourtyardEnd] = fregnanCourtyard.edge.map(gridPoint)
+const [mendicantiStart, mendicantiEnd] = mendicantiFrontage.edge.map(gridPoint)
 const [santElenaStart, santElenaEnd] = santElenaFrontage.edge.map(gridPoint)
 
 const canalHouseStart = gridPoint(cannaregioHouse.start)
@@ -565,17 +567,20 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let contextLost = false
   /** @type {ReturnType<typeof calleOrbiMesh> | undefined} */
   let orbi
+  /** @type {ReturnType<typeof mendicantiFrontageMesh> | undefined} */
+  let mendicanti
   /** @type {ReturnType<typeof santElenaFrontageMesh> | undefined} */
   let santElena
 
   function clear() {
-    for (const frontage of [orbi, santElena]) {
+    for (const frontage of [orbi, mendicanti, santElena]) {
       if (!frontage) continue
       scene.remove(frontage)
       frontage.geometry.dispose()
       frontage.material.dispose()
     }
     orbi = undefined
+    mendicanti = undefined
     santElena = undefined
     for (const batch of batches) {
       if (!batch.mesh) continue
@@ -618,6 +623,18 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
             containsCalleOrbiCorner(ring))) {
         orbi = calleOrbiMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
         scene.add(orbi)
+      }
+    }
+    if (eraId === mendicantiFrontage.edition) {
+      const match = tiles.get(mendicantiFrontage.tileKey)?.find(({ feature, rings: [ring] }) =>
+        feature.properties.building_id === mendicantiFrontage.wallId &&
+        feature.properties.height === mendicantiFrontage.proxyHeight &&
+        ring.slice(1).some((point, index) => sameGridPoint(ring[index], mendicantiEnd) &&
+          sameGridPoint(point, mendicantiStart)))
+      if (match) {
+        mendicanti = mendicantiFrontageMesh(origin, scale)
+        mendicanti.userData.mendicantiWall = match.feature.properties
+        scene.add(mendicanti)
       }
     }
     if (eraId === santElenaFrontage.edition) {
