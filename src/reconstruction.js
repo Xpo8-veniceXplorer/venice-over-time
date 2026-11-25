@@ -9,6 +9,7 @@ import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
 import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
 import { attachBragoraFrontage } from './bragora-1913-frontage.js'
+import { attachMostoFrontage } from './mosto-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
@@ -46,6 +47,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeBarbarigo = attachBarbarigoFrontage(map, scene, eraId, origin, scale)
       const removeBenvenuti = attachBenvenutiFrontage(map, scene, eraId, origin, scale)
       const removeBragora = attachBragoraFrontage(map, scene, eraId, origin, scale)
+      const removeMosto = attachMostoFrontage(map, scene, eraId, origin, scale)
       const removeParadiso = attachParadisoFrontage(map, scene, eraId, origin, scale)
       const removeQuerini = attachQueriniFrontage(map, scene, eraId, origin, scale)
       const removeSanSimeon = attachSanSimeonFrontage(map, scene, eraId, origin, scale)
@@ -62,6 +64,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         removeQuerini?.()
         removeParadiso?.()
         removeBragora?.()
+        removeMosto?.()
         removeBenvenuti?.()
         removeBarbarigo?.()
         removeCamerlenghi?.()

@@ -15,8 +15,11 @@ import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
 import { earlyPiazzaImage } from './early-piazza.js'
+import { mosto1913 } from './mosto-1913-frontage.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
+
+const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
 maplibregl.addProtocol('giudecca-water', async ({ url }, { signal }) => {
   const response = await fetch(giudeccaWaterURL(url), { signal })
@@ -254,12 +257,8 @@ export function mountMap(
         if (current.id === '1913' && (sanSimeonWalls.has(owner) || owner === 'osm-19269730-b2739173ca103e06')) {
           return onInspect('city-buildings', front.properties, canvas)
         }
-        if (current.id === benvenuti1913.edition && !inspection &&
-            (owner === benvenuti1913.wallId || feature?.properties.building_id === benvenuti1913.wallId)) {
-          return onInspect('city-buildings', front.properties, canvas)
-        }
         if (current.id === dolfin1913.edition && !inspection &&
-            (owner === dolfin1913.wallId || feature?.properties.building_id === dolfin1913.wallId)) {
+            (photographedRialtoWalls.includes(owner) || photographedRialtoWalls.includes(feature?.properties.building_id))) {
           return onInspect('city-buildings', front.properties, canvas)
         }
       }

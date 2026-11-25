@@ -1,6 +1,7 @@
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { camerlenghiSource } from './camerlenghi-1913.js'
 import { evidenceEditionIds } from './city-evidence.js'
+import { mosto1913 } from './mosto-1913-frontage.js'
 
 /** @typedef {{en: string, it: string}} Localized */
 /** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized, identitySource?: {title: Localized, url: string, rights: Localized}}} RightBankFrontage */
@@ -43,15 +44,8 @@ export const rightBankComparison = {
 }
 
 // Only the canal-facing portions seen in the autochrome are described here.
-/** @type {Map<string, RightBankFrontage>} */
-const frontages = new Map([
-  ['osm-19269730-c711f427fe6cb9bd', {
-    name: 'Ca’ da Mosto',
-    facade: {
-      en: 'Dark rectangular upper openings and pale horizontal bands appear above the lower arcaded openings. Shade and canal traffic partly obscure the base.',
-      it: 'Sopra le arcate dei piani inferiori si vedono aperture rettangolari scure e fasce orizzontali chiare. L’ombra e le imbarcazioni nascondono in parte il piede del prospetto.',
-    },
-  }],
+const frontages = new Map(/** @type {[string, RightBankFrontage][]} */ ([
+  [mosto1913.wallId, mosto1913.evidence],
   [dolfin1913.wallId, {
     name: 'Palazzo Dolfin',
     facade: {
@@ -67,15 +61,16 @@ const frontages = new Map([
       it: 'Sopra la gronda si staglia la sagoma di una struttura rialzata e coperta. Restano incerti la posizione esatta, le dimensioni, la struttura e il manto di copertura.',
     },
   }],
-])
+]))
 
 /**
  * @param {string} eraId
- * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean, benvenutiFrontage?: boolean}} properties
+ * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean, benvenutiFrontage?: boolean, mostoFrontage?: boolean}} properties
  */
-export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage, benvenutiFrontage }) {
+export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage, benvenutiFrontage, mostoFrontage }) {
   if (eraId !== '1913' || tier !== 'wall' || base !== 0 || !(first <= edition && last >= edition)) return undefined
   if (building_id === dolfin1913.wallId && !dolfinFrontage) return undefined
   if (building_id === benvenuti1913.wallId) return benvenutiFrontage ? benvenuti1913.evidence : undefined
+  if (building_id === mosto1913.wallId && !mostoFrontage) return undefined
   return frontages.get(building_id)
 }
