@@ -190,7 +190,8 @@ test('excavated material and inferred colour are independently inspectable', () 
   const excavatedWalls = 'lio-piccolo-brick-courtyard'
   assert.equal(evaluate('c540', 'material', excavatedWalls), gradeColors.D)
   assert.equal(evaluate('c540', 'colour', excavatedWalls), gradeColors.C)
-  assert.equal(evaluate('c540', 'roof', excavatedWalls), gradeColors.D)
+  assert.equal(evaluate('c540', 'roof', excavatedWalls), '#dedcd4')
+  assert.equal(evaluate('421', 'roof', 'lio-piccolo-timber-building'), gradeColors.D)
   const warehouse = 'torcello-port-warehouse'
   assert.equal(evaluate('c540', 'material', warehouse, 'early-site-volume'), gradeColors.C)
   assert.equal(evaluate('c540', 'colour', warehouse, 'early-site-volume'), gradeColors.C)

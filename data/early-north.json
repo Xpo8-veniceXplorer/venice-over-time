@@ -149,9 +149,12 @@
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "lio-cottica-2026": {
-      "title": "Cottica, Calaon et al., Lio Piccolo – località Sparesera: una villa romana sul litorale altinate (2026), pp. 193–205",
+      "title": "Cottica, Calaon et al., Lio Piccolo – località Sparesera: una villa romana sul litorale altinate (2026), § 3, pp. 199–204, figs. 2–3",
       "url": "https://iris.unive.it/handle/10278/5101855",
-      "rights": "Antichità Altoadriatiche 98. Excavated dimensions, relative orientation and phase interpretations cited."
+      "rights": {
+        "en": "Antichità Altoadriatiche 98. Cited for the excavated dimensions, relative alignment and interpretation of the phases.",
+        "it": "Antichità Altoadriatiche 98. Citato per le misure di scavo, l’orientamento relativo e l’interpretazione delle fasi."
+      }
     },
     "lio-excavation-2022": {
       "title": "Ca’ Foscari, 2022 excavation at Lio Piccolo",
@@ -1564,8 +1567,8 @@
           "it": "Lio Piccolo · Fondazione lignea a Sparesera"
         },
         "note": {
-          "en": "A short strip marks the approximate location of seven oak posts in the productive wing, where clay fill had raised the ground in a coastal wetland. The building was repaired in the fourth century and the excavators place this phase into the fifth century. The full plan, shoreline and ground elevation around 421 remain uncertain. The surrounding colours show the regional water scenarios.",
-          "it": "Un breve tratto indica la posizione approssimativa di sette pali di quercia nel settore produttivo, dove riporti d’argilla avevano rialzato il terreno in una zona umida costiera. L’edificio fu riparato nel IV secolo e secondo gli archeologi questa fase proseguì nel V. La pianta complessiva, la linea di riva e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali."
+          "en": "A short strip marks the approximate location of seven oak posts in the productive wing, where clay fill had raised the ground in a coastal wetland. The building was repaired in the fourth century and the excavators place this phase into the fifth century. The heavy foundations suggest a warehouse. Its contents are unknown. The full plan, shoreline and ground elevation around 421 remain uncertain. The surrounding colours show the regional water scenarios.",
+          "it": "Un breve tratto indica la posizione approssimativa di sette pali di quercia nel settore produttivo, dove riporti d’argilla avevano rialzato il terreno in una zona umida costiera. L’edificio fu riparato nel IV secolo e secondo gli archeologi questa fase proseguì nel V. Le robuste fondazioni suggeriscono la funzione di magazzino. Resta ignoto che cosa vi si conservasse. La pianta complessiva, la linea di riva e la quota del suolo intorno al 421 restano incerte. I colori circostanti mostrano gli scenari idrici regionali."
         },
         "grades": {
           "position": "C",
@@ -1620,14 +1623,14 @@
           "it": "Lio Piccolo · Fondazioni dei muri del cortile"
         },
         "note": {
-          "en": "Two parallel walls measured 8.2 and 12.8 m, roughly 12 m apart. The excavators interpret them as part of an open courtyard after the timber warehouse was removed. The relative turn is schematic. The material of these two walls and their condition around 540 remain uncertain.",
-          "it": "Due muri paralleli misuravano 8,2 e 12,8 m ed erano distanti circa 12 m. Gli scavatori li interpretano come parte di un cortile aperto dopo lo smantellamento del magazzino ligneo. Il cambio di orientamento è schematico. Restano incerti il materiale dei due muri e il loro stato intorno al 540."
+          "en": "Two parallel walls measured 8.2 and 12.8 m, roughly 12 m apart. The excavators interpret them as part of an open courtyard built after the dismantling of a timber building identified as a possible warehouse. The change in alignment is schematic. The surrounding terrain illustrates regional water scenarios. The courtyard’s full extent, wall material and condition around 540 remain uncertain.",
+          "it": "Due muri paralleli misuravano 8,2 e 12,8 m ed erano distanti circa 12 m. Secondo gli archeologi, facevano parte di un cortile aperto realizzato dopo lo smantellamento di un edificio ligneo interpretato come possibile magazzino. Il cambio di orientamento è schematico. Il terreno circostante illustra gli scenari idrici regionali. Restano incerti l’estensione complessiva del cortile, il materiale dei muri e il loro stato intorno al 540."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
-          "roof": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },

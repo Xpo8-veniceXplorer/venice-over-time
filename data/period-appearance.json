@@ -286,8 +286,8 @@
       "title": { "en": "Cottica, Calaon et al., Lio Piccolo, Sparesera excavation (2026), pp. 193–205", "it": "Cottica, Calaon et al., Lio Piccolo, scavo a Sparesera (2026), pp. 193–205" },
       "url": "https://iris.unive.it/handle/10278/5101855",
       "note": {
-        "en": "Page 203 describes two measured wall foundations, interpreted as the bounds of an open courtyard. Page 202 documents reused brick in a separate wall from the earlier warehouse phase.",
-        "it": "A p. 203 si descrivono due fondazioni rilevate, interpretate come limiti di un cortile aperto. A p. 202 si documentano laterizi di reimpiego in un altro muro della precedente fase del magazzino."
+        "en": "Page 203 describes two measured wall foundations, interpreted as the bounds of an open courtyard. Page 202 documents reused brick in a separate wall that may have supported the cistern lining or a raised floor during the earlier timber-building phase.",
+        "it": "A p. 203 si descrivono due fondazioni rilevate, interpretate come limiti di un cortile aperto. A p. 202 si documentano laterizi di reimpiego in un altro muro che potrebbe aver sostenuto il rivestimento della cisterna o un pavimento sopraelevato nella precedente fase dell’edificio ligneo."
       },
       "scope": { "buildingId": "lio-piccolo-brick-courtyard", "eraIds": ["c540"], "fields": ["wall"] }
     },
@@ -1165,8 +1165,8 @@
           "grade": "D",
           "sourceIds": ["lio-cottica-2026"],
           "note": {
-            "en": "The published measurements identify the courtyard foundations. The reused-brick wall described in the report belongs to the earlier warehouse phase.",
-            "it": "Le misure pubblicate riguardano le fondazioni del cortile. Il muro in laterizi di reimpiego descritto nella relazione appartiene alla precedente fase del magazzino."
+            "en": "The measurements refer to the courtyard foundations, whose material is unknown. The separate reused-brick wall belongs to the earlier phase of the timber building interpreted as a possible warehouse.",
+            "it": "Le misure si riferiscono alle fondazioni del cortile, di materiale ignoto. Il muro in laterizi di reimpiego appartiene alla fase precedente, quella dell’edificio ligneo interpretato come possibile magazzino."
           }
         },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["lio-cottica-2026"] }
