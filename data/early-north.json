@@ -174,6 +174,30 @@
       "url": "https://it.wikipedia.org/wiki/Motta_di_San_Lorenzo",
       "rights": "Wikipedia text, CC BY-SA 4.0. Used for the reported cemetery range and the 1185 monastic transition."
     },
+    "ammiana-2007-early-layers": {
+      "title": "Ca’ Foscari, Motta di San Lorenzo in Ammiana, 2007 campaign, “I primi risultati della ricerca”",
+      "url": "https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html",
+      "rights": {
+        "en": "Preliminary field report cited for the earlier large-brick layer, residual finds and limits of the 2007 trenches.",
+        "it": "Relazione preliminare di scavo citata per il precedente livello in grandi laterizi, i materiali residuali e i limiti dei saggi del 2007."
+      }
+    },
+    "ammiana-rosada-zabeo": {
+      "title": "Rosada and Zabeo, Stagna… inrigua aestibus… (2012), pp. 250–251 and n. 76",
+      "url": "https://hrcak.srce.hr/file/150394",
+      "rights": {
+        "en": "Synthesis of earlier excavations cited for the beaten-lime surface and the finds on it.",
+        "it": "Sintesi degli scavi precedenti citata per il battuto di calce e i materiali rinvenuti sulla sua superficie."
+      }
+    },
+    "ammiana-reclamation-summary": {
+      "title": "Ammiana, Motta di S. Lorenzo",
+      "url": "https://en.wikipedia.org/wiki/Ammiana#The_surviving_islands",
+      "rights": {
+        "en": "Secondary summary of Gelichi and Moine (2012), cited for the sequence of flooding and sixth-century reclamation. Wikipedia text, CC BY-SA 4.0.",
+        "it": "Sintesi secondaria di Gelichi e Moine (2012), citata per la successione di allagamento e bonifica del VI secolo. Testo di Wikipedia, CC BY-SA 4.0."
+      }
+    },
     "ammiana-wikidata": {
       "title": "Wikidata, San Lorenzo di Ammiana location (Q3860494)",
       "url": "https://www.wikidata.org/wiki/Q3860494",
@@ -1640,8 +1664,8 @@
           "it": "San Lorenzo di Ammiana · Sito della possibile villa"
         },
         "note": {
-          "en": "Excavation identified a late antique residence often interpreted as a villa. The pad indicates the islet’s position. The plan and its exact state in 421 remain uncertain.",
-          "it": "Gli scavi hanno individuato una residenza tardoantica, spesso interpretata come villa. Il riquadro indica la posizione dell’isolotto. La pianta e il suo stato nel 421 restano incerti."
+          "en": "A late antique building is interpreted as a possible villa. Earlier excavations recorded a beaten-lime surface with fourth- to fifth-century finds on it. Its extent, connection to the building and exposure in 421 are uncertain. The 2007 trenches stopped above the Roman levels. The field report cites a large-brick fragment assigned to the third century by earlier excavators and describes mosaic tesserae and large bricks redeposited in later layers. The marker locates the islet. Its size and tint are schematic and the villa’s plan, wall fabric, roof and visible surfaces remain unresolved (grade D).",
+          "it": "Un edificio tardoantico è interpretato come possibile villa. Gli scavi precedenti hanno documentato un battuto di calce con reperti del IV–V secolo sulla superficie. Restano incerti la sua estensione, il rapporto con l’edificio e se fosse in vista nel 421. I saggi del 2007 si sono fermati al di sopra dei livelli romani. La relazione cita un lacerto in grandi laterizi attribuito al III secolo dai primi scavatori e descrive tessere musive e grandi laterizi ridepositati in strati successivi. Il simbolo localizza l’isolotto. Le sue dimensioni e il suo colore sono schematici. Pianta, materiali delle pareti, copertura e superfici visibili della villa restano incerti (grado D)."
         },
         "grades": {
           "position": "C",
@@ -1653,8 +1677,9 @@
         },
         "sourceIds": [
           "ammiana-excavations",
-          "gelichi-2010",
-          "ammiana-motta",
+          "ammiana-2007-early-layers",
+          "ammiana-rosada-zabeo",
+          "ammiana-castratium-gelichi",
           "ammiana-wikidata"
         ],
         "site": "san-lorenzo-di-ammiana"
@@ -1682,12 +1707,12 @@
         "kind": "block",
         "height": 0,
         "label": {
-          "en": "San Lorenzo di Ammiana · Reclaimed ground",
-          "it": "San Lorenzo di Ammiana · Bonifica del suolo"
+          "en": "San Lorenzo di Ammiana · Reclamation evidence",
+          "it": "San Lorenzo di Ammiana · Tracce di bonifica"
         },
         "note": {
-          "en": "Sixth-century reclamation followed flooding. The marker shows the location of the archaeological sequence. The extent and progress of reclamation in 540 are uncertain.",
-          "it": "Una bonifica del VI secolo seguì una fase di allagamento. Il riquadro localizza la sequenza archeologica. Estensione e avanzamento della bonifica attorno al 540 restano incerti."
+          "en": "Sixth-century reclamation followed flooding. The sources leave the extent and exposed surface of the fill around 540 uncertain (grade D). The sequence also includes a later building on pillars, possibly a warehouse, and subsequent burials. The marker locates the islet. The water settings show possible terrain classes.",
+          "it": "Una bonifica del VI secolo seguì una fase di allagamento. Restano incerte l’estensione e la superficie in vista delle colmate intorno al 540 (grado D). La sequenza comprende anche un successivo edificio su pilastri, forse un magazzino, e sepolture posteriori. Il simbolo localizza l’isolotto. Gli scenari del livello dell’acqua mostrano possibili condizioni del terreno."
         },
         "grades": {
           "position": "C",
@@ -1699,8 +1724,8 @@
         },
         "sourceIds": [
           "ammiana-excavations",
-          "gelichi-2010",
-          "ammiana-motta",
+          "ammiana-castratium-gelichi",
+          "ammiana-reclamation-summary",
           "ammiana-wikidata"
         ],
         "site": "san-lorenzo-di-ammiana"
