@@ -36,6 +36,7 @@ import { grana1913Frontage } from './grana-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
+import { dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
 
 const words = {
   en: {
@@ -549,6 +550,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const giudeccaFacade = domestic?.variant === 'giudecca' ? giudeccaFacadeEvidence(eraId,
     properties.building_id === fregnanWallId ? properties.facade_id : properties.building_id) : undefined
   const inferredFacade = domestic?.facade
+  const auditedDorsoduro1846 = eraId === '1846' && f.area === 'dorsoduro' && f.ordinaryReview
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
   const sanSimeon = eraId === '1913' && featureId === 'ordinary-building' &&
@@ -595,6 +597,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance = appearanceSection(giudeccaFacade, locale)
   } else if (domestic?.variant === 'rialto') {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale)
+  } else if (auditedDorsoduro1846) {
+    const palette = dorsoduro1846Palette()
+    appearance = appearanceSection(properties.tier === 'wall'
+      ? { ...palette, facade: domestic?.parcelEdges ? inferredFacade : undefined }
+      : { roof: palette.roof }, locale)
   } else if (inferredFacade) {
     const finish = appearanceFor(eraId, properties.building_id, properties)
     const facadeOnly = domestic.variant === 'block' || Boolean(domestic.parcelEdges)
@@ -739,7 +746,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const inferred = attr === 'appearance' && !f.ordinaryReview && !domestic?.parcelEdges
         ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
-      const observedGrade = attr === 'height' && f.id !== balbiId ? properties.height_grade :
+      const observedGrade = attr === 'height' && f.id !== balbiId && !auditedDorsoduro1846 ? properties.height_grade :
         attr === 'roof' && towerNote ? properties.roof_grade : undefined
       const grade = inferred?.grade ?? observedGrade ?? f.attributes[attr].grade
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]

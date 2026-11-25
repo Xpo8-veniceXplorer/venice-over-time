@@ -2,7 +2,9 @@ import castello from '../data/district-work/castello-1913-ordinary-review.json' 
 import dorsoduro from '../data/district-work/dorsoduro-1997-ordinary-review.json' with { type: 'json' }
 import santaCroce from '../data/district-work/santa-croce-1997-ordinary-review.json' with { type: 'json' }
 
-const packets = [castello, dorsoduro, santaCroce]
+import { dorsoduro1846Ordinary } from './dorsoduro-1846-ordinary.js'
+
+const packets = [dorsoduro1846Ordinary, castello, dorsoduro, santaCroce]
 const records = new Map()
 for (const packet of packets) {
   for (const group of Object.values(packet.profiles)) {
@@ -21,6 +23,11 @@ for (const packet of packets) {
 
 export function ordinaryReviewRecord(eraId, id) {
   return records.get(eraId + '/' + id)
+}
+
+export function ordinaryReviewIds(eraId) {
+  return packets.filter(packet => packet.edition === eraId)
+    .flatMap(packet => Object.values(packet.profiles).flatMap(group => group.ids))
 }
 
 export function ordinaryReviewSource(eraId, id, area) {

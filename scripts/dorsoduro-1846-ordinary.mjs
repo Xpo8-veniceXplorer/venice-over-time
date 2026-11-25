@@ -1,0 +1,40 @@
+// Replay with node scripts/dorsoduro-1846-ordinary.mjs > public/reviews/ordinary/dorsoduro-1846.json
+import { readFileSync } from 'node:fs'
+import process from 'node:process'
+import { URL } from 'node:url'
+import { evidenceEditionIds, evidenceSources } from '../src/city-evidence.js'
+import { domesticParcelFacade } from '../src/domestic-facades.js'
+import { dorsoduro1846Ordinary, dorsoduro1846Palette } from '../src/dorsoduro-1846-ordinary.js'
+import { periodAppearanceSources } from '../src/period-materials.js'
+
+const { area, edition, label, note, profiles } = dorsoduro1846Ordinary
+const draws = JSON.parse(readFileSync(new URL('../public/reviews/building-draws.json', import.meta.url)))
+const draw = draws.packets.find(packet => packet.area === area && packet.eraId === edition)
+const membership = new Map(Object.entries(profiles).flatMap(([profile, { ids }]) => ids.map(id => [id, profile])))
+if (membership.size !== draw.ordinary.length || draw.ordinary.some(([id]) => !membership.has(id))) {
+  throw new Error('Dorsoduro 1846 evidence membership differs from the frozen ordinary draw')
+}
+
+const editionIndex = evidenceEditionIds.indexOf(edition)
+const records = Object.fromEntries(draw.ordinary.map(([id]) => {
+  const profile = membership.get(id)
+  const parcel = profile === 'block' && domesticParcelFacade(editionIndex, id)
+  return [id, { profile, ...(parcel || {}) }]
+}))
+const contextualPalette = dorsoduro1846Palette()
+const sourceIds = new Set([
+  ...Object.values(profiles).flatMap(({ attributes }) => Object.values(attributes).flatMap(row => row.sourceIds)),
+  ...Object.values(contextualPalette).flatMap(row => row.sourceIds),
+  ...Object.values(records).flatMap(record => record.facade?.sourceIds ?? []),
+])
+const sources = Object.fromEntries([...sourceIds].map(id => {
+  const { title, url, rights } = evidenceSources[id] ?? periodAppearanceSources[id]
+  return [id, { title, url, rights }]
+}))
+const report = {
+  area, edition, label, note,
+  run: draws.run, inventoryComplete: draws.inventoryComplete, population: draw.population,
+  profiles: Object.fromEntries(Object.entries(profiles).map(([id, { attributes }]) => [id, attributes])),
+  records, contextualPalette, sources,
+}
+process.stdout.write(JSON.stringify(report, null, 2) + '\n')

@@ -1,0 +1,419 @@
+{
+  "area": "dorsoduro",
+  "edition": "1846",
+  "label": {
+    "en": "Ordinary building",
+    "it": "Edificio ordinario"
+  },
+  "note": {
+    "en": "Dorsoduro’s working-model sample compares modern outlines with the 1808 cadastre. The Austrian lot comparisons and individual building measurements for 1846 remain open.",
+    "it": "Il campione del modello di Dorsoduro confronta le sagome moderne con il catasto del 1808. Restano da verificare la corrispondenza con i mappali austriaci e le misure dei singoli edifici nel 1846."
+  },
+  "run": "source-verification-8058ed684a30-1",
+  "inventoryComplete": false,
+  "population": 584,
+  "profiles": {
+    "block": {
+      "position": {
+        "grade": "C",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "Most of this modern outline overlaps mapped built area in 1808. This supports an approximate position at block scale.",
+          "it": "Gran parte di questa sagoma moderna coincide con aree edificate cartografate nel 1808. Il confronto indica una posizione approssimativa a scala d’isolato."
+        }
+      },
+      "footprint": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "The wall follows a modern model outline. Overlap with the 1808 cadastre leaves the individual 1846 wall lines unresolved.",
+          "it": "Il muro segue una sagoma moderna del modello. La sovrapposizione con il catasto del 1808 lascia incerto il perimetro del singolo edificio nel 1846."
+        }
+      },
+      "height": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The modeled wall height is schematic. The individual eaves height in 1846 remains unverified.",
+          "it": "L’altezza del muro nel modello è schematica. La quota di gronda del singolo edificio nel 1846 resta da verificare."
+        }
+      },
+      "roof": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The model generates the roof from the proxy outline. The individual roof form, height, ridge and covering in 1846 remain unverified.",
+          "it": "Il modello genera il tetto dalla sagoma indicativa. Forma, altezza, colmo e manto della singola copertura nel 1846 restano da verificare."
+        }
+      },
+      "appearance": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The individual finishes, opening positions and storey count in 1846 remain unverified.",
+          "it": "Finiture, posizione delle aperture e numero di piani del singolo edificio nel 1846 restano da verificare."
+        }
+      },
+      "date": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "cadastre-austrian"
+        ],
+        "note": {
+          "en": "The model displays this proxy in 1846. The individual building’s date and continuity from the 1808 parcel remain unresolved.",
+          "it": "Il modello mostra questa sagoma indicativa nel 1846. Restano da verificare la data del singolo edificio e la continuità con la particella del 1808."
+        }
+      }
+    },
+    "disputed": {
+      "position": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "Little or none of this modern outline overlaps mapped built area in 1808. Its position and any intervening changes need verification against the Austrian parcels.",
+          "it": "Questa sagoma moderna coincide in misura ridotta o nulla con aree edificate cartografate nel 1808. Restano da verificare sui mappali austriaci la posizione e le eventuali trasformazioni intercorse."
+        }
+      },
+      "footprint": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "today"
+        ],
+        "note": {
+          "en": "The wall follows a modern model outline. Overlap with the 1808 cadastre leaves the individual 1846 wall lines unresolved.",
+          "it": "Il muro segue una sagoma moderna del modello. La sovrapposizione con il catasto del 1808 lascia incerto il perimetro del singolo edificio nel 1846."
+        }
+      },
+      "height": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The modeled wall height is schematic. The individual eaves height in 1846 remains unverified.",
+          "it": "L’altezza del muro nel modello è schematica. La quota di gronda del singolo edificio nel 1846 resta da verificare."
+        }
+      },
+      "roof": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The model generates the roof from the proxy outline. The individual roof form, height, ridge and covering in 1846 remain unverified.",
+          "it": "Il modello genera il tetto dalla sagoma indicativa. Forma, altezza, colmo e manto della singola copertura nel 1846 restano da verificare."
+        }
+      },
+      "appearance": {
+        "grade": "D",
+        "sourceIds": [],
+        "note": {
+          "en": "The individual finishes, opening positions and storey count in 1846 remain unverified.",
+          "it": "Finiture, posizione delle aperture e numero di piani del singolo edificio nel 1846 restano da verificare."
+        }
+      },
+      "date": {
+        "grade": "D",
+        "sourceIds": [
+          "cadastre-1808",
+          "cadastre-austrian"
+        ],
+        "note": {
+          "en": "The model displays this proxy in 1846. The individual building’s date and continuity from the 1808 parcel remain unresolved.",
+          "it": "Il modello mostra questa sagoma indicativa nel 1846. Restano da verificare la data del singolo edificio e la continuità con la particella del 1808."
+        }
+      }
+    }
+  },
+  "records": {
+    "osm-19269850-1b12e2e3818d1058": {
+      "profile": "block"
+    },
+    "osm-918676790-eab8851370d77912": {
+      "profile": "disputed"
+    },
+    "osm-19269730-8e83b8d237f599bc": {
+      "profile": "block"
+    },
+    "osm-18047380-28753c206372b354": {
+      "profile": "block"
+    },
+    "osm-18047380-908f3e9ca01f1eef": {
+      "profile": "block",
+      "facade": {
+        "value": "nineteenth-century-domestic-frontage",
+        "grade": "C",
+        "sourceIds": [
+          "domestic-1808-sommarioni",
+          "domestic-1846-plan",
+          "domestic-morse",
+          "period-appearance-plan"
+        ],
+        "note": {
+          "en": "The 1808 Sommarioni records housing at parcel reference 11920. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.",
+          "it": "I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento 11920. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data."
+        }
+      },
+      "parcelEdges": [
+        [
+          60,
+          "11920",
+          143409276,
+          96102280,
+          143409340,
+          96102176
+        ],
+        [
+          60,
+          "11920",
+          143409276,
+          96102280,
+          143409408,
+          96102312
+        ]
+      ]
+    },
+    "osm-19269730-7b38c7875cbfa81e": {
+      "profile": "block"
+    },
+    "osm-19269730-10cd76621cb32eca": {
+      "profile": "block"
+    },
+    "osm-20804300-8dabc2798fe59aa9": {
+      "profile": "block"
+    },
+    "osm-1388413090-8089bb8fb4fe4e99": {
+      "profile": "disputed"
+    },
+    "osm-19269730-f79c2941a3fbb3e6": {
+      "profile": "block",
+      "facade": {
+        "value": "nineteenth-century-domestic-frontage",
+        "grade": "C",
+        "sourceIds": [
+          "domestic-1808-sommarioni",
+          "domestic-1846-plan",
+          "domestic-morse",
+          "period-appearance-plan"
+        ],
+        "note": {
+          "en": "The 1808 Sommarioni records housing at parcel reference 14822. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.",
+          "it": "I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento 14822. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data."
+        }
+      },
+      "parcelEdges": [
+        [
+          60,
+          "14822",
+          143411112,
+          96108712,
+          143411136,
+          96108644
+        ]
+      ]
+    },
+    "osm-18047380-bc349a8121f669c7": {
+      "profile": "block"
+    },
+    "osm-19269730-a8a3e1ec5a5c7093": {
+      "profile": "block"
+    },
+    "osm-19269730-8ec069ed9a82285c": {
+      "profile": "disputed"
+    },
+    "osm-19269730-9414ed4270bcb886": {
+      "profile": "block"
+    },
+    "osm-18047380-5de24e257b730fcc": {
+      "profile": "disputed"
+    },
+    "osm-1388438570-08f92d28b0e6a782": {
+      "profile": "block"
+    },
+    "osm-18047380-0d31956532b3c7d0": {
+      "profile": "disputed"
+    },
+    "osm-18047380-26f328262777d808": {
+      "profile": "block"
+    },
+    "osm-20901570-ccdcce7d0c35b5a6": {
+      "profile": "block",
+      "facade": {
+        "value": "nineteenth-century-domestic-frontage",
+        "grade": "C",
+        "sourceIds": [
+          "domestic-1808-sommarioni",
+          "domestic-1846-plan",
+          "domestic-morse",
+          "period-appearance-plan"
+        ],
+        "note": {
+          "en": "The 1808 Sommarioni records housing at parcel reference 12813. Its boundary aligns with an exterior edge of the atlas wall. Housing continuity to this edition is inferred. The model places illustrative windows along the matched edge. Window positions, storey count, height and finishes at this date remain unverified.",
+          "it": "I Sommarioni del 1808 registrano l’uso abitativo alla particella di riferimento 12813. Il confine corrisponde a un tratto esterno del muro dell’atlante. La continuità dell’uso abitativo fino alla data rappresentata è ipotizzata. Il modello dispone finestre indicative lungo il tratto corrispondente. Restano da verificare la posizione delle aperture, il numero di piani, l’altezza e le finiture a questa data."
+        }
+      },
+      "parcelEdges": [
+        [
+          60,
+          "12813",
+          143406408,
+          96101831,
+          143406424,
+          96101712
+        ]
+      ]
+    },
+    "osm-18047380-30acb77f76b7abb8": {
+      "profile": "block"
+    },
+    "osm-19269730-9c133a0475c22f24": {
+      "profile": "block"
+    },
+    "osm-19269730-08b2ddeefc0e4c0b": {
+      "profile": "block"
+    },
+    "osm-18047380-7251f71583b6facb": {
+      "profile": "block"
+    },
+    "osm-8180401322-029202a202400220": {
+      "profile": "block"
+    },
+    "osm-18047380-12a868aea2e4a0d3": {
+      "profile": "block"
+    },
+    "osm-19269730-e725445c697125f8": {
+      "profile": "block"
+    },
+    "osm-20804400-a310e352b4b4e62b": {
+      "profile": "block"
+    },
+    "osm-19269850-2ae5f2658f045afe": {
+      "profile": "disputed"
+    },
+    "osm-19269730-723f4768be2c176d": {
+      "profile": "block"
+    },
+    "osm-19269730-7ca39d83c8e41c46": {
+      "profile": "block"
+    }
+  },
+  "contextualPalette": {
+    "wall": {
+      "value": "lime-plaster",
+      "grade": "C",
+      "sourceIds": [
+        "doglioni-finishes"
+      ],
+      "note": {
+        "en": "Illustrative edition palette. The material of this building remains unverified.",
+        "it": "Tavolozza indicativa dell’edizione. Il materiale del singolo edificio resta da verificare."
+      }
+    },
+    "trim": {
+      "value": "istrian-stone",
+      "grade": "C",
+      "sourceIds": [
+        "lazzarini-istrian-stone"
+      ],
+      "note": {
+        "en": "Illustrative edition palette. The material of this building remains unverified.",
+        "it": "Tavolozza indicativa dell’edizione. Il materiale del singolo edificio resta da verificare."
+      }
+    },
+    "roof": {
+      "value": "clay-roof-tile",
+      "grade": "C",
+      "sourceIds": [
+        "period-appearance-plan"
+      ],
+      "note": {
+        "en": "Clay tiles illustrate the period palette. The covering of this individual roof in 1846 remains unverified.",
+        "it": "I coppi in cotto illustrano la tavolozza dell’epoca. Il manto della singola copertura nel 1846 resta da verificare."
+      }
+    }
+  },
+  "sources": {
+    "cadastre-1808": {
+      "title": {
+        "en": "Catasto napoleonico",
+        "it": "Catasto napoleonico"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": {
+        "en": "EPFL vectors CC BY 4.0",
+        "it": "Vettori EPFL CC BY 4.0"
+      }
+    },
+    "today": {
+      "title": {
+        "en": "OpenStreetMap / OpenFreeMap",
+        "it": "OpenStreetMap / OpenFreeMap"
+      },
+      "url": "https://www.openstreetmap.org/copyright",
+      "rights": {
+        "en": "ODbL 1.0",
+        "it": "ODbL 1.0"
+      }
+    },
+    "cadastre-austrian": {
+      "title": {
+        "en": "Mappe del catasto austriaco",
+        "it": "Mappe del catasto austriaco"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache",
+      "rights": {
+        "en": "Reference citation only. Reproduction rights unconfirmed.",
+        "it": "Solo citazione bibliografica. Diritti di riproduzione da verificare."
+      }
+    },
+    "doglioni-finishes": {
+      "title": {
+        "en": "Doglioni, Scappin, Squassina and Trovò, Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia (2017)",
+        "it": "Doglioni, Scappin, Squassina e Trovò, Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia (2017)"
+      },
+      "url": "https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/"
+    },
+    "lazzarini-istrian-stone": {
+      "title": {
+        "en": "Lazzarini, Istrian stone and its use in Venice",
+        "it": "Lazzarini, La pietra d’Istria e il suo uso a Venezia"
+      },
+      "url": "https://air.iuav.it/handle/11578/483"
+    },
+    "period-appearance-plan": {
+      "title": {
+        "en": "Venice atlas period-appearance research note",
+        "it": "Nota dell’atlante sull’aspetto storico di Venezia"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/bbed366/docs/period-appearance.md"
+    },
+    "domestic-1808-sommarioni": {
+      "title": {
+        "en": "1808 Venetian land register, Sommarioni and linked parcel geometry (EPFL, CC BY 4.0)",
+        "it": "Catasto veneziano del 1808, Sommarioni e geometrie particellari collegate (EPFL, CC BY 4.0)"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169"
+    },
+    "domestic-1846-plan": {
+      "title": {
+        "en": "City plan revised to 1846",
+        "it": "Pianta della città aggiornata al 1846"
+      },
+      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
+    },
+    "domestic-morse": {
+      "title": {
+        "en": "Margaret Anne Morse, Venetian rental houses, p. 48 and fig. 12",
+        "it": "Margaret Anne Morse, case veneziane in affitto, p. 48 e fig. 12"
+      },
+      "url": "https://hdl.handle.net/1903/4127"
+    }
+  }
+}

@@ -150,6 +150,18 @@ function parcel2091Facade(edition) {
   }
 }
 
+/** @param {number} edition @param {string} id */
+export function domesticParcelFacade(edition, id) {
+  const edges = Object.hasOwn(domesticPeriodEdges, id)
+    ? domesticPeriodEdges[id].filter(([mask]) => mask & (1 << edition))
+    : undefined
+  if (!edges?.length) return
+  // The sole registered edge of parcel 2091 fronts a documented narrow lane.
+  if (id === parcel2091WallId && edges.length === 1)
+    return { facade: parcel2091Facade(edition), parcelEdges: edges, narrowLaneEdge: edges[0] }
+  return { facade: parcelFacade(edition, edges), parcelEdges: edges }
+}
+
 /**
  * Use the same dated wall identity for the normal draw and its evidence card.
  * @param {string} eraId
@@ -171,19 +183,12 @@ export function domesticFacadeFor(eraId, properties) {
   if (!evidence && eraId === 'c1863' && height >= 5.5 && id === cannaregioHouse.id) return { variant: 'historic', canalHouse: cannaregioHouse }
   if (edition >= 2 && edition <= 6) {
     if (edition <= 5 && reservedFrontages.has(id)) return
-    const edges = Object.hasOwn(domesticPeriodEdges, id)
-      ? domesticPeriodEdges[id].filter(([mask]) => mask & (1 << edition))
-      : undefined
-    // Castello's audit grades the whole proxy. A localized edge can add an
-    // inference where the audit already corroborates the block location.
+    // The audit grades the whole proxy. A localized edge can add a
+    // comparison where the audit corroborates the block position.
     const blockLocated = evidence?.ordinaryReview && evidence.attributes.position.grade === 'C' &&
       evidence.attributes.appearance.grade === 'D'
-    if (edges?.length && (!evidence || blockLocated)) {
-      // The sole registered edge of parcel 2091 fronts a documented narrow lane.
-      if (id === parcel2091WallId && edges.length === 1)
-        return { variant: 'historic', facade: parcel2091Facade(edition), parcelEdges: edges, narrowLaneEdge: edges[0] }
-      return { variant: 'historic', facade: parcelFacade(edition, edges), parcelEdges: edges }
-    }
+    const parcel = (!evidence || blockLocated) && domesticParcelFacade(edition, id)
+    if (parcel) return { variant: 'historic', ...parcel }
   }
   if (height < 5.5 || evidence) return
   if (edition < 2 && !Object.hasOwn(properties, 'ordinary_review') && !isRialtoFacadeWall(properties, edition)) {
