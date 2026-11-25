@@ -16,7 +16,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 // Endpoints are ordered global grid coordinates at z16 and extent 4096.
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse,
- *   parcelEdges?: ParcelEdge[], pairedWindows?: import('./early-domestic-facades.js').GridEdge}} DomesticFacade */
+ *   parcelEdges?: ParcelEdge[], pairedWindows?: import('./early-domestic-facades.js').GridEdge, laneFrontage?: import('./early-domestic-facades.js').LaneFrontage}} DomesticFacade */
 
 export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']

@@ -947,3 +947,34 @@ test('a matched edge on an unaudited wall retains the whole-wall grade and omits
     assert.ok(materials.includes('2050'))
   }
 })
+
+test('the San Luca lane has one dated, stone-trimmed strip on the shipped wall edge', () => {
+  const features = buildingTile({ x: 35013, y: 23462, z: 16 })
+  const map = mapWith(features, 18)
+  map.bounds = new LngLatBounds([12.3353, 45.4361], [12.3358, 45.43655])
+  const extent = 4096 * 2 ** 16
+  const tilePoint = (x, y) => new MercatorCoordinate((35013 * 4096 + x) / extent, (23462 * 4096 + y) / extent)
+  const expected = [tilePoint(2544, 748), tilePoint(2564, 780)].flatMap(({ x, y }) =>
+    [(x - origin.x) / scale, (origin.y - y) / scale, 0])
+
+  for (const [era, layout] of [['1500', 5], ['c1729', 6], ['1846', undefined]]) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
+    const lane = scene.children.flatMap(({ geometry }) => {
+      const { facadeLayout, facadeTrim, position } = geometry.attributes
+      return Array.from({ length: facadeLayout.count / 4 }, (_, i) => i * 4)
+        .filter(i => facadeLayout.getW(i) >= 5)
+        .map(i => ({ layout: facadeLayout.getW(i), trim: facadeTrim.getX(i),
+          base: Array.from(position.array.slice(i * 3, i * 3 + 6)) }))
+    })
+    if (layout) {
+      assert.equal(lane.length, 1)
+      assert.equal(lane[0].layout, layout)
+      assert.equal(lane[0].trim, 1)
+      assert.ok(lane[0].base.every((value, i) => Math.abs(value - expected[i]) < 0.0001))
+    } else {
+      assert.deepEqual(lane, [])
+    }
+    dispose()
+  }
+})

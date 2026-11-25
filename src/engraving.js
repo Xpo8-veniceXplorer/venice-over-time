@@ -10,6 +10,7 @@ import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
+import { hasSanLucaFrontage, sanLucaFrontage } from './san-luca-frontage.js'
 
 const todayFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
@@ -213,6 +214,14 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return features
   }
 
+  function pickDomesticFrontage(point, canvas, wall, id, faceField, roof) {
+    const hit = pick(point, canvas, part => part.geometry?.userData[faceField] !== undefined)
+    if (!(hit?.object instanceof THREE.Mesh) || (roof && roof.distance < hit.distance)) return
+    const firstFace = hit.object.geometry.userData[faceField]
+    if (hit.faceIndex < firstFace || hit.faceIndex > firstFace + 1) return
+    return { ...wall.properties, facade_id: id }
+  }
+
   function pickTodayFacade(point, map) {
     if (eraId !== 'today' || gradeFor) return
     const hit = pick(point, map.getCanvas(), part => todayFacadeWalls.has(part.userData.facadeId))
@@ -328,16 +337,20 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     },
     pickOrdinarySurface(point, canvas, features, map) {
       if (gradeFor) return
-      if (eraId === santaCroceFrontage.edition) {
-        const [wall] = features
-        if (wall?.layer.id !== 'city-buildings' || wall.properties.building_id !== santaCroceFrontage.wallId) return
-        const hit = pick(point, canvas, part => part.geometry?.userData.pairedWindowFace !== undefined)
-        if (!(hit?.object instanceof THREE.Mesh)) return
-        const firstFace = hit.object.geometry.userData.pairedWindowFace
-        if (hit.faceIndex < firstFace || hit.faceIndex > firstFace + 1) return
+      const [wall] = features
+      if (wall?.layer.id === 'city-buildings' && wall.properties.building_id === sanLucaFrontage.wallId &&
+          hasSanLucaFrontage(eraId)) {
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
-        if (roof && roof.distance < hit.distance) return
-        return { ...wall.properties, facade_id: santaCroceFrontage.id }
+        if (roof && !extrusionBeforeMesh(wall, roof, localToMercator)) {
+          const owner = wallUnderRoof(roof, map)
+          if (owner) return { building_id: owner.properties.building_id, tier: 'roof' }
+        }
+        return pickDomesticFrontage(point, canvas, wall, sanLucaFrontage.id, 'laneFrontageFace', roof)
+      }
+      if (eraId === santaCroceFrontage.edition) {
+        if (wall?.layer.id !== 'city-buildings' || wall.properties.building_id !== santaCroceFrontage.wallId) return
+        const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
+        return pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
       }
       if (!['1500', 'c1863', '1913', '1997'].includes(eraId)) return
       const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>

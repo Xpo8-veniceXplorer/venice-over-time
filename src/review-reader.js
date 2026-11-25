@@ -32,6 +32,8 @@ import { releasePath } from './release-path.js'
 import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
+import { earlyDomesticFacade } from './early-domestic-facades.js'
+import { sanLucaFrontage } from './san-luca-frontage.js'
 
 const words = {
   en: {
@@ -562,6 +564,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     } } }, locale, ['roof'])
   } else if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
+  } else if (domestic?.laneFrontage && properties.facade_id !== sanLucaFrontage.id) {
+    appearance = appearanceSection(earlyDomesticFacade(eraId, sanLucaFrontage.wallId, false).appearance, locale)
   } else if (domestic?.appearance) {
     const selected = eraId === santaCroceFrontage.edition && properties.building_id === santaCroceFrontage.wallId &&
       properties.facade_id === santaCroceFrontage.id
@@ -616,6 +620,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields, f.id === 'ponte-dell-accademia')
+  }
+  if (featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) && properties.building_id === sanLucaFrontage.wallId) {
+    const roof = earlyDomesticFacade(eraId, sanLucaFrontage.wallId)?.appearance.roof
+    if (roof) appearance = appearanceSection({ roof }, locale)
   }
   if (eraId === 'c1863' && featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
       (properties.building_id === calleOrbiWallId || properties.schematicRoof)) {
