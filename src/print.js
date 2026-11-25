@@ -2,6 +2,7 @@ import OpenSeadragon from 'openseadragon'
 import woodcutControls from '../data/woodcut-controls.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
 import { releasePath } from './release-path.js'
+import { icon } from './template.js'
 import './print.css'
 
 // Fractions of the uncropped Cleveland impression.
@@ -32,15 +33,15 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const root = document.createElement('section')
   root.className = 'woodcut'
   root.innerHTML = `
-    <img class="woodcut-overview" src="${releasePath('/prints/1500-v1/9/0_0.webp')}" alt="${t.alt}">
+    <div class="woodcut-window"><img class="woodcut-overview" src="${releasePath('/prints/1500-v1/9/0_0.webp')}" alt="${t.alt}"></div>
     <div class="woodcut-plane"></div>
     <div class="woodcut-tools">
-      <button type="button" disabled data-zoom="1.6" aria-label="${t.zoomIn}">+</button>
-      <button type="button" disabled data-zoom="0.625" aria-label="${t.zoomOut}">−</button>
-      <button type="button" disabled data-fit>${t.fit}</button>
+      <button type="button" disabled data-zoom="1.6" aria-label="${t.zoomIn}" title="${t.zoomIn}">${icon('plus')}</button>
+      <button type="button" disabled data-zoom="0.625" aria-label="${t.zoomOut}" title="${t.zoomOut}">${icon('minus')}</button>
+      <button type="button" disabled data-fit>${icon('fit')}<span>${t.fit}</span></button>
     </div>
     <details class="woodcut-locator">
-      <summary>${t.locator}</summary>
+      <summary>${icon('near')}<span>${t.locator}</span></summary>
       <div class="woodcut-map"></div>
       <a class="woodcut-place" target="_blank" rel="noreferrer"></a>
       <small class="woodcut-map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></small>
@@ -50,6 +51,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   container.replaceChildren(root)
 
   const plane = /** @type {HTMLDivElement} */ (root.querySelector('.woodcut-plane'))
+  const frame = root.querySelector('.woodcut-window')
   const note = root.querySelector('p')
   const buttons = root.querySelector('.woodcut-tools').querySelectorAll('button')
   const locator = root.querySelector('details')
@@ -63,11 +65,21 @@ export function mountPrint(container, {place, locale, onSelect}) {
   let loadingLocator = false
   let printFailed = false
   const overlays = []
+  // The print fills the stage under the floating cards. Its whole-print view
+  // fits the open window between them, which print.css lays out.
+  function margins() {
+    const outer = root.getBoundingClientRect()
+    const inner = frame.getBoundingClientRect()
+    return {
+      left: inner.left - outer.left, top: inner.top - outer.top,
+      right: outer.right - inner.right, bottom: outer.bottom - inner.bottom,
+    }
+  }
   const viewer = OpenSeadragon({
     element: plane, drawer: 'canvas', showNavigationControl: false,
     keyboardNavEnabled: true, constrainDuringPan: true, visibilityRatio: 0.7,
-    animationTime: reduced ? 0 : 0.35, blendTime: reduced ? 0 : 0.1,
-    minZoomImageRatio: 0.9, maxZoomPixelRatio: 2,
+    animationTime: reduced ? 0 : 0.6, springStiffness: 7.5, blendTime: reduced ? 0 : 0.25,
+    minZoomImageRatio: 0.9, maxZoomPixelRatio: 2, viewportMargins: margins(),
     tileSources: {
       width: 8192, height: 3943, tileSize: 1024, tileOverlap: 0, minLevel: 9, maxLevel: 13,
       getTileUrl: (z, x, y) => releasePath(`/prints/1500-v1/${z}/${x}_${y}.webp`),
@@ -96,15 +108,15 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   }
 
-  function focus() {
+  function focus(immediately = true) {
     const target = lookup()
     if (target) {
       const zoom = Math.min(viewer.viewport.getMaxZoom(), Math.max(4, viewer.viewport.getHomeZoom() * 4))
-      viewer.viewport.zoomTo(zoom, null, true)
-      viewer.viewport.panTo(target.location, true)
-      viewer.viewport.applyConstraints(true)
+      viewer.viewport.zoomTo(zoom, null, immediately)
+      viewer.viewport.panTo(target.location, immediately)
+      viewer.viewport.applyConstraints(immediately)
     } else {
-      viewer.viewport.goHome(true)
+      viewer.viewport.goHome(immediately)
     }
     positionPins()
   }
@@ -112,13 +124,19 @@ export function mountPrint(container, {place, locale, onSelect}) {
   viewer.addOnceHandler('open', () => {
     for (const button of buttons) button.disabled = false
     const image = viewer.world.getItemAt(0)
+    const sheet = document.createElement('div')
+    sheet.className = 'woodcut-sheet'
+    viewer.addOverlay({element: sheet, location: image.getBounds()})
     for (const point of points) {
       const button = document.createElement('button')
+      const label = document.createElement('span')
       button.type = 'button'
       button.className = 'woodcut-pin'
       button.dataset.printPlace = point.id
       button.setAttribute('aria-label', point.name)
-      button.textContent = point.name
+      label.className = 'woodcut-pin-name'
+      label.textContent = point.name
+      button.append(label)
       button.addEventListener('click', event => {
         // Pointer activation is handled by the canvas; keyboard/assistive clicks have detail 0.
         if (event.detail === 0) onSelect(point.id)
@@ -137,7 +155,10 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   })
   viewer.addHandler('animation', positionPins)
-  viewer.addHandler('resize', positionPins)
+  viewer.addHandler('resize', () => {
+    viewer.viewport.setMargins(margins())
+    positionPins()
+  })
   viewer.addOnceHandler('tile-drawn', () => { root.querySelector('img').hidden = true })
   viewer.addHandler('tile-load-failed', () => { printFailed = true; report() })
   for (const button of buttons) {
@@ -181,7 +202,8 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   }
   locator.addEventListener('toggle', showLocator)
-  locator.open = root.clientHeight >= 390
+  // Phones keep the print clear; the locator opens on request.
+  locator.open = root.clientHeight >= 390 && root.clientWidth >= 600
   updateLocator()
   report()
 
@@ -191,7 +213,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
       selected = next
       updateLocator()
       report()
-      if (overlays.length) focus()
+      if (overlays.length) focus(reduced)
     },
     destroy() {
       disposed = true

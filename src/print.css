@@ -1,50 +1,160 @@
+/* The woodcut lies on a warm mount board that fills the stage. Its whole-print
+   view sits in the window between the floating cards. */
 .woodcut {
+  --ink: #2b2620;
+  --mount: #e9e2d3;
+  --chrome: #fffdf8;
+  --hairline: #d9cfbd;
+  --window-top: 70px; --window-right: 14px; --window-bottom: 48px; --window-left: 14px;
   position: relative; width: 100%; height: 100%; isolation: isolate; overflow: hidden;
-  background: #e8dabc; color: #202f2c; container-type: size;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 46%, #f3eee3 0%, #ece5d7 55%, #e1d8c6 100%),
+    var(--mount);
+  color: var(--ink); container-type: size;
 }
-.woodcut-overview, .woodcut-plane { position: absolute; inset: 0; width: 100%; height: 100%; }
-.woodcut-overview { object-fit: contain; }
+@media (min-width: 761px) {
+  .pictorial #print { left: 0; right: 0; }
+  .woodcut {
+    --window-top: 74px; --window-bottom: 58px;
+    --window-left: calc(var(--left) + 50px); --window-right: calc(var(--right) + 50px);
+  }
+}
+.woodcut-window {
+  position: absolute; pointer-events: none;
+  inset: var(--window-top) var(--window-right) var(--window-bottom) var(--window-left);
+}
+.woodcut-plane { position: absolute; inset: 0; }
+.woodcut-overview {
+  width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 18px 26px #3b2f2040);
+}
 .woodcut-plane .openseadragon-canvas:focus-visible { outline: 3px solid #08777a; outline-offset: -4px; }
+
+/* A sheet laid on the mount: a hairline edge and a long, soft shadow. */
+.woodcut-sheet {
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #4a3c2a30, 0 2px 3px #4a3c2a24, 0 22px 48px -14px #4a3c2a70;
+}
+
 .woodcut-tools, .woodcut-locator, .woodcut-credit, .woodcut-note {
-  position: absolute; background: #fffaf3; border: 1px solid #d8cbb0;
-  border-radius: 14px; box-shadow: 0 3px 14px #37302227; color: #332d24;
+  position: absolute; z-index: 1; background: var(--chrome); color: #2f3a37;
+  box-shadow: 0 5px 24px #2a261f22, 0 1px 4px #2a261f1c;
 }
-.woodcut-tools { display: flex; inset-block-start: 12px; inset-inline-end: 12px; overflow: hidden; }
+.woodcut-tools {
+  display: flex; inset-block-start: 14px; inset-inline-end: 14px; overflow: hidden;
+  border-radius: 18px;
+}
+@media (min-width: 761px) {
+  .woodcut-tools { inset-block-start: 16px; inset-inline-end: calc(var(--right) + 29px); }
+}
 .woodcut-tools button {
-  appearance: none; background: transparent; border: 0; border-radius: 0;
-  padding: 0 10px; min-height: 40px; min-width: 40px; color: inherit; font: inherit;
-  font-size: 13px; font-weight: 700; cursor: pointer;
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: transparent; border: 0; border-radius: 0;
+  padding: 0 12px; min-height: 40px; min-width: 42px; color: #095b5e; font: inherit;
+  font-size: 12.5px; font-weight: 750; letter-spacing: -0.01em; cursor: pointer;
 }
-.woodcut-tools button + button { border-inline-start: 1px solid #d8cbb0; }
-.woodcut-tools [data-zoom] { font-size: 21px; }
+.woodcut-tools button + button { border-inline-start: 1px solid #ece5d8; }
+.woodcut-tools button:hover:not(:disabled) { background: #f3efe6; }
+.woodcut-tools button:disabled { color: #8fa3a2; }
+.woodcut-tools .icon { width: 17px; height: 17px; }
+.woodcut-tools [data-fit] { padding-inline: 12px 15px; }
 .woodcut-tools button:focus-visible { outline-offset: -3px; }
+
+/* Pins mark the controls registered on the woodcut. */
 .woodcut-plane .woodcut-pin {
-  display: grid; place-content: center; width: 40px; height: 40px; padding: 0;
-  border: 0; border-radius: 50%; background: transparent; color: transparent; font-size: 0; cursor: pointer;
+  position: relative; display: grid; place-content: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: #1d2a2c; cursor: pointer;
 }
 .woodcut-plane .woodcut-pin::before, .woodcut-map-pin {
-  content: ''; display: block; width: 15px; height: 15px; border-radius: 50%;
-  background: #0c7578; border: 3px solid white; box-shadow: 0 1px 4px #1c303778;
+  content: ''; display: block; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%;
+  background: #0e7478; border: 2.5px solid #fffdf8;
+  box-shadow: 0 0 0 1px #1c303733, 0 2px 6px #1c303766;
+  transition: transform 160ms ease-out;
 }
+.woodcut-plane .woodcut-pin:hover::before { transform: scale(1.18); }
 .woodcut-plane .woodcut-pin[aria-pressed="true"]::before {
-  background: #af4829; width: 22px; height: 22px; box-shadow: 0 0 0 4px #b64d3461, 0 1px 4px #503a2e88;
+  width: 22px; height: 22px; background: #a84a30; border-width: 3px;
+  box-shadow: 0 0 0 7px #a84a3033, 0 0 0 1px #50281a40, 0 3px 8px #503a2e80;
 }
-.woodcut-locator { inset-block-end: 42px; inset-inline-start: 12px; width: min(205px, 56%); overflow: hidden; }
+.woodcut-pin-name {
+  position: absolute; inset-block-start: calc(100% - 4px); inset-inline-start: 50%; transform: translateX(-50%);
+  padding: 5px 11px; border-radius: 20px; background: #fff; white-space: nowrap;
+  box-shadow: 0 5px 24px #18383b22, 0 1px 4px #18383b1c;
+  font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
+  opacity: 0; pointer-events: none; transition: opacity 160ms ease-out;
+}
+.woodcut-plane .woodcut-pin[aria-pressed="true"] { z-index: 2; }
+.woodcut-plane .woodcut-pin:is(:hover, :focus-visible) { z-index: 3; }
+.woodcut-pin[aria-pressed="true"] .woodcut-pin-name,
+.woodcut-pin:hover .woodcut-pin-name,
+.woodcut-pin:focus-visible .woodcut-pin-name { opacity: 1; }
+
+.woodcut-locator {
+  inset-block-end: 46px; inset-inline-start: 14px; width: min(214px, 58%); overflow: hidden;
+  border-radius: 16px;
+}
+@media (min-width: 761px) {
+  .woodcut-locator { inset-block-end: 16px; inset-inline-start: calc(var(--left) + 42px); }
+}
+/* Tall screens leave room under the place list: the locator joins that column. */
+@media (min-width: 761px) and (min-height: 50em) {
+  .woodcut-locator { inset-inline-start: 16px; width: var(--left); }
+}
 .woodcut-locator summary {
-  padding: 10px 12px; color: #175754; font-size: 12px; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; gap: 7px; padding: 10px 13px; list-style: none;
+  color: #095b5e; font-size: 12px; font-weight: 800; cursor: pointer;
 }
+.woodcut-locator summary::-webkit-details-marker { display: none; }
+.woodcut-locator summary::after {
+  content: ''; margin-inline-start: auto; width: 7px; height: 7px;
+  border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: translateY(-2px) rotate(45deg);
+  transition: transform 160ms ease-out;
+}
+.woodcut-locator[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.woodcut-locator .icon { width: 15px; height: 15px; }
 .woodcut-locator summary:focus-visible, .woodcut-place:focus-visible { outline-offset: -3px; }
-.woodcut-map { position: relative; height: clamp(72px, 16cqh, 116px); background: #d1e5df; }
+.woodcut-map {
+  position: relative; height: clamp(76px, 17cqh, 124px); background: #acd2d2;
+  border-block: 1px solid #ece5d8;
+}
 .woodcut-map[data-error]::after {
   content: attr(data-error); position: absolute; inset: 0; display: grid; place-content: center;
   padding: 8px; background: #e6eeea; color: #304947; font-size: 12px; text-align: center;
 }
-.woodcut-map-pin { background: #b1492e; }
-.woodcut-place { display: block; padding: 6px 12px 9px; color: #155d5d; font-size: 12px; font-weight: 700; }
-.woodcut-credit { inset-block-end: 8px; inset-inline-start: 12px; max-width: calc(100% - 24px); padding: 4px 9px; font-size: 10px; font-weight: 650; }
-.woodcut-note { inset-block-start: 58px; inset-inline-end: 12px; margin: 0; padding: 6px 9px; font-size: 12px; }
+.woodcut-map-pin { width: 14px; height: 14px; background: #a84a30; }
+.woodcut-place {
+  display: block; padding: 8px 13px 3px; color: #1d2a2c; font-size: 12.5px; font-weight: 800;
+  letter-spacing: -0.01em; text-decoration: none;
+}
+.woodcut-place::after { content: ' ↗'; color: #0e7478; }
+.woodcut-place:hover { text-decoration: underline; }
+
+.woodcut-credit {
+  inset-block-end: 12px; inset-inline-start: 14px; max-width: calc(100% - 28px);
+  padding: 4px 10px; border-radius: 10px; color: #574630;
+  font-size: 10px; font-weight: 650; letter-spacing: 0.01em; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.woodcut-credit:hover { text-decoration: underline; }
+/* On wider screens the credit hangs under the print like a museum caption. */
+@media (min-width: 761px) {
+  .woodcut-credit {
+    inset-block-end: 18px; inset-inline: var(--window-left) var(--window-right);
+    width: fit-content; max-width: none; margin-inline: auto;
+  }
+}
+.woodcut-note {
+  inset-block-start: 62px; inset-inline-end: 14px; margin: 0; padding: 6px 11px;
+  border-radius: 10px; font-size: 12px; font-weight: 650;
+}
+@media (min-width: 761px) {
+  .woodcut-note { inset-block-start: 66px; inset-inline-end: calc(var(--right) + 29px); }
+}
 
 .woodcut-map-credit {
-  display: block; padding: 0 9px 7px; color: #3b5957; font-size: 10px; line-height: 1.35;
+  display: block; padding: 0 13px 9px; color: #5b6c69; font-size: 9.5px; line-height: 1.4;
 }
 .woodcut-map-credit a { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .woodcut-plane .woodcut-pin::before, .woodcut-pin-name, .woodcut-locator summary::after { transition: none; }
+}
