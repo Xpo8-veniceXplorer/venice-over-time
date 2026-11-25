@@ -6,6 +6,7 @@ import { appearanceFor } from './period-materials.js'
 import { attachOrdinaryFacades } from './ordinary-facades.js'
 import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
+import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachRoofscape } from './roofscape.js'
 
@@ -22,9 +23,11 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor)
       const removeFittings = attachRoofFittings(map, scene, eraId, origin, scale, rialtoRoofFittings)
       const removeCamerlenghi = eraId === '1913' ? attachCamerlenghiFrontage(map, scene, origin, scale) : undefined
+      const removeBarbarigo = attachBarbarigoFrontage(map, scene, eraId, origin, scale)
       const removeParadiso = attachParadisoFrontage(map, scene, eraId, origin, scale)
       return () => {
         removeParadiso?.()
+        removeBarbarigo?.()
         removeCamerlenghi?.()
         removeFittings()
         removeFacades()
