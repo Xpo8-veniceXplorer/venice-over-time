@@ -27,6 +27,7 @@ import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
 import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
+import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 
 const words = {
   en: {
@@ -485,6 +486,15 @@ function paradisoCard(locale) {
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
+  if (eraId === giustinianRecanatiGate.edition && featureId === giustinianRecanatiGate.id) {
+    const { id, wallId, title, depicted, registration, limits, sources } = giustinianRecanatiGate
+    const { grades, sources: sourceHeading } = words[locale]
+    return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(id)} / ${h(wallId)}</p>
+      <p><strong>B · ${h(grades[1])}</strong> · ${h(depicted[locale])}</p>
+      <p><strong>C · ${h(grades[2])}</strong> · ${h(registration[locale])}</p>
+      <p><strong>D · ${locale === 'it' ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits[locale])}</p>
+      <h3>${h(sourceHeading)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
+  }
   if (eraId === sanLorenzo1500.edition && featureId === sanLorenzo1500.id) {
     const { id, title, findings, sources } = sanLorenzo1500
     return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(id)}</p>
