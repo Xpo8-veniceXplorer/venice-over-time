@@ -368,9 +368,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
         return pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
       }
-      const laneRoof = ['1846', 'c1886', '1913', '1997'].includes(eraId) &&
-        features.find(feature => feature.layer.id === 'city-buildings')?.properties.building_id === parcel2091WallId
-      if (!laneRoof && !['1500', 'c1863', '1913', '1997'].includes(eraId)) return
+      const laneEdition = ['1846', 'c1886', '1913', '1997'].includes(eraId)
+      if (!laneEdition && !['1500', 'c1863'].includes(eraId)) return
       const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === dolfin1913.wallId)
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews || (dolfinWall && part.userData.dolfinFrontage))
@@ -381,11 +380,16 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (dolfinWall && hit.object.userData.dolfinFrontage) return { ...dolfinWall.properties, dolfinFrontage: true }
       const review = hit.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
-      if (eraId === 'c1863' || ((eraId === '1500' || laneRoof) && !review)) {
-        // Resolve the owner at the mesh hit. The click ray can meet a different wall behind it.
+      if (eraId === 'c1863' || !review) {
+        // A neighbor can be first along the click ray behind the visible ridge.
         const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
-        return { building_id: owner, tier: 'roof', schematicRoof: true }
+        const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
+        if (eraId === '1500' || eraId === 'c1863' ||
+            (owner && (owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId))) {
+          return { building_id: owner, tier: 'roof', schematicRoof: true }
+        }
       }
+      if (['1846', 'c1886'].includes(eraId) && review?.id !== parcel2091WallId) return
       if (review) {
         return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
       }
