@@ -539,7 +539,7 @@ test('the open Rio di San Leonardo joins the Cannaregio Canal only in the first 
   }
 })
 
-test('Pescheria uses a flat period projection and only introduces the two market volumes in 1913', () => {
+test('the c. 1886 canopy and 1913 Pescheria retain their separate dated geometry', () => {
   const canopyId = 'san-polo-pescaria-iron-canopy-1886'
   const campoId = 'san-polo-pescaria-cleared-campo-1913'
   const loggiaId = 'san-polo-pescaria-wholesale-loggia-1913'
@@ -557,7 +557,7 @@ test('Pescheria uses a flat period projection and only introduces the two market
   )))).layers.buildings
   const records = Array.from({ length: layer.length }, (_, index) => layer.feature(index))
   const market = records.map(record => record.properties)
-    .filter(properties => properties.building_id.startsWith('san-polo-pescaria-'))
+    .filter(properties => properties.building_id.startsWith('san-polo-pescaria-') && properties.first <= 5)
   assert.deepEqual(new Set(market.map(({ building_id }) => building_id)), new Set([loggiaId, stalonId]))
   for (const { tier, height, first, last, building_id, roof_grade } of market) {
     assert.equal(first, 5)

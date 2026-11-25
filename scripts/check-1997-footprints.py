@@ -24,6 +24,9 @@ def main():
     draw = json.loads((collection / 'reviews/building-draws.json').read_text())
     areas = {wall_id: packet['area'] for packet in draw['packets'] if packet['eraId'] == '1997'
              for wall_id, _, _ in packet['ordinary']}
+    market = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
+    stock_market = market['stockId']
+    split_market = market['markets'] if areas.get(stock_market) == market['area'] else {}
     walls = defaultdict(list)
     heights = {}
     command = ['node', str(ROOT / 'scripts/city-audit-tiles.mjs'), '--collection', str(collection)]
@@ -31,7 +34,7 @@ def main():
         for line in decoder.stdout:
             fragment = json.loads(line)
             wall_id = fragment['id']
-            if wall_id not in areas or not fragment['first'] <= 6 <= fragment['last']:
+            if (wall_id not in areas and wall_id not in split_market) or not fragment['first'] <= 6 <= fragment['last']:
                 continue
             core = make_valid(shape(fragment['geometry'])).intersection(box(*fragment['bounds']))
             if core.area > 0:
@@ -40,6 +43,10 @@ def main():
                     raise ValueError(f'Conflicting 1997 wall heights for {wall_id}')
         if decoder.wait() != 0:
             raise ValueError('Could not read the verified collection of wall tiles')
+    if split_market and stock_market not in walls:
+        # The original fixed draw also applies to releases before the split.
+        del areas[stock_market]
+        areas.update(dict.fromkeys(split_market, market['area']))
     if not areas or walls.keys() != areas.keys():
         raise ValueError('The published wall tiles must cover the complete 1997 sample')
 

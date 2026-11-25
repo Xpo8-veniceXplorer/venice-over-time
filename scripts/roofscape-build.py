@@ -158,6 +158,7 @@ def main():
         if props['tier'] != 'wall' or props.get('roofless'):
             continue
         building_id = props.get('building_id')
+        market_roof = props.get('height_source') == 'atlas-market-roof-proxy'
         gable_along = building_id == san_polo_roof and props['first'] == props['last'] == 7
         roof_outline = None
         if 'roof_outline' in item:
@@ -174,6 +175,10 @@ def main():
             else:
                 positions, strokes = roof_mesh(polygon, props['height'], cx, cy,
                                                props.get('gable_across_rise'), roof_outline, gable_along=gable_along)
+            if market_roof:
+                # Keep the principal ridge, ending the stroke at the hip junctions.
+                strokes = [coordinate for i in range(0, len(strokes), 6)
+                           if strokes[i + 2] == strokes[i + 5] for coordinate in strokes[i:i + 6]]
             if not positions:
                 continue
             for variant in props.get('ordinary_variants', [props]):
@@ -188,7 +193,8 @@ def main():
                 faces, ridges, _, references = runs[-1]
                 review = variant.get('ordinary_review')
                 taper_colour = props.get('taper_colour')
-                if review or taper_colour or (first <= 6 <= last and building_id in shelter_ids):
+                if (review or taper_colour or market_roof or
+                        (first <= 6 <= last and building_id in shelter_ids)):
                     reference = [building_id, len(faces), len(positions), len(ridges), len(strokes), review, props['height']]
                     if taper_colour:
                         reference.append(dict(surface_colour=taper_colour, height_source=props['height_source'],

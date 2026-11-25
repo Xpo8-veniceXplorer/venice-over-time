@@ -21,6 +21,7 @@ import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { hasSanLucaFrontage, sanLucaFrontage } from './san-luca-frontage.js'
+import { marketRoof1997 } from './san-polo-market-1997.js'
 
 const registeredFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
@@ -462,7 +463,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
           return { building_id: owner, tier: 'roof', schematicRoof: true }
         }
         const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
-        if (owner && (resolveOrdinaryRoof || owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId)) {
+        if (owner && (resolveOrdinaryRoof || owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId ||
+            marketRoof1997(eraId, frontWall?.properties.building_id))) {
           return { building_id: owner, tier: 'roof', schematicRoof: true }
         }
       }

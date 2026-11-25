@@ -18,6 +18,7 @@ import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
+import { sanPoloMarket1997 } from './san-polo-market-1997.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -344,7 +345,8 @@ async function renderMap() {
           if (layer === 'early-landscape') return openEarlyTerrain(properties.id)
           if (layer === 'district-traces') return showTrace(traceFromHits(properties), opener)
           const recordId = properties.building_id || properties.id
-          if (typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
+          if (['c1886', '1913'].includes(state.era) &&
+              typeof recordId === 'string' && recordId.startsWith('san-polo-pescaria-'))
             return showTrace({ id: recordId, area: 'san-polo' }, opener)
           if (layer === 'city-buildings' && recordId === 'castello-arsenale-corderie-c1886')
             return showTrace({ id: recordId, area: 'castello' }, opener)
@@ -677,12 +679,19 @@ document.addEventListener('click', (event) => {
         const response = await fetch(releasePath('/reviews/building-draws.json'))
         if (!response.ok) throw new Error()
         const { packets } = await response.json()
-        const groups = packets.filter(p => p.eraId === state.era).map(p =>
-          `<optgroup label="${h(p.area)}">${p.ordinary.map(([id,lng,lat]) => {
+        const groups = packets.filter(p => p.eraId === state.era).map(p => {
+          const option = (id, lng, lat, label) =>
+            `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
+          const rows = p.ordinary.map(([id, lng, lat]) => {
             const site = dorsoduro1846Disposition(p.eraId, id)
             const label = site ? `${site.title[locale]} · ${rt.sampleOmitted} · ${id}` : id
-            return `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
-          }).join('')}</optgroup>`).join('')
+            if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
+              return option(id, lng, lat, label)
+            return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
+              option(marketId, market.anchor[0], market.anchor[1], market.label[locale])).join('')
+          })
+          return `<optgroup label="${h(p.area)}">${rows.join('')}</optgroup>`
+        }).join('')
         host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
           <button class="notes">${h(rt.go)}</button></form>`
       } catch { host.textContent = rt.unavailable }

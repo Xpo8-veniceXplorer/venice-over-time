@@ -44,6 +44,7 @@ import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
 import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
+import { marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
 
 const words = {
   en: {
@@ -626,6 +627,16 @@ function paradisoCard(locale) {
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
+  const marketId = properties.building_id
+  const market = featureId === 'ordinary-building' && marketRoof1997(eraId, marketId)
+  if (market) {
+    const { grades, sources: sourceHeading } = words[locale]
+    return `<h3>${h(market.label[locale])}</h3><p class="record-id">${h(eraId)} / ${h(marketId)}</p>
+      <p><strong>C · ${h(grades[2])}</strong> · ${h(sanPoloMarket1997.position[locale])} ${h(market.form[locale])}</p>
+      <p><strong>D · ${h(grades[3])}</strong> · ${h(sanPoloMarket1997.limits[locale])}</p>
+      <h3>${h(sourceHeading)}</h3><ul>${[...sanPoloMarket1997.aerials, ...market.sources].map(source =>
+        sourceLink(source, locale)).join('')}</ul>`
+  }
   if (eraId === giustinianRecanatiGate.edition && featureId === giustinianRecanatiGate.id) {
     const { id, wallId, title, depicted, registration, limits, sources } = giustinianRecanatiGate
     const { grades, sources: sourceHeading } = words[locale]
