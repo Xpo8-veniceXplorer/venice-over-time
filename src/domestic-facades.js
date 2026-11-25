@@ -162,6 +162,11 @@ export function domesticParcelFacade(edition, id) {
   return { facade: parcelFacade(edition, edges), parcelEdges: edges }
 }
 
+/** @param {string} eraId @param {ParcelEdge[]} [edges] */
+export function parcelFrontageRequiresHit(eraId, edges) {
+  return eraId === '1846' && edges?.some(([, parcel]) => ['11920', '14822', '12813'].includes(parcel))
+}
+
 /**
  * Use the same dated wall identity for the normal draw and its evidence card.
  * @param {string} eraId

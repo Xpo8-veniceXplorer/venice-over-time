@@ -242,18 +242,19 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       properties: { ...wall.properties, facade_id: facadeId } }
   }
 
-  function pickEarlyDomesticFrontage(point, map) {
-    if (eraId !== 'c1729' || gradeFor) return
+  function pickRegisteredDomesticFrontage(point, map) {
+    if (!['c1729', '1846'].includes(eraId) || gradeFor) return
     const hit = pick(point, map.getCanvas(), part => part instanceof THREE.Mesh && part.geometry.userData.frontageFaces)
     if (!hit || !(hit.object instanceof THREE.Mesh)) return
     const id = hit.object.geometry.userData.frontageFaces[hit.faceIndex]
     if (!id) return
     const wall = extrusionsForVisibleMesh(point, map, hit, id)?.find(feature =>
       feature.layer.id === 'city-buildings' && feature.properties.building_id === id)
-    if (wall) return {
-      layer: /** @type {const} */ ('city-buildings'),
-      properties: { ...wall.properties, facade_id: id },
-    }
+    if (!wall) return
+    // The strip and its stock wall are nearly coplanar. A nearer face of
+    // the same building can still hide the registered 1846 edge.
+    if (eraId === '1846' && extrusionBeforeMesh(wall, { ...hit, distance: hit.distance - 0.05 }, localToMercator)) return
+    return { layer: /** @type {const} */ ('city-buildings'), properties: { ...wall.properties, facade_id: id } }
   }
 
   return {
@@ -349,7 +350,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     },
     pickCityLandmark(point, map) {
       const hit = pickLandmarkHit(point, map.getCanvas())
-      if (!hit) return pickEarlyDomesticFrontage(point, map) ?? pickRegisteredFacade(point, map)
+      if (!hit) return pickRegisteredDomesticFrontage(point, map) ?? pickRegisteredFacade(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
       // Resolve the dated foreground geometry before opening the Rialto card.
@@ -375,8 +376,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const frontage = pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
         if (frontage) return frontage
       }
-      const laneEdition = ['1846', 'c1886', '1913', '1997'].includes(eraId)
-      if (!laneEdition && !['1500', 'c1729', 'c1863'].includes(eraId)) return
+      const resolveOrdinaryRoof = ['1500', 'c1729', '1846', 'c1863'].includes(eraId)
+      const laneEdition = ['c1886', '1913', '1997'].includes(eraId)
+      if (!resolveOrdinaryRoof && !laneEdition) return
       const dolfinWall = eraId === dolfin1913.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === dolfin1913.wallId)
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews ||
@@ -396,7 +398,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (eraId === 'c1863' || !review) {
         // A neighbor can be first along the click ray behind the visible ridge.
         const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
-        if (!laneEdition) {
+        if (resolveOrdinaryRoof && eraId !== '1846') {
           if (!owner) {
             // Quantized eaves can project just outside the footprint. Use the visible vector roof.
             const vectorRoof = features.find(feature => ['city-roofs', 'city-ridges'].includes(feature.layer.id))
@@ -405,11 +407,11 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
           return { building_id: owner, tier: 'roof', schematicRoof: true }
         }
         const frontWall = features.find(feature => feature.layer.id === 'city-buildings')
-        if (owner && (owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId)) {
+        if (owner && (resolveOrdinaryRoof || owner === parcel2091WallId || frontWall?.properties.building_id === parcel2091WallId)) {
           return { building_id: owner, tier: 'roof', schematicRoof: true }
         }
       }
-      if (['1846', 'c1886'].includes(eraId) && review?.id !== parcel2091WallId) return
+      if (eraId === 'c1886' && review?.id !== parcel2091WallId) return
       if (review) {
         return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
       }
