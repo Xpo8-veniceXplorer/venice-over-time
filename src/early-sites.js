@@ -3,6 +3,7 @@ import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
 import { earlyPiazzaPacket } from './early-piazza.js'
+import { palmieriNotes } from './early-palmieri.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoPacket } from './murano-donato.js'
 import { defaultChurchReading } from './state.js'
@@ -76,6 +77,9 @@ function propertiesForEra(properties, era) {
     note: arcade.summary,
     grades: properties.id === timberHouse ? properties.grades : { ...properties.grades, roof: 'D' },
     sourceIds: [...properties.sourceIds, ...arcade.sourceIds],
+  }
+  if (era === 'c1346' && Object.hasOwn(palmieriNotes, properties.id)) return {
+    ...properties, note: palmieriNotes[properties.id], grades: { ...properties.grades, roof: 'D' },
   }
   const correction = era === '421' ? site421Grades[properties.id] : era === 'c540' ? site540Grades[properties.id] : null
   return correction ? { ...properties, grades: { ...properties.grades, ...correction } } : properties
