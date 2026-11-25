@@ -6,6 +6,7 @@ import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoin
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
+import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 
 const { MercatorCoordinate } = maplibregl
 const fadeStart = 16.75
@@ -61,7 +62,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean, pairedWindows: boolean}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -184,6 +185,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const layouts = []
   const trims = []
   const indices = []
+  let pairedWindowFace
   /** @type {Map<string, ReturnType<typeof domesticFacadeFor>>} */
   const eligibility = new Map()
   /** @type {Map<string, Partial<Appearance> | undefined>} */
@@ -227,6 +229,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const record = eligibility.get(id)
     const canalHouse = Boolean(record?.canalHouse)
     const matched = record?.parcelEdges
+    const santaCroce = eraId === santaCroceFrontage.edition && id === santaCroceFrontage.wallId
     if (!appearances.has(id)) {
       appearances.set(id, record?.appearance ?? record?.canalHouse?.appearance ??
         (housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props)))
@@ -260,8 +263,10 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         const [ax, ay, bx, by] = record.pairedWindows ?? []
         const pairedWindows = ax === edge.start[0] && ay === edge.start[1] &&
           bx === edge.end[0] && by === edge.end[1]
+        const santaCroceWindows = santaCroce && sameGridPoint(edge.start, santaCroceFrontage.start) &&
+          sameGridPoint(edge.end, santaCroceFrontage.end)
         edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
-          parcelMatched: Boolean(matched), campoCorner, pairedWindows })
+          parcelMatched: Boolean(matched), campoCorner, pairedWindows, santaCroceWindows })
         drawn.add(id)
       }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
@@ -273,20 +278,21 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   }
 
   const doorEdges = new Set([...doors.values()].map(({ key }) => key))
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner, pairedWindows }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner, pairedWindows, santaCroceWindows }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
     const by = (originY - end[1]) * metresPerUnit
     const offset = positions.length / 3
+    if (santaCroceWindows) pairedWindowFace = indices.length / 3
     positions.push(ax, ay, 0, bx, by, 0, bx, by, height, ax, ay, height)
     coordinates.push(-length / 2, 0, height, length / 2, 0, height,
       length / 2, height, height, -length / 2, height, height)
     // Fit one illustrative upper row on 5 m massing proxies. The documented
     // Lot 1 and canal-house patterns have their own spacing.
     const storey = panels ? height / 3 : parcelMatched && height < 5.5 ? 2.4 : period.rise
-    const bays = Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
-    const spacing = Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
+    const bays = santaCroceWindows ? 2 : Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
+    const spacing = santaCroceWindows ? santaCroceFrontage.spacing : Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     // A negative layout value marks the start of the sourced fragment in the campo strip.
     const detail = campoCorner ? calleOrbiFrontage.dimensions.campoSpan - length / 2
       : panels ? 2 : pairedWindows ? 4 : Number(doorEdges.has(key))
@@ -308,6 +314,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   geometry.setAttribute('facadeLayout', new Float32BufferAttribute(layouts, 4))
   geometry.setAttribute('facadeTrim', new Float32BufferAttribute(trims, 1))
   geometry.userData.domesticFacades = { buildings: [...drawn], edges: edges.size, batch }
+  if (pairedWindowFace !== undefined) geometry.userData.pairedWindowFace = pairedWindowFace
   geometry.setIndex(indices)
   geometry.computeVertexNormals()
   return geometry

@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
 import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import maplibregl from 'maplibre-gl'
+import Pbf from 'pbf'
+import { Scene } from 'three'
 import { earlyDomesticGroups } from '../src/early-domestic-facades.js'
 import { domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { cityStyle } from '../src/city-style.js'
+import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.org')
@@ -60,4 +67,76 @@ test('early cohorts respect stock dates, later walls, review records and the Ria
   assert.equal(wallColour('c1729')(tileWall), wallColour('c1729')({ ...tileWall, building_id: 'osm-unlisted' }))
   assert.ok(!earlyDomesticGroups.some(({ edition }) => edition === '1846'))
   assert.doesNotMatch(featureCard('1846', 'ordinary-building', 'en', tileWall), /Upstream bank of the Cannaregio canal/)
+})
+
+test('Santa Croce pairs windows only on the registered c. 1729 south edge', () => {
+  const { LngLatBounds, MercatorCoordinate } = maplibregl
+  const { x, y, z } = { x: 35011, y: 23460, z: 16 }
+  const file = new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)
+  const layer = new VectorTile(new Pbf(readFileSync(file))).layers.buildings
+  const features = Array.from({ length: layer.length }, (_, index) => ({
+    ...layer.feature(index).toGeoJSON(x, y, z), tile: { x, y, z },
+  }))
+  const origin = MercatorCoordinate.fromLngLat([12.32662, 45.44133])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const bounds = new LngLatBounds([12.324, 45.440], [12.328, 45.442])
+  const map = {
+    getZoom: () => 18, getBounds: () => bounds, getSource: () => ({}),
+    querySourceFeatures: () => features, on() {}, off() {}, triggerRepaint() {},
+  }
+  const id = 'osm-20804300-e914268fea54670d'
+  const controlId = 'osm-20804400-2e3b1cd5c3a6febf'
+  const { properties } = features.find(({ properties }) =>
+    properties.building_id === id && properties.tier === 'wall' && properties.first === 0)
+  const toGrid = (position, i) => [
+    Math.round((origin.x + position.getX(i) * scale) * 2 ** 28),
+    Math.round((origin.y - position.getY(i) * scale) * 2 ** 28),
+  ].join(',')
+  for (const edition of ['c1729', '1500', '1846']) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(map, scene, edition, origin, scale, appearanceFor)
+    const strips = new Map()
+    const paired = []
+    for (const { geometry: { attributes: { position, facadeLayout } } } of scene.children) {
+      for (let i = 0; i < position.count; i += 4) {
+        strips.set(`${toGrid(position, i)}:${toGrid(position, i + 1)}`, [
+          Number(facadeLayout.getX(i).toFixed(2)), facadeLayout.getZ(i), facadeLayout.getW(i),
+        ])
+      }
+    }
+    const south = '143409092,96095795:143409152,96095792'
+    const east = '143409152,96095792:143409160,96095712'
+    const control = '143408588,96095900:143408620,96095872'
+    for (const { geometry } of scene.children) {
+      const index = geometry.userData.pairedWindowFace
+      if (index === undefined) continue
+      const start = geometry.index.getX(index * 3)
+      paired.push(`${toGrid(geometry.attributes.position, start)}:${toGrid(geometry.attributes.position, start + 1)}`)
+    }
+    assert.deepEqual(paired, edition === 'c1729' ? [south] : [])
+    assert.deepEqual(strips.get(south), edition === 'c1729' ? [1.45, 2, 0] : undefined)
+    assert.deepEqual(strips.get(east), edition === 'c1729' ? [2.81, 3, 1] : undefined)
+    assert.deepEqual(strips.get(control), edition === '1846' ? undefined : [1.65, 1, 0])
+    dispose()
+  }
+  const appearance = domesticFacadeFor('c1729', properties).appearance
+  assert.deepEqual(
+    [appearance.facade.grade, appearance.wall.grade, appearance.trim.grade, appearance.colour.grade],
+    ['C', 'C', 'C', 'C'],
+  )
+  const selection = { ...properties, facade_id: 'santa-croce-c1729-south-frontage' }
+  for (const [locale, paired] of [['en', /pairs upper windows on the south wall/], ['it', /raggruppa a coppie le finestre/]]) {
+    const card = featureCard('c1729', 'ordinary-building', locale, selection)
+    assert.match(card, paired)
+    assert.match(card, /RCIN 407267/)
+    for (const [edition, picked] of [
+      ['1500', { ...properties, building_id: controlId }],
+      ['1846', selection],
+      ['c1729', properties],
+      ['c1729', { ...selection, building_id: controlId }],
+      ['c1729', { ...selection, tier: 'roof' }],
+    ]) {
+      assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, picked), /RCIN 407267/)
+    }
+  }
 })

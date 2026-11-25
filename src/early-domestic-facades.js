@@ -1,4 +1,5 @@
 import data from '../data/early-domestic-facades.json' with { type: 'json' }
+import { santaCroceFrontageSources } from './santa-croce-c1729-frontage.js'
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {import('./period-materials.js').SourceId} SourceId */
@@ -10,7 +11,7 @@ import data from '../data/early-domestic-facades.json' with { type: 'json' }
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
  *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: { buildingId: string, parcel: string, edge: GridEdge } }} Group */
 
-export const earlyDomesticSources = data.sources
+export const earlyDomesticSources = { ...data.sources, ...santaCroceFrontageSources }
 export const earlyDomesticGroups = /** @type {Group[]} */ (/** @type {unknown} */ (data.groups))
 
 const records = new Map(earlyDomesticGroups.map(({ edition }) => [edition, new Map()]))

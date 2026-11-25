@@ -5,6 +5,7 @@ import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor } from './domestic-facades.js'
+import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
@@ -562,7 +563,16 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   } else if (exactWall.length) {
     appearance = appearanceSection(appearanceFor(eraId, properties.building_id, properties), locale, exactWall)
   } else if (domestic?.appearance) {
-    appearance = appearanceSection(domestic.appearance, locale)
+    const selected = eraId === santaCroceFrontage.edition && properties.building_id === santaCroceFrontage.wallId &&
+      properties.facade_id === santaCroceFrontage.id
+    appearance = appearanceSection(selected && inferredFacade ? {
+      ...domestic.appearance,
+      facade: {
+        ...inferredFacade,
+        sourceIds: [...inferredFacade.sourceIds, santaCroceFrontage.source],
+        note: santaCroceFrontage.note,
+      },
+    } : domestic.appearance, locale)
   } else if (domestic?.canalHouse) {
     appearance = appearanceSection(domestic.canalHouse.appearance, locale)
   } else if (giudeccaFacade) {
