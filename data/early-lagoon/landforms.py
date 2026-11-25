@@ -170,7 +170,7 @@ LAND_FORMS = [
     ]),
     # The 421 Sparesera marker sits over the regional model. The excavated
     # raised ground lacks a registered shoreline and site elevation for 421.
-    ("lio-piccolo-bank", "Lio Piccolo excavated bank vicinity", "Area della riva scavata di Lio Piccolo",
+    ("lio-piccolo-bank", "Lio Piccolo site vicinity", "Dintorni del sito di Lio Piccolo",
      "lio-villa north2025", (None,.51,None,None,None,None), [
         (12.48258,45.49296),(12.48277,45.49288),(12.48302,45.49295),
         (12.48298,45.49318),(12.48268,45.49316),
@@ -207,6 +207,13 @@ LAND_FORMS = [
     ]),
     ("medieval-grand-canal", "Grand Canal · rivus altus", "Canal Grande · rivus altus", "med-dorigo med-paolino",
      (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_RIALTO["medieval-grand-canal"][0]),
+]
+
+# Uncertainty sector within the broad Olivolo proxy, north of the episcopal
+# precinct. The mask sets the scope of this model change, rather than a bank.
+CASTELLO_EAST_SECTOR = [
+    (12.349,45.438), (12.3552,45.43705), (12.358,45.43645),
+    (12.365,45.43635), (12.365,45.443), (12.349,45.443),
 ]
 
 # Widths are full widths in metres. River paths reflect approximate entry

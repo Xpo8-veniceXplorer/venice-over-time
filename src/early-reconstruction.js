@@ -187,8 +187,8 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
     }
     if ((id === sanNicoloId || ordinaryEarlyRoof(eraId, id)) && (grade === 'material' || grade === 'colour')) {
-      if (grade === 'colour') return 'C'
       const appearance = appearanceFor(eraId, id)
+      if (grade === 'colour') return appearance.colour.grade
       return tone === 'roof' ? appearance.roof.grade : appearance.wall.grade
     }
     if ([caDaMosto, palmieriHouse, palmieriTowers].includes(id) && ['appearance', 'material', 'colour'].includes(grade)) {

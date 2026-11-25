@@ -3,6 +3,7 @@ import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import medieval from '../data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
+import castello from '../data/early-castello-c1346.json' with { type: 'json' }
 import { earlyPiazzaPacket } from './early-piazza.js'
 import { palmieriNotes } from './early-palmieri.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
@@ -27,7 +28,8 @@ const medievalPacket = {
   features: [...medieval.features, ...santaCroce.features],
   sources: { ...medieval.sources, ...santaCroce.sources },
 }
-const packets = [north, rivoalto, ducal, medievalPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
+const castelloPacket = { sources: { ...medieval.sources, ...castello.sources }, features: castello.features }
+const packets = [north, rivoalto, ducal, medievalPacket, castelloPacket, earlyPiazzaPacket, donatoPacket, sanNicoloPacket, {
   sources: arcadeReferences,
   features: [{
     geometry: {
@@ -98,6 +100,8 @@ const site1346Corrections = {
 }
 
 function propertiesForEra(properties, era) {
+  const castelloEvidence = era === 'c1346' && castello.overrides[properties.id]?.properties
+  if (castelloEvidence) return { ...properties, ...castelloEvidence }
   const arcade = arcadeRecord(properties.id, era)
   if (arcade) return {
     ...properties,
@@ -148,11 +152,20 @@ export function earlySiteFeatures(era, reading = defaultChurchReading, arcades =
     const grades = Object.fromEntries(Object.entries(properties.grades)
       .map(([attribute, grade]) => [attribute + '_grade', grade]))
     const arcade = arcadeRecord(properties.id, era)
-    const shape = arcade ? { type: 'Polygon', coordinates: [arcadeFootprint(arcade)] } : geometry
+    const castelloGeometry = era === 'c1346' && castello.overrides[properties.id]?.geometry
+    const shape = arcade ? { type: 'Polygon', coordinates: [arcadeFootprint(arcade)] } : castelloGeometry || geometry
     features.push({ type: 'Feature', geometry: shape, properties: { ...properties, ...grades } })
   }
   return { type: 'FeatureCollection', features }
 }
+
+// The two rings list their shared edge first. The rest of each ring is an exterior bank.
+export const castelloArsenaleBanks = ['medieval-arsenale-vecchio', 'medieval-arsenale-nuovo'].map(id =>
+  /** @type {GeoJSON.Feature<GeoJSON.LineString>} */ ({
+    type: 'Feature',
+    geometry: { type: 'LineString', coordinates: castello.overrides[id].geometry.coordinates[0].slice(1) },
+    properties: { kind: 'water', id },
+  }))
 
 /** @returns {import('maplibre-gl').LngLatBoundsLike} */
 export function northernLagoonSiteBounds() {

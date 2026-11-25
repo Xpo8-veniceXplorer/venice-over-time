@@ -9,7 +9,7 @@ from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
-from landforms import BOUNDS, CHANNELS, LAND_FORMS, LEVELS
+from landforms import BOUNDS, CASTELLO_EAST_SECTOR, CHANNELS, LAND_FORMS, LEVELS
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
 EARTH_RADIUS_M = 6371008.8
@@ -62,6 +62,14 @@ def edition(era, index, levels):
         height = elevations[min(index, len(elevations) - 1)] if isinstance(elevations, tuple) else elevations
         if height is not None:
             zones.append((zone, en, it, refs, height, Polygon(points)))
+    if era == "c1346":
+        olivolo = next(zone[-1] for zone in zones if zone[0] == "olivolo")
+        zones.append((
+            "olivolo-east-flats", "Uncertain ground beyond the medieval yard",
+            "Terreni incerti oltre il cantiere medievale",
+            "central2017 central1999 woodcut1500 menichelli-arsenale", -.23,
+            olivolo.intersection(Polygon(CASTELLO_EAST_SECTOR)),
+        ))
     zones.extend(
         (zone, en, it, refs, -1.35, channel_polygon(points, width))
         for zone, en, it, refs, dates, width, points in CHANNELS + REFERENCE_CHANNELS
@@ -97,7 +105,7 @@ def edition(era, index, levels):
         for part, piece in enumerate(pieces):
             features.append({
                 "id": f"{era}-{zone}-{part + 1}",
-                "zone": zone,
+                "zone": "olivolo" if zone == "olivolo-east-flats" else zone,
                 "label": {"en": en, "it": it},
                 "sourceIds": refs.split(),
                 "surfaceM": surface,

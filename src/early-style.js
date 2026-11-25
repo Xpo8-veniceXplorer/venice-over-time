@@ -2,7 +2,7 @@ import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' wit
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
-import { earlySiteFeatures, santaCroceGround, santaCroceHousing } from './early-sites.js'
+import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround, santaCroceHousing } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
@@ -81,7 +81,8 @@ export function earlyStyle(eraId, {
           })),
         } : landscape,
       },
-      ...(banks ? { 'early-waterway-banks': { type: 'geojson', data: banks } } : {}),
+      ...(banks ? { 'early-waterway-banks': { type: 'geojson', data: eraId === 'c1346'
+        ? { ...banks, features: [...banks.features, ...castelloArsenaleBanks] } : banks } } : {}),
     },
     light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
     layers: [
@@ -189,7 +190,8 @@ export function earlyStyle(eraId, {
     paint: {
       'fill-color': siteColor,
       ...(lateMedieval && { 'fill-opacity': ['case', ['boolean', ['get', 'terrainOverlay'], false], grade ? 0.5 : 0.16, 1] }),
-      'fill-outline-color': ['case', basinWaterway, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
+      'fill-outline-color': ['case', basinWaterway, 'transparent',
+        ['boolean', ['get', 'separateBankLine'], false], 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
     },
