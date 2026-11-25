@@ -40,14 +40,14 @@ import { grana1913Frontage } from './grana-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
-import { dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
+import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
 
 const words = {
   en: {
     notApplicable: 'Not applicable',
     tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
-    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. This chooser selects buildings already visible in the working model.', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: 'Modern volume omitted in 1846', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
     inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
     buildingsTraced: 'Building outlines', blocksTraced: 'Block outlines',
@@ -73,7 +73,7 @@ const words = {
     notApplicable: 'Non applicabile',
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
-    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. Questo elenco permette di selezionare edifici già visibili nel modello.', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: 'Volume moderno omesso nel 1846', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
     buildingsTraced: 'Sagome di edifici', blocksTraced: 'Sagome di isolati',
@@ -613,6 +613,18 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <h3>${h(words[locale].sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
   }
   const t = words[locale]
+  const sampleId = properties.building_id ?? featureId
+  const disposition = dorsoduro1846Disposition(eraId, sampleId)
+  if (disposition) {
+    const { title, note, draw, sourceIds } = disposition
+    const download = releasePath(ordinaryReviewDownload(eraId, 'dorsoduro'))
+    const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+    return `<h3>${h(title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${draw}</p>
+      <p>${h(note[locale])}</p>
+      <ul>${sourceLinks(sourceIds, locale, eraId, 'dorsoduro')}</ul>
+      <p><a href="${h(download)}" download>${h(locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence')}</a></p>`
+  }
   if (eraId === mendicantiFrontage.edition && featureId === 'ordinary-building' &&
       properties.tier === 'wall' && properties.building_id === mendicantiFrontage.wallId &&
       properties.facade_id === mendicantiFrontage.id) {

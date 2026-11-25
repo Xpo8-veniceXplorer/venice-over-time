@@ -2,7 +2,7 @@ import castello from '../data/district-work/castello-1913-ordinary-review.json' 
 import dorsoduro from '../data/district-work/dorsoduro-1997-ordinary-review.json' with { type: 'json' }
 import santaCroce from '../data/district-work/santa-croce-1997-ordinary-review.json' with { type: 'json' }
 
-import { dorsoduro1846Ordinary } from './dorsoduro-1846-ordinary.js'
+import { dorsoduro1846Disposition, dorsoduro1846Ordinary } from './dorsoduro-1846-ordinary.js'
 
 const packets = [dorsoduro1846Ordinary, castello, dorsoduro, santaCroce]
 const records = new Map()
@@ -15,7 +15,10 @@ for (const packet of packets) {
     for (const id of group.ids) {
       const key = packet.edition + '/' + id
       if (records.has(key)) throw new Error('Duplicate ordinary review membership: ' + key)
-      records.set(key, { id, area: packet.area, state: 'proxy', form, note, attributes, sourceIds,
+      const disposition = dorsoduro1846Disposition(packet.edition, id)
+      records.set(key, { id, area: packet.area, state: disposition ? 'absent' : 'proxy',
+        form: disposition?.title ?? form, note: disposition?.note ?? note, attributes,
+        sourceIds: disposition ? [...new Set([...sourceIds, ...disposition.sourceIds])] : sourceIds,
         events: [], ordinaryReview: true })
     }
   }

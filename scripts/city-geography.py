@@ -899,7 +899,7 @@ def pensieri_street():
     buildings[:] = revised
 
 
-def omit_giudecca_stock(ids, edition):
+def omit_stock(ids, edition):
     seen = set()
     for item in buildings:
         props = item['properties']
@@ -919,7 +919,7 @@ def omit_giudecca_stock(ids, edition):
                 variants.append(dict(variant, first=edition + 1))
         props['ordinary_variants'] = variants
     if seen != set(ids):
-        raise ValueError(f'Expected Giudecca walls missing in edition {edition}: {set(ids) - seen}')
+        raise ValueError(f'Expected stock walls missing in edition {edition}: {set(ids) - seen}')
 
 
 def castello_c1886():
@@ -1074,7 +1074,9 @@ if __name__ == '__main__':
     apply_ordinary_reviews(ROOT, buildings)
     san_polo_market_stock()
     for edition, scene in giudecca_scenes.items():
-        omit_giudecca_stock(scene['omitStock'], edition)
+        omit_stock(scene['omitStock'], edition)
+    dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
+    omit_stock(dorsoduro['sites'], 2)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

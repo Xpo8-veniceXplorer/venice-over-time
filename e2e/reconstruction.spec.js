@@ -191,7 +191,7 @@ test('a sampled building reopens at its recorded camera with a readable feature 
   await expect(page.getByRole('dialog')).toContainText(id)
 })
 
-test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
+test('Dorsoduro 1846 draw 9 keeps its shared camera and explains the omitted volume', async ({ page }) => {
   const id = 'osm-1388413090-8089bb8fb4fe4e99'
   const city = page.locator('#geography')
   const record = page.getByRole('dialog')
@@ -199,7 +199,9 @@ test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
   await page.locator('[data-review]').click()
   await page.locator('#sample-chooser summary').click()
   await page.locator('#sample-form select').selectOption(id)
+  await expect(page.locator('#sample-form option:checked')).toContainText('Modern volume omitted in 1846')
   await page.locator('#sample-form button').click()
+  await expect(page.locator('#review-key')).toContainText('Modern volume omitted in 1846')
 
   const shared = new URL(page.url())
   expect(shared.searchParams.get('building')).toBe(id)
@@ -208,13 +210,15 @@ test('Dorsoduro 1846 draw 9 opens on its active wall', async ({ page }) => {
   await expect(city).toHaveAttribute('aria-busy', 'false')
   await page.locator('[data-open-building]').click()
   await expect(record).toContainText(id)
+  await expect(record).toContainText('The 1846 model omits the entire modern building volume.')
+  await expect(record).toContainText('ASVE_MA_003278')
 
-  shared.searchParams.delete('inspect')
-  shared.searchParams.delete('building')
+  shared.pathname = '/it/'
   await page.goto(shared.href)
   await expect(city).toHaveAttribute('aria-busy', 'false')
-  await city.locator('.maplibregl-canvas').click()
-  await expect(record).toContainText(id)
+  await page.locator('[data-open-building]').click()
+  await expect(record).toContainText('Il modello del 1846 omette l’intero volume moderno.')
+  await expect(record).toContainText('ASVE_MA_003278')
 })
 
 test('a phone-sized map frames a dated tracing and opens its Italian source record', async ({page}) => {

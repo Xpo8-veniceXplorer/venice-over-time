@@ -8,6 +8,7 @@ import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
+import { dorsoduro1846Disposition } from './dorsoduro-1846-ordinary.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
@@ -349,9 +350,8 @@ async function renderMap() {
             return showTrace({ id: recordId, area: 'castello' }, opener)
           const featureId = layer === 'city-buildings' ? 'ordinary-building' :
             layer === 'city-water' ? 'modern-water' : properties.id
-          $('dialog-content').innerHTML = layer === 'cadastre-fill'
-            ? `<h2>${h(rt.cadastre)}</h2><p>${h(rt.parcel)} · ${h(properties.parcel || properties.id)}</p><p>${h(properties.parish || '')}</p><p>${cadastreCredit()}</p>`
-            : `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
+          if (layer !== 'cadastre-fill') return openFeatureRecord(featureId, properties)
+          $('dialog-content').innerHTML = `<h2>${h(rt.cadastre)}</h2><p>${h(rt.parcel)} · ${h(properties.parcel || properties.id)}</p><p>${h(properties.parish || '')}</p><p>${cadastreCredit()}</p>`
           infoControl.showModal()
         },
         onCamera(camera, end, fit) {
@@ -374,6 +374,10 @@ async function renderMap() {
     }
   }
 }
+function openFeatureRecord(featureId, properties = {}) {
+  $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
+  infoControl.showModal()
+}
 function renderReviewKey() {
   const city = state.view === '3d'
   const early = findEra().mode === 'early'
@@ -385,8 +389,12 @@ function renderReviewKey() {
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
-  if (inspect && state.building && !early) $('review-key').insertAdjacentHTML('beforeend',
-    `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
+  if (inspect && state.building && !early) {
+    const disposition = dorsoduro1846Disposition(state.era, state.building)
+    $('review-key').insertAdjacentHTML('beforeend', disposition
+      ? `<span>${h(rt.sampleOmitted)}</span><button class="notes" data-open-building>${h(rt.record)} · ${h(disposition.title[locale])}</button>`
+      : `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
+  }
   if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
 }
@@ -632,6 +640,7 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-open-trace'))
     return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
   if (button.hasAttribute('data-open-building')) {
+    if (dorsoduro1846Disposition(state.era, state.building)) return openFeatureRecord(state.building)
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
   }
@@ -669,8 +678,11 @@ document.addEventListener('click', (event) => {
         if (!response.ok) throw new Error()
         const { packets } = await response.json()
         const groups = packets.filter(p => p.eraId === state.era).map(p =>
-          `<optgroup label="${h(p.area)}">${p.ordinary.map(([id,lng,lat]) =>
-            `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(id)}</option>`).join('')}</optgroup>`).join('')
+          `<optgroup label="${h(p.area)}">${p.ordinary.map(([id,lng,lat]) => {
+            const site = dorsoduro1846Disposition(p.eraId, id)
+            const label = site ? `${site.title[locale]} · ${rt.sampleOmitted} · ${id}` : id
+            return `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
+          }).join('')}</optgroup>`).join('')
         host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
           <button class="notes">${h(rt.go)}</button></form>`
       } catch { host.textContent = rt.unavailable }

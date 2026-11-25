@@ -1,5 +1,36 @@
+import plan from '../data/district-work/dorsoduro-1846-dispositions.json' with { type: 'json' }
 import { bilingual as bi } from './evidence-sources.js'
 import { appearanceFor } from './period-materials.js'
+
+const sources = Object.fromEntries(Object.entries(plan.sheets).map(([sheet, { reference, url }]) => [
+  'dorsoduro-austrian-' + sheet,
+  {
+    title: bi(`Archivio di Stato di Venezia · Dorsoduro sheet ${sheet} · ${reference}`,
+      `Archivio di Stato di Venezia · Dorsoduro foglio ${sheet} · ${reference}`),
+    url,
+    rights: bi('Austrian cadastral series, 1838–1846. See the archive’s conditions of use.',
+      'Serie catastale austriaca, 1838–1846. Si vedano le condizioni d’uso dell’Archivio.'),
+  },
+]))
+const dispositions = Object.fromEntries(Object.entries(plan.sites).map(([id, record]) => [id, {
+  ...record,
+  volume: 'omitted',
+  sourceIds: ['dorsoduro-austrian-' + record.sheet, 'cadastre-1808'],
+}]))
+
+export function dorsoduro1846Disposition(eraId, id) {
+  if (eraId === '1846' && Object.hasOwn(dispositions, id)) return dispositions[id]
+}
+
+/** @type {import('geojson').FeatureCollection} */
+export const dorsoduro1846Plan = {
+  type: 'FeatureCollection',
+  features: Object.entries(plan.sites).flatMap(/** @returns {import('geojson').Feature[]} */ ([id, site]) => {
+    if ('locator' in site) return [{ type: 'Feature', properties: { id }, geometry: { type: 'Point', coordinates: site.locator } }]
+    if ('shoreline' in site) return [{ type: 'Feature', properties: { id }, geometry: { type: 'LineString', coordinates: site.shoreline } }]
+    return []
+  }),
+}
 
 const comparison = ['cadastre-1808', 'today']
 const attributes = {
@@ -24,9 +55,10 @@ export const dorsoduro1846Ordinary = {
   edition: '1846',
   area: 'dorsoduro',
   label: bi('Ordinary building', 'Edificio ordinario'),
-  note: bi('Dorsoduro’s working-model sample compares modern outlines with the 1808 cadastre. The Austrian lot comparisons and individual building measurements for 1846 remain open.',
-    'Il campione del modello di Dorsoduro confronta le sagome moderne con il catasto del 1808. Restano da verificare la corrispondenza con i mappali austriaci e le misure dei singoli edifici nel 1846.'),
-  sources: {},
+  note: bi('The frozen Dorsoduro sample compares the original modern outlines with the 1808 cadastre. Six records also show later findings from the Austrian sheets and how they changed the 1846 map.',
+    'Il campione fisso di Dorsoduro confronta le sagome moderne originarie con il catasto del 1808. Sei schede riportano anche i riscontri successivi sui fogli austriaci e le relative modifiche alla mappa del 1846.'),
+  sources,
+  dispositions,
   profiles: {
     block: {
       ids: [
@@ -73,9 +105,15 @@ export const dorsoduro1846Ordinary = {
       ],
       attributes: {
         position: { grade: 'D', sourceIds: comparison, note: bi(
-          'Little or none of this modern outline overlaps mapped built area in 1808. Its position and any intervening changes need verification against the Austrian parcels.',
-          'Questa sagoma moderna coincide in misura ridotta o nulla con aree edificate cartografate nel 1808. Restano da verificare sui mappali austriaci la posizione e le eventuali trasformazioni intercorse.') },
+          'Little or none of the original modern outline overlapped mapped built area in 1808. See the individual Austrian sheet finding for the 1846 map.',
+          'La sagoma moderna originaria coincideva in misura ridotta o nulla con aree edificate nel 1808. Per la mappa del 1846 si veda il riscontro sul foglio austriaco nella singola scheda.') },
         ...attributes,
+        footprint: { grade: 'D', sourceIds: comparison, note: bi(
+          'The original audit used the modern proxy outline. Its grade describes that outline.',
+          'La verifica originaria usava la sagoma moderna indicativa. Il grado si riferisce a quella sagoma.') },
+        date: { grade: 'D', sourceIds: ['cadastre-1808', 'cadastre-austrian'], note: bi(
+          'The original audit left the construction date of the modern volume unresolved.',
+          'La verifica originaria lasciava incerta la data di costruzione del volume moderno.') },
       },
     },
   },

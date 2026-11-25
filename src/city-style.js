@@ -9,6 +9,7 @@ import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
 import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 import { railwayOpeningIds } from './railway-1846-evidence.js'
+import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const water = '#709b98'
@@ -29,7 +30,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const { sources } = modernStyle()
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
   const giudecca = id === '1997' && !cadastre && !tracings
-  const railway = id === '1846' && !cadastre && !tracings
+  const detailed1846 = id === '1846' && !cadastre && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
   const roofColour = ordinaryRoofColour(id, periodMaterials[appearance.roof.value].baseColor)
@@ -56,7 +57,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         },
       } : {}),
       revisions: { type: 'geojson', data: location.origin + releasePath('/city/revisions.geojson') },
-      ...(railway ? { 'railway-1846': { type: 'geojson', data: location.origin + releasePath('/city/railway-1846.geojson') } } : {}),
+      ...(detailed1846 ? { 'dorsoduro-1846-plan': { type: 'geojson', data: dorsoduro1846Plan } } : {}),
+      ...(detailed1846 ? { 'railway-1846': { type: 'geojson', data: location.origin + releasePath('/city/railway-1846.geojson') } } : {}),
       'lagoon-context': lagoonContextSource(),
       buildings: {
         type: 'vector',
@@ -195,7 +197,30 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'fill-antialias': false,
         },
       },
-      {
+      ...(detailed1846 ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
+        id: 'city-dorsoduro-1846-shoreline',
+        type: 'line',
+        source: 'dorsoduro-1846-plan',
+        filter: ['==', ['geometry-type'], 'LineString'],
+        paint: {
+          'line-color': shore,
+          'line-width': 2,
+          'line-dasharray': [2, 1.5],
+        },
+      }]) : []),
+      detailed1846 ? {
+        id: 'city-site-locator',
+        type: 'circle',
+        source: 'dorsoduro-1846-plan',
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 2, 18, 4],
+          'circle-color': '#f2e5c5',
+          'circle-stroke-color': '#746853',
+          'circle-stroke-width': 1.5,
+          'circle-pitch-alignment': 'map',
+        },
+      } : {
         id: 'city-site-locator',
         type: 'fill',
         source: 'revisions',
@@ -326,7 +351,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   } else if (grade) {
     applyReviewStyle(style, id, grade)
   }
-  if (railway) {
+  if (detailed1846) {
     // Substitute the approaches on either side of the elevated mesh, with the
     // same dated paint and evidence grades as the base ground and track layers.
     for (const layer of [...style.layers]) {
