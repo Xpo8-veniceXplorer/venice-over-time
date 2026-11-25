@@ -15,6 +15,7 @@ import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 import { doganaC1729 } from './dogana-c1729.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
 import { giustinianGateFor } from './giustinian-recanati-gate.js'
+import { attachDolfinFrontage } from './dolfin-frontage.js'
 
 export { cityStyle } from './city-style.js'
 
@@ -38,7 +39,9 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeParadiso = attachParadisoFrontage(map, scene, eraId, origin, scale)
       const removeQuerini = attachQueriniFrontage(map, scene, eraId, origin, scale)
       const removeSanSimeon = attachSanSimeonFrontage(map, scene, eraId, origin, scale)
+      const removeDolfin = attachDolfinFrontage(map, scene, eraId, origin, scale)
       return () => {
+        removeDolfin?.()
         removeSanSimeon?.()
         removeQuerini?.()
         removeParadiso?.()
