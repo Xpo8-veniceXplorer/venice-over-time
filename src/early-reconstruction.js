@@ -10,6 +10,7 @@ import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNi
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { donatoId } from './murano-donato.js'
 import { appearanceFor } from './period-materials.js'
 
 const altinumHall = 'altinum-episcopal-church'
@@ -165,7 +166,7 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
     ...earlyAltinumLandmarks(features),
     ...earlySanNicoloLandmarks(features),
     ...earlyDorsoduroRoofs(features),
-    ...earlyDonatoLandmarks(features),
+    ...earlyDonatoLandmarks(eraId, features),
     ...earlyArcadeLandmarks(eraId, arcades),
     ...earlyPalmieriLandmarks(features),
     ...earlyOrdinaryRoofs(eraId, features, water),
@@ -178,7 +179,13 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     [properties.id, properties[grade + '_grade']])) : undefined
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
+  const donatoAppearance = eraId === 'c1200' && grades?.has(donatoId) ? appearanceFor(eraId, donatoId) : undefined
   return renderLandmarks(landmarks, grades ? (id, tone) => {
+    if (id === donatoId && donatoAppearance && ['appearance', 'material', 'colour'].includes(grade)) {
+      if (tone === 'donato-roof' || tone === 'donato-nave') return 'D'
+      if (grade !== 'material') return donatoAppearance.colour.grade
+      return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
+    }
     if ((id === sanNicoloId || ordinaryEarlyRoof(eraId, id)) && (grade === 'material' || grade === 'colour')) {
       if (grade === 'colour') return 'C'
       const appearance = appearanceFor(eraId, id)

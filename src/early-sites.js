@@ -6,7 +6,7 @@ import { earlyPiazzaPacket } from './early-piazza.js'
 import { palmieriNotes } from './early-palmieri.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
-import { donatoPacket } from './murano-donato.js'
+import { donato1200Note, donatoId, donatoPacket } from './murano-donato.js'
 import { defaultChurchReading } from './state.js'
 
 const arcadeReferences = { ...medieval.sources, ...arcadeSources }
@@ -84,6 +84,7 @@ function propertiesForEra(properties, era) {
   if (era === 'c1346' && Object.hasOwn(palmieriNotes, properties.id)) return {
     ...properties, note: palmieriNotes[properties.id], grades: { ...properties.grades, roof: 'D' },
   }
+  if (era === 'c1200' && properties.id === donatoId) return { ...properties, note: donato1200Note }
   const medievalEvidence = era === 'c1200' ? medieval.c1200SiteEvidence[properties.id]
     : era === 'c1346' ? medieval.c1346SiteEvidence[properties.id] : undefined
   if (medievalEvidence) return { ...properties, ...medievalEvidence }

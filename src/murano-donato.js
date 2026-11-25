@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 
 const bi = (en, it) => ({ en, it })
 export const donatoId = 'medieval-murano-donato-apse'
+export const donatoBlocksId = 'medieval-murano-donato-blocks'
 /** @type {[number, number]} */
 export const donatoAnchor = [12.357391, 45.4574686]
 export const donatoBearing = 89.7
@@ -9,6 +10,18 @@ export const naveWidth = 23
 export const naveLength = 37
 export const donatoBrickColour = '#a28761'
 export const donatoEras = ['c1200', 'c1346']
+
+export const donato1200Note = bi(
+  'The Romanesque apse has seven lower blind niches and an open upper gallery. Ruskin recorded yellow and red brick, marble shafts and the pattern of the lower inlaid band before the nineteenth-century works. The model simplifies the trim and uses approximate colours and heights. The nave and roof provide schematic context. The window arrangement, the original finish of the upper band, the medieval railing and the roof covering remain uncertain.',
+  'L’abside romanica presenta sette nicchie cieche inferiori e una loggia aperta. Prima dei lavori ottocenteschi Ruskin documentò i laterizi gialli e rossi, i fusti marmorei e la disposizione degli intarsi della fascia inferiore. Il modello semplifica i dettagli decorativi e usa tinte e altezze indicative. Navata e tetto sono schematici. Restano incerti la disposizione delle finestre, la finitura originaria della fascia superiore, la balaustra medievale e il manto della copertura.',
+)
+export const donatoPavement = {
+  label: bi('Interior mosaic pavement', 'Pavimento musivo interno'),
+  note: bi(
+    'The inscription dates the pavement to September 1141. Its presence around 1200 is documented (B). The pavement includes opus sectile and opus tessellatum in coloured stone and glass paste. It was lifted and relaid in sections in 1973–1978. The complete medieval layout and level remain uncertain. The scene depicts the exterior, dated from architectural evidence.',
+    'L’iscrizione data il pavimento al settembre 1141. La sua presenza intorno al 1200 è documentata (B). Il pavimento comprende opus sectile e opus tessellatum in pietre colorate e pasta vitrea. Fu rimosso e ricollocato in sezioni fra il 1973 e il 1978. Restano incerti l’impianto medievale completo e la quota del pavimento. La scena mostra l’esterno, datato sulla base delle testimonianze architettoniche.',
+  ),
+}
 
 // Ruskin measured each plinth face. Plate I, fig. 6 turns the faces through
 // roughly one sixteenth of a circle at each joint. Coordinates are x across

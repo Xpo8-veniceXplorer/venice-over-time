@@ -6,6 +6,7 @@ import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri.js'
 import { sanNicoloAppearance, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from './early-san-nicolo.js'
+import { donatoBlocksId, donatoBrickColour, donatoId, donatoPacket } from './murano-donato.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
@@ -15,6 +16,11 @@ export const periodAppearanceSources = {
   ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources, ...mostoSources,
   ...giudeccaEarlyFrontages.sources,
   'san-nicolo-survey': sanNicoloSurvey,
+  'murano-donato-ruskin': {
+    ...donatoPacket.sources.ruskin,
+    kind: 'survey',
+    scope: { buildingId: donatoId, eraIds: ['c1200'], fields: ['wall', 'trim', 'colour'] },
+  },
 }
 
 /** @typedef {keyof typeof periodMaterials} MaterialId */
@@ -83,6 +89,36 @@ const timberArcadeAppearance = {
   } },
 }
 
+/** @type {Partial<Appearance>} */
+const donatoApseAppearance = {
+  wall: { value: 'masonry', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'Ruskin records yellow structural brick and red decorative brick on the apse. The modeled nave walls are schematic.',
+    it: 'Ruskin documenta laterizi gialli strutturali e laterizi rossi decorativi nell’abside. I muri della navata nel modello sono schematici.',
+  } },
+  trim: { value: 'marble', grade: 'B', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'The apse has marble shafts and inlay. The model simplifies their colours and carving.',
+    it: 'L’abside presenta fusti e intarsi in marmo. Il modello ne semplifica tinte e intagli.',
+  } },
+  colour: { value: donatoBrickColour, grade: 'C', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'The ochre, red and pale tones are approximate display colours for the apse.',
+    it: 'I toni ocra, rossi e chiari sono tinte indicative per rappresentare l’abside.',
+  } },
+  roof: { value: 'unspecified', grade: 'D', sourceIds: ['murano-donato-ruskin'], note: {
+    en: 'The modeled roof is schematic. The covering and its colour around 1200 are unknown.',
+    it: 'Il tetto nel modello è schematico. Il manto e la sua tinta intorno al 1200 sono ignoti.',
+  } },
+  facade: { value: 'none', grade: 'D', sourceIds: ['murano-donato-ruskin'] },
+}
+
+/** @type {Partial<Appearance>} */
+const donatoBlocksDetails = {
+  trim: { value: 'unspecified', grade: 'D', sourceIds: ['medieval-murano-appearance'] },
+  facade: { value: 'none', grade: 'D', sourceIds: ['medieval-murano-appearance'], note: {
+    en: 'The blank faces represent volumes with unknown doors and windows.',
+    it: 'Le facce lisce rappresentano volumi di cui restano ignote porte e finestre.',
+  } },
+}
+
 /** @param {string} eraId @param {string} [buildingId] */
 function overrideFor(eraId, buildingId) {
   if (buildingId === sanNicoloId && sanNicoloEras.includes(eraId)) return sanNicoloAppearance
@@ -91,9 +127,11 @@ function overrideFor(eraId, buildingId) {
   if (eraId === 'c1346' && buildingId === palmieriTowers) return palmieriTowerAppearance
   if (eraId === 'c1200' && arcadeRecord(buildingId, eraId))
     return buildingId === timberHouse ? timberArcadeAppearance : palaceArcadeAppearance
+  if (eraId === 'c1200' && buildingId === donatoId) return donatoApseAppearance
   const observed = buildingId && Object.hasOwn(overrides, buildingId)
     ? overrides[buildingId].find(record => record.eraIds.includes(eraId))
     : undefined
+  if (eraId === 'c1200' && buildingId === donatoBlocksId) return { ...observed, ...donatoBlocksDetails }
   return observed ?? ordinaryEarlyAppearance(eraId, buildingId)
 }
 
