@@ -398,6 +398,49 @@ def building(first, last, footprint, height, tone, building_id, anchor, *, wall_
                                      height=height + 1.8, **body))
 
 
+def san_giorgio_1997():
+    spire_id = 'osm-3978244592-6130e9187370a4aa'
+    belfry_id = 'osm-7772233822-b93d68e722cba9d2'
+    stock = {}
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if identifier not in (spire_id, belfry_id) or not props['first'] <= 6 <= props['last']:
+            continue
+        if props['tier'] == 'wall':
+            stock[identifier] = item
+        # Leave the stock outlines in the spatial index for the other editions.
+        props['ordinary_variants'] = [dict(first=first, last=last) for first, last in (
+            (props['first'], 5), (7, props['last'])) if first <= last]
+
+    drum = project(shape(stock[spire_id]['geometry']))
+    belfry = Polygon(project(shape(stock[belfry_id]['geometry'])).exterior)
+    shaft = affinity.scale(belfry, 0.9, 0.9, origin='centroid')
+    # Graphic readings above the drawn church grade (Mazzoleni R0000084/R0000083),
+    # transferred to local model zero. Shaft and solid belfry are silhouette proxies.
+    shaft_top, belfry_top, seat, rise = 41.7, 50.7, 55.5, 13.3
+
+    def add_part(footprint, identifier, base, height, tier='wall', **profile):
+        props = stock[identifier]['properties']
+        lon, lat = geographic(footprint.centroid.x, footprint.centroid.y)
+        buildings.append(feature(
+            footprint, coordinate_decimals=8, tier=tier, first=6, last=6,
+            base=base, height=height, tone=props['tone'], building_id=identifier,
+            building_lon=round(lon, 6), building_lat=round(lat, 6),
+            height_grade=props['height_grade'], roof_grade=props['roof_grade'],
+            height_source='san-giorgio-1970-local-model', **profile))
+
+    add_part(shaft, belfry_id, 0, shaft_top, roofless=True)
+    add_part(belfry, belfry_id, shaft_top, belfry_top, roofless=True)
+    add_part(drum, spire_id, belfry_top, seat, taper_rise=rise)
+    # Stepped vector silhouette. Keep the last polygon wide enough for z14 tiles.
+    scales = (1, 0.80, 0.60, 0.42, 0.29)
+    for i, scale in enumerate(scales):
+        footprint = affinity.scale(drum, scale, scale, origin='centroid')
+        add_part(footprint, spire_id, round(seat + rise * i / len(scales), 3),
+                 round(seat + rise * (i + 1) / len(scales), 3), tier='spire-overview')
+
+
 def junghans_volumes():
     packet = ROOT / 'data' / 'district-work' / 'giudecca-today-junghans.json'
     data = json.loads(packet.read_text())
@@ -970,6 +1013,7 @@ if __name__ == '__main__':
          'changes': 'Vertex normalization and inferred 1997 edition assignment'},
     ])
     trim_stock(buildings, project, geographic, features)
+    san_giorgio_1997()
     apply_ordinary_reviews(ROOT, buildings)
     san_polo_market_stock()
     for edition, scene in giudecca_scenes.items():

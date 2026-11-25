@@ -92,6 +92,11 @@ function sourceLink(source, locale) {
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
 }
 
+const sanGiorgioTowerNote = {
+  en: 'Two sheets from Silvio Mazzoleni’s 1970 survey put the roof seat around 55–56 m and the cladding apex around 68–69 m above the drawn exterior grade. Reading ranges are 53–58 m for the seat, 66–72 m for the apex and 12–15 m for the rise. The model uses local ground zero and a 13.3 m taper. The tower threshold and the tie to ZMPS are unknown. The August 1997 photo confirms the taper and the presence of the angel. The replacement bronze has no verified dimensions and is omitted.',
+  it: 'Due tavole del rilievo di Silvio Mazzoleni del 1970 collocano l’imposta della copertura a circa 55–56 m e la punta del rivestimento a circa 68–69 m sopra il piano esterno disegnato. Gli intervalli di lettura sono 53–58 m per l’imposta, 66–72 m per la punta e 12–15 m per il rialzo. Il modello usa uno zero locale al suolo e una cuspide alta 13,3 m. Restano ignote la quota della soglia del campanile e la relazione con lo ZMPS. La foto dell’agosto 1997 conferma la forma della cuspide e la presenza dell’angelo. La copia in bronzo è omessa perché le sue dimensioni non sono verificate.',
+}
+
 const chioveretePhoto = {
   title: { en: 'Lothar John · Ramo de le Chioverete', it: 'Lothar John · Ramo de le Chioverete' },
   url: 'https://commons.wikimedia.org/wiki/File:Santa_Croce,_30100_Venezia,_Italy_-_panoramio_(52).jpg',
@@ -644,11 +649,13 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
   const ordinaryArea = ordinaryDownload ? f.area : undefined
+  const towerNote = eraId === '1997' && properties.height_source === 'san-giorgio-1970-local-model'
+    ? sanGiorgioTowerNote[locale] : undefined
   const modelHeight = properties.wall_height
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
   return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
-    <p>${h(genericMeasured ? t.measured : f.note[locale])}</p>
+    <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
