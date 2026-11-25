@@ -21,6 +21,7 @@ import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthVie
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
+import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
 import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 
@@ -186,6 +187,52 @@ function rightBankFrontageSection({ name, facade, roof }, locale) {
       ${roof ? `<div><dt>${it ? 'Sagoma visibile del tetto' : 'Visible roof silhouette'}</dt><dd><strong>${depicted}</strong> · ${h(roof[locale])}</dd></div>` : ''}
       <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
     </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}</ul></details>`
+}
+
+const queriniEdition = evidenceEditionIds.indexOf('1913')
+const queriniSources = [
+  {
+    title: {
+      en: 'Auguste Léon · October 1912 · A 4 028 (IF56355)',
+      it: 'Auguste Léon · ottobre 1912 · A 4 028 (IF56355)',
+    },
+    url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/campielo-querimi-a-cote-de-l-eglise-santa-maria-formosa/617a7a43cf8b8968b337e732',
+    rights: { en: 'Archives de la Planète, musée Albert-Kahn · CC0', it: 'Archives de la Planète, musée Albert-Kahn · CC0' },
+  },
+  {
+    title: {
+      en: 'Lothar John · 6 May 2013 · location comparison',
+      it: 'Lothar John · 6 maggio 2013 · confronto per la localizzazione',
+    },
+    url: 'https://commons.wikimedia.org/wiki/File:Castello,_30100_Venezia,_Italy_-_panoramio_(110).jpg',
+    rights: { en: 'Wikimedia Commons · CC BY-SA 3.0', it: 'Wikimedia Commons · CC BY-SA 3.0' },
+  },
+  {
+    title: {
+      en: 'Abxbay · 11 August 2017 · location comparison',
+      it: 'Abxbay · 11 agosto 2017 · confronto per la localizzazione',
+    },
+    url: 'https://commons.wikimedia.org/wiki/File:Priv_bridge_on_clo_querini.jpg',
+    rights: { en: 'Wikimedia Commons · CC BY-SA 4.0', it: 'Wikimedia Commons · CC BY-SA 4.0' },
+  },
+]
+
+function queriniFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Campiello Querini Stampalia · prospetto sud sulla piazzetta' : 'Campiello Querini Stampalia · south façade facing the square'
+  const scope = it
+    ? 'L’autocromia dell’ottobre 1912 offre un confronto per l’edizione del 1913 vicino all’attuale civico Castello 5258. Il tratto descritto è quello del prospetto sulla piazzetta, presso l’angolo con il rio. Il riscontro catastale del 1808 riguarda il muro ovest sul Rio del Mondo Novo.'
+    : 'The October 1912 autochrome provides a comparison for the 1913 edition near the present-day Castello 5258 address. This note describes the square-facing fragment by the canal corner. The 1808 parcel evidence concerns the west wall along Rio del Mondo Novo.'
+  const observation = it
+    ? 'Nel tratto vicino all’angolo si vedono due finestre con imposte al piano superiore, un’apertura con inferriata al piano terra e una breve fascia di copertura dall’aspetto di coppi. La parete appare grigio crema chiaro, con una fascia più grigia e marezzata alla base.'
+    : 'The fragment near the corner shows two upper shuttered windows, a low barred opening and a short strip of tiled-looking roof. The wall appears pale cream-grey, with a mottled greyer band at the base.'
+  const limits = it
+    ? 'Nel modello il muro ha un’altezza schematica di 5 m. Restano da accertare l’altezza e la quota di gronda storiche, i materiali, le tinte esatte, la forma della copertura e l’aspetto nel 1913. Restano incerti il rapporto tra il limite cartografato del muro, la porta e il corpo rialzato, e le aperture e le finiture del muro sul rio.'
+    : 'The atlas wall height is a schematic 5 m. Historic wall and eaves heights, materials, exact colours, roof form and appearance in 1913 remain unresolved. The mapped wall boundary’s relation to the doorway and raised bay is uncertain. The canal wall’s openings and finishes remain unknown.'
+  return `<details data-querini-1913-evidence><summary>${h(title)}</summary>
+    <p>${h(scope)}</p><p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
+    <ul>${queriniSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
 const sanSimeonEdition = evidenceEditionIds.indexOf('1913')
@@ -460,6 +507,25 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += `<details data-appearance-evidence><summary>${h(title[locale])}</summary>
       <p>${h(notes[locale])}</p><ul>${sourceLinks([grandCanalMouthSource.id], locale)}</ul></details>`
   }
+  if (eraId === '1500' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.first === 0 && properties.last >= 0 &&
+      Object.hasOwn(santaSofiaFrontageHolds, properties.building_id)) {
+    const { area, building, court, note, sources } = santaSofiaFrontageHolds[properties.building_id]
+    const metres = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    const title = locale === 'it' ? 'Fronte di Santa Sofia · aspetto da verificare' : 'Santa Sofia waterfront · appearance on hold'
+    const group = locale === 'it'
+      ? 'B · La xilografia del 1500 raffigura una schiera lungo il Canal Grande. C · La pianta di Ughi colloca il tratto tra Campo Santa Sofia e il rio dei Santi Apostoli.'
+      : 'B · The 1500 woodcut depicts a row along the Grand Canal. C · Ughi’s plan locates the reach between Campo Santa Sofia and the Rio dei Santi Apostoli.'
+    const measured = locale === 'it'
+      ? `Dei ${metres.format(area)} m² della sagoma moderna, ${metres.format(building)} m² ricadono nelle particelle edificate del fronte e ${metres.format(court)} m² nelle corti del catasto del 1808.`
+      : `Of the ${metres.format(area)} m² modern footprint, ${metres.format(building)} m² overlaps the frontage’s built parcels and ${metres.format(court)} m² overlaps courts in the 1808 cadastre.`
+    const status = locale === 'it'
+      ? 'D · Prospetto, altezze, aperture, copertura e finiture del singolo edificio nel 1500 restano da verificare.'
+      : 'D · The individual 1500 elevation, heights, openings, roof and finishes remain unresolved.'
+    appearance += `<details data-santa-sofia-hold><summary>${h(title)}</summary>
+      <p>${h(group)}</p><p>${h(measured)}</p><p>${h(note[locale])}</p><p>${h(status)}</p>
+      <ul>${sourceLinks(['1500', 'c1729', 'cadastre-1808', 'today'], locale)}${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+  }
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
   }
@@ -476,6 +542,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const frontage = santaCroceFrontages.get(properties.building_id)
     if (frontage) appearance += santaCroceFrontageSection(frontage, locale)
   }
+  if (eraId === '1913' && featureId === 'ordinary-building' &&
+      properties.building_id === 'osm-19269730-e441812e00ec301d' && properties.tier === 'wall' && properties.base === 0 &&
+      properties.first <= queriniEdition && properties.last >= queriniEdition) appearance += queriniFrontageSection(locale)
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
