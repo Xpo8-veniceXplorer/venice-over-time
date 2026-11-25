@@ -21,6 +21,7 @@ import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthVie
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
+import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
 import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 
@@ -459,6 +460,25 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const { title, notes } = grandCanalMouthAppearance
     appearance += `<details data-appearance-evidence><summary>${h(title[locale])}</summary>
       <p>${h(notes[locale])}</p><ul>${sourceLinks([grandCanalMouthSource.id], locale)}</ul></details>`
+  }
+  if (eraId === '1500' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.first === 0 && properties.last >= 0 &&
+      Object.hasOwn(santaSofiaFrontageHolds, properties.building_id)) {
+    const { area, building, court, note, sources } = santaSofiaFrontageHolds[properties.building_id]
+    const metres = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    const title = locale === 'it' ? 'Fronte di Santa Sofia · aspetto da verificare' : 'Santa Sofia waterfront · appearance on hold'
+    const group = locale === 'it'
+      ? 'B · La xilografia del 1500 raffigura una schiera lungo il Canal Grande. C · La pianta di Ughi colloca il tratto tra Campo Santa Sofia e il rio dei Santi Apostoli.'
+      : 'B · The 1500 woodcut depicts a row along the Grand Canal. C · Ughi’s plan locates the reach between Campo Santa Sofia and the Rio dei Santi Apostoli.'
+    const measured = locale === 'it'
+      ? `Dei ${metres.format(area)} m² della sagoma moderna, ${metres.format(building)} m² ricadono nelle particelle edificate del fronte e ${metres.format(court)} m² nelle corti del catasto del 1808.`
+      : `Of the ${metres.format(area)} m² modern footprint, ${metres.format(building)} m² overlaps the frontage’s built parcels and ${metres.format(court)} m² overlaps courts in the 1808 cadastre.`
+    const status = locale === 'it'
+      ? 'D · Prospetto, altezze, aperture, copertura e finiture del singolo edificio nel 1500 restano da verificare.'
+      : 'D · The individual 1500 elevation, heights, openings, roof and finishes remain unresolved.'
+    appearance += `<details data-santa-sofia-hold><summary>${h(title)}</summary>
+      <p>${h(group)}</p><p>${h(measured)}</p><p>${h(note[locale])}</p><p>${h(status)}</p>
+      <ul>${sourceLinks(['1500', 'c1729', 'cadastre-1808', 'today'], locale)}${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
   }
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
