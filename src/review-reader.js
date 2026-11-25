@@ -15,6 +15,7 @@ import { pieta1913Frontage } from './pieta-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
 import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
+import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodaySources } from './rialto-today-frontage.js'
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
@@ -256,6 +257,26 @@ function rightBankFrontageSection({ name, facade, roof, model, identitySource },
       ${roof ? `<div><dt>${it ? 'Sagoma visibile del tetto' : 'Visible roof silhouette'}</dt><dd><strong>${depicted}</strong> · ${h(roof[locale])}</dd></div>` : ''}
       <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
     </dl><ul>${sourceLink(rightBankAutochrome, locale)}${sourceLink(rightBankComparison, locale)}${identitySource ? sourceLink(identitySource, locale) : ''}</ul></details>`
+}
+
+function rialtoTodayFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Casa presso il ponte di Rialto' : 'House beside Rialto Bridge'
+  const observed = it
+    ? 'Il 5 aprile 2024 il prospetto corto rivolto verso il ponte mostra due finestre rettangolari alte sulla parete, due finestre ad arco con imposte scure e parapetti chiari, e una cornice chiara di gronda su fondo crema.'
+    : 'On 5 April 2024 the short bridge-facing elevation shows two high rectangular windows, two arched windows with dark shutters and pale guards, and a pale cornice on a cream wall.'
+  const fit = it
+    ? 'La terrazza e il piccolo volume coperto visibili l’11 dicembre aiutano a riconoscere l’edificio. La resa adatta forme, misure e tinte indicative al lato nord-ovest dell’unità CTRN 2847779.'
+    : 'The terrace and small roofed enclosure visible on 11 December help identify the building. The model fits the forms, approximate dimensions and illustrative tones to the northwest edge of CTRN unit 2847779.'
+  const limits = it
+    ? 'Il ponte nasconde la parte bassa, dove il modello prosegue la tinta superiore. Restano da verificare gli usi dei singoli piani, le misure reali, i materiali e i colori esatti.'
+    : 'The bridge hides the lower wall, where the model carries down the upper wall tone. The uses of individual floors, measured dimensions, materials and exact colours remain unknown.'
+  return `<details data-rialto-today-frontage><summary>${h(title)}</summary>
+    <dl class="attribute-grades">
+      <div><dt>${it ? 'Prospetto visibile' : 'Visible elevation'}</dt><dd><strong>${it ? 'B · Raffigurato' : 'B · Depicted'}</strong> · ${h(observed)}</dd></div>
+      <div><dt>${it ? 'Corrispondenza e resa' : 'Placement and rendering'}</dt><dd><strong>${it ? 'C · Inferito' : 'C · Inferred'}</strong> · ${h(fit)}</dd></div>
+      <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
+    </dl><ul>${rialtoTodaySources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
 const queriniEdition = evidenceEditionIds.indexOf('1913')
@@ -638,7 +659,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.tier === 'wall' && properties.base === 0 &&
     properties.first <= sanSimeonEdition && properties.last >= sanSimeonEdition
     ? sanSimeonWalls.get(properties.building_id) : undefined
-  if (sanSimeon) {
+  if (featureId === 'ordinary-building' && properties.facade_id === rialtoTodayFrontage.id && isRialtoTodayWall(eraId, properties)) {
+    appearance = rialtoTodayFrontageSection(locale)
+  } else if (sanSimeon) {
     const grades = { B: t.grades[1], C: t.grades[2], D: locale === 'it' ? 'Da verificare' : 'Unresolved' }
     appearance = `<details data-san-simeon-1913-evidence><summary>${locale === 'it' ? 'Autocromie dell’ottobre 1912' : 'October 1912 autochromes'}</summary>
       <dl class="attribute-grades">${sanSimeon.findings.map(({ label, grade, note }) =>
