@@ -1,0 +1,188 @@
+import { readFile } from 'node:fs/promises'
+import { registerHooks } from 'node:module'
+import maplibregl from 'maplibre-gl'
+import { Matrix4 } from 'three'
+
+const { LngLat, MercatorCoordinate } = maplibregl
+const canvas = { clientWidth: 800, clientHeight: 600 }
+const gl = { isContextLost: () => false, drawingBufferWidth: 800, drawingBufferHeight: 600 }
+const click = { x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }
+
+class TestMap {
+  listeners = new Map()
+  layers = new Map()
+  foreground = []
+
+  constructor(options) {
+    this.jumpTo(options)
+    this.setStyle(options.style)
+  }
+
+  setStyle(style) {
+    this.style = style
+    this.styleLoads = (this.styleLoads ?? 0) + 1
+    queueMicrotask(() => this.fire('style.load'))
+  }
+
+  on(event, fn) {
+    if (!this.listeners.has(event)) this.listeners.set(event, new Set())
+    this.listeners.get(event).add(fn)
+  }
+
+  off(event, fn) { this.listeners.get(event).delete(fn) }
+  fire(event, data) {
+    for (const fn of this.listeners.get(event) ?? []) fn(data)
+  }
+
+  addLayer(layer) {
+    this.layers.set(layer.id, layer)
+    layer.onAdd(this, gl)
+  }
+
+  removeLayer(id) {
+    this.layers.get(id).onRemove(this, gl)
+    this.layers.delete(id)
+  }
+
+  remove() {
+    for (const id of this.layers.keys()) this.removeLayer(id)
+    this.removed = true
+  }
+
+  jumpTo(camera) {
+    this.camera = { ...this.camera, ...camera }
+  }
+
+  getCenter() { return LngLat.convert(this.camera.center) }
+  getZoom() { return this.camera.zoom }
+  getBearing() { return this.camera.bearing }
+  getPitch() { return this.camera.pitch }
+  getBounds() {
+    const { lng, lat } = this.getCenter()
+    return new maplibregl.LngLatBounds([lng - .001, lat - .001], [lng + .001, lat + .001])
+  }
+
+  getCanvas() { return canvas }
+  getSource(id) { return this.style.sources[id] }
+  getLayer(id) { return this.layers.get(id) ?? this.style.layers.find(layer => layer.id === id) }
+  isStyleLoaded() { return true }
+  project() { return click }
+  querySourceFeatures() { return [] }
+  queryRenderedFeatures(_point, { layers }) {
+    return this.foreground.filter(feature => layers.includes(feature.layer.id))
+  }
+
+  triggerRepaint() {}
+  drawAt(coordinate = this.getCenter()) {
+    const focus = MercatorCoordinate.fromLngLat(coordinate)
+    const scale = focus.meterInMercatorCoordinateUnits()
+    // Orthographic test camera. The centre click points vertically down at the supplied location.
+    const span = 150 * scale
+    const mainMatrix = new Matrix4().makeScale(1 / span, -1 / span, -1 / span)
+      .setPosition(-focus.x / span, focus.y / span, 1)
+    for (const layer of this.layers.values())
+      layer.render(gl, { defaultProjectionData: { mainMatrix: mainMatrix.elements }, projectionMatrix: new Matrix4().elements })
+  }
+}
+
+class Element extends EventTarget {
+  style = {}
+  dataset = {}
+  children = []
+  classList = { add() {}, toggle() {} }
+  value = ''
+  attributes = new Map()
+  selectors = new Map()
+
+  setAttribute(name, value) { this.attributes.set(name, value) }
+  getAttribute(name) { return this.attributes.get(name) }
+  removeAttribute(name) { this.attributes.delete(name) }
+  append(...children) { this.children.push(...children) }
+  prepend(...children) { this.children.unshift(...children) }
+  replaceChildren(...children) { this.children = children }
+  querySelector(selector) {
+    if (!this.selectors.has(selector)) this.selectors.set(selector, new Element())
+    return this.selectors.get(selector)
+  }
+  querySelectorAll() { return [] }
+  showModal() { this.open = true }
+  close() { this.open = false }
+  remove() { this.removed = true }
+}
+
+export function installSceneDoubles() {
+  const maps = [], draws = [], prints = []
+  const get = id => document.querySelector('#' + id)
+  const document = Object.assign(new Element(), {
+    documentElement: Object.assign(new Element(), { lang: 'en' }),
+    getElementById: get,
+    createElement: () => new Element(),
+  })
+  get('chips').children = Array.from({ length: 14 }, () => new Element())
+  const matchMedia = () => ({ matches: false, addEventListener() {} })
+  const window = Object.assign(new EventTarget(), { matchMedia })
+  function setURL(url) {
+    globalThis.location = new URL(url, 'https://atlas.test')
+  }
+  const publicRoot = new URL('../../public/', import.meta.url)
+  Object.assign(globalThis, {
+    document, window, matchMedia,
+    history: { replaceState: (_, __, url) => setURL(url), pushState: (_, __, url) => setURL(url) },
+    ResizeObserver: class { observe() {} disconnect() {} },
+    fetch: async path => new Response(await readFile(new URL(path.slice(1), publicRoot))),
+    sceneEntryDoubles: {
+      maplibre: { ...maplibregl, Map: class extends TestMap {
+        constructor(options) { super(options); maps.push(this) }
+      } },
+      WebGLRenderer: class {
+        resetState() {}
+        setViewport() {}
+        render(scene) {
+          scene.updateMatrixWorld(true)
+          this.scene = scene
+          draws.push(this)
+        }
+        dispose() { this.disposed = true }
+      },
+      print: options => {
+        const viewer = { canvas: new Element(), options, addHandler() {}, addOnceHandler() {},
+          destroy() { this.disposed = true } }
+        prints.push(viewer)
+        return viewer
+      },
+    },
+  })
+  const three = import.meta.resolve('three')
+  const stubs = {
+    'scene:css': '',
+    'scene:map': 'export default globalThis.sceneEntryDoubles.maplibre',
+    'scene:three': `export * from ${JSON.stringify(three)}
+      export const WebGLRenderer = globalThis.sceneEntryDoubles.WebGLRenderer`,
+    'scene:print': 'export default globalThis.sceneEntryDoubles.print',
+  }
+  const hooks = registerHooks({
+    resolve(specifier, context, next) {
+      let url
+      if (specifier.endsWith('.css') || specifier === '@fontsource-variable/plus-jakarta-sans') url = 'scene:css'
+      if (specifier === 'maplibre-gl') url = 'scene:map'
+      if (specifier === 'openseadragon') url = 'scene:print'
+      if (specifier === 'three' && context.parentURL?.endsWith('/src/engraving.js')) url = 'scene:three'
+      return url ? { url, shortCircuit: true } : next(specifier, context)
+    },
+    load(url, context, next) {
+      return Object.hasOwn(stubs, url) ? { format: 'module', source: stubs[url], shortCircuit: true } : next(url, context)
+    },
+  })
+  return {
+    get, maps, prints, click, hooks,
+    draw(coordinate) {
+      maps.at(-1).drawAt(coordinate)
+      return draws.at(-1)
+    },
+    async open(url) {
+      setURL(url)
+      if (maps.length) window.dispatchEvent(new Event('popstate'))
+      else await import('../../src/app.js')
+    },
+  }
+}

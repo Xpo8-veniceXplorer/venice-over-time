@@ -4,7 +4,7 @@ import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlySiteFeatures } from './early-sites.js'
-import { createEngravingLayer as engraveLandmarks } from './engraving.js'
+import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { appearanceFor } from './period-materials.js'
 
@@ -131,13 +131,13 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
   ]
 }
 
-export function createEngravingLayer({ eraId, grade, reading, arcades = '', water = 'working' }) {
+export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', water = 'working' }) {
   const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
-  return engraveLandmarks(landmarks, grades ? (id, tone) => {
+  return renderLandmarks(landmarks, grades ? (id, tone) => {
     if (ordinaryEarlyRoof(eraId, id) && (grade === 'material' || grade === 'colour')) {
       if (grade === 'colour') return 'C'
       const appearance = appearanceFor(eraId, id)

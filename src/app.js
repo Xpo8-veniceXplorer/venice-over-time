@@ -320,8 +320,8 @@ async function renderMap() {
       const renderers = {
         earlyStyle: early ? earlyRenderer.earlyStyle : undefined,
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
-        createEngravingLayer: legacyCity ? reconstruction.createEngravingLayer
-          : earlyDetails ? earlyReconstruction.createEngravingLayer : undefined,
+        createPeriodSceneLayer: legacyCity ? reconstruction.createPeriodSceneLayer
+          : earlyDetails ? earlyReconstruction.createPeriodSceneLayer : undefined,
       }
       if (map) {
         map.update(state, era, visiblePlaces, renderers)

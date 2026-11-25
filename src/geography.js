@@ -72,8 +72,8 @@ export function mountMap(
   let lastSwitchMs
   let roofsBusy = false
   let sceneLoading = false
-  /** @type {ReturnType<typeof import('./engraving.js').createEngravingLayer> | undefined} */
-  let engravingLayer
+  /** @type {ReturnType<typeof import('./engraving.js').createPeriodSceneLayer> | undefined} */
+  let periodLayer
   const lifetime = new AbortController()
   const base = document.createElement('div')
   const overlay = document.createElement('div')
@@ -134,10 +134,10 @@ export function mountMap(
     style: style(),
     canvasContextAttributes: { antialias: city },
   })
-  function removeEngraving() {
-    engravingLayer = undefined
-    if (city && !primaryContextLost && primary.getLayer('reconstruction-engraving'))
-      primary.removeLayer('reconstruction-engraving')
+  function removePeriodScene() {
+    periodLayer = undefined
+    if (city && !primaryContextLost && primary.getLayer('period-scene'))
+      primary.removeLayer('period-scene')
   }
   if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   else host.removeAttribute('aria-busy')
@@ -146,11 +146,11 @@ export function mountMap(
   })
   if (city) {
     primary.on('style.load', () => {
-      if (!renderers.createEngravingLayer || primaryContextLost || pendingStyle || primary.getLayer('reconstruction-engraving')) return
+      if (!renderers.createPeriodSceneLayer || primaryContextLost || pendingStyle || primary.getLayer('period-scene')) return
       const early = current.mode === 'early'
       if (early ? view === '3d' && !terrainReference : !['cadastre','tracings'].includes(inspection)) {
         try {
-          const layer = renderers.createEngravingLayer({
+          const layer = renderers.createPeriodSceneLayer({
             eraId: current.id,
             grade: early ? earlyGrade() : inspection,
             reading,
@@ -163,7 +163,7 @@ export function mountMap(
             },
           })
           primary.addLayer(layer)
-          engravingLayer = layer
+          periodLayer = layer
         } catch (error) {
           console.error(error)
           baseFailed = true
@@ -180,7 +180,7 @@ export function mountMap(
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
-      const landmark = engravingLayer?.pickLandmark(event.point, primary.getCanvas(), features)
+      const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 
       const site = features.find(feature => feature.source === 'early-sites' && feature.properties.id)
@@ -189,7 +189,7 @@ export function mountMap(
       else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
     } else if (city) {
       if (!['cadastre', 'tracings'].includes(inspection)) {
-        const feature = engravingLayer?.pickCityLandmark(event.point, primary)
+        const feature = periodLayer?.pickCityLandmark(event.point, primary)
         if (feature) return onInspect(feature.layer, feature.properties,
           feature.layer === 'city-buildings' ? primary.getCanvas() : undefined)
       }
@@ -207,7 +207,7 @@ export function mountMap(
       if (!layers.length) return
       const hits = primary.queryRenderedFeatures(event.point, { layers })
       const canvas = primary.getCanvas()
-      const roof = !inspection && engravingLayer?.pickOrdinaryRoof?.(event.point, canvas, hits[0])
+      const roof = !inspection && periodLayer?.pickOrdinaryRoof?.(event.point, canvas, hits[0])
       if (roof) return onInspect('city-buildings', roof, canvas)
       if (!hits.length) return
       if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
@@ -481,7 +481,7 @@ export function mountMap(
       if (previous !== view || eraChanged || inspectionChanged || earlyOptionsChanged) {
         failed = false
         if (city || early || wasEarly || view === 'historic' || previous === 'historic') {
-          removeEngraving()
+          removePeriodScene()
           roofsBusy = false
           styleStarted = performance.now()
           baseFailed = false
@@ -565,7 +565,7 @@ export function mountMap(
       lifetime.abort()
       observer.disconnect()
       comparison?.remove()
-      removeEngraving()
+      removePeriodScene()
       primary.remove()
       host.replaceChildren()
       host.removeAttribute('aria-busy')

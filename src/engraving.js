@@ -8,7 +8,7 @@ import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-ma
 function landmarkFinish(material, eraId, id) {
   const part = material.name.replace('landmark-', '')
   if (part === 'ink') {
-    material.color.set('#393a35')
+    material.color.set('#393939')
     return
   }
   // Gilded copper surfaces at medieval San Marco; hue is illustrative, not sampled.
@@ -35,7 +35,7 @@ function landmarkFinish(material, eraId, id) {
   const finish = periodMaterials[materialId]
   if (!finish) return
   const useWallColour = exact.includes('colour') && materialId === wall &&
-    (['wall', 'stone', 'brick', 'wood'].includes(part) || (part === 'trim' && stoneWall))
+    (['wall', 'stone', 'brick', 'wood', 'iron'].includes(part) || (part === 'trim' && stoneWall))
   const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
   const memberColour = part === 'foundation' ? appearance.foundationColour?.value : undefined
   material.color.set(surfaceColour ?? memberColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
@@ -115,7 +115,7 @@ function extrusionBeforeMesh(feature, hit, localToMercator) {
  *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature): object | undefined
  * }}
  */
-export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
+export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) {
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   camera.matrixAutoUpdate = false
@@ -173,7 +173,7 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
   }
 
   return {
-    id: 'reconstruction-engraving',
+    id: 'period-scene',
     type: 'custom',
     renderingMode: '3d',
     onAdd(map, gl) {
@@ -227,9 +227,11 @@ export function createEngravingLayer(landmarks, gradeFor, eraId, attachRoofs) {
       updateLandmarks()
       map.on('move', updateLandmarks)
       disposeLandmarks = () => map.off('move', updateLandmarks)
-      const key = new THREE.DirectionalLight('#fff9f0', 1.48)
+      // Neutral daylight preserves the hue of the period finishes. Keep the evidence palette's lighting.
+      const key = new THREE.DirectionalLight(gradeFor ? '#fff9f0' : '#ffffff', gradeFor ? 1.48 : 1.42)
       key.position.set(-0.5, -0.4, 0.8)
-      const ambient = new THREE.HemisphereLight('#eef5fc', '#a99b8c', 1.62)
+      const ambient = gradeFor ? new THREE.HemisphereLight('#eef5fc', '#a99b8c', 1.62)
+        : new THREE.HemisphereLight('#ffffff', '#9d9d9d', 1.48)
       ambient.position.set(0, 0, 1)
       scene.add(ambient, key)
 

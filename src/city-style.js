@@ -62,7 +62,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         bounds: cityModelBounds,
       },
     },
-    light: { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] },
+    light: { anchor: 'map', color: cadastre || grade || tracings ? '#fff9ef' : '#ffffff', intensity: 0.33, position: [1.4, 320, 52] },
     layers: [
       {
         id: 'city-paper',
