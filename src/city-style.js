@@ -1,4 +1,5 @@
 import { camerlenghiId, camerlenghiRise } from './camerlenghi-1913.js'
+import { addCityPaving } from './city-paving.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -253,6 +254,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       },
     ],
   }
+  if (!cadastre && !tracings) addCityPaving(style, id, grade)
   if (id === '1500' && !cadastre && !tracings) {
     style.layers.push({
       id: 'city-redentore-locator',
