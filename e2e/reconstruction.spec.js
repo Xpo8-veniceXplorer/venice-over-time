@@ -298,3 +298,41 @@ test('pitched city picks the visible wall ahead of a hidden roof and the owner o
     await expect(page.locator('dialog[open] .record-id')).toContainText(id)
   }
 })
+
+test('foreground 1997 San Giorgio crown owns clicks through the vector and mesh handoff', async ({ page }) => {
+  const spire = 'osm-3978244592-6130e9187370a4aa'
+  const belfry = 'osm-7772233822-b93d68e722cba9d2'
+  const background = 'osm-1187146480-35930d12207a5eec'
+  const info = page.locator('#info')
+  const cases = [
+    { zoom: 14.6, crown: [[622, 348], [622, 347], [622, 346]], controls: [[615, 346], [622, 353, belfry]] },
+    { zoom: 15, crown: [[616, 341], [616, 340], [616, 338]], controls: [[608, 338], [616, 348, belfry]] },
+    { zoom: 17.5, crown: [[483, 179], [480, 156]], controls: [
+      [491, 156], [480, 147, background], [489, 237, belfry],
+      [670, 257, 'osm-3978244582-ff984173b2dd1d17'], [730, 352, 'osm-8136074620-274cb794dee9ebe2'],
+    ] },
+    { zoom: 17.5, inspection: '&inspect=height', crown: [[480, 156]], controls: [[491, 156], [480, 147, background]] },
+    { zoom: 17.5, italian: true, crown: [[480, 147]], controls: [[498, 309, belfry]] },
+  ]
+  for (const { zoom, inspection = '', italian, crown, controls } of cases) {
+    // Select a different place so the San Giorgio label does not cover the taper.
+    const path = italian ? '/it/' : '/'
+    await page.goto(path + `?era=1997&view=3d&place=ponte-di-rialto&cam=12.34332,45.42939,${zoom},55,170${inspection}`)
+    await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
+    for (const [x, y, id] of [...crown.map(([x, y]) => [x, y, spire]), ...controls]) {
+      await test.step(`z${zoom}${inspection} ${path} at (${x}, ${y})`, async () => {
+        await page.mouse.click(x, y)
+        if (id) {
+          await expect(info.locator('.record-id')).toHaveText('1997 / ' + id)
+          if (id === spire || id === belfry) {
+            await expect(info).toContainText(italian ? '69–70,5 m' : '69–70.5 m')
+            await expect(info).toContainText(italian ? 'rialzo di 13,3 m' : '13.3 m rise')
+          }
+          await info.locator('.dismiss').click()
+        } else {
+          await expect(info).toBeHidden()
+        }
+      })
+    }
+  }
+})

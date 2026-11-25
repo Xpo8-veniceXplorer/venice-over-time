@@ -6,6 +6,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
+import { Color } from 'three'
 import { cityStyle } from '../src/city-style.js'
 import { addDistrictTraces } from '../src/district-tracings.js'
 import { featureCard } from '../src/review-reader.js'
@@ -13,7 +14,8 @@ import { roofscapeBuffers, roofscapeMinZoom } from '../src/roofscape.js'
 
 const assets = new URL('../public/', import.meta.url)
 const point = [12.3438121915, 45.42948425]
-const ids = new Set(['osm-7772233822-b93d68e722cba9d2', 'osm-3978244592-6130e9187370a4aa'])
+const spireId = 'osm-3978244592-6130e9187370a4aa'
+const ids = new Set(['osm-7772233822-b93d68e722cba9d2', spireId])
 const { MercatorCoordinate } = maplibregl
 const focus = MercatorCoordinate.fromLngLat(point)
 
@@ -39,6 +41,8 @@ function shown(style, zoom, features) {
 const section = [[0, 41.7], [41.7, 50.7], [50.7, 55.5]]
 const steps = [[55.5, 58.16], [58.16, 60.82], [60.82, 63.48], [63.48, 66.14], [66.14, 68.8]]
 const topBottom = features => features.map(({ properties: { base, height } }) => [base, height]).sort((a, b) => a[0] - b[0])
+const area = feature => feature.loadGeometry().reduce((total, ring) => total + ring.slice(1).reduce(
+  (sum, p, i) => sum + ring[i].x * p.y - p.x * ring[i].y, 0) / 2, 0)
 globalThis.location ??= new URL('https://example.com')
 
 test('1997 tower switches from one continuous vector taper to the mesh at z15', () => {
@@ -51,13 +55,10 @@ test('1997 tower switches from one continuous vector taper to the mesh at z15', 
   assert.deepEqual(overview.paint['fill-extrusion-base'], ['get', 'base'])
   for (const zoom of [14.6, 15, 17.5]) {
     const features = shown(style, zoom, towerFeatures(zoom))
-    assert.deepEqual(topBottom(features), zoom < roofscapeMinZoom ? [...section, ...steps] : section)
+    assert.deepEqual(topBottom(features.filter(({ properties }) => properties.tier !== 'belfry-detail')),
+      zoom < roofscapeMinZoom ? [...section, ...steps] : [section[0], section[2]])
     assert.ok(features.every(({ properties }) => properties.height_grade === 'D' && properties.roof_grade === 'C'))
-    for (const feature of features) {
-      const [ring, ...holes] = feature.loadGeometry()
-      const twiceArea = ring.slice(1).reduce((sum, p, i) => sum + ring[i].x * p.y - p.x * ring[i].y, 0)
-      assert.ok(twiceArea > 0 && !holes.length)
-    }
+    assert.ok(features.every(feature => area(feature) > 0))
   }
 
   for (const edition of ['1913', 'today']) {
@@ -65,6 +66,37 @@ test('1997 tower switches from one continuous vector taper to the mesh at z15', 
     assert.deepEqual(topBottom(features), [[0, 38], [0, 38], [38, 38.95], [38, 38.95]])
   }
   assert.equal(shown(addDistrictTraces(cityStyle('1997', { tracings: true }), 6), 14.6, towerFeatures(14.6)).length, 0)
+  assert.equal(shown(cityStyle('1997', { cadastre: true }), 17.5, towerFeatures(17.5)).length, 0)
+  assert.deepEqual(topBottom(shown(cityStyle('1997', { grade: 'height' }), 17.5, towerFeatures(17.5))
+    .filter(({ properties }) => properties.tier === 'spire-overview')), steps)
+})
+
+test('the quantized z12 and z13 spire reaches the apex with shrinking positive-area footprints', () => {
+  for (const [zoom, expectedAreas] of [[12, [6, 1.5]], [13, [28, 18.5, 13, 2.5]]]) {
+    const tiers = shown(cityStyle('1997'), zoom, towerFeatures(zoom))
+      .filter(({ properties }) => properties.tier === 'spire-overview')
+      .sort((a, b) => a.properties.base - b.properties.base)
+    const spans = steps.slice(0, tiers.length).map(([base, height], i) => [base, i === tiers.length - 1 ? 68.8 : height])
+    assert.deepEqual(topBottom(tiers), spans)
+    assert.deepEqual(tiers.map(area), expectedAreas)
+  }
+})
+
+test('the close 1997 belfry has pale supporting piers, open bays and a separate balustrade', () => {
+  const belfry = shown(cityStyle('1997'), 17.5, towerFeatures(17.5))
+    .filter(({ properties }) => properties.tier === 'belfry-detail')
+  const atHeight = z => belfry.filter(({ properties }) => properties.base < z && z < properties.height)
+  const [sill] = atHeight(42)
+  const piers = atHeight(47)
+  const guard = atHeight(51)
+  const [rail] = atHeight(52)
+  assert.equal(atHeight(42).length, 1)
+  assert.equal(piers.length, 12)
+  assert.ok(piers.reduce((sum, feature) => sum + area(feature), 0) < area(sill) / 2)
+  assert.equal(guard.length, 20)
+  assert.equal(rail.loadGeometry().length, 2)
+  const stone = new Color(sill.properties.surface_colour)
+  assert.ok(stone.r > 0.6 && stone.g > 0.6 && stone.b > 0.5)
 })
 
 test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
@@ -76,21 +108,31 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
   const y = (origin.y - focus.y) / scale - chunkY
   const batches = JSON.parse(gunzipSync(readFileSync(new URL('roofscape/' + id + '.json.gz', assets))))
   for (const edition of [5, 6, 7]) {
-    const { positions } = roofscapeBuffers(batches, edition, index.quantization)
+    const { positions, colors, ordinaryReviews } = roofscapeBuffers(batches, edition, index.quantization)
     const vertices = []
     for (let i = 0; i < positions.length; i += 9) {
       const triangle = [positions.slice(i, i + 3), positions.slice(i + 3, i + 6), positions.slice(i + 6, i + 9)]
       if (triangle.every(([a, b]) => Math.hypot(a - x, b - y) < 5)) vertices.push(...triangle)
     }
     assert.ok(vertices.length)
+    const taper = ordinaryReviews?.find(range => range.id === spireId && range.surface)
     if (edition === 6) {
       const apex = vertices.filter(point => point[2] > 55.5)
       assert.equal(apex.length * 3, vertices.length)
       assert.equal(new Set(apex.map(point => point.join(','))).size, 1)
       assert.equal(Math.round(apex[0][2] * 10) / 10, 68.8)
       assert.ok(vertices.every(point => point[2] === 55.5 || point[2] === apex[0][2]))
+      assert.equal(taper.end - taper.start, apex.length)
+      assert.equal(taper.surface.height_source, 'san-giorgio-1970-local-model')
+      assert.equal(taper.surface.height_grade + taper.surface.roof_grade, 'DC')
+      const [r, g, b] = colors.slice(taper.start * 9, taper.start * 9 + 3)
+      assert.ok(g > r && g > b)
+      const [overview] = shown(cityStyle('1997'), 14.6, towerFeatures(14.6))
+        .filter(({ properties }) => properties.tier === 'spire-overview')
+      assert.equal(taper.surface.surface_colour, overview.properties.surface_colour)
     } else {
       assert.ok(Math.max(...vertices.map(point => point[2])) < 41)
+      assert.equal(taper, undefined)
     }
   }
 })
@@ -99,9 +141,10 @@ test('the 1997 wall card discloses the survey transfer in English and Italian', 
   const { properties } = shown(cityStyle('1997'), 17.5, towerFeatures(17.5))[0]
   for (const locale of ['en', 'it']) {
     const card = featureCard('1997', 'ordinary-building', locale, properties)
-    for (const text of ['55–56 m', '68–69 m', '53–58 m', '66–72 m', '12–15 m', 'ZMPS']) assert.ok(card.includes(text))
-    assert.ok(card.includes(locale === 'en' ? '13.3 m' : '13,3 m'))
-    assert.ok(card.includes(locale === 'en' ? 'replacement bronze' : 'copia in bronzo'))
+    const localized = locale === 'en'
+      ? ['69–70.5 m', '13.3–13.5 m', '13.3 m rise', 'drawn church grade', 'replacement bronze', 'green cladding', 'balustrade']
+      : ['69–70,5 m', '13,3–13,5 m', 'rialzo di 13,3 m', 'piano di campagna disegnato', 'copia in bronzo', 'rivestimento verde', 'balaustra']
+    for (const text of ['56–57 m', '54–59 m', '66–73 m', '12–15 m', 'ZMPS', ...localized]) assert.ok(card.includes(text))
   }
   assert.doesNotMatch(featureCard('today', 'ordinary-building', 'en', properties), /ZMPS/)
 })

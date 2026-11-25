@@ -293,7 +293,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
         return { building_id: owner, tier: 'roof', schematicRoof: true }
       }
-      if (review && !extrusionBeforeMesh(foreground, hit, localToMercator)) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
+      if (review && !extrusionBeforeMesh(foreground, hit, localToMercator)) {
+        return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight, ...review.surface }
+      }
     },
     onRemove() {
       hasRendered = false

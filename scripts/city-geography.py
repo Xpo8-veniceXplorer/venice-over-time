@@ -416,8 +416,8 @@ def san_giorgio_1997():
     drum = project(shape(stock[spire_id]['geometry']))
     belfry = Polygon(project(shape(stock[belfry_id]['geometry'])).exterior)
     shaft = affinity.scale(belfry, 0.9, 0.9, origin='centroid')
-    # Graphic readings above the drawn church grade (Mazzoleni R0000084/R0000083),
-    # transferred to local model zero. Shaft and solid belfry are silhouette proxies.
+    # Graphic readings above the drawn church grades (Mazzoleni R0000084/R0000083),
+    # approximately transferred to local model zero.
     shaft_top, belfry_top, seat, rise = 41.7, 50.7, 55.5, 13.3
 
     def add_part(footprint, identifier, base, height, tier='wall', **profile):
@@ -431,14 +431,44 @@ def san_giorgio_1997():
             height_source='san-giorgio-1970-local-model', **profile))
 
     add_part(shaft, belfry_id, 0, shaft_top, roofless=True)
-    add_part(belfry, belfry_id, shaft_top, belfry_top, roofless=True)
-    add_part(drum, spire_id, belfry_top, seat, taper_rise=rise)
-    # Stepped vector silhouette. Keep the last polygon wide enough for z14 tiles.
+    stone, cladding = '#e6ddc9', '#638577'
+    add_part(belfry, belfry_id, shaft_top, belfry_top, tier='belfry-overview', surface_colour=stone)
+    add_part(drum, spire_id, belfry_top, seat, taper_rise=rise, taper_colour=cladding)
+
+    # Bon's August 1997 photograph shows open bays and a balustrade around the
+    # drum. Use the mapped footprint for orientation and schematic member sizes.
+    a, b, _, d, _ = belfry.minimum_rotated_rectangle.exterior.coords
+    transform_belfry = [b[0] - a[0], d[0] - a[0], b[1] - a[1], d[1] - a[1], *a]
+
+    def stonework(footprint, base, top):
+        for part in features(footprint, 'Polygon'):
+            add_part(part, belfry_id, base, top, tier='belfry-detail', surface_colour=stone)
+
+    def member(left, bottom, right, top):
+        return belfry.intersection(affinity.affine_transform(box(left, bottom, right, top), transform_belfry))
+
+    sill, lintel, rail = 43.25, 49.45, 51.75
+    stonework(belfry, shaft_top, sill)
+    stonework(belfry, lintel, belfry_top)
+    for x in (0.10, 0.90):
+        for y in (0.10, 0.90):
+            stonework(member(x - 0.10, y - 0.10, x + 0.10, y + 0.10), sill, lintel)
+    for offset in (0.36, 0.64):
+        for edge in (0.10, 0.90):
+            stonework(member(offset - 0.045, edge - 0.06, offset + 0.045, edge + 0.06), sill, lintel)
+            stonework(member(edge - 0.06, offset - 0.045, edge + 0.06, offset + 0.045), sill, lintel)
+    stonework(belfry.difference(member(0.10, 0.10, 0.90, 0.90)), rail, rail + 0.35)
+    for offset in (0.16, 0.33, 0.50, 0.67, 0.84):
+        for edge in (0.055, 0.945):
+            stonework(member(offset - 0.035, edge - 0.035, offset + 0.035, edge + 0.035), belfry_top, rail)
+            stonework(member(edge - 0.035, offset - 0.035, edge + 0.035, offset + 0.035), belfry_top, rail)
+
     scales = (1, 0.80, 0.60, 0.42, 0.29)
     for i, scale in enumerate(scales):
         footprint = affinity.scale(drum, scale, scale, origin='centroid')
         add_part(footprint, spire_id, round(seat + rise * i / len(scales), 3),
-                 round(seat + rise * (i + 1) / len(scales), 3), tier='spire-overview')
+                 round(seat + rise * (i + 1) / len(scales), 3), tier='spire-overview',
+                 surface_colour=cladding, spire_apex=round(seat + rise, 3))
 
 
 def junghans_volumes():

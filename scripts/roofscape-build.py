@@ -187,9 +187,13 @@ def main():
                     runs.append(([], [], keyed_id, []))
                 faces, ridges, _, references = runs[-1]
                 review = variant.get('ordinary_review')
-                if review or (first <= 6 <= last and building_id in shelter_ids):
-                    references.append([building_id, len(faces), len(positions),
-                                       len(ridges), len(strokes), review, props['height']])
+                taper_colour = props.get('taper_colour')
+                if review or taper_colour or (first <= 6 <= last and building_id in shelter_ids):
+                    reference = [building_id, len(faces), len(positions), len(ridges), len(strokes), review, props['height']]
+                    if taper_colour:
+                        reference.append(dict(surface_colour=taper_colour, height_source=props['height_source'],
+                                              height_grade=props['height_grade'], roof_grade=props['roof_grade']))
+                    references.append(reference)
                 faces.extend(positions)
                 ridges.extend(strokes)
             previous = bounds.setdefault(chunk, list(polygon.bounds))

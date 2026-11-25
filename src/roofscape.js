@@ -13,7 +13,8 @@ export const roofscapeMinZoom = 15
 const { MercatorCoordinate } = maplibregl
 
 /** @typedef {[string, number, number, number, number, number, number]} Chunk */
-/** @typedef {[string, number, number, number, number, string, number]} RoofReference */
+/** @typedef {{ surface_colour: string, height_source: string, height_grade: string, roof_grade: string }} RoofSurface */
+/** @typedef {[string, number, number, number, number, string | null, number, RoofSurface?]} RoofReference */
 /** @typedef {[number, number, number, number[], number[], (string | RoofReference[])?, RoofReference[]?]} RoofBatch */
 /** @typedef {{origin:[number,number], quantization:number, chunks:Chunk[]}} RoofIndex */
 /** @type {Map<string, Promise<RoofIndex | RoofBatch[]>>} */
@@ -64,6 +65,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
     if (edition < first || edition > last) continue
     const references = Array.isArray(key) ? key : extraReferences
     let referenceIndex = 0
+    let surfaceColor
     const colour = typeof key === 'string' ? giudeccaRoofColour(eraId, key) : undefined
     const color = colour ? new Color(colour) : fallback
     for (let i = 0; i < vertices.length; i += 9) {
@@ -78,21 +80,24 @@ export function roofscapeBuffers(batches, edition, quantization) {
       const nz = ax * by - ay * bx
       const norm = Math.hypot(nx, ny, nz)
       if (!norm) continue
+      let faceColor = color
       if (references) {
         while (referenceIndex < references.length && references[referenceIndex][1] + references[referenceIndex][2] <= i) {
           referenceIndex++
+          surfaceColor = undefined
         }
         const reference = references[referenceIndex]
         if (reference && reference[1] <= i) {
-          const [id, , , , , profile, wallHeight] = reference
+          const [id, , , , , profile, wallHeight, surface] = reference
+          if (surface) faceColor = surfaceColor ??= new Color(surface.surface_colour)
           const end = positions.length / 9
           const last = ordinaryReviews.at(-1)
           if (last?.id === id && last.end === end && last.wallHeight === wallHeight) last.end++
-          else ordinaryReviews.push({ start: end, end: end + 1, id, profile, wallHeight })
+          else ordinaryReviews.push({ start: end, end: end + 1, id, profile, wallHeight, ...(surface && { surface }) })
         }
       }
       for (let j = i; j < i + 9; j++) positions.push(vertices[j] / quantization)
-      for (let j = 0; j < 3; j++) colors.push(color.r, color.g, color.b)
+      for (let j = 0; j < 3; j++) colors.push(faceColor.r, faceColor.g, faceColor.b)
     }
     for (const coordinate of lines) ridges.push(coordinate / quantization)
     if (ridgeColors) {

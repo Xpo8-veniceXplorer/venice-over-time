@@ -201,7 +201,8 @@ export function mountMap(
           feature.layer === 'city-buildings' ? primary.getCanvas() : undefined)
       }
       if (!['cadastre', 'tracings'].includes(inspection) && !insideBounds(event.lngLat.toArray(), cityModelBounds)) return
-      const normalLayers = ['city-buildings', 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
+      const towerLayers = ['city-spire-overview', 'city-belfry-overview', 'city-belfry-detail']
+      const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const roofLayers = ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
@@ -232,7 +233,10 @@ export function mountMap(
           return onInspect('city-buildings', front.properties, canvas)
         }
       }
-      if (feature) onInspect(roofLayers.includes(feature.layer.id) ? 'city-buildings' : feature.layer.id, feature.properties, canvas)
+      if (feature) {
+        const layer = feature.layer.id
+        onInspect(roofLayers.includes(layer) || towerLayers.includes(layer) ? 'city-buildings' : layer, feature.properties, canvas)
+      }
     }
   })
   primary.on('idle', () => {
