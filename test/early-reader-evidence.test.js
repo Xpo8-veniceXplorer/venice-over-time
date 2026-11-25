@@ -46,7 +46,7 @@ test('c. 540 Notes distinguish Cassiodorus’s letter from the manuscript transc
   }
 })
 
-test('medieval domestic roof notes keep deeds, restrictions and permission in their edition', () => {
+test('medieval domestic roof notes date the deeds and distinguish the later reed comparison', () => {
   for (const locale of ['en', 'it']) {
     const eras = editions(locale)
     const notes = id => earlyEditionNotes(eras.find(era => era.id === id), locale)
@@ -56,7 +56,10 @@ test('medieval domestic roof notes keep deeds, restrictions and permission in th
       ? /San Marco nel settembre 1161.*Santa Maria Jubanico nel febbraio 1199/
       : /San Marco in September 1161.*Santa Maria Jubanico in February 1199/)
     assert.match(earlier, /treccani\.it.*105.*2445.*4756/)
-    assert.doesNotMatch(earlier, /1341|1353/)
+    assert.match(earlier, locale === 'it'
+      ? /paglia.*confronto locale più tardo.*canna a San Geremia l’11 ottobre 1353/
+      : /Straw.*later local comparison.*reed roof at San Geremia on 11 October 1353/)
+    assert.doesNotMatch(earlier, /1341/)
     assert.match(later, locale === 'it' ? /30 luglio 1341.*11 ottobre 1353/ : /30 July 1341.*11 October 1353/)
     assert.match(later, /ArchivioVeneto28\/page\/278/)
     assert.match(later, /ArchivioVeneto27\/page\/21/)

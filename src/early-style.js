@@ -19,8 +19,7 @@ const landColor = '#b8b48f'
 const marshColor = '#889b75'
 const mudflatColor = '#b39e84'
 
-/** @type {import('maplibre-gl').ExpressionSpecification} */
-const basinWaterway = ['in', ['get', 'id'], ['literal', ['medieval-grand-canal', 'medieval-giudecca-channel']]]
+const bankedWaterways = ['medieval-grand-canal', 'medieval-giudecca-channel']
 
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
@@ -175,6 +174,9 @@ export function earlyStyle(eraId, {
     siteMarker, ['coalesce', ['get', 'surfaceColour'], 'rgba(121, 94, 80, 0.16)'],
     ['match', ['get', 'kind'], 'water', channelColor, 'marsh', marshColor,
       'surface', ['get', 'surfaceColour'], landColor]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const bankedWaterway = ['in', ['get', 'id'], ['literal', eraId === 'c1200'
+    ? [...bankedWaterways, 'medieval-cannaregio-channel'] : bankedWaterways]]
   const gradeProperty = grade + '_grade'
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteColor = materialOrColourGrade ? ['case', ['has', gradeProperty], gradeColor(gradeProperty), naturalSiteColor]
@@ -190,7 +192,7 @@ export function earlyStyle(eraId, {
     paint: {
       'fill-color': siteColor,
       ...(lateMedieval && { 'fill-opacity': ['case', ['boolean', ['get', 'terrainOverlay'], false], grade ? 0.5 : 0.16, 1] }),
-      'fill-outline-color': ['case', basinWaterway, 'transparent',
+      'fill-outline-color': ['case', bankedWaterway, 'transparent',
         ['boolean', ['get', 'separateBankLine'], false], 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],

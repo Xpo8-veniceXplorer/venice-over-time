@@ -132,6 +132,7 @@ function buildPlaceLists(locale) {
     const districtPlaces = era.id === 'c1346' ? santaCrocePlaces(locale) : []
     const city = places.flatMap((place) => {
       if (districtPlaces.some(({ id }) => id === place.id)) return []
+      if (era.id === 'c1200' && place.id === 'santi-apostoli') return [{ ...place, positionGrade: 'C' }]
       const entry = anchors[place.id]
       if (!entry) return medieval && (medievalCityPlaces.includes(place.id) ||
         (era.id === 'c1346' && gothicCityPlaces.includes(place.id))) ? [place] : []

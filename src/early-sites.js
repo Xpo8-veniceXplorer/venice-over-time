@@ -152,8 +152,9 @@ export function earlySiteFeatures(era, reading = defaultChurchReading, arcades =
     const grades = Object.fromEntries(Object.entries(properties.grades)
       .map(([attribute, grade]) => [attribute + '_grade', grade]))
     const arcade = arcadeRecord(properties.id, era)
-    const castelloGeometry = era === 'c1346' && castello.overrides[properties.id]?.geometry
-    const shape = arcade ? { type: 'Polygon', coordinates: [arcadeFootprint(arcade)] } : castelloGeometry || geometry
+    const editionGeometry = era === 'c1200' ? medieval.c1200SiteGeometry[properties.id]
+      : era === 'c1346' ? castello.overrides[properties.id]?.geometry : undefined
+    const shape = arcade ? { type: 'Polygon', coordinates: [arcadeFootprint(arcade)] } : editionGeometry ?? geometry
     features.push({ type: 'Feature', geometry: shape, properties: { ...properties, ...grades } })
   }
   return { type: 'FeatureCollection', features }

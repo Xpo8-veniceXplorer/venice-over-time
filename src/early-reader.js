@@ -156,13 +156,17 @@ function sanSalvadorAppearance(locale) {
 const domesticRoofNotes = {
   c1200: {
     note: {
-      en: 'Wladimiro Dorigo cites two Venetian deeds. He describes a shingle roof with masonry walls at San Marco in September 1161 and a timber building with clay roof tiles at Santa Maria Jubanico in February 1199, using his published dates. The examples locate the materials by parish. The exact sites, whether the roofs were still in place around 1200 and their prevalence in Venice are unknown.',
-      it: 'Wladimiro Dorigo cita due atti veneziani. Descrive un tetto in scandole associato a murature a San Marco nel settembre 1161 e un edificio in legno coperto di coppi a Santa Maria Jubanico nel febbraio 1199, secondo le date da lui pubblicate. Gli esempi attestano i materiali a scala di parrocchia. Restano ignoti i siti precisi, la presenza delle stesse coperture intorno al 1200 e la loro diffusione in città.',
+      en: 'Wladimiro Dorigo cites two Venetian deeds. He describes a shingle roof with masonry walls at San Marco in September 1161 and a timber building with clay roof tiles at Santa Maria Jubanico in February 1199, using his published dates. The examples locate the materials by parish. The exact sites, whether the roofs were still in place around 1200 and their prevalence in Venice are unknown. Straw is a regional covering example. As a later local comparison, Cecchetti cites permission for a reed roof at San Geremia on 11 October 1353. Whether the roof was laid remains unknown.',
+      it: 'Wladimiro Dorigo cita due atti veneziani. Descrive un tetto in scandole associato a murature a San Marco nel settembre 1161 e un edificio in legno coperto di coppi a Santa Maria Jubanico nel febbraio 1199, secondo le date da lui pubblicate. Gli esempi attestano i materiali a scala di parrocchia. Restano ignoti i siti precisi, la presenza delle stesse coperture intorno al 1200 e la loro diffusione in città. La paglia è un esempio di copertura a scala regionale. Come confronto locale più tardo, Cecchetti cita un permesso per un tetto in canna a San Geremia l’11 ottobre 1353. Resta ignoto se il tetto sia stato realizzato.',
     },
-    sources: [{
-      title: { en: 'Wladimiro Dorigo, note 105 · Codice diplomatico veneziano, nos. 2445 and 4756', it: 'Wladimiro Dorigo, nota 105 · Codice diplomatico veneziano, nn. 2445 e 4756' },
-      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
-    }],
+    sources: [
+      {
+        title: { en: 'Wladimiro Dorigo, note 105 · Codice diplomatico veneziano, nos. 2445 and 4756', it: 'Wladimiro Dorigo, nota 105 · Codice diplomatico veneziano, nn. 2445 e 4756' },
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      },
+      { title: 'Bartolomeo Cecchetti, Archivio veneto 28, p. 278 n. 5', url: 'https://archive.org/details/ArchivioVeneto28/page/278/mode/2up' },
+      { title: 'Bartolomeo Cecchetti, Archivio veneto 27, p. 21 n. 3', url: 'https://archive.org/details/ArchivioVeneto27/page/21/mode/2up' },
+    ],
   },
   c1346: {
     note: {
@@ -183,9 +187,14 @@ function waterEvidence(eraId, locale) {
   const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   return `<p>${h(t.waterDatum)}</p>
-    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : eraId === 'c1346'
-      ? (locale === 'it' ? 'Superficie sensibile al livello dell’acqua in tutta la laguna' : 'Area sensitive to water levels across the lagoon')
-      : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : eraId === 'c1200'
+      ? (locale === 'it' ? 'Area sensibile del modello lagunare' : 'Lagoon-wide model sensitivity area')
+      : eraId === 'c1346'
+        ? (locale === 'it' ? 'Superficie sensibile al livello dell’acqua in tutta la laguna' : 'Area sensitive to water levels across the lagoon')
+        : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    ${eraId === 'c1200' ? `<p>${locale === 'it'
+      ? 'La cifra misura la superficie delle unità che cambiano classe tra lo scenario basso e quello alto. Le aree interpretative e le basi degli edifici sono escluse dal calcolo.'
+      : 'The figure measures the area of terrain cells that change class between low and high water. Site overlays and building bases are outside the calculation.'}</p>` : ''}
     ${sourceList(sourceIds.map(id => earlyLandscapeSources[id]).filter(Boolean), locale)}`
 }
 
@@ -277,6 +286,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const legend = era.id === '421' ? `<h3>${h(t.early.legend)}</h3><p>${h(t.early.legendNote)}</p>` : ''
   const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
   const rivoalto421 = era.id === '421' && rivoaltoAnchor
+  const apostoli1200 = era.id === 'c1200' && place.id === 'santi-apostoli'
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading)
@@ -286,6 +296,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="${donatoId}">${locale === 'it' ? 'Scheda dell’abside e del pavimento' : 'Apse and pavement record'}</button>` : ''
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
     ${storyCitation(observation.url, observation.source)}
+    ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}
     ${era.id === 'c840' && place.id === 'early-ammiana' ?
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}
     ${record ? `<button class="notes" data-review-feature="${h(record.properties.id)}">${h(rt.record)}</button>` : ''}
@@ -299,7 +310,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `${arcades}<section class="story-card"><div class="story-copy">
-    ${showScene ? sceneNote : `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}`}
+    ${showScene ? sceneNote : ''}
+    ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}` : ''}
     ${campoRialtoNote}${campoRialtoLink}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
     ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}
@@ -379,7 +391,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const terrainId = terrainReference ? '1500' : era.id
   const feature = id ? earlyLandscape(terrainId, water).features.find(f => f.properties.id === id)?.properties : undefined
   const rialtoSite = feature && terrainId === 'c1200' && rialtoTerrainPairs.find(pair => pair.terrainId === id)
-  const rivoalto1200 = terrainId === 'c1200' && ['rivoalto-flats', 'rivoalto-south'].includes(feature?.zone)
+  const rivoalto1200 = terrainId === 'c1200' && feature?.zone === 'rivoalto-south'
   const rivoalto421 = feature && isRivoalto421Terrain(terrainId, feature.zone)
   const sources = feature?.sourceIds.map(key => rivoalto421 && key === 'cassiodorus'
     ? { ...earlyLandscapeSources[key], note: t.rivoalto421.cassiodorus }

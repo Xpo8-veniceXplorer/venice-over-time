@@ -719,6 +719,14 @@
     }
   },
   "overrides": {
+    "medieval-cannaregio-early": [
+      {
+        "eraIds": ["c1200"],
+        "wall": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-buildings"], "note": { "en": "The volumes locate settlement at district scale. The fabric and finish of individual houses are unknown.", "it": "I volumi indicano l’abitato a scala di sestiere. Materiali e finiture delle singole case sono ignoti." } },
+        "colour": { "value": "#8b8277", "grade": "D", "sourceIds": ["dorigo-buildings"], "note": { "en": "Neutral render tint. The exterior colours of individual houses are unknown.", "it": "Tinta neutra del modello. I colori esterni delle singole case sono ignoti." } },
+        "roof": { "value": "unspecified", "grade": "D", "sourceIds": ["dorigo-buildings"], "note": { "en": "The flat caps close the schematic volumes. Roof forms and coverings are unknown.", "it": "Le sommità piane chiudono i volumi schematici. Forme e manti dei tetti sono ignoti." } }
+      }
+    ],
     "san-francesco-north-bank-palisades": [
       {
         "eraIds": ["421"],

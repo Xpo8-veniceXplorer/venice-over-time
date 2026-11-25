@@ -16,8 +16,9 @@ test('one representative roof per ordinary group uses the eaves, dated material 
     const { features } = earlySiteFeatures(era)
     const working = earlyOrdinaryRoofs(era, features)
     const high = earlyOrdinaryRoofs(era, features, 'high')
-    assert.equal(working.length, ['c1200', 'c1346'].includes(era) ? 8 : 0, era)
-    assert.equal(high.length, working.length ? 7 : 0, era)
+    const count = { c1200: 7, c1346: 8 }[era] ?? 0
+    assert.equal(working.length, count, era)
+    assert.equal(high.length, Math.max(0, count - 1), era)
     assert.deepEqual(earlyOrdinaryRoofs(era, features, 'low').map(m => m.id), working.map(m => m.id))
     for (const { id, pickable, build } of working) {
       const feature = features.find(f => f.properties.id === id)
