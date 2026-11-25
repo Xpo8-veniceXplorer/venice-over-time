@@ -6,6 +6,7 @@ import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 /** @typedef {import('./period-materials.js').SourceId} SourceId */
 /** @typedef {{ en: string, it: string }} Bilingual */
 /** @typedef {'historic' | 'block'} Variant */
+/** @typedef {'pointed-window-pairs' | 'stone-window-sills'} OpeningDetail */
 /** @typedef {[buildingId: string, parcels: string, variant: Variant, swatch: keyof typeof data.swatches]} Wall */
 // Exterior edge endpoints in the canonical z16 tile grid (extent 4096), ordered by x then y.
 /** @typedef {[ax: number, ay: number, bx: number, by: number]} GridEdge */
@@ -14,6 +15,36 @@ import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
  *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: { buildingId: string, parcel: string, edge: GridEdge },
  *   frontage?: Frontage }} Group */
+
+/** @type {Record<string, {edition: Group['edition'], opening: OpeningDetail, source: SourceId, facade: Bilingual, trim: Bilingual}>} */
+const sanPoloOpenings = {
+  'osm-20223010-43d4ed3fa41ff253': {
+    edition: '1500',
+    opening: 'pointed-window-pairs',
+    source: 'domestic-mansueti',
+    facade: {
+      en: 'Paired pointed windows on the principal row follow Mansueti’s c. 1496 Campo San Lio painting as a comparison. The window count, placement and storeys are illustrative. The individual elevations and construction dates remain unverified.',
+      it: 'Le coppie di finestre a sesto acuto del piano principale riprendono per confronto la veduta di Campo San Lio dipinta da Mansueti nel 1496 circa. Il numero e la posizione delle finestre e i piani sono indicativi. Restano da verificare i singoli prospetti e le date di costruzione.',
+    },
+    trim: {
+      en: 'The pale surrounds take their form from Mansueti’s fronts. Istrian stone is a material analogy for this group.',
+      it: 'Le cornici chiare riprendono la forma di quelle dipinte da Mansueti. Per questo gruppo la pietra d’Istria è ipotizzata per analogia.',
+    },
+  },
+  'osm-66393180-ac9f027d075e5f18': {
+    edition: 'c1729',
+    opening: 'stone-window-sills',
+    source: 'domestic-canaletto',
+    facade: {
+      en: 'Single rectangular windows with pale sills follow Canaletto’s c. 1729–30 Grand Canal view as a comparison. The lane elevation, opening positions and building date remain unknown.',
+      it: 'Le finestre rettangolari singole con davanzali chiari riprendono per confronto la veduta del Canal Grande dipinta da Canaletto nel 1729–30 circa. Restano ignoti il prospetto sulla calle, la posizione delle aperture e la data di costruzione.',
+    },
+    trim: {
+      en: 'Pale horizontal sills and fine surrounds use Istrian stone by analogy. The original stone and sill dimensions remain unknown.',
+      it: 'Per i davanzali chiari e le cornici sottili si ipotizza la pietra d’Istria per analogia. Restano ignoti la pietra originale e le dimensioni dei davanzali.',
+    },
+  },
+}
 
 export const earlyDomesticSources = { ...data.sources, ...santaCroceFrontageSources, ...sanLucaSources }
 export const earlyDomesticGroups = /** @type {Group[]} */ (/** @type {unknown} */ (data.groups))
@@ -36,12 +67,13 @@ export function earlyDomesticIds(edition) {
  * @param {string} id
  * @param {boolean} [includeLane]
  * @param {boolean} [selectedFrontage]
- * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontageEdge?: FrontageEdge, laneFrontage?: LaneFrontage} | undefined}
+ * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontageEdge?: FrontageEdge, laneFrontage?: LaneFrontage, openingDetail?: OpeningDetail} | undefined}
  */
 export function earlyDomesticFacade(edition, id, includeLane = true, selectedFrontage = false) {
   const entry = records.get(/** @type {Group['edition']} */ (edition))?.get(id)
   if (!entry) return
   const { group, wall: [, parcels, variant, swatch] } = entry
+  const sanPolo = sanPoloOpenings[id]?.edition === edition ? sanPoloOpenings[id] : undefined
   const { colour, wall, study } = data.swatches[swatch]
   const lane = includeLane && id === sanLucaFrontage.wallId ? sanLucaFrontage.editions[group.edition] : undefined
   const form = /** @type {Appearance['facade']['value']} */ (variant === 'block' && !lane ? 'residential-block'
@@ -52,6 +84,7 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
   const frontage = group.frontage?.buildingId === id ? group.frontage : undefined
   const detail = selectedFrontage ? frontage : undefined
   if (detail) evidence.push(detail.source)
+  if (sanPolo && !evidence.includes(sanPolo.source)) evidence.push(sanPolo.source)
   const windowPair = group.windowPair?.buildingId === id ? group.windowPair : undefined
   const openings = windowPair ? {
     en: `The west-facing atlas edge runs beside the 1808 canal frontage of parcel ${windowPair.parcel}. The paired pointed upper windows use Mansueti’s Campo San Lio painting as a comparison. The window dimensions and spacing, doorway position, storey count and date of this individual elevation remain unverified.`,
@@ -65,15 +98,16 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
     it: ' La veduta di Rialto dipinta da Carpaccio mostra comignoli svasati e una terrazza rialzata. Restano ignote la presenza, la forma e la posizione di eventuali comignoli o altane su questo tetto.',
   } : { en: '', it: '' }
   const grade = /** @type {const} */ ('C')
-  const limit = lane ? {
+  const limit = sanPolo?.facade ?? (lane ? {
     en: `${lane.note.en} The positions, storeys and pale stonework are inferred by analogy. The elevation and date of this individual house remain unverified.`,
     it: `${lane.note.it} La disposizione, i piani e le finiture in pietra chiara sono ipotizzati per analogia. Restano da verificare il prospetto e la data del singolo edificio.`,
-  } : openings
+  } : openings)
   return {
     variant,
     ...(windowPair && { pairedWindows: windowPair.edge }),
     ...(lane && { laneFrontage: { edge: sanLucaFrontage.edge, pointed: lane.pointed } }),
     ...(frontage && { frontageEdge: frontage.edge }),
+    openingDetail: sanPolo?.opening,
     appearance: {
       facade: {
         value: form, grade, sourceIds: evidence,
@@ -95,14 +129,16 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
         en: `Clay tiles are an inferred covering. The atlas retains the stock roof profile.${roofLimits.en}`,
         it: `La copertura in coppi è ipotetica. L’atlante conserva il profilo del tetto di base.${roofLimits.it}`,
       } },
-      ...((variant === 'historic' || lane) && { trim: {
-        value: /** @type {const} */ ('istrian-stone'), grade, sourceIds: ['lazzarini-istrian-stone'], note: lane ? {
+      ...((variant === 'historic' || lane || sanPolo) && { trim: {
+        value: /** @type {const} */ ('istrian-stone'), grade,
+        sourceIds: sanPolo ? ['lazzarini-istrian-stone', sanPolo.source] : ['lazzarini-istrian-stone'],
+        note: sanPolo?.trim ?? (lane ? {
           en: 'Pale stone frames the windows and doorway and forms the low threshold. Istrian stone is inferred from regional building practice.',
           it: 'La pietra chiara incornicia finestre e porta e forma la bassa soglia. L’uso della pietra d’Istria è ipotizzato dalla pratica edilizia locale.',
         } : {
           en: 'Pale window surrounds are an inferred treatment for the ordinary house type.',
           it: 'Le cornici chiare delle finestre sono ipotizzate per la tipologia abitativa ordinaria.',
-        },
+        }),
       } }),
     },
   }

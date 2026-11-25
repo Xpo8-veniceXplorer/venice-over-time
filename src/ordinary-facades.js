@@ -250,8 +250,11 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const hex = appearance?.colour?.value ?? ''
     const colour = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) && appearance.colour.sourceIds?.length
       ? new Color(hex) : fallback
-    const trim = Number((!block || lane) && !matched && appearance?.trim?.value === 'istrian-stone' &&
-      ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
+    // Codes 2 and 3 carry San Polo's window shape and trim treatment to the shader.
+    const trim = record?.openingDetail === 'pointed-window-pairs' ? 2
+      : record?.openingDetail === 'stone-window-sills' ? 3
+        : Number((!block || lane) && !matched && appearance?.trim?.value === 'istrian-stone' &&
+          ['A', 'B', 'C'].includes(appearance.trim.grade) && !!appearance.trim.sourceIds?.length)
     // Choose a single entrance only when the uncut footprint and the
     // surroundings of all its edges can be compared.
     const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
@@ -308,8 +311,10 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     // Fit one illustrative upper row on 5 m massing proxies. The documented
     // Lot 1 and canal-house patterns have their own spacing.
     const storey = panels ? height / 3 : parcelMatched && height < 5.5 ? 2.4 : period.rise
-    const bays = santaCroceWindows ? 2 : Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
-    const spacing = santaCroceWindows ? santaCroceFrontage.spacing : Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
+    // On the 1500 San Polo block, each principal bay carries two narrow lights.
+    const bay = trim === 2 ? 4.1 : period.bay
+    const bays = santaCroceWindows ? 2 : Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / bay)))
+    const spacing = santaCroceWindows ? santaCroceFrontage.spacing : Math.min(bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     // A negative layout value marks the start of the sourced fragment in the campo strip.
     const detail = laneLayout || (campoCorner ? calleOrbiFrontage.dimensions.campoSpan - length / 2
       : panels ? 2 : pairedWindows ? 4 : Number(doorEdges.has(key)))
@@ -376,16 +381,23 @@ const fragment = `
     float principal = 1.0 - step(0.5, abs(floorIndex - 1.0));
     float windowHeight = facadePeriod.y * mix(0.71, 1.0, principal);
     float sill = (storey - windowHeight) * 0.47;
+    bool paired = vFacadeTrim > 1.5 && vFacadeTrim < 2.5 && principal > 0.5;
+    if (paired) windowX = abs(windowX) - 0.56;
     float windowHalfWidth = facadePeriod.x * mix(0.43, 0.5, principal);
-    float window = facadeOpening(vec2(windowX, floorY - sill), windowHalfWidth, windowHeight, facadePeriod.z);
+    float window = facadeOpening(vec2(windowX, floorY - sill),
+      windowHalfWidth, windowHeight, paired ? 0.32 : facadePeriod.z);
     // The paired pointed lights replace the central bay of the first upper row.
     if (vFacadeLayout.w == 4.0 && principal == 1.0 && abs(bay - halfGroup) < 0.5) {
       window = facadeOpening(vec2(abs(windowX) - 0.43, floorY - sill), 0.33, windowHeight, 0.32);
     }
     float door = vFacadeLayout.w == 1.0 ? facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0) : 2.0;
-    // Leave a clear top margin rather than cutting openings at the eaves.
+    // Leave a clear top margin below the eaves.
     bool windowFits = floorIndex * storey + sill + windowHeight <= vFacadePosition.z - 0.25;
     if (!windowFits) window = 2.0;
+    bool hasStoneSill = vFacadeTrim > 2.5 && windowFits;
+    float sillSide = abs(windowX) - windowHalfWidth - 0.25;
+    float stoneSill = hasStoneSill ? max(sillSide, abs(floorY - sill + 0.13) - 0.13) : 2.0;
+    float sillShadow = hasStoneSill ? max(sillSide, abs(floorY - sill + 0.34) - 0.08) : 2.0;
     float opening = min(window, door);
 
     #ifdef CANNAREGIO_HOUSE
@@ -449,7 +461,8 @@ const fragment = `
 
     float detail = facadeFade * (1.0 - smoothstep(0.60, 1.35, max(fwidth(p.x), fwidth(p.y))));
     float inside = facadeCoverage(opening);
-    float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * vFacadeTrim * stoneOpacity;
+    float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * min(vFacadeTrim, 1.0) * stoneOpacity;
+    surround = max(surround, facadeCoverage(stoneSill) * (1.0 - inside) * 0.85);
     #ifdef CASTELLO_LANE
       if (vFacadeLayout.w == 1.0 && windowFits) {
         float ledge = facadeOpening(vec2(windowX, floorY - sill + 0.11), windowHalfWidth + 0.13, 0.11, 0.0);
@@ -457,6 +470,7 @@ const fragment = `
       }
     #endif
     float recess = inside * mix(0.46, 0.69, facadeCoverage(opening + 0.08));
+    recess = max(recess, facadeCoverage(sillShadow) * (1.0 - surround) * 0.32);
     #ifdef GIUDECCA_PANELS
       if (panelJoint > 0.0) return vec4(wall * 1.22, panelJoint * detail);
     #endif

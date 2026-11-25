@@ -205,9 +205,9 @@ export function mountMap(
       const towerLayers = ['city-spire-overview', 'city-belfry-overview', 'city-belfry-detail']
       const normalLayers = ['city-buildings', ...towerLayers, 'city-redentore-locator', 'city-site-locator', 'city-fire-damaged-footprint', 'city-filled-streets',
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
-      const pick1500Roof = current.id === '1500' && !inspection
+      const pickEarlyCityRoof = ['1500', 'c1729'].includes(current.id) && !inspection
       const pickLaneRoof = !inspection && ['1846', 'c1863', 'c1886', '1913', '1997'].includes(current.id)
-      const roofLayers = pick1500Roof || pickLaneRoof || ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
+      const roofLayers = pickEarlyCityRoof || pickLaneRoof || ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
       normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId)
       const layers = (inspection === 'cadastre'
@@ -227,7 +227,7 @@ export function mountMap(
       const feature = hits.find(item => !roofLayers.includes(item.layer.id) ||
         (['1913', '1997', '1500'].includes(current.id) && item.properties.ordinary_review))
       if (roofLayers.includes(front.layer.id)) {
-        if (pick1500Roof) return onInspect('city-buildings', front.properties, canvas)
+        if (pickEarlyCityRoof) return onInspect('city-buildings', front.properties, canvas)
         const owner = front.properties.building_id
         // MapLibre returns extrusions in depth order. Keep the existing grade-view selection.
         if (current.id === 'c1863' && (!inspection || owner === calleOrbiWallId ||

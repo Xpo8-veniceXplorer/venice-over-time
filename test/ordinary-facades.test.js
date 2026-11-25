@@ -936,6 +936,71 @@ test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Gre
   }
 })
 
+test('San Polo’s dated ordinary fronts share the real tile wall, geometry and bilingual card', () => {
+  const features = buildingTile({ x: 35012, y: 23461, z: 16 })
+  const blockId = 'osm-20223010-43d4ed3fa41ff253'
+  const laneId = 'osm-66393180-ac9f027d075e5f18'
+  const map = mapWith(features, 18.5)
+  map.bounds = new LngLatBounds([12.3276, 45.4386], [12.3293, 45.4398])
+  const cases = [
+    { edition: '1500', index: 0, id: blockId, other: laneId, batch: 'block', trim: 2,
+      detail: { en: /Paired pointed windows/, it: /coppie di finestre a sesto acuto/ },
+      source: /miracolo-della-reliquia-della-croce-in-campo-san-lio/ },
+    { edition: 'c1729', index: 1, id: laneId, other: blockId, batch: 'historic', trim: 3,
+      detail: { en: /Single rectangular windows with pale sills/, it: /finestre rettangolari singole con davanzali chiari/ },
+      source: /the-mouth-of-the-grand-canal-looking-west/ },
+  ]
+  for (const { edition, index, id, other, batch, trim, detail, source } of cases) {
+    const { geometry: footprint, properties } = featureFor(features, id, index)
+    const scene = new Scene()
+    const remove = attachOrdinaryFacades(map, scene, edition, origin, scale, periodAppearance)
+    const mesh = scene.children.find(({ geometry }) => geometry.userData.domesticFacades.buildings.includes(id))
+    assert.ok(mesh, id)
+    assert.equal(mesh.geometry.userData.domesticFacades.batch, batch)
+    for (const { geometry } of scene.children) {
+      assert.ok(geometry.attributes.facadeTrim.array.every(value => value < 2 || value === trim))
+    }
+    const { facadeTrim, facadeLayout, position } = mesh.geometry.attributes
+    const strips = Array.from({ length: facadeTrim.count / 4 }, (_, i) => i * 4)
+      .filter(i => facadeTrim.getX(i) === trim)
+    assert.ok(strips.length > 0)
+    assert.ok(strips.every(i => [1, 2, 3].every(j => facadeTrim.getX(i + j) === trim)))
+    const ring = footprint.coordinates[0].map(coordinate => {
+      const p = MercatorCoordinate.fromLngLat(coordinate)
+      return [(p.x - origin.x) / scale, (origin.y - p.y) / scale]
+    })
+    for (const vertex of strips.flatMap(i => [i, i + 1])) {
+      assert.ok(ring.some(([x, y]) => Math.hypot(position.getX(vertex) - x, position.getY(vertex) - y) < 0.001))
+    }
+    if (edition === '1500') {
+      assert.ok(strips.some(i => facadeLayout.getZ(i) > 1 && facadeLayout.getX(i) >= 4.1))
+      assert.ok(strips.every(i => facadeLayout.getW(i) === 0))
+    }
+    compile(mesh.material)
+    remove()
+
+    for (const [locale, grade] of [['en', /C · Inferred/], ['it', /C · Inferito/]]) {
+      const card = featureCard(edition, 'ordinary-building', locale, properties)
+      for (const expected of [detail[locale], grade, source]) assert.match(card, expected)
+      assert.match(card, /(?:Istrian stone|Pietra d’Istria) · C/)
+      assert.doesNotMatch(card, /2356|altana/)
+      const alternate = cases.find(candidate => candidate.id === other).edition
+      for (const adjacent of [alternate, '1846']) {
+        assert.doesNotMatch(featureCard(adjacent, 'ordinary-building', locale, properties), detail[locale])
+      }
+      for (const changed of [{ tier: 'roof' }, { base: 1 }, { ordinary_review: true }]) {
+        assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, { ...properties, ...changed }), detail[locale])
+      }
+    }
+  }
+  const scene = new Scene()
+  const remove = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
+  for (const { geometry } of scene.children) {
+    assert.ok(geometry.attributes.facadeTrim.array.every(trim => trim < 2))
+  }
+  remove()
+})
+
 test('Querena’s house adds one exact canal front only at close range in c. 1863', () => {
   const tile = { x: 35012, y: 23460, z: 16 }
   const features = [...buildingTile(tile), ...buildingTile({ ...tile, x: tile.x - 1 })]
