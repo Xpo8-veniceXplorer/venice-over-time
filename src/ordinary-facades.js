@@ -119,8 +119,9 @@ function containsPoint({ rings, minX, minY, maxX, maxY }, x, y) {
   return inside
 }
 
-/** @param {Footprint} footprint @param {Footprint[]} neighbours @param {number} metresPerUnit */
-function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, maxY }, neighbours, metresPerUnit) {
+/** @param {Footprint} footprint @param {Footprint[]} neighbours @param {number} metresPerUnit
+ * @param {import('./domestic-facades.js').ParcelEdge} [narrowLaneEdge] */
+function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, maxY }, neighbours, metresPerUnit, narrowLaneEdge) {
   const [corner] = ring
   let signedArea = 0
   for (let i = 1; i < ring.length - 1; i++) {
@@ -161,9 +162,11 @@ function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, max
     }
     // Narrow alleys can have upper windows. Clear space alone only supports
     // an inferred exterior front, so even a wide apron need not get a door.
-    if (!clear(0.55) || !clear(1.35)) continue
     const [start, end] = a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]) ? [a, b] : [b, a]
-    yield { start, end, length, flip: (signedArea > 0) === (a === start), broad: clear(2.7) && clear(apron) }
+    const narrowLane = narrowLaneEdge && narrowLaneEdge[2] === start[0] && narrowLaneEdge[3] === start[1] &&
+      narrowLaneEdge[4] === end[0] && narrowLaneEdge[5] === end[1]
+    if (!clear(0.55) || (!narrowLane && !clear(1.35))) continue
+    yield { start, end, length, flip: (signedArea > 0) === (a === start), broad: !narrowLane && clear(2.7) && clear(apron) }
   }
 }
 
@@ -250,7 +253,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     // Choose a single entrance only when the uncut footprint and the
     // surroundings of all its edges can be compared.
     const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
-    for (const edge of exposedEdges(footprint, neighbours, metresPerUnit)) {
+    for (const edge of exposedEdges(footprint, neighbours, metresPerUnit, record?.narrowLaneEdge)) {
       if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
           edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
       if (canalHouse && (edge.start[0] !== canalHouseStart[0] || edge.start[1] !== canalHouseStart[1] ||

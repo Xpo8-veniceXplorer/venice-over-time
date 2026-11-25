@@ -9,6 +9,7 @@ import { Color, Scene, ShaderLib } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
+import { domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor as periodAppearance, periodMaterials } from '../src/period-materials.js'
@@ -1039,5 +1040,86 @@ test('the San Luca lane has one dated, stone-trimmed strip on the shipped wall e
       assert.deepEqual(lane, [])
     }
     dispose()
+  }
+})
+
+test('parcel 2091 illustrates only the west lane face with the shipped adjoining walls', () => {
+  const features = buildingTile({ x: 35013, y: 23462, z: 16 })
+  const id = 'osm-4492680980-d07a8da04fae4d6d'
+  const house = featureFor(features, id, 2)
+  const roof = featureFor(features, id, 2, 'roof')
+  const today = featureFor(features, id, 7)
+  const opposite = featureFor(features, 'osm-18041640-b6933ad9a9ee9524', 2)
+  const north = featureFor(features, 'osm-4514402262-b35e76efb527ef26', 2)
+  const east = featureFor(features, 'osm-20223010-aae9f2d4f2aabcbd', 2)
+  const south = featureFor(features, 'osm-1388006700-ceeae8ad5c611b94', 2)
+  const grid = ({ x, y }) => [Math.round(x * extent), Math.round(y * extent)]
+  const ring = house.geometry.coordinates[0].map(point => grid(MercatorCoordinate.fromLngLat(point)))
+  const westEdge = [[143417116, 96100804], [143417144, 96100764]]
+  const westIndex = ring.findIndex(([x, y]) => x === westEdge[0][0] && y === westEdge[0][1])
+  assert.equal(ring.length, 8)
+  assert.ok(westIndex >= 0)
+  assert.deepEqual(ring.slice(westIndex, westIndex + 2), westEdge)
+  assert.notDeepEqual(today.geometry, house.geometry)
+  // Keep every shipped neighbour's footprint and remove only its eligibility to draw a strip.
+  const adjacent = features.filter(feature => feature !== house && feature !== today)
+    .map(feature => ({ ...feature, properties: { ...feature.properties, height_source: undefined } }))
+  const ordinary = { ...house, properties: { ...house.properties, building_id: 'osm-18041640-2f1fffadaaeb99ca' } }
+
+  function render(era, features) {
+    const map = mapWith(features, 18)
+    map.bounds = new LngLatBounds([12.3371, 45.4364], [12.3377, 45.4368])
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
+    const edges = scene.children.flatMap(({ geometry }) => wallLayouts(geometry).map(edge => ({
+      entrance: edge.entrance,
+      endpoints: [edge.start, edge.end].map(([x, y]) => grid({ x: origin.x + x * scale, y: origin.y - y * scale })),
+    })))
+    dispose()
+    return edges
+  }
+
+  for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
+    assert.deepEqual(render(era, [ordinary, ...adjacent]), [], era)
+    const edges = render(era, [house, ...adjacent])
+    assert.deepEqual(edges.map(edge => edge.endpoints), [westEdge], era)
+    assert.equal(edges[0].entrance, 0)
+    assert.ok(!domesticIdsFor(era).includes(id))
+    assert.deepEqual(domesticFacadeFor(era, house.properties)?.parcelEdges, [[124, '2091', ...westEdge.flat()]])
+    for (const [locale, grade, description] of [
+      ['en', 'C · Inferred', /illustrative windows only along this lane face/],
+      ['it', 'C · Inferito', /finestre indicative soltanto sul fronte lungo la calle/],
+    ]) {
+      const card = featureCard(era, 'ordinary-building', locale, house.properties)
+      assert.match(card, /2091.*Ramo Calle de Mezo/s)
+      assert.match(card, description)
+      assert.match(card, /ASVE_MA_003229/)
+      assert.ok(card.includes(grade))
+      if (era === '1997') {
+        assert.match(card, /Historic domestic frontage|Fronte residenziale storico/)
+        assert.match(card, /AIMA.*1996/s)
+        assert.match(card, /1999 CIRCE preview|anteprima CIRCE dell’agosto 1999/)
+        assert.match(card, /September 1997|settembre 1997/)
+      }
+      for (const other of [roof, opposite, north, east, south])
+        assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, other.properties), /Ramo Calle de Mezo/)
+    }
+  }
+
+  // Removing the opposing wall opens only the west edge under the generic rule.
+  const withoutOpposite = adjacent.filter(({ properties }) => properties.building_id !== opposite.properties.building_id)
+  assert.deepEqual(render('1846', [ordinary, ...withoutOpposite]).map(edge => edge.endpoints), [westEdge])
+  // Shifting the opposing wall about 0.67 m toward the house blocks the 0.55 m samples.
+  const closer = { ...opposite, geometry: { ...opposite.geometry, coordinates: opposite.geometry.coordinates.map(
+    ring => ring.map(point => {
+      const { x, y } = MercatorCoordinate.fromLngLat(point)
+      return new MercatorCoordinate(x + 5 / extent, y + 4 / extent).toLngLat().toArray()
+    }),
+  ) } }
+  assert.deepEqual(render('1846', [house, closer, ...withoutOpposite]), [])
+  for (const [era, wall] of [['1500', house], ['c1729', house], ['today', today]]) {
+    assert.deepEqual(render(era, [wall, ...adjacent]), [])
+    for (const locale of ['en', 'it'])
+      assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, wall.properties), /Ramo Calle de Mezo/)
   }
 })
