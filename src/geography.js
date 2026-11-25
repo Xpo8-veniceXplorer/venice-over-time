@@ -66,6 +66,17 @@ const cameraLimits = {
   maxBounds: [[west, south], [east, north]],
 }
 
+// Let this frame show surrounding terrain while keeping its center inside the atlas.
+function constrainNorthernFrame(center, zoom) {
+  return {
+    center: new maplibregl.LngLat(
+      Math.min(east, Math.max(west, center.lng)),
+      Math.min(north, Math.max(south, center.lat)),
+    ),
+    zoom: Math.max(lagoonMinZoom, Math.min(18, zoom)),
+  }
+}
+
 export function mountMap(
   host,
   { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, renderers },
@@ -94,8 +105,9 @@ export function mountMap(
   let reading = state.reading
   let arcades = state.arcades
   let terrainReference = state.terrainReference
-  pins.hidden = terrainReference
   let selected = state.place
+  let frame = state.frame
+  let fittingNorthern = Boolean(state.camera.fit)
   let comparison
   let comparisonContextLost = false
   let split = state.split
@@ -134,6 +146,7 @@ export function mountMap(
   const primary = new maplibregl.Map({
     ...options,
     ...cameraLimits,
+    transformConstrain: frame ? constrainNorthernFrame : null,
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -184,7 +197,7 @@ export function mountMap(
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
-      const layers = ['early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site', 'early-landscape-uncertainty',
+      const layers = ['early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
@@ -267,6 +280,32 @@ export function mountMap(
     bearing: primary.getBearing(),
     pitch: primary.getPitch(),
   })
+  function fitNorthern() {
+    const size = Math.min(base.clientWidth, base.clientHeight)
+    if (!size) return
+    const padding = Math.min(48, Math.round(size * 0.08))
+    const mobilePlaces = document.getElementById('places-toggle')
+    const insets = { top: padding, bottom: padding, left: padding, right: padding }
+    if (mobilePlaces.offsetHeight) {
+      // Keep sites between the edition label and source credit on phones.
+      const surface = base.getBoundingClientRect()
+      const label = document.querySelector('.map-tags').getBoundingClientRect()
+      const credit = document.getElementById('survey-credit').getBoundingClientRect()
+      insets.top = Math.max(padding, Math.ceil(label.bottom - surface.top) + 8)
+      insets.bottom = Math.max(padding, Math.ceil(surface.bottom - credit.top) + 8)
+    }
+    const fit = primary.cameraForBounds(renderers.northernLagoonSiteBounds(), { padding: insets })
+    if (fit) primary.jumpTo({ ...fit, pitch: 0 })
+  }
+  function move(next, nextFrame = frame) {
+    if (nextFrame !== frame) {
+      frame = nextFrame
+      primary.setTransformConstrain(frame ? constrainNorthernFrame : null)
+    }
+    fittingNorthern = Boolean(frame && next.fit)
+    if (fittingNorthern) fitNorthern()
+    else primary.jumpTo(next)
+  }
   function status() {
     if (baseFailed || primaryContextLost)
       return onStatus(city || current.mode === 'early' ? 'cityFailed' : 'baseFailed')
@@ -316,6 +355,7 @@ export function mountMap(
           pendingStyle = false
           primary.setStyle(style(), { diff: false })
         }
+        if (fittingNorthern) fitNorthern()
         status()
       })
     } else {
@@ -375,6 +415,9 @@ export function mountMap(
   }
   let markers = createMarkers(places)
   function positionPins() {
+    // The dated site markers are the locators in the overview. Place pins can cover them.
+    pins.hidden = terrainReference || fittingNorthern
+    if (pins.hidden) return
     let courtyardVisible = false
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
@@ -460,22 +503,25 @@ export function mountMap(
       applySplit(split)
     }
   }
-  primary.on('move', () => {
+  primary.on('move', event => {
+    if (event.originalEvent) fittingNorthern = false
     comparison?.jumpTo(camera())
     positionPins()
-    onCamera(camera(), false)
+    onCamera(camera(), false, fittingNorthern)
   })
   primary.on('moveend', () => {
-    onCamera(camera(), true)
+    onCamera(camera(), true, fittingNorthern)
     status()
   })
   configureComparison()
   const observer = new ResizeObserver(() => {
     primary.resize()
     comparison?.resize()
+    if (fittingNorthern) fitNorthern()
     positionPins()
   })
   observer.observe(host)
+  if (fittingNorthern) fitNorthern()
   positionPins()
   status()
   return {
@@ -501,7 +547,6 @@ export function mountMap(
       reading = next.reading
       arcades = next.arcades
       terrainReference = next.terrainReference
-      pins.hidden = terrainReference
       building = next.building
       inspection = next.inspection
       view = next.view
@@ -525,6 +570,7 @@ export function mountMap(
         configureComparison()
       }
       applySplit(next.split)
+      if (frame !== next.frame) move(next.camera, next.frame)
       positionPins()
       status()
       if (wasLoadingScene) {
@@ -533,7 +579,7 @@ export function mountMap(
         else host.removeAttribute('aria-busy')
       }
     },
-    move: (next) => primary.jumpTo(next),
+    move,
     traceCamera(bounds) {
       const padding = Math.min(48, Math.min(host.clientWidth, host.clientHeight) * 0.1)
       const fit = primary.cameraForBounds(bounds, { padding, maxZoom: 17.4 })
@@ -551,7 +597,7 @@ export function mountMap(
         in: { zoom: c.zoom + 0.5 },
         out: { zoom: c.zoom - 0.5 },
       }
-      if (changes[action]) primary.jumpTo(changes[action])
+      if (changes[action]) move(changes[action])
     },
     retrySurvey() {
       if (!failed || baseFailed || primaryContextLost || current.mode === 'early') return false

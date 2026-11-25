@@ -10,7 +10,7 @@ import { earlyCoverageRows } from '../src/early-editions.js'
 import { arcadeReading, arcadeView } from '../src/grand-canal-arcades.js'
 import { districtCamera, nearestPlace, reviewCamera } from '../src/review-cameras.js'
 import { escape as h } from '../src/template.js'
-import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, stateURL } from '../src/state.js'
+import { churchReadings, defaultChurchReading, lidoMainlandArea, lidoMainlandAreaEditions, northernLagoonFrame, northernLagoonOverview, stateURL } from '../src/state.js'
 
 const santaChiaraCamera = {center:[12.31740,45.43995], zoom:16.5, pitch:0, bearing:0}
 const santaChiaraSources = {
@@ -56,7 +56,7 @@ const marsh = 'Dashed outlines mark areas where the low and high water models gi
 const legendaryMarsh = 'The 421 founding date comes from later chronicles. The tidal channels and uncertain marsh are a schematic reconstruction from physical evidence.'
 
 function photoMarkup(photo, name) {
-  const image = `<a href="${h(photo.url)}"><img loading="lazy" src="${h(photo.file)}" alt="${h(name)}, ${h(photo.approach)} at ${photo.camera.bearing} degrees"></a>`
+  const image = `<a href="${h(photo.url)}"><img loading="lazy" src="${h(photo.file)}" alt="${h(name)}, ${h(photo.approach)} at ${photo.camera?.bearing ?? 0} degrees"></a>`
   if (!photo.caption) return image
   const settings = photo.settings ? `<b>${h(photo.settings)}</b><br>` : ''
   const source = photo.source ? ` <a href="${h(photo.source.url)}">See the narrow crossing in the ${h(photo.source.title)}</a>.` : ''
@@ -114,19 +114,24 @@ function earlyRecord(row, era) {
   const anchors = placesForEra(era)
   const area = areaId === lidoMainlandArea && lidoMainlandAreaEditions.includes(eraId) ? areaId : ''
   const photos = []
-  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined } = {}) {
+  function add(approach, camera, caption, { place, water = 'working', reading = defaultChurchReading, district = true, arcades = undefined, frame = '' } = {}) {
     const anchor = area ? undefined : anchors.find(anchor => anchor.id === place) ?? nearestPlace(anchors, camera.center)
     photos.push({file:[areaId,eraId,approach].join('-') + '.jpg',
       place:anchor?.id || '', ...(area && {area}), eraId, camera, approach:approach.replaceAll('-', ' '), district, water, reading, caption,
-      ...(arcades !== undefined && {arcades})})
+      ...(arcades !== undefined && {arcades}), ...(frame && {frame})})
   }
   for (const approach of ['overview','boundary']) {
     let camera = lagoonCameras[areaId]?.[approach] ?? districtCamera(areaId, approach)
+    let frame
     if (area && approach === 'boundary') camera = { ...camera, zoom:13.75 }
-    if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview')
-      camera = { ...camera, center:[12.380,45.518], zoom:12.35 }
-    const caption = area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
-    add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach]})
+    let caption = area && eraId === 'c540' ? `${row.gaps[0].en} ${marsh}`
+      : area && eraId === '421' ? row.gaps[0].en : eraId === '421' ? `${legendaryMarsh} ${marsh}` : marsh
+    if (eraId === '421' && areaId === 'northern-lagoon' && approach === 'overview') {
+      camera = northernLagoonOverview
+      frame = northernLagoonFrame
+      caption = `Twelve ground markers locate evidence from Altinum to San Francesco del Deserto and Sparesera. ${marsh}`
+    }
+    add(approach, camera, caption, {place:lagoonAnchors[areaId]?.[approach], frame})
   }
   if (areaId === 'rivoalto' && eraId === '421') {
     for (const water of ['low','high']) {
@@ -187,8 +192,8 @@ function earlyRecord(row, era) {
     state:row.review.independent.status,form:row.gaps.map(gap => gap.en).join(' '),photos}
 }
 
-async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, approach, district, trace, source, caption, water, reading, arcades}) {
-  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,inspection:trace ? 'tracings' : '',trace,water,reading,arcades},base.href)
+async function capture(page, base, root, era, {file, place, area:earlyArea, eraId, camera, frame, approach, district, trace, source, caption, water, reading, arcades}) {
+  const link = stateURL({era:eraId,place,area:earlyArea,view:'3d',camera,frame,inspection:trace ? 'tracings' : '',trace,water,reading,arcades},base.href)
   const modernRequests = []
   function watchRequests(request) {
     const path = new URL(request.url()).pathname
@@ -205,7 +210,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     const shown = new URL(page.url()).searchParams
     if (await page.locator('#date').inputValue() !== eraId ||
         await page.locator('[data-mode="3d"]').getAttribute('aria-pressed') !== 'true' ||
-        ['place', 'area', 'cam', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
+        ['place', 'area', 'cam', 'frame', 'trace', 'arcades'].some(key => shown.get(key) !== link.searchParams.get(key))) {
       throw new Error(`Saved view changed on reopening: ${link.href}\nOpened ${page.url()}`)
     }
     if (trace) await page.locator('#review-key [data-open-trace]').filter({hasText:trace}).waitFor()
@@ -246,7 +251,7 @@ async function capture(page, base, root, era, {file, place, area:earlyArea, eraI
     const image = await page.screenshot({type:'jpeg', quality:85, clip, style})
     if (modernRequests.length) throw new Error(`Modern scene assets requested in ${eraId}: ${[...new Set(modernRequests)].join(', ')}`)
     await writeFile(join(root,file), image)
-    return {approach, file, camera, url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
+    return {approach, file, ...(frame ? {frame} : {camera}), url:link.href, ...(source && {source}), ...(caption && {caption}), ...early}
   } finally {
     if (water) page.off('request', watchRequests)
   }

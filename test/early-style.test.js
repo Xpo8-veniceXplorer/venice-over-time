@@ -215,3 +215,21 @@ test('Rivoalto terrain without a roof uses the ungraded fill in roof inspection'
   assert.equal(expr.result, 'success')
   assert.equal(expr.value.evaluate({ zoom: 14 }, { properties: fields }).toString(), Color.parse('#dedcd4').toString())
 })
+
+test('the northern 421 roof map distinguishes inapplicable roof subjects from unresolved ones', () => {
+  const style = earlyStyle('421', { grade: 'roof' })
+  const cases = [
+    ['early-landscape', '421-treporti-flats-1', 'review_grade', 'N'],
+    ['early-sites', 'san-francesco-north-bank-palisades', 'roof_grade', 'N'],
+    ['early-sites', 'lio-piccolo-timber-building', 'roof_grade', 'D'],
+  ]
+  for (const [source, id, key, grade] of cases) {
+    const { properties } = style.sources[source].data.features.find(feature => feature.properties.id === id)
+    const layer = style.layers.find(layer => layer.source === source && layer.type === 'fill')
+    const expr = createExpression(layer.paint['fill-color'], { type: 'color' })
+    assert.equal(expr.result, 'success')
+    assert.equal(properties[key], grade)
+    assert.equal(expr.value.evaluate({ zoom: 14 }, { properties }).toString(),
+      Color.parse(grade === 'N' ? '#dedcd4' : gradeColors.D).toString())
+  }
+})

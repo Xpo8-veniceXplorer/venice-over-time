@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
@@ -40,6 +41,24 @@ test('the before-900 audit reaches each delivered polygon and preserves unresolv
   const capital = result.editions.at(-1)
   assert.deepEqual(new Set(capital.sites.map(record => record.reading).filter(Boolean)), new Set(churchReadings))
   assert.ok(capital.sites.find(record => record.id === 'olivolo-castle').placeholderAttributes.includes('footprint'))
+})
+
+test('the northern 421 engineering audit carries the editor’s roof applicability and applicable grades', () => {
+  const editor = JSON.parse(readFileSync(new URL('../public/reviews/district-audits/northern-lagoon-421-editor.json', import.meta.url), 'utf8'))
+  const { sites, terrain } = auditEarlyPolygons().editions.find(({ eraId }) => eraId === '421')
+  const north = records => records.filter(record => record.areaIds.includes('northern-lagoon'))
+  assert.equal(north(sites).length, 12)
+  assert.equal(north(terrain).length, 30)
+  assert.equal(north(terrain).filter(record => record.sensitive).length, 18)
+  const records = new Map([...north(sites), ...north(terrain)].map(record => [record.id, record]))
+  assert.equal(editor.findings.length, records.size)
+  for (const { id, attributes } of editor.findings) {
+    const record = records.get(id)
+    const grades = Object.fromEntries(Object.entries(attributes).map(([name, finding]) =>
+      [name, finding.outcome === 'not-applicable' ? 'N' : finding.editor]))
+    assert.deepEqual(record.grades, grades, id)
+    assert.equal(record.placeholderAttributes.includes('roof'), grades.roof === 'D', id)
+  }
 })
 
 test('the build asset and development download use the same engineering report', () => {

@@ -828,7 +828,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra, ordinaryArea)}</ul></details>`
 }
 
-export function areaReviewNotes(review, locale) {
+export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
   const it = locale === 'it'
   const labels = {
     research: it ? 'Ricerca' : 'Research',
@@ -844,14 +844,16 @@ export function areaReviewNotes(review, locale) {
     passed: it ? 'Approvata' : 'Passed',
     'corrections-required': it ? 'Correzioni necessarie' : 'Corrections required',
   }
+  const reportLabel = showNotes ? (it ? 'Rapporto' : 'Review report')
+    : (it ? 'Rapporto storico' : 'Historical review report')
   return Object.entries(labels).map(([stage, label]) => {
     const decision = review[stage]
     if (!decision || (decision.status === 'pending' && !['independent', 'archaeology'].includes(stage))) return ''
     const { status, reviewer, date, record } = decision
     const reference = typeof record === 'string' && /^\/reviews\/[a-z0-9/-]+\.json$/.test(record)
-      ? `<a href="${h(releasePath(record))}">${it ? 'Rapporto' : 'Review report'}</a>` : h(record ?? '')
+      ? `<a href="${h(releasePath(record))}">${h(reportLabel)}</a>` : h(record ?? '')
     const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
-    const note = decision.note?.[locale]
+    const note = showNotes && decision.note?.[locale]
     const update = decision.followUp?.[locale]
     return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>${note ? `<p>${h(note)}</p>` : ''}${update ? `<p><b>${it ? 'Verifica successiva' : 'Follow-up check'}</b> · ${h(update)}</p>` : ''}`
   }).join('')

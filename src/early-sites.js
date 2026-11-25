@@ -35,14 +35,16 @@ const packets = [north, rivoalto, ducal, medieval, earlyPiazzaPacket, donatoPack
 
 // Scope these historical-editor corrections to 421; later editions retain their grades.
 const site421Grades = {
-  'altinum-city-wall': { date: 'D' },
-  'altinum-forum': { date: 'D' },
-  'altinum-theatre': { date: 'D' },
+  'altinum-city-wall': { roof: 'N', date: 'D' },
+  'altinum-forum': { roof: 'N', date: 'D' },
+  'altinum-theatre': { roof: 'N', date: 'D' },
   'altinum-odeon': { date: 'D' },
-  'altinum-amphitheatre': { date: 'D' },
-  'altinum-canal-alignment': { date: 'D' },
+  'altinum-amphitheatre': { roof: 'N', date: 'D' },
+  'altinum-canal-alignment': { roof: 'N', date: 'D' },
   'altinum-harbour-gate': { date: 'D' },
   'lio-piccolo-timber-building': { appearance: 'D' },
+  'torcello-late-roman-occupation': { roof: 'N' },
+  'san-francesco-north-bank-palisades': { roof: 'N' },
 }
 
 // Roman identification does not establish monument survival in c540.
@@ -118,4 +120,22 @@ export function earlySiteFeatures(era, reading = defaultChurchReading, arcades =
     features.push({ type: 'Feature', geometry: shape, properties: { ...properties, ...grades } })
   }
   return { type: 'FeatureCollection', features }
+}
+
+/** @returns {import('maplibre-gl').LngLatBoundsLike} */
+export function northernLagoonSiteBounds() {
+  let west = Infinity
+  let south = Infinity
+  let east = -Infinity
+  let north = -Infinity
+  for (const { geometry } of earlySiteFeatures('421').features) {
+    if (geometry.type !== 'Polygon') continue
+    for (const [lng, lat] of geometry.coordinates.flat()) {
+      west = Math.min(west, lng)
+      south = Math.min(south, lat)
+      east = Math.max(east, lng)
+      north = Math.max(north, lat)
+    }
+  }
+  return [[west, south], [east, north]]
 }

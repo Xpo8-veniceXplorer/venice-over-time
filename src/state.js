@@ -24,6 +24,13 @@ export const lidoMainlandArea = 'lido-mainland-edge'
 export const lidoMainlandAreaEditions = ['421', 'c540', 'c700', 'c840']
 export const lidoMainlandOverview = { center:[12.380, 45.410], zoom:12.35, pitch:0, bearing:0 }
 
+export const northernLagoonFrame = 'northern-lagoon'
+export const northernLagoonOverview = { center:[12.436, 45.512], zoom:11, pitch:0, bearing:0, fit:true }
+
+function hasNorthernLagoonFrame(era, place, frame) {
+  return era === '421' && place === 'early-torcello' && frame === northernLagoonFrame
+}
+
 export function editionView(era, requested) {
   if (earlyEditionIds.includes(era.id)) return requested === 'flat' ? 'flat' : '3d'
   if (requested === '3d') return '3d'
@@ -52,8 +59,10 @@ export function readState(search, eras, places) {
     ? placeForEra(era, requestedPlace, 'en', compareFrom) || placeForEra(era, homePlace)
     : places.find((place) => place.id === requestedPlace && !earlyPlaceIds.has(place.id)) ||
       places.find((place) => place.id === homePlace) || places[0]
+  const frame = hasNorthernLagoonFrame(era.id, place.id, params.get('frame')) ? northernLagoonFrame : ''
   const raw = params.get('cam')?.split(',')
   const center = view === '3d' ? sceneLocation(place) : place.coordinate
+  /** @type {typeof defaultCamera & { fit?: boolean }} */
   let camera = { ...defaultCamera, center }
   if (view === '3d') {
     camera = openingLagoon && era.id === '421'
@@ -68,6 +77,7 @@ export function readState(search, eras, places) {
     ]
   }
   if (area) camera = { ...lidoMainlandOverview }
+  if (frame) camera = { ...northernLagoonOverview }
   if (
     raw?.length === 5 &&
     raw.every((value) => value.trim() && Number.isFinite(Number(value)))
@@ -103,6 +113,7 @@ export function readState(search, eras, places) {
     era: era.id,
     place: area ? '' : place.id,
     area,
+    frame,
     view,
     camera,
     compareFrom: comparing ? compareFrom : '',
@@ -152,7 +163,11 @@ export function stateURL(state, href) {
   if ((state.era === 'c1200' || (comparing && state.compareFrom === 'c1200')) && state.arcades === arcadeReading)
     url.searchParams.set('arcades', arcadeReading)
   else url.searchParams.delete('arcades')
-  url.searchParams.set(
+  const northernFrame = hasNorthernLagoonFrame(state.era, state.place, state.frame)
+  if (northernFrame) url.searchParams.set('frame', northernLagoonFrame)
+  else url.searchParams.delete('frame')
+  if (northernFrame && state.camera.fit) url.searchParams.delete('cam')
+  else url.searchParams.set(
     'cam',
     [
       ...center.map((n) => n.toFixed(5)),

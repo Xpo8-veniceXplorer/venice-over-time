@@ -89,6 +89,39 @@ test('the reading selector shows each first church interpretation and its citati
   }
 })
 
+test('the northern 421 reader labels inapplicable roofs and keeps current notes with historical reports', () => {
+  const prefix = '/reviews/district-audits/northern-lagoon-421'
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const find = id => eras.find(era => era.id === id)
+    const review = id => earlyReview(find(id), readState('?era=' + id, eras, allPlaces), locale)
+      .match(/<section data-area-id="northern-lagoon">[\s\S]*?<\/section>/)[0]
+    const north = review('421')
+    assert.match(north, locale === 'it'
+      ? /Edizione attuale.*[\s\S]*12 indicatori di sito e 30 unità di terreno/
+      : /Current release.*[\s\S]*12 site markers and 30 terrain cells/)
+    assert.match(north, locale === 'it'
+      ? /Rimossa la precedente sponda di Sparesera.*trincea scavata/
+      : /former Sparesera bank removed.*excavated trench/)
+    assert.match(north, /San Francesco del Deserto/)
+    assert.doesNotMatch(north, /31-cell|31 unità|common excavation reference|riferimento di scavo comune/)
+    assert.doesNotMatch(review('c540'), /Current release|Edizione attuale/)
+    for (const suffix of ['-research', '-artist', '-editor', '']) {
+      assert.ok(north.includes(`href="${prefix}${suffix}.json">${locale === 'it' ? 'Rapporto storico' : 'Historical review report'}</a>`))
+    }
+
+    const roof = locale === 'it' ? 'Tetto' : 'Roof'
+    const na = locale === 'it' ? 'Non applicabile' : 'Not applicable'
+    const site = id => earlyFeatureCard(id, '421', undefined, locale)
+    const cell = earlyLandscapeCard('421-torcello-occupation-1', find('421'), { water: 'working' }, locale)
+    for (const card of [cell, site('altinum-theatre'), site('san-francesco-north-bank-palisades')])
+      assert.ok(card.includes(`<dt>${roof}</dt><dd>${na}</dd>`), card)
+    for (const id of ['altinum-odeon', 'altinum-harbour-gate', 'altinum-episcopal-church-site',
+      'ammiana-late-roman-villa', 'lio-piccolo-timber-building'])
+      assert.ok(site(id).includes(`<dt>${roof}</dt><dd>D</dd>`), id)
+  }
+})
+
 test('northern place notes open the edition’s archaeological record and retain the report link', () => {
   const cases = [
     ['altinum', ['altinum-episcopal-church-site', 'altinum-episcopal-church', 'altinum-episcopal-spoliation']],
