@@ -250,14 +250,14 @@ function queriniFrontageSection(locale) {
   const it = locale === 'it'
   const title = it ? 'Campiello Querini Stampalia · prospetto sud sulla piazzetta' : 'Campiello Querini Stampalia · south façade facing the square'
   const scope = it
-    ? 'L’autocromia dell’ottobre 1912 offre un confronto per l’edizione del 1913 vicino all’attuale civico Castello 5258. Il tratto descritto è quello del prospetto sulla piazzetta, presso l’angolo con il rio. Il riscontro catastale del 1808 riguarda il muro ovest sul Rio del Mondo Novo.'
-    : 'The October 1912 autochrome provides a comparison for the 1913 edition near the present-day Castello 5258 address. This note describes the square-facing fragment by the canal corner. The 1808 parcel evidence concerns the west wall along Rio del Mondo Novo.'
+    ? 'L’autocromia dell’ottobre 1912 guida il modello 3D del tratto di muro sulla piazzetta presso l’angolo con il rio, vicino all’attuale civico Castello 5258. Il riscontro catastale del 1808 riguarda il muro ovest sul Rio del Mondo Novo.'
+    : 'The October 1912 autochrome guides the 3D treatment of the square-facing wall fragment by the canal corner, near the present-day Castello 5258 address. The 1808 parcel evidence concerns the west wall along Rio del Mondo Novo.'
   const observation = it
     ? 'Nel tratto vicino all’angolo si vedono due finestre con imposte al piano superiore, un’apertura con inferriata al piano terra e una breve fascia di copertura dall’aspetto di coppi. La parete appare grigio crema chiaro, con una fascia più grigia e marezzata alla base.'
     : 'The fragment near the corner shows two upper shuttered windows, a low barred opening and a short strip of tiled-looking roof. The wall appears pale cream-grey, with a mottled greyer band at the base.'
   const limits = it
-    ? 'Nel modello il muro ha un’altezza schematica di 5 m. Restano da accertare l’altezza e la quota di gronda storiche, i materiali, le tinte esatte, la forma della copertura e l’aspetto nel 1913. Restano incerti il rapporto tra il limite cartografato del muro, la porta e il corpo rialzato, e le aperture e le finiture del muro sul rio.'
-    : 'The atlas wall height is a schematic 5 m. Historic wall and eaves heights, materials, exact colours, roof form and appearance in 1913 remain unresolved. The mapped wall boundary’s relation to the doorway and raised bay is uncertain. The canal wall’s openings and finishes remain unknown.'
+    ? 'L’altezza di 5 m del muro e la geometria della copertura nel modello sono schematiche. Le tinte e le posizioni delle aperture nel modello sono indicative. Restano da accertare l’altezza e la quota di gronda storiche, i materiali, le tinte esatte, la forma della copertura e l’aspetto nel 1913. La posizione della porta, del corpo rialzato e delle altre aperture fotografate rispetto al limite cartografato resta incerta, così come le aperture e le finiture del muro sul rio.'
+    : 'The atlas wall height of 5 m and the roof geometry are schematic. The rendered shades and opening positions are illustrative. Historic wall and eaves heights, materials, exact colours, roof form and appearance in 1913 remain unresolved. The positions of the doorway, raised bay and other photographed openings relative to the mapped wall boundary are uncertain. The canal wall’s openings and finishes remain unknown.'
   return `<details data-querini-1913-evidence><summary>${h(title)}</summary>
     <p>${h(scope)}</p><p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
