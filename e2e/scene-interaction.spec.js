@@ -40,6 +40,23 @@ test('the Altinum roof and the landscape beside it open their own evidence', asy
   }
 })
 
+for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 345, 310, 276]]) {
+  test(`1500 Santa Margherita keeps the window comparison on the wall (${path})`, async ({ page }) => {
+    await page.goto(`${path}?era=1500&view=3d&cam=12.32327,45.43516,18,45,90`)
+    await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+    const dialog = page.getByRole('dialog')
+    for (const [x, y, wall] of [[640, wallY, true], [642, roofY, false], [649, ridgeY, false]]) {
+      await page.mouse.click(x, y)
+      await expect(dialog.locator('.record-id')).toHaveText('1500 / osm-20901570-76246bef9cc7a54f')
+      const source = dialog.locator('a[href*="in-campo-san-lio"]')
+      if (wall) await expect(source.first()).toBeAttached()
+      else await expect(source).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+    }
+  })
+}
+
 test('c. 1863 overview roofs open the frontmost building and its roof evidence', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   const roofNote = 'The slope, ridge and covering of this individual roof remain unverified.'
