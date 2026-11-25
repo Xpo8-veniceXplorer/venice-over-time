@@ -222,8 +222,9 @@ export function mountMap(
         (current.id !== 'c1863' && item.properties.ordinary_review))
       if (roofLayers.includes(front.layer.id)) {
         const owner = front.properties.building_id
-        // A frontmost vector roof also occludes a documented wall on a different house.
-        if (current.id === 'c1863' && (owner === calleOrbiWallId || feature?.properties.building_id === calleOrbiWallId)) {
+        // MapLibre returns extrusions in depth order. Keep the existing grade-view selection.
+        if (current.id === 'c1863' && (!inspection || owner === calleOrbiWallId ||
+            feature?.properties.building_id === calleOrbiWallId)) {
           return onInspect('city-buildings', { ...front.properties, schematicRoof: true }, canvas)
         }
         if (current.id === '1913' && (sanSimeonWalls.has(owner) || owner === 'osm-19269730-b2739173ca103e06')) {

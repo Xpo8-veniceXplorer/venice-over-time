@@ -40,6 +40,35 @@ test('the Altinum roof and the landscape beside it open their own evidence', asy
   }
 })
 
+test('c. 1863 overview roofs open the frontmost building and its roof evidence', async ({ page }) => {
+  const dialog = page.getByRole('dialog')
+  const roofNote = 'The slope, ridge and covering of this individual roof remain unverified.'
+  for (const [bearing, x, owner] of [
+    [160, 645, 'osm-18041640-cc04045c71c55f0d'],
+    [270, 647, 'osm-19269730-0eb783a5bfcc2ff4'],
+  ]) {
+    await page.goto(`/?era=c1863&view=3d&cam=12.34165,45.43714,14.6,55,${bearing}`)
+    await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+    await page.mouse.click(x, 369)
+    await expect(dialog.locator('.record-id')).toHaveText(`c1863 / ${owner}`)
+    await expect(dialog.getByText(roofNote)).toHaveCount(1)
+    await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  }
+
+  // An exposed wall on the second building still opens that building's wall card.
+  await page.mouse.click(650, 371)
+  await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-19269730-0eb783a5bfcc2ff4')
+  await expect(dialog.getByText(roofNote)).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+
+  await page.mouse.click(644, 365)
+  await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-19269730-cd36371d1833614f')
+  await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(1)
+})
+
 test('only the displayed edition can open map evidence and select pins', async ({ page }) => {
   const load = await delayEarlyDetails(page)
   const dialog = page.getByRole('dialog')

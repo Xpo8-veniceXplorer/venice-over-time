@@ -1,6 +1,5 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
-import { calleOrbiWallId } from './domestic-facades.js'
 import { gradeColors } from './grade-colors.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
@@ -113,7 +112,7 @@ function extrusionBeforeMesh(feature, hit, localToMercator) {
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
  *     layer: 'city-landmark' | 'city-buildings', properties: object
  *   } | undefined,
- *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature, map?: import('maplibre-gl').Map): object | undefined
+ *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground: import('maplibre-gl').MapGeoJSONFeature | undefined, map: import('maplibre-gl').Map): object | undefined
  * }}
  */
 export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) {
@@ -277,18 +276,16 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         : { layer: 'city-landmark', properties: { id } }
     },
     pickOrdinaryRoof(point, canvas, foreground, map) {
-      const calleOrbi = eraId === 'c1863' && foreground?.layer.id === 'city-buildings' &&
-        foreground.properties.building_id === calleOrbiWallId
-      if (gradeFor || (!calleOrbi && !['1913', '1997'].includes(eraId))) return
+      if (gradeFor || !['c1863', '1913', '1997'].includes(eraId)) return
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews)
-      if (calleOrbi && hit && !extrusionBeforeMesh(foreground, hit, localToMercator)) {
-        const owner = map && wallUnderRoof(hit, map)
-        // Even an unassigned foreground roof occludes the wall behind it.
-        return { building_id: owner?.properties.building_id, tier: 'roof', schematicRoof: true }
-      }
-      if (eraId === 'c1863') return
       const review = hit?.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
+      if (eraId === 'c1863') {
+        if (!hit || extrusionBeforeMesh(foreground, hit, localToMercator)) return
+        // Resolve the owner at the mesh hit. The click ray can meet a different wall behind it.
+        const owner = review?.id ?? wallUnderRoof(hit, map)?.properties.building_id
+        return { building_id: owner, tier: 'roof', schematicRoof: true }
+      }
       if (review && !extrusionBeforeMesh(foreground, hit, localToMercator)) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
     },
     onRemove() {
