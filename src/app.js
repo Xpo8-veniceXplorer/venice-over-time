@@ -502,7 +502,7 @@ function selectPlace(id) {
     const [west, south, east, north] = earlyBounds
     center = [Math.min(east, Math.max(west, center[0])), Math.min(north, Math.max(south, center[1]))]
   }
-  state.camera = { ...state.camera, center }
+  state.camera = { ...state.camera, ...(state.view === '3d' && p.camera), center }
   record(true)
   ignoreMove = true
   map?.move(state.camera, state.frame)

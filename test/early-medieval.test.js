@@ -10,11 +10,16 @@ import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
 import { gradeColors } from '../src/grade-colors.js'
 
-const { features, sources, modernAnchors, c1200SiteEvidence, c1346SiteEvidence } = JSON.parse(readFileSync(new URL('../data/early-medieval.json', import.meta.url)))
+import medieval from '../data/early-medieval.json' with { type: 'json' }
+import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
+
+const features = [...medieval.features, ...santaCroce.features]
+const sources = { ...medieval.sources, ...santaCroce.sources }
+const { modernAnchors, c1200SiteEvidence, c1346SiteEvidence } = medieval
 const byId = new Map(features.map(feature => [feature.properties.id, feature]))
 const get = id => byId.get('medieval-' + id)
 const appears = (id, era) => get(id).properties.eras.includes(era)
-const types = ['building', 'block', 'land', 'water', 'marsh']
+const types = ['building', 'block', 'land', 'water', 'marsh', 'locator']
 const attributes = ['appearance', 'date', 'footprint', 'height', 'position', 'roof']
 const inScene = ([lon, lat]) => lon > 12.24 && lon < 12.52 && lat > 45.33 && lat < 45.56
 const polygons = ({ type, coordinates }) => type === 'Polygon' ? [coordinates] : coordinates
@@ -50,7 +55,7 @@ test('medieval features have closed local geometry and bilingual evidence', () =
   for (const { type, geometry, properties } of features) {
     const { id, site, eras, kind, height, base = 0, grades, sourceIds, label, note } = properties
     assert.equal(type, 'Feature')
-    assert.ok(['Polygon', 'MultiPolygon'].includes(geometry.type), id)
+    assert.ok((kind === 'locator' ? geometry.type === 'Point' : ['Polygon', 'MultiPolygon'].includes(geometry.type)), id)
     assert.match(id, /^medieval-[a-z0-9-]+$/)
     assert.match(site, /^medieval-[a-z0-9-]+$/)
     assert.ok(eras.length && eras.length === new Set(eras).size, id)
@@ -70,6 +75,11 @@ test('medieval features have closed local geometry and bilingual evidence', () =
       assert.ok(source?.title.trim() && source.rights.trim(), sourceId)
       assert.equal(new URL(source.url).protocol, 'https:', sourceId)
       cited.add(sourceId)
+    }
+    if (geometry.type === 'Point') {
+      assert.ok(inScene(geometry.coordinates), id)
+      assert.deepEqual(grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+      continue
     }
     const parts = polygons(geometry)
     assert.ok(parts.length, id)

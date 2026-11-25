@@ -67,7 +67,7 @@ export function readState(search, eras, places) {
   if (view === '3d') {
     camera = openingLagoon && era.id === '421'
       ? { center, zoom: 16.25, pitch: 35, bearing: 22 }
-      : { center, zoom: 17.7, pitch: 55, bearing: 22 }
+      : { center, zoom: 17.7, pitch: 55, bearing: 22, ...place.camera }
   } else if (earlyOptions) camera = { ...camera, pitch: 0, bearing: 0 }
   if (earlyOptions && !insideBounds(center, lagoonBounds)) {
     const [west, south, east, north] = lagoonBounds

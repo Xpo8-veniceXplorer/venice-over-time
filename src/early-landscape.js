@@ -310,6 +310,15 @@ const rivoaltoEarlyChannelLabels = {
 export const isRivoalto421Terrain = (eraId, zone) => eraId === '421' && rivoaltoEarlyZones.has(zone)
 export const isRivoalto540Terrain = (eraId, zone) => eraId === 'c540' && rivoaltoEarlyZones.has(zone)
 
+const medievalRivoaltoGround = {
+  en: 'This cell is part of the shared Rivoalto terrain model. Grade C locates the broad zone. The exact extent, ground level and date of the surface are unresolved (D). The three water scenarios show model sensitivity.',
+  it: 'Questa cella fa parte del modello di terreno condiviso di Rivoalto. Il grado C indica la zona in senso ampio. Restano incerti il perimetro, la quota e la data della superficie (D). I tre scenari del livello dell’acqua mostrano la sensibilità del modello.',
+}
+const medievalGrandCanal = {
+  en: 'The broad course and its connections are supported (C). The bank lines, width and bed section are schematic (D). The position of the medieval Megio mouth remains unresolved.',
+  it: 'Il percorso generale e le sue connessioni sono attestati (C). I margini, la larghezza e la sezione del canale sono schematici (D). Resta incerta la posizione dello sbocco medievale del Megio.',
+}
+
 /**
  * @param {string} eraId
  * @param {'low' | 'working' | 'high'} [water]
@@ -331,6 +340,8 @@ export function earlyLandscape(eraId, water = 'working') {
       const rivoalto540 = isRivoalto540Terrain(eraId, properties.zone)
       const rivoalto = rivoalto421 || rivoalto540
       const channelLabel = rivoalto && rivoaltoEarlyChannelLabels[properties.zone]
+      const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
+      const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
       const northScenario = (eraId === 'c700' || eraId === 'c840') && northScenarioZones.has(properties.zone)
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
@@ -352,10 +363,12 @@ export function earlyLandscape(eraId, water = 'working') {
           uncertain,
           grades: {
             ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id],
+            ...(medievalGround ? { date: 'D' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
           },
           basis: 'schematic',
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),
+          ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
           ...(lidoTerrainGrades[properties.id] ? { note: {
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',
             it: 'Anteprima di ricerca schematica: il limite di fase, la data e la quota esatti restano incerti. La posizione C indica soltanto un orientamento regionale generale; i tracciati delle bocche nominate restano D. Gli scenari idrici descrivono la sensibilità del modello, non date accertate di allagamento o abbandono.',

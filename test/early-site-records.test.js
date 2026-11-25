@@ -14,7 +14,12 @@ test('visible early sites resolve to their dated, localized evidence and coordin
       for (const {properties: p, geometry} of features) {
         const record = earlySiteRecord(p.id, era, reading)
         assert.ok(record && record.properties.eras.includes(era), p.id)
-        assert.ok(['Polygon','MultiPolygon'].includes(geometry.type))
+        if (p.kind === 'locator') {
+          assert.equal(geometry.type, 'Point', p.id)
+          assert.equal(p.height, 0, p.id)
+        } else {
+          assert.ok(['Polygon','MultiPolygon'].includes(geometry.type), p.id)
+        }
         assert.ok(p.label.en && p.label.it && p.note.en && p.note.it)
         assert.ok(p.sourceIds.length && p.sourceIds.every(id => record.sources[id]?.url.startsWith('https://') && record.sources[id].rights), p.id)
         for (const attr of evidenceAttributes) {

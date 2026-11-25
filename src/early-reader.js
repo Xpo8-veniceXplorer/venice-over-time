@@ -1,3 +1,4 @@
+import { palmieriHouse } from './early-palmieri.js'
 import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './city-evidence.js'
 import { places } from './catalog.js'
@@ -182,7 +183,9 @@ function waterEvidence(eraId, locale) {
   const { uncertaintyAreaM2, sourceIds } = earlySeaLevels[eraId]
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   return `<p>${h(t.waterDatum)}</p>
-    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
+    <p>${h(eraId === '421' ? t.rivoalto421.waterRange : eraId === 'c1346'
+      ? (locale === 'it' ? 'Superficie sensibile al livello dell’acqua in tutta la laguna' : 'Area sensitive to water levels across the lagoon')
+      : t.waterRange)} · ${number.format(uncertaintyAreaM2 / 1e6)} km²</p>
     ${sourceList(sourceIds.map(id => earlyLandscapeSources[id]).filter(Boolean), locale)}`
 }
 
@@ -275,7 +278,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const rivoaltoAnchor = ['ponte-di-rialto', 'piazza-san-marco'].includes(place.id)
   const rivoalto421 = era.id === '421' && rivoaltoAnchor
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
-  const id = northernPlaceRecords[place.id]?.[era.id]
+  const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
   const record = id && earlySiteRecord(id, era.id, state.reading)
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
@@ -352,7 +355,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
     // Recorded roof fields also describe placeholder caps and representative samples.
     if (field === 'roof') return true
     if (field === 'trim') return donato1200 || donatoBlocks1200 ||
-      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble'))
+      (eraId === 'c1346' && (id === 'ducal-basilica' || id === 'ducal-basilica-west-marble' || id === palmieriHouse))
     if (field === 'facade') return donatoBlocks1200
     return false
   })
@@ -392,7 +395,8 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
     ${terrainReference ? `<p>${h(t.terrainNote)}</p>` : ''}
     ${terrainReference && feature ? `<h3>${h(feature.label[locale])}</h3>` : ''}
     ${feature ? `<p>${h(terrainClass)}</p>` : ''}
-    ${feature && (terrainId === 'c1200' || isRivoalto540Terrain(terrainId, feature.zone)) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
+    ${feature && (terrainId === 'c1200' || isRivoalto540Terrain(terrainId, feature.zone) ||
+      (terrainId === 'c1346' && feature.note)) ? `<p class="record-id">${h(feature.id)}</p>` : ''}
     ${rialtoSite ? `<p>${h(rialtoSite.levelLabel[locale])} · ${number.format(feature.surfaceM)} m ZMPS</p>
       <button type="button" class="notes" data-review-feature="${h(rialtoSite.siteId)}">${locale === 'it' ? 'Scheda del sito' : 'Site record'}</button>` : ''}
     ${rivoalto1200 ? `<p>${locale === 'it'

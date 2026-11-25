@@ -201,17 +201,23 @@ export function mountMap(
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     if (current.mode === 'early') {
-      const layers = ['early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline', 'early-site', 'early-landscape-uncertainty',
+      const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline', 'early-site', 'early-landscape-uncertainty',
         'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
+      const locator = features.find(feature => feature.layer.id === 'early-site-locator')
+      if (locator) return onInspect('early-site', { id: locator.properties.id })
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 
       const site = features.find(feature => feature.source === 'early-sites' && feature.properties.id)
-      const landscape = site ? undefined : features.find(feature => feature.properties.id)
-      if (site) onInspect('early-site', { id: site.properties.id })
-      else if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
+      if (current.id === 'c1346' && water === 'high' && site?.properties.terrainOverlay) {
+        const marsh = features.find(feature => feature.layer.id === 'early-landscape' && feature.properties.classification === 'marsh')
+        if (marsh) return onInspect('early-landscape', { id: marsh.properties.id })
+      }
+      if (site) return onInspect('early-site', { id: site.properties.id })
+      const landscape = features.find(feature => feature.properties.id)
+      if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
     } else if (city) {
       if (!['cadastre', 'tracings'].includes(inspection)) {
         const feature = periodLayer?.pickCityLandmark(event.point, primary)
@@ -394,6 +400,7 @@ export function mountMap(
       const outside = locale === 'it' ? 'Fuori scena' : 'Outside scene'
       const name = edge ? place.name + ' · ' + outside : place.name
       pin.className = edge ? 'edge-label' : 'pin'
+      if (place.camera) pin.classList.add('pin-with-camera')
       pin.setAttribute('aria-label', name)
       pin.title = name
       const indicator = document.createElement('span')

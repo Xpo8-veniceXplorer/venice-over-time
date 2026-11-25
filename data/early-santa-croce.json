@@ -1,0 +1,96 @@
+{
+  "palacePlace": {
+    "id": "fondaco-dei-turchi",
+    "recordId": "medieval-ca-palmieri-pesaro",
+    "camera": {"zoom": 18, "pitch": 60, "bearing": 177},
+    "coordinate": [
+      12.327782,
+      45.442152
+    ],
+    "label": {
+      "en": "Ca’ Palmieri-Pesaro",
+      "it": "Ca’ Palmieri-Pesaro"
+    },
+    "note": {
+      "en": "Dorigo reconstructs a frontage of about 43 m with a portico, loggia and end towers. The c. 1346 pin leads to that frontage as modeled. The present Fondaco dei Turchi lies farther east. The exact medieval bank, building depth and roof form remain uncertain.",
+      "it": "Dorigo ricostruisce un fronte di circa 43 m con portico, loggia e torri d’angolo. Il punto del 1346 circa porta al fronte così come appare nel modello. Il Fondaco dei Turchi odierno si trova più a est. Restano incerti la linea di riva medievale, la profondità dell’edificio e la forma della copertura."
+    }
+  },
+  "sources": {
+    "med-giacomo": {
+      "title": "Chorus Venezia, Chiesa di San Giacomo dall’Orio: rebuilding in 1225",
+      "url": "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-temanza": {
+      "title": "Tommaso Temanza, Antica pianta dell’inclita città di Venezia (1781), p. 81",
+      "url": "https://archive.org/details/anticapiantadell00tema",
+      "rights": "Public-domain printed text. Citation only."
+    },
+    "med-stae": {
+      "title": "Canal Grande di Venezia, Chiesa di San Stae",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/71-chiesa-di-san-stae",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-degola": {
+      "title": "Venice Tourism, San Zan Degolà",
+      "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-zan-degol%C3%A0-st-johan-beheaded",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-degola-malgarotto": {
+      "title": "Giovanni Malgarotto, Il Gazzettino, 30 May 1930, transcribed by Conoscere Venezia",
+      "url": "https://www.conoscerevenezia.it/?p=47164",
+      "rights": "Citation only. Text and images retain their original rights."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.327422, 45.440121]},
+      "properties": {
+        "id": "medieval-san-giacomo-dallorio",
+        "eras": ["c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Giacomo dall’Orio", "it": "San Giacomo dall’Orio"},
+        "note": {"en": "Chorus dates the start of rebuilding to 1225 and records alterations in the fifteenth and sixteenth centuries. Temanza reads San Jacopo in Luprio on Paolino’s plan. The point locates the church approximately. Its exact plan, height and fabric in c. 1346 remain unresolved.", "it": "Chorus data al 1225 l’inizio della ricostruzione e ricorda modifiche nel Quattrocento e nel Cinquecento. Temanza legge San Jacopo in Luprio nella pianta di Paolino. Il punto localizza la chiesa in modo approssimativo. Restano incerti la pianta, l’altezza e le strutture della chiesa intorno al 1346."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-giacomo", "med-temanza", "med-modern-map"],
+        "site": "medieval-santa-croce",
+        "placeId": "san-giacomo-dallorio"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.33064, 45.44132]},
+      "properties": {
+        "id": "medieval-san-stae",
+        "eras": ["c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Stae", "it": "San Stae"},
+        "note": {"en": "The church is attested in 1127 and recorded as a collegiate church in 1331. Its medieval plan, elevations and tower position remain uncertain. The present façade follows Rossi’s design of 1709.", "it": "La chiesa è attestata nel 1127 e ricordata come collegiata nel 1331. Restano incerti la pianta, gli alzati e la posizione del campanile medievale. La facciata attuale segue il progetto di Rossi del 1709."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-stae", "med-modern-map"],
+        "site": "medieval-santa-croce",
+        "placeId": "san-stae"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.3279, 45.44159]},
+      "properties": {
+        "id": "medieval-san-zan-degola",
+        "eras": ["c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Zan Degolà", "it": "San Zan Degolà"},
+        "note": {"en": "Venice Tourism cites records from 1007 and dates rebuilding to the twelfth century. Malgarotto places a renewal in the thirteenth century. The sources support a church here by c. 1346. Its building phases, exact medieval outline and height remain unresolved.", "it": "Venice Tourism cita documenti del 1007 e colloca la ricostruzione nel XII secolo. Malgarotto riferisce un rifacimento nel XIII secolo. Le fonti attestano la presenza di una chiesa entro il 1346 circa. Restano incerte le fasi edilizie, la sagoma medievale esatta e l’altezza."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-degola", "med-degola-malgarotto", "med-modern-map"],
+        "site": "medieval-santa-croce",
+        "placeId": "san-giovanni-decollato"
+      }
+    }
+  ]
+}

@@ -290,11 +290,19 @@ const edge540Limit = bi(
   'Ventitré poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Gli scenari del livello del mare mostrano come può cambiare la classificazione del terreno. I riscontri archeologici locali non permettono di individuare eventuali abitazioni risalenti al 540 circa né di stabilire come fossero costruite e rifinite.',
 )
 
+const santaCroce1346Gaps = [
+  bi('San Giacomo dall’Orio, San Stae and San Zan Degolà have selectable site markers. Their medieval building phases and forms remain uncertain. The Megio marker indicates the locality of inferred salt storage. The medieval canal mouth and bank remain unresolved.',
+    'San Giacomo dall’Orio, San Stae e San Zan Degolà hanno indicatori selezionabili. Restano incerte le fasi e le forme degli edifici medievali. Il punto del Megio indica la zona dell’ipotizzato deposito del sale. Restano incerti lo sbocco e la sponda del rio medievale.'),
+  bi('The parish area is translucent so the modeled marsh at high water remains visible. The two western housing examples appear in the low and working scenarios. The five volumes are illustrative, with one example of clay tiles and four placeholder tops. The western settlement margin and the routes of minor canals still need local evidence.',
+    'L’area delle contrade è semitrasparente e lascia visibile la palude ricostruita nello scenario di livello alto. I due esempi abitativi occidentali compaiono negli scenari di livello basso e di riferimento. I cinque volumi sono indicativi, con un esempio di manto in coppi e quattro sommità schematiche. Il margine occidentale dell’abitato e i percorsi dei rii richiedono ancora riscontri locali.'),
+]
+
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
     gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
       : eraId === 'c540' && areaId === edge ? [edge540Limit, areaGaps[edge]]
+      : eraId === 'c1346' && areaId === 'santa-croce' ? [...santaCroce1346Gaps, accuracy]
       : [eraId === '421' && areaId === edge ? edge421Gap
         : eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit
         : (areaId === north && northPhaseGaps[eraId]) || areaGaps[areaId], accuracy],
