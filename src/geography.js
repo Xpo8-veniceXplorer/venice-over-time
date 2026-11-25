@@ -212,10 +212,10 @@ export function mountMap(
       if (!hits.length) return
       if (inspection === 'tracings') return onInspect('district-traces', hits, canvas)
       const front = hits[0]
-      // Preserve the church's proxy roof hit so it cannot open the dated wall evidence.
-      const sanSimeonRoof = current.id === '1913' && roofLayers.includes(front.layer.id) &&
-        sanSimeonWalls.has(front.properties.building_id)
-      const feature = sanSimeonRoof ? front : hits.find(item => !roofLayers.includes(item.layer.id) || item.properties.ordinary_review)
+      // These 1913 photographs document walls only. Keep frontmost roof and ridge picks on their own tiers.
+      const datedFacadeRoof = current.id === '1913' && roofLayers.includes(front.layer.id) &&
+        (sanSimeonWalls.has(front.properties.building_id) || front.properties.building_id === 'osm-19269730-b2739173ca103e06')
+      const feature = datedFacadeRoof ? front : hits.find(item => !roofLayers.includes(item.layer.id) || item.properties.ordinary_review)
       if (feature) onInspect(roofLayers.includes(feature.layer.id) ? 'city-buildings' : feature.layer.id, feature.properties, canvas)
     }
   })
