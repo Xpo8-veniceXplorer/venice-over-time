@@ -179,7 +179,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     // facing it fully. The inspection modes keep their original light.
     light: cadastre || grade || tracings
       ? { anchor: 'map', color: '#fff9ef', intensity: 0.33, position: [1.4, 320, 52] }
-      : { anchor: 'map', color: '#ffffff', intensity: 0.38, position: [1.3, 51, 50] },
+      : { anchor: 'map', color: '#ffffff', intensity: 0.26, position: [1.3, 51, 50] },
     layers: [
       {
         id: 'city-paper',

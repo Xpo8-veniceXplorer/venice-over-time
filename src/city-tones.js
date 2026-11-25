@@ -23,7 +23,7 @@ function mix(from, to, amount) {
 
 /** @param {string} base @returns {string[]} The period colour first, then its variants. */
 export function wallTones(base) {
-  return [base, ...plasters.map(tone => mix(base, tone, 0.55))]
+  return [base, ...plasters.map(tone => mix(base, tone, 0.65))]
 }
 
 /** @param {string} base @returns {string[]} */
