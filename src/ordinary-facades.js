@@ -2,7 +2,8 @@ import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
-import { domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
+import { calleOrbiFrontage, calleOrbiMesh, containsCalleOrbiCorner, sameGridPoint } from './calle-orbi-c1863-frontage.js'
+import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor } from './domestic-facades.js'
 import { giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 
 const { MercatorCoordinate } = maplibregl
@@ -32,8 +33,8 @@ const earlyBlockPeriods = [
 ]
 const blockPeriod = { bay: 3.1, rise: 3.0, width: 1.02, height: 1.32, arch: 0, door: 0, bays: 9 }
 const giudeccaPeriod = { bay: 3.2, rise: 3.0, width: 0.9, height: 1.3, arch: 0, door: 0, bays: 9 }
-// At most three draw calls and 2100 wall strips. The largest batch remains
-// under 6000 vertices. Prioritize the evidence-specific range and nearer walls.
+// At most three wall-strip batches and 2100 wall strips, plus the localized c. 1863 corner.
+// The largest strip batch stays under 6000 vertices. Prioritize nearby and sourced walls.
 const maxWalls = 600
 const maxEdges = 1400
 const maxBlockWalls = 210
@@ -59,7 +60,7 @@ const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, campoCorner: boolean}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -173,8 +174,9 @@ function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, max
  * @param {AppearanceFor} appearanceFor
  * @param {GridBounds} bounds
  * @param {Batch} batch
+ * @param {boolean} hasCalleOrbi
  */
-function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch) {
+function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi) {
   const positions = []
   const colours = []
   const coordinates = []
@@ -252,7 +254,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       const key = `${id}:${edge.start}:${edge.end}`
       if (!edges.has(key)) {
         if (edges.size >= edgeBudget) break
-        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse, parcelMatched: Boolean(matched) })
+        const campoCorner = hasCalleOrbi && id === calleOrbiWallId &&
+          sameGridPoint(edge.start, calleOrbiFrontage.campoEnd) && sameGridPoint(edge.end, calleOrbiFrontage.corner)
+        edges.set(key, { ...edge, height, colour, trim, panels, canalHouse, parcelMatched: Boolean(matched), campoCorner })
         drawn.add(id)
       }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
@@ -264,7 +268,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   }
 
   const doorEdges = new Set([...doors.values()].map(({ key }) => key))
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, campoCorner }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -278,10 +282,13 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const storey = panels ? height / 3 : parcelMatched && height < 5.5 ? 2.4 : period.rise
     const bays = Math.min(broad ? period.bays : 2, 1 + Math.max(0, Math.floor((length - 2.8) / period.bay)))
     const spacing = Math.min(period.bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
+    // A negative layout value marks the start of the sourced fragment in the campo strip.
+    const detail = campoCorner ? calleOrbiFrontage.dimensions.campoSpan - length / 2
+      : panels ? 2 : Number(doorEdges.has(key))
     for (let v = 0; v < 4; v++) {
       colours.push(colour.r, colour.g, colour.b)
       if (canalHouse) layouts.push(length, storey, 2, 3)
-      else layouts.push(spacing, storey, bays, panels ? 2 : Number(doorEdges.has(key)))
+      else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
     }
     if (flip) indices.push(offset, offset + 2, offset + 1, offset, offset + 3, offset + 2)
@@ -335,12 +342,14 @@ const fragment = `
     float sill = (storey - windowHeight) * 0.47;
     float window = facadeOpening(vec2(windowX, floorY - sill),
       facadePeriod.x * mix(0.43, 0.5, principal), windowHeight, facadePeriod.z);
-    float door = mix(2.0, facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0), vFacadeLayout.w);
+    float door = mix(2.0, facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0), max(0.0, vFacadeLayout.w));
     // Leave a clear top margin rather than cutting openings at the eaves.
     if (floorIndex * storey + sill + windowHeight > vFacadePosition.z - 0.25) window = 2.0;
     float opening = min(window, door);
 
     #ifdef CANNAREGIO_HOUSE
+      // Skip the entire generic bay if its opening reaches the sourced campo fragment.
+      if (vFacadeLayout.w < 0.0 && p.x - windowX + facadePeriod.x * 0.5 > -vFacadeLayout.w) opening = 2.0;
       if (vFacadeLayout.w == 3.0) {
         // Fractions of the canal wall’s span and height read from Querena’s view.
         float span = vFacadeLayout.x;
@@ -446,8 +455,16 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   if (eraId === 'today') batches.push({ batch: 'giudecca', period: giudeccaPeriod, material: facadeMaterial(giudeccaPeriod, fade) })
   let signature = ''
   let contextLost = false
+  /** @type {ReturnType<typeof calleOrbiMesh> | undefined} */
+  let orbi
 
   function clear() {
+    if (orbi) {
+      scene.remove(orbi)
+      orbi.geometry.dispose()
+      orbi.material.dispose()
+      orbi = undefined
+    }
     for (const batch of batches) {
       if (!batch.mesh) continue
       scene.remove(batch.mesh)
@@ -481,8 +498,18 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     signature = next
     clear()
     const tiles = footprintsByTile(canonical, edition)
+    if (eraId === calleOrbiFrontage.edition) {
+      const [x, y] = calleOrbiFrontage.corner
+      if (x >= viewport.minX && x <= viewport.maxX && y >= viewport.minY && y <= viewport.maxY &&
+          tiles.get(calleOrbiFrontage.tileKey)?.some(({ feature, rings: [ring] }) =>
+            feature.properties.building_id === calleOrbiWallId && feature.properties.height === calleOrbiFrontage.proxyHeight &&
+            containsCalleOrbiCorner(ring))) {
+        orbi = calleOrbiMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        scene.add(orbi)
+      }
+    }
     for (const batch of batches) {
-      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch)
+      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi))
       if (!geometry) continue
       batch.mesh = new Mesh(geometry, batch.material)
       scene.add(batch.mesh)
@@ -494,6 +521,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     const wasClose = fade.value > 0
     const progress = Math.min(1, Math.max(0, (map.getZoom() - fadeStart) / (fadeEnd - fadeStart)))
     fade.value = progress * progress * (3 - 2 * progress)
+    if (orbi) orbi.material.opacity = fade.value
     if (!wasClose && fade.value) update()
     if (wasClose && !fade.value) {
       signature = ''

@@ -4,7 +4,7 @@ import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { domesticFacadeFor } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor } from './domestic-facades.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { barbarigoFrontage, barbarigoSources } from './barbarigo-1913-evidence.js'
@@ -333,6 +333,28 @@ function barbarigoFrontageSection(locale) {
     <p>${h(treatment)}</p><ul>${barbarigoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
+const calleOrbiSource = {
+  title: { en: 'Giambattista Cecchini · Santa Maria Formosa (1863), Marciana 138.c.64',
+    it: 'Giambattista Cecchini · Santa Maria Formosa (1863), Marciana 138.c.64' },
+  url: 'https://www.europeana.eu/item/447/GEO0002960',
+  rights: { en: 'Citation only.', it: 'Solo citazione.' },
+}
+
+function calleOrbiFrontageSection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Calle dei Orbi presso il ponte · 1863 circa' : 'Calle dei Orbi by the bridge · c. 1863'
+  const observation = it
+    ? 'Nella veduta di Giambattista Cecchini, catalogata al 1863, la casa all’imbocco del Ponte de Ruga Giuffa dal campo presenta due aperture superiori ad arco a tutto sesto. Più in basso un balcone gira l’angolo sul lato del rio.'
+    : 'Giambattista Cecchini’s plate, catalogued to 1863, shows two round-headed upper openings on the house at the campo approach to Ponte de Ruga Giuffa. Below them, a balcony wraps around the corner onto the canal side.'
+  const limits = it
+    ? 'La veduta documenta questo tratto d’angolo. Restano da verificare la disposizione completa delle aperture, le dimensioni, i materiali, il colore e la data di realizzazione delle aperture e del balcone.'
+    : 'The view documents this corner fragment. The full opening layout, dimensions, materials, colour and installation date of the openings and balcony remain unverified.'
+  return `<details data-calle-orbi-c1863-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
+    <ul>${sourceLink(calleOrbiSource, locale)}</ul></details>`
+}
+
 const roofComparisonSource = {
   title: { en: 'MASE / Blom CGR colour orthophoto · 2000 series', it: 'Ortofoto a colori MASE / Blom CGR · serie 2000' },
   url: 'https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fgmd&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550',
@@ -547,6 +569,14 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const fields = appearanceFieldsFor(eraId, f.id)
     if (fields.length) appearance = appearanceSection(appearanceFor(eraId, f.id), locale, fields, f.id === 'ponte-dell-accademia')
   }
+  if (eraId === 'c1863' && featureId === 'ordinary-building' && ['roof', 'ridge'].includes(properties.tier) &&
+      (properties.building_id === calleOrbiWallId || properties.schematicRoof)) {
+    const roof = appearanceFor(eraId).roof
+    appearance = appearanceSection({ roof: { ...roof, note: {
+      en: 'The covering illustrates the period roof type. The slope, ridge and covering of this individual roof remain unverified.',
+      it: 'Il manto illustra la tipologia di copertura del periodo. Restano da verificare la pendenza, il colmo e il manto di questo singolo tetto.',
+    } } }, locale)
+  }
   if (f.id === balbiId) {
     const heading = locale === 'it' ? 'Fronte sul Canal Grande e tetto' : 'Grand Canal façade and roof'
     appearance = `<details data-appearance-evidence><summary>${h(heading)}</summary>
@@ -605,6 +635,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === '1913' && featureId === 'ordinary-building' &&
       properties.building_id === 'osm-19269730-e441812e00ec301d' && properties.tier === 'wall' && properties.base === 0 &&
       properties.first <= queriniEdition && properties.last >= queriniEdition) appearance += queriniFrontageSection(locale)
+  if (eraId === 'c1863' && featureId === 'ordinary-building' &&
+      properties.building_id === calleOrbiWallId && domestic?.parcelEdges) {
+    appearance += calleOrbiFrontageSection(locale)
+  }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''

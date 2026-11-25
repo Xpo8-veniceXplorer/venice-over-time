@@ -1,5 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import * as THREE from 'three'
+import { calleOrbiWallId } from './domestic-facades.js'
 import { gradeColors } from './grade-colors.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
@@ -112,7 +113,7 @@ function extrusionBeforeMesh(feature, hit, localToMercator) {
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
  *     layer: 'city-landmark' | 'city-buildings', properties: object
  *   } | undefined,
- *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature): object | undefined
+ *   pickOrdinaryRoof(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature, map?: import('maplibre-gl').Map): object | undefined
  * }}
  */
 export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) {
@@ -158,7 +159,10 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     const roof = pick(point, map.getCanvas(), part => part.userData.ordinaryReviews)
     if (!roof || roof.distance >= landmark.distance || extrusionBeforeMesh(foreground, roof, localToMercator)) return foreground
 
-    // A pitched roof can cover the bridge even when the ray misses its walls.
+    return wallUnderRoof(roof, map) ?? foreground
+  }
+
+  function wallUnderRoof(roof, map) {
     // Find the wall footprint vertically below the actual roof intersection.
     const { x, y, z } = roof.point
     const matrix = localToMercator.elements
@@ -166,10 +170,10 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       matrix[12] + matrix[0] * x, matrix[13] + matrix[5] * y,
     ).toLngLat()
     const vertical = { ray: new THREE.Ray(new THREE.Vector3(x, y, z), new THREE.Vector3(0, 0, -1)), distance: z }
-    const owners = map.queryRenderedFeatures(map.project(ground), options)
+    const owners = map.queryRenderedFeatures(map.project(ground), { layers: ['city-buildings'] })
       .filter(wall => extrusionBeforeMesh(wall, vertical, localToMercator))
     const owner = owners[0]
-    return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : foreground
+    return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : undefined
   }
 
   return {
@@ -272,9 +276,17 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       return foreground ? { layer: 'city-buildings', properties: foreground.properties }
         : { layer: 'city-landmark', properties: { id } }
     },
-    pickOrdinaryRoof(point, canvas, foreground) {
-      if (gradeFor || !['1913', '1997'].includes(eraId)) return
+    pickOrdinaryRoof(point, canvas, foreground, map) {
+      const calleOrbi = eraId === 'c1863' && foreground?.layer.id === 'city-buildings' &&
+        foreground.properties.building_id === calleOrbiWallId
+      if (gradeFor || (!calleOrbi && !['1913', '1997'].includes(eraId))) return
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews)
+      if (calleOrbi && hit && !extrusionBeforeMesh(foreground, hit, localToMercator)) {
+        const owner = map && wallUnderRoof(hit, map)
+        // Even an unassigned foreground roof occludes the wall behind it.
+        return { building_id: owner?.properties.building_id, tier: 'roof', schematicRoof: true }
+      }
+      if (eraId === 'c1863') return
       const review = hit?.object.userData.ordinaryReviews.find(range =>
         hit.faceIndex >= range.start && hit.faceIndex < range.end)
       if (review && !extrusionBeforeMesh(foreground, hit, localToMercator)) return { building_id: review.id, tier: 'roof', ordinary_review: review.profile, wall_height: review.wallHeight }
