@@ -2,9 +2,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
+import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
+import { Color, Raycaster, Scene, Vector3 } from 'three'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { attachSanSimeonFrontage } from '../src/san-simeon-frontage.js'
 
 const portico = 'osm-20804300-0bbe2e9068a1bad4'
 const rotunda = 'osm-8154422150-df3a776b84ba4d50'
@@ -47,8 +50,121 @@ test('the two church wall controls resolve to distinct bilingual 1913 inspector 
         ['B · Raffigurato', 'C · Inferito', 'D · Da verificare']) assert.ok(card.includes(grade), grade)
       assert.equal(/Dome and lantern in the photographs|Cupola e lanterna nelle fotografie/.test(card), id === rotunda)
       assert.equal(/Visible portico and stairs|Portico e scalinata visibili/.test(card), id === portico)
+      assert.equal(/schematic bands|fasce schematiche/.test(card), id === portico)
+      assert.equal(/illustrative greys|toni grigi indicativi/.test(card), id === rotunda)
     }
   }
+})
+
+test('the close 1913 face mesh follows the photographed wall segments of the production tile', () => {
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const scene = new Scene()
+  let zoom = 15.9
+  let listener
+  const map = {
+    getZoom: () => zoom,
+    on(event, update) {
+      assert.equal(event, 'zoom')
+      listener = update
+    },
+    off(event, update) {
+      assert.equal(event, 'zoom')
+      assert.equal(listener, update)
+      listener = undefined
+    },
+  }
+  for (const era of evidenceEditionIds.filter(id => id !== '1913')) {
+    assert.equal(attachSanSimeonFrontage(map, scene, era, origin, scale), undefined)
+    assert.equal(listener, undefined)
+    assert.equal(scene.children.length, 0)
+  }
+  const remove = attachSanSimeonFrontage(map, scene, '1913', origin, scale)
+  try {
+    assert.equal(scene.children.length, 1)
+    const [mesh] = scene.children
+    assert.equal(mesh.name, 'san-simeon-1913-frontage')
+    assert.equal(mesh.visible, false)
+    zoom = 17.9
+    listener()
+    assert.equal(mesh.visible, true)
+
+    const wall = id => active.find(({ properties }) => properties.building_id === id && properties.tier === 'wall')
+    function ring(feature) {
+      return feature.toGeoJSON(35011, 23461, 16).geometry.coordinates[0].map(point => {
+        const p = maplibregl.MercatorCoordinate.fromLngLat(point)
+        return new Vector3((p.x - origin.x) / scale, (origin.y - p.y) / scale)
+      })
+    }
+    const porticoRing = ring(wall(portico))
+    const rotundaRing = ring(wall(rotunda))
+    const position = mesh.geometry.getAttribute('position')
+    const colour = mesh.geometry.getAttribute('color')
+    function edge(ring, i) {
+      const a = ring[i]
+      const b = ring[i + 1]
+      const tangent = b.clone().sub(a).normalize()
+      return { a, b, tangent, outward: new Vector3(-tangent.y, tangent.x, 0), length: a.distanceTo(b) }
+    }
+    function look(ring, i, u, z, fromOutside = true) {
+      const { a, b, outward } = edge(ring, i)
+      if (!fromOutside) outward.negate()
+      const point = a.clone().lerp(b, u).setZ(z)
+      const ray = new Raycaster(point.addScaledVector(outward, .15), outward.negate(), 0, .16)
+      const hit = ray.intersectObject(mesh)[0]
+      if (!hit) return
+      const vertex = hit.face.a
+      return new Color(colour.getX(vertex), colour.getY(vertex), colour.getZ(vertex)).getHexString()
+    }
+    const allowed = [[porticoRing, 0, 0, 1, .08, 14.75], [porticoRing, 1, 0, .5, .08, 11.45],
+      [porticoRing, 3, .5, 1, .08, 11.45],
+      ...[7, 8, 9, 10, 11, 12].map(i => [rotundaRing, i, 0, 1, 17.5, 29.9])]
+    const used = new Set()
+    for (let i = 0; i < position.count; i += 3) {
+      const vertices = [0, 1, 2].map(offset => new Vector3().fromBufferAttribute(position, i + offset))
+      const index = allowed.findIndex(([ring, i, left, right, low, high]) => {
+        const { a, tangent, outward, length } = edge(ring, i)
+        return vertices.every(vertex => {
+          const relative = vertex.clone().sub(a)
+          const u = relative.dot(tangent) / length
+          return Math.abs(relative.dot(outward) - .06) < .0002 &&
+            u >= left - .0002 && u <= right + .0002 && vertex.z >= low - .0002 && vertex.z <= high + .0002
+        })
+      })
+      assert.notEqual(index, -1, `triangle ${i / 3} is outside the documented planes`)
+      used.add(index)
+    }
+    assert.equal(used.size, allowed.length)
+    assert.equal(look(porticoRing, 0, .5, .2), 'bbb5a7')
+    assert.equal(look(porticoRing, 0, .5, .3), 'a29c90')
+    assert.equal(look(porticoRing, 0, .25, 13.1), 'cec7b7')
+    assert.equal(look(porticoRing, 0, .5, .2, false), undefined)
+    assert.equal(look(porticoRing, 0, .5, 6), undefined) // Recesses
+    assert.equal(look(porticoRing, 1, .25, 11.25), 'cec7b7')
+    assert.equal(look(porticoRing, 1, .75, 11.25), undefined)
+    assert.equal(look(porticoRing, 2, .5, 11.25), undefined) // Back
+    assert.equal(look(porticoRing, 3, .25, 11.25), undefined)
+    assert.equal(look(porticoRing, 3, .75, 11.25), 'cec7b7')
+    assert.equal(look(rotundaRing, 9, .5, 29.6), 'cec7b7')
+    assert.ok(look(rotundaRing, 9, .5, 23))
+    assert.notEqual(look(rotundaRing, 9, .5, 23), look(rotundaRing, 10, .5, 23))
+    assert.equal(look(rotundaRing, 9, .5, 13), undefined) // Lower wall behind the portico
+    assert.equal(look(rotundaRing, 4, .5, 23), undefined) // Back
+    for (const feature of active.filter(({ properties }) => excluded.includes(properties.building_id) ||
+      ([portico, rotunda].includes(properties.building_id) && properties.tier !== 'wall'))) {
+      const control = ring(feature)
+      const z = (feature.properties.height + feature.properties.base) / 2
+      for (let i = 0; i < control.length - 1; i++) assert.equal(look(control, i, .5, z), undefined)
+    }
+    assert.equal(colour.count, position.count)
+    zoom = 15.9
+    listener()
+    assert.equal(mesh.visible, false)
+  } finally {
+    remove()
+  }
+  assert.equal(scene.children.length, 0)
+  assert.equal(listener, undefined)
 })
 
 test('adjacent buildings, roof tiers and other editions lack the church inspector evidence', () => {

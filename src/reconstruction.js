@@ -11,6 +11,7 @@ import { attachBragoraFrontage } from './bragora-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
+import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 
 export { cityStyle } from './city-style.js'
 
@@ -29,7 +30,9 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeBragora = attachBragoraFrontage(map, scene, eraId, origin, scale)
       const removeParadiso = attachParadisoFrontage(map, scene, eraId, origin, scale)
       const removeQuerini = attachQueriniFrontage(map, scene, eraId, origin, scale)
+      const removeSanSimeon = attachSanSimeonFrontage(map, scene, eraId, origin, scale)
       return () => {
+        removeSanSimeon?.()
         removeQuerini?.()
         removeParadiso?.()
         removeBragora?.()
