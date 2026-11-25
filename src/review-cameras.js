@@ -11,7 +11,10 @@ export const reviewRoute = [
   ['sacca-fisola', 15.45, 0], ['arsenale', 16.5, 10],
 ]
 
-export function reviewCamera(place, approach) {
+export function reviewCamera(place, approach, eraId = '') {
+  if (place.id === 'santa-lucia' && approach === 'first' && eraId === 'c1886') {
+    return { center: [12.32166, 45.44081], zoom: 17.35, pitch: 56, bearing: 315 }
+  }
   if (place.id === 'ponte-di-rialto' && approach === 'grand-canal-arcades') return arcadeView.camera
   if (place.id === 'santa-maria-della-salute' && approach === 'grand-canal-mouth') return grandCanalMouthView.camera
   if (place.id === 'early-murano' && approach === 'murano-donato') {
