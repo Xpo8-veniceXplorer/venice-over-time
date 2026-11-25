@@ -27,7 +27,7 @@ The district and building inventories awaiting archival checks remain open. The 
 
 ## Prepared building samples
 
-The atlas includes one reproducible draw for each of the 56 area–edition records. The baseline is the published wall population for the named run. Open **Inspect the reconstruction → Building audit sample** to choose a building, read its grade or share its camera and stable ID. The downloadable file includes the mandatory features and event records for each area alongside its sampled ordinary building IDs. Each packet still needs its six attribute checks and review findings.
+The atlas includes one reproducible draw for each of the 56 city area–edition records from 1500 through Today. The baseline is the published wall population for the named run. Open **Inspect the reconstruction → Building audit sample** to choose a building, read its grade or share its camera and stable ID. The downloadable file includes the mandatory features and event records for each area alongside its sampled ordinary building IDs. Each packet still needs its six attribute checks and review findings.
 
 Rebuild the baseline after a geometry release. Choose a new run identifier for a fresh draw after corrections.
 
@@ -38,7 +38,7 @@ node scripts/city-audit-tiles.mjs \
   | node scripts/sample-citywide.mjs source-verification-8058ed684a30-1 > building-draws.json
 ```
 
-Compare the result to [the published draws](../public/reviews/building-draws.json) before replacing them. The published draw contains 2,786 sampled ordinary feature–edition entries. An independent historian can also generate the 192 landmark approaches and 112 district views, with a camera and edition index against a built collection.
+Compare the result to [the published draws](../public/reviews/building-draws.json) before replacing them. The published draw contains 2,784 ordinary feature–edition samples and 862 mandatory record appearances. An independent historian can also generate the 192 landmark approaches and 112 district views, with a camera and edition index against a built collection.
 
 ```sh
 node scripts/review-cameras.mjs http://127.0.0.1:4188 review-images
