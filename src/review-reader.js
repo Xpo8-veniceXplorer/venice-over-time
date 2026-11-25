@@ -32,7 +32,7 @@ import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
-import { ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
+import { dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
@@ -182,6 +182,20 @@ function formentiSouthFrontageSection(locale) {
   return `<details data-formenti-south-frontage-evidence><summary>${h(title)}</summary>
     <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p>${h(limit)}</p><ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
+const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
+
+function caseNuoveFrontageSection({ date, grade, note, sourceIds }, locale) {
+  const it = locale === 'it'
+  const title = it ? 'Fotografia successiva' : 'Later photograph'
+  const taken = new Intl.DateTimeFormat(it ? 'it' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+  const limit = it
+    ? 'L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D).'
+    : 'The frontage appearance on 17 September 1997 remains unverified (grade D).'
+  return `<details data-case-nuove-frontage-evidence><summary>${h(title)} · ${h(taken)}</summary>
+    <p><strong>${h(grade)} · ${h(words[locale].grades[1])}</strong> · ${h(note[locale])}</p>
+    <p>${h(limit)}</p><ul>${sourceLinks(sourceIds, locale, '1997', 'dorsoduro')}</ul></details>`
 }
 
 const santaCroceFrontages = new Map([
@@ -760,6 +774,12 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       properties.base === 0 && properties.building_id === 'osm-20804300-22dc23d32e279751' &&
       properties.first === formentiSouthEdition && properties.last === formentiSouthEdition) {
     appearance += formentiSouthFrontageSection(locale)
+  }
+  if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.first === formentiSouthEdition && properties.last === formentiSouthEdition &&
+      caseNuovePhotoWalls.has(properties.building_id)) {
+    const photo = dorsoduroLaterPhoto(properties.building_id)
+    if (photo) appearance += caseNuoveFrontageSection(photo, locale)
   }
   const laterFrontage = eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
     properties.building_id === 'osm-18047380-aa91d5a16d30a405' ? chiovereteFrontageSection(locale) : ''

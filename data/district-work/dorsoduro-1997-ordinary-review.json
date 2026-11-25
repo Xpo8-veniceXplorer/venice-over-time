@@ -152,6 +152,105 @@
         "en": "Citation for comparison. Photograph credit and reuse terms are unconfirmed.",
         "it": "Citazione per confronto. Restano da verificare l’attribuzione della fotografia e i termini di riuso."
       }
+    },
+    "case-nuove-2017-east": {
+      "url": "https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5892.JPG",
+      "title": {
+        "en": "Alfonso Bussolin · Case Nuove, looking east",
+        "it": "Alfonso Bussolin · Case Nuove, vista verso est"
+      },
+      "rights": {
+        "en": "Conoscere Venezia · CC BY-NC-SA 4.0",
+        "it": "Conoscere Venezia · CC BY-NC-SA 4.0"
+      }
+    },
+    "case-nuove-2017-west": {
+      "url": "https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5898.JPG",
+      "title": {
+        "en": "Alfonso Bussolin · Case Nuove, looking west",
+        "it": "Alfonso Bussolin · Case Nuove, vista verso ovest"
+      },
+      "rights": {
+        "en": "Conoscere Venezia · CC BY-NC-SA 4.0",
+        "it": "Conoscere Venezia · CC BY-NC-SA 4.0"
+      }
+    },
+    "santa-marta-gallery": {
+      "url": "https://www.conoscerevenezia.it/?p=43647",
+      "title": {
+        "en": "Conoscere Venezia · Santa Marta gallery",
+        "it": "Conoscere Venezia · Galleria di Santa Marta"
+      },
+      "rights": {
+        "en": "Photographs by Alfonso Bussolin · CC BY-NC-SA 4.0",
+        "it": "Fotografie di Alfonso Bussolin · CC BY-NC-SA 4.0"
+      }
+    },
+    "santa-marta-figs-45-46": {
+      "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=136",
+      "title": {
+        "en": "De Battisti Besi · Santa Marta plans, figs. 45–46",
+        "it": "De Battisti Besi · Piante di Santa Marta, figg. 45–46"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "santa-marta-figs-49-51": {
+      "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=141",
+      "title": {
+        "en": "De Battisti Besi · Historical street views, figs. 49–51",
+        "it": "De Battisti Besi · Vedute storiche, figg. 49–51"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "santa-marta-figs-52-53": {
+      "url": "https://www.anteferma.it/aob/index.php/antefermaopenbooks/catalog/download/PGV_DBB_o/33/180?inline=1#page=143",
+      "title": {
+        "en": "De Battisti Besi · Plan and 2000 aerial, figs. 52–53",
+        "it": "De Battisti Besi · Pianta e foto aerea del 2000, figg. 52–53"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "tolentini-works-1997": {
+      "url": "https://insula.it/images/pdf/resource/quadernipdf/Q02-06.pdf#page=2",
+      "title": {
+        "en": "Insula · Tolentini first-phase plan and chronology",
+        "it": "Insula · Pianta e cronologia del primo lotto ai Tolentini"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "tolentini-later-works": {
+      "url": "https://sezione-storica.insula.it/interventi/isola-dei-tolentini-lotto-2/",
+      "title": {
+        "en": "Insula · Tolentini second lot, 2013–15",
+        "it": "Insula · Tolentini, secondo lotto, 2013–15"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "santa-marta-ocio": {
+      "url": "https://ocio-venezia.it/report/cura-san-marco-14-novembre-2020",
+      "title": {
+        "en": "OCIO · Santa Marta survey and student residence works",
+        "it": "OCIO · Indagine su Santa Marta e lavori per lo studentato"
+      },
+      "rights": {
+        "en": "Research reference. Reproduction rights require confirmation.",
+        "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
     }
   },
   "profiles": {
@@ -1205,5 +1304,203 @@
       ]
     }
   },
-  "omissions": {}
+  "omissions": {},
+  "wallDispositions": {
+    "osm-1388413090-117cfbc18c9d254c": {
+      "research": {
+        "note": {
+          "en": "At Rio Terà dei Sechi near the Rugheta turn, fig. 50, published in 1931, is a lead for the southeast face. Match the short end to a second building control and date the canal infill before assigning openings.",
+          "it": "Al rio terà dei Sechi, presso la svolta verso Rugheta, la fig. 50, pubblicata nel 1931, offre una pista per il prospetto sud-est. Per attribuire le aperture occorrono un secondo riferimento edilizio per il lato corto e la data dell’interramento del rio."
+        },
+        "sourceIds": [
+          "santa-marta-figs-49-51"
+        ]
+      }
+    },
+    "osm-20804300-22dc23d32e279751": {
+      "laterPhoto": {
+        "date": "2017-12-18",
+        "grade": "B",
+        "note": {
+          "en": "On the fourth bar from the west, the westward view shows rectangular openings with pale surrounds near the northeast corner. The reverse view shows rectangular openings on a strip of the west face.",
+          "it": "Nel quarto corpo da ovest la vista verso ovest mostra aperture rettangolari con cornici chiare presso l’angolo nord-est. La vista opposta mostra aperture rettangolari in una porzione del prospetto ovest."
+        },
+        "sourceIds": [
+          "case-nuove-2017-west",
+          "case-nuove-2017-east"
+        ]
+      }
+    },
+    "osm-20804300-4e946e77c3432c3c": {
+      "laterPhoto": {
+        "date": "2017-12-18",
+        "grade": "B",
+        "note": {
+          "en": "A partly visible column of rectangular windows runs beside the northwest downpipe on the west face of the red block between Ramo Secondo and Ramo Terzo.",
+          "it": "Sul prospetto ovest del corpo rosso tra ramo Secondo e ramo Terzo si intravede una colonna di finestre rettangolari accanto al pluviale dell’angolo nord-ovest."
+        },
+        "sourceIds": [
+          "case-nuove-2017-east"
+        ]
+      }
+    },
+    "osm-20804300-53dc9ee65759e2ef": {
+      "laterPhoto": {
+        "date": "2017-12-18",
+        "grade": "B",
+        "note": {
+          "en": "The east face of the block west of Ramo Quinto shows four rows of rectangular windows, dark shutters and light trim against a reddish surface.",
+          "it": "Sul prospetto est del corpo a ovest di ramo Quinto si vedono quattro file di finestre rettangolari, imposte scure e cornici chiare su una superficie rossastra."
+        },
+        "sourceIds": [
+          "case-nuove-2017-west"
+        ]
+      }
+    },
+    "osm-20804300-54775d1d87447d9a": {
+      "laterPhoto": {
+        "date": "2017-12-18",
+        "grade": "B",
+        "note": {
+          "en": "The west face of the yellow block between Ramo Primo and Ramo Secondo shows repeated rectangular openings and vents in the plinth. Entrance steps are visible at its north end.",
+          "it": "Sul prospetto ovest del corpo giallo tra ramo Primo e ramo Secondo si vedono aperture rettangolari ripetute e sfiati nello zoccolo. All’estremità nord si vedono i gradini dell’ingresso."
+        },
+        "sourceIds": [
+          "case-nuove-2017-east"
+        ]
+      }
+    },
+    "osm-20804300-79e53a76693123da": {
+      "research": {
+        "note": {
+          "en": "The plan and 2000 aerial locate the westernmost bar. A street view with Ramo Primo and the western end of the lane could identify its north or east face. The return in the westward photo is too distant to resolve openings.",
+          "it": "La pianta e la foto aerea del 2000 individuano il corpo più a ovest. Una veduta con ramo Primo e l’estremità ovest della calle potrebbe identificare il prospetto nord o est. Nella foto verso ovest il fianco è troppo lontano per distinguere le aperture."
+        },
+        "sourceIds": [
+          "santa-marta-figs-52-53",
+          "case-nuove-2017-west"
+        ]
+      }
+    },
+    "osm-20804300-be21bde23e8919f2": {
+      "research": {
+        "note": {
+          "en": "North of Calle Larga Santa Marta, the 1927 plans and the street view published in 1928 help locate an estate corner. Gallery frame DSC_5885 shows a shop. A civic number or a second junction is needed to match the south frontage.",
+          "it": "A nord di calle Larga Santa Marta le piante del 1927 e la veduta pubblicata nel 1928 aiutano a localizzare un angolo del complesso. La foto DSC_5885 mostra un negozio. Per attribuire il prospetto sud occorre un numero civico o un secondo incrocio."
+        },
+        "sourceIds": [
+          "santa-marta-figs-45-46",
+          "santa-marta-figs-49-51",
+          "santa-marta-gallery"
+        ]
+      }
+    },
+    "osm-20804300-c6dcfc52e02f8f33": {
+      "research": {
+        "note": {
+          "en": "On the east side of Ramo Quinto, use the branch path and the industrial neighbour to check the distant yellow end in DSC_5892 and the yellow block in DSC_5897a, dated 1 December 2014 in EXIF. The plaque in the latter names the main lane and leaves the exact branch unresolved.",
+          "it": "Sul lato est di ramo Quinto, il percorso del ramo e l’edificio industriale vicino sono riferimenti per verificare il corpo giallo lontano in DSC_5892 e quello in DSC_5897a, datato 1 dicembre 2014 nei dati EXIF. In quest’ultima foto la targa identifica la calle principale, mentre il ramo preciso resta da verificare."
+        },
+        "sourceIds": [
+          "case-nuove-2017-east",
+          "santa-marta-gallery"
+        ]
+      }
+    },
+    "osm-20804300-ce009909eb899176": {
+      "research": {
+        "note": {
+          "en": "At Fondamenta del Gaffaro, around numbers 3535–3536, earlier records match two parcel edges. A dated canal or bridge view showing the house numbers and both corners could resolve the northwest face. The Tolentini report gives works context for the corridor.",
+          "it": "A fondamenta del Gaffaro, presso i civici 3535–3536, le fonti precedenti corrispondono a due lati della particella. Una vista datata dal rio o dal ponte con i civici e i due angoli potrebbe documentare il prospetto nord-ovest. Il rapporto sui Tolentini descrive i lavori nella zona."
+        },
+        "sourceIds": [
+          "tolentini-works-1997"
+        ]
+      }
+    },
+    "osm-20804300-e4a96155c4b70345": {
+      "research": {
+        "note": {
+          "en": "South of Calle Larga Santa Marta, the 1927 plan, the street view published in 1928 and DSC_5890 of 18 December 2017 are leads. A lot plan or a numbered street view is needed to distinguish the north frontage and projecting wings.",
+          "it": "A sud di calle Larga Santa Marta sono piste la pianta del 1927, la veduta pubblicata nel 1928 e DSC_5890 del 18 dicembre 2017. Occorre la pianta del lotto o una veduta con civici per distinguere il prospetto nord e le ali sporgenti."
+        },
+        "sourceIds": [
+          "santa-marta-figs-45-46",
+          "santa-marta-figs-49-51",
+          "santa-marta-gallery"
+        ]
+      }
+    },
+    "osm-20901570-65e0f459f8cb15a5": {
+      "research": {
+        "note": {
+          "en": "At the Sechi–Remurchianti bend, the plan and 2000 aerial locate the group. Seek a dated view showing the bend and number 2104, or the ATER corner drawing and its alteration history. The current business address only locates the entrance area.",
+          "it": "Alla svolta Sechi–Remurchianti, la pianta e la foto aerea del 2000 collocano il gruppo. Cercare una vista datata con la svolta e il civico 2104, oppure il disegno ATER dell’angolo e la cronologia delle modifiche. L’indirizzo dell’attività odierna localizza soltanto la zona d’ingresso."
+        },
+        "sourceIds": [
+          "santa-marta-figs-52-53"
+        ]
+      }
+    },
+    "osm-20901570-6a567a2e66a3b279": {
+      "research": {
+        "note": {
+          "en": "At Campiello del Magazen, numbers 3510–3512, look for a southeast face and threshold survey from before works. The September 1997 first phase included Fondamenta del Magazen. The 2013–15 second lot excluded the campiello.",
+          "it": "In campiello del Magazen, ai civici 3510–3512, cercare un rilievo del prospetto sud-est e delle soglie anteriore ai lavori. Il primo lotto del settembre 1997 comprendeva fondamenta del Magazen. Il secondo lotto del 2013–15 escludeva il campiello."
+        },
+        "sourceIds": [
+          "tolentini-works-1997",
+          "tolentini-later-works"
+        ]
+      }
+    },
+    "osm-20901570-8ce1f2ce68772606": {
+      "research": {
+        "note": {
+          "en": "On Rio Terà dei Sechi west of the Rugheta end, the former canal bank in fig. 50, published in 1931, is a lead for the southeast face. A numbered view and an infill or level record are needed to place the photographed plane and date changes.",
+          "it": "Sul rio terà dei Sechi, a ovest del termine verso Rugheta, la riva della fig. 50, pubblicata nel 1931, offre una pista per il prospetto sud-est. Per individuare il piano fotografato e datare le modifiche occorrono una veduta con civici e documenti sull’interramento o sulle quote."
+        },
+        "sourceIds": [
+          "santa-marta-figs-49-51"
+        ]
+      }
+    },
+    "osm-20901570-dfbdf4a2fa08b76a": {
+      "research": {
+        "note": {
+          "en": "At the north side of the Sechi bend, use the 1927 estate plan to seek a lot drawing and a dated street view showing both south-facing wings. The 1928 publication leaves the photographed shop plane unidentified.",
+          "it": "Sul lato nord della svolta dei Sechi, partire dalla pianta del 1927 per cercare il disegno del lotto e una veduta datata con entrambe le ali rivolte a sud. Nella pubblicazione del 1928 resta da identificare il piano del negozio fotografato."
+        },
+        "sourceIds": [
+          "santa-marta-figs-45-46",
+          "santa-marta-figs-49-51"
+        ]
+      }
+    },
+    "osm-23758130-00a9a3bb9d2b181e": {
+      "research": {
+        "note": {
+          "en": "On the north side of Ca’ Matta at Riosa, fig. 49, published in 1931, depicts old and new elevations. The main orange range in DSC_5897 is across the lane. A civic-linked south frontage or Bertanza’s 1930 elevation could identify the wall.",
+          "it": "Sul lato nord di Ca’ Matta presso Riosa, la fig. 49, pubblicata nel 1931, mostra prospetti vecchi e nuovi. Il corpo arancione in primo piano in DSC_5897 è di fronte. Il prospetto sud con civico o il disegno di Bertanza del 1930 potrebbe identificare il muro."
+        },
+        "sourceIds": [
+          "santa-marta-figs-49-51",
+          "santa-marta-gallery"
+        ]
+      }
+    },
+    "osm-23758130-f2edd4de6510847c": {
+      "research": {
+        "note": {
+          "en": "At Remurchianti and Ca’ Matta, the plan and 2000 aerial locate the bar at the Cotonificio boundary. The orange side in DSC_5896 of 18 December 2017 needs both junctions to identify the west face. The 2017–19 industrial conversion makes the background date-sensitive.",
+          "it": "Tra Remurchianti e Ca’ Matta, la pianta e la foto aerea del 2000 collocano il corpo al limite del Cotonificio. Per attribuire il prospetto ovest del corpo arancione in DSC_5896 del 18 dicembre 2017 servono entrambi gli incroci. Il recupero industriale del 2017–19 rende importante la data dello sfondo."
+        },
+        "sourceIds": [
+          "santa-marta-figs-52-53",
+          "santa-marta-gallery",
+          "santa-marta-ocio"
+        ]
+      }
+    }
+  }
 }

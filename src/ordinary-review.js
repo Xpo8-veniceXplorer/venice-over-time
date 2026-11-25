@@ -35,6 +35,11 @@ export function ordinaryReviewSource(eraId, id, area) {
     (area === undefined || packet.area === area))?.sources[id]
 }
 
+export function dorsoduroLaterPhoto(id) {
+  const disposition = dorsoduro.wallDispositions[id]
+  return disposition && 'laterPhoto' in disposition ? disposition.laterPhoto : undefined
+}
+
 export function ordinaryReviewDownload(eraId, area) {
   const packet = packets.find(packet => packet.edition === eraId && (area === undefined || packet.area === area))
   if (packet) return '/reviews/ordinary/' + packet.area + '-' + eraId + '.json'
