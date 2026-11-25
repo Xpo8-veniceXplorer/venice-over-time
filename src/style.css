@@ -836,7 +836,9 @@ body:has(#reader:target) #app {
   border-radius: 12px;
   background: #fffc;
   padding: 3px 6px;
-  font: 600 0.62rem system-ui;
+  font-size: 0.62rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .map-credit {
   position: absolute;
@@ -1674,7 +1676,7 @@ dialog input {
   bottom: 55px;
   left: 16px;
   width: fit-content;
-  max-width: min(300px, 80%);
+  max-width: min(400px, 80%);
   border-radius: 8px;
   padding: .45rem .65rem;
   background: #fffdf5f2;
