@@ -120,7 +120,8 @@ export function earlyStyle(eraId, {
         const exactColour = fields.includes('colour')
         if (!volume && !exactColour && !fields.includes('surface')) return feature
 
-        const { wall, colour, surface, upperWall } = appearanceFor(eraId, properties.id)
+        const { wall, colour, surface, upperWall, roof } = appearanceFor(eraId, properties.id)
+        const markerColour = periodMaterials[surface?.value ?? wall.value].baseColor
         // The medieval massing already identifies representative timber and brick structures.
         const material = properties.material === 'timber' ? 'timber' :
           properties.material === 'brick' ? (eraId === 'c1346' ? 'gothic-brick' : 'altinella-brick') : undefined
@@ -132,14 +133,18 @@ export function earlyStyle(eraId, {
             material_grade: surface?.grade ?? wall.grade,
             colour_grade: surface ? 'C' : colour.grade,
             ...(!volume && {
-              surfaceColour: properties.surfaceColour ?? markerTint(periodMaterials[surface?.value ?? wall.value].baseColor),
+              surfaceColour: surface
+                ? (properties.solidSurface ? markerColour : markerTint(markerColour))
+                : properties.surfaceColour ?? markerTint(markerColour),
             }),
             ...(upperWall && {
               upper_wall_colour: periodMaterials[upperWall.value].baseColor,
               upper_wall_grade: upperWall.grade,
               upper_wall_base: properties.height / 3,
-              // A thin neutral cap keeps the unknown covering separate from the upper wall.
+              // A thin cap keeps the covering separate from the upper wall.
               roof_cap_base: properties.height - 0.01,
+              roof_cap_colour: periodMaterials[roof.value].baseColor,
+              roof_cap_grade: roof.grade,
             }),
           },
         }
@@ -204,8 +209,8 @@ export function earlyStyle(eraId, {
       id: 'early-site-roof-cap', type: 'fill-extrusion', source: 'early-sites',
       filter: ['has', 'roof_cap_base'],
       paint: {
-        'fill-extrusion-color': !grade ? periodMaterials.unspecified.baseColor :
-          ['roof', 'appearance', 'material', 'colour'].includes(grade) ? gradeColor('roof_grade') : siteColor,
+        'fill-extrusion-color': !grade ? ['get', 'roof_cap_colour'] :
+          ['roof', 'appearance', 'material', 'colour'].includes(grade) ? gradeColor('roof_cap_grade') : siteColor,
         'fill-extrusion-height': ['get', 'height'],
         'fill-extrusion-base': ['get', 'roof_cap_base'],
         'fill-extrusion-vertical-gradient': false,

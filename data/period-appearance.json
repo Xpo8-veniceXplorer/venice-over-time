@@ -1,14 +1,18 @@
 {
   "materials": {
     "unspecified": { "baseColor": "#8b8277", "roughness": 1, "metalness": 0, "firstYear": 421 },
+    "roman-road-paving": { "baseColor": "#686e6b", "roughness": 0.95, "metalness": 0, "firstYear": 421 },
     "reused-trachyte-paving": { "baseColor": "#645f59", "roughness": 0.95, "metalness": 0, "firstYear": 421 },
+    "reused-marly-limestone": { "baseColor": "#a59f8b", "roughness": 0.94, "metalness": 0, "firstYear": 540 },
     "timber": { "baseColor": "#8a684b", "roughness": 0.87, "metalness": 0, "firstYear": 421 },
+    "woven-branches": { "baseColor": "#a38c59", "roughness": 0.96, "metalness": 0, "firstYear": 700 },
     "wattle-and-daub": { "baseColor": "#b99a75", "roughness": 0.96, "metalness": 0, "firstYear": 421 },
     "reed-thatch": { "baseColor": "#a28a54", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
     "straw-thatch": { "baseColor": "#aa8c57", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
     "plastered-timber": { "baseColor": "#b4a28a", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "masonry": { "baseColor": "#9b7966", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "compacted-clay": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
+    "hearth-stone-brick-clay": { "baseColor": "#885140", "roughness": 0.97, "metalness": 0, "firstYear": 840 },
     "shingle": { "baseColor": "#78634e", "roughness": 0.92, "metalness": 0, "firstYear": 421 },
     "reused-roman-brick": { "baseColor": "#a1654f", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "altinella-brick": { "baseColor": "#ac7054", "roughness": 0.89, "metalness": 0, "firstYear": 1100 },
@@ -133,6 +137,30 @@
       "note": {
         "en": "Timber house remains at Torcello inform the inferred early lagoon house type.",
         "it": "I resti delle case lignee di Torcello orientano la ricostruzione del tipo abitativo delle prime epoche lagunari."
+      }
+    },
+    "san-francesco-revetment-timber": {
+      "kind": "excavation",
+      "title": {
+        "en": "Housley, Ammerman and McClennen, That Sinking Feeling (2004), pp. 147–150",
+        "it": "Housley, Ammerman e McClennen, That Sinking Feeling (2004), pp. 147–150"
+      },
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "note": {
+        "en": "Excavation and radiocarbon evidence for successive timber revetments north of the church of San Francesco del Deserto.",
+        "it": "Scavo e datazioni radiocarboniche documentano più fasi di strutture lignee di sponda a nord della chiesa di San Francesco del Deserto."
+      }
+    },
+    "altinum-campo-rialto": {
+      "kind": "excavation",
+      "title": {
+        "en": "Delpozzo, Paiano and Sperti, Campo Rialto excavations (2023), pp. 7, 14, 16–19",
+        "it": "Delpozzo, Paiano e Sperti, Gli scavi di Campo Rialto (2023), pp. 7, 14, 16–19"
+      },
+      "url": "https://iris.unive.it/retrieve/faa5a7ff-4d21-40f6-9672-81075f2d666e/FOLDER-it-2023-575.pdf",
+      "note": {
+        "en": "The excavation report records paving blocks, compact clay at the road margins and the later stripping of the road.",
+        "it": "La relazione di scavo documenta basoli, argilla compatta ai margini della strada e la successiva spoliazione della sede stradale."
       }
     },
         "rivoalto-reclamation-materials": {
@@ -690,20 +718,80 @@
     }
   },
   "overrides": {
+    "san-francesco-north-bank-palisades": [
+      {
+        "eraIds": ["421"],
+        "surface": {
+          "value": "timber", "grade": "C", "sourceIds": ["san-francesco-revetment-timber"],
+          "note": {
+            "en": "The illustrative tint locates excavated timber bank works. The outline and condition of the revetment around 421 remain uncertain.",
+            "it": "La tinta indicativa localizza le opere lignee di sponda rinvenute. Il tracciato e lo stato della struttura intorno al 421 restano incerti."
+          }
+        }
+      }
+    ],
+    "altinum-campo-rialto-late": [
+      {
+        "eraIds": ["c540"],
+        "surface": {
+          "value": "roman-road-paving", "grade": "C", "sourceIds": ["altinum-campo-rialto"],
+          "note": {
+            "en": "The illustrative tint refers to the Roman road’s excavated paving blocks. How much paving remained around 540 is uncertain. The outline locates the excavation approximately.",
+            "it": "La tinta indicativa rimanda ai basoli della strada romana rinvenuti nello scavo. È incerto quanto basolato fosse ancora in posto intorno al 540. Il contorno localizza lo scavo in modo approssimativo."
+          }
+        }
+      }
+    ],
+    "torcello-port-bank": [
+      {
+        "eraIds": ["c540"],
+        "surface": {
+          "value": "reused-marly-limestone", "grade": "C", "sourceIds": ["torcello-scavata-surfaces"],
+          "note": {
+            "en": "The illustrative tint refers to the Period VI quay’s reused limestone on imported compact clay. The subsequent Period V warehouse has a separate reused-brick footing. The quay alignment and state around 540 are uncertain.",
+            "it": "La tinta indicativa rimanda al calcare di reimpiego del molo del periodo VI, posato su argilla compatta di riporto. Il successivo magazzino del periodo V ha un basamento distinto in laterizi di reimpiego. Il tracciato e lo stato del molo intorno al 540 sono incerti."
+          }
+        }
+      }
+    ],
+    "torcello-port-bank-evidence": [
+      {
+        "eraIds": ["c700"],
+        "surface": {
+          "value": "reused-marly-limestone", "grade": "C", "sourceIds": ["torcello-scavata-surfaces"],
+          "note": {
+            "en": "The illustrative tint identifies stone found in the earlier quay. How much of that quay survived around 700 is uncertain.",
+            "it": "La tinta indicativa richiama la pietra rinvenuta nel molo precedente. Resta incerta l’estensione del molo conservata intorno al 700."
+          }
+        }
+      }
+    ],
+    "torcello-canal-house-hearth": [
+      {
+        "eraIds": ["c840"],
+        "surface": {
+          "value": "hearth-stone-brick-clay", "grade": "C", "sourceIds": ["torcello-scavata-surfaces"],
+          "note": {
+            "en": "The illustrative tint marks the hearth made with reused stone, brick fragments and burnt clay inside the beaten-clay floor. A measured 1.1 m side informs the schematic hearth.",
+            "it": "La tinta indicativa distingue il focolare in pietra e frammenti di laterizi di reimpiego e argilla bruciata, all’interno del battuto d’argilla. Un lato misurato di 1,1 m è alla base dello schema."
+          }
+        }
+      }
+    ],
         "ca-foscari-reclamation": [
         {
           "eraIds": [
             "c700"
           ],
           "surface": {
-            "value": "timber",
+            "value": "woven-branches",
             "grade": "C",
             "sourceIds": [
               "rivoalto-reclamation-materials"
             ],
             "note": {
-              "en": "The tint indicates timber recorded in the reclamation sequence. The feature locates ground works with unresolved extent and condition around 700.",
-              "it": "La tinta indica il legno documentato nella sequenza di bonifica. Il segno localizza opere di consolidamento di estensione e stato incerti intorno al 700."
+              "en": "The illustrative tint indicates woven branches held by timber posts to retain sediment. The marker follows the excavation. The extent and exposed appearance of the ground works around 700 remain uncertain.",
+              "it": "La tinta indicativa rimanda ai rami intrecciati, sostenuti da pali lignei per trattenere i sedimenti. Il segno segue l’area di scavo. L’estensione e l’aspetto in superficie delle opere di consolidamento intorno al 700 restano incerti."
             }
           }
         }
