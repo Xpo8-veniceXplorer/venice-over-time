@@ -31,6 +31,17 @@ addReference('scalzi-stone-photo', 'Ponte degli Scalzi · balaustra e gradini', 
     limits: bi('Shows the Istrian-stone arch, open balustrade and widened quay stairs. The model simplifies the masonry joints, balusters and lower steps.', 'Mostra l’arcata in pietra d’Istria, la balaustra traforata e le scale allargate in riva. Il modello semplifica giunti della pietra, balaustri e gradini inferiori.'),
   })
 
+export const campanile1886Photo = addReference('campanile-hallwyl-107357',
+  'Venezia. Piazza S. Marco · 107357', 'Hallwylska museet', 'https://commons.wikimedia.org/?curid=53761611', {
+    acquisition: 'inspected', record: '107357', depiction: bi('Album dated 1883', 'Album datato 1883'),
+    limits: bi('The view from the west end of the Piazza shows four openings on the broad belfry face, its cornices, a framed attic and the spire silhouette. The exact exposure date remains open.',
+      'La veduta dall’estremità occidentale della Piazza mostra quattro aperture sulla faccia verso la Piazza della cella campanaria, i suoi cornicioni, l’attico incorniciato e il profilo della cuspide. Resta incerta la data esatta dello scatto.'),
+  })
+
+export const campanile1886Note = bi(
+  'The Hallwyl album dated 1883 shows four belfry arches on the face toward the west end of the Piazza, above the brick shaft and below the framed attic and spire. The Procuratoria dates the replacement angel on the old tower to 1822, before the 1902 collapse. The model simplifies the attic relief and uses an illustrative lead shader. The other faces, exact shaft and spire dimensions, and period finishes remain unresolved.',
+  'L’album Hallwyl datato 1883 mostra quattro archi della cella campanaria sul lato verso l’estremità occidentale della Piazza, sopra la canna in laterizio e sotto l’attico incorniciato e la cuspide. La Procuratoria data al 1822 la sostituzione dell’angelo sulla torre crollata nel 1902. Il modello semplifica il rilievo dell’attico e usa una resa grafica indicativa del piombo. Restano da verificare gli altri lati, le misure esatte della canna e della cuspide e le finiture dell’epoca.')
+
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
     form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),

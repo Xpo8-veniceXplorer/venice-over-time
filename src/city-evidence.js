@@ -12,7 +12,7 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
+import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
@@ -30,6 +30,8 @@ import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } fro
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 import { frari1913Edition, frari1913Id } from './frari-1913.js'
 import { frari1913Evidence } from './frari-1913-evidence.js'
+import { zeccaCourt } from './zecca-c1886.js'
+import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -165,6 +167,15 @@ export function featureEvidence(eraId, id) {
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
+  if (eraId === zeccaCourt.edition && id === zeccaCourt.id) {
+    const record = entry(id, 'san-marco', 'absent', zeccaCourt.title, 'CBNNDB',
+      [...zeccaCourt.plan, ...zeccaCourt.conversion], zeccaCourt.note, [])
+    record.attributes.position.sourceIds = zeccaCourt.plan
+    record.attributes.footprint.sourceIds = [...zeccaCourt.plan, zeccaCourt.conversion[0]]
+    for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = []
+    record.attributes.date.sourceIds = zeccaCourt.conversion
+    return record
+  }
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -173,6 +184,7 @@ export function featureEvidence(eraId, id) {
     return { id, area: 'san-marco', state: 'present', form: cityPavingLabel, note: attributes.position.note,
       attributes, sourceIds, events: [] }
   }
+  if (eraId === 'c1886' && id === alaNapoleonica1886Evidence.id) return alaNapoleonica1886Evidence
   if (eraId === '1913' && id === alaNapoleonicaId) {
     const photo = [alaNapoleonicaSourceId]
     const record = entry(id, 'san-marco', 'present', bi('Ala Napoleonica · Piazza façade', 'Ala Napoleonica · prospetto sulla Piazza'),
@@ -276,6 +288,16 @@ export function featureEvidence(eraId, id) {
     }
     if (id === 'santa-maria-della-salute' && eraId === '1913') {
       record.attributes.appearance = salute1913DrumEvidence
+    }
+    if (id === 'campanile-di-san-marco' && eraId === 'c1886') {
+      record.note = campanile1886Note
+      record.attributes.height = { grade: 'D', sourceIds: [campanile1886Photo], note: bi(
+        'The shaft, belfry and spire heights are schematic.',
+        'Le altezze della canna, della cella campanaria e della cuspide sono indicative.') }
+      record.attributes.roof = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: bi(
+        'The photograph supports the spire silhouette. The lead shader is illustrative. Exact dimensions and the period covering finish remain unresolved.',
+        'La fotografia documenta il profilo della cuspide. La resa grafica del piombo è indicativa. Restano da verificare le misure esatte e la finitura del manto dell’epoca.') }
+      record.attributes.appearance = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: campanile1886Note }
     }
     if (id === 'arsenale' && eraId === '1913') {
       const appearance = record.attributes.appearance

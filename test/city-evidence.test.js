@@ -68,7 +68,9 @@ test('eight detailed sites trace all six attributes and their dated events', () 
       assert.ok(record.form.en && record.form.it && record.note.en && record.note.it)
       assert.deepEqual(Object.keys(record.attributes), evidenceAttributes)
       for (const attribute of evidenceAttributes) {
-        assert.match(evidenceGrade(era, id, attribute), /^[ABC]$/)
+        const grade = evidenceGrade(era, id, attribute)
+        if (era === 'c1886' && id === 'campanile-di-san-marco' && attribute === 'height') assert.equal(grade, 'D')
+        else assert.match(grade, /^[ABC]$/)
         assert.ok(record.attributes[attribute].sourceIds.length)
       }
       for (const event of record.events) {

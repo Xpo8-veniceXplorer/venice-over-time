@@ -17,6 +17,7 @@ import { bragora1913 } from './bragora-1913-frontage.js'
 import { pieta1913Frontage } from './pieta-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
 import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
+import { alaNapoleonica1886Id } from './ala-napoleonica-c1886.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodaySources } from './rialto-today-frontage.js'
 import { bovolo } from './bovolo.js'
@@ -1031,6 +1032,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
   const ordinaryDownloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
+  const alaId = era.id === 'c1886' ? alaNapoleonica1886Id : era.id === '1913' ? alaNapoleonicaId : undefined
   const ordinaryDownloads = ordinaryReviewAreas(era.id).map(area => {
     const name = rows.find(row => row.areaId === area)?.area ?? area
     return ` · <a href="${h(releasePath(ordinaryReviewDownload(era.id, area)))}" download>${h(ordinaryDownloadLabel + ' · ' + name)}</a>`
@@ -1045,9 +1047,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
     ${era.id === carminiEdition && place.id === carminiPlaceId ? `<details>
       <summary>${h(featureEvidence(era.id, carminiTowerId).form[locale])}</summary>
       ${featureCard(era.id, carminiTowerId, locale)}</details>` : ''}
-    ${era.id === '1913' && place.id === 'piazza-san-marco' ? `<details>
-      <summary>${h(featureEvidence(era.id, alaNapoleonicaId).form[locale])}</summary>
-      ${featureCard(era.id, alaNapoleonicaId, locale)}</details>` : ''}
+    ${alaId && place.id === 'piazza-san-marco' ? `<details>
+      <summary>${h(featureEvidence(era.id, alaId).form[locale])}</summary>
+      ${featureCard(era.id, alaId, locale)}</details>` : ''}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row => {
       const sanMarco1500 = row.areaId === 'san-marco' && era.id === '1500'
       const sourceIds = sanMarco1500

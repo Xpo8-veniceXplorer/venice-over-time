@@ -207,3 +207,30 @@ test('the rebuilt tower and Salute lantern retain their documented heights at bo
     assert.ok(Math.abs(cap.max.z - 33.35 - 71 * 0.347735) < 0.01)
   }
 })
+
+test('the old Campanile has four documented west belfry openings only in c. 1886', () => {
+  const tower = era => landmarkDefinitions(era).find(({ id }) => id === 'campanile-di-san-marco')
+  for (const overview of [false, true]) {
+    const earlier = tower('c1863').build(overview)
+    const corrected = tower('c1886').build(overview)
+    function westFace(model, y, z) {
+      return new Raycaster(new Vector3(-20, y, z), new Vector3(1, 0, 0))
+        .intersectObject(model).some(({ point }) => point.x < -5)
+    }
+    for (const bay of [-4.125, -1.375, 1.375, 4.125]) {
+      assert.equal(westFace(corrected, bay, 60), false)
+      assert.equal(westFace(corrected, bay, 61.3), false)
+      assert.equal(westFace(corrected, bay, 62.4), true)
+    }
+    assert.equal(westFace(earlier, -4.125, 62.4), false)
+    for (const pier of [-2.75, 0, 2.75]) {
+      assert.equal(westFace(corrected, pier, 59), true)
+      assert.equal(westFace(earlier, pier, 59), false)
+    }
+    for (const model of [earlier, corrected]) {
+      const east = new Raycaster(new Vector3(20, 1.85, 59), new Vector3(-1, 0, 0))
+      assert.ok(east.intersectObject(model)[0].point.x > 5)
+    }
+    assert.deepEqual(new Box3().setFromObject(corrected), new Box3().setFromObject(earlier))
+  }
+})

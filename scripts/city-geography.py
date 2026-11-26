@@ -1127,6 +1127,9 @@ if __name__ == '__main__':
     # locates its original source feature.
     frari_crown = 'osm-8154422202-d4c62db875f9a624'
     omit_stock([frari_crown, 'osm-1575710792-f6fa751025c864d2'], 5, landmark_anchor=frari_crown)
+    # Frati (1909), pp. 8 and 52: the Zecca court became the Marciana's reading room.
+    # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
+    omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:
