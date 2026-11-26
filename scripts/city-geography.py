@@ -1116,6 +1116,9 @@ if __name__ == '__main__':
     giudecca_audit = json.loads((ROOT / 'public/reviews/district-audits/giudecca-1913.json').read_text())
     eastern_shore = giudecca_audit['easternShore']
     omit_stock(eastern_shore['sites'], eastern_shore['editionSlot'])
+    western_industry = giudecca_audit['westernIndustry']
+    omit_stock({identifier for identifier, site in western_industry['sites'].items()
+                if site['model'] == 'omitted'}, western_industry['editionSlot'])
     # Retire the old lantern proxy and any surviving 1846 shaft fragments.
     # The current extract drops the shaft remnant below the area threshold.
     carmini_parts = {'osm-8180401322-029202a202400220'}

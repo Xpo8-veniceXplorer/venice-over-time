@@ -108,3 +108,35 @@ test('Giudecca eastern shore model omissions preserve the fixed sample and unres
     }
   }
 })
+
+test('the western Giudecca findings omit only draw 23 and preserve the dated observations', () => {
+  const { editionSlot, sites } = audit.westernIndustry
+  const draws = [23, 25, 29, 30, 4, 5, 19]
+  const ids = draws.map(draw => packet.ordinary[draw - 1][0])
+  assert.deepEqual(Object.keys(sites), ids)
+  assert.equal(editionSlot, 5)
+  assert.equal(sites[ids[0]].model, 'omitted')
+  assert.deepEqual(sites[ids[0]].housing.constructionYears, [1984, 1986])
+  assert.equal(sites[ids[0]].roofObservation.scope, 'roof-group')
+  assert.deepEqual(sites[ids[1]].roofObservation.apparentLengthMeters, [45, 47])
+  assert.equal(sites[ids[2]].roofObservation.scope, 'roof-group')
+  for (const [index, id] of ids.entries()) {
+    const site = giudecca1913Disposition('1913', id)
+    assert.equal(site.draw, draws[index])
+    assert.ok(site.sourceIds.every(source => audit.sources[source]?.url))
+    assert.equal(giudecca1913Disposition('c1886', id), undefined)
+    assert.equal(giudecca1913Disposition('1997', id), undefined)
+    assert.equal(audit.ordinary[site.draw - 1].grades.footprint, 'D')
+    assert.equal(audit.ordinary[site.draw - 1].grades.height, 'D')
+    if (index > 0) assert.equal(site.model, 'held')
+  }
+  const path = new URL('../public/city/tiles/16/35010/23464.pbf', import.meta.url)
+  const layer = new VectorTile(new Pbf(readFileSync(path))).layers.buildings
+  const features = Array.from({ length: layer.length }, (_, index) => layer.feature(index).properties)
+  const active = (edition, id) => features.filter(p => p.building_id === id && p.first <= edition && p.last >= edition)
+  for (const edition of [4, 6, 7]) {
+    assert.deepEqual(new Set(active(edition, ids[0]).map(p => p.tier)), new Set(['ridge', 'roof', 'wall']))
+  }
+  assert.equal(active(editionSlot, ids[0]).length, 0)
+  assert.ok(active(editionSlot, ids[1]).some(p => p.tier === 'wall'))
+})

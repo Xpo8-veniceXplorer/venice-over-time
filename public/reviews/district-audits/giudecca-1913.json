@@ -33,8 +33,8 @@
     "it": "B indica un’osservazione datata o un’attribuzione documentaria nei limiti indicati. C indica una corrispondenza approssimativa o una continuità dedotta. D indica un’attribuzione da verificare. N indica un attributo non pertinente. I gradi riguardano i riscontri di questa verifica. L’inventario fissato delle fonti è incompleto."
   },
   "ordinaryLimits": {
-    "en": "The slot 5 release has all 30 exact wall and cap IDs and 21 ridge IDs. All walls have base 0 and grade D stock heights. The schematic caps are 0.95 m above modeled eaves and ridges are 1.80 m above eaves where present. All 30 footprint, height, wall material, colour, trim, opening and exact date claims remain D. Six partial overhead matches have grade C roof form. Complete eave lines, pitch, covering and measured ridge heights remain D. Four water conflicts and nine different-cover conflicts need dated local checks. Ten records are site or block locators. The frozen draw 9 anchor misses the released wall.",
-    "it": "Nello slot 5 sono attivi tutti i 30 ID dei muri e delle coperture di base e 21 ID di colmo. I muri hanno base 0 e altezze schematiche di grado D. Le coperture schematiche superano la gronda di 0,95 m e i colmi presenti di 1,80 m. Per tutti i 30 rimangono D perimetro, altezza, materiali e colori dei muri, cornici, aperture e data esatta. Sei corrispondenze parziali dall’alto hanno grado C per la forma del tetto. Restano D gronde complete, pendenze, manti e quote misurate dei colmi. Quattro conflitti con l’acqua e nove con altre coperture del suolo richiedono riscontri datati e locali. Dieci schede localizzano un sito o un isolato. Il punto fissato del n. 9 cade fuori dal muro pubblicato."
+    "en": "The frozen baseline in slot 5 has all 30 exact wall and cap IDs and 21 ridge IDs. All walls have base 0 and grade D stock heights. The schematic caps are 0.95 m above modeled eaves and ridges are 1.80 m above eaves where present. All 30 footprint, height, wall material, colour, trim, opening and exact date claims remain D. Six partial overhead matches have grade C roof form. Complete eave lines, pitch, covering and measured ridge heights remain D. Four water conflicts and nine different-cover conflicts need dated local checks. Ten records are site or block locators. The frozen draw 9 anchor misses the released wall.",
+    "it": "Nello slot 5 della versione di riferimento fissata sono attivi tutti i 30 ID dei muri e delle coperture di base e 21 ID di colmo. I muri hanno base 0 e altezze schematiche di grado D. Le coperture schematiche superano la gronda di 0,95 m e i colmi presenti di 1,80 m. Per tutti i 30 rimangono D perimetro, altezza, materiali e colori dei muri, cornici, aperture e data esatta. Sei corrispondenze parziali dall’alto hanno grado C per la forma del tetto. Restano D gronde complete, pendenze, manti e quote misurate dei colmi. Quattro conflitti con l’acqua e nove con altre coperture del suolo richiedono riscontri datati e locali. Dieci schede localizzano un sito o un isolato. Il punto fissato del n. 9 cade fuori dal muro pubblicato."
   },
   "sourceLimits": {
     "en": "The 1911 photoplan shows roofs, yards and land/water at 1:2,500. Frame dates and production publication terms remain open. Seams, relief and changed controls limit the three local fits. The east fit uses two points including a dome. The reproduction clips the southern islets at y=4344. The Baedeker plan was published in 1913 and the field survey and engraving dates are unknown. Its held-out whole-sheet P90 is 71 m. The 2012 AGEA orthophotos are modern locators. The October 1912 autochrome inventory yielded no identified Giudecca frontage. The five mandatory revision polygons are schematic. Their release rings differ from the separate guide traces.",
@@ -1974,8 +1974,8 @@
       "it": "Il punto d’inquadratura del n. 9 ricade ora nel muro pubblicato. Cercare un documento datato per il frammento e, per il Redentore, un prospetto d’epoca, documenti sui rivestimenti e una quota di riferimento misurata."
     },
     {
-      "en": "Match the 1890, 1895–96 and 1905–07 Stucky phases to approved or executed plans and pre-1920 wall lines. Check the roof at draw 25 and shed division at draw 23. Verify Junghans yard and bunker dates at 29–30 and rear outbuildings at 4–5 and 19.",
-      "it": "Confrontare le fasi Stucky del 1890, 1895–96 e 1905–07 con i progetti approvati o eseguiti e i perimetri anteriori al 1920. Verificare il tetto del n. 25 e la divisione dei capannoni al n. 23, le date di corte e bunker Junghans ai nn. 29–30 e degli annessi ai nn. 4–5 e 19."
+      "en": "The model omits the 1984–86 Lavraneri housing at draw 23 in 1913. Western Industry records the 1911 shed group there, the 45–47 m roof observation at draw 25 and the holds at draws 4, 5, 19, 29 and 30. Tie Stucky’s rear ranges to approved or executed plans before assigning wall lines, heights or construction phases.",
+      "it": "Il modello del 1913 omette le abitazioni del 1984–86 al Lavraneri, n. 23. La sezione westernIndustry riporta il gruppo di capannoni del 1911 al n. 23, il tratto di copertura di 45–47 m al n. 25 e le verifiche aperte ai nn. 4, 5, 19, 29 e 30. Per attribuire perimetri, altezze o fasi costruttive ai corpi posteriori del Molino Stucky occorrono piante approvate o eseguite."
     },
     {
       "en": "Register the 1839–40 Sacca Fisola plans and the 1909 works parcel with permanent shore controls. Seek a complete southern frame or survey to date the gaps, northern warehouse and dry-land edges. Keep later housing proposals, construction and occupancy dated separately.",
@@ -2208,6 +2208,97 @@
         "it": "Sede cartografata dell’asilo nido Gabbiano"
       },
       "url": "https://www.openstreetmap.org/way/925917363"
+    },
+    "lavraneri-iacp": {
+      "title": {
+        "en": "ArchiDiAP · Gino Valle’s IACP housing, 1984–86",
+        "it": "ArchiDiAP · Abitazioni IACP di Gino Valle, 1984–86"
+      },
+      "url": "https://archidiap.com/opera/complesso-di-abitazioni-popolari-alla-giudecca/"
+    },
+    "lavraneri-iacp-plan": {
+      "title": {
+        "en": "IACP ground-floor plan, L’industria delle costruzioni 186, 1987",
+        "it": "Pianta IACP del piano terra, L’industria delle costruzioni 186, 1987"
+      },
+      "url": "https://archidiap.com/beta/assets/uploads/2018/04/Giudecca_PT-1200x849.jpg"
+    },
+    "lavraneri-iacp-aerial": {
+      "title": {
+        "en": "IACP estate from the air, Lotus International 51, 1986",
+        "it": "Vista aerea del complesso IACP, Lotus International 51, 1986"
+      },
+      "url": "https://archidiap.com/beta/assets/uploads/2018/04/40287993742_037625b016_z.jpg"
+    },
+    "stucky-first-mill": {
+      "title": {
+        "en": "First Stucky mill, c. 1886 guide tracing",
+        "it": "Primo Molino Stucky, tracciato della guida del ca. 1886"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/data/district-work/giudecca-molini-stucky-c1886.json"
+    },
+    "stucky-academy": {
+      "title": {
+        "en": "Accademia di Modena · Stucky mill chronology",
+        "it": "Accademia di Modena · Cronologia del Molino Stucky"
+      },
+      "url": "https://accademiasla-mo.it/it/news/il-molino-stucky-l-evoluzione-di-un-complesso-produttivo-veneziano"
+    },
+    "baedeker-1903": {
+      "title": {
+        "en": "Baedeker, 1903 Venice plate",
+        "it": "Baedeker, tavola di Venezia del 1903"
+      },
+      "url": "https://archive.org/details/italyhandbookfor00karl_1/page/n401/mode/1up"
+    },
+    "baedeker-1909": {
+      "title": {
+        "en": "Baedeker, 1909 Venice plate",
+        "it": "Baedeker, tavola di Venezia del 1909"
+      },
+      "url": "https://archive.org/details/italyfromalpston0000unse/page/n147/mode/1up"
+    },
+    "junghans-existing-plan": {
+      "title": {
+        "en": "CZA · Existing-condition plan, 1996–97 competition record",
+        "it": "CZA · Pianta dello stato di fatto, concorso del 1996–97"
+      },
+      "url": "https://www.zucchiarchitetti.com/projects/urban-design/pu002/"
+    },
+    "junghans-schools": {
+      "title": {
+        "en": "Giudecca schools · Project approved 8 May 1907",
+        "it": "Scuole della Giudecca · Progetto approvato l’8 maggio 1907"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=42617"
+    },
+    "convertite-garden": {
+      "title": {
+        "en": "Prison garden project, started 1994",
+        "it": "Progetto di coltivazione nel carcere, avviato nel 1994"
+      },
+      "url": "https://www.rioteradeipensieri.org/en/what-we-do/organic-produce-garden/"
+    },
+    "lavraneri-roof-modern": {
+      "title": {
+        "en": "Present Lavraneri outline, OSM way 791786729",
+        "it": "Sagoma odierna al Lavraneri, tracciato OSM 791786729"
+      },
+      "url": "https://www.openstreetmap.org/way/791786729"
+    },
+    "convertite-south-roof": {
+      "title": {
+        "en": "Modern southern outbuilding, OSM way 138843486",
+        "it": "Annesso meridionale moderno, tracciato OSM 138843486"
+      },
+      "url": "https://www.openstreetmap.org/way/138843486"
+    },
+    "convertite-shore-roof": {
+      "title": {
+        "en": "Modern shore range, OSM way 791786711",
+        "it": "Corpo moderno presso la riva, tracciato OSM 791786711"
+      },
+      "url": "https://www.openstreetmap.org/way/791786711"
     }
   },
   "easternShore": {
@@ -2556,6 +2647,354 @@
           "gabbiano-site",
           "osm-kindergarten",
           "campo-di-marte",
+          "municipal-archive"
+        ]
+      }
+    }
+  },
+  "westernIndustry": {
+    "research": {
+      "commit": "c041c997575f53d09d147da167f985b8c20eb021",
+      "workpaper": ".worktrees/merged-delegate-evidence/giudecca-1913-western-industrial-ranges.md"
+    },
+    "editionSlot": 5,
+    "note": {
+      "en": "Draw 23 records a documented modern building omission. The other six sites retain schematic stock geometry. Exact 1913 walls, heights, complete roof profiles, coverings, materials, finishes, trim, openings and continuity remain grade D. Grade C applies to the photographed roof groups at draws 23 and 29 and the partial roof at draw 25.",
+      "it": "Al n. 23 si omette un edificio moderno documentato. Negli altri sei siti la geometria resta indicativa. Per il 1913 restano di grado D perimetri murari, altezze, profili completi dei tetti, manti, materiali, finiture, cornici, aperture e continuità. Sono di grado C i gruppi di coperture fotografati ai nn. 23 e 29 e il tratto di copertura al n. 25."
+    },
+    "registration": {
+      "sourceId": "tardivo-image",
+      "note": {
+        "en": "W2 and J2 use the same photoplan pixel origin and metre plane as the fixed audit fits W and M. Relief, seams and control choice affect the projected bounds.",
+        "it": "W2 e J2 usano la stessa origine in pixel e lo stesso piano metrico degli allineamenti W e M della verifica iniziale. Rilievo, giunzioni e scelta dei punti di controllo incidono sui limiti proiettati."
+      },
+      "W2": {
+        "a": 0.6286601,
+        "b": 0.2854719,
+        "e0": -295.8103015,
+        "s0": -3209.8186741,
+        "heldOutMeters": [
+          14.2,
+          11.3,
+          19.2
+        ]
+      },
+      "J2": {
+        "a": 0.6703457,
+        "b": 0.2633849,
+        "e0": -494.9496421,
+        "s0": -3313.8978244,
+        "heldOutMeters": [
+          13.8,
+          13.6
+        ]
+      }
+    },
+    "stuckyPhases": {
+      "note": {
+        "en": "The 1883–84 notices place Stucky and Samassa’s works at San Biagio. The flat c. 1886 hatch depicts the first mill group at guide scale. Accounts differ on the early bodies and the reported second mill of 1890. The 1895–97 silo campaign, Wullekopf’s 1905 proposal, reported 1907 works and 1920–25 warehouse extension have distinct evidence. Similar 1903 and 1909 guide plates locate the mill at guide scale. A dated works or land plan is needed to assign the 1911 rear ranges to a construction phase.",
+        "it": "Le notizie del 1883–84 localizzano le opere di Stucky e Samassa a San Biagio. Il retino del ca. 1886 rappresenta il primo nucleo alla scala della guida. Le ricostruzioni divergono sui primi corpi e sul secondo mulino riferito al 1890. La campagna dei silos del 1895–97, la proposta di Wullekopf del 1905, le opere riferite al 1907 e l’ampliamento del magazzino del 1920–25 hanno riscontri distinti. Le simili tavole del 1903 e del 1909 localizzano il mulino alla scala della guida. Serve una pianta datata delle opere o dei terreni per attribuire a una fase i corpi posteriori fotografati nel 1911."
+      },
+      "sourceIds": [
+        "stucky-first-mill",
+        "stucky-history",
+        "stucky-academy",
+        "stucky-proposal",
+        "baedeker-1903",
+        "baedeker-1909",
+        "municipal-archive"
+      ]
+    },
+    "sites": {
+      "osm-1388413220-6ca34b880f86079a": {
+        "draw": 23,
+        "model": "omitted",
+        "title": {
+          "en": "Lavraneri IACP row and 1911 shed group",
+          "it": "Fila IACP al Lavraneri e gruppo di capannoni del 1911"
+        },
+        "note": {
+          "en": "Gino Valle’s IACP estate was built in 1984–86. The ground-floor plan shows the four-unit row at lower right. The 1986 aerial and 2012 image locate the same row. The atlas omits this stock outline and roof in 1913. The 1911 photoplan records a broader group of parallel industrial roofs here. Shed divisions, ground walls, heights, ownership and attribution to a Stucky phase remain open.",
+          "it": "Il complesso IACP di Gino Valle fu costruito nel 1984–86. La pianta del piano terra mostra la fila di quattro unità in basso a destra, riconoscibile anche nella fotografia aerea del 1986 e nell’immagine del 2012. L’atlante omette questa sagoma e la relativa copertura nel 1913. Il fotopiano del 1911 documenta qui un gruppo più ampio di tetti industriali paralleli. Restano aperti le divisioni tra capannoni, i muri a terra, le altezze, la proprietà e l’attribuzione a una fase del Molino Stucky."
+        },
+        "sourceIds": [
+          "lavraneri-iacp",
+          "lavraneri-iacp-plan",
+          "lavraneri-iacp-aerial",
+          "agea-2012",
+          "tardivo-image",
+          "stucky-history"
+        ],
+        "housing": {
+          "designYears": [
+            1980,
+            1986
+          ],
+          "constructionYears": [
+            1984,
+            1986
+          ],
+          "planPublicationYear": 1987,
+          "planPixelCrop": [
+            [
+              550,
+              577
+            ],
+            [
+              980,
+              671
+            ]
+          ],
+          "aerialYear": 1986,
+          "aerialPixelCrop": [
+            [
+              263,
+              251
+            ],
+            [
+              392,
+              328
+            ]
+          ]
+        },
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "grade": "C",
+          "scope": "roof-group",
+          "pixelEnvelope": [
+            [
+              2056,
+              4096
+            ],
+            [
+              2133,
+              4094
+            ],
+            [
+              2218,
+              4094
+            ],
+            [
+              2221,
+              4155
+            ],
+            [
+              2056,
+              4154
+            ]
+          ],
+          "boundsWgs84": {
+            "W": [
+              12.3176501,
+              45.4256964,
+              12.3191597,
+              45.4264262
+            ],
+            "W2": [
+              12.3175791,
+              45.4256739,
+              12.3191019,
+              45.4264303
+            ]
+          }
+        }
+      },
+      "osm-1388412270-f17c4cb851aa0d92": {
+        "draw": 25,
+        "model": "held",
+        "title": {
+          "en": "Partial Lavraneri roof bar",
+          "it": "Tratto di copertura al Lavraneri"
+        },
+        "note": {
+          "en": "Two tone breaks register a light roof bar about 45–47 m long in the 1911 photoplan under fits W and W2. It approaches the yard and canal on the Lavraneri side. The northern return, ridge, exact walls and height remain open. The c. 1886 guide hatch lies apart from both western outlines. The 1905 silo proposal, reported 1907 works and 1920–25 extension leave the roof bar’s attribution and 1913 continuity unresolved.",
+          "it": "Due stacchi di tono individuano nel fotopiano del 1911 un tratto di copertura chiara lungo circa 45–47 m con W e W2. Si avvicina al piazzale e al canale dal lato del Lavraneri. Restano da definire il risvolto a nord, il colmo, il perimetro murario e l’altezza. Il retino del ca. 1886 è distinto da entrambe le sagome occidentali. La proposta del silo del 1905, le opere riferite al 1907 e l’ampliamento del 1920–25 lasciano aperte l’attribuzione e la permanenza del tratto nel 1913."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "lavraneri-roof-modern",
+          "stucky-first-mill",
+          "stucky-history",
+          "stucky-proposal"
+        ],
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "grade": "C",
+          "scope": "partial-roof",
+          "apparentLengthMeters": [
+            45,
+            47
+          ],
+          "pixelLines": [
+            [
+              [
+                2048,
+                3960
+              ],
+              [
+                2116,
+                3958
+              ]
+            ],
+            [
+              [
+                2048,
+                3944
+              ],
+              [
+                2114,
+                3942
+              ]
+            ]
+          ],
+          "boundsWgs84": {
+            "W": [
+              12.3182497,
+              45.4270618,
+              12.3188427,
+              45.4273042
+            ],
+            "W2": [
+              12.3182236,
+              45.4270557,
+              12.3188205,
+              45.4273092
+            ]
+          },
+          "stockWallOverlapPercent": {
+            "W": 69,
+            "W2": 64
+          }
+        }
+      },
+      "osm-1388412270-223da441a639b4ab": {
+        "draw": 29,
+        "model": "held",
+        "title": {
+          "en": "Pallada bank roof group",
+          "it": "Gruppo di coperture sulla riva della Pallada"
+        },
+        "note": {
+          "en": "The 1911 photoplan shows roof or yard edges on the south bank of Rio della Pallada. Fit J2 shifts the modern outline 11.8 m inland relative to M. The CZA existing-condition plan associated with the 1996–97 competition shows a continuous north factory range. The exact 1913 wall, division, height and construction date remain open.",
+          "it": "Il fotopiano del 1911 mostra bordi di coperture o corti sulla riva sud del rio della Pallada. J2 sposta la sagoma moderna di 11,8 m verso l’interno rispetto a M. La pianta dello stato di fatto CZA, del concorso del 1996–97, mostra un corpo di fabbrica settentrionale continuo. Restano aperti il perimetro esatto nel 1913, la suddivisione, l’altezza e la data di costruzione."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "junghans-existing-plan",
+          "junghans-plan",
+          "junghans-history"
+        ],
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "grade": "C",
+          "scope": "roof-group",
+          "pixelLines": [
+            [
+              [
+                3024,
+                3937
+              ],
+              [
+                3059,
+                3927
+              ]
+            ],
+            [
+              [
+                3070,
+                3926
+              ],
+              [
+                3125,
+                3914
+              ]
+            ]
+          ],
+          "apparentLengthsMeters": [
+            [
+              26,
+              26
+            ],
+            [
+              40,
+              41
+            ]
+          ],
+          "fitShiftMeters": 11.8
+        }
+      },
+      "osm-23827960-070a460089f3ab14": {
+        "draw": 30,
+        "model": "held",
+        "title": {
+          "en": "School-side yard and later L-shaped outline",
+          "it": "Area presso le scuole e sagoma a L più tarda"
+        },
+        "note": {
+          "en": "The 1911 fits place the outline across mixed garden and yard ground near the school enclosure. The school project was approved on 8 May 1907. The later CZA plan places the L on the school-ground side. The modern map identifies an abandoned bunker. The reported 1943 works date the semicircular factory farther east. The L’s walls, height, use and date remain open.",
+          "it": "Gli allineamenti del 1911 collocano la sagoma tra orto e corte, presso il recinto scolastico. Il progetto delle scuole fu approvato l’8 maggio 1907. La pianta CZA più tarda colloca la L sul lato delle scuole. La mappa moderna indica un bunker abbandonato. Le opere riferite al 1943 riguardano la fabbrica semicircolare più a est. Restano aperti il perimetro, l’altezza, l’uso e la data della L."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "junghans-schools",
+          "junghans-existing-plan",
+          "osm-bunker",
+          "junghans-history"
+        ]
+      },
+      "osm-7917867142-19c04422da87f907": {
+        "draw": 4,
+        "model": "held",
+        "title": {
+          "en": "Convertite rear garden",
+          "it": "Orto dietro le Convertite"
+        },
+        "note": {
+          "en": "The 1911 photoplan locates cultivation and the Convertite rear court. The 1913 guide labels the prison. The prison garden project began in 1994 and the present greenhouse was mapped in 2020. Its installation date, 1913 wall lines and height remain open.",
+          "it": "Il fotopiano del 1911 localizza il terreno coltivato e la corte interna delle Convertite. La guida del 1913 indica il carcere. Il progetto dell’orto carcerario iniziò nel 1994 e la serra odierna fu mappata nel 2020. Restano aperti la data d’installazione, il perimetro murario nel 1913 e l’altezza."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "convertite-garden",
+          "osm-greenhouse"
+        ]
+      },
+      "osm-1388413220-d1b4dc2e316ea2c8": {
+        "draw": 5,
+        "model": "held",
+        "title": {
+          "en": "Cultivated plots behind the Convertite yards",
+          "it": "Appezzamenti coltivati dietro le corti delle Convertite"
+        },
+        "note": {
+          "en": "The 1911 photoplan shows cultivated rear ground and plot divisions in W and a plot or lane transition in W2. The 11.5 m fit shift is comparable to the short dimension of the modern outbuilding. A coherent roof, exact walls, height and construction by 1913 remain unverified.",
+          "it": "Il fotopiano del 1911 mostra terreno coltivato e divisioni tra appezzamenti con W, e un margine di appezzamento o passaggio con W2. Lo spostamento di 11,5 m è paragonabile al lato corto dell’annesso moderno. Una copertura riconoscibile, il perimetro, l’altezza e la costruzione entro il 1913 restano da verificare."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "agea-2012",
+          "convertite-south-roof"
+        ]
+      },
+      "osm-1388413220-c15482248d960440": {
+        "draw": 19,
+        "model": "held",
+        "title": {
+          "en": "Convertite shore working ground",
+          "it": "Area di lavoro sulla riva delle Convertite"
+        },
+        "note": {
+          "en": "The 1911 western fits place the site by bright working ground and the shore-yard or enclosure break. The 2012 image identifies a small gabled industrial range in the modern comparison. The 1913 wall returns, height, construction date and workshop or dock use remain open.",
+          "it": "Gli allineamenti occidentali del 1911 collocano il sito presso una chiara area di lavoro e il margine tra riva, corte e recinto. L’immagine del 2012 individua un piccolo corpo industriale moderno con tetto a due falde. Restano aperti i risvolti murari, l’altezza, la data di costruzione e l’uso come officina o struttura di riva nel 1913."
+        },
+        "sourceIds": [
+          "tardivo-image",
+          "agea-2012",
+          "convertite-shore-roof",
           "municipal-archive"
         ]
       }
