@@ -348,12 +348,42 @@ const rialtoTerrainPairs = [
   },
 ]
 
+const malamoccoExcavation = {
+  note: {
+    en: 'Excavations in Campo della Chiesa in the 1990s recovered pottery and maiolica now displayed in the Malamocco museum. The display includes pieces dated from the thirteenth century onward and associates the finds with the site of the first Palazzo Pretorio. The finds document medieval activity in the village.',
+    it: 'Gli scavi degli anni Novanta in Campo della Chiesa hanno restituito ceramiche e maioliche oggi esposte nel museo di Malamocco. L’esposizione comprende pezzi datati a partire dal XIII secolo e associa i reperti al sito del primo Palazzo Pretorio. I reperti documentano attività medievali nel borgo.',
+  },
+  limit: {
+    en: 'The edge of today’s square lies about 42 m from the nearest modeled block. The published account supplies no surveyed trench locations, secure dates of deposition, or domestic building fabric dated to around 1346. Where and how individual houses were built remain uncertain.',
+    it: 'Il margine della piazza attuale dista circa 42 m dal volume più vicino nel modello. La descrizione pubblicata non fornisce un rilievo della posizione dei saggi, date certe di deposizione o strutture abitative datate intorno al 1346. Restano incerti la posizione delle singole case e il modo in cui furono costruite.',
+  },
+  sources: [
+    {
+      title: {
+        en: 'MARVE and EVR · Malamocco museum project notice (2021)',
+        it: 'MARVE ed EVR · Presentazione del progetto per il museo di Malamocco (2021)',
+      },
+      url: 'https://www.mar-ve.it/?p=4550',
+    },
+    {
+      title: {
+        en: 'OpenStreetMap · Outline of the modern Campo della Chiesa',
+        it: 'OpenStreetMap · Perimetro attuale di Campo della Chiesa',
+      },
+      url: 'https://www.openstreetmap.org/way/130205042/history/7',
+    },
+  ],
+}
+
 export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
   const record = id && earlySiteRecord(id, eraId, reading, arcades)
   if (!record) return `<p>${h(t.noFeature)}</p>`
   const { properties: f, sources } = record
+  const excavation = eraId === 'c1346' && id === 'medieval-new-malamocco-blocks' && malamoccoExcavation
+  const citations = f.sourceIds.map(key => sources[key]).filter(Boolean)
+  if (excavation) citations.push(...excavation.sources)
   const base = 'base' in f ? f.base : 0
   const volume = (f.kind === 'building' || f.kind === 'block') && f.height > base
   const terrain = eraId === 'c1200' && rialtoTerrainPairs.find(pair => pair.siteId === id)
@@ -371,7 +401,8 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
     if (field === 'facade') return donatoBlocks1200
     return false
   })
-  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>
+  return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>${
+    excavation ? `<p>${h(excavation.note[locale])}</p><p>${h(excavation.limit[locale])}</p>` : ''}
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${terrain ? `<button type="button" class="notes" data-early-terrain="${h(terrain.terrainId)}">${locale === 'it' ? 'Scheda del terreno sottostante' : 'Underlying terrain record'}</button>` : ''}
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
@@ -383,7 +414,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
       <ul>${arcade.evidence.map(({ grade, sourceId, label, note }) =>
         `<li><b>${h(grade)} · ${h(label[locale])}</b><p>${h(note[locale])}</p>${sourceLink(sources[sourceId], locale)}</li>`,
       ).join('')}</ul>` : ''}
-    <h4>${h(rt.sources)}</h4>${sourceList(f.sourceIds.map(key => sources[key]).filter(Boolean), locale)}</section>`
+    <h4>${h(rt.sources)}</h4>${sourceList(citations, locale)}</section>`
 }
 
 export function earlyLandscapeCard(id, era, { water, terrainReference }, locale) {
