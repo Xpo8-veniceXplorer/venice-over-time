@@ -2,13 +2,17 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
+import { allPlaces, editions } from '../src/catalog.js'
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
-import { earlyFeatureCard } from '../src/early-reader.js'
+import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
+import { finishLandmarkMesh } from '../src/engraving.js'
 import { gradeColors } from '../src/grade-colors.js'
+import { periodMaterials } from '../src/period-materials.js'
+import { readState } from '../src/state.js'
 
 import medieval from '../data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
@@ -352,25 +356,65 @@ test('Castello localities have scoped grades and one illustrative tile roof', ()
   }
 })
 
-test('the two representative San Gregorio roofs follow the c. 1346 house eaves in both detail levels', () => {
+test('the two representative San Gregorio houses render plain timber walls and tiled gables in c. 1346', () => {
   const heights = new Map([
     ['medieval-san-gregorio-canal-house', [5.2, 6.9]],
     ['medieval-san-gregorio-low-house', [3.3, 4.8]],
   ])
   assert.equal(earlyDorsoduroRoofs(earlySiteFeatures('c1200').features).length, 0)
   const roofs = earlyDorsoduroRoofs(earlySiteFeatures('c1346').features)
+  const style = earlyStyle('c1346')
+  const walls = style.layers.find(layer => layer.id === 'early-site-volume')
+  const wallFilter = featureFilter(walls.filter)
+  const wallColour = createExpression(walls.paint['fill-extrusion-color']).value
   assert.deepEqual(new Set(roofs.map(roof => roof.id)), new Set(heights.keys()))
   for (const roof of roofs) {
     const [eaves, ridge] = heights.get(roof.id)
+    const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === roof.id)
+    const feature = { type: 3, properties }
+    const context = { zoom: 17 }
+    assert.ok(roof.pickable)
+    assert.ok(wallFilter.filter(context, feature))
+    assert.equal(wallColour.evaluate(context, feature), periodMaterials.timber.baseColor)
+    assert.equal(properties.height, eaves)
     for (const overview of [false, true]) {
       const mesh = roof.build(overview)
       const bounds = new Box3().setFromObject(mesh)
       assert.ok(Math.abs(bounds.min.z - eaves) < 0.001)
       assert.ok(Math.abs(bounds.max.z - ridge) < 0.001)
+      assert.deepEqual(mesh.children.map(part => part.material.name).sort(), ['landmark-roof', 'landmark-wood'])
       for (const part of mesh.children) {
+        finishLandmarkMesh(part, 'c1346', roof.id)
+        const material = part.material.name === 'landmark-wood' ? 'timber' : 'clay-roof-tile'
+        assert.equal(part.material.color.getHexString(), periodMaterials[material].baseColor.slice(1))
+        assert.equal(part.geometry.getAttribute('position').count, 12)
         part.geometry.dispose()
         part.material.dispose()
       }
+    }
+  }
+})
+
+test('the San Gregorio cards distinguish parish records and the Saloni portico from each schematic house', () => {
+  for (const locale of ['en', 'it']) {
+    const eras = editions(locale)
+    const state = readState('?era=c1346&view=3d', eras, allPlaces)
+    const era = eras.find(era => era.id === state.era)
+    assert.equal(state.inspection, '')
+    for (const [house, distance] of [['canal-house', 146], ['low-house', 148]]) {
+      const id = 'medieval-san-gregorio-' + house
+      const card = earlyFeatureCard(id, era.id, state.reading, locale)
+      assert.ok(earlyReview(era, state, locale, id).includes(card))
+      assert.match(card, /Canal Vigano/)
+      assert.match(card, locale === 'en' ? /ferry route.*passage.*windows and balconies/ : /via per il traghetto.*passaggio.*finestre e balconi/)
+      assert.match(card, new RegExp('Palazzetto Costantini.*Rio Terà ai Saloni.*' + distance + ' m.*1808.*15138'))
+      assert.match(card, locale === 'en' ? /unclear whether the colonnade stood there around 1346/ : /incerto se il colonnato esistesse intorno al 1346/)
+      assert.match(card, locale === 'en' ? /plain timber walls and a tiled gable/ : /pareti lisce in legno e un tetto a due falde in coppi/)
+      assert.match(card, locale === 'en' ? /actual wall fabric and roof covering are unknown/ : /ignoti .*materiali effettivi delle pareti e il manto del tetto/)
+      assert.match(card, locale === 'en'
+        ? /façade lines, doors, windows, balconies, thresholds, stairs and any portico remain undocumented/
+        : /linee di facciata, porte, finestre, balconi, soglie, scale ed eventuali portici.*privi di riscontri/)
+      assert.ok(card.includes('href="https://iris.unive.it/handle/10579/5624"'))
     }
   }
 })
