@@ -629,11 +629,24 @@ const geometryUseStatusIt = new Map([
   ['Public domain', 'Pubblico dominio'],
 ])
 
+const sanZanDegolaWoodcut = {
+  title: {
+    en: 'San Zan Degolà in the 1500 woodcut',
+    it: 'San Zan Degolà nella xilografia del 1500',
+  },
+  note: {
+    en: 'The inscription and tall campanile beside the crossing, east of the rio, identify San Giovanni Decollato in the print (B, depicted). The tower’s exact base and dimensions remain unknown. The nearby wall runs roughly parallel to the south edge of the flat outline inferred from four 1808 cadastral vertices. Its apparent western turn and the point where a roof hides it to the east miss the corresponding corners. The wall, its openings and the nearby pitched roofs remain unassigned to the church.',
+    it: 'L’iscrizione e l’alto campanile, presso l’attraversamento sulla riva orientale del rio, identificano San Giovanni Decollato nella stampa (B, raffigurato). Restano incerti la posizione esatta della base e le dimensioni del campanile. Il muro vicino corre quasi parallelo al lato sud della sagoma in pianta inferita da quattro vertici catastali del 1808. L’apparente svolta a ovest e il punto in cui un tetto nasconde il muro a est non coincidono con i vertici corrispondenti. L’attribuzione alla chiesa del muro, delle sue aperture e dei tetti a falde vicini resta incerta.',
+  },
+  sources: [evidenceSources['1500']],
+}
+
 export function traceCard(eraId, trace, sources, locale) {
   const t = words[locale]
   const appearance = giudeccaFacadeEvidence(eraId, trace.id)
   const group = eraId === '1500' && Object.hasOwn(giudecca1500GroupEvidence, trace.id)
     ? giudecca1500GroupEvidence[trace.id] : undefined
+  const sanZanDegola = eraId === '1500' && trace.id === 'santa-croce-san-zan-degola-core-1500'
   const historicalNote = eraId === 'c1729' && Object.hasOwn(giudeccaC1729TraceNotes, trace.id)
     ? giudeccaC1729TraceNotes[trace.id] : undefined
   const industrialFrontage = eraId === 'c1863' && trace.id === 'santa-croce-rio-sant-andrea-west-c1863'
@@ -664,7 +677,7 @@ export function traceCard(eraId, trace, sources, locale) {
         <p>${h(group.limits[locale])}</p>
         <p><a href="${h(releasePath('/prints/1500-v1/details/' + trace.id + '.png'))}">${locale === 'it' ? 'Apri il dettaglio della xilografia (Cleveland, CC0)' : 'Open the woodcut detail (Cleveland, CC0)'}</a></p>
       </details>` : ''}
-      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}${industrialFrontage ? historicalNoteCard(industrialFrontage, locale) : ''}</div>`
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}${industrialFrontage ? historicalNoteCard(industrialFrontage, locale) : ''}${sanZanDegola ? historicalNoteCard(sanZanDegolaWoodcut, locale) : ''}</div>`
 }
 
 function paradisoCard(locale) {

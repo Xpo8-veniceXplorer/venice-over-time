@@ -168,6 +168,32 @@ test('the tobacco works comparison belongs to the original c. 1863 Sant’Andrea
   }
 })
 
+test('the San Zan Degolà woodcut note belongs to the flat 1500 church tracing', async t => {
+  mockPublishedTraceFetch(t)
+  const { records, sources } = await loadTraceRecord('santa-croce')
+  const id = 'santa-croce-san-zan-degola-core-1500'
+  const trace = records[id]
+  assert.equal((await findEditionTrace(id, 0)).id, id)
+  assert.equal(await findEditionTrace(id, 1), undefined)
+  assert.equal(trace.height, 0)
+  assert.deepEqual(trace.grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+  assert.deepEqual(trace.geometrySourceIds, ['sc-epfl-1808'])
+
+  const marker = /data-historical-note/
+  for (const [locale, depicted, limits] of [
+    ['en', /inscription and tall campanile.*B, depicted/, /four 1808 cadastral vertices.*miss the corresponding corners.*openings.*pitched roofs.*unassigned/],
+    ['it', /iscrizione e l’alto campanile.*B, raffigurato/, /quattro vertici catastali del 1808.*non coincidono.*aperture.*tetti a falde.*resta incerta/],
+  ]) {
+    const card = traceCard('1500', trace, sources, locale)
+    assert.match(card, marker)
+    assert.match(card, depicted)
+    assert.match(card, limits)
+    assert.match(card, /href="https:\/\/www\.clevelandart\.org\/art\/1949\.565"/)
+    assert.doesNotMatch(traceCard('c1729', trace, sources, locale), marker)
+    assert.doesNotMatch(traceCard('1500', records['santa-croce-giacomo-apsidal-tips-1500'], sources, locale), marker)
+  }
+})
+
 test('the Giudecca woodcut details belong only to their published 1500 group selections', async t => {
   mockPublishedTraceFetch(t)
   const { records, sources } = await loadTraceRecord('giudecca')
