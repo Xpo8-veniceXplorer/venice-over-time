@@ -54,6 +54,7 @@ const words = {
     tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
     sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: 'Modern volume omitted in 1846', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    loadingSample: 'Loading the sample audit…', sampleUnavailable: 'The sample audit could not load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
     fixedAudit: 'Download the fixed-area audit',
     inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
@@ -81,6 +82,7 @@ const words = {
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
     sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: 'Volume moderno omesso nel 1846', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    loadingSample: 'Caricamento della verifica del campione…', sampleUnavailable: 'Impossibile caricare la verifica del campione.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     fixedAudit: 'Scarica la verifica a campione fisso',
     inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
@@ -630,6 +632,38 @@ function paradisoCard(locale) {
 
 function giudeccaAuditLink(locale) {
   return `<a href="${h(releasePath(giudecca1913Audit.record))}" download>${h(giudecca1913Audit.label[locale])}</a>`
+}
+
+const santaCroce1913DrawIds = new Set([
+  'osm-20901570-41c26caf054b131b',
+  'osm-20804300-5652869f1f7e461d',
+  'osm-8176808360-747f362c1293cebd',
+  'osm-18047380-410130edb3059d4f',
+])
+
+export function santaCroce1913SamplePath(eraId, id) {
+  if (eraId === '1913' && santaCroce1913DrawIds.has(id))
+    return releasePath('/reviews/district-audits/santa-croce-1913.json')
+}
+
+export function santaCroce1913SampleCard(audit, id, locale) {
+  const index = audit.ordinary.findIndex(row => row.id === id)
+  const row = audit.ordinary[index]
+  if (!row?.title) return
+  const t = words[locale]
+  const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+  const downloadLabel = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+  return `<h3>${h(row.title[locale])}</h3>
+    <p class="record-id">1913 / ${h(row.id)} / ${h(drawLabel)} ${index + 1}</p>
+    <p>${h(row.note[locale])}</p>
+    <dl class="attribute-grades">${evidenceAttributes.map((attribute, i) =>
+      `<div><dt>${h(t.attrs[i])}</dt><dd>${h(row.grades[attribute])}</dd></div>`).join('')}</dl>
+    <h3>${h(t.sources)}</h3><ul>${row.sourceIds.map(sourceId => {
+      const source = audit.sources[sourceId]
+      const credit = source.credit ? ' · ' + h(source.credit) : ''
+      return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit}</li>`
+    }).join('')}</ul>
+    <p><a href="${h(santaCroce1913SamplePath('1913', row.id))}" download>${h(downloadLabel)}</a></p>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {

@@ -6,7 +6,7 @@ import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
-import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
+import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
 import { dorsoduro1846Disposition } from './dorsoduro-1846-ordinary.js'
 import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
@@ -379,8 +379,26 @@ async function renderMap() {
   }
 }
 function openFeatureRecord(featureId, properties = {}) {
-  $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${featureCard(state.era, featureId, locale, properties)}</div>`
+  const era = state.era
+  const id = properties.building_id ?? featureId
+  const auditPath = santaCroce1913SamplePath(era, id)
+  const host = $('dialog-content')
+  const render = card => {
+    host.innerHTML = `<div class="review-panel"${auditPath ? ' data-santa-croce-sample' : ''}><h2>${h(rt.record)}</h2>${card}</div>`
+  }
+  render(auditPath ? `<p role="status">${h(rt.loadingSample)}</p>` : featureCard(era, featureId, locale, properties))
   infoControl.showModal()
+  if (!auditPath) return
+  const panel = host.firstElementChild
+  const update = card => {
+    if (infoControl.open && host.firstElementChild === panel && state.era === era) render(card)
+  }
+  fetch(auditPath).then(async response => {
+    if (!response.ok) throw new Error()
+    const card = santaCroce1913SampleCard(await response.json(), id, locale)
+    if (!card) throw new Error()
+    update(card)
+  }).catch(() => update(`<p role="status">${h(rt.sampleUnavailable)}</p>`))
 }
 function sampleOmission(eraId, id) {
   if (eraId === zeccaCourt.edition && id === zeccaCourt.id)
@@ -949,7 +967,9 @@ window.addEventListener('popstate', () => {
   state = readState(location.search, eras, allPlaces)
   const bovoloOutOfView = infoControl.querySelector('[data-bovolo-evidence]') &&
     (state.era !== bovolo.edition || state.view !== '3d')
-  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || bovoloOutOfView ||
+  const sampleOutOfView = infoControl.querySelector('[data-santa-croce-sample]') &&
+    (previous.building !== state.building || previous.era !== state.era || previous.view !== state.view)
+  if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
   ignoreMove = true
