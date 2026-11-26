@@ -535,6 +535,55 @@ function calleOrbiFrontageSection(locale) {
     <ul>${sourceLink(calleOrbiSource, locale)}</ul></details>`
 }
 
+const castello6218WallId = 'osm-19269730-13c6cad667f24749'
+const castello6218Edition = evidenceEditionIds.indexOf('1846')
+const castello6218Sources = [
+  {
+    title: { en: 'John Ruskin · House Book 2, pp. 37L–37', it: 'John Ruskin · House Book 2, pp. 37L–37' },
+    url: 'https://www.lancaster.ac.uk/fass/ruskin/eSoV/transcripts/h2/h2p37f.html',
+    rights: { en: 'Lancaster University facsimile · RF1996P1618', it: 'Facsimile della Lancaster University · RF1996P1618' },
+  },
+  {
+    title: { en: 'House No. 76 and the 2006 comparison photograph', it: 'Casa n. 76 e fotografia di confronto del 2006' },
+    url: 'https://www.lancaster.ac.uk/fass/ruskin/eSoV/notes/h2houseno76.html',
+    rights: { en: 'Lancaster University · editorial identification', it: 'Lancaster University · identificazione dei curatori' },
+  },
+  {
+    title: { en: '1808 cadastre · Santa Maria Formosa, parcel 3546', it: 'Catasto del 1808 · Santa Maria Formosa, particella 3546' },
+    url: 'https://doi.org/10.5281/zenodo.16761169',
+    rights: { en: 'EPFL digital edition · CC BY 4.0', it: 'Edizione digitale EPFL · CC BY 4.0' },
+  },
+  {
+    title: { en: 'Austrian cadastre · Castello II, lot 411', it: 'Catasto austriaco · Castello II, particella 411' },
+    url: 'https://asve.arianna4.cloud/patrimonio/e4853284-b19a-453d-bae9-ca39c805a4bc',
+    rights: { en: 'Archivio di Stato di Venezia · ASVE_MA_003236, series 1838–46', it: 'Archivio di Stato di Venezia · ASVE_MA_003236, serie 1838–46' },
+  },
+  {
+    title: { en: 'Castello II crop used for the affine fit', it: 'Dettaglio di Castello II usato per la registrazione affine' },
+    url: 'https://asvenezia.jarvis.memooria.org/images/iiif/db/bfce5c73-542d-4af8-abe4-d9c5da655876/8620,4130,1120,1600/1120,/0/default.jpg',
+    rights: { en: 'Archivio di Stato di Venezia · sheet detail', it: 'Archivio di Stato di Venezia · dettaglio della mappa' },
+  },
+]
+
+function castello6218Section(locale) {
+  const it = locale === 'it'
+  const { grades } = words[locale]
+  const observation = it
+    ? 'Nel 1849–50 Ruskin annotò due finestre del quarto ordine sia al primo sia al secondo piano della casa n. 76 e un rivestimento in legno sul fusto del piano inferiore.'
+    : 'In 1849–50 Ruskin recorded two fourth-order windows on each of the first two upper storeys of House No. 76 and wood casing on the shaft at the lower of those storeys.'
+  const registration = it
+    ? 'Sulla parete del modello, sul lato est di Calle Trevisana o Cicogna, ricadono le posizioni cartografiche di due ingressi odierni, 6218 e 6219. La particella austriaca 411 corrisponde probabilmente alla casa d’affitto registrata nel 1808 alla particella 3546. Una registrazione affine locale della mappa austriaca su cinque vertici del catasto del 1808 colloca il fronte della particella 411 circa 2,5–2,7 m a est della parete del modello. Lo scarto quadratico medio sui sei vertici di controllo esclusi dal calcolo è di 1,60 m. Il confine preciso tra le due case resta incerto.'
+    : 'The model wall on the east side of Calle Trevisana o Cicogna spans the mapped positions of two present-day doorways, 6218 and 6219. Austrian lot 411 probably corresponds to the rental house on 1808 parcel 3546. A local affine fit of the Austrian sheet to five corners in the 1808 cadastre places the lot 411 frontage about 2.5–2.7 m east of the model wall. Six withheld corners give a root-mean-square error of 1.60 m. The precise division between the houses remains uncertain.'
+  const limits = it
+    ? 'L’osservazione del 1849–50 è successiva al 1846 di tre o quattro anni e non dimostra lo stato delle finestre nel 1846. Per il 1846 restano da verificare la posizione e la larghezza delle aperture, le quote, le finiture e lo stato degli archi, dei fusti, del rivestimento ligneo, degli scuri e delle tamponature. Il modello lascia il rilievo delle finestre in sospeso.'
+    : 'The 1849–50 observation is three to four years later than 1846 and does not establish the windows’ state in 1846. The 1846 opening positions and widths, their elevations, the wall finish and the state of the arches, shafts, wood casing, shutters and blocking remain unresolved. The window relief is left unplaced.'
+  return `<details data-castello-6218-evidence open><summary>Castello 6218 · Calle Trevisana o Cicogna</summary>
+    <p><strong>B · ${h(grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>C · ${h(grades[2])}</strong> · ${h(registration)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
+    <ul>${castello6218Sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
 const ghettoNuovoPhotos = ['R05', 'R06'].map(frame => ({
   title: { en: `Marc Ryckaert · 22 May 2014, ${frame}`, it: `Marc Ryckaert · 22 maggio 2014, ${frame}` },
   url: `https://commons.wikimedia.org/wiki/File:Campo_del_Ghetto_Nuovo_${frame}.jpg`,
@@ -1045,6 +1094,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === barbarigoFrontage.edition && featureId === 'ordinary-building' && properties.building_id === barbarigoFrontage.wallId &&
       properties.tier === 'wall' && properties.base === 0 &&
       properties.first <= barbarigoEdition && properties.last >= barbarigoEdition) appearance += barbarigoFrontageSection(locale)
+  if (eraId === '1846' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.building_id === castello6218WallId &&
+      properties.first <= castello6218Edition && properties.last >= castello6218Edition) {
+    appearance += castello6218Section(locale)
+  }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.building_id === 'osm-20804300-53dc9ee65759e2ef') {
     appearance += ramoQuintoFrontageSection(locale)
