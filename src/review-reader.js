@@ -1,6 +1,7 @@
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
+import dorsoduroTodayAudit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import { carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846.js'
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
@@ -115,6 +116,57 @@ function sourceLinks(ids, locale, eraId = '', area = undefined) {
 
 function sourceLink(source, locale) {
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+}
+
+const dorsoduroTodayAuditPath = '/reviews/district-audits/dorsoduro-today.json'
+const dorsoduroTodayDraws = new Map(
+  [...dorsoduroTodayAudit.previousOrdinary, ...dorsoduroTodayAudit.ordinary].map(record => [record.id, record]),
+)
+const roofDispositions = {
+  observed: { en: 'Observed at the stated scale', it: 'Osservata alla scala indicata' },
+  partial: { en: 'Partial correspondence', it: 'Corrispondenza parziale' },
+  held: { en: 'Attribution on hold', it: 'Attribuzione in sospeso' },
+}
+
+function dorsoduroTodayDownload(locale) {
+  return `<a href="${h(releasePath(dorsoduroTodayAuditPath))}" download>${h(words[locale].fixedAudit)}</a>`
+}
+
+function dorsoduroTodayRoofCard(record, locale) {
+  const it = locale === 'it'
+  const drawLabel = it ? 'Estrazione n.' : 'Draw'
+  const comparison = 'comparison' in record ? dorsoduroTodayAudit.comparisons[record.comparison] : undefined
+  const sources = dorsoduroTodayAudit.sources
+  const sourceIds = [...new Set([...record.sourceIds, ...(comparison?.sourceIds ?? []), 'osm'])]
+  const imagery = record.sourceIds
+    .filter(id => ['agea-2012', 'biennale-2014', 'worldview-2025', 'lg01-2025'].includes(id))
+    .map(id => sources[id].title[locale]).join(' · ')
+  const title = 'title' in record ? record.title[locale] : dorsoduroTodayAudit.title[locale]
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const height = 'height' in record ? record.height : undefined
+  const heights = height?.grade === 'C'
+    ? [height.footM, height.eavesM, height.relativeM].map(m => number.format(m)).join(' / ') + ' m'
+    : height ? number.format(height.wallTopM) + ' m' : ''
+  const heightLabel = height?.grade === 'C' ? 'ARPAV · piede / gronda / altezza' :
+    it ? 'Sommità schematica del muro' : 'Stock wall top'
+  return `<details data-dorsoduro-today-draw="${record.draw}" open>
+    <summary>${h(title)} · ${h(drawLabel)} ${record.draw}</summary>
+    <p>${h(record.id)} · WGS84 ${h(record.anchor.map(coordinate => coordinate.toFixed(6)).join(', '))}</p>
+    ${'disposition' in record ? `<p><b>${h(roofDispositions[record.disposition][locale])}</b></p>` : ''}
+    <p>${h(imagery)}</p>
+    <p>${h(record.note[locale])}</p>
+    ${comparison ? `<h4>${h(comparison.title[locale])}</h4><p>${h(comparison.note[locale])}</p>
+      <p>${h(comparison.measurements[locale])}</p>` : ''}
+    ${height ? `<p>${h(heightLabel)} · ${h(heights)} · ${h(height.grade)}</p>` : ''}
+    <p>${h(it
+      ? 'Restano da verificare le quote di gronda attuali e il riferimento altimetrico. La continuità dopo l’ultima ripresa rimane un’inferenza.'
+      : 'Present measured eaves and the vertical datum remain unresolved. Continuity after the last image remains inferred.')}</p>
+    <p>${dorsoduroTodayDownload(locale)}</p>
+    <details><summary>${h(words[locale].sources)}</summary><ul>${sourceIds
+      .map(id => {
+        const source = sources[id]
+        return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
+      }).join('')}</ul></details></details>`
 }
 
 function historicalNoteCard(note, locale) {
@@ -765,6 +817,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const slot = castello1913Inspector.records.find(record => record.modernWaterId === 138999284)
     return traceCard(eraId, slot, castello1913Inspector.sources, locale)
   }
+  const dorsoduroTodayDraw = eraId === dorsoduroTodayAudit.edition && dorsoduroTodayDraws.get(sampleId)
   const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
   const measured = Boolean(properties.height_source_id)
   const genericMeasured = measured && f?.id === 'ordinary-building'
@@ -987,6 +1040,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
     ${giudeccaTarget ? `<p>${h(giudeccaTarget.note[locale])} ${giudeccaAuditLink(locale)}</p>` : ''}
+    ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
     ${towerNote ? `<ul>${sourceLink(sanGiorgioTowerPhoto, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
@@ -1103,6 +1157,8 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${row.fixedPacketAudit ? `<p>${h(row.fixedPacketAudit.note[locale])}</p>
           <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>` : ''}
+        ${row.areaId === dorsoduroTodayAudit.area && era.id === dorsoduroTodayAudit.edition
+          ? `<p>${dorsoduroTodayDownload(locale)}</p>` : ''}
         ${areaReviewNotes(row.review, locale)}
         ${row.fixedAudit ? `<p><a href="${h(releasePath(row.fixedAudit.record))}" download>${h(t.fixedAudit)}</a></p>` : ''}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
