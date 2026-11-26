@@ -14,6 +14,7 @@ import { clockTower1500 } from './landmark-clock-tower.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
 import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
+import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
 
@@ -277,7 +278,7 @@ export function landmarkDefinitions(eraId) {
   if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)
   if (eraId === '1846') landmarks.push(railwayApproach1846)
   if (eraId === 'c1886') landmarks.push(alaNapoleonica1886Landmark)
-  if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark)
+  if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark, sanGiorgio1913Crossing)
   if (eraId === frari1913Edition) landmarks.push(frari1913Landmark)
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9,
     build: overview => redentore(overview, Boolean(giudeccaEarlyFrontage(eraId, 'il-redentore'))) })

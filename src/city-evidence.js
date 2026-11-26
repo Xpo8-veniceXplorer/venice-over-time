@@ -30,6 +30,8 @@ import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } fro
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 import { frari1913Edition, frari1913Id } from './frari-1913.js'
 import { frari1913Evidence } from './frari-1913-evidence.js'
+import { sanGiorgioCrossingId } from './san-giorgio-1913.js'
+import { sanGiorgioCrossingEvidence } from './san-giorgio-1913-evidence.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
@@ -166,6 +168,9 @@ export function featureEvidence(eraId, id) {
   if (edition < 0) return undefined
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
+  }
+  if (eraId === '1913' && id === sanGiorgioCrossingId) {
+    return { id, area: 'san-marco', state: 'present', events: [], ...sanGiorgioCrossingEvidence }
   }
   if (eraId === zeccaCourt.edition && id === zeccaCourt.id) {
     const record = entry(id, 'san-marco', 'absent', zeccaCourt.title, 'CBNNDB',
