@@ -1,0 +1,78 @@
+{
+  "edition": "1997",
+  "editionIndex": 6,
+  "area": "san-polo",
+  "stockId": "osm-19269730-14165384c0729b4b",
+  "drawRow": 24,
+  "markets": {
+    "san-polo-pescaria-stalon-1997": {
+      "outlineId": "san-polo-pescaria-stalon-1913",
+      "clipAgainst": "osm-18041640-00867737931da28c",
+      "anchor": [12.333815, 45.439654],
+      "label": {
+        "en": "Stalon, retail fish market",
+        "it": "Stalon, mercato del pesce al minuto"
+      },
+      "form": {
+        "en": "The long inland roof follows the Rio de le Becarie. The change of slope in both aerials puts its main ridge along approximately 038° true.",
+        "it": "La lunga copertura verso l’interno segue il rio de le Becarie. Il cambio di falda nelle due ortofoto indica un colmo principale orientato a circa 038° rispetto al nord geografico."
+      },
+      "sources": [
+        {
+          "title": { "en": "Stalon envelope · OSM way 138801085 v9", "it": "Sagoma dello Stalon · OSM 138801085 v9" },
+          "url": "https://www.openstreetmap.org/way/138801085/history/9",
+          "rights": { "en": "© OpenStreetMap contributors, ODbL 1.0", "it": "© collaboratori di OpenStreetMap, ODbL 1.0" }
+        }
+      ]
+    },
+    "san-polo-pescaria-wholesale-loggia-1997": {
+      "outlineId": "san-polo-pescaria-wholesale-loggia-1913",
+      "anchor": [12.334083, 45.439860],
+      "label": {
+        "en": "Pescheria, wholesale fish market",
+        "it": "Pescheria, mercato del pesce all’ingrosso"
+      },
+      "form": {
+        "en": "The compact roof at the Grand Canal mouth leaves the Campo to its southeast open. The 1908 photograph and 1915 view show a hipped roof with a short ridge parallel to the canal front, approximately 126°/306° true.",
+        "it": "Il tetto compatto allo sbocco sul Canal Grande lascia libero il campo a sud-est. La fotografia del 1908 e la veduta del 1915 mostrano un tetto a padiglione con un breve colmo parallelo al fronte sul canale, a circa 126°/306° rispetto al nord geografico."
+      },
+      "sources": [
+        {
+          "title": { "en": "Wholesale hall envelope · OSM way 489951057 v7", "it": "Sagoma della loggia all’ingrosso · OSM 489951057 v7" },
+          "url": "https://www.openstreetmap.org/way/489951057/history/7",
+          "rights": { "en": "© OpenStreetMap contributors, ODbL 1.0", "it": "© collaboratori di OpenStreetMap, ODbL 1.0" }
+        },
+        {
+          "title": { "en": "Salviati, wholesale hall · 1908", "it": "Salviati, loggia all’ingrosso · 1908" },
+          "url": "https://archive.org/download/lediliziamoderna17unse/page/n116.jpg",
+          "rights": { "en": "L’Edilizia Moderna, plate XI", "it": "L’Edilizia Moderna, tavola XI" }
+        },
+        {
+          "title": { "en": "Canal view · 1915", "it": "Veduta dal canale · 1915" },
+          "url": "https://www.loc.gov/pictures/item/2006686185/",
+          "rights": { "en": "Library of Congress", "it": "Library of Congress" }
+        }
+      ]
+    }
+  },
+  "position": {
+    "en": "The August 1996 and 9 July 1998 aerials bracket 17 September 1997. They support two approximate roof envelopes with an open notch between them.",
+    "it": "Le ortofoto di agosto 1996 e del 9 luglio 1998 precedono e seguono il 17 settembre 1997. Sostengono due sagome indicative delle coperture, separate da un varco aperto."
+  },
+  "limits": {
+    "en": "Exact roof edges, ridge endpoints and levels, pitch, eaves, covering and colours remain unresolved. The 5 m wall height is schematic. Ground-wall lines, any small link by the rio, and façade materials, finishes, openings and trim remain unverified.",
+    "it": "Restano da verificare i bordi esatti, gli estremi e le quote del colmo, le pendenze, le gronde, il manto e i colori. L’altezza dei muri di 5 m è schematica. Restano da verificare il tracciato dei muri a terra, un eventuale raccordo verso il rio e i materiali, le finiture, le aperture e le decorazioni dei prospetti."
+  },
+  "aerials": [
+    {
+      "title": { "en": "August 1996 monochrome aerial · AIMA 128130w", "it": "Ortofoto in bianco e nero, agosto 1996 · AIMA 128130w" },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3334,45.43937,12.33446,45.44009&WIDTH=720&HEIGHT=700&FORMAT=image/png",
+      "rights": { "en": "MASE Geoportale Nazionale", "it": "MASE Geoportale Nazionale" }
+    },
+    {
+      "title": { "en": "9 July 1998 colour aerial · 127160 and 128130", "it": "Ortofoto a colori, 9 luglio 1998 · 127160 e 128130" },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3334,45.43937,12.33446,45.44009&WIDTH=720&HEIGHT=700&FORMAT=image/png",
+      "rights": { "en": "MASE Geoportale Nazionale", "it": "MASE Geoportale Nazionale" }
+    }
+  ]
+}

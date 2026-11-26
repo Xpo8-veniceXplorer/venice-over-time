@@ -19,6 +19,7 @@ import { earlyPiazzaImage } from './early-piazza.js'
 import { mosto1913 } from './mosto-1913-frontage.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
+import { marketRoof1997 } from './san-polo-market-1997.js'
 
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
@@ -253,6 +254,9 @@ export function mountMap(
       if (roofLayers.includes(front.layer.id)) {
         if (pickVectorRoof) return onInspect('city-buildings', front.properties, canvas)
         const owner = front.properties.building_id
+        if (marketRoof1997(current.id, owner) || marketRoof1997(current.id, feature?.properties.building_id)) {
+          return onInspect('city-buildings', front.properties, canvas)
+        }
         // MapLibre returns extrusions in depth order. Keep the existing grade-view selection.
         if (current.id === 'c1863' && (!inspection || owner === calleOrbiWallId ||
             feature?.properties.building_id === calleOrbiWallId)) {

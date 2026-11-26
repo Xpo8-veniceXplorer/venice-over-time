@@ -547,6 +547,39 @@ def pescheria_volumes():
     return volumes
 
 
+def pescheria_1997():
+    district = ROOT / 'data' / 'district-work'
+    packet = json.loads((district / 'san-polo-market-1997.json').read_text())
+    outlines = {item['properties']['id']: item['geometry'] for item in
+                json.loads((district / 'san-polo-market-1886-1913.json').read_text())['features']}
+    edition = packet['editionIndex']
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] != packet['stockId'] or not props['first'] <= edition <= props['last']:
+            revised.append(item)
+            continue
+        if props['tier'] == 'wall':
+            height, tone = props['height'], props['tone']
+        if props['first'] < edition:
+            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+        if props['last'] > edition:
+            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+    buildings[:] = revised
+    for identifier, market in packet['markets'].items():
+        envelope = project(shape(outlines[market['outlineId']]))
+        if 'clipAgainst' in market:
+            # The versioned Stalon envelope just touches a taller stock wall.
+            # Preserve that wall and trim the small overlap from the proxy.
+            neighbor = unary_union([project(shape(item['geometry'])) for item in revised
+                                    if item['properties']['building_id'] == market['clipAgainst'] and
+                                    item['properties']['tier'] == 'wall' and
+                                    item['properties']['first'] <= edition <= item['properties']['last']])
+            envelope = envelope.difference(neighbor)
+        building(edition, edition, envelope, height, tone, identifier, project(Point(*market['anchor'])),
+                 wall_decimals=8, height_grade='D', roof_grade='C', height_source='atlas-market-roof-proxy')
+
+
 def persist(path, collection, **metadata):
     path.write_text(json.dumps(dict(type='FeatureCollection', features=collection, **metadata),
                                separators=(',', ':')) + '\n')
@@ -1073,6 +1106,7 @@ if __name__ == '__main__':
     san_giorgio_1997()
     apply_ordinary_reviews(ROOT, buildings)
     san_polo_market_stock()
+    pescheria_1997()
     for edition, scene in giudecca_scenes.items():
         omit_stock(scene['omitStock'], edition)
     dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
