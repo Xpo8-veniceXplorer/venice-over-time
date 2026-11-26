@@ -1,6 +1,7 @@
 import maplibregl from 'maplibre-gl'
 import { alaNapoleonicaEdge, alaNapoleonicaId } from './ala-napoleonica-1913.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { alaNapoleonica1886Id } from './ala-napoleonica-c1886.js'
 
 const [south, north] = alaNapoleonicaEdge.map(point => maplibregl.MercatorCoordinate.fromLngLat(point))
 const middle = new maplibregl.MercatorCoordinate((south.x + north.x) / 2, (south.y + north.y) / 2)
@@ -63,3 +64,5 @@ function piazzaFrontage(overview) {
 export const alaNapoleonicaLandmark = {
   id: alaNapoleonicaId, coordinate: [lng, lat], bearing, checkExtrusions: true, build: piazzaFrontage,
 }
+
+export const alaNapoleonica1886Landmark = { ...alaNapoleonicaLandmark, id: alaNapoleonica1886Id }

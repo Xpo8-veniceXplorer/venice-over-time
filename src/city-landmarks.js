@@ -1,3 +1,4 @@
+import { PlaneGeometry } from 'three'
 import { eufemiaBellTower1500, giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { carminiEdition, carminiLandmark } from './carmini-1846.js'
 import { sanLorenzoBridge } from './san-lorenzo-1500.js'
@@ -8,7 +9,7 @@ import { fondaco } from './landmark-fondaco.js'
 import { fondacoTurchiEdition, fondacoTurchiLandmark } from './fondaco-turchi-c1863.js'
 import { scalziDefinition } from './landmark-scalzi.js'
 import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
-import { alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
+import { alaNapoleonica1886Landmark, alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
@@ -20,7 +21,7 @@ const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
 /** @typedef {{ id: string, coordinate: [number, number], bearing: number, model: import('three').Group }} Landmark */
 
-function campanile(year, overview = false) {
+function campanile(year, overview = false, piazza1886 = false) {
   const g = new LandmarkGeometry(overview)
   const medieval = year < 1513
   const rebuilt = year >= 1912
@@ -44,8 +45,29 @@ function campanile(year, overview = false) {
     for (const x of [-5.5, -1.85, 1.85, 5.5]) {
       g.box(x, y, belfry, 0.96, 0.96, gallery - belfry, 'trim')
     }
-    for (const x of [-1.85, 1.85]) g.box(side * 5.5, x, belfry, 0.96, 0.96, gallery - belfry, 'trim')
+    if (!piazza1886 || side === 1) {
+      for (const x of [-1.85, 1.85]) g.box(side * 5.5, x, belfry, 0.96, 0.96, gallery - belfry, 'trim')
+    }
     for (const x of [-3.675, 0, 3.675]) g.arch(x, y, gallery - 2.0, 2.75, 1.55, 0.45, 0.85)
+  }
+  if (piazza1886) {
+    // Hallwyl 107357 looks east along the Piazza. With the existing model
+    // bearing the broad photographed face is local -X.
+    const spring = gallery - 2.6
+    // A one-sided shadow recess reads through all four openings from the Piazza.
+    g.add(new PlaneGeometry(10.6, gallery - belfry).rotateX(Math.PI / 2).rotateZ(-Math.PI / 2)
+      .translate(-4.9, 0, (gallery + belfry) / 2), 'ink')
+    for (const y of [-2.75, 0, 2.75]) g.box(-5.5, y, belfry, .96, .40, spring - belfry, 'trim')
+    const profile = [[-5.5, gallery], [-5.5, spring]]
+    const steps = overview ? 8 : 16
+    for (const bay of [-4.125, -1.375, 1.375, 4.125]) {
+      for (let step = steps; step >= 0; step--) {
+        const angle = Math.PI * step / steps
+        profile.push([bay + 1.175 * Math.cos(angle), spring + 1.35 * Math.sin(angle)])
+      }
+    }
+    profile.push([5.5, spring], [5.5, gallery])
+    g.profile(profile, 5.5, .96, 'trim', 'trim', Math.PI / 2)
   }
   g.box(0, 0, gallery, 13.2, 13.2, 1.45, 'trim')
   if (medieval) {
@@ -57,6 +79,10 @@ function campanile(year, overview = false) {
   for (const side of [-1, 1]) {
     g.profile([[-3.5, gallery + 3.2], [3.5, gallery + 3.2], [3.5, gallery + 8.4], [-3.5, gallery + 8.4]], side * 5.76, 0.14, 'trim')
     g.box(0, side * 5.9, gallery + 4.85, 3.8, 0.19, 2.15, 'brick')
+  }
+  if (piazza1886) {
+    for (const z of [gallery + 3.0, gallery + 8.3]) g.box(-5.77, 0, z, .14, 9, .24, 'trim')
+    for (const y of [-4.38, 4.38]) g.box(-5.77, y, gallery + 3.24, .14, .24, 5.06, 'trim')
   }
   const roof = gallery + 1.45 + attic
   g.box(0, 0, roof, 12.9, 12.9, 0.9, 'trim')
@@ -222,7 +248,7 @@ export function landmarkDefinitions(eraId) {
   const landmarks = [
     { id: 'fondaco-dei-tedeschi', coordinate: [12.33669, 45.438257], bearing: -75, build: overview => fondaco(year, overview) },
     { id: 'ponte-di-rialto', coordinate: [12.335939, 45.438053], bearing: 42, build: overview => year < 1592 ? timberRialto(overview) : stoneRialto(overview, eraId === 'today') },
-    { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, build: overview => campanile(year, overview) },
+    { id: 'campanile-di-san-marco', coordinate: [12.33905, 45.43404], bearing: -20, build: overview => campanile(year, overview, eraId === 'c1886') },
     { id: 'ponte-delle-guglie', coordinate: [12.325543, 45.443652], bearing: -22, build: overview => guglie(year, overview) },
     { id: 'san-stae', coordinate: [12.33064, 45.44132], bearing: 34, build: overview => sanStae(year < 1709, overview, eraId === 'c1729') },
     { id: 'arsenale', coordinate: arsenaleGate, bearing: 6, build: overview => arsenale(year, overview) },
@@ -235,6 +261,7 @@ export function landmarkDefinitions(eraId) {
   if (eraId === carminiEdition) landmarks.push(carminiLandmark)
   if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)
   if (eraId === '1846') landmarks.push(railwayApproach1846)
+  if (eraId === 'c1886') landmarks.push(alaNapoleonica1886Landmark)
   if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark)
   if (eraId === frari1913Edition) landmarks.push(frari1913Landmark)
   if (year >= 1592) landmarks.push({ id: 'il-redentore', coordinate: [12.33238, 45.42495], bearing: 9,
