@@ -15,6 +15,7 @@ const palette = {
   brick: 0x9d846b,
   roof: 0x988572,
   lead: 0x81786c,
+  glass: 0xa3afb0,
   wood: 0xad9274,
   iron: 0x655a4a,
   bronze: 0x575c4f,

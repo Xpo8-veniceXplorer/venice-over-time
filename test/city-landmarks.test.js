@@ -73,7 +73,8 @@ test('edition landmarks have unique IDs, finite geometry and merged material geo
       const { min, max } = new Box3().setFromObject(model)
       assert.ok([...coordinate, bearing, ...min, ...max].every(Number.isFinite), id)
       assert.ok(max.z > 0, id)
-      assert.ok(model.children.length >= 1 && model.children.length <= 7, id)
+      const materialLimit = era === '1913' && id === 'fondaco-dei-tedeschi' ? 8 : 7
+      assert.ok(model.children.length >= 1 && model.children.length <= materialLimit, id)
     }
   }
 })
@@ -93,6 +94,46 @@ test('Fondaco roof distinguishes an inferred predecessor, open court and later g
   assert.ok(portico.intersectObject(rebuilt)[0].point.y < 20)
   const pier = new Raycaster(new Vector3(2.44, 30, 2), new Vector3(0, -1, 0))
   assert.ok(pier.intersectObject(rebuilt)[0].point.y > 23)
+})
+
+test('1913 Fondaco retains the canal arcade and shows a glazed court cover at both levels of detail', () => {
+  const definition = era => landmarkDefinitions(era).find(({ id }) => id === 'fondaco-dei-tedeschi')
+  const site = definition('1913')
+  assert.deepEqual(site.coordinate, [12.33669, 45.438257])
+  assert.equal(site.bearing, -75)
+  const cast = (model, origin, direction) => new Raycaster(new Vector3(...origin), new Vector3(...direction))
+    .intersectObject(model)[0]
+  const down = (model, x, y) => cast(model, [x, y, 30], [0, 0, -1])
+  const material = hit => hit.object.material.name
+
+  for (const overview of [false, true]) {
+    const model = site.build(overview)
+    const front = (x, z) => cast(model, [x, 30, z], [0, -1, 0])
+    for (const x of [-9.76, -4.88, 0, 4.88, 9.76]) {
+      assert.ok(front(x, 2).point.y < 20)
+      assert.ok(front(x + 2.44, 2).point.y > 23)
+    }
+    for (const x of [-18.27, 18.27]) assert.ok(front(x, 6.89).point.y > 24)
+    assert.equal(material(down(model, 1, 2)), 'landmark-glass')
+    assert.equal(material(down(model, 1, 0)), 'landmark-iron')
+    assert.equal(material(down(model, -13.86, 21.45)), 'landmark-brick')
+    assert.equal(material(down(model, 1, 21)), 'landmark-roof')
+
+    if (!overview) {
+      for (const z of [9, 14, 19]) {
+        for (const x of [-20.96, -0.95, 0.95, 20.96]) assert.equal(material(front(x, z)), 'landmark-ink')
+        assert.equal(material(front(0, z)), 'landmark-stone')
+      }
+      assert.equal(material(front(-13.91, 14)), 'landmark-wood')
+    }
+
+    assert.ok(down(definition('c1886').build(overview), 1, 2).point.z < 1)
+    for (const era of ['1997', 'today']) {
+      const later = definition(era).build(overview)
+      assert.equal(material(down(later, 1, 2)), 'landmark-lead')
+      assert.equal(material(down(later, 1, 21)), era === 'today' ? 'landmark-wood' : 'landmark-roof')
+    }
+  }
 })
 
 test('the early Rialto shops occupy the fixed ramps and leave the lifting span clear', () => {

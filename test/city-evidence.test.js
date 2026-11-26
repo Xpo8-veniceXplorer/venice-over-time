@@ -151,6 +151,28 @@ test('Fondaco appearance applies dated evidence to the corresponding editions', 
   assert.match(aerial.form.it, /copertura del cortile ipotizzata/)
   assert.deepEqual(aerial.attributes.roof.sourceIds, ['mase-orthophoto-1994-1998'])
   assert.deepEqual(fondaco('today').attributes.appearance.sourceIds, ['fondaco-oma'])
+
+  const { height, appearance, roof } = fondaco('1913').attributes
+  assert.equal(height.grade, 'D')
+  assert.deepEqual(height.sourceIds, [])
+  assert.deepEqual([appearance.grade, roof.grade], ['C', 'C'])
+  assert.deepEqual(appearance.sourceIds, ['fondaco-1913-filippi'])
+  assert.deepEqual(roof.sourceIds, ['fondaco-1913-molteni'])
+  for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886', '1997', 'today']) {
+    assert.ok(fondaco(era).sourceIds.every(id => !id.startsWith('fondaco-1913-')), era)
+  }
+  const id = 'fondaco-dei-tedeschi'
+  for (const [locale, cover, note] of [
+    ['en', /iron-and-glass skylight/, /p\. 46 and note 92/],
+    ['it', /lucernario in ferro e vetro/, /p\. 46 e nota 92/],
+  ]) {
+    const card = featureCard('1913', id, locale, { id })
+    assert.match(card, /Tomaso Filippi.*p\. 45/)
+    assert.match(card, /Elisabetta Molteni/)
+    assert.match(card, note)
+    assert.match(card, cover)
+    assert.doesNotMatch(card, /modeled open|cortile scoperto|<img\b/)
+  }
 })
 
 test('ordinary La Fenice cards link the exact footprint and ridge evidence in both languages', () => {
