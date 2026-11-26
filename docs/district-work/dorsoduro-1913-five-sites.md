@@ -5,8 +5,8 @@
 | Draw | 1913 model | Open evidence |
 | --- | --- | --- |
 | 2 · Brusà | Four separate covered cores at Calle Franchi, the west bank, the short east roof and the south run. The interior pocket stays clear. | Court limits, through passages, roof joins and party walls. |
-| 15 · Ognissanti | Eastern and Rio Ognisanti runs. The bright central court, planted slit, probable southwest court and Rio Terà corridor stay clear. | Southwest court edges, back ranges and wing additions. The 1866 fill dates the corridor. |
-| 18 · Spezier | Three separate roof cores. The northeast envelope stops short of the passage near its traced end. | Small court limits, the Tagiapiera undercroft, the second passage and their widths. |
+| 15 · Ognissanti | Eastern and Rio Ognisanti runs. The new roof cores leave space at the bright central court, planted strip, probable southwest court and Rio Terà corridor. A retained 5 m model wall crosses the corridor probe. | Southwest court edges, back ranges and wing additions. The 1866 fill dates the corridor. |
+| 18 · Spezier | Three separate roof cores. The northeast envelope stops short of the passage near its traced end. The new cores stop short of the water-margin probe, which falls inside the retained 5 m model wall. | Small court limits, the Tagiapiera undercroft, the second passage and their widths. |
 | 19 · Incurabili | North cross-range, small west service roof and patch across the lane. The former church site stays open within the main court. | Exact returns, service connections and north projections. The Zattere waterfront is outside the draw. |
 | 24 · Sbiaca | Volume withheld. Its evidence record remains selectable at the frozen anchor. | The 1982 frames resolve the neighbors. OSM way 332735624 v1 on 14 March 2015 is the earliest mapping found that resolves the sliver. Its construction date and historical eaves are open. |
 
