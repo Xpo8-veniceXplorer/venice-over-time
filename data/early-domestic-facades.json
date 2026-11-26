@@ -80,6 +80,22 @@
         "it": "Citazione e collegamento al catalogo."
       }
     },
+    "domestic-mendicanti-1724": {
+      "kind": "painting",
+      "title": {
+        "en": "Canaletto, Rio dei Mendicanti, c. 1723–24 (Ca’ Rezzonico)",
+        "it": "Canaletto, Rio dei Mendicanti, 1723–24 circa (Ca’ Rezzonico)"
+      },
+      "url": "https://www.wga.hu/html/c/canalett/1/canal101.html",
+      "note": {
+        "en": "On the right side of the painting, Canaletto shows pale grey-cream and warm brown wall surfaces, dark rectangular openings and pale sills. An open dark shutter is visible on the cropped house at the far right. Waterside sheds hide the ground floors of several houses.",
+        "it": "A destra nel dipinto Canaletto mostra pareti di tono grigio-crema e bruno caldo, aperture rettangolari scure e davanzali chiari. Sulla casa tagliata dal margine destro si vede uno scuro aperto. Le tettoie sulla riva nascondono il piano terreno di varie case."
+      },
+      "rights": {
+        "en": "Catalogue citation and link.",
+        "it": "Citazione e collegamento al catalogo."
+      }
+    },
     "domestic-canaletto": {
       "kind": "painting",
       "title": {
@@ -165,6 +181,16 @@
       },
       "map": "domestic-ughi",
       "view": "domestic-canaletto",
+      "frontage": {
+        "buildingId": "osm-20223010-9e8cff7b725e71bf",
+        "edge": [[143418604, 96095396], [143418744, 96095428]],
+        "source": "domestic-mendicanti-1724",
+        "sillsAndShutters": true,
+        "note": {
+          "en": "The atlas uses the north face along today’s Corte Contarina. The 1808 street edge of parcel 3093 lies within about 0.7 m along the shared span. Canaletto’s nearby Rio dei Mendicanti supplies a period comparison for the model’s pale plaster, rectangular windows, pale sills and dark open shutters. The window layout, shutter dimensions and tone are illustrative. The doorway and the actual c. 1729 elevation remain unknown.",
+          "it": "L’atlante usa il fronte nord sull’attuale Corte Contarina. Il confine sulla corte della particella 3093 del 1808 dista al massimo circa 0,7 m lungo il tratto comune. Il vicino Rio dei Mendicanti dipinto da Canaletto offre un confronto coevo per l’intonaco chiaro, le finestre rettangolari, i davanzali chiari e gli scuri aperti del modello. La disposizione delle finestre, le misure e la tinta degli scuri sono indicative. Restano ignoti l’ingresso e il prospetto effettivo del 1729 circa."
+        }
+      },
       "walls": [
         [
           "osm-20223010-9e8cff7b725e71bf",

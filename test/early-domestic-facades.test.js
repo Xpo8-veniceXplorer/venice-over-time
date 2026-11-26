@@ -5,7 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
-import { Scene } from 'three'
+import { Raycaster, Scene, Vector3 } from 'three'
 import { earlyDomesticGroups } from '../src/early-domestic-facades.js'
 import { domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { cityStyle } from '../src/city-style.js'
@@ -192,6 +192,75 @@ test('Santa Croce pairs windows only on the registered c. 1729 south edge', () =
       ['c1729', { ...selection, tier: 'roof' }],
     ]) {
       assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, picked), /RCIN 407267/)
+    }
+  }
+})
+
+test('San Cancian draws and picks the Corte Contarina treatment on one c. 1729 face', () => {
+  const id = 'osm-20223010-9e8cff7b725e71bf'
+  const tile = { x: 35014, y: 23460, z: 16 }
+  const file = new URL('../public/city/tiles/16/35014/23460.pbf', import.meta.url)
+  const layer = new VectorTile(new Pbf(readFileSync(file))).layers.buildings
+  const features = Array.from({ length: layer.length }, (_, i) => ({
+    ...layer.feature(i).toGeoJSON(tile.x, tile.y, tile.z), tile,
+  }))
+  const wall = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first === 0).properties
+  const neighbour = features.find(({ properties: p }) =>
+    p.building_id === 'osm-19269990-44f85b8f93e1def0' && p.tier === 'wall' && p.first === 0).properties
+  const { LngLatBounds, MercatorCoordinate } = maplibregl
+  const origin = MercatorCoordinate.fromLngLat([wall.building_lon, wall.building_lat])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const bounds = new LngLatBounds([12.3390, 45.4413], [12.3399, 45.4420])
+  const map = {
+    getZoom: () => 18, getBounds: () => bounds, getSource: () => ({}),
+    querySourceFeatures: () => features, on() {}, off() {}, triggerRepaint() {},
+  }
+  const gridPoint = (position, i) => [
+    Math.round((origin.x + position.getX(i) * scale) * 2 ** 28),
+    Math.round((origin.y - position.getY(i) * scale) * 2 ** 28),
+  ]
+  assert.equal(wallColour('c1729')(wall), 'rgba(216,205,183,1)')
+  for (const edition of ['1500', 'c1729', '1846', '1913', '1997', 'today']) {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(map, scene, edition, origin, scale, appearanceFor)
+    const styled = []
+    for (const mesh of scene.children) {
+      const { position, facadeTrim, facadeLayout, normal } = mesh.geometry.attributes
+      if (!facadeTrim) continue
+      for (let i = 0; i < position.count; i += 4) {
+        if (facadeTrim.getX(i) !== 4) continue
+        styled.push([gridPoint(position, i), gridPoint(position, i + 1)])
+        assert.equal(facadeLayout.getW(i), 0)
+        assert.equal(position.getZ(i + 2), wall.height)
+        const outward = new Vector3().fromBufferAttribute(normal, i)
+        assert.ok(outward.y > 0.95)
+        const point = new Vector3().fromBufferAttribute(position, i)
+          .lerp(new Vector3().fromBufferAttribute(position, i + 1), 0.42)
+        point.z = 4.8
+        const ray = new Raycaster(point.clone().addScaledVector(outward, 4), outward.clone().negate())
+        const hit = ray.intersectObjects(scene.children)[0]
+        assert.equal(hit.object, mesh)
+        assert.equal(mesh.geometry.userData.frontageFaces[hit.faceIndex], id)
+      }
+    }
+    assert.deepEqual(styled, edition === 'c1729' ? [[[143418604, 96095396], [143418744, 96095428]]] : [])
+    dispose()
+  }
+  const selection = { ...wall, facade_id: id }
+  for (const [locale, note, grade] of [
+    ['en', /rectangular windows, pale sills and dark open shutters/, /C · Inferred/],
+    ['it', /finestre rettangolari, i davanzali chiari e gli scuri aperti/, /C · Inferito/],
+  ]) {
+    const card = featureCard('c1729', 'ordinary-building', locale, selection)
+    assert.match(card, /Corte Contarina/)
+    assert.match(card, note)
+    assert.match(card, grade)
+    assert.match(card, /wga\.hu\/html\/c\/canalett\/1\/canal101\.html/)
+    for (const [edition, picked] of [
+      ['1500', selection], ['1846', selection], ['c1729', wall],
+      ['c1729', { ...neighbour, facade_id: id }], ['c1729', { ...selection, tier: 'roof' }],
+    ]) {
+      assert.doesNotMatch(featureCard(edition, 'ordinary-building', locale, picked), /Corte Contarina|canal101\.html/)
     }
   }
 })

@@ -11,7 +11,7 @@ import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 // Exterior edge endpoints in the canonical z16 tile grid (extent 4096), ordered by x then y.
 /** @typedef {[ax: number, ay: number, bx: number, by: number]} GridEdge */
 /** @typedef {[[number, number], [number, number]]} FrontageEdge */
-/** @typedef {{ buildingId: string, edge: FrontageEdge, source: SourceId, note: Bilingual }} Frontage */
+/** @typedef {{ buildingId: string, edge: FrontageEdge, source: SourceId, note: Bilingual, sillsAndShutters?: true }} Frontage */
 /** @typedef {{ buildingId: string, edge: GridEdge } & ({ parcel: string } | { comparison: SourceId })} WindowPair */
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
  *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: WindowPair, frontage?: Frontage }} Group */
@@ -67,7 +67,7 @@ export function earlyDomesticIds(edition) {
  * @param {string} id
  * @param {boolean} [includeLane]
  * @param {boolean} [selectedFrontage]
- * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontageEdge?: FrontageEdge, laneFrontage?: LaneFrontage, openingDetail?: OpeningDetail} | undefined}
+ * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontageEdge?: FrontageEdge, sillsAndShutters?: true, laneFrontage?: LaneFrontage, openingDetail?: OpeningDetail} | undefined}
  */
 export function earlyDomesticFacade(edition, id, includeLane = true, selectedFrontage = false) {
   const entry = records.get(/** @type {Group['edition']} */ (edition))?.get(id)
@@ -83,6 +83,7 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
   if (lane) evidence.push('san-luca-calle-dei-fabbri')
   const frontage = group.frontage?.buildingId === id ? group.frontage : undefined
   const detail = selectedFrontage ? frontage : undefined
+  const sillComparison = detail?.sillsAndShutters ? detail.source : undefined
   if (detail) evidence.push(detail.source)
   if (sanPolo && !evidence.includes(sanPolo.source)) evidence.push(sanPolo.source)
   const windowPair = group.windowPair?.buildingId === id ? group.windowPair : undefined
@@ -109,7 +110,7 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
     variant,
     ...(windowPair && { pairedWindows: windowPair.edge }),
     ...(lane && { laneFrontage: { edge: sanLucaFrontage.edge, pointed: lane.pointed } }),
-    ...(frontage && { frontageEdge: frontage.edge }),
+    ...(frontage && { frontageEdge: frontage.edge, sillsAndShutters: frontage.sillsAndShutters }),
     openingDetail: sanPolo?.opening,
     appearance: {
       facade: {
@@ -123,7 +124,7 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
         en: 'A plausible wall finish for the house type. The historic coating and masonry of this wall remain unverified.',
         it: 'Finitura plausibile per questa tipologia abitativa. Il rivestimento storico e la muratura di questo edificio restano da verificare.',
       } },
-      colour: { value: colour, grade, sourceIds: [group.view, study], note: {
+      colour: { value: colour, grade, sourceIds: [sillComparison ?? group.view, study], note: {
         en: 'Illustrative colour drawn from the range of the comparative painting and finish study. The original pigment remains unknown.',
         it: 'Tinta indicativa dedotta dalla gamma del dipinto di confronto e dallo studio delle finiture. Il pigmento originale resta ignoto.',
       } },
@@ -134,8 +135,12 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
       } } }),
       ...((variant === 'historic' || lane || sanPolo) && { trim: {
         value: /** @type {const} */ ('istrian-stone'), grade,
-        sourceIds: sanPolo ? ['lazzarini-istrian-stone', sanPolo.source] : ['lazzarini-istrian-stone'],
-        note: sanPolo?.trim ?? (lane ? {
+        sourceIds: sillComparison ? ['lazzarini-istrian-stone', sillComparison]
+          : sanPolo ? ['lazzarini-istrian-stone', sanPolo.source] : ['lazzarini-istrian-stone'],
+        note: sillComparison ? {
+          en: 'The painted sills are pale. The model suggests Istrian stone by analogy with Venetian building practice. The sill material and dimensions at Corte Contarina remain unknown.',
+          it: 'I davanzali dipinti sono chiari. Il modello ipotizza la pietra d’Istria per analogia con la pratica edilizia veneziana. Restano ignoti il materiale e le misure dei davanzali di Corte Contarina.',
+        } : sanPolo?.trim ?? (lane ? {
           en: 'Pale stone frames the windows and doorway and forms the low threshold. Istrian stone is inferred from regional building practice.',
           it: 'La pietra chiara incornicia finestre e porta e forma la bassa soglia. L’uso della pietra d’Istria è ipotizzato dalla pratica edilizia locale.',
         } : {

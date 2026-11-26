@@ -66,7 +66,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, frontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -274,6 +274,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       if (lane && (lane.edge[0] !== edge.start[0] || lane.edge[1] !== edge.start[1] ||
           lane.edge[2] !== edge.end[0] || lane.edge[3] !== edge.end[1])) continue
       const key = `${id}:${edge.start}:${edge.end}`
+      const frontage = record?.frontageEdge
+      const registered = frontage && sameGridPoint(edge.start, frontage[0]) && sameGridPoint(edge.end, frontage[1])
+      const shutters = registered && record.sillsAndShutters
       if (!edges.has(key)) {
         if (edges.size >= edgeBudget) break
         const campoCorner = hasCalleOrbi && id === calleOrbiWallId &&
@@ -283,12 +286,14 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
           bx === edge.end[0] && by === edge.end[1]
         const santaCroceWindows = santaCroce && sameGridPoint(edge.start, santaCroceFrontage.start) &&
           sameGridPoint(edge.end, santaCroceFrontage.end)
-        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
-          parcelMatched: Boolean(matched), parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
+        edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour,
+          trim: shutters ? 4 : trim, panels, canalHouse,
+          parcelMatched: Boolean(matched), frontageId: shutters ? id : parcelFrontageId,
+          campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
         drawn.add(id)
       }
-      const frontage = record?.frontageEdge
-      if (frontage && sameGridPoint(edge.start, frontage[0]) && sameGridPoint(edge.end, frontage[1])) {
+      if (record.sillsAndShutters) continue
+      if (registered) {
         doors.set(id, { key, length: edge.length, frontageId: id })
         continue
       }
@@ -303,7 +308,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const doorEdges = new Map([...doors.values()].map(door => [door.key, door]))
   /** @type {Record<number, string>} */
   const frontageFaces = {}
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, frontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -330,10 +335,10 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
       else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
     }
-    const frontageId = doorEdges.get(key)?.frontageId ?? parcelFrontageId
-    if (frontageId) {
+    const pickedFrontage = doorEdges.get(key)?.frontageId ?? frontageId
+    if (pickedFrontage) {
       const firstFace = indices.length / 3
-      frontageFaces[firstFace] = frontageFaces[firstFace + 1] = frontageId
+      frontageFaces[firstFace] = frontageFaces[firstFace + 1] = pickedFrontage
     }
     if (flip) indices.push(offset, offset + 2, offset + 1, offset, offset + 3, offset + 2)
     else indices.push(offset, offset + 1, offset + 2, offset, offset + 2, offset + 3)
@@ -467,7 +472,16 @@ const fragment = `
 
     float detail = facadeFade * (1.0 - smoothstep(0.60, 1.35, max(fwidth(p.x), fwidth(p.y))));
     float inside = facadeCoverage(opening);
-    float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * min(vFacadeTrim, 1.0) * stoneOpacity;
+    // Corte Contarina uses pale sills and open shutter leaves on the first upper row.
+    bool hasShutters = vFacadeTrim == 4.0;
+    float shutter = 0.0;
+    if (hasShutters && windowFits && principal > 0.5) {
+      float leafX = abs(windowX) - windowHalfWidth - 0.24;
+      float leaf = facadeOpening(vec2(leafX, floorY - sill), 0.18, windowHeight, 0.0);
+      shutter = facadeCoverage(leaf) * (1.0 - inside) * 0.82;
+    }
+    float surround = hasShutters ? 0.0
+      : max(threshold, facadeCoverage(opening - stoneWidth) - inside) * min(vFacadeTrim, 1.0) * stoneOpacity;
     surround = max(surround, facadeCoverage(stoneSill) * (1.0 - inside) * 0.85);
     #ifdef CASTELLO_LANE
       if (vFacadeLayout.w == 1.0 && windowFits) {
@@ -480,9 +494,10 @@ const fragment = `
     #ifdef GIUDECCA_PANELS
       if (panelJoint > 0.0) return vec4(wall * 1.22, panelJoint * detail);
     #endif
-    float alpha = surround + recess;
+    float alpha = surround + recess + shutter;
     if (alpha * detail == 0.0) discard;
-    return vec4((wall * 0.37 * recess + facadeStone * surround) / alpha, alpha * detail);
+    vec3 shutterColour = wall * vec3(0.27, 0.22, 0.17);
+    return vec4((wall * 0.37 * recess + facadeStone * surround + shutterColour * shutter) / alpha, alpha * detail);
   }
 `
 
