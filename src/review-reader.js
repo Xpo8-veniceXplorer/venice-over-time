@@ -8,7 +8,7 @@ import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { tobaccoFrontage } from './santa-croce-tobacco-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
@@ -232,7 +232,6 @@ function ramoQuintoFrontageSection(locale) {
     <p>${h(limit)}</p><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
 }
 
-const formentiSouthWallId = 'osm-20804300-22dc23d32e279751'
 const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
 const formentiSouthTodayEdition = evidenceEditionIds.indexOf('today')
 const formentiSouthPhotos = [

@@ -4,7 +4,7 @@ import { benvenuti1913 } from './benvenuti-1913.js'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { gradeColors } from './grade-colors.js'
-import { parcel2091WallId } from './domestic-facades.js'
+import { formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
@@ -418,6 +418,12 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
         const frontage = pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
         if (frontage) return frontage
+      }
+      if (eraId === 'today' && wall?.layer.id === 'city-buildings' && wall.properties.building_id === formentiSouthWallId) {
+        const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
+        if (roof && !extrusionBeforeMesh(wall, roof, localToMercator)) {
+          return { building_id: wallUnderRoof(roof, map)?.properties.building_id, tier: 'roof' }
+        }
       }
       const resolveOrdinaryRoof = ['1500', 'c1729', '1846', 'c1863'].includes(eraId)
       const laneEdition = ['c1886', '1913', '1997'].includes(eraId)
