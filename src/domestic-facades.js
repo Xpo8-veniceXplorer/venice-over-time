@@ -20,6 +20,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
  *   frontageEdge?: import('./early-domestic-facades.js').FrontageEdge,
  *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage, openingDetail?: import('./early-domestic-facades.js').OpeningDetail}} DomesticFacade */
 
+export const formentiSouthWallId = 'osm-20804300-22dc23d32e279751'
 export const calleOrbiWallId = 'osm-19269730-cd36371d1833614f'
 export const domesticFacadeEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const domesticCohorts = /** @type {Record<string, Cohort[]>} */ (/** @type {unknown} */ (data))

@@ -8,8 +8,9 @@ import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
+import { tobaccoFrontage } from './santa-croce-tobacco-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
@@ -232,6 +233,7 @@ function ramoQuintoFrontageSection(locale) {
 }
 
 const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
+const formentiSouthTodayEdition = evidenceEditionIds.indexOf('today')
 const formentiSouthPhotos = [
   {
     title: { en: 'Alfonso Bussolin · Case Nuove, looking west', it: 'Alfonso Bussolin · Case Nuove, vista verso ovest' },
@@ -257,6 +259,21 @@ function formentiSouthFrontageSection(locale) {
   return `<details data-formenti-south-frontage-evidence><summary>${h(title)}</summary>
     <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p>${h(limit)}</p><ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
+function formentiSouthTodaySection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Formenti Sud · fotografie del 18 dicembre 2017' : 'Formenti South · photographs from 18 December 2017'
+  const observation = it
+    ? 'Nella vista verso ovest, dietro l’edificio rosso del Ramo Quinto, si vede un tratto di parete dalla superficie giallo chiaro con aperture rettangolari e cornici chiare presso l’angolo nord-est. La ripresa in senso opposto mostra solo parte del prospetto ovest, con aperture rettangolari.'
+    : 'In the westward view, behind the red Ramo Quinto building, the strip near the northeast corner shows a pale yellow wall and rectangular openings with light surrounds. The reverse view shows only part of the west face, with rectangular openings.'
+  const limit = it
+    ? 'Restano da verificare i prospetti completi, le tinte esatte e i materiali della parete e delle cornici.'
+    : 'Full elevations, exact colours, and wall and surround materials remain unverified.'
+  return `<details data-formenti-south-today-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limit)}</p>
+    <ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
 const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
@@ -628,13 +645,28 @@ const geometryUseStatusIt = new Map([
   ['Public domain', 'Pubblico dominio'],
 ])
 
+const sanZanDegolaWoodcut = {
+  title: {
+    en: 'San Zan Degolà in the 1500 woodcut',
+    it: 'San Zan Degolà nella xilografia del 1500',
+  },
+  note: {
+    en: 'The inscription and tall campanile beside the crossing, east of the rio, identify San Giovanni Decollato in the print (B, depicted). The tower’s exact base and dimensions remain unknown. The nearby wall runs roughly parallel to the south edge of the flat outline inferred from four 1808 cadastral vertices. Its apparent western turn and the point where a roof hides it to the east miss the corresponding corners. The wall, its openings and the nearby pitched roofs remain unassigned to the church.',
+    it: 'L’iscrizione e l’alto campanile, presso l’attraversamento sulla riva orientale del rio, identificano San Giovanni Decollato nella stampa (B, raffigurato). Restano incerti la posizione esatta della base e le dimensioni del campanile. Il muro vicino corre quasi parallelo al lato sud della sagoma in pianta inferita da quattro vertici catastali del 1808. L’apparente svolta a ovest e il punto in cui un tetto nasconde il muro a est non coincidono con i vertici corrispondenti. L’attribuzione alla chiesa del muro, delle sue aperture e dei tetti a falde vicini resta incerta.',
+  },
+  sources: [evidenceSources['1500']],
+}
+
 export function traceCard(eraId, trace, sources, locale) {
   const t = words[locale]
   const appearance = giudeccaFacadeEvidence(eraId, trace.id)
   const group = eraId === '1500' && Object.hasOwn(giudecca1500GroupEvidence, trace.id)
     ? giudecca1500GroupEvidence[trace.id] : undefined
+  const sanZanDegola = eraId === '1500' && trace.id === 'santa-croce-san-zan-degola-core-1500'
   const historicalNote = eraId === 'c1729' && Object.hasOwn(giudeccaC1729TraceNotes, trace.id)
     ? giudeccaC1729TraceNotes[trace.id] : undefined
+  const industrialFrontage = eraId === 'c1863' && trace.id === 'santa-croce-rio-sant-andrea-west-c1863'
+    ? tobaccoFrontage : undefined
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -661,7 +693,7 @@ export function traceCard(eraId, trace, sources, locale) {
         <p>${h(group.limits[locale])}</p>
         <p><a href="${h(releasePath('/prints/1500-v1/details/' + trace.id + '.png'))}">${locale === 'it' ? 'Apri il dettaglio della xilografia (Cleveland, CC0)' : 'Open the woodcut detail (Cleveland, CC0)'}</a></p>
       </details>` : ''}
-      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}</div>`
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}${industrialFrontage ? historicalNoteCard(industrialFrontage, locale) : ''}${sanZanDegola ? historicalNoteCard(sanZanDegolaWoodcut, locale) : ''}</div>`
 }
 
 function paradisoCard(locale) {
@@ -998,9 +1030,14 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += ramoQuintoFrontageSection(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.building_id === 'osm-20804300-22dc23d32e279751' &&
+      properties.base === 0 && properties.building_id === formentiSouthWallId &&
       properties.first === formentiSouthEdition && properties.last === formentiSouthEdition) {
     appearance += formentiSouthFrontageSection(locale)
+  }
+  if (eraId === 'today' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.building_id === formentiSouthWallId &&
+      properties.first === formentiSouthTodayEdition && properties.last === formentiSouthTodayEdition) {
+    appearance += formentiSouthTodaySection(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.first === formentiSouthEdition && properties.last === formentiSouthEdition &&
