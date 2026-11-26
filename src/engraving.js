@@ -282,7 +282,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
   }
 
   function pickRegisteredDomesticFrontage(point, map) {
-    if (!['c1729', '1846'].includes(eraId) || gradeFor) return
+    if (!['1500', 'c1729', '1846'].includes(eraId) || gradeFor) return
     const hit = pick(point, map.getCanvas(), part => part instanceof THREE.Mesh && part.geometry.userData.frontageFaces)
     if (!hit || !(hit.object instanceof THREE.Mesh)) return
     const id = hit.object.geometry.userData.frontageFaces[hit.faceIndex]
@@ -291,8 +291,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       feature.layer.id === 'city-buildings' && feature.properties.building_id === id)
     if (!wall) return
     // The strip and its stock wall are nearly coplanar. A nearer face of
-    // the same building can still hide the registered 1846 edge.
-    if (eraId === '1846' && extrusionBeforeMesh(wall, { ...hit, distance: hit.distance - 0.05 }, localToMercator)) return
+    // the same building can still hide the registered edge.
+    if (eraId !== 'c1729' && extrusionBeforeMesh(wall, { ...hit, distance: hit.distance - 0.05 }, localToMercator)) return
     return { layer: /** @type {const} */ ('city-buildings'), properties: { ...wall.properties, facade_id: id } }
   }
 

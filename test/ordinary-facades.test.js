@@ -334,7 +334,8 @@ test('Santa Margherita’s pointed pair replaces only the central upper bay of t
   }
   const shader = { ...ShaderLib.standard, uniforms: {} }
   material.onBeforeCompile(shader)
-  assert.match(shader.fragmentShader, /vFacadeLayout\.w == 4\.0 && principal == 1\.0 && abs\(bay - halfGroup\) < 0\.5/)
+  assert.match(shader.fragmentShader, /centralPrincipal = principal == 1\.0 && abs\(bay - halfGroup\) < 0\.5/)
+  assert.match(shader.fragmentShader, /vFacadeLayout\.w == 4\.0 && centralPrincipal/)
   assert.match(shader.fragmentShader, /facadeOpening\(vec2\(abs\(windowX\) - 0\.43, floorY - sill\), 0\.33, windowHeight, 0\.32\)/)
   assert.match(shader.fragmentShader, /float door = vFacadeLayout\.w == 1\.0/)
   dispose()
@@ -368,6 +369,56 @@ test('Santa Margherita’s 1500 wall card links the comparison and keeps parcel 
     }
     const later = featureCard('c1729', 'ordinary-building', locale, wall.properties)
     assert.ok(!later.includes(pair) && !later.includes(roof))
+  }
+})
+
+test('San Simeon Grande shows the 1500 pointed pair only on the exposed northeast edge', () => {
+  const features = [23460, 23461].flatMap(y => buildingTile({ x: 35011, y, z: 16 }))
+  const id = 'osm-20804300-26893a5c4b2e6718'
+  const { properties } = featureFor(features, id, 0)
+  const roof = featureFor(features, id, 0, 'roof')
+  const neighbour = featureFor(features, 'osm-20901570-f3646b0a12ac14b0', 0)
+  const map = mapWith(features, 18)
+  map.bounds = new LngLatBounds([12.3243, 45.44065], [12.3252, 45.4412])
+  const scene = new Scene()
+  const toGrid = ([x, y]) => [
+    Math.round((origin.x + x * scale) * extent),
+    Math.round((origin.y - y * scale) * extent),
+  ]
+  for (const era of ['1500', 'c1729', '1846']) {
+    const dispose = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
+    const pairs = scene.children.flatMap(mesh => wallLayouts(mesh.geometry)
+      .filter(({ entrance }) => entrance === 7).map(layout => ({ mesh, layout })))
+    assert.equal(pairs.length, era === '1500' ? 1 : 0)
+    if (pairs.length) {
+      const [{ mesh, layout: { start, end, bays } }] = pairs
+      assert.deepEqual([toGrid(start), toGrid(end)], [[143407692, 96096052], [143407840, 96096276]])
+      assert.equal(bays, 2)
+      assert.deepEqual(Object.values(mesh.geometry.userData.frontageFaces), [id, id])
+      const front = new Vector3(0.834, 0.551, 0).normalize()
+      const centre = new Vector3((start[0] + end[0]) / 2, (start[1] + end[1]) / 2, 4.2)
+      const hit = new Raycaster(centre.clone().addScaledVector(front, 2), front.clone().negate()).intersectObject(mesh)[0]
+      assert.equal(mesh.geometry.userData.frontageFaces[hit.faceIndex], id)
+      const shader = { ...ShaderLib.standard, uniforms: {} }
+      mesh.material.onBeforeCompile(shader)
+      assert.match(shader.fragmentShader, /if \(vFacadeLayout\.w == 7\.0\) halfGroup = floor\(halfGroup\)/)
+      assert.match(shader.fragmentShader, /frontagePair = vFacadeLayout\.w == 7\.0 && centralPrincipal/)
+    }
+    dispose()
+  }
+
+  for (const [locale, grade, analogy, material] of [
+    ['en', 'C · Inferred', 'pair of narrow pointed upper windows with pale surrounds', 'Unknown material · D'],
+    ['it', 'C · Inferito', 'coppia di strette finestre a sesto acuto al piano superiore, con cornici chiare', 'Materiale ignoto · D'],
+  ]) {
+    const pick = { ...properties, facade_id: id }
+    const card = featureCard('1500', 'ordinary-building', locale, pick)
+    for (const phrase of [grade, analogy, material, '11459', 'clevelandart.org/art/1949.565',
+      'miracolo-della-reliquia-della-croce-in-campo-san-lio/', 'zenodo.16761169']) assert.ok(card.includes(phrase), phrase)
+    for (const control of [properties, { ...roof.properties, facade_id: id }, neighbour.properties]) {
+      assert.ok(!featureCard('1500', 'ordinary-building', locale, control).includes(analogy))
+    }
+    assert.ok(!featureCard('c1729', 'ordinary-building', locale, pick).includes(analogy))
   }
 })
 

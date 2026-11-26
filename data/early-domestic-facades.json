@@ -479,6 +479,17 @@
       },
       "map": "domestic-barbari",
       "view": "domestic-mansueti",
+      "frontage": {
+        "buildingId": "osm-20804300-26893a5c4b2e6718",
+        "edge": [[143407692, 96096052], [143407840, 96096276]],
+        "source": "domestic-mansueti",
+        "opening": "pointed-window-pair",
+        "parcel": "11459",
+        "note": {
+          "en": "On the exposed northeast edge, the atlas places one pair of narrow pointed upper windows with pale surrounds, by analogy with Mansueti’s Campo San Lio. De’ Barbari shows the built sector behind the Grand Canal. The rose plaster is illustrative. The individual 1500 elevation, doorway, window dimensions, surround material and original coating remain unknown.",
+          "it": "Sul lato nordorientale esposto l’atlante colloca una coppia di strette finestre a sesto acuto al piano superiore, con cornici chiare, per analogia con il dipinto di Campo San Lio di Mansueti. De’ Barbari mostra il settore edificato alle spalle del Canal Grande. L’intonaco rosato è indicativo. Restano ignoti il singolo prospetto nel 1500, l’ingresso, le misure delle finestre, il materiale delle cornici e il rivestimento originale."
+        }
+      },
       "walls": [
         [
           "osm-20804300-26893a5c4b2e6718",

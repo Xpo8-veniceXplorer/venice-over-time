@@ -66,7 +66,7 @@ const fregnanConcrete = new Color(fregnanWallSwatch)
 /** @typedef {typeof periods[number]} Period */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: CanonicalWallFeature, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
-/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, parcelFrontageId?: string, campoCorner: boolean, pairedWindows: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
+/** @typedef {{start: Point, end: Point, length: number, flip: boolean, broad: boolean, height: number, colour: Color, trim: number, panels: boolean, canalHouse: boolean, parcelMatched: boolean, frontageId?: string, campoCorner: boolean, pairedWindows: boolean, frontageWindowPair: boolean, santaCroceWindows: boolean, laneLayout: number}} Edge */
 /** @typedef {{minX: number, minY: number, maxX: number, maxY: number}} GridBounds */
 /** @typedef {'historic' | 'block' | 'giudecca'} Batch */
 
@@ -201,7 +201,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
   const appearances = new Map()
   /** @type {Map<string, Edge>} */
   const edges = new Map()
-  /** @type {Map<string, {key: string, length: number, frontageId?: string}>} */
+  /** @type {Map<string, {key: string, length: number}>} */
   const doors = new Map()
   const fallback = new Color(ordinaryAppearance(eraId).colour.value)
   const metresPerUnit = 1 / (scale * worldExtent)
@@ -241,6 +241,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const parcelFrontageId = parcelFrontageRequiresHit(eraId, matched) ? id : undefined
     const santaCroce = eraId === santaCroceFrontage.edition && id === santaCroceFrontage.wallId
     const lane = record?.laneFrontage
+    const frontage = record?.frontage
     if (!appearances.has(id)) {
       appearances.set(id, record?.appearance ?? record?.canalHouse?.appearance ??
         (housing ? giudeccaFacadeWall(props) : appearanceFor(eraId, id, props)))
@@ -273,6 +274,7 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         ax === edge.start[0] && ay === edge.start[1] && bx === edge.end[0] && by === edge.end[1])) continue
       if (lane && (lane.edge[0] !== edge.start[0] || lane.edge[1] !== edge.start[1] ||
           lane.edge[2] !== edge.end[0] || lane.edge[3] !== edge.end[1])) continue
+      const registered = frontage && sameGridPoint(edge.start, frontage.edge[0]) && sameGridPoint(edge.end, frontage.edge[1])
       const key = `${id}:${edge.start}:${edge.end}`
       if (!edges.has(key)) {
         if (edges.size >= edgeBudget) break
@@ -284,12 +286,13 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
         const santaCroceWindows = santaCroce && sameGridPoint(edge.start, santaCroceFrontage.start) &&
           sameGridPoint(edge.end, santaCroceFrontage.end)
         edges.set(key, { ...edge, height, colour: panels ? fregnanConcrete : colour, trim, panels, canalHouse,
-          parcelMatched: Boolean(matched), parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
+          parcelMatched: Boolean(matched), frontageId: registered ? id : parcelFrontageId, campoCorner, pairedWindows,
+          frontageWindowPair: registered && frontage.opening === 'pointed-window-pair',
+          santaCroceWindows, laneLayout: lane ? (lane.pointed ? 5 : 6) : 0 })
         drawn.add(id)
       }
-      const frontage = record?.frontageEdge
-      if (frontage && sameGridPoint(edge.start, frontage[0]) && sameGridPoint(edge.end, frontage[1])) {
-        doors.set(id, { key, length: edge.length, frontageId: id })
+      if (registered && !frontage.opening) {
+        doors.set(id, { key, length: edge.length })
         continue
       }
       if (housing || block || canalHouse || matched || !complete || !edge.broad || edge.length < 4.8) continue
@@ -300,10 +303,10 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     }
   }
 
-  const doorEdges = new Map([...doors.values()].map(door => [door.key, door]))
+  const doorEdges = new Set([...doors.values()].map(door => door.key))
   /** @type {Record<number, string>} */
   const frontageFaces = {}
-  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, parcelFrontageId, campoCorner, pairedWindows, santaCroceWindows, laneLayout }] of edges) {
+  for (const [key, { start, end, length, flip, broad, height, colour, trim, panels, canalHouse, parcelMatched, frontageId, campoCorner, pairedWindows, frontageWindowPair, santaCroceWindows, laneLayout }] of edges) {
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -323,14 +326,13 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     const spacing = santaCroceWindows ? santaCroceFrontage.spacing : Math.min(bay * 1.35, (length - 2.8) / Math.max(1, bays - 1))
     // A negative layout value marks the start of the sourced fragment in the campo strip.
     const detail = laneLayout || (campoCorner ? calleOrbiFrontage.dimensions.campoSpan - length / 2
-      : panels ? 2 : pairedWindows ? 4 : Number(doorEdges.has(key)))
+      : panels ? 2 : pairedWindows ? 4 : frontageWindowPair ? 7 : Number(doorEdges.has(key)))
     for (let v = 0; v < 4; v++) {
       colours.push(colour.r, colour.g, colour.b)
       if (canalHouse) layouts.push(length, storey, 2, 3)
       else layouts.push(spacing, storey, bays, detail)
       trims.push(trim)
     }
-    const frontageId = doorEdges.get(key)?.frontageId ?? parcelFrontageId
     if (frontageId) {
       const firstFace = indices.length / 3
       frontageFaces[firstFace] = frontageFaces[firstFace + 1] = frontageId
@@ -382,6 +384,8 @@ const fragment = `
     float halfGroup = (vFacadeLayout.z - 1.0) * 0.5;
     float bay = clamp(floor(p.x / spacing + halfGroup + 0.5), 0.0, 2.0 * halfGroup);
     float windowX = p.x - (bay - halfGroup) * spacing;
+    // Choose the first of the two middle bays on an even registered strip.
+    if (vFacadeLayout.w == 7.0) halfGroup = floor(halfGroup);
     float floorIndex = max(1.0, floor(p.y / storey));
     float floorY = p.y - floorIndex * storey;
     float principal = 1.0 - step(0.5, abs(floorIndex - 1.0));
@@ -393,7 +397,9 @@ const fragment = `
     float window = facadeOpening(vec2(windowX, floorY - sill),
       windowHalfWidth, windowHeight, paired ? 0.32 : facadePeriod.z);
     // The paired pointed lights replace the central bay of the first upper row.
-    if (vFacadeLayout.w == 4.0 && principal == 1.0 && abs(bay - halfGroup) < 0.5) {
+    bool centralPrincipal = principal == 1.0 && abs(bay - halfGroup) < 0.5;
+    bool frontagePair = vFacadeLayout.w == 7.0 && centralPrincipal;
+    if ((vFacadeLayout.w == 4.0 && centralPrincipal) || frontagePair) {
       window = facadeOpening(vec2(abs(windowX) - 0.43, floorY - sill), 0.33, windowHeight, 0.32);
     }
     float door = vFacadeLayout.w == 1.0 ? facadeOpening(vec2(p.x, p.y - 0.04), 0.47, facadePeriod.w, 0.0) : 2.0;
@@ -448,8 +454,8 @@ const fragment = `
 
     float threshold = 0.0;
     float stoneWidth = 0.08;
-    float stoneOpacity = 0.36;
-    if (vFacadeLayout.w >= 5.0) {
+    float stoneOpacity = frontagePair ? 0.76 : 0.36;
+    if (vFacadeLayout.w == 5.0 || vFacadeLayout.w == 6.0) {
       // Calle dei Fabbri, on one short wall only. Dimensions are illustrative metres.
       bool pointed = vFacadeLayout.w == 5.0;
       float pairedX = abs(p.x) - (pointed ? 0.53 : 0.88);
@@ -467,7 +473,10 @@ const fragment = `
 
     float detail = facadeFade * (1.0 - smoothstep(0.60, 1.35, max(fwidth(p.x), fwidth(p.y))));
     float inside = facadeCoverage(opening);
-    float surround = max(threshold, facadeCoverage(opening - stoneWidth) - inside) * min(vFacadeTrim, 1.0) * stoneOpacity;
+    float trim = frontagePair ? 1.0 : min(vFacadeTrim, 1.0);
+    float surroundDistance = frontagePair ? facadeOpening(vec2(abs(windowX) - 0.43, floorY - sill + 0.12),
+      0.45, windowHeight + 0.24, 0.44) : opening - stoneWidth;
+    float surround = max(threshold, facadeCoverage(surroundDistance) - inside) * trim * stoneOpacity;
     surround = max(surround, facadeCoverage(stoneSill) * (1.0 - inside) * 0.85);
     #ifdef CASTELLO_LANE
       if (vFacadeLayout.w == 1.0 && windowFits) {
