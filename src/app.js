@@ -713,14 +713,16 @@ document.addEventListener('click', (event) => {
         const groups = packets.filter(p => p.eraId === state.era).map(p => {
           const option = (id, lng, lat, label) =>
             `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
-          const rows = p.ordinary.map(([id, lng, lat]) => {
+          const rows = p.ordinary.map(([id, lng, lat], index) => {
             const site = sampleOmission(p.eraId, id)
             const target = giudecca1913Target(p.eraId, id)
             const giudeccaSite = giudecca1913Disposition(p.eraId, id)
+            const draw = p.area === 'dorsoduro' && p.eraId === 'today'
+              ? (locale === 'it' ? 'Estrazione n.' : 'Draw') + ' ' + (index + 1) + ' · ' : ''
             const label = site ? `${site.title} · ${site.notice}`
               : giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : target?.label[locale]
             if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
-              return option(id, lng, lat, label ? `${label} · ${id}` : id)
+              return option(id, lng, lat, label ? `${label} · ${id}` : draw + id)
             return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
               option(marketId, market.anchor[0], market.anchor[1], market.label[locale])).join('')
           })

@@ -1,0 +1,3614 @@
+{
+  "area": "dorsoduro",
+  "edition": "today",
+  "title": {
+    "en": "Dorsoduro Today · roof evidence",
+    "it": "Dorsoduro Oggi · riscontri sulle coperture"
+  },
+  "status": "corrections-required",
+  "researchDate": "2026-11-26",
+  "reviewedRevision": "8b0eed9f5c588bcdaa5db3a05292f375f919a795",
+  "workpapers": [
+    {
+      "commit": "0657476867f48a537e1c12e44fb05c9287de2cb5",
+      "path": ".worktrees/merged-delegate-evidence/dorsoduro-today-fixed-packet.md"
+    },
+    {
+      "commit": "5fe4e1e64b828444b32d8e6bf58f314e8e6cca68",
+      "path": ".worktrees/merged-delegate-evidence/dorsoduro-today-remaining-roofs.md"
+    },
+    {
+      "commit": "3354ea3c65d049d3794d070fc3dd4689647cd881",
+      "path": ".worktrees/merged-delegate-evidence/dorsoduro-today-three-roof-registrations.md"
+    }
+  ],
+  "frozenDraw": {
+    "run": "source-verification-8058ed684a30-1",
+    "inventoryComplete": false,
+    "population": 1574,
+    "ordinaryCount": 79,
+    "mandatoryCount": 12,
+    "sha256": "c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4",
+    "blob": "418f9e672c693c39cdc40256e9667d9e24ee8373"
+  },
+  "counts": {
+    "observed": 8,
+    "partial": 52,
+    "held": 15
+  },
+  "rasterReceipts": {
+    "biennale-2014": {
+      "tileZoom": 18,
+      "tileResponses": 81,
+      "manifestSha256": "ebca4c1acce0c4e7560afd4adf8dab6a31458400987f266c1511b0111c40a6c3"
+    },
+    "world-imagery": {
+      "tileZoom": 19,
+      "tileResponses": 228,
+      "manifestSha256": "21a489c4d1d1ca0c213480b3d968d19484313159d9baa43697da1cddfc056e48"
+    }
+  },
+  "note": {
+    "en": "Roof observations cover draws 5–79 of the fixed sample: 8 observed, 52 partial and 15 held. The first four draws and 12 mandatory entries are in the companion fixed packet. The recent images date to 30 March 2025, with 20 February 2025 for draw 61. The 2014 date is the mosaic year. Continuity to the Today edition remains inferred.",
+    "it": "I riscontri sulle coperture riguardano le estrazioni da 5 a 79 del campione fisso: 8 osservate, 52 parziali e 15 in sospeso. Le prime quattro estrazioni e le 12 voci obbligatorie sono documentate nella scheda del campione fisso. Le riprese recenti risalgono al 30 marzo 2025, con l’eccezione del n. 61 del 20 febbraio 2025. Il 2014 indica l’anno del mosaico. La continuità fino all’edizione Oggi rimane un’inferenza."
+  },
+  "limits": {
+    "registration": {
+      "en": "The 75 exact IDs resolve to 99 wall parts in 12 frozen anchor tiles. Eight saved anchors are 1.36–3.70 m outside their remaining rings. The 2012, 2014 and 2025 views share source coordinates without a fitted warp. Roof projection, shade and inter-source registration limit local accuracy. The 8.47 m accuracy field is the supplier’s figure. Covering specifications, exact roof colour and pitch, façades, trim, openings, ground and quay elevations, and production tracing rights remain open.",
+      "it": "I 75 ID esatti corrispondono a 99 parti murarie in 12 tasselli fissati delle ancore. Otto ancore distano 1,36–3,70 m dalle sagome rimanenti. Le vedute del 2012, 2014 e 2025 usano le coordinate delle fonti senza deformazioni adattate. Proiezione delle coperture, ombra e registrazione tra le fonti limitano la precisione locale. Il valore di 8,47 m è dichiarato dal fornitore. Restano da verificare manti, colori e pendenze esatti, facciate, modanature, aperture, quote del suolo e delle rive e diritti di riutilizzo per i tracciati."
+    },
+    "height": {
+      "en": "The 42 linked wall tops reproduce ARPAV gronda. The 2020-05-16 field dates the source record. The underlying survey mosaic includes CTRN from 2007 or earlier and later updates. The other 33 wall tops are stock massing. Present measured eaves, ground and quay levels, the source vertical datum and its tie to the atlas water plane remain unresolved.",
+      "it": "Le sommità dei 42 muri collegati riproducono il campo gronda ARPAV. Il campo 2020-05-16 indica la data della scheda. Il mosaico di rilievo comprende CTRN del 2007 o anteriore e aggiornamenti successivi. Le altre 33 sommità sono schematiche. Restano da verificare le gronde attuali misurate, le quote di suolo e rive, il riferimento altimetrico della fonte e il raccordo con il piano d’acqua dell’atlante."
+    }
+  },
+  "sources": {
+    "frozen-draw": {
+      "title": {
+        "en": "Frozen building draw",
+        "it": "Estrazione fissa degli edifici"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/public/reviews/building-draws.json"
+    },
+    "agea-2012": {
+      "title": {
+        "en": "AGEA / MASE · 30 May 2012",
+        "it": "AGEA / MASE · 30 maggio 2012"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "date": "2012-05-30",
+      "layer": "OI.ORTOIMMAGINI.2012.32",
+      "flightIndex": "OI.DATEVOLO.2012"
+    },
+    "biennale-2014": {
+      "title": {
+        "en": "Biennale · Venice 2014 mosaic",
+        "it": "Biennale · mosaico di Venezia del 2014"
+      },
+      "url": "https://www.arcgis.com/home/item.html?id=d2f757386b314a059ea5ede3dc18b062",
+      "year": 2014,
+      "precision": "mosaic-year",
+      "service": "VE_GBE_2014_Clip30cm_tiff"
+    },
+    "worldview-2025": {
+      "title": {
+        "en": "Esri / Vantor WorldView-3 · 30 March 2025",
+        "it": "Esri / Vantor WorldView-3 · 30 marzo 2025"
+      },
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=json&geometry=12.327573%2C45.429709&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=0&mapExtent=12.327273%2C45.429509%2C12.327873%2C45.429909&imageDisplay=256%2C256%2C96&returnGeometry=false",
+      "date": "2025-03-30",
+      "sceneObjectId": 2460883,
+      "resolutionM": 0.31,
+      "providerAccuracyM": 8.47
+    },
+    "lg01-2025": {
+      "title": {
+        "en": "Esri / Vantor LG01 · 20 February 2025",
+        "it": "Esri / Vantor LG01 · 20 febbraio 2025"
+      },
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=json&geometry=12.313642%2C45.435922&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=0&mapExtent=12.3133670%2C45.4357295%2C12.3139170%2C45.4361145&imageDisplay=256%2C256%2C96&returnGeometry=false",
+      "date": "2025-02-20",
+      "sceneObjectId": 2460881,
+      "resolutionM": 0.34,
+      "providerAccuracyM": 8.47
+    },
+    "mase-2000-series": {
+      "title": {
+        "en": "MASE national colour series · mosaic context",
+        "it": "Serie nazionale a colori MASE · contesto del mosaico"
+      },
+      "url": "https://www.pcn.minambiente.it/geoportal/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&outputSchema=http%3A%2F%2Fwww.isotc211.org%2F2005%2Fcsw&elementSetName=full&ID=m_amte%3A299FN3%3A2637cb18-6d0c-4508-bd6e-64804e85a550",
+      "seriesYear": 2000,
+      "precision": "series-era"
+    },
+    "arpav": {
+      "title": {
+        "en": "ARPAV Edifici / CTRN · CC BY 3.0",
+        "it": "ARPAV Edifici / CTRN · CC BY 3.0"
+      },
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "recordDate": "2020-05-16",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "osm": {
+      "title": {
+        "en": "OpenStreetMap contributors · ODbL",
+        "it": "Contributori di OpenStreetMap · ODbL"
+      },
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "cmb": {
+      "title": {
+        "en": "CMB · Santa Marta conversion and works dates",
+        "it": "CMB · trasformazione e date dei lavori a Santa Marta"
+      },
+      "url": "https://www.cmbcarpi.com/progetti/studentato-di-santa-marta"
+    },
+    "cdp": {
+      "title": {
+        "en": "CDP · residence inauguration, 9 December 2019",
+        "it": "CDP · inaugurazione della residenza, 9 dicembre 2019"
+      },
+      "url": "https://www.cdp.it/resources/cms/documents/CS_Inagurazione%20Santa%20Marta_2019-12-09.pdf",
+      "date": "2019-12-09"
+    },
+    "santa-marta-court": {
+      "title": {
+        "en": "Designers · open court photograph, 19 December 2019",
+        "it": "Progettisti · fotografia della corte aperta, 19 dicembre 2019"
+      },
+      "url": "https://static.wixstatic.com/media/c85242_930bb168de994ac090d14846c795b79c~mv2.jpg",
+      "date": "2019-12-19",
+      "dateSource": "EXIF DateTimeOriginal"
+    },
+    "santa-marta-layout": {
+      "title": {
+        "en": "CMB · works site layout",
+        "it": "CMB · planimetria di cantiere"
+      },
+      "url": "https://www.cmbcarpi.com/wp-content/uploads/2020/11/cmb-planimetria-studentato-santa-marta-hall-residence-planimetry-venice-venezia.jpg"
+    },
+    "santa-marta-east-photo": {
+      "title": {
+        "en": "CMB · Parallelepipedo roof",
+        "it": "CMB · tetto del Parallelepipedo"
+      },
+      "url": "https://www.cmbcarpi.com/wp-content/uploads/2020/11/cmb-studentato-santa-marta-edificio-parallelepipedo.jpg"
+    },
+    "chorus": {
+      "title": {
+        "en": "Chorus · Gesuati visitor plan",
+        "it": "Chorus · pianta dei Gesuati per i visitatori"
+      },
+      "url": "https://chorusvenezia.org/wp-content/uploads/2022/03/mappa_9481_1_zoom.jpeg"
+    },
+    "gesuati-east-photo": {
+      "title": {
+        "en": "Wolfgang Moroder · east view, 9 June 2014",
+        "it": "Wolfgang Moroder · veduta da est, 9 giugno 2014"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Facciata_orientale_chiesa_dei_Gesuati_Venezia.jpg",
+      "date": "2014-06-09"
+    },
+    "gesuati-front-photo": {
+      "title": {
+        "en": "Gesuati · south front, 11 December 2012",
+        "it": "Gesuati · fronte sud, 11 dicembre 2012"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_Chiesa_dei_Gesuati_Venice_2012.JPG",
+      "date": "2012-12-11"
+    },
+    "bosso-photo": {
+      "title": {
+        "en": "Abxbay · Palazzetto Bosso, 24 July 2016",
+        "it": "Abxbay · Palazzetto Bosso, 24 luglio 2016"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Palazzetto_bosso.jpg",
+      "date": "2016-07-24"
+    },
+    "frescada-photo": {
+      "title": {
+        "en": "Didier Descouens · Rio de la Frescada, 2 May 2013",
+        "it": "Didier Descouens · Rio de la Frescada, 2 maggio 2013"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:%28Venice%29_Rio_de_la_Frescada.jpg",
+      "date": "2013-05-02"
+    },
+    "osm-152080675": {
+      "title": {
+        "en": "OSM · Cubo inner-ring node edit, 31 May 2024",
+        "it": "OSM · modifica dei nodi dell’anello interno del Cubo, 31 maggio 2024"
+      },
+      "url": "https://www.openstreetmap.org/changeset/152080675",
+      "date": "2024-05-31"
+    },
+    "overlap-operation": {
+      "title": {
+        "en": "Frozen atlas overlap operation",
+        "it": "Ritaglio delle sovrapposizioni nell’atlante fissato"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/scripts/city-geography.py#L575-L608"
+    },
+    "osm-2375847-v3": {
+      "title": {
+        "en": "OSM · Cubo relation v3",
+        "it": "OSM · relazione del Cubo v3"
+      },
+      "url": "https://www.openstreetmap.org/relation/2375847/history/3"
+    },
+    "osm-138842417-v2": {
+      "title": {
+        "en": "OSM · Cubo inner ring v2",
+        "it": "OSM · anello interno del Cubo v2"
+      },
+      "url": "https://www.openstreetmap.org/way/138842417/history/2"
+    },
+    "osm-138842064-v2": {
+      "title": {
+        "en": "OSM · Cubo exterior v2",
+        "it": "OSM · contorno esterno del Cubo v2"
+      },
+      "url": "https://www.openstreetmap.org/way/138842064/history/2"
+    },
+    "osm-138842922-v12": {
+      "title": {
+        "en": "OSM · Frescada host v12",
+        "it": "OSM · edificio di riferimento alla Frescada v12"
+      },
+      "url": "https://www.openstreetmap.org/way/138842922/history/12"
+    },
+    "osm-902737388-v1": {
+      "title": {
+        "en": "OSM · adjacent Frescada building v1",
+        "it": "OSM · edificio adiacente alla Frescada v1"
+      },
+      "url": "https://www.openstreetmap.org/way/902737388/history/1"
+    },
+    "osm-818099014-v2": {
+      "title": {
+        "en": "OSM · rear cover v2",
+        "it": "OSM · copertura posteriore v2"
+      },
+      "url": "https://www.openstreetmap.org/way/818099014/history/2"
+    },
+    "osm-818099028-v2": {
+      "title": {
+        "en": "OSM · dome v2",
+        "it": "OSM · cupola v2"
+      },
+      "url": "https://www.openstreetmap.org/way/818099028/history/2"
+    },
+    "osm-818099027-v1": {
+      "title": {
+        "en": "OSM · lantern v1",
+        "it": "OSM · lanterna v1"
+      },
+      "url": "https://www.openstreetmap.org/way/818099027/history/1"
+    },
+    "osm-818099031-v1": {
+      "title": {
+        "en": "OSM · high nave roof v1",
+        "it": "OSM · copertura alta della navata v1"
+      },
+      "url": "https://www.openstreetmap.org/way/818099031/history/1"
+    },
+    "osm-818099019-v1": {
+      "title": {
+        "en": "OSM · broader nave outline v1",
+        "it": "OSM · sagoma più ampia della navata v1"
+      },
+      "url": "https://www.openstreetmap.org/way/818099019/history/1"
+    },
+    "osm-818317413-v2": {
+      "title": {
+        "en": "OSM · west rounded part v2",
+        "it": "OSM · parte arrotondata ovest v2"
+      },
+      "url": "https://www.openstreetmap.org/way/818317413/history/2"
+    },
+    "osm-818317414-v2": {
+      "title": {
+        "en": "OSM · east rounded part v2",
+        "it": "OSM · parte arrotondata est v2"
+      },
+      "url": "https://www.openstreetmap.org/way/818317414/history/2"
+    },
+    "osm-818317412-v1": {
+      "title": {
+        "en": "OSM · cross roof v1",
+        "it": "OSM · copertura trasversale v1"
+      },
+      "url": "https://www.openstreetmap.org/way/818317412/history/1"
+    },
+    "osm-818099015-v1": {
+      "title": {
+        "en": "OSM · east tower cap v1",
+        "it": "OSM · copertura del campanile est v1"
+      },
+      "url": "https://www.openstreetmap.org/way/818099015/history/1"
+    },
+    "osm-818099016-v1": {
+      "title": {
+        "en": "OSM · west tower cap v1",
+        "it": "OSM · copertura del campanile ovest v1"
+      },
+      "url": "https://www.openstreetmap.org/way/818099016/history/1"
+    },
+    "osm-138842138-v10": {
+      "title": {
+        "en": "OSM · university outline v10",
+        "it": "OSM · sagoma universitaria v10"
+      },
+      "url": "https://www.openstreetmap.org/way/138842138/history/10"
+    },
+    "fixed-draw-1-source-1": {
+      "title": {
+        "en": "Host outline",
+        "it": "Host outline"
+      },
+      "url": "https://www.openstreetmap.org/way/138841660"
+    },
+    "fixed-draw-1-source-2": {
+      "title": {
+        "en": "Calle Nova",
+        "it": "Calle Nova"
+      },
+      "url": "https://www.openstreetmap.org/way/174582209"
+    },
+    "fixed-draw-1-source-3": {
+      "title": {
+        "en": "2014 tile",
+        "it": "2014 tassello"
+      },
+      "url": "https://tiles.arcgis.com/tiles/MoJvoiFLdGpGY8Wb/arcgis/rest/services/VE_GBE_2014_Clip30cm_tiff/MapServer/tile/18/93853/140042"
+    },
+    "fixed-draw-1-source-4": {
+      "title": {
+        "en": "Abxbay, 13 August 2023, CC BY-SA 4.0, view 04",
+        "it": "Abxbay, 13 agosto 2023, CC BY-SA 4.0, veduta 04"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Salizada_San_Basegio_(Venice)_04.jpg"
+    },
+    "fixed-draw-1-source-6": {
+      "title": {
+        "en": "View 02",
+        "it": "View 02"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Salizada_San_Basegio_(Venice)_02.jpg"
+    },
+    "fixed-draw-2-source-1": {
+      "title": {
+        "en": "Mapped building",
+        "it": "Mapped building"
+      },
+      "url": "https://www.openstreetmap.org/way/138841372"
+    },
+    "fixed-draw-2-source-2": {
+      "title": {
+        "en": "Calle Contarini",
+        "it": "Calle Contarini"
+      },
+      "url": "https://www.openstreetmap.org/way/23243767"
+    },
+    "fixed-draw-2-source-3": {
+      "title": {
+        "en": "Mapped garden",
+        "it": "Mapped garden"
+      },
+      "url": "https://www.openstreetmap.org/way/1347147349"
+    },
+    "fixed-draw-2-source-4": {
+      "title": {
+        "en": "2014 anchor tile",
+        "it": "2014 anchor tassello"
+      },
+      "url": "https://tiles.arcgis.com/tiles/MoJvoiFLdGpGY8Wb/arcgis/rest/services/VE_GBE_2014_Clip30cm_tiff/MapServer/tile/18/93850/140044"
+    },
+    "fixed-draw-2-source-5": {
+      "title": {
+        "en": "North tile",
+        "it": "North tassello"
+      },
+      "url": "https://tiles.arcgis.com/tiles/MoJvoiFLdGpGY8Wb/arcgis/rest/services/VE_GBE_2014_Clip30cm_tiff/MapServer/tile/18/93849/140044"
+    },
+    "fixed-draw-2-source-6": {
+      "title": {
+        "en": "Francisco Anzola, 8 June 2017, CC BY 2.0",
+        "it": "Francisco Anzola, 8 giugno 2017, CC BY 2.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Scuola_Grande_di_San_Rocco_(34797235200).jpg"
+    },
+    "fixed-draw-2-source-7": {
+      "title": {
+        "en": "Lessormore, 30 September 2017, CC BY-SA 4.0",
+        "it": "Lessormore, 30 settembre 2017, CC BY-SA 4.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:San_Rocco_(Venice).jpg"
+    },
+    "fixed-draw-3-source-1": {
+      "title": {
+        "en": "San Barnaba outline",
+        "it": "San Barnaba outline"
+      },
+      "url": "https://www.openstreetmap.org/way/138843464"
+    },
+    "fixed-draw-3-source-2": {
+      "title": {
+        "en": "Campo San Barnaba",
+        "it": "Campo San Barnaba"
+      },
+      "url": "https://www.openstreetmap.org/way/172442990"
+    },
+    "fixed-draw-3-source-3": {
+      "title": {
+        "en": "2014 anchor tile",
+        "it": "2014 anchor tassello"
+      },
+      "url": "https://tiles.arcgis.com/tiles/MoJvoiFLdGpGY8Wb/arcgis/rest/services/VE_GBE_2014_Clip30cm_tiff/MapServer/tile/18/93852/140047"
+    },
+    "fixed-draw-3-source-4": {
+      "title": {
+        "en": "José Luiz, 13 September 2016, CC BY-SA 4.0, campo view",
+        "it": "José Luiz, 13 settembre 2016, CC BY-SA 4.0, campo veduta"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Campo_San_Barnaba_and_San_Barnaba_-_Venice_2016.jpg"
+    },
+    "fixed-draw-3-source-5": {
+      "title": {
+        "en": "José Luiz, 13 September 2016, CC BY-SA 4.0, front view",
+        "it": "José Luiz, 13 settembre 2016, CC BY-SA 4.0, fronte veduta"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:San_Barnaba_-_Venice_2016.jpg"
+    },
+    "fixed-draw-4-source-1": {
+      "title": {
+        "en": "Mapped range",
+        "it": "Mapped range"
+      },
+      "url": "https://www.openstreetmap.org/way/1346453168"
+    },
+    "fixed-draw-4-source-2": {
+      "title": {
+        "en": "Tennis grounds",
+        "it": "Tennis grounds"
+      },
+      "url": "https://www.openstreetmap.org/way/1346453170"
+    },
+    "fixed-draw-4-source-3": {
+      "title": {
+        "en": "Gardens",
+        "it": "Gardens"
+      },
+      "url": "https://www.openstreetmap.org/way/1346453171"
+    },
+    "fixed-draw-4-source-4": {
+      "title": {
+        "en": "2014 anchor tile",
+        "it": "2014 anchor tassello"
+      },
+      "url": "https://tiles.arcgis.com/tiles/MoJvoiFLdGpGY8Wb/arcgis/rest/services/VE_GBE_2014_Clip30cm_tiff/MapServer/tile/18/93851/140042"
+    },
+    "fixed-draw-4-source-5": {
+      "title": {
+        "en": "West tile",
+        "it": "West tassello"
+      },
+      "url": "https://tiles.arcgis.com/tiles/MoJvoiFLdGpGY8Wb/arcgis/rest/services/VE_GBE_2014_Clip30cm_tiff/MapServer/tile/18/93851/140041"
+    },
+    "fixed-draw-4-source-6": {
+      "title": {
+        "en": "Lothar John, 3 May 2016, CC BY-SA 3.0",
+        "it": "Lothar John, 3 maggio 2016, CC BY-SA 3.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Dorsoduro,_30100_Venezia,_Italy_-_panoramio_(456).jpg"
+    },
+    "fixed-draw-4-source-7": {
+      "title": {
+        "en": "Abxbay, 1 June 2011, CC BY-SA 3.0",
+        "it": "Abxbay, 1 giugno 2011, CC BY-SA 3.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_dei_Morti_Rio_delle_Terese.jpg"
+    },
+    "accademia-1986-structure-source-1": {
+      "title": {
+        "en": "Revellini",
+        "it": "Revellini"
+      },
+      "url": "https://air.iuav.it/handle/11578/275735"
+    },
+    "accademia-platform-connections-source-1": {
+      "title": {
+        "en": "Connection record",
+        "it": "Connection record"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f/src/evidence-revisions.js#L251-L258"
+    },
+    "accademia-platform-connections-source-2": {
+      "title": {
+        "en": "Mapped references",
+        "it": "Mapped references"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f/data/accademia-platform-connections.json"
+    },
+    "osm-19269730-97040a654017b1be-source-1": {
+      "title": {
+        "en": "Shelter way",
+        "it": "Shelter way"
+      },
+      "url": "https://www.openstreetmap.org/way/232457681/history/7"
+    },
+    "osm-19269730-97040a654017b1be-source-2": {
+      "title": {
+        "en": "Landing records",
+        "it": "Landing records"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f/data/waterfront-landings.json"
+    },
+    "osm-19269730-97040a654017b1be-source-3": {
+      "title": {
+        "en": "GodeNehler, 14 November 2019, CC BY-SA 4.0",
+        "it": "GodeNehler, 14 novembre 2019, CC BY-SA 4.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venedig_ACTV_Stop_Salute-4954.jpg"
+    },
+    "ponte-dell-accademia-source-2": {
+      "title": {
+        "en": "Didier Descouens, 9 May 2015, CC BY-SA 4.0",
+        "it": "Didier Descouens, 9 maggio 2015, CC BY-SA 4.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_bridge_in_Venice_(South_East_exposure).jpg"
+    },
+    "ponte-dell-accademia-1913-source-1": {
+      "title": {
+        "en": "Rijksmuseum photograph",
+        "it": "Rijksmuseum photograph"
+      },
+      "url": "https://hdl.handle.net/10934/RM0001.COLLECT.638113"
+    },
+    "ponte-dell-accademia-1913-source-2": {
+      "title": {
+        "en": "Atlas source notes",
+        "it": "Atlas source notes"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f/docs/period-appearance.md#dated-comparisons-in-the-city-scenes"
+    },
+    "santa-maria-della-salute-source-1": {
+      "title": {
+        "en": "Basilica history",
+        "it": "Basilica history"
+      },
+      "url": "https://basilicasalutevenezia.it/la-basilica/"
+    },
+    "santa-maria-della-salute-source-2": {
+      "title": {
+        "en": "Lower-body trace",
+        "it": "Lower-body trace"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f/data/district-work/dorsoduro.json"
+    },
+    "santa-maria-della-salute-source-3": {
+      "title": {
+        "en": "Gary Houston, 25 May 2005, CC0",
+        "it": "Gary Houston, 25 maggio 2005, CC0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Santa-Maria-della-Salute-20050525-013.jpg"
+    },
+    "draw-13-source-1": {
+      "title": {
+        "en": "OSM part v2",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/818099012/history/2"
+    },
+    "draw-22-source-1": {
+      "title": {
+        "en": "Mapped host v3",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/138843277/history/3"
+    },
+    "draw-28-source-1": {
+      "title": {
+        "en": "Platform way v10",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/138842420/history/10"
+    },
+    "draw-37-source-1": {
+      "title": {
+        "en": "School site v3",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/453826643/history/3"
+    },
+    "draw-42-source-1": {
+      "title": {
+        "en": "Scuola outline v5",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/138842472/history/5"
+    },
+    "draw-44-source-1": {
+      "title": {
+        "en": "Church v21",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/118714648/history/21"
+    },
+    "draw-47-source-1": {
+      "title": {
+        "en": "Mapped building v3",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/138843280/history/3"
+    },
+    "draw-61-source-1": {
+      "title": {
+        "en": "Mapped building v2",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/907356375/history/2"
+    },
+    "draw-77-source-1": {
+      "title": {
+        "en": "Tower part v1",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/817945566/history/1"
+    },
+    "draw-77-source-2": {
+      "title": {
+        "en": "Didier Descouens, 2 November 2016, CC BY-SA 4.0",
+        "it": "Didier Descouens, 2 novembre 2016, CC BY-SA 4.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Nicol%C3%B2_dei_Mendicoli_-_Campanile_Campiello_de_l%27oratorio.jpg",
+      "date": "2016-11-02"
+    },
+    "draw-79-source-1": {
+      "title": {
+        "en": "Mapped building v3",
+        "it": "OpenStreetMap · parte o edificio cartografato"
+      },
+      "url": "https://www.openstreetmap.org/way/138842674/history/3"
+    }
+  },
+  "previousOrdinary": [
+    {
+      "draw": 1,
+      "id": "ctrn-2832099-8caa88a905e797c8",
+      "anchor": [
+        12.319008,
+        45.431678
+      ],
+      "title": {
+        "en": "Calle Nova at San Basegio",
+        "it": "Calle Nova a San Basegio"
+      },
+      "note": {
+        "en": "Three dated aerials show adjoining warm roof runs. The 13 August 2023 ground view shows a shallow pitched roof and grey-beige render, light trim and two upper rows of four openings on the larger south-front host. Allocation to the survey triangle and exact measurements are held.",
+        "it": "Tre riprese aeree datate mostrano falde contigue di tono caldo. La foto da terra del 13 agosto 2023 mostra un tetto poco inclinato, intonaco grigio-beige, modanature chiare e due file superiori di quattro aperture sul fronte sud dell’edificio maggiore. L’attribuzione al triangolo di rilievo e le misure precise restano in sospeso."
+      },
+      "archivedFindings": [
+        "Position, footprint and eaves. 12.319008, 45.431678 in 16/35010/23463. idedi 2832099 gives 1.75 / 8.05 / 6.30 m, source coverage 0.878, and atlas wall top 8.05 m. The regional survey ring is triangular. It runs into the longer mapped building west of Calle Nova (OSM way 138841660). The surveyed south edge around 45.43154° N sits about 4 m behind the mapped host's south frontage around 45.43150° N. The street and blocks locate the host. The triangle's diagonal, back limit and correspondence to one structural unit remain open.",
+        "Roof. The 2012, 2014 (93853/140042) and 2025 views show several adjoining warm brown roof patches west of the lane, with visible changes in slope and alignment. The broad south-front host has a shallow pitched roof with visible reddish-brown tile courses in the 2023 ground view. The viewed slope and short end support a local hip reading. The whole host roof crosses beyond the frozen triangle, so hold its assignment to this component, the exact ridge, slope dimensions, north roof portions, tile specification and colour swatch.",
+        "Façade material, trim and openings. Abxbay's view 04 looks from the waterfront approach (12.319003, 45.431217) toward the gap at Calle Nova. The taupe south end just left of the gap is the mapped west-side host. Its visible wall field is smooth grey-beige render. The façade has a pale horizontal band and pale rectangular surrounds and sills. The photograph shows two upper rows of four rectangular bays, with shutters and awnings, and partial ground-level rectangular openings behind planting and the raised landing. View 02 from the east corroborates the building at the far end of the row. The pale surrounds have a stone-like appearance. Their composition, the render binder, the levels of the openings and the transfer of this elevation to the inset triangle remain open. The pink and exposed-brick ranges across the lane supply evidence for their own façades."
+      ],
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "fixed-draw-1-source-1",
+        "fixed-draw-1-source-2",
+        "fixed-draw-1-source-3",
+        "fixed-draw-1-source-4",
+        "fixed-draw-1-source-6"
+      ]
+    },
+    {
+      "draw": 2,
+      "id": "osm-18047380-5de24e257b730fcc",
+      "anchor": [
+        12.321525,
+        45.434993
+      ],
+      "title": {
+        "en": "Calle Contarini",
+        "it": "Calle Contarini"
+      },
+      "note": {
+        "en": "The dated images place small bright patches near the garden and larger flanking roofs. The cover and façade of this stepped fragment remain held. The 5 m wall is stock massing.",
+        "it": "Le vedute datate mostrano piccole zone chiare presso il giardino e tetti più grandi ai lati. Copertura e facciata del frammento a gradoni restano in sospeso. Il muro di 5 m è schematico."
+      },
+      "archivedFindings": [
+        "Position, footprint and eaves. 12.321525, 45.434993 in 16/35011/23462. The stepped ring corresponds approximately to OSM way 138841372 on the north side of Calle Contarini, at the west edge of mapped garden 1347147349. The wall uses 5.00 m atlas-modern-massing, grade D. A CTRN source ID, independent eaves measurement and vertical datum are absent for this tile wall.",
+        "Roof. The 2012 view shows bright small structures near the edge of the planted court. The 2014 cache (93850/140044 and 93849/140044) and the 2025 image locate the same court and larger flanking roofs. Bright patches, garden cover and adjacent structures prevent a one-to-one match to the small stepped ring. Hold which patch is its cover, its ridge, pitch, covering, and roof colour.",
+        "Façade material, trim and openings. All held. The nearest credited Commons results checked show the Scuola Grande di San Rocco from its own campo and a close architectural detail of San Rocco. Neither frame locates the small Calle Contarini face."
+      ],
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "fixed-draw-2-source-1",
+        "fixed-draw-2-source-2",
+        "fixed-draw-2-source-3",
+        "fixed-draw-2-source-4",
+        "fixed-draw-2-source-5",
+        "fixed-draw-2-source-6",
+        "fixed-draw-2-source-7"
+      ]
+    },
+    {
+      "draw": 3,
+      "id": "osm-42141070-e81d1202bd8a553a",
+      "anchor": [
+        12.325423,
+        45.433069
+      ],
+      "title": {
+        "en": "San Barnaba church",
+        "it": "Chiesa di San Barnaba"
+      },
+      "note": {
+        "en": "The aerials support the warm long pitched nave. The 13 September 2016 photographs document the separate pointed campanile and the pale campo front with pilasters, cornice, pediments and an arched entry. The two frozen parts, measured details and other faces remain held.",
+        "it": "Le riprese aeree documentano la lunga navata a falde di tono caldo. Le foto del 13 settembre 2016 mostrano il campanile appuntito distinto e il fronte chiaro sul campo con paraste, cornice, frontoni e ingresso ad arco. Restano in sospeso la corrispondenza dei due frammenti, le misure e gli altri prospetti."
+      },
+      "archivedFindings": [
+        "Position, footprint and eaves. 12.325423, 45.433069 in 16/35011/23463. The frozen ID resolves to two disconnected wall parts and falls inside the current mapped San Barnaba church outline, OSM way 138843464. The campo, Rio de San Barnaba and church nave locate the site. The parts trace portions of the church envelope while leaving an interior gap. Church components and exact perimeter are held for a new outline check. This is a member of the fixed ordinary draw by construction and a church by identity. Both parts use 22.00 m atlas-modern-massing, grade D, with no linked eaves or datum.",
+        "Roof. The 2012 and 2025 views show the long nave with two differently lit planes and a longitudinal ridge, appearing warm red-brown. The 2014 anchor tile 93852/140047 places the nave at its top-left across the west seam. The campo view identifies the tall pointed campanile as a distinct element seen behind the front. Support is for the nave's coarse pitched form and visible aerial colour family. Ridge height, slope, exact covering and the allocation of roof pieces to the two frozen parts are held.",
+        "Façade material, trim and openings. The view centred on San Barnaba's campo front shows pale block-jointed stone facing, orders of columns and pilasters, a dentilled cornice and triangular pediment, and a smaller pediment over the round-arched entry. The pediment has a circular perforated opening. Two shallow arched niches flank the portal. These are face-level observations. Stone species, measurements, the side and rear openings, and any assignment of individual façade bays to the broken atlas parts remain open."
+      ],
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "fixed-draw-3-source-1",
+        "fixed-draw-3-source-2",
+        "fixed-draw-3-source-3",
+        "fixed-draw-3-source-4",
+        "fixed-draw-3-source-5"
+      ]
+    },
+    {
+      "draw": 4,
+      "id": "ctrn-2836563-2200d65e980682e4",
+      "anchor": [
+        12.318489,
+        45.433763
+      ],
+      "title": {
+        "en": "Campiello del Teren",
+        "it": "Campiello del Teren"
+      },
+      "note": {
+        "en": "The pale patches and wide ribbed range by the sports grounds recur across the aerials. The individual roof, exact covering and façade of the survey triangle remain held.",
+        "it": "Le zone chiare e l’ampio tetto a fasce presso i campi sportivi ricorrono nelle riprese. Restano in sospeso la copertura individuale del triangolo di rilievo, il manto esatto e la facciata."
+      },
+      "archivedFindings": [
+        "Position, footprint and eaves. 12.318489, 45.433763 in 16/35010/23462. idedi 2836563 gives 1.62 / 5.72 / 4.10 m, source coverage 0.812, and atlas wall top 5.72 m. The frozen triangle straddles the southwest margin of today's larger mapped building near the kitchen gardens and tennis courts. The sports grounds provide position control. The diagonal of the triangle and the correspondence between this survey volume and a discrete current building component are held.",
+        "Roof. The three dated views show pale low roof patches beside a wider ribbed range and open sports rectangles. In the 2014 cache, the target is near the western edge of 93851/140042, with adjacent grounds on 93851/140041. The recurring layout locates the group. It provides no secure triangular roof or single ridge corresponding to the frozen ring. Hold form, pitch, covering, and colour at this ID.",
+        "Façade material, trim and openings. All held. Lothar John's closest dated geotagged view shows a planted pedestrian space and background street façades. No identifiable edge of this survey component is visible. Abxbay's Rio delle Terese view resolves Ponte dei Morti and the brick range by the canal farther south."
+      ],
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "fixed-draw-4-source-1",
+        "fixed-draw-4-source-2",
+        "fixed-draw-4-source-3",
+        "fixed-draw-4-source-4",
+        "fixed-draw-4-source-5",
+        "fixed-draw-4-source-6",
+        "fixed-draw-4-source-7"
+      ]
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "accademia-1986-structure",
+      "note": {
+        "en": "Retain documented completion of the wood-clad load-bearing steel successor in 1986. The photo supports the cladding appearance and Revellini supplies the structural identification.",
+        "it": "Completamento nel 1986 del ponte successivo in acciaio portante rivestito in legno."
+      },
+      "sourceIds": [
+        "accademia-1986-structure-source-1"
+      ]
+    },
+    {
+      "id": "accademia-2017-2018-restoration",
+      "note": {
+        "en": "Retain October 2017–September 2018 for the restoration episode. The 2015 photograph predates these works. Exact post-work coating and connection installation dates remain open.",
+        "it": "Restauro tra ottobre 2017 e settembre 2018. Restano da verificare le date esatte di finiture e raccordi."
+      },
+      "sourceIds": [
+        "accademia-1986-structure-source-1"
+      ]
+    },
+    {
+      "id": "accademia-platform-connections",
+      "note": {
+        "en": "Retain the separate edition-7 footway geometry following OSM centrelines and the estimated deck widths. The evidence card identifies wooden footways. Deck elevation, date of installation, and details of the present structures remain open. Roof and house openings are inapplicable to the open deck.",
+        "it": "Passerelle lignee separate nell’edizione Oggi. Quote dei piani, data di posa e dettagli restano aperti."
+      },
+      "sourceIds": [
+        "accademia-platform-connections-source-1",
+        "accademia-platform-connections-source-2"
+      ]
+    },
+    {
+      "id": "osm-19269730-97040a654017b1be",
+      "note": {
+        "en": "Retain as Salute ACTV shelter, linked to OSM 232457681 v7. The 2019 photograph shows a low cap, orange signage band, framed glazing, opaque panels and an open access bay. The model's 5 m wall is an atlas-ferry-schematic. Precise eaves, vertical datum, roof section, panel material and full opening layout are held.",
+        "it": "La foto del 2019 mostra la copertura bassa e la fascia arancione dell’approdo ACTV Salute. Il modello di 5 m è schematico."
+      },
+      "sourceIds": [
+        "osm-19269730-97040a654017b1be-source-1",
+        "osm-19269730-97040a654017b1be-source-2",
+        "osm-19269730-97040a654017b1be-source-3"
+      ]
+    },
+    {
+      "id": "ponte-dell-accademia",
+      "note": {
+        "en": "Retain the standing open arch and visible timber cladding. The 9 May 2015 southeast view shows the brown timber-clad profile and open railing. Revellini quotes Miozzi's 48 m chord and 6 m rise for the 1932 design and records the retention of the profile. The present section, landings, finish and individual rail details still need measured or dated works evidence. House roof, façade and window fields are inapplicable.",
+        "it": "Arco aperto e rivestimento ligneo documentati nella veduta da sudest del 9 maggio 2015. Sezione e approdi attuali da misurare."
+      },
+      "sourceIds": [
+        "accademia-1986-structure-source-1",
+        "ponte-dell-accademia-source-2"
+      ]
+    },
+    {
+      "id": "ponte-dell-accademia-1854",
+      "note": {
+        "en": "Historical phase. Retain Neville's single iron span from 1854 in the chronology. Its applied coating is unverified.",
+        "it": "Fase storica della singola arcata in ferro di Neville dal 1854. Rivestimento da verificare."
+      },
+      "sourceIds": [
+        "accademia-1986-structure-source-1"
+      ]
+    },
+    {
+      "id": "ponte-dell-accademia-1913",
+      "note": {
+        "en": "Historical appearance of the iron phase. The c. 1900 Rijksmuseum view shows the lattice and a relatively dark tone. Coating colour and 1913 maintenance history remain open.",
+        "it": "La fotografia del Rijksmuseum del 1900 circa mostra la struttura reticolare scura. Colore e manutenzione nel 1913 restano aperti."
+      },
+      "sourceIds": [
+        "ponte-dell-accademia-1913-source-1",
+        "ponte-dell-accademia-1913-source-2"
+      ]
+    },
+    {
+      "id": "ponte-dell-accademia-1933",
+      "note": {
+        "en": "Historical timber-arch phase. Retain the 1933 larch arch as the predecessor whose profile the later bridge follows.",
+        "it": "Arco in larice del 1933, precedente del profilo ripreso nella struttura successiva."
+      },
+      "sourceIds": [
+        "accademia-1986-structure-source-1"
+      ]
+    },
+    {
+      "id": "salute-landing-deck-today",
+      "note": {
+        "en": "Retain the mapped edition-7 gangway and deck as a separate landing surface. The 2019 view shows the shelter connection toward the quay. Exact deck levels, widths, installation date and current surface finish remain open. House eaves and openings are inapplicable.",
+        "it": "Passerella e piattaforma distinte. Quote, larghezze, data di posa e finiture esatte restano aperte."
+      },
+      "sourceIds": [
+        "osm-19269730-97040a654017b1be-source-2",
+        "osm-19269730-97040a654017b1be-source-3"
+      ]
+    },
+    {
+      "id": "santa-maria-della-salute",
+      "note": {
+        "en": "Retain the landmark's mapped church body, principal and secondary domes. The basilica documents the two rotundas. The 2005 and 2019 photographs show ribbed dome form, pale stone-facing appearance, sculpted scrolls and pediments, an arched portal and arched/semicircular window openings on the entrance and visible return. Stone and roof-cladding specifications and unseen faces stay open. The separate lower-body trace dorsoduro-salute-lower-body-today uses CTRN 2844931 **1.51 / 17.65 / 16.14 m** for that component. Survey epoch and datum remain open, along with measured dome and façade geometry.",
+        "it": "Corpo della basilica, cupola maggiore e cupola minore distinti. Foto del 2005 e 2019 documentano le facce visibili. Misure delle cupole, rivestimenti precisi e lati nascosti restano aperti."
+      },
+      "sourceIds": [
+        "santa-maria-della-salute-source-1",
+        "santa-maria-della-salute-source-2",
+        "santa-maria-della-salute-source-3",
+        "osm-19269730-97040a654017b1be-source-3"
+      ]
+    },
+    {
+      "id": "santa-maria-della-salute-1630",
+      "note": {
+        "en": "Historical event. Retain the 1630 plague vow and distinguish it from the first stone on 1 April 1631. Geometry and surfaces are inapplicable to the event.",
+        "it": "Voto per la peste nel 1630. Prima pietra il 1º aprile 1631."
+      },
+      "sourceIds": [
+        "santa-maria-della-salute-source-1"
+      ]
+    },
+    {
+      "id": "santa-maria-della-salute-1687",
+      "note": {
+        "en": "Historical event. Retain consecration on 9 November 1687. The basilica reports that Mass had already been celebrated there for several years. Separate roof, exterior and waterfront construction dates require their own evidence.",
+        "it": "Consacrazione il 9 novembre 1687. Restano da documentare le date delle singole opere."
+      },
+      "sourceIds": [
+        "santa-maria-della-salute-source-1"
+      ]
+    }
+  ],
+  "ordinary": [
+    {
+      "draw": 5,
+      "id": "osm-20901570-b5e54512343b6fe7",
+      "anchor": [
+        12.322513,
+        45.435766
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          21.8,
+          15.9
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 11.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A warm-brown E–W canal-front run recurs on the north bank beside the waterside tree strip. The stepped ring takes in the landward margin and a south-reaching leg under trees. The roof run is traceable, but the leg and division from the western neighbour are held.",
+        "it": "Sulla riva nord, accanto alla fascia alberata, ricorre una copertura bruna orientata est–ovest. La sagoma a gradoni comprende il margine interno e un braccio verso sud sotto gli alberi. Restano incerti il braccio e la separazione dall’edificio a ovest."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 6,
+      "id": "ctrn-2836582-93467e1dffd63a45",
+      "anchor": [
+        12.318835,
+        45.433843
+      ],
+      "wall": {
+        "tile": "16/35010/23462",
+        "parts": 1,
+        "spanM": [
+          30.7,
+          18.6
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2836582,
+        "footM": 1.51,
+        "eavesM": 9.29,
+        "relativeM": 7.78,
+        "wallTopM": 9.29
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Parallel pale roof strips beside the sports grounds and brighter western annex agree across both views. The 30.7 m survey piece follows parts of the long axis but its oblique side crosses strips. Keep the banded shed group and hold the component edge, roof section and allocation to individual bays.",
+        "it": "Le due vedute concordano sulle fasce chiare parallele presso i campi sportivi e sull’annesso più chiaro a ovest. Il frammento di rilievo, lungo 30,7 m, segue in parte l’asse ma taglia obliquamente le fasce. Restano incerti i bordi, la sezione e l’attribuzione alle singole campate."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 7,
+      "id": "ctrn-2831109-292990ea8e1debd6",
+      "anchor": [
+        12.314954,
+        45.433683
+      ],
+      "wall": {
+        "tile": "16/35009/23462",
+        "parts": 1,
+        "spanM": [
+          20.3,
+          19.6
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2831109,
+        "footM": 1.57,
+        "eavesM": 15.0,
+        "relativeM": 13.43,
+        "wallTopM": 15.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A warm long north–south roof with a short return on the open-ground south side recurs. The survey triangle covers the southern half of the range, and its SW vertex approaches the path past the adjacent roof. Hold the diagonal and wall/roof split.",
+        "it": "Sul lato sud dello spazio aperto ricorre un tetto caldo allungato nord–sud con una breve svolta. Il triangolo di rilievo copre la metà meridionale del corpo e raggiunge il passaggio presso il tetto adiacente. Restano incerti la diagonale e la distinzione tra muro e tetto."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 8,
+      "id": "ctrn-2836801-48370e4bac2c5337",
+      "anchor": [
+        12.321792,
+        45.434833
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          39.8,
+          10.9
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2836801,
+        "footM": 1.6,
+        "eavesM": 5.9,
+        "relativeM": 4.3,
+        "wallTopM": 5.9
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The 2012 and 2014 images show an angular pale cover leading into the larger pale range to the SE. WV shows a much darker surface, brighter narrow strips and strong haze. The triangle traverses the connection. Hold transfer of the earlier pale surface or a distinct triangular roof into Today pending a sharper independent recent view.",
+        "it": "Nel 2012 e nel 2014 si vede una copertura chiara angolare che si raccorda al corpo sudorientale. Nel 2025 compaiono una superficie più scura, strisce più chiare e forte foschia. Il triangolo attraversa il raccordo. Una ripresa recente più nitida è necessaria per confermare il colore e l’eventuale copertura triangolare."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 9,
+      "id": "ctrn-2828027-8ea52f3f706f3671",
+      "anchor": [
+        12.327005,
+        45.429599
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          20.8,
+          19.6
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2828027,
+        "footM": 1.55,
+        "eavesM": 9.96,
+        "relativeM": 8.41,
+        "wallTopM": 9.96
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The east arm of a recurring U-like reddish roof group is identifiable between a planted court and a dark north–south lane. The triangle projects west into the inner opening. Keep the arm and its apparent long alignment at compound scale. Hold its diagonal and court limit.",
+        "it": "Il braccio orientale di un complesso rossastro a U è riconoscibile tra la corte piantumata e la calle scura nord–sud. Il triangolo sporge a ovest nello spazio interno. L’asse è leggibile alla scala del complesso. Restano incerti la diagonale e il limite della corte."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 10,
+      "id": "osm-18047380-76dd9ba433adeffd",
+      "anchor": [
+        12.31815,
+        45.43293
+      ],
+      "wall": {
+        "tile": "16/35010/23463",
+        "parts": 3,
+        "spanM": [
+          85.9,
+          69.6
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The three parts cover a large block west and south of the long planted grounds. East–west red-brown roof runs, small courts and the southern canal frontage recur. The rings step through multiple roof planes and court margins. Keep the compound order and hold the per-part roof split and openings through the block.",
+        "it": "Tre frammenti coprono l’isolato a ovest e a sud dei giardini allungati. Ricorrono tetti bruno-rossastri est–ovest, corti piccole e il fronte meridionale sul rio. I contorni tagliano falde e margini delle corti. Restano incerti la ripartizione delle coperture e i passaggi nell’isolato."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 11,
+      "id": "ctrn-2833022-48fa40186f81f4c4",
+      "anchor": [
+        12.324979,
+        45.432132
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2833022,
+        "footM": 1.19,
+        "eavesM": 10.65,
+        "relativeM": 9.46,
+        "wallTopM": 10.65
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The little triangle lies over the join in a warm roof row east of the canal. A longer continuous run is visible to the E in both dates. The north and east triangle corners lack a distinct roof break, so hold the three specific edges.",
+        "it": "Il piccolo triangolo cade alla giunzione di una fila di tetti caldi a est del rio. In entrambe le riprese si vede un tratto più lungo e continuo verso est. Agli angoli nord ed est manca una discontinuità netta. I tre bordi restano incerti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 12,
+      "id": "ctrn-2838988-12386406fd9087f9",
+      "anchor": [
+        12.324058,
+        45.433871
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.1,
+          10.5
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2838988,
+        "footM": 1.1,
+        "eavesM": 12.9,
+        "relativeM": 11.8,
+        "wallTopM": 12.9
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The T/corner of the open paved routes fixes the host block. A dark narrow roof edge and its neighbour are discernible in WV, but the small polygon falls partly across very dark shade. The bright 2014 ground and shadow boundary leave the triangle and actual roof width held.",
+        "it": "L’incrocio a T dei percorsi pavimentati localizza l’isolato. Nel 2025 si distinguono un bordo scuro stretto e quello vicino, ma parte del poligono cade in ombra intensa. Il suolo chiaro e l’ombra del 2014 lasciano incerti il triangolo e la larghezza effettiva."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 13,
+      "id": "osm-1388418100-864005037bdb16e9",
+      "anchor": [
+        12.328344,
+        45.429658
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          9.2,
+          11.1
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 10.0
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The coordinates match the NW side part of Sant’Agnese beside the campo. The ring fits OSM way 818099012 within 0.91 m of its edges. A small patch and shadow below the longer nave roof do not independently resolve its roof limit or the mapped skillion form.",
+        "it": "Le coordinate individuano il corpo a nord-ovest di Sant’Agnese presso il campo. I bordi della sagoma distano al massimo 0,91 m da quelli della parte OSM 818099012. La piccola chiazza e l’ombra sotto la navata lasciano incerti il limite e la falda unica indicata in mappa."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "draw-13-source-1"
+      ]
+    },
+    {
+      "draw": 14,
+      "id": "ctrn-2835064-bb5c140c5047adf4",
+      "anchor": [
+        12.327519,
+        45.431833
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          10.8,
+          20.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2835064,
+        "footM": 0.86,
+        "eavesM": 14.99,
+        "relativeM": 14.13,
+        "wallTopM": 14.99
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The three sources locate the long SW–NE warm range at the NW side of the Calle Gambara court. The triangle crosses roof planes and narrows toward the court-side return. Hold its diagonal, roof-to-wall registration and court perimeter.",
+        "it": "Tre fonti localizzano il lungo corpo caldo sudovest–nordest sul lato nordovest della corte di Calle Gambara. Il triangolo taglia le falde e si restringe verso il risvolto sulla corte. Restano incerti la diagonale, il raccordo tetto–muro e il perimetro della corte."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 15,
+      "id": "osm-18047380-8da6cfc79333a1a2",
+      "anchor": [
+        12.324557,
+        45.433686
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          29.3,
+          31.6
+        ],
+        "anchorOutsideM": 2.28
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The west-side canal and N and S lateral roof runs identify the block. The C-like ring includes sections of both runs and strips toward the quay and inner opening. The saved anchor lies in the cutout. Hold splitting the two roof lobes and treat the public canal edge only as position control.",
+        "it": "Il rio a ovest e i corpi trasversali nord e sud identificano l’isolato. La sagoma a C comprende parte di entrambi e strisce verso la riva e lo spazio interno. L’ancora cade nel vuoto. La riva serve come riferimento planimetrico. La divisione tra le due coperture rimane aperta."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 16,
+      "id": "ctrn-2837623-6cd3ee632f585cea",
+      "anchor": [
+        12.32216,
+        45.434194
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          20.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2837623,
+        "footM": 1.5,
+        "eavesM": 13.49,
+        "relativeM": 11.99,
+        "wallTopM": 13.49
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Angled warm ribs and runs on the northwest canal bank recur. The triangle lands over the end of one bank-facing run and an inward join. Its point and side cannot delimit one roof. Hold individual slopes and party line.",
+        "it": "Ricorrono colmi e falde oblique di tono caldo sulla riva nordovest. Il triangolo prende l’estremità di un corpo sul rio e un raccordo interno. Punta e lato non delimitano una copertura autonoma. Restano incerti le singole falde e il confine tra edifici."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 17,
+      "id": "osm-18047380-73b22c00a4196bb6",
+      "anchor": [
+        12.325186,
+        45.43263
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          5.9,
+          9.2
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The bridge/canal intersection and north-bank row are clear. The small stepped piece falls by a dark recess at the bank, against a larger roof end. The narrow dark patch could include roof projection or gap. Hold its cover and material.",
+        "it": "L’incrocio tra ponte e rio e la fila sulla riva nord sono riconoscibili. Il frammento a gradoni cade presso una rientranza scura accanto a un tetto più grande. La fascia scura può includere una sporgenza o un vuoto. Copertura e materiale restano incerti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 18,
+      "id": "osm-19269730-c2048e57cbb75f68",
+      "anchor": [
+        12.332725,
+        45.430867
+      ],
+      "wall": {
+        "tile": "16/35013/23463",
+        "parts": 2,
+        "spanM": [
+          18.9,
+          26.4
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Two frozen parts touch adjoining brown roofs and internal cuts south of the Grand Canal. The recurring bank frontage and west passage locate the row. The stepped south part and small east lobe cross roof seams, so hold their individual edges.",
+        "it": "Due parti del modello toccano tetti bruni adiacenti e rientranze interne a sud del Canal Grande. Il fronte sulla riva e il passaggio occidentale localizzano la fila. Il corpo meridionale a gradoni e il piccolo lobo orientale tagliano le giunzioni tra falde. I singoli bordi restano incerti."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 19,
+      "id": "ctrn-2833819-e7b5dba36248106d",
+      "anchor": [
+        12.328075,
+        45.430425
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          30.5,
+          19.9
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2833819,
+        "footM": 1.28,
+        "eavesM": 13.89,
+        "relativeM": 12.61,
+        "wallTopM": 13.89
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A tan long roof beside the straight NE–SW way and smaller rear caps appear in the dated views. The triangle crosses a rear opening and reaches into the broad main roof slope. Hold exact court limit, the joint and assignment of all three sides.",
+        "it": "Le vedute mostrano un lungo tetto beige presso il percorso rettilineo nordest–sudovest e piccole coperture posteriori. Il triangolo attraversa un vuoto sul retro e raggiunge la falda principale. Restano incerti il limite della corte, la giunzione e l’attribuzione dei tre lati."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 20,
+      "id": "ctrn-2838440-15bb9d19c0f0672a",
+      "anchor": [
+        12.326682,
+        45.435502
+      ],
+      "wall": {
+        "tile": "16/35012/23462",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2838440,
+        "footM": 1.2,
+        "eavesM": 10.22,
+        "relativeM": 9.02,
+        "wallTopM": 10.22
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The setting recurs between the canal crossing and the upper-left broad court-roof group. The small triangle covers a corner at the junction of a bright return and a dark gap. A discrete roof edge at this component needs closer or oriented evidence. Compare draw 67.",
+        "it": "Il gruppo tra l’attraversamento del rio e il complesso attorno alla corte a nordovest ricorre nelle vedute. Il triangolo copre l’angolo tra un risvolto chiaro e un vuoto scuro. Per attribuire un bordo al singolo tetto serve una ripresa ravvicinata o orientata. Confrontare il n. 67."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ],
+      "comparison": "frescada",
+      "frozenTiersM": {
+        "wall": 10.22,
+        "roof": 11.17
+      }
+    },
+    {
+      "draw": 21,
+      "id": "ctrn-2832887-20addf84da6e2ca6",
+      "anchor": [
+        12.323589,
+        45.432985
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          19.9,
+          10.3
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832887,
+        "footM": 1.06,
+        "eavesM": 12.36,
+        "relativeM": 11.3,
+        "wallTopM": 12.36
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A compact brown pitched patch lies on the south side of the canal, among roofs trending landward. The triangle touches the roof and extends toward the dark bank-side gap. Hold the north corner and individual party lines.",
+        "it": "Una piccola copertura bruna a falde si trova sulla riva sud, fra tetti orientati verso l’interno. Il triangolo tocca la copertura e si allunga verso la lacuna scura sulla riva. Restano incerti l’angolo nord e i confini tra edifici."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 22,
+      "id": "ctrn-2832239-2c129dd4a219da7a",
+      "anchor": [
+        12.322396,
+        45.430589
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          20.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832239,
+        "footM": 1.11,
+        "eavesM": 10.19,
+        "relativeM": 9.08,
+        "wallTopM": 10.19
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The Calle dei Cortellotti junction and Zattere quay fix the block. The narrow triangle extends toward pavement past the apparent roof end in the 2025 view. Hold the quay-facing line and own roof assignment.",
+        "it": "L’incrocio di Calle dei Cortellotti e la riva delle Zattere localizzano l’isolato. Nella veduta del 2025 il triangolo stretto raggiunge la pavimentazione oltre l’apparente fine del tetto. Restano incerti il bordo verso la riva e la copertura del frammento."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav",
+        "draw-22-source-1"
+      ]
+    },
+    {
+      "draw": 23,
+      "id": "ctrn-2839492-2b7e406eaf2910ea",
+      "anchor": [
+        12.326023,
+        45.433901
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          30.8,
+          18.8
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2839492,
+        "footM": 2.27,
+        "eavesM": 14.3,
+        "relativeM": 12.03,
+        "wallTopM": 14.3
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The long warm range on the north side of the green court and alternating roof patches recur. The triangle covers the run's eastern portion and crosses the apparent ridge/long roof edge. Hold its sloped diagonal and split from the lighter E range.",
+        "it": "Ricorrono il lungo corpo di tono caldo a nord della corte verde e le superfici di colore alternato. Il triangolo copre la parte est e taglia l’apparente colmo o bordo lungo. Restano incerti la diagonale e lo stacco dal corpo più chiaro a est."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 24,
+      "id": "ctrn-2833497-6cf4753ff09767a8",
+      "anchor": [
+        12.329871,
+        45.430281
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          19.4,
+          20.3
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2833497,
+        "footM": 1.44,
+        "eavesM": 16.09,
+        "relativeM": 14.65,
+        "wallTopM": 16.09
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The canal corridor to the NW and roofs along a crossing lane identify the group. The triangle cuts across the shadowed space toward a bright ridge end to the SE. Hold individual west face and diagonal. Use the SE roof patch only as a group observation.",
+        "it": "Il rio a nordovest e i tetti lungo la calle trasversale identificano il gruppo. Il triangolo taglia la zona in ombra verso un colmo chiaro a sudest. Restano incerti il lato ovest e la diagonale. La falda sudorientale è leggibile alla scala del gruppo."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 25,
+      "id": "ctrn-2834374-784767868c1a472d",
+      "anchor": [
+        12.324108,
+        45.43198
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          20.3,
+          10.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2834374,
+        "footM": 1.59,
+        "eavesM": 5.71,
+        "relativeM": 4.12,
+        "wallTopM": 5.71
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A conspicuous pale E–W rectangular roof spans the inner court in both dates. The triangle runs into that roof from the west and omits its east end. The bridge-like cover is visible, with limits and attribution to the survey component held.",
+        "it": "Un evidente tetto rettangolare chiaro est–ovest attraversa la corte interna in entrambe le vedute. Il triangolo entra nella copertura da ovest e ne omette l’estremità est. Si vede la copertura a ponte. Restano incerti i suoi limiti e l’attribuzione al frammento."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 26,
+      "id": "osm-23758150-0fbc4444c2cdf5fc",
+      "anchor": [
+        12.314196,
+        45.432766
+      ],
+      "wall": {
+        "tile": "16/35009/23463",
+        "parts": 1,
+        "spanM": [
+          47.4,
+          67.9
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 10.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The older views depict a largely continuous grey top with smaller punctures. The 2025 view shows two long perimeter runs and a continuous recessed slot. The existing ring has an inner hole. The registered comparison supports keeping the open court at its mapped position.",
+        "it": "Le vedute più antiche mostrano una copertura grigia quasi continua con piccole aperture. Nel 2025 si vedono due corpi perimetrali e una lunga apertura incassata. La sagoma contiene già una corte aperta. Il confronto registrato indica di conservarne la posizione cartografica."
+      },
+      "sourceIds": [
+        "mase-2000-series",
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025"
+      ],
+      "comparison": "santa-marta-cubo",
+      "frozenTiersM": {
+        "wall": 10,
+        "roof": 10.95,
+        "ridge": 11.8
+      }
+    },
+    {
+      "draw": 27,
+      "id": "osm-18047380-5c68508244977b8b",
+      "anchor": [
+        12.319253,
+        45.434968
+      ],
+      "wall": {
+        "tile": "16/35010/23462",
+        "parts": 1,
+        "spanM": [
+          75.4,
+          68.3
+        ],
+        "anchorOutsideM": 1.6
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The large loop between the northern road/canal and southern canal links several distinct warm roofs and smaller white caps around internal courts. The perimeter generally follows the block while the interior boundaries cross distinct runs. The anchor is in a cutout. Hold all individual roof allocations.",
+        "it": "Il grande anello tra la strada e il rio a nord e il rio a sud unisce vari tetti caldi e coperture bianche minori intorno alle corti. Il perimetro segue approssimativamente l’isolato. I bordi interni tagliano corpi distinti, e l’ancora cade in una rientranza. Le attribuzioni individuali restano aperte."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 28,
+      "id": "osm-19269730-d1f9d46499b7d838",
+      "anchor": [
+        12.328693,
+        45.431623
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          12.6,
+          11.3
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "The southeastern of the two bright ACTV Accademia landing covers recurs off the bank in 2012, 2014 and 2025. Its long axis follows the ring of mapped floating platform 138842420. Nearby vessels are separate. Hold exact position by tide/date and cover thickness.",
+        "it": "La copertura chiara sudorientale dei due approdi ACTV dell’Accademia ricorre al largo della riva nel 2012, nel 2014 e nel 2025. Il suo asse lungo segue la piattaforma galleggiante 138842420. Le imbarcazioni vicine sono distinte. Restano incerti posizione rispetto a marea e data, orientamento esatto, spessore e gronda."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "draw-28-source-1"
+      ]
+    },
+    {
+      "draw": 29,
+      "id": "ctrn-2832150-5e07193fff83f859",
+      "anchor": [
+        12.320644,
+        45.432305
+      ],
+      "wall": {
+        "tile": "16/35010/23463",
+        "parts": 1,
+        "spanM": [
+          20.8,
+          19.6
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832150,
+        "footM": 1.11,
+        "eavesM": 9.83,
+        "relativeM": 8.72,
+        "wallTopM": 9.83
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The canal-side block has a warm frontage roof and lighter inner patches. The NW–SE crossing line of the triangle traverses more than one roof run and the inward point reaches the court-side margins. Hold structural component edges.",
+        "it": "L’isolato sul rio ha una copertura calda sul fronte e superfici più chiare all’interno. Il lato trasversale nordovest–sudest del triangolo incrocia più tetti e la punta raggiunge i margini della corte. Restano incerti i confini strutturali."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 30,
+      "id": "osm-19269850-3e8a9a846e237de6",
+      "anchor": [
+        12.329996,
+        45.429109
+      ],
+      "wall": {
+        "tile": "16/35012/23464",
+        "parts": 1,
+        "spanM": [
+          10.1,
+          21.7
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "A slim warm cover along the west side of the north–south internal passage is distinguishable from the wide roof to the NW and the large range to the east. The frozen ribbon follows the same axis. Hold the small end returns and the covering material.",
+        "it": "La stretta copertura calda a ovest del passaggio interno nord–sud si distingue dall’ampio tetto a nordovest e dal corpo a est. La striscia del modello segue lo stesso asse. Restano incerti i risvolti terminali e il materiale."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 31,
+      "id": "ctrn-2837462-53d7946f9056b622",
+      "anchor": [
+        12.321259,
+        45.434086
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          29.9
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2837462,
+        "footM": 1.53,
+        "eavesM": 9.79,
+        "relativeM": 8.26,
+        "wallTopM": 9.79
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The greenery and north–south tan range on its east side recur. The triangle takes in mixed roof and court-side dark areas west of the strong long roof line. Hold a distinct roof for the triangle and the west edge.",
+        "it": "Ricorrono il verde e il lungo corpo beige orientato nord–sud sul suo lato est. A ovest del bordo lungo ben visibile, il triangolo include sia tetto sia margini scuri della corte. Restano incerti una copertura autonoma per il triangolo e il bordo ovest."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 32,
+      "id": "ctrn-2835761-b6812eac1447ddca",
+      "anchor": [
+        12.332525,
+        45.430023
+      ],
+      "wall": {
+        "tile": "16/35013/23463",
+        "parts": 1,
+        "spanM": [
+          10.0,
+          10.3
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2835761,
+        "footM": 1.28,
+        "eavesM": 9.86,
+        "relativeM": 8.58,
+        "wallTopM": 9.86
+      },
+      "disposition": "held",
+      "note": {
+        "en": "A light irregular patch just west of the straight canal and a dark enclosed gap recur. The small triangle clips both. White highlights obscure an independent roof break. Hold the cover, limits and form.",
+        "it": "Ricorrono una superficie chiara irregolare a ovest del rio rettilineo e un vuoto scuro. Il triangolo li taglia entrambi. I riflessi bianchi nascondono l’eventuale stacco. Copertura, limiti e forma restano incerti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 33,
+      "id": "ctrn-2832912-0d14dd57ef359a16",
+      "anchor": [
+        12.331846,
+        45.428784
+      ],
+      "wall": {
+        "tile": "16/35012/23464",
+        "parts": 1,
+        "spanM": [
+          20.4,
+          10.1
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832912,
+        "footM": 1.42,
+        "eavesM": 14.13,
+        "relativeM": 12.71,
+        "wallTopM": 14.13
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The matched parallel row roofs isolate a dark transverse recess between the two central ranges. Most of the triangle falls on this recess or its edge. Hold the existence and extent of a distinct roof over the recess.",
+        "it": "Le file di tetti parallele individuano una rientranza scura trasversale tra i due corpi centrali. Gran parte del triangolo cade nella rientranza o sul bordo. L’esistenza e l’estensione di una copertura autonoma restano in sospeso."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 34,
+      "id": "osm-18047380-19b643fceb84c944",
+      "anchor": [
+        12.326029,
+        45.435425
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 2,
+        "spanM": [
+          30.8,
+          65.1
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The curved internal circulation line and NE–SW roof runs locate the long narrow cluster. The two parts span several perpendicular roofs and an open passage margin. Hold the central join and which roof belongs to each part.",
+        "it": "Il percorso interno curvo e le falde nordest–sudovest localizzano il gruppo lungo e stretto. I due frammenti comprendono tetti perpendicolari e il margine di un passaggio aperto. Restano incerti la giunzione centrale e l’attribuzione dei tetti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 35,
+      "id": "osm-19269730-3e626733926143bf",
+      "anchor": [
+        12.332046,
+        45.430688
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 2,
+        "spanM": [
+          66.6,
+          41.9
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The Grand Canal bank locates a compound with a green court on the west and denser roof runs on the east. Both parts reach across changes of roof direction and planted space. Keep the compound arrangement visible across the three dates and hold the scene split, especially at the western wing.",
+        "it": "La riva del Canal Grande localizza il complesso con una corte verde a ovest e tetti più fitti a est. Entrambi i frammenti attraversano cambi di orientamento e spazi piantumati. Le tre date sostengono l’assetto del complesso. La suddivisione del modello resta incerta, soprattutto a ovest."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 36,
+      "id": "ctrn-2835505-1a2521e8e30468aa",
+      "anchor": [
+        12.324411,
+        45.434399
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.0,
+          10.4
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2835505,
+        "footM": 1.2,
+        "eavesM": 9.52,
+        "relativeM": 8.32,
+        "wallTopM": 9.52
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A small light-brown patch sits south of the crossing canal and north of a denser roof cluster. The triangle picks up the patch and a shaded return, while the same bank and surrounding roofs locate it in 2014. Hold the roof break along the slanted side.",
+        "it": "Una piccola superficie bruno chiaro si trova a sud del rio trasversale e a nord del gruppo più fitto. Il triangolo comprende il tetto e un risvolto in ombra. La riva e i tetti circostanti lo localizzano nel 2014. Resta incerto lo stacco sul lato obliquo."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 37,
+      "id": "osm-20804400-d760197d1f806665",
+      "anchor": [
+        12.321659,
+        45.433293
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 3,
+        "spanM": [
+          67.5,
+          62.9
+        ],
+        "anchorOutsideM": 1.36
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 8.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The Liceo Artistico compound has pitched ranges around a clear square court. The eastern side is interrupted toward the paved area. The three parts traverse valleys and returns, and the anchor lies between rings. Preserve the court and hold component allocation.",
+        "it": "Il Liceo Artistico ha corpi a falde attorno a una corte quadrata ben visibile. Il lato est si interrompe verso la pavimentazione. I tre frammenti tagliano compluvi e risvolti, con l’ancora tra le sagome. La corte va mantenuta. L’attribuzione ai singoli corpi resta aperta."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "draw-37-source-1"
+      ]
+    },
+    {
+      "draw": 38,
+      "id": "osm-18047380-5c273b8b958380f1",
+      "anchor": [
+        12.325738,
+        45.435553
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 2,
+        "spanM": [
+          13.4,
+          25.6
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Two narrow frozen pieces follow a north–south diagonal between the larger roof rows. The north patch and southern return sit on different apparent planes with shade between. Hold the connecting strip and independent bounds of the two pieces.",
+        "it": "Due strisce del modello seguono una diagonale nord–sud tra file di tetti più grandi. La falda a nord e il risvolto a sud appaiono su piani diversi separati dall’ombra. Restano incerti il raccordo e i limiti delle singole parti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 39,
+      "id": "ctrn-2834867-90f66b21df64af0a",
+      "anchor": [
+        12.325501,
+        45.432297
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.1
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2834867,
+        "footM": 1.1,
+        "eavesM": 10.95,
+        "relativeM": 9.85,
+        "wallTopM": 10.95
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A recurrent brown hipped-looking corner group lies east of the canal bend. The small triangle touches the joined planes but stops well short of the curved outward roof run. Hold the triangle's separate roof and corner geometry.",
+        "it": "A est dell’ansa del rio ricorre un gruppo bruno angolare con falde apparentemente a padiglione. Il triangolo intercetta le falde congiunte e termina prima del tratto curvo esterno. La copertura autonoma e la geometria dell’angolo restano in sospeso."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 40,
+      "id": "osm-18047380-8141bab32626263f",
+      "anchor": [
+        12.322865,
+        45.433086
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          15.1,
+          21.8
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The block on the north bank has an elongated warm roof alongside a small eastern setback. The stepped ring takes in the shadowed rear and the bright south-facing margin of the roof. Hold the inward notch and division from the eastern wing.",
+        "it": "L’isolato sulla riva nord presenta un tetto caldo allungato presso un piccolo arretramento a est. La sagoma a gradoni include il retro in ombra e il margine meridionale illuminato. Restano incerti la rientranza e lo stacco dal corpo orientale."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 41,
+      "id": "ctrn-2832401-23c4cb2b4f21a6b8",
+      "anchor": [
+        12.321529,
+        45.431695
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          20.0,
+          10.8
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832401,
+        "footM": 0.76,
+        "eavesM": 4.16,
+        "relativeM": 3.4,
+        "wallTopM": 4.16
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The small triangle crosses the joint of a broad warm E–W roof and the open-sided lighter area east of it. Both dates place the roof run next to the planted strip. Hold the diagonal and the eastern cap/ground distinction.",
+        "it": "Il piccolo triangolo attraversa la giunzione di un ampio tetto caldo est–ovest con l’area più chiara e aperta a est. Entrambe le date collocano il tetto presso il verde. Restano incerti la diagonale e il confine tra copertura e terreno a est."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 42,
+      "id": "osm-20804400-f5860ee19ae5e5c5",
+      "anchor": [
+        12.323576,
+        45.433986
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          17.6,
+          10.1
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 8.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "The isolated Scuola dei Varoteri has a short E–W-leaning ridge and apparent hip ends in Campo Santa Margherita. The long axis and four-sided plan correspond to the ring in both views. Hold precise eaves and pitch.",
+        "it": "In Campo Santa Margherita, l’isolata Scuola dei Varoteri mostra un colmo breve di asse quasi est–ovest e apparenti falde terminali. Asse e pianta quadrilatera corrispondono alla sagoma in entrambe le vedute. Restano da verificare gronde e pendenza esatte."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "draw-42-source-1"
+      ]
+    },
+    {
+      "draw": 43,
+      "id": "ctrn-2835212-56f7685d1631e582",
+      "anchor": [
+        12.328605,
+        45.429641
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          10.1,
+          20.3
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2835212,
+        "footM": 1.27,
+        "eavesM": 8.35,
+        "relativeM": 7.08,
+        "wallTopM": 8.35
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A long warm rectangular roof occupies the west flank of the narrow open lane. The survey triangle accounts for one part of the visible range and cuts across its apparent west slope. Use the roof heading and hold the diagonal and court-side lower edge.",
+        "it": "Un lungo tetto caldo rettangolare occupa il lato ovest della calle stretta. Il triangolo copre parte del corpo e taglia l’apparente falda ovest. L’orientamento è leggibile. Restano incerti la diagonale e il bordo basso verso la corte."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 44,
+      "id": "osm-1388006700-979ba16b1c8111ed",
+      "anchor": [
+        12.327573,
+        45.429709
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          24.7,
+          20.5
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 18.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A pale round dome and adjoining pitched brown ranges locate Santa Maria del Rosario (Gesuati). The frozen residual spans parts of the mapped lower rear roof component and a dark join. The dome visible nearby belongs to a separately mapped part. Keep the group only and hold roof assignments at the residual.",
+        "it": "Una cupola chiara e corpi bruni a falde localizzano i Gesuati. Il residuo del modello occupa parte della copertura inferiore cartografata e di una giunzione scura. La cupola vicina è cartografata come parte distinta. Le attribuzioni al residuo restano aperte."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "draw-44-source-1",
+        "osm-818099014-v2",
+        "osm-818099028-v2"
+      ],
+      "comparison": "gesuati",
+      "frozenTiersM": {
+        "wall": 18,
+        "roof": 18.95,
+        "ridge": 19.8
+      }
+    },
+    {
+      "draw": 45,
+      "id": "osm-20804300-ce009909eb899176",
+      "anchor": [
+        12.321574,
+        45.4367
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          19.3,
+          25.6
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 15.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "A long NE–SW tan roof lies on the southwest bank, separated from the adjacent gables by apparent edge and ridge breaks. The frozen quadrilateral shares its main orientation. Keep the two long roof edges at coarse scale, with short ends and exact registration held.",
+        "it": "Un lungo tetto beige nordest–sudovest sorge sulla riva sudovest. Apparenti interruzioni del bordo e del colmo lo distinguono dai tetti adiacenti. Il quadrilatero segue lo stesso orientamento. I due lati lunghi sono leggibili a scala generale. Restano incerti i lati corti e la registrazione esatta."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 46,
+      "id": "osm-19269850-815914da96d82740",
+      "anchor": [
+        12.332661,
+        45.429195
+      ],
+      "wall": {
+        "tile": "16/35013/23464",
+        "parts": 3,
+        "spanM": [
+          23.5,
+          46.0
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Three small polygons cluster beside the north–south canal in a pocket between longer roof ranges. A pale patch and warm pitched areas recur in the pocket. Open or heavily shaded space interrupts the apparent joins. Hold the three individual roof limits.",
+        "it": "Tre piccoli poligoni si raggruppano presso il rio nord–sud, tra corpi più lunghi. Ricorrono una superficie chiara e falde di tono caldo. Spazi aperti o fortemente in ombra interrompono le apparenti giunzioni. I tre limiti individuali restano incerti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 47,
+      "id": "osm-918676790-2f18f813e59bda8f",
+      "anchor": [
+        12.31521,
+        45.433348
+      ],
+      "wall": {
+        "tile": "16/35009/23462",
+        "parts": 1,
+        "spanM": [
+          8.0,
+          13.0
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 7.2
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "A compact pale rectangle between the walled ground and the north–south route recurs in the local colour mosaic, 2012, 2014 and 2025. The ring follows its long direction, with a shadowed southern end. The mapped height tag is 3.36 m against the stock 7.20 m wall. Both require survey or works evidence before a height change.",
+        "it": "Un rettangolo chiaro e compatto fra il terreno recintato e il percorso nord–sud ricorre nel mosaico nazionale a colori e nelle vedute del 2012, 2014 e 2025. La sagoma segue l’asse lungo e l’estremità sud è in ombra. La quota OSM di 3,36 m e i 7,20 m del modello richiedono un rilievo o atti di cantiere."
+      },
+      "sourceIds": [
+        "mase-2000-series",
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "draw-47-source-1"
+      ]
+    },
+    {
+      "draw": 48,
+      "id": "osm-19269730-bf649da8be73868b",
+      "anchor": [
+        12.333625,
+        45.429446
+      ],
+      "wall": {
+        "tile": "16/35013/23463",
+        "parts": 2,
+        "spanM": [
+          21.0,
+          26.5
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The large brown roof at the square/canal approach is visible in 2012, 2014 and WV. One frozen part follows its principal ridge zone and the small SW part clips the green/shaded side. Hold that small part's cover and the division at the roof's west edge.",
+        "it": "Il grande tetto bruno presso l’accesso tra campo e rio compare nel 2012, nel 2014 e nel 2025. Un frammento segue la zona del colmo principale. Il frammento sudovest intercetta il verde e l’ombra. Restano incerti la sua copertura e il confine occidentale."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 49,
+      "id": "ctrn-2834894-3729139456b8d63f",
+      "anchor": [
+        12.325515,
+        45.432568
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          10.0,
+          10.4
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2834894,
+        "footM": 0.9,
+        "eavesM": 11.68,
+        "relativeM": 10.78,
+        "wallTopM": 11.68
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The small triangle lies just south of the canal at a join between several brown patches. The cross-axis contrast gives an apparent roof break, but an adjacent longer strip crosses the polygon. Hold all three component edges.",
+        "it": "Il piccolo triangolo cade a sud del rio alla giunzione di più superfici brune. Il contrasto trasversale suggerisce uno stacco e una striscia più lunga attraversa il poligono. Tutti e tre i bordi del frammento restano incerti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 50,
+      "id": "osm-560545670-99c9ee0f780cf1bd",
+      "anchor": [
+        12.322566,
+        45.433103
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          27.1,
+          23.9
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A canal-turn block has oblique roofs and a narrow band at its west side. The thin limb of this ring runs along the block edge and the broad lower portion extends into the canal-side corner. Hold its join toward the centre and the implied narrow standalone cover.",
+        "it": "All’ansa del rio l’isolato presenta tetti obliqui e una fascia stretta a ovest. Il braccio sottile della sagoma segue il bordo dell’isolato e la parte larga raggiunge l’angolo sul rio. Restano incerti il raccordo centrale e l’eventuale copertura stretta autonoma."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 51,
+      "id": "ctrn-2840170-b1a37019799a67e1",
+      "anchor": [
+        12.325185,
+        45.435636
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.1
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2840170,
+        "footM": 1.23,
+        "eavesM": 10.12,
+        "relativeM": 8.89,
+        "wallTopM": 10.12
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The dense block recurs between the surrounding lanes. WV haze and shaded interruptions leave the small triangle straddling faint edges of two apparent roof patches. Hold a discrete roof, ridge or colour for this ID.",
+        "it": "L’isolato denso ricorre tra le calli circostanti. Nella veduta del 2025 ombre e foschia fanno cadere il triangolo tra i bordi deboli di due falde apparenti. Copertura autonoma, colmo e colore restano in sospeso."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 52,
+      "id": "ctrn-2831696-b6f41b7ba37958b9",
+      "anchor": [
+        12.314973,
+        45.437014
+      ],
+      "wall": {
+        "tile": "16/35009/23461",
+        "parts": 1,
+        "spanM": [
+          13.3,
+          12.4
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2831696,
+        "footM": 3.16,
+        "eavesM": 7.94,
+        "relativeM": 4.78,
+        "wallTopM": 7.94
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The three sources show a repeated set of transverse warm shed bays on the west side of the navigation channel. One triangle cuts across a bay and into its neighbour near the water. Keep the recurring shed rhythm and hold the triangle, bay limit and waterside line.",
+        "it": "Le tre fonti mostrano capannoni di tono caldo con campate trasversali ripetute a ovest del canale navigabile. Il triangolo taglia una campata e quella adiacente presso l’acqua. Il ritmo è leggibile. Restano incerti il triangolo, il limite della campata e il bordo sull’acqua."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 53,
+      "id": "ctrn-2832117-76eb7d4604c3836b",
+      "anchor": [
+        12.319115,
+        45.431945
+      ],
+      "wall": {
+        "tile": "16/35010/23463",
+        "parts": 1,
+        "spanM": [
+          19.9,
+          10.9
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832117,
+        "footM": 1.41,
+        "eavesM": 7.66,
+        "relativeM": 6.25,
+        "wallTopM": 7.66
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The brown roofs at the junction just south of the quay recur. The broad E–W triangle covers two adjoining apparent runs and a narrow gap by the long southern row. Hold the roof assignment and oblique southern edge.",
+        "it": "Ricorrono i tetti bruni all’incrocio a sud della riva. Il triangolo largo est–ovest copre due tratti adiacenti e un vuoto stretto presso la lunga fila meridionale. L’attribuzione del tetto e il bordo sud obliquo restano incerti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 54,
+      "id": "ctrn-2833075-0cfc657be2039c7a",
+      "anchor": [
+        12.32648,
+        45.43047
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2833075,
+        "footM": 1.07,
+        "eavesM": 7.01,
+        "relativeM": 5.94,
+        "wallTopM": 7.01
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The eastern canal bank and an adjacent diagonal warm roof end are identifiable. The tip of the triangle reaches the dark strip along the water, with roof-to-bank distinction affected by shadow and lean. Hold the western edge and roof attribution.",
+        "it": "Si distinguono la riva orientale e l’estremità obliqua di un tetto caldo. La punta del triangolo raggiunge la striscia scura sull’acqua. Ombra e proiezione rendono difficile distinguere tetto e riva. Restano incerti il bordo occidentale e l’attribuzione della copertura."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 55,
+      "id": "osm-20804300-4e946e77c3432c3c",
+      "anchor": [
+        12.312745,
+        45.432171
+      ],
+      "wall": {
+        "tile": "16/35009/23463",
+        "parts": 1,
+        "spanM": [
+          10.9,
+          22.7
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 15.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "At Case Nuove, repeated detached pitched bars face the canal-side way. The frozen ring contains a narrow diagonal notch at the western side of one bar and approaches the ridge on the east. Hold whether the notch is physical and use the 1997 Case Nuove flat record for context only.",
+        "it": "Alle Case Nuove, una serie di corpi isolati a falde si affaccia sulla via lungo il rio. La sagoma ha una stretta tacca diagonale a ovest di un corpo e raggiunge il colmo a est. La tacca resta da verificare. La pianta delle Case Nuove del 1997 dà contesto."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 56,
+      "id": "ctrn-2834362-57257c8d2866beea",
+      "anchor": [
+        12.326813,
+        45.435049
+      ],
+      "wall": {
+        "tile": "16/35012/23462",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.1
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2834362,
+        "footM": 1.17,
+        "eavesM": 15.69,
+        "relativeM": 14.52,
+        "wallTopM": 15.69
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A warm hip-like corner on the northwest side of the dense canal-front group sits partly within the triangle. The dark inward edge between it and the nearby larger roofs persists in position but varies in appearance. Hold the triangle as a roof boundary.",
+        "it": "Un angolo caldo con apparenti falde a padiglione sul lato nordovest del gruppo sul rio cade in parte nel triangolo. Il bordo interno scuro vicino ai tetti più grandi rimane nella stessa posizione ma cambia aspetto. Il triangolo resta sospeso come limite di tetto."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 57,
+      "id": "ctrn-2837990-66869dd4800e3a18",
+      "anchor": [
+        12.323395,
+        45.434518
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          19.6,
+          20.8
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2837990,
+        "footM": 1.1,
+        "eavesM": 10.28,
+        "relativeM": 9.18,
+        "wallTopM": 10.28
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The warm E–W-leaning roof alongside the open campo is evident despite haze. The diagonal spans a roof face and runs toward the open campo beyond the visible roof end. Keep the range's orientation and hold the campo-side projection and outline.",
+        "it": "Il tetto caldo quasi est–ovest presso il campo aperto è visibile malgrado la foschia. La diagonale attraversa la falda e prosegue nel campo oltre il bordo visibile. L’orientamento è leggibile. La sporgenza verso il campo e la sagoma restano incerte."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 58,
+      "id": "ctrn-2835819-8efa2b92e9f13d6c",
+      "anchor": [
+        12.330965,
+        45.430654
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          7.2,
+          20.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2835819,
+        "footM": 1.35,
+        "eavesM": 10.46,
+        "relativeM": 9.11,
+        "wallTopM": 10.46
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The narrow warm strip beside a bright oblong element and shaded garden passage is visible in both sources. Its triangle omits the north half and crosses more than one surface along the east side. Hold which edge belongs to the surveyed piece.",
+        "it": "La striscia calda accanto a un elemento chiaro oblungo e al passaggio ombreggiato del giardino ricorre nelle due fonti. Il triangolo omette la metà nord e taglia più superfici sul lato est. Resta incerto il bordo del frammento rilevato."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 59,
+      "id": "ctrn-2837636-8f5c5145ac918cb8",
+      "anchor": [
+        12.322659,
+        45.434002
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.0,
+          10.5
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2837636,
+        "footM": 0.25,
+        "eavesM": 14.83,
+        "relativeM": 14.58,
+        "wallTopM": 14.83
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The roofs between the NW canal and the southeastern paved strip remain dense and adjoining. A light transition crosses the triangle beside a longer warm ridge. Hold the all-around edge, especially at the light transition.",
+        "it": "Tra il rio a nordovest e la striscia pavimentata a sudest i tetti restano fitti e contigui. Un cambio di luminosità attraversa il triangolo accanto a un colmo caldo più lungo. Il perimetro della copertura resta incerto, in particolare presso la transizione chiara."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 60,
+      "id": "ctrn-2834733-844e78585cf0cb7c",
+      "anchor": [
+        12.331528,
+        45.429331
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          10.0,
+          5.2
+        ],
+        "anchorOutsideM": 1.88
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2834733,
+        "footM": 1.37,
+        "eavesM": 9.92,
+        "relativeM": 8.55,
+        "wallTopM": 9.92
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The long brown main range and west-side garden locate this narrow cut. The anchor misses the ring. Shade where a short west projection meets the trees prevents a reliable line between small cap and court. Hold the separate cover and short ends.",
+        "it": "Il lungo corpo bruno e il giardino a ovest localizzano la striscia stretta. L’ancora cade fuori sagoma. L’ombra tra la breve sporgenza verso ovest e gli alberi sfuma il limite tra copertura e corte. Restano incerti la copertura autonoma e i lati corti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 61,
+      "id": "osm-20804400-5650753b79d581ae",
+      "anchor": [
+        12.313642,
+        45.435922
+      ],
+      "wall": {
+        "tile": "16/35009/23462",
+        "parts": 1,
+        "spanM": [
+          15.1,
+          18.0
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 8.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "A detached oblong warm roof with a longitudinal break recurs between the port water and track/road edge. Its coarse heading follows the ring. The recent image at this anchor is 20 February 2025. Hold eaves and exact edges.",
+        "it": "Tra lo specchio portuale e il tracciato a terra ricorre un tetto isolato e oblungo di tono caldo con uno stacco longitudinale. L’asse generale segue la sagoma. La ripresa recente risale al 20 febbraio 2025. Restano incerti gronde e bordi esatti."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "lg01-2025",
+        "draw-61-source-1"
+      ]
+    },
+    {
+      "draw": 62,
+      "id": "osm-19269730-130a9657e88e7c10",
+      "anchor": [
+        12.332889,
+        45.429984
+      ],
+      "wall": {
+        "tile": "16/35013/23463",
+        "parts": 2,
+        "spanM": [
+          29.8,
+          20.1
+        ],
+        "anchorOutsideM": 1.86
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The two rings span paired warm roof runs just east of the canal and also clip a planted/shaded opening. The saved anchor lies in the cut. The 2012 crop confirms the order of roofs from the canal eastward. Hold the open notch, party lines and southern lobe.",
+        "it": "Due sagome coprono due tratti di tetto caldo subito a est del rio e intercettano un’apertura piantumata e in ombra. L’ancora cade nella rientranza. La veduta del 2012 conferma la successione delle coperture da ovest a est. Restano incerti la rientranza, i confini tra edifici e il lobo meridionale."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 63,
+      "id": "osm-20901570-34d3636b4141077c",
+      "anchor": [
+        12.32291,
+        45.435708
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.1,
+          7.6
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 11.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "A small ridge-capped warm rectangle faces the canal, with a planted strip west and the distinctly larger roof group east. The visible outline and relative orientation correspond to the ring in both dates. Hold the bank-side edge where shade and projection obscure it.",
+        "it": "Un piccolo rettangolo caldo con colmo si affaccia sul rio, tra una fascia verde a ovest e un gruppo di tetti più ampio a est. Contorno visibile e orientamento corrispondono alla sagoma in entrambe le vedute. Ombra e proiezione lasciano incerto il bordo sulla riva."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 64,
+      "id": "osm-18047380-51b18dfb2d0cbed9",
+      "anchor": [
+        12.326869,
+        45.431347
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          16.8,
+          16.3
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The bend-side L-like piece intersects two warm roof planes east of the canal and overlaps darker frontage shade. Keep the close pair of connected roof patches at coarse scale. Hold the notch and individual edge attribution.",
+        "it": "La parte a L presso l’ansa interseca due falde calde a est del rio e zone in ombra sul fronte. Le due falde contigue sono leggibili a scala generale. Restano incerti la tacca e i singoli bordi."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 65,
+      "id": "ctrn-2835236-c693bb745a0d8223",
+      "anchor": [
+        12.329369,
+        45.429574
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          19.5,
+          20.7
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2835236,
+        "footM": 1.06,
+        "eavesM": 9.4,
+        "relativeM": 8.34,
+        "wallTopM": 9.4
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The canal and narrow bank-side lane bracket the warm attached ranges. The triangle begins at a roof junction and crosses the apparent roof and shaded gap toward the lower right. Hold the party line and a separate triangular roof.",
+        "it": "Il rio e la calle stretta sulla riva inquadrano i corpi contigui di tono caldo. Il triangolo parte da un raccordo e attraversa tetto e ombra verso sudest. Il confine tra edifici e un tetto triangolare autonomo restano in sospeso."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 66,
+      "id": "ctrn-2828459-ad85d664934179f9",
+      "anchor": [
+        12.323544,
+        45.430555
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          11.1,
+          39.9
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2828459,
+        "footM": 1.12,
+        "eavesM": 11.39,
+        "relativeM": 10.27,
+        "wallTopM": 11.39
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The narrow roof corridors parallel to the internal lane run back from the waterfront. The long triangle cuts across the north end of one roof and approaches the bright southern quay. Hold the segment covering and waterfront end.",
+        "it": "Le strette fasce di tetti seguono la calle interna e si allungano dalla riva. Il triangolo lungo taglia l’estremità nord di un tetto e raggiunge la riva meridionale chiara. Restano incerti il manto del frammento e il limite verso l’acqua."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 67,
+      "id": "ctrn-2838435-1b441838cbae6107",
+      "anchor": [
+        12.326649,
+        45.435504
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.0,
+          10.3
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2838435,
+        "footM": 1.2,
+        "eavesM": 10.36,
+        "relativeM": 9.16,
+        "wallTopM": 10.36
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The adjacent canal-bend group shared with draw 20 is located. This triangle shares a frozen side with draw 20, and their anchors are 2.59 m apart. The roofs and shade fail to identify a physical join on that line. Hold both assignments for one joint registration.",
+        "it": "È localizzato il gruppo all’ansa del rio condiviso con il n. 20. I triangoli hanno un lato in comune nel modello e le ancore distano 2,59 m. Le falde e l’ombra lasciano incerta una giunzione fisica lungo quel lato. Le due attribuzioni vanno verificate insieme."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ],
+      "comparison": "frescada",
+      "frozenTiersM": {
+        "wall": 10.36,
+        "roof": 11.31
+      }
+    },
+    {
+      "draw": 68,
+      "id": "ctrn-2837404-c0182b42a5460c9a",
+      "anchor": [
+        12.323798,
+        45.433787
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          10.5,
+          10.1
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2837404,
+        "footM": 1.1,
+        "eavesM": 4.34,
+        "relativeM": 3.24,
+        "wallTopM": 4.34
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The small triangle overlaps a dark patch beside the corner of the paved routes close to draw 12. A bright roof break is visible immediately to the north in WV. The apparent break and shaded passage do not isolate a roof at this ID.",
+        "it": "Il piccolo triangolo si sovrappone a una zona scura all’angolo dei percorsi pavimentati presso il n. 12. Nel 2025 si vede un’interruzione chiara immediatamente a nord. Tra questa cesura apparente e il passaggio in ombra resta incerta una copertura autonoma."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 69,
+      "id": "osm-20804400-33c3f168f391cf50",
+      "anchor": [
+        12.325017,
+        45.430089
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 6,
+        "spanM": [
+          83.8,
+          82.3
+        ],
+        "anchorOutsideM": 2.06
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 8.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Six pieces cover the warm, multi-ridge block between the inland and Giudecca-side water edges. Roof breaks and several courts are visually distinct. The scene parts extend across several of these openings and leave the anchor in a gap. Hold party/coverage geometry until each subrange is separately identified.",
+        "it": "Sei frammenti coprono l’isolato caldo a più colmi tra il rio interno e l’acqua verso la Giudecca. Si distinguono stacchi e corti. I frammenti attraversano più aperture e l’ancora cade in un vuoto. Confini e geometria delle coperture richiedono l’identificazione dei singoli corpi."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 70,
+      "id": "ctrn-2833502-4701c9cf07560ce8",
+      "anchor": [
+        12.329968,
+        45.430006
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2833502,
+        "footM": 1.14,
+        "eavesM": 5.1,
+        "relativeM": 3.96,
+        "wallTopM": 5.1
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The small triangle touches a brown edge beside a bright return and the long green strip just inland of a wider range. The paved/vegetated edge and roof projection interrupt identification. Hold its roof and the north return.",
+        "it": "Il triangolo tocca un bordo bruno accanto a un risvolto chiaro e alla fascia verde interna presso un corpo più largo. Pavimentazione, vegetazione e proiezione del tetto rendono incerta l’attribuzione. Restano aperti il tetto e il risvolto nord."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 71,
+      "id": "osm-19269730-9f122f0162ee1a8d",
+      "anchor": [
+        12.328468,
+        45.429242
+      ],
+      "wall": {
+        "tile": "16/35012/23464",
+        "parts": 6,
+        "spanM": [
+          69.7,
+          33.5
+        ],
+        "anchorOutsideM": 2.47
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Six pieces follow a group just north of the waterfront and across interior green/dark spaces. Several warm ridges and a pale cap at the eastern end are visible. The anchor lies in a gap. Keep the roof sequence and hold the six-part correspondence, quay stops and internal open cuts.",
+        "it": "Sei frammenti attraversano un gruppo subito a nord della riva e i suoi spazi interni verdi o scuri. Sono visibili colmi di tono caldo e una copertura chiara a est. L’ancora cade in un vuoto. La successione dei tetti è leggibile. Restano incerti quote planimetriche alla riva, aperture interne e corrispondenza dei sei frammenti."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 72,
+      "id": "ctrn-2827665-92c3eeceba918f87",
+      "anchor": [
+        12.314485,
+        45.433024
+      ],
+      "wall": {
+        "tile": "16/35009/23463",
+        "parts": 1,
+        "spanM": [
+          10.8,
+          20.1
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2827665,
+        "footM": 2.45,
+        "eavesM": 8.37,
+        "relativeM": 5.92,
+        "wallTopM": 8.37
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A long straight warm ridge is clear along the building immediately east of draw 26. The survey triangle narrows onto its west roof planes. Keep that range separate from the changed roof in draw 26 and hold the triangle as a roof boundary.",
+        "it": "Un lungo colmo caldo e rettilineo distingue il corpo a est del n. 26. Il triangolo si restringe sulle falde occidentali. Il corpo orientale va identificato a parte rispetto alla copertura trasformata del n. 26. Il triangolo resta in sospeso come bordo di copertura."
+      },
+      "sourceIds": [
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "arpav",
+        "osm-138842138-v10"
+      ],
+      "comparison": "santa-marta-east",
+      "frozenTiersM": {
+        "wall": 8.37,
+        "roof": 9.32
+      }
+    },
+    {
+      "draw": 73,
+      "id": "ctrn-2838139-f2d88d275d82b10a",
+      "anchor": [
+        12.322297,
+        45.4359
+      ],
+      "wall": {
+        "tile": "16/35011/23462",
+        "parts": 1,
+        "spanM": [
+          19.9,
+          10.9
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2838139,
+        "footM": 1.48,
+        "eavesM": 15.07,
+        "relativeM": 13.59,
+        "wallTopM": 15.07
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A continuous warm E–W-leaning roof is visible one row inland behind the waterside fronts. The survey triangle follows a portion of the run but cuts across the south slope and stops short of both ends. Hold roof split and diagonal.",
+        "it": "Un tetto di tono caldo quasi est–ovest si vede in seconda fila dietro i fronti sulla riva. Il triangolo segue parte del tratto, taglia la falda sud e termina prima delle estremità. Restano incerti la divisione e la diagonale."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 74,
+      "id": "osm-560545670-2ea2b3ce36aeae39",
+      "anchor": [
+        12.326005,
+        45.430789
+      ],
+      "wall": {
+        "tile": "16/35011/23463",
+        "parts": 1,
+        "spanM": [
+          11.2,
+          13.5
+        ],
+        "anchorOutsideM": 3.7
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 5.0
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The narrow ring lies in shade off the NW side of a larger hipped roof near the waterfront. The anchor misses it by about 3.7 m. Map the larger group only as position context and hold a separate roof for the strip.",
+        "it": "La sagoma stretta cade in ombra a nordovest di un tetto a padiglione vicino alla riva. L’ancora dista circa 3,7 m dalla sagoma. Il gruppo più grande fornisce un riferimento di posizione. Resta sospesa una copertura autonoma per la striscia."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 75,
+      "id": "osm-20804210-35988d71ea00de34",
+      "anchor": [
+        12.329465,
+        45.429414
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 3,
+        "spanM": [
+          39.8,
+          29.3
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 11.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "Three pieces cut across a group east of the canal, with warm gabled-looking strips around a greener SE void and a small pale inner return. The narrow extensions fail to follow confident roof breaks. Hold piece-by-piece attribution and keep the void at compound level.",
+        "it": "Tre frammenti tagliano un gruppo a est del rio con falde calde, uno spazio più verde a sudest e un risvolto chiaro all’interno. Le propaggini strette attraversano giunzioni incerte. Il vuoto si distingue alla scala del complesso. Le attribuzioni individuali restano aperte."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025"
+      ]
+    },
+    {
+      "draw": 76,
+      "id": "ctrn-2833770-73c638326fc6915e",
+      "anchor": [
+        12.326929,
+        45.430998
+      ],
+      "wall": {
+        "tile": "16/35012/23463",
+        "parts": 1,
+        "spanM": [
+          30.3,
+          9.5
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2833770,
+        "footM": 0.91,
+        "eavesM": 14.76,
+        "relativeM": 13.85,
+        "wallTopM": 14.76
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "A broad warm E–W roof with inward returns recurs beside the canal-side bend. The 30 m-long sliver follows part of a long edge and crosses the roof face on its diagonal. Hold the band as a standalone roof.",
+        "it": "Un ampio tetto caldo est–ovest con risvolti interni ricorre presso l’ansa. La striscia di 30 m segue parte del lato lungo e attraversa la falda in diagonale. Resta sospesa un’interpretazione della striscia come tetto autonomo."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 77,
+      "id": "osm-4381631090-1756d37f46364c4a",
+      "anchor": [
+        12.315666,
+        45.432376
+      ],
+      "wall": {
+        "tile": "16/35009/23463",
+        "parts": 1,
+        "spanM": [
+          9.6,
+          9.6
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 27.0
+      },
+      "disposition": "partial",
+      "note": {
+        "en": "The ring corresponds to the San Nicolò dei Mendicoli campanile, on the east side of Ponte dei Morti near the bridgehead. The dated side view resolves its square upper body and low dark cap edge. Aerial shade and projection leave the cap plan held. The 27 m stock wall agrees with a map tag, with present eaves and datum still open. ·",
+        "it": "La sagoma corrisponde al campanile di San Nicolò dei Mendicoli, a est del Ponte dei Morti. La fotografia laterale datata mostra il corpo superiore quadrato e un bordo basso e scuro. Ombra e proiezione lasciano incerta la pianta della copertura. I 27 m del modello coincidono con il valore cartografico. Gronda effettiva e riferimento altimetrico restano aperti."
+      },
+      "sourceIds": [
+        "mase-2000-series",
+        "agea-2012",
+        "biennale-2014",
+        "worldview-2025",
+        "draw-77-source-1",
+        "draw-77-source-2"
+      ]
+    },
+    {
+      "draw": 78,
+      "id": "ctrn-2832072-1d08f34a67009414",
+      "anchor": [
+        12.318375,
+        45.431786
+      ],
+      "wall": {
+        "tile": "16/35010/23463",
+        "parts": 1,
+        "spanM": [
+          10.4,
+          10.0
+        ]
+      },
+      "height": {
+        "grade": "C",
+        "source": "arpav",
+        "idedi": 2832072,
+        "footM": 1.42,
+        "eavesM": 18.68,
+        "relativeM": 17.26,
+        "wallTopM": 18.68
+      },
+      "disposition": "held",
+      "note": {
+        "en": "The triangle falls in dark shade by the west margin of a larger warm roof with small repeated cap-like marks. Its detached west part lacks a persistent one-to-one roof match. Hold an independent roof and exact height/location of the apparent inset.",
+        "it": "Il triangolo cade in ombra lungo il margine ovest di un tetto caldo più ampio con piccoli elementi ripetuti simili a coperture. La parte occidentale isolata manca di una corrispondenza stabile. Restano incerti un tetto autonomo e la posizione e quota dell’apparente rientranza."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "arpav"
+      ]
+    },
+    {
+      "draw": 79,
+      "id": "osm-23758210-43cd5fb222ca8127",
+      "anchor": [
+        12.315739,
+        45.435459
+      ],
+      "wall": {
+        "tile": "16/35010/23462",
+        "parts": 1,
+        "spanM": [
+          15.1,
+          18.4
+        ]
+      },
+      "height": {
+        "grade": "D",
+        "source": "atlas-modern-massing",
+        "wallTopM": 14.0
+      },
+      "disposition": "observed",
+      "note": {
+        "en": "The northern of two detached warm bank roofs is identifiable, with an apparent long ridge and small dark features. Part of the 2025 roof projects east of the ring, which matches the mapped building outline. Keep the roof attribution and orientation. Hold the east edge pending local control.",
+        "it": "Si distingue il tetto settentrionale di due corpi isolati di tono caldo sulla riva. Si vedono un colmo lungo e piccoli elementi scuri. Nel 2025 parte del tetto appare a est della sagoma, che coincide con la pianta cartografica. Attribuzione e orientamento sono leggibili. Il bordo est richiede un controllo locale."
+      },
+      "sourceIds": [
+        "biennale-2014",
+        "worldview-2025",
+        "draw-79-source-1"
+      ]
+    }
+  ],
+  "comparisons": {
+    "santa-marta-cubo": {
+      "draws": [
+        26
+      ],
+      "title": {
+        "en": "Santa Marta · Cubo open court",
+        "it": "Santa Marta · corte aperta del Cubo"
+      },
+      "note": {
+        "en": "The MASE colour series, 30 May 2012 and 2014 show a mostly continuous grey roof. CMB records the contract on 20 February 2017. CDP records the inauguration on 9 December 2019. The project photograph dated 19 December 2019 in its EXIF metadata shows the open-sky court between high inner walls and lower glazed flank strips. The day the opening was built remains unknown. WorldView-3 on 30 March 2025 shows the long void and perimeter runs. Keep the court open and retain its mapped position provisionally.",
+        "it": "La serie MASE a colori, il 30 maggio 2012 e il mosaico del 2014 mostrano una copertura grigia quasi continua. CMB registra il contratto del 20 febbraio 2017. CDP documenta l’inaugurazione del 9 dicembre 2019. La fotografia di progetto datata 19 dicembre 2019 nei metadati EXIF mostra la corte a cielo aperto fra muri interni alti e fasce laterali vetrate più basse. Il giorno di realizzazione dell’apertura resta ignoto. WorldView-3 del 30 marzo 2025 mostra il vuoto allungato e i corpi perimetrali. Mantenere la corte aperta e conservarne provvisoriamente la posizione cartografata."
+      },
+      "measurements": {
+        "en": "The existing wall, roof and ridge openings are approximately 422, 464 and 713 m². The wall outline and hole agree with the current rings of OSM relation 2375847 v3 to within 0.42 and 0.21 m respectively. On 26 August 2012, the mapped inner ring enclosed 31.84 m². OSM changeset 152080675 moved all four of its nodes on 31 May 2024. The current mapped ring encloses 421.39 m², with a maximum vertex-to-edge difference of 23.65 m between the two outlines. The changeset dates the map revision. The construction date remains unknown. At latitude 45.432766° N the image places the west rim 7.5 m east of the wall and the slot edges 8.4–9.1 m east of the mapped hole (about ±2 m per pick). The apparent width is about 12 m against 11.5 m mapped. A local correction using the west rim leaves roughly 1 m at the slot edges. Hold the exact aperture, glazed strips and schematic ridge profile pending an as-built survey or a locally controlled image.",
+        "it": "Le aperture modellate di muro, tetto e colmo misurano circa 422, 464 e 713 m². Il perimetro murario e il foro concordano con gli anelli attuali della relazione OSM 2375847 v3 entro 0,42 e 0,21 m, rispettivamente. Il 26 agosto 2012 l’anello interno cartografato racchiudeva 31,84 m². Il gruppo di modifiche OSM 152080675 ha spostato tutti e quattro i nodi il 31 maggio 2024. L’anello cartografato oggi racchiude 421,39 m², con uno scarto massimo di 23,65 m tra i vertici di un contorno e i segmenti dell’altro. Il gruppo di modifiche data la revisione della mappa. La data di costruzione resta ignota. A 45,432766° N la ripresa colloca il bordo ovest 7,5 m a est del muro e i bordi dell’apertura 8,4–9,1 m a est del foro cartografato (circa ±2 m per lettura). La larghezza apparente è di circa 12 m contro 11,5 m in mappa. Una correzione locale al bordo ovest lascia circa 1 m ai bordi dell’apertura. Restano in sospeso il perimetro esatto, le fasce vetrate e il profilo schematico del colmo in attesa di un rilievo dello stato costruito o di immagini controllate localmente."
+      },
+      "sourceIds": [
+        "mase-2000-series",
+        "cmb",
+        "cdp",
+        "santa-marta-court",
+        "santa-marta-layout",
+        "osm-2375847-v3",
+        "osm-138842417-v2",
+        "osm-138842064-v2",
+        "osm-152080675"
+      ],
+      "frozenWallHole": [
+        [
+          12.3139679,
+          45.4326304
+        ],
+        [
+          12.3141181,
+          45.4326379
+        ],
+        [
+          12.3140806,
+          45.4329729
+        ],
+        [
+          12.3139411,
+          45.4329617
+        ],
+        [
+          12.3139679,
+          45.4326304
+        ]
+      ]
+    },
+    "santa-marta-east": {
+      "draws": [
+        72
+      ],
+      "title": {
+        "en": "Santa Marta · Parallelepipedo east range",
+        "it": "Santa Marta · corpo orientale del Parallelepipedo"
+      },
+      "note": {
+        "en": "The separate pitched range east of the Cubo recurs on 30 May 2012, in 2014 and on 30 March 2025. The CMB construction photograph shows two tile slopes and a central ridge. Its capture day is unknown. CMB dates completion of the building to 30 April 2018.",
+        "it": "Il corpo a falde a est del Cubo è distinto nelle vedute del 30 maggio 2012, del 2014 e del 30 marzo 2025. La fotografia di cantiere CMB mostra due falde in tegole e il colmo centrale. Il giorno dello scatto è ignoto. CMB indica il 30 aprile 2018 come data di completamento del fabbricato."
+      },
+      "measurements": {
+        "en": "About 92 of the 100 m² of the survey triangle lie within the mapped university building. A central length of the 2025 apparent ridge lies near 12.31459° E, about 4 m east of its 2012 image axis (±2 m). The long roof is supported at building scale. Its exact ridge and eaves cannot be assigned to this triangle.",
+        "it": "Circa 92 dei 100 m² del triangolo di rilievo ricadono nell’edificio universitario cartografato. Un tratto centrale del colmo apparente del 2025 corre presso 12,31459° E, circa 4 m a est dell’asse nella ripresa del 2012 (±2 m). Il tetto lungo è documentato alla scala del corpo di fabbrica. L’attribuzione di colmo e gronde esatti al triangolo rimane aperta."
+      },
+      "sourceIds": [
+        "cmb",
+        "santa-marta-east-photo",
+        "osm-138842138-v10"
+      ]
+    },
+    "frescada": {
+      "draws": [
+        20,
+        67
+      ],
+      "title": {
+        "en": "Rio de la Frescada · clipped survey overlap",
+        "it": "Rio de la Frescada · ritaglio del rilievo sovrapposto"
+      },
+      "note": {
+        "en": "Retain both registered wall IDs. Their 9.96 m shared segment from 12.3266776, 45.4354593 to 12.3266830, 45.4355487 is an overlap-clipping edge. The tile seam lies to the west. The aerials from 30 May 2012, 2014 and 30 March 2025 locate the compound. The 2 May 2013 and 24 July 2016 photographs leave the rear roof join hidden. Hold a physical roof division along the shared segment.",
+        "it": "Conservare entrambi gli ID dei muri. Il segmento in comune di 9,96 m da 12,3266776, 45,4354593 a 12,3266830, 45,4355487 deriva dal ritaglio della sovrapposizione. Il limite del tassello passa a ovest. Le riprese del 30 maggio 2012, 2014 e 30 marzo 2025 localizzano il gruppo. Le foto del 2 maggio 2013 e del 24 luglio 2016 lasciano nascosto il raccordo posteriore. Resta in sospeso una divisione fisica delle falde lungo il segmento."
+      },
+      "measurements": {
+        "en": "Original CTRN triangles 2838440 and 2838435 measure 99.90 and 49.95 m², with 49.95 m² of overlap. Subtracting 2838435 gives a triangle within 0.40 m² of symmetric difference of the frozen 2838440 residual. The whole shared line is inside mapped host 138842922, which contains 79% of draw 20 and 84% of draw 67. In 2025 the light-to-dark features span about 3 m either side at 45.435500° N (±1–2 m). Illustrative view angles of 10°, 20° and 30° give relief offsets of 1.6, 3.3 and 5.2–5.3 m. The 0.14 m difference in source heights gives at most 0.08 m differential offset in these scenarios. The actual view angle and local eave control are unresolved.",
+        "it": "I triangoli CTRN originali 2838440 e 2838435 misurano 99,90 e 49,95 m² e si sovrappongono per 49,95 m². Sottraendo 2838435, la differenza simmetrica con il residuo 2838440 del modello è di 0,40 m². L’intero segmento è all’interno dell’edificio cartografato 138842922, che comprende il 79% del n. 20 e l’84% del n. 67. Nel 2025 le transizioni chiare e scure si distribuiscono per circa 3 m su ciascun lato a 45,435500° N (±1–2 m). Angoli di ripresa ipotetici di 10°, 20° e 30° danno spostamenti di 1,6, 3,3 e 5,2–5,3 m. La differenza di altezza di 0,14 m tra i due dati produce al massimo 0,08 m di scarto differenziale in questi casi. Restano ignoti l’angolo effettivo e il controllo locale alla gronda."
+      },
+      "sourceIds": [
+        "arpav",
+        "overlap-operation",
+        "osm-138842922-v12",
+        "osm-902737388-v1",
+        "frescada-photo",
+        "bosso-photo"
+      ]
+    },
+    "gesuati": {
+      "draws": [
+        44
+      ],
+      "title": {
+        "en": "Gesuati · nave, dome, lantern and lower rear cover",
+        "it": "Gesuati · navata, cupola, lanterna e copertura posteriore bassa"
+      },
+      "note": {
+        "en": "The Chorus visitor plan, aerial views from 30 May 2012, 2014 and 30 March 2025, and the 9 June 2014 east-side photograph distinguish the long pitched nave, main dome with lantern, broad lower rear cover with rounded end and taller bell-tower shaft with its cap. The plan supplies identity without surveyed roof levels. Retain the comparisons at church scale and hold roof allocation to individual frozen fragments.",
+        "it": "La pianta per i visitatori di Chorus, le riprese del 30 maggio 2012, del 2014 e del 30 marzo 2025 e la fotografia da est del 9 giugno 2014 distinguono la lunga navata a falde, la cupola con lanterna, l’ampia copertura posteriore più bassa con estremità arrotondata e il fusto più alto del campanile con la sua copertura. La pianta identifica le parti. Le quote delle coperture restano da rilevare. I confronti valgono alla scala della chiesa, con attribuzione ai frammenti in sospeso."
+      },
+      "measurements": {
+        "en": "The 117.93 m² draw 44 residual overlaps 115.9 m² of the 328.38 m² mapped lower cover. That is 98% of the residual and 35% of the lower cover. Centroids differ by 7.89 m and directional corner-to-edge distances reach 5.94 and 12.70 m. The mapped 110.46 m² dome overlaps three frozen IDs by 46.5, 44.9 and 15.5 m². The mapped high nave roof overlaps two IDs by 386.8 and 174.1 m². The 2025 image dome centre appears about 11 m east and 1 m south of the mapped centre (directional differences about ±3 m). The 2025 nave crest appears about 7–9 m east and 1–2 m south of its 2012 image line over a central 27 m. These are image-plane offsets. Exact eaves, hips, crest and dome, drum and lantern levels require oriented survey or a controlled true orthophoto.",
+        "it": "Il residuo del n. 44, di 117,93 m², si sovrappone per 115,9 m² ai 328,38 m² della copertura inferiore cartografata. Corrisponde al 98% del residuo e al 35% della copertura inferiore. I baricentri distano 7,89 m e le distanze direzionali dai vertici ai bordi raggiungono 5,94 e 12,70 m. La cupola cartografata di 110,46 m² si sovrappone per 46,5, 44,9 e 15,5 m² a tre ID del modello. Il tetto alto della navata si sovrappone a due ID per 386,8 e 174,1 m². Nel 2025 il centro apparente della cupola è circa 11 m a est e 1 m a sud del centro in mappa (scarti direzionali di circa ±3 m). Su 27 m del tratto centrale, il colmo della navata del 2025 appare circa 7–9 m a est e 1–2 m a sud della linea del 2012. Questi scarti appartengono al piano delle immagini. Gronde, displuvi, colmo e quote di cupola, tamburo e lanterna richiedono un rilievo orientato o una vera ortofoto controllata."
+      },
+      "sourceIds": [
+        "chorus",
+        "gesuati-east-photo",
+        "gesuati-front-photo",
+        "osm-818099014-v2",
+        "osm-818099028-v2",
+        "osm-818099027-v1",
+        "osm-818099031-v1",
+        "osm-818099019-v1",
+        "osm-818317413-v2",
+        "osm-818317414-v2",
+        "osm-818317412-v1",
+        "osm-818099015-v1",
+        "osm-818099016-v1"
+      ],
+      "componentOverlapsM2": {
+        "lowerCover": {
+          "osm-1388006700-979ba16b1c8111ed": 115.9,
+          "osm-19270180-6b6b158893c1a3d4": 41.2,
+          "osm-1388006700-c4062ad48b74eeee": 24.3
+        },
+        "dome": {
+          "ctrn-2833404-68f0aab35aa7ad14": 46.5,
+          "osm-4310035210-6881c5498d26d78f": 44.9,
+          "ctrn-2828025-b81ced148c44855d": 15.5
+        },
+        "nave": {
+          "osm-176512910-fc945a958ad8ede7": 386.8,
+          "ctrn-2828025-b81ced148c44855d": 174.1
+        }
+      }
+    }
+  }
+}
