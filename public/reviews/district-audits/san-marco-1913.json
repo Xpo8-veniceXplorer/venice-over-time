@@ -2393,11 +2393,12 @@
         "openings": "N"
       },
       "note": {
-        "en": "Ughi’s open quay and the 1841 cadastral correction bracket the earlier depiction change. Tardivo and Baedeker show the detached wall by the target edition. The island fit differs from the traced west tip by 15.40 m and east tip by 2.54 m. Keep the detached water gap and hold the exact western bend, wall width, masonry, coping, height and works date.",
-        "it": "La riva aperta di Ughi e la rettifica catastale del 1841 delimitano il mutamento nelle raffigurazioni precedenti. Tardivo e Baedeker mostrano la diga distaccata entro l’edizione esaminata. La registrazione dell’isola differisce dal tracciato di 15,40 m alla testata ovest e di 2,54 m a est. Conservare il distacco d’acqua e lasciare da verificare curva occidentale, larghezza, muratura, coronamento, quota e data dei lavori."
+        "en": "Ughi’s open quay and the 1841 cadastral correction bracket the earlier depiction change. Tardivo and Baedeker show the detached wall by the target edition. The 1911 photoplan’s picked head centers differ from the selected trace vertices by about 15 m west and 3 m east. BA 1483 places the west head about 19–25 m from that vertex; its registered position differs from the photoplan by 16–27 m. These comparisons support approximate location and broad form, not a surveyed displacement or passage width. Keep the detached water gap and hold the exact western bend, wall width, masonry, coping, height and works date.",
+        "it": "La riva aperta di Ughi e la rettifica catastale del 1841 delimitano il mutamento nelle raffigurazioni precedenti. Tardivo e Baedeker mostrano la diga distaccata entro l’edizione esaminata. I centri delle testate individuati nel fotopiano del 1911 distano dai vertici selezionati del tracciato circa 15 m a ovest e 3 m a est. La carta BA 1483 colloca la testata occidentale a circa 19–25 m da quel vertice; la posizione registrata differisce dal fotopiano di 16–27 m. Questi confronti documentano una posizione approssimativa e la forma generale, non uno spostamento rilevato o la larghezza del passaggio. Conservare il distacco d’acqua e lasciare da verificare curva occidentale, larghezza, muratura, coronamento, quota e data dei lavori."
       },
       "sourceIds": [
         "harbor-1841",
+        "ba-1483",
         "tardivo",
         "baedeker",
         "giorgio-trace"
@@ -2800,13 +2801,29 @@
           "it": "L’altezza assoluta della torre nel 1913 resta da accertare. I disegni del 1970, le fotografie e il modello del 1997 costituiscono un confronto distinto. Una futura pubblicazione della torre richiede un riferimento altimetrico storico, la verifica delle quote di cella e cuspide e il controllo della rimozione di entrambe le calotte indicative."
         },
         {
-          "en": "Keep the detached harbor gap. The northern quay fit misses the traced west tip by 15.40 m and the east tip by 2.54 m. The exact western bend, width, masonry, coping, elevation and date of works remain held.",
-          "it": "Conservare il distacco d’acqua della diga. Nella registrazione delle banchine nord lo scarto è di 15,40 m alla testata ovest e di 2,54 m a est. Restano da verificare curva occidentale esatta, larghezza, muratura, coronamento, quota e data dei lavori."
+          "en": "Keep the detached harbor gap. The 1911 photoplan’s picked head centers differ from the selected trace vertices by about 15 m west and 3 m east. BA 1483 places the west head about 19–25 m from that vertex; its registered position differs from the photoplan by 16–27 m. These comparisons support approximate location and broad form, not a surveyed displacement or passage width. The exact western bend, width, masonry, coping, elevation and date of works remain held.",
+          "it": "Conservare il distacco d’acqua della diga. I centri delle testate individuati nel fotopiano del 1911 distano dai vertici selezionati del tracciato circa 15 m a ovest e 3 m a est. La carta BA 1483 colloca la testata occidentale a circa 19–25 m da quel vertice; la posizione registrata differisce dal fotopiano di 16–27 m. Questi confronti documentano una posizione approssimativa e la forma generale, non uno spostamento rilevato o la larghezza del passaggio. Restano da verificare curva occidentale esatta, larghezza, muratura, coronamento, quota e data dei lavori."
         }
       ]
     }
   ],
   "sources": {
+    "ba-1483": {
+      "title": {
+        "en": "British Admiralty BA 1483, published 1893, corrected through 1901",
+        "it": "Ammiragliato britannico BA 1483, pubblicata nel 1893, corretta fino al 1901"
+      },
+      "url": "https://collections.lib.uwm.edu/digital/collection/agdm/id/9048",
+      "scope": {
+        "en": "Detached wall, curved western approach and open entrance; approximate location and broad form only. Chart 1483 is the sheet number. Published 23 October 1893, with corrections through August 1901 and surveys credited through 1886. No local west-head observation date or WGS84 datum tie is established. Registered west heads disagree with the 1911 photoplan by 16–27 m; exact geometry, passage width and elevation remain unresolved.",
+        "it": "Diga distaccata, raccordo occidentale curvo e ingresso aperto; solo posizione approssimativa e forma generale. 1483 è il numero della carta. Pubblicata il 23 ottobre 1893, con correzioni fino all’agosto 1901 e rilievi accreditati fino al 1886. Non sono stabiliti la data di osservazione della testata ovest né un collegamento al datum WGS84. Le testate ovest registrate differiscono dal fotopiano del 1911 di 16–27 m; geometria esatta, larghezza del passaggio e quota restano da verificare."
+      },
+      "imageSha256": "50859bc3e6d79aff4ef979f07097fc732465f93a241838b2cd329d8f19e5d5c7",
+      "imageSize": [
+        8287,
+        12140
+      ]
+    },
     "tardivo": {
       "title": {
         "en": "Tardivo photoplan, 1911",
