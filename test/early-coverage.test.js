@@ -80,6 +80,7 @@ test('coverage adds local report URLs to any review stage and preserves other ci
 })
 
 const fixedPacketCounts = {
+  'san-marco': [808, 41, 13],
   'santa-croce': [616, 31, 14],
   'san-polo': [317, 30, 10],
 }
@@ -126,6 +127,19 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
         assert.ok(Object.values(row.grades).every(grade => /^[ABCDN]$/.test(grade)))
         assert.ok(row.note.en && row.note.it && row.note.en !== row.note.it)
         assert.ok(row.sourceIds.length && row.sourceIds.every(id => audit.sources[id]?.url))
+      }
+      if (areaId === 'san-marco') {
+        assert.equal(audit.ordinary[28].id, 'osm-19269730-b85da4625c20c8c0')
+        assert.equal(audit.ordinary[36].grades.appearance, 'D')
+        assert.deepEqual(audit.postMergeBindingChecks.map(({ id, status }) => [id, status]), [
+          ['grassi-teatrino', 'pending'],
+          ['campanile-west-belfry', 'pending'],
+          ['san-giorgio-skyline', 'pending'],
+        ])
+        for (const { featureIds, checks } of audit.postMergeBindingChecks) {
+          assert.ok(featureIds.length && featureIds.every(id => all.some(row => row.id === id)))
+          assert.ok(checks.length && checks.every(check => check.en && check.it && check.en !== check.it))
+        }
       }
       const grades = {}
       for (const row of fixed) {
@@ -311,12 +325,17 @@ async function checkDownloads(origin, prefix) {
         assert.ok(riosaCard.includes(h(source.title[locale])))
       }
       const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
+      const sampleChooser = panel1913.match(/<details id="sample-chooser">.*?<\/details>/s)?.[0]
       for (const [area, { path, note }] of fixedPacketAudits) {
         const name = late.rows.find(row => row.areaId === area).area
         const district = panel1913.match(new RegExp(`<section><h4>${name}</h4>.*?</section>`, 's'))?.[0]
         const label = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
         assert.ok(district?.includes(`href="${path}" download>${label}</a>`))
         assert.ok(district.includes(h(note[locale])))
+        if (area === 'san-marco') {
+          assert.ok(sampleChooser?.includes(`href="${path}" download>${label} · ${name}</a>`))
+          assert.ok(!reviewPanel(editionsById.get('1846'), places[0], places, '', locale).includes(path))
+        }
       }
       for (const eraId of ['1846', '1913', 'today']) {
         assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)

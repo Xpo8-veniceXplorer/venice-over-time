@@ -588,6 +588,11 @@ const riosaEvidenceNote = {
 }
 
 const fixedPacketAudits = {
+  'san-marco/1913': {
+    record: '/reviews/district-audits/san-marco-1913.json',
+    note: bi('The 1913 fixed sample covers 41 ordinary walls and 13 mandatory sites and events. The 1911 photoplan locates roof groups, and dated photographs document selected façades and skyline profiles. Historical wall lines, eaves and most finishes still need evidence. Corrections are required and the historical score remains provisional.',
+      'Il campione fisso del 1913 comprende 41 muri ordinari e 13 siti ed eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e le fotografie datate documentano alcuni fronti e profili. Tracciati murari storici, quote di gronda e gran parte delle finiture richiedono ancora riscontri. Servono correzioni e il punteggio storico resta provvisorio.'),
+  },
   'san-polo/1913': {
     record: '/reviews/district-audits/san-polo-1913.json',
     note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',

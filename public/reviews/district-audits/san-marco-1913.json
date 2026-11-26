@@ -1,0 +1,3064 @@
+{
+  "area": "san-marco",
+  "edition": "1913",
+  "date": "2026-11-26",
+  "reviewer": "Independent fixed-packet research",
+  "status": "corrections-required",
+  "note": {
+    "en": "The 1913 fixed sample covers 41 ordinary walls and 13 mandatory sites and events. The 1911 photoplan locates roof groups, and dated photographs document selected façades and skyline profiles. Historical wall lines, eaves and most finishes still need evidence. Corrections are required and the historical score remains provisional.",
+    "it": "Il campione fisso del 1913 comprende 41 muri ordinari e 13 siti ed eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e le fotografie datate documentano alcuni fronti e profili. Tracciati murari storici, quote di gronda e gran parte delle finiture richiedono ancora riscontri. Servono correzioni e il punteggio storico resta provvisorio."
+  },
+  "draw": {
+    "run": "source-verification-8058ed684a30-1",
+    "sha256": "094c3f54a1a5a0450ee890d22d7544a845eb8fbf57db9298ec14e66556a11bc0",
+    "recordHref": "../building-draws.json",
+    "inventoryComplete": false,
+    "population": 808,
+    "ordinaryCount": 41,
+    "mandatoryCount": 13
+  },
+  "evidenceSnapshot": {
+    "commit": "2d1002947508f9ce300431069fb2fbe632fd2709",
+    "drawSha256": "c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4",
+    "note": {
+      "en": "All tile feature indices, areas, wall heights, caps and ridge tiers refer to this snapshot. The San Marco packet’s IDs, order and coordinates also match the current draw download.",
+      "it": "Indici degli elementi nei tasselli, superfici, altezze dei muri, calotte e colmi si riferiscono a questa revisione. ID, ordine e coordinate del campione di San Marco corrispondono anche al download corrente."
+    }
+  },
+  "historicalScore": {
+    "status": "pending",
+    "expectedAttributes": 324,
+    "recordedAttributes": 324,
+    "grades": {
+      "C": 70,
+      "D": 170,
+      "B": 30,
+      "N": 54
+    }
+  },
+  "gradeKey": {
+    "en": "B marks a direct observation or documentary attribution within the stated scope. C marks approximate correspondence or inferred continuity. D marks an unresolved claim and N an inapplicable attribute. A grade may cover a group or visible face. It is provisional for the exact sampled cut when the note says so. The incomplete inventory keeps the historical score pending.",
+    "it": "B indica un’osservazione diretta o un’attribuzione documentaria nell’ambito indicato. C indica una corrispondenza approssimativa o una continuità dedotta. D indica un’attribuzione da accertare e N un attributo non pertinente. Il grado può riguardare un gruppo o un fronte visibile. Dove indicato, resta provvisorio per il frammento preciso. L’inventario incompleto lascia in sospeso il punteggio storico."
+  },
+  "ordinaryLimits": {
+    "en": "The audited release has 41 slot-5 wall IDs and matching caps, with ridges on 17 IDs and no keyed slot-5 roof reference for these 41 in the covering chunks. All heights are atlas-modern-massing above base zero. Schematic caps are grade C as renderings. Historical eaves and ground boundaries are unresolved wherever walls may be present. At draw 29 those building fields are inapplicable to the later theatre. Draw 16 is about 0.012 m outside the quantized edge and resolves by exact ID. For draw 37 the active parcel 2155 edge supports C continuity only.",
+    "it": "La versione esaminata ha 41 ID di muri all’indice 5 con calotte corrispondenti, 17 ID con colmo e nessun riferimento puntuale a una copertura dell’indice 5 nei settori pertinenti. Le altezze sono volumi moderni dell’atlante sopra la base zero. Le calotte schematiche valgono C come rappresentazione. Gronde storiche e limiti a terra restano irrisolti dove possono esserci muri. Al n. 29 i campi edilizi non sono pertinenti al teatro successivo. Il n. 16 è circa 0,012 m fuori dal bordo quantizzato e si identifica tramite l’ID esatto. Al n. 37 il bordo attivo della particella 2155 dà solo continuità C."
+  },
+  "sourceLimits": {
+    "en": "The photoplan seam lies near y=2136. Relief displacement, shadow and local fit residuals limit ground and roof attribution. Baedeker gives named locations and broad spatial context. The photographs describe their own dates and exposed faces. Face-specific material, trim and openings do not transfer to the sampled walls without a face match. Cross-section and datum evidence are required for historical eaves.",
+    "it": "La giunzione del fotopiano è circa a y=2136. Scarti di rilievo fotografico, ombre e residui locali limitano l’attribuzione di tracciati a terra e tetti. Baedeker dà luoghi nominati e contesto spaziale generale. Le fotografie descrivono le proprie date e i fronti esposti. Materiali, modanature e aperture dei fronti richiedono una corrispondenza prima di essere attribuiti ai muri del campione. Per le gronde storiche servono sezioni e riferimenti altimetrici."
+  },
+  "photoplanRegistration": {
+    "coordinates": {
+      "en": "Full-scan pixels from upper left. In the two local fits use E=78200(lon−12.335) and S=111195(45.435−lat) in metres. Then x=aE−bS+tx and y=bE+aS+ty.",
+      "it": "Pixel della scansione intera dall’angolo superiore sinistro. Nelle due registrazioni locali E=78200(lon−12.335) e S=111195(45.435−lat) sono in metri. Si usano x=aE−bS+tx e y=bE+aS+ty."
+    },
+    "N": {
+      "note": {
+        "en": "Rialto to northern Piazza pane.",
+        "it": "Da Rialto al settore nord della Piazza."
+      },
+      "a": 1.337438,
+      "b": -0.542091,
+      "tx": 3416.64536,
+      "ty": 2087.440564,
+      "metersPerPixel": 0.69294,
+      "fitRmsM": 1.42,
+      "heldOutM": [
+        3.3,
+        4.7,
+        7.76
+      ]
+    },
+    "I": {
+      "note": {
+        "en": "San Giorgio northern quays. The southern shore lies beyond the controls.",
+        "it": "Banchine settentrionali di San Giorgio. La riva sud è fuori dai controlli."
+      },
+      "a": 1.307619,
+      "b": -0.445102,
+      "tx": 3357.905617,
+      "ty": 1954.541718,
+      "metersPerPixel": 0.72396,
+      "fitRmsM": 3.08,
+      "heldOutM": [
+        9.89,
+        15.4,
+        2.54
+      ]
+    },
+    "C": {
+      "note": {
+        "en": "Dorsoduro cross-canal fit south of the mosaic seam. Extrapolation into San Marco adds unmeasured error.",
+        "it": "Registrazione da Dorsoduro oltre il canale, a sud della giunzione del mosaico. L’extrapolazione a San Marco aggiunge un errore non misurato."
+      },
+      "metersPerPixel": 0.68,
+      "fitRmsM": 11.1,
+      "heldOutM": [
+        13.0,
+        16.5
+      ]
+    },
+    "E": {
+      "note": {
+        "en": "Salute shore fit south of the seam. The held-out point is on the Salute shore, across the canal from the sampled walls.",
+        "it": "Registrazione sulla riva della Salute a sud della giunzione. Il punto di verifica è sulla riva della Salute, di fronte ai muri del campione."
+      },
+      "metersPerPixel": 0.758,
+      "fitRmsM": 2.3,
+      "heldOutM": [
+        2.8
+      ]
+    }
+  },
+  "ordinary": [
+    {
+      "id": "osm-18041640-ee1825818d0139ff",
+      "anchor": [
+        12.336299,
+        45.435766
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3506,
+          1918
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1847"
+        ],
+        "clippedAreaM2": 139.2,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": 20.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Calle de li Monti / Fabbri. Covered fabric with a short roof division lies by the calle. The 19 m run can span more than the dated roof division. Check its calle return and lot boundary.",
+        "it": "Calle de li Monti / Fabbri. Tessuto coperto con una breve divisione del tetto lungo la calle. Il volume di 19 m può attraversare più falde storiche. Verificare il risvolto sulla calle e il confine particellare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-21069800-ab92abd730c875fd",
+      "anchor": [
+        12.331404,
+        45.433504
+      ],
+      "photoplan": {
+        "fit": "C",
+        "pixel": [
+          3095,
+          2473
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35012/23462#2056"
+        ],
+        "clippedAreaM2": 62.4,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Santo Stefano, Olio / Spezier. Church and adjoining roofs locate the site. The small wall lies outside the cross-canal controls and cannot be identified as part of the church. Establish its edge with a parish or lot plan.",
+        "it": "Santo Stefano, Olio / Spezier. La chiesa e i tetti adiacenti localizzano il sito. Il piccolo muro è fuori dai controlli oltre il canale e la sua appartenenza alla chiesa resta incerta. Un rilievo parrocchiale o particellare può precisarne il bordo."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-18041640-e2009247f95c48dc",
+      "anchor": [
+        12.337182,
+        45.437347
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3503,
+          1646
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23461#1437"
+        ],
+        "clippedAreaM2": 22.4,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Calle del Galiazzo. The drawn 22 m² sliver is smaller than the registration tolerance across adjacent Rialto roofs. Locate the circa-1913 street-side seam before assigning the 19 m top.",
+        "it": "Calle del Galiazzo. Il frammento di 22 m² è più piccolo della tolleranza di registrazione fra i tetti adiacenti di Rialto. Localizzare la suddivisione sul lato della calle intorno al 1913 prima di attribuire la quota di 19 m."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-1388418100-02676fb77de789ff",
+      "anchor": [
+        12.337788,
+        45.43556
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3674,
+          1886
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#2421",
+          "35014/23462#2887"
+        ],
+        "clippedAreaM2": 26.4,
+        "baseMeters": 0,
+        "wallMeters": 10.0,
+        "capMeters": 10.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Santa Croce degli Armeni, along Rio Terà de le Colonne. The covered rear block is visible. Identify the ecclesiastical return versus its court before locating a roof plane or assigning this small slice the church wall.",
+        "it": "Santa Croce degli Armeni, Rio Terà de le Colonne. Si vede il gruppo coperto retrostante. Distinguere il risvolto ecclesiastico dalla corte prima di attribuire falda o muro della chiesa a questo frammento."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-19269990-8062b30a66ef487f",
+      "anchor": [
+        12.337014,
+        45.437484
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3478,
+          1633
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23461#2045"
+        ],
+        "clippedAreaM2": 18.2,
+        "baseMeters": 0,
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Aquila Nera / Pirieta. The roof cluster between the two lanes is continuous in plan. The 18 m² wedge has no independent 1911 boundary. Tie both alley breaks to dated ground and trace the roof separately.",
+        "it": "Aquila Nera / Pirieta. Le coperture appaiono continue fra le due calli. Nel 1911 il cuneo di 18 m² non ha un limite proprio riconoscibile. Registrare le due interruzioni lungo le calli e verificare il tetto a parte."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-8136074620-37c1bc75d17e1206",
+      "anchor": [
+        12.343806,
+        45.42928
+      ],
+      "photoplan": {
+        "fit": "I",
+        "pixel": [
+          4541,
+          2480
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35015/23463#56",
+          "35015/23464#93"
+        ],
+        "clippedAreaM2": 75.7,
+        "baseMeters": 0,
+        "wallMeters": 26.0,
+        "capMeters": 26.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "San Giorgio, east end of the basilica/monastery group, south of the bell tower. P shows intersecting light roof surfaces. The 26 m extrusion cannot establish an eave or tower part. Tie the choir and adjacent wing on a measured plan and check which side 1918 exposes.",
+        "it": "San Giorgio, testata est della chiesa e del monastero a sud del campanile. Il fotopiano mostra superfici chiare di tetti che si intersecano. I 26 m del modello sono indicativi. Legare coro e ala adiacente a una pianta misurata e identificare il fronte esposto nel 1918."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cuville-1918",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "osm-21069800-450327a0ede55a90",
+      "anchor": [
+        12.337186,
+        45.437756
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3479,
+          1585
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23461#3130"
+        ],
+        "clippedAreaM2": 56.3,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Sotoportego de la Bissa. A dark passage separates roof runs at the north end. Verify the opening and the structure above it in a matched view. The 56 m² cap gives a continuous cover at model height.",
+        "it": "Sotoportego de la Bissa. Un passaggio scuro divide i tetti all’estremità nord. Verificare il varco e quanto lo sovrasta in una veduta corrispondente. La calotta di 56 m² nel modello è continua."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-19269730-acb4500ff990200c",
+      "anchor": [
+        12.337337,
+        45.436257
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3585,
+          1801
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#3411"
+        ],
+        "clippedAreaM2": 94.2,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Marzaria del Capitello / Corte Tramontin. A covered east–west group sits between canals and internal lanes. One bright seam reads across the proxy and may be a division. Fit the street front and court return independently.",
+        "it": "Marzaria del Capitello / Corte Tramontin. Gruppo coperto est–ovest fra rii e percorsi interni. Una linea chiara può indicare una divisione. Registrare separatamente fronte stradale e risvolto verso la corte."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-66393180-58d8ce47e9ae1a8e",
+      "anchor": [
+        12.336629,
+        45.437427
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3441,
+          1657
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23461#2135"
+        ],
+        "clippedAreaM2": 32.5,
+        "baseMeters": 0,
+        "wallMeters": 8.0,
+        "capMeters": 8.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Campo San Bartolomeo. Covered margin near the campo in P. The stock sliver is too small to tell if the rear run belongs to the campo frontage or a neighboring unit. Require a numbered elevation at the campo corner.",
+        "it": "Campo San Bartolomeo. Il fotopiano mostra un margine coperto. Il frammento è troppo piccolo per attribuire il retro al fronte del campo o all’unità vicina. Cercare un prospetto numerato all’angolo."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-1388008450-809f37f95486ddc5",
+      "anchor": [
+        12.3377,
+        45.434366
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3737,
+          2067
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1676",
+          "35014/23462#1681"
+        ],
+        "clippedAreaM2": 36.9,
+        "baseMeters": 0,
+        "wallMeters": 21.0,
+        "capMeters": 21.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Procuratie Vecchie, rear facing the rio, modern overlapping ways 812556601/812556603. The north range reads in P and the Piazza façade is visible in the LOC plate. This 37 m² cut sits behind that public face. Identify the rear annex and eave before transferring any of its surface grades.",
+        "it": "Retro delle Procuratie Vecchie verso il rio, presso le sagome moderne 812556601 e 812556603. Il fotopiano identifica il corpo nord e la foto LOC il fronte sulla Piazza. Il frammento di 37 m² è sul retro. Identificare annesso e gronda propri."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "leon-piazza",
+        "loc-piazza"
+      ]
+    },
+    {
+      "id": "osm-21069800-f3b950f125753f8f",
+      "anchor": [
+        12.343755,
+        45.42944
+      ],
+      "photoplan": {
+        "fit": "I",
+        "pixel": [
+          4528,
+          2458
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35015/23463#181",
+          "35015/23464#308"
+        ],
+        "clippedAreaM2": 66.4,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "San Giorgio, beside the campanile base. Long thin 5 m outline lies over the roofs near the tower square. Its width and corner attachments are unresolved. Keep the 1791 tower evidence on its own wall IDs.",
+        "it": "San Giorgio, a lato della base del campanile. Il volume lungo e sottile di 5 m cade sui tetti presso la piazzetta della torre. Larghezza e raccordi sono incerti. I riscontri della torre del 1791 si riferiscono ad altri ID."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cuville-1918",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "osm-20717560-8acd9149f3ef7d5d",
+      "anchor": [
+        12.334757,
+        45.434972
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3393,
+          2102
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#2289"
+        ],
+        "clippedAreaM2": 2357.6,
+        "baseMeters": 0,
+        "wallMeters": 13.0,
+        "capMeters": 13.95,
+        "ridgeMeters": 14.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Bovolo / Calle Coppo. The 2,358 m² wall joins several roof runs and light court or lane pockets in P and approaches the seam. Split only after the Bovolo court and both lane edges register locally. A single cap and ridge describe less of the roof subdivision than the photograph.",
+        "it": "Bovolo / Calle Coppo. Presso la giunzione del fotopiano, il muro di 2.358 m² unisce fasce di tetti e zone chiare di corte o calle. Registrare corte del Bovolo ed entrambi i margini della calle prima di suddividerlo. Calotta e colmo unici semplificano le divisioni visibili."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-21069800-e734193749586f27",
+      "anchor": [
+        12.343227,
+        45.429144
+      ],
+      "photoplan": {
+        "fit": "I",
+        "pixel": [
+          4489,
+          2520
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23464#394",
+          "35015/23464#291"
+        ],
+        "clippedAreaM2": 59.6,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          7
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "San Giorgio, immediately south of the crossing and dome. P shows a break between the church mass and cloister roof line, approximately along part of the sliver. Modern 5 m gives no historic eave. Establish which strip is exterior wall or an attached roof.",
+        "it": "San Giorgio, subito a sud della crociera e della cupola. Una discontinuità fra chiesa e chiostro segue parte del frammento. I 5 m moderni non stabiliscono la gronda storica. Distinguere il muro esterno dalla copertura addossata."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cuville-1918",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "osm-4528817562-517938c561eb25bb",
+      "anchor": [
+        12.337445,
+        45.433421
+      ],
+      "photoplan": {
+        "fit": "E",
+        "pixel": [
+          3623,
+          2226
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1992"
+        ],
+        "clippedAreaM2": 23.5,
+        "baseMeters": 0,
+        "wallMeters": 17.0,
+        "capMeters": 17.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Procuratie Nuove southwest head, way 452881756 within 138803888. The 23.5 m² stock piece lies near an arcade junction. A 4 007 shows the adjoining southern run and tiled-looking slopes, with the sampled piece’s front and ground edge unresolved. See the Piazza control.",
+        "it": "Testata sudoccidentale delle Procuratie Nuove, way 452881756 nella 138803888. Il frammento di 23,5 m² è vicino al punto di raccordo dell’arcata. A 4 007 mostra il corpo meridionale adiacente e falde che appaiono in coppi. Fronte e limite a terra del frammento restano incerti."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "leon-piazza",
+        "loc-piazza"
+      ]
+    },
+    {
+      "id": "osm-18041640-b4f2f6378e822b7f",
+      "anchor": [
+        12.336858,
+        45.436893
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3497,
+          1727
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23461#1418",
+          "35013/23462#1891"
+        ],
+        "clippedAreaM2": 157.9,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": 20.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Stagneri / Marzaria San Salvador. Image shows the wider covered strip and a break north of the lane. Confirm the covered street edge and relationship to #23 before splitting ownership or choosing the 19 m eave.",
+        "it": "Stagneri / Marzaria San Salvador. Il fotopiano mostra la fascia coperta più ampia e una discontinuità a nord della calle. Verificare il bordo coperto e il rapporto col n. 23 prima di attribuire confine o gronda di 19 m."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-1187146480-1320550f31cff16c",
+      "anchor": [
+        12.345708,
+        45.428606
+      ],
+      "photoplan": {
+        "fit": "I",
+        "pixel": [
+          4769,
+          2512
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35015/23464#347"
+        ],
+        "clippedAreaM2": 25.7,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "East San Giorgio, near today's Le Stanze della Fotografia. This 25.7 m² wall spans 73.3 m east–west and projects across a roof/court transition. Its thin cutline and saved anchor are below the I fit tolerance. Tie the east range and garden margin by a survey of that wing before altering either.",
+        "it": "San Giorgio est, presso le attuali Stanze della Fotografia. Il muro di 25,7 m² è lungo 73,3 m est–ovest e attraversa il passaggio fra tetto e corte. Bordo sottile e punto fissato sono entro la tolleranza della registrazione I. Rilevare ala orientale e margine del giardino."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cuville-1918",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "osm-18041640-76f7cc4ef6d78f52",
+      "anchor": [
+        12.337049,
+        45.434371
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3669,
+          2094
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1774"
+        ],
+        "clippedAreaM2": 563.8,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": 20.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Cavalletto / Bacino Orseolo. The historic basin locates the block. Covered sections and internal changes in tone interrupt the 564 m² mass in P. Confirm canal wall and stair or passage separately, then check eaves against a basin angle.",
+        "it": "Cavalletto / Bacino Orseolo. Il bacino storico localizza l’isolato. Fasce coperte e variazioni di tono interrompono il volume di 564 m². Verificare separatamente muro sul rio e scala o passaggio, poi confrontare le gronde in una veduta dal bacino."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-4515722372-12145ec2347ef0f7",
+      "anchor": [
+        12.33829,
+        45.435653
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3721,
+          1851
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#2083"
+        ],
+        "clippedAreaM2": 150.0,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": 20.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Calle Regina / Marzaria San Zulian. Covered run at a lane corner. The photographic roof edge and dark recess suggest a junction within the stock block. Hold the date of that split and the exact street elevation.",
+        "it": "Calle Regina / Marzaria San Zulian. Fascia coperta all’angolo. Il bordo del tetto in foto e una rientranza scura suggeriscono un raccordo nel volume moderno. La data della divisione e il prospetto preciso restano da accertare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-1388040650-9d75fbf78983816a",
+      "anchor": [
+        12.339755,
+        45.434714
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3931,
+          1928
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#1485"
+        ],
+        "clippedAreaM2": 23.8,
+        "baseMeters": 0,
+        "wallMeters": 27.0,
+        "capMeters": 27.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "North basilica roof edge. Modern ways 431003567, 431003602 and 431003614 overlap the saved anchor at different levels. P and A 4 006 show basilica roof relief. The 27 m ground-based shard does not register to a unique liturgical wall or roof. See the basilica control.",
+        "it": "Margine nord della copertura della basilica. Le way moderne 431003567, 431003602 e 431003614 si sovrappongono al punto a quote diverse. Fotopiano e A 4 006 mostrano i rilievi dei tetti della basilica. Il frammento di 27 m da terra resta privo di attribuzione a un muro o tetto specifico."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "leon-domes",
+        "leon-basilica-west"
+      ]
+    },
+    {
+      "id": "osm-19269730-8f789d54f20ed1e4",
+      "anchor": [
+        12.338896,
+        45.435683
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3783,
+          1821
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#3182"
+        ],
+        "clippedAreaM2": 317.5,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Spechieri and Ramo del Vin. More than one roof tone lies near the broad 5 m polygon. Check whether an inner court or lean-to interrupts the wall. Same-block date is C, polygon remains open.",
+        "it": "Spechieri e Ramo del Vin. Si distinguono toni diversi dei tetti presso l’ampio volume di 5 m. Verificare se una corte interna o una tettoia interrompa il muro. La data del gruppo è C, quella del poligono resta aperta."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-23733090-ae85d11b52fd6786",
+      "anchor": [
+        12.330915,
+        45.433076
+      ],
+      "photoplan": {
+        "fit": "C",
+        "pixel": [
+          3061,
+          2556
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35012/23462#834",
+          "35012/23463#984"
+        ],
+        "clippedAreaM2": 83.4,
+        "baseMeters": 0,
+        "wallMeters": 14.0,
+        "capMeters": 14.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Campo Santo Stefano / Spezier north end. C can separate the campo from the built group. Two candidate roof steps fall within its cross-canal error. Register the campo frontage to #30 and check the return to the alley.",
+        "it": "Campo Santo Stefano / testata nord di Spezier. La registrazione C distingue campo e gruppo edificato. Due possibili dislivelli dei tetti rientrano nell’errore oltre il canale. Registrare il fronte sul campo con il n. 30 e controllare il risvolto nella calle."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-8125565770-e6994b32fd865c61",
+      "anchor": [
+        12.332645,
+        45.432615
+      ],
+      "photoplan": {
+        "fit": "C",
+        "pixel": [
+          3273,
+          2574
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23463#600"
+        ],
+        "clippedAreaM2": 40.3,
+        "baseMeters": 0,
+        "wallMeters": 14.0,
+        "capMeters": 14.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          7
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Giglio / Ponte Duodo. The canal, nearby church and covered bank give the location. The small pick is below the C fit tolerance. Hold the bank-facing wall, opening widths and date of the specific wing.",
+        "it": "Giglio / Ponte Duodo. Rio, chiesa vicina e riva edificata localizzano il sito. Il frammento è più piccolo della tolleranza C. Restano da accertare muro sulla riva, larghezza delle aperture e data dell’ala."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-18041640-9e7eecd9ad1e32e6",
+      "anchor": [
+        12.336781,
+        45.436931
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3487,
+          1725
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23461#1419",
+          "35013/23462#1896"
+        ],
+        "clippedAreaM2": 56.1,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Marzaria San Salvador / Sabbion. The sawtooth roof sequence beside #15 is visible at block scale. The cut between their high 19 m shares needs a cadastral seam and a dated lane view.",
+        "it": "Marzaria San Salvador / Sabbion. La sequenza di tetti presso il n. 15 appare frastagliata a scala d’isolato. La divisione fra i due volumi di 19 m richiede un confine catastale e una veduta datata della calle."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-4310035210-625805bb65f483db",
+      "anchor": [
+        12.339906,
+        45.43439
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3967,
+          1970
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#1435"
+        ],
+        "clippedAreaM2": 20.3,
+        "baseMeters": 0,
+        "wallMeters": 30.0,
+        "capMeters": 30.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          7
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Basilica south-west roof structure. Modern diagonally layered parts include pyramidal way 431003543 at the anchor. The 30 m wall from base zero is a proxy for elevated fabric. Match the subpart to an oblique and a vertical section before assigning its own opening or covering.",
+        "it": "Struttura sudoccidentale della copertura della basilica. Fra le parti moderne sovrapposte figura la copertura piramidale 431003543. Il volume da terra di 30 m approssima elementi sopraelevati. Serve una corrispondenza con veduta obliqua e sezione prima di attribuire aperture o manto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "leon-domes",
+        "leon-basilica-west"
+      ]
+    },
+    {
+      "id": "osm-19269730-a5cefa7aa6d2f708",
+      "anchor": [
+        12.344009,
+        45.429594
+      ],
+      "photoplan": {
+        "fit": "I",
+        "pixel": [
+          4547,
+          2427
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35015/23463#146"
+        ],
+        "clippedAreaM2": 34.7,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          7
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "San Giorgio, quay side east of the bell tower. The stock fragment lies near the north roof/courtyard junction. I fit plus relief cannot separate a 6.7 × 10.5 m strip from adjacent fabric. Check the quay end and wall return first.",
+        "it": "San Giorgio, lato della banchina a est del campanile. Il frammento è presso l’incontro fra tetto nord e corte. Registrazione I e rilievo fotografico non isolano la fascia di 6,7 × 10,5 m. Verificare la testata sulla banchina e il risvolto murario."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cuville-1918",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "osm-4492680980-b207d97879233992",
+      "anchor": [
+        12.338641,
+        45.435804
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3749,
+          1814
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#2167"
+        ],
+        "clippedAreaM2": 476.1,
+        "baseMeters": 0,
+        "wallMeters": 17.0,
+        "capMeters": 17.95,
+        "ridgeMeters": 18.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "San Zulian church (C approximate roof run). P locates the substantial roof of the church at the calle bend. Treat the apparent slopes and the two short edges as an envelope pending a parcel survey. The 17 m eave and pale stone or portal details need a dated elevation of this face.",
+        "it": "Chiesa di San Zulian. Il fotopiano localizza il tetto principale alla curva della calle. Profilo delle falde C come ingombro approssimativo in attesa di un rilievo particellare. Gronda di 17 m, pietra chiara e portale richiedono un prospetto datato del fronte."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-19269990-e609e66a05e66746",
+      "anchor": [
+        12.335514,
+        45.436008
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3410,
+          1916
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#2405"
+        ],
+        "clippedAreaM2": 41.8,
+        "baseMeters": 0,
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          7
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Calle de San Luca / Calle de Mezo. Small cap in covered interior fabric north of Chiesa di San Luca. Require a lane-return tie before assigning the little roof patch, shared wall or chronology.",
+        "it": "Calle de San Luca / Calle de Mezo. Piccola calotta nel tessuto interno coperto a nord della chiesa di San Luca. Verificare il risvolto sulla calle prima di attribuire falda, muro condiviso e data."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-18041640-0eb95bb0bb939a5c",
+      "anchor": [
+        12.337982,
+        45.434511
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3758,
+          2034
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#1768"
+        ],
+        "clippedAreaM2": 115.8,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          7
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Procuratie Vecchie, rear at Cappello Nero / Fondamenta dei Dai, modern way 812556593. The street-side roof/back range is visible as a strip in P. A 4 007 and LOC evidence for the Piazza face cannot grade these rear openings or roof fabric.",
+        "it": "Retro delle Procuratie Vecchie presso Cappello Nero / Fondamenta dei Dai, way moderna 812556593. Il fotopiano mostra la fascia di tetti e corpi posteriori. A 4 007 e la foto LOC riguardano il fronte sulla Piazza. Aperture posteriori e manto restano da accertare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "leon-piazza",
+        "loc-piazza"
+      ]
+    },
+    {
+      "id": "osm-19269730-b85da4625c20c8c0",
+      "anchor": [
+        12.328372,
+        45.434016
+      ],
+      "photoplan": {
+        "fit": "C",
+        "pixel": [
+          2737,
+          2490
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35012/23462#1324"
+        ],
+        "clippedAreaM2": 726.9,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "B",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "Teatrino site, modern way 173619548. The photo has small light/dark elements in the garden zone and the southern fit has 13–16.5 m held-out errors across the canal. The dated site history gives the garden as the 1913 phase and contradicts the 5 m roofed theatre proxy. Omit the continuous theatre envelope. Hold structures and edges of the garden.",
+        "it": "Sito del Teatrino, way moderna 173619548. Nel fotopiano si distinguono piccoli elementi chiari e scuri nel giardino. Gli scarti ai punti di controllo oltre il canale sono 13–16,5 m. La cronologia documenta il giardino nel 1913 e rende anacronistico il volume coperto di 5 m. Restano da rilevare strutture e limiti del giardino."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "grassi-pinault",
+        "teatrino-outline"
+      ]
+    },
+    {
+      "id": "osm-1388418100-c5b9ea140f7cc08a",
+      "anchor": [
+        12.331061,
+        45.432984
+      ],
+      "photoplan": {
+        "fit": "C",
+        "pixel": [
+          3081,
+          2566
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35012/23462#943",
+          "35012/23463#1110"
+        ],
+        "clippedAreaM2": 203.8,
+        "baseMeters": 0,
+        "wallMeters": 10.0,
+        "capMeters": 10.95,
+        "ridgeMeters": 11.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Spezier / Piovan. P has several shallow adjoining roof strips and a court-side edge by #21. The 204 m² grouping and 10 m top remain schematic. Register both sides of the narrow calle before placing the long roof break.",
+        "it": "Spezier / Piovan. Il fotopiano mostra tetti contigui e il margine di una corte vicino al n. 21. Il gruppo di 204 m² e la sommità a 10 m restano schematici. Registrare entrambi i lati della calle prima di assegnare la lunga divisione del tetto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-19269990-cd39c930255fd4dc",
+      "anchor": [
+        12.332145,
+        45.435397
+      ],
+      "photoplan": {
+        "fit": "C",
+        "pixel": [
+          3092,
+          2152
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35012/23462#931",
+          "35013/23462#2355"
+        ],
+        "clippedAreaM2": 954.4,
+        "baseMeters": 0,
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": 12.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Palazzo Pesaro degli Orfei / Museo Fortuny vicinity. The 954 m² polygon crosses the city tile boundary for real and lies by the mosaic seam. Different roof patches are visible on either side of the seam. Identify the palace’s walls and the grouped rear fabric before splitting and tying an elevation to the named palace.",
+        "it": "Palazzo Pesaro degli Orfei / Museo Fortuny. Il poligono di 954 m² attraversa davvero due tasselli e sfiora la giunzione del fotopiano. Si vedono zone di tetto diverse ai due lati. Individuare muri del palazzo e corpi retrostanti prima di dividere i volumi o attribuire il prospetto."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-20658890-97f298feafa50591",
+      "anchor": [
+        12.337457,
+        45.433332
+      ],
+      "photoplan": {
+        "fit": "E",
+        "pixel": [
+          3629,
+          2238
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1629"
+        ],
+        "clippedAreaM2": 99.2,
+        "baseMeters": 0,
+        "wallMeters": 22.0,
+        "capMeters": 22.95,
+        "ridgeMeters": 23.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Procuratie Nuove, southwest part at Ascension, modern way 810808846. P shows the roof envelope west of the gardens. A 4 007 sees the roof and adjoining arcade obliquely. The 22 m piece’s precise end bay and street side remain unresolved.",
+        "it": "Procuratie Nuove, parte sudoccidentale all’Ascensione, way moderna 810808846. Il fotopiano mostra l’ingombro dei tetti a ovest dei giardini. A 4 007 inquadra obliquamente tetto e arcata adiacente. Campata terminale e lato strada del frammento di 22 m restano incerti."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "leon-piazza",
+        "loc-piazza"
+      ]
+    },
+    {
+      "id": "osm-19269730-d182b5b3050abcdc",
+      "anchor": [
+        12.333566,
+        45.436297
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3188,
+          1955
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#2936"
+        ],
+        "clippedAreaM2": 531.2,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Calle Cavalli / Riva del Carbon, inland of the canal face. The broad projected block crosses roof separations. A 19 335 S/A 19 336 S give the canal elevation sequence as a check on orientation. Identify the first intervening parcel and return before tying those elevations to this inland stock shape.",
+        "it": "Calle Cavalli / Riva del Carbon, all’interno rispetto al fronte sul canale. Il blocco proiettato attraversa più suddivisioni dei tetti. A 19 335 S e A 19 336 S danno l’orientamento dei fronti sul canale. Identificare la particella interposta e il risvolto prima di riferire le vedute al volume interno."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "rialto-views"
+      ]
+    },
+    {
+      "id": "osm-19269990-dce6b2b1ade69c1e",
+      "anchor": [
+        12.339134,
+        45.435482
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3820,
+          1841
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#2709"
+        ],
+        "clippedAreaM2": 54.9,
+        "baseMeters": 0,
+        "wallMeters": 11.0,
+        "capMeters": 11.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Cariole. A small cap covers an interior pocket near the sottoportico. The shadow boundary could be the neighboring wall. Check the actual passage and the height over it.",
+        "it": "Cariole. Una piccola calotta occupa uno spazio interno presso il sotoportego. L’ombra può segnare il muro vicino. Identificare il passaggio e la sua altezza effettiva."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-20223010-809a40df1c5b8f8d",
+      "anchor": [
+        12.336482,
+        45.435689
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3530,
+          1922
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#2131"
+        ],
+        "clippedAreaM2": 400.4,
+        "baseMeters": 0,
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Monti / Gambaro. P shows multiple patches in this 400 m² outline by #01. Record the shared lane division and reserve the rear line until the court is matched.",
+        "it": "Monti / Gambaro. Il fotopiano mostra più zone di tetto nella sagoma di 400 m² vicino al n. 01. Verificare la divisione sulla calle e associare il retro alla corte prima di fissarne il limite."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-20223010-f43e00539523d9dd",
+      "anchor": [
+        12.335774,
+        45.434936
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3501,
+          2064
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1996"
+        ],
+        "clippedAreaM2": 813.4,
+        "baseMeters": 0,
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Corte Grimani / Calle Goldoni. The 813 m² outline covers a long roof band and lighter interior pockets. A measured court-and-lane tie is needed before treating one long cap and ridge as a historical roof.",
+        "it": "Corte Grimani / Calle Goldoni. La sagoma di 813 m² comprende una lunga fascia di tetti e zone chiare interne. Rilevare insieme corte e calle prima di attribuire calotta e colmo unici alla copertura storica."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-19269730-fcf595b942b9b675",
+      "anchor": [
+        12.338919,
+        45.436303
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3748,
+          1728
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#3234"
+        ],
+        "clippedAreaM2": 151.5,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Nuovo Commercio / Calle Balbi. P shows a likely built strip, with an unclear end at the lane. The released overlay ties one edge to 1808 parcel 2155. Retain its evidence as a continuity inference on that edge and hold every actual bay, trimming and finish.",
+        "it": "Nuovo Commercio / Calle Balbi. Il fotopiano suggerisce una fascia edificata, con testata incerta sulla calle. La sovrapposizione pubblicata associa un bordo alla particella 2155 del 1808. La continuità è dedotta per quel bordo. Campate, modanature e finiture effettive restano da documentare."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cadastre-edge",
+        "leon-remedio"
+      ]
+    },
+    {
+      "id": "osm-4515722502-c2cb12c247b18d61",
+      "anchor": [
+        12.33764,
+        45.435958
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3635,
+          1833
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#3529",
+          "35014/23462#4293"
+        ],
+        "clippedAreaM2": 220.2,
+        "baseMeters": 0,
+        "wallMeters": 5.0,
+        "capMeters": 5.95,
+        "ridgeMeters": 6.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Ponte/Pignoli, next to the Bareteri. A roof group and canal margin locate the two-tile wall. The ground edge near the water and roof division between its two real halves need separate ties. A 5 m wall is the atlas default for this pick.",
+        "it": "Ponte/Pignoli, presso i Bareteri. Un gruppo di tetti e il margine del rio localizzano un muro che attraversa due tasselli. Verificare separatamente il limite a terra sull’acqua e la divisione dei tetti. Il muro di 5 m usa il valore predefinito dell’atlante."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-19270040-af8ec0097bbbd802",
+      "anchor": [
+        12.342965,
+        45.429758
+      ],
+      "photoplan": {
+        "fit": "I",
+        "pixel": [
+          4432,
+          2439
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23463#115"
+        ],
+        "clippedAreaM2": 60.6,
+        "baseMeters": 0,
+        "wallMeters": 12.0,
+        "capMeters": 12.95,
+        "ridgeMeters": null,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "San Giorgio northwest forecourt. A small roofed strip adjoins the church-side access to the harbor. In I it lies near the 9.89 m inner-turn hold and western breakwater offset. Separate quay infrastructure from roofed service fabric before accepting the 12 m top.",
+        "it": "San Giorgio, sagrato nordoccidentale. Una fascia coperta affianca l’accesso al porto dal lato della chiesa. Nella registrazione I è vicina allo scarto di 9,89 m alla svolta interna e allo scarto della testata ovest. Distinguere manufatti della banchina e corpi di servizio prima di attribuire la sommità di 12 m."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model",
+        "cuville-1918",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "osm-20223010-889d028b8552d94f",
+      "anchor": [
+        12.339146,
+        45.436009
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3789,
+          1762
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35014/23462#2196"
+        ],
+        "clippedAreaM2": 158.1,
+        "baseMeters": 0,
+        "wallMeters": 15.0,
+        "capMeters": 15.95,
+        "ridgeMeters": 16.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Corte/Sotoportego del Banchetto. Covered row with a dark central boundary. A numbered opening and passage survey is needed to settle ownership of the short return and the ridge.",
+        "it": "Corte/Sotoportego del Banchetto. Fila coperta con limite centrale scuro. Serve un rilievo numerato di aperture e passaggio per attribuire breve risvolto e colmo."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-4514402292-26acc53c3720e0b0",
+      "anchor": [
+        12.337204,
+        45.43592
+      ],
+      "photoplan": {
+        "fit": "N",
+        "pixel": [
+          3592,
+          1857
+        ]
+      },
+      "releasedModel": {
+        "wallHits": [
+          "35013/23462#1944"
+        ],
+        "clippedAreaM2": 130.2,
+        "baseMeters": 0,
+        "wallMeters": 19.0,
+        "capMeters": 19.95,
+        "ridgeMeters": 20.8,
+        "slots": [
+          0,
+          6
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Tagiapiera / Fondamenta Morosini de la Regina. The quay-side roof band aligns broadly and the rear polygon joins several tones. Check the frontage against the Bareteri crossing and distinguish private openings from the calle.",
+        "it": "Tagiapiera / Fondamenta Morosini de la Regina. La fascia coperta sulla riva corrisponde a grandi linee e il poligono retrostante unisce più toni. Confrontare il fronte dal ponte dei Bareteri e distinguere aperture private e varchi della calle."
+      },
+      "sourceIds": [
+        "tardivo",
+        "model"
+      ]
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "campanile-cap-replacement",
+      "kind": "event",
+      "years": [
+        1489,
+        1513
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The Procuratoria records lightning in 1489, a plank cap, rebuilding after 1511 and installation of the angel on 6 July 1513. This earlier sequence has no 1913 pickable fabric.",
+        "it": "La Procuratoria registra il fulmine del 1489, una copertura in tavole, la ricostruzione dopo il 1511 e la posa dell’angelo il 6 luglio 1513. Questa fase precedente non ha strutture selezionabili nel 1913."
+      },
+      "sourceIds": [
+        "procuratoria"
+      ]
+    },
+    {
+      "id": "campanile-di-san-marco",
+      "kind": "site",
+      "anchor": [
+        12.33905,
+        45.43404
+      ],
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "height": "B",
+        "roof": "B",
+        "appearance": "B",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "B",
+        "trim": "B",
+        "openings": "B"
+      },
+      "note": {
+        "en": "The rebuilt tower stands at the Piazza site. The Procuratoria documents a 12 m square brick shaft, 53.75 m shaft height and 98.6 m total. Exact plinth, orientation tolerances, Loggetta footprint and belfry stage levels remain D. Model levels at 55.55, 64.35 and 74.90 m are comparisons. The post-opening west photograph shows four round-headed open bays (centres near x=2608, 2651, 2701 and 2752 at y≈1040 in the 4096 × 3243 scan), cornice pairs, balustrade, figured attic, spire and figure. B covers the visible west form and documented brick shaft. Exact colours, stone, aperture sizes, metal covering and other faces remain D. The audited mesh has three arches on each of two faces and a dark core. The west-face change is pending.",
+        "it": "Il campanile ricostruito sorge nella sede sulla Piazza. La Procuratoria documenta un fusto quadrato in laterizio di 12 m, alto 53,75 m, e un’altezza totale di 98,6 m. Basamento, tolleranza di orientamento, sagoma della Loggetta e quote della cella restano D. Nel modello le quote di 55,55, 64,35 e 74,90 m servono da confronto. La foto del fronte ovest dopo l’inaugurazione mostra quattro arcate aperte a tutto sesto (centri circa x=2608, 2651, 2701 e 2752 a y≈1040 nella scansione 4096 × 3243), coppie di cornici, balaustra, attico figurato, cuspide e figura. Il grado B riguarda la forma visibile a ovest e il fusto documentato in laterizio. Colori esatti, pietra, dimensioni delle aperture, rivestimento metallico e altri fronti restano D. La maglia esaminata ha tre archi su due fronti e un nucleo scuro. La modifica al fronte ovest è in attesa."
+      },
+      "sourceIds": [
+        "procuratoria",
+        "loc-piazza",
+        "baedeker",
+        "tardivo",
+        "campanile-model"
+      ]
+    },
+    {
+      "id": "campanile-di-san-marco-1902",
+      "kind": "event",
+      "years": [
+        1902,
+        1902
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The predecessor collapsed on 14 July 1902. The collapse dates the end of the old shaft and spire. The 1912 rebuilt fabric is the phase relevant to 1913.",
+        "it": "Il campanile precedente crollò il 14 luglio 1902. Il crollo data la fine del vecchio fusto e della vecchia cuspide. Per il 1913 vale la struttura ricostruita del 1912."
+      },
+      "sourceIds": [
+        "procuratoria"
+      ]
+    },
+    {
+      "id": "campanile-di-san-marco-1912",
+      "kind": "event",
+      "years": [
+        1912,
+        1912
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The Procuratoria dates the inauguration to 25 April 1912. Keep the opening distinct from the works seen in the 1911 aerial and from the later lift. The rebuilt face is visible in the Piazza photograph.",
+        "it": "La Procuratoria data l’inaugurazione al 25 aprile 1912. Distinguere l’inaugurazione dai lavori visibili nel fotopiano del 1911 e dall’ascensore successivo. La fotografia della Piazza mostra il fronte ricostruito."
+      },
+      "sourceIds": [
+        "procuratoria",
+        "loc-piazza",
+        "tardivo"
+      ]
+    },
+    {
+      "id": "fondaco-1505-fire",
+      "kind": "event",
+      "years": [
+        1505,
+        1505
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The previous depot burned in 1505. The event distinguishes the successor standing in 1913. Its outlines, eaves, covering and façades require direct evidence.",
+        "it": "Il deposito precedente bruciò nel 1505. L’evento distingue l’edificio successivo in piedi nel 1913. Sagome, gronde, manto e fronti richiedono riscontri diretti."
+      },
+      "sourceIds": [
+        "fondaco-history"
+      ]
+    },
+    {
+      "id": "fondaco-2016-intervention",
+      "kind": "event",
+      "years": [
+        2009,
+        2016
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "OMA records the 2009–16 project, terrace and new steel-and-glass floor over the court. The nineteenth-century pavilion and 1930s concrete rebuilding are separate phases. Keep the modern conversion out of 1913 and verify the date of the first court covering.",
+        "it": "OMA documenta il progetto 2009–16, la terrazza e il nuovo solaio in acciaio e vetro sopra la corte. Padiglione ottocentesco e ricostruzione in calcestruzzo degli anni Trenta sono fasi distinte. Escludere la trasformazione moderna dal 1913 e verificare la prima copertura della corte."
+      },
+      "sourceIds": [
+        "fondaco-oma"
+      ]
+    },
+    {
+      "id": "fondaco-dei-tedeschi",
+      "kind": "site",
+      "anchor": [
+        12.33669,
+        45.438257
+      ],
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "The 1911 aerial locates the roof group east of Rialto (about x=3362–3443, y=1494–1577) and a faint central rectangle near (3398,1531). C covers plan size and orientation, outer roof grouping and court position. A light covering and its date remain open, so the open court is a provisional reading. The model’s about 47.1 × 47.25 m block, 19.3 m court, 21.8 m wall, 3.2 m roof rise and five loading arches are comparison values. Historical eaves, portico depth, opening count, plaster, trim and roof covering require a dated canal elevation and pre-1930s court section.",
+        "it": "Il fotopiano del 1911 localizza a est di Rialto il gruppo dei tetti (circa x=3362–3443, y=1494–1577) e un debole rettangolo centrale presso (3398,1531). Il grado C riguarda ingombro e orientamento in pianta, gruppo dei tetti e posizione della corte. Una copertura leggera e la sua data restano da verificare. La corte aperta è quindi un’ipotesi provvisoria. Il modello di circa 47,1 × 47,25 m, con corte di 19,3 m, muro di 21,8 m, rialzo del tetto di 3,2 m e cinque arcate di carico, serve da confronto. Gronde storiche, profondità del portico, numero di aperture, intonaco, modanature e manto richiedono un prospetto datato dal canale e una sezione della corte anteriore agli anni Trenta."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker",
+        "fondaco-history",
+        "fondaco-oma",
+        "rialto-views",
+        "fondaco-model"
+      ]
+    },
+    {
+      "id": "giorgio-harbor-wall-depictions",
+      "kind": "event",
+      "years": [
+        1729,
+        1841
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "Ughi’s open quay and the 1841 cadastral correction bracket the earlier depiction change. Tardivo and Baedeker show the detached wall by the target edition. The island fit differs from the traced west tip by 15.40 m and east tip by 2.54 m. Keep the detached water gap and hold the exact western bend, wall width, masonry, coping, height and works date.",
+        "it": "La riva aperta di Ughi e la rettifica catastale del 1841 delimitano il mutamento nelle raffigurazioni precedenti. Tardivo e Baedeker mostrano la diga distaccata entro l’edizione esaminata. La registrazione dell’isola differisce dal tracciato di 15,40 m alla testata ovest e di 2,54 m a est. Conservare il distacco d’acqua e lasciare da verificare curva occidentale, larghezza, muratura, coronamento, quota e data dei lavori."
+      },
+      "sourceIds": [
+        "harbor-1841",
+        "tardivo",
+        "baedeker",
+        "giorgio-trace"
+      ]
+    },
+    {
+      "id": "giorgio-palladian-church",
+      "kind": "event",
+      "years": [
+        1565,
+        1611
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The campaign distinguishes Palladio’s 1565 project, general structure completed in 1576 and the 1607–11 façade. The standing church is visible in the dated images. Early campaign geometry and the later visible body require separate attribution.",
+        "it": "La campagna distingue il progetto palladiano del 1565, la struttura generale ultimata nel 1576 e la facciata del 1607–11. La chiesa in piedi è visibile nelle immagini datate. Geometria delle prime fasi e corpo visibile successivo richiedono attribuzioni distinte."
+      },
+      "sourceIds": [
+        "cisa-church",
+        "tardivo",
+        "cuville-1918"
+      ]
+    },
+    {
+      "id": "giorgio-teatro-verde-1954",
+      "kind": "event",
+      "years": [
+        1954,
+        1954
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The historical mask omits the later amphitheatre and neighboring volume through slot 5. The 1911 photoplan shows open plots, trees and narrow covered strips around x=4660–4830, y=2700–2860. The area lies beyond the southern fit controls. Exact garden bounds and service structures remain open.",
+        "it": "La maschera storica omette l’anfiteatro più tardo e il volume adiacente fino all’indice 5. Il fotopiano del 1911 mostra terreni aperti, alberi e strette fasce coperte circa a x=4660–4830, y=2700–2860. L’area è fuori dai controlli meridionali. Limiti esatti del giardino e strutture di servizio restano da verificare."
+      },
+      "sourceIds": [
+        "giorgio-history",
+        "tardivo",
+        "model"
+      ]
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "kind": "site",
+      "anchor": [
+        12.34331,
+        45.42937
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "B",
+        "appearance": "C",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "C",
+        "trim": "C",
+        "openings": "C"
+      },
+      "note": {
+        "en": "The church, courts and offshore breakwater are legible at group scale. The 1846 trace holds a provisional 20.49 m CTRN eave from a later survey. April 1918 plates show a ribbed dome, lantern, open pale belfry, tapered spire, temple front, dark portal and regular waterfront openings. B covers the visible profiles and the exposed faces at capture, C the appearance transfer to 1913. Absolute sections, exact materials, hidden faces and all six island fragments need separate evidence. Two 38 m wall proxies and 38.95 m caps stand in the audited 1913 export. The 1997 tower levels of 41.7, 50.7 and 55.5 m with 13.3 m rise derive from 1970 drawings. Check the later survey and historical datum separately. The 1913 skyline change is pending.",
+        "it": "Chiesa, corti e diga distaccata si leggono alla scala del gruppo. Il tracciato del 1846 riporta una gronda CTRN provvisoria di 20,49 m da rilievo successivo. Le lastre dell’aprile 1918 mostrano cupola costolonata, lanterna, cella chiara e aperta, cuspide affusolata, fronte templare, portale scuro e aperture regolari sulla riva. Il grado B riguarda i profili visibili e i fronti esposti alla data di ripresa, il C il trasferimento dell’aspetto al 1913. Sezioni assolute, materiali esatti, fronti nascosti e i sei frammenti insulari richiedono riscontri distinti. Nell’esportazione esaminata per il 1913 compaiono due muri indicativi di 38 m e calotte di 38,95 m. Le quote della torre nel 1997, 41,7, 50,7 e 55,5 m con rialzo di 13,3 m, derivano dai disegni del 1970. Verificare separatamente il rilievo successivo e il riferimento altimetrico storico. La modifica al profilo del 1913 è in attesa."
+      },
+      "sourceIds": [
+        "tardivo",
+        "baedeker",
+        "cuville-1918",
+        "cisa-church",
+        "cisa-sections",
+        "giorgio-trace",
+        "model"
+      ]
+    },
+    {
+      "id": "san-giorgio-maggiore-1791",
+      "kind": "event",
+      "years": [
+        1791,
+        1791
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "Local history dates the standing island tower to 1791. Near-date images establish its skyline form. Earlier tower phases, foundation, detailed attic, bell levels and spire fabric remain open.",
+        "it": "La storia locale data al 1791 la torre oggi in piedi sull’isola. Le immagini prossime alla data stabiliscono la forma del suo profilo. Fasi precedenti, fondazione, dettagli dell’attico, quote delle campane e materiali della cuspide restano da verificare."
+      },
+      "sourceIds": [
+        "giorgio-history",
+        "tardivo",
+        "cuville-1918"
+      ]
+    },
+    {
+      "id": "san-giorgio-maggiore-1951",
+      "kind": "event",
+      "years": [
+        1951,
+        1951
+      ],
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "N",
+        "trim": "N",
+        "openings": "N"
+      },
+      "note": {
+        "en": "The Cini Foundation took over in 1951. This later change of use dates a separate phase. Check each wing before attributing a twentieth-century alteration to the 1913 fabric.",
+        "it": "La Fondazione Cini subentrò nel 1951. Questo uso successivo data una fase distinta. Verificare ogni ala prima di attribuire al 1913 una modifica novecentesca."
+      },
+      "sourceIds": [
+        "giorgio-history"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "osm-1388006700-77e889127e35a22c",
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "B",
+        "appearance": "B",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "B",
+        "trim": "B",
+        "openings": "B"
+      },
+      "note": {
+        "en": "Ala Napoleonica Piazza face. A 4 007 shows the fifteen-bay ground arcade, upper arched windows and balustrade and the figured attic at about x=224–646, y=358–501. Model walls of 18 m on this face and 20 m on the adjoining rear wall are schematic. B covers the visible face, its pale surface and the roof slope of the visible southern return. Facing lithology, exact levels and the sampled Procuratie cuts remain open.",
+        "it": "Fronte dell’Ala Napoleonica sulla Piazza. A 4 007 mostra le quindici arcate a terra, finestre superiori ad arco con balaustra e attico figurato circa a x=224–646, y=358–501. I muri del modello di 18 m su questo fronte e 20 m sul retro adiacente sono schematici. Il grado B riguarda il fronte visibile, la sua superficie chiara e la falda visibile del risvolto meridionale. Restano da accertare litologia, quote esatte e frammenti delle Procuratie."
+      },
+      "sourceIds": [
+        "leon-piazza",
+        "ala-model",
+        "model"
+      ]
+    },
+    {
+      "id": "basilica-di-san-marco",
+      "grades": {
+        "position": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "B",
+        "appearance": "B",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "B",
+        "trim": "B",
+        "openings": "B"
+      },
+      "note": {
+        "en": "Basilica face and roof controls. A 4 006 shows three curved covers near (56,310), (131,329) and (292,437), seams, lanterns and visible drum openings. A 4 024 shows columns, figured stonework, mosaic lunettes and recessed openings around x=136–480, y=70–531 on the west front. B is limited to the photographed forms and surfaces. Alloy, joints, levels and ties to cuts 19 and 24 stay open.",
+        "it": "Controlli di fronte e copertura della basilica. A 4 006 mostra tre coperture curve presso (56,310), (131,329) e (292,437), giunzioni, lanterne e aperture visibili nei tamburi. A 4 024 mostra colonne, pietra scolpita, lunette musive e aperture arretrate circa a x=136–480, y=70–531 sul fronte ovest. Il grado B è limitato a forme e superfici fotografate. Restano da accertare lega, giunti, quote e corrispondenze ai nn. 19 e 24."
+      },
+      "sourceIds": [
+        "leon-domes",
+        "leon-basilica-west",
+        "tardivo"
+      ]
+    },
+    {
+      "id": "osm-3978244592-6130e9187370a4aa",
+      "anchor": [
+        12.343813,
+        45.429483
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "B",
+        "appearance": "C",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "C",
+        "openings": "C"
+      },
+      "note": {
+        "en": "Island tower core. Two 1918 views show the shaft, open belfry, cornices, upper stage and tapered spire with summit figure. B covers the profiles as depicted. C covers the 1913 continuity of visible trim and openings. Historical absolute levels, hidden apertures and materials remain open.",
+        "it": "Nucleo del campanile dell’isola. Due vedute del 1918 mostrano fusto, cella aperta, cornici, corpo superiore e cuspide con figura sommitale. Il grado B riguarda i profili in fotografia. Il grado C riguarda la continuità al 1913 di modanature e aperture visibili. Restano da accertare quote assolute storiche, aperture nascoste e materiali."
+      },
+      "sourceIds": [
+        "cuville-1918",
+        "giorgio-history",
+        "cisa-sections",
+        "model"
+      ]
+    },
+    {
+      "id": "osm-7772233822-b93d68e722cba9d2",
+      "anchor": [
+        12.343766,
+        45.429483
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "D",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Separate surround polygon around the tower core. The audited export gives both pieces a ground-based 38 m wall and 38.95 m cap. Verify both stock caps are suppressed when the period tower is released. Read the photographed trim and openings on the standing tower as a whole.",
+        "it": "Poligono perimetrale distinto attorno al nucleo del campanile. L’esportazione esaminata dà a entrambe le parti un muro da terra di 38 m e una calotta di 38,95 m. Alla pubblicazione della torre del periodo, verificare la soppressione di entrambe le calotte. Riferire modanature e aperture fotografate all’intero campanile in piedi."
+      },
+      "sourceIds": [
+        "model",
+        "cuville-1918"
+      ]
+    },
+    {
+      "id": "osm-3978244582-ff984173b2dd1d17",
+      "anchor": [
+        12.343144,
+        45.42941
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "B",
+        "appearance": "C",
+        "date": "B"
+      },
+      "appearanceGrades": {
+        "material": "D",
+        "trim": "C",
+        "openings": "D"
+      },
+      "note": {
+        "en": "Separate crossing dome about 53 m from the tower core. Cuville shows the ribbed shell and lantern around x=297–350, y=198–255 in A 19 349 X. Profile B on the bracketing evidence. Later sections provide a relative dimensional comparison. A historical exterior datum and exact 1913 covering remain open.",
+        "it": "Cupola distinta della crociera, circa 53 m dal nucleo del campanile. Cuville mostra calotta costolonata e lanterna circa a x=297–350, y=198–255 in A 19 349 X. Profilo B sulle fonti prossime alla data. Le sezioni successive danno un confronto dimensionale relativo. Restano da accertare il riferimento altimetrico esterno storico e il manto esatto del 1913."
+      },
+      "sourceIds": [
+        "cuville-1918",
+        "tardivo",
+        "cisa-sections",
+        "model"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "en": "Bind the three pending feature changes only after their released scene and bilingual records pass the post-merge checks below.",
+      "it": "Associare le tre modifiche in attesa solo dopo la pubblicazione e il superamento delle verifiche di scena e delle schede bilingui riportate sotto."
+    },
+    {
+      "en": "Register dated parcel plans for the roof and court groups at draws 12, 17, 31 and 36. Match the basilica sections to the exact cuts at 19 and 24.",
+      "it": "Registrare piante particellari datate per gruppi di tetti e corti ai nn. 12, 17, 31 e 36. Associare sezioni della basilica ai frammenti esatti dei nn. 19 e 24."
+    },
+    {
+      "en": "Obtain a dated Fondaco canal elevation and pre-1930s court section. Register San Giorgio quay works and the southern shore with fresh controls and verify the named historical height datum.",
+      "it": "Reperire un prospetto del Fondaco datato dal canale e una sezione della corte anteriore agli anni Trenta. Registrare lavori della banchina e riva sud di San Giorgio con nuovi controlli e verificare un riferimento altimetrico storico identificato."
+    },
+    {
+      "en": "Keep individual wall outlines, eaves, coverings, finishes, trim and openings open where evidence is missing. Archive image permissions and physical device verification remain open.",
+      "it": "Lasciare da verificare tracciati dei singoli muri, gronde, manti, finiture, modanature e aperture dove mancano riscontri. Restano in sospeso autorizzazioni per le immagini d’archivio e verifiche su dispositivi fisici."
+    }
+  ],
+  "postMergeBindingChecks": [
+    {
+      "id": "grassi-teatrino",
+      "status": "pending",
+      "pullRequest": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/165",
+      "featureIds": [
+        "osm-19269730-b85da4625c20c8c0"
+      ],
+      "checks": [
+        {
+          "en": "At the merged commit, check slot 5 in overview tiles and detailed roofs for the omission of the later envelope. Verify that the chooser still opens frozen draw 29 at its saved anchor and that both reader languages describe the garden, the 1950s open-air theatre and its later covering.",
+          "it": "Alla revisione integrata, verificare al livello 5 nei tasselli di insieme e nelle coperture di dettaglio l’assenza del volume successivo. Verificare che il selettore apra ancora il n. 29 al punto fissato e che entrambe le lingue descrivano giardino, teatro all’aperto degli anni Cinquanta e successiva copertura."
+        },
+        {
+          "en": "Verify the other edition masks and keep the garden perimeter, greenhouse, pergola and fountain open.",
+          "it": "Verificare le maschere delle altre edizioni e lasciare da accertare perimetro del giardino, serra, pergola e fontana."
+        }
+      ]
+    },
+    {
+      "id": "campanile-west-belfry",
+      "status": "pending",
+      "pullRequest": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/172",
+      "featureIds": [
+        "campanile-di-san-marco"
+      ],
+      "checks": [
+        {
+          "en": "At the merged commit, check four open round-headed west bays at both detail levels in 1913. Check the documented shaft and total dimensions, the independent pre-collapse condition around 1886 and the English and Italian record.",
+          "it": "Alla revisione integrata, verificare quattro arcate aperte a tutto sesto sul fronte ovest a entrambi i livelli di dettaglio nel 1913. Controllare le misure documentate del fusto e dell’altezza totale, lo stato autonomo precedente al crollo intorno al 1886 e la scheda in inglese e italiano."
+        },
+        {
+          "en": "Keep the other faces, absolute belfry levels, covering alloy and separate Loggetta review open.",
+          "it": "Lasciare da verificare gli altri fronti, le quote assolute della cella, la lega del manto e la Loggetta con una verifica separata."
+        }
+      ]
+    },
+    {
+      "id": "san-giorgio-skyline",
+      "status": "pending",
+      "featureIds": [
+        "san-giorgio-maggiore",
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-7772233822-b93d68e722cba9d2",
+        "osm-3978244582-ff984173b2dd1d17",
+        "osm-8136074620-37c1bc75d17e1206",
+        "osm-21069800-f3b950f125753f8f",
+        "osm-21069800-e734193749586f27",
+        "osm-1187146480-1320550f31cff16c",
+        "osm-19269730-a5cefa7aa6d2f708",
+        "osm-19270040-af8ec0097bbbd802"
+      ],
+      "checks": [
+        {
+          "en": "After the assigned feature change merges, check slot 5 overview tiles and detailed roofs for a single tower volume with belfry and spire, a separate crossing dome and lantern, and suppression of the stock caps. Use the six frozen island samples as controls and check that the 1997 and Today editions still resolve their own phases.",
+          "it": "Dopo l’integrazione della modifica assegnata, verificare all’indice 5 nei tasselli di insieme e nelle coperture di dettaglio un solo campanile con cella e cuspide, una cupola della crociera distinta con lanterna e la soppressione delle calotte indicative. Usare i sei elementi insulari fissati come controllo e verificare le rispettive fasi per il 1997 e Oggi."
+        },
+        {
+          "en": "Check both reader languages, the detached harbor gap and the historical datum. The northern quay fit and 1970/1997 tower measurements have separate scopes. Keep the exact western bend, historical tower levels and individual island finishes open.",
+          "it": "Verificare entrambe le lingue, il distacco d’acqua della diga e il riferimento altimetrico storico. La registrazione della banchina settentrionale e le misure della torre del 1970 e del 1997 hanno ambiti distinti. Lasciare da accertare curva occidentale esatta, quote storiche della torre e finiture dei singoli elementi insulari."
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "tardivo": {
+      "title": {
+        "en": "Tardivo photoplan, 1911",
+        "it": "Fotopiano Tardivo, 1911"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=123301",
+      "scope": {
+        "en": "Roof-group positions and visible edges, open spaces and shoreline at local fit scale. The seam, relief and shadow limit exact ground lines, eaves and roof divisions. The aerial image gives no individual façade finish.",
+        "it": "Posizione dei gruppi di tetti, margini visibili, spazi aperti e rive alla scala della registrazione locale. Giunzioni, rilievo e ombre limitano tracciati a terra, gronde e divisioni dei tetti. La ripresa aerea non documenta le finiture dei singoli fronti."
+      },
+      "credit": "Regio Corpo di Aerostieri / Conoscere Venezia, CC BY-NC-SA 4.0",
+      "imageUrl": "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+      "imageSha256": "ce2bc2cd9fceba7d8384bdc843ffb37e59f0f557a586a7b532785c8f483b77ff",
+      "imageSize": [
+        7416,
+        4344
+      ]
+    },
+    "baedeker": {
+      "title": {
+        "en": "Baedeker, Venice guide plan, 1913",
+        "it": "Baedeker, pianta della guida di Venezia, 1913"
+      },
+      "url": "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+      "scope": {
+        "en": "Named sites, broad banks, the basin and detached breakwater. The 1913 print date is known and the field survey date remains open.",
+        "it": "Siti nominati, rive a scala generale, bacino e diga distaccata. È nota la data di stampa del 1913, mentre resta da stabilire la data di rilievo."
+      }
+    },
+    "model": {
+      "title": {
+        "en": "Atlas wall, cap and ridge export",
+        "it": "Esportazione di muri, calotte e colmi dell’atlante"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2d1002947508f9ce300431069fb2fbe632fd2709/scripts/city-geography.py",
+      "scope": {
+        "en": "Released comparison geometry at the audit snapshot. Base-zero walls and their tops are modern massing proxies. Caps and ridges are schematic.",
+        "it": "Geometria pubblicata alla revisione esaminata, per confronto. Muri a base zero e loro sommità sono volumi moderni indicativi. Calotte e colmi sono schematici."
+      }
+    },
+    "campanile-model": {
+      "title": {
+        "en": "Campanile and Loggetta model at the audit snapshot",
+        "it": "Modello del campanile e della Loggetta alla revisione esaminata"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2d1002947508f9ce300431069fb2fbe632fd2709/src/city-landmarks.js",
+      "scope": {
+        "en": "Model base, section levels and face layout for comparison with the photograph and documentary dimensions.",
+        "it": "Basamento, quote di sezione e distribuzione dei fronti del modello, per confronto con fotografia e misure documentarie."
+      }
+    },
+    "fondaco-model": {
+      "title": {
+        "en": "Fondaco model at the audit snapshot",
+        "it": "Modello del Fondaco alla revisione esaminata"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2d1002947508f9ce300431069fb2fbe632fd2709/src/landmark-fondaco.js",
+      "scope": {
+        "en": "Model size, roof rise, court and five open loading bays. Their measured 1913 equivalents remain open.",
+        "it": "Ingombro, rialzo della copertura, corte e cinque aperture di carico del modello. Le corrispondenti misure del 1913 restano da verificare."
+      }
+    },
+    "giorgio-trace": {
+      "title": {
+        "en": "San Giorgio district traces",
+        "it": "Tracciati di distretto di San Giorgio"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2d1002947508f9ce300431069fb2fbe632fd2709/data/district-work/san-marco.json",
+      "scope": {
+        "en": "Contextual church, quay and detached harbor-wall candidates. The church eave comes from later CTRN survey data.",
+        "it": "Tracciati indicativi di chiesa, banchina e diga distaccata. La gronda della chiesa deriva da un rilievo CTRN di epoca successiva."
+      }
+    },
+    "grassi-pinault": {
+      "title": {
+        "en": "Pinault Collection, Palazzo Grassi and Teatrino history",
+        "it": "Pinault Collection, storia di Palazzo Grassi e del Teatrino"
+      },
+      "url": "https://www.pinaultcollection.com/palazzograssi/en/pinault-collection-venice",
+      "scope": {
+        "en": "Garden in the target edition, open-air theatre in the 1950s and covering in a subsequent phase. Garden structures and their ground lines remain open.",
+        "it": "Giardino nell’edizione esaminata, teatro all’aperto negli anni Cinquanta e copertura in una fase successiva. Restano da identificare strutture del giardino e tracciati a terra."
+      }
+    },
+    "teatrino-outline": {
+      "title": {
+        "en": "Modern Teatrino footprint, way 173619548",
+        "it": "Sagoma moderna del Teatrino, way 173619548"
+      },
+      "url": "https://www.openstreetmap.org/way/173619548",
+      "scope": {
+        "en": "Locates the modern theatre at frozen draw 29.",
+        "it": "Localizza il teatro moderno al n. 29 del campione fisso."
+      }
+    },
+    "procuratoria": {
+      "title": {
+        "en": "Procuratoria, Campanile di San Marco",
+        "it": "Procuratoria, campanile di San Marco"
+      },
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "scope": {
+        "en": "Rebuilding chronology, brick shaft and published shaft and overall dimensions. Medieval copper references concern the earlier tower.",
+        "it": "Cronologia della ricostruzione, fusto in laterizio e misure pubblicate del fusto e dell’altezza complessiva. I riferimenti medievali al rame riguardano la torre precedente."
+      }
+    },
+    "loc-piazza": {
+      "title": {
+        "en": "Piazza with the rebuilt Campanile, catalogued as 1912",
+        "it": "Piazza con il campanile ricostruito, catalogata al 1912"
+      },
+      "url": "https://www.loc.gov/item/2002716890/",
+      "scope": {
+        "en": "The visible west belfry has four open round-headed bays and distinct cornices, balustrade and figured attic. Photographic tones and ratios are relative. Other faces and absolute belfry levels remain open.",
+        "it": "La cella campanaria mostra a ovest quattro arcate aperte a tutto sesto, cornici distinte, balaustra e attico figurato. Toni e proporzioni in fotografia sono relativi. Restano da verificare gli altri fronti e le quote assolute della cella."
+      },
+      "imageUrl": "https://commons.wikimedia.org/wiki/File:Venice-_The_Piazza_di_San_Marco,_with_the_cathedral_and_rebuilt_campanile_LCCN2002716890.jpg"
+    },
+    "leon-piazza": {
+      "title": {
+        "en": "Auguste Léon, A 4 007, October 1912",
+        "it": "Auguste Léon, A 4 007, ottobre 1912"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/panorama-de-la-ville-et-vue-sur-la-cour-du-palais-ducal/617a7a43cf8b8968b337e655",
+      "scope": {
+        "en": "The fifteen lower bays and upper order belong to the visible Ala Napoleonica at the west end of the Piazza. Adjoining slopes give group context for the Procuratie. The sampled rears and small southwest cuts require their own face matches.",
+        "it": "Le quindici arcate inferiori e l’ordine superiore appartengono al fronte visibile dell’Ala Napoleonica a ovest della Piazza. Le falde adiacenti documentano il gruppo delle Procuratie. Retro e frammenti sudoccidentali del campione richiedono corrispondenze proprie."
+      },
+      "credit": "Musée départemental Albert-Kahn, CC0"
+    },
+    "leon-domes": {
+      "title": {
+        "en": "Auguste Léon, A 4 006, October 1912",
+        "it": "Auguste Léon, A 4 006, ottobre 1912"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/b283f7cdf28aa1859a8be51389b24ac3",
+      "scope": {
+        "en": "Visible curved basilica covers, seams, lanterns and drum openings. Alloy, levels and correspondence to the two precise stock cuts remain open.",
+        "it": "Coperture curve visibili della basilica, giunzioni, lanterne e aperture dei tamburi. Lega, quote e corrispondenza ai due precisi frammenti del modello restano da verificare."
+      },
+      "credit": "Musée départemental Albert-Kahn, CC0"
+    },
+    "leon-basilica-west": {
+      "title": {
+        "en": "Auguste Léon, A 4 024, October 1912",
+        "it": "Auguste Léon, A 4 024, ottobre 1912"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/facade-occidentale-de-la-basilique-saint-marc/617a7a43cf8b8968b337e72e",
+      "scope": {
+        "en": "Figured stonework, column groups, mosaic lunettes and recessed openings on the visible west front.",
+        "it": "Pietra scolpita, gruppi di colonne, lunette musive e aperture arretrate sul fronte occidentale visibile."
+      },
+      "credit": "Musée départemental Albert-Kahn, CC0"
+    },
+    "leon-remedio": {
+      "title": {
+        "en": "Auguste Léon, A 4 013, Rio Remedio, October 1912",
+        "it": "Auguste Léon, A 4 013, Rio Remedio, ottobre 1912"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/9aafa7553daaacec4fc5f823adc66788",
+      "scope": {
+        "en": "Plaster, exposed bases, pale surrounds, shutters and ironwork on the photographed canal reach. This is a separate face comparison for the parcel-edge overlay.",
+        "it": "Intonaci, basamenti a vista, cornici chiare, imposte e ferri nel tratto di rio fotografato. È un confronto di fronti distinto dalla sovrapposizione del bordo particellare."
+      },
+      "credit": "Musée départemental Albert-Kahn, CC0"
+    },
+    "cadastre-edge": {
+      "title": {
+        "en": "Atlas domestic edge for 1808 parcel 2155",
+        "it": "Bordo domestico dell’atlante per la particella 2155 del 1808"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2d1002947508f9ce300431069fb2fbe632fd2709/data/domestic-period-edges.json",
+      "scope": {
+        "en": "One mapped edge is active at draw 37 in slot 5. The overlay is a continuity inference with illustrative openings.",
+        "it": "Un bordo mappato è attivo al n. 37 nell’indice 5. La sovrapposizione indica una continuità dedotta con aperture illustrative."
+      }
+    },
+    "rialto-views": {
+      "title": {
+        "en": "Albert-Kahn catalogue, Rialto canal views A 19 335 S and A 19 336 S",
+        "it": "Catalogo Albert-Kahn, vedute del Canal Grande a Rialto A 19 335 S e A 19 336 S"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/records?where=search(lieu%2C%22Venise%22)&limit=100",
+      "scope": {
+        "en": "Near-repeated canal views give orientation and frontage context. The Fondaco portico and the inland wall at draw 33 remain unresolved.",
+        "it": "Vedute quasi coincidenti danno orientamento e contesto delle facciate sul canale. Restano da verificare il portico del Fondaco e il muro interno del n. 33."
+      }
+    },
+    "fondaco-history": {
+      "title": {
+        "en": "Fondaco dei Tedeschi building history",
+        "it": "Storia edilizia del Fondaco dei Tedeschi"
+      },
+      "url": "https://www.venice-tourism.com/en/places/san-marco-district/fondaco-dei-tedeschi",
+      "scope": {
+        "en": "The 1505 fire separates the previous depot from its successor.",
+        "it": "L’incendio del 1505 separa il deposito precedente dall’edificio successivo."
+      }
+    },
+    "fondaco-oma": {
+      "title": {
+        "en": "OMA, Fondaco project and archive imagery",
+        "it": "OMA, progetto per il Fondaco e immagini d’archivio"
+      },
+      "url": "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
+      "scope": {
+        "en": "Nineteenth-century pavilion, 1930s concrete rebuilding and 2009–16 interventions are distinct phases. The date of the first court covering remains unconfirmed.",
+        "it": "Padiglione ottocentesco, ricostruzione in calcestruzzo negli anni Trenta e interventi del 2009–16 sono fasi distinte. La prima copertura della corte rimane da datare."
+      }
+    },
+    "giorgio-history": {
+      "title": {
+        "en": "San Giorgio Maggiore island chronology",
+        "it": "Cronologia dell’isola di San Giorgio Maggiore"
+      },
+      "url": "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore",
+      "scope": {
+        "en": "Dates the standing tower to 1791 and gives the later island use and theatre context.",
+        "it": "Data al 1791 la torre ancora in piedi e dà il contesto dei successivi usi dell’isola e del teatro."
+      }
+    },
+    "cisa-church": {
+      "title": {
+        "en": "Palladio Museum, church campaign",
+        "it": "Palladio Museum, fasi della chiesa"
+      },
+      "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+      "scope": {
+        "en": "Separates the 1565 project, completion of the general structure in 1576 and the façade campaign in 1607–11.",
+        "it": "Distingue il progetto del 1565, il completamento della struttura generale nel 1576 e la fase della facciata nel 1607–11."
+      }
+    },
+    "cisa-sections": {
+      "title": {
+        "en": "Palladio Museum, San Giorgio sections and elevations",
+        "it": "Palladio Museum, sezioni e prospetti di San Giorgio"
+      },
+      "url": "https://mediateca.palladiomuseum.org/palladio/oggetto.php?id=48",
+      "scope": {
+        "en": "Church profile comparisons and later survey control. The 1970 tower section needs a separate historical datum and phase check before use in 1913.",
+        "it": "Confronti del profilo della chiesa e controllo con rilievo successivo. Per usare la sezione della torre del 1970 nel 1913 occorre verificare a parte riferimento altimetrico e fase."
+      }
+    },
+    "harbor-1841": {
+      "title": {
+        "en": "ASVe, 1841 cadastral correction",
+        "it": "ASVe, rettifica catastale del 1841"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7",
+      "scope": {
+        "en": "Records the detached line by 1841. Exact 1913 west bend, width, fabric and elevation require separate evidence.",
+        "it": "Documenta il tracciato distaccato entro il 1841. Curva occidentale, larghezza, materiali e quota esatti del 1913 richiedono altri riscontri."
+      }
+    },
+    "cuville-1918": {
+      "title": {
+        "en": "Fernand Cuville, San Giorgio series, 23 April 1918",
+        "it": "Fernand Cuville, serie di San Giorgio, 23 aprile 1918"
+      },
+      "url": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/records?where=identifiant_fakir%20in%20(%22IF56502%22,%22IF56503%22,%22IF56504%22,%22IF56505%22)",
+      "scope": {
+        "en": "Four exposures show visible faces and relative skyline form. Transfer to 1913 is provisional until an intervening works check. Exact finishes, hidden faces and eaves remain open.",
+        "it": "Quattro esposizioni documentano fronti visibili e profili relativi. Il trasferimento al 1913 è provvisorio fino alla verifica dei lavori intermedi. Restano da accertare finiture esatte, fronti nascosti e gronde."
+      },
+      "credit": "Musée départemental Albert-Kahn, CC0",
+      "images": {
+        "A 19 347": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/a122e448685335f34c1175d5351dc290",
+        "A 19 348": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/7d875626bc476912c596e18776da623c",
+        "A 19 349 X": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/ccd7d2a7906b78d7018fd4e33a85483b",
+        "A 19 350": "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/archives-de-la-planete/files/7c889d6497120363fc3dadc8c454df33"
+      }
+    },
+    "ala-model": {
+      "title": {
+        "en": "Atlas Ala Napoleonica face",
+        "it": "Fronte dell’Ala Napoleonica nell’atlante"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2d1002947508f9ce300431069fb2fbe632fd2709/src/ala-napoleonica-1913.js",
+      "scope": {
+        "en": "The 1913 ornamental layer is limited to the Piazza face of its control wall.",
+        "it": "Lo strato ornamentale del 1913 è limitato al fronte sulla Piazza del muro di controllo."
+      }
+    }
+  }
+}
