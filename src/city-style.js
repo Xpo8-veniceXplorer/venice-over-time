@@ -10,6 +10,7 @@ import { releasePath } from './release-path.js'
 import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
+import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const water = '#709b98'
@@ -327,6 +328,21 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'circle-stroke-color': '#746853',
         'circle-stroke-width': 1.5,
         'circle-pitch-alignment': 'map',
+      },
+    })
+  }
+  if (id === '1913' && !cadastre && !tracings) {
+    const evidence = santaLuciaFrontageEvidence(id, santaLucia1913Locator.properties.id)
+    style.sources[santaLucia1913LocatorLayer] = { type: 'geojson', data: santaLucia1913Locator }
+    style.layers.push({
+      id: santaLucia1913LocatorLayer,
+      type: 'line',
+      source: santaLucia1913LocatorLayer,
+      minzoom: 15,
+      paint: {
+        'line-color': grade ? gradeColors[evidence.attributes[grade]?.grade ?? 'D'] : '#746853',
+        'line-width': 3,
+        'line-dasharray': [2, 1.5],
       },
     })
   }
