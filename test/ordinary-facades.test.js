@@ -334,7 +334,8 @@ test('Santa Margherita’s pointed pair replaces only the central upper bay of t
   }
   const shader = { ...ShaderLib.standard, uniforms: {} }
   material.onBeforeCompile(shader)
-  assert.match(shader.fragmentShader, /vFacadeLayout\.w == 4\.0 && principal == 1\.0 && abs\(bay - halfGroup\) < 0\.5/)
+  assert.match(shader.fragmentShader, /centralPrincipal = principal == 1\.0 && abs\(bay - halfGroup\) < 0\.5/)
+  assert.match(shader.fragmentShader, /vFacadeLayout\.w == 4\.0 && centralPrincipal/)
   assert.match(shader.fragmentShader, /facadeOpening\(vec2\(abs\(windowX\) - 0\.43, floorY - sill\), 0\.33, windowHeight, 0\.32\)/)
   assert.match(shader.fragmentShader, /float door = vFacadeLayout\.w == 1\.0/)
   dispose()
@@ -1159,6 +1160,47 @@ test('dated Castello façades use the same inference in the scene, card and grad
   }
   const grade = paintFor('c1729', { grade: 'appearance' })
   assert.equal(grade(house.properties, 18), '#c69338')
+})
+
+test('Bragora’s 1500 paired windows and evidence select only the exposed west edge', () => {
+  const features = buildingTile({ x: 35015, y: 23462, z: 16 })
+  const id = 'osm-19269990-ff131060c0d0b69a'
+  const { properties } = featureFor(features, id, 0)
+  const roof = featureFor(features, id, 0, 'roof')
+  const neighbour = featureFor(features, 'osm-1388002230-3ab07add66575c9e', 0)
+  const map = mapWith(features, 18)
+  map.bounds = new LngLatBounds([12.3448, 45.4347], [12.346, 45.43575])
+  const scene = new Scene()
+  const toGrid = ([x, y]) => [
+    Math.round((origin.x + x * scale) * extent),
+    Math.round((origin.y - y * scale) * extent),
+  ]
+  for (const era of ['1500', 'c1729', '1846']) {
+    const dispose = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
+    const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades?.batch === 'block')
+    const pairs = block ? wallLayouts(block.geometry).filter(({ entrance }) => entrance === 7) : []
+    assert.equal(pairs.length, era === '1500' ? 1 : 0)
+    if (pairs.length) {
+      assert.deepEqual([toGrid(pairs[0].start), toGrid(pairs[0].end)], [[143423056, 96102480], [143423064, 96102388]])
+      assert.deepEqual(Object.values(block.geometry.userData.frontageFaces), [id, id])
+    }
+    dispose()
+  }
+
+  for (const [locale, grade, detail, limits] of [
+    ['en', 'C · Inferred', /pair of pointed upper windows with pale surrounds/, /dimensions of the windows, the surround material and the doorway remain unknown/],
+    ['it', 'C · Inferito', /coppia di finestre a sesto acuto al piano superiore, con cornici chiare/, /Restano ignoti il singolo prospetto nel 1500.*le misure delle finestre, il materiale delle cornici e l’ingresso/],
+  ]) {
+    const pick = { ...properties, facade_id: id }
+    const card = featureCard('1500', 'ordinary-building', locale, pick)
+    for (const expected of [detail, limits, /4197.*Corte Bollani/, /clevelandart\.org\/art\/1949\.565/,
+      /miracolo-della-reliquia-della-croce-in-campo-san-lio/, /zenodo\.16761169/]) assert.match(card, expected)
+    assert.ok(card.includes(grade))
+    for (const control of [properties, { ...roof.properties, facade_id: id }, neighbour.properties]) {
+      assert.doesNotMatch(featureCard('1500', 'ordinary-building', locale, control), detail)
+    }
+    assert.doesNotMatch(featureCard('c1729', 'ordinary-building', locale, pick), detail)
+  }
 })
 
 test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Greci edge', () => {

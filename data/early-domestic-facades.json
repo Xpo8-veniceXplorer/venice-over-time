@@ -217,6 +217,17 @@
       },
       "map": "domestic-barbari",
       "view": "domestic-mansueti",
+      "frontage": {
+        "buildingId": "osm-19269990-ff131060c0d0b69a",
+        "edge": [[143423056, 96102480], [143423064, 96102388]],
+        "source": "domestic-mansueti",
+        "opening": "pointed-window-pair",
+        "parcel": "4197",
+        "note": {
+          "en": "On the exposed west edge, the atlas places one pair of pointed upper windows with pale surrounds by analogy with Mansueti’s c. 1496 Campo San Lio painting. The 1808 register records housing here at Corte Bollani. The individual elevation in 1500, the existence, placement and dimensions of the windows, the surround material and the doorway remain unknown.",
+          "it": "Sul lato occidentale esposto l’atlante colloca una coppia di finestre a sesto acuto al piano superiore, con cornici chiare, per analogia con il dipinto di Campo San Lio di Mansueti del 1496 circa. Il catasto del 1808 registra qui un’abitazione in Corte Bollani. Restano ignoti il singolo prospetto nel 1500, l’esistenza, la posizione e le misure delle finestre, il materiale delle cornici e l’ingresso."
+        }
+      },
       "walls": [
         [
           "osm-19269990-ff131060c0d0b69a",

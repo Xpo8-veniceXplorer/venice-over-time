@@ -11,7 +11,8 @@ import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 // Exterior edge endpoints in the canonical z16 tile grid (extent 4096), ordered by x then y.
 /** @typedef {[ax: number, ay: number, bx: number, by: number]} GridEdge */
 /** @typedef {[[number, number], [number, number]]} FrontageEdge */
-/** @typedef {{ buildingId: string, edge: FrontageEdge, source: SourceId, note: Bilingual }} Frontage */
+/** @typedef {{ buildingId: string, edge: FrontageEdge, source: SourceId, note: Bilingual,
+ *   opening?: 'pointed-window-pair', parcel?: string }} Frontage */
 /** @typedef {{ buildingId: string, edge: GridEdge } & ({ parcel: string } | { comparison: SourceId })} WindowPair */
 /** @typedef {{ edition: '1500' | 'c1729', area: string, title: Bilingual, context: Bilingual,
  *   map: SourceId, view: SourceId, walls: Wall[], windowPair?: WindowPair, frontage?: Frontage }} Group */
@@ -67,7 +68,7 @@ export function earlyDomesticIds(edition) {
  * @param {string} id
  * @param {boolean} [includeLane]
  * @param {boolean} [selectedFrontage]
- * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontageEdge?: FrontageEdge, laneFrontage?: LaneFrontage, openingDetail?: OpeningDetail} | undefined}
+ * @returns {{variant: Variant, appearance: Partial<Appearance>, pairedWindows?: GridEdge, frontage?: Frontage, laneFrontage?: LaneFrontage, openingDetail?: OpeningDetail} | undefined}
  */
 export function earlyDomesticFacade(edition, id, includeLane = true, selectedFrontage = false) {
   const entry = records.get(/** @type {Group['edition']} */ (edition))?.get(id)
@@ -83,7 +84,7 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
   if (lane) evidence.push('san-luca-calle-dei-fabbri')
   const frontage = group.frontage?.buildingId === id ? group.frontage : undefined
   const detail = selectedFrontage ? frontage : undefined
-  if (detail) evidence.push(detail.source)
+  if (detail && !evidence.includes(detail.source)) evidence.push(detail.source)
   if (sanPolo && !evidence.includes(sanPolo.source)) evidence.push(sanPolo.source)
   const windowPair = group.windowPair?.buildingId === id ? group.windowPair : undefined
   const parcel = windowPair && 'parcel' in windowPair ? windowPair.parcel : undefined
@@ -109,14 +110,14 @@ export function earlyDomesticFacade(edition, id, includeLane = true, selectedFro
     variant,
     ...(windowPair && { pairedWindows: windowPair.edge }),
     ...(lane && { laneFrontage: { edge: sanLucaFrontage.edge, pointed: lane.pointed } }),
-    ...(frontage && { frontageEdge: frontage.edge }),
+    ...(frontage && { frontage }),
     openingDetail: sanPolo?.opening,
     appearance: {
       facade: {
         value: form, grade, sourceIds: evidence,
         note: {
-          en: `${group.title.en}. ${group.context.en} The 1808 housing parcels ${parcels} support a domestic reading of the stock wall. ${limit.en}`,
-          it: `${group.title.it}. ${group.context.it} Le particelle abitative ${parcels} del 1808 sostengono la lettura residenziale della sagoma di base. ${limit.it}`,
+          en: `${group.title.en}. ${group.context.en} The 1808 housing parcels ${parcels} support a domestic reading of the stock wall. ${detail?.parcel ? `The selected edge falls largely within mapped parcel ${detail.parcel}. ` : ''}${limit.en}`,
+          it: `${group.title.it}. ${group.context.it} Le particelle abitative ${parcels} del 1808 sostengono la lettura residenziale della sagoma di base. ${detail?.parcel ? `Il lato selezionato ricade per lo più nella particella cartografata ${detail.parcel}. ` : ''}${limit.it}`,
         },
       },
       wall: { value: /** @type {Appearance['wall']['value']} */ (wall), grade, sourceIds: [study], note: {

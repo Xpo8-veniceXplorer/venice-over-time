@@ -17,7 +17,7 @@ import { isRialtoFacadeWall, isRialtoNonHouse, rialtoFacadeBounds, rialtoFacadeE
 /** @typedef {[mask: number, parcel: string, ax: number, ay: number, bx: number, by: number]} ParcelEdge */
 /** @typedef {{variant: Variant, facade?: Facade, appearance?: Partial<Appearance>, canalHouse?: typeof cannaregioHouse,
  *   parcelEdges?: ParcelEdge[], narrowLaneEdge?: ParcelEdge, pairedWindows?: import('./early-domestic-facades.js').GridEdge,
- *   frontageEdge?: import('./early-domestic-facades.js').FrontageEdge,
+ *   frontage?: import('./early-domestic-facades.js').Frontage,
  *   laneFrontage?: import('./early-domestic-facades.js').LaneFrontage, openingDetail?: import('./early-domestic-facades.js').OpeningDetail}} DomesticFacade */
 
 export const formentiSouthWallId = 'osm-20804300-22dc23d32e279751'
