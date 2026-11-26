@@ -261,6 +261,50 @@ function chiovereteFrontageSection(locale) {
     <p>${h(limit)}</p><ul>${sourceLink(chioveretePhoto, locale)}</ul></details>`
 }
 
+const casaZane1846Edition = evidenceEditionIds.indexOf('1846')
+const casaZane1846Sources = [
+  {
+    title: { en: 'John Ruskin · House Book 2, p. 25', it: 'John Ruskin · House Book 2, p. 25' },
+    url: 'https://www.lancaster.ac.uk/fass/ruskin/eSoV/transcripts/h2/h2p25t.html',
+    rights: { en: 'Lancaster University transcription', it: 'Trascrizione della Lancaster University' },
+  },
+  {
+    title: { en: 'Casa degli Zane · Daguerreotype, c. 1851–53', it: 'Casa degli Zane · Dagherrotipo, 1851–53 circa' },
+    url: 'https://commons.wikimedia.org/wiki/File:Daguerreotype-venice.jpg',
+    rights: { en: 'Wikimedia Commons reproduction · public domain', it: 'Riproduzione su Wikimedia Commons · pubblico dominio' },
+  },
+  {
+    title: { en: 'House No. 70 · Identification and repeat photographs', it: 'Casa n. 70 · Identificazione e fotografie di confronto' },
+    url: 'https://www.lancaster.ac.uk/fass/ruskin/eSoV/notes/h2no70.html',
+    rights: { en: 'Lancaster University · 2002 and 2006 photographs', it: 'Lancaster University · fotografie del 2002 e del 2006' },
+  },
+  {
+    title: { en: '1808 cadastre · Parcel 10839', it: 'Catasto del 1808 · Particella 10839' },
+    url: 'https://doi.org/10.5281/zenodo.16761169',
+    rights: { en: 'EPFL digital edition · CC BY 4.0', it: 'Edizione digitale EPFL · CC BY 4.0' },
+  },
+]
+
+function casaZane1846Section(locale) {
+  const it = locale === 'it'
+  const title = 'Casa degli Zane · Santa Croce 2172'
+  const observation = it
+    ? 'Nel 1849–50 Ruskin descrive una fila di archi gotici nel prospetto su Campo Santa Maria Mater Domini. Il dagherrotipo del 1851–53 circa e le fotografie del 2002 e del 2006 mostrano le quattro cornici della quadrifora, il davanzale, quattro croci e otto tondi sopra gli archi.'
+    : 'In 1849–50 Ruskin described a row of Gothic arches on the Campo Santa Maria Mater Domini frontage. The c. 1851–53 daguerreotype and the 2002 and 2006 photographs show all four Gothic surrounds, the sill, four crosses and eight roundels above the heads.'
+  const inference = it
+    ? 'La presenza delle cornici, del davanzale e degli ornamenti nel 1846 è inferita dalla loro documentazione di pochi anni successiva. Il catasto del 1808 registra una casa e corte d’affitto alla particella 10839 sullo stesso fronte.'
+    : 'The surrounds, sill and ornaments are inferred to have been present in 1846 based on the evidence from a few years later. The 1808 cadastre records a rental house and court at parcel 10839 along the same frontage.'
+  const limits = it
+    ? 'La posizione della quadrifora resta incerta tra i due segmenti che si raccordano vicino ai civici 2172 e 2173. Il modello mostra un volume indicativo. Nel 1846 restano da verificare vetrate, porta, finitura, colore, tipo di pietra e profondità del rilievo.'
+    : 'The group’s placement remains unresolved between the two model segments that meet near 2172 and 2173. The model shows schematic massing. The 1846 glazing, doorway, exact finish, hue, stone type and relief depth remain unverified.'
+  const { grades } = words[locale]
+  return `<details data-casa-zane-1846-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>C · ${h(grades[2])}</strong> · ${h(inference)}</p>
+    <p><strong>D · ${h(grades[3])}</strong> · ${h(limits)}</p>
+    <ul>${casaZane1846Sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
 const ramoQuintoPhoto = {
   title: { en: 'Alfonso Bussolin · Ramo Quinto de le Case Nove', it: 'Alfonso Bussolin · Ramo Quinto de le Case Nove' },
   url: 'https://www.conoscerevenezia.it/wp-content/uploads/photo-gallery/CSDD1983/DSC_5898.JPG',
@@ -1213,6 +1257,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       properties.base === 0 && properties.building_id === castello6218WallId &&
       properties.first <= castello6218Edition && properties.last >= castello6218Edition) {
     appearance += castello6218Section(locale)
+  }
+  if (eraId === '1846' && featureId === 'ordinary-building' && properties.tier === 'wall' && properties.base === 0 &&
+      properties.building_id === 'osm-20223010-e6d950de06605680' &&
+      properties.first <= casaZane1846Edition && properties.last >= casaZane1846Edition) {
+    appearance += casaZane1846Section(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.building_id === 'osm-20804300-53dc9ee65759e2ef') {
