@@ -1344,6 +1344,20 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <p><strong>${h(grade)} · ${h(t.grades[1])}</strong> · ${h(note[locale])}</p>
       <ul>${sourceLinks(sourceIds, locale)}</ul></details>`
   }
+  if (eraId === 'c1863' && featureId === 'ordinary-building' &&
+      properties.building_id === 'osm-20901570-76246bef9cc7a54f' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.first <= 3 && properties.last >= 3) {
+    const it = locale === 'it'
+    const note = it
+      ? 'Il catasto austriaco mostra un edificio affacciato sul rio nella particella 941, subito a nord del ponte Renier. La corrispondenza con questo fronte intorno al 1863 è dedotta. Restano incerti l’allineamento esatto del muro, l’altezza e l’aspetto a quella data. Le fotografie del 2008 e del 2015 documentano la facciata a quelle date.'
+      : 'The Austrian cadastre shows a building fronting the canal on lot 941, just north of Ponte Renier. Its correspondence with this frontage around 1863 is inferred. The exact wall line, height and appearance at that date remain uncertain. The 2008 and 2015 photographs show the façade on those dates.'
+    appearance += `<details data-ponte-renier-frontage><summary>${it ? 'Fronte a nord del ponte Renier' : 'Frontage north of Ponte Renier'}</summary>
+      <p>${h(note)}</p>
+      <p>${it ? 'C · Corrispondenza dedotta del fronte. D · Allineamento esatto e aspetto irrisolti.' : 'C · Inferred frontage correspondence. D · Exact wall placement and appearance unresolved.'}</p>
+      <ul><li><a href="https://asve.arianna4.cloud/patrimonio/06f972de-bfb7-47d7-ac91-a7b391bbd35f" target="_blank" rel="noopener noreferrer">${it ? 'Catasto austriaco · foglio V' : 'Austrian cadastre · sheet V'}</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Venezia_Rio_Santa_Margherita_Ponte_Renier_20080212.jpg" target="_blank" rel="noopener noreferrer">2008</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Rio_di_Santa_Margherita_(Venise).jpg" target="_blank" rel="noopener noreferrer">2015</a></li></ul></details>`
+  }
   const fitting = f.roofFitting
   const ordinaryDownload = f.ordinaryReview && ordinaryReviewDownload(eraId, f.area)
   const ordinaryEra = ordinaryDownload ? eraId : ''
