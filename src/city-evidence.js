@@ -588,6 +588,11 @@ const riosaEvidenceNote = {
 }
 
 const fixedPacketAudits = {
+  'giudecca/1913': {
+    record: '/reviews/district-audits/giudecca-1913.json',
+    note: bi('The 1913 Giudecca fixed sample covers 30 ordinary walls and 11 mandatory features and events. Dated sources locate the Redentore, industrial roof groups and reclaimed land patches. Exact ordinary walls, dimensions, finishes and construction dates remain open. The historical score is provisional.',
+      'Il campione fissato per la Giudecca nel 1913 comprende 30 muri ordinari e 11 elementi o eventi obbligatori. Le fonti datate localizzano il Redentore, gruppi di coperture industriali e lembi di bonifica. Per gli edifici ordinari restano da verificare tracciati murari, misure, finiture e date di costruzione. Il punteggio storico è provvisorio.'),
+  },
   'san-polo/1913': {
     record: '/reviews/district-audits/san-polo-1913.json',
     note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',
