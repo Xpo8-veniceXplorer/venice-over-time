@@ -27,6 +27,7 @@ import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodaySources } from './ri
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
+import { fraternaFrontage, isFraternaWall } from './fraterna-1913-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
@@ -917,9 +918,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         `<div><dt>${h(label[locale])}</dt><dd><strong>${h(grade)} · ${h(grades[grade])}</strong> · ${h(note[locale])}</dd></div>`).join('')}</dl>
       <h3>${h(t.sources)}</h3><ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul>`
   }
-  const registeredFrontage = [pontePiccoloFrontage, grana1913Frontage].find(frontage =>
+  const registeredFrontage = [pontePiccoloFrontage, grana1913Frontage, fraternaFrontage].find(frontage =>
     eraId === frontage.edition && properties.building_id === frontage.wallId && properties.facade_id === frontage.id)
-  if (registeredFrontage && featureId === 'ordinary-building' && properties.tier === 'wall') {
+  if (registeredFrontage && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      (registeredFrontage !== fraternaFrontage || isFraternaWall(properties))) {
     const { id, wallId, title, depicted, registration, limits, sources } = registeredFrontage
     return `<h3>${h(title[locale])}</h3><p class="record-id">${h(eraId)} / ${h(wallId)} / ${h(id)}</p>
       <p><strong>B · ${h(t.grades[1])}</strong> · ${h(depicted[locale])}</p>
