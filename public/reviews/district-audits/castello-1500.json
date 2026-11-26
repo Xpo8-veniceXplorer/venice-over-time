@@ -6,8 +6,33 @@
   "date": "2026-11-24",
   "status": "corrections-required",
   "note": {
-    "en": "Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open. The normal scene still carries the outline of the later Piemonte dock.",
-    "it": "Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori. Nella scena ordinaria compare ancora il contorno del successivo bacino Piemonte."
+    "en": "Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open.",
+    "it": "Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori."
+  },
+  "followUp": {
+    "date": "2026-11-26",
+    "sceneCheckDate": "2026-11-25",
+    "reviewRevision": "2e7b9a00f52da0d6884de79456a2826df6071bb9",
+    "release": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/24",
+    "originalObservationId": "castello-piemonte-modern-dock-leak",
+    "normalSceneId": "arsenale-before-dry-docks",
+    "todayTraceId": "castello-bacino-piemonte-today",
+    "normalSceneGrades": {
+      "position": "C",
+      "footprint": "D",
+      "height": "D",
+      "roof": "D",
+      "appearance": "B",
+      "date": "C"
+    },
+    "note": {
+      "en": "The released 1500 normal scene shows open lagoon across the site of the later Piemonte dock cut and headland. The 24 November audit’s site record already measured 100% water over the modern dock outline in its pinned scene. Release #24 extended the 1500 lagoon fill, and the 25 November camera check confirmed open water in both flat and 3D views. Today shows the dock, and Period Tracings can show its outline on the modern reference map.",
+      "it": "Nella scena ordinaria pubblicata del 1500 la laguna aperta copre l’area del futuro bacino Piemonte e della penisola adiacente. La scheda locale della verifica del 24 novembre indicava già il 100% di acqua entro il contorno del bacino moderno nella scena esaminata. L’aggiornamento n. 24 ha esteso la superficie lagunare del 1500 e il controllo del 25 novembre ha confermato l’acqua aperta nelle viste in pianta e in 3D. Il bacino compare nella scena Oggi e il suo contorno può apparire sulla carta moderna di riferimento dei Tracciati storici."
+    },
+    "limits": {
+      "en": "Grade B for appearance applies to the broad expanse of open water. Ughi’s later plan guides the approximate edge. The exact 1500 shoreline, dock-site elevations and ordinary roofs and façades remain unresolved. The four accepted comparisons remain flat, and the district audit still requires corrections.",
+      "it": "Il grado B per l’aspetto riguarda la presenza di un’ampia distesa di acqua aperta. La carta successiva di Ughi guida il tracciamento approssimativo della riva. Restano da verificare la riva esatta del 1500, le quote nell’area del futuro bacino, le coperture e le facciate dell’edilizia ordinaria. I quattro confronti approvati rimangono planimetrici e la verifica del sestiere richiede ancora correzioni."
+    }
   },
   "originalAuditSHA256": "d4b86a8c956325176c1b2addbfb5c2616463cbf4f25f4c0332246183c2132f37",
   "originalAudit": {
