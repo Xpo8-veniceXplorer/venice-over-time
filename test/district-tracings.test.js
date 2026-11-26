@@ -194,6 +194,40 @@ test('the San Zan Degolà woodcut note belongs to the flat 1500 church tracing',
   }
 })
 
+test('only the c. 1886 Stucky group shows bilingual first-phase evidence', async t => {
+  mockPublishedTraceFetch(t)
+  const { records, sources } = await loadTraceRecord('giudecca')
+  const id = 'giudecca-molini-stucky-block-c1886'
+  const trace = records[id]
+  assert.equal((await findEditionTrace(id, 4)).id, id)
+  assert.equal(await findEditionTrace(id, 3), undefined)
+  assert.equal(await findEditionTrace(id, 5), undefined)
+  assert.equal(trace.height, 0)
+  assert.deepEqual(trace.grades, { position:'C', footprint:'B', height:'D', roof:'D', appearance:'D', date:'B' })
+
+  const en = traceCard('c1886', trace, sources, 'en')
+  assert.match(en, /Evidence for the first Stucky mill/)
+  assert.match(en, /consumption-duty rules.*approval of the remaining items together/)
+  assert.match(en, /different hatch.*19 m and 33 m.*0 m as a display convention/)
+  assert.match(en, /cube-like brick building \(C\).*2007 photograph.*modern wall proxies.*179\.64 m² and 1,072\.05 m².*remain unknown \(D\)/)
+
+  const it = traceCard('c1886', trace, sources, 'it')
+  assert.match(it, /Fonti sul primo mulino Stucky/)
+  assert.match(it, /dazio di consumo.*approvazione in blocco/)
+  assert.match(it, /tratteggio diverso.*19 m e 33 m.*0 m per convenzione grafica/)
+  assert.match(it, /forma quasi cubica \(C\).*fotografia del 2007.*sagome murarie moderne.*179,64 m² e 1\.072,05 m².*della prima fase \(D\)/)
+
+  const phaseNote = /Evidence for the first Stucky mill|Fonti sul primo mulino Stucky/
+  for (const locale of ['en', 'it']) {
+    const card = traceCard('c1886', trace, sources, locale)
+    assert.match(card, /GV1884-08\/page\/n9/)
+    assert.match(card, /GV1884-08\/page\/n13/)
+    assert.match(card, /italy01karl\/page\/n343/)
+    assert.doesNotMatch(traceCard('c1886', records['giudecca-san-biagio-quay-c1886'], sources, locale), phaseNote)
+    assert.doesNotMatch(traceCard('1913', trace, sources, locale), phaseNote)
+  }
+})
+
 test('the Giudecca woodcut details belong only to their published 1500 group selections', async t => {
   mockPublishedTraceFetch(t)
   const { records, sources } = await loadTraceRecord('giudecca')
