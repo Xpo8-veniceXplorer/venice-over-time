@@ -147,6 +147,8 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
 
 function checkSanPolo1997Audit(audit) {
   assert.equal(audit.editionDate, '1997-09-17')
+  assert.equal(audit.sources.canaletto.url,
+    'https://wallacelive.wallacecollection.org/eMP/eMuseumPlus?service=ExternalInterface&module=collection&objectId=65445&viewType=detailView')
   assert.deepEqual(audit.roofScaleControl, { draw: 1, id: 'osm-19269730-f8fa4c1a59236bd5' })
   assert.deepEqual(audit.ordinary.map(row => row.draw), Array.from({ length: 30 }, (_, i) => i + 1))
   const dispositions = Object.groupBy(audit.ordinary, row => row.disposition)
