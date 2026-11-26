@@ -46,6 +46,7 @@ import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
+import { castelloC1886KioskAudit, castelloC1886KioskOmission } from './castello-c1886-kiosk.js'
 import { giudecca1913Audit, giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Source, giudecca1913Target } from './giudecca-1913-audit.js'
 import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
@@ -119,7 +120,7 @@ const words = {
 export const reviewWords = locale => words[locale]
 
 export function fixedSampleDisposition(eraId, id) {
-  return grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
+  return castelloC1886KioskOmission(eraId, id) ?? grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
 }
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
@@ -876,6 +877,11 @@ function paradisoCard(locale) {
     <details><summary>${h(words[locale].sources)}</summary><ul>${paradisoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
+function castelloKioskAuditLink(locale) {
+  const { record, label } = castelloC1886KioskAudit
+  return `<a href="${h(releasePath(record))}" download>${h(label[locale])}</a>`
+}
+
 function giudeccaAuditLink(locale) {
   return `<a href="${h(releasePath(giudecca1913Audit.record))}" download>${h(giudecca1913Audit.label[locale])}</a>`
 }
@@ -950,6 +956,20 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const t = words[locale]
   const sampleId = properties.building_id ?? featureId
+  const kiosk = castelloC1886KioskOmission(eraId, sampleId)
+  if (kiosk) {
+    const { grades } = t
+    const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+    return `<h3>${h(kiosk.title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${kiosk.draw}</p>
+      <p><strong>B · ${h(grades[1])}</strong> · ${h(kiosk.observation[locale])}</p>
+      <p>${h(kiosk.cadastres[locale])}</p>
+      <p><strong>C · ${h(grades[2])}</strong> · ${h(kiosk.inference[locale])}</p>
+      <p><strong>D · ${h(grades[3])}</strong> · ${h(kiosk.limits[locale])}</p>
+      <h3>${h(t.sources)}</h3><ul>${castelloC1886KioskAudit.sources.map(source =>
+        `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`).join('')}</ul>
+      <p>${castelloKioskAuditLink(locale)}</p>`
+  }
   const giudeccaSite = giudecca1913Disposition(eraId, sampleId)
   if (giudeccaSite) {
     return `<h3>${h(giudecca1913DispositionLabel(giudeccaSite, locale))}</h3>
@@ -1441,7 +1461,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <li><a href="https://archive.org/details/gri_venetiacitta00sans/page/n281/mode/1up" target="_blank" rel="noopener">Francesco Sansovino · Venetia città nobilissima et singolare (1581), IX, f. 143v</a></li>` : ''}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`
     }).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${sampleAuditDownload}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${sampleAuditDownload}${era.id === castelloC1886KioskAudit.edition ? ' · ' + castelloKioskAuditLink(locale) : ''}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

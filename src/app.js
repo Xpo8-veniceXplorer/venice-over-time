@@ -403,7 +403,10 @@ function sampleOmission(eraId, id) {
   if (eraId === zeccaCourt.edition && id === zeccaCourt.id)
     return { title: zeccaCourt.title[locale], notice: zeccaCourt.omission[locale] }
   const disposition = fixedSampleDisposition(eraId, id)
-  if (disposition) return { title: disposition.title[locale], notice: rt.sampleOmitted(eraId) }
+  if (disposition) return {
+    title: disposition.title[locale],
+    notice: 'omission' in disposition ? disposition.omission[locale] : rt.sampleOmitted(eraId),
+  }
 }
 function renderReviewKey() {
   const city = state.view === '3d'

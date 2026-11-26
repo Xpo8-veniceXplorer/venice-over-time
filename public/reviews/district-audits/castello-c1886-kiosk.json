@@ -1,0 +1,57 @@
+{
+  "area": "castello",
+  "edition": "c1886",
+  "editionSlot": 4,
+  "sites": {
+    "osm-1388002230-938f1cb6794c4f47": {
+      "draw": 32,
+      "title": {
+        "en": "Kiosk site in Campo Santa Maria Formosa",
+        "it": "Sito del chiosco in Campo Santa Maria Formosa"
+      },
+      "omission": {
+        "en": "Stock kiosk volume omitted in c. 1886",
+        "it": "Volume indicativo del chiosco omesso nel 1886 circa"
+      },
+      "observation": {
+        "en": "Tardivo’s 1911 balloon photoplan shows paving across the footprint between the two wellheads, with no discernible roof or shadow matching the stock volume.",
+        "it": "Nel fotopiano aerostatico di Tardivo del 1911 si vede la pavimentazione fra le due vere da pozzo, anche nell’area della sagoma del modello, senza una copertura o un’ombra riconducibile a quel volume."
+      },
+      "cadastres": {
+        "en": "The 1808 Napoleonic cadastre maps the footprint as street space with no separate built parcel. On Austrian Castello sheet II (1838 copy, corrected in 1841), the site lies in the open campo between the mapped wells.",
+        "it": "Nel catasto napoleonico del 1808 la sagoma ricade nello spazio stradale, senza una particella edificata distinta. Nel foglio austriaco Castello II (copia del 1838, corretta nel 1841), il sito ricade nello spazio aperto del campo fra i pozzi cartografati."
+      },
+      "inference": {
+        "en": "The cadastral plans and the 1911 image bracket c. 1886. An open campo at this footprint around 1886 is a temporal inference. The model therefore omits the stock wall, roof cap and detailed roof for this edition.",
+        "it": "Le mappe catastali e il fotopiano del 1911 sono anteriori e posteriori al 1886 circa. La lettura del sito come spazio aperto intorno al 1886 è un’inferenza temporale. Per questa edizione il modello omette il muro e le due coperture, semplificata e di dettaglio, della sagoma indicativa."
+      },
+      "limits": {
+        "en": "Temporary or seasonal stalls around 1886, any construction or removal between the recorded dates, and the modern stand’s installation date remain unresolved.",
+        "it": "Restano da accertare la presenza di banchi temporanei o stagionali intorno al 1886, eventuali costruzioni o rimozioni fra le date documentate e la data di installazione del banco attuale."
+      }
+    }
+  },
+  "sources": [
+    {
+      "title": {
+        "en": "Tardivo balloon photoplan, 1911",
+        "it": "Fotopiano aerostatico di Tardivo, 1911"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=123301"
+    },
+    {
+      "title": {
+        "en": "Napoleonic cadastre, 1808 · EPFL release",
+        "it": "Catasto napoleonico, 1808 · dati EPFL"
+      },
+      "url": "https://doi.org/10.5281/zenodo.16761169"
+    },
+    {
+      "title": {
+        "en": "Austrian cadastre · Castello sheet II · ASVE_MA_003236",
+        "it": "Catasto austriaco · Castello, foglio II · ASVE_MA_003236"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/e4853284-b19a-453d-bae9-ca39c805a4bc"
+    }
+  ]
+}

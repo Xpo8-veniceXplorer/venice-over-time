@@ -1140,6 +1140,8 @@ if __name__ == '__main__':
     # Frati (1909), pp. 8 and 52: the Zecca court became the Marciana's reading room.
     # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
+    castello_kiosk = json.loads((ROOT / 'public/reviews/district-audits/castello-c1886-kiosk.json').read_text())
+    omit_stock(castello_kiosk['sites'], castello_kiosk['editionSlot'])
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:
