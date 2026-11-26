@@ -407,7 +407,13 @@ test('the San Gregorio cards distinguish parish records and the Saloni portico f
       assert.ok(earlyReview(era, state, locale, id).includes(card))
       assert.match(card, /Canal Vigano/)
       assert.match(card, locale === 'en' ? /ferry route.*passage.*windows and balconies/ : /via per il traghetto.*passaggio.*finestre e balconi/)
-      assert.match(card, new RegExp('Palazzetto Costantini.*Rio Terà ai Saloni.*' + distance + ' m.*1808.*15138'))
+      assert.match(card, /Palazzetto Costantini.*Rio Terà ai Saloni/)
+      assert.ok(card.includes(locale === 'en'
+        ? `The gap from this model footprint to the modern building outline is about ${distance} m.`
+        : `La distanza tra la sagoma in pianta del modello e il perimetro attuale del palazzetto è di circa ${distance} m.`))
+      assert.match(card, locale === 'en'
+        ? /1808 cadastre maps the covered passage as a separate parcel \(15138\)/
+        : /catasto del 1808 rappresenta il sottoportico come mappale distinto \(15138\)/)
       assert.match(card, locale === 'en' ? /unclear whether the colonnade stood there around 1346/ : /incerto se il colonnato esistesse intorno al 1346/)
       assert.match(card, locale === 'en' ? /plain timber walls and a tiled gable/ : /pareti lisce in legno e un tetto a due falde in coppi/)
       assert.match(card, locale === 'en' ? /actual wall fabric and roof covering are unknown/ : /ignoti .*materiali effettivi delle pareti e il manto del tetto/)
@@ -415,6 +421,7 @@ test('the San Gregorio cards distinguish parish records and the Saloni portico f
         ? /façade lines, doors, windows, balconies, thresholds, stairs and any portico remain undocumented/
         : /linee di facciata, porte, finestre, balconi, soglie, scale ed eventuali portici.*privi di riscontri/)
       assert.ok(card.includes('href="https://iris.unive.it/handle/10579/5624"'))
+      assert.ok(card.includes('href="https://doi.org/10.5281/zenodo.16761169"'))
     }
   }
 })
