@@ -82,10 +82,12 @@ export class LandmarkGeometry {
     this.add(shape, tone)
   }
 
-  profile(points, y, depth, tone = 'stone', upperTone = tone) {
+  profile(points, y, depth, tone = 'stone', upperTone = tone, rotation = 0) {
     const shape = new Shape(points.map(([x, z]) => new Vector2(x, z)))
     const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false })
-    this.add(geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0), tone, upperTone)
+    geometry.rotateX(Math.PI / 2).translate(0, y + depth / 2, 0)
+    if (rotation) geometry.rotateZ(rotation)
+    this.add(geometry, tone, upperTone)
   }
 
   beam(a, b, width, thickness, tone = 'wood') {

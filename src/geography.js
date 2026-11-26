@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { calleOrbiWallId, parcel2091WallId } from './domestic-facades.js'
+import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
 import { insideFootprint } from './state.js'
 import { modernStyle } from './modern.js'
@@ -239,7 +239,7 @@ export function mountMap(
         'city-giudecca-building', 'city-giudecca-square', 'city-giudecca-water', 'city-giudecca-land']
       const pickVectorRoof = !inspection && ['1500', 'c1729', '1846'].includes(current.id)
       const pickLaneRoof = !inspection && ['c1863', 'c1886', '1913', '1997'].includes(current.id)
-      const roofLayers = pickVectorRoof || pickLaneRoof || ['c1863', '1913', '1997'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
+      const roofLayers = pickVectorRoof || pickLaneRoof || ['c1863', '1913', '1997', 'today'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
       normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId)
       const layers = (inspection === 'cadastre'
@@ -261,6 +261,9 @@ export function mountMap(
       if (roofLayers.includes(front.layer.id)) {
         if (pickVectorRoof) return onInspect('city-buildings', front.properties, canvas)
         const owner = front.properties.building_id
+        if (current.id === 'today' && (owner === formentiSouthWallId || feature?.properties.building_id === formentiSouthWallId)) {
+          return onInspect('city-buildings', front.properties, canvas)
+        }
         if (marketRoof1997(current.id, owner) || marketRoof1997(current.id, feature?.properties.building_id)) {
           return onInspect('city-buildings', front.properties, canvas)
         }

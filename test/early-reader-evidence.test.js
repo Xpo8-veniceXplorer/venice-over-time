@@ -137,8 +137,13 @@ test('Sparesera distinguishes the possible warehouse, later court and schematic 
     const eras = editions(locale)
     const era540 = eras.find(era => era.id === 'c540')
     const italian = locale === 'it'
+    const timberCard = earlyFeatureCard(timber, '421', undefined, locale)
+    assert.match(timberCard, italian ? /battuti d’argilla.*cubetti di cotto.*tramezzi mal conservati/ : /beaten-clay floors.*terracotta cubes.*poorly preserved partitions/)
+    assert.match(timberCard, italian ? /di servizio.*Restano incerti i pavimenti in uso.*421/ : /service functions.*floor surfaces in use.*421 remain uncertain/)
     const courtCard = earlyFeatureCard(court, 'c540', undefined, locale)
     assert.match(courtCard, italian ? /possibile magazzino/ : /possible warehouse/)
+    assert.match(courtCard, italian ? /vani e pavimenti.*fuori uso/ : /rooms and floors.*went out of use/)
+    assert.match(courtCard, italian ? /Resta incerto.*uso di servizio.*540/ : /service use.*540 remains uncertain/)
     assert.match(courtCard, italian ? /<dt>Tetto<\/dt><dd>Non applicabile/ : /<dt>Roof<\/dt><dd>Not applicable/)
     for (const water of waterLevels) {
       const card = earlyLandscapeCard(bank, era540, { water }, locale)

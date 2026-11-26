@@ -1,14 +1,18 @@
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
+import dorsoduroTodayAudit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
+import giudeccaStuckyPhase from '../data/district-work/giudecca-c1886-stucky-phase.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import { carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846.js'
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
+import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
+import { tobaccoFrontage } from './santa-croce-tobacco-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
@@ -17,6 +21,7 @@ import { bragora1913 } from './bragora-1913-frontage.js'
 import { pieta1913Frontage } from './pieta-1913-frontage.js'
 import { balbiId, balbiSurfaces, balbiWallId } from './balbi-evidence.js'
 import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
+import { alaNapoleonica1886Id } from './ala-napoleonica-c1886.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodaySources } from './rialto-today-frontage.js'
 import { bovolo } from './bovolo.js'
@@ -37,6 +42,7 @@ import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
+import { giudecca1913Audit, giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Source, giudecca1913Target } from './giudecca-1913-audit.js'
 import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
@@ -45,13 +51,15 @@ import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
 import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
 import { marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
+import { grassiGardenDisposition } from './grassi-garden-1913.js'
 
 const words = {
   en: {
     notApplicable: 'Not applicable',
     tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
-    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: 'Modern volume omitted in 1846', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: era => `Modern volume omitted in ${era}`, buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    loadingSample: 'Loading the sample audit…', sampleUnavailable: 'The sample audit could not load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
     fixedAudit: 'Download the fixed-area audit',
     inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
@@ -78,7 +86,8 @@ const words = {
     notApplicable: 'Non applicabile',
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
-    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: 'Volume moderno omesso nel 1846', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: era => `Volume moderno omesso nel ${era}`, buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    loadingSample: 'Caricamento della verifica del campione…', sampleUnavailable: 'Impossibile caricare la verifica del campione.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     fixedAudit: 'Scarica la verifica a campione fisso',
     inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
@@ -105,17 +114,73 @@ const words = {
 }
 export const reviewWords = locale => words[locale]
 
+export function fixedSampleDisposition(eraId, id) {
+  return grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
+}
+
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
   return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
 }
 
 function sourceLink(source, locale) {
-  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a> · ${h(source.rights[locale])}</li>`
+  const credit = source.rights?.[locale] ?? source.credit
+  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''}</li>`
+}
+
+const dorsoduroTodayAuditPath = '/reviews/district-audits/dorsoduro-today.json'
+const dorsoduroTodayDraws = new Map(
+  [...dorsoduroTodayAudit.previousOrdinary, ...dorsoduroTodayAudit.ordinary].map(record => [record.id, record]),
+)
+const roofDispositions = {
+  observed: { en: 'Observed at the stated scale', it: 'Osservata alla scala indicata' },
+  partial: { en: 'Partial correspondence', it: 'Corrispondenza parziale' },
+  held: { en: 'Attribution on hold', it: 'Attribuzione in sospeso' },
+}
+
+function dorsoduroTodayDownload(locale) {
+  return `<a href="${h(releasePath(dorsoduroTodayAuditPath))}" download>${h(words[locale].fixedAudit)}</a>`
+}
+
+function dorsoduroTodayRoofCard(record, locale) {
+  const it = locale === 'it'
+  const drawLabel = it ? 'Estrazione n.' : 'Draw'
+  const comparison = 'comparison' in record ? dorsoduroTodayAudit.comparisons[record.comparison] : undefined
+  const sources = dorsoduroTodayAudit.sources
+  const sourceIds = [...new Set([...record.sourceIds, ...(comparison?.sourceIds ?? []), 'osm'])]
+  const imagery = record.sourceIds
+    .filter(id => ['agea-2012', 'biennale-2014', 'worldview-2025', 'lg01-2025'].includes(id))
+    .map(id => sources[id].title[locale]).join(' · ')
+  const title = 'title' in record ? record.title[locale] : dorsoduroTodayAudit.title[locale]
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const height = 'height' in record ? record.height : undefined
+  const heights = height?.grade === 'C'
+    ? [height.footM, height.eavesM, height.relativeM].map(m => number.format(m)).join(' / ') + ' m'
+    : height ? number.format(height.wallTopM) + ' m' : ''
+  const heightLabel = height?.grade === 'C' ? 'ARPAV · piede / gronda / altezza' :
+    it ? 'Sommità schematica del muro' : 'Stock wall top'
+  return `<details data-dorsoduro-today-draw="${record.draw}" open>
+    <summary>${h(title)} · ${h(drawLabel)} ${record.draw}</summary>
+    <p>${h(record.id)} · WGS84 ${h(record.anchor.map(coordinate => coordinate.toFixed(6)).join(', '))}</p>
+    ${'disposition' in record ? `<p><b>${h(roofDispositions[record.disposition][locale])}</b></p>` : ''}
+    <p>${h(imagery)}</p>
+    <p>${h(record.note[locale])}</p>
+    ${comparison ? `<h4>${h(comparison.title[locale])}</h4><p>${h(comparison.note[locale])}</p>
+      <p>${h(comparison.measurements[locale])}</p>` : ''}
+    ${height ? `<p>${h(heightLabel)} · ${h(heights)} · ${h(height.grade)}</p>` : ''}
+    <p>${h(it
+      ? 'Restano da verificare le quote di gronda attuali e il riferimento altimetrico. La continuità dopo l’ultima ripresa rimane un’inferenza.'
+      : 'Present measured eaves and the vertical datum remain unresolved. Continuity after the last image remains inferred.')}</p>
+    <p>${dorsoduroTodayDownload(locale)}</p>
+    <details><summary>${h(words[locale].sources)}</summary><ul>${sourceIds
+      .map(id => {
+        const source = sources[id]
+        return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
+      }).join('')}</ul></details></details>`
 }
 
 function historicalNoteCard(note, locale) {
   return `<details data-historical-note><summary>${h(note.title[locale])}</summary>
-    <p>${h(note.note[locale])}</p>
+    ${note.note[locale].split('\n\n').map(paragraph => `<p>${h(paragraph)}</p>`).join('')}
     <ul>${note.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
@@ -171,6 +236,7 @@ function ramoQuintoFrontageSection(locale) {
 }
 
 const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
+const formentiSouthTodayEdition = evidenceEditionIds.indexOf('today')
 const formentiSouthPhotos = [
   {
     title: { en: 'Alfonso Bussolin · Case Nuove, looking west', it: 'Alfonso Bussolin · Case Nuove, vista verso ovest' },
@@ -196,6 +262,21 @@ function formentiSouthFrontageSection(locale) {
   return `<details data-formenti-south-frontage-evidence><summary>${h(title)}</summary>
     <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p>${h(limit)}</p><ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
+function formentiSouthTodaySection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Formenti Sud · fotografie del 18 dicembre 2017' : 'Formenti South · photographs from 18 December 2017'
+  const observation = it
+    ? 'Nella vista verso ovest, dietro l’edificio rosso del Ramo Quinto, si vede un tratto di parete dalla superficie giallo chiaro con aperture rettangolari e cornici chiare presso l’angolo nord-est. La ripresa in senso opposto mostra solo parte del prospetto ovest, con aperture rettangolari.'
+    : 'In the westward view, behind the red Ramo Quinto building, the strip near the northeast corner shows a pale yellow wall and rectangular openings with light surrounds. The reverse view shows only part of the west face, with rectangular openings.'
+  const limit = it
+    ? 'Restano da verificare i prospetti completi, le tinte esatte e i materiali della parete e delle cornici.'
+    : 'Full elevations, exact colours, and wall and surround materials remain unverified.'
+  return `<details data-formenti-south-today-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limit)}</p>
+    <ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
 const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
@@ -567,13 +648,29 @@ const geometryUseStatusIt = new Map([
   ['Public domain', 'Pubblico dominio'],
 ])
 
+const sanZanDegolaWoodcut = {
+  title: {
+    en: 'San Zan Degolà in the 1500 woodcut',
+    it: 'San Zan Degolà nella xilografia del 1500',
+  },
+  note: {
+    en: 'The inscription and tall campanile beside the crossing, east of the rio, identify San Giovanni Decollato in the print (B, depicted). The tower’s exact base and dimensions remain unknown. The nearby wall runs roughly parallel to the south edge of the flat outline inferred from four 1808 cadastral vertices. Its apparent western turn and the point where a roof hides it to the east miss the corresponding corners. The wall, its openings and the nearby pitched roofs remain unassigned to the church.',
+    it: 'L’iscrizione e l’alto campanile, presso l’attraversamento sulla riva orientale del rio, identificano San Giovanni Decollato nella stampa (B, raffigurato). Restano incerti la posizione esatta della base e le dimensioni del campanile. Il muro vicino corre quasi parallelo al lato sud della sagoma in pianta inferita da quattro vertici catastali del 1808. L’apparente svolta a ovest e il punto in cui un tetto nasconde il muro a est non coincidono con i vertici corrispondenti. L’attribuzione alla chiesa del muro, delle sue aperture e dei tetti a falde vicini resta incerta.',
+  },
+  sources: [evidenceSources['1500']],
+}
+
 export function traceCard(eraId, trace, sources, locale) {
   const t = words[locale]
   const appearance = giudeccaFacadeEvidence(eraId, trace.id)
   const group = eraId === '1500' && Object.hasOwn(giudecca1500GroupEvidence, trace.id)
     ? giudecca1500GroupEvidence[trace.id] : undefined
+  const sanZanDegola = eraId === '1500' && trace.id === 'santa-croce-san-zan-degola-core-1500'
   const historicalNote = eraId === 'c1729' && Object.hasOwn(giudeccaC1729TraceNotes, trace.id)
     ? giudeccaC1729TraceNotes[trace.id] : undefined
+  const industrialFrontage = eraId === 'c1863' && trace.id === 'santa-croce-rio-sant-andrea-west-c1863'
+    ? tobaccoFrontage : undefined
+  const stuckyPhase = eraId === 'c1886' && trace.id === 'giudecca-molini-stucky-block-c1886'
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -600,7 +697,8 @@ export function traceCard(eraId, trace, sources, locale) {
         <p>${h(group.limits[locale])}</p>
         <p><a href="${h(releasePath('/prints/1500-v1/details/' + trace.id + '.png'))}">${locale === 'it' ? 'Apri il dettaglio della xilografia (Cleveland, CC0)' : 'Open the woodcut detail (Cleveland, CC0)'}</a></p>
       </details>` : ''}
-      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}</div>`
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}${industrialFrontage ? historicalNoteCard(industrialFrontage, locale) : ''}${sanZanDegola ? historicalNoteCard(sanZanDegolaWoodcut, locale) : ''}
+      ${stuckyPhase ? historicalNoteCard(giudeccaStuckyPhase, locale) : ''}</div>`
 }
 
 function paradisoCard(locale) {
@@ -624,6 +722,42 @@ function paradisoCard(locale) {
     <p><b>D · ${h(words[locale].grades[3])}</b> · ${h(limits)}</p>
     <p><a href="${h(paradisoLink(locale))}">${it ? 'Veduta 3D del fronte' : '3D view of the frontage'}</a></p>
     <details><summary>${h(words[locale].sources)}</summary><ul>${paradisoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
+function giudeccaAuditLink(locale) {
+  return `<a href="${h(releasePath(giudecca1913Audit.record))}" download>${h(giudecca1913Audit.label[locale])}</a>`
+}
+
+const santaCroce1913DrawIds = new Set([
+  'osm-20901570-41c26caf054b131b',
+  'osm-20804300-5652869f1f7e461d',
+  'osm-8176808360-747f362c1293cebd',
+  'osm-18047380-410130edb3059d4f',
+])
+
+export function santaCroce1913SamplePath(eraId, id) {
+  if (eraId === '1913' && santaCroce1913DrawIds.has(id))
+    return releasePath('/reviews/district-audits/santa-croce-1913.json')
+}
+
+export function santaCroce1913SampleCard(audit, id, locale) {
+  const index = audit.ordinary.findIndex(row => row.id === id)
+  const row = audit.ordinary[index]
+  if (!row?.title) return
+  const t = words[locale]
+  const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+  const downloadLabel = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+  return `<h3>${h(row.title[locale])}</h3>
+    <p class="record-id">1913 / ${h(row.id)} / ${h(drawLabel)} ${index + 1}</p>
+    <p>${h(row.note[locale])}</p>
+    <dl class="attribute-grades">${evidenceAttributes.map((attribute, i) =>
+      `<div><dt>${h(t.attrs[i])}</dt><dd>${h(row.grades[attribute])}</dd></div>`).join('')}</dl>
+    <h3>${h(t.sources)}</h3><ul>${row.sourceIds.map(sourceId => {
+      const source = audit.sources[sourceId]
+      const credit = source.credit ? ' · ' + h(source.credit) : ''
+      return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit}</li>`
+    }).join('')}</ul>
+    <p><a href="${h(santaCroce1913SamplePath('1913', row.id))}" download>${h(downloadLabel)}</a></p>`
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
@@ -664,6 +798,45 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const t = words[locale]
   const sampleId = properties.building_id ?? featureId
+  const giudeccaSite = giudecca1913Disposition(eraId, sampleId)
+  if (giudeccaSite) {
+    return `<h3>${h(giudecca1913DispositionLabel(giudeccaSite, locale))}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)}</p>
+      <p>${h(giudeccaSite.note[locale])}</p>
+      <h3>${h(t.sources)}</h3>
+      <ul>${giudeccaSite.sourceIds.map(id => {
+        const source = giudecca1913Source(id)
+        return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
+      }).join('')}</ul>
+      <p>${giudeccaAuditLink(locale)}</p>`
+  }
+  const garden = grassiGardenDisposition(eraId, sampleId)
+  if (garden) {
+    const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+    return `<h3>${h(garden.title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${garden.draw}</p>
+      <p><strong>B</strong> · ${h(garden.chronology[locale])}</p>
+      <p><strong>C</strong> · ${h(garden.disposition[locale])}</p>
+      <p><strong>D</strong> · ${h(garden.holds[locale])}</p>
+      <h3>${h(t.sources)}</h3>
+      <ul>${sourceLink({ ...garden.history, url: garden.historyUrl[locale] }, locale)}${sourceLink(garden.photoplan, locale)}</ul>
+      <p><a href="${h(releasePath('/reviews/building-draws.json'))}" download>${h(t.draws)}</a></p>`
+  }
+  if (eraId === sanPolo1913Audit.edition) {
+    const index = sanPolo1913Audit.ordinary.findIndex(row => row.id === sampleId && row.title)
+    if (index >= 0) {
+      const { title, note, grades, sourceIds } = sanPolo1913Audit.ordinary[index]
+      const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+      const auditLink = releasePath('/reviews/district-audits/san-polo-1913.json')
+      return `<h3>${h(title[locale])}</h3>
+        <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${index + 1}</p>
+        <p>${h(note[locale])}</p>
+        <dl class="attribute-grades">${evidenceAttributes.map((attr, i) =>
+          `<div><dt>${h(t.attrs[i])}</dt><dd>${h(grades[attr])} · ${h(t.grades[['A', 'B', 'C', 'D'].indexOf(grades[attr])])}</dd></div>`).join('')}</dl>
+        <h3>${h(t.sources)}</h3><ul>${sourceIds.map(id => sourceLink(sanPolo1913Audit.sources[id], locale)).join('')}</ul>
+        <p><a href="${h(auditLink)}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>`
+    }
+  }
   const disposition = dorsoduro1846Disposition(eraId, sampleId)
   if (disposition) {
     const { title, note, draw, sourceIds } = disposition
@@ -713,6 +886,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     const slot = castello1913Inspector.records.find(record => record.modernWaterId === 138999284)
     return traceCard(eraId, slot, castello1913Inspector.sources, locale)
   }
+  const dorsoduroTodayDraw = eraId === dorsoduroTodayAudit.edition && dorsoduroTodayDraws.get(sampleId)
   const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
   const measured = Boolean(properties.height_source_id)
   const genericMeasured = measured && f?.id === 'ordinary-building'
@@ -876,9 +1050,14 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += ramoQuintoFrontageSection(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.building_id === 'osm-20804300-22dc23d32e279751' &&
+      properties.base === 0 && properties.building_id === formentiSouthWallId &&
       properties.first === formentiSouthEdition && properties.last === formentiSouthEdition) {
     appearance += formentiSouthFrontageSection(locale)
+  }
+  if (eraId === 'today' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.building_id === formentiSouthWallId &&
+      properties.first === formentiSouthTodayEdition && properties.last === formentiSouthTodayEdition) {
+    appearance += formentiSouthTodaySection(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.first === formentiSouthEdition && properties.last === formentiSouthEdition &&
@@ -928,11 +1107,14 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const towerNote = eraId === '1997' && properties.height_source === 'san-giorgio-1970-local-model'
     ? sanGiorgioTowerNote[locale] : undefined
   const modelHeight = properties.wall_height
+  const giudeccaTarget = giudecca1913Target(eraId, sampleId)
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
   return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
     <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
+    ${giudeccaTarget ? `<p>${h(giudeccaTarget.note[locale])} ${giudeccaAuditLink(locale)}</p>` : ''}
+    ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
     ${towerNote ? `<ul>${sourceLink(sanGiorgioTowerPhoto, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
@@ -980,9 +1162,10 @@ export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
   return Object.entries(labels).map(([stage, label]) => {
     const decision = review[stage]
     if (!decision || (decision.status === 'pending' && !['independent', 'archaeology'].includes(stage))) return ''
-    const { status, reviewer, date, record } = decision
+    const { status, reviewer, date, record, download } = decision
+    const linkLabel = download ? (it ? 'Scarica il rapporto' : 'Download review report') : reportLabel
     const reference = typeof record === 'string' && /^\/reviews\/[a-z0-9/-]+\.json$/.test(record)
-      ? `<a href="${h(releasePath(record))}">${h(reportLabel)}</a>` : h(record ?? '')
+      ? `<a href="${h(releasePath(record))}"${download ? ' download' : ''}>${h(linkLabel)}</a>` : h(record ?? '')
     const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
     const note = showNotes && decision.note?.[locale]
     const update = decision.followUp?.[locale]
@@ -1012,6 +1195,13 @@ export function reviewPanel(era, place, places, inspection, locale) {
   const ordinaryDownloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
+  const fixedPacketLabel = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+  const sampleAudit = rows.find(row => row.fixedPacketAudit &&
+    ((row.areaId === 'san-marco' && era.id === '1913') || (row.areaId === 'san-polo' && era.id === '1997')))
+  const sampleAuditDownload = sampleAudit
+    ? ` · <a href="${h(releasePath(sampleAudit.fixedPacketAudit.record))}" download>${h(fixedPacketLabel + ' · ' + sampleAudit.area)}</a>`
+    : ''
+  const alaId = era.id === 'c1886' ? alaNapoleonica1886Id : era.id === '1913' ? alaNapoleonicaId : undefined
   const ordinaryDownloads = ordinaryReviewAreas(era.id).map(area => {
     const name = rows.find(row => row.areaId === area)?.area ?? area
     return ` · <a href="${h(releasePath(ordinaryReviewDownload(era.id, area)))}" download>${h(ordinaryDownloadLabel + ' · ' + name)}</a>`
@@ -1026,9 +1216,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
     ${era.id === carminiEdition && place.id === carminiPlaceId ? `<details>
       <summary>${h(featureEvidence(era.id, carminiTowerId).form[locale])}</summary>
       ${featureCard(era.id, carminiTowerId, locale)}</details>` : ''}
-    ${era.id === '1913' && place.id === 'piazza-san-marco' ? `<details>
-      <summary>${h(featureEvidence(era.id, alaNapoleonicaId).form[locale])}</summary>
-      ${featureCard(era.id, alaNapoleonicaId, locale)}</details>` : ''}
+    ${alaId && place.id === 'piazza-san-marco' ? `<details>
+      <summary>${h(featureEvidence(era.id, alaId).form[locale])}</summary>
+      ${featureCard(era.id, alaId, locale)}</details>` : ''}
     <details id="district-coverage"><summary>${h(t.coverage)} · ${h(era.label)}</summary><p><a href="${releasePath('/reviews/coverage.json')}" download>${h(t.inventory)}</a> · <a href="${releasePath('/reviews/traced-extents.json')}" download>${h(t.extentReport)}</a></p>${rows.map(row => {
       const sanMarco1500 = row.areaId === 'san-marco' && era.id === '1500'
       const sourceIds = sanMarco1500
@@ -1047,7 +1237,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${row.fixedPacketAudit ? `<p>${h(row.fixedPacketAudit.note[locale])}</p>
-          <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>` : ''}
+          <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${h(fixedPacketLabel)}</a></p>` : ''}
+        ${row.areaId === dorsoduroTodayAudit.area && era.id === dorsoduroTodayAudit.edition
+          ? `<p>${dorsoduroTodayDownload(locale)}</p>` : ''}
         ${areaReviewNotes(row.review, locale)}
         ${row.fixedAudit ? `<p><a href="${h(releasePath(row.fixedAudit.record))}" download>${h(t.fixedAudit)}</a></p>` : ''}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
@@ -1058,7 +1250,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <li><a href="https://archive.org/details/gri_venetiacitta00sans/page/n281/mode/1up" target="_blank" rel="noopener">Francesco Sansovino · Venetia città nobilissima et singolare (1581), IX, f. 143v</a></li>` : ''}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`
     }).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}</p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${sampleAuditDownload}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

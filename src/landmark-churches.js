@@ -1,3 +1,4 @@
+import { BoxGeometry, ExtrudeGeometry, Matrix4, Shape } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { redentoreEntranceDetails } from './giudecca-early-frontages.js'
 
@@ -46,14 +47,57 @@ function cross(g, x, y, z, height) {
   g.box(x, y, z + height * 0.64, height * 0.64, 0.2, 0.2, 'ink')
 }
 
-export function salute(overview = false, depictedSurfaces = false) {
+function saluteDrum1913(g, radius, base, height) {
+  const halfBay = Math.PI / 16
+  const halfBayWidth = radius * Math.sin(halfBay)
+  const halfWidth = 1.2
+  const sill = 0.8
+  const head = 8
+  const depth = 0.7
+  // The dark backing gives the jambs a schematic recess.
+  const backing = new BoxGeometry(3.4, 0.2, head - sill + 0.4)
+    .translate(0, radius - depth, base + (head + sill) / 2)
+
+  // Each arch straddles two facets of the existing 32-sided drum.
+  const faces = [-1, 1].map(side => {
+    const wall = new Shape()
+    wall.moveTo(0, 0)
+    wall.lineTo(side * halfBayWidth, 0)
+    wall.lineTo(side * halfBayWidth, height)
+    wall.lineTo(0, height)
+    wall.lineTo(0, head)
+    for (let step = 1; step <= 6; step++) {
+      const angle = step * Math.PI / 12
+      wall.lineTo(side * halfWidth * Math.sin(angle), head - halfWidth * (1 - Math.cos(angle)))
+    }
+    wall.lineTo(side * halfWidth, sill)
+    wall.lineTo(0, sill)
+    wall.closePath()
+    return new ExtrudeGeometry(wall, { depth, bevelEnabled: false })
+      .applyMatrix4(new Matrix4().makeShear(0, side * Math.tan(halfBay / 2), 0, 0, 0, 0))
+      .rotateX(Math.PI / 2).translate(0, radius, base)
+  })
+  for (let i = 0; i < 16; i++) {
+    const turn = (2 * i + 1) * halfBay - Math.PI / 2
+    for (const face of faces) {
+      g.add(face.clone().rotateZ(turn).translate(0, 12, 0), 'stone')
+    }
+    g.add(backing.clone().rotateZ(turn).translate(0, 12, 0), 'ink')
+  }
+  for (const face of faces) face.dispose()
+  backing.dispose()
+}
+
+export function salute(overview = false, depictedSurfaces = false, drumOpenings = false) {
   const g = new LandmarkGeometry(overview)
   const surfaceTone = (tone, id) => depictedSurfaces ? tone + ':' + id : tone
   plinth(g, 0, 33.7, 23, 8, 7, 0.24)
   g.round(0, 12, 0, 21.4, 21.4, 1.9, 'trim', 8, Math.PI / 8)
   g.round(0, 12, 1.9, 20.45, 20.45, 19.6, 'stone', 8, Math.PI / 8)
   g.round(0, 12, 21.5, 19.35, 18.3, 1.8, 'trim', 8, Math.PI / 8)
-  g.round(0, 12, 23.3, 13.0, 13.0, 9.25, surfaceTone('stone', 'principal-drum-wall'), 32)
+  const drumRadius = 13
+  if (drumOpenings) saluteDrum1913(g, drumRadius, 23.3, 9.25)
+  else g.round(0, 12, 23.3, drumRadius, drumRadius, 9.25, surfaceTone('stone', 'principal-drum-wall'), 32)
   g.round(0, 12, 32.55, 13.45, 13.45, 0.8)
   // Diedo, Tav. 214. From the outer springing to D is 71 Venetian feet.
   // B–C spans 24 feet and C–D spans the 11-foot timber lantern cap.
@@ -76,9 +120,11 @@ export function salute(overview = false, depictedSurfaces = false) {
       g.beam([d0 * cos, 12 + d0 * sin, z0], [d1 * cos, 12 + d1 * sin, z1], 1.55, 1.55, 'trim')
     }
     finial(g, cos * 18.45, 12 + sin * 18.45, 22, 1.18)
-    for (const offset of [-0.16, 0.16]) {
+    // Keep the paired trim on the buttress piers beside the 1913 openings.
+    const trimOffset = drumOpenings ? 0.075 : 0.16
+    for (const offset of [-trimOffset, trimOffset]) {
       const angle = theta + offset
-      g.round(Math.cos(angle) * 13.0, 12 + Math.sin(angle) * 13.0, 23.6, 0.45, 0.35, 8.85, 'trim', 8)
+      g.round(Math.cos(angle) * drumRadius, 12 + Math.sin(angle) * drumRadius, 23.6, 0.45, 0.35, 8.85, 'trim', 8)
     }
     for (let j = 0; j < 6; j++) {
       const a = Math.PI / 2 * j / 6

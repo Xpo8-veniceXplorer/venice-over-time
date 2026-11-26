@@ -135,6 +135,99 @@ test('unknown tracing rights fall back to the escaped original text', () => {
   assert.match(traceCard('1500', trace, { unknown: source }, 'it'), /<br>toString<\/li>/)
 })
 
+test('the tobacco works comparison belongs to the original c. 1863 Sant’Andrea canal card', async t => {
+  mockPublishedTraceFetch(t)
+  const id = 'santa-croce-rio-sant-andrea-west-c1863'
+  const edition = 'c1863'
+  const { records, sources } = await loadTraceRecord('santa-croce')
+  const trace = records[id]
+  assert.equal((await findEditionTrace(id, evidenceEditionIds.indexOf(edition))).id, id)
+  assert.equal(trace.kind, 'water')
+  assert.equal(trace.height, 0)
+  const comparison = /ASVE_MA_003264/
+  for (const [locale, bank, limits] of [
+    ['en', /south bank of the western reach/, /exact c\. 1863 wall line.*setback and end returns.*finishes, eaves and roof form and covering/],
+    ['it', /sponda sud del tratto occidentale/, /linea esatta del muro.*arretramento e i risvolti.*finiture, gronde, forma e manto della copertura/],
+  ]) {
+    const card = traceCard(edition, trace, sources, locale)
+    assert.match(card, comparison)
+    assert.match(card, bank)
+    assert.match(card, /12507.*way\/17412|way\/17412.*12507/)
+    assert.match(card, limits)
+    assert.match(card, /7550,4625,2400,2250\/1100/)
+    assert.match(card, /1060,1640,920,940\/920/)
+    assert.match(card, /k643h212m/)
+    assert.match(card, /(?:Coordinate source|Fonte delle coordinate) ·/)
+    for (const otherEdition of evidenceEditionIds.filter(era => era !== edition)) {
+      assert.doesNotMatch(traceCard(otherEdition, trace, sources, locale), comparison)
+    }
+    assert.doesNotMatch(traceCard(edition, records['santa-croce-santa-chiara-island-c1863'], sources, locale), comparison)
+    const fondaco = featureCard(edition, 'fondaco-dei-turchi', locale)
+    assert.match(fondaco, /Tavola I/)
+    assert.doesNotMatch(fondaco, comparison)
+  }
+})
+
+test('the San Zan Degolà woodcut note belongs to the flat 1500 church tracing', async t => {
+  mockPublishedTraceFetch(t)
+  const { records, sources } = await loadTraceRecord('santa-croce')
+  const id = 'santa-croce-san-zan-degola-core-1500'
+  const trace = records[id]
+  assert.equal((await findEditionTrace(id, 0)).id, id)
+  assert.equal(await findEditionTrace(id, 1), undefined)
+  assert.equal(trace.height, 0)
+  assert.deepEqual(trace.grades, { position: 'C', footprint: 'C', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+  assert.deepEqual(trace.geometrySourceIds, ['sc-epfl-1808'])
+
+  const marker = /data-historical-note/
+  for (const [locale, depicted, limits] of [
+    ['en', /inscription and tall campanile.*B, depicted/, /four 1808 cadastral vertices.*miss the corresponding corners.*openings.*pitched roofs.*unassigned/],
+    ['it', /iscrizione e l’alto campanile.*B, raffigurato/, /quattro vertici catastali del 1808.*non coincidono.*aperture.*tetti a falde.*resta incerta/],
+  ]) {
+    const card = traceCard('1500', trace, sources, locale)
+    assert.match(card, marker)
+    assert.match(card, depicted)
+    assert.match(card, limits)
+    assert.match(card, /href="https:\/\/www\.clevelandart\.org\/art\/1949\.565"/)
+    assert.doesNotMatch(traceCard('c1729', trace, sources, locale), marker)
+    assert.doesNotMatch(traceCard('1500', records['santa-croce-giacomo-apsidal-tips-1500'], sources, locale), marker)
+  }
+})
+
+test('only the c. 1886 Stucky group shows bilingual first-phase evidence', async t => {
+  mockPublishedTraceFetch(t)
+  const { records, sources } = await loadTraceRecord('giudecca')
+  const id = 'giudecca-molini-stucky-block-c1886'
+  const trace = records[id]
+  assert.equal((await findEditionTrace(id, 4)).id, id)
+  assert.equal(await findEditionTrace(id, 3), undefined)
+  assert.equal(await findEditionTrace(id, 5), undefined)
+  assert.equal(trace.height, 0)
+  assert.deepEqual(trace.grades, { position:'C', footprint:'B', height:'D', roof:'D', appearance:'D', date:'B' })
+
+  const en = traceCard('c1886', trace, sources, 'en')
+  assert.match(en, /Evidence for the first Stucky mill/)
+  assert.match(en, /consumption-duty rules.*approval of the remaining items together/)
+  assert.match(en, /different hatch.*19 m and 33 m.*0 m as a display convention/)
+  assert.match(en, /cube-like brick building \(C\).*2007 photograph.*modern wall proxies.*179\.64 m² and 1,072\.05 m².*remain unknown \(D\)/)
+
+  const it = traceCard('c1886', trace, sources, 'it')
+  assert.match(it, /Fonti sul primo mulino Stucky/)
+  assert.match(it, /dazio di consumo.*approvazione in blocco/)
+  assert.match(it, /tratteggio diverso.*19 m e 33 m.*0 m per convenzione grafica/)
+  assert.match(it, /forma quasi cubica \(C\).*fotografia del 2007.*sagome murarie moderne.*179,64 m² e 1\.072,05 m².*della prima fase \(D\)/)
+
+  const phaseNote = /Evidence for the first Stucky mill|Fonti sul primo mulino Stucky/
+  for (const locale of ['en', 'it']) {
+    const card = traceCard('c1886', trace, sources, locale)
+    assert.match(card, /GV1884-08\/page\/n9/)
+    assert.match(card, /GV1884-08\/page\/n13/)
+    assert.match(card, /italy01karl\/page\/n343/)
+    assert.doesNotMatch(traceCard('c1886', records['giudecca-san-biagio-quay-c1886'], sources, locale), phaseNote)
+    assert.doesNotMatch(traceCard('1913', trace, sources, locale), phaseNote)
+  }
+})
+
 test('the Giudecca woodcut details belong only to their published 1500 group selections', async t => {
   mockPublishedTraceFetch(t)
   const { records, sources } = await loadTraceRecord('giudecca')

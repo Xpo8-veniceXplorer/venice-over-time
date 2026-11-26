@@ -12,9 +12,9 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
+import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
-import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
@@ -30,6 +30,10 @@ import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } fro
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 import { frari1913Edition, frari1913Id } from './frari-1913.js'
 import { frari1913Evidence } from './frari-1913-evidence.js'
+import { sanGiorgioCrossingId } from './san-giorgio-1913.js'
+import { sanGiorgioCrossingEvidence } from './san-giorgio-1913-evidence.js'
+import { zeccaCourt } from './zecca-c1886.js'
+import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -165,6 +169,18 @@ export function featureEvidence(eraId, id) {
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
+  if (eraId === '1913' && id === sanGiorgioCrossingId) {
+    return { id, area: 'san-marco', state: 'present', events: [], ...sanGiorgioCrossingEvidence }
+  }
+  if (eraId === zeccaCourt.edition && id === zeccaCourt.id) {
+    const record = entry(id, 'san-marco', 'absent', zeccaCourt.title, 'CBNNDB',
+      [...zeccaCourt.plan, ...zeccaCourt.conversion], zeccaCourt.note, [])
+    record.attributes.position.sourceIds = zeccaCourt.plan
+    record.attributes.footprint.sourceIds = [...zeccaCourt.plan, zeccaCourt.conversion[0]]
+    for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = []
+    record.attributes.date.sourceIds = zeccaCourt.conversion
+    return record
+  }
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -173,6 +189,7 @@ export function featureEvidence(eraId, id) {
     return { id, area: 'san-marco', state: 'present', form: cityPavingLabel, note: attributes.position.note,
       attributes, sourceIds, events: [] }
   }
+  if (eraId === 'c1886' && id === alaNapoleonica1886Evidence.id) return alaNapoleonica1886Evidence
   if (eraId === '1913' && id === alaNapoleonicaId) {
     const photo = [alaNapoleonicaSourceId]
     const record = entry(id, 'san-marco', 'present', bi('Ala Napoleonica · Piazza façade', 'Ala Napoleonica · prospetto sulla Piazza'),
@@ -267,12 +284,28 @@ export function featureEvidence(eraId, id) {
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
     for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = visualIds
+    if (id === 'campanile-di-san-marco' && eraId === '1913') {
+      record.attributes.height.note = campanile1913Dimensions
+    }
     if (current.state === 'absent') {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
       for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
     }
     for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
       record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
+    }
+    if (id === 'santa-maria-della-salute' && eraId === '1913') {
+      record.attributes.appearance = salute1913DrumEvidence
+    }
+    if (id === 'campanile-di-san-marco' && eraId === 'c1886') {
+      record.note = campanile1886Note
+      record.attributes.height = { grade: 'D', sourceIds: [campanile1886Photo], note: bi(
+        'The shaft, belfry and spire heights are schematic.',
+        'Le altezze della canna, della cella campanaria e della cuspide sono indicative.') }
+      record.attributes.roof = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: bi(
+        'The photograph supports the spire silhouette. The lead shader is illustrative. Exact dimensions and the period covering finish remain unresolved.',
+        'La fotografia documenta il profilo della cuspide. La resa grafica del piombo è indicativa. Restano da verificare le misure esatte e la finitura del manto dell’epoca.') }
+      record.attributes.appearance = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: campanile1886Note }
     }
     if (id === 'arsenale' && eraId === '1913') {
       const appearance = record.attributes.appearance
@@ -584,7 +617,29 @@ const riosaEvidenceNote = {
   ],
 }
 
+const castello1500AuditFollowUp = {
+  note: bi(
+    'Four flat comparisons show offshore lagoon water, the interiors of the Vecchia and Nuova basins and a strip of the Arsenale divider. Ten records explain the remaining source conflicts in the inspector. Ughi’s held-out P90 is 67.21 m and the local San Pietro check differs by 39.24 m. The exact banks, ordinary buildings, height, roofs, materials and colours remain open.',
+    'Quattro tracciati planimetrici illustrano l’acqua lagunare al largo, l’interno delle darsene Vecchia e Nuova e una fascia dell’isola divisoria dell’Arsenale. Dieci schede descrivono gli altri conflitti tra le fonti. Per Ughi lo scarto al 90º percentile sui punti di verifica è 67,21 m. Il controllo locale a San Pietro dà uno scarto di 39,24 m. Restano incerti rive esatte, edilizia ordinaria, altezze, coperture, materiali e colori.',
+  ),
+  followUp: bi(
+    '26 November 2026. The normal 1500 scene shows open lagoon over the site of the later Piemonte dock and headland. The camera check after release #24 confirmed it in flat and 3D views. Today shows the dock, and its outline can appear on the modern reference map in Period Tracings.',
+    '26 novembre 2026. Nella scena ordinaria del 1500 la laguna aperta copre l’area del futuro bacino Piemonte e della penisola adiacente. Il controllo dopo l’aggiornamento n. 24 lo ha confermato nelle viste in pianta e in 3D. Il bacino compare nella scena Oggi e il suo contorno può apparire sulla carta moderna di riferimento dei Tracciati storici.',
+  ),
+  download: true,
+}
+
 const fixedPacketAudits = {
+  'san-marco/1913': {
+    record: '/reviews/district-audits/san-marco-1913.json',
+    note: bi('The 1913 fixed sample covers 41 ordinary walls and 13 mandatory sites and events. The 1911 photoplan locates roof groups, and dated photographs document selected façades and skyline profiles. Historical wall lines, eaves and most finishes still need evidence. Corrections are required and the historical score remains provisional.',
+      'Il campione fisso del 1913 comprende 41 muri ordinari e 13 siti ed eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e le fotografie datate documentano alcuni fronti e profili. Tracciati murari storici, quote di gronda e gran parte delle finiture richiedono ancora riscontri. Servono correzioni e il punteggio storico resta provvisorio.'),
+  },
+  'giudecca/1913': {
+    record: '/reviews/district-audits/giudecca-1913.json',
+    note: bi('The 1913 Giudecca fixed sample covers 30 ordinary walls and 11 mandatory features and events. Dated sources locate the Redentore, industrial roof groups and reclaimed land patches. Exact ordinary walls, dimensions, finishes and construction dates remain open. The historical score is provisional.',
+      'Il campione fissato per la Giudecca nel 1913 comprende 30 muri ordinari e 11 elementi o eventi obbligatori. Le fonti datate localizzano il Redentore, gruppi di coperture industriali e lembi di bonifica. Per gli edifici ordinari restano da verificare tracciati murari, misure, finiture e date di costruzione. Il punteggio storico è provvisorio.'),
+  },
   'san-polo/1997': {
     record: '/reviews/district-audits/san-polo-1997.json',
     note: bi('The 17 September 1997 fixed sample covers 30 ordinary entries and seven mandatory records. The August 1996 and 9 July 1998 aerials support approximate roof correspondence. Draw 1 is the roof-scale control. The released Stalon and Pescheria roofs at draw 24 leave an open notch. Exact September colours, eaves, walls and fittings remain open. The area requires corrections and independent review.',
@@ -630,9 +685,13 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
     const localSurfaces = areaId === 'giudecca' ? eraId === '1997' ? giudecca1997FeatureIds : eraId === 'today' ? giudeccaTodayFeatureIds : [] : []
     const sourceIds = [...new Set([...geometry.sourceIds, ...(datedGap?.sources ?? []),
       ...[...detailed, ...relatedRevisions, ...activeVolumes, ...localWalls, ...localSurfaces].flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
+    const { review, status } = areaReview(areaId, eraId)
+    if (areaId === 'castello' && eraId === '1500') {
+      review.independent = { ...review.independent, ...castello1500AuditFollowUp }
+    }
     return {
       area: name, areaId, eraId, extent, owner: name,
-      ...areaReview(areaId, eraId),
+      review, status,
       ...(fixedPacketAudit && { fixedPacketAudit }),
       geometry: geometry.note, featureIds: [...detailed, ...activeRevisions, ...activeVolumes, ...localWalls, ...localSurfaces], sourceIds,
       eventIds: [...new Set([...detailed, ...relatedRevisions, ...reviewedWalls].flatMap((id) =>
@@ -649,8 +708,8 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         historicalNote: cordamiEvidenceNote, additionalHistoricalNotes: Object.values(giudeccaC1729TraceNotes),
       } : {}),
       ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
-      ...(areaId === 'cannaregio' && eraId === '1997'
-        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-1997.json' } } : {}),
+      ...(areaId === 'cannaregio' && (eraId === '1913' || eraId === '1997')
+        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-' + eraId + '.json' } } : {}),
     }
   }))
 
