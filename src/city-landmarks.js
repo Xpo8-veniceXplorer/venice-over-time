@@ -45,7 +45,7 @@ function campanile(year, overview = false, piazza1886 = false) {
     for (const x of [-5.5, -1.85, 1.85, 5.5]) {
       g.box(x, y, belfry, 0.96, 0.96, gallery - belfry, 'trim')
     }
-    if (!piazza1886 || side === 1) {
+    if (side === 1 || (!piazza1886 && year !== 1913)) {
       for (const x of [-1.85, 1.85]) g.box(side * 5.5, x, belfry, 0.96, 0.96, gallery - belfry, 'trim')
     }
     for (const x of [-3.675, 0, 3.675]) g.arch(x, y, gallery - 2.0, 2.75, 1.55, 0.45, 0.85)
@@ -70,6 +70,21 @@ function campanile(year, overview = false, piazza1886 = false) {
     g.profile(profile, 5.5, .96, 'trim', 'trim', Math.PI / 2)
   }
   g.box(0, 0, gallery, 13.2, 13.2, 1.45, 'trim')
+  if (year === 1913) {
+    // The 1912 Piazza photograph shows four bays on the local -X face.
+    const spring = gallery - 2.6
+    for (const y of [-2.75, 0, 2.75]) g.box(-5.5, y, belfry, 0.96, 0.40, spring - belfry, 'trim')
+    const profile = [[-5.5, gallery], [-5.5, spring]]
+    const steps = overview ? 8 : 16
+    for (const bay of [-4.125, -1.375, 1.375, 4.125]) {
+      for (let step = steps; step >= 0; step--) {
+        const angle = Math.PI * step / steps
+        profile.push([bay + 1.175 * Math.cos(angle), spring + 1.35 * Math.sin(angle)])
+      }
+    }
+    profile.push([5.5, spring], [5.5, gallery])
+    g.profile(profile, 5.5, 0.96, 'trim', 'trim', Math.PI / 2)
+  }
   if (medieval) {
     g.round(0, 0, gallery + 1.45, 9.2, 0.7, 3.2, 'wood', 4, Math.PI / 4)
     return g.finish('Campanile with its temporary timber cap')

@@ -69,6 +69,18 @@ art('campanile-canaletto', 'Piazza San Marco looking East towards the Basilica a
   'https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg',
   bi('Canaletto, 1720s', 'Canaletto, anni 1720'), publicDomain,
   bi('Shows the earlier spired tower and belfry from the piazza. The proportions are pictorial.', 'Mostra dalla piazza il campanile precedente con cuspide e cella campanaria. Le proporzioni sono pittoriche.'))
+const campanile1913Belfry = bi(
+  'The 1912 Piazza photograph shows four open round-headed bays on the west face. The model uses schematic opening dimensions. The other faces are unverified.',
+  'La fotografia della Piazza del 1912 mostra quattro campate aperte ad arco a tutto sesto sul lato occidentale. Le dimensioni delle aperture sono schematiche. Gli altri lati restano da verificare.',
+)
+export const campanile1913Dimensions = bi(
+  'The Procuratoria gives the brick shaft as 12 m square and 53.75 m high, and the total height as 98.6 m. The belfry and spire levels are schematic.',
+  'La Procuratoria indica un fusto in laterizio a pianta quadrata di 12 m di lato, alto 53,75 m, e un’altezza complessiva di 98,6 m. Le quote della cella campanaria e della cuspide sono schematiche.',
+)
+export const campanile1913Photo = art('campanile-loc-2002716890',
+  'The Piazza di San Marco, with the cathedral and rebuilt campanile', 'Library of Congress', 'LCCN 2002716890',
+  'https://www.loc.gov/item/2002716890/', bi('1912', '1912'),
+  bi('Catalogue citation', 'Citazione del catalogo'), campanile1913Belfry)
 art(grandCanalMouthSource.id, grandCanalMouthSource.title, 'Royal Collection Trust', 'RCIN 400519',
   grandCanalMouthSource.url, bi('Canaletto, c. 1729–30', 'Canaletto, 1729–30 circa'),
   bi('Catalogue link. Image reuse subject to the Royal Collection Trust terms.', 'Collegamento al catalogo. Riproduzione dell’immagine soggetta alle condizioni del Royal Collection Trust.'),
@@ -141,7 +153,10 @@ export const landmarkDepictions = {
     1913: { appearance: 'accademia-rijks-photo' },
     today: { appearance: 'accademia-2015-photo' },
   },
-  'campanile-di-san-marco': { c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' } },
+  'campanile-di-san-marco': {
+    c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' },
+    1913: { appearance: campanile1913Photo },
+  },
   'santa-maria-della-salute': { c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id } },
   'san-stae': { today: { appearance: 'san-stae-photo' } },
   'ponte-delle-guglie': { c1729: { appearance: 'guglie-sayer' } },
