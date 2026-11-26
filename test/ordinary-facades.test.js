@@ -487,6 +487,7 @@ test('Today draws and picks the four photographed levels on the exact Ramo Quint
     assert.equal(swatch(pick(.292, height)), '39433e')
   }
   assert.equal(swatch(pick(.267, .369)), 'd7c9ac')
+  assert.equal(swatch(pick(.773, .20)), '282722')
   assert.equal(swatch(pick(.913, .20)), '282722')
   assert.equal(swatch(pick(.733, .20)), 'af604a')
   assert.equal(swatch(pick(.5, .55)), 'af604a')

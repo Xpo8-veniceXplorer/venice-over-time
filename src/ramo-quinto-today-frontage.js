@@ -69,7 +69,7 @@ export function ramoQuintoTodayMesh(originX, originY, metresPerUnit, fade) {
     }
   }
   // The lower openings sit above a plain pale plinth.
-  for (const u of [.127, .262, .383, .534, .669, .913]) {
+  for (const u of [.127, .262, .383, .534, .669, .773, .913]) {
     rectangle(u - .032, u + .032, .131, .283, shutter, .10)
     rectangle(u - .019, u + .019, .131, .283, opening, .12)
     rectangle(u - .039, u + .039, .122, .131, trim, .16)
