@@ -520,6 +520,57 @@ test('Formenti South’s later photographs appear only on its signed 1997 wall c
   }
 })
 
+test('Formenti South’s Today wall card describes only the photographed strips', () => {
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 })
+  const wallId = 'osm-20804300-22dc23d32e279751'
+  const today = evidenceEditionIds.indexOf('today')
+  const parts = tile.filter(({ properties: p }) => p.building_id === wallId)
+  const [wall1997, wallToday] = parts.filter(({ properties: p }) => p.tier === 'wall')
+
+  assert.equal(wall1997.properties.first, evidenceEditionIds.indexOf('1997'))
+  assert.equal(wall1997.properties.last, wall1997.properties.first)
+  assert.equal(wall1997.properties.appearance_grade, 'D')
+  assert.equal(wallToday.properties.first, today)
+  assert.equal(wallToday.properties.last, today)
+  assert.deepEqual(wallToday.geometry, wall1997.geometry)
+
+  const neighborIds = [
+    'osm-20804300-4e946e77c3432c3c', 'osm-20804300-53dc9ee65759e2ef', 'osm-20804300-16cd6fba9e7834f1',
+  ]
+  const neighbors = tile.filter(({ properties: p }) =>
+    p.tier === 'wall' && p.base === 0 && p.first === today && p.last === today && neighborIds.includes(p.building_id))
+  assert.deepEqual(new Set(neighbors.map(({ properties: p }) => p.building_id)), new Set(neighborIds))
+
+  const section = /<details data-formenti-south-today-evidence>[\s\S]*?<\/details>/
+  const wall = wallToday.properties
+  for (const [locale, ...details] of [
+    ['en', '18 December 2017', 'B · Depicted', 'pale yellow wall', 'light surrounds', 'northeast corner',
+      'part of the west face', 'D · Unresolved', 'Full elevations', 'wall and surround materials'],
+    ['it', '18 dicembre 2017', 'B · Raffigurato', 'superficie giallo chiaro', 'cornici chiare', 'angolo nord-est',
+      'parte del prospetto ovest', 'D · Da verificare', 'prospetti completi', 'materiali della parete e delle cornici'],
+  ]) {
+    const card = featureCard('today', 'ordinary-building', locale, wall)
+    assert.ok(card.includes(`today / ${wallId}`))
+    const evidence = card.match(section)?.[0]
+    assert.ok(evidence, locale)
+    for (const detail of [...details, 'Alfonso Bussolin', 'CC BY-NC-SA 4.0', 'DSC_5898.JPG', 'DSC_5892.JPG']) {
+      assert.ok(evidence.includes(detail), detail)
+    }
+    assert.doesNotMatch(evidence, /<img|1997/)
+
+    for (const { properties } of [...parts.filter(part => part !== wallToday), ...neighbors]) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+    for (const properties of [{ ...wall, base: 1 }, { ...wall, first: today - 1 }, { ...wall, last: today - 1 }]) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+    for (const era of evidenceEditionIds.filter(era => era !== 'today')) {
+      assert.doesNotMatch(featureCard(era, 'ordinary-building', locale, wall), section)
+    }
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, wall1997.properties), section)
+  }
+})
+
 test('the two Case Nuove observations stay with their dated 1997 wall cards in both languages', () => {
   const tile = buildingTile({ x: 35009, y: 23463, z: 16 }).map(feature => feature.properties)
   const edition = evidenceEditionIds.indexOf('1997')

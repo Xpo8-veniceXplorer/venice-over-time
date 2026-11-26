@@ -4,7 +4,7 @@ import { benvenuti1913 } from './benvenuti-1913.js'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { gradeColors } from './grade-colors.js'
-import { parcel2091WallId } from './domestic-facades.js'
+import { formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
@@ -213,9 +213,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return wallUnderRoof(roof, map) ?? foreground
   }
 
-  function wallUnderRoof(roof, map) {
-    // Find the wall footprint vertically below the actual roof intersection.
-    const { x, y, z } = roof.point
+  function wallUnderRoof(roof, map, point = roof.point) {
+    // Find the wall footprint vertically below the sampled roof point.
+    const { x, y, z } = point
     const matrix = localToMercator.elements
     const ground = new maplibregl.MercatorCoordinate(
       matrix[12] + matrix[0] * x, matrix[13] + matrix[5] * y,
@@ -418,6 +418,20 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
         const frontage = pickDomesticFrontage(point, canvas, wall, santaCroceFrontage.id, 'pairedWindowFace', roof)
         if (frontage) return frontage
+      }
+      if (eraId === 'today' && wall?.layer.id === 'city-buildings' && wall.properties.building_id === formentiSouthWallId) {
+        const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
+        if (roof && !extrusionBeforeMesh(wall, roof, localToMercator)) {
+          let owner = wallUnderRoof(roof, map)
+          if (!owner && roof.object instanceof THREE.Mesh && roof.face) {
+            // A quantized eave can overhang the wall. Sample the interior of the same roof triangle.
+            const { a, b, c } = roof.face
+            const position = roof.object.geometry.getAttribute('position')
+            const center = new THREE.Triangle().setFromAttributeAndIndices(position, a, b, c).getMidpoint(new THREE.Vector3())
+            owner = wallUnderRoof(roof, map, roof.object.localToWorld(center))
+          }
+          return { building_id: owner?.properties.building_id, tier: 'roof' }
+        }
       }
       const resolveOrdinaryRoof = ['1500', 'c1729', '1846', 'c1863'].includes(eraId)
       const laneEdition = ['c1886', '1913', '1997'].includes(eraId)

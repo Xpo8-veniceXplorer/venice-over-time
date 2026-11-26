@@ -8,7 +8,7 @@ import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
-import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { tobaccoFrontage } from './santa-croce-tobacco-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
@@ -233,6 +233,7 @@ function ramoQuintoFrontageSection(locale) {
 }
 
 const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
+const formentiSouthTodayEdition = evidenceEditionIds.indexOf('today')
 const formentiSouthPhotos = [
   {
     title: { en: 'Alfonso Bussolin · Case Nuove, looking west', it: 'Alfonso Bussolin · Case Nuove, vista verso ovest' },
@@ -258,6 +259,21 @@ function formentiSouthFrontageSection(locale) {
   return `<details data-formenti-south-frontage-evidence><summary>${h(title)}</summary>
     <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p>${h(limit)}</p><ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+}
+
+function formentiSouthTodaySection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Formenti Sud · fotografie del 18 dicembre 2017' : 'Formenti South · photographs from 18 December 2017'
+  const observation = it
+    ? 'Nella vista verso ovest, dietro l’edificio rosso del Ramo Quinto, si vede un tratto di parete dalla superficie giallo chiaro con aperture rettangolari e cornici chiare presso l’angolo nord-est. La ripresa in senso opposto mostra solo parte del prospetto ovest, con aperture rettangolari.'
+    : 'In the westward view, behind the red Ramo Quinto building, the strip near the northeast corner shows a pale yellow wall and rectangular openings with light surrounds. The reverse view shows only part of the west face, with rectangular openings.'
+  const limit = it
+    ? 'Restano da verificare i prospetti completi, le tinte esatte e i materiali della parete e delle cornici.'
+    : 'Full elevations, exact colours, and wall and surround materials remain unverified.'
+  return `<details data-formenti-south-today-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limit)}</p>
+    <ul>${formentiSouthPhotos.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
 const caseNuovePhotoWalls = new Set(['osm-20804300-54775d1d87447d9a', 'osm-20804300-4e946e77c3432c3c'])
@@ -1014,9 +1030,14 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += ramoQuintoFrontageSection(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
-      properties.base === 0 && properties.building_id === 'osm-20804300-22dc23d32e279751' &&
+      properties.base === 0 && properties.building_id === formentiSouthWallId &&
       properties.first === formentiSouthEdition && properties.last === formentiSouthEdition) {
     appearance += formentiSouthFrontageSection(locale)
+  }
+  if (eraId === 'today' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.building_id === formentiSouthWallId &&
+      properties.first === formentiSouthTodayEdition && properties.last === formentiSouthTodayEdition) {
+    appearance += formentiSouthTodaySection(locale)
   }
   if (eraId === '1997' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.base === 0 && properties.first === formentiSouthEdition && properties.last === formentiSouthEdition &&
