@@ -54,16 +54,22 @@ export function ramoQuintoTodayMesh(originX, originY, metresPerUnit, fade) {
   rectangle(0, 1, 0, .065, trim, .09)
   rectangle(0, 1, .979, .995, trim, .10)
 
-  for (const [level, [bottom, top]] of [[.378, .524], [.605, .739], [.8, .947]].entries()) {
-    for (const u of [.068, .205, .32, .462, .605, .722, .846]) {
+  // Horizontal centres follow the perspective-corrected plate, from north to south.
+  const upperRows = [
+    { bottom: .378, top: .524, centres: [.118, .267, .377, .510, .660, .784, .895] },
+    { bottom: .605, top: .739, centres: [.124, .265, .374, .506, .637, .764, .889] },
+    { bottom: .8, top: .947, centres: [.127, .267, .373, .507, .630, .750, .872] },
+  ]
+  for (const [level, { bottom, top, centres }] of upperRows.entries()) {
+    for (const u of centres) {
       rectangle(u - .037, u + .037, bottom, top, shutter, .10)
       rectangle(u - .021, u + .021, bottom, top, opening, .12)
       rectangle(u - .046, u + .046, bottom - .016, bottom, trim, .16)
       if (level < 2) rectangle(u - .046, u + .046, top, top + .018, trim, .16)
     }
   }
-  // The lower openings sit above a plain pale plinth. Shadow obscures the south end.
-  for (const u of [.075, .213, .329, .496, .621, .733]) {
+  // The lower openings sit above a plain pale plinth.
+  for (const u of [.127, .262, .383, .534, .669, .913]) {
     rectangle(u - .032, u + .032, .131, .283, shutter, .10)
     rectangle(u - .019, u + .019, .131, .283, opening, .12)
     rectangle(u - .039, u + .039, .122, .131, trim, .16)

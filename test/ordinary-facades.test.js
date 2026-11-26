@@ -481,12 +481,14 @@ test('Today draws and picks the four photographed levels on the exact Ramo Quint
   }
   const swatch = (hit) => new Color().fromBufferAttribute(face.geometry.attributes.color, hit.face.a).getHexString()
   for (const height of [.20, .44, .67, .87]) {
-    const hit = pick(.205, height)
+    const hit = pick(.265, height)
     assert.equal(hit.object.userData.facadeId, house.id)
     assert.equal(swatch(hit), '282722')
-    assert.equal(swatch(pick(.238, height)), '39433e')
+    assert.equal(swatch(pick(.292, height)), '39433e')
   }
-  assert.equal(swatch(pick(.205, .369)), 'd7c9ac')
+  assert.equal(swatch(pick(.267, .369)), 'd7c9ac')
+  assert.equal(swatch(pick(.913, .20)), '282722')
+  assert.equal(swatch(pick(.733, .20)), 'af604a')
   assert.equal(swatch(pick(.5, .55)), 'af604a')
   for (const [u, v, side] of [[.5, 1.01, 1], [.5, -.01, 1], [-.01, .5, 1], [1.01, .5, 1], [.5, .5, -1]]) {
     assert.equal(pick(u, v, side), undefined)
