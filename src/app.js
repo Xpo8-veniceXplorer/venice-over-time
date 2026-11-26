@@ -671,7 +671,8 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-open-trace'))
     return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
   if (button.hasAttribute('data-open-building')) {
-    if (sampleOmission(state.era, state.building) || giudecca1913Disposition(state.era, state.building))
+    if (sampleOmission(state.era, state.building) || giudecca1913Disposition(state.era, state.building) ||
+        santaCroce1913SamplePath(state.era, state.building))
       return openFeatureRecord(state.building)
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
