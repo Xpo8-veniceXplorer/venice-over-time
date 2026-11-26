@@ -1105,9 +1105,10 @@ export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
   return Object.entries(labels).map(([stage, label]) => {
     const decision = review[stage]
     if (!decision || (decision.status === 'pending' && !['independent', 'archaeology'].includes(stage))) return ''
-    const { status, reviewer, date, record } = decision
+    const { status, reviewer, date, record, download } = decision
+    const linkLabel = download ? (it ? 'Scarica il rapporto' : 'Download review report') : reportLabel
     const reference = typeof record === 'string' && /^\/reviews\/[a-z0-9/-]+\.json$/.test(record)
-      ? `<a href="${h(releasePath(record))}">${h(reportLabel)}</a>` : h(record ?? '')
+      ? `<a href="${h(releasePath(record))}"${download ? ' download' : ''}>${h(linkLabel)}</a>` : h(record ?? '')
     const evidence = reviewer ? ` · ${h(reviewer)} · ${h(date)} · ${reference}` : ''
     const note = showNotes && decision.note?.[locale]
     const update = decision.followUp?.[locale]
