@@ -98,28 +98,12 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       },
     },
   ]
-  // About 8 m of shade away from the south-west key light, in pixels at z18.
-  const shade = [15, -12]
   /** @type {import('maplibre-gl').FilterSpecification} */
   const footprints = ['all', dated, ['==', ['get', 'tier'], 'wall'], ['==', ['get', 'base'], 0]]
+  // A soft contact shade at the foot of each wall. Keep translated layers off the
+  // buildings source: their query radius widens MapLibre's extrusion picks.
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const groundShade = [
-    {
-      id: 'city-cast-shade',
-      type: 'fill',
-      source: 'buildings',
-      'source-layer': 'buildings',
-      filter: footprints,
-      minzoom: 14,
-      paint: {
-        'fill-color': '#2d2a2c',
-        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 0.16, 17, 0.2],
-        'fill-antialias': false,
-        'fill-translate-anchor': 'map',
-        'fill-translate': ['interpolate', ['exponential', 2], ['zoom'],
-          14, ['literal', shade.map(value => value / 16)], 18, ['literal', shade]],
-      },
-    },
     {
       id: 'city-contact-shade',
       type: 'line',
