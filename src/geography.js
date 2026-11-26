@@ -20,6 +20,7 @@ import { mosto1913 } from './mosto-1913-frontage.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
+import { santaLucia1913LocatorLayer } from './santa-lucia-frontage-evidence.js'
 
 const photographedRialtoWalls = [dolfin1913.wallId, benvenuti1913.wallId, mosto1913.wallId]
 
@@ -223,6 +224,10 @@ export function mountMap(
       const landscape = features.find(feature => feature.properties.id)
       if (landscape) onInspect('early-landscape', { id: landscape.properties.id })
     } else if (city) {
+      if (primary.getLayer(santaLucia1913LocatorLayer)) {
+        const [locator] = primary.queryRenderedFeatures(event.point, { layers: [santaLucia1913LocatorLayer] })
+        if (locator) return onInspect(santaLucia1913LocatorLayer, locator.properties, primary.getCanvas())
+      }
       if (!['cadastre', 'tracings'].includes(inspection)) {
         const feature = periodLayer?.pickCityLandmark(event.point, primary)
         if (feature) return onInspect(feature.layer, feature.properties,
