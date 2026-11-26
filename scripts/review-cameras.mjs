@@ -157,14 +157,14 @@ function earlyRecord(row, era) {
       { place:'early-ammiana', district:false })
       add('torcello-port', comparisonCameras.torcelloPort, eraId === 'c700'
         ? 'Material colours distinguish the approximate quay and housing find locations.'
-        : 'Clay marks a narrow house floor and a darker inset marks its hearth. The short side is based on one excavated measurement.',
+        : 'The camera revisits Area 5000. The phase matrix places the stripping and abandonment of the timber house before this edition.',
       { place:'early-torcello', district:false })
     }
     add('torcello', comparisonCameras.torcello, {
       421: 'A ground marker locates sparse finds around the later cathedral, before the excavated port quarter.',
       c540: 'The quay and reused-brick warehouse footing mark the port site. The sixth-century start and the modeled warehouse plan are inferred.',
       c700: 'Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
-      c840: 'The schematic clay house floor and hearth appear alongside the early church floor and baptistery site. The later church floor attributed to 864–867 follows this view.',
+      c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
   }
   if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {

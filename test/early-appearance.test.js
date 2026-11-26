@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { editions } from '../src/catalog.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { finishLandmarkMesh } from '../src/engraving.js'
 import { ordinaryEarlyRoof } from '../src/early-appearance.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { earlyStyle } from '../src/early-style.js'
-import { earlyFeatureCard } from '../src/early-reader.js'
+import { earlyFeatureCard, earlyReview } from '../src/early-reader.js'
 import { earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
-import { earlySiteFeatures } from '../src/early-sites.js'
-import { appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
+import { defaultChurchReading } from '../src/state.js'
 
 test('one representative roof per ordinary group uses the eaves, dated material and water gate', () => {
   for (const era of earlyEditionIds) {
@@ -105,7 +107,6 @@ test('excavation indications stay at grade and Murano and Malamocco keep unknown
     ['421', 'lio-piccolo-timber-building', 'timber'],
     ['c700', 'ca-foscari-reclamation', 'woven-branches'],
     ['c700', 'torcello-cathedral-first', 'cocciopesto'],
-    ['c840', 'torcello-canal-timber-houses', 'compacted-clay'],
   ]) {
     const { surface } = appearanceFor(era, id)
     const { properties } = earlyStyle(era).sources['early-sites'].data.features.find(f => f.properties.id === id)
@@ -127,19 +128,41 @@ test('excavation indications stay at grade and Murano and Malamocco keep unknown
   }
 })
 
-test('Torcello separates the c. 700 clay make-up from the later beaten-clay floor', () => {
+test('the c. 700 Area 5000 locator records clay make-up and leaves the finished floor uncertain', () => {
   for (const locale of ['en', 'it']) {
     const italian = locale === 'it'
     const quay = earlyFeatureCard('torcello-port-bank-evidence', 'c700', undefined, locale)
     const firstHouse = earlyFeatureCard('torcello-canal-housing-evidence', 'c700', undefined, locale)
-    const lastHouse = earlyFeatureCard('torcello-canal-timber-houses', 'c840', undefined, locale)
     assert.match(quay, /US 5155.*5119/)
     assert.match(quay, /Trombin/)
     assert.match(quay, /Malaguti/)
     assert.match(firstHouse, italian ? /fotopiano dello scavo del 2018/ : /photo-plan of the 2018 excavation/)
     assert.match(firstHouse, italian ? /Riporto di argilla gialla · C/ : /Yellow clay make-up · C/)
-    assert.match(lastHouse, italian ? /Argilla battuta · C/ : /Compacted clay · C/)
-    assert.match(lastHouse, /Area 1000/)
+    assert.doesNotMatch(firstHouse, /Area 6000/)
+  }
+})
+
+test('the stripped Area 5000 house has no active c. 840 floor or hearth', () => {
+  const ids = ['torcello-canal-timber-houses', 'torcello-canal-house-hearth']
+  const era = 'c840'
+  for (const id of ids) {
+    assert.equal(earlySiteRecord(id, era), undefined)
+    assert.deepEqual(appearanceFieldsFor(era, id), [])
+  }
+  for (const water of ['low', 'working', 'high']) {
+    for (const grade of ['', 'date', 'appearance', 'material', 'colour']) {
+      const sites = earlyStyle(era, { water, grade }).sources['early-sites'].data.features
+      assert.deepEqual(sites.filter(f => f.properties.site === 'torcello').map(f => f.properties.id),
+        ['torcello-cathedral-first', 'torcello-baptistery-first'])
+    }
+  }
+  for (const locale of ['en', 'it']) {
+    const edition = editions(locale).find(({ id }) => id === era)
+    const panel = earlyReview(edition, { reading: defaultChurchReading }, locale)
+    assert.match(panel, locale === 'it'
+      ? /matrice stratigrafica.*Rapporto storico/s
+      : /phase matrix.*Historical review report/s)
+    for (const id of ids) assert.ok(!panel.includes(`value="${id}"`))
   }
 })
 
@@ -151,8 +174,6 @@ test('early surface paint and its bilingual record follow the same dated materia
     ['c700', 'ca-foscari-reclamation', 'woven-branches', 'rivoalto-reclamation-materials', 0.16],
     ['c700', 'torcello-port-bank-evidence', 'reused-marly-limestone', 'torcello-scavata-surfaces', 1],
     ['c700', 'torcello-canal-housing-evidence', 'yellow-clay-make-up', 'torcello-scavata-surfaces', 1],
-    ['c840', 'torcello-canal-timber-houses', 'compacted-clay', 'torcello-scavata-surfaces', 1],
-    ['c840', 'torcello-canal-house-hearth', 'hearth-stone-brick-clay', 'torcello-scavata-surfaces', 1],
   ]
   for (const [era, id, material, sourceId, alpha] of cases) {
     const { surface } = appearanceFor(era, id)

@@ -1128,52 +1128,6 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [12.4194838, 45.49856108],
-            [12.41955349, 45.49853827],
-            [12.4195692, 45.49856192],
-            [12.41949951, 45.49858473],
-            [12.4194838, 45.49856108]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "torcello-canal-timber-houses",
-        "eras": [
-          "c840"
-        ],
-        "kind": "block",
-        "height": 0,
-        "label": {
-          "en": "Torcello · Canal house floor",
-          "it": "Torcello · Piano di una casa sul canale"
-        },
-        "note": {
-          "en": "In Area 5000, the best-preserved house had earthfast timber posts, a beaten-clay floor and a hearth. The Italian report dates it to the eighth–ninth centuries, and the English translation gives the seventh–ninth. Its short side was just under 3 m. The diagram uses 2.9 m for that side, an illustrative 6 m length and an approximate position near the excavation. Wall height and roof remain unresolved.",
-          "it": "Nell’Area 5000 la casa meglio conservata aveva pali lignei infissi nel terreno, un battuto d’argilla e un focolare. La relazione italiana la data all’VIII–IX secolo e la traduzione inglese al VII–IX. Il lato corto misurava poco meno di 3 m. Lo schema usa 2,9 m per quel lato, una lunghezza indicativa di 6 m e una posizione approssimativa presso lo scavo. Altezza delle pareti e copertura restano incerte."
-        },
-        "grades": {
-          "position": "C",
-          "footprint": "C",
-          "height": "D",
-          "roof": "D",
-          "appearance": "C",
-          "date": "C"
-        },
-        "sourceIds": [
-          "torcello-scavata-area-5000",
-          "calaon-2019",
-          "osm-torcello"
-        ],
-        "site": "torcello",
-        "solidSurface": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
             [12.41948082, 45.4985566],
             [12.41955051, 45.49853378],
             [12.41957218, 45.4985664],
@@ -1212,51 +1166,6 @@
         ],
         "site": "torcello",
         "solidSurface": true
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [12.41951795, 45.49856033],
-            [12.41953072, 45.49855615],
-            [12.41953505, 45.49856267],
-            [12.41952228, 45.49856685],
-            [12.41951795, 45.49856033]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "torcello-canal-house-hearth",
-        "eras": [
-          "c840"
-        ],
-        "kind": "block",
-        "height": 0,
-        "label": {
-          "en": "Torcello · Canal house hearth",
-          "it": "Torcello · Focolare della casa sul canale"
-        },
-        "note": {
-          "en": "The hearth was approximately central on the clay floor. It used reused stone and brick fragments and burnt clay. The excavation report gives one side as 1.1 m. The other side, orientation and exact position within this schematic plan are illustrative.",
-          "it": "Il focolare era in posizione pressoché centrale sul battuto d’argilla. Era composto da frammenti di pietra e laterizi di reimpiego e argilla bruciata. La relazione di scavo indica un lato di 1,1 m. L’altro lato, l’orientamento e la posizione esatta in questa pianta schematica sono indicativi."
-        },
-        "grades": {
-          "position": "C",
-          "footprint": "C",
-          "height": "D",
-          "roof": "D",
-          "appearance": "C",
-          "date": "C"
-        },
-        "sourceIds": [
-          "torcello-scavata-area-5000"
-        ],
-        "site": "torcello",
-        "solidSurface": true,
-        "surfaceDetail": true
       }
     },
     {
