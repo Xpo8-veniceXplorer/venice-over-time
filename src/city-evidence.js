@@ -14,7 +14,7 @@ import { addReference, bilingual as bi, evidenceSources } from './evidence-sourc
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
 import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
-import { landmarkDepictions, landmarkResearch } from './landmark-references.js'
+import { landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
@@ -273,6 +273,9 @@ export function featureEvidence(eraId, id) {
     }
     for (const [attribute, sourceId] of Object.entries(landmarkDepictions[id]?.[eraId] ?? {})) {
       record.attributes[attribute] = { grade: 'B', sourceIds: [sourceId], note: evidenceSources[sourceId].limits }
+    }
+    if (id === 'santa-maria-della-salute' && eraId === '1913') {
+      record.attributes.appearance = salute1913DrumEvidence
     }
     if (id === 'arsenale' && eraId === '1913') {
       const appearance = record.attributes.appearance
