@@ -186,6 +186,35 @@ function historicalNoteCard(note, locale) {
     <ul>${note.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
+const papadopoliWallId = 'osm-20223010-ad2bb690f152cc28'
+const papadopoliSourceNote = {
+  title: {
+    en: 'Palazzo Marcello–Pindemonte–Papadopoli · Draw 48',
+    it: 'Palazzo Marcello–Pindemonte–Papadopoli · Estrazione n. 48',
+  },
+  note: {
+    en: 'B · Ongania’s plate 56 shows tall openings, some with arched heads, projecting balconies, and sill and cornice bands on the palazzo at left. The plate was published by 1893. The exposure date, the exact placement of the photographed bays on the atlas wall and their continuity back to c. 1886 remain open, along with dimensions, materials, colours, roof form and the unseen elevations.',
+    it: 'B · La tavola 56 di Ongania mostra, sul palazzo a sinistra, aperture alte, alcune ad arco, balconi aggettanti e fasce di davanzale e di cornice. La tavola fu pubblicata entro il 1893. Restano da accertare la data della ripresa, la posizione esatta delle campate fotografate sul muro dell’atlante e la loro continuità fino al 1886 circa, oltre a dimensioni, materiali, colori, forma del tetto e prospetti non visibili.',
+  },
+  sources: [
+    {
+      title: { en: 'Ferdinando Ongania · Calli e canali, plate 56', it: 'Ferdinando Ongania · Calli e canali, tavola 56' },
+      url: 'https://archive.org/details/gri_33125000913786/page/n126/mode/1up',
+      rights: { en: 'Getty Research Institute copy · 1893', it: 'Esemplare del Getty Research Institute · 1893' },
+    },
+    {
+      title: { en: 'Plate 56 caption · Rio o Canale di S. Marina', it: 'Didascalia della tavola 56 · Rio o Canale di S. Marina' },
+      url: 'https://archive.org/details/gri_33125000913786/page/n12/mode/1up',
+      rights: { en: 'Ongania’s list of plates', it: 'Elenco delle tavole di Ongania' },
+    },
+    {
+      title: { en: 'Giuseppe Tassini · Curiosità veneziane, pp. 419–420', it: 'Giuseppe Tassini · Curiosità veneziane, pp. 419–420' },
+      url: 'https://books.google.com/books?id=O6jAykzH6-sC&pg=PA420',
+      rights: { en: '1872 edition · property identification', it: 'Edizione del 1872 · identificazione della proprietà' },
+    },
+  ],
+}
+
 const sanGiorgioTowerNote = {
   en: 'Two sheets from Silvio Mazzoleni’s 1970 survey put the roof seat around 56–57 m and the cladding apex around 69–70.5 m above the respective drawn church grades. The reading envelopes are 54–59 m for the seat and 66–73 m for the apex. The two readings give a rise of 13.3–13.5 m within a 12–15 m envelope. The model uses a 13.3 m rise and an approximate local zero transferred from the drawn church grade. The tower threshold, vertical offset and tie to ZMPS remain unknown. Bon’s August 1997 photograph shows green cladding, a pale open belfry, a balustrade and the summit angel. Exact hues and member dimensions remain unverified. The model omits the replacement bronze, collar and mount because their dimensions are unverified.',
   it: 'Due tavole del rilievo di Silvio Mazzoleni del 1970 collocano l’imposta della copertura a circa 56–57 m e la punta del rivestimento a circa 69–70,5 m sopra i rispettivi piani di campagna disegnati per la chiesa. Gli intervalli di lettura sono 54–59 m per l’imposta e 66–73 m per la punta. Le due letture danno un rialzo di 13,3–13,5 m entro un intervallo di 12–15 m. Il modello usa un rialzo di 13,3 m e uno zero locale ricavato in modo approssimativo dal piano di campagna disegnato per la chiesa. Restano ignoti la quota della soglia del campanile, lo scarto altimetrico e il raccordo allo ZMPS. La fotografia di Bon dell’agosto 1997 mostra il rivestimento verde, la cella campanaria chiara e aperta, la balaustra e l’angelo sommitale. Le tinte esatte e le dimensioni degli elementi restano da verificare. Il modello omette la copia in bronzo, il collare e il supporto perché le loro dimensioni non sono verificate.',
@@ -1144,6 +1173,10 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       properties.base === 0 && properties.first <= ponteCroceEdition && properties.last >= ponteCroceEdition &&
       properties.building_id === 'osm-20804300-2f35176fd10fb478') {
     appearance += ponteCroceChimneySection(locale)
+  }
+  if (eraId === 'c1886' && featureId === 'ordinary-building' && properties.building_id === papadopoliWallId &&
+      properties.tier === 'wall' && properties.base === 0 && properties.first <= 4 && properties.last >= 4) {
+    appearance += historicalNoteCard(papadopoliSourceNote, locale)
   }
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
