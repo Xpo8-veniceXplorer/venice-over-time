@@ -932,7 +932,7 @@ def pensieri_street():
     buildings[:] = revised
 
 
-def omit_stock(ids, edition, *, landmark_anchor=None):
+def omit_stock(ids, edition, *, wall_variant=None):
     seen = set()
     for item in buildings:
         props = item['properties']
@@ -948,8 +948,8 @@ def omit_stock(ids, edition, *, landmark_anchor=None):
                 seen.add(identifier)
             if variant['first'] < edition:
                 variants.append(dict(variant, last=edition - 1))
-            if landmark_anchor and props['tier'] == 'wall':
-                variants.append(dict(variant, first=edition, last=edition, landmark_anchor=landmark_anchor))
+            if wall_variant and props['tier'] == 'wall':
+                variants.append(dict(variant, first=edition, last=edition, **wall_variant))
             if variant['last'] > edition:
                 variants.append(dict(variant, first=edition + 1))
         props['ordinary_variants'] = variants
@@ -1131,7 +1131,12 @@ if __name__ == '__main__':
     # The Frari model replaces both stock parts while the frozen sample still
     # locates its original source feature.
     frari_crown = 'osm-8154422202-d4c62db875f9a624'
-    omit_stock([frari_crown, 'osm-1575710792-f6fa751025c864d2'], 5, landmark_anchor=frari_crown)
+    omit_stock([frari_crown, 'osm-1575710792-f6fa751025c864d2'], 5, wall_variant={'landmark_anchor': frari_crown})
+    # Retain the crossing footprint below the drawn drum. The landmark supplies
+    # the drum, shell and lantern, so neither ordinary roof representation applies.
+    omit_stock(['osm-3978244582-ff984173b2dd1d17'], 5, wall_variant={
+        'height': 24, 'height_grade': 'C', 'height_source': 'san-giorgio-1913-crossing', 'roofless': True,
+    })
     # Frati (1909), pp. 8 and 52: the Zecca court became the Marciana's reading room.
     # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)

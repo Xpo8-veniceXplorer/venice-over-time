@@ -182,7 +182,7 @@ def main():
             if not positions:
                 continue
             for variant in props.get('ordinary_variants', [props]):
-                if variant.get('landmark_anchor'):
+                if variant.get('landmark_anchor') or variant.get('roofless'):
                     continue
                 first, last = variant['first'], variant['last']
                 keyed_id = building_id if first <= colour_edition <= last and building_id in painted_ids else None
