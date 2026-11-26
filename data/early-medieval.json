@@ -31,9 +31,14 @@
       "rights": "Open repository record. Citation only."
     },
     "med-niero-gregorio": {
-      "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 149–154, 197–199",
+      "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 66, 149–154, 197–199",
       "url": "https://iris.unive.it/handle/10579/5624",
       "rights": "Repository access. Citation and paraphrased deed facts only."
+    },
+    "med-saloni-1808": {
+      "title": "Venice 1808 Land Register (di Lenardo et al., 2025), parcel 15138",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "Dataset CC BY 4.0. Citation only."
     },
     "med-rialto": {
       "title": "Giovanni Malgarotto, Il Ponte di Rialto, quoting the chronicle attributed to Tiepolo on the 1255 rebuild",
@@ -2078,8 +2083,8 @@
           "it": "Casa tipo in legno a San Gregorio"
         },
         "note": {
-          "en": "Niero reports houses facing the Grand Canal in this parish by 1093 (p. 150). Her account of a 1275 dispute gives the width and length of a local house as 22 by 32 Venetian feet, about 7.5 by 11 metres (p. 154). Those dimensions set the scale of this example. Its position inland of the modelled canal, two storeys, timber walls and tiled gable are inferred for c. 1346. The historic parcel and bank remain unlocated.",
-          "it": "Niero riferisce che in questa contrada esistevano già nel 1093 case affacciate sul Canal Grande (p. 150). Nel suo resoconto di una lite del 1275, una casa della contrada risulta larga 22 piedi veneti e lunga 32, circa 7,5 per 11 metri (p. 154). Queste misure danno la scala all’esempio. Posizione arretrata rispetto al canale del modello, due piani, pareti in legno e tetto a due falde con coppi sono ipotesi per il 1346 circa. L’ubicazione del lotto e il tracciato della riva storica restano incerti."
+          "en": "Niero reports houses facing the Grand Canal in this parish by 1093 (p. 150). A 1275 dispute gives the scale of this example, 22 by 32 Venetian feet or about 7.5 by 11 metres (p. 154). The parish records describe monastery rentals on the ferry route and separate concessions along Canal Vigano that required a clear passage seven Venetian feet wide and allowed windows and balconies (pp. 149, 153). Niero’s p. 66 photograph shows the portico of Palazzetto Costantini on Rio Terà ai Saloni. The gap from this model footprint to the modern building outline is about 146 m. The 1808 cadastre maps the covered passage as a separate parcel (15138). It is unclear whether the colonnade stood there around 1346. The model places a schematic two-storey volume inland of the canal, with plain timber walls and a tiled gable. The historic lot, bank line, actual wall fabric and roof covering are unknown. Exact façade lines, doors, windows, balconies, thresholds, stairs and any portico remain undocumented for this house.",
+          "it": "Niero riferisce che nella parrocchia esistevano già nel 1093 case affacciate sul Canal Grande (p. 150). Una lite del 1275 dà la scala a questo esempio, 22 per 32 piedi veneti, circa 7,5 per 11 metri (p. 154). Gli atti della parrocchia citano case date in affitto dal monastero lungo la via per il traghetto e concessioni distinte lungo il Canal Vigano, che imponevano di lasciare libero un passaggio di sette piedi veneti e consentivano finestre e balconi (pp. 149, 153). La foto di Niero a p. 66 mostra il portico di Palazzetto Costantini sul Rio Terà ai Saloni. La distanza tra la sagoma in pianta del modello e il perimetro attuale del palazzetto è di circa 146 m. Il catasto del 1808 rappresenta il sottoportico come mappale distinto (15138). Resta incerto se il colonnato esistesse intorno al 1346. Il modello colloca un volume schematico a due piani arretrato rispetto alla riva, con pareti lisce in legno e un tetto a due falde in coppi. Restano ignoti il lotto storico, il tracciato della riva, i materiali effettivi delle pareti e il manto del tetto. Per questa casa, linee di facciata, porte, finestre, balconi, soglie, scale ed eventuali portici sono privi di riscontri."
         },
         "grades": {
           "position": "C",
@@ -2091,6 +2096,7 @@
         },
         "sourceIds": [
           "med-niero-gregorio",
+          "med-saloni-1808",
           "med-dorigo",
           "med-paolino",
           "med-modern-map"
@@ -2141,8 +2147,8 @@
           "it": "Abitazione tipo a un piano a San Gregorio"
         },
         "note": {
-          "en": "Niero cites an April 1242 record of the monastery’s rental houses on the way to the ferry (p. 153, n. 326). She describes both ground-floor and upper-floor dwellings as types (p. 197). This c. 1346 example illustrates the low type. Its position inland of the modelled canal, dimensions, timber walls and tiled gable are inferred. The historic parcel, lane and ferry landing remain unlocated.",
-          "it": "Niero cita un atto dell’aprile 1242 sulle case d’affitto del monastero lungo la via per il traghetto (p. 153, n. 326). La studiosa descrive abitazioni a piano terra e abitazioni al piano superiore (p. 197). L’esempio del 1346 circa illustra il tipo basso. Posizione arretrata rispetto al canale del modello, dimensioni, pareti in legno e tetto a due falde con coppi sono ipotesi. L’ubicazione del lotto, il tracciato della via e il punto d’approdo restano incerti."
+          "en": "Niero cites deeds from 1242 and 1285 for monastery rentals on the ferry route in this parish (p. 153, n. 326). Separate concessions along Canal Vigano required a clear passage seven Venetian feet wide and allowed windows and balconies (p. 149). Niero’s p. 66 photograph shows the portico of Palazzetto Costantini on Rio Terà ai Saloni. The gap from this model footprint to the modern building outline is about 148 m. The 1808 cadastre maps the covered passage as a separate parcel (15138). It is unclear whether the colonnade stood there around 1346. This schematic volume illustrates the ground-floor dwelling type (p. 197) with plain timber walls and a tiled gable. Its inland position and dimensions are illustrative. The historic lot, lane, ferry landing, actual wall fabric and roof covering are unknown. Exact façade lines, doors, windows, balconies, thresholds, stairs and any portico remain undocumented for this house.",
+          "it": "Niero cita atti del 1242 e del 1285 sulle case d’affitto del monastero lungo la via per il traghetto nella parrocchia (p. 153, n. 326). Concessioni distinte lungo il Canal Vigano imponevano di lasciare libero un passaggio di sette piedi veneti e consentivano finestre e balconi (p. 149). La foto di Niero a p. 66 mostra il portico di Palazzetto Costantini sul Rio Terà ai Saloni. La distanza tra la sagoma in pianta del modello e il perimetro attuale del palazzetto è di circa 148 m. Il catasto del 1808 rappresenta il sottoportico come mappale distinto (15138). Resta incerto se il colonnato esistesse intorno al 1346. Questo volume schematico rappresenta il tipo di abitazione a piano terra (p. 197), con pareti lisce in legno e un tetto a due falde in coppi. La posizione arretrata rispetto alla riva e le dimensioni sono indicative. Restano ignoti il lotto storico, il tracciato della via, il punto d’approdo, i materiali effettivi delle pareti e il manto del tetto. Per questa casa, linee di facciata, porte, finestre, balconi, soglie, scale ed eventuali portici sono privi di riscontri."
         },
         "grades": {
           "position": "C",
@@ -2154,6 +2160,7 @@
         },
         "sourceIds": [
           "med-niero-gregorio",
+          "med-saloni-1808",
           "med-dorigo",
           "med-paolino",
           "med-modern-map"
