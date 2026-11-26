@@ -59,6 +59,8 @@ const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
 // Reviewed in 21849f86 and aa88a7f8: evidence only, no assigned finish.
 export const botera1500Appearance = {
   wallId: 'osm-19269990-8886bd4e0fbc6eb1',
+  facadeId: 'botera-1500-west-edge',
+  endpoints: [[12.342281341552734,45.43860145306789],[12.342243790626526,45.43849511803856]],
   grade: 'D',
   sourceIds: ['botera-squassina', 'botera-gallery'],
   note: bi(

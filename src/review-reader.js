@@ -1085,7 +1085,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const dorsoduroTodayDraw = eraId === dorsoduroTodayAudit.edition && dorsoduroTodayDraws.get(sampleId)
   const botera = eraId === '1500' && featureId === 'ordinary-building' &&
-    properties.tier === 'wall' && properties.building_id === botera1500Appearance.wallId
+    properties.tier === 'wall' && properties.building_id === botera1500Appearance.wallId &&
+    properties.facade_id === botera1500Appearance.facadeId
     ? botera1500Appearance : undefined
   const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
   const measured = Boolean(properties.height_source_id)
