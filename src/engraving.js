@@ -20,6 +20,7 @@ import { grana1913Frontage } from './grana-1913-frontage.js'
 import { isRialtoTodayWall, rialtoTodayFrontage } from './rialto-today-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
+import { campo1501Frontage } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { hasSanLucaFrontage, sanLucaFrontage } from './san-luca-frontage.js'
 import { marketRoof1997 } from './san-polo-market-1997.js'
@@ -28,6 +29,7 @@ const registeredFacadeWalls = new Map([
   [fregnanCourtyard.id, fregnanWallId],
   [pontePiccoloFrontage.id, pontePiccoloFrontage.wallId],
   [santElenaFrontage.id, santElenaFrontage.wallId],
+  [campo1501Frontage.id, campo1501Frontage.wallId],
   [grana1913Frontage.id, grana1913Frontage.wallId],
   [ghettoNuovoFrontage.id, ghettoNuovoFrontage.wallId],
   [rialtoTodayFrontage.id, rialtoTodayFrontage.wallId],

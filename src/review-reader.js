@@ -11,6 +11,7 @@ import castello1913Inspector from '../data/district-work/castello-1913-inspector
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { campo1501Frontage } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { tobaccoFrontage } from './santa-croce-tobacco-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
@@ -1183,6 +1184,17 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   if (eraId === 'c1863' && featureId === 'ordinary-building' &&
       properties.building_id === calleOrbiWallId && domestic?.parcelEdges) {
     appearance += calleOrbiFrontageSection(locale)
+  }
+  if (eraId === campo1501Frontage.edition && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.facade_id === campo1501Frontage.id && properties.building_id === campo1501Frontage.wallId) {
+    const { title, observation, placement, limits, sources } = campo1501Frontage
+    const { grades } = words[locale]
+    const unresolved = locale === 'it' ? 'Da verificare' : 'Unresolved'
+    appearance += `<details data-santa-croce-campo-1501 open><summary>${h(title[locale])}</summary>
+      <p><strong>B · ${h(grades[1])}</strong> · ${h(observation[locale])}</p>
+      <p><strong>C · ${h(grades[2])}</strong> · ${h(placement[locale])}</p>
+      <p><strong>D · ${h(unresolved)}</strong> · ${h(limits[locale])}</p>
+      <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
   }
   if (eraId === santElenaFrontage.edition && featureId === 'ordinary-building' && properties.tier === 'wall' &&
       properties.facade_id === santElenaFrontage.id && properties.building_id === santElenaFrontage.wallId) {
