@@ -191,6 +191,19 @@ const sanGiorgioTowerNote = {
   it: 'Due tavole del rilievo di Silvio Mazzoleni del 1970 collocano l’imposta della copertura a circa 56–57 m e la punta del rivestimento a circa 69–70,5 m sopra i rispettivi piani di campagna disegnati per la chiesa. Gli intervalli di lettura sono 54–59 m per l’imposta e 66–73 m per la punta. Le due letture danno un rialzo di 13,3–13,5 m entro un intervallo di 12–15 m. Il modello usa un rialzo di 13,3 m e uno zero locale ricavato in modo approssimativo dal piano di campagna disegnato per la chiesa. Restano ignoti la quota della soglia del campanile, lo scarto altimetrico e il raccordo allo ZMPS. La fotografia di Bon dell’agosto 1997 mostra il rivestimento verde, la cella campanaria chiara e aperta, la balaustra e l’angelo sommitale. Le tinte esatte e le dimensioni degli elementi restano da verificare. Il modello omette la copia in bronzo, il collare e il supporto perché le loro dimensioni non sono verificate.',
 }
 
+const sanGiorgio1913TowerIds = new Set(['osm-3978244592-6130e9187370a4aa', 'osm-7772233822-b93d68e722cba9d2'])
+const sanGiorgio1913TowerNote = {
+  title: { en: 'Campanile · reported height and visible crown', it: 'Campanile · altezza riportata e coronamento visibile' },
+  note: {
+    en: 'Cesare Augusto Levi reported the rebuilt campanile as about 63 m high in 1890. The measurement endpoints are unspecified. Its absolute height in 1913 remains unverified (grade D). The period photographs show the visible tower crown above the separate crossing lantern; they do not establish a common height datum.',
+    it: 'Nel 1890 Cesare Augusto Levi indicò per il campanile ricostruito un’altezza di circa 63 m. I punti di riferimento della misura non sono specificati. L’altezza assoluta nel 1913 resta da verificare (grado D). Le fotografie d’epoca mostrano il coronamento visibile del campanile sopra la distinta lanterna della crociera; non stabiliscono un riferimento altimetrico comune.',
+  },
+  sources: [{
+    title: { en: 'Cesare Augusto Levi · I campanili di Venezia (1890), §67, p. 42', it: 'Cesare Augusto Levi · I campanili di Venezia (1890), §67, p. 42' },
+    url: 'https://archive.org/download/icampanilidivene00levi/page/n43',
+  }],
+}
+
 const sanGiorgioTowerPhoto = {
   title: { en: 'Bon · San Giorgio Maggiore, August 1997', it: 'Bon · San Giorgio Maggiore, agosto 1997' },
   url: 'https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg',
@@ -1215,6 +1228,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const ordinaryArea = ordinaryDownload ? f.area : undefined
   const towerNote = eraId === '1997' && properties.height_source === 'san-giorgio-1970-local-model'
     ? sanGiorgioTowerNote[locale] : undefined
+  const tower1913 = eraId === '1913' && sanGiorgio1913TowerIds.has(sampleId)
   const modelHeight = properties.wall_height
   const giudeccaTarget = giudecca1913Target(eraId, sampleId)
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
@@ -1222,6 +1236,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
     <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
+    ${tower1913 ? historicalNoteCard(sanGiorgio1913TowerNote, locale) : ''}
     ${giudeccaTarget ? `<p>${h(giudeccaTarget.note[locale])} ${giudeccaAuditLink(locale)}</p>` : ''}
     ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
     ${towerNote ? `<ul>${sourceLink(sanGiorgioTowerPhoto, locale)}</ul>` : ''}

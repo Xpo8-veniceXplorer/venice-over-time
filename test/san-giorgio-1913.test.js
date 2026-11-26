@@ -104,3 +104,20 @@ test('both card entry points explain the measurements, uncertainty and 1913 appl
     ['osm-19270040-af8ec0097bbbd802', 12.342965, 45.429758],
   ])
 })
+
+test('both 1913 tower cards attribute Levi’s report without resolving height or changing other editions', () => {
+  for (const id of [tower, 'osm-7772233822-b93d68e722cba9d2']) {
+    for (const [locale, expected] of [
+      ['en', ['about 63 m', 'in 1890', 'measurement endpoints are unspecified', 'grade D', 'above the separate crossing lantern', 'do not establish a common height datum']],
+      ['it', ['circa 63 m', 'Nel 1890', 'punti di riferimento della misura non sono specificati', 'grado D', 'sopra la distinta lanterna della crociera', 'non stabiliscono un riferimento altimetrico comune']],
+    ]) {
+      const properties = { building_id: id, height_grade: 'D' }
+      const card = featureCard('1913', 'ordinary-building', locale, properties)
+      for (const text of [...expected, 'Cesare Augusto Levi', 'page/n43', id]) assert.ok(card.includes(text), text)
+      for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886', '1997', 'today']) {
+        assert.ok(!featureCard(era, 'ordinary-building', locale, properties).includes('icampanilidivene00levi/page/n43'), era)
+      }
+      assert.ok(!featureCard('1913', 'ordinary-building', locale, { building_id: sanGiorgioCrossingId }).includes('icampanilidivene00levi/page/n43'))
+    }
+  }
+})
