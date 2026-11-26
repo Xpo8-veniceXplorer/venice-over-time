@@ -217,6 +217,15 @@ test('only the c. 1886 Stucky group shows bilingual first-phase evidence', async
   assert.match(it, /tratteggio diverso.*19 m e 33 m.*0 m per convenzione grafica/)
   assert.match(it, /forma quasi cubica \(C\).*fotografia del 2007.*sagome murarie moderne.*179,64 m² e 1\.072,05 m².*della prima fase \(D\)/)
 
+  assert.match(en, /perimeter and roof remain Grade D.*542.*547.*734.*516/)
+  assert.match(en, /3,005\.8 m².*6,606\.2 m².*240\.3 m²/)
+  assert.match(en, /1911 photoplan.*44\.85–45\.31 m.*72\.91–73\.65 m.*11\.3–19\.2 m/)
+  assert.match(en, /no historical perimeter or height change/)
+  assert.match(it, /perimetro murario e il tetto.*grado D.*542.*547.*734.*516/)
+  assert.match(it, /3\.005,8 m².*6\.606,2 m².*240,3 m²/)
+  assert.match(it, /fotopiano del 1911.*44,85–45,31 m.*72,91–73,65 m.*11,3–19,2 m/)
+  assert.match(it, /non documenta variazioni storiche di perimetro o altezza/)
+
   const phaseNote = /Evidence for the first Stucky mill|Fonti sul primo mulino Stucky/
   for (const locale of ['en', 'it']) {
     const card = traceCard('c1886', trace, sources, locale)
