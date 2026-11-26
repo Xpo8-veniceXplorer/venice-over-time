@@ -5,7 +5,7 @@ import {
   coverageFor, coverageRows, detailedSiteIds, evidenceAttributes, evidenceEditionIds,
   evidenceGrade, evidenceSources, featureEvidence, revisionIds,
 } from '../src/city-evidence.js'
-import { featureCard } from '../src/review-reader.js'
+import { featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath } from '../src/review-reader.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
 
@@ -410,6 +410,32 @@ test('the published building packets cover the current mandatory IDs', () => {
   for (const { eraId, area, mandatory, ordinary } of packets) {
     assert.deepEqual(mandatory, mandatoryAuditIds(eraId, area), eraId + '/' + area)
     assert.ok(ordinary.every(([id]) => !mandatory.includes(id)), eraId + '/' + area)
+  }
+})
+
+test('the four Santa Croce 1913 sample cards match the downloadable audit', () => {
+  const record = '/reviews/district-audits/santa-croce-1913.json'
+  const audit = JSON.parse(readFileSync(new URL('../public' + record, import.meta.url), 'utf8'))
+  const draws = [
+    [4, 'osm-20901570-41c26caf054b131b'],
+    [6, 'osm-20804300-5652869f1f7e461d'],
+    [12, 'osm-8176808360-747f362c1293cebd'],
+    [22, 'osm-18047380-410130edb3059d4f'],
+  ]
+  for (const [locale, label] of [['en', 'Draw'], ['it', 'Estrazione n.']]) {
+    for (const [draw, id] of draws) {
+      const row = audit.ordinary[draw - 1]
+      assert.equal(row.id, id)
+      assert.equal(santaCroce1913SamplePath('1913', id), record)
+      const card = santaCroce1913SampleCard(audit, id, locale)
+      assert.ok(card.includes(`1913 / ${id} / ${label} ${draw}`))
+      assert.ok(card.includes(row.note[locale]))
+      assert.equal((card.match(/<dd>D<\/dd>/g) ?? []).length, 6)
+      assert.ok(card.includes(`${record}" download`))
+      for (const sourceId of row.sourceIds) assert.ok(card.includes(audit.sources[sourceId].url))
+      assert.equal(santaCroce1913SamplePath('1997', id), undefined)
+    }
+    assert.equal(santaCroce1913SamplePath('1913', audit.ordinary[0].id), undefined)
   }
 })
 
