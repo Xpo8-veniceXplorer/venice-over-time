@@ -53,10 +53,12 @@ import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
 import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
 import { marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
+import { dorsoduro1913Disposition, dorsoduro1913EvidencePath, dorsoduro1913Sources } from './dorsoduro-1913-five-sites.js'
 import { grassiGardenDisposition } from './grassi-garden-1913.js'
 
 const words = {
   en: {
+    sampleHeld1913: 'Volume withheld in 1913',
     notApplicable: 'Not applicable',
     tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
@@ -85,6 +87,7 @@ const words = {
     reported: 'Rendered frames per second', timings: 'Frame time in milliseconds (median / p95 / slowest)', raw: 'Measurement record',
   },
   it: {
+    sampleHeld1913: 'Volume sospeso nel 1913',
     notApplicable: 'Non applicabile',
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
@@ -936,6 +939,23 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         <h3>${h(t.sources)}</h3><ul>${sourceIds.map(id => sourceLink(sanPolo1913Audit.sources[id], locale)).join('')}</ul>
         <p><a href="${h(auditLink)}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>`
     }
+  }
+  const dorsoduro1913Site = dorsoduro1913Disposition(eraId, sampleId)
+  if (dorsoduro1913Site) {
+    const { title, note, draw, sourceIds, volume } = dorsoduro1913Site
+    const it = locale === 'it'
+    const schematic = it
+      ? 'Il fotopiano documenta la presenza di coperture nel 1911. Le sagome e i 5 m di altezza sono indicativi. Muri a terra, gronde, profili dei tetti, finiture e date di costruzione restano da verificare.'
+      : 'The photoplan records roof coverage in 1911. The envelopes and 5 m heights are schematic. Ground walls, eaves, roof profiles, finishes and construction dates remain unverified.'
+    const grades = volume === 'omitted' ? 'DDDDDD' : 'CDDDDD'
+    return `<h3>${h(title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${it ? 'Estrazione n.' : 'Draw'} ${draw}</p>
+      <p>${h(note[locale])}</p>
+      ${volume === 'schematic' ? `<p>${h(schematic)}</p>` : ''}
+      <dl class="attribute-grades">${t.attrs.map((attribute, i) =>
+        `<div><dt>${h(attribute)}</dt><dd>${grades[i]} · ${h(t.grades['ABCD'.indexOf(grades[i])])}</dd></div>`).join('')}</dl>
+      <h3>${h(t.sources)}</h3><ul>${sourceIds.map(id => sourceLink(dorsoduro1913Sources[id], locale)).join('')}</ul>
+      <p><a href="${h(releasePath(dorsoduro1913EvidencePath))}" download>${h(t.fixedAudit)}</a></p>`
   }
   const disposition = dorsoduro1846Disposition(eraId, sampleId)
   if (disposition) {

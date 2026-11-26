@@ -8,6 +8,7 @@ import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, fixedSampleDisposition, gradeLegend, reviewPanel, reviewWords, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
+import { dorsoduro1913Disposition } from './dorsoduro-1913-five-sites.js'
 import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
@@ -399,9 +400,14 @@ function openFeatureRecord(featureId, properties = {}) {
     update(card)
   }).catch(() => update(`<p role="status">${h(rt.sampleUnavailable)}</p>`))
 }
-function sampleOmission(eraId, id) {
+function sampleRecord(eraId, id) {
   if (eraId === zeccaCourt.edition && id === zeccaCourt.id)
     return { title: zeccaCourt.title[locale], notice: zeccaCourt.omission[locale] }
+  const dorsoduro = dorsoduro1913Disposition(eraId, id)
+  if (dorsoduro) return {
+    title: dorsoduro.title[locale],
+    notice: dorsoduro.volume === 'omitted' ? rt.sampleHeld1913 : '',
+  }
   const disposition = fixedSampleDisposition(eraId, id)
   if (disposition) return { title: disposition.title[locale], notice: rt.sampleOmitted(eraId) }
 }
@@ -417,12 +423,12 @@ function renderReviewKey() {
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
   if (inspect && state.building && !early) {
-    const disposition = sampleOmission(state.era, state.building)
+    const disposition = sampleRecord(state.era, state.building)
     const giudeccaSite = giudecca1913Disposition(state.era, state.building)
     const label = disposition?.title ??
       (giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : state.building)
     $('review-key').insertAdjacentHTML('beforeend',
-      `${disposition ? `<span>${h(disposition.notice)}</span>` : ''}
+      `${disposition?.notice ? `<span>${h(disposition.notice)}</span>` : ''}
       <button class="notes" data-open-building>${h(rt.record)} · ${h(label)}</button>`)
   }
   if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
@@ -670,7 +676,7 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-open-trace'))
     return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
   if (button.hasAttribute('data-open-building')) {
-    if (sampleOmission(state.era, state.building) || giudecca1913Disposition(state.era, state.building) ||
+    if (sampleRecord(state.era, state.building) || giudecca1913Disposition(state.era, state.building) ||
         santaCroce1913SamplePath(state.era, state.building))
       return openFeatureRecord(state.building)
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
@@ -713,12 +719,12 @@ document.addEventListener('click', (event) => {
           const option = (id, lng, lat, label) =>
             `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
           const rows = p.ordinary.map(([id, lng, lat], index) => {
-            const site = sampleOmission(p.eraId, id)
+            const site = sampleRecord(p.eraId, id)
             const target = giudecca1913Target(p.eraId, id)
             const giudeccaSite = giudecca1913Disposition(p.eraId, id)
             const draw = p.area === 'dorsoduro' && p.eraId === 'today'
               ? (locale === 'it' ? 'Estrazione n.' : 'Draw') + ' ' + (index + 1) + ' · ' : ''
-            const label = site ? `${site.title} · ${site.notice}`
+            const label = site ? [site.title, site.notice].filter(Boolean).join(' · ')
               : giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : target?.label[locale]
             if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
               return option(id, lng, lat, label ? `${label} · ${id}` : draw + id)
@@ -842,7 +848,7 @@ infoControl.addEventListener('submit', async (event) => {
   if (form.id === 'sample-form') {
     const option = form.querySelector('option:checked')
     if (!(option instanceof HTMLOptionElement)) return
-    const disposition = fixedSampleDisposition(state.era, option.value)
+    const disposition = fixedSampleDisposition(state.era, option.value) || dorsoduro1913Disposition(state.era, option.value)
     if (disposition) state.view = '3d'
     state.inspection = 'height'
     const target = giudecca1913Target(state.era, option.value)

@@ -957,6 +957,40 @@ def omit_stock(ids, edition, *, wall_variant=None):
         raise ValueError(f'Expected stock walls missing in edition {edition}: {set(ids) - seen}')
 
 
+def dorsoduro_1913():
+    packet = json.loads((ROOT / 'public/reviews/district-audits/dorsoduro-1913-five-sites.json').read_text())
+    sites, edition = packet['sites'], packet['editionIndex']
+    origin_lon, origin_lat = packet['origin']
+    metres_lon, metres_lat = packet['metresPerDegree']
+    stock = {}
+    for item in buildings:
+        props = item['properties']
+        identifier = props['building_id']
+        if identifier in sites and props['tier'] == 'wall' and props['first'] <= edition <= props['last']:
+            stock.setdefault(identifier, props)
+    omit_stock(sites, edition)
+
+    for identifier, site in sites.items():
+        anchor = Point(metric(*site['anchor']))
+        (a, b, c), (d, e, f) = site['registration']['fit']
+        for core in site['coveredCores'].values():
+            footprint = project(Polygon([
+                (origin_lon + (a*x + b*y + c)/metres_lon, origin_lat + (d*x + e*y + f)/metres_lat)
+                for x, y in core
+            ]))
+            # These smaller envelopes depict visible coverage. Height and roof profile remain schematic.
+            start = len(buildings)
+            height = stock[identifier]['height']
+            building(edition, edition, footprint, height, stock[identifier]['tone'], identifier,
+                     anchor, wall_decimals=8, height_grade='D', roof_grade='D',
+                     height_source='atlas-photoplan-massing')
+            for item in buildings[start:]:
+                item['properties']['ordinary_variants'] = [dict(
+                    first=edition, last=edition, ordinary_review='dorsoduro-1913-covered-core',
+                    wall_height=height, position_grade='C', footprint_grade='D',
+                    height_grade='D', roof_grade='D', appearance_grade='D', date_grade='D')]
+
+
 def castello_c1886():
     packet = json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())
     ropewalk, = (item for item in packet['features'] if item['properties']['disposition'] == 'normal')
@@ -1115,6 +1149,7 @@ if __name__ == '__main__':
         omit_stock(scene['omitStock'], edition)
     dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
+    dorsoduro_1913()
     giudecca_audit = json.loads((ROOT / 'public/reviews/district-audits/giudecca-1913.json').read_text())
     eastern_shore = giudecca_audit['easternShore']
     omit_stock(eastern_shore['sites'], eastern_shore['editionSlot'])

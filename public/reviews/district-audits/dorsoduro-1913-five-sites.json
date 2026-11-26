@@ -1,0 +1,239 @@
+{
+  "edition": "1913",
+  "editionIndex": 5,
+  "area": "dorsoduro",
+  "reviewed": "2026-11-26",
+  "photoplan": {
+    "url": "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg",
+    "sha256": "ce2bc2cd9fceba7d8384bdc843ffb37e59f0f557a586a7b532785c8f483b77ff",
+    "dimensions": [7416, 4344]
+  },
+  "origin": [12.325, 45.435],
+  "metresPerDegree": [78180, 111140],
+  "sources": {
+    "tardivo": {
+      "title": {"en": "Tardivo’s 1911 balloon photoplan", "it": "Fotopiano da pallone di Tardivo, 1911"},
+      "url": "https://www.conoscerevenezia.it/?p=123301",
+      "rights": {"en": "Photoplan reproduction · CC BY-NC-SA 4.0", "it": "Riproduzione del fotopiano · CC BY-NC-SA 4.0"}
+    },
+    "cadastre": {
+      "title": {"en": "1808 Venetian cadastre and entries", "it": "Catasto veneziano del 1808 e relative partite"},
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": {"en": "EPFL · CC BY 4.0", "it": "EPFL · CC BY 4.0"}
+    },
+    "rio-tera": {
+      "title": {"en": "Filling of the Rio Terà Ognissanti in 1866", "it": "Interramento del Rio Terà Ognissanti nel 1866"},
+      "url": "https://www.conoscerevenezia.it/?p=38493",
+      "rights": {"en": "Conoscere Venezia · street history", "it": "Conoscere Venezia · storia della strada"}
+    },
+    "incurabili": {
+      "title": {"en": "Tassini on the church’s demolition in 1831", "it": "Tassini sulla demolizione della chiesa nel 1831"},
+      "url": "https://www.conoscerevenezia.it/?p=31813",
+      "rights": {"en": "Conoscere Venezia · historical account", "it": "Conoscere Venezia · fonte storica"}
+    },
+    "iuav-may": {
+      "title": {"en": "IUAV aerial 36_447, 25 May 1982", "it": "Foto aerea IUAV 36_447, 25 maggio 1982"},
+      "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziacol/1982veneziacol_36_447.jpg",
+      "rights": {"en": "IUAV · catalogue preview", "it": "IUAV · anteprima di catalogo"}
+    },
+    "iuav-may-alt": {
+      "title": {"en": "IUAV aerial 37_491, 25 May 1982", "it": "Foto aerea IUAV 37_491, 25 maggio 1982"},
+      "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziacol/1982veneziacol_37_491.jpg",
+      "rights": {"en": "IUAV · catalogue preview", "it": "IUAV · anteprima di catalogo"}
+    },
+    "iuav-june": {
+      "title": {"en": "IUAV aerial 36_525, 28 June 1982", "it": "Foto aerea IUAV 36_525, 28 giugno 1982"},
+      "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziabn/1982veneziabn_36_525.jpg",
+      "rights": {"en": "IUAV · catalogue preview", "it": "IUAV · anteprima di catalogo"}
+    },
+    "osm-2015": {
+      "title": {"en": "OpenStreetMap way 332735624, 14 March 2015", "it": "Elemento OpenStreetMap 332735624, 14 marzo 2015"},
+      "url": "https://www.openstreetmap.org/way/332735624/history",
+      "rights": {"en": "© OpenStreetMap contributors · ODbL 1.0", "it": "© Collaboratori di OpenStreetMap · ODbL 1.0"}
+    }
+  },
+  "sites": {
+    "osm-19269730-2ebc0149b16d9716": {
+      "draw": 2,
+      "anchor": [12.330229, 45.429965],
+      "volume": "schematic",
+      "title": {"en": "Calle Franchi and Brusà", "it": "Calle Franchi e Brusà"},
+      "note": {"en": "The 1911 photoplan shows the Calle Franchi frontage, west-bank range, short east roof and south run. The model carries their covered cores into 1913 as separate schematic volumes. The dark interior pocket remains open in the model. Its edges, the joins, party walls and passage widths are uncertain.", "it": "Il fotopiano del 1911 mostra il fronte di Calle Franchi, il corpo sulla riva ovest, la breve copertura a est e il corpo a sud. Il modello ripropone nel 1913 le parti coperte come volumi schematici separati. La zona scura all’interno resta libera nel modello. I suoi margini, i raccordi, i muri divisori e la larghezza dei passaggi restano incerti."},
+      "sourceIds": ["tardivo", "cadastre"],
+      "registration": {
+        "allowance": "7–9 m",
+        "fit": [[0.70148877, -0.30479099, -865.78676788], [-0.31531593, -0.6362418, 2340.01286126]],
+        "rmsMetres": 0.37,
+        "heldOutMetres": [6.35, 2.22],
+        "leaveOneOutMetres": [0.83, 0.97],
+        "controls": [
+          {"role": "fit", "name": "San Vio bridge", "pixel": [3049, 2933], "coordinate": [12.3298454, 45.4306119]},
+          {"role": "fit", "name": "Formager bridge", "pixel": [3152, 2934], "coordinate": [12.3307719, 45.430315]},
+          {"role": "fit", "name": "Franchi west mouth", "pixel": [3055, 2988], "coordinate": [12.3296906, 45.4302868]},
+          {"role": "fit", "name": "Capuzzi west mouth", "pixel": [3053, 3058], "coordinate": [12.3293996, 45.429884]},
+          {"role": "fit", "name": "Capuzzi east mouth", "pixel": [3145, 3057], "coordinate": [12.3302241, 45.4296323]},
+          {"role": "withheld", "name": "Mezzo bridge", "pixel": [3044, 3078], "coordinate": [12.329246, 45.429741]},
+          {"role": "withheld", "name": "Squero west mouth", "pixel": [3054, 3104], "coordinate": [12.3292482, 45.4296342]}
+        ]
+      },
+      "traces": {
+        "Franchi covered frontage": [[3061, 2996], [3092, 2995], [3137, 2997]],
+        "West range": [[3070, 3011], [3068, 3023], [3067, 3044]],
+        "Short east roof": [[3113, 3013], [3137, 3014]],
+        "South covered run": [[3115, 3050], [3138, 3050]],
+        "Interior court pocket": [[3095, 3011], [3101, 3019]]
+      },
+      "cadastre1808": {"parcel": "14773", "geometry": "way/1121", "candidateWall": [[12.3300261, 45.4300874], [12.3300719, 45.4300719], [12.3301894, 45.4300333]]},
+      "coveredCores": {
+        "Franchi covered frontage": [[3060, 2993], [3092, 2992], [3138, 2994], [3138, 3002], [3092, 2999], [3060, 3001]],
+        "West range": [[3066, 3010], [3075, 3011], [3073, 3023], [3072, 3044], [3062, 3044], [3063, 3022]],
+        "Short east roof": [[3112, 3009], [3138, 3010], [3138, 3018], [3112, 3017]],
+        "South covered run": [[3114, 3047], [3138, 3046], [3138, 3054], [3114, 3054]]
+      }
+    },
+    "osm-18047380-387b0e420bb91d7c": {
+      "draw": 15,
+      "anchor": [12.323502, 45.43168],
+      "volume": "schematic",
+      "title": {"en": "Ognissanti and Ospedale Giustinian", "it": "Ognissanti e Ospedale Giustinian"},
+      "note": {"en": "The 1911 photoplan shows separate covered ranges along the east side and the Rio Ognisanti frontage. The bright central court and planted strip stay open. The southwest court is provisionally open and its sides and back ranges remain uncertain. The corridor of the Rio Terà stays clear. The Rielo was filled in 1866.", "it": "Il fotopiano del 1911 mostra due corpi coperti distinti, sul lato est e lungo il Rio Ognisanti. La corte centrale chiara e la fascia alberata restano libere. La corte sud-occidentale è lasciata provvisoriamente libera. Restano incerti i suoi lati e i corpi retrostanti. Il corridoio del Rio Terà resta libero. Il Rielo fu interrato nel 1866."},
+      "sourceIds": ["tardivo", "cadastre", "rio-tera"],
+      "registration": {
+        "allowance": "4–6 m in the core and about 8 m west of the controls",
+        "fit": [[0.63049523, -0.26151612, -800.84559812], [-0.26254315, -0.63882156, 2201.14706149]],
+        "rmsMetres": 0.57,
+        "heldOutMetres": [1.22],
+        "leaveOneOutMetres": [1.89, 3.03],
+        "controls": [
+          {"role": "fit", "name": "Ognissanti bridge", "pixel": [2349, 2962], "coordinate": [12.3237974, 45.4322259]},
+          {"role": "fit", "name": "Eremite bridge", "pixel": [2454, 2954], "coordinate": [12.3246609, 45.4320336]},
+          {"role": "fit", "name": "Campo quay step", "pixel": [2325, 3148], "coordinate": [12.322973, 45.4312219]},
+          {"role": "fit", "name": "Eremite west lip", "pixel": [2482, 3152], "coordinate": [12.3242325, 45.4308215]},
+          {"role": "withheld", "name": "Ognissanti quay east step", "pixel": [2418, 3150], "coordinate": [12.3237135, 45.4309973]}
+        ]
+      },
+      "traces": {
+        "East long range": [[2364, 3012], [2374, 3042], [2385, 3078]],
+        "Bright court core": [[2303, 3057], [2319, 3052], [2324, 3069], [2308, 3073]],
+        "Narrow planted strip": [[2347, 3017], [2354, 3040], [2366, 3068]],
+        "Probable southwest court core": [[2288, 3123], [2300, 3120], [2304, 3131], [2292, 3135]],
+        "Rio Ognisanti frontage": [[2346, 3128], [2373, 3120], [2392, 3119]]
+      },
+      "cadastre1808": {"parcel": "VL", "geometry": "way/1725", "candidateWall": [[12.323098, 45.4312625], [12.3235032, 45.4311982]]},
+      "coveredCores": {
+        "East long range": [[2360, 3013], [2367, 3011], [2378, 3041], [2389, 3077], [2380, 3080], [2370, 3044]],
+        "Rio Ognisanti frontage": [[2345, 3125], [2372, 3117], [2390, 3116], [2392, 3123], [2374, 3125], [2347, 3132]]
+      }
+    },
+    "osm-18047380-074af695ff2115ff": {
+      "draw": 18,
+      "anchor": [12.324306, 45.432504],
+      "volume": "schematic",
+      "title": {"en": "Calle del Spezier and Turchette", "it": "Calle del Spezier e Turchette"},
+      "note": {"en": "The 1911 photoplan shows distinct southwest, middle and northeast roof runs. Their cores are modeled separately. The water margin and the gaps at the small courts and the Tagiapiera passage stay clear. The openings, both passage widths and ground-level continuity below the roofs remain unresolved.", "it": "Il fotopiano del 1911 mostra corpi di copertura distinti a sud-ovest, al centro e a nord-est. Le parti centrali sono modellate separatamente. La riva e gli spazi presso le corti minori e il sottoportico del Tagiapiera restano liberi. Le aperture, la larghezza dei due passaggi e la continuità al piano terra sotto le coperture restano da verificare."},
+      "sourceIds": ["tardivo", "cadastre"],
+      "registration": {
+        "allowance": "4–6 m",
+        "fit": [[0.63605353, -0.25709681, -826.9718131], [-0.26525854, -0.64759796, 2233.17372927]],
+        "rmsMetres": 0.71,
+        "heldOutMetres": [2.23, 0.65],
+        "leaveOneOutMetres": [2.19, 4.56],
+        "controls": [
+          {"role": "fit", "name": "Pugni bridge", "pixel": [2353, 2800], "coordinate": [12.3243523, 45.4331643]},
+          {"role": "fit", "name": "Ognissanti bridge", "pixel": [2349, 2962], "coordinate": [12.3237974, 45.4322259]},
+          {"role": "fit", "name": "Turchette bridge", "pixel": [2423, 2909], "coordinate": [12.3245592, 45.4323637]},
+          {"role": "fit", "name": "Campo San Barnaba south entry", "pixel": [2421, 2825], "coordinate": [12.324839, 45.4328503]},
+          {"role": "withheld", "name": "Lombardo bridge", "pixel": [2471, 2854], "coordinate": [12.3251581, 45.4325815]},
+          {"role": "withheld", "name": "Spezier southeast mouth", "pixel": [2407, 2914], "coordinate": [12.3244292, 45.4323659]}
+        ]
+      },
+      "traces": {
+        "Southwest range": [[2325, 2908], [2342, 2934]],
+        "Middle range": [[2343, 2897], [2359, 2921]],
+        "Northeast range": [[2385, 2879], [2405, 2905]],
+        "Possible dark pocket": [[2360, 2917]],
+        "Court 14214 locator from 1808": [[2355, 2897]],
+        "Passage 14215 axis from 1808": [[2372, 2908], [2384, 2929]],
+        "Passage 14222 axis from 1808": [[2398, 2902], [2405, 2909]]
+      },
+      "cadastre1808": {"parcel": "14223", "geometry": "way/8767", "candidateWall": [[12.3243538, 45.4327646], [12.3244891, 45.4324272]]},
+      "coveredCores": {
+        "Southwest range": [[2323, 2910], [2328, 2906], [2345, 2932], [2340, 2935]],
+        "Middle range": [[2341, 2899], [2346, 2895], [2360, 2914], [2356, 2919], [2355, 2919]],
+        "Northeast range": [[2383, 2881], [2388, 2877], [2402, 2896], [2397, 2900]]
+      }
+    },
+    "osm-19269730-11c2e8624f8fb90b": {
+      "draw": 19,
+      "anchor": [12.330396, 45.429233],
+      "volume": "schematic",
+      "title": {"en": "Incurabili north range", "it": "Corpo settentrionale degli Incurabili"},
+      "note": {"en": "The 1911 photoplan distinguishes the hospital’s north cross-range, a narrow service roof west of it and a small roof across the lane. The model keeps them separate. The main court stays open at the former church, demolished in 1831. The Zattere frontage is a separate range outside this draw. The returns, joints and dates of the smaller projections remain uncertain.", "it": "Il fotopiano del 1911 distingue il corpo trasversale settentrionale dell’ospedale, una stretta copertura di servizio a ovest e una piccola copertura oltre la calle. Il modello li mantiene separati. La corte maggiore resta libera sul sito della chiesa, demolita nel 1831. Il fronte delle Zattere costituisce un corpo distinto, esterno a questa estrazione. I risvolti, i raccordi e la data delle sporgenze minori restano incerti."},
+      "sourceIds": ["tardivo", "cadastre", "incurabili"],
+      "registration": {
+        "allowance": "6–9 m at the north range",
+        "fit": [[0.6955757, -0.29397866, -880.69362652], [-0.29153253, -0.63422861, 2261.33376577]],
+        "rmsMetres": 0.61,
+        "heldOutMetres": [2.32],
+        "leaveOneOutMetres": [0.66, 2.11],
+        "controls": [
+          {"role": "fit", "name": "Toresele crossing axis at quay", "pixel": [3161, 3224], "coordinate": [12.3297346, 45.4286595]},
+          {"role": "fit", "name": "Zuccaro at Zattere", "pixel": [3325, 3187], "coordinate": [12.3313355, 45.4284359]},
+          {"role": "fit", "name": "Calle agli Incurabili north section", "pixel": [3173, 3132], "coordinate": [12.3301891, 45.429159]},
+          {"role": "fit", "name": "San Domenico west mouth", "pixel": [3054, 3151], "coordinate": [12.3290612, 45.4293529]},
+          {"role": "fit", "name": "San Domenico east mouth", "pixel": [3148, 3143], "coordinate": [12.3299203, 45.4291461]},
+          {"role": "withheld", "name": "Calle agli Incurabili at quay", "pixel": [3187, 3217], "coordinate": [12.3299681, 45.4286178]}
+        ]
+      },
+      "traces": {
+        "North cross-range": [[3178, 3111], [3212, 3102], [3247, 3093]],
+        "Narrow west service roof": [[3162, 3130], [3161, 3153]],
+        "Main court core": [[3203, 3126], [3236, 3117], [3247, 3161], [3214, 3170]],
+        "Separate waterfront range outside draw": [[3193, 3189], [3230, 3178], [3267, 3167]],
+        "Roof patch north of the hospital range": [[3251, 3075], [3264, 3071]]
+      },
+      "cadastre1808": {"parcel": "VY", "geometry": "relation/17", "candidateWall": [[12.3303728, 45.4292752], [12.3308593, 45.4292018]]},
+      "coveredCores": {
+        "North cross-range": [[3177, 3111], [3211, 3102], [3246, 3093], [3249, 3104], [3214, 3114], [3181, 3122]],
+        "Narrow west service roof": [[3159, 3131], [3165, 3130], [3164, 3147], [3159, 3148]],
+        "Roof patch north of the hospital range": [[3252, 3072], [3263, 3068], [3266, 3075], [3254, 3079]]
+      }
+    },
+    "osm-20804300-69062ab70500ebab": {
+      "draw": 24,
+      "anchor": [12.32174, 45.435984],
+      "volume": "omitted",
+      "title": {"en": "Calle de la Sbiaca", "it": "Calle de la Sbiaca"},
+      "note": {"en": "The 1913 volume is withheld. The 1808 cadastre shows a garden margin and a neighboring built parcel. The 1911 registration allowance of 5–8 m exceeds the sliver’s roughly 2 m width. The May and June 1982 aerials confirm neighboring roofs. The earliest exact outline found is OpenStreetMap way 332735624, added on 14 March 2015. Its construction date, 1913 walls and historical eaves remain open.", "it": "Il volume è sospeso per il 1913. Il catasto del 1808 mostra il margine di un orto e un mappale edificato adiacente. L’incertezza di 5–8 m nella registrazione del 1911 supera i circa 2 m di larghezza del volume. Le foto aeree di maggio e giugno 1982 confermano le coperture vicine. La prima sagoma esatta individuata è l’elemento OpenStreetMap 332735624, aggiunto il 14 marzo 2015. Restano da accertare data di costruzione, muri del 1913 e gronde storiche."},
+      "sourceIds": ["tardivo", "cadastre", "iuav-may", "iuav-may-alt", "iuav-june", "osm-2015"],
+      "registration": {
+        "allowance": "5–8 m",
+        "fit": [[0.65838338, -0.21323353, -977.86906349], [-0.26828111, -0.61654156, 2163.30558866]],
+        "rmsMetres": 0.58,
+        "heldOutMetres": [1.52],
+        "leaveOneOutMetres": [0.73, 1.61],
+        "controls": [
+          {"role": "fit", "name": "Marcello bridge", "pixel": [1959, 2371], "coordinate": [12.3225281, 45.4365777]},
+          {"role": "fit", "name": "Malcanton canal elbow", "pixel": [1988, 2410], "coordinate": [12.3226493, 45.4362967]},
+          {"role": "fit", "name": "Fondamenta Malcanton bend", "pixel": [1977, 2426], "coordinate": [12.3225259, 45.4362397]},
+          {"role": "fit", "name": "Basegò east mouth", "pixel": [2069, 2474], "coordinate": [12.323172, 45.4357468]},
+          {"role": "fit", "name": "Sbiaca lane bend", "pixel": [1902, 2483], "coordinate": [12.3217368, 45.4360956]},
+          {"role": "fit", "name": "Gaffaro cross-alley mouth", "pixel": [1796, 2377], "coordinate": [12.3211346, 45.4369455]},
+          {"role": "withheld", "name": "Sbiaca north bend", "pixel": [1905, 2438], "coordinate": [12.3219019, 45.4363345]}
+        ]
+      },
+      "traces": {
+        "Garden margin": [[1920, 2503]]
+      },
+      "laterComparisons": {
+        "1982": [
+          {"source": "iuav-may", "date": "1982-05-25", "approximateAnchorPixel": [319, 331]},
+          {"source": "iuav-may-alt", "date": "1982-05-25", "approximateAnchorPixel": [239, 83]},
+          {"source": "iuav-june", "date": "1982-06-28", "approximateAnchorPixel": [220, 282]}
+        ],
+        "2015": {"source": "osm-2015", "date": "2015-03-14", "way": 332735624, "version": 1, "frozenOutlineOverlap": 0.93}
+      },
+      "coveredCores": {}
+    }
+  }
+}
