@@ -932,7 +932,7 @@ def pensieri_street():
     buildings[:] = revised
 
 
-def omit_stock(ids, edition):
+def omit_stock(ids, edition, *, landmark_anchor=None):
     seen = set()
     for item in buildings:
         props = item['properties']
@@ -948,6 +948,8 @@ def omit_stock(ids, edition):
                 seen.add(identifier)
             if variant['first'] < edition:
                 variants.append(dict(variant, last=edition - 1))
+            if landmark_anchor and props['tier'] == 'wall':
+                variants.append(dict(variant, first=edition, last=edition, landmark_anchor=landmark_anchor))
             if variant['last'] > edition:
                 variants.append(dict(variant, first=edition + 1))
         props['ordinary_variants'] = variants
@@ -1118,6 +1120,10 @@ if __name__ == '__main__':
                          (props := item['properties'])['building_id'].startswith('osm-8180401312-')
                          and props['tier'] == 'wall' and props['first'] <= 2 <= props['last'])
     omit_stock(carmini_parts, 2)
+    # The Frari model replaces both stock parts while the frozen sample still
+    # locates its original source feature.
+    frari_crown = 'osm-8154422202-d4c62db875f9a624'
+    omit_stock([frari_crown, 'osm-1575710792-f6fa751025c864d2'], 5, landmark_anchor=frari_crown)
     intermediate = ROOT / '.city-buildings.geojson'
     persist(intermediate, buildings, bbox=BOUNDS)
     try:

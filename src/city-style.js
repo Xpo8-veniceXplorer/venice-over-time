@@ -37,6 +37,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */
+  const walls = ['all', dated, ['==', ['get', 'tier'], 'wall']]
+  if (id === '1913' && !tracings) walls.push(['!', ['has', 'landmark_anchor']])
+  /** @type {import('maplibre-gl').FilterSpecification} */
   const surfaces = ['all', dated, ['==', ['geometry-type'], 'Polygon']]
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
@@ -246,7 +249,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': 'buildings',
-        filter: ['all', dated, ['==', ['get', 'tier'], 'wall']],
+        filter: walls,
         paint: {
           'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, appearance.colour.value)),
           'fill-extrusion-height': ['get', 'height'],
