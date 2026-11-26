@@ -652,8 +652,8 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         historicalNote: cordamiEvidenceNote, additionalHistoricalNotes: Object.values(giudeccaC1729TraceNotes),
       } : {}),
       ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
-      ...(areaId === 'cannaregio' && eraId === '1997'
-        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-1997.json' } } : {}),
+      ...(areaId === 'cannaregio' && (eraId === '1913' || eraId === '1997')
+        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-' + eraId + '.json' } } : {}),
     }
   }))
 
