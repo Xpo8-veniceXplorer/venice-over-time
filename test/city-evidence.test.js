@@ -106,6 +106,36 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   assert.equal(featureEvidence('1500', 'san-stae').attributes.appearance.grade, 'C')
 })
 
+test('the rebuilt Campanile cites the west belfry photograph only for 1913', () => {
+  const id = 'campanile-di-san-marco'
+  const photo = 'campanile-loc-2002716890'
+  const { height, appearance } = featureEvidence('1913', id).attributes
+  assert.deepEqual(height.sourceIds, ['campanile-cap'])
+  assert.equal(appearance.grade, 'B')
+  assert.deepEqual(appearance.sourceIds, [photo])
+  assert.match(evidenceSources[photo].url, /loc\.gov\/item\/2002716890\/$/)
+  for (const [locale, dimensions, bays] of [
+    ['en', /53\.75 m.*98\.6 m.*schematic/, /four open round-headed bays.*other faces/],
+    ['it', /53,75 m.*98,6 m.*schematiche/, /quattro campate aperte ad arco a tutto sesto.*altri lati/],
+  ]) {
+    assert.match(height.note[locale], dimensions)
+    assert.match(appearance.note[locale], bays)
+    const card = featureCard('1913', id, locale)
+    assert.match(card, dimensions)
+    assert.match(card, bays)
+    assert.ok(card.includes(evidenceSources[photo].url))
+    const notes = reconstructionNotes('1913', id, locale)
+    assert.match(notes.place, dimensions)
+    assert.match(notes.place, bays)
+    assert.equal(notes.url, evidenceSources[photo].url)
+    assert.equal(notes.credit, 'Library of Congress · LCCN 2002716890')
+    for (const era of ['c1886', '1997', 'today']) {
+      assert.ok(!featureEvidence(era, id).sourceIds.includes(photo))
+      assert.doesNotMatch(reconstructionNotes(era, id, locale).place, bays)
+    }
+  }
+})
+
 test('Fondaco appearance applies dated evidence to the corresponding editions', () => {
   const fondaco = era => featureEvidence(era, 'fondaco-dei-tedeschi')
   const ughi = fondaco('c1729')

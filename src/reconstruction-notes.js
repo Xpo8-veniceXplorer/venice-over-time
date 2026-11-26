@@ -2,7 +2,7 @@ import { editions, places } from './catalog.js'
 import { arsenaleCrossings, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
 import { revisions } from './evidence-revisions.js'
 import { evidenceSources } from './evidence-sources.js'
-import { salute1913DrumEvidence } from './landmark-references.js'
+import { campanile1913Dimensions, campanile1913Photo, salute1913DrumEvidence } from './landmark-references.js'
 
 const editionNotes = {
   '1500': {
@@ -225,6 +225,18 @@ export function reconstructionNotes(eraId, placeId, locale) {
       place: crossings.note[language],
       url: source.url,
       credit: `${source.title[language]} · ${source.archive}`,
+    }
+  }
+  if (era.id === '1913' && placeId === 'campanile-di-san-marco') {
+    const photo = evidenceSources[campanile1913Photo]
+    const opening = language === 'it'
+      ? 'Il campanile ricostruito fu inaugurato il 25 aprile 1912.'
+      : 'The rebuilt tower was inaugurated on 25 April 1912.'
+    return {
+      edition: editionNotes[era.id][language],
+      place: [opening, campanile1913Dimensions[language], photo.limits[language]].join(' '),
+      url: photo.url,
+      credit: `${photo.archive} · ${photo.record}`,
     }
   }
   const landmark = Object.hasOwn(landmarks, placeId)
