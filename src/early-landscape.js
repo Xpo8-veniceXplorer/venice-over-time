@@ -317,6 +317,21 @@ const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
 ])
+const cannaregio1200Terrain = {
+  'medieval-grand-canal': {
+    en: 'Position and date grade C refer to the broad course and presence of the Grand Canal. The bank lines, widths, bed level and lining are schematic or unknown.',
+    it: 'Il grado C per posizione e data riguarda il corso generale e la presenza del Canal Grande. Linee di sponda, larghezze, quota del fondo e rivestimenti sono schematici o ignoti.',
+  },
+  'rivoalto-north': {
+    en: 'The regional model assigns this cell a schematic surface of +0.10 m ZMPS and a land class in all three scenarios. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or consolidation is grade D. Boundaries, elevations and wet pockets remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità una quota schematica di +0,10 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
+  },
+  'rivoalto-flats': {
+    en: 'The regional model sets this shared Rivoalto cell at −0.57 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,57 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
+  },
+}
+
 const rivoaltoEarlyChannelLabels = {
   'rivoalto-channel': { en: 'Illustrative Rivoalto tidal channel', it: 'Canale di marea schematico di Rivoalto' },
   'olivolo-channel': { en: 'Illustrative Olivolo tidal channel', it: 'Canale di marea schematico di Olivolo' },
@@ -359,6 +374,7 @@ export function earlyLandscape(eraId, water = 'working') {
       const medievalGround = eraId === 'c1346' && ['rivoalto-flats', 'rivoalto-north'].includes(properties.zone)
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
       const northScenario = (eraId === 'c700' || eraId === 'c840') && northScenarioZones.has(properties.zone)
+      const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
@@ -380,6 +396,7 @@ export function earlyLandscape(eraId, water = 'working') {
           grades: {
             ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id],
             ...(medievalGround ? { date: 'D' } : {}),
+            ...(medievalNote ? { roof: 'N' } : {}),
             ...(castelloNote ? { roof: 'N', date: 'D',
               ...(properties.id === 'c1346-olivolo-channel-1' ? { position: 'D' } : {}),
             } : {}),
@@ -387,6 +404,7 @@ export function earlyLandscape(eraId, water = 'working') {
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
+          ...(medievalNote ? { note: medievalNote } : {}),
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
           ...(lidoTerrainGrades[properties.id] ? { note: {

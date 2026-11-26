@@ -52,6 +52,9 @@ function covers(id, point) {
 test('medieval features have closed local geometry and bilingual evidence', () => {
   assert.equal(byId.size, features.length)
   const cited = new Set()
+  const unresolvedShapes = new Set(['medieval-rialto-market-early', 'medieval-san-polo-early',
+    'medieval-rialto-market-late', 'medieval-san-polo-late', 'medieval-santa-croce-early',
+    'medieval-santa-croce-late', 'medieval-cannaregio-early', 'medieval-misericordia-marsh'])
   for (const { type, geometry, properties } of features) {
     const { id, site, eras, kind, height, base = 0, grades, sourceIds, label, note } = properties
     assert.equal(type, 'Feature')
@@ -62,12 +65,12 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(eras.every(era => ['c1200', 'c1346'].includes(era)), id)
     assert.ok(types.includes(kind), id)
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
-    assert.ok(Object.values(grades).every(grade => /^[A-D]$/.test(grade)), id)
-    const unverifiedBlocks = new Set(['medieval-rialto-market-early', 'medieval-san-polo-early', 'medieval-rialto-market-late', 'medieval-san-polo-late', 'medieval-santa-croce-early', 'medieval-santa-croce-late'])
-    assert.equal(grades.date, unverifiedBlocks.has(id) ? 'D' : 'C', id)
-    if (unverifiedBlocks.has(id)) assert.equal(grades.footprint, 'D', id)
+    assert.ok(Object.entries(grades).every(([attribute, grade]) =>
+      /^[A-D]$/.test(grade) || (attribute === 'roof' && height === 0 && grade === 'N')), id)
+    assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : 'C', id)
+    if (unresolvedShapes.has(id)) assert.equal(grades.footprint, 'D', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)
-    if (grades.height === 'D' || ['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
+    if (['land', 'water', 'marsh'].includes(kind)) assert.equal(height, 0, id)
     assert.ok(label.en.trim() && label.it.trim() && note.en.trim() && note.it.trim(), id)
     assert.ok(sourceIds.length && sourceIds.length === new Set(sourceIds).size, id)
     for (const sourceId of new Set([...sourceIds, ...(c1200SiteEvidence[id]?.sourceIds ?? []), ...(c1346SiteEvidence[id]?.sourceIds ?? [])])) {
@@ -369,5 +372,30 @@ test('the two representative San Gregorio roofs follow the c. 1346 house eaves i
         part.material.dispose()
       }
     }
+  }
+})
+
+
+test('c. 1200 Cannaregio keeps regional position evidence and renders unassigned settlement forms', () => {
+  const era = 'c1200'
+  const group = 'medieval-cannaregio-early'
+  const { properties: massing } = earlySiteRecord(group, era)
+  assert.deepEqual(massing.grades, {
+    position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'D',
+  })
+  for (const water of ['low', 'working', 'high']) {
+    const sites = earlySiteFeatures(era).features
+    assert.equal(sites.find(feature => feature.properties.id === group).geometry.coordinates.length, 4)
+    assert.ok(!earlyOrdinaryRoofs(era, sites, water).some(roof => roof.id === group))
+    const style = earlyStyle(era, { water })
+    const rendered = style.sources['early-sites'].data.features.find(feature => feature.properties.id === group).properties
+    assert.deepEqual([rendered.wall_colour, rendered.material_grade, rendered.colour_grade], ['#8b8277', 'D', 'D'])
+  }
+  assert.ok(earlyOrdinaryRoofs('c1346', earlySiteFeatures('c1346').features).some(roof => roof.id === 'medieval-cannaregio-late'))
+  for (const locale of ['en', 'it']) {
+    const featureCard = earlyFeatureCard(group, era, undefined, locale)
+    assert.match(featureCard, /4 m/)
+    assert.match(featureCard, locale === 'en' ? /Neutral render tint/ : /Tinta neutra del modello/)
+    assert.doesNotMatch(featureCard, /straw|paglia|Rialto/i)
   }
 })

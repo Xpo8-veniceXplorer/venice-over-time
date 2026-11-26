@@ -121,7 +121,9 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
       const ink = layer('early-landscape-ink')
       assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3))
       assert.ok(passes(ink, bank, 3))
-      for (const id of ['medieval-grand-canal', 'medieval-giudecca-channel']) {
+      const waterways = ['medieval-grand-canal', 'medieval-giudecca-channel']
+      if (era === 'c1200') waterways.push('medieval-cannaregio-channel')
+      for (const id of waterways) {
         const { properties } = sites.find(feature => feature.properties.id === id)
         assert.ok(passes(layer('early-site'), properties, 3), id)
         assert.equal(paint(layer('early-site'), 'fill-color', properties), color, id)

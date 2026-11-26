@@ -37,7 +37,7 @@ const sources = {
   rivers: citation('D’Alpaos · Evolution of the Venetian lagoon', 'D’Alpaos · Evoluzione della laguna di Venezia', 'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf'),
   dorigo: citation('Dorigo · Medieval buildings and documentary evidence', 'Dorigo · Edifici medievali e fonti documentarie', 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/'),
   paolino: citation('Biblioteca Marciana · Fra Paolino’s plan, fol. 7r', 'Biblioteca Marciana · Pianta di fra Paolino, c. 7r', 'https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.243.14917&mode=all&teca=marciana'),
-  citta: citation('Schulz · The early topography of Venice', 'Schulz · La topografia delle origini di Venezia', 'https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf'),
+  citta: citation('Schulz · The Origins of Venice: Urbanism on the Upper Adriatic Coast, p. 15', 'Schulz · Le origini di Venezia: l’urbanistica sulla costa dell’Alto Adriatico, p. 15', 'https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf#page=9'),
 }
 
 const noPicture = bi('Reconstructed from archaeology. No picture survives.', 'Ricostruzione basata sull’archeologia. Non si conserva alcuna veduta.')
@@ -297,6 +297,13 @@ const santaCroce1346Gaps = [
     'L’area delle contrade è semitrasparente e lascia visibile la palude ricostruita nello scenario di livello alto. I due esempi abitativi occidentali compaiono negli scenari di livello basso e di riferimento. I cinque volumi sono indicativi, con un esempio di manto in coppi e quattro sommità schematiche. Il margine occidentale dell’abitato e i percorsi dei rii richiedono ancora riscontri locali.'),
 ]
 
+const cannaregio1200Notes = [
+  bi('The inferred Cannaregio Canal junction is drawn open near San Geremia. The exact banks and the northwest continuation toward the lagoon remain uncertain. Two fixed overlays indicate wetland localities. Four neutral volumes indicate settlement at district scale. Santi Apostoli is the only place pin in this row. Its 1201 restoration is reported and awaits verification in the original deed or a critical edition.',
+    'La confluenza ipotizzata del canale di Cannaregio è rappresentata aperta presso San Geremia. Restano incerte le sponde precise e la prosecuzione verso la laguna a nord-ovest. Due aree fisse indicano zone umide. Quattro volumi neutri indicano l’abitato a scala di sestiere. Santi Apostoli è l’unico segnaposto di questa sezione. Il restauro del 1201 è riportato da una fonte secondaria e attende verifica nell’atto originale o in un’edizione critica.'),
+  bi('For this Cannaregio reading, position C refers to regional orientation in both c1200-rivoalto-north cells and all seven c1200-rivoalto-flats cells. Their local extent, elevations, surface appearance and c. 1200 dates are uncertain (grade D). The northern cells stay classified as land. The flats show model sensitivity from land to marsh. The Grand Canal cell gives the broad route and inferred presence (C) with schematic banks and bed (D). No local c. 1200 surface, water or bed observation tied to ZMPS is available.',
+    'Per questa lettura di Cannaregio il grado C della posizione riguarda l’orientamento regionale nelle due unità c1200-rivoalto-north e in tutte e sette le unità c1200-rivoalto-flats. Estensione locale, quote, aspetto e datazione al 1200 circa restano incerti (grado D). Le unità settentrionali restano classificate come emerse. Le piane passano da emerse a barena per effetto della sensibilità del modello. L’unità del Canal Grande indica il corso generale e la presenza ipotizzata (C), con sponde e fondo schematici (D). Manca un dato locale intorno al 1200 su suolo, acqua o fondo riferito allo ZMPS.'),
+]
+
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
@@ -309,5 +316,6 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations,
       ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : [])])],
     ...(eraId === '421' && areaId === north ? { releaseNotes: north421ReleaseNotes } : {}),
+    ...(eraId === 'c1200' && areaId === 'cannaregio' ? { releaseNotes: cannaregio1200Notes } : {}),
     ...areaReview(areaId, eraId, undefined, true),
   })))

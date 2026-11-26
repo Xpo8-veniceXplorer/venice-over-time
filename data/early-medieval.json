@@ -70,6 +70,36 @@
       "url": "https://www.conoscerevenezia.it/?p=120369",
       "rights": "Citation only. Text and images retain their original rights."
     },
+    "med-paolino-marciana": {
+      "title": "Biblioteca Nazionale Marciana, Fra Paolino, Marc. Lat. Z. 399 (=1610), fol. 7r",
+      "url": "https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.243.14917&mode=all&teca=marciana",
+      "rights": "Manuscript catalogue and viewer. Citation only."
+    },
+    "med-temanza-cannaregio": {
+      "title": "Tommaso Temanza, Antica pianta dell’inclita città di Venezia (1781), pp. 78–79",
+      "url": "https://archive.org/details/anticapiantadell00tema/page/78/mode/2up",
+      "rights": "Public-domain printed study. Citation only."
+    },
+    "med-niero-cannaregio": {
+      "title": "Marina Niero, Edilizia minore a Venezia (2015), pp. 175–180, especially p. 179 n. 376",
+      "url": "https://iris.unive.it/bitstream/10579/5624/1/Def.%20EDILIZIAMINOREAVENEZIAXIIIXIVSECOLOMARINANIERO.pdf#page=179",
+      "rights": "Repository access. Citation and paraphrased deed facts only."
+    },
+    "med-cecchetti-san-marziale": {
+      "title": "Bartolomeo Cecchetti, Archivio veneto 27, p. 15 n. 12 (1335 grant)",
+      "url": "https://archive.org/details/ArchivioVeneto27/page/15/mode/2up",
+      "rights": "Public-domain printed study. Citation only."
+    },
+    "med-san-geremia": {
+      "title": "Santuario di Lucia, Il Santuario (San Geremia)",
+      "url": "https://www.santuariodilucia.it/project/il-santuario/",
+      "rights": "Citation only. Text and images retain their original rights."
+    },
+    "med-tassini-apostoli": {
+      "title": "Giuseppe Tassini, Curiosità veneziane (1872), “Apostoli (SS.)”, pp. 42–43",
+      "url": "https://archive.org/details/bub_gb_pXcnz0In69IC/page/42/mode/2up",
+      "rights": "Public-domain printed study. Citation only."
+    },
     "med-guglie": {
       "title": "Giuseppe Tassini, Curiosità veneziane (1872), “Cannaregio”, p. 139",
       "url": "https://archive.org/details/bub_gb_pXcnz0In69IC/page/139/mode/1up",
@@ -244,6 +274,9 @@
       }
     }
   },
+  "c1200SiteGeometry": {
+    "medieval-cannaregio-channel": {"type": "Polygon", "coordinates": [[[12.325698, 45.443639], [12.324161, 45.444479], [12.32235, 45.445083], [12.32055, 45.445693], [12.32045, 45.445547], [12.32225, 45.444937], [12.324039, 45.444341], [12.325502, 45.443541], [12.325794, 45.442947], [12.32634, 45.442235], [12.32656, 45.44228], [12.326006, 45.443013], [12.325698, 45.443639]]]}
+  },
   "c1200SiteEvidence": {
     "medieval-murano-donato-ground": {
       "note": {
@@ -259,11 +292,24 @@
       },
       "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "D", "appearance": "D", "date": "C"}
     },
+    "medieval-cannaregio-channel": {
+      "label": {"en": "Cannaregio Canal (Canaleclo)", "it": "Canale di Cannaregio (Canaleclo)"},
+      "note": {"en": "Dorigo uses Canaleclo for Cannaregio and its waterfront. Temanza’s 1781 reading of Fra Paolino’s fourteenth-century plan places the outlet into the Grand Canal near San Geremia. The open junction represents that inferred connection around 1200. The bends, banks, width, bed and first recorded use of the name for the waterway are uncertain. The northwest approach to the lagoon and its outlet around 1200 are unmodeled. Tassini’s later route via San Giobbe gives geographic orientation.", "it": "Dorigo usa Canaleclo per Cannaregio e le sue rive. Nella lettura del 1781 della pianta trecentesca di fra Paolino, Temanza colloca lo sbocco nel Canal Grande presso San Geremia. La confluenza aperta rappresenta il collegamento ipotizzato intorno al 1200. Restano incerti anse, sponde, larghezza, fondo e prima attestazione del nome per il corso d’acqua. Il tratto verso la laguna a nord-ovest e il suo sbocco intorno al 1200 restano fuori dal modello. Il percorso più tardo per San Giobbe descritto da Tassini offre un riferimento geografico."},
+      "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
+      "sourceIds": ["med-dorigo", "med-paolino", "med-paolino-marciana", "med-temanza-cannaregio", "med-guglie", "med-modern-map"]
+    },
+    "medieval-cannaregio-north-marsh": {
+      "label": {"en": "Northern Cannaregio wetland transition", "it": "Fascia di transizione umida di Cannaregio settentrionale"},
+      "note": {"en": "Dorigo’s reading of Fra Paolino’s later plan and Niero’s study suggest a patchy northern transition from settled banks to wet ground. This fixed schematic overlay shows the vicinity in all three scenarios over terrain that the regional model classifies as land. The local boundaries, elevation, vegetation and extent around 1200 remain uncertain.", "it": "La lettura di Dorigo della pianta più tarda di fra Paolino e lo studio di Niero suggeriscono a nord una transizione discontinua dalle rive abitate ai terreni umidi. Quest’area schematica e fissa indica la zona nei tre scenari, sopra un terreno che il modello regionale classifica come emerso. Restano incerti limiti locali, quota, vegetazione ed estensione intorno al 1200."},
+      "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "D"},
+      "sourceIds": ["med-dorigo", "med-paolino", "med-niero-cannaregio", "med-modern-map"]
+    },
     "medieval-rialto-west-bank": {
       "note": {"en": "The market and the approach from San Silvestro put this ground on Rialto’s west bank. Footprint grade C applies to the approximate ground patch. The modern location, Paolino and de’ Barbari leave the c. 1200 bank edge, height, quay construction and surface finish unresolved.", "it": "Il mercato e l’accesso da San Silvestro collocano quest’area sulla riva occidentale di Rialto. Il grado C dell’impronta riguarda l’area di terreno approssimativa. Il riferimento moderno, Paolino e de’ Barbari lasciano incerti il margine della riva, la quota, la struttura della banchina e la finitura del suolo nel 1200 circa."}
     },
     "medieval-grand-canal": {
-      "note": {"en": "The principal bends link the two Rialto banks, the Cannaregio mouth and the south entrance. The ribbon shows connectivity and an illustrative width. The c. 1200 bank edges, channel bed, crossing clearance and bank construction remain unresolved.", "it": "Le anse principali collegano le due rive di Rialto, lo sbocco di Cannaregio e l’imbocco meridionale. La fascia rappresenta la continuità del corso con una larghezza indicativa. Restano incerti i margini, il fondo del canale, la luce libera sotto il ponte e la struttura delle rive nel 1200 circa."}
+      "note": {"en": "The principal bends link the two Rialto banks, the Cannaregio mouth and the south entrance. The ribbon shows connectivity and an illustrative width. The c. 1200 bank edges, channel bed, crossing clearance, bank construction and surface finish remain unresolved. Footprint C applies to the broad route.", "it": "Le anse principali collegano le due rive di Rialto, lo sbocco di Cannaregio e l’imbocco meridionale. La fascia rappresenta la continuità del corso con una larghezza indicativa. Restano incerti i margini, il fondo del canale, la luce libera sotto il ponte, la struttura e le finiture delle rive nel 1200 circa. Il grado C dell’impronta riguarda il corso generale."},
+      "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
     },
     "medieval-rialto-market-open": {
       "note": {"en": "The market grew around San Giacomo and the old ruga. The 1051 deed and 1097 donation cited by Dorigo (notes 55–56) attest stalls and trading activity. The polygon suggests space between the stalls. Its perimeter, paving and stall layout remain unresolved.", "it": "Il mercato crebbe attorno a San Giacomo e alla ruga vecchia. L’atto del 1051 e la donazione del 1097 citati da Dorigo (note 55–56) attestano botteghe e attività di scambio. Il poligono suggerisce uno spazio fra le botteghe. Perimetro, pavimentazione e disposizione delle botteghe restano incerti."}
@@ -591,9 +637,9 @@
         "kind": "marsh",
         "height": 0,
         "label": {"en": "Misericordia wet ground", "it": "Bassure della Misericordia"},
-        "note": {"en": "Low ground beside the later Misericordia fill. The extent is an approximation.", "it": "Bassure presso il successivo interramento della Misericordia. L’estensione è indicativa."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-paolino", "med-misericordia", "med-modern-map"],
+        "note": {"en": "Niero cites an August 1236 deed that places property along the Rio di San Marziale with a marsh on the opposite side. Cecchetti cites a 1335 grant near San Marziale preserving a rio eight passi wide. Those records locate wet ground and waterways in the vicinity. The reach named in the 1335 grant still needs to be identified. Exact outlines and the extent around 1200 remain uncertain. This schematic overlay stays fixed in all three scenarios over terrain classified as land in the regional model.", "it": "Niero cita un atto dell’agosto 1236 che colloca una proprietà lungo il rio di San Marziale con una palude sul lato opposto. Cecchetti cita una concessione del 1335 presso San Marziale che prescrive di conservare un rio largo otto passi. Gli atti collocano terreni umidi e rii in questa zona. Resta da identificare il tratto citato nella concessione del 1335. Limiti ed estensione intorno al 1200 restano incerti. L’area schematica rimane fissa nei tre scenari, sopra un terreno classificato come emerso nel modello regionale."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "D"},
+        "sourceIds": ["med-niero-cannaregio", "med-cecchetti-san-marziale", "med-misericordia", "med-modern-map"],
         "site": "medieval-cannaregio"
       }
     },
@@ -1643,12 +1689,11 @@
         "eras": ["c1200"],
         "kind": "block",
         "height": 4,
-        "label": {"en": "Cannaregio canal-side blocks", "it": "Isolati lungo il canale di Cannaregio"},
-        "note": {"en": "Groups gather around San Geremia and the Santi Apostoli approaches, with open ground behind them. Low, dispersed timber and mixed construction is represented by short volumes.", "it": "Gruppi di case si addensano presso San Geremia e gli accessi ai Santi Apostoli, con spazi aperti alle spalle. Volumi brevi e bassi rappresentano l’edilizia sparsa in legno e mista."},
-        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-niero", "med-modern-map"],
-        "site": "medieval-cannaregio",
-        "material": "timber"
+        "label": {"en": "Cannaregio settlement localities", "it": "Nuclei di insediamento a Cannaregio"},
+        "note": {"en": "The four neutral volumes indicate the broad settlement localities at Santi Apostoli and San Geremia, the Grand Canal reach west of San Marcuola, and the inland transition toward San Marziale. The exact placements, number of houses, building dates, outlines and 4 m render height are schematic or unknown. The flat caps close the volumes. Wall fabric, finish, colour, openings and roof forms or coverings are unknown. The model keeps these indications visible at all three water levels.", "it": "I quattro volumi neutri indicano in modo approssimativo i nuclei dei Santi Apostoli e di San Geremia, il tratto del Canal Grande a ovest di San Marcuola e la transizione interna verso San Marziale. Posizioni puntuali, numero delle case, date di costruzione, sagome e altezza grafica di 4 m sono schematici o ignoti. Le sommità piane chiudono i volumi. Materiali murari, finiture, tinte, aperture, forme dei tetti e manti sono ignoti. Il modello mantiene visibili questi riferimenti in tutti e tre gli scenari idrici."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "D"},
+        "sourceIds": ["med-dorigo", "med-niero-cannaregio", "med-san-geremia", "med-tassini-apostoli", "med-modern-map"],
+        "site": "medieval-cannaregio"
       }
     },
     {

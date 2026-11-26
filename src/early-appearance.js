@@ -6,7 +6,6 @@ const ordinaryRoofs = {
     'medieval-san-polo-early': { part: 3, material: 'shingle' },
     'medieval-san-marco-mercatoria-early': { part: 0, material: 'shingle' },
     'medieval-santa-croce-early': { part: 1, material: 'shingle' },
-    'medieval-cannaregio-early': { part: 0, material: 'straw-thatch' },
     'medieval-castello-early': { part: 1, material: 'shingle' },
     'medieval-dorsoduro-early': { part: 0, material: 'clay-roof-tile', marshAtHigh: true },
     'medieval-giudecca-early': { part: 1, material: 'shingle' },

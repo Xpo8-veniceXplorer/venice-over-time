@@ -113,10 +113,14 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
         assert.ok(card.includes(`data-review-feature="${siteId}"`))
         assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-2.3, -0.15][index]) + ' m ZMPS'))
       }
-      for (const [zone, count] of [['flats', 7], ['south', 2]]) {
+      for (const [zone, count] of [['flats', 7], ['north', 2], ['south', 2]]) {
         for (let part = 1; part <= count; part++) {
           const id = `c1200-rivoalto-${zone}-${part}`
-          assert.ok(landscape(id, water).includes(`class="record-id">${id}</p>`))
+          const card = landscape(id, water)
+          if (zone !== 'south') {
+            assert.match(card, locale === 'en' ? /grade C.*c\. 1200 edition.*local date.*grade D/ : /grado C.*1200 circa.*data locale.*grado D/)
+          }
+          assert.ok(card.includes(`class="record-id">${id}</p>`))
         }
       }
     }
