@@ -57,8 +57,8 @@ export const salute1913DrumEvidence = {
   grade: 'B',
   sourceIds: [saluteDrumGuide, saluteDrumPhoto],
   note: bi(
-    'Baedeker (1913, p. 408) counts sixteen round-headed windows in the principal drum. The c. 1890–1900 photochrom shows the visible openings in pairs between buttresses. The model repeats the arrangement around the drum with schematic opening dimensions and recess depth. Glazing, mouldings and details on hidden faces remain unverified.',
-    'Baedeker (1913, p. 408) conta sedici finestre a tutto sesto nel tamburo principale. Il fotocromo del 1890–1900 circa mostra le aperture visibili a coppie tra i contrafforti. Il modello ripete la disposizione lungo il tamburo con dimensioni delle aperture e profondità degli imbotti schematiche. Restano da verificare le vetrate, le modanature e i dettagli dei lati nascosti.'),
+    'Baedeker (1913, p. 408) counts sixteen round-headed windows in the principal drum. The c. 1890–1900 photochrom shows the visible openings in pairs between buttresses. The model extends that pairing to faces outside the photo, using schematic opening dimensions and recess depth. Glazing, mouldings, the type and finish of the stone, and details on the unphotographed faces remain unverified.',
+    'Baedeker (1913, p. 408) conta sedici finestre a tutto sesto nel tamburo principale. Il fotocromo del 1890–1900 circa mostra le aperture visibili a coppie tra i contrafforti. Il modello estende la disposizione a coppie ai lati che non compaiono nella foto, con dimensioni delle aperture e profondità degli imbotti schematiche. Restano da verificare le vetrate, le modanature, il tipo e la finitura della pietra e i dettagli dei lati non fotografati.'),
 }
 
 art('rialto-canaletto', 'The Grand Canal from the Palazzo Dolfin-Manin to the Rialto Bridge', 'Wallace Collection', 'P511',
