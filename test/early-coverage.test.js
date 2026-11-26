@@ -95,6 +95,7 @@ test('coverage adds local report URLs to any review stage and preserves other ci
 
 const fixedPacketCounts = {
   'giudecca': [371, 30, 11],
+  'san-marco': [808, 41, 13],
   'santa-croce': [616, 31, 14],
   'san-polo': [317, 30, 10],
 }
@@ -112,6 +113,11 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       assert.equal(eraId, '1913')
       const url = new URL(link.recordHref, origin + prefix + path)
       assert.equal(url.pathname, prefix + link.record)
+      if (areaId === 'san-marco') {
+        const { review } = inventory.rows.find(row => row.areaId === areaId && row.eraId === eraId)
+        assert.equal(review.research.status, 'corrections-required')
+        assert.equal(new URL(review.research.recordHref, origin + prefix + path).pathname, url.pathname)
+      }
       if (audits.has(areaId)) continue
       const audit = await json(url)
       const draw = draws.packets.find(packet => packet.area === areaId && packet.eraId === eraId)
@@ -141,6 +147,26 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
         assert.ok(Object.values(row.grades).every(grade => /^[ABCDN]$/.test(grade)))
         assert.ok(row.note.en && row.note.it && row.note.en !== row.note.it)
         assert.ok(row.sourceIds.length && row.sourceIds.every(id => audit.sources[id]?.url))
+      }
+      if (areaId === 'san-marco') {
+        assert.equal(audit.ordinary[28].id, 'osm-19269730-b85da4625c20c8c0')
+        assert.equal(audit.ordinary[36].grades.appearance, 'D')
+        assert.deepEqual(audit.postMergeBindingChecks.map(({ id, status, releasedCommit }) =>
+          [id, status, releasedCommit]), [
+          ['grassi-teatrino', 'released', 'e588d3c75ce9c5d9ffb5e6775644c1d7086dc730'],
+          ['campanile-west-belfry', 'released', '3896b595b8e1942e84ff3795e2b57a4af711b11e'],
+          ['san-giorgio-crossing', 'released', '2693d77a658e2b7e75b99b616526bc38484d01f7'],
+          ['san-giorgio-skyline', 'pending', undefined],
+        ])
+        const [grassi, campanile, crossing] = audit.postMergeBindingChecks
+        assert.ok(audit.sources['grassi-released-scene'].url.includes(grassi.releasedCommit))
+        assert.ok(audit.sources['campanile-released-scene'].url.includes(campanile.releasedCommit))
+        assert.match(crossing.pullRequest, /\/185$/)
+        assert.ok(audit.sources['san-giorgio-released-crossing'].url.includes(crossing.releasedCommit))
+        for (const { featureIds, checks } of audit.postMergeBindingChecks) {
+          assert.ok(featureIds.length && featureIds.every(id => all.some(row => row.id === id)))
+          assert.ok(checks.length && checks.every(check => check.en && check.it && check.en !== check.it))
+        }
       }
       const grades = {}
       for (const row of fixed) {
@@ -299,6 +325,7 @@ async function checkDownloads(origin, prefix) {
       }
       assert.equal(panel.match(/data-historical-note/g)?.length, 4)
       const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
+      const sampleChooser = panel1913.match(/<details id="sample-chooser">.*?<\/details>/s)?.[0]
       const cannaregio1913 = panel1913.match(/<section><h4>Cannaregio<\/h4>.*?<\/section>/s)?.[0]
       const downloadLabel = locale === 'it' ? 'Scarica la verifica a campione fisso' : 'Download the fixed-area audit'
       const download1913 = cannaregio1913?.match(/href="([^"]+\/cannaregio-1913\.json)" download>/)?.[1]
@@ -379,6 +406,10 @@ async function checkDownloads(origin, prefix) {
         const label = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
         assert.ok(district?.includes(`href="${path}" download>${label}</a>`))
         assert.ok(district.includes(h(note[locale])))
+        if (area === 'san-marco') {
+          assert.ok(sampleChooser?.includes(`href="${path}" download>${label} · ${name}</a>`))
+          assert.ok(!reviewPanel(editionsById.get('1846'), places[0], places, '', locale).includes(path))
+        }
       }
       for (const eraId of ['1846', '1913', 'today']) {
         assert.doesNotMatch(reviewPanel(editionsById.get(eraId), places[0], places, '', locale), /data-historical-note/)

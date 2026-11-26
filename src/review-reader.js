@@ -1175,6 +1175,11 @@ export function reviewPanel(era, place, places, inspection, locale) {
   const ordinaryDownloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const choice = (value, label) => `<option value="${h(value)}"${inspection === value ? ' selected' : ''}>${h(label)}</option>`
   const rows = coverageRows.filter(row => row.eraId === era.id)
+  const fixedPacketLabel = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
+  const sanMarco = rows.find(row => row.areaId === 'san-marco')
+  const sanMarcoDownload = sanMarco?.fixedPacketAudit
+    ? ` · <a href="${h(releasePath(sanMarco.fixedPacketAudit.record))}" download>${h(fixedPacketLabel + ' · ' + sanMarco.area)}</a>`
+    : ''
   const alaId = era.id === 'c1886' ? alaNapoleonica1886Id : era.id === '1913' ? alaNapoleonicaId : undefined
   const ordinaryDownloads = ordinaryReviewAreas(era.id).map(area => {
     const name = rows.find(row => row.areaId === area)?.area ?? area
@@ -1211,7 +1216,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
         <div class="model-actions"><button class="notes" data-district="${h(row.areaId)}" data-approach="overview">${h(t.overview)}</button>
           <button class="notes" data-district="${h(row.areaId)}" data-approach="boundary">${h(t.boundaryView)}</button></div>
         ${row.fixedPacketAudit ? `<p>${h(row.fixedPacketAudit.note[locale])}</p>
-          <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>` : ''}
+          <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${h(fixedPacketLabel)}</a></p>` : ''}
         ${row.areaId === dorsoduroTodayAudit.area && era.id === dorsoduroTodayAudit.edition
           ? `<p>${dorsoduroTodayDownload(locale)}</p>` : ''}
         ${areaReviewNotes(row.review, locale)}
@@ -1224,7 +1229,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <li><a href="https://archive.org/details/gri_venetiacitta00sans/page/n281/mode/1up" target="_blank" rel="noopener">Francesco Sansovino · Venetia città nobilissima et singolare (1581), IX, f. 143v</a></li>` : ''}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`
     }).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${sanMarcoDownload}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {
