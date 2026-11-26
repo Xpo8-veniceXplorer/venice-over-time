@@ -17,6 +17,7 @@ import { appearanceFor as periodAppearance, periodMaterials } from '../src/perio
 import { featureCard, traceCard } from '../src/review-reader.js'
 import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
 import { rialtoTodayFrontage } from '../src/rialto-today-frontage.js'
+import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
 import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
 
 globalThis.location ??= new URL('https://example.com')
@@ -435,6 +436,100 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
     for (const { properties } of today) {
       assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
     }
+  }
+})
+
+test('Today draws and picks the four photographed levels on the exact Ramo Quinto east edge at close zoom', () => {
+  const house = ramoQuintoTodayFrontage
+  const tile = { x: 35009, y: 23463, z: 16 }
+  const features = buildingTile(tile)
+  const wall = featureFor(features, house.wallId, 7)
+  assert.equal(wall, features[121])
+  const coordinates = ([x, y]) => new MercatorCoordinate(x / extent, y / extent).toLngLat().toArray()
+  assert.deepEqual(wall.geometry.coordinates[0].slice(2, 4), [coordinates(house.start), coordinates(house.end)])
+  assert.deepEqual(features[120].geometry, wall.geometry)
+  assert.equal(features[120].properties.appearance_grade, 'D')
+
+  const scene = new Scene()
+  const map = mapWith(features, 16)
+  map.bounds = new LngLatBounds([12.3123, 45.4318], [12.3140, 45.4328])
+  const release = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.equal(scene.getObjectByName(house.id), undefined)
+  map.zoom = 17
+  map.emit('zoom')
+  const face = scene.getObjectByName(house.id)
+  assert.ok(face)
+  assert.ok(face.material.opacity > 0 && face.material.opacity < 1)
+  map.zoom = 18
+  map.emit('zoom')
+  assert.equal(face.material.opacity, 1)
+
+  const local = ([x, y]) => new Vector3((x / extent - origin.x) / scale, (origin.y - y / extent) / scale, 0)
+  const start = local(house.start)
+  const end = local(house.end)
+  const along = end.clone().sub(start)
+  const outward = new Vector3(-along.y, along.x, 0).normalize()
+  const spans = scene.children.filter(mesh => mesh.geometry.userData.domesticFacades).flatMap(mesh => wallLayouts(mesh.geometry))
+  assert.ok(spans.length)
+  assert.ok(!spans.some(({ start: a, end: b }) =>
+    start.distanceTo(new Vector3(...a)) < .001 && end.distanceTo(new Vector3(...b)) < .001))
+
+  function pick(u, v, side = 1) {
+    const from = start.clone().addScaledVector(along, u).addScaledVector(outward, side * 2)
+    from.z = house.height * v
+    return new Raycaster(from, outward.clone().multiplyScalar(-side)).intersectObject(face)[0]
+  }
+  const swatch = (hit) => new Color().fromBufferAttribute(face.geometry.attributes.color, hit.face.a).getHexString()
+  for (const height of [.20, .44, .67, .87]) {
+    const hit = pick(.205, height)
+    assert.equal(hit.object.userData.facadeId, house.id)
+    assert.equal(swatch(hit), '282722')
+    assert.equal(swatch(pick(.238, height)), '39433e')
+  }
+  assert.equal(swatch(pick(.205, .369)), 'd7c9ac')
+  assert.equal(swatch(pick(.5, .55)), 'af604a')
+  for (const [u, v, side] of [[.5, 1.01, 1], [.5, -.01, 1], [-.01, .5, 1], [1.01, .5, 1], [.5, .5, -1]]) {
+    assert.equal(pick(u, v, side), undefined)
+  }
+  map.zoom = 16
+  map.emit('zoom')
+  assert.equal(scene.getObjectByName(house.id), undefined)
+  release()
+
+  map.zoom = 18
+  const roof = featureFor(features, house.wallId, 7, 'roof')
+  const riosa = featureFor(features, 'osm-20804300-16cd6fba9e7834f1', 7)
+  const differentRing = { ...riosa, properties: wall.properties }
+  for (const [edition, controls] of [['1997', features], ['today', [roof, riosa, differentRing, features[120]]]]) {
+    map.features = controls
+    const release = attachOrdinaryFacades(map, scene, edition, origin, scale, periodAppearance)
+    assert.equal(scene.getObjectByName(house.id), undefined)
+    release()
+  }
+})
+
+test('Ramo Quinto Today links the photo in both languages only for a pick on wall 121’s east face', () => {
+  const { id, wallId } = ramoQuintoTodayFrontage
+  const tile = buildingTile({ x: 35009, y: 23463, z: 16 })
+  const wall = featureFor(tile, wallId, 7).properties
+  const roof = featureFor(tile, wallId, 7, 'roof').properties
+  const riosa = featureFor(tile, 'osm-20804300-16cd6fba9e7834f1', 7).properties
+  const marker = /data-ramo-quinto-today-frontage/
+  for (const [locale, phrases] of [
+    ['en', ['B · Depicted', 'C · Inferred', 'D · Unresolved', '18 December 2017', 'four levels', '22.19 m', 'Continuity after the photograph', 'pigments']],
+    ['it', ['B · Raffigurato', 'C · Inferito', 'D · Da verificare', '18 dicembre 2017', 'quattro livelli', '22,19 m', 'continuità dell’aspetto', 'pigmenti']],
+  ]) {
+    const render = (edition, properties) => featureCard(edition, 'ordinary-building', locale, properties)
+    const selected = render('today', { ...wall, facade_id: id }).match(/<details data-ramo-quinto-today-frontage>[\s\S]*?<\/details>/)?.[0]
+    assert.ok(selected)
+    for (const phrase of [...phrases, '10:06:26', 'DSC_5898.JPG', 'Alfonso Bussolin', 'CC BY-NC-SA 4.0',
+      '138843252 v4', '16/35009/23463', '(2384, 920)', '(2392, 1132)']) assert.ok(selected.includes(phrase), phrase)
+
+    assert.doesNotMatch(render('today', wall), marker)
+    for (const control of [roof, riosa, tile[120].properties, { ...wall, first: 6 }, { ...wall, last: 8 }]) {
+      assert.doesNotMatch(render('today', { ...control, facade_id: id }), marker)
+    }
+    assert.doesNotMatch(render('1997', { ...tile[120].properties, facade_id: id }), marker)
   }
 })
 

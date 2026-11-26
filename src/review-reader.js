@@ -25,6 +25,7 @@ import { alaNapoleonicaId } from './ala-napoleonica-1913.js'
 import { alaNapoleonica1886Id } from './ala-napoleonica-c1886.js'
 import { rightBankAutochrome, rightBankComparison, rightBankFrontageFor } from './rialto-right-bank-1913.js'
 import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodaySources } from './rialto-today-frontage.js'
+import { isRamoQuintoTodayWall, ramoQuintoTodayFrontage } from './ramo-quinto-today-frontage.js'
 import { bovolo } from './bovolo.js'
 import { paradisoHouse, paradisoLink, paradisoSources } from './paradiso-house.js'
 import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facades.js'
@@ -277,6 +278,27 @@ function ramoQuintoFrontageSection(locale) {
   return `<details data-ramo-quinto-frontage-evidence><summary>${h(title)}</summary>
     <p><strong>B · ${h(words[locale].grades[1])}</strong> · ${h(observation)}</p>
     <p>${h(limit)}</p><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
+}
+
+function ramoQuintoTodaySection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Ramo Quinto · prospetto est' : 'Ramo Quinto · east elevation'
+  const observed = it
+    ? 'Nella foto DSC_5898 di Alfonso Bussolin del 18 dicembre 2017 alle 10:06:26 si vedono quattro livelli di aperture rettangolari con imposte scure, cornici chiare e una superficie muraria apparentemente rossastra. Il nizioleto del Ramo Quinto e il breve risvolto a nord identificano il prospetto est.'
+    : 'Alfonso Bussolin’s DSC_5898, taken on 18 December 2017 at 10:06:26, shows four levels of rectangular openings with dark shutters, pale trim and an apparently reddish wall surface. The Ramo Quinto street plaque and the short north return identify the east elevation.'
+  const fit = it
+    ? 'Il modello riprende le proporzioni relative sul solo lato est di 22,19 m, da (2384, 920) a (2392, 1132) nella tessera 16/35009/23463, parete 121. La sagoma corrisponde all’elemento OpenStreetMap 138843252 v4. L’altezza di 15 m deriva dall’estrusione schematica dell’atlante e le tinte sono indicative.'
+    : 'The model follows relative proportions on the 22.19 m east edge alone, from (2384, 920) to (2392, 1132) in tile 16/35009/23463, wall 121. The footprint matches OpenStreetMap way 138843252 v4. The 15 m atlas extrusion is schematic and the tones are illustrative.'
+  const limits = it
+    ? 'Restano da verificare la continuità dell’aspetto dopo lo scatto, le altezze reali, i materiali, i pigmenti e i colori esatti. Il modello si limita al prospetto est visibile.'
+    : 'Continuity after the photograph, measured heights, materials, pigments and exact colours remain unknown. The model is limited to the visible east elevation.'
+  const grades = words[locale].grades
+  return `<details data-ramo-quinto-today-frontage><summary>${h(title)}</summary>
+    <dl class="attribute-grades">
+      <div><dt>${it ? 'Prospetto fotografato' : 'Photographed elevation'}</dt><dd><strong>B · ${h(grades[1])}</strong> · ${h(observed)}</dd></div>
+      <div><dt>${it ? 'Corrispondenza e resa' : 'Placement and rendering'}</dt><dd><strong>C · ${h(grades[2])}</strong> · ${h(fit)}</dd></div>
+      <div><dt>${it ? 'Limiti del riscontro' : 'Evidence limits'}</dt><dd><strong>${it ? 'D · Da verificare' : 'D · Unresolved'}</strong> · ${h(limits)}</dd></div>
+    </dl><ul>${sourceLink(ramoQuintoPhoto, locale)}</ul></details>`
 }
 
 const formentiSouthEdition = evidenceEditionIds.indexOf('1997')
@@ -1037,6 +1059,8 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ? sanSimeonWalls.get(properties.building_id) : undefined
   if (featureId === 'ordinary-building' && properties.facade_id === rialtoTodayFrontage.id && isRialtoTodayWall(eraId, properties)) {
     appearance = rialtoTodayFrontageSection(locale)
+  } else if (featureId === 'ordinary-building' && properties.facade_id === ramoQuintoTodayFrontage.id && isRamoQuintoTodayWall(eraId, properties)) {
+    appearance = ramoQuintoTodaySection(locale)
   } else if (sanSimeon) {
     const grades = { B: t.grades[1], C: t.grades[2], D: locale === 'it' ? 'Da verificare' : 'Unresolved' }
     appearance = `<details data-san-simeon-1913-evidence><summary>${locale === 'it' ? 'Autocromie dell’ottobre 1912' : 'October 1912 autochromes'}</summary>

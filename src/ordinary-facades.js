@@ -9,6 +9,7 @@ import { fraternaFrontage, fraternaFrontageMesh, isFraternaWall } from './frater
 import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giudecca-domestic-facades.js'
 import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
 import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodayMesh } from './rialto-today-frontage.js'
+import { isRamoQuintoTodayWall, ramoQuintoTodayFrontage, ramoQuintoTodayMesh } from './ramo-quinto-today-frontage.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
 import { campo1501Frontage, campo1501Mesh } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
@@ -188,9 +189,9 @@ function* exposedEdges({ feature: { tile }, rings: [ring], minX, minY, maxX, max
  * @param {GridBounds} bounds
  * @param {Batch} batch
  * @param {boolean} hasCalleOrbi
- * @param {boolean} hasRialtoToday
+ * @param {{wallId: string, start: Point, end: Point}[]} replacedFrontages
  */
-function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi, hasRialtoToday) {
+function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds, batch, hasCalleOrbi, replacedFrontages) {
   const positions = []
   const colours = []
   const coordinates = []
@@ -266,9 +267,9 @@ function wallGeometry(tiles, eraId, period, origin, scale, appearanceFor, bounds
     // Choose a single entrance only when the uncut footprint and the
     // surroundings of all its edges can be compared.
     const complete = ring.every(point => !isClipVertex(point, feature.tile, apron / metresPerUnit))
+    const replacement = replacedFrontages.find(({ wallId }) => id === wallId)
     for (const edge of exposedEdges(footprint, neighbours, metresPerUnit, record?.narrowLaneEdge)) {
-      if (hasRialtoToday && id === rialtoTodayFrontage.wallId &&
-          sameGridPoint(edge.start, rialtoTodayFrontage.start) && sameGridPoint(edge.end, rialtoTodayFrontage.end)) continue
+      if (replacement && sameGridPoint(edge.start, replacement.start) && sameGridPoint(edge.end, replacement.end)) continue
       if (panels && (edge.start[0] !== fregnanCourtyardStart[0] || edge.start[1] !== fregnanCourtyardStart[1] ||
           edge.end[0] !== fregnanCourtyardEnd[0] || edge.end[1] !== fregnanCourtyardEnd[1])) continue
       if (canalHouse && (edge.start[0] !== canalHouseStart[0] || edge.start[1] !== canalHouseStart[1] ||
@@ -601,12 +602,14 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   let santElena
   /** @type {ReturnType<typeof rialtoTodayMesh> | undefined} */
   let rialtoToday
+  /** @type {ReturnType<typeof ramoQuintoTodayMesh> | undefined} */
+  let ramoQuintoToday
 
   /** @type {ReturnType<typeof campo1501Mesh> | undefined} */
   let campo1501
 
   function clear() {
-    for (const frontage of [orbi, castello5136?.relief, castello5136?.pickBand, fraterna, mendicanti, santElena, rialtoToday, campo1501]) {
+    for (const frontage of [orbi, castello5136?.relief, castello5136?.pickBand, fraterna, mendicanti, santElena, rialtoToday, campo1501, ramoQuintoToday]) {
       if (!frontage) continue
       scene.remove(frontage)
       frontage.geometry.dispose()
@@ -619,6 +622,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     santElena = undefined
     rialtoToday = undefined
     campo1501 = undefined
+    ramoQuintoToday = undefined
     for (const batch of batches) {
       if (!batch.mesh) continue
       scene.remove(batch.mesh)
@@ -716,6 +720,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
         scene.add(campo1501)
       }
     }
+    const replacedFrontages = []
     if (eraId === rialtoTodayFrontage.edition) {
       const { start, end, tileKey } = rialtoTodayFrontage
       if (end[0] >= viewport.minX && start[0] <= viewport.maxX && start[1] >= viewport.minY && end[1] <= viewport.maxY &&
@@ -723,10 +728,21 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
             ring.slice(1).some((point, i) => sameGridPoint(ring[i], start) && sameGridPoint(point, end)))) {
         rialtoToday = rialtoTodayMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
         scene.add(rialtoToday)
+        replacedFrontages.push(rialtoTodayFrontage)
+      }
+    }
+    if (eraId === ramoQuintoTodayFrontage.edition) {
+      const { start, end, tileKey } = ramoQuintoTodayFrontage
+      if (end[0] >= viewport.minX && start[0] <= viewport.maxX && end[1] >= viewport.minY && start[1] <= viewport.maxY &&
+          tiles.get(tileKey)?.some(({ feature, rings: [ring] }) => isRamoQuintoTodayWall(eraId, feature.properties) &&
+            ring.slice(1).some((point, i) => sameGridPoint(ring[i], start) && sameGridPoint(point, end)))) {
+        ramoQuintoToday = ramoQuintoTodayMesh(origin.x * worldExtent, origin.y * worldExtent, 1 / (scale * worldExtent), fade.value)
+        scene.add(ramoQuintoToday)
+        replacedFrontages.push(ramoQuintoTodayFrontage)
       }
     }
     for (const batch of batches) {
-      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi), Boolean(rialtoToday))
+      const geometry = wallGeometry(tiles, eraId, batch.period, origin, scale, appearanceFor, viewport, batch.batch, Boolean(orbi), replacedFrontages)
       if (!geometry) continue
       batch.mesh = new Mesh(geometry, batch.material)
       scene.add(batch.mesh)
@@ -743,6 +759,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     if (santElena) santElena.material.opacity = fade.value
     if (rialtoToday) rialtoToday.material.opacity = fade.value
     if (campo1501) campo1501.material.opacity = fade.value
+    if (ramoQuintoToday) ramoQuintoToday.material.opacity = fade.value
     if (!wasClose && fade.value) update()
     if (wasClose && !fade.value) {
       signature = ''
