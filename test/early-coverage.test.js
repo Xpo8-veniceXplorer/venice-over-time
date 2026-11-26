@@ -113,6 +113,11 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       assert.equal(eraId, '1913')
       const url = new URL(link.recordHref, origin + prefix + path)
       assert.equal(url.pathname, prefix + link.record)
+      if (areaId === 'san-marco') {
+        const { review } = inventory.rows.find(row => row.areaId === areaId && row.eraId === eraId)
+        assert.equal(review.research.status, 'corrections-required')
+        assert.equal(new URL(review.research.recordHref, origin + prefix + path).pathname, url.pathname)
+      }
       if (audits.has(areaId)) continue
       const audit = await json(url)
       const draw = draws.packets.find(packet => packet.area === areaId && packet.eraId === eraId)
