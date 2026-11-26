@@ -80,6 +80,7 @@ test('coverage adds local report URLs to any review stage and preserves other ci
 })
 
 const fixedPacketCounts = {
+  'giudecca': [371, 30, 11],
   'santa-croce': [616, 31, 14],
   'san-polo': [317, 30, 10],
 }
@@ -119,7 +120,7 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
 
       const fixed = [...audit.ordinary, ...audit.mandatory]
-      const all = [...fixed, ...audit.controls]
+      const all = [...fixed, ...(audit.controls ?? [])]
       assert.equal(new Set(all.map(row => row.id)).size, all.length)
       for (const row of all) {
         assert.deepEqual(Object.keys(row.grades), attributes)

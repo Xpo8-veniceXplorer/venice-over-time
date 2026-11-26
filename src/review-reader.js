@@ -37,6 +37,7 @@ import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
+import { giudecca1913Audit, giudecca1913Target } from './giudecca-1913-audit.js'
 import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
@@ -626,6 +627,10 @@ function paradisoCard(locale) {
     <details><summary>${h(words[locale].sources)}</summary><ul>${paradisoSources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
+function giudeccaAuditLink(locale) {
+  return `<a href="${h(releasePath(giudecca1913Audit.record))}" download>${h(giudecca1913Audit.label[locale])}</a>`
+}
+
 export function featureCard(eraId, featureId, locale, properties = {}) {
   const marketId = properties.building_id
   const market = featureId === 'ordinary-building' && marketRoof1997(eraId, marketId)
@@ -928,11 +933,13 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const towerNote = eraId === '1997' && properties.height_source === 'san-giorgio-1970-local-model'
     ? sanGiorgioTowerNote[locale] : undefined
   const modelHeight = properties.wall_height
+  const giudeccaTarget = giudecca1913Target(eraId, sampleId)
   const downloadLabel = locale === 'it' ? 'Scarica i riscontri sugli edifici ordinari' : 'Download ordinary building evidence'
   const modelLabel = locale === 'it' ? 'Altezza schematica del muro' : 'Schematic wall height'
   return `<h3>${h(sanSimeon?.title[locale] ?? f.form[locale])}</h3>
     <p>${h(towerNote ?? (genericMeasured ? t.measured : f.note[locale]))}</p>
     <p class="record-id">${h(eraId)} / ${h(properties.building_id || properties.id || f.id)}</p>
+    ${giudeccaTarget ? `<p>${h(giudeccaTarget.note[locale])} ${giudeccaAuditLink(locale)}</p>` : ''}
     ${towerNote ? `<ul>${sourceLink(sanGiorgioTowerPhoto, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
@@ -1058,7 +1065,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <li><a href="https://archive.org/details/gri_venetiacitta00sans/page/n281/mode/1up" target="_blank" rel="noopener">Francesco Sansovino · Venetia città nobilissima et singolare (1581), IX, f. 143v</a></li>` : ''}</ul></details>
         ${row.candidateSourceIds.length ? `<details><summary>${h(t.candidate)}</summary><ul>${sourceLinks(row.candidateSourceIds, locale)}</ul></details>` : ''}</section>`
     }).join('')}</details>
-    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}</p><div></div></details>
+    <details id="sample-chooser"><summary>${h(t.sample)} · ${h(era.label)}</summary><p>${era.id === '1846' ? h(t.candidateAudit) + ' ' : ''}<a href="${releasePath('/reviews/building-draws.json')}" download>${h(t.draws)}</a>${ordinaryDownloads}${era.id === '1913' ? ' · ' + giudeccaAuditLink(locale) : ''}</p><div></div></details>
     <h3>${h(t.approach)}</h3><div class="model-actions">${['first','second','third'].map((approach,i) =>
       `<button class="notes" data-approach="${approach}" aria-label="${h(t.approach)} ${i + 1}">${i + 1}</button>`).join('')}</div>
     <form id="route-form"><label>${h(t.route)} <select name="stop">${reviewRoute.map(([id]) => {

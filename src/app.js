@@ -9,6 +9,7 @@ import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
 import { dorsoduro1846Disposition } from './dorsoduro-1846-ordinary.js'
+import { giudecca1913Target } from './giudecca-1913-audit.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
@@ -684,7 +685,9 @@ document.addEventListener('click', (event) => {
             `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
           const rows = p.ordinary.map(([id, lng, lat]) => {
             const site = dorsoduro1846Disposition(p.eraId, id)
-            const label = site ? `${site.title[locale]} · ${rt.sampleOmitted} · ${id}` : id
+            const target = giudecca1913Target(p.eraId, id)
+            const label = site ? `${site.title[locale]} · ${rt.sampleOmitted} · ${id}`
+              : target ? `${target.label[locale]} · ${id}` : id
             if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
               return option(id, lng, lat, label)
             return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
@@ -808,8 +811,10 @@ infoControl.addEventListener('submit', async (event) => {
     const option = form.querySelector('option:checked')
     if (!(option instanceof HTMLOptionElement)) return
     state.inspection = 'height'
-    const center = [Number(option.dataset.lng),Number(option.dataset.lat)]
-    showApproach(nearestPlace(places, center), 'first', {center, zoom:18, pitch:42, bearing:15}, {building:option.value, trace:''})
+    const target = giudecca1913Target(state.era, option.value)
+    const center = target?.center ?? [Number(option.dataset.lng), Number(option.dataset.lat)]
+    showApproach(nearestPlace(places, center), 'first', { center, zoom: 18, pitch: 42, bearing: target?.bearing ?? 15 },
+      { building: option.value, trace: '' })
     return
   }
   if (form.id === 'trace-form') {
