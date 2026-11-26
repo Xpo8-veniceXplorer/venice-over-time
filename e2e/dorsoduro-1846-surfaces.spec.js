@@ -12,7 +12,7 @@ const parcels = [
     parcel: '14822', id: 'osm-19269730-f79c2941a3fbb3e6', neighbor: 'osm-19269850-b76c070c491ba177',
     center: '12.32934,45.42917',
     en: [[654, 352], [641, 370, 285], [640, 363], [513, 327]],
-    it: [[654, 344], [641, 362, 285], [640, 354], [513, 319]],
+    it: [[654, 352], [641, 370, 285], [640, 363], [513, 327]],
   },
   {
     parcel: '12813', id: 'osm-20901570-ccdcce7d0c35b5a6', neighbor: 'osm-18047380-067f83737cfc5fc7',
@@ -52,7 +52,7 @@ for (const locale of ['en', 'it']) {
   }
 }
 
-for (const [locale, path, ridgeY, overviewY] of [['en', '/', 358, 369], ['it', '/it/', 349, 360]]) {
+for (const [locale, path, ridgeY, overviewY] of [['en', '/', 358, 369], ['it', '/it/', 358, 369]]) {
   test(`1846 roof keeps its owner at a pitched ridge and at overview zoom (${locale})`, async ({ page }) => {
     const dialog = page.getByRole('dialog')
     const materials = dialog.locator('[data-appearance-evidence]')

@@ -9,7 +9,7 @@ const rearView = '12.33592,45.43976,18,60,236'
 for (const [path, shift, mostoTitle, dolfinTitle, heightLimit, roofLimit] of [
   ['/', 0, 'Ca’ da Mosto in the 1912 autochrome', 'Palazzo Dolfin in the 1912 autochrome',
     'joined 5 m wall proxy', 'ground-level openings and roof profile remain unresolved'],
-  ['/it/', -8, 'Ca’ da Mosto nell’autocromia del 1912', 'Palazzo Dolfin nell’autocromia del 1912',
+  ['/it/', 0, 'Ca’ da Mosto nell’autocromia del 1912', 'Palazzo Dolfin nell’autocromia del 1912',
     'volume murario accorpato di 5 m', 'aperture a livello dell’acqua e il profilo del tetto restano da verificare'],
 ]) {
   test(`1913 Ca’ da Mosto evidence belongs to the visible canal strip (${path})`, async ({ page }) => {
