@@ -1966,8 +1966,8 @@
   ],
   "corrections": [
     {
-      "en": "Reconcile the eastern and southern shore with dated hydrographic, reclamation and IACP plot plans for draws 1, 3, 18 and 26. Resolve draws 10, 22 and 24 against the 1915 concession, 1919–21 development, 1931 extension and later rebuilding before changing built fabric.",
-      "it": "Confrontare la riva orientale e meridionale con disegni idrografici, di bonifica e dei lotti IACP datati per i nn. 1, 3, 18 e 26. Per i nn. 10, 22 e 24 verificare la concessione del 1915, il programma del 1919–21, l’ampliamento del 1931 e le ricostruzioni successive prima di intervenire sul tessuto edilizio."
+      "en": "The 1913 model omits draws 1, 3, 10, 18, 22 and 24 and provisionally withholds draw 26. See easternShore for the evidence and unresolved plans and boundaries at each site.",
+      "it": "Il modello del 1913 omette i nn. 1, 3, 10, 18, 22 e 24 ed esclude in via provvisoria il n. 26. La sezione easternShore riporta i riscontri e le piante e i limiti ancora da verificare per ciascun sito."
     },
     {
       "en": "The draw 9 viewer target now falls inside the released wall. Seek a dated wall record for that fragment and a separate period elevation, surface-work record and measured datum for the Redentore.",
@@ -2166,6 +2166,399 @@
       },
       "url": "https://www.openstreetmap.org/way/1278448411",
       "credit": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    "cucchini-1905": {
+      "title": {
+        "en": "Cucchini, lagoon hydrographic chart published in 1905 (1:138,000)",
+        "it": "Cucchini, carta idrografica della laguna pubblicata nel 1905 (1:138.000)"
+      },
+      "url": "https://archive.org/details/CUB0222127/page/n30/mode/1up"
+    },
+    "tardivo-image": {
+      "title": {
+        "en": "1911 photoplan, full-resolution image",
+        "it": "Fotopiano del 1911, immagine a piena risoluzione"
+      },
+      "url": "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg"
+    },
+    "tramontin-boatyard": {
+      "title": {
+        "en": "Tramontin boatyard history",
+        "it": "Storia dello squero Tramontin"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=46948"
+    },
+    "sousa-campo-di-marte": {
+      "title": {
+        "en": "Sousa, IACP chronology and Campo di Marte competition aerial",
+        "it": "Sousa, cronologia IACP e veduta aerea del concorso per Campo di Marte"
+      },
+      "url": "https://hdl.handle.net/10216/118120"
+    },
+    "cca-campo-di-marte": {
+      "title": {
+        "en": "CCA, 1984–85 Campo di Marte competition records",
+        "it": "CCA, documenti del concorso per Campo di Marte del 1984–85"
+      },
+      "url": "https://www.cca.qc.ca/en/search/details/collection/object/485074"
+    },
+    "gabbiano-site": {
+      "title": {
+        "en": "Mapped Gabbiano nursery site",
+        "it": "Sede cartografata dell’asilo nido Gabbiano"
+      },
+      "url": "https://www.openstreetmap.org/way/925917363"
+    }
+  },
+  "easternShore": {
+    "research": {
+      "commit": "e9907ea5",
+      "workpaper": ".worktrees/merged-delegate-evidence/giudecca-1913-eastern-shore-and-campo.md",
+      "fixedPacket": ".worktrees/merged-delegate-evidence/giudecca-1913-fixed-packet.md"
+    },
+    "editionSlot": 5,
+    "note": {
+      "en": "Six stock volumes and their roofs are omitted, and the Gabbiano bar at draw 26 is provisionally withheld. This leaves local volumes unmodeled. The 1911 photoplan and the 1913 guide support cultivated and mixed rear ground at sector scale. The hydrographic chart published in 1905 shows the general shape of the eastern peninsula. Its survey date is unspecified, and the scale cannot resolve a parcel. The 1915 boatyard authorization, 1919–21 IACP phase and 1931 extension concern later works. The earlier lot lines, shoreline and fill dates remain open. The releasedModel fields and tile counts record the frozen audit baseline.",
+      "it": "Sei volumi indicativi e le loro coperture sono omessi. Il corpo Gabbiano del n. 26 è escluso in via provvisoria. I volumi locali restano senza modello. Il fotopiano del 1911 e la guida del 1913 documentano orti e terreni misti sul retro a scala di settore. La carta idrografica pubblicata nel 1905 mostra la forma generale della penisola orientale. La data del rilievo è ignota e la scala non consente di distinguere le particelle. L’autorizzazione dello squero del 1915, la fase IACP del 1919–21 e l’ampliamento del 1931 riguardano opere successive. Restano da verificare i limiti dei lotti, la linea di riva e le date di interramento. I campi releasedModel e i conteggi dei tasselli documentano il modello di riferimento del campione fissato."
+    },
+    "gradeOrder": [
+      "position",
+      "wallFootprint",
+      "height",
+      "roof",
+      "wallMaterials",
+      "trim",
+      "openings",
+      "exactFeatureDate"
+    ],
+    "grades": [
+      "C",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    "registration": {
+      "coefficientOrder": [
+        "a",
+        "b",
+        "e0",
+        "s0"
+      ],
+      "fits": {
+        "E": [
+          0.517136246,
+          0.202265148,
+          -142.062118,
+          -2505.663565
+        ],
+        "F": [
+          0.516531967,
+          0.207413215,
+          -127.36566,
+          -2528.055068
+        ],
+        "G": [
+          0.499419145,
+          0.136824189,
+          -306.573553,
+          -2199.068283
+        ]
+      },
+      "distanceFitOrder": [
+        "E",
+        "F",
+        "G"
+      ],
+      "note": {
+        "en": "Signed distances are rounded photo comparisons, positive waterward. E and F are local fits. G is a ground-only stress test. E misses the held-out quay bend by 17.9 m. E, F and G miss the approximate eastern court by 44.3, 47.1 and 99.6 m. These offsets describe individual checks. The photoplan seam near x = 4313 intersects the apparent bank near y = 3550–3597.",
+        "it": "Le distanze con segno sono confronti arrotondati con il fotopiano, positivi verso l’acqua. E e F sono allineamenti locali. G è una prova di sensibilità con soli punti a terra. Lo scarto di E alla svolta di riva esclusa dall’allineamento è 17,9 m. Gli scarti di E, F e G presso la corte orientale approssimata sono 44,3, 47,1 e 99,6 m. Gli scarti riguardano i singoli controlli. La giunzione del fotopiano presso x = 4313 interseca la riva apparente attorno a y = 3550–3597."
+      }
+    },
+    "sites": {
+      "osm-19269850-c3bc16dc4a18df12": {
+        "draw": 1,
+        "model": "omitted",
+        "title": {
+          "en": "Eastern extension, U-shaped block",
+          "it": "Ampliamento orientale, isolato a U"
+        },
+        "note": {
+          "en": "The 1911 photoplan puts the anchor 75–80 m offshore in the two local fits. The guide also places it offshore, and later aerials locate the U on the modern eastern extension. In fit E the nearest end is only 25 m beyond the apparent bank. The earlier edge and the status of that end remain open pending reclamation and building plans for Calle Saon and Campalto.",
+          "it": "Nei due allineamenti locali del fotopiano del 1911 il punto cade 75–80 m al largo. Anche la guida lo colloca in acqua. Le riprese più tarde situano l’isolato a U sull’ampliamento orientale moderno. Con l’allineamento E l’estremità più vicina cade a soli 25 m dalla riva apparente. Il margine storico e la natura del terreno presso quell’estremità restano da verificare negli atti di bonifica ed edilizi di Calle Saon e Campalto."
+        },
+        "anchorWaterwardMeters": [
+          75,
+          80,
+          126
+        ],
+        "ringWaterwardMeters": [
+          [
+            25,
+            93
+          ],
+          [
+            29,
+            98
+          ],
+          [
+            76,
+            144
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "cucchini-1905",
+          "agea-2012",
+          "municipal-archive"
+        ]
+      },
+      "osm-23828290-0bdce4fe47a4761a": {
+        "draw": 3,
+        "model": "omitted",
+        "title": {
+          "en": "Campalto industrial envelope",
+          "it": "Ingombro industriale di Campalto"
+        },
+        "note": {
+          "en": "The anchor lies 60–65 m offshore in the local photoplan fits. The nearest tip is 33 m beyond the apparent bank in fit E, and the 1913 guide marks a narrow coloured range nearby. An older shore building is possible. Match the 1915 Tramontin squero concession at civic 935A and the separate foundry grants at civic 934 to their plans before assigning any outline. The concession dates authorization, and the date and extent of any fill remain open.",
+          "it": "Nei due allineamenti locali del fotopiano il punto cade 60–65 m al largo. Con l’allineamento E l’estremità più vicina cade a 33 m dalla riva apparente. La guida del 1913 raffigura una stretta fascia colorata nelle vicinanze. È possibile una costruzione di riva più antica. Servono le piante della concessione del 1915 per lo squero Tramontin al civico 935A e dei separati atti per la fonderia al civico 934. La concessione data l’autorizzazione. Data ed estensione di eventuali interramenti restano aperte."
+        },
+        "anchorWaterwardMeters": [
+          60,
+          65,
+          96
+        ],
+        "ringWaterwardMeters": [
+          [
+            33,
+            104
+          ],
+          [
+            40,
+            109
+          ],
+          [
+            65,
+            148
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "tramontin-boatyard",
+          "campo-di-marte",
+          "municipal-archive"
+        ]
+      },
+      "osm-20804210-6788b4e20ae19c40": {
+        "draw": 10,
+        "model": "omitted",
+        "title": {
+          "en": "Campo di Marte housing return",
+          "it": "Risvolto residenziale di Campo di Marte"
+        },
+        "note": {
+          "en": "The whole outline falls inland across cultivated divisions and mixed rear ground in both local photoplan fits and stays inland in the stress test. The guide marks gardens in this sector. A short bar is visible beside a housing court in later aerials. The 1919–21 IACP programme dates the group. Its signed plan and building list are needed to date this individual return.",
+          "it": "L’intera sagoma ricade nell’entroterra, tra suddivisioni coltivate e terreni misti sul retro, sia nei due allineamenti locali del fotopiano sia nella prova di sensibilità. La guida indica orti in questo settore. Nelle riprese più tarde si vede un breve corpo accanto a una corte residenziale. Il programma IACP del 1919–21 data il complesso. Per datare il singolo risvolto occorrono la pianta firmata e l’elenco dei fabbricati."
+        },
+        "anchorWaterwardMeters": [
+          -88,
+          -83,
+          -46
+        ],
+        "ringWaterwardMeters": [
+          [
+            -98,
+            -79
+          ],
+          [
+            -92,
+            -74
+          ],
+          [
+            -57,
+            -36
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "campo-di-marte",
+          "sousa-campo-di-marte",
+          "agea-2012"
+        ]
+      },
+      "osm-19269850-fc650c387607e7e5": {
+        "draw": 18,
+        "model": "omitted",
+        "title": {
+          "en": "Shore volume at Calle Michelangelo",
+          "it": "Volume di riva presso Calle Michelangelo"
+        },
+        "note": {
+          "en": "The entire wall outline lies at least 83 m waterward of the apparent 1911 bank in fit E. Fit F and the stress test put it farther offshore. The 1913 guide also locates the anchor in water. This is the strongest whole-footprint water conflict in the sample. The quay, any foundation or shed and the southern end of Calle Michelangelo need a dated plan and a separate check from draw 3.",
+          "it": "L’intera sagoma muraria cade almeno 83 m al largo della riva apparente del 1911 con l’allineamento E. L’allineamento F e la prova di sensibilità la collocano ancora più al largo. Anche la guida del 1913 pone il punto in acqua. È il contrasto con l’acqua più marcato del campione per un’intera sagoma. Per la banchina, eventuali fondazioni o tettoie e il tratto meridionale di Calle Michelangelo serve una pianta datata e una verifica distinta dal n. 3."
+        },
+        "anchorWaterwardMeters": [
+          91,
+          96,
+          135
+        ],
+        "ringWaterwardMeters": [
+          [
+            83,
+            99
+          ],
+          [
+            88,
+            105
+          ],
+          [
+            127,
+            143
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "cucchini-1905",
+          "municipal-archive"
+        ]
+      },
+      "osm-20804210-37c1471ceb986023": {
+        "draw": 22,
+        "model": "omitted",
+        "title": {
+          "en": "Short light roof at Campo di Marte",
+          "it": "Breve copertura chiara a Campo di Marte"
+        },
+        "note": {
+          "en": "A shorter, light-toned roof is visible in the 1911 photoplan crop from (4320, 3320) to (4388, 3390), beside open ground. It partly overlaps the long housing outline in fit E. Fit F shifts the outline toward the bank, and the stress test changes the anchor’s side of the shore. The roof’s owner, ground outline, dimensions and continuity into 1913 remain unresolved.",
+          "it": "Nel ritaglio del fotopiano del 1911 da (4320, 3320) a (4388, 3390) si vede una breve copertura chiara accanto a terreno aperto. Con l’allineamento E si sovrappone in parte alla lunga sagoma residenziale. L’allineamento F sposta la sagoma verso la riva e nella prova di sensibilità il punto passa dall’altro lato della riva. Restano da definire la proprietà della copertura, il perimetro a terra, le misure e la permanenza nel 1913."
+        },
+        "anchorWaterwardMeters": [
+          -25,
+          -20,
+          15
+        ],
+        "ringWaterwardMeters": [
+          [
+            -50,
+            -1
+          ],
+          [
+            -45,
+            4
+          ],
+          [
+            -8,
+            39
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "campo-di-marte",
+          "agea-2012"
+        ],
+        "roofObservation": {
+          "sourceId": "tardivo-image",
+          "sourceDate": 1911,
+          "pixelCrop": [
+            [
+              4320,
+              3320
+            ],
+            [
+              4388,
+              3390
+            ]
+          ]
+        }
+      },
+      "osm-23758100-621e59d089cb903a": {
+        "draw": 24,
+        "model": "omitted",
+        "title": {
+          "en": "Campo di Marte redevelopment, L-shaped block",
+          "it": "Riqualificazione di Campo di Marte, isolato a L"
+        },
+        "note": {
+          "en": "The modern L straddles the 1911 bank in both local fits. The guide puts the anchor in the cultivated sector. The August 1996 and July 1998 aerials show a group around a court where the 2012 aerial shows the L. Bertanza’s reported 1931 IACP extension is a lead for the earlier court. The pre-demolition lot, replacement ATER lot, early bank and internal wall lines remain open.",
+          "it": "La L moderna attraversa la riva del 1911 nei due allineamenti locali. La guida colloca il punto nel settore coltivato. Le riprese aeree di agosto 1996 e luglio 1998 mostrano un gruppo attorno a una corte dove la ripresa del 2012 mostra la L. L’ampliamento IACP del 1931 attribuito a Bertanza è una pista per la corte precedente. Restano da verificare il lotto prima della demolizione, il lotto sostitutivo ATER, la riva più antica e le divisioni murarie interne."
+        },
+        "anchorWaterwardMeters": [
+          12,
+          17,
+          62
+        ],
+        "ringWaterwardMeters": [
+          [
+            -48,
+            32
+          ],
+          [
+            -43,
+            37
+          ],
+          [
+            -1,
+            82
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "campo-di-marte",
+          "sousa-campo-di-marte",
+          "cca-campo-di-marte",
+          "agea-2012"
+        ]
+      },
+      "osm-23828290-103473736392c1dd": {
+        "draw": 26,
+        "model": "provisionally-withheld",
+        "title": {
+          "en": "Gabbiano nursery bar",
+          "it": "Corpo dell’asilo nido Gabbiano"
+        },
+        "note": {
+          "en": "The nursery is provisionally withheld in 1913. Its anchor is 49–54 m waterward in the local photoplan fits and near water at the guide’s lower margin. The nearest point approaches 42 m of the apparent bank, within the 44.3 m eastern court check error, and the photo seam crosses the search area. Match the Gabbiano lot to nursery and reclamation records. The documented 1928–30 Immacolata di Lourdes asylum is a separate archival lead.",
+          "it": "Il corpo dell’asilo è escluso in via provvisoria nel 1913. Nei due allineamenti locali del fotopiano il punto cade 49–54 m al largo e nella guida è vicino all’acqua al margine inferiore. Il punto più vicino alla riva apparente dista 42 m, entro lo scarto di 44,3 m del controllo presso la corte orientale. La giunzione del fotopiano attraversa la zona. Il lotto Gabbiano va identificato negli atti dell’asilo e di bonifica. L’asilo Immacolata di Lourdes, documentato nel 1928–30, è una pista archivistica distinta."
+        },
+        "anchorWaterwardMeters": [
+          49,
+          54,
+          83
+        ],
+        "ringWaterwardMeters": [
+          [
+            42,
+            56
+          ],
+          [
+            47,
+            60
+          ],
+          [
+            75,
+            90
+          ]
+        ],
+        "sourceIds": [
+          "tardivo-image",
+          "baedeker-plan",
+          "gabbiano-site",
+          "osm-kindergarten",
+          "campo-di-marte",
+          "municipal-archive"
+        ]
+      }
     }
   }
 }

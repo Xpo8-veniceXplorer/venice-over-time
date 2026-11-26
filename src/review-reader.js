@@ -37,7 +37,7 @@ import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 import { releasePath } from './release-path.js'
-import { giudecca1913Audit, giudecca1913Target } from './giudecca-1913-audit.js'
+import { giudecca1913Audit, giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Source, giudecca1913Target } from './giudecca-1913-audit.js'
 import { condulmer1997, dorsoduroLaterPhoto, ordinaryReviewAreas, ordinaryReviewDownload, ordinaryReviewSource } from './ordinary-review.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
@@ -669,6 +669,18 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const t = words[locale]
   const sampleId = properties.building_id ?? featureId
+  const easternShore = giudecca1913Disposition(eraId, sampleId)
+  if (easternShore) {
+    return `<h3>${h(giudecca1913DispositionLabel(easternShore, locale))}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)}</p>
+      <p>${h(easternShore.note[locale])}</p>
+      <h3>${h(t.sources)}</h3>
+      <ul>${easternShore.sourceIds.map(id => {
+        const source = giudecca1913Source(id)
+        return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
+      }).join('')}</ul>
+      <p>${giudeccaAuditLink(locale)}</p>`
+  }
   const disposition = dorsoduro1846Disposition(eraId, sampleId)
   if (disposition) {
     const { title, note, draw, sourceIds } = disposition

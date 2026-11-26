@@ -5,7 +5,7 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import audit from '../public/reviews/district-audits/giudecca-1913.json' with { type: 'json' }
 import draws from '../public/reviews/building-draws.json' with { type: 'json' }
-import { giudecca1913Target } from '../src/giudecca-1913-audit.js'
+import { giudecca1913Disposition, giudecca1913Target } from '../src/giudecca-1913-audit.js'
 
 const packet = draws.packets.find(p => p.area === 'giudecca' && p.eraId === '1913')
 
@@ -78,4 +78,33 @@ test('Giudecca draw 9 uses an interior view target on its exact active wall', ()
   assert.ok(rings.flat().every(({ x, y }) => x > 0 && x < 4096 && y > 0 && y < 4096))
   assert.equal(-signedClearance(tilePoint(anchor), rings).toFixed(2), viewerTarget.savedAnchorOutsideMeters)
   assert.equal(+signedClearance(tilePoint(target.center), rings).toFixed(2), viewerTarget.insideMeters)
+})
+
+test('Giudecca eastern shore model omissions preserve the fixed sample and unresolved attributes', () => {
+  const { editionSlot, grades, sites } = audit.easternShore
+  const selected = [1, 3, 10, 18, 22, 24, 26]
+  const targets = selected.map(draw => packet.ordinary[draw - 1][0])
+  assert.deepEqual(Object.keys(sites), targets)
+  assert.equal(editionSlot, 5)
+  assert.deepEqual(grades, ['C', 'D', 'D', 'D', 'D', 'D', 'D', 'D'])
+  assert.equal(sites[targets[6]].model, 'provisionally-withheld')
+  assert.ok(targets.slice(0, 6).every(id => sites[id].model === 'omitted'))
+  assert.equal(sites[targets[3]].ringWaterwardMeters[0][0], 83)
+  assert.deepEqual(sites[targets[4]].roofObservation.pixelCrop, [[4320, 3320], [4388, 3390]])
+  assert.equal(audit.ordinary[21].grades.roof, 'D')
+  for (const [i, id] of targets.entries()) {
+    const site = giudecca1913Disposition('1913', id)
+    assert.equal(site.draw, selected[i])
+    assert.ok(site.sourceIds.every(source => audit.sources[source]?.url))
+    assert.equal(giudecca1913Disposition('c1886', id), undefined)
+    assert.equal(giudecca1913Disposition('1997', id), undefined)
+  }
+  for (const [x, y] of [[35013, 23465], [35014, 23464], [35014, 23465]]) {
+    const path = new URL(`../public/city/tiles/16/${x}/${y}.pbf`, import.meta.url)
+    const layer = new VectorTile(new Pbf(readFileSync(path))).layers.buildings
+    for (let i = 0; i < layer.length; i++) {
+      const { properties: p } = layer.feature(i)
+      assert.ok(!targets.includes(p.building_id) || p.first > 5 || p.last < 5, p.building_id)
+    }
+  }
 })
