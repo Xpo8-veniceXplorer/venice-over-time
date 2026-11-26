@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path'
 import test from 'node:test'
 import { build, createServer } from 'vite'
 import { fileURLToPath } from 'node:url'
+import market from '../data/district-work/san-polo-market-1997.json' with { type: 'json' }
 import { areaReview } from '../src/area-review.js'
 import { editions, places } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
@@ -80,8 +81,9 @@ test('coverage adds local report URLs to any review stage and preserves other ci
 })
 
 const fixedPacketCounts = {
-  'santa-croce': [616, 31, 14],
-  'san-polo': [317, 30, 10],
+  'santa-croce/1913': [616, 31, 14],
+  'san-polo/1913': [317, 30, 10],
+  'san-polo/1997': [320, 30, 7],
 }
 
 async function checkFixedPacketAudits(origin, prefix, inventories, json) {
@@ -92,15 +94,15 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
   const audits = new Map()
   for (const [path, inventory] of inventories) {
     const rows = inventory.rows.filter(row => row.fixedPacketAudit)
-    assert.deepEqual(rows.map(row => row.areaId).sort(), Object.keys(fixedPacketCounts).sort())
+    assert.deepEqual(rows.map(row => row.areaId + '/' + row.eraId).sort(), Object.keys(fixedPacketCounts).sort())
     for (const { areaId, eraId, fixedPacketAudit: link } of rows) {
-      assert.equal(eraId, '1913')
+      const key = areaId + '/' + eraId
       const url = new URL(link.recordHref, origin + prefix + path)
       assert.equal(url.pathname, prefix + link.record)
-      if (audits.has(areaId)) continue
+      if (audits.has(key)) continue
       const audit = await json(url)
       const draw = draws.packets.find(packet => packet.area === areaId && packet.eraId === eraId)
-      const [population, ordinaryCount, mandatoryCount] = fixedPacketCounts[areaId]
+      const [population, ordinaryCount, mandatoryCount] = fixedPacketCounts[key]
       assert.deepEqual(audit.draw, {
         run: draws.run, sha256: createHash('sha256').update(drawBytes).digest('hex'),
         recordHref: '../building-draws.json', inventoryComplete: false,
@@ -119,7 +121,7 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
 
       const fixed = [...audit.ordinary, ...audit.mandatory]
-      const all = [...fixed, ...audit.controls]
+      const all = [...fixed, ...(audit.controls ?? [])]
       assert.equal(new Set(all.map(row => row.id)).size, all.length)
       for (const row of all) {
         assert.deepEqual(Object.keys(row.grades), attributes)
@@ -136,10 +138,44 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
         recordedAttributes: fixed.length * attributes.length, grades,
       })
       assert.ok(audit.corrections.length && audit.corrections.every(note => note.en && note.it))
-      audits.set(areaId, { path: url.pathname, note: audit.note })
+      if (key === 'san-polo/1997') checkSanPolo1997Audit(audit)
+      audits.set(key, { areaId, eraId, path: url.pathname, note: audit.note })
     }
   }
   return audits
+}
+
+function checkSanPolo1997Audit(audit) {
+  assert.equal(audit.editionDate, '1997-09-17')
+  assert.deepEqual(audit.roofScaleControl, { draw: 1, id: 'osm-19269730-f8fa4c1a59236bd5' })
+  assert.deepEqual(audit.ordinary.map(row => row.draw), Array.from({ length: 30 }, (_, i) => i + 1))
+  const dispositions = Object.groupBy(audit.ordinary, row => row.disposition)
+  assert.deepEqual(Object.fromEntries(Object.entries(dispositions).map(([id, rows]) => [id, rows.length])), {
+    principal: 15, partial: 10, held: 5,
+  })
+  const draw24 = audit.ordinary[23]
+  assert.equal(draw24.id, market.stockId)
+  assert.equal(draw24.openNotch, true)
+  assert.deepEqual(draw24.flightFrames, { aima1996: ['128130w'], mase1998: ['127160', '128130'] })
+  assert.deepEqual(draw24.releasedRoofIds, Object.keys(market.markets))
+  assert.deepEqual(audit.releasedCorrection.roofs.map(row => row.id), draw24.releasedRoofIds)
+  assert.equal(audit.releasedCorrection.pullRequest, 150)
+  assert.equal(draw24.grades.roof, 'C')
+  for (const field of ['roofColour', 'roofCovering', 'eaves', 'groundWallPerimeter', 'wallMaterial', 'wallFinish',
+    'facadeOpenings', 'trim', 'fittings']) {
+    assert.equal(audit.targetDateHolds[field], 'D')
+  }
+  assert.deepEqual(audit.mandatory.map(row => row.role), [
+    'active-stone-bridge', ...Array(5).fill('earlier-chronology-or-depiction'), 'later-restoration',
+  ])
+  for (const row of audit.ordinary) {
+    assert.ok(row.july1998RoofSurface.en && row.july1998RoofSurface.it)
+  }
+  for (const row of audit.mandatory) {
+    for (const field of ['form', 'eavesAndRoof', 'material', 'trim', 'facade']) {
+      assert.ok(row[field].en && row[field].it)
+    }
+  }
 }
 
 async function checkDownloads(origin, prefix) {
@@ -311,9 +347,10 @@ async function checkDownloads(origin, prefix) {
         assert.ok(riosaCard.includes(h(source.title[locale])))
       }
       const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
-      for (const [area, { path, note }] of fixedPacketAudits) {
-        const name = late.rows.find(row => row.areaId === area).area
-        const district = panel1913.match(new RegExp(`<section><h4>${name}</h4>.*?</section>`, 's'))?.[0]
+      for (const { areaId, eraId, path, note } of fixedPacketAudits.values()) {
+        const name = late.rows.find(row => row.areaId === areaId).area
+        const panel = eraId === '1997' ? panel1997 : panel1913
+        const district = panel.match(new RegExp(`<section><h4>${name}</h4>.*?</section>`, 's'))?.[0]
         const label = locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'
         assert.ok(district?.includes(`href="${path}" download>${label}</a>`))
         assert.ok(district.includes(h(note[locale])))

@@ -1,0 +1,2010 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "editionDate": "1997-09-17",
+  "title": {
+    "en": "San Polo fixed-sample audit · September 1997",
+    "it": "Verifica a campione fisso di San Polo · settembre 1997"
+  },
+  "status": "corrections-required",
+  "reviewedRevision": "8b0eed9f5c588bcdaa5db3a05292f375f919a795",
+  "releasedModelRevision": "b9f6ebe17d286d4d0e83cec07d706b8ab459d32f",
+  "draw": {
+    "run": "source-verification-8058ed684a30-1",
+    "sha256": "094c3f54a1a5a0450ee890d22d7544a845eb8fbf57db9298ec14e66556a11bc0",
+    "recordHref": "../building-draws.json",
+    "inventoryComplete": false,
+    "population": 320,
+    "ordinaryCount": 30,
+    "mandatoryCount": 7
+  },
+  "reviewedDraw": {
+    "source": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/public/reviews/building-draws.json",
+    "sha256": "c8b1e6d13ec12777b9c0be732590f508b618e9e4386bd47ee0977cf9b169e1e4"
+  },
+  "historicalScore": {
+    "status": "pending",
+    "expectedAttributes": 222,
+    "recordedAttributes": 222,
+    "grades": {
+      "B": 6,
+      "C": 53,
+      "D": 133,
+      "N": 30
+    }
+  },
+  "note": {
+    "en": "The 17 September 1997 fixed sample covers 30 ordinary entries and seven mandatory records. The August 1996 and 9 July 1998 aerials support approximate roof correspondence. Draw 1 is the roof-scale control. The released Stalon and Pescheria roofs at draw 24 leave an open notch. Exact September colours, eaves, walls and fittings remain open. The area requires corrections and independent review.",
+    "it": "Il campione fisso del 17 settembre 1997 comprende 30 voci ordinarie e sette schede obbligatorie. Le ortofoto di agosto 1996 e del 9 luglio 1998 documentano corrispondenze approssimative alla scala dei tetti. Il campione 1 serve da riscontro a questa scala. Le coperture pubblicate dello Stalon e della Pescheria al campione 24 lasciano un varco aperto. Colori esatti, gronde, muri e accessori di settembre restano da verificare. La zona richiede correzioni e una revisione indipendente."
+  },
+  "gradeKey": {
+    "en": "B marks dated documentation within its scope. C marks approximate correspondence or continuity inferred across the target date. D marks an unresolved claim. N means the field is inapplicable to a historical event or later observation in September 1997. The 30/7 draw is complete as a sample and the area’s historical score remains pending.",
+    "it": "B indica un riscontro datato nei limiti della fonte. C indica una corrispondenza approssimativa o una continuità dedotta tra le date di confronto. D indica un’attribuzione da verificare. N indica un campo inapplicabile a un evento storico o a un’osservazione successiva nel settembre 1997. Il campione 30/7 è completo e il punteggio storico della zona resta in sospeso."
+  },
+  "ordinaryLimits": {
+    "en": "The frozen 30 IDs join to 37 active z16 wall fragments at index 6. All use atlas-modern-massing, with grade D for model height and grade C for the schematic roof. The displayed wall-top parameters are proxies. Seven frozen geometries also appear in Today (draws 4, 8, 14, 15, 20, 22 and 30). The 15 principal, ten partial and five held dispositions describe the frozen sample. Draw 24 stays in the partial group because its original ID spans the compound. The release supplies two corresponding roofs within that entry.",
+    "it": "I 30 ID fissati corrispondono a 37 frammenti di muro attivi nei tasselli z16 all’indice 6. Tutti derivano da atlas-modern-massing, con grado D per l’altezza di modello e grado C per il tetto schematico. I valori alla sommità dei muri sono indicativi. Sette geometrie fissate compaiono anche nell’edizione Oggi (campioni 4, 8, 14, 15, 20, 22 e 30). Le 15 corrispondenze principali, dieci parziali e cinque in sospeso si riferiscono al campione fissato. Il campione 24 resta nel gruppo parziale perché il suo ID originale copre il complesso. Il modello pubblicato distingue le due coperture nella stessa voce."
+  },
+  "targetDateHolds": {
+    "roofColour": "D",
+    "roofCovering": "D",
+    "roofPitch": "D",
+    "eaves": "D",
+    "groundWallPerimeter": "D",
+    "wallMaterial": "D",
+    "wallFinish": "D",
+    "facadeOpenings": "D",
+    "trim": "D",
+    "fittings": "D"
+  },
+  "sourceLimits": {
+    "en": "AIMA monochrome frame indices 127160w and 128130w give August 1996, 382–412 days before the target. The MASE colour series is catalogued as 2000, with local frame indices 127160 and 128130 giving 9 July 1998, 295 days after the target. Indexed hits describe available frames. The contributing frame and mosaic seams at each pixel remain open. The bracket allows changes within the interval. The 17 September Landsat scene gives district land and water at 30 m. The CIRCE envelope query for 1996–99 returned four 31 August 1999 footprints, 45_1283–45_1286, with empty image URLs. Later survey data and photographs serve as comparators at their own dates.",
+    "it": "Gli indici dei fotogrammi AIMA in bianco e nero 127160w e 128130w indicano agosto 1996, da 382 a 412 giorni prima della data obiettivo. La serie MASE a colori è catalogata come 2000, con gli indici locali 127160 e 128130 datati 9 luglio 1998, 295 giorni dopo la data obiettivo. Le intersezioni indicano i fotogrammi disponibili. Restano da accertare il fotogramma di origine e le giunzioni del mosaico per ogni pixel. Sono possibili cambiamenti durante l’intervallo. La scena Landsat del 17 settembre inquadra terre e acque del sestiere a 30 m. La ricerca CIRCE nel rettangolo per gli anni 1996–99 ha restituito quattro impronte del 31 agosto 1999, 45_1283–45_1286, con indirizzi delle immagini vuoti. Rilievi e fotografie successive valgono come confronti alle rispettive date."
+  },
+  "aerialComparison": {
+    "districtBBox": [
+      12.3224,
+      45.4348,
+      12.3368,
+      45.4409
+    ],
+    "districtRasterSize": [
+      1900,
+      1150
+    ],
+    "indexQuery": {
+      "version": "1.1.1",
+      "srs": "EPSG:4326",
+      "halfExtentDegrees": 0.001,
+      "size": [
+        101,
+        101
+      ],
+      "pixel": [
+        50,
+        50
+      ],
+      "infoFormat": "text/plain",
+      "featureCount": 10
+    },
+    "sources": {
+      "aima1996": {
+        "date": "1996-08",
+        "layer": "OI.ORTOIMMAGINI.1994.32",
+        "flightIndexLayer": "OI.DATEVOLO.1994",
+        "frames": [
+          "127160w",
+          "128130w"
+        ]
+      },
+      "mase1998": {
+        "date": "1998-07-09",
+        "layer": "OI.ORTOIMMAGINI.2000.32",
+        "flightIndexLayer": "OI.DATEVOLO.2000",
+        "frames": [
+          "127160",
+          "128130"
+        ]
+      }
+    },
+    "method": {
+      "en": "Compare roof-plane transitions at the fixed anchors in both district crops. The WMS images were compared visually in their supplied coordinates. Local alignment, metric residuals and ground-wall registration remain open. Overlaps for named components are approximate shares of the frozen proxy inside the comparison outline.",
+      "it": "Confrontare i cambi di falda presso i punti fissati nei due ritagli del sestiere. Il confronto visivo usa le coordinate fornite dal WMS. Restano da verificare l’allineamento locale, gli scarti metrici e la posizione dei muri a terra. Le sovrapposizioni per i componenti nominati sono quote indicative della sagoma fissata contenute nel perimetro di confronto."
+    }
+  },
+  "roofScaleControl": {
+    "draw": 1,
+    "id": "osm-19269730-f8fa4c1a59236bd5"
+  },
+  "releasedCorrection": {
+    "draw": 24,
+    "id": "osm-19269730-14165384c0729b4b",
+    "pullRequest": 150,
+    "revision": "b9f6ebe17d286d4d0e83cec07d706b8ab459d32f",
+    "rooftopNotchControl": [
+      12.33394,
+      45.439835
+    ],
+    "roofs": [
+      {
+        "id": "san-polo-pescaria-stalon-1997",
+        "outlineId": "san-polo-pescaria-stalon-1913",
+        "anchor": [
+          12.333815,
+          45.439654
+        ],
+        "label": {
+          "en": "Stalon, retail fish market",
+          "it": "Stalon, mercato del pesce al minuto"
+        },
+        "form": {
+          "en": "The long inland roof follows the Rio de le Becarie. The change of slope in both aerials puts its main ridge along approximately 038° true.",
+          "it": "La lunga copertura verso l’interno segue il rio de le Becarie. Il cambio di falda nelle due ortofoto indica un colmo principale orientato a circa 038° rispetto al nord geografico."
+        },
+        "frozenWallOverlapPercent": 55.6
+      },
+      {
+        "id": "san-polo-pescaria-wholesale-loggia-1997",
+        "outlineId": "san-polo-pescaria-wholesale-loggia-1913",
+        "anchor": [
+          12.334083,
+          45.43986
+        ],
+        "label": {
+          "en": "Pescheria, wholesale fish market",
+          "it": "Pescheria, mercato del pesce all’ingrosso"
+        },
+        "form": {
+          "en": "The compact roof at the Grand Canal mouth leaves the Campo to its southeast open. The 1908 photograph and 1915 view show a hipped roof with a short ridge parallel to the canal front, approximately 126°/306° true.",
+          "it": "Il tetto compatto allo sbocco sul Canal Grande lascia libero il campo a sud-est. La fotografia del 1908 e la veduta del 1915 mostrano un tetto a padiglione con un breve colmo parallelo al fronte sul canale, a circa 126°/306° rispetto al nord geografico."
+        },
+        "frozenWallOverlapPercent": 35.5
+      }
+    ],
+    "note": {
+      "en": "The two roofs and the open notch are the released correction. The long retail roof follows the Rio de le Becarie and its principal axis is about 038° true. The compact wholesale hip follows the Grand Canal frontage at about 126°/306° true and leaves the Campo to the southeast open. The two Stalon picks vary by about 5 m in raw WMS coordinates. The rio-side ground return and any small connection remain unresolved.",
+      "it": "Le due coperture e il varco aperto costituiscono la correzione pubblicata. Il lungo tetto al minuto segue il rio de le Becarie e ha asse principale a circa 038° rispetto al nord geografico. Il padiglione compatto all’ingrosso segue il fronte sul Canal Grande a circa 126°/306° e lascia libero il campo a sud-est. I due riscontri dello Stalon differiscono di circa 5 m nelle coordinate WMS originali. Il risvolto a terra verso il rio e un eventuale raccordo minore restano da verificare."
+    },
+    "limits": {
+      "en": "Exact roof edges, ridge endpoints and levels, pitch, eaves, covering and colours remain unresolved. The 5 m wall height is schematic. Ground-wall lines, any small link by the rio, and façade materials, finishes, openings and trim remain unverified.",
+      "it": "Restano da verificare i bordi esatti, gli estremi e le quote del colmo, le pendenze, le gronde, il manto e i colori. L’altezza dei muri di 5 m è schematica. Restano da verificare il tracciato dei muri a terra, un eventuale raccordo verso il rio e i materiali, le finiture, le aperture e le decorazioni dei prospetti."
+    },
+    "sourceIds": [
+      "aima1996",
+      "mase1998",
+      "frozenTiles",
+      "marketRelease",
+      "marketDetail",
+      "marketA96",
+      "marketC98",
+      "stalonOutline",
+      "wholesaleOutline",
+      "breda1908",
+      "salviati1908",
+      "market1915"
+    ]
+  },
+  "sources": {
+    "aima1996": {
+      "title": {
+        "en": "AIMA monochrome district crop · August 1996",
+        "it": "Ortofoto AIMA in bianco e nero del sestiere · agosto 1996"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3224,45.4348,12.3368,45.4409&WIDTH=1900&HEIGHT=1150&FORMAT=image/png"
+    },
+    "mase1998": {
+      "title": {
+        "en": "MASE colour district crop · 9 July 1998",
+        "it": "Ortofoto MASE a colori del sestiere · 9 luglio 1998"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3224,45.4348,12.3368,45.4409&WIDTH=1900&HEIGHT=1150&FORMAT=image/png"
+    },
+    "flightIndex": {
+      "title": {
+        "en": "Aerial flight metadata and frame dates",
+        "it": "Metadati dei voli e date dei fotogrammi"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/data/venice-aerial-dates.json"
+    },
+    "landsat1997": {
+      "title": {
+        "en": "Landsat 5 TM · 17 September 1997",
+        "it": "Landsat 5 TM · 17 settembre 1997"
+      },
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1"
+    },
+    "circe": {
+      "title": {
+        "en": "CIRCE aerial catalogue",
+        "it": "Catalogo delle riprese aeree CIRCE"
+      },
+      "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1"
+    },
+    "survey": {
+      "title": {
+        "en": "Atlas survey evidence and rights",
+        "it": "Riscontri da rilievo e diritti nell’atlante"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/docs/city-survey-evidence.md"
+    },
+    "frozenTiles": {
+      "title": {
+        "en": "Frozen z16 building tiles",
+        "it": "Tasselli z16 degli edifici alla revisione fissata"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/tree/8b0eed9f5c588bcdaa5db3a05292f375f919a795/public/city/tiles/16"
+    },
+    "sanPolo": {
+      "title": {
+        "en": "San Polo named component and survey controls",
+        "it": "Componenti nominati e riscontri di rilievo a San Polo"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/data/district-work/san-polo.json"
+    },
+    "sanRocco": {
+      "title": {
+        "en": "Scuola Grande di San Rocco · history of the church",
+        "it": "Scuola Grande di San Rocco · storia della chiesa"
+      },
+      "url": "https://www.scuolagrandesanrocco.org/en/buildings/church/"
+    },
+    "breda1908": {
+      "title": {
+        "en": "Breda · February 1908 market report",
+        "it": "Breda · relazione sul mercato, febbraio 1908"
+      },
+      "url": "https://archive.org/details/lediliziamoderna17unse/page/n14/mode/1up"
+    },
+    "salviati1908": {
+      "title": {
+        "en": "Salviati · wholesale Pescheria, plate XI, 1908",
+        "it": "Salviati · Pescheria all’ingrosso, tavola XI, 1908"
+      },
+      "url": "https://archive.org/details/lediliziamoderna17unse/page/n116/mode/1up"
+    },
+    "market1915": {
+      "title": {
+        "en": "Pescheria canal view, published in 1915 · Library of Congress",
+        "it": "Pescheria dal canale, veduta pubblicata nel 1915 · Library of Congress"
+      },
+      "url": "https://www.loc.gov/pictures/item/2006686185/"
+    },
+    "market1913": {
+      "title": {
+        "en": "1908 report and 1913 market comparison records",
+        "it": "Relazione del 1908 e schede di confronto del mercato nel 1913"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/data/district-work/san-polo-market-1886-1913.json"
+    },
+    "donzella": {
+      "title": {
+        "en": "Donzella frontage evidence",
+        "it": "Riscontri per il fronte di Donzella"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/docs/district-work/san-polo.md#c-1886-ordinary-walls-behind-the-pescheria"
+    },
+    "marketRelease": {
+      "title": {
+        "en": "September 1997 market roof correction · #150",
+        "it": "Correzione delle coperture del mercato nel settembre 1997 · #150"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/150"
+    },
+    "marketDetail": {
+      "title": {
+        "en": "Released market IDs, form and limits",
+        "it": "ID pubblicati, forma e limiti delle coperture del mercato"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/b9f6ebe17d286d4d0e83cec07d706b8ab459d32f/data/district-work/san-polo-market-1997.json"
+    },
+    "marketA96": {
+      "title": {
+        "en": "August 1996 monochrome aerial · AIMA 128130w",
+        "it": "Ortofoto in bianco e nero, agosto 1996 · AIMA 128130w"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.1994.32&STYLES=&BBOX=12.3334,45.43937,12.33446,45.44009&WIDTH=720&HEIGHT=700&FORMAT=image/png",
+      "rights": {
+        "en": "MASE Geoportale Nazionale",
+        "it": "MASE Geoportale Nazionale"
+      }
+    },
+    "marketC98": {
+      "title": {
+        "en": "9 July 1998 colour aerial · 127160 and 128130",
+        "it": "Ortofoto a colori, 9 luglio 1998 · 127160 e 128130"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:4326&LAYERS=OI.ORTOIMMAGINI.2000.32&STYLES=&BBOX=12.3334,45.43937,12.33446,45.44009&WIDTH=720&HEIGHT=700&FORMAT=image/png",
+      "rights": {
+        "en": "MASE Geoportale Nazionale",
+        "it": "MASE Geoportale Nazionale"
+      }
+    },
+    "stalonOutline": {
+      "title": {
+        "en": "Stalon envelope · OSM way 138801085 v9",
+        "it": "Sagoma dello Stalon · OSM 138801085 v9"
+      },
+      "url": "https://www.openstreetmap.org/way/138801085/history/9",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0",
+        "it": "© collaboratori di OpenStreetMap, ODbL 1.0"
+      }
+    },
+    "wholesaleOutline": {
+      "title": {
+        "en": "Wholesale hall envelope · OSM way 489951057 v7",
+        "it": "Sagoma della loggia all’ingrosso · OSM 489951057 v7"
+      },
+      "url": "https://www.openstreetmap.org/way/489951057/history/7",
+      "rights": {
+        "en": "© OpenStreetMap contributors, ODbL 1.0",
+        "it": "© collaboratori di OpenStreetMap, ODbL 1.0"
+      }
+    },
+    "places": {
+      "title": {
+        "en": "Frozen Rialto place and observations",
+        "it": "Scheda fissata del ponte di Rialto e relative osservazioni"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/8b0eed9f5c588bcdaa5db3a05292f375f919a795/data/places.json"
+    },
+    "rialtoSpan": {
+      "title": {
+        "en": "Rialto stone span · Italia.it",
+        "it": "Campata in pietra del ponte di Rialto · Italia.it"
+      },
+      "url": "https://www.italia.it/it/veneto/venezia/ponte-di-rialto"
+    },
+    "malgarotto": {
+      "title": {
+        "en": "Malgarotto · construction chronology, 1588–1592",
+        "it": "Malgarotto · cronologia costruttiva, 1588–1592"
+      },
+      "url": "https://www.conoscerevenezia.it/?p=22584"
+    },
+    "barbari": {
+      "title": {
+        "en": "De’ Barbari woodcut, 1500 · Cleveland Museum of Art",
+        "it": "Xilografia di de’ Barbari, 1500 · Cleveland Museum of Art"
+      },
+      "url": "https://www.clevelandart.org/art/1949.565"
+    },
+    "carpaccio": {
+      "title": {
+        "en": "Carpaccio, 1496 · Gallerie dell’Accademia",
+        "it": "Carpaccio, 1496 · Gallerie dell’Accademia"
+      },
+      "url": "https://www.gallerieaccademia.it/miracolo-della-reliquia-della-croce-al-ponte-di-rialto"
+    },
+    "ughi": {
+      "title": {
+        "en": "Ughi, c. 1729 · Library of Congress",
+        "it": "Ughi, c. 1729 · Library of Congress"
+      },
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/10135,6280,800,800/800,/0/default.jpg"
+    },
+    "canaletto": {
+      "title": {
+        "en": "Canaletto, 1740s · Wallace Collection P511",
+        "it": "Canaletto, anni 1740 · Wallace Collection P511"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Canaletto_(1697-1768"
+    },
+    "iuav": {
+      "title": {
+        "en": "Guerra and Fanello, 2011 · IUAV survey",
+        "it": "Guerra e Fanello, 2011 · rilievo IUAV"
+      },
+      "url": "https://air.iuav.it/handle/11578/48288"
+    },
+    "otb": {
+      "title": {
+        "en": "OTB · 2016 Rialto restoration",
+        "it": "OTB · restauro del ponte di Rialto, 2016"
+      },
+      "url": "https://www.otbfoundation.org/en/projects/rialto-bridge"
+    },
+    "rialtoPhotoSep": {
+      "title": {
+        "en": "Gerda Arendt · 20 September 2024, CC0",
+        "it": "Gerda Arendt · 20 settembre 2024, CC0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Rialto_Bridge_from_roof_terrace,_Venice.jpg"
+    },
+    "rialtoPhotoDec": {
+      "title": {
+        "en": "kallerna · 11 December 2024, CC BY-SA 4.0",
+        "it": "kallerna · 11 dicembre 2024, CC BY-SA 4.0"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_2.jpg"
+    }
+  },
+  "ordinary": [
+    {
+      "draw": 1,
+      "id": "osm-19269730-f8fa4c1a59236bd5",
+      "anchor": [
+        12.334278,
+        45.439001
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Roof-scale control. The elongated NW–SE Rialto-side volume fits the principal roof group in both aerials. Register the uncertain southeast step against the adjoining lane and both aerials before tracing a separate ridge or return.",
+        "it": "Il volume allungato NO–SE verso Rialto corrisponde al gruppo principale di tetti in entrambe le ortofoto. È il controllo alla scala delle coperture. Il salto verso sud-est appare come una discontinuità scura di margine incerto. Va riscontrato con la calle prima di tracciare un colmo o un risvolto separato."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm main slopes and a pale southeast patch in the July 1998 image. The patch attribution, covering and exact 17 September 1997 colour remain open.",
+        "it": "Falde principali calde e chiazza chiara all’estremità sud-est nell’immagine di luglio 1998. Restano aperte l’attribuzione della chiazza, il manto e la tinta del 17 settembre 1997."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 2,
+      "id": "osm-20223010-d31b965f9a443717",
+      "anchor": [
+        12.329579,
+        45.43839
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 15,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Long NW–SE range and small interior opening agree broadly. Use the opening as a plan control. Side slopes and the north-end break need a closer record.",
+        "it": "Il lungo corpo NO–SE e la piccola apertura interna corrispondono a grandi linee. L’apertura serve per il riscontro in pianta. Restano da verificare le falde laterali e la discontinuità a nord."
+      },
+      "july1998RoofSurface": {
+        "en": "Mostly warm slopes. Pale margin and interior dark opening have unresolved surface attribution.",
+        "it": "Falde perlopiù calde. L’attribuzione del margine chiaro e dell’apertura scura interna è incerta."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 3,
+      "id": "osm-19269730-74faa3b34b50e899",
+      "anchor": [
+        12.332405,
+        45.43877
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Oblique canal-side range fits broadly. Stepped inland returns sit within adjacent roof and shadow. The principal run is clearer than the branches.",
+        "it": "Il corpo obliquo lungo il canale corrisponde a grandi linee. I risvolti a gradoni verso l’interno si confondono con tetti e ombre adiacenti. L’asse principale si distingue meglio delle diramazioni."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm inland surface and bright canal-side strip. The bright strip may include sunlit wall or eaves. Covering held.",
+        "it": "Superficie calda verso l’interno e fascia luminosa sul canale, forse muro illuminato o gronda. Manto da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 4,
+      "id": "osm-19269730-2ff527968b379930",
+      "anchor": [
+        12.328843,
+        45.436946
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Small oblique rectangle crosses a bright WSW–ENE band against the Rio di San Polo context. The band alone cannot resolve a roof division or the waterward ground edge.",
+        "it": "Il piccolo rettangolo obliquo attraversa una fascia luminosa OSO–ENE presso il Rio di San Polo. La fascia lascia indeterminate la separazione tra le coperture e la linea a terra verso l’acqua."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm areas on either side and a pale central band. Hold the material of the narrow feature.",
+        "it": "Zone calde ai lati di una fascia centrale chiara. Il materiale della fascia resta da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 5,
+      "id": "osm-19269730-081d8868695c2ae8",
+      "anchor": [
+        12.331616,
+        45.438326
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Bent range and the interior recess agree at roof-group scale. The corner changes direction and the inner returns merge into adjoining roofs. Hold the single continuous ridge.",
+        "it": "Il corpo piegato e il rientro interno corrispondono alla scala del gruppo di tetti. L’angolo cambia direzione e i risvolti interni si confondono con i tetti attigui. La continuità del colmo resta da verificare."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm main surfaces, a pale tip and dark returns. Assign colour only to the exposed warm areas.",
+        "it": "Campi principali caldi, estremità chiara e risvolti scuri. L’osservazione cromatica riguarda le sole parti calde esposte."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 6,
+      "id": "osm-8154422150-afa27acbf39ab501",
+      "anchor": [
+        12.326297,
+        45.43663
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 30,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Pale south projection within the Frari church is recognizable. The proxy overlaps about 99% with the separately mapped church envelope when measured as a share of the proxy. The projection is distinct from the adjacent Frari campanile. Hold the generic ridge.",
+        "it": "Si riconosce la sporgenza chiara a sud della chiesa dei Frari, distinta dal campanile vicino. Circa il 99% della sagoma di modello ricade nel perimetro della chiesa tracciato a parte. Colmo generico da verificare."
+      },
+      "july1998RoofSurface": {
+        "en": "Pale, low-contrast area with warm neighbours. The exposed covering and the contribution of strong illumination are unresolved.",
+        "it": "Zona chiara e poco contrastata accanto a superfici calde. Restano indeterminati il manto esposto e il contributo della luce intensa."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles",
+        "sanPolo"
+      ]
+    },
+    {
+      "draw": 7,
+      "id": "osm-19269730-c42c6e008b9c1f03",
+      "anchor": [
+        12.333175,
+        45.43876
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Angled group around multiple dark openings matches at block scale. Individual ridge lengths and the division of the short return need component tracing.",
+        "it": "Il complesso angolato attorno a più aperture scure corrisponde alla scala dell’isolato. Le lunghezze dei colmi e la divisione del breve risvolto richiedono tracciati distinti."
+      },
+      "july1998RoofSurface": {
+        "en": "Several warm slopes and bright edge strips. Hold a single covering assignment across the group.",
+        "it": "Più falde calde e fasce chiare ai margini. Il manto va verificato per ciascun corpo."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 8,
+      "id": "osm-18047380-4e171c0b370169a9",
+      "anchor": [
+        12.323297,
+        45.438329
+      ],
+      "disposition": "held",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Very narrow WNW–ESE strip lies in a gap between larger roof groups. A separate volume or roof edge cannot be resolved. Check for a passage or connecting element before retaining a solid.",
+        "it": "La fascia molto stretta ONO–ESE si trova tra gruppi di tetti più grandi. Una sagoma autonoma rimane incerta. Va verificata la presenza di un passaggio o raccordo prima di confermare il volume pieno."
+      },
+      "july1998RoofSurface": {
+        "en": "Dark gap and discontinuous warm pixels. Roof surface assignment held.",
+        "it": "Vuoto scuro e pixel caldi discontinui. La superficie della copertura resta da attribuire."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 9,
+      "id": "osm-19269730-67e55fa946445048",
+      "anchor": [
+        12.327497,
+        45.435318
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Stepped canal-edge group agrees at roof scale, including the main NW–SE axis and change of width. Court-side edges and canal wall line remain open.",
+        "it": "Il gruppo a gradoni sul canale corrisponde alla scala dei tetti, compresi l’asse principale NO–SE e il cambio di larghezza. Restano incerti i margini verso la corte e il muro lungo il canale."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm main slope with a bright waterside edge. Record the warm slope at the comparison date and hold the waterside surface.",
+        "it": "Falda principale calda con bordo luminoso verso l’acqua. La tinta calda riguarda la data del confronto. La superficie lungo l’acqua resta da identificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 10,
+      "id": "osm-19269730-16bf76a3cfc8f548",
+      "anchor": [
+        12.327087,
+        45.436178
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Small angular part of a roof group. The proxy runs across a pale inset at the southeast side and a warmer slope on the northwest side. The separate roof break is open.",
+        "it": "Piccola parte angolata di un gruppo di tetti. La sagoma attraversa un rientro chiaro a sud-est e una falda più calda a nord-ovest. L’eventuale separazione delle coperture resta aperta."
+      },
+      "july1998RoofSurface": {
+        "en": "Mixed warm and pale. Hold any terrace or covering assignment at the pale inset.",
+        "it": "Zone calde e chiare. La presenza di una terrazza e il manto del rientro chiaro restano da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 11,
+      "id": "osm-19269730-1c56ec5e633cf57b",
+      "anchor": [
+        12.332434,
+        45.439579
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Short NW–SE roof on the end of a row corresponds broadly. The southeast termination and adjoining seam remain approximate.",
+        "it": "Il breve tetto NO–SE all’estremità della schiera corrisponde a grandi linee. Il margine sud-est e la giunzione con il tetto contiguo restano approssimativi."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm and brighter southeast edge. Hold individual covering and termination material.",
+        "it": "Campi caldi e margine sud-est più luminoso. Manto e materiale del margine da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 12,
+      "id": "osm-8154550122-d49104f3144d64fa",
+      "anchor": [
+        12.325416,
+        45.436845
+      ],
+      "disposition": "held",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 26,
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Narrow San Rocco church frontage strip. About 92% lies inside the named church trace. The bright field is continuous with the church front. The tile has a 26 m wall and no separate roof tier. Review as a frontage element of the church.",
+        "it": "Stretta fascia sul fronte della chiesa di San Rocco, per circa il 92% entro la sagoma della chiesa. Il campo chiaro prosegue sul fronte. Il tassello contiene un muro di modello di 26 m. Va verificato come elemento del prospetto della chiesa."
+      },
+      "july1998RoofSurface": {
+        "en": "Pale at the public face. Roof covering inapplicable to the supported frontage interpretation. Any independent roof stays held.",
+        "it": "Campo chiaro sul fronte pubblico. Nell’interpretazione come elemento di facciata il manto è inapplicabile. Un eventuale tetto autonomo resta da verificare."
+      },
+      "historicalFace": {
+        "wallMaterial": {
+          "en": "Istrian stone on the named public face (SR).",
+          "it": "Pietra d’Istria sul fronte pubblico documentato (SR)."
+        },
+        "trim": {
+          "en": "Stone orders, pilasters and aedicules on that face (SR).",
+          "it": "Ordini in pietra, lesene ed edicole di quello stesso fronte (SR)."
+        },
+        "facade": {
+          "en": "SR dates Maccaruzzi’s three-bay public face to 1765–69. The frozen tile has no separate roof tier for this strip. September condition and hidden faces remain open.",
+          "it": "SR data al 1765–69 il fronte pubblico di Maccaruzzi a tre campate. Nel tassello fissato manca un livello di copertura autonomo per la fascia. Stato a settembre e lati nascosti da verificare."
+        }
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles",
+        "sanPolo",
+        "sanRocco"
+      ]
+    },
+    {
+      "draw": 13,
+      "id": "osm-18047380-a6d479aeff0cec47",
+      "anchor": [
+        12.326345,
+        45.436105
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Large block with elongated wings, a long interior division and smaller dark openings. Group fits. The proxies span several distinct slopes and breaks.",
+        "it": "Grande isolato con ali allungate, lunga divisione interna e aperture scure minori. La sagoma complessiva corrisponde e le sagome di modello attraversano più falde e discontinuità."
+      },
+      "july1998RoofSurface": {
+        "en": "Several warm slopes with pale edges. Interior openings and the narrow bright strips require separate assignments.",
+        "it": "Più falde calde con bordi chiari. Aperture interne e fasce chiare strette richiedono attribuzioni distinte."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 14,
+      "id": "osm-19269730-e0ccda3d0651d01c",
+      "anchor": [
+        12.330517,
+        45.437046
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Near north–south range along the east side of a dark passage. Principal footprint position agrees at roof scale. The east edge shares an adjoining break and needs tracing.",
+        "it": "Il corpo quasi N–S a est di un passaggio scuro corrisponde alla scala del tetto. Il margine orientale condivide una discontinuità con il tetto vicino e richiede un tracciato."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm main plane and a pale eastern break. Covering and pale-edge attribution held.",
+        "it": "Falda principale calda e discontinuità chiara a est. Manto e attribuzione del margine da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 15,
+      "id": "osm-19269730-1a5c000a1d7d7121",
+      "anchor": [
+        12.331668,
+        45.437296
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Oblique group on the north edge of a green court. The main mass fits. The model spans bright extensions and dark notches at the south end. Separate their roof and ground extents.",
+        "it": "Gruppo obliquo sul lato nord di una corte verde. Il corpo principale corrisponde. A sud il modello attraversa appendici chiare e rientri scuri. Vanno distinti gli ingombri in copertura e a terra."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm main roof and pale south pieces. Hold terrace or canopy identification.",
+        "it": "Tetto principale caldo e parti chiare a sud. L’eventuale terrazza o tettoia resta da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 16,
+      "id": "osm-19269730-2e43e7990ba49836",
+      "anchor": [
+        12.334761,
+        45.438294
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Narrow curving NW–SE range agrees broadly between adjoining lanes. The images support the long roof axis and a bend. Individual party-wall stops and pitch remain open.",
+        "it": "Lo stretto corpo curvo NO–SE tra le calli corrisponde a grandi linee. Le ortofoto documentano l’asse lungo e il cambio di direzione. Pendenze e limiti dei muri divisori restano aperti."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm strip broken by pale areas at the bend and southeast end. Hold separate coverings.",
+        "it": "Fascia calda interrotta da zone chiare in curva e all’estremità sud-est. Manti da verificare per ciascun tratto."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 17,
+      "id": "osm-18041640-238afc8835ea305f",
+      "anchor": [
+        12.333931,
+        45.439534
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 19,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Long NE–SW range south of the Stalon has a recognizable block envelope and a small interior dark break. Both ends and the centre require separate roof tracing.",
+        "it": "Il lungo corpo NE–SO a sud dello Stalon è riconoscibile come isolato con una piccola discontinuità interna scura. Le estremità e il centro richiedono tracciati distinti."
+      },
+      "july1998RoofSurface": {
+        "en": "Mixed warm planes and pale breaks along the range. Hold the nature of the small dark opening and each covering.",
+        "it": "Falde calde alternate a discontinuità chiare. Natura dell’apertura scura e singoli manti da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 18,
+      "id": "osm-18047380-580d9f4a47a39ad0",
+      "anchor": [
+        12.325083,
+        45.438026
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Long narrow west–east wing against a tree-filled space and a pale court. The axis agrees. The step at the west end is approximate and the southeast edge needs ground control.",
+        "it": "La stretta ala O–E tra uno spazio alberato e una corte chiara corrisponde per asse. Il gradino a ovest è approssimativo e il bordo a sud-est richiede un riscontro a terra."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm strip and pale court-side border. Hold the edge surface and any material beyond the strip.",
+        "it": "Fascia calda con bordo chiaro verso la corte. Il materiale del margine e delle superfici adiacenti resta da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 19,
+      "id": "osm-21069800-ac3da539f30021d8",
+      "anchor": [
+        12.329366,
+        45.437193
+      ],
+      "disposition": "held",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Narrow hooked strip at the western end of San Polo church. About 90% lies inside the named 1997 church outline. Both panels place it against the main church roof. Hold a separate roof and standalone volume.",
+        "it": "Fascia stretta e uncinata all’estremità occidentale della chiesa di San Polo. Circa il 90% ricade entro il perimetro della chiesa dell’edizione 1997. In entrambe le immagini è a ridosso del tetto principale. Tetto e volume autonomi da verificare."
+      },
+      "july1998RoofSurface": {
+        "en": "The small strip crosses pale and warm pixels at the church edge. Separate roof covering unresolved.",
+        "it": "La piccola fascia attraversa pixel chiari e caldi al margine della chiesa. Manto autonomo incerto."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles",
+        "sanPolo"
+      ]
+    },
+    {
+      "draw": 20,
+      "id": "osm-19269730-c921f493f974a4bd",
+      "anchor": [
+        12.327906,
+        45.43896
+      ],
+      "disposition": "held",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Small elongated proxy at the corner of a tree-filled enclosure. Shadow and foliage obscure the ground edge and the apparent small top. Keep the volume provisional.",
+        "it": "Piccola sagoma allungata all’angolo di un recinto alberato. Ombra e vegetazione nascondono il limite a terra e l’apparente sommità. Il volume resta provvisorio."
+      },
+      "july1998RoofSurface": {
+        "en": "Dark and green-edge pixels dominate. No assignable exposed cover.",
+        "it": "Prevalgono pixel scuri e ai margini del verde. Il manto esposto resta da identificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 21,
+      "id": "osm-19269730-3f59bf1ae7643795",
+      "anchor": [
+        12.33272,
+        45.440283
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Canal-end head and larger inland roof are visible with a narrow connection or gap. Keep the two masses approximate. Hold the connector and the waterside wall line.",
+        "it": "Si distinguono il corpo verso il canale e il tetto maggiore verso l’interno, con un sottile raccordo o varco. Le due masse restano indicative. Raccordo e muro verso l’acqua sono da verificare."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm inland plane and smaller warm-to-pale head. Covering at the connection unresolved.",
+        "it": "Falda interna calda e corpo minore dal caldo al chiaro. Il manto presso il raccordo resta incerto."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 22,
+      "id": "osm-19269730-634f908e68a5947f",
+      "anchor": [
+        12.332315,
+        45.439547
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Compact oblique group at a passage corner. The panels agree on its location and the light central shoulder. The exact ridge and party-wall limits remain open.",
+        "it": "Gruppo obliquo compatto all’angolo di un passaggio. Le ortofoto concordano sulla posizione e sulla spalla centrale chiara. Restano da precisare il colmo e i muri divisori."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm sides with a broad pale middle. Hold the nature and boundaries of the pale patch.",
+        "it": "Lati caldi con ampia fascia centrale chiara. Natura e limiti della chiazza da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 23,
+      "id": "osm-18047380-327371ce371fec78",
+      "anchor": [
+        12.324553,
+        45.438375
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Long bent roof beside a green court is identifiable in both panels. The main axis and offset agree. The internal pale division requires separate tracing.",
+        "it": "Il tetto lungo e piegato lungo una corte verde è leggibile in entrambe le ortofoto. Asse e spostamento laterale corrispondono. La divisione chiara interna richiede un tracciato separato."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm contiguous areas on both sides of a pale break. Covering and the treatment of the break held.",
+        "it": "Aree calde contigue ai lati di una discontinuità chiara. Manto e natura della discontinuità da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 24,
+      "id": "osm-19269730-14165384c0729b4b",
+      "anchor": [
+        12.333826,
+        45.439664
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "releasedRoofIds": [
+        "san-polo-pescaria-stalon-1997",
+        "san-polo-pescaria-wholesale-loggia-1997"
+      ],
+      "openNotch": true,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "The frozen draw combined the retail Stalon and the wholesale Pescheria. Released correction #150 shows two separate principal roofs and the open notch. The August 1996 and 9 July 1998 aerials support their approximate position and broad roof form at grade C.",
+        "it": "Il campione fissato riuniva in un’unica sagoma lo Stalon al minuto e la Pescheria all’ingrosso. La modifica pubblicata con #150 rappresenta le due coperture e lascia aperto il varco. Le ortofoto di agosto 1996 e del 9 luglio 1998 sostengono con grado C la posizione indicativa e la forma generale dei tetti."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm exposed patches appear on both roofs in July 1998. The 1908 photograph shows the wholesale hip. Coverings, exact colours, pitch and hidden slopes for September 1997 remain open.",
+        "it": "Nell’immagine di luglio 1998 sono visibili porzioni calde su entrambe le coperture. La foto del 1908 documenta il padiglione all’ingrosso. Manto, colori esatti, pendenze e superfici nascoste del settembre 1997 restano da verificare."
+      },
+      "historicalFace": {
+        "wallMaterial": {
+          "en": "The 1908 report is a historical comparison. September materials and finishes remain open on each hall.",
+          "it": "La relazione del 1908 è un confronto storico. Materiali e finiture di settembre restano aperti per entrambe le sale."
+        },
+        "trim": {
+          "en": "The 1908 photo scopes the wholesale loggia openings. September trim and fittings on both halls remain open.",
+          "it": "La foto del 1908 documenta le aperture della loggia all’ingrosso. Finiture e accessori di settembre restano aperti per entrambe le sale."
+        },
+        "facade": {
+          "en": "Salviati’s 1908 plate shows the pointed wholesale canal arcade and upper loggia. Breda records the retail rebuild. September openings and conditions stay open for each face.",
+          "it": "La tavola di Salviati del 1908 mostra le arcate acute sul canale e la loggia superiore del mercato all’ingrosso. Breda documenta la ricostruzione dello Stalon. Aperture e stato a settembre restano aperti per ogni fronte."
+        }
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles",
+        "marketRelease",
+        "marketDetail",
+        "marketA96",
+        "marketC98",
+        "stalonOutline",
+        "wholesaleOutline",
+        "breda1908",
+        "salviati1908",
+        "market1915"
+      ]
+    },
+    {
+      "draw": 25,
+      "id": "osm-19269730-567be6022ba0c60b",
+      "anchor": [
+        12.328484,
+        45.437176
+      ],
+      "disposition": "partial",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Angled compound wraps dark recesses. Main envelope and roof-group date agree. The bright centre and south arm interrupt a continuous roof. Retain the voids and trace the roof units individually.",
+        "it": "Il complesso angolato circonda rientranze scure. L’inviluppo principale corrisponde alla scala del gruppo di tetti. Il centro chiaro e l’ala a sud interrompono la continuità. Vanno preservati i vuoti e tracciate le singole coperture."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm segments around pale centre and dark voids. Hold the pale field and voids outside the exposed-roof colour observations.",
+        "it": "Segmenti caldi attorno a un centro chiaro e a vuoti scuri. Il campo chiaro e i vuoti restano fuori dalle osservazioni cromatiche delle falde esposte."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 26,
+      "id": "osm-1388437500-a4595043605d1312",
+      "anchor": [
+        12.325279,
+        45.436941
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 20,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Principal San Rocco church roof body. About 100% of the proxy falls inside the district church trace. Both flights show the same NW–SE roof axis. The church frontage and the pale southeast end require separate treatment.",
+        "it": "Corpo principale del tetto della chiesa di San Rocco. Quasi tutta la sagoma di modello ricade nel perimetro della chiesa. Entrambe le riprese mostrano lo stesso asse NO–SE. Il fronte e l’estremità chiara a sud-est richiedono un esame distinto."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm main roof. Bright southeast edge adjoins the documented stone public face. Hold visible roof covering and keep the stone separate.",
+        "it": "Falda principale calda. Il bordo luminoso a sud-est è adiacente alla facciata pubblica in pietra. Il manto e l’attribuzione del bordo restano aperti."
+      },
+      "historicalFace": {
+        "wallMaterial": {
+          "en": "Istrian stone on the southeast public face (SR). The side walls remain open.",
+          "it": "Pietra d’Istria sul fronte pubblico a sud-est (SR). Muri laterali da verificare."
+        },
+        "trim": {
+          "en": "The published stone orders and aedicules belong to the public face (SR).",
+          "it": "Ordini ed edicole in pietra pubblicati appartengono al fronte pubblico (SR)."
+        },
+        "facade": {
+          "en": "Join the documented three-bay face to draw 12 once the component alignment is checked. September condition and unseen faces remain open.",
+          "it": "Collegare il fronte documentato a tre campate al campione 12 dopo aver verificato il raccordo. Stato a settembre e lati non visibili restano aperti."
+        }
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles",
+        "sanPolo",
+        "sanRocco"
+      ]
+    },
+    {
+      "draw": 27,
+      "id": "osm-19269730-fbe133afd54fff1f",
+      "anchor": [
+        12.334348,
+        45.439376
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Range between Calle Prima de la Donzella and Calle de la Donzella. The NE–SW roof run fits both aerials. Individual endpoints, party-wall line and openings remain unresolved.",
+        "it": "Il corpo tra Calle Prima de la Donzella e Calle de la Donzella corrisponde in entrambe le ortofoto lungo l’asse NE–SO. Estremi, muri divisori e aperture restano da verificare."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm long slopes and pale lane edges. The covering remains open.",
+        "it": "Falde lunghe calde e bordi chiari lungo le calli. Manto da verificare."
+      },
+      "historicalFace": {
+        "facade": {
+          "en": "The older canopy views locate this range without resolving openings or finishes. The September face remains open.",
+          "it": "Le vedute della vecchia tettoia individuano il corpo. Aperture e finiture del fronte a settembre restano da verificare."
+        }
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles",
+        "market1913",
+        "donzella"
+      ]
+    },
+    {
+      "draw": 28,
+      "id": "osm-19269730-5913bc72c230e2d4",
+      "anchor": [
+        12.327094,
+        45.436669
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Short NW–SE roof group fits broadly. The end near the pale open area and the line to the connected roofs need a ground survey.",
+        "it": "Il breve gruppo di tetti orientato NO–SE corrisponde a grandi linee. L’estremità presso lo spazio chiaro e la giunzione con i tetti connessi richiedono un rilievo a terra."
+      },
+      "july1998RoofSurface": {
+        "en": "Muted warm roof and locally pale ends. Covering held.",
+        "it": "Tetto di tinta calda attenuata e estremità localmente chiare. Manto da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 29,
+      "id": "osm-19269730-385e5a9de4919207",
+      "anchor": [
+        12.331563,
+        45.436581
+      ],
+      "disposition": "principal",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160",
+          "128130"
+        ]
+      },
+      "frozenWallTopMeters": 5,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Roof following the east edge of a green court fits broadly. The northeast notch and pale south end are visible as breaks. Ground extent and roof section remain open.",
+        "it": "Il tetto sul lato orientale di una corte verde corrisponde a grandi linee. Il rientro a nord-est e l’estremità chiara a sud sono visibili come discontinuità. Perimetro a terra e sezione restano aperti."
+      },
+      "july1998RoofSurface": {
+        "en": "Warm principal roof with pale south margin. Covering and pale margin material held.",
+        "it": "Tetto principale caldo con margine chiaro a sud. Manto e materiale del margine da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    },
+    {
+      "draw": 30,
+      "id": "osm-1388420550-9a76f1edd0c9f1a9",
+      "anchor": [
+        12.324538,
+        45.437989
+      ],
+      "disposition": "held",
+      "flightFrames": {
+        "aima1996": [
+          "127160w"
+        ],
+        "mase1998": [
+          "127160"
+        ]
+      },
+      "frozenWallTopMeters": 6,
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "note": {
+        "en": "Narrow diagonal proxy at a garden and passage edge crosses foliage, shadow and small pale pixels. The panels do not provide a secure standalone roof correspondence.",
+        "it": "La stretta sagoma diagonale al margine di un giardino e di un passaggio attraversa vegetazione, ombra e piccoli pixel chiari. Resta incerta la corrispondenza con una copertura autonoma."
+      },
+      "july1998RoofSurface": {
+        "en": "No assignable exposed covering. Hold the discrete roof and volume.",
+        "it": "Resta da identificare il manto esposto. Tetto e volume distinti da verificare."
+      },
+      "sourceIds": [
+        "aima1996",
+        "mase1998",
+        "frozenTiles"
+      ]
+    }
+  ],
+  "mandatory": [
+    {
+      "id": "ponte-di-rialto",
+      "role": "active-stone-bridge",
+      "anchor": [
+        12.33593,
+        45.43804
+      ],
+      "flightQueryAnchor": [
+        12.335899,
+        45.438052
+      ],
+      "flightFrames": {
+        "aima1996": [
+          "128130w"
+        ],
+        "mase1998": [
+          "128130"
+        ]
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "note": {
+        "en": "Retain one stone crossing. A96 `128130w` and C98 `128130` show the completed crossing on both sides of the target. The 1740s Canaletto view and the published 2011 IUAV survey record control the standing form at their own dates.",
+        "it": "Mantenere un solo attraversamento in pietra. A96 128130w e C98 128130 mostrano il ponte completo prima e dopo la data obiettivo. La veduta di Canaletto degli anni 1740 e il rilievo IUAV pubblicato nel 2011 documentano la forma esistente alle rispettive date."
+      },
+      "form": {
+        "en": "Landings and span align approximately across the Grand Canal. Two shop ranges flank the central route in plan. One stone arch is documented in oblique and engineering sources. Hold the model sections, precise landing lines and soffit level.",
+        "it": "Spalle e campata corrispondono a grandi linee sul Canal Grande. Due file di botteghe affiancano il percorso centrale. Le fonti prospettiche e tecniche documentano un arco in pietra. Sezioni, linee esatte di appoggio e quota dell’intradosso restano da verificare."
+      },
+      "eavesAndRoof": {
+        "en": "Comparison panels show light linear top surfaces and the break between shop ranges. The painted comparison supports roofed shops. Eaves, pitch, covering and exact 1997 roof colour stay open.",
+        "it": "Nelle ortofoto si vedono superfici lineari chiare e il varco tra le file di botteghe. Il dipinto documenta botteghe coperte. Gronde, pendenze, manto e tinta esatta del 1997 restano aperti."
+      },
+      "material": {
+        "en": "Stone structural family supported. Hold specific stone and roof covering assignments by surface and September condition.",
+        "it": "La struttura in pietra è documentata. Restano da accertare i tipi di pietra e di manto per superficie e lo stato nel settembre 1997."
+      },
+      "trim": {
+        "en": "Pale parapet and arch trim are visible in later oblique views. Hold dated trim condition and individual repair locations.",
+        "it": "Parapetti e finiture chiare dell’arco si vedono in vedute oblique successive. Stato datato e punti delle riparazioni da verificare."
+      },
+      "facade": {
+        "en": "Retain the broad arch and shop form. The 2024 south view controls the depicted side at that date. Hold September glazing, doors, shop detail, staining and hidden sides.",
+        "it": "Mantenere la configurazione generale dell’arco e delle botteghe. La veduta sud del 2024 documenta il lato visibile a quella data. Vetri, porte, dettagli delle botteghe, macchie e lati nascosti del settembre 1997 restano aperti."
+      },
+      "sourceIds": [
+        "places",
+        "aima1996",
+        "mase1998",
+        "rialtoSpan",
+        "canaletto",
+        "iuav",
+        "rialtoPhotoSep"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1500",
+      "role": "earlier-chronology-or-depiction",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Earlier timber form. De’ Barbari’s woodcut issued in 1500 and Carpaccio’s 1496 painting.",
+        "it": "Precedente ponte ligneo. Xilografia di de’ Barbari pubblicata nel 1500 e dipinto di Carpaccio del 1496."
+      },
+      "form": {
+        "en": "Depicted ramps and centre lift document the earlier crossing. Engineering dimensions are inferred. Exclude the timber form from 1997 geometry.",
+        "it": "Rampe e parte centrale levatoia documentano il ponte precedente. Le dimensioni costruttive sono dedotte. La forma lignea è esclusa dalla geometria del 1997."
+      },
+      "eavesAndRoof": {
+        "en": "Shop shelter shown in perspective. Eaves heights and complete covering unresolved for the earlier bridge.",
+        "it": "La prospettiva mostra i ripari delle botteghe. Quote di gronda e manto completo del ponte precedente restano incerti."
+      },
+      "material": {
+        "en": "Timber boarding and piles are visible in the earlier depiction.",
+        "it": "Le raffigurazioni antiche mostrano assi e pali in legno."
+      },
+      "trim": {
+        "en": "Earlier trim and precise timber details held.",
+        "it": "Finiture antiche e particolari della carpenteria da verificare."
+      },
+      "facade": {
+        "en": "Earlier visible boarded shops apply to the depicted faces. September uses the standing stone form.",
+        "it": "Le botteghe rivestite di assi si riferiscono ai lati raffigurati. A settembre 1997 vale il ponte in pietra esistente."
+      },
+      "sourceIds": [
+        "places",
+        "barbari",
+        "carpaccio"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1588",
+      "role": "earlier-chronology-or-depiction",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Start of stone works. Malgarotto cites the Senate decree of 7 January and work beginning 9 June 1588.",
+        "it": "Avvio dei lavori in pietra. Malgarotto cita il decreto del Senato del 7 gennaio e l’avvio dei lavori il 9 giugno 1588."
+      },
+      "form": {
+        "en": "Records the start of the single-arch replacement. Carry the date as chronology.",
+        "it": "La fonte data l’inizio della sostituzione con un ponte a campata unica."
+      },
+      "eavesAndRoof": {
+        "en": "Eaves and installed covering at the start of works unresolved.",
+        "it": "Gronde e manto posato all’avvio dei lavori da verificare."
+      },
+      "material": {
+        "en": "Stone construction documented at project level. Surface-specific materials held.",
+        "it": "La costruzione in pietra è documentata a livello di progetto. Materiali delle singole superfici da verificare."
+      },
+      "trim": {
+        "en": "No dated trim observation in this record.",
+        "it": "La fonte lascia aperte le finiture alla data dell’avvio."
+      },
+      "facade": {
+        "en": "No dated façade observation in this record.",
+        "it": "La fonte lascia aperti i prospetti alla data dell’avvio."
+      },
+      "sourceIds": [
+        "places",
+        "malgarotto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1590",
+      "role": "earlier-chronology-or-depiction",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Pedestrian opening. Malgarotto quotes the chronicle for August 1590.",
+        "it": "Apertura pedonale. Malgarotto cita la cronaca per agosto 1590."
+      },
+      "form": {
+        "en": "Records use of the new arch while the shops were being finished. This is a construction phase of the same crossing.",
+        "it": "La fonte ricorda l’uso del nuovo arco mentre le botteghe erano in costruzione. È una fase dello stesso attraversamento."
+      },
+      "eavesAndRoof": {
+        "en": "Dedicated eaves record and completed shop covers unresolved for this month.",
+        "it": "Quote di gronda e completamento delle coperture delle botteghe restano aperti per questo mese."
+      },
+      "material": {
+        "en": "Stone bridge documented. Shop covering and finishes held.",
+        "it": "Il ponte in pietra è documentato. Manto e finiture delle botteghe da verificare."
+      },
+      "trim": {
+        "en": "Trim at opening held.",
+        "it": "Finiture all’apertura da verificare."
+      },
+      "facade": {
+        "en": "Incomplete shop rows described. Individual elevations and September surfaces held.",
+        "it": "Sono descritte file di botteghe in costruzione. Restano aperti i singoli prospetti e le superfici di settembre 1997."
+      },
+      "sourceIds": [
+        "places",
+        "malgarotto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1592",
+      "role": "earlier-chronology-or-depiction",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Shop completion. Malgarotto gives 1592.",
+        "it": "Completamento delle botteghe. Malgarotto indica il 1592."
+      },
+      "form": {
+        "en": "Records 24 shops in four bodies linked by two arches at the central space. Use the grouping as a typological control for the standing bridge.",
+        "it": "Sono registrate 24 botteghe in quattro corpi uniti da due archi presso lo spazio centrale. Il raggruppamento serve come riscontro tipologico per il ponte esistente."
+      },
+      "eavesAndRoof": {
+        "en": "Covered ranges corroborated by later depictions. Eaves, pitch and covering on completion held.",
+        "it": "Le raffigurazioni successive confermano file coperte. Quote di gronda, pendenze e manto al completamento restano aperti."
+      },
+      "material": {
+        "en": "Construction chronology supplies no surface-level shop material evidence.",
+        "it": "La cronologia costruttiva lascia indeterminati i materiali delle singole superfici delle botteghe."
+      },
+      "trim": {
+        "en": "Trim assignment held.",
+        "it": "Finiture da verificare."
+      },
+      "facade": {
+        "en": "Group level only. Individual openings and later repairs need their own records.",
+        "it": "Il riscontro riguarda il raggruppamento. Aperture e riparazioni successive richiedono fonti proprie."
+      },
+      "sourceIds": [
+        "places",
+        "malgarotto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-1729",
+      "role": "earlier-chronology-or-depiction",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Earlier plan control. Ughi c. 1729, LoC detail. The later Canaletto view is a separate perspective comparator.",
+        "it": "Riscontro planimetrico precedente. Pianta di Ughi, circa 1729, dettaglio della Library of Congress. La veduta successiva di Canaletto è un confronto prospettico a parte."
+      },
+      "form": {
+        "en": "Labelled crossing, passages and stepped approaches identify the arrangement. Hold surveyed dimensions.",
+        "it": "Il ponte denominato, i passaggi e gli accessi a gradini identificano la disposizione. Le misure di rilievo restano aperte."
+      },
+      "eavesAndRoof": {
+        "en": "The map locates shop blocks. Use the painted comparison for visible roof form. Eaves and 1997 cover held.",
+        "it": "La pianta localizza i corpi di botteghe. Il dipinto documenta le forme visibili dei tetti. Gronde e manto del 1997 da verificare."
+      },
+      "material": {
+        "en": "Plan gives no surface-specific material observation.",
+        "it": "La pianta lascia indeterminati i materiali delle singole superfici."
+      },
+      "trim": {
+        "en": "Plan gives no trim observation.",
+        "it": "La pianta lascia indeterminate le finiture."
+      },
+      "facade": {
+        "en": "Plan provides arrangement only. September façade detail held.",
+        "it": "La pianta documenta la disposizione. I particolari delle facciate nel settembre 1997 restano aperti."
+      },
+      "sourceIds": [
+        "places",
+        "ughi",
+        "canaletto"
+      ]
+    },
+    {
+      "id": "ponte-di-rialto-2016",
+      "role": "later-restoration",
+      "grades": {
+        "position": "N",
+        "footprint": "N",
+        "height": "N",
+        "roof": "N",
+        "appearance": "N",
+        "date": "B"
+      },
+      "note": {
+        "en": "Later restoration. OTB records completion in the second half of 2016.",
+        "it": "Restauro successivo. OTB riferisce il completamento nella seconda metà del 2016."
+      },
+      "form": {
+        "en": "Same standing crossing. Later repair work is a date boundary for using present geometry and finishes.",
+        "it": "È lo stesso attraversamento. I lavori successivi pongono un limite cronologico all’uso di geometrie e finiture attuali come riscontro."
+      },
+      "eavesAndRoof": {
+        "en": "Completion statement supplies no earlier eaves or roof section. Obtain works drawings to distinguish repaired surfaces.",
+        "it": "La notizia del completamento lascia aperte le sezioni di tetto e le quote di gronda precedenti. Servono gli elaborati dei lavori per distinguere le superfici riparate."
+      },
+      "material": {
+        "en": "Surface condition before and after works needs the treatment schedule. Hold transfer of post-restoration tones to 1997.",
+        "it": "Per confrontare lo stato prima e dopo i lavori serve il programma dei trattamenti. Le tinte dopo il restauro restano riferite alla loro data."
+      },
+      "trim": {
+        "en": "Use the later evidence at its own date. September trim held.",
+        "it": "I riscontri successivi valgono alla loro data. Finiture di settembre 1997 da verificare."
+      },
+      "facade": {
+        "en": "The documented restoration limits backdating of the 20 September and 11 December 2024 visible faces. September openings and finish condition remain open.",
+        "it": "Il restauro documentato limita l’uso retrospettivo dei lati visibili il 20 settembre e l’11 dicembre 2024. Aperture e stato delle finiture di settembre 1997 restano aperti."
+      },
+      "sourceIds": [
+        "places",
+        "otb",
+        "rialtoPhotoSep",
+        "rialtoPhotoDec"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "en": "Use draw 1 as the roof-scale control. Check the southeast break against the lane and both aerials. A dated eaves record is needed to replace the 5 m display proxy. Keep July 1998 tones separate from the exact 17 September 1997 colour.",
+      "it": "Usare il campione 1 come riscontro alla scala dei tetti. Verificare la discontinuità sud-est con la calle e le due ortofoto. Serve una quota di gronda datata per sostituire il valore indicativo di 5 m. Distinguere le tinte di luglio 1998 dal colore esatto del 17 settembre 1997."
+    },
+    {
+      "en": "Draw 24’s two principal roofs and open notch were released in #150. Draws 17 and 27 remain separate adjoining ranges. Establish the exact roof edges, pitch, built eaves and ground line with dated sections or elevations. The approximately 12 m eaves from the 1901 design proportions are a historical comparator. September walls, finishes, openings and fittings remain open for each hall.",
+      "it": "Le due coperture principali e il varco del campione 24 sono stati pubblicati con #150. I campioni 17 e 27 restano corpi adiacenti distinti. Servono sezioni o prospetti datati per stabilire bordi esatti, pendenze, quote di gronda costruite e muri a terra. Le gronde di circa 12 m dedotte dalle proporzioni del progetto del 1901 valgono come confronto storico. Muri, finiture, aperture e accessori di settembre restano da verificare per ciascuna sala."
+    },
+    {
+      "en": "Check the alignment of San Rocco draw 12 with draw 26 and the documented southeast stone face. Review draw 6 within the Frari envelope and draw 19 within San Polo church. Draws 8, 20 and 30 require clearer ground or exposed-top evidence for a standalone volume.",
+      "it": "Verificare l’allineamento del campione 12 di San Rocco con il 26 e con il fronte in pietra documentato a sud-est. Riesaminare il campione 6 entro la sagoma dei Frari e il 19 entro la chiesa di San Polo. I campioni 8, 20 e 30 richiedono riscontri più chiari a terra o sulla sommità esposta per un volume autonomo."
+    },
+    {
+      "en": "Trace the remaining partial roof groups, voids and edges in draws 4, 5, 7, 10, 13, 15, 17, 21 and 25. Resolve bright-pixel attribution around the market and church fronts. Seek dated oblique or street views with enough registration controls to identify the actual face, openings, fittings and materials.",
+      "it": "Tracciare gruppi di tetti, vuoti e bordi ancora parziali ai campioni 4, 5, 7, 10, 13, 15, 17, 21 e 25. Verificare l’attribuzione dei pixel chiari presso il mercato e i fronti delle chiese. Cercare vedute oblique o stradali datate con punti di riscontro sufficienti per individuare il prospetto effettivo, le aperture, gli accessori e i materiali."
+    },
+    {
+      "en": "Keep Rialto as one physical crossing. Obtain numeric pavement and soffit survey data, the 2016 treatment and roof schedules, and a façade record close to September 1997 for trim and shop details.",
+      "it": "Mantenere un unico attraversamento fisico a Rialto. Acquisire le quote di pavimentazione e intradosso, i programmi dei trattamenti e delle coperture del 2016 e un riscontro dei prospetti vicino a settembre 1997 per finiture e botteghe."
+    }
+  ],
+  "accessAndRights": {
+    "en": "The district WMS rasters and flight indices responded. A separate narrow A96 request returned a tile-index error. Commons and versioned OSM queries returned HTTP 429. The IUAV survey handle and 1915 Library of Congress metadata request returned HTTP 403. Producer terms for republication of aerial crops and derivatives remain open. The evidence links identify the source imagery and named vector controls.",
+    "it": "I raster WMS del sestiere e gli indici di volo hanno risposto. Una richiesta A96 separata su un’area più stretta ha dato un errore d’indice dei tasselli. Le richieste a Commons e a una versione OSM hanno restituito HTTP 429. L’identificativo del rilievo IUAV e la richiesta metadati della Library of Congress per il 1915 hanno restituito HTTP 403. Restano da chiarire le condizioni del produttore per ripubblicare ritagli aerei e derivati. I riferimenti identificano le immagini e i riscontri vettoriali nominati."
+  }
+}
