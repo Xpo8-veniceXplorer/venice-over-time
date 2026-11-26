@@ -1,8 +1,8 @@
 import { editions, places } from './catalog.js'
-import { arsenaleCrossings } from './evidence-landmarks.js'
+import { arsenaleCrossings, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
 import { revisions } from './evidence-revisions.js'
 import { evidenceSources } from './evidence-sources.js'
-import { salute1913DrumEvidence } from './landmark-references.js'
+import { campanile1913Dimensions, campanile1913Photo, salute1913DrumEvidence } from './landmark-references.js'
 
 const editionNotes = {
   '1500': {
@@ -83,6 +83,9 @@ const landmarks = {
     { from: 1513, sourceYear: 1902,
       en: 'The brick shaft, open belfry and spire represent the tower that stood until the 1902 collapse. The angel was placed on the spire in 1513. The ornament is simplified.',
       it: 'Il fusto in mattoni, la cella campanaria aperta e la cuspide rappresentano la torre crollata nel 1902. L’angelo fu collocato sulla cuspide nel 1513. La decorazione è semplificata.',
+    },
+    { from: 1886, ...campanile1886Note,
+      evidence: { source: 'Hallwylska museet · 107357', url: evidenceSources[campanile1886Photo].url },
     },
     { from: 1912, evidence: { source: 'Procuratoria di San Marco', url: 'https://www.basilicasanmarco.it/basilica/campanile-2/' },
       en: 'The rebuilt tower was inaugurated on 25 April 1912. The Procuratoria gives its height as 98.6 m and the brick shaft as 12 m square and 53.75 m high. The model follows these dimensions. The belfry, spire and angel are simplified.',
@@ -222,6 +225,18 @@ export function reconstructionNotes(eraId, placeId, locale) {
       place: crossings.note[language],
       url: source.url,
       credit: `${source.title[language]} · ${source.archive}`,
+    }
+  }
+  if (era.id === '1913' && placeId === 'campanile-di-san-marco') {
+    const photo = evidenceSources[campanile1913Photo]
+    const opening = language === 'it'
+      ? 'Il campanile ricostruito fu inaugurato il 25 aprile 1912.'
+      : 'The rebuilt tower was inaugurated on 25 April 1912.'
+    return {
+      edition: editionNotes[era.id][language],
+      place: [opening, campanile1913Dimensions[language], photo.limits[language]].join(' '),
+      url: photo.url,
+      credit: `${photo.archive} · ${photo.record}`,
     }
   }
   const landmark = Object.hasOwn(landmarks, placeId)

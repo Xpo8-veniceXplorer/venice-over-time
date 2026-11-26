@@ -14,6 +14,7 @@ import { earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { reviewPanel, traceCard } from '../src/review-reader.js'
+import { santaLucia1913Locator } from '../src/santa-lucia-frontage-evidence.js'
 import { escape as h } from '../src/template.js'
 import { churchReadings } from '../src/state.js'
 import { reviewWithReportLinks } from '../scripts/district-tracings.mjs'
@@ -25,6 +26,7 @@ const pending = { status: 'pending', reviewer: null, date: null, record: null }
 const earlyPath = '/reviews/early-coverage.json'
 const latePath = '/district-tracings/coverage.json'
 const combinedPath = '/reviews/coverage.json'
+const cannaregio1913AuditPath = '/reviews/district-audits/cannaregio-1913.json'
 const fixedAuditPath = '/reviews/district-audits/cannaregio-1997.json'
 
 function checkInventories(early, late, combined) {
@@ -80,6 +82,7 @@ test('coverage adds local report URLs to any review stage and preserves other ci
 })
 
 const fixedPacketCounts = {
+  'giudecca': [371, 30, 11],
   'san-marco': [808, 41, 13],
   'santa-croce': [616, 31, 14],
   'san-polo': [317, 30, 10],
@@ -120,7 +123,7 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       assert.deepEqual(audit.mandatory.map(({ id }) => id), draw.mandatory)
 
       const fixed = [...audit.ordinary, ...audit.mandatory]
-      const all = [...fixed, ...audit.controls]
+      const all = [...fixed, ...(audit.controls ?? [])]
       assert.equal(new Set(all.map(row => row.id)).size, all.length)
       for (const row of all) {
         assert.deepEqual(Object.keys(row.grades), attributes)
@@ -131,11 +134,17 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
       if (areaId === 'san-marco') {
         assert.equal(audit.ordinary[28].id, 'osm-19269730-b85da4625c20c8c0')
         assert.equal(audit.ordinary[36].grades.appearance, 'D')
-        assert.deepEqual(audit.postMergeBindingChecks.map(({ id, status }) => [id, status]), [
-          ['grassi-teatrino', 'pending'],
-          ['campanile-west-belfry', 'pending'],
-          ['san-giorgio-skyline', 'pending'],
+        assert.deepEqual(audit.postMergeBindingChecks.map(({ id, status, releasedCommit }) =>
+          [id, status, releasedCommit]), [
+          ['grassi-teatrino', 'released', 'e588d3c75ce9c5d9ffb5e6775644c1d7086dc730'],
+          ['campanile-west-belfry', 'released', '3896b595b8e1942e84ff3795e2b57a4af711b11e'],
+          ['san-giorgio-skyline', 'pending', undefined],
         ])
+        const [grassi, campanile, crossing] = audit.postMergeBindingChecks
+        assert.ok(audit.sources['grassi-released-scene'].url.includes(grassi.releasedCommit))
+        assert.ok(audit.sources['campanile-released-scene'].url.includes(campanile.releasedCommit))
+        assert.match(crossing.pullRequest, /\/185$/)
+        assert.equal(crossing.candidateCommit, '2b346e0264a2dd0ccfaba99ce09b83ae5df881c0')
         for (const { featureIds, checks } of audit.postMergeBindingChecks) {
           assert.ok(featureIds.length && featureIds.every(id => all.some(row => row.id === id)))
           assert.ok(checks.length && checks.every(check => check.en && check.it && check.en !== check.it))
@@ -171,9 +180,11 @@ async function checkDownloads(origin, prefix) {
   const fixedPacketAudits = await checkFixedPacketAudits(origin, prefix, auditInventories, json)
   for (const [path, inventory] of auditInventories) {
     const rows = inventory.rows.filter(row => row.fixedAudit)
-    assert.deepEqual(rows.map(row => [row.areaId, row.eraId]), [['cannaregio', '1997']])
-    assert.equal(rows[0].fixedAudit.record, fixedAuditPath)
-    assert.equal(new URL(rows[0].fixedAudit.recordHref, origin + prefix + path).pathname, prefix + fixedAuditPath)
+    assert.deepEqual(rows.map(row => [row.areaId, row.eraId]), [['cannaregio', '1913'], ['cannaregio', '1997']])
+    for (const [row, auditPath] of [[rows[0], cannaregio1913AuditPath], [rows[1], fixedAuditPath]]) {
+      assert.equal(row.fixedAudit.record, auditPath)
+      assert.equal(new URL(row.fixedAudit.recordHref, origin + prefix + path).pathname, prefix + auditPath)
+    }
   }
   const historicalNotes = new Map(combined.rows.filter(row => row.historicalNote)
     .map(({ areaId, eraId, historicalNote }) => [areaId + '/' + eraId, historicalNote]))
@@ -288,12 +299,52 @@ async function checkDownloads(origin, prefix) {
         }
       }
       assert.equal(panel.match(/data-historical-note/g)?.length, 4)
+      const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
+      const sampleChooser = panel1913.match(/<details id="sample-chooser">.*?<\/details>/s)?.[0]
+      const cannaregio1913 = panel1913.match(/<section><h4>Cannaregio<\/h4>.*?<\/section>/s)?.[0]
+      const downloadLabel = locale === 'it' ? 'Scarica la verifica a campione fisso' : 'Download the fixed-area audit'
+      const download1913 = cannaregio1913?.match(/href="([^"]+\/cannaregio-1913\.json)" download>/)?.[1]
+      assert.equal(download1913, prefix + cannaregio1913AuditPath)
+      assert.ok(cannaregio1913.includes(`href="${download1913}" download>${downloadLabel}</a>`))
+      const audit1913 = await json(new URL(download1913, page.url))
+      const frozen1913 = {
+        eraId: audit1913.edition, area: audit1913.area, population: audit1913.population,
+        mandatory: audit1913.mandatory.map(row => row.id),
+        ordinary: audit1913.ordinary.map(row => [row.id, ...row.anchor]),
+      }
+      assert.equal(createHash('sha256').update(JSON.stringify(frozen1913)).digest('hex'),
+        '19f187b7b4845fd11cfcc339c81aecb4243f8214eaf06f690558552dbc9388e6')
+      assert.equal(audit1913.status, 'corrections-required')
+      assert.equal(audit1913.reviewedRevision, '9a7bbb29faa1124201f411c41f58fcf1e72e5876')
+      assert.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(audit1913.ordinary, row => row.disposition))
+        .map(([id, rows]) => [id, rows.length])), { R: 10, P: 24, B: 28, H: 22 })
+      assert.ok(audit1913.ordinary.every((row, index) => row.draw === index + 1 &&
+        row.releasedModel.wallTileRefs.length && row.observationAndCheck[locale]?.trim()))
+      assert.ok(audit1913.mandatory.every(row => row.releasedLocator[locale]?.trim() && row.disposition[locale]?.trim()))
+      const civran = audit1913.ordinaryDetails.civran
+      assert.equal(civran.id, audit1913.ordinary[32].id)
+      assert.equal(civran.observationDate, '1918-04-23')
+      assert.equal(civran['1918VisibleFaceGrade'], 'B')
+      assert.equal(civran.edgeCorrespondenceGrade, 'C')
+      assert.equal(civran['1913FinishGrade'], 'D')
+      assert.equal(civran['1913Disposition'], 'held')
+      assert.ok(civran.note[locale]?.trim())
+      const station = audit1913.santaLucia
+      assert.equal(station.locatorId, santaLucia1913Locator.properties.id)
+      assert.deepEqual(station.releasedEndpoints, santaLucia1913Locator.geometry.coordinates)
+      assert.ok(frozen1913.mandatory.includes(station.relatedMandatoryId))
+      assert.ok(!frozen1913.mandatory.includes(station.locatorId))
+      assert.equal(station.inlandProxyGapM, 104.62)
+      assert.equal(station.fs1926HeldOutLandingMissM, 15.97)
+      assert.equal(station.groundAndLevels, 'held')
+      assert.ok(station.note[locale]?.trim())
+      assert.ok(audit1913.outOfSampleControls.every(control => control.note[locale]?.trim()))
+
       const panel1997 = reviewPanel(editionsById.get('1997'), places[0], places, '', locale)
       const cannaregio = panel1997.match(/<section><h4>Cannaregio<\/h4>.*?<\/section>/s)?.[0]
-      const fixedAuditLabel = locale === 'it' ? 'Scarica la verifica a campione fisso' : 'Download the fixed-area audit'
       const fixedAuditDownload = cannaregio?.match(/href="([^"]+\/cannaregio-1997\.json)" download>/)?.[1]
       assert.equal(fixedAuditDownload, prefix + fixedAuditPath)
-      assert.ok(cannaregio.includes(`href="${fixedAuditDownload}" download>${fixedAuditLabel}</a>`))
+      assert.ok(cannaregio.includes(`href="${fixedAuditDownload}" download>${downloadLabel}</a>`))
       const audit = await json(new URL(fixedAuditDownload, page.url))
       const frozen = {
         eraId: audit.edition, area: audit.area, population: audit.population,
@@ -324,8 +375,6 @@ async function checkDownloads(origin, prefix) {
         assert.ok(riosaCard.includes(`href="${h(source.url)}"`))
         assert.ok(riosaCard.includes(h(source.title[locale])))
       }
-      const panel1913 = reviewPanel(editionsById.get('1913'), places[0], places, '', locale)
-      const sampleChooser = panel1913.match(/<details id="sample-chooser">.*?<\/details>/s)?.[0]
       for (const [area, { path, note }] of fixedPacketAudits) {
         const name = late.rows.find(row => row.areaId === area).area
         const district = panel1913.match(new RegExp(`<section><h4>${name}</h4>.*?</section>`, 's'))?.[0]

@@ -37,8 +37,8 @@
     "it": "Tutte le 31 posizioni sono state controllate sui muri e sulle coperture attivi. Diciannove hanno un livello di colmo a piccolo ingrandimento. Le altezze provengono da atlas-modern-massing e sommità e colmi appartengono al disegno schematico. Il fotopiano permette 15 riscontri d’isolato, 11 corrispondenze parziali di copertura, quattro casi da registrare e un ingombro di copertura approssimativo. Per le sagome del modello restano D perimetro murario, altezza e datum, sezione e manto, materiale e finitura muraria, cornici, aperture e presenza esatta nel 1913. Il n. 15 conserva un trattamento illustrativo C sul bordo di particella."
   },
   "sourceLimits": {
-    "en": "The Baedeker guide was published in 1913. Its survey date remains unknown. The local plan checks miss by 28.7 m at San Simeon Grande and 24.0 m at Tolentini. The 1911 photoplan fit gives 2.14 m fitted RMS and 3.82 m RMS across five held-out station/Rio Marin points. Roof displacement, closely packed seams, a mosaic join near y=2136 and extrapolation require local controls. The aerial image is cited by link.",
-    "it": "La guida Baedeker uscì nel 1913. La data del rilievo resta ignota. I controlli locali della pianta danno scarti di 28,7 m a San Simeon Grande e 24,0 m ai Tolentini. Per il fotopiano del 1911, l’errore RMS dell’adattamento è di 2,14 m e di 3,82 m sui cinque punti indipendenti di stazione e Rio Marin. Lo spostamento delle coperture, le giunzioni ravvicinate, la giunta del mosaico presso y=2136 e l’estrapolazione richiedono controlli locali. La ripresa aerea è citata tramite collegamento."
+    "en": "The Baedeker guide was published in 1913. Its survey date remains unknown. Local plan checks miss by 28.7 m at San Simeon Grande and 24.0 m at Tolentini, so the plan is used at street-network scale. The 1911 photoplan gives 2.14 m fitted RMS and 3.82 m RMS on five withheld station/Rio Marin points. The southern fit used for draws 4, 6, 12 and 22 gives 1.03 m fitted RMS and 7.13 m RMS on two withheld bridge picks. Local bank checks, roof displacement, a mosaic join near y=2136 and extrapolation limit individual comparisons. The aerial image is cited by link.",
+    "it": "La guida Baedeker uscì nel 1913. La data del rilievo resta ignota. I controlli danno scarti di 28,7 m a San Simeon Grande e 24,0 m ai Tolentini, perciò la pianta si usa alla scala della rete viaria. Per il fotopiano del 1911, l’errore RMS dell’adattamento è di 2,14 m e di 3,82 m sui cinque punti indipendenti di stazione e Rio Marin. Per l’allineamento meridionale, usato per i nn. 4, 6, 12 e 22, è di 1,03 m sui punti di adattamento e di 7,13 m su due ponti tenuti fuori dall’adattamento. I riscontri locali delle rive, lo spostamento apparente delle coperture, una giunta del mosaico presso y=2136 e l’estrapolazione limitano i singoli confronti. La ripresa aerea è citata tramite collegamento."
   },
   "ordinary": [
     {
@@ -150,6 +150,10 @@
     },
     {
       "id": "osm-20901570-41c26caf054b131b",
+      "title": {
+        "en": "Rio Terà Sant’Andrea · Fabbrica dei Tabacchi",
+        "it": "Rio Terà Sant’Andrea · Fabbrica dei Tabacchi"
+      },
       "photoplanPixel": [
         1618,
         2412
@@ -173,10 +177,12 @@
         "date": "D"
       },
       "note": {
-        "en": "Rio Terà Sant’Andrea / Fabbrica dei Tabacchi, around 454a–461. The west-sheet aerial shows built fabric nearby but the proxy sits on the canal/turning-space margin. Its end is near a corner whose historic bank placement is unresolved. Refit the western mosaic locally using both banks and the crossing. Split or omit the stock end only where a dated parcel or bank line supports the revision.",
-        "it": "Rio Terà Sant’Andrea, presso la Fabbrica dei Tabacchi, civici 454a–461 circa. Il foglio occidentale del fotopiano mostra edifici nelle vicinanze. Il volume del modello termina al margine fra il canale e il bacino di manovra, vicino a un angolo della riva storica dalla posizione incerta. Registrare localmente il mosaico con entrambe le rive e l’attraversamento. Dividere o eliminare l’estremità solo dove una particella o una linea di riva datata lo giustifichi."
+        "en": "Around civics 454a–461. Austrian cadastral sheet V shows an earlier built strip around plot 61 between the two canals. The model outline overlaps about 227 m² of buildings mapped in 1808. The 1911 photoplan shows the Rio di Sant’Andrea, a narrow crossing and the strip of land south of the rio. Trees and shadows obscure the roof ends. In the station alignment, two model vertices fall on the water side. The southern alignment puts the whole outline on land with about 1.4 m of clearance, smaller than the 2.6 m local bank miss. The apparent overlap depends on the alignment. Keep the schematic outline pending a dated works plan or parcel update that locates the actual wall ends and quay.",
+        "it": "Civici 454a–461 circa. Il foglio V del catasto austriaco mostra una fascia edificata di epoca precedente intorno alla particella 61, fra i due canali. La sagoma del modello si sovrappone per circa 227 m² agli edifici censiti nel 1808. Nel fotopiano del 1911 si distinguono il Rio di Sant’Andrea, uno stretto attraversamento e la fascia di terra a sud del rio. Alberi e ombre nascondono le estremità dei tetti. Con l’allineamento della stazione, due vertici del modello ricadono dal lato dell’acqua. L’allineamento meridionale colloca tutta la sagoma a terra, a circa 1,4 m dalla riva, meno dello scarto locale di 2,6 m. La sovrapposizione apparente dipende dall’allineamento. La sagoma resta schematica finché una pianta datata dei lavori o un aggiornamento catastale non localizzi le testate dei muri e la banchina."
       },
       "sourceIds": [
+        "austrian-santa-croce-v",
+        "cadastre-1808",
         "tardivo",
         "atlas-modern-massing"
       ],
@@ -223,6 +229,10 @@
     },
     {
       "id": "osm-20804300-5652869f1f7e461d",
+      "title": {
+        "en": "Calle dei Pensieri · Burchielle",
+        "it": "Calle dei Pensieri · Burchielle"
+      },
       "photoplanPixel": [
         1514,
         2583
@@ -245,10 +255,12 @@
         "date": "D"
       },
       "note": {
-        "en": "Calle dei Pensieri / Burchielle, around 415a–415d. The photoplan shows long covered ranges and alternating open strips. The broad modern outline reaches beyond a single coherent visible roof. Register the Pensieri side and two transverse corners on the southwest mosaic. Separate the covered run from the open strip before choosing a roof profile.",
-        "it": "Calle dei Pensieri e Burchielle, civici 415a–415d circa. Il fotopiano mostra lunghi corpi coperti alternati a fasce aperte. L’ampia sagoma moderna oltrepassa il singolo tetto distinguibile. Registrare il lato verso i Pensieri e due angoli trasversali sul mosaico sud-occidentale. Distinguere la fascia coperta da quella aperta prima di scegliere un profilo per il tetto."
+        "en": "Around civics 415a–415d. Austrian cadastral sheet V shows a separate built range along the Burchielle bank and an inland open strip around plot 82. In the 1808 cadastre, about 507 of 626 m² of the sampled model outline fall on courtyard parcel 12516 and about 104 m² on the adjoining building of parcel 12515. The 1911 photoplan shows straight tonal edges along the bank and a pale strip with mottled patches inland. Shadows and vegetation obscure the eave ends, and the local bank check misses by up to 5.2 m. Read the bank range and inland court separately. The wall division and how much of the court stayed open in 1913 require a dated plan tying the Burchielle frontage to Calle dei Pensieri.",
+        "it": "Civici 415a–415d circa. Il foglio V del catasto austriaco distingue un corpo di fabbrica lungo la riva delle Burchielle e una fascia scoperta verso l’interno, intorno alla particella 82. Nel catasto del 1808, circa 507 dei 626 m² campionati nella sagoma del modello ricadono nella corte della particella 12516 e circa 104 m² nell’edificio adiacente della particella 12515. Nel fotopiano del 1911 si vedono margini rettilinei lungo la riva e una fascia chiara con chiazze verso l’interno. Ombre e vegetazione nascondono le estremità delle gronde e il controllo locale della riva dà scarti fino a 5,2 m. Il corpo sulla riva e la corte interna vanno letti separatamente. Per stabilire la divisione muraria e quanta parte della corte fosse ancora aperta nel 1913 serve una pianta datata che colleghi il fronte delle Burchielle a Calle dei Pensieri."
       },
       "sourceIds": [
+        "austrian-santa-croce-v",
+        "cadastre-1808",
         "tardivo",
         "atlas-modern-massing"
       ],
@@ -434,6 +446,10 @@
     },
     {
       "id": "osm-8176808360-747f362c1293cebd",
+      "title": {
+        "en": "Fondamenta Santa Chiara · Casa Sant’Andrea / Nome di Gesù",
+        "it": "Fondamenta Santa Chiara · Casa Sant’Andrea / Nome di Gesù"
+      },
       "photoplanPixel": [
         1239,
         2240
@@ -456,10 +472,12 @@
         "date": "D"
       },
       "note": {
-        "en": "Fondamenta Santa Chiara, at the Casa Sant’Andrea / Nome di Gesù site. The dated mosaic shows the shore finger and several ranges, but the stock 1913 rectangle crosses a lighter strip and the footprint of a historic block at this spot remains unresolved. The release clips the footprint differently in 0–3, 4–5 and 6. Use a survey of the Casa Sant’Andrea plots, the church corner and the turning basin to register the western mosaic. Hold a dated height and decide on a split only after the wall line is tied.",
-        "it": "Fondamenta Santa Chiara, presso Casa Sant’Andrea e il Nome di Gesù. Il mosaico mostra la lingua di terra e più corpi edilizi. Il rettangolo del modello del 1913 attraversa una fascia chiara e resta incerto il perimetro dell’edificio storico. Le edizioni 0–3, 4–5 e 6 ritagliano la sagoma in modi diversi. Registrare il mosaico occidentale usando un rilievo dei lotti di Casa Sant’Andrea, l’angolo della chiesa e il bacino di manovra. L’altezza storica resta da documentare. Valutare una divisione solo dopo aver localizzato il muro."
+        "en": "Austrian cadastral sheet IV places the model outline partly over earlier built plot 7, west of the church marked A, and partly toward the quay. In the 1808 cadastre, about 173 of 192 m² sampled overlap building 12442. The 1911 photoplan shows rectilinear surfaces beside the waterfront. The station and southern alignments disagree by about 46 m here, beyond the western aerial control points. The southern alignment puts part of the outline in the photographed basin. The earlier plans locate built fabric but leave the 1913 waterfront wall and returns unresolved. The modeled 16 m height is schematic. The frozen sample point sits 1.57 m outside the model wall and centers the sample view.",
+        "it": "Il foglio IV del catasto austriaco colloca la sagoma del modello in parte sulla particella edificata 7, a ovest della chiesa indicata con A, e in parte verso la fondamenta. Nel catasto del 1808, circa 173 dei 192 m² campionati ricadono sull’edificio 12442. Il fotopiano del 1911 mostra superfici rettilinee in prossimità della riva. Oltre i punti di controllo occidentali del fotopiano, l’allineamento della stazione e quello meridionale differiscono qui di circa 46 m. Il secondo colloca parte della sagoma nel bacino fotografato. Le piante precedenti localizzano il tessuto edificato, ma lasciano incerti il muro sulla riva e i suoi risvolti nel 1913. L’altezza di 16 m del modello è schematica. Il punto fisso del campione si trova 1,57 m all’esterno del muro del modello e centra la veduta."
       },
       "sourceIds": [
+        "austrian-santa-croce-iv",
+        "cadastre-1808",
         "tardivo",
         "atlas-modern-massing"
       ],
@@ -794,6 +812,10 @@
     },
     {
       "id": "osm-18047380-410130edb3059d4f",
+      "title": {
+        "en": "Fondamenta Rizzi · Procuratie",
+        "it": "Fondamenta Rizzi · Procuratie"
+      },
       "photoplanPixel": [
         1675,
         2659
@@ -816,10 +838,12 @@
         "date": "D"
       },
       "note": {
-        "en": "Fondamenta Rizzi / Procuratie, around civic 312. The 127 m aggregate reaches across several visible roof runs, shadows and open strips on the photoplan. The two small stock holes have no secure historical interpretation. Trace the ranges and open passages separately against Rizzi and Santa Maria Maggiore crossing controls. Compare a dated estate/works plan before replacing the aggregate.",
-        "it": "Fondamenta Rizzi e Procuratie, presso il civico 312. La sagoma aggregata di 127 m attraversa più corpi coperti, ombre e fasce aperte del fotopiano. I due piccoli vuoti del modello non hanno un’interpretazione storica sicura. Tracciare separatamente coperture e passaggi usando i riferimenti di Fondamenta Rizzi e dell’attraversamento di Santa Maria Maggiore. Confrontare una pianta datata della proprietà o dei lavori prima di sostituire la sagoma."
+        "en": "Around civic 312. Austrian cadastral sheet VIII shows separate frontage units, including plots 114, 117, 118 and 121, with open plots behind. The 1808 cadastre also shows buildings, courts and streets within the sampled model outline. In the 1911 photoplan, separated roof fragments and a pale corridor are visible. The corridor falls within the outline in both aerial alignments, while trees and shadow obscure the ends of a possible roof return. Read the roof fragments and open run separately. The corridor’s use and exact edges, the wall outlines and any historical counterpart to the two small model holes remain unresolved.",
+        "it": "Presso il civico 312. Il foglio VIII del catasto austriaco mostra più unità lungo il fronte, fra cui le particelle 114, 117, 118 e 121, con scoperti retrostanti. Anche il catasto del 1808 mostra edifici, corti e strade all’interno della sagoma campionata del modello. Nel fotopiano del 1911 si distinguono frammenti di copertura separati e una fascia chiara fra di essi. La fascia ricade nella sagoma con entrambi gli allineamenti del fotopiano. Alberi e ombre nascondono le estremità di un possibile risvolto del tetto. I frammenti di tetto e la fascia aperta vanno letti separatamente. Restano da stabilire l’uso e i margini esatti della fascia, i perimetri murari e l’eventuale corrispondenza storica dei due piccoli vuoti del modello."
       },
       "sourceIds": [
+        "austrian-santa-croce-viii",
+        "cadastre-1808",
         "tardivo",
         "atlas-modern-massing"
       ],
@@ -1471,8 +1495,8 @@
   ],
   "corrections": [
     {
-      "en": "Register the water and court margins for draws 4, 6, 12 and 22 with dated local controls. Check the station passenger frontage and the three separate western water masks before applying geometry edits.",
-      "it": "Registrare i margini d’acqua e di corte dei nn. 4, 6, 12 e 22 con controlli datati locali. Verificare il fronte della stazione passeggeri e le tre maschere d’acqua occidentali prima di intervenire sulle geometrie."
+      "en": "The local bank comparison leaves the draw 4 cut unsupported. Obtain dated premises or estate plans for the bank and court at draw 6, the waterfront walls at draw 12 and the roofs and passages at draw 22. Check the station passenger frontage and the three separate western water masks before applying geometry edits.",
+      "it": "Il riscontro locale della riva non giustifica il taglio al n. 4. Reperire piante datate dei fabbricati o delle proprietà per la riva e la corte al n. 6, i muri sulla riva al n. 12 e le coperture e i passaggi al n. 22. Verificare il fronte della stazione passeggeri e le tre maschere d’acqua occidentali prima di intervenire sulle geometrie."
     },
     {
       "en": "Fit the Fondaco del Megio roof envelope independently and find a dated section and matching canal and rio elevations before replacing the 5 m wall proxy or assigning finishes and openings.",
@@ -1502,6 +1526,27 @@
       },
       "url": "https://doi.org/10.5281/zenodo.16761169",
       "credit": "CC BY 4.0"
+    },
+    "austrian-santa-croce-iv": {
+      "title": {
+        "en": "ASVe, Austrian cadastre, Santa Croce, sheet IV · ASVe MA 003264",
+        "it": "ASVe, catasto austriaco, Santa Croce, foglio IV · ASVe MA 003264"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/e60bba02-9ebe-4644-8048-7c967a2e45a1"
+    },
+    "austrian-santa-croce-v": {
+      "title": {
+        "en": "ASVe, Austrian cadastre, Santa Croce, sheet V · ASVe MA 003265",
+        "it": "ASVe, catasto austriaco, Santa Croce, foglio V · ASVe MA 003265"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/65e15054-38bc-44ec-87c0-15e5b9ffdd47"
+    },
+    "austrian-santa-croce-viii": {
+      "title": {
+        "en": "ASVe, Austrian cadastre, Santa Croce, sheet VIII",
+        "it": "ASVe, catasto austriaco, Santa Croce, foglio VIII"
+      },
+      "url": "https://asve.arianna4.cloud/patrimonio/64b35686-e197-4b58-bfef-c18c1b05bd2b"
     },
     "atlas-modern-massing": {
       "title": {

@@ -5,7 +5,7 @@ import {
   coverageFor, coverageRows, detailedSiteIds, evidenceAttributes, evidenceEditionIds,
   evidenceGrade, evidenceSources, featureEvidence, revisionIds,
 } from '../src/city-evidence.js'
-import { featureCard } from '../src/review-reader.js'
+import { featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath } from '../src/review-reader.js'
 import { reconstructionNotes } from '../src/reconstruction-notes.js'
 import { auditPlan, auditResult, mandatoryAuditIds, sheetResiduals } from '../scripts/evidence-audit.mjs'
 
@@ -68,7 +68,9 @@ test('eight detailed sites trace all six attributes and their dated events', () 
       assert.ok(record.form.en && record.form.it && record.note.en && record.note.it)
       assert.deepEqual(Object.keys(record.attributes), evidenceAttributes)
       for (const attribute of evidenceAttributes) {
-        assert.match(evidenceGrade(era, id, attribute), /^[ABC]$/)
+        const grade = evidenceGrade(era, id, attribute)
+        if (era === 'c1886' && id === 'campanile-di-san-marco' && attribute === 'height') assert.equal(grade, 'D')
+        else assert.match(grade, /^[ABC]$/)
         assert.ok(record.attributes[attribute].sourceIds.length)
       }
       for (const event of record.events) {
@@ -102,6 +104,36 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   assert.ok(rialto.sourceIds.includes('rialto-iuav-survey'))
   assert.ok(featureEvidence('1997', 'ponte-dell-accademia').events.some(({ id }) => id === 'accademia-1986-structure'))
   assert.equal(featureEvidence('1500', 'san-stae').attributes.appearance.grade, 'C')
+})
+
+test('the rebuilt Campanile cites the west belfry photograph only for 1913', () => {
+  const id = 'campanile-di-san-marco'
+  const photo = 'campanile-loc-2002716890'
+  const { height, appearance } = featureEvidence('1913', id).attributes
+  assert.deepEqual(height.sourceIds, ['campanile-cap'])
+  assert.equal(appearance.grade, 'B')
+  assert.deepEqual(appearance.sourceIds, [photo])
+  assert.match(evidenceSources[photo].url, /loc\.gov\/item\/2002716890\/$/)
+  for (const [locale, dimensions, bays] of [
+    ['en', /53\.75 m.*98\.6 m.*schematic/, /four open round-headed bays.*other faces/],
+    ['it', /53,75 m.*98,6 m.*schematiche/, /quattro campate aperte ad arco a tutto sesto.*altri lati/],
+  ]) {
+    assert.match(height.note[locale], dimensions)
+    assert.match(appearance.note[locale], bays)
+    const card = featureCard('1913', id, locale)
+    assert.match(card, dimensions)
+    assert.match(card, bays)
+    assert.ok(card.includes(evidenceSources[photo].url))
+    const notes = reconstructionNotes('1913', id, locale)
+    assert.match(notes.place, dimensions)
+    assert.match(notes.place, bays)
+    assert.equal(notes.url, evidenceSources[photo].url)
+    assert.equal(notes.credit, 'Library of Congress · LCCN 2002716890')
+    for (const era of ['c1886', '1997', 'today']) {
+      assert.ok(!featureEvidence(era, id).sourceIds.includes(photo))
+      assert.doesNotMatch(reconstructionNotes(era, id, locale).place, bays)
+    }
+  }
 })
 
 test('Fondaco appearance applies dated evidence to the corresponding editions', () => {
@@ -408,6 +440,32 @@ test('the published building packets cover the current mandatory IDs', () => {
   for (const { eraId, area, mandatory, ordinary } of packets) {
     assert.deepEqual(mandatory, mandatoryAuditIds(eraId, area), eraId + '/' + area)
     assert.ok(ordinary.every(([id]) => !mandatory.includes(id)), eraId + '/' + area)
+  }
+})
+
+test('the four Santa Croce 1913 sample cards match the downloadable audit', () => {
+  const record = '/reviews/district-audits/santa-croce-1913.json'
+  const audit = JSON.parse(readFileSync(new URL('../public' + record, import.meta.url), 'utf8'))
+  const draws = [
+    [4, 'osm-20901570-41c26caf054b131b'],
+    [6, 'osm-20804300-5652869f1f7e461d'],
+    [12, 'osm-8176808360-747f362c1293cebd'],
+    [22, 'osm-18047380-410130edb3059d4f'],
+  ]
+  for (const [locale, label] of [['en', 'Draw'], ['it', 'Estrazione n.']]) {
+    for (const [draw, id] of draws) {
+      const row = audit.ordinary[draw - 1]
+      assert.equal(row.id, id)
+      assert.equal(santaCroce1913SamplePath('1913', id), record)
+      const card = santaCroce1913SampleCard(audit, id, locale)
+      assert.ok(card.includes(`1913 / ${id} / ${label} ${draw}`))
+      assert.ok(card.includes(row.note[locale]))
+      assert.equal((card.match(/<dd>D<\/dd>/g) ?? []).length, 6)
+      assert.ok(card.includes(`${record}" download`))
+      for (const sourceId of row.sourceIds) assert.ok(card.includes(audit.sources[sourceId].url))
+      assert.equal(santaCroce1913SamplePath('1997', id), undefined)
+    }
+    assert.equal(santaCroce1913SamplePath('1913', audit.ordinary[0].id), undefined)
   }
 })
 

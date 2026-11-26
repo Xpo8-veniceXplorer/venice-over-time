@@ -608,5 +608,29 @@
         "it": "Quattro selezioni planimetriche approssimative mostrano la riva occidentale di San Biagio, il complesso precedente al mulino con il suo cortile, il gruppo edilizio sulla riva delle Convertite e un’area di confronto nello specchio d’acqua al largo già rappresentato. Nell’edizione del 1863 circa sono omessi sei volumi di edifici moderni. Tre verifiche indipendenti a est dei punti di allineamento danno scarti di 10–33 m. Per l’estremità occidentale e l’area al largo manca una stima indipendente della precisione. Restano incerti il tracciato esatto della riva, la data del rilievo, gli eventuali depositi storici e le condizioni di marea. La revisione della Giudecca rimane aperta."
       }
     }
+  },
+  "cannaregio/1913": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Cannaregio 1913 fixed-sample research",
+      "date": "2026-11-26",
+      "record": "/reviews/district-audits/cannaregio-1913.json",
+      "note": {
+        "en": "All 84 ordinary draws from 1,674 candidates and all 20 mandatory records were assessed. The 1911 photoplan supports roof-scale observations. Wall lines at ground level, heights, sections and finishes remain open. The released Santa Lucia upper locator supplies the position of the former station front. Cannaregio still requires corrections before independent historical sign-off.",
+        "it": "La verifica comprende tutti gli 84 elementi ordinari del campione su 1.674 candidati e tutte le 20 voci obbligatorie. Il fotopiano del 1911 consente riscontri alla scala delle coperture. Restano da accertare i fili dei muri a terra, le altezze, le sezioni e le finiture. Il tracciato superiore pubblicato localizza il fronte della vecchia stazione di Santa Lucia. Per l’approvazione storica indipendente di Cannaregio servono ancora correzioni."
+      }
+    }
+  },
+  "dorsoduro/today": {
+    "research": {
+      "status": "corrections-required",
+      "reviewer": "Dorsoduro Today roof research · 5fe4e1e6 / 3354ea3c",
+      "date": "2026-11-26",
+      "record": "/reviews/district-audits/dorsoduro-today.json",
+      "note": {
+        "en": "Roof observations cover draws 5–79 of the fixed sample: 8 observed, 52 partial and 15 held. The first four draws and 12 mandatory entries are in the companion fixed packet. The recent images date to 30 March 2025, with 20 February 2025 for draw 61. The 2014 date is the mosaic year. Continuity to the Today edition remains inferred.",
+        "it": "I riscontri sulle coperture riguardano le estrazioni da 5 a 79 del campione fisso: 8 osservate, 52 parziali e 15 in sospeso. Le prime quattro estrazioni e le 12 voci obbligatorie sono documentate nella scheda del campione fisso. Le riprese recenti risalgono al 30 marzo 2025, con l’eccezione del n. 61 del 20 febbraio 2025. Il 2014 indica l’anno del mosaico. La continuità fino all’edizione Oggi rimane un’inferenza."
+      }
+    }
   }
 }

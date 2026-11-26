@@ -41,8 +41,8 @@
     "it": "B indica un’osservazione diretta o un’attribuzione documentaria nell’ambito indicato. C indica una corrispondenza approssimativa o una continuità dedotta. D indica un’attribuzione da accertare e N un attributo non pertinente. Il grado può riguardare un gruppo o un fronte visibile. Dove indicato, resta provvisorio per il frammento preciso. L’inventario incompleto lascia in sospeso il punteggio storico."
   },
   "ordinaryLimits": {
-    "en": "The audited release has 41 slot-5 wall IDs and matching caps, with ridges on 17 IDs and no keyed slot-5 roof reference for these 41 in the covering chunks. All heights are atlas-modern-massing above base zero. Schematic caps are grade C as renderings. Historical eaves and ground boundaries are unresolved wherever walls may be present. At draw 29 those building fields are inapplicable to the later theatre. Draw 16 is about 0.012 m outside the quantized edge and resolves by exact ID. For draw 37 the active parcel 2155 edge supports C continuity only.",
-    "it": "La versione esaminata ha 41 ID di muri all’indice 5 con calotte corrispondenti, 17 ID con colmo e nessun riferimento puntuale a una copertura dell’indice 5 nei settori pertinenti. Le altezze sono volumi moderni dell’atlante sopra la base zero. Le calotte schematiche valgono C come rappresentazione. Gronde storiche e limiti a terra restano irrisolti dove possono esserci muri. Al n. 29 i campi edilizi non sono pertinenti al teatro successivo. Il n. 16 è circa 0,012 m fuori dal bordo quantizzato e si identifica tramite l’ID esatto. Al n. 37 il bordo attivo della particella 2155 dà solo continuità C."
+    "en": "The evidence snapshot has 41 slot-5 wall IDs and matching caps, with ridges on 17 IDs and no keyed slot-5 roof reference for these 41 in the covering chunks. All heights are atlas-modern-massing above base zero. Schematic caps are grade C as renderings. Historical eaves and ground boundaries are unresolved wherever walls may be present. At draw 29 those building fields are inapplicable to the later theatre. Draw 16 is about 0.012 m outside the quantized edge and resolves by exact ID. For draw 37 the active parcel 2155 edge supports C continuity only.",
+    "it": "La revisione usata per il confronto ha 41 ID di muri all’indice 5 con calotte corrispondenti, 17 ID con colmo e nessun riferimento puntuale a una copertura dell’indice 5 nei settori pertinenti. Le altezze sono volumi moderni dell’atlante sopra la base zero. Le calotte schematiche valgono C come rappresentazione. Gronde storiche e limiti a terra restano irrisolti dove possono esserci muri. Al n. 29 i campi edilizi non sono pertinenti al teatro successivo. Il n. 16 è circa 0,012 m fuori dal bordo quantizzato e si identifica tramite l’ID esatto. Al n. 37 il bordo attivo della particella 2155 dà solo continuità C."
   },
   "sourceLimits": {
     "en": "The photoplan seam lies near y=2136. Relief displacement, shadow and local fit residuals limit ground and roof attribution. Baedeker gives named locations and broad spatial context. The photographs describe their own dates and exposed faces. Face-specific material, trim and openings do not transfer to the sampled walls without a face match. Cross-section and datum evidence are required for historical eaves.",
@@ -1553,14 +1553,15 @@
         "openings": "N"
       },
       "note": {
-        "en": "Teatrino site, modern way 173619548. The photo has small light/dark elements in the garden zone and the southern fit has 13–16.5 m held-out errors across the canal. The dated site history gives the garden as the 1913 phase and contradicts the 5 m roofed theatre proxy. Omit the continuous theatre envelope. Hold structures and edges of the garden.",
-        "it": "Sito del Teatrino, way moderna 173619548. Nel fotopiano si distinguono piccoli elementi chiari e scuri nel giardino. Gli scarti ai punti di controllo oltre il canale sono 13–16,5 m. La cronologia documenta il giardino nel 1913 e rende anacronistico il volume coperto di 5 m. Restano da rilevare strutture e limiti del giardino."
+        "en": "Teatrino site, modern way 173619548. The photo has small light/dark elements in the garden zone and the southern fit has 13–16.5 m held-out errors across the canal. The dated site history gives the garden as the 1913 phase and contradicts the 5 m roofed theatre proxy. The released 1913 scene omits the later theatre walls and roof at overview and detail zooms. Hold structures and edges of the garden.",
+        "it": "Sito del Teatrino, way moderna 173619548. Nel fotopiano si distinguono piccoli elementi chiari e scuri nel giardino. Gli scarti ai punti di controllo oltre il canale sono 13–16,5 m. La cronologia documenta il giardino nel 1913 e rende anacronistico il volume coperto di 5 m. La scena pubblicata del 1913 omette i muri e la copertura del teatro successivo sia nella vista d’insieme sia in quella di dettaglio. Restano da rilevare strutture e limiti del giardino."
       },
       "sourceIds": [
         "tardivo",
         "model",
         "grassi-pinault",
-        "teatrino-outline"
+        "teatrino-outline",
+        "grassi-released-scene"
       ]
     },
     {
@@ -2212,15 +2213,16 @@
         "openings": "B"
       },
       "note": {
-        "en": "The rebuilt tower stands at the Piazza site. The Procuratoria documents a 12 m square brick shaft, 53.75 m shaft height and 98.6 m total. Exact plinth, orientation tolerances, Loggetta footprint and belfry stage levels remain D. Model levels at 55.55, 64.35 and 74.90 m are comparisons. The post-opening west photograph shows four round-headed open bays (centres near x=2608, 2651, 2701 and 2752 at y≈1040 in the 4096 × 3243 scan), cornice pairs, balustrade, figured attic, spire and figure. B covers the visible west form and documented brick shaft. Exact colours, stone, aperture sizes, metal covering and other faces remain D. The audited mesh has three arches on each of two faces and a dark core. The west-face change is pending.",
-        "it": "Il campanile ricostruito sorge nella sede sulla Piazza. La Procuratoria documenta un fusto quadrato in laterizio di 12 m, alto 53,75 m, e un’altezza totale di 98,6 m. Basamento, tolleranza di orientamento, sagoma della Loggetta e quote della cella restano D. Nel modello le quote di 55,55, 64,35 e 74,90 m servono da confronto. La foto del fronte ovest dopo l’inaugurazione mostra quattro arcate aperte a tutto sesto (centri circa x=2608, 2651, 2701 e 2752 a y≈1040 nella scansione 4096 × 3243), coppie di cornici, balaustra, attico figurato, cuspide e figura. Il grado B riguarda la forma visibile a ovest e il fusto documentato in laterizio. Colori esatti, pietra, dimensioni delle aperture, rivestimento metallico e altri fronti restano D. La maglia esaminata ha tre archi su due fronti e un nucleo scuro. La modifica al fronte ovest è in attesa."
+        "en": "The rebuilt tower stands at the Piazza site. The Procuratoria documents a 12 m square brick shaft, 53.75 m shaft height and 98.6 m total. Exact plinth, orientation tolerances, Loggetta footprint and belfry stage levels remain D. Model levels at 55.55, 64.35 and 74.90 m are comparisons. The post-opening west photograph shows four round-headed open bays (centres near x=2608, 2651, 2701 and 2752 at y≈1040 in the 4096 × 3243 scan), cornice pairs, balustrade, figured attic, spire and figure. B covers the visible west form and documented brick shaft. Exact colours, stone, aperture sizes, metal covering and other faces remain D. The snapshot mesh had three arches on each of two faces and a dark core. The released 1913 west face has four open round-headed bays in both meshes.",
+        "it": "Il campanile ricostruito sorge nella sede sulla Piazza. La Procuratoria documenta un fusto quadrato in laterizio di 12 m, alto 53,75 m, e un’altezza totale di 98,6 m. Basamento, tolleranza di orientamento, sagoma della Loggetta e quote della cella restano D. Nel modello le quote di 55,55, 64,35 e 74,90 m servono da confronto. La foto del fronte ovest dopo l’inaugurazione mostra quattro arcate aperte a tutto sesto (centri circa x=2608, 2651, 2701 e 2752 a y≈1040 nella scansione 4096 × 3243), coppie di cornici, balaustra, attico figurato, cuspide e figura. Il grado B riguarda la forma visibile a ovest e il fusto documentato in laterizio. Colori esatti, pietra, dimensioni delle aperture, rivestimento metallico e altri fronti restano D. La maglia della revisione usata per il confronto aveva tre arcate su ciascuno di due fronti e un nucleo scuro. Il fronte ovest pubblicato per il 1913 ha quattro arcate aperte a tutto sesto in entrambe le maglie."
       },
       "sourceIds": [
         "procuratoria",
         "loc-piazza",
         "baedeker",
         "tardivo",
-        "campanile-model"
+        "campanile-model",
+        "campanile-released-scene"
       ]
     },
     {
@@ -2482,8 +2484,8 @@
         "openings": "C"
       },
       "note": {
-        "en": "The church, courts and offshore breakwater are legible at group scale. The 1846 trace holds a provisional 20.49 m CTRN eave from a later survey. April 1918 plates show a ribbed dome, lantern, open pale belfry, tapered spire, temple front, dark portal and regular waterfront openings. B covers the visible profiles and the exposed faces at capture, C the appearance transfer to 1913. Absolute sections, exact materials, hidden faces and all six island fragments need separate evidence. Two 38 m wall proxies and 38.95 m caps stand in the audited 1913 export. The 1997 tower levels of 41.7, 50.7 and 55.5 m with 13.3 m rise derive from 1970 drawings. Check the later survey and historical datum separately. The 1913 skyline change is pending.",
-        "it": "Chiesa, corti e diga distaccata si leggono alla scala del gruppo. Il tracciato del 1846 riporta una gronda CTRN provvisoria di 20,49 m da rilievo successivo. Le lastre dell’aprile 1918 mostrano cupola costolonata, lanterna, cella chiara e aperta, cuspide affusolata, fronte templare, portale scuro e aperture regolari sulla riva. Il grado B riguarda i profili visibili e i fronti esposti alla data di ripresa, il C il trasferimento dell’aspetto al 1913. Sezioni assolute, materiali esatti, fronti nascosti e i sei frammenti insulari richiedono riscontri distinti. Nell’esportazione esaminata per il 1913 compaiono due muri indicativi di 38 m e calotte di 38,95 m. Le quote della torre nel 1997, 41,7, 50,7 e 55,5 m con rialzo di 13,3 m, derivano dai disegni del 1970. Verificare separatamente il rilievo successivo e il riferimento altimetrico storico. La modifica al profilo del 1913 è in attesa."
+        "en": "The church, courts and offshore breakwater are legible at group scale. The 1846 trace holds a provisional 20.49 m CTRN eave from a later survey. April 1918 plates show a ribbed dome, lantern, open pale belfry, tapered spire, temple front, dark portal and regular waterfront openings. B covers the visible profiles and the exposed faces at capture, C the appearance transfer to 1913. Absolute sections, exact materials, hidden faces and all six island fragments need separate evidence. Two 38 m wall proxies and 38.95 m caps stand in the audited 1913 export. The 1997 tower levels of 41.7, 50.7 and 55.5 m with 13.3 m rise derive from 1970 drawings. Check the later survey and historical datum separately. The 1913 crossing dome and lantern in PR #185 await release. That candidate addresses the dome. The historical tower height and the western breakwater alignment remain open.",
+        "it": "Chiesa, corti e diga distaccata si leggono alla scala del gruppo. Il tracciato del 1846 riporta una gronda CTRN provvisoria di 20,49 m da rilievo successivo. Le lastre dell’aprile 1918 mostrano cupola costolonata, lanterna, cella chiara e aperta, cuspide affusolata, fronte templare, portale scuro e aperture regolari sulla riva. Il grado B riguarda i profili visibili e i fronti esposti alla data di ripresa, il C il trasferimento dell’aspetto al 1913. Sezioni assolute, materiali esatti, fronti nascosti e i sei frammenti insulari richiedono riscontri distinti. Nell’esportazione esaminata per il 1913 compaiono due muri indicativi di 38 m e calotte di 38,95 m. Le quote della torre nel 1997, 41,7, 50,7 e 55,5 m con rialzo di 13,3 m, derivano dai disegni del 1970. Verificare separatamente il rilievo successivo e il riferimento altimetrico storico. La cupola della crociera e la lanterna del 1913 nella PR #185 sono in attesa di pubblicazione. La proposta riguarda la cupola. Restano da verificare l’altezza storica della torre e il tracciato occidentale del frangiflutti."
       },
       "sourceIds": [
         "tardivo",
@@ -2492,7 +2494,10 @@
         "cisa-church",
         "cisa-sections",
         "giorgio-trace",
-        "model"
+        "model",
+        "bertotti-1783-section",
+        "mazzoleni-1970-south",
+        "san-giorgio-pre1900-photo"
       ]
     },
     {
@@ -2683,21 +2688,24 @@
         "openings": "D"
       },
       "note": {
-        "en": "Separate crossing dome about 53 m from the tower core. Cuville shows the ribbed shell and lantern around x=297–350, y=198–255 in A 19 349 X. Profile B on the bracketing evidence. Later sections provide a relative dimensional comparison. A historical exterior datum and exact 1913 covering remain open.",
-        "it": "Cupola distinta della crociera, circa 53 m dal nucleo del campanile. Cuville mostra calotta costolonata e lanterna circa a x=297–350, y=198–255 in A 19 349 X. Profilo B sulle fonti prossime alla data. Le sezioni successive danno un confronto dimensionale relativo. Restano da accertare il riferimento altimetrico esterno storico e il manto esatto del 1913."
+        "en": "Separate crossing dome about 53 m from the tower core. Cuville shows the ribbed shell and lantern around x=297–350, y=198–255 in A 19 349 X. Profile B on the bracketing evidence. The 1783 Bertotti Scamozzi section places the spring, shell crown and lantern cap at 28.2, 35.8 and 41.2 m above interior pavement. Mazzoleni’s 1970 south elevation gives 27.6, 35.4 and 40.5 m above the drawn exterior grade. The two datums have no verified tie to the 1913 ground level. PR #185 uses these comparisons for the 1913 dome and lantern and awaits release. A historical exterior datum and exact 1913 covering remain open.",
+        "it": "Cupola distinta della crociera, circa 53 m dal nucleo del campanile. Cuville mostra calotta costolonata e lanterna circa a x=297–350, y=198–255 in A 19 349 X. Profilo B sulle fonti prossime alla data. La sezione di Bertotti Scamozzi del 1783 colloca l’imposta, la sommità della calotta e la copertura della lanterna a 28,2, 35,8 e 41,2 m sopra il pavimento interno. Il prospetto sud di Mazzoleni del 1970 indica 27,6, 35,4 e 40,5 m sopra il piano di campagna disegnato. Per entrambi i riferimenti manca un raccordo verificato con il livello del suolo nel 1913. La PR #185 usa questi confronti per la cupola e la lanterna del 1913 ed è in attesa di pubblicazione. Restano da accertare il riferimento altimetrico esterno storico e il manto esatto del 1913."
       },
       "sourceIds": [
         "cuville-1918",
         "tardivo",
         "cisa-sections",
-        "model"
+        "model",
+        "bertotti-1783-section",
+        "mazzoleni-1970-south",
+        "san-giorgio-pre1900-photo"
       ]
     }
   ],
   "corrections": [
     {
-      "en": "Bind the three pending feature changes only after their released scene and bilingual records pass the post-merge checks below.",
-      "it": "Associare le tre modifiche in attesa solo dopo la pubblicazione e il superamento delle verifiche di scena e delle schede bilingui riportate sotto."
+      "en": "The Grassi garden and the rebuilt Campanile now have released scene bindings. After the San Giorgio dome merges, verify its own scene and bilingual records. Historical tower levels and the western harbor alignment still need separate evidence.",
+      "it": "Il giardino di Palazzo Grassi e il campanile ricostruito sono ora collegati alle rispettive scene pubblicate. Dopo l’integrazione della cupola di San Giorgio, verificarne la scena e le schede bilingui. Le quote storiche della torre e il tracciato occidentale del porto richiedono ancora riscontri distinti."
     },
     {
       "en": "Register dated parcel plans for the roof and court groups at draws 12, 17, 31 and 36. Match the basilica sections to the exact cuts at 19 and 24.",
@@ -2715,39 +2723,41 @@
   "postMergeBindingChecks": [
     {
       "id": "grassi-teatrino",
-      "status": "pending",
+      "status": "released",
       "pullRequest": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/165",
       "featureIds": [
         "osm-19269730-b85da4625c20c8c0"
       ],
       "checks": [
         {
-          "en": "At the merged commit, check slot 5 in overview tiles and detailed roofs for the omission of the later envelope. Verify that the chooser still opens frozen draw 29 at its saved anchor and that both reader languages describe the garden, the 1950s open-air theatre and its later covering.",
-          "it": "Alla revisione integrata, verificare al livello 5 nei tasselli di insieme e nelle coperture di dettaglio l’assenza del volume successivo. Verificare che il selettore apra ancora il n. 29 al punto fissato e che entrambe le lingue descrivano giardino, teatro all’aperto degli anni Cinquanta e successiva copertura."
+          "en": "Slot 5 omits the later wall, cap and ridge across z12–16 and clears the detailed roof at the saved anchor. The frozen chooser still identifies draw 29 at 12.328372° E, 45.434016° N. Both reader languages describe the garden, the 1950s open-air theatre and its later covering.",
+          "it": "All’indice 5 mancano muro, calotta e colmo successivi ai livelli z12–16. Anche la copertura di dettaglio è assente al punto fissato. Il selettore identifica ancora il n. 29 alle coordinate 12,328372° E, 45,434016° N. Le due schede descrivono il giardino, il teatro all’aperto degli anni Cinquanta e la sua successiva copertura."
         },
         {
-          "en": "Verify the other edition masks and keep the garden perimeter, greenhouse, pergola and fountain open.",
-          "it": "Verificare le maschere delle altre edizioni e lasciare da accertare perimetro del giardino, serra, pergola e fontana."
+          "en": "The nearby palace and the detailed roofs in the other slots still resolve at their checked anchors. The garden perimeter, greenhouse, pergola and fountain remain open.",
+          "it": "Il palazzo vicino e le coperture di dettaglio negli altri indici risultano ancora presenti nei punti verificati. Restano da accertare il perimetro del giardino, la serra, il pergolato e la fontana."
         }
-      ]
+      ],
+      "releasedCommit": "e588d3c75ce9c5d9ffb5e6775644c1d7086dc730"
     },
     {
       "id": "campanile-west-belfry",
-      "status": "pending",
+      "status": "released",
       "pullRequest": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/172",
       "featureIds": [
         "campanile-di-san-marco"
       ],
       "checks": [
         {
-          "en": "At the merged commit, check four open round-headed west bays at both detail levels in 1913. Check the documented shaft and total dimensions, the independent pre-collapse condition around 1886 and the English and Italian record.",
-          "it": "Alla revisione integrata, verificare quattro arcate aperte a tutto sesto sul fronte ovest a entrambi i livelli di dettaglio nel 1913. Controllare le misure documentate del fusto e dell’altezza totale, lo stato autonomo precedente al crollo intorno al 1886 e la scheda in inglese e italiano."
+          "en": "Both 1913 meshes have four open round-headed west bays, as shown in the photograph catalogued as 1912. Both preserve the documented 53.75 m shaft height and the 98.6 m overall height. The c. 1886 old tower retains its separate belfry geometry. The photograph and its scope are cited in both reader languages.",
+          "it": "Entrambe le maglie del 1913 hanno quattro arcate aperte a tutto sesto sul fronte ovest, come nella foto catalogata al 1912. Entrambe conservano le altezze documentate di 53,75 m per il fusto e 98,6 m complessivi. Il campanile precedente, datato intorno al 1886, conserva la propria cella campanaria. La foto e i limiti del riscontro sono citati in entrambe le lingue."
         },
         {
           "en": "Keep the other faces, absolute belfry levels, covering alloy and separate Loggetta review open.",
           "it": "Lasciare da verificare gli altri fronti, le quote assolute della cella, la lega del manto e la Loggetta con una verifica separata."
         }
-      ]
+      ],
+      "releasedCommit": "3896b595b8e1942e84ff3795e2b57a4af711b11e"
     },
     {
       "id": "san-giorgio-skyline",
@@ -2766,14 +2776,24 @@
       ],
       "checks": [
         {
-          "en": "After the assigned feature change merges, check slot 5 overview tiles and detailed roofs for a single tower volume with belfry and spire, a separate crossing dome and lantern, and suppression of the stock caps. Use the six frozen island samples as controls and check that the 1997 and Today editions still resolve their own phases.",
-          "it": "Dopo l’integrazione della modifica assegnata, verificare all’indice 5 nei tasselli di insieme e nelle coperture di dettaglio un solo campanile con cella e cuspide, una cupola della crociera distinta con lanterna e la soppressione delle calotte indicative. Usare i sei elementi insulari fissati come controllo e verificare le rispettive fasi per il 1997 e Oggi."
+          "en": "The #185 candidate proposes a separate 1913 crossing dome and lantern in both detail levels and removes the stock crossing cap. After release, check slot 5 overview tiles, detailed roofs and both reader languages. Use the six frozen island samples and the 1997 and Today editions as controls.",
+          "it": "La proposta #185 prevede una cupola della crociera distinta con lanterna per il 1913 a entrambi i livelli di dettaglio e rimuove la calotta indicativa della crociera. Dopo la pubblicazione, verificare all’indice 5 i tasselli d’insieme, le coperture di dettaglio e le schede in entrambe le lingue. Usare come controllo i sei elementi insulari fissati e le edizioni 1997 e Oggi."
         },
         {
-          "en": "Check both reader languages, the detached harbor gap and the historical datum. The northern quay fit and 1970/1997 tower measurements have separate scopes. Keep the exact western bend, historical tower levels and individual island finishes open.",
-          "it": "Verificare entrambe le lingue, il distacco d’acqua della diga e il riferimento altimetrico storico. La registrazione della banchina settentrionale e le misure della torre del 1970 e del 1997 hanno ambiti distinti. Lasciare da accertare curva occidentale esatta, quote storiche della torre e finiture dei singoli elementi insulari."
+          "en": "The 1783 section uses interior pavement and the 1970 elevation uses its drawn exterior grade. The 1913 exterior datum, exact covering and finial remain open.",
+          "it": "La sezione del 1783 usa il pavimento interno come riferimento e il prospetto del 1970 usa il piano di campagna disegnato. Restano da verificare il riferimento altimetrico esterno del 1913, il manto esatto e il coronamento."
+        },
+        {
+          "en": "The tower’s absolute 1913 height remains held. The 1970 drawings and 1997 photographs and model describe a separate comparison. A future tower release needs a historical datum, confirmation of the belfry and spire levels, and a check that both stock tower caps are suppressed.",
+          "it": "L’altezza assoluta della torre nel 1913 resta da accertare. I disegni del 1970, le fotografie e il modello del 1997 costituiscono un confronto distinto. Una futura pubblicazione della torre richiede un riferimento altimetrico storico, la verifica delle quote di cella e cuspide e il controllo della rimozione di entrambe le calotte indicative."
+        },
+        {
+          "en": "Keep the detached harbor gap. The northern quay fit misses the traced west tip by 15.40 m and the east tip by 2.54 m. The exact western bend, width, masonry, coping, elevation and date of works remain held.",
+          "it": "Conservare il distacco d’acqua della diga. Nella registrazione delle banchine nord lo scarto è di 15,40 m alla testata ovest e di 2,54 m a est. Restano da verificare curva occidentale esatta, larghezza, muratura, coronamento, quota e data dei lavori."
         }
-      ]
+      ],
+      "pullRequest": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/185",
+      "candidateCommit": "2b346e0264a2dd0ccfaba99ce09b83ae5df881c0"
     }
   ],
   "sources": {
@@ -3058,6 +3078,61 @@
       "scope": {
         "en": "The 1913 ornamental layer is limited to the Piazza face of its control wall.",
         "it": "Lo strato ornamentale del 1913 è limitato al fronte sulla Piazza del muro di controllo."
+      }
+    },
+    "grassi-released-scene": {
+      "title": {
+        "en": "Released Palazzo Grassi garden and tile bake",
+        "it": "Giardino di Palazzo Grassi e tasselli pubblicati"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/e588d3c75ce9c5d9ffb5e6775644c1d7086dc730/docs/district-work/san-marco-1913-grassi-garden.md",
+      "scope": {
+        "en": "Draw 29 and the 1913 omission in the overview tiles and detailed roof chunk.",
+        "it": "Estrazione n. 29 e omissione nel 1913 nei tasselli d’insieme e nel settore di copertura di dettaglio."
+      }
+    },
+    "campanile-released-scene": {
+      "title": {
+        "en": "Released Campanile west belfry mesh",
+        "it": "Maglia pubblicata della cella campanaria ovest"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/3896b595b8e1942e84ff3795e2b57a4af711b11e/src/city-landmarks.js",
+      "scope": {
+        "en": "Four photographed west openings in the 1913 overview and detail meshes.",
+        "it": "Quattro aperture del fronte ovest documentate in fotografia, nelle maglie d’insieme e di dettaglio del 1913."
+      }
+    },
+    "bertotti-1783-section": {
+      "title": {
+        "en": "Bertotti Scamozzi, 1783, vol. IV, plate VII",
+        "it": "Bertotti Scamozzi, 1783, vol. IV, tavola VII"
+      },
+      "url": "https://archive.org/details/gri_33125010848519/page/n43/mode/1up",
+      "scope": {
+        "en": "The crossing section uses the interior pavement as its vertical reference.",
+        "it": "La sezione della crociera assume il pavimento interno come riferimento altimetrico."
+      }
+    },
+    "mazzoleni-1970-south": {
+      "title": {
+        "en": "Silvio Mazzoleni, south elevation, 1970, R0000089",
+        "it": "Silvio Mazzoleni, prospetto sud, 1970, R0000089"
+      },
+      "url": "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8557",
+      "scope": {
+        "en": "The surveyed south elevation uses the exterior grade drawn on the sheet.",
+        "it": "Il prospetto sud di rilievo usa il piano di campagna disegnato in tavola."
+      }
+    },
+    "san-giorgio-pre1900-photo": {
+      "title": {
+        "en": "Rijksmuseum, San Giorgio Maggiore, 1851–1900, RP-F-F02135",
+        "it": "Rijksmuseum, San Giorgio Maggiore, 1851–1900, RP-F-F02135"
+      },
+      "url": "https://www.rijksmuseum.nl/en/collection/RP-F-F02135",
+      "scope": {
+        "en": "The pre-1900 photograph and Cuville’s 1918 plate bracket the 1913 dome profile.",
+        "it": "La foto anteriore al 1900 e la lastra di Cuville del 1918 delimitano il profilo della cupola nel 1913."
       }
     }
   }

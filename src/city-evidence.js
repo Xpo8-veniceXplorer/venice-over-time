@@ -12,9 +12,9 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds } from './evidence-landmarks.js'
+import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
-import { landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
+import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
@@ -30,6 +30,8 @@ import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } fro
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 import { frari1913Edition, frari1913Id } from './frari-1913.js'
 import { frari1913Evidence } from './frari-1913-evidence.js'
+import { zeccaCourt } from './zecca-c1886.js'
+import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -165,6 +167,15 @@ export function featureEvidence(eraId, id) {
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
+  if (eraId === zeccaCourt.edition && id === zeccaCourt.id) {
+    const record = entry(id, 'san-marco', 'absent', zeccaCourt.title, 'CBNNDB',
+      [...zeccaCourt.plan, ...zeccaCourt.conversion], zeccaCourt.note, [])
+    record.attributes.position.sourceIds = zeccaCourt.plan
+    record.attributes.footprint.sourceIds = [...zeccaCourt.plan, zeccaCourt.conversion[0]]
+    for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = []
+    record.attributes.date.sourceIds = zeccaCourt.conversion
+    return record
+  }
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -173,6 +184,7 @@ export function featureEvidence(eraId, id) {
     return { id, area: 'san-marco', state: 'present', form: cityPavingLabel, note: attributes.position.note,
       attributes, sourceIds, events: [] }
   }
+  if (eraId === 'c1886' && id === alaNapoleonica1886Evidence.id) return alaNapoleonica1886Evidence
   if (eraId === '1913' && id === alaNapoleonicaId) {
     const photo = [alaNapoleonicaSourceId]
     const record = entry(id, 'san-marco', 'present', bi('Ala Napoleonica · Piazza façade', 'Ala Napoleonica · prospetto sulla Piazza'),
@@ -267,6 +279,9 @@ export function featureEvidence(eraId, id) {
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
     for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = visualIds
+    if (id === 'campanile-di-san-marco' && eraId === '1913') {
+      record.attributes.height.note = campanile1913Dimensions
+    }
     if (current.state === 'absent') {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
       for (const attribute of ['height', 'roof']) record.attributes[attribute].note = absentNote
@@ -276,6 +291,16 @@ export function featureEvidence(eraId, id) {
     }
     if (id === 'santa-maria-della-salute' && eraId === '1913') {
       record.attributes.appearance = salute1913DrumEvidence
+    }
+    if (id === 'campanile-di-san-marco' && eraId === 'c1886') {
+      record.note = campanile1886Note
+      record.attributes.height = { grade: 'D', sourceIds: [campanile1886Photo], note: bi(
+        'The shaft, belfry and spire heights are schematic.',
+        'Le altezze della canna, della cella campanaria e della cuspide sono indicative.') }
+      record.attributes.roof = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: bi(
+        'The photograph supports the spire silhouette. The lead shader is illustrative. Exact dimensions and the period covering finish remain unresolved.',
+        'La fotografia documenta il profilo della cuspide. La resa grafica del piombo è indicativa. Restano da verificare le misure esatte e la finitura del manto dell’epoca.') }
+      record.attributes.appearance = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: campanile1886Note }
     }
     if (id === 'arsenale' && eraId === '1913') {
       const appearance = record.attributes.appearance
@@ -593,6 +618,11 @@ const fixedPacketAudits = {
     note: bi('The 1913 fixed sample covers 41 ordinary walls and 13 mandatory sites and events. The 1911 photoplan locates roof groups, and dated photographs document selected façades and skyline profiles. Historical wall lines, eaves and most finishes still need evidence. Corrections are required and the historical score remains provisional.',
       'Il campione fisso del 1913 comprende 41 muri ordinari e 13 siti ed eventi obbligatori. Il fotopiano del 1911 localizza gruppi di tetti e le fotografie datate documentano alcuni fronti e profili. Tracciati murari storici, quote di gronda e gran parte delle finiture richiedono ancora riscontri. Servono correzioni e il punteggio storico resta provvisorio.'),
   },
+  'giudecca/1913': {
+    record: '/reviews/district-audits/giudecca-1913.json',
+    note: bi('The 1913 Giudecca fixed sample covers 30 ordinary walls and 11 mandatory features and events. Dated sources locate the Redentore, industrial roof groups and reclaimed land patches. Exact ordinary walls, dimensions, finishes and construction dates remain open. The historical score is provisional.',
+      'Il campione fissato per la Giudecca nel 1913 comprende 30 muri ordinari e 11 elementi o eventi obbligatori. Le fonti datate localizzano il Redentore, gruppi di coperture industriali e lembi di bonifica. Per gli edifici ordinari restano da verificare tracciati murari, misure, finiture e date di costruzione. Il punteggio storico è provvisorio.'),
+  },
   'san-polo/1913': {
     record: '/reviews/district-audits/san-polo-1913.json',
     note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',
@@ -652,8 +682,8 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         historicalNote: cordamiEvidenceNote, additionalHistoricalNotes: Object.values(giudeccaC1729TraceNotes),
       } : {}),
       ...(areaId === 'dorsoduro' && eraId === '1997' ? { historicalNote: riosaEvidenceNote } : {}),
-      ...(areaId === 'cannaregio' && eraId === '1997'
-        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-1997.json' } } : {}),
+      ...(areaId === 'cannaregio' && (eraId === '1913' || eraId === '1997')
+        ? { fixedAudit: { record: '/reviews/district-audits/cannaregio-' + eraId + '.json' } } : {}),
     }
   }))
 
