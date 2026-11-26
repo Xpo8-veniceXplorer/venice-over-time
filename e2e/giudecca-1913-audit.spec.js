@@ -83,51 +83,61 @@ for (const locale of ['en', 'it']) {
     await reopened.close()
   })
 
-  test(`Giudecca 1913 eastern shore observations open from the frozen chooser and shared views in ${locale}`, async ({ page }) => {
-    test.setTimeout(90_000)
-    const path = locale === 'it' ? '/it/' : '/'
-    const map = page.locator('#geography')
-    const dialog = page.getByRole('dialog')
-    await page.goto(path + '?view=3d&era=1913')
-    for (const [sample, site] of Object.entries(audit.easternShore.sites)) {
-      const chooser = await openChooser(page)
-      const option = chooser.locator('optgroup[label=giudecca] option').nth(site.draw - 1)
-      await expect(option).toHaveAttribute('value', sample)
-      await expect(option).toContainText(site.title[locale])
-      const label = site.model === 'provisionally-withheld'
-        ? (locale === 'it' ? 'Escluso in via provvisoria' : 'Provisionally withheld')
-        : (locale === 'it' ? 'Volume indicativo omesso' : 'Stock volume omitted')
-      await expect(option).toContainText(label)
-      await chooser.locator('select').selectOption(sample)
-      await chooser.locator('#sample-form button').click()
-      const url = new URL(page.url())
-      expect(url.searchParams.get('building')).toBe(sample)
-      expect(url.searchParams.get('cam')).toBe(
-        packet.ordinary[site.draw - 1].slice(1).map(n => n.toFixed(5)).join(',') + ',18.00,42.0,15.0')
-      await expect(map).toHaveAttribute('aria-busy', 'false')
-      await page.locator('[data-open-building]').click()
-      await expect(dialog.locator('.record-id')).toHaveText('1913 / ' + sample)
-      await expect(dialog).toContainText(site.note[locale])
-      await expect(dialog.locator('a[href="' + audit.sources['tardivo-image'].url + '"]')).toHaveCount(1)
-      await expect(dialog.locator(`a[href="${report}"][download]`)).toHaveCount(1)
-      await page.keyboard.press('Escape')
-
-      if (site.draw === 18 || site.draw === 22 || site.draw === 26) {
-        await page.goto(url.href)
+  for (const [scope, sites] of [
+    ['eastern shore', audit.easternShore.sites],
+    ['western industry', audit.westernIndustry.sites],
+  ]) {
+    test(`Giudecca 1913 ${scope} observations open from the frozen chooser and shared views in ${locale}`, async ({ page }) => {
+      test.setTimeout(90_000)
+      const path = locale === 'it' ? '/it/' : '/'
+      const map = page.locator('#geography')
+      const dialog = page.getByRole('dialog')
+      await page.goto(path + '?view=3d&era=1913')
+      for (const [sample, site] of Object.entries(sites)) {
+        const chooser = await openChooser(page)
+        const option = chooser.locator('optgroup[label=giudecca] option').nth(site.draw - 1)
+        await expect(option).toHaveAttribute('value', sample)
+        await expect(option).toContainText(site.title[locale])
+        const label = {
+          'provisionally-withheld': locale === 'it' ? 'Escluso in via provvisoria' : 'Provisionally withheld',
+          omitted: locale === 'it' ? 'Volume indicativo omesso' : 'Stock volume omitted',
+          held: locale === 'it' ? 'Geometria indicativa da verificare' : 'Stock geometry under review',
+        }[site.model]
+        await expect(option).toContainText(label)
+        await chooser.locator('select').selectOption(sample)
+        await chooser.locator('#sample-form button').click()
+        const url = new URL(page.url())
+        expect(url.searchParams.get('building')).toBe(sample)
+        expect(url.searchParams.get('cam')).toBe(
+          packet.ordinary[site.draw - 1].slice(1).map(n => n.toFixed(5)).join(',') + ',18.00,42.0,15.0')
+        await expect(map).toHaveAttribute('aria-busy', 'false')
         await page.locator('[data-open-building]').click()
         await expect(dialog.locator('.record-id')).toHaveText('1913 / ' + sample)
+        await expect(dialog).toContainText(site.note[locale])
+        for (const source of site.sourceIds) {
+          await expect(dialog.getByRole('link', { name: audit.sources[source].title[locale] }))
+            .toHaveAttribute('href', audit.sources[source].url)
+        }
+        await expect(dialog.locator(`a[href="${report}"][download]`)).toHaveCount(1)
         await page.keyboard.press('Escape')
-      }
-      if (site.draw === 18) {
-        await expect(map).toHaveAttribute('aria-busy', 'false')
-        await map.locator('.maplibregl-canvas').click()
-        if (await dialog.isVisible()) {
-          await expect(dialog.locator('.record-id')).not.toHaveText('1913 / ' + sample)
+
+        if ([18, 22, 23, 25, 26, 29].includes(site.draw)) {
+          await page.goto(url.href)
+          await page.locator('[data-open-building]').click()
+          await expect(dialog.locator('.record-id')).toHaveText('1913 / ' + sample)
           await page.keyboard.press('Escape')
         }
+        if (site.draw === 18 || site.draw === 23) {
+          await expect(map).toHaveAttribute('aria-busy', 'false')
+          await map.locator('.maplibregl-canvas').click()
+          if (await dialog.isVisible()) {
+            await expect(dialog.locator('.record-id')).not.toHaveText('1913 / ' + sample)
+            await page.keyboard.press('Escape')
+          }
+        }
       }
-    }
-  })
+    })
+  }
 
   test(`the Giudecca target leaves other draws and editions on their recorded cameras in ${locale}`, async ({ page }) => {
     for (const era of ['1913', 'c1886', '1997']) {

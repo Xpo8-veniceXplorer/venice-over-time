@@ -419,9 +419,9 @@ function renderReviewKey() {
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
   if (inspect && state.building && !early) {
     const disposition = sampleOmission(state.era, state.building)
-    const easternShore = giudecca1913Disposition(state.era, state.building)
+    const giudeccaSite = giudecca1913Disposition(state.era, state.building)
     const label = disposition?.title ??
-      (easternShore ? giudecca1913DispositionLabel(easternShore, locale) : state.building)
+      (giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : state.building)
     $('review-key').insertAdjacentHTML('beforeend',
       `${disposition ? `<span>${h(disposition.notice)}</span>` : ''}
       <button class="notes" data-open-building>${h(rt.record)} · ${h(label)}</button>`)
@@ -716,9 +716,9 @@ document.addEventListener('click', (event) => {
           const rows = p.ordinary.map(([id, lng, lat]) => {
             const site = sampleOmission(p.eraId, id)
             const target = giudecca1913Target(p.eraId, id)
-            const easternShore = giudecca1913Disposition(p.eraId, id)
+            const giudeccaSite = giudecca1913Disposition(p.eraId, id)
             const label = site ? `${site.title} · ${site.notice}`
-              : easternShore ? giudecca1913DispositionLabel(easternShore, locale) : target?.label[locale]
+              : giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : target?.label[locale]
             if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
               return option(id, lng, lat, label ? `${label} · ${id}` : id)
             return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>

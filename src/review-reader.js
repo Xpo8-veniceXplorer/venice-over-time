@@ -704,13 +704,13 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   }
   const t = words[locale]
   const sampleId = properties.building_id ?? featureId
-  const easternShore = giudecca1913Disposition(eraId, sampleId)
-  if (easternShore) {
-    return `<h3>${h(giudecca1913DispositionLabel(easternShore, locale))}</h3>
+  const giudeccaSite = giudecca1913Disposition(eraId, sampleId)
+  if (giudeccaSite) {
+    return `<h3>${h(giudecca1913DispositionLabel(giudeccaSite, locale))}</h3>
       <p class="record-id">${h(eraId)} / ${h(sampleId)}</p>
-      <p>${h(easternShore.note[locale])}</p>
+      <p>${h(giudeccaSite.note[locale])}</p>
       <h3>${h(t.sources)}</h3>
-      <ul>${easternShore.sourceIds.map(id => {
+      <ul>${giudeccaSite.sourceIds.map(id => {
         const source = giudecca1913Source(id)
         return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
       }).join('')}</ul>
