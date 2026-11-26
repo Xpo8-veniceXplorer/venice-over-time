@@ -35,7 +35,7 @@ import { santElenaFrontage } from './sant-elena-frontage.js'
 import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
-import { coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence, giudeccaC1729TraceNotes } from './city-evidence.js'
+import { botera1500Appearance, coverageRows, evidenceAttributes, evidenceEditionIds, evidenceSources, featureEvidence, giudeccaC1729TraceNotes } from './city-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
@@ -1084,6 +1084,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     return traceCard(eraId, slot, castello1913Inspector.sources, locale)
   }
   const dorsoduroTodayDraw = eraId === dorsoduroTodayAudit.edition && dorsoduroTodayDraws.get(sampleId)
+  const botera = eraId === '1500' && featureId === 'ordinary-building' &&
+    properties.tier === 'wall' && properties.building_id === botera1500Appearance.wallId
+    ? botera1500Appearance : undefined
   const f = featureEvidence(eraId, properties.building_id) || featureEvidence(eraId, featureId)
   const measured = Boolean(properties.height_source_id)
   const genericMeasured = measured && f?.id === 'ordinary-building'
@@ -1379,15 +1382,16 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
-      const inferred = attr === 'appearance' && !f.ordinaryReview && !domestic?.parcelEdges
+      const inferred = attr === 'appearance' && !botera && !f.ordinaryReview && !domestic?.parcelEdges
         ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
       const observedGrade = attr === 'height' && f.id !== balbiId && !auditedDorsoduro1846 ? properties.height_grade :
         attr === 'roof' && towerNote ? properties.roof_grade : undefined
-      const grade = inferred?.grade ?? observedGrade ?? f.attributes[attr].grade
+      const attribute = attr === 'appearance' && botera ? botera : f.attributes[attr]
+      const grade = inferred?.grade ?? observedGrade ?? attribute.grade
       const gradeLabel = grade === 'N' ? t.notApplicable : t.grades[['A', 'B', 'C', 'D'].indexOf(grade)]
       const regional = genericMeasured && ['height','position','footprint'].includes(attr)
-      const attrSources = regional ? [properties.height_source, 'today'] : f.attributes[attr].sourceIds
-      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : f.attributes[attr].note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra, ordinaryArea)}</ul>`}</details></dd></div>`
+      const attrSources = regional ? [properties.height_source, 'today'] : attribute.sourceIds
+      return `<div><dt>${h(t.attrs[index])}</dt><dd><details><summary>${h(grade)} · ${h(gradeLabel)}</summary><p>${h(inferred ? inferred.note[locale] : regional ? t.measured : attribute.note[locale])}</p>${inferred ? '' : `<ul>${sourceLinks(attrSources, locale, ordinaryEra, ordinaryArea)}</ul>`}</details></dd></div>`
     }).join('')}</dl>
     ${appearance}${laterFrontage}
     ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
