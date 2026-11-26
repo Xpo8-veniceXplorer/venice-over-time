@@ -22,6 +22,12 @@
 - The 30 May 2012 AGEA image shows stone edges near the Accademia landing, the Dogana roof distinct from the public path, and the Salute bank. The flight index gave `127160w` at Accademia and `127160w` and `128130w` near the Salute. Three outlines from the AGEA image await reuse terms. [AGEA orthophoto service](https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities)
 - The initial orthophoto-referenced fit yielded single-point residuals at Accademia of 30.4 m for Ughi, 17.5 m for the 1846 plan, 9.5 m for Ettling, 6.3 m for Wagner & Debes and 4.6 m for Baedeker. The Salute checks yielded 12.5 m, 24.7 m, 18.0 m and 14.3 m for Ughi, Ettling, Wagner & Debes and Baedeker respectively. The released traces use the cleared controls below.
 
+## Carmini campanile in 1846
+
+The 1847 description identifies the tower of Santa Maria del Carmine and cites Giuseppe Sardi’s 1688 straightening. Austrian sheet V places the likely tower base southwest of the apse near Ponte de le Pazienze. Levi’s 1890 study shows the open belfry, narrower turret, shallow crown and summit figure. That later silhouette informs the 1846 model. The heights, roof covering and statue details in 1846 remain unresolved. [1847 description, p. 144](https://archive.org/details/veneziaelesuelag22corr/page/n155/mode/1up) · [Austrian sheet V, ASVE_MA_003279](https://asve.arianna4.cloud/patrimonio/06f972de-bfb7-47d7-ac91-a7b391bbd35f) · [Levi, tav. II, M](https://archive.org/details/icampanilidivene00levi/page/n120/mode/1up)
+
+Frozen draw 24 (`osm-8180401322-029202a202400220`) opens the replacement tower card in 1846. The draw retains its original ordinary sample and denominator of 584. Current 1846 mandatory coverage uses `santa-maria-dei-carmini-campanile`, associated with the existing Santa Maria dei Carmini place. [Published building draws](../../public/reviews/building-draws.json)
+
 ## Trace and registration
 
 Rings picked on the cleared sources are stored as WGS84 longitude and latitude. Back edges crossing a crop close the selected area. Open areas and the Salute peninsula are zero-height polygons. The primary geometry and registration sources are listed in each feature’s `geometrySourceIds`. Other `sourceIds` supply identification, chronology or roof observations.

@@ -2,6 +2,7 @@ import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
+import { carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846.js'
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
 import { sanSimeonPlates, sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
@@ -991,6 +992,9 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale, { id: place.id })}
+    ${era.id === carminiEdition && place.id === carminiPlaceId ? `<details>
+      <summary>${h(featureEvidence(era.id, carminiTowerId).form[locale])}</summary>
+      ${featureCard(era.id, carminiTowerId, locale)}</details>` : ''}
     ${era.id === '1913' && place.id === 'piazza-san-marco' ? `<details>
       <summary>${h(featureEvidence(era.id, alaNapoleonicaId).form[locale])}</summary>
       ${featureCard(era.id, alaNapoleonicaId, locale)}</details>` : ''}

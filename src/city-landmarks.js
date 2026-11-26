@@ -1,4 +1,5 @@
 import { eufemiaBellTower1500, giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
+import { carminiEdition, carminiLandmark } from './carmini-1846.js'
 import { sanLorenzoBridge } from './san-lorenzo-1500.js'
 import { editions } from './catalog.js'
 import { accademia, costituzione, guglie, stoneRialto, timberRialto } from './landmark-bridges.js'
@@ -230,6 +231,7 @@ export function landmarkDefinitions(eraId) {
     bearing: procuratie1500Bearing, build: medievalProcuratie })
   if (eraId === '1500') landmarks.push(clockTower1500)
   if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
+  if (eraId === carminiEdition) landmarks.push(carminiLandmark)
   if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)
   if (eraId === '1846') landmarks.push(railwayApproach1846)
   if (eraId === '1913') landmarks.push(alaNapoleonicaLandmark)

@@ -11,6 +11,7 @@ import { sceneLocation } from './scene-location.js'
 import { edgeLabelDirection, isEarlyEdgePlace } from './edge-label.js'
 import { releasePath } from './release-path.js'
 import { giudeccaWaterURL } from './giudecca-water.js'
+import { carminiDrawId, carminiEdition, carminiLandmark, carminiTowerId } from './carmini-1846.js'
 import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
@@ -625,6 +626,11 @@ export function mountMap(
     },
     inspectBuilding() {
       if (sceneLoading || !building || !primary.getSource('buildings')) return false
+      if (current.id === carminiEdition && building === carminiDrawId) {
+        if (!periodLayer || !primary.getBounds().contains(carminiLandmark.coordinate)) return false
+        onInspect('city-landmark', { id: carminiTowerId })
+        return true
+      }
       const edition = evidenceEditionIds.indexOf(current.id)
       const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
         ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
