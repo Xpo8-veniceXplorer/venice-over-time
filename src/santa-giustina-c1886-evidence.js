@@ -6,8 +6,8 @@ export const santaGiustina = {
     it: 'Santa Giustina · scuola della Marina',
   },
   documented: {
-    en: 'In 1872 Giuseppe Tassini describes the former church and adjoining convent as a naval educational establishment and identifies Longhena’s surviving west front, commissioned in 1640.',
-    it: 'Nel 1872 Giuseppe Tassini descrive l’ex chiesa e il convento adiacente come casa di educazione della Marina e identifica la facciata occidentale superstite di Longhena, commissionata nel 1640.',
+    en: 'In 1872 Giuseppe Tassini describes the former church and adjoining convent as a naval educational establishment and identifies Longhena’s surviving west front, erected in 1640.',
+    it: 'Nel 1872 Giuseppe Tassini descrive l’ex chiesa e il convento adiacente come casa di educazione della Marina e identifica la facciata occidentale superstite di Longhena, innalzata nel 1640.',
   },
   inferred: {
     en: 'The 1722 engraving after Carlevarijs and Didier Descouens’s photograph of 15 May 2012 support the continuity of the west façade’s dressed stonework, including four Corinthian half-columns, the projecting main cornice and three lower openings: a central round-arched portal and two rectangular side openings. The sample point lies on the north wing beside Calle del Te Deum, about 40 m from the west façade. Austrian cadastral sheet III (1838–1846 series) supports the wing and courtyard layout at block scale.',
