@@ -135,6 +135,39 @@ test('unknown tracing rights fall back to the escaped original text', () => {
   assert.match(traceCard('1500', trace, { unknown: source }, 'it'), /<br>toString<\/li>/)
 })
 
+test('the tobacco works comparison belongs to the original c. 1863 Sant’Andrea canal card', async t => {
+  mockPublishedTraceFetch(t)
+  const id = 'santa-croce-rio-sant-andrea-west-c1863'
+  const edition = 'c1863'
+  const { records, sources } = await loadTraceRecord('santa-croce')
+  const trace = records[id]
+  assert.equal((await findEditionTrace(id, evidenceEditionIds.indexOf(edition))).id, id)
+  assert.equal(trace.kind, 'water')
+  assert.equal(trace.height, 0)
+  const comparison = /ASVE_MA_003264/
+  for (const [locale, bank, limits] of [
+    ['en', /south bank of the western reach/, /exact c\. 1863 wall line.*setback and end returns.*finishes, eaves and roof form and covering/],
+    ['it', /sponda sud del tratto occidentale/, /linea esatta del muro.*arretramento e i risvolti.*finiture, gronde, forma e manto della copertura/],
+  ]) {
+    const card = traceCard(edition, trace, sources, locale)
+    assert.match(card, comparison)
+    assert.match(card, bank)
+    assert.match(card, /12507.*way\/17412|way\/17412.*12507/)
+    assert.match(card, limits)
+    assert.match(card, /7550,4625,2400,2250\/1100/)
+    assert.match(card, /1060,1640,920,940\/920/)
+    assert.match(card, /k643h212m/)
+    assert.match(card, /(?:Coordinate source|Fonte delle coordinate) ·/)
+    for (const otherEdition of evidenceEditionIds.filter(era => era !== edition)) {
+      assert.doesNotMatch(traceCard(otherEdition, trace, sources, locale), comparison)
+    }
+    assert.doesNotMatch(traceCard(edition, records['santa-croce-santa-chiara-island-c1863'], sources, locale), comparison)
+    const fondaco = featureCard(edition, 'fondaco-dei-turchi', locale)
+    assert.match(fondaco, /Tavola I/)
+    assert.doesNotMatch(fondaco, comparison)
+  }
+})
+
 test('the Giudecca woodcut details belong only to their published 1500 group selections', async t => {
   mockPublishedTraceFetch(t)
   const { records, sources } = await loadTraceRecord('giudecca')
