@@ -150,13 +150,14 @@ async function checkFixedPacketAudits(origin, prefix, inventories, json) {
           [id, status, releasedCommit]), [
           ['grassi-teatrino', 'released', 'e588d3c75ce9c5d9ffb5e6775644c1d7086dc730'],
           ['campanile-west-belfry', 'released', '3896b595b8e1942e84ff3795e2b57a4af711b11e'],
+          ['san-giorgio-crossing', 'released', '2693d77a658e2b7e75b99b616526bc38484d01f7'],
           ['san-giorgio-skyline', 'pending', undefined],
         ])
         const [grassi, campanile, crossing] = audit.postMergeBindingChecks
         assert.ok(audit.sources['grassi-released-scene'].url.includes(grassi.releasedCommit))
         assert.ok(audit.sources['campanile-released-scene'].url.includes(campanile.releasedCommit))
         assert.match(crossing.pullRequest, /\/185$/)
-        assert.equal(crossing.candidateCommit, '2b346e0264a2dd0ccfaba99ce09b83ae5df881c0')
+        assert.ok(audit.sources['san-giorgio-released-crossing'].url.includes(crossing.releasedCommit))
         for (const { featureIds, checks } of audit.postMergeBindingChecks) {
           assert.ok(featureIds.length && featureIds.every(id => all.some(row => row.id === id)))
           assert.ok(checks.length && checks.every(check => check.en && check.it && check.en !== check.it))
