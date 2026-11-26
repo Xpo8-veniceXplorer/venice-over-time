@@ -640,6 +640,11 @@ const fixedPacketAudits = {
     note: bi('The 1913 Giudecca fixed sample covers 30 ordinary walls and 11 mandatory features and events. Dated sources locate the Redentore, industrial roof groups and reclaimed land patches. Exact ordinary walls, dimensions, finishes and construction dates remain open. The historical score is provisional.',
       'Il campione fissato per la Giudecca nel 1913 comprende 30 muri ordinari e 11 elementi o eventi obbligatori. Le fonti datate localizzano il Redentore, gruppi di coperture industriali e lembi di bonifica. Per gli edifici ordinari restano da verificare tracciati murari, misure, finiture e date di costruzione. Il punteggio storico è provvisorio.'),
   },
+  'san-polo/1997': {
+    record: '/reviews/district-audits/san-polo-1997.json',
+    note: bi('The 17 September 1997 fixed sample covers 30 ordinary entries and seven mandatory records. The August 1996 and 9 July 1998 aerials support approximate roof correspondence. Draw 1 is the roof-scale control. The released Stalon and Pescheria roofs at draw 24 leave an open notch. Exact September colours, eaves, walls and fittings remain open. The area requires corrections and independent review.',
+      'Il campione fisso del 17 settembre 1997 comprende 30 voci ordinarie e sette schede obbligatorie. Le ortofoto di agosto 1996 e del 9 luglio 1998 documentano corrispondenze approssimative alla scala dei tetti. Il campione 1 serve da riscontro a questa scala. Le coperture pubblicate dello Stalon e della Pescheria al campione 24 lasciano un varco aperto. Colori esatti, gronde, muri e accessori di settembre restano da verificare. La zona richiede correzioni e una revisione indipendente.'),
+  },
   'san-polo/1913': {
     record: '/reviews/district-audits/san-polo-1913.json',
     note: bi('The 1913 fixed packet covers 30 ordinary walls and 10 mandatory features and events. Dated views support the visible Camerlenghi faces and parts of the Pescaria. Individual dates, wall lines, roof coverings and elevations still require checks. The historical score is provisional.',
