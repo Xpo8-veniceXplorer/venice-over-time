@@ -450,3 +450,26 @@ test('c. 1200 Cannaregio keeps regional position evidence and renders unassigned
     assert.doesNotMatch(featureCard, /straw|paglia|Rialto/i)
   }
 })
+
+test('San Silvestro selection scopes the 1182 rooms to the c. 1200 palace', () => {
+  const id = 'medieval-san-silvestro-palace'
+  for (const era of ['c840', '1500', 'today']) assert.equal(earlySiteRecord(id, era), undefined)
+  const early = earlySiteRecord(id, 'c1200').properties
+  const late = earlySiteRecord(id, 'c1346').properties
+  assert.deepEqual(late.note, get('san-silvestro-palace').properties.note)
+  assert.deepEqual(earlySiteFeatures('c1200').features.find(f => f.properties.id === id).geometry,
+    earlySiteFeatures('c1346').features.find(f => f.properties.id === id).geometry)
+  assert.equal(early.height, 11)
+  for (const locale of ['en', 'it']) {
+    const card = earlyFeatureCard(id, 'c1200', undefined, locale)
+    for (const date of ['1164', '1182', '1496', '1500']) assert.ok(card.includes(date))
+    for (const source of ['corner', 'dorigo', 'gloria']) {
+      assert.ok(card.includes(sources['med-san-silvestro-' + source].url.replaceAll('&', '&amp;')))
+    }
+    assert.ok(!earlyFeatureCard('medieval-rialto-market-open', 'c1200', undefined, locale).includes('Minotto'))
+  }
+  assert.ok(early.note.en.includes('church portico'))
+  assert.ok(early.note.it.includes('portico della chiesa'))
+  assert.ok(early.note.en.includes('shared vertical datum'))
+  assert.ok(early.note.it.includes('riferimento altimetrico comune'))
+})
