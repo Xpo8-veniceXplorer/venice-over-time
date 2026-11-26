@@ -36,6 +36,26 @@ function includesPoint({ coordinates }, point) {
   return inside(coordinates[0]) && !coordinates.slice(1).some(inside)
 }
 
+test('the later dry-dock sector is water-sensitive while the episcopal locality remains dry', () => {
+  const docks = [[12.361859, 45.439156], [12.359992, 45.437856], [12.359267, 45.437100]]
+  const precinct = [12.35986, 45.43454]
+  for (const [i, water] of scenarios.entries()) {
+    const at = point => earlyLandscape('c1346', water).features.find(({ geometry }) => includesPoint(geometry, point)).properties
+    for (const dock of docks) {
+      const terrain = at(dock)
+      assert.equal(terrain.id, 'c1346-olivolo-east-flats-1')
+      assert.equal(terrain.classification, ['marsh', 'mudflat', 'channel'][i])
+      assert.equal(terrain.uncertain, true)
+      assert.equal(terrain.grades.date, 'D')
+      assert.ok(terrain.note.en && terrain.note.it)
+    }
+    assert.equal(at(precinct).classification, 'land')
+  }
+  for (const era of ['c1200', '1500']) {
+    assert.ok(!earlyLandscape(era).features.some(({ properties }) => properties.id.includes('olivolo-east-flats')))
+  }
+})
+
 for (const [era, levels] of Object.entries(editions)) {
   test(`${era} preserves a consistent partition across three water levels`, () => {
     const water = earlySeaLevels[era]

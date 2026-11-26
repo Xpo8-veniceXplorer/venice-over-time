@@ -4,7 +4,7 @@ import test from 'node:test'
 import { Color, createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { earlyPlaces } from '../src/early-editions.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { earlyDorsoduroRoofs } from '../src/early-reconstruction.js'
+import { earlyDorsoduroRoofs, earlyOrdinaryRoofs } from '../src/early-reconstruction.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
 import { Box3 } from 'three'
 import { earlyStyle } from '../src/early-style.js'
@@ -281,6 +281,72 @@ test('reclamation, construction and storage features use the correct edition', (
   assert.ok(get('frari-gothic-works').properties.height > get('frari-older-church').properties.height)
   assert.equal(get('misericordia-marsh').properties.kind, 'marsh')
   assert.equal(get('misericordia-land').properties.kind, 'land')
+})
+
+test('c. 1346 Arsenale water records share an uninked edge and keep their external banks', () => {
+  const basinIds = ['medieval-arsenale-vecchio', 'medieval-arsenale-nuovo']
+  const zoom = { zoom: 17 }
+  const alongCut = [[12.35199, 45.43491], [12.35206, 45.43491], [12.35212, 45.43491],
+    [12.35217, 45.43491], [12.35219, 45.43491]]
+  for (const water of ['low', 'working', 'high']) {
+    const style = earlyStyle('c1346', { water })
+    const siteLayer = style.layers.find(layer => layer.id === 'early-site')
+    const basins = basinIds.map(id => style.sources['early-sites'].data.features.find(f => f.properties.id === id))
+    const rings = basins.map(({ geometry }) => geometry.coordinates[0])
+    assert.deepEqual(rings[0].slice(0, 2), rings[1].slice(0, 2).reverse())
+    assert.ok(alongCut.every(point => rings.some(ring => includesPoint(ring, point))))
+    const lines = style.sources['early-waterway-banks'].data.features
+    for (const [i, { properties }] of basins.entries()) {
+      assert.equal(properties.footprint_grade, 'D')
+      const feature = { type: 3, properties }
+      assert.ok(featureFilter(siteLayer.filter).filter(zoom, feature))
+      assert.equal(Color.parse(createExpression(siteLayer.paint['fill-outline-color']).value.evaluate(zoom, feature)).a, 0)
+      const bank = lines.find(line => line.properties.id === properties.id)
+      assert.deepEqual(bank.geometry.coordinates, rings[i].slice(1))
+      assert.ok(featureFilter(style.layers.find(layer => layer.id === 'early-site-waterway-banks').filter)
+        .filter(zoom, { type: 2, properties: bank.properties }))
+    }
+
+    const earlier = earlyStyle('c1200', { water })
+    const earlierSites = earlier.sources['early-sites'].data.features
+    const oldBasin = earlierSites.find(f => f.properties.id === basinIds[0])
+    assert.deepEqual(oldBasin.geometry, get('arsenale-vecchio').geometry)
+    assert.ok(!earlierSites.some(f => f.properties.id === basinIds[1]))
+    assert.ok(earlierSites.some(f => f.properties.id === 'medieval-san-daniele-lake'))
+    assert.ok(!earlier.sources['early-waterway-banks'].data.features.some(f => basinIds.includes(f.properties.id)))
+    assert.ok(![oldBasin.geometry, get('san-daniele-lake').geometry].some(({ coordinates }) =>
+      includesPoint(coordinates[0], alongCut.at(-1))))
+  }
+})
+
+test('Castello localities have scoped grades and one illustrative tile roof', () => {
+  const id = 'medieval-castello-late'
+  const markerIds = ['zanipolo-gothic-works', 'arsenale-old-sheds', 'arsenale-new-yards',
+    'arsenale-gorne-wall', 'san-biagio-granary', 'sant-elena-site']
+  const sites = earlySiteFeatures('c1346').features
+  for (const name of markerIds) {
+    const feature = sites.find(f => f.properties.id === 'medieval-' + name)
+    assert.equal(feature.properties.kind, 'block', name)
+    assert.equal(feature.properties.height, 0, name)
+    assert.equal(feature.properties.grades.footprint, 'D', name)
+  }
+  const earlierSheds = earlySiteFeatures('c1200').features.find(f => f.properties.id === 'medieval-arsenale-old-sheds')
+  assert.equal(earlierSheds.properties.height, 6)
+  assert.equal(earlierSheds.geometry.coordinates.length, 3)
+  assert.equal(sites.find(f => f.properties.id === earlierSheds.properties.id).geometry.coordinates.length, 2)
+  const houses = sites.find(f => f.properties.id === id)
+  assert.equal(houses.properties.height, 6.5)
+  assert.deepEqual(houses.properties.grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+  for (const water of ['low', 'working', 'high']) {
+    assert.equal(earlyOrdinaryRoofs('c1346', sites, water).filter(roof => roof.id === id).length, 1)
+  }
+  for (const [locale, store, types] of [
+    ['en', 'Public stores near San Biagio', 'wall and roof shades are illustrative'],
+    ['it', 'Depositi pubblici presso San Biagio', 'tinte di pareti e tetti sono indicative'],
+  ]) {
+    assert.ok(earlyFeatureCard('medieval-san-biagio-granary', 'c1346', undefined, locale).includes(store))
+    assert.ok(earlyFeatureCard(id, 'c1346', undefined, locale).includes(types))
+  }
 })
 
 test('the two representative San Gregorio roofs follow the c. 1346 house eaves in both detail levels', () => {

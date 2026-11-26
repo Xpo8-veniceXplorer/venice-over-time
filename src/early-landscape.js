@@ -298,6 +298,21 @@ const northScenarioNote = {
   it: 'Questa cella è schematica. Restano incerti il confine, la quota del terreno e la datazione della classe di terra o acqua. I tre livelli del mare mostrano come varia il modello. Il tracciato dei canali o delle bocche citati resta incerto.',
 }
 
+const castello1346Terrain = {
+  'c1346-olivolo-east-flats-1': {
+    en: 'The 1500 view shows open water beyond the far yard. The northern dry docks and the Piemonte expansion belong to much later phases. The dashed sector shows how uncertain low ground could read as marsh, mudflat or open water in the three scenarios. Its limits and elevation are schematic. The medieval shore remains unlocated.',
+    it: 'La veduta del 1500 mostra acque aperte oltre il cantiere. I bacini di carenaggio settentrionali e l’ampliamento del Piemonte appartengono a fasi molto successive. L’area tratteggiata mostra come un terreno basso incerto possa apparire come barena, velma o acqua aperta nei tre scenari. Limiti e quota sono schematici. La riva medievale resta da localizzare.',
+  },
+  'c1346-olivolo-1': {
+    en: 'The core of the episcopal island gives this cell its broad location. The limits, elevation and extent of firm ground are schematic.',
+    it: 'Il nucleo dell’isola episcopale indica la posizione generale di questa cella. Limiti, quota ed estensione del terreno stabile sono schematici.',
+  },
+  'c1346-olivolo-channel-1': {
+    en: 'This regional cell gives a broad wet setting. The modeled alignment and date of its channel class are uncertain. The named Olivolo channel has separate evidence for the island’s relationship to Castello.',
+    it: 'Questa cella regionale indica un contesto umido generale. Il tracciato modellato e la data della classificazione come canale sono incerti. La relazione fra l’isola e Castello ha riscontri distinti nella scheda del canale di Olivolo.',
+  },
+}
+
 const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
   'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
@@ -334,6 +349,7 @@ export function earlyLandscape(eraId, water = 'working') {
   return {
     type: 'FeatureCollection',
     features: (edition?.features ?? []).map(({ geometry, classes, ...properties }) => {
+      const castelloNote = castello1346Terrain[properties.id]
       const classification = classes[scenario]
       const uncertain = classes[0] !== classes[2]
       const rivoalto421 = isRivoalto421Terrain(eraId, properties.zone)
@@ -364,9 +380,13 @@ export function earlyLandscape(eraId, water = 'working') {
           grades: {
             ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id],
             ...(medievalGround ? { date: 'D' } : {}),
+            ...(castelloNote ? { roof: 'N', date: 'D',
+              ...(properties.id === 'c1346-olivolo-channel-1' ? { position: 'D' } : {}),
+            } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
           },
           basis: 'schematic',
+          ...(castelloNote ? { note: castelloNote } : {}),
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
           ...(lidoTerrainGrades[properties.id] ? { note: {
