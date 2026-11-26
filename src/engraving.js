@@ -213,9 +213,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return wallUnderRoof(roof, map) ?? foreground
   }
 
-  function wallUnderRoof(roof, map) {
-    // Find the wall footprint vertically below the actual roof intersection.
-    const { x, y, z } = roof.point
+  function wallUnderRoof(roof, map, point = roof.point) {
+    // Find the wall footprint vertically below the sampled roof point.
+    const { x, y, z } = point
     const matrix = localToMercator.elements
     const ground = new maplibregl.MercatorCoordinate(
       matrix[12] + matrix[0] * x, matrix[13] + matrix[5] * y,
@@ -422,7 +422,15 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (eraId === 'today' && wall?.layer.id === 'city-buildings' && wall.properties.building_id === formentiSouthWallId) {
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
         if (roof && !extrusionBeforeMesh(wall, roof, localToMercator)) {
-          return { building_id: wallUnderRoof(roof, map)?.properties.building_id, tier: 'roof' }
+          let owner = wallUnderRoof(roof, map)
+          if (!owner && roof.object instanceof THREE.Mesh && roof.face) {
+            // A quantized eave can overhang the wall. Sample the interior of the same roof triangle.
+            const { a, b, c } = roof.face
+            const position = roof.object.geometry.getAttribute('position')
+            const center = new THREE.Triangle().setFromAttributeAndIndices(position, a, b, c).getMidpoint(new THREE.Vector3())
+            owner = wallUnderRoof(roof, map, roof.object.localToWorld(center))
+          }
+          return { building_id: owner?.properties.building_id, tier: 'roof' }
         }
       }
       const resolveOrdinaryRoof = ['1500', 'c1729', '1846', 'c1863'].includes(eraId)

@@ -14,6 +14,7 @@ for (const locale of ['en', 'it']) {
       ['today', formenti, '12.31303,45.43218,18,0,0', 'roof', false],
       ['today', formenti, '12.31303,45.43222,18,45,270', '', true],
       ['today', formenti, '12.31303,45.43218,18,0,0', '', false],
+      ['today', formenti, '12.31290184,45.43223621,18,45,270', '', false],
       ['1997', formenti, '12.31303,45.43222,18,45,270', 'appearance', false],
       ['today', ramoQuinto, '12.31332,45.43220,18,45,270', 'appearance', false],
     ]) {
