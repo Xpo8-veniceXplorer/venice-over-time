@@ -9,7 +9,7 @@ import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
 import { dorsoduro1846Disposition } from './dorsoduro-1846-ordinary.js'
-import { giudecca1913Target } from './giudecca-1913-audit.js'
+import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
 import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
@@ -394,9 +394,12 @@ function renderReviewKey() {
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
   if (inspect && state.building && !early) {
     const disposition = dorsoduro1846Disposition(state.era, state.building)
-    $('review-key').insertAdjacentHTML('beforeend', disposition
-      ? `<span>${h(rt.sampleOmitted)}</span><button class="notes" data-open-building>${h(rt.record)} · ${h(disposition.title[locale])}</button>`
-      : `<button class="notes" data-open-building>${h(rt.record)} · ${h(state.building)}</button>`)
+    const easternShore = giudecca1913Disposition(state.era, state.building)
+    const label = disposition?.title[locale] ??
+      (easternShore ? giudecca1913DispositionLabel(easternShore, locale) : state.building)
+    $('review-key').insertAdjacentHTML('beforeend',
+      `${disposition ? `<span>${h(rt.sampleOmitted)}</span>` : ''}
+      <button class="notes" data-open-building>${h(rt.record)} · ${h(label)}</button>`)
   }
   if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
@@ -643,7 +646,8 @@ document.addEventListener('click', (event) => {
   if (button.hasAttribute('data-open-trace'))
     return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
   if (button.hasAttribute('data-open-building')) {
-    if (dorsoduro1846Disposition(state.era, state.building)) return openFeatureRecord(state.building)
+    if (dorsoduro1846Disposition(state.era, state.building) || giudecca1913Disposition(state.era, state.building))
+      return openFeatureRecord(state.building)
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
     return
   }
@@ -686,10 +690,11 @@ document.addEventListener('click', (event) => {
           const rows = p.ordinary.map(([id, lng, lat]) => {
             const site = dorsoduro1846Disposition(p.eraId, id)
             const target = giudecca1913Target(p.eraId, id)
-            const label = site ? `${site.title[locale]} · ${rt.sampleOmitted} · ${id}`
-              : target ? `${target.label[locale]} · ${id}` : id
+            const easternShore = giudecca1913Disposition(p.eraId, id)
+            const label = site ? `${site.title[locale]} · ${rt.sampleOmitted}`
+              : easternShore ? giudecca1913DispositionLabel(easternShore, locale) : target?.label[locale]
             if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
-              return option(id, lng, lat, label)
+              return option(id, lng, lat, label ? `${label} · ${id}` : id)
             return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
               option(marketId, market.anchor[0], market.anchor[1], market.label[locale])).join('')
           })

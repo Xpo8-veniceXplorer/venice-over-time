@@ -1,3 +1,5 @@
+import audit from '../public/reviews/district-audits/giudecca-1913.json' with { type: 'json' }
+
 export const giudecca1913Audit = {
   record: '/reviews/district-audits/giudecca-1913.json',
   label: {
@@ -19,4 +21,22 @@ const target = {
 
 export function giudecca1913Target(eraId, id) {
   if (eraId === '1913' && id === 'osm-1388010670-43eb866cb603c690') return target
+}
+
+const { sites } = audit.easternShore
+
+export function giudecca1913Disposition(eraId, id) {
+  if (eraId === '1913' && Object.hasOwn(sites, id)) return sites[id]
+}
+
+export function giudecca1913DispositionLabel(site, locale) {
+  const draw = locale === 'it' ? 'Estrazione n.' : 'Draw'
+  const status = site.model === 'provisionally-withheld'
+    ? { en: 'Provisionally withheld in 1913', it: 'Escluso in via provvisoria nel 1913' }
+    : { en: 'Stock volume omitted in 1913', it: 'Volume indicativo omesso nel 1913' }
+  return `${draw} ${site.draw} · ${site.title[locale]} · ${status[locale]}`
+}
+
+export function giudecca1913Source(id) {
+  return audit.sources[id]
 }
