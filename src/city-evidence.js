@@ -28,6 +28,8 @@ import { clockTower1500 } from './landmark-clock-tower.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
+import { frari1913Edition, frari1913Id } from './frari-1913.js'
+import { frari1913Evidence } from './frari-1913-evidence.js'
 
 export { evidenceSources, detailedSiteIds }
 export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -160,6 +162,9 @@ function dieciSaviEvidence() {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  if (eraId === frari1913Edition && id === frari1913Id) {
+    return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
+  }
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined

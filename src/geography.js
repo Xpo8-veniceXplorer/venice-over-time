@@ -133,8 +133,10 @@ export function mountMap(
     })
     if (building && inspection && !reference) {
       const wall = style.layers.find(layer => layer.id === 'city-buildings')
+      const edition = evidenceEditionIds.indexOf(current.id)
+      const wallOrLandmarkAnchor = ['any', wall.filter, ['all', ['has', 'landmark_anchor'], ['==', ['get', 'first'], edition]]]
       style.layers.push({type:'line',id:'audit-building-outline',source:'buildings','source-layer':'buildings',
-        filter:['all', wall.filter, ['==',['get','building_id'],building]],
+        filter:['all', wallOrLandmarkAnchor, ['==',['get','building_id'],building]],
         paint:{'line-color':'#283037','line-width':4,'line-offset':2}})
     }
     return inspection === 'tracings' ? addDistrictTraces(style, evidenceEditionIds.indexOf(current.id)) : style
@@ -639,7 +641,8 @@ export function mountMap(
       const [feature] = primary.querySourceFeatures('buildings', {sourceLayer:'buildings',filter:['all',
         ['==',['get','building_id'], building], ['==',['get','tier'],'wall'],
         ['<=',['get','first'],edition], ['>=',['get','last'],edition]]})
-      if (feature) onInspect('city-buildings',feature.properties)
+      if (feature?.properties.landmark_anchor) onInspect('city-landmark', { id: feature.properties.landmark_anchor })
+      else if (feature) onInspect('city-buildings',feature.properties)
       return Boolean(feature)
     },
     async benchmark(request) {
