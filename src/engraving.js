@@ -11,6 +11,7 @@ import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { grandCanalMouthSurfaceColour } from './grand-canal-mouth.js'
 import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
 import { mosto1913 } from './mosto-1913-frontage.js'
+import { condulmer1997 } from './ordinary-review.js'
 import { appearanceFieldsFor, appearanceFor, periodMaterials } from './period-materials.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
@@ -110,6 +111,11 @@ export function finishLandmarkMesh(mesh, eraId, id, gradeFor) {
   material.color.set(0xffffff)
 }
 
+function extrusionPoint(coordinate, height, matrix) {
+  const m = maplibregl.MercatorCoordinate.fromLngLat(coordinate, height)
+  return new THREE.Vector3((m.x - matrix[12]) / matrix[0], (m.y - matrix[13]) / matrix[5], m.z / matrix[10])
+}
+
 // MapLibre returns extrusion hits front to back with evaluated paint heights. Compare the
 // closest vector surface to the Three.js mesh along the same click ray, in model metres.
 function extrusionBeforeMesh(feature, hit, localToMercator) {
@@ -124,10 +130,7 @@ function extrusionBeforeMesh(feature, hit, localToMercator) {
     hit.ray.origin.distanceToSquared(intersection) < hit.distance ** 2
 
   for (const polygon of polygons) {
-    const rings = polygon.map(ring => ring.slice(0, -1).map(coordinate => {
-      const m = maplibregl.MercatorCoordinate.fromLngLat(coordinate, top)
-      return new THREE.Vector3((m.x - matrix[12]) / matrix[0], (m.y - matrix[13]) / matrix[5], m.z / matrix[10])
-    }))
+    const rings = polygon.map(ring => ring.slice(0, -1).map(coordinate => extrusionPoint(coordinate, top, matrix)))
     for (const ring of rings) {
       for (let i = 0; i < ring.length; i++) {
         const a = ring[i], b = ring[(i + 1) % ring.length]
@@ -173,20 +176,25 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
   let disposeLandmarks
   let disposeRoofs
 
-  function pick(point, canvas, matches) {
+  function clickRay(point, canvas) {
     if (!hasRendered || !canvas.clientWidth || !canvas.clientHeight) return
     // MapLibre click coordinates and canvas sizes are in CSS pixels.
     const x = 2 * point.x / canvas.clientWidth - 1
     const y = 1 - 2 * point.y / canvas.clientHeight
-    const raycaster = new THREE.Raycaster()
-    const origin = raycaster.ray.origin.set(x, y, -1).unproject(camera)
-    raycaster.ray.direction.set(x, y, 0).unproject(camera).sub(origin).normalize()
+    const origin = new THREE.Vector3(x, y, -1).unproject(camera)
+    return new THREE.Ray(origin, new THREE.Vector3(x, y, 0).unproject(camera).sub(origin).normalize())
+  }
+
+  function pick(point, canvas, matches) {
+    const ray = clickRay(point, canvas)
+    if (!ray) return
+    const raycaster = new THREE.Raycaster(ray.origin, ray.direction)
     const meshes = []
     scene.traverseVisible(part => {
       if (matches(part)) meshes.push(part)
     })
     const hit = raycaster.intersectObjects(meshes, false)[0]
-    return hit && { ...hit, ray: raycaster.ray }
+    return hit && { ...hit, ray }
   }
 
   function pickLandmarkHit(point, canvas) {
@@ -234,6 +242,29 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     const firstFace = hit.object.geometry.userData[faceField]
     if (hit.faceIndex < firstFace || hit.faceIndex > firstFace + 1) return
     return { ...wall.properties, facade_id: id }
+  }
+
+  function pickCondulmerFace(point, canvas, features, roof) {
+    const [wall] = features
+    const { edition, editionIndex, buildingId, laterPhoto: { edge } } = condulmer1997
+    if (eraId !== edition || wall?.layer.id !== 'city-buildings' || wall.properties.building_id !== buildingId ||
+        wall.properties.first !== editionIndex || wall.properties.last !== editionIndex) return
+    const ray = clickRay(point, canvas)
+    if (!ray) return
+    const height = wall.layer.paint['fill-extrusion-height']
+    const matrix = localToMercator.elements
+    const [a, b] = edge.endpoints.map(coordinate => extrusionPoint(coordinate, height, matrix))
+    const lowA = new THREE.Vector3(a.x, a.y, 0)
+    const lowB = new THREE.Vector3(b.x, b.y, 0)
+    const pointOnFace = new THREE.Vector3()
+    if (!ray.intersectTriangle(a, b, lowB, false, pointOnFace) &&
+        !ray.intersectTriangle(a, lowB, lowA, false, pointOnFace)) return
+    const distance = ray.origin.distanceTo(pointOnFace)
+    // Compare against the existing extrusions, including the other faces of this wall.
+    // Allow a millimetre for roundoff on the coplanar e3 triangles.
+    if ((roof && roof.distance < distance) ||
+        features.some(feature => extrusionBeforeMesh(feature, { ray, distance: distance - 0.001 }, localToMercator))) return
+    return { ...wall.properties, facade_id: edge.id }
   }
 
   function pickRegisteredFacade(point, map) {
@@ -403,6 +434,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         (dolfinWall && part.userData.dolfinFrontage) ||
         (benvenutiWall && part.userData.benvenutiFrontage) || (mostoWall && part.userData.mostoFrontage) ||
         (gradenigoWall && part.userData.gradenigoFrontage))
+      const condulmerFace = pickCondulmerFace(point, canvas, features, hit)
+      if (condulmerFace) return condulmerFace
       if (!hit) return
       const { castello5136Wall, mendicantiWall } = hit.object.userData
       const foreground = dolfinWall || benvenutiWall || mostoWall || gradenigoWall || castello5136Wall || mendicantiWall

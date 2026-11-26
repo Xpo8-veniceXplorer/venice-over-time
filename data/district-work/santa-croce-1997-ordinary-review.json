@@ -222,12 +222,23 @@
     "condulmer-1998": {
       "url": "https://insula.it/images/pdf/resource/quadernipdf/Q02-05.pdf#page=4",
       "title": {
-        "en": "Insula · Condulmer bank photograph, May 1998",
-        "it": "Insula · Fotografia della riva Condulmer, maggio 1998"
+        "en": "Insula · Rebuilding and raising Fondamenta Condulmer, May 1998",
+        "it": "Insula · Rifacimento e rialzo di Fondamenta Condulmer, maggio 1998"
       },
       "rights": {
         "en": "Research reference. Reproduction rights require confirmation.",
         "it": "Riferimento di ricerca. I diritti di riproduzione restano da verificare."
+      }
+    },
+    "condulmer-2015": {
+      "url": "https://commons.wikimedia.org/wiki/File:Rio_dei_Tolentini_(Venice).jpg",
+      "title": {
+        "en": "Didier Descouens · Rio dei Tolentini, May 2015",
+        "it": "Didier Descouens · Rio dei Tolentini, maggio 2015"
+      },
+      "rights": {
+        "en": "Wikimedia Commons · CC BY-SA 4.0",
+        "it": "Wikimedia Commons · CC BY-SA 4.0"
       }
     },
     "tolentini-works-1997": {
@@ -1552,12 +1563,30 @@
     "osm-20804300-d46b7fcfd1c8b99a": {
       "research": {
         "note": {
-          "en": "At Fondamenta Condulmer, the May 1998 works photo identifies the bank by the arcaded range and water steps. Both ends of the east-facing wall at numbers 263–264 remain unresolved. The works began in September 1997. Look for the original frame, a reverse view or the pre-works survey, and establish the work sequence and sill-to-quay relation at that door.",
-          "it": "A fondamenta Condulmer, la foto di cantiere del maggio 1998 identifica la riva grazie al portico e ai gradini sull’acqua. Restano da verificare entrambi gli estremi del muro rivolto a est ai civici 263–264. I lavori iniziarono nel settembre 1997. Cercare il fotogramma originale, una vista opposta o il rilievo dello stato di fatto, e accertare la sequenza del cantiere e il rapporto tra soglia e riva a quella porta."
+          "en": "Insula’s May 1998 photograph shows excavation during the rebuilding and raising of Fondamenta Condulmer. The first phase began in September 1997. The published frame leaves the ends and base of this frontage indistinct. Its appearance on 17 September 1997 remains unverified (grade D). The original frame, pre-works survey or site log could establish when work reached the corner and the original level of the sill relative to the quay.",
+          "it": "La fotografia Insula del maggio 1998 mostra gli scavi per il rifacimento e il rialzo di fondamenta Condulmer. Il primo lotto iniziò nel settembre 1997. Nella foto pubblicata i limiti e il piede di questo prospetto sono indistinti. L’aspetto del prospetto al 17 settembre 1997 resta da verificare (grado D). Il fotogramma originale, il rilievo dello stato di fatto o il giornale dei lavori potrebbero chiarire quando il cantiere raggiunse l’angolo e quale fosse la quota originaria della soglia rispetto alla fondamenta."
         },
         "sourceIds": [
           "condulmer-1998",
           "tolentini-works-1997"
+        ]
+      },
+      "laterPhoto": {
+        "date": "2015-05",
+        "grade": "B",
+        "edge": {
+          "id": "e3",
+          "endpoints": [
+            [12.321016788482666, 45.43737341242547],
+            [12.321011424064636, 45.437323537413135]
+          ]
+        },
+        "note": {
+          "en": "The visible upper part of the canal face on Fondamenta Condulmer, at Santa Croce 264, shows rectangular openings with light surrounds and a reddish-brown exposed-brick appearance. The exact colour, wall material and finish history, ground-floor openings and sill level remain unverified.",
+          "it": "Nel tratto superiore visibile del fronte sul rio, al civico 264 di fondamenta Condulmer, si vedono aperture rettangolari con cornici chiare e una superficie bruno-rossastra dall’aspetto di laterizio a vista. Restano da verificare la tinta esatta, il materiale del muro e la storia delle finiture, le aperture al piano terra e la quota della soglia."
+        },
+        "sourceIds": [
+          "condulmer-2015"
         ]
       }
     }
