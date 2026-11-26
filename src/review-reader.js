@@ -52,6 +52,7 @@ const words = {
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
     sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: 'Modern volume omitted in 1846', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
+    fixedAudit: 'Download the fixed-area audit',
     inventory: 'Download all 86 area–edition records', districtData: 'District tracings, all editions (GeoJSON)', extentReport: 'Download measured tracing coverage',
     buildingsTraced: 'Building outlines', blocksTraced: 'Block outlines',
     tracedArea: 'Provisional tracings within the modern district', uncoveredArea: 'Area without a period tracing',
@@ -78,6 +79,7 @@ const words = {
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
     sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: 'Volume moderno omesso nel 1846', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
+    fixedAudit: 'Scarica la verifica a campione fisso',
     inventory: 'Scarica tutte le 86 schede zona–edizione', districtData: 'Tracciati della zona, tutte le edizioni (GeoJSON)', extentReport: 'Scarica le misure di copertura dei tracciati',
     buildingsTraced: 'Sagome di edifici', blocksTraced: 'Sagome di isolati',
     tracedArea: 'Tracciati provvisori entro i confini attuali della zona', uncoveredArea: 'Area priva di tracciati storici',
@@ -1036,6 +1038,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
         ${row.fixedPacketAudit ? `<p>${h(row.fixedPacketAudit.note[locale])}</p>
           <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${locale === 'it' ? 'Scarica la verifica del campione' : 'Download the fixed-sample audit'}</a></p>` : ''}
         ${areaReviewNotes(row.review, locale)}
+        ${row.fixedAudit ? `<p><a href="${h(releasePath(row.fixedAudit.record))}" download>${h(t.fixedAudit)}</a></p>` : ''}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>
           ${castelloInspector.records.map(record => traceCard(era.id, record, castelloInspector.sources, locale)).join('')}</details>` : ''}

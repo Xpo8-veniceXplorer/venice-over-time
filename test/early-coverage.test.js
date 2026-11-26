@@ -25,6 +25,7 @@ const pending = { status: 'pending', reviewer: null, date: null, record: null }
 const earlyPath = '/reviews/early-coverage.json'
 const latePath = '/district-tracings/coverage.json'
 const combinedPath = '/reviews/coverage.json'
+const fixedAuditPath = '/reviews/district-audits/cannaregio-1997.json'
 
 function checkInventories(early, late, combined) {
   assert.equal(early.rows.length, 30)
@@ -152,9 +153,14 @@ async function checkDownloads(origin, prefix) {
   const [early, late, combined] = await Promise.all([earlyPath, latePath, combinedPath]
     .map(path => json(origin + prefix + path + '?download=1')))
   checkInventories(early, late, combined)
-  const fixedPacketAudits = await checkFixedPacketAudits(origin, prefix, [
-    [latePath, late], [combinedPath, combined],
-  ], json)
+  const auditInventories = [[latePath, late], [combinedPath, combined]]
+  const fixedPacketAudits = await checkFixedPacketAudits(origin, prefix, auditInventories, json)
+  for (const [path, inventory] of auditInventories) {
+    const rows = inventory.rows.filter(row => row.fixedAudit)
+    assert.deepEqual(rows.map(row => [row.areaId, row.eraId]), [['cannaregio', '1997']])
+    assert.equal(rows[0].fixedAudit.record, fixedAuditPath)
+    assert.equal(new URL(rows[0].fixedAudit.recordHref, origin + prefix + path).pathname, prefix + fixedAuditPath)
+  }
   const historicalNotes = new Map(combined.rows.filter(row => row.historicalNote)
     .map(({ areaId, eraId, historicalNote }) => [areaId + '/' + eraId, historicalNote]))
   assert.deepEqual([...historicalNotes.keys()].sort(), [
@@ -269,6 +275,32 @@ async function checkDownloads(origin, prefix) {
       }
       assert.equal(panel.match(/data-historical-note/g)?.length, 4)
       const panel1997 = reviewPanel(editionsById.get('1997'), places[0], places, '', locale)
+      const cannaregio = panel1997.match(/<section><h4>Cannaregio<\/h4>.*?<\/section>/s)?.[0]
+      const fixedAuditLabel = locale === 'it' ? 'Scarica la verifica a campione fisso' : 'Download the fixed-area audit'
+      const fixedAuditDownload = cannaregio?.match(/href="([^"]+\/cannaregio-1997\.json)" download>/)?.[1]
+      assert.equal(fixedAuditDownload, prefix + fixedAuditPath)
+      assert.ok(cannaregio.includes(`href="${fixedAuditDownload}" download>${fixedAuditLabel}</a>`))
+      const audit = await json(new URL(fixedAuditDownload, page.url))
+      const frozen = {
+        eraId: audit.edition, area: audit.area, population: audit.population,
+        mandatory: audit.mandatory.map(row => row.id),
+        ordinary: audit.ordinary.map(row => [row.id, ...row.anchor]),
+      }
+      // Hash the Cannaregio 1997 packet from the pinned draw, excluding other editions.
+      assert.equal(createHash('sha256').update(JSON.stringify(frozen)).digest('hex'),
+        'b48ce33cb6f3ffd4712595f70acfa24340a931d2ac5155395fabbb8382c3f87c')
+      const dispositions = Object.groupBy(audit.ordinary, row => row.disposition)
+      assert.deepEqual(Object.fromEntries(Object.entries(dispositions).map(([id, rows]) => [id, rows.length])),
+        { R: 29, P: 33, H: 25 })
+      assert.ok(audit.ordinary.every((row, index) => row.draw === index + 1 && row.observationAndCheck[locale]?.trim()))
+      assert.ok(audit.mandatory.every(row => row.disposition[locale]?.trim() &&
+        row.positionFormHeightAndRoof[locale]?.trim() && row.materialTrimAndOpenings[locale]?.trim()))
+      const ghetto = audit.photographedControls.ghettoNuovo
+      assert.equal(ghetto.observationDate, '2014-05-22')
+      assert.equal(ghetto.observed2014Face.openingPatternGrade, 'B')
+      assert.equal(ghetto.september1997Limits.grades.facadeOpenings, 'D')
+      assert.ok(ghetto.september1997Limits.note[locale]?.trim())
+      assert.ok(audit.corrections.every(row => row.note[locale]?.trim()))
       const dorsoduro = panel1997.match(/<section><h4>Dorsoduro<\/h4>.*?<\/section>/s)?.[0]
       const riosaCard = dorsoduro?.match(/<details data-historical-note>.*?<\/details>/s)?.[0]
       assert.equal(panel1997.match(/data-historical-note/g)?.length, 1)
