@@ -6,9 +6,8 @@ import { escape as h, icon, illustration, placeIcon } from './template.js'
 import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
-import { attributeName, bovoloCard, cadastreCredit, featureCard, gradeLegend, reviewPanel, reviewWords, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from './review-reader.js'
+import { attributeName, bovoloCard, cadastreCredit, featureCard, fixedSampleDisposition, gradeLegend, reviewPanel, reviewWords, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from './review-reader.js'
 import { bovolo } from './bovolo.js'
-import { dorsoduro1846Disposition } from './dorsoduro-1846-ordinary.js'
 import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
@@ -403,8 +402,8 @@ function openFeatureRecord(featureId, properties = {}) {
 function sampleOmission(eraId, id) {
   if (eraId === zeccaCourt.edition && id === zeccaCourt.id)
     return { title: zeccaCourt.title[locale], notice: zeccaCourt.omission[locale] }
-  const disposition = dorsoduro1846Disposition(eraId, id)
-  if (disposition) return { title: disposition.title[locale], notice: rt.sampleOmitted }
+  const disposition = fixedSampleDisposition(eraId, id)
+  if (disposition) return { title: disposition.title[locale], notice: rt.sampleOmitted(eraId) }
 }
 function renderReviewKey() {
   const city = state.view === '3d'
@@ -843,11 +842,17 @@ infoControl.addEventListener('submit', async (event) => {
   if (form.id === 'sample-form') {
     const option = form.querySelector('option:checked')
     if (!(option instanceof HTMLOptionElement)) return
+    const disposition = fixedSampleDisposition(state.era, option.value)
+    if (disposition) state.view = '3d'
     state.inspection = 'height'
     const target = giudecca1913Target(state.era, option.value)
     const center = target?.center ?? [Number(option.dataset.lng), Number(option.dataset.lat)]
     showApproach(nearestPlace(places, center), 'first', { center, zoom: 18, pitch: 42, bearing: target?.bearing ?? 15 },
       { building: option.value, trace: '' })
+    if (disposition) {
+      const opener = $('review-key').querySelector('[data-open-building]')
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
+    }
     return
   }
   if (form.id === 'trace-form') {

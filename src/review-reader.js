@@ -48,13 +48,14 @@ import { earlyDomesticFacade } from './early-domestic-facades.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
 import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
 import { marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
+import { grassiGardenDisposition } from './grassi-garden-1913.js'
 
 const words = {
   en: {
     notApplicable: 'Not applicable',
     tracings: 'Period tracings', traceNote: 'Select a provisional outline to read its dated source. The background shows modern waterways.',
     traceGo: 'Find a traced feature', unavailable: 'The tracing records could not load.',
-    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: 'Modern volume omitted in 1846', buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
+    sample: 'Working-model building sample', draws: 'Download the working-model samples', candidateAudit: 'The district reports audit the proposed 1846 geometry. The chooser opens the frozen sample, including sites where later evidence removed a volume.', sampleOmitted: era => `Modern volume omitted in ${era}`, buildingOffscreen: 'Pan back to the sampled building or wait for its tile to load.',
     loadingSample: 'Loading the sample audit…', sampleUnavailable: 'The sample audit could not load.',
     overview: 'District overview', boundaryView: 'View across the boundary',
     fixedAudit: 'Download the fixed-area audit',
@@ -82,7 +83,7 @@ const words = {
     notApplicable: 'Non applicabile',
     tracings: 'Tracciati storici', traceNote: 'Seleziona un tracciato provvisorio per consultarne la fonte datata. Sullo sfondo sono visibili i corsi d’acqua attuali.',
     traceGo: 'Trova una geometria tracciata', unavailable: 'Impossibile caricare le schede dei tracciati.',
-    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: 'Volume moderno omesso nel 1846', buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
+    sample: 'Campione di edifici del modello', draws: 'Scarica i campioni del modello', candidateAudit: 'I rapporti dei distretti verificano le geometrie proposte per il 1846. L’elenco apre il campione fisso, compresi i siti in cui riscontri successivi hanno portato a omettere un volume.', sampleOmitted: era => `Volume moderno omesso nel ${era}`, buildingOffscreen: 'Torna all’edificio del campione o attendi il caricamento del tassello.',
     loadingSample: 'Caricamento della verifica del campione…', sampleUnavailable: 'Impossibile caricare la verifica del campione.',
     overview: 'Veduta della zona', boundaryView: 'Veduta del confine',
     fixedAudit: 'Scarica la verifica a campione fisso',
@@ -109,6 +110,10 @@ const words = {
   },
 }
 export const reviewWords = locale => words[locale]
+
+export function fixedSampleDisposition(eraId, id) {
+  return grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
+}
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
   return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
@@ -767,6 +772,18 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a></li>`
       }).join('')}</ul>
       <p>${giudeccaAuditLink(locale)}</p>`
+  }
+  const garden = grassiGardenDisposition(eraId, sampleId)
+  if (garden) {
+    const drawLabel = locale === 'it' ? 'Estrazione n.' : 'Draw'
+    return `<h3>${h(garden.title[locale])}</h3>
+      <p class="record-id">${h(eraId)} / ${h(sampleId)} / ${h(drawLabel)} ${garden.draw}</p>
+      <p><strong>B</strong> · ${h(garden.chronology[locale])}</p>
+      <p><strong>C</strong> · ${h(garden.disposition[locale])}</p>
+      <p><strong>D</strong> · ${h(garden.holds[locale])}</p>
+      <h3>${h(t.sources)}</h3>
+      <ul>${sourceLink({ ...garden.history, url: garden.historyUrl[locale] }, locale)}${sourceLink(garden.photoplan, locale)}</ul>
+      <p><a href="${h(releasePath('/reviews/building-draws.json'))}" download>${h(t.draws)}</a></p>`
   }
   const disposition = dorsoduro1846Disposition(eraId, sampleId)
   if (disposition) {

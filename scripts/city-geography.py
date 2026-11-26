@@ -1109,6 +1109,8 @@ if __name__ == '__main__':
     apply_ordinary_reviews(ROOT, buildings)
     san_polo_market_stock()
     pescheria_1997()
+    # Frozen San Marco 1913 draw 29. The theatre replaced the garden in the 1950s.
+    omit_stock({'osm-19269730-b85da4625c20c8c0'}, 5)
     for edition, scene in giudecca_scenes.items():
         omit_stock(scene['omitStock'], edition)
     dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
