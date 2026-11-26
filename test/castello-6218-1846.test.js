@@ -41,9 +41,9 @@ test('Castello 6218 adds bilingual evidence to the ordinary 1846 ground-wall rec
   assert.equal(domesticFacadeFor('1846', wall.properties), undefined)
   for (const [locale, ...phrases] of [
     ['en', 'B · Depicted', 'C · Inferred', 'D · Unresolved', 'two present-day doorways, 6218 and 6219',
-      'local affine fit', 'Six withheld corners', 'shutters and blocking remain unresolved', 'relief is left unplaced'],
+      'three to four years later than 1846', 'does not establish the windows’ state in 1846', '2.5–2.7 m', '1.60 m', 'local affine fit', 'Six withheld corners', 'shutters and blocking remain unresolved', 'relief is left unplaced'],
     ['it', 'B · Raffigurato', 'C · Inferito', 'D · Da verificare', 'due ingressi odierni, 6218 e 6219',
-      'registrazione affine locale', 'sei vertici di controllo', 'scuri e delle tamponature', 'rilievo delle finestre in sospeso'],
+      'successiva al 1846 di tre o quattro anni', 'non dimostra lo stato delle finestre nel 1846', '2,5–2,7 m', '1,60 m', 'registrazione affine locale', 'sei vertici di controllo', 'scuri e delle tamponature', 'rilievo delle finestre in sospeso'],
   ]) {
     const card = featureCard('1846', 'ordinary-building', locale, wall.properties)
     const evidence = card.match(section)?.[0]
