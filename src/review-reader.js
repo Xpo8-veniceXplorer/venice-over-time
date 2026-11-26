@@ -2,6 +2,7 @@ import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
 import dorsoduroTodayAudit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
+import giudeccaStuckyPhase from '../data/district-work/giudecca-c1886-stucky-phase.json' with { type: 'json' }
 import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
 import { carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846.js'
 import { sanLorenzo1500 } from './san-lorenzo-evidence.js'
@@ -179,7 +180,7 @@ function dorsoduroTodayRoofCard(record, locale) {
 
 function historicalNoteCard(note, locale) {
   return `<details data-historical-note><summary>${h(note.title[locale])}</summary>
-    <p>${h(note.note[locale])}</p>
+    ${note.note[locale].split('\n\n').map(paragraph => `<p>${h(paragraph)}</p>`).join('')}
     <ul>${note.sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
 }
 
@@ -669,6 +670,7 @@ export function traceCard(eraId, trace, sources, locale) {
     ? giudeccaC1729TraceNotes[trace.id] : undefined
   const industrialFrontage = eraId === 'c1863' && trace.id === 'santa-croce-rio-sant-andrea-west-c1863'
     ? tobaccoFrontage : undefined
+  const stuckyPhase = eraId === 'c1886' && trace.id === 'giudecca-molini-stucky-block-c1886'
   return `<div class="review-panel"><h2>${h(trace.label[locale])}</h2><p>${h(trace.note[locale])}</p>
       <p class="record-id">${h(eraId)} / ${h(trace.id)}</p><dl class="attribute-grades">${evidenceAttributes.map(attr =>
         `<div><dt>${h(attributeName(attr, locale))}</dt><dd>${h(trace.grades[attr])}</dd></div>`).join('')}</dl>
@@ -695,7 +697,8 @@ export function traceCard(eraId, trace, sources, locale) {
         <p>${h(group.limits[locale])}</p>
         <p><a href="${h(releasePath('/prints/1500-v1/details/' + trace.id + '.png'))}">${locale === 'it' ? 'Apri il dettaglio della xilografia (Cleveland, CC0)' : 'Open the woodcut detail (Cleveland, CC0)'}</a></p>
       </details>` : ''}
-      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}${industrialFrontage ? historicalNoteCard(industrialFrontage, locale) : ''}${sanZanDegola ? historicalNoteCard(sanZanDegolaWoodcut, locale) : ''}</div>`
+      ${giudeccaRoofColourSection(eraId, trace.id, locale)}${historicalNote ? historicalNoteCard(historicalNote, locale) : ''}${industrialFrontage ? historicalNoteCard(industrialFrontage, locale) : ''}${sanZanDegola ? historicalNoteCard(sanZanDegolaWoodcut, locale) : ''}
+      ${stuckyPhase ? historicalNoteCard(giudeccaStuckyPhase, locale) : ''}</div>`
 }
 
 function paradisoCard(locale) {
