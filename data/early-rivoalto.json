@@ -105,9 +105,76 @@
       "title": "OpenStreetMap · San Zaccaria",
       "url": "https://www.openstreetmap.org/way/162035005",
       "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern site vicinity."
+    },
+    "ammerman-2017-san-marco": {
+      "title": {
+        "en": "Ammerman, Pearson, Kuniholm, Selleck and Vio · Beneath the Basilica of San Marco (2017), figs. 1–2",
+        "it": "Ammerman, Pearson, Kuniholm, Selleck e Vio · Beneath the Basilica of San Marco (2017), figg. 1–2"
+      },
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "rights": { "en": "Citation only.", "it": "Solo citazione." }
+    },
+    "osm-san-marco-basilica": {
+      "title": "OpenStreetMap · Basilica di San Marco",
+      "url": "https://www.openstreetmap.org/way/138800932",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern church outline used to place the core locator approximately."
     }
   },
   "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3400396, 45.43468],
+            [12.3400276, 45.4347115],
+            [12.3399948, 45.4347345],
+            [12.33995, 45.4347429],
+            [12.3399052, 45.4347345],
+            [12.3398724, 45.4347115],
+            [12.3398604, 45.43468],
+            [12.3398724, 45.4346485],
+            [12.3399052, 45.4346255],
+            [12.33995, 45.4346171],
+            [12.3399948, 45.4346255],
+            [12.3400276, 45.4346485],
+            [12.3400396, 45.43468]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-canal-fill",
+        "eras": [
+          "c700"
+        ],
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "San Marco · canal being filled under the later basilica",
+          "it": "San Marco · interramento di un canale sotto la futura basilica"
+        },
+        "note": {
+          "en": "Core BS4, drilled through the floor of the later basilica, met anthropic sediment that Ammerman et al. link to the filling of a canal. Two peach stones from it, at −2.77 and −2.75 m on the 1897 tide-gauge datum, and a nearby fragment of elm charcoal give calibrated dates between AD 650 and 770 (95%). Core B5, in front of the main door, held elm and oak wood at −3.55 and −4.3 m, which the authors take to come from a canal of reasonable size. The dated samples are finds in the fill, not structural timbers, so the date is grade C. Meadows, Martinelli and Fozzati note that cored samples may be redeposited. The samples lie below the authors’ estimated eighth-century sea level of −1.6 to −1.4 m, so the locality is shown as water. The circle marks the position of BS4 on the authors’ location map, read approximately against the modern basilica. The canal’s course, width, banks and depth around 700, and whether both cores record the same canal, are unknown.",
+          "it": "Il carotaggio BS4, eseguito attraverso il pavimento della futura basilica, ha incontrato un sedimento antropico che Ammerman et al. collegano all’interramento di un canale. Due noccioli di pesca, a −2,77 e −2,75 m rispetto allo zero mareografico del 1897, e un vicino frammento di carbone di olmo danno date calibrate tra il 650 e il 770 d.C. (95%). Il carotaggio B5, davanti al portale maggiore, ha restituito legno di olmo e di quercia a −3,55 e −4,3 m, che gli autori attribuiscono a un canale di discrete dimensioni. I campioni datati sono reperti del riempimento, non legni strutturali, per cui la data ha grado C. Meadows, Martinelli e Fozzati osservano che i campioni da carotaggio possono trovarsi in giacitura secondaria. I campioni si trovano sotto il livello del mare che gli autori stimano per l’VIII secolo, tra −1,6 e −1,4 m, per cui il luogo è rappresentato come acqua. Il cerchio indica la posizione di BS4 sulla mappa degli autori, riportata in modo approssimativo sulla basilica attuale. Restano ignoti il percorso, la larghezza, le sponde e la profondità del canale intorno al 700, e se i due carotaggi documentino lo stesso canale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ammerman-2017-san-marco",
+          "meadows-2018-supplement",
+          "osm-san-marco-basilica"
+        ],
+        "site": "san-marco-cores",
+        "surfaceColour": "rgba(106, 150, 145, 0.35)"
+      }
+    },
     {
       "type": "Feature",
       "geometry": {

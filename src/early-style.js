@@ -36,7 +36,7 @@ const siteMarker = ['all', ['!', hasVolume], ['any',
   ['==', ['get', 'kind'], 'block'],
   ['in', ['get', 'id'], ['literal', [
     'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
-    'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle',
+    'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle', 'san-marco-canal-fill',
   ]]],
 ]]
 

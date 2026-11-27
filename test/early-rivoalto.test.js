@@ -139,6 +139,46 @@ test('Rivoalto structures dated by tree rings or radiocarbon carry date A and ci
     'https://doi.org/10.1017/S0033822200047251')
 })
 
+const insideRings = ([x, y], rings) => {
+  const insideRing = ring => ring.slice(1).reduce((inside, [x2, y2], index) => {
+    const [x1, y1] = ring[index]
+    return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !inside : inside
+  }, false)
+  return insideRing(rings[0]) && !rings.slice(1).some(insideRing)
+}
+const covers = (geometry, point) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+  .some(rings => insideRings(point, rings))
+const centroid = ([ring]) => [0, 1].map(axis =>
+  ring.slice(0, -1).reduce((sum, point) => sum + point[axis], 0) / (ring.length - 1))
+
+test('c. 700 shows the canal being filled under the later basilica, dated by finds in its fill', () => {
+  const id = 'san-marco-canal-fill'
+  for (const era of earlyEditionIds) assert.equal(Boolean(earlySiteRecord(id, era)), era === 'c700', era)
+  const { properties, sources } = earlySiteRecord(id, 'c700')
+  assert.equal(properties.kind, 'water')
+  assert.deepEqual(properties.grades, {
+    position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'C', date: 'C',
+  })
+  assert.equal(sources['ammerman-2017-san-marco'].url, 'https://doi.org/10.15184/aqy.2017.164')
+  assert.ok(properties.sourceIds.includes('ammerman-2017-san-marco'))
+  const { geometry } = earlySiteFeatures('c700').features.find(f => f.properties.id === id)
+  const basilica = earlySiteFeatures('c1200').features.find(f => f.properties.id === 'ducal-basilica')
+  assert.ok(covers(basilica.geometry, centroid(geometry.coordinates)))
+  assert.ok(!earlyStyle('c700').sources['early-sites'].data.features.some(f =>
+    f.properties.site === 'ducal-centre'))
+  for (const locale of ['en', 'it']) {
+    const card = earlyFeatureCard(id, 'c700', undefined, locale)
+    assert.match(card, locale === 'en'
+      ? /BS4.*peach stones.*AD 650 and 770.*B5.*not structural timbers.*redeposited.*course, width/
+      : /BS4.*noccioli di pesca.*650 e il 770.*B5.*non legni strutturali.*giacitura secondaria.*percorso, la larghezza/)
+    for (const key of properties.sourceIds) assert.ok(card.includes(sources[key].url), key)
+    const c700 = earlyEditions(locale).find(era => era.id === 'c700')
+    const notes = earlyEditionNotes(c700, locale)
+    assert.match(notes, locale === 'en' ? /canal being filled/ : /interramento di un canale/)
+    assert.ok(notes.includes('https://doi.org/10.15184/aqy.2017.164'))
+  }
+})
+
 test('the c. 840 Vendramin excavation is a pickable site locator across water scenarios', () => {
   const id = 'vendramin-calergi-house-site'
   for (const water of ['low', 'working', 'high']) {

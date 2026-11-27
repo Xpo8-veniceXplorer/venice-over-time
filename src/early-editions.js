@@ -61,9 +61,9 @@ const editionData = [
   {
     id: 'c700', year: 700, label: bi('c. 700', '700 circa'),
     title: bi('Reclaiming ground at Rivoalto', 'Le colmate di Rivoalto'), source: sources.foscari,
-    depiction: bi('Excavated timber and wattle structures show local reclamation. They establish dates at individual sites.',
-      'Le strutture in legno e graticcio rinvenute negli scavi documentano colmate locali. Le datazioni riguardano i singoli siti.'),
-    accuracy: noPicture, citations: [sources.foscari, sources.torcello, sources.palaeogeography,
+    depiction: bi('Excavated timber and wattle structures show local reclamation. They establish dates at individual sites. Cores beneath the later basilica of San Marco record a canal being filled.',
+      'Le strutture in legno e graticcio rinvenute negli scavi documentano colmate locali. Le datazioni riguardano i singoli siti. I carotaggi sotto la futura basilica di San Marco documentano l’interramento di un canale.'),
+    accuracy: noPicture, citations: [sources.foscari, sources.sanMarco, sources.torcello, sources.palaeogeography,
       sources.olivolo, sources.olivoloWest, sources.olivoloMonograph],
   },
   {
