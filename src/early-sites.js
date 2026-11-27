@@ -9,7 +9,7 @@ import { palmieriNotes } from './early-palmieri.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donato1200Note, donatoId, donatoPacket } from './murano-donato.js'
-import { defaultChurchReading } from './state.js'
+import { defaultChurchReading, inscriptionReading, torcelloInscription as torcello } from './state.js'
 
 const arcadeReferences = { ...medieval.sources, ...arcadeSources }
 const timberRecord = {
@@ -99,6 +99,8 @@ const site1346Corrections = {
   },
 }
 
+const torcelloSources = { ...north.sources, ...torcello.sources }
+
 function propertiesForEra(properties, era) {
   const castelloEvidence = era === 'c1346' && castello.overrides[properties.id]?.properties
   if (castelloEvidence) return { ...properties, ...castelloEvidence }
@@ -132,12 +134,29 @@ function visible(properties, era, reading, arcades) {
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading)
 }
 
-export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades = undefined) {
+export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades = undefined, inscription = undefined) {
   for (const packet of packets) {
     const feature = packet.features.find(({ properties }) =>
       properties.id === id && visible(properties, era, reading, arcades))
-    if (feature) return {
-      properties: propertiesForEra(feature.properties, era),
+    if (!feature) continue
+    const properties = propertiesForEra(feature.properties, era)
+    // The reader supplies a selection. Inventories use the stored field evidence.
+    if (inscription !== undefined && id === torcello.featureId && torcello.eras.includes(era)) {
+      const { date, dateGrade, note, sourceIds } = torcello.readings[inscriptionReading(inscription)]
+      return {
+        properties: {
+          ...properties, date, dateGrade,
+          // The selectable notes replace the aggregate church note in early-north.json.
+          note: { en: `${note.en} ${torcello.churchNote.en}`, it: `${note.it} ${torcello.churchNote.it}` },
+          sourceIds: [...new Set([
+            ...sourceIds, ...properties.sourceIds.filter(id => id !== 'torcello-inscription-readings' && id !== 'gelichi-2010'),
+          ])],
+        },
+        sources: torcelloSources,
+      }
+    }
+    return {
+      properties,
       sources: arcadeRecord(id, era) ? arcadeReferences : packet.sources,
     }
   }

@@ -11,7 +11,7 @@ import { earlySiteFeatures, earlySiteRecord } from './early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { churchReadings } from './state.js'
+import { churchReadings, inscriptionReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
@@ -39,8 +39,8 @@ const northernPlaceRecords = {
   'early-torcello': {
     '421': 'torcello-late-roman-occupation',
     c540: 'torcello-port-warehouse',
-    c700: 'torcello-cathedral-first',
-    c840: 'torcello-cathedral-first',
+    c700: torcello.featureId,
+    c840: torcello.featureId,
     c1200: 'torcello-cathedral-orseolo',
     c1346: 'torcello-cathedral-orseolo',
   },
@@ -126,6 +126,19 @@ function earlyControls(era, state, locale) {
     ${record ? `<div><p id="early-reading-note">${h(record.properties.note[locale])}</p>
       <small>${record.properties.sourceIds.map(key => record.sources[key]).filter(Boolean)
         .map(source => sourceLink(source, locale)).join(' · ')}</small></div>` : ''}</div>`
+}
+
+function inscriptionControls(state, locale, sources) {
+  const id = inscriptionReading(state.inscription)
+  const { date, dateGrade, note, sourceIds } = torcello.readings[id]
+  const label = locale === 'it' ? 'Lettura dell’epigrafe di Torcello' : 'Torcello inscription reading'
+  return `<section class="model-note"><div class="early-controls">
+    <label>${h(label)}<select id="early-inscription" data-early-inscription aria-describedby="early-inscription-note">
+      ${Object.entries(torcello.readings).map(([key, reading]) => option(key, reading.label, id)).join('')}
+    </select></label>
+    <div><p id="early-inscription-note"><b>${h(date[locale])} · ${h(dateGrade)}</b><br>${h(note[locale])}</p>
+      <small>${sourceIds.map(key => sourceLink(sources[key], locale)).join(' · ')}</small></div>
+  </div></section>`
 }
 
 function sanSalvadorAppearance(locale) {
@@ -289,7 +302,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   const apostoli1200 = era.id === 'c1200' && place.id === 'santi-apostoli'
   const showScene = oldAnchor || (rivoalto421 && place.id === 'ponte-di-rialto')
   const id = place.recordId ?? northernPlaceRecords[place.id]?.[era.id]
-  const record = id && earlySiteRecord(id, era.id, state.reading)
+  const record = id && earlySiteRecord(id, era.id, state.reading, undefined, state.inscription ?? '')
+  const inscription = id === torcello.featureId && record ? inscriptionControls(state, locale, record.sources) : ''
   const donatoView = place.id === 'early-murano' && donatoEras.includes(era.id)
     ? `<button class="notes" data-approach="murano-donato">${locale === 'it' ? 'Vedi l’abside dal canale' : 'View the apse from the canal'}</button>` : ''
   const donatoCard = donatoView && era.id === 'c1200'
@@ -309,7 +323,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="altinum-campo-rialto-late">${h(campoRialto540.properties.label[locale])}</button>` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
-  return `${arcades}<section class="story-card"><div class="story-copy">
+  return `${inscription}${arcades}<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : ''}
     ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}` : ''}
     ${campoRialtoNote}${campoRialtoLink}
@@ -375,10 +389,10 @@ const malamoccoExcavation = {
   ],
 }
 
-export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
+export function earlyFeatureCard(id, eraId, reading, locale, arcades = '', inscription = '') {
   const t = copy[locale].early
   const rt = reviewWords(locale)
-  const record = id && earlySiteRecord(id, eraId, reading, arcades)
+  const record = id && earlySiteRecord(id, eraId, reading, arcades, inscription)
   if (!record) return `<p>${h(t.noFeature)}</p>`
   const { properties: f, sources } = record
   const excavation = eraId === 'c1346' && id === 'medieval-new-malamocco-blocks' && malamoccoExcavation
@@ -403,6 +417,7 @@ export function earlyFeatureCard(id, eraId, reading, locale, arcades = '') {
   })
   return `<section><h3${terrain ? ' tabindex="-1"' : ''}>${h(f.label[locale])}</h3><p>${h(f.note[locale])}</p>${
     excavation ? `<p>${h(excavation.note[locale])}</p><p>${h(excavation.limit[locale])}</p>` : ''}
+    ${'dateGrade' in f ? `<p><b>${h(f.date[locale])} · ${h(f.dateGrade)}</b></p>` : ''}
     <p class="record-id">${h(eraId)} / ${h(id)}</p>
     ${terrain ? `<button type="button" class="notes" data-early-terrain="${h(terrain.terrainId)}">${locale === 'it' ? 'Scheda del terreno sottostante' : 'Underlying terrain record'}</button>` : ''}
     ${fields.length ? appearanceSection(appearanceFor(eraId, id), locale, fields) : ''}
@@ -472,7 +487,7 @@ export function earlyReview(era, state, locale, featureId = '') {
     <label>${h(t.chooseFeature)}<select id="early-feature" data-early-feature>
       ${option('', '—', featureId)}
       ${features.map(({ properties: f }) => option(f.id, f.label[locale], featureId)).join('')}</select></label>
-    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, state.arcades)}</div>
+    <div id="early-feature-record" aria-live="polite">${earlyFeatureCard(featureId, era.id, state.reading, locale, state.arcades, state.inscription)}</div>
     <details data-early-landmarks><summary>${h(t.landmarkHistory)} · ${h(era.label)}</summary>
       ${earlyLandmarksForEra(era.id).map(row => `<section data-landmark-id="${h(row.siteId)}">
         <h4>${h(places.find(place => place.id === row.siteId).name)}</h4>

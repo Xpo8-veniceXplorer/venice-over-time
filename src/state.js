@@ -1,4 +1,5 @@
 import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
+import torcelloInscription from '../data/early-torcello-readings.json' with { type: 'json' }
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'
@@ -6,9 +7,11 @@ import { insideBounds, lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 import { sceneLocation } from './scene-location.js'
 
 export { lagoonBounds as earlyBounds } from './lagoon-coverage.js'
+export { torcelloInscription }
 export const waterLevels = /** @type {const} */ (['low', 'working', 'high'])
 export const defaultChurchReading = 'dorigo'
 export const churchReadings = /** @type {const} */ (['cattaneo', 'forlati', 'dorigo', 'herzner'])
+export const inscriptionReading = (value) => Object.hasOwn(torcelloInscription.readings, value) ? value : torcelloInscription.defaultReading
 
 const earlyPlaceIds = new Set(earlyPlaces.map(({ id }) => id))
 const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
@@ -121,6 +124,7 @@ export function readState(search, eras, places) {
     terrainReference: early && params.get('terrain') === '1500',
     water: water ?? 'working',
     reading: reading ?? defaultChurchReading,
+    inscription: inscriptionReading(torcelloInscription.eras.includes(comparing ? compareFrom : era.id) ? params.get('inscription') : ''),
     arcades: (era.id === 'c1200' || (comparing && compareFrom === 'c1200')) && params.get('arcades') === arcadeReading
       ? arcadeReading : '',
     inspection,
@@ -160,6 +164,9 @@ export function stateURL(state, href) {
     url.searchParams.delete('water')
     url.searchParams.delete('reading')
   }
+  if (torcelloInscription.eras.includes(comparing ? state.compareFrom : state.era))
+    url.searchParams.set('inscription', inscriptionReading(state.inscription))
+  else url.searchParams.delete('inscription')
   if ((state.era === 'c1200' || (comparing && state.compareFrom === 'c1200')) && state.arcades === arcadeReading)
     url.searchParams.set('arcades', arcadeReading)
   else url.searchParams.delete('arcades')
