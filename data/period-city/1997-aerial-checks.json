@@ -1,0 +1,973 @@
+{
+  "edition": "1997-09-17",
+  "views": {
+    "cannaregio": {
+      "bounds": [
+        12.3375,
+        45.4383,
+        12.3409,
+        45.4407
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.337500%2C45.438300%2C12.340900%2C45.440700&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.337500%2C45.438300%2C12.340900%2C45.440700&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.337500%2C45.438300%2C12.340900%2C45.440700&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.337500%2C45.438300%2C12.340900%2C45.440700&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "128130w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "128130",
+          "date": "1998-07-09"
+        }
+      ]
+    },
+    "castello": {
+      "bounds": [
+        12.3429,
+        45.43465,
+        12.3463,
+        45.43705
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342900%2C45.434650%2C12.346300%2C45.437050&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342900%2C45.434650%2C12.346300%2C45.437050&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342900%2C45.434650%2C12.346300%2C45.437050&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342900%2C45.434650%2C12.346300%2C45.437050&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "128130w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "128130",
+          "date": "1998-07-09"
+        }
+      ]
+    },
+    "dorsoduro": {
+      "bounds": [
+        12.3213,
+        45.4342,
+        12.3247,
+        45.4366
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321300%2C45.434200%2C12.324700%2C45.436600&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321300%2C45.434200%2C12.324700%2C45.436600&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321300%2C45.434200%2C12.324700%2C45.436600&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.321300%2C45.434200%2C12.324700%2C45.436600&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "127160w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "127160",
+          "date": "1998-07-09"
+        }
+      ]
+    },
+    "giudecca": {
+      "bounds": [
+        12.31965,
+        45.42465,
+        12.32305,
+        45.42705
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319650%2C45.424650%2C12.323050%2C45.427050&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319650%2C45.424650%2C12.323050%2C45.427050&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319650%2C45.424650%2C12.323050%2C45.427050&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.319650%2C45.424650%2C12.323050%2C45.427050&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "127160w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "127160",
+          "date": "1998-07-09"
+        }
+      ]
+    },
+    "san-marco": {
+      "bounds": [
+        12.3361,
+        45.4337,
+        12.3395,
+        45.4361
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.336100%2C45.433700%2C12.339500%2C45.436100&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.336100%2C45.433700%2C12.339500%2C45.436100&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.336100%2C45.433700%2C12.339500%2C45.436100&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.336100%2C45.433700%2C12.339500%2C45.436100&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "128130w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "128130",
+          "date": "1998-07-09"
+        }
+      ]
+    },
+    "san-polo": {
+      "bounds": [
+        12.3313,
+        45.4366,
+        12.3347,
+        45.439
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.331300%2C45.436600%2C12.334700%2C45.439000&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.331300%2C45.436600%2C12.334700%2C45.439000&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.331300%2C45.436600%2C12.334700%2C45.439000&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.331300%2C45.436600%2C12.334700%2C45.439000&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "128130w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "128130",
+          "date": "1998-07-09"
+        }
+      ]
+    },
+    "santa-croce": {
+      "bounds": [
+        12.3253,
+        45.4392,
+        12.3287,
+        45.4416
+      ],
+      "mapUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325300%2C45.439200%2C12.328700%2C45.441600&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325300%2C45.439200%2C12.328700%2C45.441600&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ],
+      "dateIndexUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325300%2C45.439200%2C12.328700%2C45.441600&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.1994&query_layers=OI.DATEVOLO.1994&info_format=text%2Fplain&x=380&y=380",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.325300%2C45.439200%2C12.328700%2C45.441600&width=760&height=760&format=image%2Fpng&styles=&request=GetFeatureInfo&layers=OI.DATEVOLO.2000&query_layers=OI.DATEVOLO.2000&info_format=text%2Fplain&x=380&y=380"
+      ],
+      "flights": [
+        {
+          "frame": "127160w",
+          "date": "1996-08"
+        },
+        {
+          "frame": "127160",
+          "date": "1998-07-09"
+        }
+      ]
+    }
+  },
+  "buildings": [
+    {
+      "buildingId": "osm-20223010-25dbe1697ac4a9f7",
+      "point": [
+        12.3395726,
+        45.4394493
+      ],
+      "sourceId": "2851462",
+      "view": "cannaregio",
+      "result": "consistent",
+      "note": {
+        "en": "Compound canal-side roof remains legible.",
+        "it": "Resta leggibile il complesso di coperture lungo il rio."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-a48b347c7003cb9e",
+      "point": [
+        12.3388666,
+        45.4397203
+      ],
+      "sourceId": "2851688",
+      "view": "cannaregio",
+      "result": "inconclusive",
+      "note": {
+        "en": "Small patch within a continuous roof. Its limits are unclear.",
+        "it": "Piccola porzione di una copertura continua. I limiti sono incerti."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-4b2ac9d122461b55",
+      "point": [
+        12.3379058,
+        45.4390898
+      ],
+      "sourceId": "2850935",
+      "view": "cannaregio",
+      "result": "consistent",
+      "note": {
+        "en": "Long roof along the open court is visible.",
+        "it": "È visibile il tetto lungo la corte aperta."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-485b6aa1e9b749d5",
+      "point": [
+        12.3380356,
+        45.4392555
+      ],
+      "sourceId": "2850962",
+      "view": "cannaregio",
+      "result": "consistent",
+      "note": {
+        "en": "The roof at the corner of the bank is still visible.",
+        "it": "Resta visibile il tetto all’angolo della riva."
+      }
+    },
+    {
+      "buildingId": "osm-4486533152-b57e139b3035a9ca",
+      "point": [
+        12.3384546,
+        45.4396789
+      ],
+      "sourceId": "2851323",
+      "view": "cannaregio",
+      "result": "consistent",
+      "note": {
+        "en": "The roof spans the same gap between adjoining ranges.",
+        "it": "Il tetto occupa lo stesso spazio tra i corpi adiacenti."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-bc265bd132a40868",
+      "point": [
+        12.3383935,
+        45.4391588
+      ],
+      "sourceId": "2850975",
+      "view": "cannaregio",
+      "result": "inconclusive",
+      "note": {
+        "en": "The small roof edge beside the crossing is obscured.",
+        "it": "Il piccolo bordo di copertura accanto al passaggio è poco leggibile."
+      }
+    },
+    {
+      "buildingId": "osm-18041640-597644cfc4610d4c",
+      "point": [
+        12.3405233,
+        45.4401475
+      ],
+      "sourceId": "2851536",
+      "view": "cannaregio",
+      "result": "consistent",
+      "note": {
+        "en": "The linear roof track follows the same alignment.",
+        "it": "La copertura lineare mantiene lo stesso allineamento."
+      }
+    },
+    {
+      "buildingId": "osm-19269990-c2f702b99cc03fdb",
+      "point": [
+        12.3396687,
+        45.4390597
+      ],
+      "sourceId": "2851451",
+      "view": "cannaregio",
+      "result": "inconclusive",
+      "note": {
+        "en": "The small range below the court is difficult to distinguish.",
+        "it": "Il piccolo corpo a valle della corte è difficile da distinguere."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-441d38e403698df0",
+      "point": [
+        12.3453432,
+        45.4356946
+      ],
+      "sourceId": "2854625",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The canal-side range at the lane appears in both frames.",
+        "it": "Il corpo lungo il rio presso la calle compare in entrambe le riprese."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-e2ffe56a72292dd1",
+      "point": [
+        12.3457049,
+        45.4352259
+      ],
+      "sourceId": "2854597",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "Both frames show the stepped canal frontage as a roof group.",
+        "it": "Entrambe le riprese mostrano i tetti sul fronte articolato verso il rio."
+      }
+    },
+    {
+      "buildingId": "osm-18041640-b31486e03b04fbb0",
+      "point": [
+        12.3449409,
+        45.4358357
+      ],
+      "sourceId": "2850528",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The square roof abutting the opening appears in both frames.",
+        "it": "Il tetto quadrangolare presso lo slargo compare in entrambe le riprese."
+      }
+    },
+    {
+      "buildingId": "osm-19269990-8d7a445803afbe1b",
+      "point": [
+        12.3441991,
+        45.4359882
+      ],
+      "sourceId": "2853569",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The roof behind the canal-side range is recognizable.",
+        "it": "È riconoscibile il tetto dietro al corpo verso il rio."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-1fe19800748f3ddf",
+      "point": [
+        12.3455742,
+        45.4362893
+      ],
+      "sourceId": "2855088",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The paired roofs and long internal gap are legible.",
+        "it": "Sono leggibili le due coperture e il lungo intervallo interno."
+      }
+    },
+    {
+      "buildingId": "osm-18041640-811fac4953519f28",
+      "point": [
+        12.3456095,
+        45.4349681
+      ],
+      "sourceId": "2854530",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The rectangular canal-side envelope remains visible.",
+        "it": "Resta visibile la sagoma rettangolare lungo il rio."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-e7cce653bd91162e",
+      "point": [
+        12.3447131,
+        45.4360729
+      ],
+      "sourceId": "2853573",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The long envelope and its courtyard notch remain visible.",
+        "it": "Restano visibili il corpo lungo e il rientro verso la corte."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-856415b0c1cf4b45",
+      "point": [
+        12.3445385,
+        45.436359
+      ],
+      "sourceId": "2854046",
+      "view": "castello",
+      "result": "consistent",
+      "note": {
+        "en": "The roof with the L-shaped return appears in both frames.",
+        "it": "La copertura con il risvolto a L compare in entrambe le riprese."
+      }
+    },
+    {
+      "buildingId": "osm-18047380-dbb90cd645946e4c",
+      "point": [
+        12.3229561,
+        45.4359938
+      ],
+      "sourceId": "2838131",
+      "view": "dorsoduro",
+      "result": "inconclusive",
+      "note": {
+        "en": "The small court-edge roof is hard to separate from its neighbor.",
+        "it": "Il piccolo tetto a margine della corte è difficile da distinguere dal vicino."
+      }
+    },
+    {
+      "buildingId": "osm-20901570-f32912c86af472f4",
+      "point": [
+        12.3231956,
+        45.4346425
+      ],
+      "sourceId": "2837977",
+      "view": "dorsoduro",
+      "result": "inconclusive",
+      "note": {
+        "en": "The short roof segment lies within a continuous row.",
+        "it": "Il breve tratto di tetto ricade in una fila continua."
+      }
+    },
+    {
+      "buildingId": "osm-20804300-f9c10500e9ad3848",
+      "point": [
+        12.3222938,
+        45.4359298
+      ],
+      "sourceId": "2838139",
+      "view": "dorsoduro",
+      "result": "consistent",
+      "note": {
+        "en": "The same roof range is legible at the corner of the court.",
+        "it": "Lo stesso corpo è leggibile all’angolo della corte."
+      }
+    },
+    {
+      "buildingId": "osm-20804300-8dabc2798fe59aa9",
+      "point": [
+        12.3233798,
+        45.4350434
+      ],
+      "sourceId": "2838047",
+      "view": "dorsoduro",
+      "result": "inconclusive",
+      "note": {
+        "en": "The narrow cross-range has no clear ends in the earlier view.",
+        "it": "Le estremità dello stretto corpo trasversale sono poco leggibili nella prima ripresa."
+      }
+    },
+    {
+      "buildingId": "osm-18047380-097e822ec43378b1",
+      "point": [
+        12.3217282,
+        45.4353765
+      ],
+      "sourceId": "2836817",
+      "view": "dorsoduro",
+      "result": "consistent",
+      "note": {
+        "en": "The wide roof and its return flank the opening in both frames.",
+        "it": "La copertura ampia e il risvolto fiancheggiano lo slargo in entrambe le riprese."
+      }
+    },
+    {
+      "buildingId": "osm-20804300-4930f7d0453ec016",
+      "point": [
+        12.3235377,
+        45.4345541
+      ],
+      "sourceId": "way/1226679666",
+      "view": "dorsoduro",
+      "result": "consistent",
+      "note": {
+        "en": "The small notched cover at the open space is recognizable.",
+        "it": "È riconoscibile la piccola copertura con rientro presso lo slargo."
+      }
+    },
+    {
+      "buildingId": "osm-18047380-d2289bbdcfe6ada1",
+      "point": [
+        12.3241898,
+        45.4351092
+      ],
+      "sourceId": null,
+      "view": "dorsoduro",
+      "result": "consistent",
+      "note": {
+        "en": "The broader canal-side roof and its north edge are visible.",
+        "it": "Sono visibili il tetto più ampio lungo il rio e il suo bordo nord."
+      }
+    },
+    {
+      "buildingId": "osm-18047380-1985534345c648a1",
+      "point": [
+        12.3220427,
+        45.4360823
+      ],
+      "sourceId": null,
+      "view": "dorsoduro",
+      "result": "inconclusive",
+      "note": {
+        "en": "Shadow obscures the small volume between the taller roofs.",
+        "it": "L’ombra nasconde il piccolo volume tra le coperture più alte."
+      }
+    },
+    {
+      "buildingId": "osm-1388412270-243006bfd4ea782b",
+      "point": [
+        12.3215432,
+        45.4249202
+      ],
+      "sourceId": "2810585",
+      "view": "giudecca",
+      "result": "consistent",
+      "note": {
+        "en": "The elongated range across the lane is visible in both.",
+        "it": "Il corpo allungato oltre la calle compare in entrambe le riprese."
+      }
+    },
+    {
+      "buildingId": "osm-1388412270-0a791632c8318f8a",
+      "point": [
+        12.3226449,
+        45.425581
+      ],
+      "sourceId": "way/791786698",
+      "view": "giudecca",
+      "result": "inconclusive",
+      "note": {
+        "en": "A small light patch is visible. The roof limit is uncertain.",
+        "it": "Si vede una piccola zona chiara. Il bordo della copertura è incerto."
+      }
+    },
+    {
+      "buildingId": "osm-7917867120-57ee1f84c611cefc",
+      "point": [
+        12.3204562,
+        45.4249786
+      ],
+      "sourceId": "way/791786713",
+      "view": "giudecca",
+      "result": "consistent",
+      "note": {
+        "en": "The isolated long narrow roof remains distinguishable.",
+        "it": "Resta distinguibile il tetto isolato, lungo e stretto."
+      }
+    },
+    {
+      "buildingId": "osm-23827960-d2a20833cb036b50",
+      "point": [
+        12.3222247,
+        45.4255471
+      ],
+      "sourceId": null,
+      "view": "giudecca",
+      "result": "inconclusive",
+      "note": {
+        "en": "The angled edge mixes roof with surrounding open space.",
+        "it": "Il margine angolato comprende tetto e spazio aperto circostante."
+      }
+    },
+    {
+      "buildingId": "osm-1388413220-db161339b3552122",
+      "point": [
+        12.3218533,
+        45.4255866
+      ],
+      "sourceId": "way/791786725",
+      "view": "giudecca",
+      "result": "inconclusive",
+      "note": {
+        "en": "The inter-range connection is hard to distinguish from shade.",
+        "it": "Il collegamento tra i corpi è difficile da distinguere dall’ombra."
+      }
+    },
+    {
+      "buildingId": "osm-20804210-5d5310b7d5b01a13",
+      "point": [
+        12.3214622,
+        45.4256299
+      ],
+      "sourceId": "way/791786719",
+      "view": "giudecca",
+      "result": "inconclusive",
+      "note": {
+        "en": "A small shape is visible within a mixed roof and court area.",
+        "it": "Si vede una piccola forma in una zona con tetti e corte."
+      }
+    },
+    {
+      "buildingId": "osm-1388413220-cb417b5021caaaf5",
+      "point": [
+        12.3216847,
+        45.4264864
+      ],
+      "sourceId": "way/138843748",
+      "view": "giudecca",
+      "result": "consistent",
+      "note": {
+        "en": "The narrow end range beside the bank remains visible.",
+        "it": "Resta visibile lo stretto corpo di testata accanto alla riva."
+      }
+    },
+    {
+      "buildingId": "osm-1388413220-c2daa74fad9b7047",
+      "point": [
+        12.321107,
+        45.4254134
+      ],
+      "sourceId": "way/138843782",
+      "view": "giudecca",
+      "result": "consistent",
+      "note": {
+        "en": "The long linear roof beside open ground remains aligned.",
+        "it": "La lunga copertura lineare accanto allo spazio aperto mantiene l’allineamento."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-5312eae6d911166a",
+      "point": [
+        12.3383503,
+        45.4348796
+      ],
+      "sourceId": "2847438",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The larger roof turning round the central opening persists.",
+        "it": "Permane la copertura maggiore attorno all’apertura centrale."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-71b7758d719bdd83",
+      "point": [
+        12.3379924,
+        45.4356475
+      ],
+      "sourceId": "2845783",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The square corner roof retains its envelope.",
+        "it": "Il tetto quadrangolare d’angolo mantiene la sagoma."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-b653477b000534c9",
+      "point": [
+        12.3372847,
+        45.435337
+      ],
+      "sourceId": "2847419",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The angled roof beside the green court is identifiable.",
+        "it": "È riconoscibile il tetto angolato accanto alla corte verde."
+      }
+    },
+    {
+      "buildingId": "osm-4492680980-e0eb5e0ec3939791",
+      "point": [
+        12.337699,
+        45.4355101
+      ],
+      "sourceId": "2848087",
+      "view": "san-marco",
+      "result": "inconclusive",
+      "note": {
+        "en": "The tiny outline mixes a court edge with an attached roof.",
+        "it": "La piccola sagoma unisce il margine di una corte e un tetto addossato."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-bf93e80b5a2f9b42",
+      "point": [
+        12.3367596,
+        45.4354198
+      ],
+      "sourceId": "2847943",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The rectangular parcel-side roof is recognizable.",
+        "it": "È riconoscibile il tetto rettangolare sul bordo del lotto."
+      }
+    },
+    {
+      "buildingId": "osm-18041640-edc0af6d72cbc545",
+      "point": [
+        12.3368576,
+        45.4350961
+      ],
+      "sourceId": "2848157",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The two arms around a notch appear in both frames.",
+        "it": "I due bracci attorno al rientro compaiono in entrambe le riprese."
+      }
+    },
+    {
+      "buildingId": "osm-4492680980-b207d97879233992",
+      "point": [
+        12.3386414,
+        45.4358037
+      ],
+      "sourceId": "2848360",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The broad roof at the lane junction remains legible.",
+        "it": "Resta leggibile l’ampio tetto alla confluenza delle calli."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-07f5e0606a04332d",
+      "point": [
+        12.3366965,
+        45.4357379
+      ],
+      "sourceId": "2848073",
+      "view": "san-marco",
+      "result": "consistent",
+      "note": {
+        "en": "The short roof at the corner remains detectable.",
+        "it": "Resta visibile la breve copertura d’angolo."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-7a19dd353161f5ba",
+      "point": [
+        12.3325081,
+        45.4369497
+      ],
+      "sourceId": "2847092",
+      "view": "san-polo",
+      "result": "consistent",
+      "note": {
+        "en": "The long roof and the notch along its side recur.",
+        "it": "Ricorrono il tetto lungo e il rientro sul lato."
+      }
+    },
+    {
+      "buildingId": "osm-20223010-60281718823b8583",
+      "point": [
+        12.3335057,
+        45.438002
+      ],
+      "sourceId": "2846998",
+      "view": "san-polo",
+      "result": "consistent",
+      "note": {
+        "en": "The thin range stays distinct between two roof groups.",
+        "it": "Il corpo sottile resta distinto tra due gruppi di coperture."
+      }
+    },
+    {
+      "buildingId": "osm-1388006700-6e4423d6ac97e063",
+      "point": [
+        12.332607,
+        45.43797
+      ],
+      "sourceId": "2837439",
+      "view": "san-polo",
+      "result": "consistent",
+      "note": {
+        "en": "The broad single roof across the lane remains aligned.",
+        "it": "L’ampia copertura unica oltre la calle mantiene l’allineamento."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-8ebdaa058a5d5507",
+      "point": [
+        12.3334124,
+        45.4374878
+      ],
+      "sourceId": "2846300",
+      "view": "san-polo",
+      "result": "consistent",
+      "note": {
+        "en": "The same rectangular roof panel remains recognizable.",
+        "it": "Resta riconoscibile lo stesso settore rettangolare di copertura."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-f9c19a96fba4d580",
+      "point": [
+        12.3318197,
+        45.4374186
+      ],
+      "sourceId": null,
+      "view": "san-polo",
+      "result": "consistent",
+      "note": {
+        "en": "The L-shaped roof and adjacent opening are legible.",
+        "it": "Sono leggibili la copertura a L e l’apertura adiacente."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-0ed7f8c5b061db42",
+      "point": [
+        12.332392,
+        45.4381018
+      ],
+      "sourceId": null,
+      "view": "san-polo",
+      "result": "inconclusive",
+      "note": {
+        "en": "The small corner element is hard to isolate from its neighbors.",
+        "it": "Il piccolo elemento d’angolo è difficile da isolare dagli adiacenti."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-1318f87424cc5805",
+      "point": [
+        12.3322759,
+        45.4375579
+      ],
+      "sourceId": null,
+      "view": "san-polo",
+      "result": "consistent",
+      "note": {
+        "en": "The roof within the narrow row is legible.",
+        "it": "È leggibile il tetto all’interno della fila stretta."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-d9ec16e7f0903d17",
+      "point": [
+        12.3324441,
+        45.438337
+      ],
+      "sourceId": null,
+      "view": "san-polo",
+      "result": "inconclusive",
+      "note": {
+        "en": "The roof group is visible. Individual edges are indistinct.",
+        "it": "Il gruppo di tetti è visibile. I singoli bordi sono poco leggibili."
+      }
+    },
+    {
+      "buildingId": "osm-66393180-a2169de287d594ae",
+      "point": [
+        12.3271146,
+        45.4401155
+      ],
+      "sourceId": "2839372",
+      "view": "santa-croce",
+      "result": "consistent",
+      "note": {
+        "en": "The short squarish roof beside the open area persists.",
+        "it": "Permane la breve copertura quasi quadrata presso lo spazio aperto."
+      }
+    },
+    {
+      "buildingId": "osm-20804300-4d2aa9103665af27",
+      "point": [
+        12.3259466,
+        45.4403893
+      ],
+      "sourceId": "2839409",
+      "view": "santa-croce",
+      "result": "consistent",
+      "note": {
+        "en": "The narrow rectangular envelope is identifiable in both.",
+        "it": "La sagoma stretta e rettangolare è riconoscibile in entrambe."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-a587e0220fa88cfe",
+      "point": [
+        12.3276588,
+        45.4409963
+      ],
+      "sourceId": "2843324",
+      "view": "santa-croce",
+      "result": "consistent",
+      "note": {
+        "en": "The elongated roof line remains aligned.",
+        "it": "La lunga linea di copertura mantiene l’allineamento."
+      }
+    },
+    {
+      "buildingId": "osm-20804300-e914268fea54670d",
+      "point": [
+        12.3266195,
+        45.4413332
+      ],
+      "sourceId": "2843096",
+      "view": "santa-croce",
+      "result": "inconclusive",
+      "note": {
+        "en": "The small component on the court boundary is indistinct.",
+        "it": "Il piccolo corpo sul bordo della corte è poco leggibile."
+      }
+    },
+    {
+      "buildingId": "osm-20804400-ea34247a09906e29",
+      "point": [
+        12.3268294,
+        45.4394794
+      ],
+      "sourceId": "2839954",
+      "view": "santa-croce",
+      "result": "consistent",
+      "note": {
+        "en": "A notched small roof remains visible at the bank.",
+        "it": "Resta visibile un piccolo tetto con rientro presso la riva."
+      }
+    },
+    {
+      "buildingId": "osm-19269730-824fbd677200efcd",
+      "point": [
+        12.3271194,
+        45.4412767
+      ],
+      "sourceId": "2836363",
+      "view": "santa-croce",
+      "result": "consistent",
+      "note": {
+        "en": "The thin range ends at the same canal edge.",
+        "it": "Il corpo stretto termina sullo stesso margine del rio."
+      }
+    },
+    {
+      "buildingId": "osm-66393180-0394c13b690598e2",
+      "point": [
+        12.3272604,
+        45.4403301
+      ],
+      "sourceId": "way/331813853",
+      "view": "santa-croce",
+      "result": "inconclusive",
+      "note": {
+        "en": "The tiny cross-shaped projection is hard to identify.",
+        "it": "La piccola sporgenza a croce è difficile da identificare."
+      }
+    },
+    {
+      "buildingId": "osm-20717560-b6d9f45ee039e3b7",
+      "point": [
+        12.3275105,
+        45.4401028
+      ],
+      "sourceId": null,
+      "view": "santa-croce",
+      "result": "inconclusive",
+      "note": {
+        "en": "The roof group persists. Its small outer edge is unclear.",
+        "it": "Permane il gruppo di tetti. Il suo breve margine esterno è incerto."
+      }
+    }
+  ]
+}

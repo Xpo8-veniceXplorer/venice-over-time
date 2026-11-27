@@ -1,0 +1,299 @@
+{
+  "edition": "1997-09-17",
+  "entries": [
+    {
+      "id": "ex-fregnan-lot-2",
+      "action": "handled-by-bake",
+      "date": {
+        "completed": "1998"
+      },
+      "sourceUrl": "https://www.conoscerevenezia.it/?p=42609",
+      "buildingIds": [
+        "osm-20804210-7fffe6c949b2c3d5"
+      ],
+      "note": {
+        "en": "The Giudecca scene owns the earlier state. The 1996 photo shows construction activity. The completed four-range complex is withheld in 1997.",
+        "it": "La scena della Giudecca rappresenta lo stato precedente. La ripresa del 1996 mostra il cantiere. Il complesso finito a quattro corpi è omesso nel 1997."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.314000%2C45.425850%2C12.317400%2C45.428250&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.314000%2C45.425850%2C12.317400%2C45.428250&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ]
+    },
+    {
+      "id": "ferry-osm-19269730-6e12ab3b56b3506c",
+      "action": "handled-by-bake",
+      "date": {
+        "modernFormMappedBy": "2025-03-30"
+      },
+      "sourceUrl": "https://www.openstreetmap.org/way/1561045445/history/1",
+      "buildingIds": [
+        "osm-19269730-6e12ab3b56b3506c"
+      ],
+      "note": {
+        "en": "The bake reserves the mapped form for Today. The September 1997 form remains unresolved.",
+        "it": "Il modello riserva la forma cartografata a oggi. La forma di settembre 1997 rimane incerta."
+      }
+    },
+    {
+      "id": "ferry-osm-19269730-c6487c1d589c225d",
+      "action": "handled-by-bake",
+      "date": {
+        "modernFormMappedBy": "2025-03-30"
+      },
+      "sourceUrl": "https://www.openstreetmap.org/way/1561045446/history/1",
+      "buildingIds": [
+        "osm-19269730-c6487c1d589c225d"
+      ],
+      "note": {
+        "en": "The bake reserves the mapped form for Today. The September 1997 form remains unresolved.",
+        "it": "Il modello riserva la forma cartografata a oggi. La forma di settembre 1997 rimane incerta."
+      }
+    },
+    {
+      "id": "ferry-osm-918676790-688a86f8f30d2e0f",
+      "action": "handled-by-bake",
+      "date": {
+        "modernFormMappedBy": "2012"
+      },
+      "sourceUrl": "https://www.openstreetmap.org/way/175849763/history/1",
+      "buildingIds": [
+        "osm-918676790-688a86f8f30d2e0f"
+      ],
+      "note": {
+        "en": "The bake reserves the mapped form for Today. The September 1997 form remains unresolved.",
+        "it": "Il modello riserva la forma cartografata a oggi. La forma di settembre 1997 rimane incerta."
+      }
+    },
+    {
+      "id": "hampton-isola-nuova",
+      "action": "reference",
+      "date": {
+        "mappedBy": "2026-11-15"
+      },
+      "sourceUrl": "https://www.openstreetmap.org/way/1349065502",
+      "buildingIds": [],
+      "note": {
+        "en": "The Tronchetto hotel lies west of the bake bounds. No stock component is affected.",
+        "it": "L’albergo del Tronchetto si trova a ovest del limite del modello. Nessun componente è interessato."
+      }
+    },
+    {
+      "id": "junghans-a2-a3",
+      "action": "unresolved",
+      "date": {
+        "conversionFrom": "1998",
+        "conversionThrough": "2002"
+      },
+      "sourceUrl": "https://www.zucchiarchitetti.com/projects/residential/er007/",
+      "buildingIds": [
+        "osm-20804210-9012c7bd7c0d2a73"
+      ],
+      "note": {
+        "en": "The former factory was already present. The Giudecca cutout clips the converted passage area, and the surviving 1997 wall line remains unresolved.",
+        "it": "La fabbrica era già presente. L’esclusione della Giudecca ritaglia l’area del passaggio ricavato durante la conversione. La linea muraria del 1997 resta incerta."
+      }
+    },
+    {
+      "id": "junghans-southern-housing",
+      "action": "handled-by-bake",
+      "date": {
+        "redevelopmentFrom": "1998",
+        "redevelopmentThrough": "2003"
+      },
+      "sourceUrl": "https://www.zucchiarchitetti.com/projects/urban-design/pu002/",
+      "buildingIds": [
+        "osm-23828290-ec649b67fe3b0da2",
+        "osm-20804210-5849a89095b9d731",
+        "osm-23758100-f7728fc9ff1340af",
+        "osm-490573610-fea7bc36539bd441",
+        "osm-23758100-c2c6c6d48c67ea87",
+        "osm-20804210-c3ff98be291158f9",
+        "osm-23758100-535fa3d713d19b41",
+        "osm-20804210-6463648dea6756bb"
+      ],
+      "note": {
+        "en": "The existing Giudecca cutouts already cover the seven mapped ways of the new housing. Eight tile components fall in those cutouts.",
+        "it": "Le esclusioni esistenti della Giudecca coprono già i sette tracciati delle nuove abitazioni. Otto componenti delle tessere ricadono in queste esclusioni."
+      },
+      "supportUrls": [
+        "https://www.zucchiarchitetti.com/projects/residential/er008/",
+        "https://www.zucchiarchitetti.com/projects/residential/er009/",
+        "https://www.zucchiarchitetti.com/projects/residential/er010/"
+      ]
+    },
+    {
+      "id": "la-fenice-reconstruction",
+      "action": "handled-by-bake",
+      "date": {
+        "fire": "1996-01",
+        "reopened": "2003-12-14"
+      },
+      "sourceUrl": "https://www.teatrolafenice.it/en/la-fenice-foundation/la-fenice-malibran-history/",
+      "buildingIds": [
+        "osm-1388013470-5134baa0d6344681",
+        "osm-8134516540-da53e793ec184949",
+        "osm-1388013470-c4a4dd6cefccd1fa"
+      ],
+      "note": {
+        "en": "The bake’s fenice_fire() supplies the 1997 fire footprint. Suppress the finished auditorium, stage tower and inner Apollinee range here.",
+        "it": "La funzione fenice_fire() del modello fornisce la sagoma del 1997 dopo l’incendio. Qui si omettono la sala, la torre scenica e il corpo interno delle Apollinee ricostruiti."
+      }
+    },
+    {
+      "id": "molino-stucky-hotel",
+      "action": "handled-by-bake",
+      "date": {
+        "hotelOpened": "2007-06"
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/Molino_Stucky",
+      "buildingIds": [
+        "osm-20804210-f6726d0537930a01"
+      ],
+      "note": {
+        "en": "The mill appears in both orthophotos. The existing Giudecca scene has the earlier industrial envelope and withholds the restored hotel stock.",
+        "it": "Il mulino compare in entrambe le ortofoto. La scena esistente della Giudecca comprende il corpo industriale precedente e omette la sagoma dell’albergo restaurato."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.318650%2C45.425460%2C12.322050%2C45.427860&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.318650%2C45.425460%2C12.322050%2C45.427860&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+      ]
+    },
+    {
+      "id": "people-mover-marittima",
+      "action": "omit",
+      "date": {
+        "opened": "2010-04"
+      },
+      "sourceUrl": "https://www.promozioneacciaio.it/cms/it5773-people-mover.asp",
+      "buildingIds": [
+        "osm-23758210-96040cb0435ee137"
+      ],
+      "note": {
+        "en": "The steelwork account dates the opening. Both orthophotos show open railway ground at the present Marittima station.",
+        "it": "La scheda delle strutture metalliche data l’inaugurazione. Entrambe le ortofoto mostrano il sedime ferroviario aperto nel punto dell’attuale fermata Marittima."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.311150%2C45.438800%2C12.314550%2C45.441200&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.311150%2C45.438800%2C12.314550%2C45.441200&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://www.openstreetmap.org/node/5217708637"
+      ]
+    },
+    {
+      "id": "people-mover-piazzale-roma",
+      "action": "unresolved",
+      "date": {
+        "opened": "2010-04"
+      },
+      "sourceUrl": "https://www.promozioneacciaio.it/cms/it5773-people-mover.asp",
+      "buildingIds": [
+        "osm-20804400-5bf84f469ca1eb2d",
+        "osm-42141070-e19df99cab9c88df",
+        "osm-18047380-ecb291d80ff1cc0a"
+      ],
+      "note": {
+        "en": "The new station adjoins earlier cover. The generalized tile fragments cannot yet separate station works from the pre-existing roofs.",
+        "it": "La nuova fermata confina con coperture precedenti. I frammenti generalizzati delle tessere non consentono ancora di separare la stazione dai tetti preesistenti."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.316000%2C45.436550%2C12.319400%2C45.438950&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.316000%2C45.436550%2C12.319400%2C45.438950&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://www.openstreetmap.org/node/562720322"
+      ]
+    },
+    {
+      "id": "people-mover-tronchetto",
+      "action": "unresolved",
+      "date": {
+        "opened": "2010-04"
+      },
+      "sourceUrl": "https://www.promozioneacciaio.it/cms/it5773-people-mover.asp",
+      "buildingIds": [
+        "osm-8185720552-4aabc7d99764c4fd",
+        "osm-8185720542-fb035f3bc81f6755",
+        "osm-8180025890-6882d740d5d84cba"
+      ],
+      "note": {
+        "en": "A long roof already spans part of the station footprint in July 1998. Its relation to the smaller modern components and its September 1997 state are unresolved.",
+        "it": "Nel luglio 1998 un lungo tetto occupa già parte della fermata. Restano da chiarire il rapporto con i corpi moderni più piccoli e lo stato nel settembre 1997."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.306220%2C45.439110%2C12.311620%2C45.442910&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.306220%2C45.439110%2C12.311620%2C45.442910&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+        "https://www.openstreetmap.org/node/562720335"
+      ]
+    },
+    {
+      "id": "ponte-della-costituzione",
+      "action": "reference",
+      "date": {
+        "opened": "2008-09-11"
+      },
+      "sourceUrl": "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge",
+      "buildingIds": [],
+      "note": {
+        "en": "The atlas landmark handles the bridge and leaves open water in 1997.",
+        "it": "Il modello del monumento gestisce il ponte e lascia l’acqua libera nel 1997."
+      }
+    },
+    {
+      "id": "terminal-isonzo",
+      "action": "omit",
+      "date": {
+        "after": "1998-07-09",
+        "by": "2026-11-15"
+      },
+      "sourceUrl": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.308700%2C45.433400%2C12.312100%2C45.435800&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+      "buildingIds": [
+        "osm-23757980-c363a4dcccc3a478"
+      ],
+      "note": {
+        "en": "The present terminal outline is over open apron in both frames. Its completion date remains unresolved.",
+        "it": "La sagoma dell’attuale terminal ricade su un piazzale scoperto in entrambe le riprese. La data di ultimazione resta da precisare."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.308700%2C45.433400%2C12.312100%2C45.435800&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://www.openstreetmap.org/way/738890980"
+      ]
+    },
+    {
+      "id": "tronchetto-mercato-ferry-cover",
+      "action": "omit",
+      "date": {
+        "after": "1998-07-09",
+        "by": "2026-11-15"
+      },
+      "sourceUrl": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.306220%2C45.439110%2C12.311620%2C45.442910&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+      "buildingIds": [
+        "osm-18047380-48ac382ff9f5bcdf"
+      ],
+      "note": {
+        "en": "Both frames show open water beneath the current roofed boarding structure.",
+        "it": "Entrambe le riprese mostrano acqua libera sotto l’attuale struttura coperta d’imbarco."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.306220%2C45.439110%2C12.311620%2C45.442910&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://www.openstreetmap.org/way/352877768"
+      ]
+    },
+    {
+      "id": "tronchetto-northeast-building",
+      "action": "omit",
+      "date": {
+        "after": "1998-07-09",
+        "by": "2026-11-15"
+      },
+      "sourceUrl": "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.306220%2C45.439110%2C12.311620%2C45.442910&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32",
+      "buildingIds": [
+        "osm-23757980-9ae92f075d554740"
+      ],
+      "note": {
+        "en": "The large modern envelope straddles open ground and water in both frames. The name and construction date remain unresolved.",
+        "it": "La grande sagoma moderna si estende su terreno aperto e acqua in entrambe le riprese. Il nome e la data di costruzione restano da verificare."
+      },
+      "supportUrls": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.306220%2C45.439110%2C12.311620%2C45.442910&width=760&height=760&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32"
+      ]
+    }
+  ]
+}

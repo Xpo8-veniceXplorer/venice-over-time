@@ -1,0 +1,478 @@
+"""Build standalone 1997 stock and Today heights from the pinned city inputs."""
+
+import argparse
+from collections import Counter, defaultdict
+import gzip
+from importlib import import_module
+from io import BytesIO
+import json
+from math import isfinite, sqrt
+from pathlib import Path
+import re
+from statistics import median
+from subprocess import check_output
+import sys
+
+from shapely import STRtree, make_valid, orient_polygons, set_precision, transform, union_all
+from shapely.geometry import LineString, Polygon, box, mapping, shape
+from shapely.ops import polygonize
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'data'
+OUTPUT = DATA / 'period-city'
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+# The bake computes IDs from the unsimplified component in its metric frame.
+bake = import_module('city-geography')
+
+OSM = 'osm-openfreemap-2026-11-15'
+OSM_TAGS = 'osm-2026-11-15-tags'
+CTRN = 'arpav-ctrn-edifici'
+TYPOLOGY = 'trincanato-housing'
+AERIAL = ('aima-1996-08', 'mase-1998-07-09')
+ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
+SOURCE_URLS = {
+    OSM: 'https://www.openstreetmap.org/copyright',
+    OSM_TAGS: 'https://www.openstreetmap.org/copyright',
+    CTRN: 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici',
+    TYPOLOGY: 'https://archive.org/details/guidetovenetiand0000trin',
+    AERIAL[0]: 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities',
+    AERIAL[1]: 'https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities',
+}
+TAG_KEYS = ('building', 'building:part', 'building:levels', 'height', 'historic', 'man_made')
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def read_gzip(path):
+    with gzip.open(path, 'rt') as source:
+        return json.load(source)
+
+
+def write_json(path, data):
+    if path.suffix == '.gz':
+        payload = json.dumps(data, sort_keys=True, separators=(',', ':'), allow_nan=False)
+        compressed = BytesIO()
+        with gzip.GzipFile(fileobj=compressed, filename='', mode='wb', mtime=0) as archive:
+            archive.write(payload.encode())
+        path.write_bytes(compressed.getvalue())
+    else:
+        path.write_text(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + '\n')
+
+
+def stock(extract):
+    bounds = bake.project(box(*bake.BOUNDS))
+    records = sorted(bake.union_by_id(extract['building']),
+                     key=lambda entry: entry[0].get('height', 0), reverse=True)
+    clipped = [geometry.intersection(bounds) for _, geometry in records]
+    spatial = STRtree(clipped)
+    buildings = {}
+    excluded = {bake.waterfront['doganaProxy'], 'osm-19269730-7406b4fccb78317e'}
+    for index, ((record, _), geometry) in enumerate(zip(records, clipped)):
+        if geometry.is_empty:
+            continue
+        visible = geometry.difference(bake.overlapping_geometry(spatial, clipped, geometry, before=index))
+        for part in bake.features(visible, 'Polygon'):
+            if part.area >= 18:
+                key = f"osm-{record['id']}-{bake.footprint_digest(part)}"
+                if key not in excluded:
+                    buildings[key] = part
+    return dict(sorted(buildings.items()))
+
+
+def assign_areas(buildings):
+    parts = read_json(DATA / 'production-areas.geojson')['features']
+    geometry = [bake.project(shape(item['geometry'])) for item in parts]
+    spatial = STRtree(geometry)
+    areas = {}
+    for key, footprint in buildings.items():
+        overlaps = defaultdict(float)
+        for index in spatial.query(footprint, predicate='intersects'):
+            area = parts[index]['properties']['areaId']
+            overlaps[area] += geometry[index].intersection(footprint).area
+        areas[key] = max(overlaps, key=lambda area: (overlaps[area], area), default='outside-production-areas')
+    return areas
+
+
+def source_geometry(element):
+    if element['type'] == 'way':
+        points = [(p['lon'], p['lat']) for p in element['geometry']]
+        if len(points) >= 4 and points[0] == points[-1]:
+            return make_valid(bake.project(Polygon(points)))
+    elif element['type'] == 'relation':
+        rings = defaultdict(list)
+        for member in element['members']:
+            if member['role'] in ('outer', 'inner') and len(member.get('geometry', [])) >= 2:
+                rings[member['role']].append(LineString(
+                    [(p['lon'], p['lat']) for p in member['geometry']]))
+        outer = union_all(list(polygonize(rings['outer'])))
+        inner = union_all(list(polygonize(rings['inner'])))
+        return bake.project(outer.difference(inner))
+    return Polygon()
+
+
+def match_osm_tags(buildings, elements):
+    candidates = []
+    for item in elements:
+        tags = {key: item['tags'][key] for key in TAG_KEYS if key in item.get('tags', {})}
+        if not tags or tags == {'building': 'yes'}:
+            continue
+        geometry = source_geometry(item)
+        if not geometry.is_empty and geometry.area > 0:
+            candidates.append((geometry, f"{item['type']}/{item['id']}", tags))
+    spatial = STRtree([row[0] for row in candidates])
+    output = {}
+    for key, footprint in buildings.items():
+        best = (0, '')
+        for index in spatial.query(footprint, predicate='intersects'):
+            geometry, ref, tags = candidates[index]
+            intersection = footprint.intersection(geometry).area
+            if intersection < .6 * max(footprint.area, geometry.area):
+                continue
+            iou = intersection / (geometry.area + footprint.area - intersection)
+            if (iou, ref) > best:
+                best = (iou, ref)
+                output[key] = dict(ref=ref, tags=tags, iou=round(iou, 4))
+    return output
+
+
+def survey_pieces(buildings, records):
+    geometry = list(buildings.values())
+    keys = list(buildings)
+    spatial = STRtree(geometry)
+    for survey, evidence in records:
+        for component in bake.features(survey, 'Polygon'):
+            if component.area < 18:
+                continue
+            hits = [(index, component.intersection(geometry[index]))
+                    for index in spatial.query(component, predicate='intersects')]
+            # Stock components are disjoint. Apply the bake's 75% fabric gate.
+            if sum(hit.area for _, hit in hits) < .75 * component.area:
+                continue
+            yield component, evidence, [(keys[index], hit) for index, hit in hits if hit.area > 0]
+
+
+def match_survey(buildings, pieces):
+    candidates = defaultdict(list)
+    for component, evidence, hits in pieces:
+        for key, hit in hits:
+            if hit.area >= .5 * component.area:
+                candidates[key].append((hit, component.area, evidence))
+    matched = {}
+    for key, rows in candidates.items():
+        target_area = buildings[key].area
+        support = union_all([hit for hit, _, _ in rows]).area / target_area
+        if support < .5:
+            continue
+        # Some generalized stock IDs combine several surveyed buildings. Pick
+        # an actual eaves measurement at the area-weighted median of the
+        # nonoverlapping survey coverage. Give the strongest overlap first
+        # claim where surveys cover the same piece.
+        occupied = Polygon()
+        samples = []
+        for hit, area, row in sorted(rows, key=lambda item: (-item[0].area, item[2]['height_source_id'])):
+            weight = hit.difference(occupied).area
+            if weight > 0:
+                iou = hit.area / (area + target_area - hit.area)
+                samples.append((row['survey_eaves_m'], row['height_source_id'], weight, iou, row))
+                occupied = occupied.union(hit)
+        cumulative = 0
+        for _, _, weight, iou, row in sorted(samples, key=lambda item: item[:4]):
+            cumulative += weight
+            if cumulative >= occupied.area / 2:
+                matched[key] = dict(row, iou=round(iou, 4), surveyCover=round(support, 4),
+                                             surveyIds=sorted({str(sample[1]) for sample in samples}))
+                break
+    return matched
+
+
+def tagged_height(value):
+    match = re.fullmatch(r'\s*(\d+(?:\.\d+)?)\s*(m|ft)?\s*', value or '')
+    if not match:
+        return None
+    height = float(match[1]) * (.3048 if match[2] == 'ft' else 1)
+    return height if 2 <= height <= 110 else None
+
+
+def tagged_levels(value):
+    try:
+        levels = float(value)
+    except (ValueError, TypeError):
+        return None
+    return levels if isfinite(levels) and 1 <= levels <= 30 else None
+
+
+def calibrate(survey, osm):
+    pairs = {}
+    for key, measurement in survey.items():
+        row = osm.get(key, {})
+        levels = tagged_levels(row.get('tags', {}).get('building:levels'))
+        if levels is None or measurement['iou'] < .5:
+            continue
+        height = measurement['survey_height_m']
+        # A survey component provides at most one calibration row.
+        ref = measurement['height_source_id']
+        candidate = (measurement['iou'], key, height, levels)
+        if ref not in pairs or candidate > pairs[ref]:
+            pairs[ref] = candidate
+    calibration = sorted((height, levels) for _, _, height, levels in pairs.values())
+    if len(calibration) < 5:
+        raise ValueError('Too few matched CTRN and OSM storey counts to calibrate')
+    # Use the published pinned data to fit one citywide multiplier. A separate
+    # deterministic fifth of survey IDs estimates error before the full fit.
+    train = [height / levels for ref, (_, _, height, levels) in pairs.items() if int(ref) % 5]
+    test = [(height, levels) for ref, (_, _, height, levels) in pairs.items() if int(ref) % 5 == 0]
+    training_height = median(train)
+    errors = [abs(height - levels * training_height) for height, levels in test]
+    return dict(
+        storeyHeightM=round(median(height / levels for height, levels in calibration), 4),
+        matched=len(calibration),
+        heldOut=len(test),
+        heldOutMAEM=round(sum(errors) / len(errors), 3),
+        heldOutRMSEM=round(sqrt(sum(error ** 2 for error in errors) / len(errors)), 3),
+        heldOutMedianAbsoluteErrorM=round(median(errors), 3),
+    )
+
+
+def facade_type(footprint, height, tags):
+    kind = tags.get('building', tags.get('building:part'))
+    if kind in ('industrial', 'warehouse', 'hangar', 'factory', 'shed'):
+        return 'industrial'
+    if kind in ('church', 'cathedral', 'chapel', 'religious'):
+        return 'church'
+    if kind == 'tower' or tags.get('man_made') == 'tower':
+        return 'tower'
+    if kind in ('roof', 'kiosk', 'hut'):
+        return 'pavilion'
+    if kind in ('palace', 'castle') or tags.get('historic') in ('palace', 'castle'):
+        return 'palazzo'
+    if kind in ('hotel', 'commercial', 'retail', 'transportation', 'terminal'):
+        return 'commercial'
+    if footprint.area >= 650 and height >= 10 and kind not in ('apartments', 'residential', 'house'):
+        return 'palazzo'
+    if footprint.area <= 45 and height < 5:
+        return 'pavilion'
+    return 'casa'
+
+
+def connected_blocks(buildings, areas):
+    """Connected stock fabric, allowing up to a metre of tile seam."""
+    keys = list(buildings)
+    footprints = list(buildings.values())
+    spatial = STRtree(footprints)
+    remaining = set(range(len(keys)))
+    for start in range(len(keys)):
+        if start not in remaining:
+            continue
+        remaining.remove(start)
+        block = [start]
+        for index in block:
+            for other in spatial.query(footprints[index], predicate='dwithin', distance=1):
+                if other in remaining and areas[keys[other]] == areas[keys[index]]:
+                    remaining.remove(other)
+                    block.append(other)
+        yield [keys[index] for index in sorted(block)]
+
+
+def height_estimates(buildings, areas, survey, osm, storey_height):
+    areas_and_types = defaultdict(list)
+    by_type = defaultdict(list)
+    by_area = defaultdict(list)
+    for key, row in survey.items():
+        tags = osm.get(key, {}).get('tags', {})
+        height = row['survey_eaves_m']
+        kind = facade_type(buildings[key], height, tags)
+        areas_and_types[areas[key], kind].append(height)
+        by_type[kind].append(height)
+        by_area[areas[key]].append(height)
+    city_median = median(row['survey_eaves_m'] for row in survey.values())
+    output = {}
+    for block in connected_blocks(buildings, areas):
+        anchors = sorted({survey[key]['height_source_id']: survey[key]['survey_eaves_m']
+                          for key in block if key in survey}.items())
+        for key in block:
+            source_id = None
+            osm_row = osm.get(key, {})
+            tags = osm_row.get('tags', {})
+            height = tagged_height(tags.get('height'))
+            levels = tagged_levels(tags.get('building:levels'))
+            if key in survey:
+                row = survey[key]
+                height, source, grade = row['survey_eaves_m'], CTRN, 'A'
+                source_id = str(row['height_source_id'])
+            elif height is not None:
+                source, grade, source_id = 'osm-height', 'B', osm_row['ref']
+            elif levels is not None:
+                height, source, grade = levels * storey_height, 'osm-levels', 'C'
+                source_id = osm_row['ref']
+            elif anchors:
+                height = median(value for _, value in anchors)
+                source, grade = 'ctrn-block-median', 'C'
+            else:
+                kind = facade_type(buildings[key], city_median, tags)
+                pool = areas_and_types[areas[key], kind] or by_type[kind] or by_area[areas[key]]
+                height = median(pool) if pool else city_median
+                source, grade = 'ctrn-type-median', 'C'
+            entry = dict(height=round(height, 4), source=source, grade=grade, area=areas[key],
+                         type=facade_type(buildings[key], height, tags))
+            if source_id is not None:
+                entry['sourceId'] = source_id
+            if source == 'ctrn-block-median':
+                entry['surveyIds'] = [str(ref) for ref, _ in anchors]
+            if source == CTRN:
+                entry.update(surveyOverlap=row['iou'], surveyCover=row['surveyCover'], surveyIds=row['surveyIds'])
+            output[key] = entry
+    return output
+
+
+def giudecca_stock(buildings):
+    scene = read_json(ROOT / 'public/city/giudecca-1997.geojson')['features']
+    cutouts = read_json(DATA / 'giudecca-1997-stock-cutouts.json')['features']
+    geometry = [item for item in scene if item['properties']['kind'] != 'giudecca-land']
+    mask = union_all([bake.project(shape(item['geometry'])) for item in geometry + cutouts]).buffer(.35)
+    from giudecca_1997 import HELD_ENVELOPES
+
+    output = {}
+    overlap = []
+    for key, footprint in buildings.items():
+        if key in HELD_ENVELOPES or footprint.intersects(mask):
+            overlap.append(key)
+            if key in HELD_ENVELOPES:
+                continue
+            remainder = [part for part in bake.features(footprint.difference(mask), 'Polygon')
+                         if part.area >= 18]
+            if not remainder:
+                continue
+            footprint = union_all(remainder)
+        output[key] = footprint
+    return output, dict(stockOverlaps=len(overlap), stockSuppressed=len(buildings) - len(output),
+                        stockClipped=len(overlap) - (len(buildings) - len(output)),
+                        existingBuildings=sum(item['properties']['kind'] == 'giudecca-building' for item in scene))
+
+
+def historical_feature(key, footprint, entry, check, unresolved):
+    grade = 'B' if entry['source'] == CTRN else 'C'
+    height_sources = [CTRN] if entry['source'] not in ('osm-height', 'osm-levels') else [OSM_TAGS]
+    if entry['source'] == 'osm-levels':
+        height_sources.append(CTRN)
+    if grade == 'B':
+        height_note = dict(
+            en='CTRN survey 2007 or earlier is the nearest bracketing survey. Persistence to 1997 is assumed.',
+            it='Il rilievo CTRN del 2007 o antecedente è il più vicino. Si presume la permanenza fino al 1997.')
+    else:
+        height_note = dict(
+            en='Height is inferred from modern tags or surveyed comparables.',
+            it='Altezza dedotta da attributi moderni o da edifici comparabili rilevati.')
+    date_grade = 'C'
+    date_sources = [OSM]
+    date_note = dict(en='The modern outline is carried back as an approximate envelope.',
+                     it='La sagoma moderna è riportata al 1997 come ingombro indicativo.')
+    if check:
+        date_grade = 'B' if check['result'] == 'consistent' else 'C'
+        date_sources.extend(AERIAL)
+        date_note = check['note']
+    if unresolved:
+        date_grade = 'C'
+        date_sources.append(unresolved['id'])
+        date_note = unresolved['note']
+    sources = dict(position=[OSM], footprint=[OSM], height=height_sources,
+                   roof=[OSM, TYPOLOGY], appearance=[TYPOLOGY], date=date_sources)
+    grades = dict.fromkeys(ATTRIBUTES, 'C')
+    grades.update(height=grade, date=date_grade)
+    geometry = transform(footprint, bake.geographic, interleaved=False)
+    geometry = orient_polygons(set_precision(geometry, 1e-8))
+    properties = dict(building_id=key, first=6, last=6, height=entry['height'],
+                      type=entry['type'], area=entry['area'], grades=grades, sources=sources,
+                      note={lang: date_note[lang] + ' ' + height_note[lang] for lang in date_note},
+                      height_source=entry['source'])
+    feature = dict(type='Feature', id=key, geometry=mapping(geometry), properties=properties)
+    if grade == 'B':
+        feature['properties'].update(surveyCover=entry['surveyCover'], surveyIds=entry['surveyIds'])
+    if 'sourceId' in entry:
+        feature['properties']['height_source_id'] = entry['sourceId']
+    return feature
+
+
+def counts(entries):
+    def tally(rows):
+        return dict(total=len(rows), byGrade=dict(Counter(row['grade'] for row in rows)),
+                    bySource=dict(Counter(row['source'] for row in rows)))
+
+    by_area = defaultdict(list)
+    for row in entries.values():
+        by_area[row['area']].append(row)
+    return {**tally(list(entries.values())), 'byArea': {area: tally(rows) for area, rows in by_area.items()}}
+
+
+def build(extract, output=OUTPUT, overpass=None):
+    buildings = stock(extract)
+    areas = assign_areas(buildings)
+    tags_path = output / 'osm-tags.json.gz'
+    if overpass is not None:
+        write_json(tags_path, match_osm_tags(buildings, read_json(overpass)['elements']))
+    osm = read_gzip(tags_path)
+    records = list(bake.survey_records(bake.project))
+    survey = match_survey(buildings, survey_pieces(buildings, records))
+    calibration = calibrate(survey, osm)
+    today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
+
+    inventory = read_json(output / 'post-1997.json')['entries']
+    identified = {key: row for row in inventory for key in row['buildingIds']}
+    if unknown := identified.keys() - buildings.keys():
+        raise ValueError(f'Post-1997 inventory refers to missing stock: {sorted(unknown)}')
+    omitted = {key for key, row in identified.items() if row['action'] in ('omit', 'handled-by-bake')}
+    unresolved = {key: row for key, row in identified.items() if row['action'] == 'unresolved'}
+    check_rows = read_json(output / '1997-aerial-checks.json')['buildings']
+    aerial = {row['buildingId']: row for row in check_rows}
+    historical, giudecca = giudecca_stock(buildings)
+    removed = omitted.intersection(historical)
+    historical = {key: footprint for key, footprint in historical.items() if key not in omitted}
+    if unknown := aerial.keys() - buildings.keys():
+        raise ValueError(f'Aerial audit refers to missing stock: {sorted(unknown)}')
+    carry = match_survey(historical, survey_pieces(historical, records))
+    carry = {key: row for key, row in carry.items()
+             if key not in unresolved and aerial.get(key, {}).get('result') not in ('changed', 'inconclusive')}
+    heights = height_estimates(historical, areas, carry, osm, calibration['storeyHeightM'])
+    for key, entry in heights.items():
+        entry['grade'] = 'B' if key in carry else 'C'
+    features = [historical_feature(key, footprint, heights[key], aerial.get(key), unresolved.get(key))
+                for key, footprint in historical.items()]
+    source_urls = {**SOURCE_URLS, **{row['id']: row['sourceUrl'] for row in unresolved.values()}}
+    write_json(output / 'city-1997.geojson.gz',
+               dict(type='FeatureCollection', edition='1997-09-17', sources=source_urls, features=features))
+    write_json(output / 'today-heights.json.gz', today)
+    summary = dict(
+        today=counts(today), city1997=counts(heights), calibration=calibration,
+        baseline=dict(today=dict(surveyWalls=7644, assignedWalls=13350, surveyPercent=57.26),
+                      city1997=dict(surveyPercent=0)),
+        coverage=dict(todaySurveyPercent=round(100 * len(survey) / len(today), 2),
+                      city1997SurveyPercent=round(100 * len(carry) / len(heights), 2),
+                      todayWithSourcePercent=100, city1997WithSourcePercent=100),
+        post1997=dict(stockOmitted=len(removed), alsoInGiudeccaCutout=len(omitted) - len(removed),
+                      unresolvedRetained=len(unresolved.keys() & historical.keys()),
+                      inventoryEntries=dict(Counter(row['action'] for row in inventory))),
+        giudecca=giudecca, aerialChecks=dict(
+            total=len(aerial), todaySurveyMatches=len(aerial.keys() & survey.keys()),
+            byResult=dict(Counter(row['result'] for row in aerial.values()))),
+    )
+    write_json(output / 'modern-summary.json', summary)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=OUTPUT,
+                        help='directory containing the pinned inputs and generated outputs')
+    parser.add_argument('--osm-overpass', type=Path,
+                        help='refresh the pinned tag matches from a dated Overpass out geom response')
+    args = parser.parse_args()
+    extract = json.loads(check_output(['node', str(ROOT / 'scripts/city-extract.mjs')], cwd=ROOT))
+    summary = build(extract, args.output, args.osm_overpass)
+    print(f"Today {summary['today']['total']}, 1997 {summary['city1997']['total']}")
+    print(json.dumps(summary['coverage'], sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

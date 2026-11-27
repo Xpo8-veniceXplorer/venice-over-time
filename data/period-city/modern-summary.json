@@ -1,0 +1,316 @@
+{
+  "aerialChecks": {
+    "byResult": {
+      "consistent": 39,
+      "inconclusive": 17
+    },
+    "todaySurveyMatches": 40,
+    "total": 56
+  },
+  "baseline": {
+    "city1997": {
+      "surveyPercent": 0
+    },
+    "today": {
+      "assignedWalls": 13350,
+      "surveyPercent": 57.26,
+      "surveyWalls": 7644
+    }
+  },
+  "calibration": {
+    "heldOut": 27,
+    "heldOutMAEM": 1.743,
+    "heldOutMedianAbsoluteErrorM": 1.167,
+    "heldOutRMSEM": 2.616,
+    "matched": 136,
+    "storeyHeightM": 3.4079
+  },
+  "city1997": {
+    "byArea": {
+      "cannaregio": {
+        "byGrade": {
+          "B": 108,
+          "C": 1622
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 108,
+          "ctrn-block-median": 276,
+          "ctrn-type-median": 685,
+          "osm-height": 92,
+          "osm-levels": 569
+        },
+        "total": 1730
+      },
+      "castello": {
+        "byGrade": {
+          "B": 191,
+          "C": 1061
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 191,
+          "ctrn-block-median": 273,
+          "ctrn-type-median": 481,
+          "osm-height": 73,
+          "osm-levels": 234
+        },
+        "total": 1252
+      },
+      "dorsoduro": {
+        "byGrade": {
+          "B": 39,
+          "C": 644
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 39,
+          "ctrn-block-median": 94,
+          "ctrn-type-median": 371,
+          "osm-height": 82,
+          "osm-levels": 97
+        },
+        "total": 683
+      },
+      "giudecca": {
+        "byGrade": {
+          "B": 18,
+          "C": 351
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 18,
+          "ctrn-block-median": 2,
+          "ctrn-type-median": 171,
+          "osm-height": 22,
+          "osm-levels": 156
+        },
+        "total": 369
+      },
+      "outside-production-areas": {
+        "byGrade": {
+          "B": 4,
+          "C": 323
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 4,
+          "ctrn-block-median": 12,
+          "ctrn-type-median": 133,
+          "osm-height": 168,
+          "osm-levels": 10
+        },
+        "total": 327
+      },
+      "san-marco": {
+        "byGrade": {
+          "B": 128,
+          "C": 699
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 128,
+          "ctrn-block-median": 223,
+          "ctrn-type-median": 153,
+          "osm-height": 219,
+          "osm-levels": 104
+        },
+        "total": 827
+      },
+      "san-polo": {
+        "byGrade": {
+          "B": 21,
+          "C": 306
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 21,
+          "ctrn-block-median": 53,
+          "ctrn-type-median": 180,
+          "osm-height": 26,
+          "osm-levels": 47
+        },
+        "total": 327
+      },
+      "santa-croce": {
+        "byGrade": {
+          "B": 43,
+          "C": 690
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 43,
+          "ctrn-block-median": 96,
+          "ctrn-type-median": 242,
+          "osm-height": 97,
+          "osm-levels": 255
+        },
+        "total": 733
+      }
+    },
+    "byGrade": {
+      "B": 552,
+      "C": 5696
+    },
+    "bySource": {
+      "arpav-ctrn-edifici": 552,
+      "ctrn-block-median": 1029,
+      "ctrn-type-median": 2416,
+      "osm-height": 779,
+      "osm-levels": 1472
+    },
+    "total": 6248
+  },
+  "coverage": {
+    "city1997SurveyPercent": 8.83,
+    "city1997WithSourcePercent": 100,
+    "todaySurveyPercent": 9.05,
+    "todayWithSourcePercent": 100
+  },
+  "giudecca": {
+    "existingBuildings": 93,
+    "stockClipped": 54,
+    "stockOverlaps": 147,
+    "stockSuppressed": 93
+  },
+  "post1997": {
+    "alsoInGiudeccaCutout": 10,
+    "inventoryEntries": {
+      "handled-by-bake": 7,
+      "omit": 4,
+      "reference": 2,
+      "unresolved": 3
+    },
+    "stockOmitted": 10,
+    "unresolvedRetained": 7
+  },
+  "today": {
+    "byArea": {
+      "cannaregio": {
+        "byGrade": {
+          "A": 111,
+          "B": 92,
+          "C": 1528
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 111,
+          "ctrn-block-median": 277,
+          "ctrn-type-median": 683,
+          "osm-height": 92,
+          "osm-levels": 568
+        },
+        "total": 1731
+      },
+      "castello": {
+        "byGrade": {
+          "A": 191,
+          "B": 73,
+          "C": 988
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 191,
+          "ctrn-block-median": 273,
+          "ctrn-type-median": 481,
+          "osm-height": 73,
+          "osm-levels": 234
+        },
+        "total": 1252
+      },
+      "dorsoduro": {
+        "byGrade": {
+          "A": 42,
+          "B": 82,
+          "C": 559
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 42,
+          "ctrn-block-median": 94,
+          "ctrn-type-median": 370,
+          "osm-height": 82,
+          "osm-levels": 95
+        },
+        "total": 683
+      },
+      "giudecca": {
+        "byGrade": {
+          "A": 28,
+          "B": 24,
+          "C": 410
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 28,
+          "ctrn-block-median": 3,
+          "ctrn-type-median": 184,
+          "osm-height": 24,
+          "osm-levels": 223
+        },
+        "total": 462
+      },
+      "outside-production-areas": {
+        "byGrade": {
+          "A": 5,
+          "B": 168,
+          "C": 158
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 5,
+          "ctrn-block-median": 12,
+          "ctrn-type-median": 136,
+          "osm-height": 168,
+          "osm-levels": 10
+        },
+        "total": 331
+      },
+      "san-marco": {
+        "byGrade": {
+          "A": 131,
+          "B": 219,
+          "C": 480
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 131,
+          "ctrn-block-median": 231,
+          "ctrn-type-median": 145,
+          "osm-height": 219,
+          "osm-levels": 104
+        },
+        "total": 830
+      },
+      "san-polo": {
+        "byGrade": {
+          "A": 21,
+          "B": 26,
+          "C": 280
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 21,
+          "ctrn-block-median": 53,
+          "ctrn-type-median": 180,
+          "osm-height": 26,
+          "osm-levels": 47
+        },
+        "total": 327
+      },
+      "santa-croce": {
+        "byGrade": {
+          "A": 46,
+          "B": 98,
+          "C": 591
+        },
+        "bySource": {
+          "arpav-ctrn-edifici": 46,
+          "ctrn-block-median": 99,
+          "ctrn-type-median": 238,
+          "osm-height": 98,
+          "osm-levels": 254
+        },
+        "total": 735
+      }
+    },
+    "byGrade": {
+      "A": 575,
+      "B": 782,
+      "C": 4994
+    },
+    "bySource": {
+      "arpav-ctrn-edifici": 575,
+      "ctrn-block-median": 1042,
+      "ctrn-type-median": 2417,
+      "osm-height": 782,
+      "osm-levels": 1535
+    },
+    "total": 6351
+  }
+}
