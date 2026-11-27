@@ -92,6 +92,37 @@ test('the reading selector shows each first church interpretation and its citati
   }
 })
 
+test('Torcello readings change only the first church note, date, date grade and citations', () => {
+  const id = 'torcello-cathedral-first'
+  const withoutReading = ({ properties, sources }) => ({
+    properties: Object.fromEntries(Object.entries(properties).filter(([key]) => !['note', 'date', 'dateGrade', 'sourceIds'].includes(key))),
+    sources,
+  })
+  for (const era of ['c700', 'c840']) {
+    const sites = earlySiteFeatures(era).features.map(feature => feature.properties)
+    assert.equal(sites.find(site => site.id === id).date_grade, 'C')
+    const record = (site, inscription) => earlySiteRecord(site, era, undefined, undefined, inscription)
+    const baseline = sites.map(site => record(site.id, 'gelichi'))
+    for (const [inscription, date, grade, text] of [
+      ['lazzarini-pertusi', '639 (dedication under this reading)', 'A', /link to Torcello remains inferred/],
+      ['cessi', 'Late seventh or early eighth century', 'C', /reused at Torcello/],
+      ['gelichi', 'Late seventh or early eighth century', 'C', /questions the stone’s origin and authenticity/],
+    ]) {
+      for (const [index, site] of sites.entries()) {
+        const selected = record(site.id, inscription)
+        if (site.id === id) assert.deepEqual(withoutReading(selected), withoutReading(baseline[index]))
+        else assert.deepEqual(selected, baseline[index])
+      }
+      const card = earlyFeatureCard(id, era, undefined, 'en', '', inscription)
+      assert.match(card, text)
+      assert.ok(card.includes(`${date} · ${grade}`))
+      assert.match(card, /<dt>Date<\/dt><dd>C<\/dd>/)
+      const { sources, properties } = record(id, inscription)
+      for (const sourceId of properties.sourceIds) assert.ok(card.includes(escape(sources[sourceId].url)))
+    }
+  }
+})
+
 test('the northern 421 reader labels inapplicable roofs and keeps current notes with historical reports', () => {
   const prefix = '/reviews/district-audits/northern-lagoon-421'
   for (const locale of ['en', 'it']) {
@@ -191,7 +222,7 @@ test('northern place notes open the edition’s archaeological record and retain
         }
         if (!id) continue
 
-        const { properties, sources } = earlySiteRecord(id, era.id, state.reading)
+        const { properties, sources } = earlySiteRecord(id, era.id, state.reading, undefined, state.inscription)
         const review = earlyReview(era, state, locale, id)
         assert.ok(review.includes(`value="${id}" selected`))
         assert.ok(review.includes(`<p>${escape(properties.note[locale])}</p>`))

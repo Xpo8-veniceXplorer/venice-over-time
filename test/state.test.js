@@ -109,6 +109,25 @@ test('all water levels and church readings survive a shared Today comparison', (
   }
 })
 
+test('Torcello inscription readings round-trip in c. 700, c. 840 and their Today comparisons', () => {
+  for (const era of ['c700', 'c840']) {
+    const query = `?era=${era}&place=early-torcello&cam=12.41924,45.49854,17.70,45.0,0.0`
+    for (const reading of ['lazzarini-pertusi', 'cessi', 'gelichi']) {
+      const state = readState(`${query}&inscription=${reading}`, en, allPlaces)
+      assert.equal(state.inscription, reading)
+      assert.deepEqual(reopen(state), state)
+      const today = { ...state, era: 'today', view: 'today', compareFrom: era, compareView: state.view }
+      assert.deepEqual(reopen(today), today)
+    }
+    assert.equal(readState(query, en, allPlaces).inscription, 'gelichi')
+    assert.equal(readState(`${query}&inscription=constructor`, en, allPlaces).inscription, 'gelichi')
+  }
+  const url = 'https://example.org/?era=c540&place=early-torcello&inscription=cessi'
+  const state = readState(new URL(url).search, en, allPlaces)
+  assert.equal(state.inscription, 'gelichi')
+  assert.equal(stateURL(state, url).searchParams.has('inscription'), false)
+})
+
 test('Today comparison URLs retain the edition view independently of pitch', () => {
   const query = '?era=today&view=today&from=c840&place=early-torcello'
   for (const [mode, pitch] of [['3d', 0], ['flat', 35]]) {

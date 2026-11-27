@@ -3,7 +3,7 @@ import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './template.js'
-import { churchReadings, earlyBounds, editionView, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
+import { churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, bovoloCard, cadastreCredit, featureCard, fixedSampleDisposition, gradeLegend, reviewPanel, reviewWords, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from './review-reader.js'
@@ -600,12 +600,13 @@ document.addEventListener('change', (event) => {
   const field = event.target
   if (!(field instanceof HTMLSelectElement)) return
   if (field.matches('[data-early-feature]')) {
-    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, state.arcades)
+    $('early-feature-record').innerHTML = earlyReader.earlyFeatureCard(field.value, state.era, state.reading, locale, state.arcades, state.inscription)
     return
   }
   if (field.matches('[data-early-water]')) state.water = waterLevels.find(level => level === field.value) ?? state.water
   else if (field.matches('[data-arcade-reading]')) state.arcades = field.value === arcadeReading ? arcadeReading : ''
   else if (field.matches('[data-early-reading]')) state.reading = churchReadings.find(reading => reading === field.value) ?? state.reading
+  else if (field.matches('[data-early-inscription]')) state.inscription = inscriptionReading(field.value)
   else return
   record(true)
   refresh()
