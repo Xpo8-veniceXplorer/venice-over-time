@@ -38,10 +38,10 @@ export const earlyPiazzaFindings = {
       'Una fonte secondaria descrive la posa a spina di pesce nella Piazza. La notizia del 1264 riguarda i campi veneziani in generale. Dimensioni e orientamento dei mattoni, disposizione dei corsi e fasce in pietra restano incerti.'),
   },
   colour: {
-    label: bi('Exact colour swatch', 'Campione cromatico esatto'),
-    grade: 'D',
-    note: bi(`${brickColour} is an illustrative brick tone. The exact colour in c. 1346 is unknown.`,
-      `${brickColour} è una tinta indicativa del laterizio. La tonalità esatta intorno al 1346 è ignota.`),
+    label: bi('Colour', 'Colore'),
+    grade: 'C',
+    note: bi(`${brickColour} is a brick tone that follows the inferred material and the reddish pavement Bellini depicts in 1496. The exact shade in c. 1346 is unknown.`,
+      `${brickColour} è una tinta del laterizio che segue il materiale ipotizzato e la pavimentazione rossastra raffigurata da Bellini nel 1496. La tonalità esatta intorno al 1346 è ignota.`),
   },
 }
 
@@ -71,9 +71,9 @@ export const earlyPiazzaPacket = {
       material_grade: earlyPiazzaFindings.material.grade,
       colour_grade: earlyPiazzaFindings.colour.grade,
       label: bi('Piazza San Marco · Medieval brick paving', 'Piazza San Marco · Pavimentazione medievale in laterizio'),
-      note: bi('An illustrative patch in the medieval Piazza west of the basilica and north of the Campanile. The extent and level of the paving and its first installation date remain uncertain.',
-        'Un campione indicativo nella piazza medievale, a ovest della basilica e a nord del campanile. L’estensione, la quota e la data della prima posa restano incerte.'),
-      grades: { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'C', date: 'C' },
+      note: bi('An illustrative patch in the medieval Piazza west of the basilica and north of the Campanile. It lies inside the open area of Di Lenardo et al. (2025), fig. 1, so its footprint is C. As a sample, its edges do not mark the paving’s extent. A pavement has no height or roof. The extent and level of the paving and its first installation date remain uncertain.',
+        'Un campione indicativo nella piazza medievale, a ovest della basilica e a nord del campanile. Ricade nell’area libera della fig. 1 di Di Lenardo et al. (2025), perciò la sua pianta è di grado C. Trattandosi di un campione, i suoi margini non indicano l’estensione della pavimentazione. Una pavimentazione non ha altezza né copertura. L’estensione, la quota e la data della prima posa restano incerte.'),
+      grades: { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'C' },
       sourceIds: Object.keys(sources),
     },
   }],
