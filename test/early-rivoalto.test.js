@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import pact from '../data/early-pact.json' with { type: 'json' }
+import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds, earlyEditions } from '../src/early-editions.js'
@@ -176,6 +177,40 @@ test('c. 700 shows the canal being filled under the later basilica, dated by fin
     const notes = earlyEditionNotes(c700, locale)
     assert.match(notes, locale === 'en' ? /canal being filled/ : /interramento di un canale/)
     assert.ok(notes.includes('https://doi.org/10.15184/aqy.2017.164'))
+  }
+})
+
+test('c. 700 reclamations stay reclaimed in c. 840 unless a source records their abandonment', () => {
+  const reclamations = rivoalto.features.filter(({ properties }) =>
+    properties.eras.includes('c700') && properties.kind === 'land')
+  assert.equal(reclamations.length, 4)
+  const sites = earlySiteFeatures('c840').features
+  const terrain = earlyLandscape('c840', 'working').features
+  for (const { geometry, properties: { id, abandonmentSourceIds = [] } } of reclamations) {
+    if (abandonmentSourceIds.length) {
+      assert.ok(abandonmentSourceIds.every(key => rivoalto.sources[key]?.url), id)
+      continue
+    }
+    const point = centroid(geometry.coordinates)
+    const site = sites.find(feature => covers(feature.geometry, point))
+    const ground = terrain.find(feature => covers(feature.geometry, point))
+    assert.ok(site || ground?.properties.classification === 'land', id)
+  }
+  for (const site of ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo']) {
+    const id = site + '-reclaimed-ground'
+    for (const era of earlyEditionIds) assert.equal(Boolean(earlySiteRecord(id, era)), era === 'c840', id + ' ' + era)
+    const { properties, sources } = earlySiteRecord(id, 'c840')
+    assert.equal(properties.kind, 'land', id)
+    assert.deepEqual(properties.grades, {
+      position: 'C', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'C',
+    }, id)
+    assert.ok(properties.sourceIds.some(key => /ODbL 1\.0/.test(sources[key].rights)), id)
+    assert.match(earlyFeatureCard(id, 'c840', undefined, 'en'), /No source reports/, id)
+    assert.match(earlyFeatureCard(id, 'c840', undefined, 'it'), /Nessuna fonte riferisce/, id)
+  }
+  for (const locale of ['en', 'it']) {
+    const c840 = earlyEditions(locale).find(era => era.id === 'c840')
+    assert.match(earlyEditionNotes(c840, locale), locale === 'en' ? /reclaimed .* still shown as land/ : /bonificato .* terraferma/)
   }
 })
 

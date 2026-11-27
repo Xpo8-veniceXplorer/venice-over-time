@@ -69,8 +69,8 @@ const editionData = [
   {
     id: 'c840', year: 840, label: bi('c. 840', '840 circa'),
     title: bi('The ducal seat at Rivoalto', 'La sede ducale a Rivoalto'), source: sources.pact,
-    depiction: bi('The 840 pact names Rivoalto and Olivolo. The plans and elevations of the first ducal complex and church of San Marco remain provisional.',
-      'Il patto dell’840 nomina Rivoalto e Olivolo. Piante e alzati del primo complesso ducale e della prima chiesa di San Marco restano provvisori.'),
+    depiction: bi('The 840 pact names Rivoalto and Olivolo. The plans and elevations of the first ducal complex and church of San Marco remain provisional. The ground reclaimed at the excavated seventh-century sites is still shown as land.',
+      'Il patto dell’840 nomina Rivoalto e Olivolo. Piante e alzati del primo complesso ducale e della prima chiesa di San Marco restano provvisori. Il terreno bonificato nei siti scavati del VII secolo è ancora rappresentato come terraferma.'),
     accuracy: noPicture, citations: [sources.sanMarco, sources.pact, sources.foscari, sources.metamauco, sources.ilario],
   },
   {

@@ -276,6 +276,52 @@
         "type": "Polygon",
         "coordinates": [
           [
+            [12.326287, 45.434496],
+            [12.3265548, 45.434557],
+            [12.326533, 45.434604],
+            [12.3262652, 45.434543],
+            [12.326287, 45.434496]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ca-foscari-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Ca’ Foscari · reclaimed ground",
+          "it": "Ca’ Foscari · terreno bonificato"
+        },
+        "note": {
+          "en": "The c. 700 wattle reclamation is kept as ground. After the wattle phases the excavators recorded dumped layers and occupation levels with seventh- and eighth-century pottery. Natural sandy layers then partly covered them, and a timber waterfront was built lower down the bank, followed later by a stone one. These later phases are not dated in the sources read. No source reports that the reclaimed ground was abandoned. Meadows et al. read the last wattle structures, within decades of AD 700, as a possible pause in new reclamation. The patch repeats the c. 700 trench guide and marks only this Grand Canal waterfront. It does not show the wider island of Dorsoduro as reclaimed. The extent and level of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The patch stays visible in all three water scenarios.",
+          "it": "La bonifica in graticciato del 700 circa è mantenuta come terreno. Dopo le fasi dei graticci lo scavo ha documentato strati di riporto e livelli d’uso con ceramica del VII e dell’VIII secolo. Strati sabbiosi naturali li hanno poi coperti in parte. Più in basso lungo la sponda fu costruita una riva in legno e in seguito una riva in pietra. Le fonti consultate non datano queste fasi successive. Nessuna fonte riferisce l’abbandono del terreno bonificato. Meadows et al. interpretano le ultime strutture in graticcio, entro pochi decenni dal 700, come una possibile pausa nelle nuove bonifiche. L’area riprende la traccia della trincea usata per il 700 circa e indica solo questa riva sul Canal Grande. Non rappresenta come bonificata l’isola più ampia di Dorsoduro. Estensione e quota del terreno intorno all’840 sono ignote. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. L’area resta visibile nei tre scenari del livello dell’acqua."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "meadows-2012-ca-foscari",
+          "meadows-2018-supplement",
+          "fozzati-bortoletto-2022",
+          "osm-ca-foscari"
+        ],
+        "site": "ca-foscari"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
             [12.3380412, 45.4389654],
             [12.3381908, 45.4389142],
             [12.3382188, 45.4389546],
@@ -306,6 +352,51 @@
           "roof": "D",
           "appearance": "C",
           "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "meadows-2012-ca-foscari",
+          "osm-malibran"
+        ],
+        "site": "malibran"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3380412, 45.4389654],
+            [12.3381908, 45.4389142],
+            [12.3382188, 45.4389546],
+            [12.3380692, 45.4390058],
+            [12.3380412, 45.4389654]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "malibran-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Teatro Malibran · reclaimed ground",
+          "it": "Teatro Malibran · terreno bonificato"
+        },
+        "note": {
+          "en": "The timber reclamation dated here for c. 700 is kept as ground. No source reports its abandonment. The patch repeats the approximate c. 700 marker at the theatre. The extent, level and use of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The patch stays visible in all three water scenarios.",
+          "it": "La bonifica lignea datata qui per il 700 circa è mantenuta come terreno. Nessuna fonte riferisce l’abbandono del terreno. L’area riprende il segno approssimativo del 700 circa presso il teatro. Estensione, quota e uso del terreno intorno all’840 sono ignoti. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. L’area resta visibile nei tre scenari del livello dell’acqua."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
         },
         "sourceIds": [
           "meadows-2018-supplement",
@@ -367,6 +458,52 @@
         "type": "Polygon",
         "coordinates": [
           [
+            [12.3363266, 45.4332549],
+            [12.3364971, 45.4332938],
+            [12.3364734, 45.4333451],
+            [12.3363029, 45.4333062],
+            [12.3363266, 45.4332549]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ex-cinema-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Former Cinema San Marco · reclaimed ground",
+          "it": "Ex Cinema San Marco · terreno bonificato"
+        },
+        "note": {
+          "en": "The bank works dated here for c. 700 are kept as ground. Meadows et al. place the last dated structures within decades of AD 700. No source reports that the ground was abandoned. The patch repeats the approximate c. 700 marker near San Moisè. The extent, level and use of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The patch stays visible in all three water scenarios.",
+          "it": "Le opere di sponda datate qui per il 700 circa sono mantenute come terreno. Meadows et al. collocano le ultime strutture datate entro pochi decenni dal 700. Nessuna fonte riferisce l’abbandono del terreno. L’area riprende il segno approssimativo del 700 circa presso San Moisè. Estensione, quota e uso del terreno intorno all’840 sono ignoti. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. L’area resta visibile nei tre scenari del livello dell’acqua."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "meadows-2012-ca-foscari",
+          "fozzati-bortoletto-2022",
+          "osm-san-moise"
+        ],
+        "site": "ex-cinema"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
             [12.3453449, 45.4372233],
             [12.3454082, 45.43736],
             [12.3453351, 45.4373767],
@@ -401,6 +538,52 @@
         "sourceIds": [
           "meadows-2018-supplement",
           "gelichi-ferri-moine-2017",
+          "osm-san-lorenzo"
+        ],
+        "site": "san-lorenzo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3453449, 45.4372233],
+            [12.3454082, 45.43736],
+            [12.3453351, 45.4373767],
+            [12.3452718, 45.43724],
+            [12.3453449, 45.4372233]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-lorenzo-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Castello · reclaimed ground",
+          "it": "San Lorenzo di Castello · terreno bonificato"
+        },
+        "note": {
+          "en": "The reclamation west of the first church is kept as ground. The church was built on the site in the early 9th century, and Orso’s will of 853 names it. No source reports that the reclaimed ground was abandoned. The patch repeats the approximate c. 700 marker west of the modern church. The extent and level of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The patch stays visible in all three water scenarios.",
+          "it": "La bonifica a ovest della prima chiesa è mantenuta come terreno. La chiesa fu costruita sul sito all’inizio del IX secolo e il testamento di Orso dell’853 la nomina. Nessuna fonte riferisce l’abbandono del terreno bonificato. L’area riprende il segno approssimativo del 700 circa a ovest della chiesa attuale. Estensione e quota del terreno intorno all’840 sono ignote. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. L’area resta visibile nei tre scenari del livello dell’acqua."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "gelichi-ferri-moine-2017",
+          "orso-will",
           "osm-san-lorenzo"
         ],
         "site": "san-lorenzo"
