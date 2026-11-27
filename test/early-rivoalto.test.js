@@ -306,6 +306,7 @@ test('Olivolo distinguishes the western sector and revised c. 700 phases from th
       ? /brick, roof tile and reused stone.*probable timber superstructure.*transition between Periods 2 and 3.*remain uncertain.*approximate locator/
       : /mattoni, tegole e pietra di reimpiego.*probabile elevato ligneo.*passaggio tra i Periodi 2 e 3.*Rimane incerto.*riferimento approssimativo/)
     assert.match(excavation, /doi\.org\/10\.1007\/s12520-025-02317-0/)
+    for (const report of ['Tesi_Forti_pdfA.pdf', 'Fozzati-Bortoletto.pdf']) assert.ok(excavation.includes(report), report)
     assert.match(excavation, locale === 'en'
       ? /Forti’s account.*Period 2 from the late sixth to the early eighth century.*abandonment of the area in the second half of the eighth century/
       : /resoconto di Forti.*Periodo 2 tra la fine del VI e l’inizio dell’VIII secolo.*abbandono dell’area nella seconda metà dell’VIII secolo/)
@@ -316,6 +317,7 @@ test('Olivolo distinguishes the western sector and revised c. 700 phases from th
     const cathedral = story(year840)
     assert.match(cathedral, locale === 'en' ? /will of 853.*840 pact.*island as a whole/ : /testamento.*853.*patto dell’840.*isola nel suo insieme/)
     assert.match(cathedral, /saame\.it\/fonte\/documenti-veneziani-venezia-5/)
+    assert.ok(!cathedral.includes('Tesi_Forti_pdfA.pdf'))
     const cathedralRecord = earlyFeatureCard('olivolo-early-cathedral', 'c840', 'dorigo', locale)
     const castleRecord = earlyFeatureCard('olivolo-castle', 'c840', 'dorigo', locale)
     assert.match(cathedralRecord, locale === 'en' ? /plan, elevation and materials are unknown/ : /Pianta, alzato e materiali.*ignoti/)
