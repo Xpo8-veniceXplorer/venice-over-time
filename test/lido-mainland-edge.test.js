@@ -49,7 +49,7 @@ test('the c. 840 Fusina pin keeps the radiocarbon date and names the other repor
   const fusina = earlyPlaces.find(place => place.id === 'early-fusina').observations.find(entry => entry.year === 840)
   assert.ok(!/landing/i.test(fusina.title.en + fusina.text.en))
   assert.ok(fusina.text.en.includes('radiocarbon-dated to the eighth century') && fusina.text.en.includes('Roman pier base'))
-  assert.ok(fusina.text.it.includes('datati al radiocarbonio') && fusina.text.it.includes('molo di età romana'))
+  assert.ok(fusina.text.it.includes('datata al radiocarbonio') && fusina.text.it.includes('molo di età romana'))
   const urls = earlyCoverageRows.find(row => row.eraId === 'c840' && row.areaId === edge).citations.map(({ url }) => url)
   for (const url of [fusina.url, 'https://www.archeosub.it/aiasub/anzio.htm', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm']) {
     assert.ok(urls.includes(url), url)
