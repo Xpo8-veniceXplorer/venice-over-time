@@ -1,3 +1,4 @@
+import facadeTypes from '../data/facade-types.json' with { type: 'json' }
 import { periodAppearanceSources } from './period-materials.js'
 import { escape as h } from './markup.js'
 
@@ -83,6 +84,7 @@ const facadeNames = {
   'residential-frontage': ['Residential frontage', 'Fronte residenziale'],
   'residential-block': ['Residential block', 'Corpo residenziale'],
   'sacca-fisola-housing': ['Sacca Fisola estate housing', 'Edilizia residenziale di Sacca Fisola'],
+  ...Object.fromEntries(Object.entries(facadeTypes.types).map(([type, { label }]) => [type, [label.en, label.it]])),
 }
 
 /** @typedef {ReturnType<typeof import('./period-materials.js').appearanceFor>} Appearance */
