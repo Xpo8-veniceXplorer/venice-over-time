@@ -419,14 +419,16 @@ export function earlyLandscape(eraId, water = 'working') {
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
           sourceIds: rivoalto && properties.zone === 'olivolo'
-            ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo']
+            ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : properties.sourceIds,
           classification,
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
           grades: {
-            ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id],
+            ...featureGrades, ...lidoTerrainGrades[properties.id],
+            // Terrain has no roof, as in the 421 and c540 Rivoalto cells.
+            ...(rivoaltoTerrainGrades[properties.id] ? { roof: 'N', ...rivoaltoTerrainGrades[properties.id] } : {}),
             ...(medievalGround ? { date: 'D' } : {}),
             ...(medievalNote ? { roof: 'N' } : {}),
             ...(giudeccaNote ? { roof: 'N',

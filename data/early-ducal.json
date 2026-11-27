@@ -65,7 +65,7 @@
       "rights": "ULB Düsseldorf. Historic print cited as a later analogue; digital reproduction terms vary."
     },
     "palazzo-muve": {
-      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale Guide, pp. 3 and 24",
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale Guide, pp. 1, 7 and 16",
       "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
       "rights": "MUVE. Architectural description, chronology and measurements cited."
     },
@@ -73,6 +73,15 @@
       "title": "Deborah Howard, Niccolò da Poggibonsi’s Venice, BNCF II.IV.101, fol. 1v, interpreted in Apollo (2020)",
       "url": "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
       "rights": "BNCF and Ministero della Cultura. Depiction consulted."
+    },
+    "basilica-timbers": {
+      "title": "Meadows, Martinelli and Fozzati · Supplementary models (2020 update), pp. 3–5 and 12–13, on Martinelli (2003)",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "rights": "Citation only.",
+      "note": {
+        "en": "Martinelli (2003) published radiocarbon dates on structural timbers from cores beneath the basilica. The updated model places these, later remeasurements and a newly dated pole in one phase after a start date of 828 that it assumes from tradition, and finds them consistent with timbers older than the 11th-century basilica. It assigns none of them to the first church, and their radiocarbon ages range from 1176 to 905 BP. The date of each first-church reading therefore stays C, inferred from the will and the traditional chronology.",
+        "it": "Martinelli (2003) ha pubblicato datazioni al radiocarbonio di legni strutturali provenienti dai carotaggi sotto la basilica. Il modello aggiornato colloca queste date, le successive rimisurazioni e un palo datato di recente in un’unica fase posteriore a un inizio nell’828, che assume dalla tradizione, e le ritiene compatibili con legni anteriori alla basilica dell’XI secolo. Non ne attribuisce nessuna alla prima chiesa e le età radiocarboniche vanno da 1176 a 905 BP. La data di ciascuna lettura della prima chiesa resta perciò C, dedotta dal testamento e dalla cronologia tradizionale."
+      }
     }
   },
   "features": [
@@ -115,7 +124,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -179,7 +188,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -223,7 +232,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -276,7 +285,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -284,7 +293,8 @@
         "sourceIds": [
           "lorenzoni",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "cattaneo"
@@ -337,7 +347,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -346,7 +356,8 @@
           "lorenzoni",
           "di-lenardo-2025",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "forlati"
@@ -393,13 +404,13 @@
           "it": "Prima San Marco, Dorigo"
         },
         "note": {
-          "en": "Dorigo proposed a small cross-shaped church with one dome in the area of the present crypt. Di Lenardo and colleagues favour his plan with an atrium in their comparison with surviving fabric. Lorenzoni questions Dorigo’s low floor level relative to the putative San Teodoro wall. The model places the chapel at local grade and shows the west atrium separately. The local display grade is not a recovered ninth-century floor datum. Agreement in a plan comparison does not resolve subsidence, the original floor level or the dome height.",
-          "it": "Dorigo propose una piccola chiesa a croce con una cupola nell’area dell’attuale cripta. Nel confronto con le strutture superstiti, Di Lenardo e colleghi ritengono più plausibile la sua pianta con atrio. Lorenzoni mette in dubbio la quota bassa del pavimento rispetto al presunto muro di San Teodoro. Il modello colloca la cappella alla quota del terreno e mostra a parte l’atrio occidentale. La quota locale di rappresentazione non è una quota pavimentale del IX secolo accertata. La corrispondenza nel confronto planimetrico non risolve la subsidenza, la quota del pavimento originario o l’altezza della cupola."
+          "en": "Dorigo proposed a small cross-shaped church with one dome in the area of the present crypt. Di Lenardo and colleagues favour his plan with an atrium in their comparison with surviving fabric. Lorenzoni questions Dorigo’s low floor level relative to the putative San Teodoro wall. The model places the chapel at local grade and shows the west atrium separately. The local display grade is not a recovered ninth-century floor datum. Agreement in a plan comparison does not resolve subsidence, the original floor level or the dome height. The displayed height is schematic.",
+          "it": "Dorigo propose una piccola chiesa a croce con una cupola nell’area dell’attuale cripta. Nel confronto con le strutture superstiti, Di Lenardo e colleghi ritengono più plausibile la sua pianta con atrio. Lorenzoni mette in dubbio la quota bassa del pavimento rispetto al presunto muro di San Teodoro. Il modello colloca la cappella alla quota del terreno e mostra a parte l’atrio occidentale. La quota locale di rappresentazione non è una quota pavimentale del IX secolo accertata. La corrispondenza nel confronto planimetrico non risolve la subsidenza, la quota del pavimento originario o l’altezza della cupola. L’altezza mostrata è schematica."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -408,7 +419,8 @@
           "lorenzoni",
           "di-lenardo-2025",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "dorigo"
@@ -446,7 +458,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -524,7 +536,7 @@
         "grades": {
           "position": "C",
           "footprint": "C",
-          "height": "C",
+          "height": "D",
           "roof": "D",
           "appearance": "C",
           "date": "C"
@@ -532,7 +544,8 @@
         "sourceIds": [
           "lorenzoni",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "herzner"

@@ -20,6 +20,14 @@ export const earlyLandscapeSources = {
       it: 'Forti riferisce una revisione che colloca la prima fase a San Pietro di Castello tra la metà del V e la metà del VI secolo, con possibili strutture in muratura e legno. Ammerman et al. riportano un inizio nel VI secolo o più tardi. Restano incerte la fase e la linea di riva intorno al 540.',
     },
   },
+  gliozzoOlivolo: {
+    title: 'Gliozzo, Ferri & Braschi (2025) · Olivolo, pp. 1, 3',
+    url: 'https://doi.org/10.1007/s12520-025-02317-0',
+    note: {
+      en: 'Gliozzo, Ferri and Braschi date Period 1 waterfront structures at San Pietro di Castello from the fourth to the mid-sixth century, citing the Dadà–Negrelli revision. Forti’s account of the same revision starts that phase in the mid-fifth century, and Ammerman et al. report a sixth-century or later start. The form and state of individual structures in 421 and around 540 remain unresolved, so the scene draws none.',
+      it: 'Gliozzo, Ferri e Braschi datano le strutture di sponda del Periodo 1 a San Pietro di Castello tra il IV e la metà del VI secolo, sulla base della revisione di Dadà e Negrelli. Il resoconto di Forti della stessa revisione fa iniziare quella fase alla metà del V secolo, mentre Ammerman et al. indicano un inizio nel VI secolo o dopo. Restano incerti la forma e lo stato delle singole strutture nel 421 e intorno al 540, per cui la scena non ne rappresenta alcuna.',
+    },
+  },
   cassiodorus540: {
     ...sources.cassiodorus,
     note: {

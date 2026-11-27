@@ -1,0 +1,253 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Atlas archaeology review · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c840-archaeology.json",
+  "note": {
+    "en": "The excavation and documentary readings were checked against their reports. Herzner’s plan was checked against Lorenzoni’s account only, because the original could not be reached. San Lorenzo’s church keeps date A from its structural timbers. Ca’ Vendramin’s ninth-century dwelling is dated by pottery, so its date is now C. The castrum and towers follow Lorenzoni and Galli, and the note states MUVE’s later date for its Old Castle. Martinelli’s radiocarbon-dated basilica timbers do not give the first church date A, because the model assigns none of them to it.",
+    "it": "Le letture archeologiche e documentarie sono state verificate sulle relative pubblicazioni. La pianta di Herzner è stata verificata solo sul resoconto di Lorenzoni, perché non è stato possibile consultare l’originale. La chiesa di San Lorenzo mantiene la data A grazie ai suoi legni strutturali. L’abitazione del IX secolo di Ca’ Vendramin è datata dalla ceramica, per cui la sua data è ora C. Il castrum e le torri seguono Lorenzoni e Galli e la nota riporta la datazione più tarda del Castello Vecchio secondo la guida MUVE. I legni della basilica datati al radiocarbonio da Martinelli non assegnano la data A alla prima chiesa, perché il modello non ne attribuisce alcuno a essa."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "34a75619dbb92afd6ac72890c0684f9dc03d442bafd72cf66f3dc63712e197d0",
+    "src/early-landscape.js": "f33e04127d8f4f6a6290286c38abe736b615daab4e907a9f326a4fac574c60cc",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "677e047a6965cf9db55fd09343e3b0e5790ff93b5afad54a15fbee11a1a37567",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "reportsRead": {
+    "ammerman2017": {
+      "reference": "Ammerman et al. 2017, Beneath the Basilica of San Marco, Antiquity 91, text and figs. 1–2",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "full text (archived publisher HTML)",
+      "checked": "BS4 peach stones at −2.77 and −2.75 m; three samples AD 650–770 at 95%; B5 elm −3.55 m and oak −4.3 m, “a canal of reasonable size”; eighth-century sea level −1.6 to −1.4 m; little or no support for local activity in the sixth century; oldest San Pietro levels no earlier than the sixth century (Bortoletto, pers. comm.)."
+    },
+    "ammerman1999": {
+      "reference": "Ammerman et al. 1999, Antiquity 73",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "publisher abstract only, as the source note says",
+      "checked": "Cited for regional sea-level context only."
+    },
+    "meadows2012": {
+      "reference": "Meadows et al. 2012, Keeping the Sea Out, Radiocarbon 54, pp. 568–570, 574–577, Table 2, figs. 5–6",
+      "url": "https://repository.arizona.edu/server/api/core/bitstreams/ffcb281d-6f1c-4801-901d-f7eb4f41f904/content",
+      "access": "full text (open repository PDF)",
+      "checked": "22 × 5.5 m courtyard area excavated in 2004 to 1.8 m below MSL; wattle structures dated by 14C on bark-edge samples; first structure cal AD 610–665, latest cal AD 690–770 (95%); fig. 6: Malibran structure E oak to year 212 complete to bark edge; ex-Cinema US 1282 oak to year 191 at the heartwood/sapwood boundary with 11–40 lost rings; last wattle structures within decades of AD 700, a possible pause in reclamation."
+    },
+    "supplement": {
+      "reference": "Meadows, Martinelli and Fozzati, online supplement (2020 update), pp. 2–6, 12–14",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "access": "full text (archived copy of the publisher PDF)",
+      "checked": "Martinelli (2003): seven AMS and ten radiometric dates on wood from basilica coring; the model (pp. 12–13) places them, later remeasurements and a newly dated pole after a start of 828 that it assumes from tradition, as “structural timbers”, consistent with timbers predating the 11th-century basilica; none assigned to the first church; phase ages 1176–905 BP. San Lorenzo: reed structure OxA-3339, stake in a canal bank OxA-6769, twigs and canes OxA-7012/8199; three structural timbers and three burials “believed to originate in the early ninth century”; first church = combine of two timbers. Model comment prints 201 for US1282 but codes the 202–231 range."
+    },
+    "gfm2017": {
+      "reference": "Gelichi, Ferri and Moine 2017, Venezia e la laguna tra IX e X secolo, pp. 94–98, 102",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "full text (archived author PDF)",
+      "checked": "p. 94: dated stratigraphies at Ca’ Vendramin, Ca’ Foscari, San Lorenzo and San Pietro; p. 95: Olivolo bank of woven branches and posts, timber building, replaced by a building on reused-brick footings; p. 96: Vendramin timber dwelling; San Pietro sequence breaks from the 7th century to the late Middle Ages; San Lorenzo church structures and floors found; p. 98: John the Deacon dates the reclamation forming Dorsoduro to the third quarter of the 9th century; p. 102: ninth-century dwelling structures at Ca’ Vendramin with single-fired glazed pottery."
+    },
+    "gelichi2010": {
+      "reference": "Gelichi 2010, L’archeologia nella laguna veneziana, p. 9 and figs. 6–8",
+      "url": "https://serena.sharepress.it/rm/article/download/urn%3Anbn%3Ait%3Aunina-3084/5311",
+      "access": "full text",
+      "checked": "Earliest pottery associations VIII–IX century; sequence begins no earlier than the 8th century with a timber house with horizontal timbers and built hearths."
+    },
+    "gelichi2015": {
+      "reference": "Gelichi 2015, Venice in the Early Middle Ages, text and fig. 3 caption",
+      "url": "https://web.archive.org/web/20231125222058id_/https://iris.unive.it/bitstream/10278/3674674/1/SAAME5_Intro-Gelichi-Color%20Plates.pdf",
+      "access": "full text; fig. 4 caption is an image and was not read",
+      "checked": "Vendramin: stable settlement of wooden houses dating to at least the 8th century; fig. 3 photograph from Fozzati (ed.) 2005, p. 62."
+    },
+    "fozzati2022": {
+      "reference": "Fozzati and Bortoletto 2022, pp. 115–116, n. 12",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
+      "access": "full text (publisher PDF)",
+      "checked": "p. 115: first Vendramin dwelling of perishable material dated VII–VIII century on a rise by a wider Grand Canal; n. 12 cites Martinelli and Pignatelli’s pile date; p. 116: western sector of San Pietro di Castello settled from the late 6th to the mid-7th century."
+    },
+    "forti": {
+      "reference": "Forti, thesis, pp. 88–89",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "full text (archived copy)",
+      "checked": "Dadà–Negrelli revision: Period 1 mid-5th to mid-6th century with a masonry pillar and timber structures; Period 2 late 6th to early 8th century; first large masonry building late 7th to early 8th century; dismantling and abandonment in the second half of the 8th century."
+    },
+    "saame4": {
+      "reference": "Will of Giustiniano Particiaco, SAAME Venezia 4, text and nn. 1, 12",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "edition read",
+      "checked": "[829] agosto 31, dating “assai incerta”; 14th-century copy; orders the basilica “infra teritorio Sancti Zacharie”; Equilo stone to Sant’Ilario, the rest and stone “de casa Theophilato de Torcello” to San Marco; first documentary mention of the basilica (n. 12); San Zaccaria’s lands and furnishings."
+    },
+    "saame5": {
+      "reference": "Will of Bishop Orso, SAAME Venezia 5, text and nn. 1–8",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "edition read",
+      "checked": "853 febbraio; mid-11th-century copy from a 10th–11th-century authentic copy; “a fundamenta edifficavi” for San Pietro; “vineas muris vallatas” with San Lorenzo; San Severo clause possibly interpolated; Pozza doubts full genuineness."
+    },
+    "pact": {
+      "reference": "Pactum Lotharii, Fontes Istrie medievalis 840_PL, preamble and apparatus",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "edition read",
+      "checked": "22 February 840 at Pavia; “Rivoalti, castri Olivoli” head the 18 communities; witnesses Liber Blancus (mid-14th century) and Codex Trevisaneus (late 15th–early 16th century)."
+    },
+    "lorenzoni": {
+      "reference": "Lorenzoni 1992, I principali monumenti architettonici, nn. 15–24, 36–46",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "Treccani text read",
+      "checked": "Probable castle before Agnello’s palace (n. 21); Split as a type reference (n. 20); NW tower at the treasury, SW tower at the Molo, eastern tower documented (n. 19); Galli’s two stone faces with stone and brick core (n. 16); Cattaneo, Forlati, Dorigo and Herzner readings (nn. 36–40) and Lorenzoni’s floor-level objection; San Zaccaria mosaic fragment below San Tarasio and a possible short wall (n. 24); Olivolo founded c. 822–823 and consecrated c. 831–832 after nine years (nn. 42–44)."
+    },
+    "galli": {
+      "reference": "Galli 1889, Una novità nella storia dell’arte, Nuova Antologia 107, pp. 324–325",
+      "url": "https://archive.org/details/nuovaantologia107romauoft",
+      "access": "archive.org OCR text read",
+      "checked": "A stone wall 1.50 m wide crossing the rooms, with two faces of dressed stone filled with stones and brick."
+    },
+    "muve": {
+      "reference": "MUVE, Doge’s Palace guide (2025, English), pp. 1, 7 and 16",
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+      "access": "publisher PDF read",
+      "checked": "p. 1: seat moved to Rivoalto in 810; no trace remains of the 9th-century building; “The Old Castle (10th–11th Century)” with stout walls and massive corner towers; p. 7: Great Council Hall 53 × 25 m; p. 16: armoury on the site of a corner tower of the earlier castle. The atlas source title and the ducal workpaper said pp. 3 and 24 and are corrected."
+    },
+    "translatio": {
+      "reference": "Translatio Marci, ch. XVI.4–5, Colombi’s edition via History Walks",
+      "url": "https://historywalksvenice.com/translation/translatio-marci-evangelistae-venetias-latin/",
+      "access": "Latin text read",
+      "checked": "“duxerunt ad ducis palatium, ubi dum per cenaculi scalam ascenderent”; bishop Ursus at the port of Olivolo."
+    },
+    "dilenardo": {
+      "reference": "Di Lenardo et al. 2025, Heritage 8, 75, §3.2.4 and figs. 2, 4–5",
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "access": "publisher PDF read",
+      "checked": "Simulation favours the first church over the present crypt with an atrium (fig. 2B); the redrawn Forlati elevation is “particularly implausible”; the will is attributed to Giovanni in the text."
+    },
+    "herzner": {
+      "reference": "Herzner 1985",
+      "url": "https://doi.org/10.7767/wjk-1985-0102",
+      "access": "not read: the publisher site blocks automated access behind a security check",
+      "checked": "DOI resolves. The Herzner reading was checked against Lorenzoni’s account (nn. 39–40) only, and its note says so."
+    },
+    "venturi": {
+      "reference": "Venturi 2018, San Zaccaria pavement, pp. 40–41",
+      "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
+      "access": "not retrieved (403; archived copy truncated)",
+      "checked": "The unverified wave-pattern attribution is removed from the San Zaccaria note, which now cites Lorenzoni and Barral only."
+    },
+    "barral": {
+      "reference": "Barral i Altet 1978, pp. 93–94",
+      "url": "https://doi.org/10.3406/bsnaf.1978.8449",
+      "access": "Persée text of pp. 93–94 read",
+      "checked": "An opus tessellatum and opus sectile pavement in the older building now the San Tarasio chapel, dated to the first half of the 12th century by comparison with San Donato at Murano (1141). Page 94 does not discuss the lower fragment Lorenzoni cites."
+    },
+    "gliozzo2025": {
+      "reference": "Gliozzo, Ferri and Braschi 2025, Archaeological and Anthropological Sciences 17, pp. 1, 3",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0",
+      "access": "article text read on the publisher page (CC BY 4.0) in a browser; the PDF and the Florence repository refused automated download",
+      "checked": "Period 1 waterfront structures, 4th to mid-6th century; Period 2 roads linking a building to the lagoon, end of the 6th to end of the 7th century; Period 3 replacement building on foundations of bricks, roof tiles and reused stone with clay floors and a likely timber superstructure, beginning of the 8th to beginning of the 9th century, abandoned before or around the building of the episcopal church."
+    },
+    "palaeochannels": {
+      "reference": "Madricardo and Donnici 2014",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "bibliographic record only, as the source note says",
+      "checked": "No dated local channel centreline."
+    },
+    "cassiodorus": {
+      "reference": "Cassiodorus, Variae XII.24, Fontes Istrie 537_CV3",
+      "url": "https://fontesistrie.eu/537_CV3",
+      "access": "link checked",
+      "checked": "Regional context only; the terrain notes say so."
+    }
+  },
+  "readings": [
+    {
+      "reading": "San Lorenzo first church, early 9th century",
+      "reports": [
+        "supplement",
+        "gfm2017"
+      ],
+      "verdict": "supported; date A"
+    },
+    {
+      "reading": "Reclaimed ground persists at the four c. 700 sites",
+      "reports": [
+        "meadows2012",
+        "gfm2017"
+      ],
+      "verdict": "supported as inference; date C"
+    },
+    {
+      "reading": "Ca’ Vendramin timber dwelling, ninth-century phase",
+      "reports": [
+        "gelichi2010",
+        "gfm2017",
+        "fozzati2022",
+        "gelichi2015"
+      ],
+      "verdict": "supported; date corrected to C"
+    },
+    {
+      "reading": "Olivolo cathedral by Orso",
+      "reports": [
+        "saame5",
+        "lorenzoni",
+        "gfm2017"
+      ],
+      "verdict": "supported; no excavated structure drawn (break in the excavated sequence, GFM p. 96)"
+    },
+    {
+      "reading": "Castrum, towers and hall",
+      "reports": [
+        "lorenzoni",
+        "galli",
+        "muve",
+        "translatio"
+      ],
+      "verdict": "supported as grade C footprints with schematic heights D; MUVE’s alternative stated"
+    },
+    {
+      "reading": "Four first-church plans",
+      "reports": [
+        "lorenzoni",
+        "dilenardo",
+        "herzner"
+      ],
+      "verdict": "Cattaneo, Forlati and Dorigo supported by Lorenzoni and Di Lenardo et al.; Herzner checked against Lorenzoni’s account only, as its note states"
+    },
+    {
+      "reading": "Martinelli 2003 basilica timbers and date A",
+      "reports": [
+        "supplement"
+      ],
+      "verdict": "structural timbers, but none assigned to the first church; date stays C"
+    },
+    {
+      "reading": "San Zaccaria early fabric",
+      "reports": [
+        "lorenzoni",
+        "barral",
+        "venturi"
+      ],
+      "verdict": "Lorenzoni and Barral supported; Venturi not read and its attribution removed from the note"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas archaeology review · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "The excavation and documentary readings were checked against their reports. Herzner’s plan was checked against Lorenzoni’s account only, because the original could not be reached. San Lorenzo’s church keeps date A from its structural timbers. Ca’ Vendramin’s ninth-century dwelling is dated by pottery, so its date is now C. The castrum and towers follow Lorenzoni and Galli, and the note states MUVE’s later date for its Old Castle. Martinelli’s radiocarbon-dated basilica timbers do not give the first church date A, because the model assigns none of them to it.",
+      "it": "Le letture archeologiche e documentarie sono state verificate sulle relative pubblicazioni. La pianta di Herzner è stata verificata solo sul resoconto di Lorenzoni, perché non è stato possibile consultare l’originale. La chiesa di San Lorenzo mantiene la data A grazie ai suoi legni strutturali. L’abitazione del IX secolo di Ca’ Vendramin è datata dalla ceramica, per cui la sua data è ora C. Il castrum e le torri seguono Lorenzoni e Galli e la nota riporta la datazione più tarda del Castello Vecchio secondo la guida MUVE. I legni della basilica datati al radiocarbonio da Martinelli non assegnano la data A alla prima chiesa, perché il modello non ne attribuisce alcuno a essa."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-archaeology.json"
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c540-artist.json",
+  "note": {
+    "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+    "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "34a75619dbb92afd6ac72890c0684f9dc03d442bafd72cf66f3dc63712e197d0",
+    "src/early-landscape.js": "f33e04127d8f4f6a6290286c38abe736b615daab4e907a9f326a4fac574c60cc",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
+    "src/early-editions.js": "677e047a6965cf9db55fd09343e3b0e5790ff93b5afad54a15fbee11a1a37567",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "checks": {
+    "sites": 0,
+    "terrainCells": 14,
+    "scenarioChecks": 42,
+    "scenarioChecksPassed": 42,
+    "sensitiveCells": 12,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -2,
+      "working": -1.7,
+      "high": -1.1
+    }
+  },
+  "features": [
+    {
+      "id": "c540-dorsoduro-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-olivolo-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999",
+        "landscape/fortiOlivolo540",
+        "landscape/gliozzoOlivolo"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-olivolo-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-3",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-4",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-5",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-flats-6",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus540"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-north-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-north-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-south-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c540-rivoalto-south-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    }
+  ],
+  "visual": {
+    "method": "Release builds of origin/main 413c3b9c and of this branch, served locally and captured in Chrome 158.0.8127.37 at 1280 × 800 with the fixed Rivoalto overview and boundary cameras and the ducal camera. Canvas images were compared byte for byte.",
+    "cameras": {
+      "overview": {
+        "center": [
+          12.3433,
+          45.4348
+        ],
+        "zoom": 14.5,
+        "pitch": 29,
+        "bearing": 0
+      },
+      "boundary": {
+        "center": [
+          12.33594,
+          45.43805
+        ],
+        "zoom": 16.4,
+        "pitch": 35,
+        "bearing": 42
+      },
+      "ducal": {
+        "center": [
+          12.3402,
+          45.43367
+        ],
+        "zoom": 16.8,
+        "pitch": 45,
+        "bearing": 345
+      }
+    },
+    "changed": [
+      "The c. 540 Piazza story text (reader panel only)."
+    ],
+    "unchanged": "All c. 540 canvas views, including the roof review view, are byte-identical before and after.",
+    "pageErrors": 0,
+    "e2e": "e2e/early-editions.spec.js, e2e/early-comparison-reader.spec.js and e2e/scene-interaction.spec.js passed in Chrome"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+      "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-artist.json"
+  }
+}

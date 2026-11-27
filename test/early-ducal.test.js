@@ -124,12 +124,13 @@ test('the c. 840 church cards show inferred grades and cite the project and cons
   for (const reading of readings) {
     for (const locale of ['en', 'it']) {
       const card = earlyFeatureCard('ducal-first-' + reading, 'c840', reading, locale)
-      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 5, reading + '/' + locale)
-      assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 1, reading + '/' + locale)
+      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 4, reading + '/' + locale)
+      assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 2, reading + '/' + locale)
       assert.ok(card.includes(sources.lorenzoni.url))
       assert.ok(card.includes(sources['will-829'].url))
       assert.ok(card.includes(sources['will-829'].note[locale]))
       assert.ok(card.includes(sources['procuratoria-chronology'].url))
+      assert.ok(card.includes(sources['basilica-timbers'].note[locale]))
     }
   }
 })
@@ -267,4 +268,14 @@ test('the Contarini roofs rise and the horses and Gothic basin works appear only
     assert.ok(first.equals(second), id)
   }
   assert.ok(new Box3().setFromObject(high.get('ducal-campanile')).max.z > 80)
+})
+
+test('c. 840 ducal heights are graded D because every displayed height is schematic', () => {
+  const records = features.map(({ properties }) => properties).filter(({ eras }) => eras.includes('c840'))
+  assert.equal(records.length, 8)
+  for (const { id, grades, note } of records) {
+    assert.equal(grades.height, 'D', id)
+    assert.notEqual(grades.footprint, 'D', id)
+    assert.match(note.en, /schematic|illustrative|inferred/, id)
+  }
 })

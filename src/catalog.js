@@ -19,8 +19,8 @@ const tidalRialto = anchor('Rialto tidal flats', 'Piane di marea di Rialto', 'lo
 const rivoalto = anchor('Rivoalto banks', 'Rive di Rivoalto', 'locator')
 const futurePiazza = anchor('Future site of Piazza San Marco', 'Sito della futura Piazza San Marco', 'future-site', {
   text: {
-    en: 'The marker locates the area of the later square on the lagoon shore. The local shoreline is approximate.',
-    it: 'Il punto indica l’area della futura piazza sulla riva lagunare. La linea di riva è approssimativa.',
+    en: 'The marker locates the future square as an orientation point. The shoreline here around 540 is unknown.',
+    it: 'Il punto indica la posizione della futura piazza come riferimento. La linea di riva in questo punto intorno al 540 è ignota.',
   },
 })
 const medievalBridge = {

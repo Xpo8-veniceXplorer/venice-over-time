@@ -28,3 +28,15 @@ test('district decisions show their status, attribution and record in both langu
     assert.doesNotMatch(markup, /data-review-stage="specialist"/)
   }
 })
+
+test('an early area–edition before 900 needs a passed archaeology stage to count as reviewed', () => {
+  const passed = reviewer => ({ reviewer, date: '2026-11-27', status: 'passed', record: '/reviews/district-audits/test.json' })
+  const stages = {
+    research: passed('Research'), artist: passed('Artist'), editor: passed('Editor'), independent: passed('Independent'),
+  }
+  assert.equal(areaReview('rivoalto', 'c700', stages, true).status, 'open')
+  assert.equal(areaReview('rivoalto', 'c700', { ...stages, archaeology: { ...passed('Archaeology'), status: 'corrections-required' } }, true).status, 'open')
+  assert.equal(areaReview('rivoalto', 'c700', { ...stages, archaeology: passed('Archaeology') }, true).status, 'reviewed')
+  assert.equal(areaReview('san-marco', 'c1200', stages, true).status, 'reviewed')
+  assert.equal(areaReview('san-polo', '1846', stages).status, 'reviewed')
+})
