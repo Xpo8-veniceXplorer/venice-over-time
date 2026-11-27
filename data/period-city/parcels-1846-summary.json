@@ -36,12 +36,12 @@
     "typology": 12223
   },
   "byPersistence": {
-    "gone": 1136,
-    "modified": 14034,
-    "persisted": 780
+    "gone": 1137,
+    "modified": 14031,
+    "persisted": 782
   },
   "features": 15950,
-  "gzipBytes": 1036382,
+  "gzipBytes": 1036753,
   "heightMeters": {
     "max": 25.69,
     "median": 9.3,
@@ -150,73 +150,73 @@
     },
     "openstreetmap": {
       "bestMutualOverlap": {
-        "(0,0.15)": 11203,
-        "[0.15,0.5)": 2984,
-        "[0.5,0.8)": 890,
-        "[0.8,0.85)": 65,
-        "[0.85,0.95)": 50,
+        "(0,0.15)": 11135,
+        "[0.15,0.5)": 3044,
+        "[0.5,0.8)": 900,
+        "[0.8,0.85)": 64,
+        "[0.85,0.95)": 48,
         "[0.95,1]": 0,
-        "zero": 758
+        "zero": 759
       },
       "byArea": {
         "cannaregio": {
-          "footprints": 2137,
-          "matched": 1759,
-          "new": 378,
+          "footprints": 1909,
+          "matched": 1570,
+          "new": 339,
           "outside1808Coverage": 0
         },
         "castello": {
-          "footprints": 1490,
-          "matched": 1065,
-          "new": 425,
+          "footprints": 1358,
+          "matched": 958,
+          "new": 400,
           "outside1808Coverage": 0
         },
         "dorsoduro": {
-          "footprints": 825,
-          "matched": 677,
-          "new": 148,
+          "footprints": 753,
+          "matched": 612,
+          "new": 141,
           "outside1808Coverage": 0
         },
         "giudecca": {
-          "footprints": 521,
+          "footprints": 511,
           "matched": 0,
           "new": 0,
-          "outside1808Coverage": 521
+          "outside1808Coverage": 511
         },
         "san-marco": {
-          "footprints": 1179,
-          "matched": 926,
-          "new": 253,
+          "footprints": 1049,
+          "matched": 851,
+          "new": 198,
           "outside1808Coverage": 0
         },
         "san-polo": {
-          "footprints": 379,
-          "matched": 340,
+          "footprints": 363,
+          "matched": 324,
           "new": 39,
           "outside1808Coverage": 0
         },
         "santa-croce": {
-          "footprints": 891,
-          "matched": 698,
-          "new": 190,
+          "footprints": 797,
+          "matched": 610,
+          "new": 184,
           "outside1808Coverage": 3
         }
       },
       "historicalByPersistence": {
-        "gone": 1272,
-        "modified": 13967,
-        "persisted": 711
+        "gone": 1274,
+        "modified": 13963,
+        "persisted": 713
       },
       "historicalCoverage": {
-        "(0,0.15)": 514,
-        "[0.15,0.5)": 1612,
-        "[0.5,0.8)": 4897,
-        "[0.8,0.85)": 1409,
-        "[0.85,0.95)": 2813,
-        "[0.95,1]": 3947,
-        "zero": 758
+        "(0,0.15)": 515,
+        "[0.15,0.5)": 1616,
+        "[0.5,0.8)": 4905,
+        "[0.8,0.85)": 1408,
+        "[0.85,0.95)": 2805,
+        "[0.95,1]": 3942,
+        "zero": 759
       },
-      "historicalWithDirectMatch": 50
+      "historicalWithDirectMatch": 48
     }
   },
   "neighborHeightAnchors": 309

@@ -5,12 +5,14 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from shapely import STRtree
-from shapely.geometry import box, shape
+from shapely.geometry import box, mapping, shape
 
 from scripts.period_city.parcels_1846 import (
-    frontage, inferred_storeys, modern_summary, overlap_join, parcel_ids, persistence, read_epfl, records,
+    frontage, inferred_storeys, modern_summary, osm_footprints, overlap_join, parcel_ids, persistence,
+    project, read_epfl, records, tile_core,
 )
 
 
@@ -49,6 +51,24 @@ class PeriodCityParcelsTest(unittest.TestCase):
         self.assertEqual(summary['byArea']['castello'],
                          dict(footprints=3, matched=1, new=1, outside1808Coverage=1))
         self.assertEqual(summary['byArea']['giudecca']['outside1808Coverage'], 1)
+
+    def test_osm_union_excludes_buffers_and_raised_building_parts(self):
+        x, y, zoom = 8752, 5865, 14
+        _, bottom, seam, _ = tile_core(x, y, zoom).bounds
+        footprint = box(seam - .001, bottom + .002, seam + .001, bottom + .004)
+
+        def fragment(identifier, col, geometry, min_height=0):
+            return dict(id=identifier, tile=[col, y, zoom], geometry=mapping(geometry), minHeight=min_height)
+
+        extract = dict(building=[
+            fragment('building', x, footprint),
+            fragment('building', x + 1, footprint),
+            fragment('buffer-copy', x + 1, box(seam - .001, bottom + .002, seam, bottom + .004)),
+            fragment('raised-part', x, box(seam - .001, bottom + .004, seam, bottom + .005), 3),
+        ])
+        with patch('scripts.period_city.parcels_1846.check_output', return_value=json.dumps(extract)):
+            [result] = osm_footprints(project(footprint.buffer(.001)))
+        self.assertAlmostEqual(result.area / project(footprint).area, 1, places=5)
 
     def test_frontage_takes_priority_over_the_longer_side_wall(self):
         geometry = box(0, 0, 10, 20)

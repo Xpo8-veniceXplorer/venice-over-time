@@ -77,6 +77,12 @@ test('the 1846 parcel export is traceable and reconciles to its summary', () => 
   assert.equal(byArea.giudecca, 0)
   assert.equal(summary.features, features.length)
   assert.equal(summary.gzipBytes, compressed.length)
+  const changed = features.find(row => row.properties.id === 'epfl1808-5162').properties
+  assert.equal(changed.grades.footprint, 'C')
+  assert.ok(changed.sources.footprint.includes('ASVE_MA_003280'))
+  assert.ok(changed.sources.date.includes('ASVE_MA_003280'))
+  assert.match(changed.note.en, /parcel subdivision/)
+  assert.match(changed.note.it, /suddivisione catastale/)
   assert.deepEqual(summary.byArea, byArea)
   assert.deepEqual(summary.byPersistence, byPersistence)
   assert.deepEqual(summary.byHeightSource, byHeightSource)

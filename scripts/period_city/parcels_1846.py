@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import gzip
 from hashlib import sha256
 import json
-from math import atan2, degrees
+from math import atan, atan2, degrees, pi, sinh
 from pathlib import Path
 from statistics import median
 from subprocess import check_output
@@ -15,7 +15,7 @@ from urllib.request import urlopen
 
 from pyproj import Transformer
 from shapely import STRtree, clip_by_rect, make_valid, orient_polygons, prepare, set_precision, transform, union_all
-from shapely.geometry import LineString, mapping, shape
+from shapely.geometry import LineString, box, mapping, shape
 
 from ..ctrn_survey import SOURCE_ID as CTRN
 from ..ctrn_survey import survey_records
@@ -109,15 +109,30 @@ def area_owner(geometry, areas, *, nearest=False):
     return None
 
 
+def tile_core(x, y, zoom):
+    size = 2 ** zoom
+
+    def latitude(row):
+        return degrees(atan(sinh(pi * (1 - 2 * row / size))))
+
+    return box(x / size * 360 - 180, latitude(y + 1), (x + 1) / size * 360 - 180, latitude(y))
+
+
 def osm_footprints(scope):
-    extract = json.loads(check_output(['node', 'scripts/city-extract.mjs'], cwd=ROOT))
-    # Tile buffers repeat clipped geometry, and one tile ID can contain disconnected walls.
+    extract = json.loads(check_output(['node', 'scripts/city-extract.mjs', '--with-tile-metadata'], cwd=ROOT))
+    geographic_scope = transform(scope, TO_GEOGRAPHIC, interleaved=False)
+    prepare(geographic_scope)
     groups = defaultdict(list)
     for item in extract['building']:
-        for part in polygon_parts(project(polygonal(shape(item['geometry'])))):
-            if part.intersects(scope):
+        if float(item.get('minHeight') or 0) > 0:
+            continue
+        core = tile_core(*item['tile'])
+        # Adjacent tile buffers can contain the same building with different feature IDs.
+        footprint = polygonal(shape(item['geometry'])).intersection(core)
+        for part in polygon_parts(footprint):
+            if geographic_scope.intersects(part):
                 groups[item['id']].append(part)
-    return [part for parts in groups.values() for part in polygon_parts(union_all(parts))]
+    return [project(part) for parts in groups.values() for part in polygon_parts(union_all(parts))]
 
 
 def local_cover(geometry, tree):
@@ -181,17 +196,24 @@ def persistence(*matches):
 
 
 def austrian_checks():
-    sources, matches = {}, {}
+    sources, checks = {}, {}
     for path in sorted((DATA / 'parcel-reconciliation').glob('*.json')):
         packet = json.loads(path.read_text())
         for row in packet['observations']:
-            if row['status'] != 'match':
+            status = row['status']
+            if status not in ('match', 'changed'):
                 continue
             sheet = packet['sheets'][row['sheet']]
             source_id = sheet['archiveId']
             sources[source_id] = dict(title=sheet['title'], url=sheet['record'])
-            matches[row['id']] = (source_id, row['note'])
-    return sources, matches
+            if status == 'match':
+                note = row['note']
+            else:
+                lots = ', '.join(row['austrian'])
+                note = dict(en=f'{row["observation"]} Austrian lots {lots}.',
+                            it=f'{row["observationIt"]} Mappali austriaci {lots}.')
+            checks[row['id']] = (source_id, status, note)
+    return sources, checks
 
 
 def frontage(geometry, public_space):
@@ -271,9 +293,11 @@ def feature(identifier, geometry, props, area, state, evidence, neighbors, heigh
                    appearance=[EPFL, *TYPOLOGY], date=[EPFL])
     notes = height_notes(evidence, samples, storeys)
     if check:
-        archive_id, observation = check
-        grades.update(footprint='A', position='B')
-        for attribute in ('position', 'footprint', 'date'):
+        archive_id, status, observation = check
+        if status == 'match':
+            grades.update(footprint='A', position='B')
+            sources['position'].append(archive_id)
+        for attribute in ('footprint', 'date'):
             sources[attribute].append(archive_id)
         for lang in notes:
             notes[lang] += f' {observation[lang]}'
