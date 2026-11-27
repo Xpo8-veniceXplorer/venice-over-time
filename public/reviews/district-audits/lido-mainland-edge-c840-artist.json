@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "note": {
-    "en": "All 22 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels. The Malamocco and Fusina pins and the Sant’Ilario edge label carry sources and position grades; the Fusina pin opens from the Places list because the scene ends just west of it.",
-    "it": "Tutte le 22 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua. I segnaposto di Malamocco e Fusina e l’etichetta marginale di Sant’Ilario hanno fonti e gradi di posizione; il segnaposto di Fusina si apre dall’elenco dei luoghi perché la scena termina poco a ovest."
+    "en": "All 22 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels. The Malamocco and Fusina pins and the Sant’Ilario edge label carry sources and position grades; the Fusina card opens from the Places list.",
+    "it": "Tutte le 22 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua. I segnaposto di Malamocco e Fusina e l’etichetta marginale di Sant’Ilario hanno fonti e gradi di posizione; la scheda di Fusina si apre dall’elenco dei luoghi."
   },
   "scope": "Artist check of every terrain cell and place in the area, and a visitor check from the fixed cameras.",
   "checks": {
@@ -131,19 +131,19 @@
       "id": "adriatic-class",
       "finding": "The evidence card called the open Adriatic a channel.",
       "status": "fixed",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "terrain-roof",
       "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
       "status": "fixed: roof marked not applicable (N) on every cell",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "san-nicolo-label",
       "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
       "status": "fixed",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "saved-views",
@@ -154,24 +154,30 @@
       "id": "row-limits",
       "finding": "The limits only asked to confirm river mouths and inlets and did not describe the scene or its water-sensitive area.",
       "status": "fixed: count and area stated in both languages, with the no-picture line",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "fusina-pin-text",
       "finding": "The Fusina pin called the site a landing, which its source does not say.",
       "status": "fixed: credits the radiocarbon-dated timber structure to Calaon, dates only the Brenta diversion to after 1400, and links the AIASub summary and the park list",
-      "commit": "2c82513d, 9f9c9001"
+      "commit": "d9b555cf, 07895272"
+    },
+    {
+      "id": "fusina-static-index",
+      "finding": "The static landmark index named the other Fusina readings but linked only Calaon.",
+      "status": "fixed: both readings are linked",
+      "commit": "8a174b41"
     },
     {
       "id": "fusina-evidence-date",
       "finding": "The card labelled the eighth-century structure as an 840 dated observation.",
       "status": "fixed: the evidence date reads Eighth century / VIII secolo, as the nearest dated observation",
-      "commit": "8c928f60"
+      "commit": "69baac93"
     },
     {
       "id": "fusina-pin-visibility",
-      "finding": "Fusina lies 1.7 km inside the western scene bound. From the fixed overview its pin sits behind the open Places panel, and the boundary frame (zoom 13.75) ends just east of it. The map clamps any camera that would centre it in the clear area.",
-      "status": "accepted limit: the pin and its record open from the Places list"
+      "finding": "The Fusina pin lies inside the modelled c840-landward-marsh-1 cell, about 1.3 km inside the western scene bound. From the fixed overview it sits behind the open Places panel, and the saved boundary frame (zoom 13.75) ends just east of it. The map clamps any camera that would centre it in the clear area.",
+      "status": "accepted limit: the Fusina card opens from the Places list (checked in English and Italian)"
     }
   ],
   "previousReviews": [

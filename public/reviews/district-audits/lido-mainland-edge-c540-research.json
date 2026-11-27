@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "note": {
     "en": "The register for c. 540 was rechecked against the published reports. They support schematic terrain in which the landward margin was invaded by the lagoon after the late Roman transgression. No dwelling is attested in this area around 540. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
     "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. Le fonti sostengono un terreno schematico in cui il margine di terraferma fu invaso dalla laguna dopo la trasgressione tardoromana. In quest’area non sono attestate abitazioni intorno al 540. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
@@ -156,7 +156,18 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "−1.67 m at AD 540 from the same interpolation; the working value −1.7 m matches it. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "workingLevel": "The working value −1.7 m is consistent with an editorial linear interpolation between Ammerman et al.’s estimates (2017, p. 1625), taking AD 150 at −2.0 m and AD 750 at −1.5 m, the midpoint of their eighth-century range of −1.6 to −1.4 m, which gives −1.675 m at AD 540. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "interpolation": {
+        "source": "landscape/central2017",
+        "from": {
+          "year": 150,
+          "levelM": -2
+        },
+        "to": {
+          "year": 750,
+          "levelM": -1.5
+        }
+      },
       "bounds": "No published index-point set or uncertainty band supports the low (−2 m) and high (−1.1 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [

@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "note": {
     "en": "The register for the 421 Lido and mainland edge was rechecked against the published geological, river and archaeological reports. They support a schematic barrier, lagoon, tidal flats and mainland margin. No dated site, settlement or route is shown for this edition. The Fusina structure dates to the eighth century; the Sant’Ilario chapel is first recorded in 819 and Metamauco is named in the 840 pact, and their earlier history is unresolved. The fifth-century shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
     "it": "Il registro delle fonti per il Lido e il margine di terraferma nel 421 è stato riverificato sui rapporti geologici, fluviali e archeologici pubblicati. Le fonti sostengono una rappresentazione schematica del cordone litoraneo, della laguna, delle piane di marea e del margine di terraferma. Per questa edizione non sono raffigurati siti, insediamenti o percorsi datati. La struttura di Fusina risale all’VIII secolo; la cappella di Sant’Ilario è attestata per la prima volta nell’819 e Metamauco è nominata nel patto dell’840, mentre la loro storia precedente resta incerta. Restano incerte la linea di riva del V secolo, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
@@ -154,7 +154,18 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "−1.77 m at AD 421 from a linear interpolation of Ammerman et al. 2017, p. 1625 (about −2 m in the second century, −1.6 to −1.4 m by the eighth); the working value −1.8 m matches it. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "workingLevel": "The working value −1.8 m is consistent with an editorial linear interpolation between Ammerman et al.’s estimates (2017, p. 1625), taking AD 150 at −2.0 m and AD 750 at −1.5 m, the midpoint of their eighth-century range of −1.6 to −1.4 m, which gives −1.774 m at AD 421. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "interpolation": {
+        "source": "landscape/central2017",
+        "from": {
+          "year": 150,
+          "levelM": -2
+        },
+        "to": {
+          "year": 750,
+          "levelM": -1.5
+        }
+      },
       "bounds": "No published index-point set or uncertainty band supports the low (−2.2 m) and high (−1.3 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [

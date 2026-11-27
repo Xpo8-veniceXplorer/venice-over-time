@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "note": {
     "en": "Every one of the 22 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Nine cells covering about 101.9 km² change class between the low and high water scenarios. The Malamocco, Fusina and Sant’Ilario places match their sources after the Fusina text was corrected.",
     "it": "Tutti i 22 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Nove unità, per circa 101,9 km², cambiano classe tra lo scenario basso e quello alto. I luoghi di Malamocco, Fusina e Sant’Ilario corrispondono alle fonti dopo la correzione del testo su Fusina."
@@ -1523,37 +1523,43 @@
       "id": "adriatic-class",
       "finding": "The evidence card called the open Adriatic a channel.",
       "fix": "fixed",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "terrain-roof",
       "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
       "fix": "fixed: roof marked not applicable (N) on every cell",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "san-nicolo-label",
       "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
       "fix": "fixed",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "row-limits",
       "finding": "The limits only asked to confirm river mouths and inlets and did not describe the scene or its water-sensitive area.",
       "fix": "fixed: count and area stated in both languages, with the no-picture line",
-      "commit": "4c410caa"
+      "commit": "ba450703"
     },
     {
       "id": "fusina-pin-text",
       "finding": "The Fusina pin called the site a landing, which its source does not say.",
       "fix": "fixed: credits the radiocarbon-dated timber structure to Calaon, dates only the Brenta diversion to after 1400, and links the AIASub summary and the park list",
-      "commit": "2c82513d, 9f9c9001"
+      "commit": "d9b555cf, 07895272"
+    },
+    {
+      "id": "fusina-static-index",
+      "finding": "The static landmark index named the other Fusina readings but linked only Calaon.",
+      "fix": "fixed: both readings are linked",
+      "commit": "8a174b41"
     },
     {
       "id": "fusina-evidence-date",
       "finding": "The card labelled the eighth-century structure as an 840 dated observation.",
       "fix": "fixed: the evidence date reads Eighth century / VIII secolo, as the nearest dated observation",
-      "commit": "8c928f60"
+      "commit": "69baac93"
     }
   ],
   "sources": {

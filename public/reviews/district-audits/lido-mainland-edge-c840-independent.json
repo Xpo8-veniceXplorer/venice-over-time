@@ -1,0 +1,93 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c840",
+  "key": "lido-mainland-edge/c840",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-27",
+  "reviewedRevision": "bd6396288eb3853be4c1150986b6ec1d64459d4e",
+  "note": {
+    "en": "The c. 840 reader distinguishes the evidence for Fusina, Sant’Ilario and Metamauco, and all three water levels still need to be derived from measured index points.",
+    "it": "La scheda dell’840 circa distingue le testimonianze su Fusina, Sant’Ilario e Metamauco, e tutti e tre i livelli dell’acqua restano da ricavare da punti indice misurati."
+  },
+  "scope": "Independent area–edition review from the fixed cameras with the reader and the research, artist, editor and archaeology records. The reviewer did not produce the batch.",
+  "reasons": "The reader treats Fusina as an approximate locality, Sant’Ilario as a chapel attested in 819, and Metamauco as unlocated. Calaon’s published account supports the attributed eighth-century reading, and the excavation report and laboratory table remain unavailable for direct verification. Before acceptance, correct the artist note and derive the water surfaces currently set to −1.6, −1.35 and −0.8 m, including the editorial working level.",
+  "lagoonWide": "All four editions need a lagoon-wide derivation of the low, working and high surfaces from measured index points on ZMPS, with documented indicative ranges and uncertainty. Recompute the area that changes class and update the reader and audits against those surfaces.",
+  "requiredBeforeAcceptance": [
+    {
+      "item": "Correct the artist note on the Fusina pin: it lies in c840-landward-marsh-1, and its card opens from Places.",
+      "addressedAfterReview": true,
+      "reReviewed": false
+    },
+    {
+      "item": "Derive the −1.6, −1.35 and −0.8 m water surfaces, including the editorial working level, from measured index points on ZMPS.",
+      "addressedAfterReview": false,
+      "reReviewed": false
+    }
+  ],
+  "checked": {
+    "cameras": [
+      "overview",
+      "boundary"
+    ],
+    "cameraSource": "scripts/review-cameras.mjs lagoonCameras['lido-mainland-edge'] with area=lido-mainland-edge",
+    "viewport": "1280 × 800, Chrome through Playwright",
+    "languages": [
+      "en",
+      "it"
+    ],
+    "waterLevels": [
+      "low",
+      "working",
+      "high"
+    ],
+    "alsoChecked": [
+      "date switching",
+      "adjacent Rivoalto and northern lagoon boundary links",
+      "the three c. 840 place cards",
+      "the static Fusina index entry"
+    ],
+    "terrainRecordsCompared": 89,
+    "sourcesOpened": [
+      "https://zenodo.org/records/14350090",
+      "https://nhess.copernicus.org/articles/21/2643/2021/",
+      "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+      "https://journals.openedition.org/geomorphologie/9815",
+      "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Adriatic/Adriatic-Fontana2017.pdf",
+      "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "https://www.archeosub.it/aiasub/anzio.htm",
+      "https://www.archeosub.it/articoli/laguna/lgnparco.htm",
+      "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "https://fontesistrie.eu/840_PL"
+    ],
+    "unavailable": [
+      "Ammerman et al. 1999 full text",
+      "McClennen and Housley 2006 full text",
+      "Fusina 1 excavation report and laboratory table"
+    ]
+  },
+  "reviewRounds": [
+    {
+      "round": 1,
+      "head": "2be971e909be6af356a595c996ed21a6540015ba",
+      "verdict": "CHANGES",
+      "row": "corrections-required"
+    },
+    {
+      "round": 2,
+      "head": "59a720ee52626326b98bc556db233dd8ee76af5b",
+      "verdict": "CHANGES",
+      "row": "corrections-required"
+    },
+    {
+      "round": 3,
+      "head": "bd6396288eb3853be4c1150986b6ec1d64459d4e",
+      "verdict": "CHANGES",
+      "row": "corrections-required"
+    }
+  ],
+  "addressedAfterReview": "Round-3 findings 1–5 were fixed in PR #222 after head bd639628 (commit “Address review: link the other Fusina readings in the static index” and the regenerated stage records). They have not been re-reviewed. The water-surface derivation remains open.",
+  "record": "/reviews/district-audits/lido-mainland-edge-c840-independent.json"
+}

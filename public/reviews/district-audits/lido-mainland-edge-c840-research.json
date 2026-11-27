@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "note": {
     "en": "The register for c. 840 was rechecked against the published reports. The event list holds the Sant’Ilario chapel granted in May 819, the eighth-century Fusina structure with its other published readings, and Metamauco, named in the 840 pact and still unlocated. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
     "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. L’elenco degli eventi comprende la cappella di Sant’Ilario concessa nel maggio 819, la struttura di Fusina dell’VIII secolo con le altre letture pubblicate e Metamauco, nominata nel patto dell’840 e ancora da localizzare. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
@@ -215,7 +215,18 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "The working value −1.35 m lies above the published eighth-century range of −1.6 to −1.4 m. It is an editorial interpolation toward later editions, with no published value for c. 840. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "workingLevel": "The working value −1.35 m lies above Ammerman et al.’s eighth-century range of −1.6 to −1.4 m (2017, p. 1625). It is an editorial interpolation toward later editions, with no published value for c. 840. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "interpolation": {
+        "source": "landscape/central2017",
+        "from": {
+          "year": 150,
+          "levelM": -2
+        },
+        "to": {
+          "year": 750,
+          "levelM": -1.5
+        }
+      },
       "bounds": "No published index-point set or uncertainty band supports the low (−1.6 m) and high (−0.8 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [

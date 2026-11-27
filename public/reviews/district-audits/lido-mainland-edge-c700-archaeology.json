@@ -6,14 +6,14 @@
   "status": "corrections-required",
   "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "blocking": {
     "en": "The low and high water surfaces are editorial scenario choices without a derivation from measured index points with indicative ranges, which the accuracy standard requires. The same gap applies to every early edition, so it needs a lagoon-wide derivation.",
     "it": "Le superfici dell’acqua bassa e alta sono scelte editoriali di scenario, non derivate da punti indice misurati con i relativi intervalli indicativi, come richiede lo standard di accuratezza. La stessa lacuna riguarda tutte le edizioni antiche e richiede una derivazione per l’intera laguna."
   },
   "note": {
-    "en": "No dated site is shown for this edition; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and their proposed seventh-century emergence is published in the reader as an alternative reading. Corrections are still required: the working level matches Ammerman et al.’s published values, but the low and high water bounds have no derivation from measured index points.",
-    "it": "Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo da loro proposta è pubblicata nella scheda come lettura alternativa. Restano necessarie correzioni: il livello di riferimento corrisponde ai valori pubblicati da Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+    "en": "No dated site is shown for this edition; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and Favero and Serandrei Barbero’s proposed seventh-century emergence is published in the reader as an alternative reading. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+    "it": "Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo proposta da Favero e Serandrei Barbero è pubblicata nella scheda come lettura alternativa. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
   },
   "scope": "Each archaeological and geomorphological reading shown for the area–edition, checked against its published report.",
   "readings": [
@@ -98,7 +98,7 @@
       },
       "record": "§2.1",
       "verdict": "open: bounds not derived from measured index points",
-      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is checked against Ammerman et al. 2017, p. 1625 (research record, water.verification.workingLevel). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is compared with an editorial interpolation between Ammerman et al. 2017, p. 1625 estimates (research record, water.verification). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
     },
     {
       "id": "lido-settlement",

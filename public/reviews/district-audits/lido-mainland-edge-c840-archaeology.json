@@ -6,7 +6,7 @@
   "status": "corrections-required",
   "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "reviewedRevision": "8a174b41d47f587234260b782669892562ac40c0",
   "blocking": {
     "en": "The low and high water surfaces are editorial scenario choices without a derivation from measured index points with indicative ranges, which the accuracy standard requires. The same gap applies to every early edition, so it needs a lagoon-wide derivation.",
     "it": "Le superfici dell’acqua bassa e alta sono scelte editoriali di scenario, non derivate da punti indice misurati con i relativi intervalli indicativi, come richiede lo standard di accuratezza. La stessa lacuna riguarda tutte le edizioni antiche e richiede una derivazione per l’intera laguna."
@@ -97,7 +97,7 @@
       },
       "record": "§2.1",
       "verdict": "open: bounds not derived from measured index points",
-      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is checked against Ammerman et al. 2017, p. 1625 (research record, water.verification.workingLevel). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is compared with an editorial interpolation between Ammerman et al. 2017, p. 1625 estimates (research record, water.verification). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
     },
     {
       "id": "lido-settlement",
