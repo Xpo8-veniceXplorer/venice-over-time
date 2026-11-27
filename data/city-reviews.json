@@ -144,43 +144,53 @@
   "lido-mainland-edge/421": {
     "research": {
       "status": "passed",
-      "reviewer": "Atlas research review R421",
-      "date": "2026-11-23",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
       "note": {
-        "en": "The geological, archaeological and river records support a schematic barrier, tidal flats and mainland margin for the 421 edition. The three sea-level scenarios illustrate how the modeled terrain changes class. The fifth-century shore, inlet positions and local levels remain unresolved. The scene shows no settlement or route attributed to 421 in this area.",
-        "it": "Le fonti geologiche, archeologiche e fluviali sostengono una rappresentazione schematica del cordone litoraneo, delle velme e del margine di terraferma nell’edizione del 421. I tre scenari del livello del mare illustrano come cambia la classificazione del terreno nel modello. Restano incerti la linea di riva del V secolo, la posizione delle bocche lagunari e le quote locali. La scena non mostra insediamenti o percorsi attribuiti al 421 in quest’area."
+        "en": "The register for the 421 Lido and mainland edge was rechecked against the published geological, river and archaeological reports. They support a schematic barrier, lagoon, tidal flats and mainland margin. No dated site, settlement or route is shown for this edition. The Fusina structure dates to the eighth century; the Sant’Ilario chapel is first recorded in 819 and Metamauco is named in the 840 pact, and their earlier history is unresolved. The fifth-century shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per il Lido e il margine di terraferma nel 421 è stato riverificato sui rapporti geologici, fluviali e archeologici pubblicati. Le fonti sostengono una rappresentazione schematica del cordone litoraneo, della laguna, delle piane di marea e del margine di terraferma. Per questa edizione non sono raffigurati siti, insediamenti o percorsi datati. La struttura di Fusina risale all’VIII secolo; la cappella di Sant’Ilario è attestata per la prima volta nell’819 e Metamauco è nominata nel patto dell’840, mentre la loro storia precedente resta incerta. Restano incerte la linea di riva del V secolo, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-research.json"
     },
     "artist": {
-      "status": "corrections-required",
-      "reviewer": "Codex, artist metadata QA",
-      "date": "2026-11-23",
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All 21 terrain cells have recorded evidence grades and source links. The shore and inlet positions are schematic. The evidence card calls the open Adriatic a channel, and the saved edge views open the San Marco reader. The model shows no dated settlement or route at this edge.",
-        "it": "Tutte le 21 unità di terreno hanno gradi di evidenza e collegamenti alle fonti. La linea di riva e le posizioni delle bocche lagunari sono schematiche. La scheda indica come canale il mare aperto dell’Adriatico e le inquadrature salvate del margine aprono la scheda di San Marco. Il modello non rappresenta insediamenti o percorsi datati in quest’area."
+        "en": "All 21 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+        "it": "Tutte le 21 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-artist.json"
     },
     "editor": {
-      "status": "corrections-required",
-      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
       "note": {
-        "en": "The Lido barrier, lagoon openings and mainland wetlands are schematic. The fifth-century shoreline and inlet positions remain uncertain. About 103.3 km² of terrain assigned to this area changes class between the model’s low and high mean sea-level scenarios. No settlements or routes are shown here for 421.",
-        "it": "Il cordone litoraneo del Lido, le bocche lagunari e le zone umide di terraferma sono schematici. La linea di riva e l’ubicazione delle bocche nel V secolo restano incerte. Tra lo scenario basso e quello alto del livello medio del mare, circa 103,3 km² di superficie modellata assegnata a quest’area cambiano classe. In quest’area non sono raffigurati insediamenti o percorsi per il 421."
+        "en": "Every one of the 21 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Nine cells covering about 103.3 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+        "it": "Tutti i 21 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Nove unità, per circa 103,3 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-421-editor.json"
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review bde08dea",
-      "date": "2026-11-23",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "Keep the 421 Lido and mainland edge as a schematic research preview. All 21 terrain polygons pass geometry and scenario consistency checks. Nine change class across the provisional lagoon-wide mean-sea-level scenarios. The fifth-century shoreline, inlet locations and local elevations remain uncertain. The model displays no dated settlement or route here. Production approval remains open pending stronger local evidence and a fresh bilingual visitor check from the fixed cameras.",
-        "it": "Mantenere il Lido e il margine di terraferma del 421 come anteprima di ricerca schematica. Tutti i 21 poligoni del terreno superano le verifiche geometriche e di coerenza degli scenari. Nove cambiano classe tra gli scenari provvisori del livello medio del mare per l’intera laguna. La linea di riva del V secolo, l’ubicazione delle bocche lagunari e le quote locali restano incerte. In quest’area il modello non mostra insediamenti o percorsi attribuiti al 421. L’approvazione per la pubblicazione definitiva resta in sospeso in attesa di riscontri locali più solidi e di una nuova verifica della visita in entrambe le lingue dalle inquadrature fisse."
+        "en": "The 421 view shows schematic terrain, and the lagoon-wide water range still needs to be derived from measured index points.",
+        "it": "La veduta del 421 mostra un terreno schematico e l’intervallo dei livelli dell’acqua per l’intera laguna resta da ricavare da punti indice misurati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-421.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-421-independent.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "No dated site is shown for this edition. The readings for the barrier, the mainland margin and the Medoacus match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012). Calaon reports that excavation at present-day Malamocco reaches no further back than the twelfth century, which supports leaving the Lido without a site marker. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+        "it": "Per questa edizione non sono raffigurati siti datati. Le letture del cordone litoraneo, del margine di terraferma e del Medoacus concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012). Secondo Calaon gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo, per questo nell’edizione 421 non è raffigurato alcun sito datato sul Lido. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology.json"
     }
   },
   "northern-lagoon/421": {
@@ -292,49 +302,157 @@
   "lido-mainland-edge/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "The c. 540 view shows a schematic mainland margin whose water range still needs to be derived from measured index points.",
+        "it": "La veduta del 540 circa mostra un margine di terraferma schematico, per il quale l’intervallo dei livelli dell’acqua resta da ricavare da punti indice misurati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540-recheck.json",
-      "followUp": {
-        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
-        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
-      }
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The register for c. 540 was rechecked against the published reports. They support schematic terrain in which the landward margin was invaded by the lagoon after the late Roman transgression. No dwelling is attested in this area around 540. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. Le fonti sostengono un terreno schematico in cui il margine di terraferma fu invaso dalla laguna dopo la trasgressione tardoromana. In quest’area non sono attestate abitazioni intorno al 540. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 23 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+        "it": "Tutte le 23 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102.0 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+        "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102,0 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "No dated site is shown for this edition. The landward margin follows the late Roman transgression reported by Favero and Serandrei Barbero (1983), and the western flats follow Bondesan and Furlanetto (2012). Excavation at present-day Malamocco reaches no further back than the twelfth century. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+        "it": "Per questa edizione non sono raffigurati siti datati. Il margine di terraferma segue la trasgressione tardoromana descritta da Favero e Serandrei Barbero (1983) e le piane occidentali seguono Bondesan e Furlanetto (2012). Gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology.json"
     }
   },
   "lido-mainland-edge/c700": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "The c. 700 reader presents seventh-century emergence as a published hypothesis, and the model’s water range still needs measured support.",
+        "it": "La scheda del 700 circa presenta l’emersione del VII secolo come ipotesi pubblicata e l’intervallo dei livelli dell’acqua nel modello deve ancora essere sostenuto da misure."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700-recheck.json",
-      "followUp": {
-        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
-        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
-      }
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The register for c. 700 was rechecked against the published reports. No dated site is shown for this edition; the Fusina structure dates to the eighth century. The seventh-century emergence proposed by Favero and Serandrei Barbero is published in the reader as an alternative reading. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per il 700 circa è stato riverificato sui rapporti pubblicati. Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. L’emersione del VII secolo proposta da Favero e Serandrei Barbero è pubblicata nella scheda come lettura alternativa. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 23 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+        "it": "Tutte le 23 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102.0 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+        "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102,0 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "No dated site is shown for this edition; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and Favero and Serandrei Barbero’s proposed seventh-century emergence is published in the reader as an alternative reading. Corrections are still required: the working level is consistent with an editorial interpolation between Ammerman et al.’s estimates, but the low and high water bounds have no derivation from measured index points.",
+        "it": "Per questa edizione non sono raffigurati siti datati; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo proposta da Favero e Serandrei Barbero è pubblicata nella scheda come lettura alternativa. Restano necessarie correzioni: il livello di riferimento è coerente con un’interpolazione editoriale tra le stime di Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology.json"
     }
   },
   "lido-mainland-edge/c840": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
-      "date": "2026-11-24",
+      "reviewer": "Independent atlas review (GPT Sol)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All audited cell-date and inlet-position corrections are integrated; retain only as a schematic research preview. Precisely dated shorelines, registered boundaries, local vertical control and archaeological dimensions remain unresolved. English and Italian picks and records were checked; fresh visual redraw and physical-device evidence remain open. No full production clearance.",
-        "it": "Le correzioni delle date delle celle e delle posizioni delle bocche sono integrate; conservare soltanto come anteprima di ricerca schematica. Restano irrisolti le rive precisamente datate, i limiti georeferenziati, il controllo altimetrico locale e le dimensioni archeologiche. Verificate selezioni e schede in inglese e italiano; restano aperte le verifiche visive dei ridisegni e sui dispositivi fisici. Nessuna approvazione per la produzione completa."
+        "en": "The c. 840 reader distinguishes the evidence for Fusina, Sant’Ilario and Metamauco, and all three water levels still need to be derived from measured index points.",
+        "it": "La scheda dell’840 circa distingue le testimonianze su Fusina, Sant’Ilario e Metamauco, e tutti e tre i livelli dell’acqua restano da ricavare da punti indice misurati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840-recheck.json",
-      "followUp": {
-        "en": "Both saved views now open the regional reader. Desktop Chrome displayed distinct low, working and high water surfaces in English and Italian. Historical shoreline positions and elevations still need local survey control.",
-        "it": "Entrambe le viste salvate aprono ora la scheda della zona. In Chrome su computer le superfici dei tre scenari idrici risultano distinte in entrambe le lingue. Per verificare la posizione delle rive storiche e le loro quote occorrono ancora riscontri locali."
-      }
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-independent.json"
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The register for c. 840 was rechecked against the published reports. The event list holds the Sant’Ilario chapel granted in May 819, the eighth-century Fusina structure with its other published readings, and Metamauco, named in the 840 pact and still unlocated. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+        "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. L’elenco degli eventi comprende la cappella di Sant’Ilario concessa nel maggio 819, la struttura di Fusina dell’VIII secolo con le altre letture pubblicate e Metamauco, nominata nel patto dell’840 e ancora da localizzare. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 22 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels. The Malamocco and Fusina pins and the Sant’Ilario edge label carry sources and position grades; the Fusina card opens from the Places list.",
+        "it": "Tutte le 22 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua. I segnaposto di Malamocco e Fusina e l’etichetta marginale di Sant’Ilario hanno fonti e gradi di posizione; la scheda di Fusina si apre dall’elenco dei luoghi."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every one of the 22 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Nine cells covering about 101.9 km² change class between the low and high water scenarios. The Malamocco, Fusina and Sant’Ilario places match their sources after the Fusina text was corrected.",
+        "it": "Tutti i 22 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Nove unità, per circa 101,9 km², cambiano classe tra lo scenario basso e quello alto. I luoghi di Malamocco, Fusina e Sant’Ilario corrispondono alle fonti dopo la correzione del testo su Fusina."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-editor.json"
+    },
+    "archaeology": {
+      "status": "corrections-required",
+      "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named and linked in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated. Corrections are still required: the −1.35 m working level is an editorial interpolation, and the low and high water bounds have no derivation from measured index points.",
+        "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate e collegate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare. Restano necessarie correzioni: il livello di riferimento di −1,35 m è un’interpolazione editoriale e i limiti basso e alto non derivano da punti indice misurati."
+      },
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology.json"
     }
   },
   "castello/1913": {
