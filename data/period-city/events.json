@@ -449,11 +449,11 @@
         "cannaregio"
       ],
       "earliest": 1787,
-      "latest": 1808,
+      "latest": 1809,
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 172321023: the first ~55 m from the Cannaregio Canal fall in 1808 water and the remaining ~160 m in 1808 street (relation/1100). The vector edition was inspected; the original 1808 sheet was not.",
+        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 172321023: at 1 m sampling the first 55 m from the Cannaregio Canal fall in 1808 water and the remaining ~160 m in 1808 street (relation/1100). The vector edition was inspected; the original 1808 sheet was not.",
         "inspected": true
       },
       "secondarySources": [
@@ -482,6 +482,97 @@
           "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
         },
         {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3266003,
+              45.4437471
+            ],
+            [
+              12.3267736,
+              45.443758
+            ],
+            [
+              12.3270794,
+              45.4437717
+            ],
+            [
+              12.327272,
+              45.4437734
+            ],
+            [
+              12.3274255,
+              45.4437884
+            ],
+            [
+              12.3276228,
+              45.4438165
+            ],
+            [
+              12.3278109,
+              45.4438506
+            ],
+            [
+              12.3279005,
+              45.4438823
+            ],
+            [
+              12.3282622,
+              45.4439507
+            ],
+            [
+              12.3284876,
+              45.4440054
+            ],
+            [
+              12.3285294,
+              45.4439204
+            ],
+            [
+              12.3282986,
+              45.4438644
+            ],
+            [
+              12.327946,
+              45.4437979
+            ],
+            [
+              12.3278497,
+              45.4437646
+            ],
+            [
+              12.3276498,
+              45.4437285
+            ],
+            [
+              12.3273638,
+              45.4436901
+            ],
+            [
+              12.3272768,
+              45.4436834
+            ],
+            [
+              12.3270855,
+              45.4436818
+            ],
+            [
+              12.3265062,
+              45.4436542
+            ],
+            [
+              12.3265008,
+              45.4437441
+            ],
+            [
+              12.3266003,
+              45.4437471
+            ]
+          ],
+          "derivation": "OSM way 172321023 from 56 m east of the Cannaregio Canal to its east end, buffered 5 m either side. The split is where the EPFL 1808 class changes from water to street at 1 m sampling."
+        },
+        {
           "type": "repo",
           "role": "both",
           "file": "public/city/revisions.geojson",
@@ -502,7 +593,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1818 for the whole Rio Terà San Leonardo; the Wikipedia list gives 1787 for San Leonardo. Ughi shows the full reach open. The 1808 survey shows the eastern reach already filled, which fits the 1787 date and not 1818. Check against the original 1808 sheet, because the vector edition is weakest at canal banks.",
+      "dateNote": "Conoscere Venezia gives 1818 for the whole Rio Terà San Leonardo; the Wikipedia list gives 1787 for San Leonardo. Ughi shows the full reach open. The 1808–09 survey shows the reach east of the first 56 m already filled. Assigning 1787 to this reach is provisional: it fits the survey, but neither list names a reach. Check against the original 1808 sheet, because the vector edition is weakest at canal banks.",
       "effect": {
         "before": [
           0,
@@ -536,7 +627,7 @@
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 172321023: the first ~55 m east of the Cannaregio Canal are still water in 1808. The vector edition was inspected; the original 1808 sheet was not.",
+        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 172321023: at 1 m sampling the first 55 m east of the Cannaregio Canal are water in 1808 and the rest is street. The vector edition was inspected; the original 1808 sheet was not.",
         "inspected": true
       },
       "secondarySources": [
@@ -565,6 +656,61 @@
           "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
         },
         {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3258939,
+              45.4437107
+            ],
+            [
+              12.3260311,
+              45.4437262
+            ],
+            [
+              12.3261734,
+              45.4437349
+            ],
+            [
+              12.3265008,
+              45.4437441
+            ],
+            [
+              12.3265062,
+              45.4436542
+            ],
+            [
+              12.3261829,
+              45.4436452
+            ],
+            [
+              12.3260491,
+              45.4436371
+            ],
+            [
+              12.3258899,
+              45.4436194
+            ],
+            [
+              12.3258628,
+              45.4436225
+            ],
+            [
+              12.3257724,
+              45.4436479
+            ],
+            [
+              12.32582,
+              45.4437315
+            ],
+            [
+              12.3258939,
+              45.4437107
+            ]
+          ],
+          "derivation": "OSM way 172321023 from the Cannaregio Canal bank to 56 m east, buffered 5 m either side. The EPFL 1808 class is water over this length at 1 m sampling, apart from a 1 m street crossing at 18 m."
+        },
+        {
           "type": "repo",
           "role": "both",
           "file": "public/city/revisions.geojson",
@@ -575,7 +721,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1818; the Wikipedia list gives 1787. The 1818 date is the one used in the atlas notes. It is taken here for the western reach that the 1808 survey still shows as water.",
+      "dateNote": "Conoscere Venezia gives 1818; the Wikipedia list gives 1787. The 1818 date is the one used in the atlas notes. Assigning it to the western reach, which the 1808–09 survey still shows as water, is provisional pending the original sheet.",
       "effect": {
         "before": [
           0,
@@ -2022,10 +2168,10 @@
       }
     },
     {
-      "id": "rio-dei-do-ponti-fill",
+      "id": "rio-dei-do-ponti-cristo-fill",
       "title": {
-        "en": "Rio dei Do Ponti filled (Rio Terà del Cristo and Drio la Chiesa)",
-        "it": "Interramento del rio dei Do Ponti (Rio Terà del Cristo e Drio la Chiesa)"
+        "en": "Rio dei Do Ponti filled (Rio Terà del Cristo)",
+        "it": "Interramento del rio dei Do Ponti (Rio Terà del Cristo)"
       },
       "kind": "canal-fill",
       "area": [
@@ -2036,7 +2182,7 @@
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 180050005: water 88% (EPFL way/21781). Along way 311044691 (Drio la Chiesa) the result is street 53%, building 47%, which is ambiguous. The vector edition was inspected; the original 1808 sheet was not.",
+        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 180050005: water 88% (EPFL way/21781). The vector edition was inspected; the original 1808 sheet was not.",
         "inspected": true
       },
       "secondarySources": [
@@ -2053,7 +2199,7 @@
         {
           "title": "Wikipedia (it), Strada Nova",
           "url": "https://it.wikipedia.org/wiki/Strada_Nova",
-          "note": "Cites G. Romanelli, Venezia Ottocento (1977) for the 1818 and 1844 fills and Lorenzetti (1974), p. 444, for the 1398 covering of the Maddalena reach."
+          "note": "Romanelli’s 1818 date is for the Do Ponti reach from the Guglie bridge to the Anconetta, not for this street."
         }
       ],
       "geometryRef": [
@@ -2061,8 +2207,7 @@
           "type": "osm",
           "role": "after",
           "ways": [
-            180050005,
-            311044691
+            180050005
           ],
           "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
         },
@@ -2079,7 +2224,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Conoscere Venezia gives 1818 for both streets; the Wikipedia list gives 1818 for a partial fill and 1850 for Cristo and Drio la Chiesa.",
+      "dateNote": "Conoscere Venezia gives 1818 for Rio Terà del Cristo; the Wikipedia list gives 1818 for a partial fill of the Do Ponti and 1850 for Cristo and Drio la Chiesa.",
       "effect": {
         "before": [
           0,
@@ -2094,7 +2239,70 @@
           7
         ]
       },
-      "effectNote": "1846 falls inside the range. Romanelli (via the Strada Nova page) and Conoscere Venezia both give 1818, so the default shows the street."
+      "effectNote": "Unresolved for 1846: Conoscere Venezia gives 1818 and the Wikipedia list 1850 for this reach. The default follows 1818 until the plan revised through 1846 or the Austrian sheet settles it."
+    },
+    {
+      "id": "rio-dei-do-ponti-drio-la-chiesa-fill",
+      "title": {
+        "en": "Rio dei Do Ponti filled (Rio Terà Drio la Chiesa)",
+        "it": "Interramento del rio dei Do Ponti (Rio Terà Drio la Chiesa)"
+      },
+      "kind": "canal-fill",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1818,
+      "latest": 1850,
+      "primaryRecord": {
+        "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
+        "url": "https://doi.org/10.5281/zenodo.16761169",
+        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 311044691: street 53%, building 47%, which is ambiguous. The vector edition was inspected; the original 1808 sheet was not.",
+        "inspected": true
+      },
+      "secondarySources": [
+        {
+          "title": "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
+          "url": "https://www.conoscerevenezia.it/?p=5053",
+          "note": "Compiled list of fill years. Its stated reference is G. Zucchetta, Un’altra Venezia (1995)."
+        },
+        {
+          "title": "Wikipedia (it), Rio terà, chronological list of fills",
+          "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
+          "note": "List citing Zucchetta (1985, 1995). It derives from the same author as the Conoscere Venezia list, so the two are not independent."
+        },
+        {
+          "title": "Wikipedia (it), Strada Nova",
+          "url": "https://it.wikipedia.org/wiki/Strada_Nova",
+          "note": "Romanelli’s 1818 date is for the Do Ponti reach from the Guglie bridge to the Anconetta, not for this street."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            311044691
+          ],
+          "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Conoscere Venezia gives 1818 for Rio Terà Drio la Chiesa; the Wikipedia list gives 1818 for a partial fill of the Do Ponti and 1850 for Cristo and Drio la Chiesa.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "Unresolved for 1846: Conoscere Venezia gives 1818 and the Wikipedia list 1850 for this reach. The default follows 1818 until the plan revised through 1846 or the Austrian sheet settles it."
     },
     {
       "id": "rio-morto-farsetti-fill",
@@ -2839,8 +3047,8 @@
     {
       "id": "fondamente-nove-quay",
       "title": {
-        "en": "Fondamente Nove quay and northern reclamation",
-        "it": "Fondamente Nuove e imbonimento del margine nord"
+        "en": "Fondamente Nove quay built",
+        "it": "Costruzione delle Fondamente Nuove"
       },
       "kind": "quay",
       "area": [
@@ -2906,17 +3114,17 @@
       }
     },
     {
-      "id": "fondamente-nove-lots-built",
+      "id": "fondamente-nove-sacche-filled",
       "title": {
-        "en": "Reclaimed lots behind the Fondamente Nove built up",
-        "it": "Edificazione dei lotti dietro le Fondamente Nuove"
+        "en": "Sacche behind the Fondamente Nove filled and sold as lots",
+        "it": "Imbonimento e lottizzazione delle sacche dietro le Fondamente Nuove"
       },
-      "kind": "construction",
+      "kind": "reclamation",
       "area": [
         "cannaregio",
         "castello"
       ],
-      "earliest": 1593,
+      "earliest": 1588,
       "latest": 1641,
       "primaryRecord": {
         "title": "Land sales of the Savi ed esecutori alle acque: ASVe, SEA, reg. 347, c. 23r (24 June 1593); reg. 323, cc. 22r–23v (30 August 1595) to cc. 135v–136v (8 July 1641)",
@@ -2949,11 +3157,11 @@
             165642557,
             447052607
           ],
-          "note": "The lots lie between the quay and the 1500 shoreline. No lot outlines are drawn yet."
+          "note": "The reclaimed lots lie between the quay and the 1500 shoreline. No lot outlines are drawn yet."
         }
       ],
       "dateGrade": "B",
-      "dateNote": "Dated sales bracket the building of the lots. Palazzo Donà, begun 1610, is one of them.",
+      "dateNote": "The sales show reclaimed land being subdivided from 1593 to 1641; one 1595 sale regularised land the nuns had already drained before the public works reached it. They do not date the buildings: Palazzo Donà, begun 1610, is the only dated building found, so the building-up of the lots stays open.",
       "effect": {
         "before": [
           0
@@ -4004,7 +4212,7 @@
         "castello"
       ],
       "earliest": 1807,
-      "latest": 1812,
+      "latest": 1809,
       "primaryRecord": {
         "title": "Royal decree of 7 December 1807, n. 261, launching the gardens and their access road",
         "url": null,
@@ -4055,7 +4263,7 @@
         }
       ],
       "dateGrade": "B",
-      "dateNote": "1807 is the decree year; the lists date the fill itself to 1810–12.",
+      "dateNote": "1807 is the decree year and the street page’s date. EPFL 1808 check along OSM way 987533468: street 93%, water 7%, so the 1808–09 survey already shows the street. That contradicts the 1810–12 dates in the two lists.",
       "effect": {
         "before": [
           0,
@@ -4979,8 +5187,8 @@
     {
       "id": "strada-nova-cut",
       "title": {
-        "en": "Strada Nova cut from Santi Apostoli to Santa Fosca",
-        "it": "Apertura della Strada Nova dai Santi Apostoli a Santa Fosca"
+        "en": "Strada Nova cut from Santi Apostoli to Santa Sofia",
+        "it": "Apertura della Strada Nova dai Santi Apostoli a Santa Sofia"
       },
       "kind": "street-cut",
       "area": [
@@ -5012,13 +5220,14 @@
           "role": "after",
           "ways": [
             163084742,
-            323978639
+            744568914,
+            639439410
           ],
-          "note": "EPFL 1808 check along way 163084742: building 61%, street 27%, courtyard 12%, so the route was cut through 1808 buildings."
+          "note": "The Santi Apostoli–Santa Sofia reach. EPFL 1808 check along way 163084742: building 61%, street 27%, courtyard 12%, so the route was cut through 1808 buildings."
         }
       ],
       "dateGrade": "A",
-      "dateNote": "The 1869 plan shows the route as projected; the Gazzetta dates the opening of the last section to 2 September 1871.",
+      "dateNote": "The 1869 plan shows the Strada Nuova as projected; the Gazzetta dates the opening of this reach to 2 September 1871. The reach from Santa Sofia toward Santa Fosca is not dated or mapped here.",
       "effect": {
         "before": [
           0,
@@ -5597,21 +5806,21 @@
       "effectNote": "Unresolved for c. 1886: the default keeps the pre-mill state because the first mill’s completion is undated. 1913 shows the mills."
     },
     {
-      "id": "molino-stucky",
+      "id": "molino-stucky-first-mill",
       "title": {
-        "en": "Molino Stucky built at San Biagio",
-        "it": "Costruzione del Molino Stucky a San Biagio"
+        "en": "First Molino Stucky built at San Biagio",
+        "it": "Costruzione del primo Molino Stucky a San Biagio"
       },
       "kind": "construction",
       "area": [
         "giudecca"
       ],
       "earliest": 1883,
-      "latest": 1896,
+      "latest": 1884,
       "primaryRecord": {
         "title": "Gazzetta di Venezia, 20 January 1883, report that Giovanni Stucky was building a steam mill at San Biagio",
         "url": "https://archive.org/details/GV1883-01/page/n74/mode/1up",
-        "note": "Read for the atlas Giudecca notes, with the August 1883 report naming the contractor.",
+        "note": "Read for the atlas Giudecca notes. The August 1884 council agenda approving the mill’s consumption-duty rules is the second dated record.",
         "inspected": true
       },
       "secondarySources": [
@@ -5620,13 +5829,13 @@
           "url": "https://archive.org/details/GV1883-08/page/n45/mode/1up"
         },
         {
-          "title": "Conoscere Venezia, Molino Stucky",
-          "url": "https://www.conoscerevenezia.it/?p=5314",
-          "note": "One of the two histories the atlas Giudecca notes use for the 1890 addition and the 1895–96 silos."
+          "title": "Gazzetta di Venezia, August 1884, council agenda item 3",
+          "url": "https://archive.org/details/GV1884-08/page/n9/mode/1up"
         },
         {
-          "title": "Venezia Eventi, La storia della famiglia Stucky e del molino della Giudecca",
-          "url": "https://www.veneziaeventi.com/notizie/scoprire-venezia/la-storia-della-famiglia-stucky-e-del-molino-della-giudecca/"
+          "title": "Conoscere Venezia, Molino Stucky",
+          "url": "https://www.conoscerevenezia.it/?p=5314",
+          "note": "Citing Venezia, città industriale (1980)."
         }
       ],
       "geometryRef": [
@@ -5635,7 +5844,8 @@
           "role": "after",
           "ways": [
             138841259
-          ]
+          ],
+          "note": "Present complex; it includes all later phases."
         },
         {
           "type": "repo",
@@ -5643,11 +5853,12 @@
           "file": "data/district-work/giudecca-molini-stucky-c1886.json",
           "ids": [
             "giudecca-molini-stucky-block-c1886"
-          ]
+          ],
+          "note": "Approximate c. 1886 group traced in the atlas; it may include earlier fabric on the San Biagio site."
         }
       ],
       "dateGrade": "A",
-      "dateNote": "Building in January 1883; later phases to 1896.",
+      "dateNote": "Under construction in January 1883 (the start may be 1882); in use by August 1884. A later account gives an opening date of 14 July 1884.",
       "effect": {
         "before": [
           0,
@@ -5662,10 +5873,150 @@
           7
         ]
       },
-      "effectNote": "c. 1886 falls inside the range. The first phase stood by 1884, so c. 1886 shows the first block only.",
       "repoEvidence": [
         "docs/district-work/giudecca.md"
       ]
+    },
+    {
+      "id": "molino-stucky-1890-1896",
+      "title": {
+        "en": "Molino Stucky enlarged and the Wullekopf building raised",
+        "it": "Ampliamento del Molino Stucky ed edificio di Wullekopf"
+      },
+      "kind": "construction",
+      "area": [
+        "giudecca"
+      ],
+      "earliest": 1890,
+      "latest": 1896,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. Wullekopf’s March 1895 submission to the municipality was not located.",
+      "secondarySources": [
+        {
+          "title": "Conoscere Venezia, Molino Stucky",
+          "url": "https://www.conoscerevenezia.it/?p=5314",
+          "note": "Citing Venezia, città industriale (1980). A building of the same size added beside the old mill in 1890; after the 1895 fire, the new building begun and finished in 1896."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841259
+          ]
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account citing the 1980 exhibition catalogue.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "after": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "molino-stucky-1907",
+      "title": {
+        "en": "Maize mill and pasta factory added at the Stucky",
+        "it": "Mulino per il granoturco e pastificio allo Stucky"
+      },
+      "kind": "construction",
+      "area": [
+        "giudecca"
+      ],
+      "earliest": 1907,
+      "latest": 1907,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No building record was located.",
+      "secondarySources": [
+        {
+          "title": "Conoscere Venezia, Molino Stucky",
+          "url": "https://www.conoscerevenezia.it/?p=5314",
+          "note": "Citing Venezia, città industriale (1980). A separate maize mill and a pasta factory behind it on Rio di San Biagio, 1907."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841259
+          ]
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "after": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "molino-stucky-1920-1925",
+      "title": {
+        "en": "Further enlargements of the Molino Stucky",
+        "it": "Ulteriori ampliamenti del Molino Stucky"
+      },
+      "kind": "construction",
+      "area": [
+        "giudecca"
+      ],
+      "earliest": 1920,
+      "latest": 1925,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No building record was located.",
+      "secondarySources": [
+        {
+          "title": "Conoscere Venezia, Molino Stucky",
+          "url": "https://www.conoscerevenezia.it/?p=5314",
+          "note": "Citing Venezia, città industriale (1980). Further enlargements and rebuilding between 1920 and 1925."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841259
+          ]
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A single secondary account.",
+      "effect": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "after": [
+          6,
+          7
+        ]
+      }
     },
     {
       "id": "pescheria-iron-canopy",
@@ -6342,7 +6693,7 @@
         "castello"
       ],
       "earliest": 1911,
-      "latest": 1923,
+      "latest": 1996,
       "primaryRecord": {
         "title": "Ufficio tecnico municipale, F. Setti, nuovo ampliamento della sacca di Sant’Elena, 13 January 1920, AMV, 1915-1920, I/4/10",
         "url": null,
@@ -6363,24 +6714,16 @@
       "geometryRef": [
         {
           "type": "repo",
-          "role": "before",
+          "role": "both",
           "file": "public/city/revisions.geojson",
           "ids": [
             "santelena-modern-reclamation"
-          ]
-        },
-        {
-          "type": "repo",
-          "role": "after",
-          "file": "data/production-areas.geojson",
-          "ids": [
-            "castello-santelena-today"
           ],
-          "note": "Production-area polygon for Sant’Elena."
+          "note": "The bake’s water mask over the land reclaimed after 1913; it approximates the increment."
         }
       ],
-      "dateGrade": "B",
-      "dateNote": "Torres’s 1911 project proposed the extension; Setti’s plan of January 1920 is a “nuovo ampliamento”; building began in 1923.",
+      "dateGrade": "C",
+      "dateNote": "Torres’s 1911 project proposed the extension, which the parade ground then occupied; Setti’s plan of January 1920 is a further enlargement. No dated depiction between 1913 and the August 1996 aerial (AIMA frame 128130w) shows the finished fill, so the latest year is the aerial.",
       "effect": {
         "before": [
           0,
@@ -6411,7 +6754,7 @@
         "castello"
       ],
       "earliest": 1923,
-      "latest": 1997,
+      "latest": 1996,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The IACP building records were not located.",
       "secondarySources": [
@@ -6431,7 +6774,8 @@
         },
         {
           "title": "AIMA black-and-white orthophoto, flight index dated August 1996 (national WMS)",
-          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0"
+          "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+          "note": "Frame 128130w, August 1996, at 12.365, 45.4278."
         }
       ],
       "geometryRef": [
@@ -6445,7 +6789,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Building from 1923–24; the latest year is the August 1996 aerial showing the developed district, pending building-level dates.",
+      "dateNote": "Building from 1923–24; the latest year is the August 1996 aerial (AIMA frame 128130w) showing the developed district, pending building-level dates.",
       "effect": {
         "before": [
           0,
@@ -6459,8 +6803,7 @@
           6,
           7
         ]
-      },
-      "effectNote": "The August 1996 aerial shows the developed district, so 1997 is after."
+      }
     },
     {
       "id": "ponte-della-liberta",
@@ -7506,15 +7849,15 @@
       "area": [
         "cannaregio"
       ],
-      "earliest": 1995,
-      "latest": 2026,
+      "earliest": 1998,
+      "latest": 2018,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The municipal decision of 1998 and the works dates were not located.",
       "secondarySources": [
         {
           "title": "Conoscere Venezia, Rio Terà de la Crea",
           "url": "https://www.conoscerevenezia.it/?p=38265",
-          "note": "Decision to reopen in 1998."
+          "note": "“Nel 1998 il Comune decise la riapertura del rio.”"
         },
         {
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
@@ -7532,7 +7875,7 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "Some pages say mid-1990s and others 1998. Recorded because modern sources show water that 1997 may not have had.",
+      "dateNote": "The Comune decided the reopening in 1998; the works year is not given. The page’s photograph of the reopened canal is stored under an April 2018 upload path, which is an inference, not a dated record. Recorded because modern sources show water that 1997 did not have.",
       "effect": {
         "before": [
           0,
@@ -7546,8 +7889,7 @@
         "after": [
           7
         ]
-      },
-      "effectNote": "Unresolved for 1997: the default keeps the filled street. Check the August 1996 and 1999 aerials."
+      }
     },
     {
       "id": "junghans-conversion",

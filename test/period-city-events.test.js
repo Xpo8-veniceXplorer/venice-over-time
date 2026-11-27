@@ -74,19 +74,19 @@ test('every event has ordered years, a grade and a source', () => {
     assert.ok(event.dateNote.length > 0, `${id}: date note`)
     if (primaryRecord === null) {
       assert.match(event.primaryRecordMissing, /^Primary record not found\. \S/, `${id}: missing-record reason`)
-      assert.notEqual(dateGrade, 'A', `${id}: grade A needs a primary record`)
     } else {
       assert.ok(primaryRecord.title && primaryRecord.note, `${id}: primary record title and note`)
       assert.equal(typeof primaryRecord.inspected, 'boolean', `${id}: inspected flag`)
       assert.ok(primaryRecord.url === null || https.test(primaryRecord.url), `${id}: primary URL`)
     }
+    if (dateGrade === 'A') assert.equal(primaryRecord?.inspected, true, `${id}: grade A needs an inspected primary record`)
     assert.ok(secondarySources.length > 0, `${id}: secondary sources`)
     for (const source of secondarySources) assert.ok(source.title && https.test(source.url), `${id}: source ${source.title}`)
     for (const path of event.repoEvidence ?? []) assert.ok(existsSync(new URL(path, root)), `${id}: ${path}`)
   }
 })
 
-test('every event points to geometry that exists', () => {
+test('geometry references are well formed and repository IDs exist', () => {
   for (const { id, geometryRef } of events) {
     assert.ok(geometryRef.length > 0, `${id}: geometry`)
     geometryRef.forEach(ref => checkGeometry(id, ref))
@@ -99,6 +99,7 @@ test('effect slots cover the eight editions and agree with the dates', () => {
     assert.deepEqual(assigned, slots, `${id}: each slot once`)
     for (const slot of effect.before) assert.ok(editionYears[slot] <= latest, `${id}: slot ${slot} before`)
     for (const slot of effect.after) assert.ok(editionYears[slot] >= earliest, `${id}: slot ${slot} after`)
+    if (effect.before.length && effect.after.length) assert.ok(Math.max(...effect.before) < Math.min(...effect.after), `${id}: before after an after slot`)
     const inside = slots.filter(slot => earliest <= editionYears[slot] && editionYears[slot] <= latest)
     if (inside.length) assert.ok(effectNote, `${id}: slots ${inside} fall inside the date range and need a note`)
   }
