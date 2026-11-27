@@ -1,78 +1,149 @@
 {
   "area": "lido-mainland-edge",
   "edition": "421",
-  "status": "corrections-required",
-  "reviewer": "Codex, artist metadata QA",
-  "date": "2026-11-23",
+  "key": "lido-mainland-edge/421",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+  "date": "2026-11-27",
+  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
   "note": {
-    "en": "All 21 terrain cells have recorded evidence grades and source links. The shore and inlet positions are schematic. The evidence card calls the open Adriatic a channel, and the saved edge views open the San Marco reader. The model shows no dated settlement or route at this edge.",
-    "it": "Tutte le 21 unità di terreno hanno gradi di evidenza e collegamenti alle fonti. La linea di riva e le posizioni delle bocche lagunari sono schematiche. La scheda indica come canale il mare aperto dell’Adriatico e le inquadrature salvate del margine aprono la scheda di San Marco. Il modello non rappresenta insediamenti o percorsi datati in quest’area."
+    "en": "All 21 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+    "it": "Tutte le 21 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
   },
-  "reviewedRevision": "2cacafefaf1a83030be934a0433b556d66af058c",
-  "terrainIds": [
-    "421-adriatic-1",
-    "421-east-barrier-1",
-    "421-lagoon-1",
-    "421-lagoon-2",
-    "421-lagoon-3",
-    "421-lagoon-4",
-    "421-lagoon-5",
-    "421-landward-marsh-1",
-    "421-landward-marsh-2",
-    "421-landward-marsh-3",
-    "421-lido-barrier-1",
-    "421-lido-barrier-2",
-    "421-mainland-1",
-    "421-malamocco-inlet-1",
-    "421-san-nicolo-inlet-1",
-    "421-western-flats-1",
-    "421-western-flats-2",
-    "421-western-flats-3",
-    "421-western-flats-4",
-    "421-western-flats-5",
-    "421-western-flats-6"
-  ],
-  "siteIds": [],
-  "distinctFeatureSources": [
-    "landscape/altinum",
-    "landscape/basins",
-    "landscape/north1983",
-    "landscape/north2017",
-    "landscape/rivers",
-    "landscape/works"
-  ],
-  "gradeSlots": 126,
-  "scenarioClassifications": 63,
-  "sensitiveIds": [
-    "421-landward-marsh-1",
-    "421-landward-marsh-2",
-    "421-landward-marsh-3",
-    "421-western-flats-1",
-    "421-western-flats-2",
-    "421-western-flats-3",
-    "421-western-flats-4",
-    "421-western-flats-5",
-    "421-western-flats-6"
-  ],
-  "sensitiveAreaM2": 103292061.81,
-  "scenarioCounts": {
-    "low": {
-      "channel": 8,
-      "mudflat": 0,
-      "marsh": 6,
-      "land": 7
+  "scope": "Artist check of every terrain cell and place in the area, and a visitor check from the fixed cameras.",
+  "checks": {
+    "terrainCells": 21,
+    "cellsWithSources": 21,
+    "cellsWithBilingualLabels": 21,
+    "gradeSlots": 126,
+    "gradeCounts": {
+      "position": {
+        "C": 19,
+        "D": 2
+      },
+      "footprint": {
+        "D": 21
+      },
+      "height": {
+        "D": 21
+      },
+      "roof": {
+        "N": 21
+      },
+      "appearance": {
+        "D": 21
+      },
+      "date": {
+        "D": 21
+      }
     },
-    "working": {
-      "channel": 8,
-      "mudflat": 6,
-      "marsh": 0,
-      "land": 7
+    "scenarioClassifications": 63,
+    "scenarioCounts": {
+      "low": {
+        "channel": 8,
+        "land": 7,
+        "marsh": 6
+      },
+      "working": {
+        "channel": 8,
+        "land": 7,
+        "mudflat": 6
+      },
+      "high": {
+        "channel": 14,
+        "land": 4,
+        "mudflat": 3
+      }
     },
-    "high": {
-      "channel": 14,
-      "mudflat": 3,
-      "marsh": 0,
-      "land": 4
+    "geometryErrors": 0,
+    "places": []
+  },
+  "visualCheck": {
+    "build": "npm run build and vite preview on 127.0.0.1, before (base 78debc3a) and after",
+    "browser": "Google Chrome 158.0.8127.37 through Playwright",
+    "viewport": "1280 × 800",
+    "cameras": {
+      "overview": {
+        "camera": {
+          "center": [
+            12.38,
+            45.394
+          ],
+          "zoom": 11.66,
+          "pitch": 25,
+          "bearing": 0
+        },
+        "area": "lido-mainland-edge",
+        "water": "working"
+      },
+      "boundary": {
+        "camera": {
+          "center": [
+            12.293,
+            45.418
+          ],
+          "zoom": 13.75,
+          "pitch": 22,
+          "bearing": 0
+        },
+        "area": "lido-mainland-edge",
+        "water": "working"
+      }
+    },
+    "captures": [
+      "overview and boundary, working water, English and Italian, before and after",
+      "overview with roof inspection, English and Italian, before and after",
+      "overview at low, working and high water, English and Italian, after"
+    ],
+    "observed": [
+      "Every capture opened the regional reader titled “Lido and mainland edge” / “Lido e margine di terraferma”.",
+      "Roof inspection: before, the Lido terrain filled with the D placeholder colour; after, it shows the neutral not-applicable fill.",
+      "The low, working and high scenarios show distinct surfaces; the western margin floods at high water.",
+      "The row text states the sensitive-cell count and area and the no-picture line in both languages."
+    ],
+    "screenshotsCommitted": false
+  },
+  "findings": [
+    {
+      "id": "adriatic-class",
+      "finding": "The card already read “Open sea” for 421.",
+      "status": "verified",
+      "commit": "0995f111"
+    },
+    {
+      "id": "terrain-roof",
+      "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
+      "status": "fixed: roof marked not applicable (N) on every cell",
+      "commit": "0995f111"
+    },
+    {
+      "id": "san-nicolo-label",
+      "finding": "The label already read “Schematic San Nicolò inlet”.",
+      "status": "verified",
+      "commit": "0995f111"
+    },
+    {
+      "id": "saved-views",
+      "finding": "Both saved views open the regional Lido reader, not San Marco, in English and Italian.",
+      "status": "verified in Chrome"
+    },
+    {
+      "id": "row-limits",
+      "finding": "The limits did not state the row’s water-sensitive area.",
+      "status": "fixed: count and area stated in both languages, with the no-picture line",
+      "commit": "0995f111"
     }
-  }
+  ],
+  "previousReviews": [
+    {
+      "href": "./lido-mainland-edge-421-artist.json",
+      "gitRevision": "78debc3aba2adb2f568adf88c799606feaea78f6",
+      "sha256": "9014973b2f98b5d5cf7312edafc6e2f98f3f54929b9db0fbfeb446d6cdae1e09",
+      "reviewer": "Codex, artist metadata QA",
+      "status": "corrections-required",
+      "date": "2026-11-23"
+    }
+  ],
+  "record": "/reviews/district-audits/lido-mainland-edge-421-artist.json"
 }

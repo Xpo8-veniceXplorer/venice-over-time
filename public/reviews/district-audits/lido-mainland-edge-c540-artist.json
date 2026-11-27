@@ -1,0 +1,157 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c540",
+  "key": "lido-mainland-edge/c540",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
+  "date": "2026-11-27",
+  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
+  "note": {
+    "en": "All 23 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card now calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
+    "it": "Tutte le 23 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica ora l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
+  },
+  "scope": "Artist check of every terrain cell and place in the area, and a visitor check from the fixed cameras.",
+  "checks": {
+    "terrainCells": 23,
+    "cellsWithSources": 23,
+    "cellsWithBilingualLabels": 23,
+    "gradeSlots": 138,
+    "gradeCounts": {
+      "position": {
+        "C": 21,
+        "D": 2
+      },
+      "footprint": {
+        "D": 23
+      },
+      "height": {
+        "D": 23
+      },
+      "roof": {
+        "N": 23
+      },
+      "appearance": {
+        "D": 23
+      },
+      "date": {
+        "D": 23
+      }
+    },
+    "scenarioClassifications": 69,
+    "scenarioCounts": {
+      "low": {
+        "channel": 8,
+        "land": 9,
+        "mudflat": 6
+      },
+      "working": {
+        "channel": 8,
+        "land": 5,
+        "marsh": 4,
+        "mudflat": 6
+      },
+      "high": {
+        "channel": 18,
+        "land": 5
+      }
+    },
+    "geometryErrors": 0,
+    "places": []
+  },
+  "visualCheck": {
+    "build": "npm run build and vite preview on 127.0.0.1, before (base 78debc3a) and after",
+    "browser": "Google Chrome 158.0.8127.37 through Playwright",
+    "viewport": "1280 × 800",
+    "cameras": {
+      "overview": {
+        "camera": {
+          "center": [
+            12.38,
+            45.394
+          ],
+          "zoom": 11.66,
+          "pitch": 25,
+          "bearing": 0
+        },
+        "area": "lido-mainland-edge",
+        "water": "working"
+      },
+      "boundary": {
+        "camera": {
+          "center": [
+            12.293,
+            45.418
+          ],
+          "zoom": 13.75,
+          "pitch": 22,
+          "bearing": 0
+        },
+        "area": "lido-mainland-edge",
+        "water": "working"
+      }
+    },
+    "captures": [
+      "overview and boundary, working water, English and Italian, before and after",
+      "overview with roof inspection, English and Italian, before and after",
+      "overview at low, working and high water, English and Italian, after"
+    ],
+    "observed": [
+      "Every capture opened the regional reader titled “Lido and mainland edge” / “Lido e margine di terraferma”.",
+      "Roof inspection: before, the Lido terrain filled with the D placeholder colour; after, it shows the neutral not-applicable fill.",
+      "The low, working and high scenarios show distinct surfaces; the western margin floods at high water.",
+      "The row text states the sensitive-cell count and area and the no-picture line in both languages."
+    ],
+    "screenshotsCommitted": false
+  },
+  "findings": [
+    {
+      "id": "adriatic-class",
+      "finding": "The evidence card called the open Adriatic a channel.",
+      "status": "fixed",
+      "commit": "0995f111"
+    },
+    {
+      "id": "terrain-roof",
+      "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
+      "status": "fixed: roof marked not applicable (N) on every cell",
+      "commit": "0995f111"
+    },
+    {
+      "id": "san-nicolo-label",
+      "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
+      "status": "fixed",
+      "commit": "0995f111"
+    },
+    {
+      "id": "saved-views",
+      "finding": "Both saved views open the regional Lido reader, not San Marco, in English and Italian.",
+      "status": "verified in Chrome"
+    },
+    {
+      "id": "row-limits",
+      "finding": "The limits did not state the row’s water-sensitive area.",
+      "status": "fixed: count and area stated in both languages, with the no-picture line",
+      "commit": "0995f111"
+    }
+  ],
+  "previousReviews": [
+    {
+      "href": "./lido-mainland-edge-c540.json",
+      "gitRevision": "78debc3aba2adb2f568adf88c799606feaea78f6",
+      "sha256": "5e573439567a363a113a431620b18030c01d5df18b53e5d560adc3cb214cb14d",
+      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "status": "corrections-required",
+      "date": "2026-11-24"
+    },
+    {
+      "href": "./lido-mainland-edge-c540-recheck.json",
+      "gitRevision": "78debc3aba2adb2f568adf88c799606feaea78f6",
+      "sha256": "f8cbda2e29c9dd353ec1a662835eb36bb13ece02d23a20cf442d5a1bd37f0bee",
+      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
+      "status": "corrections-required",
+      "date": "2026-11-24"
+    }
+  ],
+  "record": "/reviews/district-audits/lido-mainland-edge-c540-artist.json"
+}

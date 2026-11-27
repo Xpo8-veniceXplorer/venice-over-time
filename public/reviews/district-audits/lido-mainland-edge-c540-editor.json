@@ -1,0 +1,1570 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c540",
+  "key": "lido-mainland-edge/c540",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
+  "date": "2026-11-27",
+  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
+  "note": {
+    "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102 km² change class between the low and high water scenarios. No dated site lies in this area at this date.",
+    "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102 km², cambiano classe tra lo scenario basso e quello alto. In quest’area non vi sono siti datati per questa data."
+  },
+  "scope": "Editor audit of every land and water polygon and every dated site in the area–edition (no sampling), tracing each attribute to its source.",
+  "gradeScore": {
+    "storedSlots": 138,
+    "applicable": 115,
+    "notApplicable": 23,
+    "supported": 115,
+    "corrections": 0,
+    "correctionPct": 0,
+    "byAttribute": {
+      "position": {
+        "supported": 23,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "footprint": {
+        "supported": 23,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "height": {
+        "supported": 23,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "roof": {
+        "supported": 0,
+        "corrections": 0,
+        "notApplicable": 23
+      },
+      "appearance": {
+        "supported": 23,
+        "corrections": 0,
+        "notApplicable": 0
+      },
+      "date": {
+        "supported": 23,
+        "corrections": 0,
+        "notApplicable": 0
+      }
+    }
+  },
+  "terrainScenarioChecksPassed": 69,
+  "sensitiveAreaM2": 102004437.82,
+  "findings": [
+    {
+      "id": "c540-adriatic-1",
+      "label": {
+        "en": "Adriatic water",
+        "it": "Mare Adriatico"
+      },
+      "zone": "adriatic",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -4.7,
+      "areaM2": 167649619.93,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Open sea seaward of the barrier at basin scale. Favero and Serandrei Barbero p. 84 places littoral sands against the coast; Bondesan describes the barrier and basins."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-east-barrier-1",
+      "label": {
+        "en": "Eastern barrier",
+        "it": "Cordone litoraneo orientale"
+      },
+      "zone": "east-barrier",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/north2017"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -0.45,
+      "areaM2": 4718790.19,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Fontana et al. (PDF p. 4) refer to the sandy barriers of the coast; Bondesan’s regional morphology supports a barrier setting. The drawn continuation is schematic."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lagoon-1",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -3.3,
+      "areaM2": 57146347.67,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lagoon-2",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -3.3,
+      "areaM2": 87080.55,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lagoon-3",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -3.3,
+      "areaM2": 6897.84,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lagoon-4",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -3.3,
+      "areaM2": 18307940.68,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lagoon-5",
+      "label": {
+        "en": "Lagoon basin",
+        "it": "Bacino lagunare"
+      },
+      "zone": "lagoon",
+      "sourceIds": [
+        "landscape/basins"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -3.3,
+      "areaM2": 343884.07,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero pp. 84–85 describe the lagoon sectors behind the barrier; Bondesan gives the basin at regional scale. The cells are residual parts of one authored basin."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-landward-marsh-1",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -1.66,
+      "areaM2": 29552514.6,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-landward-marsh-2",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -1.66,
+      "areaM2": 427632.08,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-landward-marsh-3",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -1.66,
+      "areaM2": 11768780.79,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-landward-marsh-4",
+      "label": {
+        "en": "Landward wetland margin",
+        "it": "Margine umido di gronda"
+      },
+      "zone": "landward-marsh",
+      "sourceIds": [
+        "landscape/north2017",
+        "landscape/north1983",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -1.66,
+      "areaM2": 1979335.91,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "marsh",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 85: the sector nearest the mainland was invaded by lagoon water at the end of the Roman period or later. Bondesan and Furlanetto §§12–13 give the river setting."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lido-barrier-1",
+      "label": {
+        "en": "Lido barrier",
+        "it": "Cordone litoraneo del Lido"
+      },
+      "zone": "lido-barrier",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -0.25,
+      "areaM2": 5116517.15,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 84 place littoral sands against the coast; Bondesan describes the barrier locality. D’Alpaos gives later maps only. The cut between the two cells is schematic."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-lido-barrier-2",
+      "label": {
+        "en": "Lido barrier",
+        "it": "Cordone litoraneo del Lido"
+      },
+      "zone": "lido-barrier",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [
+        "landscape/north1983"
+      ],
+      "surfaceM": -0.25,
+      "areaM2": 10244193.38,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Favero and Serandrei Barbero p. 84 place littoral sands against the coast; Bondesan describes the barrier locality. D’Alpaos gives later maps only. The cut between the two cells is schematic."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-mainland-1",
+      "label": {
+        "en": "Mainland rise",
+        "it": "Rialzo di terraferma"
+      },
+      "zone": "mainland",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "supplementalSources": [],
+      "surfaceM": 0.1,
+      "areaM2": 130262704.06,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto support the regional alluvial plain; Ninfo et al. locate Altinum as a northeastern control."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-mainland-2",
+      "label": {
+        "en": "Mainland rise",
+        "it": "Rialzo di terraferma"
+      },
+      "zone": "mainland",
+      "sourceIds": [
+        "landscape/rivers",
+        "landscape/altinum"
+      ],
+      "supplementalSources": [],
+      "surfaceM": 0.1,
+      "areaM2": 1676653.31,
+      "owners": [
+        "northern-lagoon",
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto support the regional alluvial plain; Ninfo et al. locate Altinum as a northeastern control."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-malamocco-inlet-1",
+      "label": {
+        "en": "Conjectural Malamocco opening",
+        "it": "Bocca ipotetica di Malamocco"
+      },
+      "zone": "malamocco-inlet",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.95,
+      "areaM2": 1999528.97,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No source locates this opening before 1350. Bondesan and D’Alpaos pp. 18–23 describe later configurations; the label calls it conjectural."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-san-nicolo-inlet-1",
+      "label": {
+        "en": "Schematic San Nicolò inlet",
+        "it": "Bocca schematica di San Nicolò"
+      },
+      "zone": "san-nicolo-inlet",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/works"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -3,
+      "areaM2": 3825727.3,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "sensitive": false,
+      "attributes": {
+        "position": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No source locates this opening before 1350. D’Alpaos pp. 18–23 describe later configurations; the label calls it schematic."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-western-flats-1",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "zone": "western-flats",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.05,
+      "areaM2": 55291089.88,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto §12: the Medoacus had its mouth and course inside the lagoon. Bondesan’s basin morphology supports tidal flats at the western margin. The local mouth and the freshwater–saline boundary are unresolved."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-western-flats-2",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "zone": "western-flats",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.05,
+      "areaM2": 3416.58,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto §12: the Medoacus had its mouth and course inside the lagoon. Bondesan’s basin morphology supports tidal flats at the western margin. The local mouth and the freshwater–saline boundary are unresolved."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-western-flats-3",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "zone": "western-flats",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.05,
+      "areaM2": 840.78,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto §12: the Medoacus had its mouth and course inside the lagoon. Bondesan’s basin morphology supports tidal flats at the western margin. The local mouth and the freshwater–saline boundary are unresolved."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-western-flats-4",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "zone": "western-flats",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.05,
+      "areaM2": 49033.13,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto §12: the Medoacus had its mouth and course inside the lagoon. Bondesan’s basin morphology supports tidal flats at the western margin. The local mouth and the freshwater–saline boundary are unresolved."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-western-flats-5",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "zone": "western-flats",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.05,
+      "areaM2": 2845710.85,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto §12: the Medoacus had its mouth and course inside the lagoon. Bondesan’s basin morphology supports tidal flats at the western margin. The local mouth and the freshwater–saline boundary are unresolved."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    },
+    {
+      "id": "c540-western-flats-6",
+      "label": {
+        "en": "Western tidal flats",
+        "it": "Piane di marea occidentali"
+      },
+      "zone": "western-flats",
+      "sourceIds": [
+        "landscape/basins",
+        "landscape/rivers"
+      ],
+      "supplementalSources": [],
+      "surfaceM": -2.05,
+      "areaM2": 86083.22,
+      "owners": [
+        "lido-mainland-edge"
+      ],
+      "classes": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "sensitive": true,
+      "attributes": {
+        "position": {
+          "stored": "C",
+          "editor": "C",
+          "outcome": "supported",
+          "basis": "Bondesan and Furlanetto §12: the Medoacus had its mouth and course inside the lagoon. Bondesan’s basin morphology supports tidal flats at the western margin. The local mouth and the freshwater–saline boundary are unresolved."
+        },
+        "footprint": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored proxy extent and partition. No outline of this date and no horizontal residual."
+        },
+        "height": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "Authored model surface. No measured ground or bed of this date tied to ZMPS."
+        },
+        "roof": {
+          "stored": "N",
+          "editor": "N",
+          "outcome": "not-applicable",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "The palette encodes model classes, with no period colour evidence."
+        },
+        "date": {
+          "stored": "D",
+          "editor": "D",
+          "outcome": "supported",
+          "basis": "No cited source dates this cell boundary to the edition. Its class follows the provisional water scenario."
+        }
+      }
+    }
+  ],
+  "sites": [],
+  "failuresAndFixes": [
+    {
+      "id": "adriatic-class",
+      "finding": "The evidence card called the open Adriatic a channel.",
+      "fix": "fixed",
+      "commit": "0995f111"
+    },
+    {
+      "id": "terrain-roof",
+      "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
+      "fix": "fixed: roof marked not applicable (N) on every cell",
+      "commit": "0995f111"
+    },
+    {
+      "id": "san-nicolo-label",
+      "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
+      "fix": "fixed",
+      "commit": "0995f111"
+    },
+    {
+      "id": "row-limits",
+      "finding": "The limits did not state the row’s water-sensitive area.",
+      "fix": "fixed: count and area stated in both languages, with the no-picture line",
+      "commit": "0995f111"
+    }
+  ],
+  "sources": {
+    "landscape/basins": "https://link.springer.com/chapter/10.1007/978-3-319-26194-2_15",
+    "landscape/works": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+    "landscape/north2017": "https://doi.org/10.1016/j.quaint.2016.12.038",
+    "landscape/north1983": "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+    "landscape/rivers": "https://doi.org/10.4000/geomorphologie.9815",
+    "landscape/altinum": "https://doi.org/10.1126/science.1174206",
+    "landscape/datum": "https://doi.org/10.5194/nhess-21-2643-2021",
+    "landscape/central1999": "https://doi.org/10.1017/S0003598X00088268",
+    "landscape/north2025": "https://doi.org/10.1002/arp.70004",
+    "metamauco": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf"
+  },
+  "previousReviews": [
+    {
+      "href": "./lido-mainland-edge-c540.json",
+      "gitRevision": "78debc3aba2adb2f568adf88c799606feaea78f6",
+      "sha256": "5e573439567a363a113a431620b18030c01d5df18b53e5d560adc3cb214cb14d",
+      "reviewer": "Independent historical auditor LME-540-840 (GPT-6.1 Sol)",
+      "status": "corrections-required",
+      "date": "2026-11-24"
+    },
+    {
+      "href": "./lido-mainland-edge-c540-recheck.json",
+      "gitRevision": "78debc3aba2adb2f568adf88c799606feaea78f6",
+      "sha256": "f8cbda2e29c9dd353ec1a662835eb36bb13ece02d23a20cf442d5a1bd37f0bee",
+      "reviewer": "Independent integrated reviewer early-c540-c840 (GPT-6.1 Sol)",
+      "status": "corrections-required",
+      "date": "2026-11-24"
+    }
+  ],
+  "record": "/reviews/district-audits/lido-mainland-edge-c540-editor.json"
+}
