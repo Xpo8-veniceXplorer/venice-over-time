@@ -1,5 +1,5 @@
 import { periodAppearanceSources } from './period-materials.js'
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
 
 const words = {
   en: {

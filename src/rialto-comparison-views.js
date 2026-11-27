@@ -1,4 +1,16 @@
-import { rialtoTodaySources } from './rialto-today-frontage.js'
+// The two photographs also support the Rialto Today evidence card.
+export const rialtoTodayPhotos = [
+  {
+    title: { en: 'Rialto from the north · 5 April 2024', it: 'Rialto da nord · 5 aprile 2024' },
+    url: 'https://commons.wikimedia.org/wiki/File:Pont_du_Rialto_vu_depuis_le_grand_canal.jpg',
+    rights: { en: 'Alex Sirac · CC BY 4.0', it: 'Alex Sirac · CC BY 4.0' },
+  },
+  {
+    title: { en: 'Rialto from the southwest · 11 December 2024', it: 'Rialto da sud-ovest · 11 dicembre 2024' },
+    url: 'https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg',
+    rights: { en: 'kallerna · CC BY-SA 4.0', it: 'kallerna · CC BY-SA 4.0' },
+  },
+]
 
 const carpaccio = {
   approach: 'rialto-carpaccio',
@@ -38,7 +50,7 @@ const today = {
     en: 'The raised view follows Sirac’s photo from the north, with the Fondaco at left and the Camerlenghi palace at right. The second photo shows the full stone arch and shop rows from the southwest.',
     it: 'La veduta rialzata riprende la foto di Sirac da nord, con il Fondaco a sinistra e il Palazzo dei Camerlenghi a destra. La seconda foto mostra l’intera arcata in pietra e le file di botteghe da sud-ovest.',
   },
-  sources: rialtoTodaySources.slice(0, 2).map(({ title, url, rights }) => ({ title, url, credit: rights })),
+  sources: rialtoTodayPhotos.map(({ title, url, rights }) => ({ title, url, credit: rights })),
 }
 
 export function rialtoComparisonView(eraId, placeId) {

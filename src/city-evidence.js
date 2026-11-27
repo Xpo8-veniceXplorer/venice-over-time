@@ -1,4 +1,4 @@
-import { eufemiaBellTower1500, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontages.js'
+import { eufemiaBellTowerId, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontage-evidence.js'
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
@@ -18,27 +18,22 @@ import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute19
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
-import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-c1863.js'
-import { carminiEdition, carminiTowerId } from './carmini-1846.js'
-import { carminiEvidence } from './carmini-1846-evidence.js'
-import { fondacoTurchiEvidence } from './fondaco-turchi-evidence.js'
+import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
+import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
-import { procuratie1500Id } from './landmark-procuratie.js'
-import { clockTower1500 } from './landmark-clock-tower.js'
+import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
-import { frari1913Edition, frari1913Id } from './frari-1913.js'
-import { frari1913Evidence } from './frari-1913-evidence.js'
-import { sanGiorgioCrossingId } from './san-giorgio-1913.js'
-import { sanGiorgioCrossingEvidence } from './san-giorgio-1913-evidence.js'
+import { frari1913Edition, frari1913Evidence, frari1913Id } from './frari-1913-evidence.js'
+import { sanGiorgioCrossingEvidence, sanGiorgioCrossingId } from './san-giorgio-1913-evidence.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
-export { evidenceSources, detailedSiteIds }
-export const evidenceEditionIds = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-export const evidenceAttributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
+import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+
+export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
 
 const eufemiaPlan = 'giudecca-eufemia-tower-plan'
 const { title: towerPlanTitle, url: towerPlanUrl } = giudeccaEarlyFrontageSources[eufemiaPlan]
@@ -56,7 +51,7 @@ const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
       'La guida indica per il vecchio campanile un’altezza totale di 98,6 m e una larghezza di 12,8 m. Il campanile si rastrema di circa 1 m fino alla cella. La guida non indica le quote della cella, dell’attico e della cuspide né precisa se l’altezza comprenda l’angelo.'),
   })
 
-// Reviewed in 21849f86 and aa88a7f8: evidence only, no assigned finish.
+// Reviewed in PR #204 against Squassina 2011, pp. 267–269, fig. 24a: evidence only, no assigned finish.
 export const botera1500Appearance = {
   wallId: 'osm-19269990-8886bd4e0fbc6eb1',
   facadeId: 'botera-1500-west-edge',
@@ -305,7 +300,7 @@ export function featureEvidence(eraId, id) {
     }
   }
   const frontage = giudeccaEarlyFrontage(eraId, id)
-  if (frontage && id === eufemiaBellTower1500.id) {
+  if (frontage && id === eufemiaBellTowerId) {
     const record = entry(id, 'giudecca', 'present', frontage.title, 'CCDCBB', ['1500', eufemiaPlan], frontage.scope, [])
     for (const attribute of ['position', 'footprint']) record.attributes[attribute].sourceIds = [eufemiaPlan]
     for (const attribute of ['height', 'roof', 'appearance', 'date']) record.attributes[attribute].sourceIds = ['1500']
@@ -393,7 +388,7 @@ export function featureEvidence(eraId, id) {
     record.attributes.date = { grade: 'B', sourceIds: views, note: form.note }
     return record
   }
-  if (eraId === '1500' && id === clockTower1500.id) {
+  if (eraId === '1500' && id === clockTower1500Id) {
     const history = 'san-marco-muve-clock-phases'
     const depiction = ['1500', history]
     const record = entry(id, 'san-marco', 'present', bi('Clock Tower, central body', 'Torre dell’Orologio, corpo centrale'),

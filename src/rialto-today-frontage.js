@@ -15,24 +15,6 @@ export const rialtoTodayFrontage = {
   height: 20.62,
 }
 
-export const rialtoTodaySources = [
-  {
-    title: { en: 'Rialto from the north · 5 April 2024', it: 'Rialto da nord · 5 aprile 2024' },
-    url: 'https://commons.wikimedia.org/wiki/File:Pont_du_Rialto_vu_depuis_le_grand_canal.jpg',
-    rights: { en: 'Alex Sirac · CC BY 4.0', it: 'Alex Sirac · CC BY 4.0' },
-  },
-  {
-    title: { en: 'Rialto from the southwest · 11 December 2024', it: 'Rialto da sud-ovest · 11 dicembre 2024' },
-    url: 'https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg',
-    rights: { en: 'kallerna · CC BY-SA 4.0', it: 'kallerna · CC BY-SA 4.0' },
-  },
-  {
-    title: { en: 'Residential footprint 450089509', it: 'Sagoma residenziale 450089509' },
-    url: 'https://www.openstreetmap.org/way/450089509',
-    rights: { en: 'OpenStreetMap contributors · ODbL', it: 'Contributori OpenStreetMap · ODbL' },
-  },
-]
-
 /** @param {string} eraId @param {Record<string, unknown>} properties */
 export function isRialtoTodayWall(eraId, { building_id, tier, base, height, first, last }) {
   const frontage = rialtoTodayFrontage

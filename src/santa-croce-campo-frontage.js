@@ -9,39 +9,6 @@ export const campo1501Frontage = {
   // Along the campo edge from Calle de la Vida towards the red adjoining house.
   edge: [[12.327749133110046, 45.440459931178054], [12.327845692634583, 45.44045240328893]],
   wallHeight: 15,
-  title: { en: 'Santa Croce 1501 · Campo San Giacomo dall’Orio', it: 'Santa Croce 1501 · Campo San Giacomo dall’Orio' },
-  observation: {
-    en: 'Manfred Heyde’s photograph of 21 September 2006 shows a yellow-ochre, plaster-like finish on the house above the Capitan Uncino awning. The upper openings are rectangular, with dark green shutters and pale stone-like trim. Two taller openings are visible immediately above the awning.',
-    it: 'La fotografia di Manfred Heyde del 21 settembre 2006 mostra una finitura giallo ocra, dall’aspetto di intonaco, sulla casa sopra la tenda del Capitan Uncino. Le aperture superiori sono rettangolari, con imposte verde scuro e finiture chiare dall’aspetto lapideo. Subito sopra la tenda si vedono due aperture più alte.',
-  },
-  placement: {
-    en: 'The mapped entrance and parcel corners identify the same campo face in the current atlas. Today uses the 2006 window pattern as a continuity inference, with approximate proportions and colours fitted to the atlas wall. The present condition of the finish is unverified.',
-    it: 'L’ingresso cartografato e gli angoli della sagoma individuano lo stesso fronte sul campo nell’atlante odierno. La veduta odierna ripropone lo schema delle finestre del 2006 come ipotesi di continuità, con proporzioni e colori indicativi adattati al muro dell’atlante. Lo stato attuale della finitura resta da verificare.',
-  },
-  limits: {
-    en: 'Trees partly obscure the upper storeys and the awning hides the door and shopfront. The exact dimensions, render composition, stone type, other faces and the attribution of roof fittings remain unresolved. The frontage appearance on 17 September 1997 also remains unresolved.',
-    it: 'Gli alberi nascondono parte dei piani superiori e la tenda copre la porta e la vetrina. Restano da verificare le dimensioni esatte, la composizione dell’intonaco, il tipo di pietra, gli altri prospetti e l’attribuzione degli elementi sul tetto. Anche l’aspetto del fronte al 17 settembre 1997 resta da verificare.',
-  },
-  sources: [
-    {
-      title: {
-        en: 'Manfred Heyde · Campo San Giacomo dall’Orio, 21 September 2006',
-        it: 'Manfred Heyde · Campo San Giacomo dall’Orio, 21 settembre 2006',
-      },
-      url: 'https://commons.wikimedia.org/wiki/File:Venice_Campo_S._Giacomo_dell_Orio.jpg',
-      rights: { en: 'Wikimedia Commons · CC BY-SA 4.0', it: 'Wikimedia Commons · CC BY-SA 4.0' },
-    },
-    {
-      title: { en: 'OpenStreetMap · building outline', it: 'OpenStreetMap · sagoma dell’edificio' },
-      url: 'https://www.openstreetmap.org/way/331813870/history/2',
-      rights: { en: 'ODbL 1.0', it: 'ODbL 1.0' },
-    },
-    {
-      title: { en: 'OpenStreetMap · entrance at Santa Croce 1501', it: 'OpenStreetMap · ingresso al civico 1501 di Santa Croce' },
-      url: 'https://www.openstreetmap.org/node/762194307/history/5',
-      rights: { en: 'ODbL 1.0', it: 'ODbL 1.0' },
-    },
-  ],
 }
 
 /**

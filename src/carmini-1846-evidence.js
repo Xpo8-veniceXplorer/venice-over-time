@@ -1,5 +1,12 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
+export const carminiEdition = '1846'
+export const carminiPlaceId = 'santa-maria-dei-carmini'
+export const carminiTowerId = 'santa-maria-dei-carmini-campanile'
+export const carminiDrawId = 'osm-8180401322-029202a202400220'
+/** @type {[number, number]} */
+export const carminiTowerCoordinate = [12.3222072, 45.4330421]
+
 const rights = bi('Public domain', 'Pubblico dominio')
 const account = addReference('carmini-1847-description', 'Venezia e le sue lagune (1847) · Santa Maria del Carmine, p. 144',
   'Internet Archive', 'https://archive.org/details/veneziaelesuelag22corr/page/n155/mode/1up', {

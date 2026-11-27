@@ -1,5 +1,7 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
+export const sanGiorgioCrossingId = 'osm-3978244582-ff984173b2dd1d17'
+
 const plan = addReference('san-giorgio-crossing-osm', 'OpenStreetMap · way 397824458', 'OpenStreetMap contributors',
   'https://www.openstreetmap.org/way/397824458', { rights: bi('ODbL 1.0', 'ODbL 1.0') })
 const bertottiSection = addReference('san-giorgio-bertotti-section', 'Bertotti Scamozzi · 1783, IV, tav. VII', 'Getty Research Institute',

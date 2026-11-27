@@ -1,8 +1,8 @@
 import { ExtrudeGeometry, Path, Shape } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { frari1913Edition, frari1913Id } from './frari-1913-evidence.js'
 
-export const frari1913Id = 'osm-8154422202-d4c62db875f9a624'
-export const frari1913Edition = '1913'
+export { frari1913Edition, frari1913Id }
 
 const width = 9.40
 const depth = 9.06

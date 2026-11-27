@@ -5,7 +5,7 @@ import medieval from '../data/early-medieval.json' with { type: 'json' }
 import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
 import castello from '../data/early-castello-c1346.json' with { type: 'json' }
 import { earlyPiazzaPacket } from './early-piazza.js'
-import { palmieriNotes } from './early-palmieri.js'
+import { palmieriNotes } from './early-palmieri-evidence.js'
 import { sanNicoloPacket } from './early-san-nicolo.js'
 import { arcadeFootprint, arcadeReading, arcadeRecord, arcadeSources, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donato1200Note, donatoId, donatoPacket } from './murano-donato.js'

@@ -1,18 +1,8 @@
 import { ExtrudeGeometry, Path, Shape } from 'three'
-import data from '../data/giudecca-early-frontages.json' with { type: 'json' }
+import { eufemiaBellTowerId } from './giudecca-early-frontage-evidence.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
-/** @typedef {import('./period-materials.js').Appearance} Appearance */
-/** @typedef {{ edition: string, title: { en: string, it: string }, scope: { en: string, it: string },
- * appearance: Pick<Appearance, 'wall' | 'colour' | 'facade'> }} Frontage */
-
-export const giudeccaEarlyFrontageSources = data.sources
-const frontages = /** @type {Record<string, Frontage>} */ (/** @type {unknown} */ (data.frontages))
-
-export function giudeccaEarlyFrontage(eraId, id) {
-  const record = Object.hasOwn(frontages, id) ? frontages[id] : undefined
-  return record?.edition === eraId ? record : undefined
-}
+export { giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontage-evidence.js'
 
 function opening(x, bottom, width, shoulder) {
   const arch = new Path()
@@ -57,7 +47,7 @@ function bellTower(overview) {
 
 /** @type {{id: string, coordinate: [number, number], bearing: number, checkExtrusions: boolean, build: (overview: boolean) => import('three').Group}} */
 export const eufemiaBellTower1500 = {
-  id: 'sant-eufemia-bell-tower',
+  id: eufemiaBellTowerId,
   coordinate: [12.3238051, 45.4269166],
   bearing: 201,
   checkExtrusions: true,

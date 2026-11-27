@@ -1,6 +1,7 @@
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { procuratie1500Id } from './san-marco-1500-landmarks.js'
 
-export const procuratie1500Id = 'san-marco-medieval-procuratie-north-1500'
+export { procuratie1500Id }
 
 /** @type {[number, number]} */
 export const procuratie1500Anchor = [12.338031, 45.434306]

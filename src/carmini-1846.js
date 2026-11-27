@@ -1,10 +1,8 @@
 import { ExtrudeGeometry, Shape, Vector2 } from 'three'
+import { carminiTowerCoordinate, carminiTowerId } from './carmini-1846-evidence.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
-export const carminiEdition = '1846'
-export const carminiPlaceId = 'santa-maria-dei-carmini'
-export const carminiTowerId = 'santa-maria-dei-carmini-campanile'
-export const carminiDrawId = 'osm-8180401322-029202a202400220'
+export { carminiDrawId, carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846-evidence.js'
 
 function tower(overview) {
   const g = new LandmarkGeometry()
@@ -65,5 +63,5 @@ function tower(overview) {
 
 /** @type {ReturnType<typeof import('./city-landmarks.js').landmarkDefinitions>[number]} */
 export const carminiLandmark = {
-  id: carminiTowerId, coordinate: [12.3222072, 45.4330421], bearing: 61, checkExtrusions: true, build: tower,
+  id: carminiTowerId, coordinate: carminiTowerCoordinate, bearing: 61, checkExtrusions: true, build: tower,
 }

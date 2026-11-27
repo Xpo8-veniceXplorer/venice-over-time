@@ -1,13 +1,3 @@
-import { benvenuti1913 } from './benvenuti-1913.js'
-import { camerlenghiSource } from './camerlenghi-1913.js'
-import { evidenceEditionIds } from './city-evidence.js'
-import { mosto1913 } from './mosto-1913-frontage.js'
-
-/** @typedef {{en: string, it: string}} Localized */
-/** @typedef {{name: string, facade: Localized, roof?: Localized, model?: Localized, identitySource?: {title: Localized, url: string, rights: Localized}}} RightBankFrontage */
-
-const edition = evidenceEditionIds.indexOf('1913')
-
 export const dolfin1913 = {
   edition: '1913',
   wallId: 'osm-19269730-821931ceb79590b1',
@@ -17,60 +7,4 @@ export const dolfin1913 = {
     [12.335963398218155, 45.43962244735374],
     [12.336058616638184, 45.439503881223544],
   ]),
-}
-
-export const rightBankAutochrome = {
-  title: {
-    en: `${camerlenghiSource.title} · October 1912 · ${camerlenghiSource.inventory}`,
-    it: `${camerlenghiSource.title} · ottobre 1912 · ${camerlenghiSource.inventory}`,
-  },
-  url: camerlenghiSource.url,
-  rights: {
-    en: `Archives de la Planète, Département des Hauts-de-Seine, musée Albert-Kahn · ${camerlenghiSource.rights}`,
-    it: `Archives de la Planète, Département des Hauts-de-Seine, musée Albert-Kahn · ${camerlenghiSource.rights}`,
-  },
-}
-
-export const rightBankComparison = {
-  title: {
-    en: 'Grand Canal from Rialto Bridge, 1927 · comparison of the façades',
-    it: 'Canal Grande dal ponte di Rialto, 1927 · confronto dei prospetti',
-  },
-  url: 'https://fortepan.hu/en/photos/?id=11916',
-  rights: {
-    en: 'FOTO:FORTEPAN / Kurutz Márton · CC BY-SA 3.0',
-    it: 'FOTO:FORTEPAN / Kurutz Márton · CC BY-SA 3.0',
-  },
-}
-
-// Only the canal-facing portions seen in the autochrome are described here.
-const frontages = new Map(/** @type {[string, RightBankFrontage][]} */ ([
-  [mosto1913.wallId, mosto1913.evidence],
-  [dolfin1913.wallId, {
-    name: 'Palazzo Dolfin',
-    facade: {
-      en: 'The visible strip beside Ca’ da Mosto shows tall, narrow arched openings in two rows, a muted brown-grey surface and a pale corner strip.',
-      it: 'Il tratto visibile accanto a Ca’ da Mosto mostra due file di aperture alte e strette ad arco, una superficie di tono grigio-bruno smorzato e una fascia chiara all’angolo.',
-    },
-    model: {
-      en: 'The 3D view fits these details to the registered canal-facing strip of the schematic atlas wall. The shades and dimensions are illustrative.',
-      it: 'La vista 3D riproduce questi dettagli sul tratto del muro schematico dell’atlante corrispondente al prospetto sul canale. Le tinte e le dimensioni sono indicative.',
-    },
-    roof: {
-      en: 'The silhouette of a raised, roofed structure is visible above the eaves. Its exact position, dimensions, construction and covering are uncertain.',
-      it: 'Sopra la gronda si staglia la sagoma di una struttura rialzata e coperta. Restano incerti la posizione esatta, le dimensioni, la struttura e il manto di copertura.',
-    },
-  }],
-]))
-
-/**
- * @param {string} eraId
- * @param {{building_id?: string, tier?: string, base?: number, first?: number, last?: number, dolfinFrontage?: boolean, benvenutiFrontage?: boolean, mostoFrontage?: boolean}} properties
- */
-export function rightBankFrontageFor(eraId, { building_id, tier, base, first, last, dolfinFrontage, benvenutiFrontage, mostoFrontage }) {
-  if (eraId !== '1913' || tier !== 'wall' || base !== 0 || !(first <= edition && last >= edition)) return undefined
-  if (building_id === dolfin1913.wallId && !dolfinFrontage) return undefined
-  if (building_id === benvenuti1913.wallId) return benvenutiFrontage ? benvenuti1913.evidence : undefined
-  if (building_id === mosto1913.wallId && !mostoFrontage) return undefined
-  return frontages.get(building_id)
 }

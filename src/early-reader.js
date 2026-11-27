@@ -1,6 +1,6 @@
-import { palmieriHouse } from './early-palmieri.js'
+import { palmieriHouse } from './early-palmieri-evidence.js'
 import { appearanceSection } from './appearance-reader.js'
-import { evidenceAttributes } from './city-evidence.js'
+import { evidenceAttributes } from './evidence-editions.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
 import { earlyCoverageRows } from './early-editions.js'
@@ -15,8 +15,8 @@ import { churchReadings, inscriptionReading, torcelloInscription as torcello } f
 import ducal from '../data/early-ducal.json' with { type: 'json' }
 import north from '../data/early-north.json' with { type: 'json' }
 import pact from '../data/early-pact.json' with { type: 'json' }
-import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-reader.js'
-import { escape as h, icon } from './template.js'
+import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-common.js'
+import { escape as h, icon } from './markup.js'
 import { releasePath } from './release-path.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 
