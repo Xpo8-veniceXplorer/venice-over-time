@@ -59,7 +59,7 @@ test('early cohort paint, façade and bilingual card share the selected stock id
 })
 
 // Walls outside a cohort take the illustrative period tone for their own ID.
-const periodTone = edition => createPropertyExpression(wallTone(appearanceFor(edition).colour.value, tileWall.building_id),
+const periodTone = edition => createPropertyExpression(wallTone(edition, tileWall.building_id).colour,
   colourProperty).value.evaluate({ zoom: 16 }, { properties: {} }).toString()
 
 test('early cohorts respect stock dates, later walls, review records and the Rialto pilot', () => {

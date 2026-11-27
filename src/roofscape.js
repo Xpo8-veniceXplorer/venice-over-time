@@ -97,7 +97,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const eraId = evidenceEditionIds[edition]
   const roof = appearanceFor(eraId).roof.value
   const fallback = new Color(periodMaterials[roof].baseColor)
-  const tones = roofTones(periodMaterials[roof].baseColor).map(tone => new Color(tone))
+  const tones = roofTones(eraId).map(tone => new Color(tone))
   const ridgeColors = batches.some(([first, last, , , lines, id]) =>
     first <= edition && edition <= last && lines.length && typeof id === 'string' && giudeccaRoofColour(eraId, id),
   ) ? [] : undefined

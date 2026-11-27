@@ -24,21 +24,20 @@ test('distant Giudecca roof and ridge paint follows the exact dated building ID'
     const paint = style.layers.find(item => item.id === layer).paint['fill-extrusion-color']
     const result = createPropertyExpression(paint, extrusionColour)
     assert.equal(result.result, 'success')
-    for (const [id, colour] of [[paintedId, data.familyColour], [held, roofTone(fallback, 3)], [undefined, fallback]]) {
+    for (const [id, colour] of [[paintedId, data.familyColour], [held, roofTone('1997', 3).colour], [undefined, roofTone('1997').colour]]) {
       const value = result.value.evaluate({ zoom: 14.8 }, { properties: id ? { building_id: id, tone: 3 } : {} })
       assert.deepEqual(value, StyleColor.parse(colour))
     }
     const late = createPropertyExpression(cityStyle('1913').layers.find(item => item.id === layer).paint['fill-extrusion-color'],
       extrusionColour)
     assert.equal(late.result, 'success')
-    const lateFallback = periodMaterials[appearanceFor('1913').roof.value].baseColor
     for (const id of [paintedId, held]) {
       assert.deepEqual(late.value.evaluate({ zoom: 14.8 }, { properties: { building_id: id, tone: 2 } }),
-        StyleColor.parse(roofTone(lateFallback, 2)))
+        StyleColor.parse(roofTone('1913', 2).colour))
     }
   }
   assert.deepEqual(cityStyle('1997').layers.find(item => item.id === 'city-buildings').paint['fill-extrusion-color'],
-    wallToneExpression(appearanceFor('1997').colour.value))
+    wallToneExpression('1997'))
 })
 
 test('close roof and ridge buffers preserve geometry and the legacy and historical colours', () => {
@@ -48,8 +47,8 @@ test('close roof and ridge buffers preserve geometry and the legacy and historic
   const base = batches.map(batch => batch.slice(0, 5))
   const prior = roofscapeBuffers(base, 6, 16)
   const candidate = roofscapeBuffers(batches, 6, 16)
-  // Both batches carry tone bin 0, the period colour, under either layout.
-  const original = new Color(fallback).toArray()
+  // Both batches carry tone bin 0 and take its palette tone under either layout.
+  const original = new Color(roofTone('1997').colour).toArray()
   assert.deepEqual(prior.colors, [...original, ...original, ...original, ...original, ...original, ...original])
   const family = new Color(data.familyColour).toArray()
   assert.deepEqual(candidate.positions, prior.positions)

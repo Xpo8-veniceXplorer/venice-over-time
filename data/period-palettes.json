@@ -1,0 +1,851 @@
+{
+ "1500": {
+  "wall": {
+   "basis": "sampled",
+   "samples": 10,
+   "sourceIds": [
+    "rialto-carpaccio-frontages",
+    "true-cross-bellini-san-lorenzo",
+    "true-cross-mansueti-san-lio"
+   ],
+   "tones": [
+    {
+     "colour": "#e0ccc4",
+     "material": "lime-plaster",
+     "share": 0.1
+    },
+    {
+     "colour": "#b7a498",
+     "material": "lime-plaster",
+     "share": 0.2
+    },
+    {
+     "colour": "#bb9276",
+     "material": "lime-plaster",
+     "share": 0.4
+    },
+    {
+     "colour": "#806456",
+     "material": "lime-plaster",
+     "share": 0.3
+    }
+   ]
+  },
+  "trim": {
+   "basis": "sampled",
+   "samples": 4,
+   "sourceIds": [
+    "rialto-carpaccio-frontages",
+    "true-cross-bellini-san-lorenzo"
+   ],
+   "tones": [
+    {
+     "colour": "#dfd3cf",
+     "material": "istrian-stone",
+     "share": 0.5
+    },
+    {
+     "colour": "#ddc3a9",
+     "material": "istrian-stone",
+     "share": 0.5
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
+ "c1729": {
+  "wall": {
+   "basis": "sampled",
+   "samples": 12,
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "carlevarijs-regatta-1711"
+   ],
+   "tones": [
+    {
+     "colour": "#e4d2b5",
+     "material": "lime-plaster",
+     "share": 0.167
+    },
+    {
+     "colour": "#b3936b",
+     "material": "lime-plaster",
+     "share": 0.25
+    },
+    {
+     "colour": "#957c5d",
+     "material": "lime-plaster",
+     "share": 0.333
+    },
+    {
+     "colour": "#725648",
+     "material": "lime-plaster",
+     "share": 0.25
+    }
+   ]
+  },
+  "trim": {
+   "basis": "sampled",
+   "samples": 2,
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views"
+   ],
+   "tones": [
+    {
+     "colour": "#ccbda5",
+     "material": "istrian-stone",
+     "share": 0.5
+    },
+    {
+     "colour": "#98805a",
+     "material": "istrian-stone",
+     "share": 0.5
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
+ "1846": {
+  "wall": {
+   "basis": "carried",
+   "from": [
+    "c1729",
+    "1913"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "carlevarijs-regatta-1711",
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#e4d2b5",
+     "material": "lime-plaster",
+     "share": 0.061
+    },
+    {
+     "colour": "#b3936b",
+     "material": "lime-plaster",
+     "share": 0.091
+    },
+    {
+     "colour": "#957c5d",
+     "material": "lime-plaster",
+     "share": 0.121
+    },
+    {
+     "colour": "#725648",
+     "material": "lime-plaster",
+     "share": 0.091
+    },
+    {
+     "colour": "#bca399",
+     "material": "lime-plaster",
+     "share": 0.106
+    },
+    {
+     "colour": "#9c9597",
+     "material": "lime-plaster",
+     "share": 0.318
+    },
+    {
+     "colour": "#a79183",
+     "material": "lime-plaster",
+     "share": 0.106
+    },
+    {
+     "colour": "#65646d",
+     "material": "lime-plaster",
+     "share": 0.106
+    }
+   ]
+  },
+  "trim": {
+   "basis": "carried",
+   "from": [
+    "c1729",
+    "1913"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#ccbda5",
+     "material": "istrian-stone",
+     "share": 0.182
+    },
+    {
+     "colour": "#98805a",
+     "material": "istrian-stone",
+     "share": 0.182
+    },
+    {
+     "colour": "#d7cbca",
+     "material": "istrian-stone",
+     "share": 0.318
+    },
+    {
+     "colour": "#a29f9f",
+     "material": "istrian-stone",
+     "share": 0.318
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
+ "c1863": {
+  "wall": {
+   "basis": "carried",
+   "from": [
+    "c1729",
+    "1913"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "carlevarijs-regatta-1711",
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#e4d2b5",
+     "material": "lime-plaster",
+     "share": 0.045
+    },
+    {
+     "colour": "#b3936b",
+     "material": "lime-plaster",
+     "share": 0.068
+    },
+    {
+     "colour": "#957c5d",
+     "material": "lime-plaster",
+     "share": 0.09
+    },
+    {
+     "colour": "#725648",
+     "material": "lime-plaster",
+     "share": 0.068
+    },
+    {
+     "colour": "#bca399",
+     "material": "lime-plaster",
+     "share": 0.122
+    },
+    {
+     "colour": "#9c9597",
+     "material": "lime-plaster",
+     "share": 0.364
+    },
+    {
+     "colour": "#a79183",
+     "material": "lime-plaster",
+     "share": 0.122
+    },
+    {
+     "colour": "#65646d",
+     "material": "lime-plaster",
+     "share": 0.122
+    }
+   ]
+  },
+  "trim": {
+   "basis": "carried",
+   "from": [
+    "c1729",
+    "1913"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#ccbda5",
+     "material": "istrian-stone",
+     "share": 0.136
+    },
+    {
+     "colour": "#98805a",
+     "material": "istrian-stone",
+     "share": 0.136
+    },
+    {
+     "colour": "#d7cbca",
+     "material": "istrian-stone",
+     "share": 0.364
+    },
+    {
+     "colour": "#a29f9f",
+     "material": "istrian-stone",
+     "share": 0.364
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
+ "c1886": {
+  "wall": {
+   "basis": "carried",
+   "from": [
+    "c1729",
+    "1913"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "carlevarijs-regatta-1711",
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#e4d2b5",
+     "material": "lime-plaster",
+     "share": 0.025
+    },
+    {
+     "colour": "#b3936b",
+     "material": "lime-plaster",
+     "share": 0.037
+    },
+    {
+     "colour": "#957c5d",
+     "material": "lime-plaster",
+     "share": 0.049
+    },
+    {
+     "colour": "#725648",
+     "material": "lime-plaster",
+     "share": 0.037
+    },
+    {
+     "colour": "#bca399",
+     "material": "lime-plaster",
+     "share": 0.142
+    },
+    {
+     "colour": "#9c9597",
+     "material": "lime-plaster",
+     "share": 0.427
+    },
+    {
+     "colour": "#a79183",
+     "material": "lime-plaster",
+     "share": 0.142
+    },
+    {
+     "colour": "#65646d",
+     "material": "lime-plaster",
+     "share": 0.142
+    }
+   ]
+  },
+  "trim": {
+   "basis": "carried",
+   "from": [
+    "c1729",
+    "1913"
+   ],
+   "sourceIds": [
+    "canaletto-ca-rezzonico-views",
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#ccbda5",
+     "material": "istrian-stone",
+     "share": 0.073
+    },
+    {
+     "colour": "#98805a",
+     "material": "istrian-stone",
+     "share": 0.073
+    },
+    {
+     "colour": "#d7cbca",
+     "material": "istrian-stone",
+     "share": 0.427
+    },
+    {
+     "colour": "#a29f9f",
+     "material": "istrian-stone",
+     "share": 0.427
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
+ "1913": {
+  "wall": {
+   "basis": "sampled",
+   "samples": 6,
+   "sourceIds": [
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#bca399",
+     "material": "lime-plaster",
+     "share": 0.167
+    },
+    {
+     "colour": "#9c9597",
+     "material": "lime-plaster",
+     "share": 0.5
+    },
+    {
+     "colour": "#a79183",
+     "material": "lime-plaster",
+     "share": 0.167
+    },
+    {
+     "colour": "#65646d",
+     "material": "lime-plaster",
+     "share": 0.167
+    }
+   ]
+  },
+  "trim": {
+   "basis": "sampled",
+   "samples": 2,
+   "sourceIds": [
+    "leon-1912-autochromes"
+   ],
+   "tones": [
+    {
+     "colour": "#d7cbca",
+     "material": "istrian-stone",
+     "share": 0.5
+    },
+    {
+     "colour": "#a29f9f",
+     "material": "istrian-stone",
+     "share": 0.5
+    }
+   ]
+  },
+  "roof": {
+   "basis": "carried",
+   "from": [
+    "1997"
+   ],
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  }
+ },
+ "1997": {
+  "roof": {
+   "basis": "orthophoto",
+   "samples": 3943,
+   "sourceIds": [
+    "pcn-orthophoto-2000"
+   ],
+   "tones": [
+    {
+     "colour": "#c8af9e",
+     "material": "clay-roof-tile",
+     "share": 0.183
+    },
+    {
+     "colour": "#ba9c8d",
+     "material": "clay-roof-tile",
+     "share": 0.366
+    },
+    {
+     "colour": "#a98f83",
+     "material": "clay-roof-tile",
+     "share": 0.318
+    },
+    {
+     "colour": "#927b72",
+     "material": "clay-roof-tile",
+     "share": 0.112
+    },
+    {
+     "colour": "#63544e",
+     "material": "clay-roof-tile",
+     "share": 0.021
+    }
+   ]
+  },
+  "wall": {
+   "basis": "carried",
+   "from": [
+    "1913",
+    "today"
+   ],
+   "sourceIds": [
+    "convertini-castello-2022",
+    "franganillo-venice-2024",
+    "leon-1912-autochromes",
+    "rialto-sirac-frontages"
+   ],
+   "tones": [
+    {
+     "colour": "#bca399",
+     "material": "lime-plaster",
+     "share": 0.043
+    },
+    {
+     "colour": "#9c9597",
+     "material": "lime-plaster",
+     "share": 0.128
+    },
+    {
+     "colour": "#a79183",
+     "material": "lime-plaster",
+     "share": 0.043
+    },
+    {
+     "colour": "#65646d",
+     "material": "lime-plaster",
+     "share": 0.043
+    },
+    {
+     "colour": "#f0d8b8",
+     "material": "lime-plaster",
+     "share": 0.149
+    },
+    {
+     "colour": "#e4a46e",
+     "material": "lime-plaster",
+     "share": 0.149
+    },
+    {
+     "colour": "#977d6c",
+     "material": "lime-plaster",
+     "share": 0.297
+    },
+    {
+     "colour": "#7f4d43",
+     "material": "lime-plaster",
+     "share": 0.149
+    }
+   ]
+  },
+  "trim": {
+   "basis": "carried",
+   "from": [
+    "1913",
+    "today"
+   ],
+   "sourceIds": [
+    "franganillo-venice-2024",
+    "leon-1912-autochromes",
+    "rialto-sirac-frontages"
+   ],
+   "tones": [
+    {
+     "colour": "#d7cbca",
+     "material": "istrian-stone",
+     "share": 0.128
+    },
+    {
+     "colour": "#a29f9f",
+     "material": "istrian-stone",
+     "share": 0.128
+    },
+    {
+     "colour": "#a5aca9",
+     "material": "istrian-stone",
+     "share": 0.372
+    },
+    {
+     "colour": "#797472",
+     "material": "istrian-stone",
+     "share": 0.372
+    }
+   ]
+  }
+ },
+ "today": {
+  "wall": {
+   "basis": "sampled",
+   "samples": 10,
+   "sourceIds": [
+    "convertini-castello-2022",
+    "franganillo-venice-2024",
+    "rialto-sirac-frontages"
+   ],
+   "tones": [
+    {
+     "colour": "#f0d8b8",
+     "material": "lime-plaster",
+     "share": 0.2
+    },
+    {
+     "colour": "#e4a46e",
+     "material": "lime-plaster",
+     "share": 0.2
+    },
+    {
+     "colour": "#977d6c",
+     "material": "lime-plaster",
+     "share": 0.4
+    },
+    {
+     "colour": "#7f4d43",
+     "material": "lime-plaster",
+     "share": 0.2
+    }
+   ]
+  },
+  "trim": {
+   "basis": "sampled",
+   "samples": 4,
+   "sourceIds": [
+    "franganillo-venice-2024",
+    "rialto-sirac-frontages"
+   ],
+   "tones": [
+    {
+     "colour": "#a5aca9",
+     "material": "istrian-stone",
+     "share": 0.5
+    },
+    {
+     "colour": "#797472",
+     "material": "istrian-stone",
+     "share": 0.5
+    }
+   ]
+  },
+  "roof": {
+   "basis": "orthophoto",
+   "samples": 9062,
+   "sourceIds": [
+    "pcn-orthophoto-2012"
+   ],
+   "tones": [
+    {
+     "colour": "#a18b7b",
+     "material": "clay-roof-tile",
+     "share": 0.142
+    },
+    {
+     "colour": "#987a68",
+     "material": "clay-roof-tile",
+     "share": 0.171
+    },
+    {
+     "colour": "#897467",
+     "material": "clay-roof-tile",
+     "share": 0.382
+    },
+    {
+     "colour": "#776459",
+     "material": "clay-roof-tile",
+     "share": 0.247
+    },
+    {
+     "colour": "#5a4941",
+     "material": "clay-roof-tile",
+     "share": 0.059
+    }
+   ]
+  }
+ }
+}

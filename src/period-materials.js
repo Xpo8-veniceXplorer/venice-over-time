@@ -1,5 +1,5 @@
 import { caDaMosto, mostoSources } from './ca-da-mosto.js'
-import { wallTone } from './city-tones.js'
+import { hasPalette, paletteFor, roofTone, trimTone, wallTone } from './city-tones.js'
 import giudeccaEarlyFrontages from '../data/giudecca-early-frontages.json' with { type: 'json' }
 import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
@@ -185,36 +185,68 @@ export function appearanceFieldsFor(eraId, buildingId) {
 export function appearanceFor(eraId, buildingId, properties) {
   if (!Object.hasOwn(data.editions, eraId)) throw new RangeError('Unknown appearance edition: ' + eraId)
 
-  const profile = data.editions[eraId]
-  const type = data.profiles[profile]
-  const cityPalette = ['renaissance', 'early-modern', 'modern'].includes(profile)
+  const type = data.profiles[data.editions[eraId]]
   const observed = overrideFor(eraId, buildingId)
   const finish = observed ? undefined : rialtoWallFinish(eraId, buildingId, properties)
-  const wall = observed?.wall ?? finish?.wall ?? { value: type.wall, grade: 'C', sourceIds: [type.wallSource] }
-  const baseColour = periodMaterials[wall.value].baseColor
-  const variedWall = cityPalette && !observed?.wall
+  // From 1500 each edition has a sampled palette. Without the wall's own attributes the
+  // edition default is the tone for an empty ID.
+  const palette = hasPalette(eraId)
+  const toneId = properties ? buildingId : undefined
+  const wallTint = palette && !observed?.wall && !finish ? wallTone(eraId, toneId) : undefined
+  const wall = observed?.wall ?? finish?.wall ?? {
+    value: /** @type {MaterialId} */ (wallTint?.material ?? type.wall), grade: 'C', sourceIds: [type.wallSource],
+  }
+  const paletteSources = (/** @type {'wall' | 'trim' | 'roof'} */ part) =>
+    /** @type {SourceId[]} */ (['period-palette-samples', ...paletteFor(eraId, part).sourceIds])
 
   return {
     wall,
-    trim: observed?.trim ?? { value: type.trim, grade: 'C', sourceIds: [type.trimSource] },
-    roof: observed?.roof ?? { value: type.roof, grade: 'C', sourceIds: [type.roofSource], ...(cityPalette && { note: {
-      en: 'The edition palette illustrates clay tiles with varying tones and weathering. This roof’s covering and exact shade remain unverified.',
-      it: 'La tavolozza dell’edizione rappresenta i coppi con tonalità e patine diverse. Restano da verificare il manto e la tinta esatta di questa copertura.',
-    } }) },
-    colour: observed?.colour ?? finish?.colour ?? {
-      value: variedWall && properties ? wallTone(baseColour, buildingId) : baseColour,
-      grade: 'C', sourceIds: [type.colourSource],
-      ...(variedWall && { note: {
-        en: 'The period finishes inform the illustrative palette. The model varies the tone by building ID. This wall’s historical colour remains unverified.',
-        it: 'Le finiture dell’epoca orientano la tavolozza indicativa. Il modello varia la tonalità in base all’identificativo dell’edificio. La tinta storica di questo muro resta da verificare.',
-      } }),
+    trim: observed?.trim ?? {
+      value: /** @type {MaterialId} */ (palette ? trimTone(eraId, toneId).material : type.trim), grade: 'C', sourceIds: [type.trimSource],
     },
+    roof: observed?.roof ?? (palette ? {
+      value: /** @type {MaterialId} */ (roofTone(eraId).material), grade: 'C',
+      sourceIds: [type.roofSource, ...paletteSources('roof')], note: paletteNote(eraId, 'roof'),
+    } : { value: type.roof, grade: 'C', sourceIds: [type.roofSource] }),
+    colour: observed?.colour ?? finish?.colour ?? (wallTint ? {
+      value: wallTint.colour, grade: 'C', sourceIds: paletteSources('wall'), note: paletteNote(eraId, 'wall'),
+    } : { value: periodMaterials[wall.value].baseColor, grade: 'C', sourceIds: [type.colourSource] }),
     facade: observed?.facade ?? { value: type.facade, grade: 'C', sourceIds: [type.facadeSource] },
     ...(observed?.foundation && { foundation: observed.foundation }),
     ...(observed?.foundationColour && { foundationColour: observed.foundationColour }),
     ...(observed?.floor && { floor: observed.floor }),
     ...(observed?.upperWall && { upperWall: observed.upperWall }),
     ...(observed?.surface && { surface: observed.surface }),
+  }
+}
+
+/** @param {string} eraId @param {'wall' | 'roof'} part @returns {{en: string, it: string}} */
+function paletteNote(eraId, part) {
+  const { basis } = paletteFor(eraId, part)
+  const monochrome = ['1846', 'c1863', 'c1886'].includes(eraId)
+  const pick = part === 'roof'
+    ? { en: 'The roof’s tone bin selects this tone.', it: 'La classe di tono del tetto seleziona questa tinta.' }
+    : { en: 'The building ID selects this tone.', it: 'L’identificativo dell’edificio seleziona questa tinta.' }
+  const source = {
+    sampled: {
+      en: 'The edition palette comes from lit surfaces in dated paintings or colour photographs.',
+      it: 'La tavolozza dell’edizione deriva da superfici in luce in dipinti o fotografie a colori datati.',
+    },
+    orthophoto: {
+      en: 'The edition palette comes from roofs sampled in the dated colour orthophoto.',
+      it: 'La tavolozza dell’edizione deriva dai tetti campionati nell’ortofoto a colori datata.',
+    },
+    carried: part === 'roof' ? {
+      en: 'Dated views show roofs at an angle, mostly in shade, under darkened varnish or through haze, so they do not measure roof colour. The roofs take the palette of the earliest colour orthophoto, flown in July 1998.',
+      it: 'Le vedute datate mostrano i tetti di scorcio, per lo più in ombra, sotto vernici scurite o nella foschia, perciò non ne misurano il colore. I tetti prendono la tavolozza della prima ortofoto a colori, ripresa nel luglio 1998.',
+    } : {
+      en: `No colour source of this date has been sampled.${monochrome ? ' Black-and-white photographs show form, not colour.' : ''} The palette joins the nearest sampled editions, weighted by year.`,
+      it: `Nessuna fonte a colori di questa data è stata campionata.${monochrome ? ' Le fotografie in bianco e nero mostrano la forma, non il colore.' : ''} La tavolozza unisce le edizioni campionate più vicine, pesate per anno.`,
+    },
+  }[basis]
+  return {
+    en: `${source.en} ${pick.en} This building’s own colour remains unverified.`,
+    it: `${source.it} ${pick.it} Il colore proprio di questo edificio resta da verificare.`,
   }
 }
 

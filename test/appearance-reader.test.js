@@ -55,7 +55,7 @@ test('residential frontage and the edition palette disclose different evidence i
     assert.match(card, type)
     assert.match(card, analogy)
     assert.match(card, date)
-    const buildingId = 'ctrn-unmatched-1a'
+    const buildingId = 'ctrn-unmatched-c8'
     const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: buildingId })
     assert.doesNotMatch(fallback, /Residential frontage|Fronte residenziale/)
     assert.match(fallback, /House \(casa\) · C · Inferred|Casa · C · Inferito/)
@@ -63,7 +63,7 @@ test('residential frontage and the edition palette disclose different evidence i
     const colourRow = row(fallback, locale === 'en' ? 'Wall colour' : 'Colore dei muri')
     const roofRow = row(fallback, locale === 'en' ? 'Roof material' : 'Materiale della copertura')
     const { colour, roof } = appearanceFor('today')
-    const swatch = wallTone(colour.value, buildingId)
+    const swatch = wallTone('today', buildingId).colour
     assert.notEqual(swatch, colour.value)
     assert.ok(colourRow.includes(`style="background:${swatch}"`))
     for (const [fieldRow, field] of [[colourRow, colour], [roofRow, roof]]) {

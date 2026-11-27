@@ -77,21 +77,21 @@
       "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
       "roof": "clay-roof-tile", "roofSource": "period-appearance-plan",
       "facade": "gothic-house", "facadeSource": "period-appearance-plan",
-      "colourSource": "squassina-finishes"
+      "colourSource": "period-palette-samples"
     },
     "early-modern": {
-      "wall": "lime-plaster", "wallSource": "doglioni-finishes",
+      "wall": "lime-plaster", "wallSource": "squassina-finishes",
       "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
       "roof": "clay-roof-tile", "roofSource": "period-appearance-plan",
       "facade": "early-modern-house", "facadeSource": "period-appearance-plan",
-      "colourSource": "doglioni-finishes"
+      "colourSource": "period-palette-samples"
     },
     "modern": {
       "wall": "lime-plaster", "wallSource": "venezia-plaster-abaco",
       "trim": "istrian-stone", "trimSource": "lazzarini-istrian-stone",
       "roof": "clay-roof-tile", "roofSource": "period-appearance-plan",
       "facade": "modern-house", "facadeSource": "period-appearance-plan",
-      "colourSource": "doglioni-finishes"
+      "colourSource": "period-palette-samples"
     }
   },
   "sources": {
@@ -523,8 +523,8 @@
       },
       "url": "https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/",
       "note": {
-        "en": "The catalogue describes the building-by-building study. Provisional colour uses the range of historical finishes pending consultation of the dated samples.",
-        "it": "La scheda editoriale descrive lo studio per singolo edificio. La tinta provvisoria si basa sulla gamma delle finiture storiche in attesa di consultare i campioni datati."
+        "en": "The catalogue describes a building-by-building study of dated finishes. The atlas has not yet consulted the book, and none of its colours comes from it. Acquiring it is an open task for a person.",
+        "it": "La scheda editoriale descrive uno studio delle finiture datate condotto edificio per edificio. L’atlante non ha ancora consultato il volume e nessuna sua tinta ne deriva. Procurarlo resta un compito aperto per una persona."
       }
     },
     "venezia-plaster-abaco": {
@@ -534,6 +534,178 @@
       "note": {
         "en": "Municipal guidance on lime-based finishes informs the ordinary modern wall type.",
         "it": "Le indicazioni comunali sulle finiture a calce orientano la scelta del tipo di parete per l’edilizia ordinaria contemporanea."
+      }
+    },
+    "period-palette-samples": {
+      "kind": "reconstruction",
+      "title": {
+        "en": "Venice atlas, sampled edition palettes",
+        "it": "Atlante di Venezia, tavolozze campionate per edizione"
+      },
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-palette-samples.json",
+      "note": {
+        "en": "Median sRGB values of lit wall, trim and roof areas in dated paintings and colour photographs, and of roofs in the national colour orthophotos, grouped into weighted tones for each edition. The script scripts/period-palettes.py repeats the sampling.",
+        "it": "Valori sRGB mediani di superfici murarie, cornici e tetti in luce in dipinti e fotografie a colori datati, e dei tetti nelle ortofoto a colori nazionali, raggruppati in toni pesati per ogni edizione. Lo script scripts/period-palettes.py ripete il campionamento."
+      }
+    },
+    "true-cross-bellini-san-lorenzo": {
+      "kind": "painting",
+      "title": {
+        "en": "Gentile Bellini, Miracle of the Cross at the Bridge of San Lorenzo, 1500 (Gallerie dell’Accademia, cat. 568)",
+        "it": "Gentile Bellini, Miracolo della reliquia della Croce al ponte di San Lorenzo, 1500 (Gallerie dell’Accademia, cat. 568)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracolo_della_reliquia_della_Croce_al_ponte_di_San_Lorenzo_-_Gentile_Bellini_-_cat.568.jpg",
+      "note": {
+        "en": "The canal frontages show red render with painted white joints, buff and grey plaster, white stone frames and tiled roofs. Colours are read from a museum photograph of the varnished canvas.",
+        "it": "Le facciate sul rio mostrano intonaco rosso con finti giunti bianchi, intonaci ocra e grigi, cornici in pietra bianca e tetti di coppi. Le tinte sono lette da una fotografia museale della tela verniciata."
+      },
+      "rights": {
+        "en": "Public domain painting. Photograph by Didier Descouens, Wikimedia Commons.",
+        "it": "Dipinto di pubblico dominio. Fotografia di Didier Descouens, Wikimedia Commons."
+      }
+    },
+    "true-cross-mansueti-san-lio": {
+      "kind": "painting",
+      "title": {
+        "en": "Giovanni Mansueti, Miracle of the Relic of the Cross in Campo San Lio, c. 1494 (Gallerie dell’Accademia)",
+        "it": "Giovanni Mansueti, Miracolo della reliquia della Croce in campo San Lio, 1494 circa (Gallerie dell’Accademia)"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Accademia_-_Miracle_of_the_Relic_of_the_Holy_Cross_in_Campo_San_Lio_by_Giovanni_Mansueti.jpg",
+      "note": {
+        "en": "The campo frontages include an ochre lozenge-patterned render and dark tiled roofs. The canvas has darkened, so most of its roofs and shaded walls fall outside the lit samples.",
+        "it": "Le facciate del campo comprendono un intonaco ocra a losanghe e tetti di coppi scuri. La tela si è scurita, perciò gran parte dei tetti e dei muri in ombra resta fuori dai campioni in luce."
+      },
+      "rights": {
+        "en": "Public domain painting. Photograph by Didier Descouens, Wikimedia Commons.",
+        "it": "Dipinto di pubblico dominio. Fotografia di Didier Descouens, Wikimedia Commons."
+      }
+    },
+    "canaletto-ca-rezzonico-views": {
+      "kind": "painting",
+      "title": {
+        "en": "Canaletto, The Grand Canal from Palazzo Balbi towards Rialto and The Rio dei Mendicanti, 1721–1724 (Ca’ Rezzonico)",
+        "it": "Canaletto, Il Canal Grande da Palazzo Balbi verso Rialto e Il rio dei Mendicanti, 1721–1724 (Ca’ Rezzonico)"
+      },
+      "url": "https://www.visitmuve.it/capolavoro/canaletto-il-rio-dei-mendicanti/",
+      "note": {
+        "en": "The two pendants show cream, buff, ochre and red-brown fronts and brown tiled roofs. The museum dates them 1721–1724, a few years before the c. 1729 edition. Colours are read from museum photographs on Wikimedia Commons.",
+        "it": "I due pendant mostrano fronti crema, ocra chiaro, ocra e rosso bruno e tetti di coppi bruni. Il museo li data al 1721–1724, pochi anni prima dell’edizione del 1729 circa. Le tinte sono lette da fotografie museali su Wikimedia Commons."
+      },
+      "rights": {
+        "en": "Public domain paintings. Photographs by Didier Descouens, CC BY-SA 4.0.",
+        "it": "Dipinti di pubblico dominio. Fotografie di Didier Descouens, CC BY-SA 4.0."
+      }
+    },
+    "carlevarijs-regatta-1711": {
+      "kind": "painting",
+      "title": {
+        "en": "Luca Carlevarijs, Regatta on the Grand Canal in Honor of Frederick IV, 1711 (J. Paul Getty Museum, 86.PA.599)",
+        "it": "Luca Carlevarijs, Regata sul Canal Grande in onore di Federico IV, 1711 (J. Paul Getty Museum, 86.PA.599)"
+      },
+      "url": "https://www.getty.edu/art/collection/object/103RJ3",
+      "note": {
+        "en": "The houses along the Grand Canal show buff and ochre fronts and red-brown roofs in evening light, eighteen years before the c. 1729 edition.",
+        "it": "Le case lungo il Canal Grande mostrano fronti ocra chiaro e ocra e tetti rosso bruni in luce serale, diciotto anni prima dell’edizione del 1729 circa."
+      },
+      "rights": {
+        "en": "Getty Open Content.",
+        "it": "Getty Open Content."
+      }
+    },
+    "leon-1912-autochromes": {
+      "kind": "colour-photo",
+      "title": {
+        "en": "Auguste Léon, Venice autochromes, October 1912 (Musée départemental Albert-Kahn, A 71 253, A 4 020 S, A 4 011, A 4 006 S)",
+        "it": "Auguste Léon, autocromie di Venezia, ottobre 1912 (Musée départemental Albert-Kahn, A 71 253, A 4 020 S, A 4 011, A 4 006 S)"
+      },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/un-canal/617a7a43cf8b8968b337f6e4",
+      "note": {
+        "en": "Four plates show plaster fronts on the Rio degli Ognissanti, the Rio di San Polo and the Grand Canal at San Simeon Piccolo, and the roofs of Castello from the campanile. The plates render plaster greyer and bluer than daylight, and haze greys the distant roofs.",
+        "it": "Quattro lastre mostrano facciate intonacate sul rio degli Ognissanti, sul rio di San Polo e sul Canal Grande a San Simeon Piccolo, e i tetti di Castello visti dal campanile. Le lastre rendono gli intonaci più grigi e azzurri della luce diurna, e la foschia ingrigisce i tetti lontani."
+      },
+      "rights": {
+        "en": "CC0 1.0 for each plate, according to the museum notices.",
+        "it": "CC0 1.0 per ogni lastra, secondo le schede del museo."
+      }
+    },
+    "rialto-sirac-frontages": {
+      "kind": "colour-photo",
+      "title": {
+        "en": "Alex Sirac, frontages and Palazzo dei Camerlenghi from the Grand Canal north of Rialto, 5 April 2024",
+        "it": "Alex Sirac, facciate e Palazzo dei Camerlenghi dal Canal Grande a nord di Rialto, 5 aprile 2024"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Pont_du_Rialto_vu_depuis_le_grand_canal.jpg",
+      "note": {
+        "en": "The overcast view shows cream, grey-buff and red-brown fronts and the grey Istrian stone of the Camerlenghi.",
+        "it": "La veduta con cielo coperto mostra fronti crema, grigio ocra e rosso bruni e la pietra d’Istria grigia dei Camerlenghi."
+      },
+      "rights": {
+        "en": "CC BY 4.0",
+        "it": "CC BY 4.0"
+      }
+    },
+    "franganillo-venice-2024": {
+      "kind": "colour-photo",
+      "title": {
+        "en": "Jorge Franganillo, canal houses in Venice, 25 August 2024",
+        "it": "Jorge Franganillo, case su un rio a Venezia, 25 agosto 2024"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Venezia_(54372969241).jpg",
+      "note": {
+        "en": "The midday view shows an orange plaster front, a grey-buff plaster front and weathered render over brick, with white window frames.",
+        "it": "La veduta di mezzogiorno mostra una facciata a intonaco arancio, una grigio ocra e un intonaco consunto sul mattone, con cornici bianche alle finestre."
+      },
+      "rights": {
+        "en": "CC BY 2.0",
+        "it": "CC BY 2.0"
+      }
+    },
+    "convertini-castello-2022": {
+      "kind": "colour-photo",
+      "title": {
+        "en": "dconvertini, canal frontages in Castello, 20 September 2022",
+        "it": "dconvertini, facciate su rii di Castello, 20 settembre 2022"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Castello,_Venezia,_Italy_-_52972179439.jpg",
+      "note": {
+        "en": "Two afternoon views show pink, red, yellow and rose plaster fronts. A second plate is https://commons.wikimedia.org/wiki/File:Castello,_Venezia,_Italy_-_52972421460.jpg.",
+        "it": "Due vedute pomeridiane mostrano facciate a intonaco rosa, rosso, giallo e rosato. La seconda è https://commons.wikimedia.org/wiki/File:Castello,_Venezia,_Italy_-_52972421460.jpg."
+      },
+      "rights": {
+        "en": "CC BY-SA 2.0",
+        "it": "CC BY-SA 2.0"
+      }
+    },
+    "pcn-orthophoto-2000": {
+      "kind": "orthophoto",
+      "title": {
+        "en": "Geoportale Nazionale, colour orthophoto 2000, sheets flown 9 July 1998",
+        "it": "Geoportale Nazionale, ortofoto a colori 2000, fogli ripresi il 9 luglio 1998"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+      "note": {
+        "en": "The Venice sheets 127120, 127160, 128090 and 128130 were flown on 9 July 1998, ten months after 17 September 1997. The atlas sampled 5,394 roofs and kept 3,943 tile-coloured roofs.",
+        "it": "I fogli veneziani 127120, 127160, 128090 e 128130 furono ripresi il 9 luglio 1998, dieci mesi dopo il 17 settembre 1997. L’atlante ha campionato 5.394 tetti e conservato i 3.943 di colore laterizio."
+      },
+      "rights": {
+        "en": "Viewing service of the Ministry of the Environment.",
+        "it": "Servizio di consultazione del Ministero dell’Ambiente."
+      }
+    },
+    "pcn-orthophoto-2012": {
+      "kind": "orthophoto",
+      "title": {
+        "en": "Geoportale Nazionale, colour orthophoto 2012, flown 30 May and 16 June 2012",
+        "it": "Geoportale Nazionale, ortofoto a colori 2012, ripresa il 30 maggio e il 16 giugno 2012"
+      },
+      "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
+      "note": {
+        "en": "The regional 2024 orthophoto service at idt2-geoserver.regione.veneto.it refused every connection on 27 November 2026, so Today’s roof palette uses this earlier national orthophoto, fourteen years older than the edition. The atlas sampled 10,676 roofs and kept 9,062 tile-coloured roofs.",
+        "it": "Il servizio regionale dell’ortofoto 2024 su idt2-geoserver.regione.veneto.it ha rifiutato ogni connessione il 27 novembre 2026, perciò la tavolozza dei tetti di Oggi usa questa ortofoto nazionale, più vecchia di quattordici anni. L’atlante ha campionato 10.676 tetti e conservato i 9.062 di colore laterizio."
+      },
+      "rights": {
+        "en": "Viewing service of the Ministry of the Environment.",
+        "it": "Servizio di consultazione del Ministero dell’Ambiente."
       }
     },
     "rialto-carpaccio-frontages": {
