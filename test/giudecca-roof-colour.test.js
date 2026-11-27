@@ -7,6 +7,7 @@ import { cityStyle } from '../src/city-style.js'
 import { featureCard } from '../src/review-reader.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
 import { roofTone, wallToneExpression } from '../src/city-tones.js'
+import { appearanceFor } from '../src/period-materials.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -36,6 +37,9 @@ test('distant Giudecca roof and ridge paint follows the exact dated building ID'
   }
   assert.deepEqual(cityStyle('1997').layers.find(item => item.id === 'city-buildings').paint['fill-extrusion-color'],
     wallToneExpression('1997'))
+  // A painted roof keeps its family colour, so no palette tone is reported for it.
+  assert.equal(appearanceFor('1997', paintedId, { building_id: paintedId, tone: 3 }).roofColour, undefined)
+  assert.equal(appearanceFor('1997', held, { building_id: held, tone: 3 }).roofColour?.value, roofTone('1997', 3).colour)
 })
 
 test('close roof and ridge buffers preserve geometry and the legacy and historical colours', () => {

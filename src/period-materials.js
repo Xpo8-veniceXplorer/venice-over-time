@@ -1,5 +1,6 @@
 import { caDaMosto, mostoSources } from './ca-da-mosto.js'
 import { hasPalette, paletteFor, roofTone, trimTone, wallTone } from './city-tones.js'
+import { giudeccaRoofColour } from './giudecca-roof-colour.js'
 import giudeccaEarlyFrontages from '../data/giudecca-early-frontages.json' with { type: 'json' }
 import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
@@ -227,7 +228,7 @@ export function appearanceFor(eraId, buildingId, properties) {
     ...(palette && properties && !observed?.trim && { trimColour: {
       value: trimTone(eraId, buildingId).colour, grade: 'C', sourceIds: paletteSources('trim'),
     } }),
-    ...(palette && typeof properties?.tone === 'number' && !observed?.roof && { roofColour: {
+    ...(palette && typeof properties?.tone === 'number' && !observed?.roof && !giudeccaRoofColour(eraId, buildingId) && { roofColour: {
       value: roofTone(eraId, properties.tone).colour, grade: 'C', sourceIds: paletteSources('roof'), note: paletteNote(eraId, 'roof'),
     } }),
   }
