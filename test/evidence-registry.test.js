@@ -208,3 +208,14 @@ test('the registry is data only and the reader reaches no mesh module', () => {
   for (const mesh of ['src/castello-5136-1846-frontage.js', 'src/pieta-1913-frontage.js', 'src/carmini-1846.js', 'src/mosto-1913-frontage.js'])
     assert.ok(!reader.files.includes(mesh), mesh)
 })
+
+test('an intro card without sources renders its note alone', t => {
+  const card = { id: 'test-intro-without-sources', edition: '1997', slot: 'intro', match: { heightSource: 'test-intro-source' },
+    text: { en: 'Test intro note', it: 'Nota introduttiva di prova' } }
+  evidenceCards.push(card)
+  t.after(() => evidenceCards.splice(evidenceCards.indexOf(card), 1))
+  for (const locale of ['en', 'it']) {
+    const html = featureCard('1997', 'ordinary-building', locale, { tier: 'wall', base: 0, height_source: 'test-intro-source' })
+    assert.ok(html.includes(`<p>${card.text[locale]}</p>`), locale)
+  }
+})

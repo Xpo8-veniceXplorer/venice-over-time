@@ -536,7 +536,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${evidenceCardsFor('record', eraId, selection).map(card => evidenceSection(card, locale)).join('')}
     ${giudeccaTarget ? `<p>${h(giudeccaTarget.note[locale])} ${giudeccaAuditLink(locale)}</p>` : ''}
     ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
-    ${intro ? `<ul>${cardSourceLinks(intro.sources, locale)}</ul>` : ''}
+    ${intro?.sources?.length ? `<ul>${cardSourceLinks(intro.sources, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
