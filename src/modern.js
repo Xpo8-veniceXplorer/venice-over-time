@@ -21,7 +21,7 @@ const ink = {
   buildingShadow: '#cdbfa8',
   bridgeEdge: '#b9a98f',
   label: '#5b5245',
-  waterLabel: '#2f6f72',
+  waterLabel: '#1f5c5e',
   halo: '#fbf8f1',
 }
 const zoom = (...stops) => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops]
