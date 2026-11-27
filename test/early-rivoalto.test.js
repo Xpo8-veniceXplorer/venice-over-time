@@ -98,7 +98,8 @@ test('Rivoalto locators and church diagrams load only in their editions with mod
       assert.ok(feature, id)
       const { properties, sources } = earlySiteRecord(id, era)
       assert.equal(earlySiteRecord(id, era === 'c700' ? 'c840' : 'c700'), undefined)
-      assert.equal(feature.properties.date_grade, id === 'olivolo-castle' ? 'A' : 'C', id)
+      const datedOnSite = [...reclamation, 'san-lorenzo-early-church', 'olivolo-castle'].includes(id)
+      assert.equal(feature.properties.date_grade, datedOnSite ? 'A' : 'C', id)
       assert.equal(properties.grades.roof, 'D', id)
       assert.equal(properties.height > 0, churches.includes(id), id)
       assert.ok(properties.sourceIds.some(sourceId => /ODbL 1\.0|CC0 1\.0/.test(sources[sourceId].rights)), id)
@@ -116,6 +117,26 @@ test('Rivoalto locators and church diagrams load only in their editions with mod
       }
     }
   }
+})
+
+test('Rivoalto structures dated by tree rings or radiocarbon carry date A and cite the dating study', () => {
+  const dated = {
+    'ca-foscari-reclamation': ['c700', 'meadows-2012-ca-foscari', /cal AD 610–665/],
+    'malibran-reclamation': ['c700', 'meadows-2012-ca-foscari', /bark edge/],
+    'ex-cinema-reclamation': ['c700', 'meadows-2012-ca-foscari', /US1282/],
+    'san-lorenzo-reclamation': ['c700', 'meadows-2018-supplement', /stake driven into a canal bank/],
+    'san-lorenzo-early-church': ['c840', 'meadows-2018-supplement', /three structural timbers/],
+  }
+  for (const [id, [era, sourceId, evidence]] of Object.entries(dated)) {
+    const { properties, sources } = earlySiteRecord(id, era)
+    assert.equal(properties.grades.date, 'A', id)
+    assert.ok(properties.sourceIds.includes(sourceId), id)
+    assert.match(properties.note.en, evidence, id)
+    assert.ok(earlyFeatureCard(id, era, undefined, 'en').includes('<dt>Date</dt><dd>A</dd>'), id)
+    assert.ok(earlyFeatureCard(id, era, undefined, 'it').includes(sources[sourceId].url), id)
+  }
+  assert.equal(earlySiteRecord('ca-foscari-reclamation', 'c700').sources['meadows-2012-ca-foscari'].url,
+    'https://doi.org/10.1017/S0033822200047251')
 })
 
 test('the c. 840 Vendramin excavation is a pickable site locator across water scenarios', () => {
