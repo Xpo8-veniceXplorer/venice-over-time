@@ -1,4 +1,5 @@
 import { caDaMosto, mostoSources } from './ca-da-mosto.js'
+import { wallTone } from './city-tones.js'
 import giudeccaEarlyFrontages from '../data/giudecca-early-frontages.json' with { type: 'json' }
 import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
@@ -182,17 +183,29 @@ export function appearanceFieldsFor(eraId, buildingId) {
 export function appearanceFor(eraId, buildingId, properties) {
   if (!Object.hasOwn(data.editions, eraId)) throw new RangeError('Unknown appearance edition: ' + eraId)
 
-  const type = data.profiles[data.editions[eraId]]
+  const profile = data.editions[eraId]
+  const type = data.profiles[profile]
+  const cityPalette = ['renaissance', 'early-modern', 'modern'].includes(profile)
   const observed = overrideFor(eraId, buildingId)
   const finish = observed ? undefined : rialtoWallFinish(eraId, buildingId, properties)
   const wall = observed?.wall ?? finish?.wall ?? { value: type.wall, grade: 'C', sourceIds: [type.wallSource] }
+  const baseColour = periodMaterials[wall.value].baseColor
+  const variedWall = cityPalette && !observed?.wall
 
   return {
     wall,
     trim: observed?.trim ?? { value: type.trim, grade: 'C', sourceIds: [type.trimSource] },
-    roof: observed?.roof ?? { value: type.roof, grade: 'C', sourceIds: [type.roofSource] },
+    roof: observed?.roof ?? { value: type.roof, grade: 'C', sourceIds: [type.roofSource], ...(cityPalette && { note: {
+      en: 'The edition palette illustrates clay tiles with varying tones and weathering. This roof’s covering and exact shade remain unverified.',
+      it: 'La tavolozza dell’edizione rappresenta i coppi con tonalità e patine diverse. Restano da verificare il manto e la tinta esatta di questa copertura.',
+    } }) },
     colour: observed?.colour ?? finish?.colour ?? {
-      value: periodMaterials[wall.value].baseColor, grade: 'C', sourceIds: [type.colourSource],
+      value: variedWall && properties ? wallTone(baseColour, buildingId) : baseColour,
+      grade: 'C', sourceIds: [type.colourSource],
+      ...(variedWall && { note: {
+        en: 'The period finishes inform the illustrative palette. The model varies the tone by building ID. This wall’s historical colour remains unverified.',
+        it: 'Le finiture dell’epoca orientano la tavolozza indicativa. Il modello varia la tonalità in base all’identificativo dell’edificio. La tinta storica di questo muro resta da verificare.',
+      } }),
     },
     facade: observed?.facade ?? { value: type.facade, grade: 'C', sourceIds: [type.facadeSource] },
     ...(observed?.foundation && { foundation: observed.foundation }),

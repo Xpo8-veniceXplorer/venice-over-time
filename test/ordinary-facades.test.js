@@ -9,6 +9,7 @@ import { Color, Raycaster, Scene, ShaderLib, Vector3 } from 'three'
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
+import { wallTone } from '../src/city-tones.js'
 import { domesticCohorts, domesticFacadeFor, domesticIdsFor } from '../src/domestic-facades.js'
 import { fregnanCourtyard, fregnanWallId, giudeccaFacadeWall } from '../src/giudecca-domestic-facades.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from '../src/ordinary-facades.js'
@@ -1112,13 +1113,13 @@ test('both shipped Fregnan polygons retain the city paint and only the courtyard
     assert.equal(face.visible, true)
     for (const { properties } of walls) {
       assert.equal(properties.height, fregnanCourtyard.height)
-      assert.equal(paint1997(properties, zoom), periodAppearance('1997').colour.value)
+      assert.equal(paint1997(properties, zoom), wallTone(periodAppearance('1997').colour.value, properties.building_id))
     }
     for (const properties of [
       ...walls.map(wall => wall.properties),
       featureFor(features, fregnanWallId, 7, 'roof').properties,
       featureFor(features, 'osm-20804210-7fffe6c949b2c3d5', 7).properties, // Lot 2
-    ]) assert.equal(paint(properties, zoom), periodAppearance('today').colour.value)
+    ]) assert.equal(paint(properties, zoom), wallTone(periodAppearance('today').colour.value, properties.building_id))
   }
   dispose()
   assert.equal(scene.children.length, 0)
@@ -1300,7 +1301,7 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
     ['today', camerlenghi], ['today', rialtoFerry], ['1846', ordinary], ['1997', ordinary],
   ]) {
     assert.equal(periodAppearance(era, properties.building_id, properties).wall.illustrative, undefined)
-    assert.equal(paintFor(era)(properties, 17.5), periodAppearance(era).colour.value)
+    assert.equal(paintFor(era)(properties, 17.5), wallTone(periodAppearance(era).colour.value, properties.building_id))
   }
   for (const [era, feature] of [['1500', sanBartolomeo], ['today', camerlenghi], ['today', rialtoFerry]]) {
     const scene = new Scene()
@@ -1565,7 +1566,7 @@ test('a cadastral edge adds only its windows and keeps Castello’s whole-wall a
   }
 })
 
-test('a matched edge on an unaudited wall retains the whole-wall grade and omits trim', () => {
+test('a matched edge on an unaudited wall keeps the extrusion tone and whole-wall grade and omits trim', () => {
   const properties = { building_id: 'osm-19269730-0e7f27eed43ce3fc', tier: 'wall',
     first: 0, last: 7, height: 5, base: 0, height_source: 'atlas-modern-massing' }
   const house = featureFor(buildingTile({ x: 35013, y: 23462, z: 16 }), properties.building_id, 2)
@@ -1574,7 +1575,12 @@ test('a matched edge on an unaudited wall retains the whole-wall grade and omits
   const scene = new Scene()
   const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
   assert.equal(scene.children.length, 1)
-  assert.deepEqual([...scene.children[0].geometry.attributes.facadeTrim.array], [0, 0, 0, 0])
+  const { color, facadeTrim } = scene.children[0].geometry.attributes
+  assert.deepEqual([...facadeTrim.array], [0, 0, 0, 0])
+  const hex = paintFor('1846')(house.properties, 18)
+  assert.notEqual(hex, periodAppearance('1846').colour.value)
+  const rgb = new Color(hex).toArray().map(Math.fround)
+  assert.deepEqual([...color.array], [...rgb, ...rgb, ...rgb, ...rgb])
   dispose()
 
   for (const [locale, attribute, field] of [['en', 'Appearance', 'Façade type'], ['it', 'Aspetto', 'Tipo di facciata']]) {
