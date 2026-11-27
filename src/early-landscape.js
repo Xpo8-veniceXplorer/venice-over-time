@@ -375,8 +375,8 @@ const giudeccaTerrain = {
     it: 'Quest’area emersa illustra una possibile bonifica a orto entro il 1346 circa. La veduta del 1500 mostra coltivazioni più tarde. Restano incerte datazione, estensione e quota della bonifica.',
   },
   'giudecca-shoals': {
-    en: 'This schematic shallow-water cell surrounds the island and opens the west end of the canal. Its extent, elevation and date are unresolved. The outline marks sensitivity to the modelled water levels.',
-    it: 'Questa unità schematica di bassifondi circonda l’isola e apre l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. Il contorno indica la sensibilità ai livelli idrici del modello.',
+    en: 'This low-lying cell surrounds the island and the west end of the canal. Its extent, elevation and date are unresolved. The outline marks sensitivity to the modelled water levels.',
+    it: 'Questa unità a bassa quota circonda l’isola e l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. Il contorno indica la sensibilità ai livelli idrici del modello.',
   },
 }
 
