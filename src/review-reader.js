@@ -14,6 +14,7 @@ import { calleOrbiWallId, domesticFacadeFor, formentiSouthWallId, parcelFrontage
 import { campo1501Frontage } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { tobaccoFrontage } from './santa-croce-tobacco-frontage.js'
+import { santaGiustina } from './santa-giustina-c1886-evidence.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
@@ -1264,6 +1265,15 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       <p><strong>B · ${h(grades[1])}</strong> · ${h(observation[locale])}</p>
       <p><strong>C · ${h(grades[2])}</strong> · ${h(placement[locale])}</p>
       <p><strong>D · ${h(unresolved)}</strong> · ${h(limits[locale])}</p>
+      <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+  }
+  if (eraId === santaGiustina.edition && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.building_id === santaGiustina.wallId) {
+    const { title, documented, inferred, unresolved, sources } = santaGiustina
+    appearance += `<details data-santa-giustina-evidence open><summary>${h(title[locale])}</summary>
+      <p><strong>B</strong> · ${h(documented[locale])}</p>
+      <p><strong>C</strong> · ${h(inferred[locale])}</p>
+      <p><strong>D</strong> · ${h(unresolved[locale])}</p>
       <ul>${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
   }
   if (eraId === santElenaFrontage.edition && featureId === 'ordinary-building' && properties.tier === 'wall' &&
