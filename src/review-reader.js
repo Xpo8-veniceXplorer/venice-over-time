@@ -491,6 +491,42 @@ function bragoraFrontageSection(locale) {
     <ul>${sourceLink(bragoraAutochrome, locale)}</ul></details>`
 }
 
+const ponteCroceEdition = evidenceEditionIds.indexOf('c1729')
+const ponteCroceSources = [
+  {
+    title: {
+      en: 'Canaletto · Grand Canal looking west · Royal Collection RCIN 407267',
+      it: 'Canaletto · Canal Grande verso ovest · Royal Collection RCIN 407267',
+    },
+    url: 'https://col.rct.uk/collection/407267/the-grand-canal-looking-west-with-the-scalzi-and-san-simeone-piccolo',
+  },
+  {
+    title: { en: '1740 land register · Ponte della Croce entries', it: 'Catastici del 1740 · voci del ponte della Croce' },
+    url: 'https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv',
+    rights: evidenceSources['catastici-1740'].rights,
+  },
+]
+
+function ponteCroceChimneySection(locale) {
+  const it = locale === 'it'
+  const title = it ? 'Comignolo presso il ponte della Croce' : 'Chimney by Ponte della Croce'
+  const depiction = it
+    ? 'La veduta di Canaletto, datata al 1726–27 circa, raffigura un comignolo stretto con una sommità un poco più larga sopra il tetto basso presso il ponte della Croce.'
+    : 'Canaletto’s view, dated about 1726–27, shows a narrow chimney with a slightly wider cap above the low roofline near Ponte della Croce.'
+  const location = it
+    ? 'I Catastici del 1740 documentano case e botteghe all’imbocco orientale del ponte, sul lato di San Simeone Piccolo. Tra le particelle del 1808 collegate a queste voci, la 12306 è la candidata principale e l’adiacente 12305 resta plausibile.'
+    : 'The 1740 register records houses and shops at the east bridgehead on the San Simeone Piccolo side. Of the linked 1808 parcels, 12306 is the leading candidate and adjoining 12305 remains plausible.'
+  const limits = it
+    ? 'Nell’allineamento locale, i due punti scelti all’imbocco del rio sulla pianta di Ughi distano 27,15 m e 28,57 m dai rispettivi punti del catasto del 1808. Restano da accertare il tetto, il punto di appoggio e le dimensioni del comignolo.'
+    : 'In the local alignment, the two points picked at the canal mouth on Ughi’s map fall 27.15 m and 28.57 m from the corresponding 1808 cadastral points. The chimney’s roof, mounting point and dimensions remain unresolved.'
+  const { grades } = words[locale]
+  return `<details data-ponte-croce-chimney-evidence><summary>${h(title)}</summary>
+    <p><strong>B · ${h(grades[1])}</strong> · ${h(depiction)}</p>
+    <p><strong>C · ${h(grades[2])}</strong> · ${h(location)}</p>
+    <p><strong>D · ${it ? 'Da verificare' : 'Unresolved'}</strong> · ${h(limits)}</p>
+    <ul>${ponteCroceSources.map(source => sourceLink(source, locale)).join('')}${sourceLinks(['cadastre-1808', 'c1729'], locale)}</ul></details>`
+}
+
 const barbarigoEdition = evidenceEditionIds.indexOf(barbarigoFrontage.edition)
 
 function barbarigoFrontageSection(locale) {
@@ -1089,6 +1125,11 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     appearance += `<details data-santa-sofia-hold><summary>${h(title)}</summary>
       <p>${h(group)}</p><p>${h(measured)}</p><p>${h(note[locale])}</p><p>${h(status)}</p>
       <ul>${sourceLinks(['1500', 'c1729', 'cadastre-1808', 'today'], locale)}${sources.map(source => sourceLink(source, locale)).join('')}</ul></details>`
+  }
+  if (eraId === 'c1729' && featureId === 'ordinary-building' && properties.tier === 'wall' &&
+      properties.base === 0 && properties.first <= ponteCroceEdition && properties.last >= ponteCroceEdition &&
+      properties.building_id === 'osm-20804300-2f35176fd10fb478') {
+    appearance += ponteCroceChimneySection(locale)
   }
   if (eraId === bovolo.edition && featureId === 'ordinary-building' && properties.building_id === bovolo.wallId) {
     appearance += bovoloCard(locale)
