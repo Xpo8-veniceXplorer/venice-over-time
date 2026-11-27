@@ -104,6 +104,23 @@ test('from c. 1729 the San Stae campanile stands on its surveyed site behind the
     const towerEast = hit(church, [40, y, 22], [-1, 0, 0]).point.x
     assert.ok(hit(church, [-40, y - 3.8, 6], [1, 0, 0]).point.x > towerEast, era)
   }
+  // Only the current map shows the tower at an edition's date. Earlier editions carry it back.
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997']) {
+    assert.equal(grades(era, 'san-stae'), 'CCCCCC', era)
+    const { position } = featureEvidence(era, 'san-stae').attributes
+    for (const id of ['san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'san-stae-veneziamuseo', 'san-stae-lovisa-1720']) {
+      assert.ok(position.sourceIds.includes(id), `${era} ${id}`)
+    }
+    assert.match(position.note.en, /2\.2 m.*C, carried back from the 1808 register/)
+    assert.match(position.note.it, /2,2 m.*C, ripresa dal catasto del 1808/)
+  }
+  // The 2012 façade photograph already grades Today's appearance B.
+  assert.equal(grades('today', 'san-stae'), 'BCCCBC')
+  const today = featureEvidence('today', 'san-stae')
+  assert.ok(['san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'arpav-ctrn-edifici'].every(id => today.attributes.position.sourceIds.includes(id)))
+  assert.ok(today.attributes.position.sourceIds.every(id => today.sourceIds.includes(id) && evidenceSources[id]))
+  assert.match(today.attributes.position.note.en, /position is B/)
+  assert.match(today.attributes.position.note.it, /posizione è B/)
 })
 
 test('measured principal dimensions are graded A only for a measurement of the edition date', () => {

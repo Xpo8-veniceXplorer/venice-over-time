@@ -69,8 +69,21 @@ addReference('salute-trinita-detail', 'Santissima Trinità de Barbari.jpg', 'Wik
 addReference('san-stae-veneziamuseo', 'Chiesa di San Eustachio', 'Veneziamuseo',
   'https://www.veneziamuseo.it/terra/santa_croce/Stae/stae_cie_stae.htm', {
     acquisition: 'inspected',
-    limits: bi('Reads the 1500 view: the façade faced the salizada, the apse the Rio de San Stae and the left flank the Grand Canal, with a crenellated tower without a roof right of the façade. Cites Franzoi and Di Stefano (1975) and Sammartini and Resini (2002).',
-      'Legge la veduta del 1500: la facciata dava sulla salizada, l’abside sul Rio de San Stae e il fianco sinistro sul Canal Grande, con una torre merlata senza tetto a destra della facciata. Cita Franzoi e Di Stefano (1975) e Sammartini e Resini (2002).'),
+    limits: bi('Reads the 1500 view: the façade faced the salizada, the apse the Rio de San Stae and the left flank the Grand Canal, with a crenellated tower without a roof right of the façade. Cites Franzoi and Di Stefano (1975) and Sammartini and Resini (2002). Dates the tower to the thirteenth century and its structural renewal to the late seventeenth or early eighteenth century, with MDCCII cut on the portal. It also says only an angel sculpture survives from the medieval tower, so how much of the shaft predates about 1700 is unresolved.',
+      'Legge la veduta del 1500: la facciata dava sulla salizada, l’abside sul Rio de San Stae e il fianco sinistro sul Canal Grande, con una torre merlata senza tetto a destra della facciata. Cita Franzoi e Di Stefano (1975) e Sammartini e Resini (2002). Data la torre al XIII secolo e il suo rinnovo per esigenze statiche tra la fine del Seicento e l’inizio del Settecento, con la data MDCCII incisa sul portale. Afferma anche che della torre medievale resta solo la scultura di un angelo, perciò resta da chiarire quanto della canna sia anteriore al 1700 circa.'),
+  })
+addReference('san-stae-campanile-1808', 'Campanile di San Stae · catasto napoleonico', 'EPFL · Venice 1808 land register',
+  'https://doi.org/10.5281/zenodo.16761169', {
+    record: 'way/21524 · parcel SM', publication: bi('Survey of 1808, released 2025', 'Rilievo del 1808, pubblicato nel 2025'),
+    rights: bi('CC BY 4.0', 'CC BY 4.0'), acquisition: 'inspected',
+    limits: bi('The church parcel includes a separate building about 6 by 7 m at the church’s rear west corner, against the chancel. Its centroid lies 2.2 m from the mapped bell tower. The dataset’s absolute alignment error at this site is unmeasured.',
+      'La particella della chiesa comprende un edificio distinto di circa 6 per 7 m sull’angolo posteriore ovest della chiesa, addossato al presbiterio. Il suo baricentro dista 2,2 m dal campanile cartografato. L’errore assoluto di allineamento del dataset in questo punto non è misurato.'),
+  })
+addReference('san-stae-lovisa-1720', 'Veduta della facciata della chiesa di S. Eustachio sopra il Canal Grande', 'Domenico Lovisa · Library of Congress',
+  'https://commons.wikimedia.org/wiki/File:Veduta_della_facciata_della_chiesa_di_S._Eustachio_spora_il_canal_grande_di_venetia_LCCN2003671463.jpg', {
+    record: 'LCCN 2003671463', depiction: bi('About 1720', 'Circa 1720'), acquisition: 'inspected',
+    limits: bi('The frontal view shows the Priuli house, not a tower, right of the façade. The bell tower behind the church is not shown.',
+      'La veduta frontale mostra casa Priuli, e non una torre, a destra della facciata. Il campanile dietro la chiesa non compare.'),
   })
 addReference('san-stae-orientation', 'Chiesa di San Stae', 'Wikipedia, citing Lino Moretti (1995), p. 553',
   'https://it.wikipedia.org/wiki/Chiesa_di_San_Stae', {
@@ -80,6 +93,22 @@ addReference('san-stae-orientation', 'Chiesa di San Stae', 'Wikipedia, citing Li
 addReference('san-stae-bell-tower-osm', 'Campanile di San Stae', 'OpenStreetMap', 'https://www.openstreetmap.org/way/1041600655', {
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
 })
+
+const sanStaeTowerNote = bi(
+  'The bell tower stands against the chancel at the church’s rear west corner, on the mapped tower outline. The 1808 land register draws it as a separate building in the church parcel, 2.2 m from the mapped centre. Veneziamuseo dates the tower to the thirteenth century and its structural renewal to about 1700, so it stood here by c. 1729. Ughi’s plan shows the church without a tower, and Lovisa’s view of about 1720 shows none beside the façade. No source of an edition’s date locates the tower, so the position is C, carried back from the 1808 register and the modern map.',
+  'Il campanile è addossato al presbiterio sull’angolo posteriore ovest della chiesa, sulla sagoma cartografata della torre. Il catasto del 1808 lo disegna come edificio distinto nella particella della chiesa, a 2,2 m dal centro cartografato. Veneziamuseo data la torre al XIII secolo e il suo rinnovo statico al 1700 circa, perciò nel 1729 circa si trovava già qui. La pianta di Ughi mostra la chiesa senza torre e la veduta di Lovisa del 1720 circa non ne mostra alcuna accanto alla facciata. Nessuna fonte coeva a un’edizione localizza la torre, perciò la posizione è C, ripresa dal catasto del 1808 e dalla cartografia odierna.')
+const sanStaeTodayNote = bi(
+  'The bell tower stands against the chancel at the church’s rear west corner. The current map shows the church and tower outlines, so the position is B. The 1808 land register draws the tower in the same place, 2.2 m away. The 2020 CTRN records a unit 30.25 m high over the tower, but the atlas copy of its outline is too simplified to fix a position.',
+  'Il campanile è addossato al presbiterio sull’angolo posteriore ovest della chiesa. La cartografia attuale mostra le sagome della chiesa e della torre, perciò la posizione è B. Il catasto del 1808 disegna la torre nello stesso punto, a 2,2 m di distanza. La CTRN del 2020 registra sulla torre un’unità alta 30,25 m, ma la copia della sua sagoma nell’atlante è troppo semplificata per fissare una posizione.')
+
+/** Position evidence for the campanile behind the rebuilt church, from c. 1729. */
+export function sanStaeTowerPosition(eraId) {
+  const today = eraId === 'today'
+  const sourceIds = today
+    ? ['san-stae-osm', 'san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'arpav-ctrn-edifici']
+    : ['san-stae-osm', eraId, 'san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'san-stae-veneziamuseo', 'c1729', 'san-stae-lovisa-1720']
+  return { sourceIds: [...new Set(sourceIds)], note: today ? sanStaeTodayNote : sanStaeTowerNote }
+}
 
 const saluteMeasured = ['salute-diedo-section', 'salute-diedo-full-section']
 // The plates' drawing date is unestablished, so the measured height corroborates
@@ -116,7 +145,8 @@ export const sites = {
     form(0, 'inferred', 'Earlier church with its nave parallel to the canal', 'Chiesa precedente con la navata parallela al canale', 'CCCCCB',
       ['1500', 'san-stae-veneziamuseo', 'san-stae-orientation', 'san-stae-bell-tower-osm']),
     form(1, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'CCCCCC'),
-  ], bi('The 1500 woodcut labels S. Stai beside a crenellated tower without a roof. Veneziamuseo reads the print as showing the old church with its façade on the salizada, its apse on the Rio de San Stae and its flank to the canal, and the rebuilding begun in 1678 turned it to face the canal. The 1500 model follows that reading and places the tower on the mapped bell-tower site. The five aisles are documented. Their widths, the heights, the roofs and the finishes are estimated, so those attributes stay C.', 'La xilografia del 1500 indica S. Stai accanto a una torre merlata senza tetto. Veneziamuseo legge nella stampa la chiesa antica con la facciata sulla salizada, l’abside sul Rio de San Stae e il fianco sul canale; la ricostruzione avviata nel 1678 la rivolse al canale. Il modello del 1500 segue questa lettura e colloca la torre sul sito cartografato del campanile. Le cinque navate sono documentate. Larghezze, altezze, coperture e finiture sono stimate, perciò questi attributi restano C.')),
+    form(7, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'BCCCCC', [], 1),
+  ], bi('The 1500 woodcut labels S. Stai beside a crenellated tower without a roof. Veneziamuseo reads the print as showing the old church with its façade on the salizada, its apse on the Rio de San Stae and its flank to the canal, and the rebuilding begun in 1678 turned it to face the canal. The 1500 model follows that reading and places the tower on the mapped bell-tower site. The five aisles are documented. Their widths, the heights, the roofs and the finishes are estimated, so those attributes stay C. From c. 1729 the tower stays on that site, behind the rebuilt church against its chancel, as the 1808 land register and the modern map show.', 'La xilografia del 1500 indica S. Stai accanto a una torre merlata senza tetto. Veneziamuseo legge nella stampa la chiesa antica con la facciata sulla salizada, l’abside sul Rio de San Stae e il fianco sul canale; la ricostruzione avviata nel 1678 la rivolse al canale. Il modello del 1500 segue questa lettura e colloca la torre sul sito cartografato del campanile. Le cinque navate sono documentate. Larghezze, altezze, coperture e finiture sono stimate, perciò questi attributi restano C. Dal 1729 circa la torre resta su quel sito, dietro la chiesa ricostruita e addossata al presbiterio, come mostrano il catasto del 1808 e la cartografia odierna.')),
   'ponte-delle-guglie': civil('cannaregio', [
     form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
     form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
