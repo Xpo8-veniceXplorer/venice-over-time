@@ -225,17 +225,24 @@ function medievalSanStae(g) {
 
   const [x, y, size, height] = [-7.3, -16.2, 6.9, 21]
   g.box(x, y, 0, size, size, height, 'brick')
+  // The merlons are the depicted feature. One notched parapet per face keeps
+  // them at both detail levels.
+  const half = size / 2
+  const parapet = [[-half, height], [half, height]]
+  for (const centre of [2.95, 0.98, -0.98, -2.95]) {
+    const [left, right] = [centre - 0.5, centre + 0.5]
+    if (right < half) parapet.push([right, height + 0.3])
+    parapet.push([right, height + 1.2], [left, height + 1.2])
+    if (left > -half) parapet.push([left, height + 0.3])
+  }
+  for (const side of [-1, 1]) {
+    g.profile(parapet.map(([a, z]) => [x + a, z]), y + side * (half - 0.3), 0.6, 'brick')
+    alongX(g, parapet.map(([a, z]) => [y + a, z]), x + side * (half - 0.3), 0.6, 'brick')
+  }
   if (g.overview) return
   for (const offset of [-2.2, 2.2]) {
     g.archedPanel(x + offset, y - size / 2 - 0.1, 15.2, 1.2, 3.6)
     g.archedPanel(x + offset, y + size / 2 + 0.1, 15.2, 1.2, 3.6)
-  }
-  for (let i = 0; i < 4; i++) {
-    const along = -size / 2 + 0.55 + i * (size - 1.1) / 3
-    for (const side of [-1, 1]) {
-      g.box(x + along, y + side * (size / 2 - 0.3), height, 0.9, 0.6, 1.2, 'brick')
-      g.box(x + side * (size / 2 - 0.3), y + along, height, 0.6, 0.9, 1.2, 'brick')
-    }
   }
 }
 

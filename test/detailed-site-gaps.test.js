@@ -25,8 +25,11 @@ test('the 1500 Salute site shows the Santissima Trinità precinct on the open ca
   assert.doesNotMatch(site('c1729', 'santa-maria-della-salute').name, /Trinità/)
   const record = featureEvidence('1500', 'santa-maria-della-salute')
   assert.equal(record.state, 'inferred')
-  assert.equal(grades('1500', 'santa-maria-della-salute'), 'CCCCCC')
+  assert.equal(grades('1500', 'santa-maria-della-salute'), 'CCCCCB')
   for (const id of ['1500', 'salute-trinita-history', 'salute-trinita-detail']) assert.ok(record.sourceIds.includes(id), id)
+  // The dated woodcut backs the date. The history also dates the 1631 demolition.
+  assert.deepEqual(record.attributes.date.sourceIds, ['salute-trinita-woodcut-1500'])
+  assert.match(record.attributes.date.note.en, /1631/)
   assert.match(record.form.en, /Santissima Trinità/)
   assert.match(record.form.it, /Santissima Trinità/)
   const en = reconstructionNotes('1500', 'santa-maria-della-salute', 'en')
@@ -45,26 +48,30 @@ test('the 1500 San Stae runs parallel to the canal with a crenellated tower and 
   const front = hit(church, [-30, -3, 2], [1, 0, 0])
   assert.ok(front.point.x < -10.9 && front.point.x > -11.3)
   assert.equal(front.object.material.name, 'landmark-ink')
-  // The tower is open at the top between merlons on the mapped bell-tower site.
-  assert.ok(Math.abs(hit(church, [-7.3, -16.2, 40], [0, 0, -1]).point.z - 21) < 0.01)
-  assert.ok(Math.abs(hit(church, [-7.3 - 3.15, -16.2 + 0.97, 40], [0, 0, -1]).point.z - 22.2) < 0.01)
+  // The tower is open at the top between merlons on the mapped bell-tower site, at both detail levels.
+  for (const model of [church, site('1500', 'san-stae', true)]) {
+    assert.ok(Math.abs(hit(model, [-7.3, -16.2, 40], [0, 0, -1]).point.z - 21) < 0.01)
+    assert.ok(Math.abs(hit(model, [-7.3 - 3.15, -16.2 + 0.97, 40], [0, 0, -1]).point.z - 22.2) < 0.01)
+  }
   assert.equal(grades('1500', 'san-stae'), 'CCCCCB')
-  const { sourceIds } = featureEvidence('1500', 'san-stae')
+  const { sourceIds, attributes } = featureEvidence('1500', 'san-stae')
   for (const id of ['1500', 'san-stae-veneziamuseo', 'san-stae-orientation', 'san-stae-bell-tower-osm']) assert.ok(sourceIds.includes(id), id)
+  // The date grade B rests on the dated woodcut.
+  assert.deepEqual(attributes.date.sourceIds, ['san-stae-woodcut-1500'])
   for (const locale of ['en', 'it']) {
     assert.match(reconstructionNotes('1500', 'san-stae', locale).place, /S\. Stai.*1678/)
   }
 })
 
-test('principal dimensions with a measured record are graded from that record', () => {
+test('measured principal dimensions are graded A only for a measurement of the edition date', () => {
   const height = (era, id) => featureEvidence(era, id).attributes.height
   const footprint = (era, id) => featureEvidence(era, id).attributes.footprint
   const salute = 'santa-maria-della-salute'
   assert.equal(height('c1729', salute).grade, 'B')
   assert.ok(height('c1729', salute).sourceIds.includes('salute-canaletto-400519'))
-  assert.equal(height('1846', salute).grade, 'C')
-  for (const era of ['c1863', 'c1886', '1913', '1997', 'today']) {
-    assert.equal(height(era, salute).grade, 'A', era)
+  // Diedo's plates were published in 1858 and their drawing date is unestablished.
+  for (const era of ['1846', 'c1863', 'c1886', '1913', '1997', 'today']) {
+    assert.equal(height(era, salute).grade, 'C', era)
     assert.ok(['salute-diedo-section', 'salute-diedo-full-section'].every(id => height(era, salute).sourceIds.includes(id)), era)
   }
   // Plate 213 gives 168 Venetian feet from its base line to the top of the lantern cap.
@@ -72,10 +79,10 @@ test('principal dimensions with a measured record are graded from that record', 
   assert.ok(Math.abs(new Box3().setFromObject(lead).max.z - 168 * venetianFoot) < 0.5)
 
   const redentore = 'il-redentore'
-  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913']) assert.equal(footprint(era, redentore).grade, 'C', era)
-  for (const era of ['1997', 'today']) {
-    assert.equal(footprint(era, redentore).grade, 'A', era)
-    assert.ok(footprint(era, redentore).sourceIds.includes('redentore-cisa-plan'), era)
+  // The 1961 plan corroborates two dimensions. It matches no edition date and its apse rooms differ from the mesh.
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']) {
+    assert.equal(footprint(era, redentore).grade, 'C', era)
+    assert.ok(featureEvidence(era, redentore).sourceIds.includes('redentore-cisa-plan'), era)
   }
   // The July 1961 plan gives about 28.4-29.5 m across and 71-73 m from apse to façade wall.
   const church = site('today', redentore)
@@ -85,11 +92,11 @@ test('principal dimensions with a measured record are graded from that record', 
   assert.ok(length > 70.9 && length < 73.2, String(length))
 
   const campanile = 'campanile-di-san-marco'
-  for (const era of ['1913', '1997', 'today']) {
-    assert.equal(height(era, campanile).grade, 'A', era)
-    assert.ok(height(era, campanile).sourceIds.includes('campanile-donghi-1913'), era)
+  // Donghi's section of June 1913 is a measurement of the 1913 edition date only.
+  for (const [era, grade] of [['c1863', 'C'], ['1913', 'A'], ['1997', 'C'], ['today', 'C']]) {
+    assert.equal(height(era, campanile).grade, grade, era)
   }
-  assert.equal(height('c1863', campanile).grade, 'C')
+  for (const era of ['1913', '1997', 'today']) assert.ok(height(era, campanile).sourceIds.includes('campanile-donghi-1913'), era)
   for (const overview of [false, true]) {
     assert.ok(Math.abs(new Box3().setFromObject(site('1913', campanile, overview)).max.z - 100.06) < 0.01)
   }
