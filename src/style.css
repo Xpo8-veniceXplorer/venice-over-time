@@ -310,7 +310,7 @@ body:has(#reader:target) #app {
 .selected.pin {
   z-index: 2;
 }
-.canaletto-comparison .pin.selected:not(:focus-visible) {
+.appearance-comparison .pin.selected:not(:focus-visible) {
   opacity: 0;
   pointer-events: none;
 }
