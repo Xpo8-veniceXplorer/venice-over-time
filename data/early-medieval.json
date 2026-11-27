@@ -241,14 +241,14 @@
       "rights": "Text CC BY-SA. Citation only. It cites Wilson and Favotto (2023) and the city chronology, which were not read."
     },
     "med-arsenale-osm": {
-      "title": "© OpenStreetMap contributors · Darsena Arsenale Vecchio, Rio de le Gorne and the water-gate towers (ways 960676911, 322726509, 174985246 and 174985249)",
+      "title": "© OpenStreetMap contributors · Darsena Arsenale Vecchio, Darsena Grande, Rio de le Gorne and the water-gate towers (ways 960676911, 173629659, 322726509, 174985246 and 174985249)",
       "url": "https://www.openstreetmap.org/way/960676911",
       "rights": "Open Database License 1.0. Read through the Overpass API on 27 November 2026. Modern reference for the basin, rio and gate positions."
     },
-    "med-arsenale-1846": {
-      "title": "Pianta di Venezia, revised through 1846, Boston Public Library · atlas trace castello-darsena-nuova-1846",
-      "url": "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
-      "rights": "Boston Public Library identifies this scan as having no known restrictions on use. Registration P90 37 m."
+    "med-arsenale-ctrn": {
+      "title": "ARPAV Edifici (CTRN), unit 2859209 (the surviving Isolotto slip) and units 2856599, 2856601, 2859184 and 2859185 (the water-gate towers), survey record of 16 May 2020",
+      "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "rights": "CC BY 3.0. Attribution: Edifici (CTRN), ARPA Veneto. Eaves heights above the ground. The map service generalizes footprints. The slip is identified from Menichelli’s figure 2."
     }
   },
   "modernAnchors": {
@@ -283,7 +283,7 @@
       "medieval-arsenale": {
         "Rio dell’Arsenale": [12.349293, 45.434848],
         "Darsena Arsenale Vecchio": [12.350376, 45.435676],
-        "San Daniele basin, model reference": [12.3533, 45.4358],
+        "San Daniele basin, model reference": [12.353048, 45.435066],
         "Arsenale, atlas place arsenale": [12.35334, 45.43543]
       },
       "medieval-cannaregio": {
@@ -539,7 +539,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.34905, 45.435054], [12.349171, 45.43459], [12.34963, 45.43415], [12.350119, 45.434157], [12.35031, 45.434159], [12.35108, 45.43417], [12.35239, 45.43427], [12.35243, 45.43441], [12.354165, 45.434589], [12.354382, 45.436008], [12.351859, 45.436652], [12.351629, 45.436208], [12.34988, 45.436655], [12.34905, 45.435054]]
+          [[12.34905, 45.435054], [12.349171, 45.43459], [12.34963, 45.43415], [12.350119, 45.434157], [12.35031, 45.434159], [12.35108, 45.43417], [12.35239, 45.43427], [12.35243, 45.43441], [12.35423, 45.43419], [12.354688, 45.434283], [12.355579, 45.434898], [12.355785, 45.435295], [12.351697, 45.436339], [12.351629, 45.436208], [12.34988, 45.436655], [12.34905, 45.435054]]
         ]
       },
       "properties": {
@@ -548,9 +548,9 @@
         "kind": "land",
         "height": 0,
         "label": {"en": "Arsenale working ground", "it": "Terreni di lavoro dell’Arsenale"},
-        "note": {"en": "The ground holds the old yard, the strip between its east wall and the new basin, and the San Daniele embankment north of the basin. Dorigo traces that embankment on maps of 1289 and 1325. The ground is drawn at the common level. The fill level and the outer margins are inferred.", "it": "Il terreno comprende il cantiere vecchio, la fascia tra il suo muro est e la nuova darsena e l’argine di San Daniele a nord della darsena. Dorigo riconosce quell’argine in carte del 1289 e del 1325. Il terreno è reso alla quota comune. La quota dei riporti e i margini esterni sono ipotetici."},
+        "note": {"en": "The ground holds the old yard, the strip between its east wall and the new basin, and the San Daniele embankment north of the basin, which carries the slips. Dorigo cites records of 1289 and 1325 that name the embankment. The ground is drawn at the common level. The fill level and the outer margins are inferred.", "it": "Il terreno comprende il cantiere vecchio, la fascia tra il suo muro est e la nuova darsena e l’argine di San Daniele a nord della darsena, su cui sorgono gli scali. Dorigo cita documenti del 1289 e del 1325 che nominano l’argine. Il terreno è reso alla quota comune. La quota dei riporti e i margini esterni sono ipotetici."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-arsenale-1846", "med-modern-map"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-arsenale-ctrn", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -788,7 +788,7 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Arsenale Vecchio and water entrance", "it": "Arsenale Vecchio e ingresso d’acqua"},
-        "note": {"en": "Dorigo describes a basin between two rows of covered slips, reached from the Canale through a fortified water entrance and a rio deepened in 1224. The basin follows the present Darsena Vecchia, whose length of about 180 m matches his 600 feet, and stops at the north wall. The rio follows its present course to the earlier mouth. The banks are inferred from the present basin and drawn at the common level.", "it": "Dorigo descrive un bacino tra due file di scali coperti, raggiunto dal Canale attraverso un ingresso d’acqua fortificato e un rio approfondito nel 1224. Il bacino segue l’attuale Darsena Vecchia, la cui lunghezza di circa 180 m corrisponde ai suoi 600 piedi, e si arresta al muro nord. Il rio segue il corso attuale fino allo sbocco più antico. Le sponde sono dedotte dal bacino attuale e rese alla quota comune."},
+        "note": {"en": "Dorigo describes a basin between two rows of covered slips, reached from the Canale through a fortified water entrance and a rio deepened in 1224. The basin follows the axis and banks of the present Darsena Vecchia. It stops at the north wall of the 600-foot enclosure, about 20 m short of the end of the present basin. The rio follows its present course to the earlier mouth. The banks are inferred from the present basin and drawn at the common level.", "it": "Dorigo descrive un bacino tra due file di scali coperti, raggiunto dal Canale attraverso un ingresso d’acqua fortificato e un rio approfondito nel 1224. Il bacino segue l’asse e le sponde dell’attuale Darsena Vecchia. Si arresta al muro nord del recinto di 600 piedi, circa 20 m prima della fine del bacino attuale. Il rio segue il corso attuale fino allo sbocco più antico. Le sponde sono dedotte dal bacino attuale e rese alla quota comune."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-commemoriali", "med-dorigo", "med-dante", "med-barbari", "med-arsenale-osm", "med-modern-map"],
         "site": "medieval-arsenale"
@@ -799,7 +799,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.35273, 45.43625], [12.35251, 45.43556], [12.3532, 45.43519], [12.35384, 45.43524], [12.35433, 45.43557], [12.35396, 45.43613], [12.35328, 45.43643], [12.35273, 45.43625]]
+          [[12.351392, 45.434819], [12.352346, 45.434633], [12.354189, 45.434373], [12.354564, 45.434439], [12.355222, 45.434893], [12.351826, 45.435761], [12.351603, 45.435435], [12.351392, 45.434819]]
         ]
       },
       "properties": {
@@ -808,9 +808,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Lake of San Daniele", "it": "Lago di San Daniele"},
-        "note": {"en": "The act of 11 April 1220 records a lake with banks beside the arsena. Its separate basin around 1200 is inferred from that later record. The outline lies within the later Arsenale Nuovo, east of the old yard. Its shape and area are schematic and it is drawn at the common level.", "it": "L’atto dell’11 aprile 1220 documenta un lago con sponde accanto all’arsena. La presenza di un bacino distinto intorno al 1200 è dedotta da quell’atto successivo. Il contorno cade entro il futuro Arsenale Nuovo, a est del cantiere vecchio. Forma e superficie sono indicative e il lago è reso alla quota comune."},
+        "note": {"en": "The act of 11 April 1220 records a lake with banks beside the arsena. The city’s history of the Arsenale says the lake was dug out to form the basin of the Arsenale Nuovo, so the outline is drawn inside that later basin. Its separate basin around 1200 is inferred from the 1220 record. The shape and area are schematic and the lake is drawn at the common level.", "it": "L’atto dell’11 aprile 1220 documenta un lago con sponde accanto all’arsena. La storia dell’Arsenale pubblicata dal Comune riferisce che il lago fu scavato per formare la darsena dell’Arsenale Nuovo, perciò il contorno è reso entro quella darsena successiva. La presenza di un bacino distinto intorno al 1200 è dedotta dall’atto del 1220. Forma e superficie sono indicative e il lago è reso alla quota comune."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-modern-map"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-arsenale-comune", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -819,7 +819,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.351412, 45.435331], [12.351325, 45.435162], [12.351347, 45.434968], [12.351508, 45.434953], [12.352688, 45.4349], [12.353064, 45.434645], [12.353869, 45.434622], [12.35388, 45.435736], [12.353086, 45.435909], [12.352291, 45.436097], [12.351819, 45.43624], [12.351379, 45.435593], [12.351412, 45.435331]]
+          [[12.351441, 45.435333], [12.351366, 45.435189], [12.351383, 45.435169], [12.351275, 45.434785], [12.351322, 45.434746], [12.351742, 45.434539], [12.352237, 45.434479], [12.352355, 45.434586], [12.354176, 45.434324], [12.354392, 45.434309], [12.354553, 45.434363], [12.354613, 45.43441], [12.35539, 45.434927], [12.351759, 45.435854], [12.351643, 45.435637], [12.351562, 45.435502], [12.351482, 45.435341], [12.351441, 45.435333]]
         ]
       },
       "properties": {
@@ -828,9 +828,9 @@
         "kind": "water",
         "height": 0,
         "label": {"en": "Arsenale Nuovo", "it": "Arsenale Nuovo"},
-        "note": {"en": "The Commemoriali record the acquisition of the San Daniele lake in December 1325 and approvals in April 1326. The basin follows the Darsena Nuova of the plan revised through 1846. Dorigo says that its north side, the San Daniele embankment, survived until 1875–1880. The banks around 1346 are inferred from that later plan and drawn at the common level.", "it": "I Commemoriali registrano l’acquisizione del lago di San Daniele nel dicembre 1325 e le approvazioni nell’aprile 1326. La darsena segue la Darsena Nuova della pianta aggiornata al 1846. Secondo Dorigo il suo lato nord, l’argine di San Daniele, sopravvisse fino al 1875–1880. Le sponde intorno al 1346 sono dedotte da quella pianta successiva e rese alla quota comune."},
+        "note": {"en": "The Commemoriali record the acquisition of the San Daniele lake in December 1325 and approvals in April 1326. The south and west banks follow the present Darsena Grande. The north bank is the open front of the surviving fourteenth-century slip on the San Daniele embankment, which Dorigo says survived until 1875–1880. The banks around 1346 are inferred and drawn at the common level.", "it": "I Commemoriali registrano l’acquisizione del lago di San Daniele nel dicembre 1325 e le approvazioni nell’aprile 1326. Le sponde sud e ovest seguono l’attuale Darsena Grande. La sponda nord è il fronte aperto dello scalo trecentesco superstite sull’argine di San Daniele, che secondo Dorigo sopravvisse fino al 1875–1880. Le sponde intorno al 1346 sono dedotte e rese alla quota comune."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-commemoriali", "med-dorigo", "med-arsenale-1846", "med-barbari", "med-modern-map"],
+        "sourceIds": ["med-commemoriali", "med-dorigo", "med-arsenale-ctrn", "med-arsenale-osm", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale"
       }
     },
@@ -1889,14 +1889,14 @@
         "id": "medieval-arsenale-old-sheds",
         "eras": ["c1200", "c1346"],
         "kind": "building",
-        "height": 6,
+        "height": 6.4,
         "label": {"en": "Arsenale Vecchio covered slips", "it": "Scali coperti dell’Arsenale Vecchio"},
-        "note": {"en": "Dorigo places two rows of covered slips on either side of the basin, roofed at first with simple covers on posts or piers. The city’s history of the Arsenale counts twenty-four slips, roofed only later, and Menichelli calls the fourteenth-century Isolotto slips the first covered ones. The model follows Dorigo with plank roofs on timber posts, twelve slips a side. In c. 1346 the canal to the new basin replaces two east slips. The 12 m bays, 6 m eaves and 3 m roof rise are inferred.", "it": "Dorigo colloca due file di scali coperti ai lati del bacino, all’inizio con semplici coperture su sostegni o pilastri. La storia dell’Arsenale pubblicata dal Comune conta ventiquattro scali, coperti solo in seguito, e Menichelli considera i cantieri trecenteschi dell’Isolotto i primi coperti. Il modello segue Dorigo con tetti di tavole su pali di legno, dodici scali per lato. Nel 1346 circa il canale verso la nuova darsena sostituisce due scali a est. Campate di 12 m, gronda a 6 m e colmo 3 m più alto sono ipotetici."},
+        "note": {"en": "Dorigo places two rows of covered slips on either side of the basin, roofed at first with simple covers on posts or piers. The city’s history suggests twenty-four slips, roofed only later, and Menichelli calls the fourteenth-century Isolotto slips the first covered ones. The model follows Dorigo with plank roofs on timber posts, twelve slips a side. In c. 1346 the canal to the new basin replaces two east slips. The 6.4 m eaves follow the surveyed eaves of the surviving fourteenth-century slip. The 12 m bays and 2.9 m roof rise are inferred.", "it": "Dorigo colloca due file di scali coperti ai lati del bacino, all’inizio con semplici coperture su sostegni o pilastri. La storia dell’Arsenale pubblicata dal Comune ipotizza ventiquattro scali, coperti solo in seguito, e Menichelli considera i cantieri trecenteschi dell’Isolotto i primi coperti. Il modello segue Dorigo con tetti di tavole su pali di legno, dodici scali per lato. Nel 1346 circa il canale verso la nuova darsena sostituisce due scali a est. La gronda a 6,4 m segue quella rilevata nello scalo trecentesco superstite. Campate di 12 m e colmo 2,9 m più alto sono ipotetici."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-arsenale-comune", "med-arsenale-menichelli", "med-dante", "med-barbari", "med-arsenale-osm", "med-modern-map"],
+        "sourceIds": ["med-dorigo", "med-arsenale-comune", "med-arsenale-menichelli", "med-arsenale-ctrn", "med-dante", "med-barbari", "med-arsenale-osm", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "timber",
-        "roofRise": 3
+        "roofRise": 2.9
       }
     },
     {
@@ -1904,21 +1904,21 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.351866, 45.436258], [12.353865, 45.435747], [12.354018, 45.436043], [12.352019, 45.436554], [12.351866, 45.436258]]
+          [[12.351496, 45.435922], [12.35539, 45.434927], [12.355583, 45.435299], [12.351689, 45.436293], [12.351496, 45.435922]]
         ]
       },
       "properties": {
         "id": "medieval-arsenale-new-yards",
         "eras": ["c1346"],
         "kind": "building",
-        "height": 7.5,
+        "height": 6.4,
         "label": {"en": "Isolotto covered slips", "it": "Scali coperti dell’Isolotto"},
-        "note": {"en": "Menichelli and the Soprintendenza identify the south row of the Isolotto as eighteen covered slips of the first half of the fourteenth century. One survives with much of its original brickwork and timber roof structure. The row faces the new basin from the San Daniele embankment. The 9 m bays, 7.5 m eaves, 3.5 m roof rise and tiled roofs are inferred from that type.", "it": "Menichelli e la Soprintendenza identificano nella fila sud dell’Isolotto diciotto scali coperti della prima metà del Trecento. Uno si conserva con gran parte delle murature e dell’orditura lignea originarie. La fila si affaccia sulla nuova darsena dall’argine di San Daniele. Campate di 9 m, gronda a 7,5 m, colmo 3,5 m più alto e tetti in coppi sono dedotti da quel tipo."},
+        "note": {"en": "Menichelli and the Soprintendenza identify the south row of the Isolotto as eighteen covered slips of the first half of the fourteenth century. One survives north of the Artiglierie, with much of its original brickwork and timber roof. The regional survey records its eaves 6.4 m above the ground and a plan of about 19 × 44 m. The row runs eighteen bays of 18 m west from that slip to the old yard, with open fronts on the new basin. The 4.3 m roof rise and the tiled roofs are inferred.", "it": "Menichelli e la Soprintendenza identificano nella fila sud dell’Isolotto diciotto scali coperti della prima metà del Trecento. Uno si conserva a nord delle Artiglierie, con gran parte delle murature e dell’orditura lignea originarie. Il rilievo regionale ne registra la gronda a 6,4 m dal suolo e una pianta di circa 19 × 44 m. La fila si estende per diciotto campate di 18 m da quello scalo fino al cantiere vecchio, con i fronti aperti sulla nuova darsena. Il colmo 4,3 m più alto e i tetti in coppi sono ipotetici."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-arsenale-menichelli", "med-arsenale-isolotto", "med-arsenale-comune", "med-dorigo", "med-arsenale-1846", "med-modern-map"],
+        "sourceIds": ["med-arsenale-menichelli", "med-arsenale-isolotto", "med-arsenale-ctrn", "med-arsenale-comune", "med-dorigo", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "brick",
-        "roofRise": 3.5
+        "roofRise": 4.3
       }
     },
     {
@@ -1937,7 +1937,7 @@
         "kind": "building",
         "height": 8.2,
         "label": {"en": "Arsenale wall by the Gorne", "it": "Muro dell’Arsenale alle Gorne"},
-        "note": {"en": "Dorigo cites the Piovego judgment of 21 July 1329 for a stretch of the west wall on the Rio delle Gorne. The walls of this phase used the large Gothic brick from the two kilns ordered in 1327. The wall follows the east bank of the rio along the whole west side of the old yard. The 7 m wall-walk and square merlons are inferred.", "it": "Dorigo cita la sentenza del Piovego del 21 luglio 1329 per un tratto del muro ovest sul rio delle Gorne. Le mura di questa fase impiegavano i grossi mattoni gotici delle due fornaci deliberate nel 1327. Il muro segue la riva est del rio lungo tutto il lato ovest del cantiere vecchio. Il cammino di ronda a 7 m e i merli quadrati sono ipotetici."},
+        "note": {"en": "Dorigo cites the Piovego judgment of 21 July 1329 for a stretch of the west wall on the Rio delle Gorne. The walls of this phase used the large Gothic brick from the two kilns ordered in 1327. The wall follows the east bank of the rio along the whole west side of the old yard. No medieval wall height is recorded. The 7 m wall-walk and square merlons are inferred, as for the rest of the enclosure.", "it": "Dorigo cita la sentenza del Piovego del 21 luglio 1329 per un tratto del muro ovest sul rio delle Gorne. Le mura di questa fase impiegavano i grossi mattoni gotici delle due fornaci deliberate nel 1327. Il muro segue la riva est del rio lungo tutto il lato ovest del cantiere vecchio. Nessuna fonte registra l’altezza medievale. Il cammino di ronda a 7 m e i merli quadrati sono ipotetici, come nel resto del recinto."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-arsenale-osm", "med-modern-map"],
         "site": "medieval-arsenale",
@@ -1972,9 +1972,9 @@
         "kind": "building",
         "height": 8.2,
         "label": {"en": "Arsenale enclosure wall", "it": "Mura del recinto dell’Arsenale"},
-        "note": {"en": "Dorigo gives the first yard as 480 × 600 Roman feet, about 142 × 178 m, walled like a Byzantine fort. The long sides run with the basin from the water gate, and the west wall stands on the bank of the Rio delle Gorne. Dorigo notes that the surviving wall keeps early fourteenth-century merlons. The brick wall, its 7 m wall-walk and the square merlons are inferred.", "it": "Dorigo indica per il primo cantiere 480 × 600 piedi romani, circa 142 × 178 m, cinti da mura come un forte bizantino. I lati lunghi seguono il bacino dalla porta d’acqua e il muro ovest sorge sulla riva del rio delle Gorne. Dorigo osserva che il muro superstite conserva merli del primo Trecento. Il muro di mattoni, il cammino di ronda a 7 m e i merli quadrati sono ipotetici."},
+        "note": {"en": "Dorigo gives the first yard as 480 × 600 Roman feet, about 142 × 178 m, walled like a Byzantine fort. The long sides run with the basin from the water gate, and the west wall stands on the bank of the Rio delle Gorne. Dorigo notes that the surviving wall keeps early fourteenth-century merlons. No medieval wall height is recorded. The 7 m wall-walk is set just above the 6.4 m surveyed eaves of the surviving slip, give or take about 2 m. The brick and the square merlons are inferred.", "it": "Dorigo indica per il primo cantiere 480 × 600 piedi romani, circa 142 × 178 m, cinti da mura come un forte bizantino. I lati lunghi seguono il bacino dalla porta d’acqua e il muro ovest sorge sulla riva del rio delle Gorne. Dorigo osserva che il muro superstite conserva merli del primo Trecento. Nessuna fonte registra l’altezza medievale. Il cammino di ronda a 7 m è posto appena sopra la gronda rilevata a 6,4 m dello scalo superstite, con un margine di circa 2 m. Il mattone e i merli quadrati sono ipotetici."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-barbari", "med-arsenale-osm", "med-modern-map"],
+        "sourceIds": ["med-dorigo", "med-arsenale-ctrn", "med-barbari", "med-arsenale-osm", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "brick"
       }
@@ -2004,7 +2004,7 @@
         "kind": "building",
         "height": 13.2,
         "label": {"en": "Arsenale corner towers", "it": "Torri angolari dell’Arsenale"},
-        "note": {"en": "Dorigo describes towers at the corners and over the entrance, as in Byzantine forts. The four corner towers are 6 m square and rise to 13.2 m at the top of their merlons. Their plans, heights and crenellated tops are inferred.", "it": "Dorigo descrive torri agli angoli e sull’ingresso, come nei forti bizantini. Le quattro torri angolari misurano 6 m di lato e salgono a 13,2 m alla sommità dei merli. Piante, altezze e coronamenti merlati sono ipotetici."},
+        "note": {"en": "Dorigo describes towers at the corners and over the entrance, as in Byzantine forts. No medieval tower height is recorded. The four corner towers are 6 m square and rise to 13.2 m at the top of their merlons, a little below the water-gate pair. Their plans, heights and crenellated tops are inferred, give or take a few metres.", "it": "Dorigo descrive torri agli angoli e sull’ingresso, come nei forti bizantini. Nessuna fonte registra l’altezza medievale delle torri. Le quattro torri angolari misurano 6 m di lato e salgono a 13,2 m alla sommità dei merli, poco sotto la coppia della porta d’acqua. Piante, altezze e coronamenti merlati sono ipotetici, con un margine di alcuni metri."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-arsenale",
@@ -2030,9 +2030,9 @@
         "kind": "building",
         "height": 15.2,
         "label": {"en": "Arsenale water-gate towers", "it": "Torri della porta d’acqua dell’Arsenale"},
-        "note": {"en": "Dorigo describes a fortified water entrance with towers. Concina places the landing of the 1460s ceremonies before the towered medieval water gate, and the 1500 view shows two square crenellated towers there. Their date is disputed: a secondary account calls the pair rebuilt in 1686–1692 thirteenth-century, while it dates two control towers to 1377–1440. The towers stand closer than today’s because the entrance was widened in 1686–1692. Their 5.5 m plans and 15.2 m height are inferred.", "it": "Dorigo descrive un ingresso d’acqua fortificato con torri. Concina colloca l’approdo delle cerimonie degli anni sessanta del Quattrocento davanti alla turrita porta d’acqua medievale e la veduta del 1500 vi mostra due torri quadrate merlate. La datazione è discussa: una sintesi definisce duecentesche le due torri ricostruite nel 1686–1692, ma data al 1377–1440 due torri di controllo. Le torri sono più vicine delle attuali perché l’ingresso fu allargato nel 1686–1692. Piante di 5,5 m e altezza di 15,2 m sono ipotetiche."},
+        "note": {"en": "Dorigo describes a fortified water entrance with towers. Concina describes the ceremonial route planned in 1467–1468 as starting from a landing in front of the towered medieval water gate, and the 1500 view shows two square crenellated towers there. A secondary account calls the pair rebuilt in 1686–1692 thirteenth-century but dates two control towers to 1377–1440. The regional survey records the rebuilt towers at 13.7–14.7 m, with upper parts at 18.3–19.5 m. The medieval shafts are drawn at 14 m, with merlons to 15.2 m. They stand 16 m apart, closer than today, because the entrance was widened in 1686–1692. Their plans and heights are inferred.", "it": "Dorigo descrive un ingresso d’acqua fortificato con torri. Concina descrive il percorso cerimoniale progettato nel 1467–1468 a partire da un approdo davanti alla turrita porta d’acqua medievale e la veduta del 1500 vi mostra due torri quadrate merlate. Una sintesi definisce duecentesche le due torri ricostruite nel 1686–1692, ma data al 1377–1440 due torri di controllo. Il rilievo regionale registra le torri ricostruite a 13,7–14,7 m, con parti superiori a 18,3–19,5 m. I fusti medievali sono resi a 14 m, con merli fino a 15,2 m. Le torri distano 16 m, meno delle attuali, perché l’ingresso fu allargato nel 1686–1692. Piante e altezze sono ipotetiche."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
-        "sourceIds": ["med-dorigo", "med-arsenale-concina", "med-barbari", "med-arsenale-wikipedia", "med-arsenale-osm", "med-modern-map"],
+        "sourceIds": ["med-dorigo", "med-arsenale-concina", "med-barbari", "med-arsenale-wikipedia", "med-arsenale-ctrn", "med-arsenale-osm", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "brick"
       }

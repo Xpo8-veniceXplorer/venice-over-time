@@ -30,8 +30,8 @@
     "medieval-arsenale-vecchio": {
       "properties": {
         "note": {
-          "en": "The old basin persists. Between 1303 and 1325 the canale delle Stoppare was opened towards the San Daniele lake, which became the new basin. The cut follows the southern arm of the present Darsena Vecchia and passes through the east wall. Its width, banks and date of completion are inferred.",
-          "it": "Il bacino antico rimane. Tra il 1303 e il 1325 fu aperto il canale delle Stoppare verso il lago di San Daniele, divenuto la nuova darsena. Il varco segue il braccio meridionale dell’attuale Darsena Vecchia e attraversa il muro est. Larghezza, sponde e data di completamento sono ipotetiche."
+          "en": "The old basin persists. Between 1303 and 1325 the canale delle Stoppare was opened towards the San Daniele lake, which became the new basin. The cut follows the southern arm of the present Darsena Vecchia, where it still meets the Darsena Grande, and passes through the east wall. Its width, banks and date of completion are inferred.",
+          "it": "Il bacino antico rimane. Tra il 1303 e il 1325 fu aperto il canale delle Stoppare verso il lago di San Daniele, divenuto la nuova darsena. Il varco segue il braccio meridionale dell’attuale Darsena Vecchia, dove ancora incontra la Darsena Grande, e attraversa il muro est. Larghezza, sponde e data di completamento sono ipotetiche."
         },
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
         "separateBankLine": true,
@@ -46,7 +46,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.351325, 45.435162], [12.351412, 45.435331], [12.350678, 45.435518], [12.350903, 45.435956], [12.351007, 45.436145], [12.35109, 45.436306], [12.350412, 45.436479], [12.349891, 45.435474], [12.349967, 45.435452], [12.349802, 45.435155], [12.349788, 45.435087], [12.350089, 45.43499], [12.35009, 45.434866], [12.350091, 45.434756], [12.350062, 45.434584], [12.350012, 45.434312], [12.349955, 45.433985], [12.349826, 45.433662], [12.349618, 45.433199], [12.349469, 45.432878], [12.348794, 45.432113], [12.348945, 45.432047], [12.349631, 45.432822], [12.349776, 45.43312], [12.349988, 45.433593], [12.350146, 45.433963], [12.350187, 45.434092], [12.35025, 45.434565], [12.350299, 45.434803], [12.35034, 45.434931], [12.350582, 45.435342], [12.350587, 45.43535], [12.351325, 45.435162]]
+          [[12.351366, 45.435189], [12.351441, 45.435333], [12.350682, 45.435527], [12.350903, 45.435956], [12.351007, 45.436145], [12.35109, 45.436306], [12.350412, 45.436479], [12.349891, 45.435474], [12.349967, 45.435452], [12.349802, 45.435155], [12.349788, 45.435087], [12.350089, 45.43499], [12.35009, 45.434866], [12.350091, 45.434756], [12.350062, 45.434584], [12.350012, 45.434312], [12.349955, 45.433985], [12.349826, 45.433662], [12.349618, 45.433199], [12.349469, 45.432878], [12.348794, 45.432113], [12.348945, 45.432047], [12.349631, 45.432822], [12.349776, 45.43312], [12.349988, 45.433593], [12.350146, 45.433963], [12.350187, 45.434092], [12.35025, 45.434565], [12.350299, 45.434803], [12.35034, 45.434931], [12.350582, 45.435342], [12.350605, 45.435384], [12.351366, 45.435189]]
         ]
       }
     },
@@ -57,20 +57,20 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.351412, 45.435331], [12.351325, 45.435162], [12.351347, 45.434968], [12.351508, 45.434953], [12.352688, 45.4349], [12.353064, 45.434645], [12.353869, 45.434622], [12.35388, 45.435736], [12.353086, 45.435909], [12.352291, 45.436097], [12.351819, 45.43624], [12.351379, 45.435593], [12.351412, 45.435331]]
+          [[12.351441, 45.435333], [12.351366, 45.435189], [12.351383, 45.435169], [12.351275, 45.434785], [12.351322, 45.434746], [12.351742, 45.434539], [12.352237, 45.434479], [12.352355, 45.434586], [12.354176, 45.434324], [12.354392, 45.434309], [12.354553, 45.434363], [12.354613, 45.43441], [12.35539, 45.434927], [12.351759, 45.435854], [12.351643, 45.435637], [12.351562, 45.435502], [12.351482, 45.435341], [12.351441, 45.435333]]
         ]
       }
     },
     "medieval-arsenale-walls": {
       "properties": {
         "note": {
-          "en": "The walls of the old yard remain, opened on the east for the canal to the new basin. The west side is the 1329 wall on the Rio delle Gorne. Dorigo dates a wall along the San Daniele embankment shortly after 1329, closing the 1325 extension on the north. It is drawn along the north side of the embankment, joined to the old yard’s north-east tower. Its line, 7 m wall-walk and merlons are inferred.",
-          "it": "Restano le mura del cantiere vecchio, aperte a est per il canale verso la nuova darsena. Il lato ovest è il muro del 1329 sul rio delle Gorne. Dorigo data poco dopo il 1329 un muro lungo l’argine di San Daniele, che chiudeva a nord l’ampliamento del 1325. È reso lungo il lato nord dell’argine e collegato alla torre nord-est del cantiere vecchio. Tracciato, cammino di ronda a 7 m e merli sono ipotetici."
+          "en": "The walls of the old yard remain, opened on the east for the canal to the new basin. The west side is the 1329 wall on the Rio delle Gorne. Dorigo dates a wall along the San Daniele embankment shortly after 1329, closing the 1325 extension on the north. It is drawn behind the Isolotto slips and joined to the old yard’s north-east tower. Its line, 7 m wall-walk and merlons are inferred.",
+          "it": "Restano le mura del cantiere vecchio, aperte a est per il canale verso la nuova darsena. Il lato ovest è il muro del 1329 sul rio delle Gorne. Dorigo data poco dopo il 1329 un muro lungo l’argine di San Daniele, che chiudeva a nord l’ampliamento del 1325. È reso dietro gli scali dell’Isolotto e collegato alla torre nord-est del cantiere vecchio. Tracciato, cammino di ronda a 7 m e merli sono ipotetici."
         },
         "sourceIds": [
           "med-dorigo",
+          "med-arsenale-ctrn",
           "med-barbari",
-          "med-arsenale-1846",
           "med-arsenale-osm",
           "med-modern-map"
         ]
@@ -85,19 +85,19 @@
             [[12.350327, 45.434797], [12.350808, 45.434674], [12.350814, 45.434687], [12.350334, 45.434809], [12.350327, 45.434797]]
           ],
           [
-            [[12.350802, 45.434682], [12.35082, 45.434678], [12.351101, 45.435219], [12.351083, 45.435223], [12.350802, 45.434682]]
+            [[12.350802, 45.434682], [12.35082, 45.434678], [12.351118, 45.435253], [12.3511, 45.435257], [12.350802, 45.434682]]
           ],
           [
-            [[12.35117, 45.435392], [12.351188, 45.435388], [12.351601, 45.436183], [12.351583, 45.436187], [12.35117, 45.435392]]
+            [[12.351175, 45.435401], [12.351193, 45.435396], [12.351601, 45.436183], [12.351583, 45.436187], [12.351175, 45.435401]]
           ],
           [
             [[12.349873, 45.436617], [12.351588, 45.436179], [12.351595, 45.436191], [12.349879, 45.43663], [12.349873, 45.436617]]
           ],
           [
-            [[12.351583, 45.436187], [12.351601, 45.436183], [12.351836, 45.436636], [12.351818, 45.436641], [12.351583, 45.436187]]
+            [[12.351583, 45.436187], [12.351601, 45.436183], [12.351674, 45.436324], [12.351656, 45.436328], [12.351583, 45.436187]]
           ],
           [
-            [[12.351811, 45.436628], [12.354077, 45.43605], [12.354083, 45.436062], [12.351818, 45.436641], [12.351811, 45.436628]]
+            [[12.351649, 45.436316], [12.355612, 45.435303], [12.355619, 45.435316], [12.351656, 45.436328], [12.351649, 45.436316]]
           ]
         ]
       }

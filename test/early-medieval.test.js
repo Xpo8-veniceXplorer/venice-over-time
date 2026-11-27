@@ -310,7 +310,8 @@ test('reclamation, construction and storage features use the correct edition', (
   for (const id of persistent) assert.deepEqual(get(id).properties.eras, ['c1200', 'c1346'], id)
 
   const sanDaniele = modernAnchors.sites['medieval-arsenale']['San Daniele basin, model reference']
-  const connectingCut = [12.35225, 45.43525]
+  // The mouth of the canal lies in the new basin, outside the earlier lake.
+  const connectingCut = [12.351413, 45.435254]
   assert.ok(covers('san-daniele-lake', sanDaniele) && covers('arsenale-nuovo', sanDaniele))
   assert.ok(!covers('arsenale-vecchio', sanDaniele))
   assert.ok(!covers('san-daniele-lake', connectingCut) && covers('arsenale-nuovo', connectingCut))
@@ -323,7 +324,7 @@ test('c. 1346 Arsenale water records share an uninked edge and keep their extern
   const basinIds = ['medieval-arsenale-vecchio', 'medieval-arsenale-nuovo']
   const zoom = { zoom: 17 }
   // A line across the canal, two points in each basin either side of the shared edge.
-  const alongCut = [[12.35132, 45.435258], [12.351344, 45.435252], [12.351392, 45.43524], [12.351417, 45.435234]]
+  const alongCut = [[12.351345, 45.435281], [12.351369, 45.435274], [12.351442, 45.435256], [12.351466, 45.43525]]
   for (const water of ['low', 'working', 'high']) {
     const style = earlyStyle('c1346', { water })
     const siteLayer = style.layers.find(layer => layer.id === 'early-site')
@@ -368,7 +369,7 @@ test('Castello localities have scoped grades and one illustrative tile roof', ()
   // The canal to the new basin divides the east row of slips in c. 1346.
   const earlierSheds = earlySiteFeatures('c1200').features.find(f => f.properties.id === 'medieval-arsenale-old-sheds')
   const laterSheds = sites.find(f => f.properties.id === earlierSheds.properties.id)
-  assert.deepEqual([earlierSheds, laterSheds].map(f => [f.properties.kind, f.properties.height]), [['building', 6], ['building', 6]])
+  assert.deepEqual([earlierSheds, laterSheds].map(f => [f.properties.kind, f.properties.height]), [['building', 6.4], ['building', 6.4]])
   assert.equal(earlierSheds.geometry.coordinates.length, 2)
   assert.equal(laterSheds.geometry.coordinates.length, 3)
   const houses = sites.find(f => f.properties.id === id)
