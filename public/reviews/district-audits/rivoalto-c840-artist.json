@@ -1,0 +1,727 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "artist",
+  "status": "passed",
+  "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c840-artist.json",
+  "note": {
+    "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
+    "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo le coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
+    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
+    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
+    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "checks": {
+    "sites": 18,
+    "terrainCells": 17,
+    "scenarioChecks": 51,
+    "scenarioChecksPassed": 51,
+    "sensitiveCells": 11,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -1.6,
+      "working": -1.35,
+      "high": -0.8
+    }
+  },
+  "features": [
+    {
+      "id": "vendramin-calergi-house-site",
+      "layer": "site",
+      "sourceIds": [
+        "gelichi-vendramin-2010",
+        "gelichi-vendramin-2015",
+        "gelichi-ferri-moine-2017",
+        "fozzati-bortoletto-2022",
+        "osm-vendramin-calergi"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ca-foscari-reclaimed-ground",
+      "layer": "site",
+      "sourceIds": [
+        "meadows-2012-ca-foscari",
+        "meadows-2018-supplement",
+        "fozzati-bortoletto-2022",
+        "osm-ca-foscari"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "malibran-reclaimed-ground",
+      "layer": "site",
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "meadows-2012-ca-foscari",
+        "osm-malibran"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ex-cinema-reclaimed-ground",
+      "layer": "site",
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "meadows-2012-ca-foscari",
+        "fozzati-bortoletto-2022",
+        "osm-san-moise"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-lorenzo-reclaimed-ground",
+      "layer": "site",
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "gelichi-ferri-moine-2017",
+        "orso-will",
+        "osm-san-lorenzo"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-lorenzo-early-church",
+      "layer": "site",
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "gelichi-ferri-moine-2017",
+        "orso-will",
+        "osm-san-lorenzo"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "A"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-lorenzo-vineyards",
+      "layer": "site",
+      "sourceIds": [
+        "orso-will",
+        "osm-san-lorenzo"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "olivolo-early-cathedral",
+      "layer": "site",
+      "sourceIds": [
+        "orso-will",
+        "lorenzoni-1992",
+        "osm-san-pietro"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "olivolo-castle",
+      "layer": "site",
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "gelichi-ferri-moine-2017",
+        "wikidata-olivolo"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "A"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-zaccaria-early-church",
+      "layer": "site",
+      "sourceIds": [
+        "justinian-will",
+        "lorenzoni-1992",
+        "venturi-san-zaccaria-pavement",
+        "barral-san-zaccaria-pavement",
+        "gelichi-ferri-moine-2017",
+        "osm-san-zaccaria"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-castrum",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-castrum-towers",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "layer": "site",
+      "sourceIds": [
+        "translatio-marci",
+        "lorenzoni"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-cattaneo",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-forlati",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-dorigo",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-dorigo-atrium",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-herzner",
+      "layer": "site",
+      "sourceIds": [
+        "lorenzoni",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-dorsoduro-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-olivolo-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-olivolo-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-3",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-4",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-5",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-6",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-north-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-north-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-south-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-south-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-san-marco-settlement-ground-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/san-marco-palace-origins"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-san-marco-tidal-basin-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/san-marco-palace-origins",
+        "landscape/san-marco-phases"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-san-marco-tidal-basin-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/san-marco-palace-origins",
+        "landscape/san-marco-phases"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    }
+  ],
+  "gradeDRule": "Detailed site ducal-centre in c. 840: D appears only for roof on the castrum, towers, hall and the five first-church records; every other attribute is C.",
+  "visual": {
+    "method": "Release builds of origin/main 413c3b9c and of this branch, served locally and captured in Chrome 158.0.8127.37 at 1280 × 800 with the fixed Rivoalto overview and boundary cameras and the ducal camera. Canvas images were compared byte for byte.",
+    "cameras": {
+      "overview": {
+        "center": [
+          12.3433,
+          45.4348
+        ],
+        "zoom": 14.5,
+        "pitch": 29,
+        "bearing": 0
+      },
+      "boundary": {
+        "center": [
+          12.33594,
+          45.43805
+        ],
+        "zoom": 16.4,
+        "pitch": 35,
+        "bearing": 42
+      },
+      "ducal": {
+        "center": [
+          12.3402,
+          45.43367
+        ],
+        "zoom": 16.8,
+        "pitch": 45,
+        "bearing": 345
+      }
+    },
+    "changed": [
+      "Roof review view: Rivoalto terrain, reclaimed ground and the two documentary locators change from D to N.",
+      "Date review view: the Ca’ Vendramin locator changes from D to C."
+    ],
+    "unchanged": "The normal overview, boundary and ducal views for all four church readings are byte-identical before and after.",
+    "pageErrors": 0,
+    "e2e": "e2e/early-editions.spec.js, e2e/early-comparison-reader.spec.js and e2e/scene-interaction.spec.js passed in Chrome"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
+      "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo le coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-artist.json"
+  }
+}

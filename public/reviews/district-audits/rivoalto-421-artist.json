@@ -1,73 +1,343 @@
 {
   "area": "rivoalto",
   "edition": "421",
+  "key": "rivoalto/421",
+  "stage": "artist",
   "status": "passed",
-  "reviewer": "Codex, artist metadata QA",
-  "date": "2026-11-23",
+  "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-421-artist.json",
   "note": {
-    "en": "All 14 Rivoalto and Olivolo terrain cells have evidence grades and linked sources. The two channel courses are illustrative and cell dates remain uncertain. The model shows no settlement structures here. Twelve cells change class between the low and high water scenarios, covering 9.82 km².",
-    "it": "Tutte le 14 unità di terreno di Rivoalto e Olivolo hanno gradi di evidenza e fonti consultabili tramite collegamento. I tracciati dei due canali sono schematici e la datazione delle singole unità resta incerta. Il modello non rappresenta strutture insediative. Tra lo scenario basso e quello alto cambiano classe 12 unità, per una superficie di 9,82 km²."
+    "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+    "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
   },
-  "reviewedRevision": "2cacafefaf1a83030be934a0433b556d66af058c",
-  "terrainIds": [
-    "421-dorsoduro-flats-1",
-    "421-olivolo-1",
-    "421-olivolo-channel-1",
-    "421-rivoalto-channel-1",
-    "421-rivoalto-flats-1",
-    "421-rivoalto-flats-2",
-    "421-rivoalto-flats-3",
-    "421-rivoalto-flats-4",
-    "421-rivoalto-flats-5",
-    "421-rivoalto-flats-6",
-    "421-rivoalto-north-1",
-    "421-rivoalto-north-2",
-    "421-rivoalto-south-1",
-    "421-rivoalto-south-2"
-  ],
-  "siteIds": [],
-  "distinctFeatureSources": [
-    "landscape/cassiodorus",
-    "landscape/central1999",
-    "landscape/central2017",
-    "landscape/fortiOlivolo",
-    "landscape/palaeochannels"
-  ],
-  "gradeSlots": 84,
-  "scenarioClassifications": 42,
-  "sensitiveIds": [
-    "421-dorsoduro-flats-1",
-    "421-olivolo-1",
-    "421-rivoalto-flats-1",
-    "421-rivoalto-flats-2",
-    "421-rivoalto-flats-3",
-    "421-rivoalto-flats-4",
-    "421-rivoalto-flats-5",
-    "421-rivoalto-flats-6",
-    "421-rivoalto-north-1",
-    "421-rivoalto-north-2",
-    "421-rivoalto-south-1",
-    "421-rivoalto-south-2"
-  ],
-  "sensitiveAreaM2": 9815065.39,
-  "scenarioCounts": {
-    "low": {
-      "channel": 2,
-      "mudflat": 0,
-      "marsh": 7,
-      "land": 5
-    },
-    "working": {
-      "channel": 2,
-      "mudflat": 7,
-      "marsh": 5,
-      "land": 0
-    },
-    "high": {
-      "channel": 9,
-      "mudflat": 5,
-      "marsh": 0,
-      "land": 0
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
+    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
+    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
+    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "supersedes": {
+    "gitBlob": "1a364e3eab5ebe52e2333c9c6b376bfe27bbede8",
+    "status": "passed",
+    "reviewer": "Codex, artist metadata QA",
+    "date": "2026-11-23"
+  },
+  "checks": {
+    "sites": 0,
+    "terrainCells": 14,
+    "scenarioChecks": 42,
+    "scenarioChecksPassed": 42,
+    "sensitiveCells": 12,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -2.2,
+      "working": -1.8,
+      "high": -1.3
     }
+  },
+  "features": [
+    {
+      "id": "421-dorsoduro-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-olivolo-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999",
+        "landscape/fortiOlivolo"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-olivolo-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-channel-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-flats-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-flats-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-flats-3",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-flats-4",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-flats-5",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-flats-6",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-north-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-north-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-south-1",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "421-rivoalto-south-2",
+      "layer": "terrain",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D"
+      },
+      "engineeringErrors": []
+    }
+  ],
+  "visual": {
+    "method": "Release builds of origin/main 413c3b9c and of this branch, served locally and captured in Chrome 158.0.8127.37 at 1280 × 800 with the fixed Rivoalto overview and boundary cameras and the ducal camera. Canvas images were compared byte for byte.",
+    "cameras": {
+      "overview": {
+        "center": [
+          12.3433,
+          45.4348
+        ],
+        "zoom": 14.5,
+        "pitch": 29,
+        "bearing": 0
+      },
+      "boundary": {
+        "center": [
+          12.33594,
+          45.43805
+        ],
+        "zoom": 16.4,
+        "pitch": 35,
+        "bearing": 42
+      },
+      "ducal": {
+        "center": [
+          12.3402,
+          45.43367
+        ],
+        "zoom": 16.8,
+        "pitch": 45,
+        "bearing": 345
+      }
+    },
+    "changed": [],
+    "unchanged": "All 421 views, including the roof review view, are byte-identical before and after.",
+    "pageErrors": 0,
+    "e2e": "e2e/early-editions.spec.js, e2e/early-comparison-reader.spec.js and e2e/scene-interaction.spec.js passed in Chrome"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+      "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
+    },
+    "record": "/reviews/district-audits/rivoalto-421-artist.json"
   }
 }

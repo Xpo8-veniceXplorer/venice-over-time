@@ -1,0 +1,1770 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c840-editor.json",
+  "note": {
+    "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 20 grades were corrected: 19 roofs to N, and Ca’ Vendramin’s date from D to C. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+    "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 20 gradi: 19 coperture portate a N e la data di Ca’ Vendramin da D a C. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
+    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
+    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
+    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "gradeScore": {
+    "storedSlots": 210,
+    "notApplicable": 23,
+    "applicable": 187,
+    "correctedInThisBranch": 20,
+    "failingAfterCorrection": 0,
+    "failurePercentBeforeCorrection": 9.52,
+    "failurePercentAfterCorrection": 0
+  },
+  "checks": {
+    "sites": 18,
+    "terrainCells": 17,
+    "scenarioChecks": 51,
+    "scenarioChecksPassed": 51,
+    "sensitiveCells": 11,
+    "engineeringErrors": 0,
+    "waterLevelsMZMPS": {
+      "low": -1.6,
+      "working": -1.35,
+      "high": -0.8
+    }
+  },
+  "findings": [
+    {
+      "id": "vendramin-calergi-house-site",
+      "layer": "site",
+      "kind": "block",
+      "reading": null,
+      "sourceIds": [
+        "gelichi-vendramin-2010",
+        "gelichi-vendramin-2015",
+        "gelichi-ferri-moine-2017",
+        "fozzati-bortoletto-2022",
+        "osm-vendramin-calergi"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "West-garden locator from Gelichi 2010, fig. 6."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "A 4 m display circle; the published plan is not tied to the garden."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Flat marker; the house’s height is unknown (D allowed before 900)."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Floor, wall finish and roof are unresolved."
+        },
+        "date": {
+          "grade": "C",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Corrected from D to C. Gelichi 2010, p. 9, dates the earliest pottery to the 8th–9th century, and Gelichi, Ferri and Moine 2017, p. 102, report ninth-century dwelling structures dated by glazed pottery."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ca-foscari-reclaimed-ground",
+      "layer": "site",
+      "kind": "land",
+      "reading": null,
+      "sourceIds": [
+        "meadows-2012-ca-foscari",
+        "meadows-2018-supplement",
+        "fozzati-bortoletto-2022",
+        "osm-ca-foscari"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Ground level in 840 unknown."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Ground has no roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Tint inferred from the reclamation technique."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Persistence inferred: no source records abandonment; Meadows et al. 2012, pp. 570 and 577, report later occupation and waterfronts at Ca’ Foscari and only a pause in new reclamation."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "malibran-reclaimed-ground",
+      "layer": "site",
+      "kind": "land",
+      "reading": null,
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "meadows-2012-ca-foscari",
+        "osm-malibran"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Ground level in 840 unknown."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Ground has no roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Tint inferred from the reclamation technique."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Persistence inferred: no source records abandonment; Meadows et al. 2012, pp. 570 and 577, report later occupation and waterfronts at Ca’ Foscari and only a pause in new reclamation."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ex-cinema-reclaimed-ground",
+      "layer": "site",
+      "kind": "land",
+      "reading": null,
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "meadows-2012-ca-foscari",
+        "fozzati-bortoletto-2022",
+        "osm-san-moise"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Ground level in 840 unknown."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Ground has no roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Tint inferred from the reclamation technique."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Persistence inferred: no source records abandonment; Meadows et al. 2012, pp. 570 and 577, report later occupation and waterfronts at Ca’ Foscari and only a pause in new reclamation."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-lorenzo-reclaimed-ground",
+      "layer": "site",
+      "kind": "land",
+      "reading": null,
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "gelichi-ferri-moine-2017",
+        "orso-will",
+        "osm-san-lorenzo"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Repeats the c. 700 marker."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Ground level in 840 unknown."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "supported",
+          "basis": "Ground has no roof."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Tint inferred from the reclamation technique."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Persistence inferred: no source records abandonment; Meadows et al. 2012, pp. 570 and 577, report later occupation and waterfronts at Ca’ Foscari and only a pause in new reclamation."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-lorenzo-early-church",
+      "layer": "site",
+      "kind": "building",
+      "reading": null,
+      "sourceIds": [
+        "meadows-2018-supplement",
+        "gelichi-ferri-moine-2017",
+        "orso-will",
+        "osm-san-lorenzo"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Church site from the modern building."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inferred volume on the site; walls and floors partly excavated (Gelichi, Ferri and Moine 2017, p. 96)."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inferred display height."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown covering (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Wall material and colour not reported in the sources read."
+        },
+        "date": {
+          "grade": "A",
+          "outcome": "supported",
+          "basis": "Three structural timbers dated by 14C; the model combines two for the first church (supplement pp. 4, 13)."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-lorenzo-vineyards",
+      "layer": "site",
+      "kind": "land",
+      "reading": null,
+      "sourceIds": [
+        "orso-will",
+        "osm-san-lorenzo"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Offset from the church to show the will’s association; no location given."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Parcels and wall line unknown."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Wall height unknown."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "A locator has no roof. Corrected from D."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Vineyard tint inferred from the will."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "“vineas muris vallatas” in Orso’s will of 853, an 11th-century copy; presence c. 840 inferred."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "olivolo-early-cathedral",
+      "layer": "site",
+      "kind": "building",
+      "reading": null,
+      "sourceIds": [
+        "orso-will",
+        "lorenzoni-1992",
+        "osm-san-pietro"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Modern church site."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inferred volume."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inferred display height."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Plan, elevation and materials unknown."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Orso “a fundamenta edifficavi”; Lorenzoni dates foundation c. 822–823 and consecration c. 831–832."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "olivolo-castle",
+      "layer": "site",
+      "kind": "land",
+      "reading": null,
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "gelichi-ferri-moine-2017",
+        "wikidata-olivolo"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Island-scale locator at the Wikidata point."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "The castle’s position and plan are unknown."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "A locator has no roof. Corrected from D."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown."
+        },
+        "date": {
+          "grade": "A",
+          "outcome": "supported",
+          "basis": "“castri Olivoli” in the pact of 22 February 840."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "san-zaccaria-early-church",
+      "layer": "site",
+      "kind": "building",
+      "reading": null,
+      "sourceIds": [
+        "justinian-will",
+        "lorenzoni-1992",
+        "venturi-san-zaccaria-pavement",
+        "barral-san-zaccaria-pavement",
+        "gelichi-ferri-moine-2017",
+        "osm-san-zaccaria"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "West side of the modern church vicinity."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inferred volume."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Inferred display height."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Wall material and finish unknown."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The will of [829] attests the monastery; Lorenzoni n. 24 notes a probable ninth-century mosaic fragment."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-castrum",
+      "layer": "site",
+      "kind": "building",
+      "reading": null,
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Lorenzoni nn. 15–19 locate the walls at the 7th and 9th columns, the treasury and the Molo."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Quadrangular enclosure by analogy with Split (Lorenzoni n. 20). Grade C massing, as the plan allows for the castrum."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Schematic 7 m."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Wall head unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry inferred from Galli’s 1.50 m stone wall (Galli 1889, pp. 324–325)."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "An enclosure by c. 840 is inferred from Lorenzoni’s earlier-castle reading; MUVE dates its Old Castle to the 10th–11th century and the note says so."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-castrum-towers",
+      "layer": "site",
+      "kind": "building",
+      "reading": null,
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Lorenzoni n. 19: NW tower at the treasury, SW at the Molo, an eastern tower documented."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Schematic squares at those positions."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Schematic 13 m."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry like the enclosure."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "As the enclosure."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "layer": "site",
+      "kind": "building",
+      "reading": null,
+      "sourceIds": [
+        "translatio-marci",
+        "lorenzoni"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Provisional, inside the enclosure."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Approximation."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "An upper room (“per cenaculi scalam”) supports at least two storeys; 9 m display."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Translatio Marci and John the Deacon’s palace of Agnello."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-cattaneo",
+      "layer": "site",
+      "kind": "building",
+      "reading": "cattaneo",
+      "sourceIds": [
+        "lorenzoni",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over the present crypt and basilica (Lorenzoni nn. 36–40)."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Covering unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry from the will’s stone for the works (C); colour inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-forlati",
+      "layer": "site",
+      "kind": "building",
+      "reading": "forlati",
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over the present crypt and basilica (Lorenzoni nn. 36–40)."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Covering unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry from the will’s stone for the works (C); colour inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-dorigo",
+      "layer": "site",
+      "kind": "building",
+      "reading": "dorigo",
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over the present crypt and basilica (Lorenzoni nn. 36–40)."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Covering unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry from the will’s stone for the works (C); colour inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-dorigo-atrium",
+      "layer": "site",
+      "kind": "building",
+      "reading": "dorigo",
+      "sourceIds": [
+        "lorenzoni",
+        "di-lenardo-2025"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over the present crypt and basilica (Lorenzoni nn. 36–40)."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Covering unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry from the will’s stone for the works (C); colour inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "ducal-first-herzner",
+      "layer": "site",
+      "kind": "building",
+      "reading": "herzner",
+      "sourceIds": [
+        "lorenzoni",
+        "will-829",
+        "procuratoria-chronology",
+        "basilica-timbers"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Over the present crypt and basilica (Lorenzoni nn. 36–40)."
+        },
+        "footprint": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
+        },
+        "height": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+        },
+        "roof": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Covering unknown (D allowed before 900)."
+        },
+        "appearance": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Masonry from the will’s stone for the works (C); colour inferred."
+        },
+        "date": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+        }
+      },
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-dorsoduro-flats-1",
+      "layer": "terrain",
+      "zone": "dorsoduro-flats",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "marsh",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-olivolo-1",
+      "layer": "terrain",
+      "zone": "olivolo",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale; Gelichi, Ferri and Moine 2017, p. 96, record a break in the excavated sequence from the 7th century. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-olivolo-channel-1",
+      "layer": "terrain",
+      "zone": "olivolo-channel",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Illustrative course. Madricardo and Donnici 2014 is a bibliographic record with no dated local centreline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-channel-1",
+      "layer": "terrain",
+      "zone": "rivoalto-channel",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/palaeochannels"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Illustrative course. Madricardo and Donnici 2014 is a bibliographic record with no dated local centreline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-1",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-2",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-3",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-4",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-5",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-flats-6",
+      "layer": "terrain",
+      "zone": "rivoalto-flats",
+      "sourceIds": [
+        "landscape/central1999",
+        "landscape/central2017",
+        "landscape/cassiodorus"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "mudflat",
+        "working": "mudflat",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-north-1",
+      "layer": "terrain",
+      "zone": "rivoalto-north",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-north-2",
+      "layer": "terrain",
+      "zone": "rivoalto-north",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-south-1",
+      "layer": "terrain",
+      "zone": "rivoalto-south",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-rivoalto-south-2",
+      "layer": "terrain",
+      "zone": "rivoalto-south",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/central1999"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Ammerman et al. 2017 and 1999 support tidal ground and channels in the central lagoon at broad scale. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "land",
+        "high": "marsh"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-san-marco-settlement-ground-1",
+      "layer": "terrain",
+      "zone": "san-marco-settlement-ground",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/san-marco-palace-origins"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "Lorenzoni discusses the water-girt early ducal seat and Di Lenardo et al. §3.1 the filled inner basin; neither fixes a bank line. No dated local outline."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "land",
+        "working": "land",
+        "high": "land"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-san-marco-tidal-basin-1",
+      "layer": "terrain",
+      "zone": "san-marco-tidal-basin",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/san-marco-palace-origins",
+        "landscape/san-marco-phases"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Illustrative inlet. Lorenzoni and Di Lenardo et al. §3.1 discuss water access and the filled inner basin but fix no bank line."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    },
+    {
+      "id": "c840-san-marco-tidal-basin-2",
+      "layer": "terrain",
+      "zone": "san-marco-tidal-basin",
+      "sourceIds": [
+        "landscape/central2017",
+        "landscape/san-marco-palace-origins",
+        "landscape/san-marco-phases"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Illustrative inlet. Lorenzoni and Di Lenardo et al. §3.1 discuss water access and the filled inner basin but fix no bank line."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Authored partition of the scene extent. No dated outline or held-out residual."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic surface from the regional model. No dated local elevation tied to the 1897 datum."
+        },
+        "roof": {
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "Terrain has no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No depiction or excavated surface for this cell. The class tint follows the water scenario."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "No local dating of this cell’s class at the edition date."
+        }
+      },
+      "scenarios": {
+        "low": "channel",
+        "working": "channel",
+        "high": "channel"
+      },
+      "scenarioChecks": true,
+      "engineeringErrors": []
+    }
+  ],
+  "resolvedCorrections": [
+    {
+      "id": "withheld-notes",
+      "resolution": "The castrum, tower and Cattaneo notes withheld on 24 November were checked against Lorenzoni nn. 15–21 and 36–37, Galli 1889 and the MUVE guide, which was read this time. Their claims are supported."
+    },
+    {
+      "id": "muve-pages",
+      "resolution": "Source title corrected from pp. 3 and 24 to pp. 1 and 16."
+    },
+    {
+      "id": "default-reading",
+      "resolution": "Dorigo with atrium, favoured in Di Lenardo et al.’s plan comparison (§3.2.4, fig. 2B); all four readings stay switchable."
+    },
+    {
+      "id": "roof-and-material-evidence",
+      "resolution": "Wall materials are C from Galli and the will; roof coverings stay D before 900; colours C or D as recorded."
+    },
+    {
+      "id": "terrain-roof",
+      "resolution": "17 terrain cells corrected from roof D to N."
+    },
+    {
+      "id": "vendramin-date",
+      "resolution": "Date corrected from D to C on pottery-dated ninth-century dwelling structures."
+    }
+  ],
+  "placesChecked": [
+    {
+      "id": "ponte-di-rialto",
+      "label": "Rivoalto banks",
+      "verdict": "locator"
+    },
+    {
+      "id": "palazzo-ducale",
+      "label": "Ducal enclosure",
+      "verdict": "structure anchor"
+    },
+    {
+      "id": "basilica-di-san-marco",
+      "label": "First church of San Marco",
+      "verdict": "structure anchor"
+    },
+    {
+      "id": "early-olivolo",
+      "label": "The early cathedral and the castle of Olivolo",
+      "verdict": "matches the will and the pact"
+    },
+    {
+      "id": "pact:rivoalto",
+      "label": "Rivoalti",
+      "verdict": "placed at the Rialto anchor"
+    },
+    {
+      "id": "pact:olivolo",
+      "label": "castri Olivoli",
+      "verdict": "placed at island scale; castle unlocated"
+    }
+  ],
+  "bilingual": "English and Italian notes for every site, the four readings and the new basilica-timbers source compared for sense.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 20 grades were corrected: 19 roofs to N, and Ca’ Vendramin’s date from D to C. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+      "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 20 gradi: 19 coperture portate a N e la data di Ca’ Vendramin da D a C. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-editor.json"
+  }
+}

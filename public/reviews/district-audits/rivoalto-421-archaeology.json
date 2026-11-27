@@ -1,0 +1,89 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "key": "rivoalto/421",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Atlas archaeology review · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-421-archaeology.json",
+  "note": {
+    "en": "No archaeological site is drawn at Rivoalto in 421. Ammerman et al. 2017 find little support for local activity at San Marco in the sixth century and date the oldest San Pietro levels to the sixth century or later. Forti reports a revised first phase at Olivolo from the mid-fifth century. Both readings are cited, and neither supports a structure in 421.",
+    "it": "Nel 421 a Rivoalto non è rappresentato alcun sito archeologico. Ammerman et al. 2017 trovano scarsi indizi di attività locale a San Marco nel VI secolo e datano i livelli più antichi di San Pietro al VI secolo o dopo. Forti riferisce una revisione che data la prima fase di Olivolo dalla metà del V secolo. Entrambe le letture sono citate e nessuna sostiene una struttura nel 421."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
+    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
+    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
+    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "reportsRead": {
+    "ammerman2017": {
+      "reference": "Ammerman et al. 2017, Beneath the Basilica of San Marco, Antiquity 91, text and figs. 1–2",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "full text (archived publisher HTML)",
+      "checked": "BS4 peach stones at −2.77 and −2.75 m; three samples AD 650–770 at 95%; B5 elm −3.55 m and oak −4.3 m, “a canal of reasonable size”; eighth-century sea level −1.6 to −1.4 m; little or no support for local activity in the sixth century; oldest San Pietro levels no earlier than the sixth century (Bortoletto, pers. comm.)."
+    },
+    "ammerman1999": {
+      "reference": "Ammerman et al. 1999, Antiquity 73",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "publisher abstract only, as the source note says",
+      "checked": "Cited for regional sea-level context only."
+    },
+    "forti": {
+      "reference": "Forti, thesis, pp. 88–89",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "full text (archived copy)",
+      "checked": "Dadà–Negrelli revision: Period 1 mid-5th to mid-6th century with a masonry pillar and timber structures; Period 2 late 6th to early 8th century; first large masonry building late 7th to early 8th century; dismantling and abandonment in the second half of the 8th century."
+    },
+    "cassiodorus": {
+      "reference": "Cassiodorus, Variae XII.24, Fontes Istrie 537_CV3",
+      "url": "https://fontesistrie.eu/537_CV3",
+      "access": "link checked",
+      "checked": "Regional context only; the terrain notes say so."
+    },
+    "palaeochannels": {
+      "reference": "Madricardo and Donnici 2014",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "bibliographic record only, as the source note says",
+      "checked": "No dated local channel centreline."
+    },
+    "corrigendum": {
+      "reference": "Meadows, Martinelli and Fozzati 2020, Corrigendum, Antiquity 94, 1397–1398",
+      "url": "https://doi.org/10.15184/aqy.2020.173",
+      "access": "Crossref record checked",
+      "checked": "DOI resolves to the corrigendum. The DOI 10.15184/aqy.2020.53 cited in the 23 November editor record resolves to an unrelated book review."
+    }
+  },
+  "readings": [
+    {
+      "reading": "No structure at Rivoalto, San Marco or Olivolo in 421",
+      "reports": [
+        "ammerman2017",
+        "forti"
+      ],
+      "verdict": "supported"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas archaeology review · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "No archaeological site is drawn at Rivoalto in 421. Ammerman et al. 2017 find little support for local activity at San Marco in the sixth century and date the oldest San Pietro levels to the sixth century or later. Forti reports a revised first phase at Olivolo from the mid-fifth century. Both readings are cited, and neither supports a structure in 421.",
+      "it": "Nel 421 a Rivoalto non è rappresentato alcun sito archeologico. Ammerman et al. 2017 trovano scarsi indizi di attività locale a San Marco nel VI secolo e datano i livelli più antichi di San Pietro al VI secolo o dopo. Forti riferisce una revisione che data la prima fase di Olivolo dalla metà del V secolo. Entrambe le letture sono citate e nessuna sostiene una struttura nel 421."
+    },
+    "record": "/reviews/district-audits/rivoalto-421-archaeology.json"
+  }
+}

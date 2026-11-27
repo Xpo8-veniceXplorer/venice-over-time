@@ -1,0 +1,113 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "research",
+  "status": "passed",
+  "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+  "date": "2026-11-27",
+  "record": "/reviews/district-audits/rivoalto-c540-research.json",
+  "note": {
+    "en": "The sources support schematic tidal ground at Rivoalto and Olivolo around 540 with no reconstructed settlement. Cassiodorus’s letter of 537–538 gives regional context only, and its setting is debated. Olivolo’s first phase has a contested date. Terrain dates and channel positions stay D for want of dated local controls.",
+    "it": "Le fonti sostengono intorno al 540 un terreno di marea schematico a Rivoalto e Olivolo, senza insediamenti ricostruiti. La lettera di Cassiodoro del 537–538 offre solo un quadro regionale e il contesto descritto è discusso. La prima fase di Olivolo ha una datazione discussa. In mancanza di riscontri locali datati, le date del terreno e le posizioni dei canali restano D."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/rivoalto-four-editions-acceptance",
+  "reviewedFiles": {
+    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
+    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
+    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
+    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
+    "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
+  },
+  "sourcesRead": {
+    "ammerman2017": {
+      "reference": "Ammerman et al. 2017, Beneath the Basilica of San Marco, Antiquity 91, text and figs. 1–2",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "full text (archived publisher HTML)",
+      "checked": "BS4 peach stones at −2.77 and −2.75 m; three samples AD 650–770 at 95%; B5 elm −3.55 m and oak −4.3 m, “a canal of reasonable size”; eighth-century sea level −1.6 to −1.4 m; little or no support for local activity in the sixth century; oldest San Pietro levels no earlier than the sixth century (Bortoletto, pers. comm.)."
+    },
+    "ammerman1999": {
+      "reference": "Ammerman et al. 1999, Antiquity 73",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "publisher abstract only, as the source note says",
+      "checked": "Cited for regional sea-level context only."
+    },
+    "forti": {
+      "reference": "Forti, thesis, pp. 88–89",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "full text (archived copy)",
+      "checked": "Dadà–Negrelli revision: Period 1 mid-5th to mid-6th century with a masonry pillar and timber structures; Period 2 late 6th to early 8th century; first large masonry building late 7th to early 8th century; dismantling and abandonment in the second half of the 8th century."
+    },
+    "cassiodorus": {
+      "reference": "Cassiodorus, Variae XII.24, Fontes Istrie 537_CV3",
+      "url": "https://fontesistrie.eu/537_CV3",
+      "access": "link checked",
+      "checked": "Regional context only; the terrain notes say so."
+    },
+    "palaeochannels": {
+      "reference": "Madricardo and Donnici 2014",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "bibliographic record only, as the source note says",
+      "checked": "No dated local channel centreline."
+    }
+  },
+  "eventList": [
+    {
+      "event": "Cassiodorus’s letter to the maritime tribunes",
+      "earliest": "537",
+      "latest": "538",
+      "record": "Variae XII.24, early 13th-century copy, BnF Latin 2186",
+      "grade": "regional context; location debated"
+    },
+    {
+      "event": "Olivolo Period 1 (bank consolidation, possible masonry pillar)",
+      "earliest": "mid-5th century",
+      "latest": "mid-6th century",
+      "record": "Forti, pp. 88–89",
+      "grade": "contested date; no structure drawn"
+    }
+  ],
+  "contestedReadings": [
+    {
+      "en": "Whether Cassiodorus describes this lagoon (Dorigo doubts it).",
+      "it": "Se Cassiodoro descriva questa laguna (Dorigo ne dubita)."
+    },
+    {
+      "en": "Olivolo’s first phase: Forti and Ammerman et al. disagree on its start.",
+      "it": "Prima fase di Olivolo: Forti e Ammerman et al. divergono sull’inizio."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "shore-and-channel-controls",
+      "en": "No dated local bank, shore or channel control tied to the 1897 datum exists for these editions. Terrain dates stay D and the illustrative channels keep position D. Recorded in docs/early-work/rivoalto.md.",
+      "it": "Per queste edizioni non esistono riscontri locali datati di rive, sponde o canali riferiti allo zero del 1897. Le date del terreno restano D e i canali schematici mantengono la posizione D. Registrato in docs/early-work/rivoalto.md."
+    }
+  ],
+  "acquisitions": [
+    {
+      "action": "San Marco core logs and Forlati’s records from the Procuratoria",
+      "record": "docs/human-actions.md, action 9",
+      "status": "open, human-only"
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+    "date": "2026-11-27",
+    "note": {
+      "en": "The sources support schematic tidal ground at Rivoalto and Olivolo around 540 with no reconstructed settlement. Cassiodorus’s letter of 537–538 gives regional context only, and its setting is debated. Olivolo’s first phase has a contested date. Terrain dates and channel positions stay D for want of dated local controls.",
+      "it": "Le fonti sostengono intorno al 540 un terreno di marea schematico a Rivoalto e Olivolo, senza insediamenti ricostruiti. La lettera di Cassiodoro del 537–538 offre solo un quadro regionale e il contesto descritto è discusso. La prima fase di Olivolo ha una datazione discussa. In mancanza di riscontri locali datati, le date del terreno e le posizioni dei canali restano D."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-research.json"
+  }
+}
