@@ -81,7 +81,7 @@ test('app mounts period materials across the timeline and retains evidence, pick
       }
       case 'c840':
         previousMaterial = material(scene, 'First San Marco', 'wall')
-        assertFinish(previousMaterial, periodMaterials.unspecified, '#a99e90')
+        assertFinish(previousMaterial, periodMaterials.masonry, '#a99e90')
         break
       case 'c1200':
         previousMaterial = material(scene, 'Low masonry domes', 'brick')

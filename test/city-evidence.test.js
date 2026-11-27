@@ -69,8 +69,7 @@ test('eight detailed sites trace all six attributes and their dated events', () 
       assert.deepEqual(Object.keys(record.attributes), evidenceAttributes)
       for (const attribute of evidenceAttributes) {
         const grade = evidenceGrade(era, id, attribute)
-        if (era === 'c1886' && id === 'campanile-di-san-marco' && attribute === 'height') assert.equal(grade, 'D')
-        else assert.match(grade, /^[ABC]$/)
+        assert.match(grade, /^[ABC]$/)
         assert.ok(record.attributes[attribute].sourceIds.length)
       }
       for (const event of record.events) {
@@ -104,6 +103,17 @@ test('eight detailed sites trace all six attributes and their dated events', () 
   assert.ok(rialto.sourceIds.includes('rialto-iuav-survey'))
   assert.ok(featureEvidence('1997', 'ponte-dell-accademia').events.some(({ id }) => id === 'accademia-1986-structure'))
   assert.equal(featureEvidence('1500', 'san-stae').attributes.appearance.grade, 'C')
+})
+
+test('the c. 1886 Campanile height cites the 1852 guide’s total height', () => {
+  const { height } = featureEvidence('c1886', 'campanile-di-san-marco').attributes
+  const guide = 'campanile-selvatico-lazari-1852'
+  assert.equal(height.grade, 'C')
+  assert.deepEqual(height.sourceIds, [guide, 'campanile-hallwyl-107357'])
+  assert.match(evidenceSources[guide].url, /archive\.org\/details\/guidaartisticae00selvgoog\/page\/n59\//)
+  assert.match(height.note.en, /98\.6 m.*99\.2 m/)
+  assert.match(height.note.it, /98,6 m.*99,2 m/)
+  for (const locale of ['en', 'it']) assert.ok(featureCard('c1886', 'campanile-di-san-marco', locale).includes(evidenceSources[guide].url))
 })
 
 test('the rebuilt Campanile cites the west belfry photograph only for 1913', () => {
