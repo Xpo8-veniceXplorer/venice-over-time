@@ -98,7 +98,7 @@
 }
 /* Tall screens leave room under the place list: the locator joins that column. */
 @media (min-width: 761px) and (min-height: 50em) {
-  .pictorial .stage { --woodcut-locator-max-height: 208px; }
+  .pictorial .stage { --woodcut-locator-max-height: 224px; }
   /* Leave 16px above Places, below the locator and between them. */
   .pictorial #places { --places-bottom-clearance: calc(var(--woodcut-locator-max-height) + 48px); }
   .woodcut-locator {
