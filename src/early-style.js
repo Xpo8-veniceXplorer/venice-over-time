@@ -435,7 +435,7 @@ export function earlyStyle(eraId, {
       },
     },
   )
-  if (lateMedieval) style.layers.push({
+  if (sites.features.some(({ properties }) => properties.kind === 'locator')) style.layers.push({
     id: 'early-site-locator', type: 'circle', source: 'early-sites',
     filter: ['==', ['get', 'kind'], 'locator'],
     paint: {

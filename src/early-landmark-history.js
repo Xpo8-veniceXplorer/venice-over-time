@@ -13,11 +13,15 @@ const arsenalRecords = reference('Archivio di Stato di Venezia · Commemoriali I
 const arsenalGate = reference('Giuseppe Tassini · The Arsenale land portal', 'Giuseppe Tassini · Porta monumentale dell’Arsenale', 'https://www.conoscerevenezia.it/?p=36418')
 const isolotto = reference('Claudio Menichelli · The surviving fourteenth-century slip on the Isolotto', 'Claudio Menichelli · La tesa trecentesca superstite dell’Isolotto', 'https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf')
 const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
+const terrain = reference('Ammerman et al. 2017 · Northern Rivoalto islands in the atlas terrain', 'Ammerman et al. 2017 · Isole settentrionali di Rivoalto nel terreno dell’atlante', 'https://doi.org/10.15184/aqy.2017.164')
 
 const before1200 = ['421', 'c540', 'c700', 'c840']
+// The atlas terrain classifies the San Stae point in the Northern Rivoalto islands.
+const earlyMarsh = ['421', 'c540']
+const earlyDryGround = ['c700', 'c840']
 const medieval = ['c1200', 'c1346']
 
-/** @param {'absent' | 'present' | 'unresolved'} state */
+/** @param {'absent' | 'present'} state */
 function phase(eraIds, state, label, note, ...sources) {
   return { eraIds, state, label, note, sources: Object.freeze(sources) }
 }
@@ -56,15 +60,18 @@ const histories = {
         'La chiesa votiva risale al XVII secolo. La scena medievale mostra il contesto della riva presso Punta della Trinità. Restano ignote le sagome dei singoli edifici medievali sul sito della chiesa.'), salute, dorigo),
   ],
   'san-stae': [
-    phase(before1200, 'unresolved', bi('Church site before the first certain record', 'Sito della chiesa prima della prima attestazione certa'),
-      bi('The published account gives 1127 as the first certain mention of the church. Its foundation date and what occupied the site in this edition remain unresolved.',
-        'La storia pubblicata indica il 1127 come prima attestazione certa della chiesa. Restano ignoti la data di fondazione e l’assetto del sito al tempo di questa edizione.'), sanStae),
+    phase(earlyMarsh, 'absent', bi('Marsh before the church', 'Barena prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as marsh at the working water level, dry ground at low water and mudflat at high water.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto: barena al livello di riferimento, terreno asciutto con acqua bassa e velma con acqua alta.'), sanStae, terrain),
+    phase(earlyDryGround, 'absent', bi('Low ground before the church', 'Terreno basso prima della chiesa'),
+      bi('No building is recorded here. The first certain mention of the church dates from 1127. The atlas terrain places the site in the Northern Rivoalto islands, as low dry ground at the low and working water levels. At high water it becomes mudflat in c. 700 and marsh in c. 840.',
+        'Qui non è documentato alcun edificio. La prima attestazione certa della chiesa risale al 1127. Il terreno dell’atlante colloca il sito nelle isole settentrionali di Rivoalto, come terreno basso e asciutto ai livelli d’acqua basso e di riferimento. Con acqua alta diventa velma nel 700 circa e barena nell’840 circa.'), sanStae, terrain),
     phase(['c1200'], 'present', bi('Earlier church of San Stae', 'Chiesa precedente di San Stae'),
-      bi('San Stae is attested in 1127 as a church dependent on San Pietro. The medieval church’s plan, elevations and tower position remain uncertain.',
-        'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Restano incerti la pianta, gli alzati e la posizione del campanile medievale.'), sanStae),
+      bi('San Stae is attested in 1127 as a church dependent on San Pietro. A marker locates the church site. Its plan, elevations and tower position in c. 1200 are not drawn, because no source of that date describes them.',
+        'Nel 1127 San Stae è attestata come chiesa dipendente da San Pietro. Un indicatore localizza il sito della chiesa. Pianta, alzati e posizione del campanile intorno al 1200 non sono disegnati, perché nessuna fonte di quel periodo li descrive.'), sanStae),
     phase(['c1346'], 'present', bi('Medieval collegiate church', 'Collegiata medievale'),
-      bi('San Stae is recorded as a collegiate church in 1331. Its medieval form remains uncertain. The present canal façade follows Rossi’s design of 1709.',
-        'San Stae è ricordata come collegiata nel 1331. La sua forma medievale resta incerta. La facciata odierna sul canale segue il progetto di Rossi del 1709.'), sanStae),
+      bi('San Stae is recorded as a collegiate church in 1331. A marker locates the church site, and its medieval form is not drawn. The present canal façade follows Rossi’s design of 1709.',
+        'San Stae è ricordata come collegiata nel 1331. Un indicatore localizza il sito della chiesa, la cui forma medievale non è disegnata. La facciata odierna sul canale segue il progetto di Rossi del 1709.'), sanStae),
   ],
   'ponte-delle-guglie': [
     phase(before1200, 'absent', bi('Before the recorded timber crossing', 'Prima del ponte ligneo attestato'),
