@@ -40,7 +40,7 @@ test('the Altinum roof and the landscape beside it open their own evidence', asy
   }
 })
 
-for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 345, 310, 276]]) {
+for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 354, 318, 284]]) {
   test(`1500 Santa Margherita keeps the window comparison on the wall (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=1500&view=3d&cam=12.32327,45.43516,18,45,90`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
