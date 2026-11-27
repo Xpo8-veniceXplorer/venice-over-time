@@ -103,7 +103,7 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
     const site = id => earlyFeatureCard('medieval-' + id, era.id, undefined, locale)
     const landscape = (id, water) => earlyLandscapeCard(id, era, { water, terrainReference: false }, locale)
     assert.match(site('rialto-boats'), /1180.*1173.*1255.*burchielle/)
-    assert.match(site('san-silvestro-palace'), /1156–1164.*1182.*3484–3485.*Ca’ del Papa/)
+    assert.match(site('san-silvestro-palace'), /1164.*1156.*1182.*Minotto.*Corner.*Ca’ del Papa/)
     assert.match(site('san-polo-early'), /591.*c1200-rivoalto-flats-1/)
     for (const water of waters) {
       for (const [index, [siteId, terrainId]] of overlaps.entries()) {
