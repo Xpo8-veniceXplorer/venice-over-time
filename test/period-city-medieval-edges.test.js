@@ -39,7 +39,7 @@ function crosses([a, b], [c, d]) {
   return turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0
 }
 
-function assertValidPolygon(rings, label) {
+function assertValidPolygon(rings, label, holes = true) {
   const segments = []
   rings.forEach((ring, index) => {
     assert.ok(ring.length >= 4, `${label}: ring ${index} has fewer than four positions`)
@@ -49,7 +49,7 @@ function assertValidPolygon(rings, label) {
       assert.ok(lon >= west && lon <= east && lat >= south && lat <= north, `${label}: ${lon}, ${lat} is outside the city bounds`)
     }
     assert.ok(ringArea(ring) > 0, `${label}: ring ${index} has no area`)
-    if (index > 0) assert.ok(insideRing(rings[0], ring.find(point => !rings[0].some(p => p[0] === point[0] && p[1] === point[1])) ?? ring[0]), `${label}: hole ${index} lies outside its shell`)
+    if (holes && index > 0) assert.ok(insideRing(rings[0], ring.find(point => !rings[0].some(p => p[0] === point[0] && p[1] === point[1])) ?? ring[0]), `${label}: hole ${index} lies outside its shell`)
     for (let i = 1; i < ring.length; i++) segments.push([ring[i - 1], ring[i]].map(metric))
   })
   segments.sort((p, q) => Math.min(p[0][0], p[1][0]) - Math.min(q[0][0], q[1][0]))
@@ -65,6 +65,11 @@ function assertGeometry(geometry, label) {
   assert.equal(geometry.type, 'MultiPolygon', label)
   assert.ok(geometry.coordinates.length > 0, `${label}: empty`)
   geometry.coordinates.forEach((rings, index) => assertValidPolygon(rings, `${label} part ${index}`))
+  // Members of a MultiPolygon must not overlap: no crossing rings, and no member inside another's shell.
+  assertValidPolygon(geometry.coordinates.flat(), `${label} members`, false)
+  geometry.coordinates.forEach(([outer], i) => geometry.coordinates.forEach((other, j) => {
+    if (i !== j) assert.ok(!covers({ coordinates: [other] }, outer.find(point => !other.flat().some(p => p[0] === point[0] && p[1] === point[1])) ?? outer[0]), `${label}: member ${i} overlaps member ${j}`)
+  }))
 }
 
 const polygonArea = geometry => geometry.coordinates.reduce((total, [outer, ...holes]) =>
@@ -155,11 +160,16 @@ test('parish cores and located palaces lie inside the built ground of their edit
       assert.ok(covers(data.edges[place.area][edition].geometry, place.coordinate), `${place.id} is outside ${place.area} ${edition}`)
     }
   }
+  const editionYear = { c1200: 1200, c1346: 1346 }
   for (const core of data.parishCores) {
-    assert.ok(Number.isInteger(core.firstSecureDate.year) && core.firstSecureDate.text.length > 0, core.id)
-    assert.ok(core.firstSecureDate.year <= 1346, core.id)
-    if (core.editions.includes('c1200') && core.firstSecureDate.year > 1200) {
-      assert.ok(core.c1200Basis?.length > 0, `${core.id}: first dated after 1200 with no basis for c. 1200`)
+    const { earliest, latest, text } = core.firstSecureDate
+    assert.ok(text.length > 0, core.id)
+    // A first secure date is a bounded range, or unresolved with both bounds null.
+    assert.ok((earliest === null && latest === null) || (Number.isInteger(earliest) && Number.isInteger(latest) && earliest <= latest && latest <= 1346), core.id)
+    for (const edition of core.editions) {
+      if (earliest === null || earliest > editionYear[edition]) {
+        assert.ok(core.editionBasis?.length > 0, `${core.id}: no dated record reaches ${edition} and no basis is stated`)
+      }
     }
   }
   const medieval = read('data/early-medieval.json')
@@ -204,6 +214,84 @@ test('material shares, events and later land carry evidence', () => {
   assertSources(data.laterLand.eventsFile.sourceIds, 'laterLand.eventsFile')
   for (const item of data.openItems) assertSources(item.sourceIds, item.id)
   assert.ok(data.openItems.some(item => item.id === 'dorigo-plates' && item.kind === 'human'))
+})
+
+function distanceToEdge(geometry, point) {
+  const [x, y] = metric(point)
+  let best = Infinity
+  for (const ring of geometry.coordinates.flat()) {
+    for (let i = 1; i < ring.length; i++) {
+      const [ax, ay] = metric(ring[i - 1])
+      const [bx, by] = metric(ring[i])
+      const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)))
+      best = Math.min(best, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)))
+    }
+  }
+  return best
+}
+
+// Sample the city every 25 m. The generator simplifies by 3 m, so 5 m is the tolerance at an edge.
+const samples = []
+for (let lat = south; lat <= north; lat += 25 / 111100) {
+  for (let lon = west; lon <= east; lon += 25 / 78100) samples.push([lon, lat])
+}
+const tolerance = 5
+
+test('built ground in c. 1200 is still built ground in c. 1346', () => {
+  for (const area of data.areas) {
+    const { c1200, c1346 } = data.edges[area]
+    // Exact, from the generator before simplification.
+    assert.equal(c1346.lostSinceC1200M2, 0, `${area} loses c. 1200 built ground by c. 1346`)
+    for (const point of samples) {
+      if (covers(c1200.geometry, point) && !covers(c1346.geometry, point)) {
+        assert.ok(distanceToEdge(c1346.geometry, point) <= tolerance, `${area}: ${point} is lost between c. 1200 and c. 1346`)
+      }
+    }
+  }
+})
+
+// Sample a zone's bounding box with at most about 2,000 points, never coarser than needed.
+function zoneSamples(geometry) {
+  const points = geometry.coordinates.flat(2)
+  const lons = points.map(([lon]) => lon)
+  const lats = points.map(([, lat]) => lat)
+  const width = (Math.max(...lons) - Math.min(...lons)) * 78100
+  const height = (Math.max(...lats) - Math.min(...lats)) * 111100
+  const step = Math.max(3, Math.sqrt(width * height / 2000))
+  const result = []
+  for (let lat = Math.min(...lats); lat <= Math.max(...lats); lat += step / 111100) {
+    for (let lon = Math.min(...lons); lon <= Math.max(...lons); lon += step / 78100) result.push([lon, lat])
+  }
+  return result
+}
+
+test('repainting the published zones in order leaves removed ground outside the edges', () => {
+  for (const edition of data.editions) {
+    const active = data.zones.filter(zone => zone.states[edition])
+    active.forEach((zone, index) => {
+      if (!['water', 'marsh', 'open'].includes(zone.states[edition])) return
+      const later = active.slice(index + 1)
+      for (const point of zoneSamples(zone.geometry)) {
+        if (!covers(zone.geometry, point) || later.some(other => covers(other.geometry, point))) continue
+        for (const area of data.areas) {
+          const edge = data.edges[area][edition].geometry
+          if (covers(edge, point)) {
+            assert.ok(distanceToEdge(edge, point) <= tolerance || distanceToEdge(zone.geometry, point) <= tolerance,
+              `${area} ${edition}: ${point} is ${zone.states[edition]} in ${zone.id} but inside the edge`)
+          }
+        }
+      }
+    })
+  }
+})
+
+test('the filled rio di Castello is water at both dates', () => {
+  const rio = zones.get('bake-rio-de-castelo')
+  assert.deepEqual(rio.states, { c1200: 'water', c1346: 'water' })
+  for (const edition of data.editions) {
+    for (const point of rio.construction.line) assert.ok(!covers(data.edges.castello[edition].geometry, point), `${edition}: ${point}`)
+  }
+  assert.ok(data.laterLand.items.some(item => item.eventIds.includes('via-eugenia-fill') && item.zoneIds.includes('bake-rio-de-castelo')))
 })
 
 test('every registered source is cited', () => {

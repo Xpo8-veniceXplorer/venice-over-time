@@ -1,6 +1,6 @@
 # c. 1200 and c. 1346 · Edges of built ground
 
-This note explains [medieval-edges.json](../data/period-city/medieval-edges.json), the research layer for the block groups of c. 1200 and c. 1346. For each of the seven production areas and both editions it gives the edge of built ground, the parish cores, a material mix, the dated fires and other events, the later land that must be water or marsh, and the measured palaces. It builds on [c. 1200 and c. 1346](early-1200-1346.md), the [medieval packet](early-work/medieval.md) and the [lagoon packet](early-lagoon.md), and does not change them. No survey of either date exists. Grades follow the [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard).
+This note explains [medieval-edges.json](../data/period-city/medieval-edges.json), the research layer for the block groups of c. 1200 and c. 1346. For each of the seven production areas and both editions it gives the edge of built ground, the parish cores, a material mix, the dated fires and other events, the later land that must be water or marsh, and the measured palaces. It builds on [c. 1200 and c. 1346](early-1200-1346.md), the [medieval packet](early-work/medieval.md) and the [lagoon packet](early-lagoon.md), and does not change them. No survey of either date exists. Grades follow the [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard) as the [event list](period-city-events.md) applies it. A date is A when a primary record read here fixes it and B when a study cites a specific dated record that was not read here. It is C when a single secondary account reports it or when it is inferred. A modern church or shore carried back to a medieval date is position C.
 
 ## Method
 
@@ -12,7 +12,7 @@ This note explains [medieval-edges.json](../data/period-city/medieval-edges.json
 
 The online chapters carry no page numbers, so the data cites the chapter and the note numbers they give. Licensing or redrawing the plates stays open as a human item.
 
-**Subtract dated zones from today’s land.** Each area starts from its OSM district boundary minus the wide water of the bundled OpenFreeMap extract. A 10 m opening keeps rii narrower than about 20 m inside, so the result is an envelope of built ground, not a canal network. Forty-eight dated zones are then painted in file order for each edition. Each zone has a state per edition:
+**Subtract dated zones from today’s land.** Each area starts from its OSM district boundary minus the wide water of the bundled OpenFreeMap extract. A 10 m opening keeps rii narrower than about 20 m inside, so the result is an envelope of built ground, not a canal network. Fifty dated zones are then painted in file order for each edition, and the last active zone wins. Each zone has a state per edition:
 
 - **built**: houses, yards, campi and gardens between houses
 - **reclaimed**: filled in the preceding few decades, lots laid out, houses sparse
@@ -20,9 +20,9 @@ The online chapters carry no page numbers, so the data cites the chapter and the
 - **marsh**: paludes or velme
 - **water**: open water
 
-Water, marsh and open zones are removed. Built and reclaimed zones restore modern land. The edge is what remains as built or reclaimed. A zone that has no state for an edition is skipped. The `stateAreasM2` of each edge reports how the area’s land divides between the states.
+Water, marsh and open zones are removed. Built and reclaimed zones restore modern land. Painting uses the published zone geometry, unsimplified and rounded to about 0.1 m, so anyone can repaint the edges from the file alone. Only the edges are simplified, by 3 m. The edge is what remains as built or reclaimed. A zone that has no state for an edition is skipped. The `stateAreasM2` of each edge reports how the area’s land divides between the states.
 
-**Order.** The dated fronts come first. Next come the city bake’s 1500 water surfaces, because anything water in 1500 was water in c. 1346 and c. 1200. The 1500 land islets of Santa Chiara and Sant’Elena come last. The bake traces are copied into the file in the bake’s own offset form so they can be compared line by line with `scripts/city-geography.py`. That file is not edited.
+**Order.** The dated fronts come first. Next come the city bake’s 1500 water surfaces, because anything water in 1500 was water in c. 1346 and c. 1200. Among them is the rio di Castello, filled for Via Eugenia in 1807–1809. It bounds the Castello fronts and is about 18 m wide, so it is painted as water at both dates. Other filled rii narrower than about 20 m stay inside the envelope like open ones; the [event list](../data/period-city/events.json) dates them. The 1500 land surfaces of Santa Lucia, Santa Chiara and the Sant’Elena islet come last. The bake traces are copied into the file in the bake’s own offset form so they can be compared line by line with `scripts/city-geography.py`. That file is not edited.
 
 **Reuse.** Eleven zones reuse polygons of the medieval and lagoon packets by ID: the Badoer lake and its remnant, the Dominican grant, the San Daniele lake, the Arsenale yards and basin, the Sant’Eufemia core and the Santi Biagio e Cataldo church and convent. Other zone lines are traced on named OSM canal centre lines, street lines and churches in the bundled extract. Each zone’s `derivation` names its anchors.
 
@@ -33,25 +33,37 @@ uv run --python 3.13 --with 'shapely==2.2.0' --with 'mapbox-vector-tile==2.1.0' 
 node --test test/period-city-medieval-edges.test.js
 ```
 
-The script rewrites only the zone geometries and the `edges` block, and a second run leaves the file unchanged. The test checks that all 14 area–editions are present and every polygon is valid and inside the city bounds. It also checks that every claim has a source with a URL and that the painted areas add up. Every parish core and located palace must lie inside the built ground of its editions. Built ground must not shrink from c. 1200 to c. 1346. A parish core listed for c. 1200 but first dated after 1200 must state a basis for c. 1200.
+The script rewrites only the zone geometries and the `edges` block, and a second run leaves the file unchanged. The test checks:
+
+- all 14 area–editions are present
+- every polygon is valid and inside the city bounds, with no crossing rings and no overlapping members
+- every claim has a source with a URL
+- the painted areas add up
+- every parish core and located palace lies inside the built ground of its editions
+- no built ground of c. 1200 is lost by c. 1346: exactly from the generator’s `lostSinceC1200M2`, and by sampling the published polygons
+- ground whose last active zone is water, marsh or open lies outside the edges, sampled zone by zone
+- the filled rio di Castello is water at both dates
+- a parish core whose first secure date does not reach an edition states its basis for that edition
 
 ## How the block-group builder should use it
 
 1. Intersect each 1808 block with the edge of its area and edition. Outside the edge, the block is absent. Use the zone that covers it for marsh, open ground or water.
 2. Inside the edge, assign the material setting. **Core** is the ground within 100 m of a parish church listed for that edition, plus the Rialto–San Marco spine. **Reclaimed** is ground in a reclaimed zone. **Outskirts** is the rest.
-3. Draw roof and wall shares from `materialMix.shares` for the setting and edition. These are grade C ranges, not sourced figures.
+3. Draw roof and wall shares from `materialMix.shares` for the setting and edition. These are modeling assumptions graded C, not sourced figures.
 4. Model the palaces with measured plans as individual forms. The five already modeled keep their medieval-packet IDs.
+
+**Parish dates.** Each `firstSecureDate` is a range of years (`earliest`, `latest`) from the earliest record verified here, which is not the foundation. San Trovaso’s is unresolved. Where the range does not reach an edition, `editionBasis` gives the reason the church is listed. Usually that is Crouzet-Pavan’s statement that the parish network was complete in the twelfth century.
 
 ## Coverage by area–edition
 
-Areas are in hectares of the modern land of each production area, including its boundary islands. Grades are for position, footprint and date of the edge.
+Areas are in hectares of the modern land of each production area, including its boundary islands. A share of 100% means full coverage of the provisional envelope, not a city without gaps. Grades are for position, footprint and date of the edge.
 
 | Area | Edition | Built ground (ha) | Modern land (ha) | Share | Reclaimed (ha) | Marsh or open (ha) | Water (ha) | Uncertainty | Grades |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | Cannaregio | c. 1200 | 69.3 | 131.9 | 53% | 0 | 49.4 | 13.2 | ±200 m | C D C |
-| Cannaregio | c. 1346 | 82.8 | 131.9 | 63% | 13.2 | 35.8 | 13.2 | ±150 m | C D B |
-| Castello | c. 1200 | 63.4 | 164.0 | 39% | 0 | 45.0 | 55.6 | ±200 m | C D C |
-| Castello | c. 1346 | 103.3 | 164.0 | 63% | 33.2 | 4.6 | 56.0 | ±150 m | C D B |
+| Cannaregio | c. 1346 | 83.1 | 131.9 | 63% | 16.9 | 35.8 | 12.9 | ±150 m | C D B |
+| Castello | c. 1200 | 62.9 | 164.0 | 38% | 0 | 44.8 | 56.3 | ±200 m | C D C |
+| Castello | c. 1346 | 102.6 | 164.0 | 63% | 33.0 | 4.6 | 56.7 | ±150 m | C D B |
 | Dorsoduro | c. 1200 | 58.4 | 90.4 | 65% | 0 | 10.3 | 21.7 | ±200 m | C D C |
 | Dorsoduro | c. 1346 | 78.3 | 90.4 | 87% | 17.6 | 2.8 | 9.2 | ±150 m | C D B |
 | San Marco | c. 1200 | 57.5 | 57.5 | 100% | 0 | 0 | 0 | ±60 m | C C B |
@@ -61,20 +73,20 @@ Areas are in hectares of the modern land of each production area, including its 
 | Santa Croce | c. 1200 | 36.1 | 90.5 | 40% | 0 | 8.2 | 46.3 | ±200 m | C D C |
 | Santa Croce | c. 1346 | 40.2 | 90.5 | 44% | 3.7 | 4.4 | 45.9 | ±150 m | C D B |
 | Giudecca | c. 1200 | 3.9 | 80.4 | 5% | 0 | 56.2 | 20.3 | ±200 m | C D C |
-| Giudecca | c. 1346 | 28.8 | 80.4 | 36% | 15.1 | 31.2 | 20.3 | ±150 m | C D B |
+| Giudecca | c. 1346 | 28.7 | 80.4 | 36% | 15.1 | 31.2 | 20.3 | ±150 m | C D B |
 
-- **Cannaregio.** In c. 1200, built ground is the Grand Canal belt up to the Rio della Misericordia and the Rio di Santa Caterina. Dorigo reads Paolino’s north front as the city breaking into marsh, and the long Gothic lots as the fruit of that reclamation. By c. 1346 the San Marziale and San Marcuola fills of the 1330s, the Santa Caterina front (from 1254) and the Canaleclo banks, which Paolino shows lined with houses, are added.
+- **Cannaregio.** In c. 1200, built ground is the Grand Canal belt up to the Rio della Misericordia and the Rio di Santa Caterina. Dorigo reads Paolino’s north front as the city breaking into marsh, and the long Gothic lots as the fruit of that reclamation. By c. 1346 the San Marziale and San Marcuola fills of the 1330s, the Santa Caterina front (from 1254) and the Canaleclo banks, which Paolino shows lined with houses, are added. So is the Santa Lucia ground of the city bake’s 1500 edition, as newly reclaimed land.
 - **Castello.** The north and east fronts are the most dated in the city: the Dominicans (1234), the Vergini (about 1224, extended in 1239), the hermits at San Pietro (1242), Sant’Anna (1297), San Domenico and Gualtieri’s hospital (1317–1324), and the Arsenale Nuovo (1325–1326).
 - **Dorsoduro.** San Gregorio was reclaimed by contract from 1200, its last marsh gone by about 1300. The Angelo Raffaele lake was drained in 1330–1334 and Santa Marta was built up from 1318. San Basilio was still marsh early in the fourteenth century.
-- **San Marco.** The whole area is built at both dates. Crouzet-Pavan names the fishponds and marsh of San Samuele, San Maurizio and San Salvador, drained by the end of the thirteenth century, and Dorigo the orchards and vineyards along the Canal at San Moisè in 1144. They are not located, so they are open plots inside the edge and the builder should leave gaps there in c. 1200.
+- **San Marco.** The whole envelope is built ground at both dates. Crouzet-Pavan says the fishponds and marsh of San Samuele, San Maurizio and San Salvador were drained by the end of the thirteenth century, but a public piscina at San Samuele was still there in 1335 (Grazie, reg. 6, c. 52). Dorigo records orchards and vineyards along the Canal at San Moisè in 1144. None of these is located, so they are open plots inside the edge. The builder should leave gaps there in c. 1200, and at San Samuele in c. 1346 too.
 - **San Polo and Santa Croce.** The Badoer lake is the main gap in c. 1200. The Frari lake was filled in the last third of the thirteenth century. Santa Chiara (after 1237) and the Zirada (hospital 1329, convent 1346) mark the western edge.
 - **Giudecca.** Only Sant’Eufemia’s core and the Santi Biagio e Cataldo church are built in c. 1200, consistent with the lagoon packet’s shoals. By c. 1346 a canal-front strip and Giudecca Nuova (1329–1334) are built or reclaimed.
 
 ## Fires and other dated events
 
-The file lists 36 events. The fires that set the fabric of c. 1200 are those of 976, January and April 1106, 1117, 1120, 1149 and 1167. Dorigo reads the twelfth-century fires as pushing building toward brick. The **fire of 1105** in the task brief is the January fire: Sanudo writes January 1105 and Dorigo 28 January 1106. Reading Sanudo’s year as starting on 1 March, as Venetian dating did, would reconcile them, but that is an inference. Sanudo’s account starts it at Santi Apostoli and carries it across the Grand Canal to San Cassiano, Santa Maria Mater Domini, San Boldo, Sant’Agostin and San Stin. [Conoscere Venezia](https://www.conoscerevenezia.it/?p=38281)
+The file lists 37 events. The fires that set the fabric of c. 1200 are those of 976, January and April 1106, 1117, 1120, 1149 and 1167. Dorigo reads the twelfth-century fires as pushing building toward brick. The **fire of 1105** in the task brief is the January fire: Sanudo writes January 1105 and Dorigo 28 January 1106. Reading Sanudo’s year as starting on 1 March, as Venetian dating did, would reconcile them, but that is an inference. Sanudo’s account starts it at Santi Apostoli and carries it across the Grand Canal to San Cassiano, Santa Maria Mater Domini, San Boldo, Sant’Agostin and San Stin. [Conoscere Venezia](https://www.conoscerevenezia.it/?p=38281)
 
-No dated **Rialto fire** between 1200 and 1346 was found. A grazia cited by Crouzet-Pavan (Grazie, reg. 13, c. 41) recalls that ‘all Rialto had burned’. Its year was not checked. The commune banned lights in the Rialto shops after the evening bell from 1291. The great Rialto fire of 1514 is after both editions. Between the editions, the changes to the fabric come from reclamation, the 1310 demolition of the Querini house, the Arsenale Nuovo, the paving of the Merceria (1269–1272) and the spread of tiles and gutters (required on new houses from 1334).
+No dated **Rialto fire** between 1200 and 1346 was found. A grazia cited by Crouzet-Pavan (Grazie, reg. 13, c. 41) recalls that ‘all Rialto had burned’. Register 13 follows register 11 of 1341, so the grazia is from 1341 or later. The year of the fire it recalls is unknown. The commune banned lights in the Rialto shops after the evening bell from 1291. The great Rialto fire of 1514 is after both editions. Between the editions, the changes to the fabric come from reclamation, the 1310 demolition of the Querini house, the Arsenale Nuovo, the paving of the Merceria (1269–1272) and the spread of tiles and gutters (required on new houses from 1334).
 
 ## Later land absent at each date
 
@@ -88,13 +100,13 @@ Each row lists the dated fills from the [citywide event list](../data/period-cit
 | Giudecca Nuova | Velma | Reclaimed | Lots of 1329–1334 ([Crouzet-Pavan 1997](https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/)) | none |
 | Sacca Fisola and Sacca San Biagio | Water | Water | Sacca Fisola 1839–1960. Sacca San Biagio 1863–1886 in the event list, the 1930s–1950s in Italian Wikipedia | `sacca-fisola-first-patch`, `sacca-fisola-completed`, `sacca-san-biagio-reclaimed` |
 | Sant’Elena | Water, church islet unbuilt | Water, islet built | 1881–1889 and the 1920s. Relics 1211. | `sant-elena-first-reclamation`, `sant-elena-1920s-reclamation` |
-| Castello gardens | Water | Water | Sacca di Sant’Antonio filled 1807–1846 | `giardini-napoleonici-reclamation`, `via-eugenia-fill` |
+| Castello gardens and the rio di Castello | Water | Water | Sacca di Sant’Antonio filled 1807–1846. The rio di Castello filled for Via Eugenia in 1807–1809 is water at both dates. | `giardini-napoleonici-reclamation`, `via-eugenia-fill` |
 | Arsenale north and docks | Marsh or water | Marsh or water | Novissimo from 1473. Paludo degli Ebrei filled 1875–1880. | `arsenale-dry-docks`, `arsenale-isolotto-removed` |
 | Piazzale Roma, rail yards, Stazione Marittima, Tronchetto, Campo di Marte | Water | Water | 1846–1969 | `piazzale-roma`, `santa-lucia-rail-yard`, `stazione-marittima-first-basin`, `stazione-marittima-west-mole`, `tronchetto-reclaimed` |
 
 ## Measured palaces
 
-Dorigo gives measured plans for Ca’ Loredan (70 × 100 Roman feet), Ca’ Farsetti (79 × 100), Ca’ da Mosto (48 × 30 Venetian feet), Ca’ Barzizza (45 × 75 Venetian feet) and the front of Ca’ Palmieri-Pesaro (25 + 96 + 24 Roman feet). He dates Ca’ Businello, Ca’ Donà-Dolcetti, Palazzo Foscolo, Ca’ Priuli-Bon and Ca’ Molin at the Bragora to the thirteenth century from their fabric. He also gives the usual domus a statio as 60 × 90 Roman feet and 30 or 42 feet high. The six palaces without models are listed without coordinates until they are located against the 1808 parcels.
+Dorigo gives measured plans for Ca’ Loredan (70 × 100 Roman feet), Ca’ Farsetti (79 × 100), Ca’ da Mosto (48 × 30 Venetian feet), Ca’ Barzizza (45 × 75 Venetian feet) and the front of Ca’ Palmieri-Pesaro (25 + 96 + 24 Roman feet). He dates Ca’ Businello, Ca’ Donà-Dolcetti, Palazzo Foscolo, Ca’ Priuli-Bon and Ca’ Molin at the Bragora to the thirteenth century from their fabric. He also gives the usual domus a statio as 60 × 90 Roman feet and 30 or 42 feet high. The patriarch’s palace at San Silvestro (1156–1164) is kept separate from the portico fragments in Ca’ del Papa. Dorigo dates those to about the mid-thirteenth century and reads them, tentatively, as an enlargement of the palace, so they appear in c. 1346 only. The seven palaces and fragments without models are listed without coordinates until they are located against the 1808 parcels.
 
 ## Contested readings
 
@@ -105,18 +117,18 @@ Dorigo gives measured plans for Ca’ Loredan (70 × 100 Roman feet), Ca’ Fars
 - **North-east Castello in the lagoon packet** is land at working water in c. 1200 and marsh in c. 1346. Both are unbuilt here.
 - **Sant’Elena.** The city bake’s historic islet lies about 300 m south-west of the church site used by the woodcut controls. This file uses the church site.
 - **Sacca San Biagio.** The event list dates the first patch to 1863–1886 from the city plans. Italian Wikipedia dates the island to the 1930s–1950s. Both are after 1346, so the edges do not depend on it.
-- **Material shares.** No source gives a share for either date. The ranges are reasoned from Dorigo’s 200 domus, the deeds and the fourteenth-century roof rules.
+- **Material shares.** No source gives a share for either date, and Dorigo’s 200 domus count merchant houses by function, with no citywide house total to divide by. The ranges are modeling assumptions. The deeds and the fourteenth-century roof rules support only the direction of change. The c. 1346 core masonry range is wide (45–85%) because evidence for a single range across every parish core is limited.
 
 ## Questions for the reviewer
 
 1. Does the San Marco edge at 100% of modern land overstate c. 1200, given the open plots at San Moisè and the fishponds at San Samuele?
 2. Is a 90 m canal-front strip on the Giudecca defensible, or should c. 1346 keep only the dated institutions?
 3. Should the Canaleclo east bank south of the Rio di San Girolamo be marsh in c. 1200? No record decides it.
-4. Are the c. 1346 core ranges of 60–85% masonry and 80–95% tile too high for the parishes away from Rialto and San Marco?
+4. Are the c. 1346 core ranges of 45–85% masonry and 80–95% tile too high for the parishes away from Rialto and San Marco?
 
 ## Open items
 
-- **Human:** license or redraw Dorigo’s plates. Order the ASVe Grazie registers 8–13 to date the San Trovaso straw roof and the Rialto fire.
+- **Human:** license or redraw Dorigo’s plates. Order the ASVe Grazie registers 8–13 to date the San Trovaso straw roof and the Rialto grazia, both in register 13.
 - **Sources not read:** Crouzet-Pavan, *Sopra le acque salse* (1992), for parish-level maps; Niero (2015) in full; Schulz (2004), of which only a review was read.
 - **Coordinator:** the Sant’Elena islet discrepancy in the city bake.
 
