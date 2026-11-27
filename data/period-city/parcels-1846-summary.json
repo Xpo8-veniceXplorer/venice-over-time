@@ -1,0 +1,223 @@
+{
+  "byArea": {
+    "cannaregio": 4075,
+    "castello": 3116,
+    "dorsoduro": 2716,
+    "giudecca": 0,
+    "san-marco": 2528,
+    "san-polo": 1934,
+    "santa-croce": 1581
+  },
+  "byGrade": {
+    "appearance": {
+      "C": 15950
+    },
+    "date": {
+      "C": 15950
+    },
+    "footprint": {
+      "A": 2,
+      "C": 15948
+    },
+    "height": {
+      "C": 15950
+    },
+    "position": {
+      "B": 2,
+      "C": 15948
+    },
+    "roof": {
+      "C": 15950
+    }
+  },
+  "byHeightSource": {
+    "ctrn": 14,
+    "neighbor": 3713,
+    "typology": 12223
+  },
+  "byPersistence": {
+    "gone": 1137,
+    "modified": 14031,
+    "persisted": 782
+  },
+  "features": 15950,
+  "gzipBytes": 1036753,
+  "heightMeters": {
+    "max": 25.69,
+    "median": 9.3,
+    "min": 3.1
+  },
+  "inputByArea": {
+    "cannaregio": {
+      "building": 3857,
+      "sottoportico": 218
+    },
+    "castello": {
+      "building": 2970,
+      "sottoportico": 146
+    },
+    "dorsoduro": {
+      "building": 2596,
+      "sottoportico": 120
+    },
+    "giudecca": {
+      "building": 0,
+      "sottoportico": 0
+    },
+    "san-marco": {
+      "building": 2458,
+      "sottoportico": 70
+    },
+    "san-polo": {
+      "building": 1839,
+      "sottoportico": 95
+    },
+    "santa-croce": {
+      "building": 1526,
+      "sottoportico": 55
+    }
+  },
+  "modern": {
+    "arpav-ctrn-edifici": {
+      "bestMutualOverlap": {
+        "(0,0.15)": 5397,
+        "[0.15,0.5)": 5349,
+        "[0.5,0.8)": 716,
+        "[0.8,0.85)": 19,
+        "[0.85,0.95)": 12,
+        "[0.95,1]": 2,
+        "zero": 4455
+      },
+      "byArea": {
+        "cannaregio": {
+          "footprints": 2184,
+          "matched": 1875,
+          "new": 309,
+          "outside1808Coverage": 0
+        },
+        "castello": {
+          "footprints": 3747,
+          "matched": 3176,
+          "new": 571,
+          "outside1808Coverage": 0
+        },
+        "dorsoduro": {
+          "footprints": 1369,
+          "matched": 1176,
+          "new": 193,
+          "outside1808Coverage": 0
+        },
+        "giudecca": {
+          "footprints": 585,
+          "matched": 0,
+          "new": 0,
+          "outside1808Coverage": 585
+        },
+        "san-marco": {
+          "footprints": 2463,
+          "matched": 2301,
+          "new": 162,
+          "outside1808Coverage": 0
+        },
+        "san-polo": {
+          "footprints": 928,
+          "matched": 873,
+          "new": 55,
+          "outside1808Coverage": 0
+        },
+        "santa-croce": {
+          "footprints": 911,
+          "matched": 716,
+          "new": 193,
+          "outside1808Coverage": 2
+        }
+      },
+      "historicalByPersistence": {
+        "gone": 7428,
+        "modified": 8434,
+        "persisted": 88
+      },
+      "historicalCoverage": {
+        "(0,0.15)": 2973,
+        "[0.15,0.5)": 5092,
+        "[0.5,0.8)": 2329,
+        "[0.8,0.85)": 227,
+        "[0.85,0.95)": 363,
+        "[0.95,1]": 511,
+        "zero": 4455
+      },
+      "historicalWithDirectMatch": 14
+    },
+    "openstreetmap": {
+      "bestMutualOverlap": {
+        "(0,0.15)": 11135,
+        "[0.15,0.5)": 3044,
+        "[0.5,0.8)": 900,
+        "[0.8,0.85)": 64,
+        "[0.85,0.95)": 48,
+        "[0.95,1]": 0,
+        "zero": 759
+      },
+      "byArea": {
+        "cannaregio": {
+          "footprints": 1909,
+          "matched": 1570,
+          "new": 339,
+          "outside1808Coverage": 0
+        },
+        "castello": {
+          "footprints": 1358,
+          "matched": 958,
+          "new": 400,
+          "outside1808Coverage": 0
+        },
+        "dorsoduro": {
+          "footprints": 753,
+          "matched": 612,
+          "new": 141,
+          "outside1808Coverage": 0
+        },
+        "giudecca": {
+          "footprints": 511,
+          "matched": 0,
+          "new": 0,
+          "outside1808Coverage": 511
+        },
+        "san-marco": {
+          "footprints": 1049,
+          "matched": 851,
+          "new": 198,
+          "outside1808Coverage": 0
+        },
+        "san-polo": {
+          "footprints": 363,
+          "matched": 324,
+          "new": 39,
+          "outside1808Coverage": 0
+        },
+        "santa-croce": {
+          "footprints": 797,
+          "matched": 610,
+          "new": 184,
+          "outside1808Coverage": 3
+        }
+      },
+      "historicalByPersistence": {
+        "gone": 1274,
+        "modified": 13963,
+        "persisted": 713
+      },
+      "historicalCoverage": {
+        "(0,0.15)": 515,
+        "[0.15,0.5)": 1616,
+        "[0.5,0.8)": 4905,
+        "[0.8,0.85)": 1408,
+        "[0.85,0.95)": 2805,
+        "[0.95,1]": 3942,
+        "zero": 759
+      },
+      "historicalWithDirectMatch": 48
+    }
+  },
+  "neighborHeightAnchors": 309
+}
