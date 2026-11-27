@@ -350,8 +350,8 @@ const rialtoTerrainPairs = [
 
 const malamoccoExcavation = {
   note: {
-    en: 'Excavations in Campo della Chiesa in the 1990s recovered pottery and maiolica now displayed in the Malamocco museum. The display includes pieces dated from the thirteenth century onward and associates the finds with the site of the first Palazzo Pretorio. The finds document medieval activity in the village.',
-    it: 'Gli scavi degli anni Novanta in Campo della Chiesa hanno restituito ceramiche e maioliche oggi esposte nel museo di Malamocco. L’esposizione comprende pezzi datati a partire dal XIII secolo e associa i reperti al sito del primo Palazzo Pretorio. I reperti documentano attività medievali nel borgo.',
+    en: 'Excavations in Campo della Chiesa in the 1990s recovered pottery and maiolica now displayed in the Malamocco museum. The 2021 project notice presents the objects as coming from the thirteenth century, without a published chronology, and associates the finds with the site of the first Palazzo Pretorio. The finds document medieval activity in the village.',
+    it: 'Gli scavi degli anni Novanta in Campo della Chiesa hanno restituito ceramiche e maioliche oggi esposte nel museo di Malamocco. La presentazione del progetto del 2021 descrive gli oggetti come provenienti dal XIII secolo, senza una cronologia pubblicata, e associa i reperti al sito del primo Palazzo Pretorio. I reperti documentano attività medievali nel borgo.',
   },
   limit: {
     en: 'The edge of today’s square lies about 42 m from the nearest modeled block. The published account supplies no surveyed trench locations, secure dates of deposition, or domestic building fabric dated to around 1346. Where and how individual houses were built remain uncertain.',
