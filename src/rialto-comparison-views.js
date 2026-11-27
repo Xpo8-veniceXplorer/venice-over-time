@@ -1,4 +1,4 @@
-import { rialtoTodaySources } from './rialto-today-frontage.js'
+import { evidenceCard } from './evidence-cards/index.js'
 
 const carpaccio = {
   approach: 'rialto-carpaccio',
@@ -38,7 +38,7 @@ const today = {
     en: 'The raised view follows Sirac’s photo from the north, with the Fondaco at left and the Camerlenghi palace at right. The second photo shows the full stone arch and shop rows from the southwest.',
     it: 'La veduta rialzata riprende la foto di Sirac da nord, con il Fondaco a sinistra e il Palazzo dei Camerlenghi a destra. La seconda foto mostra l’intera arcata in pietra e le file di botteghe da sud-ovest.',
   },
-  sources: rialtoTodaySources.slice(0, 2).map(({ title, url, rights }) => ({ title, url, credit: rights })),
+  sources: /** @type {import('./evidence-cards/index.js').CardSourceRecord[]} */ (evidenceCard('rialto-today-bridge-facing-house').sources).slice(0, 2).map(({ title, url, rights }) => ({ title, url, credit: rights })),
 }
 
 export function rialtoComparisonView(eraId, placeId) {

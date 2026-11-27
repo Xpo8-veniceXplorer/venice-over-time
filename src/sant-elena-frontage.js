@@ -1,41 +1,19 @@
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial } from 'three'
+import { evidenceCard } from './evidence-cards/index.js'
 
 const { MercatorCoordinate } = maplibregl
+const id = 'sant-elena-calle-bainsizza-1'
 
 export const santElenaFrontage = {
-  id: 'sant-elena-calle-bainsizza-1',
+  id,
   edition: 'today',
   wallId: 'osm-1388002970-7713250e7ddb8329',
   tileKey: '35018/23464',
   // The Calle Bainsizza edge starts at the corner with Viale IV Novembre.
   edge: [[12.36037015914917, 45.427005990522304], [12.360767126083374, 45.42706246312008]],
   proxyHeight: 11,
-  title: { en: 'Calle Bainsizza 1 · Sant’Elena', it: 'Calle Bainsizza 1 · Sant’Elena' },
-  observation: {
-    en: 'The 16 November 2019 photograph shows one upper window with dark shutters, a pale projecting sill on two brackets, and a pale moulded band below it.',
-    it: 'La fotografia del 16 novembre 2019 mostra una finestra al piano superiore con imposte scure, un davanzale chiaro sporgente su due mensole e una fascia modanata chiara sottostante.',
-  },
-  placement: {
-    en: 'The street sign and house number locate the fragment at the west end of the Calle Bainsizza face. The relief uses approximate dimensions and illustrative shades. The top of the window is cropped in the photograph.',
-    it: 'La targa della calle e il numero civico collocano il frammento all’estremità occidentale del fronte su Calle Bainsizza. Il rilievo usa dimensioni approssimative e tinte indicative. La fotografia taglia la parte superiore della finestra.',
-  },
-  limits: {
-    en: 'Exact dimensions, materials and shades remain unverified. The evidence covers this fragment in Today. The rest of the building and its appearance in 1997 remain open.',
-    it: 'Restano da verificare dimensioni esatte, materiali e tinte. Il riscontro riguarda questo frammento nella veduta odierna. Il resto dell’edificio e il suo aspetto nel 1997 restano da verificare.',
-  },
-  sources: [
-    {
-      title: { en: 'GodeNehler · Calle Bainsizza, 16 November 2019', it: 'GodeNehler · Calle Bainsizza, 16 novembre 2019' },
-      url: 'https://commons.wikimedia.org/w/index.php?title=File:Venedig_Calle_Bainsizza-5389.jpg&oldid=1208052595',
-      rights: { en: 'Wikimedia Commons · CC BY-SA 4.0', it: 'Wikimedia Commons · CC BY-SA 4.0' },
-    },
-    {
-      title: { en: 'OpenStreetMap · Calle Bainsizza 1', it: 'OpenStreetMap · Calle Bainsizza 1' },
-      url: 'https://www.openstreetmap.org/node/13674832148/history',
-      rights: { en: 'ODbL 1.0', it: 'ODbL 1.0' },
-    },
-  ],
+  sources: evidenceCard(id).sources,
 }
 
 /** @param {maplibregl.MercatorCoordinate} origin @param {number} scale @param {number} fade */

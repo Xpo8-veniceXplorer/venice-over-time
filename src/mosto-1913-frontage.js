@@ -10,17 +10,6 @@ export const mosto1913 = {
     [12.335731387138367, 45.43979653209345],
     [12.33591377735138, 45.43960645035071],
   ]),
-  evidence: {
-    name: 'Ca’ da Mosto',
-    facade: {
-      en: 'Dark rectangular upper openings and pale horizontal bands appear above the shaded lower arcade. Shade and canal traffic partly obscure the base, and the plate gives only a partial view of the roof.',
-      it: 'Sopra l’arcata inferiore in ombra si vedono aperture rettangolari scure e fasce orizzontali chiare. L’ombra e le imbarcazioni nascondono in parte la base, e la lastra mostra il tetto solo parzialmente.',
-    },
-    model: {
-      en: 'The visible strip is fitted to the atlas’s joined 5 m wall proxy. The shades, positions and dimensions of the openings are illustrative. The ground-level openings and roof profile remain unresolved.',
-      it: 'Il tratto visibile è adattato al volume murario accorpato di 5 m dell’atlante. Le tinte, le posizioni e le dimensioni delle aperture sono indicative. Le aperture a livello dell’acqua e il profilo del tetto restano da verificare.',
-    },
-  },
 }
 
 // Relative tones from the shaded frontage in A 4 012 (IF56339). The 1927

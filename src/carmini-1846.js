@@ -1,10 +1,8 @@
 import { ExtrudeGeometry, Shape, Vector2 } from 'three'
+import { carminiTowerId } from './carmini-1846-evidence.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
-export const carminiEdition = '1846'
-export const carminiPlaceId = 'santa-maria-dei-carmini'
-export const carminiTowerId = 'santa-maria-dei-carmini-campanile'
-export const carminiDrawId = 'osm-8180401322-029202a202400220'
+export { carminiDrawId, carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846-evidence.js'
 
 function tower(overview) {
   const g = new LandmarkGeometry()

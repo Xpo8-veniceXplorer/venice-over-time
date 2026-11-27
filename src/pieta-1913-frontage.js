@@ -1,12 +1,13 @@
 import maplibregl from 'maplibre-gl'
 import { Group } from 'three'
+import { evidenceCard } from './evidence-cards/index.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
-const archiveCredit = 'Archives de la Planète · Musée départemental Albert-Kahn · CC0'
-const comparisonCredit = 'Abxbay · CC BY-SA 4.0'
+const id = 'castello-rio-pieta-arched-frontage-1913'
+const { title, sources } = evidenceCard(id)
 
 export const pieta1913Frontage = {
-  id: 'castello-rio-pieta-arched-frontage-1913',
+  id,
   edition: '1913',
   wallId: 'osm-19269730-9eeceed61e81c698',
   // West face of the 1913 east-bank block in 16/35015/23462, south to north.
@@ -16,39 +17,8 @@ export const pieta1913Frontage = {
   // The front aligns with the canal range of CTRN unit 2854607. End the
   // panel just inside the north bend of the shipped edge.
   clip: [.35, .98],
-  title: {
-    en: 'Arched house front on the Rio della Pietà',
-    it: 'Prospetto con finestre ad arco sul Rio della Pietà',
-  },
-  depicted: {
-    en: 'Auguste Léon’s October 1912 autochrome shows a warm-toned canal front with two rows of round-arched bays, a projecting balcony and narrow openings near the water. The 1913 scene shows the visible canal-facing portion.',
-    it: 'L’autocromia di Auguste Léon dell’ottobre 1912 mostra un fronte sul rio dai toni caldi, con due ordini di aperture ad arco a tutto sesto, un balcone sporgente e aperture strette vicino all’acqua. La scena del 1913 mostra il tratto visibile del prospetto sul rio.',
-  },
-  registration: {
-    en: 'The view looks north toward Ponte de Sant’Antonin, with its bell tower to the right. Later photographs and the modern bank place this front approximately on a 16 m stretch of a larger mapped block.',
-    it: 'La veduta guarda a nord verso il ponte de Sant’Antonin, con il campanile sulla destra. Le fotografie successive e la sponda attuale consentono di collocare il prospetto su un tratto di circa 16 m di un isolato cartografato più esteso.',
-  },
-  limits: {
-    en: 'The scene compresses the visible openings into a schematic 5 m wall. Exact heights, opening dimensions, finishes, roof form and the remaining faces are unresolved. The October 1912 appearance is carried forward approximately to 1913.',
-    it: 'Nella scena le aperture visibili sono adattate a un muro schematico di 5 m. Restano da verificare le altezze esatte, le dimensioni delle aperture, le finiture, la forma del tetto e gli altri prospetti. L’aspetto dell’ottobre 1912 è riproposto in via indicativa per il 1913.',
-  },
-  sources: [
-    {
-      title: { en: 'Auguste Léon · October 1912 · A 4 015 (IF56342)', it: 'Auguste Léon · ottobre 1912 · A 4 015 (IF56342)' },
-      url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/rio-della-pieta-et-campanile-sant-antonin/617a7a43cf8b8968b337e725',
-      rights: { en: archiveCredit, it: archiveCredit },
-    },
-    {
-      title: { en: 'Abxbay · Canal frontage and bell tower, 2021', it: 'Abxbay · Prospetto sul rio e campanile, 2021' },
-      url: 'https://commons.wikimedia.org/wiki/File:Rio_pieta_chiesa_sant_antonin.jpg',
-      rights: { en: comparisonCredit, it: comparisonCredit },
-    },
-    {
-      title: { en: 'Modern building outline and bank', it: 'Sagoma dell’isolato e sponda attuali' },
-      url: 'https://www.openstreetmap.org/way/138803935',
-      rights: { en: 'OpenStreetMap contributors · ODbL', it: 'Contributori di OpenStreetMap · ODbL' },
-    },
-  ],
+  title,
+  sources,
 }
 
 // Relative tones from the autochrome. Opening positions and sizes are

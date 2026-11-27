@@ -10,40 +10,6 @@ export const fraternaFrontage = {
   proxyHeight: 15,
   // Tile 16/35015/23462, north to south from [1516, 1224] to [1524, 1324].
   edge: [[12.345172762870789, 45.43585643950098], [12.345183491706848, 45.43576233313746]],
-  title: {
-    en: 'Campiello de la Fraterna · Fragment of the west façade',
-    it: 'Campiello de la Fraterna · Frammento del prospetto ovest',
-  },
-  depicted: {
-    en: 'Auguste Léon’s October 1912 autochrome shows two complete round-headed openings and part of a third, with muted blue shutters below the darker grey-green shutters of the rectangular openings above. The upper wall is light grey to grey-beige with a faint violet cast. The pale, warmer ground-floor wall carries the Trattoria alla R. Marina sign, which identifies the business at the time of the exposure. The lower-right edge of the plate cuts through a separate rectangular opening. Its use and survival into 1913 are unknown, and the model leaves that part of the wall plain.',
-    it: 'L’autocromia di Auguste Léon dell’ottobre 1912 mostra due aperture a tutto sesto complete e parte di una terza, con scuri azzurri smorzati. Più in alto, le aperture rettangolari hanno scuri grigio-verdi più scuri. La parete superiore ha toni dal grigio chiaro al grigio-beige, con una lieve dominante violacea. Sulla parete chiara e più calda del piano terra, l’insegna della Trattoria alla R. Marina identifica l’attività al momento dello scatto. Il margine inferiore destro della lastra taglia un’altra apertura rettangolare. La sua funzione e la sua permanenza nel 1913 restano incerte. Il modello lascia liscia questa parte della parete.',
-  },
-  registration: {
-    en: 'The wellhead, the lane beside the house and the stacked openings match the 2018 repeat. They place the photographed fragment on the west face of Castello 3347–3348. The 1913 scene carries the October 1912 observation onto the existing schematic wall. The placement and scale within the face are approximate.',
-    it: 'La vera da pozzo, la calle accanto alla casa e la disposizione delle aperture corrispondono alla fotografia di confronto del 2018. Il frammento fotografato si trova sul prospetto ovest di Castello 3347–3348. La scena del 1913 riporta l’osservazione dell’ottobre 1912 sul muro schematico esistente. Posizione e scala sul prospetto sono approssimative.',
-  },
-  limits: {
-    en: 'The exact exposure day and any repainting or alterations between October 1912 and 1913 are unknown. The 15 m wall is a model proxy. Opening dimensions, recess depths, exact colours and finish materials remain unresolved, along with the full historic bay count, eaves, roof and other elevations.',
-    it: 'Il giorno esatto dello scatto ed eventuali ridipinture o modifiche tra l’ottobre 1912 e il 1913 restano ignoti. Il muro di 15 m è schematico. Restano da accertare le dimensioni e la profondità delle aperture, le tinte esatte e i materiali delle finiture, oltre al numero complessivo delle campate storiche, alla gronda, al tetto e agli altri prospetti.',
-  },
-  sources: [
-    {
-      title: {
-        en: 'Auguste Léon · Trattoria (alla R. Marina) place de la Fraterna (A 4 033 / IF56361)',
-        it: 'Auguste Léon · Trattoria (alla R. Marina) place de la Fraterna (A 4 033 / IF56361)',
-      },
-      url: 'https://collections.albert-kahn.hauts-de-seine.fr/document/trattoria-alla-r-marina-place-de-la-fraterna/617a7a43cf8b8968b337e737',
-      rights: {
-        en: 'October 1912 · Archives de la Planète · Musée départemental Albert-Kahn / Département des Hauts-de-Seine · CC0 1.0',
-        it: 'Ottobre 1912 · Archives de la Planète · Musée départemental Albert-Kahn / Département des Hauts-de-Seine · CC0 1.0',
-      },
-    },
-    {
-      title: { en: 'Abxbay · Repeat photograph, 11 August 2018', it: 'Abxbay · Fotografia di confronto, 11 agosto 2018' },
-      url: 'https://commons.wikimedia.org/wiki/File:Campiello_fraterna_venezia_01.jpg',
-      rights: { en: 'CC BY-SA 4.0', it: 'CC BY-SA 4.0' },
-    },
-  ],
 }
 
 /** @param {Record<string, unknown>} properties */
