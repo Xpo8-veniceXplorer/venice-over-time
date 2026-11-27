@@ -189,6 +189,20 @@ test('a zoom after Whole print survives a resize', async ({ page }) => {
   expect((await sheet.boundingBox()).width).toBeGreaterThan((await frame.boundingBox()).width * 1.5)
 })
 
+test('a resize during a zoom after Whole print keeps the zoom', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 })
+  await page.goto('/?era=1500&view=print')
+  const sheet = page.locator('.woodcut-sheet')
+  const frame = page.locator('.woodcut-window')
+  await page.getByRole('button', { name: 'Whole print' }).click()
+  await expect.poll(async () => (await sheet.boundingBox()).width).toBeLessThanOrEqual((await frame.boundingBox()).width + 2)
+  await page.waitForTimeout(800)
+  const box = await frame.boundingBox()
+  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.92)
+  await page.setViewportSize({ width: 900, height: 800 })
+  await expect.poll(async () => (await sheet.boundingBox()).width).toBeGreaterThan((await frame.boundingBox()).width * 1.5)
+})
+
 test('woodcut pins under the open Places sheet leave the tab order on phones', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?era=1500&view=print')
@@ -196,15 +210,21 @@ test('woodcut pins under the open Places sheet leave the tab order on phones', a
   await page.locator('#places-toggle').click()
   await expect(page.locator('#places')).toBeVisible()
   const pins = async () => page.evaluate(() => {
+    const within = (/** @type {DOMRect | undefined} */ box, /** @type {number} */ x, /** @type {number} */ y) =>
+      Boolean(box) && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
     const card = document.getElementById('places')?.getBoundingClientRect()
+    const open = document.querySelector('.woodcut-window')?.getBoundingClientRect()
     return [...document.querySelectorAll('.woodcut-pin')].filter(pin => getComputedStyle(pin).visibility === 'visible').map(pin => {
       const { x, y, width, height } = pin.getBoundingClientRect()
       const [cx, cy] = [x + width / 2, y + height / 2]
-      return { under: Boolean(card) && cx >= card.left && cx <= card.right && cy >= card.top && cy <= card.bottom, tabIndex: pin.tabIndex }
+      return { under: within(card, cx, cy), open: within(open, cx, cy), tabIndex: pin.tabIndex }
     })
   })
   await expect.poll(async () => (await pins()).some(pin => pin.under)).toBe(true)
   await expect.poll(async () => (await pins()).filter(pin => pin.under).every(pin => pin.tabIndex === -1)).toBe(true)
+  // A search with no matches shrinks the card and uncovers pins.
+  await page.locator('#query').fill('zzzz')
+  await expect.poll(async () => (await pins()).filter(pin => pin.open && !pin.under).every(pin => pin.tabIndex === 0)).toBe(true)
 })
 
 test('woodcut pins behind the cards leave the tab order', async ({ page }) => {

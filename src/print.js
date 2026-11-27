@@ -64,8 +64,10 @@ export function mountPrint(container, {place, locale, onSelect}) {
   let marker
   let loadingLocator = false
   let printFailed = false
-  // Whether the settled view shows the whole print, so a resize can fit it again.
+  // Whether the view is headed for the whole print, so a resize can fit it again.
   let whole = false
+  // OpenSeadragon moves the view itself while it resizes; those moves do not count.
+  let resizing = false
   const overlays = []
   // The print fills the stage under the floating cards. Its whole-print view
   // fits the open window between them, which print.css lays out.
@@ -170,17 +172,25 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   })
   viewer.addHandler('animation', positionPins)
-  viewer.addHandler('animation-finish', () => {
+  // The zoom and centre read here are the targets of the move just started.
+  const headed = () => {
+    if (resizing) return
     const { viewport } = viewer
     const home = viewport.getHomeBounds()
     whole = Math.abs(viewport.getZoom() / viewport.getHomeZoom() - 1) < 0.01 &&
       viewport.getCenter().distanceTo(home.getCenter()) < home.width / 100
-  })
-  // Opening Places or the place sheet can cover pins without moving the print.
+  }
+  viewer.addHandler('zoom', headed)
+  viewer.addHandler('pan', headed)
+  viewer.addHandler('resize', () => { resizing = true })
+  // Opening, closing or filtering Places or the place sheet can cover pins without moving the print.
   const cardsChange = new MutationObserver(positionPins)
   cardsChange.observe(document.getElementById('app') ?? root, { attributes: true, attributeFilter: ['class'] })
+  const cardsResize = new ResizeObserver(positionPins)
+  for (const card of document.querySelectorAll('#places, #detail')) cardsResize.observe(card)
   // OpenSeadragon restores its own centre and zoom after 'after-resize', so refit once it is done.
   viewer.addHandler('after-resize', () => queueMicrotask(() => {
+    resizing = false
     if (disposed) return
     viewer.viewport.setMargins(margins())
     if (whole) viewer.viewport.goHome(true)
@@ -245,6 +255,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     destroy() {
       disposed = true
       cardsChange.disconnect()
+      cardsResize.disconnect()
       viewer.destroy()
       map?.remove()
       root.remove()
