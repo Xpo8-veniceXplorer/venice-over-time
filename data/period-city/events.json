@@ -6925,19 +6925,13 @@
         },
         {
           "type": "repo",
-          "role": "before",
+          "role": "site",
           "file": "data/district-work/castello.json",
           "ids": [
-            "castello-santelena-1913"
-          ]
-        },
-        {
-          "type": "repo",
-          "role": "after",
-          "file": "data/district-work/castello.json",
-          "ids": [
+            "castello-santelena-1913",
             "castello-santelena-1997"
-          ]
+          ],
+          "note": "Full 1913 and 1997 Sant’Elena traces; both include land older than this fill."
         },
         {
           "type": "repo",
@@ -8099,38 +8093,58 @@
       "geometryRef": [
         {
           "type": "polygon",
-          "role": "both",
+          "role": "after",
           "coordinates": [
             [
-              12.3211844,
-              45.4446375
+              12.3215925,
+              45.4450005
             ],
             [
-              12.3214594,
-              45.4449622
+              12.3212984,
+              45.4446755
             ],
             [
-              12.3215527,
-              45.4450778
+              12.3212481,
+              45.4446111
             ],
             [
-              12.3216418,
-              45.4450423
+              12.3212013,
+              45.4446305
             ],
             [
-              12.3215475,
-              45.4449255
+              12.321355,
+              45.4448235
             ],
             [
-              12.3212726,
-              45.4446009
+              12.3215083,
+              45.4449898
             ],
             [
-              12.3211844,
-              45.4446375
+              12.3215436,
+              45.4450332
+            ],
+            [
+              12.3215649,
+              45.445073
+            ],
+            [
+              12.3216211,
+              45.4450506
+            ],
+            [
+              12.3215925,
+              45.4450005
             ]
           ],
-          "derivation": "The last ~57 m of OSM way 172380675 before the Cannaregio Canal: the part lying on EPFL 1808 water polygon way/23459 (buffered 3 m), beside the surviving Rio Terà de la Crea, buffered 4 m either side. The history limits the 1834 fill to this reach."
+          "derivation": "OSM water polygon 323785154 (Rio di Crea) clipped to 15 m either side of the reach of way 172380675 that lies on EPFL 1808 water way/23459: the last ~57 m before the Cannaregio Canal."
+        },
+        {
+          "type": "osm",
+          "role": "site",
+          "ways": [
+            323785154
+          ],
+          "note": "Whole present water polygon of the canal."
         },
         {
           "type": "osm",
@@ -8138,7 +8152,7 @@
           "ways": [
             172380675
           ],
-          "note": "Version 1, 21 July 2012, already runs to the Cannaregio Canal bank (end node 1832894439 at 12.3216834, 45.4451774)."
+          "note": "Version 1, 21 July 2012, already reaches the Cannaregio Canal: its end node 1832894439 (12.3216834, 45.4451774) joins the Cannaregio Canal centerline."
         }
       ],
       "dateGrade": "C",
