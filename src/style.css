@@ -1392,9 +1392,12 @@ dialog input {
     /* Two rows keep the angle readout below in view. */
     grid-template-columns: repeat(4, 40px);
   }
-  /* The open menu reaches below the map tags, so they move under it. */
+  /* The open menu reaches below the map tags, so they and the edge labels move under it. */
   .stage:has(#tools.open) .map-tags {
     top: 96px;
+  }
+  .stage:has(#tools.open) .map-edge-labels {
+    top: 128px;
   }
   #camera-menu button {
     height: 39px;
@@ -1702,7 +1705,8 @@ dialog input {
 }
 #review-key b, #review-key small, #review-key > span { display: block; }
 @media (max-width: 760px) {
-  #review-key { left: 5px; bottom: 40px; }
+  /* Clear the one-line credit: its 18px offset, 0.54rem × 1.35 line, 6px padding and a 4px gap. */
+  #review-key { left: 5px; bottom: calc(28px + 0.73rem); }
 }
 .attribute-grades dd { margin: 0; max-width: 75%; }
 .attribute-grades dd details { border: 0; padding: 0; }
