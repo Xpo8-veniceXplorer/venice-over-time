@@ -1,4 +1,5 @@
 import maplibregl from 'maplibre-gl'
+import { botera1500Appearance } from './city-evidence.js'
 import * as THREE from 'three'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
@@ -151,6 +152,25 @@ function extrusionBeforeMesh(feature, hit, localToMercator) {
       if (closer(vertices[a], vertices[b], vertices[c])) return true
   }
   return false
+}
+
+// Evidence-only registration: intersect the existing wall, without adding a rendered mesh.
+export function pickBoteraSurface(eraId, ray, features, localToMercator, roof) {
+  const [wall] = features
+  if (eraId !== '1500' || !ray || wall?.layer.id !== 'city-buildings' ||
+      wall.properties.tier !== 'wall' || wall.properties.building_id !== botera1500Appearance.wallId) return
+  const top = wall.layer.paint['fill-extrusion-height']
+  const base = wall.layer.paint['fill-extrusion-base'] ?? 0
+  const [a, b] = botera1500Appearance.endpoints.map(point => extrusionPoint(point, top, localToMercator.elements))
+  const lowA = new THREE.Vector3(a.x, a.y, top ? a.z * base / top : 0)
+  const lowB = new THREE.Vector3(b.x, b.y, top ? b.z * base / top : 0)
+  const intersection = new THREE.Vector3()
+  if (!ray.intersectTriangle(a, b, lowB, false, intersection) &&
+      !ray.intersectTriangle(a, lowB, lowA, false, intersection)) return
+  const distance = ray.origin.distanceTo(intersection)
+  if ((roof && roof.distance < distance) || features.some(feature =>
+    extrusionBeforeMesh(feature, { ray, distance: distance - 0.001 }, localToMercator))) return
+  return { ...wall.properties, facade_id: botera1500Appearance.facadeId }
 }
 
 /**
@@ -455,6 +475,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         (dolfinWall && part.userData.dolfinFrontage) ||
         (benvenutiWall && part.userData.benvenutiFrontage) || (mostoWall && part.userData.mostoFrontage) ||
         (gradenigoWall && part.userData.gradenigoFrontage))
+      const boteraFace = pickBoteraSurface(eraId, clickRay(point, canvas), features, localToMercator, hit)
+      if (boteraFace) return boteraFace
       const condulmerFace = pickCondulmerFace(point, canvas, features, hit)
       if (condulmerFace) return condulmerFace
       if (!hit) return

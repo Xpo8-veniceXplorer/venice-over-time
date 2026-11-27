@@ -56,6 +56,29 @@ const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
       'La guida indica per il vecchio campanile un’altezza totale di 98,6 m e una larghezza di 12,8 m. Il campanile si rastrema di circa 1 m fino alla cella. La guida non indica le quote della cella, dell’attico e della cuspide né precisa se l’altezza comprenda l’angelo.'),
   })
 
+// Reviewed in 21849f86 and aa88a7f8: evidence only, no assigned finish.
+export const botera1500Appearance = {
+  wallId: 'osm-19269990-8886bd4e0fbc6eb1',
+  facadeId: 'botera-1500-west-edge',
+  endpoints: [[12.342281341552734,45.43860145306789],[12.342243790626526,45.43849511803856]],
+  grade: 'D',
+  sourceIds: ['botera-squassina', 'botera-gallery'],
+  note: bi(
+    'Corte Botera 6281/A: this note concerns only the west courtyard first-floor bay, not every facade of this building. B: the registered surviving bay and geometric plaster remnant. C: its relative pre-1500 phase, attributed to an early Gothic alteration, not an application year. D: actual exposure in 1500, original finish, pigment, colour and measured extent remain unresolved. No wall finish is assigned for this edition; newly coloured wall coverage is 0 m². Faint red traces describe the photographed remnant only; the nearby pink render is a different surface.',
+    'Corte Botera 6281/A: questa nota riguarda solo la campata del primo piano sul lato ovest del cortile, non tutti i prospetti dell’edificio. B: la campata identificata e il resto geometrico d’intonaco conservato. C: la fase relativa anteriore al 1500, attribuita a una trasformazione del primo periodo gotico, non un anno di applicazione. D: restano da accertare l’effettiva esposizione nel 1500, la finitura originaria, il pigmento, il colore e l’estensione misurata. Per questa edizione non viene assegnata una finitura alla parete; la superficie di parete colorata aggiunta è 0 m². Le deboli tracce rosse descrivono solo il resto fotografato; l’intonaco rosa vicino appartiene a un’altra superficie.',
+  ),
+}
+addReference('botera-squassina', 'Squassina 2011 · pp. 267–269, fig. 24a', 'Arqueología de la Arquitectura',
+  'https://arqarqt.revistas.csic.es/index.php/arqarqt/article/download/137/131#page=30', {
+    limits: bi('Relative phase attribution; exposure in 1500 and original pigment are unresolved.',
+      'Attribuzione di fase relativa; esposizione nel 1500 e pigmento originario da accertare.'),
+  })
+addReference('botera-gallery', 'Bussolin · Corte Botera · DSC_0061 / DSC_0070', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=37684', {
+    limits: bi('Surviving bay registration only; no dated coat sequence or calibrated patch boundaries.',
+      'Solo identificazione della campata conservata; mancano una sequenza datata degli strati e limiti misurati del resto.'),
+  })
+
 const ordinaryNotes = [
   bi('Modern-outline proxies give a rough block pattern. Views inform some relative silhouettes.', 'Le sagome moderne suggeriscono la trama degli isolati. Le vedute documentano alcuni profili relativi.'),
   bi('Modern-outline proxies give a rough block pattern. Ughi provides district-scale context.', 'Le sagome moderne suggeriscono la trama degli isolati. Ughi offre il contesto a scala di quartiere.'),
