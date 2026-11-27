@@ -65,7 +65,7 @@
       "rights": "ULB Düsseldorf. Historic print cited as a later analogue; digital reproduction terms vary."
     },
     "palazzo-muve": {
-      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale Guide, pp. 3 and 24",
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale Guide, pp. 1 and 16",
       "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
       "rights": "MUVE. Architectural description, chronology and measurements cited."
     },
@@ -73,6 +73,15 @@
       "title": "Deborah Howard, Niccolò da Poggibonsi’s Venice, BNCF II.IV.101, fol. 1v, interpreted in Apollo (2020)",
       "url": "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
       "rights": "BNCF and Ministero della Cultura. Depiction consulted."
+    },
+    "basilica-timbers": {
+      "title": "Meadows, Martinelli and Fozzati · Supplementary models (2020 update), pp. 3–5 and 11–12, on Martinelli (2003)",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "rights": "Citation only.",
+      "note": {
+        "en": "Martinelli (2003) published radiocarbon dates on structural timbers from cores beneath the basilica. The updated model places these and later remeasurements in one phase after the traditional start of 828 and finds them consistent with timbers older than the 11th-century basilica. It assigns none of them to the first church, and their radiocarbon ages range from 1176 to 905 BP. The date of each first-church reading therefore stays C, inferred from the will and the traditional chronology.",
+        "it": "Martinelli (2003) ha pubblicato datazioni al radiocarbonio di legni strutturali provenienti dai carotaggi sotto la basilica. Il modello aggiornato colloca queste date e le successive rimisurazioni in un’unica fase posteriore all’inizio tradizionale dell’828 e le ritiene compatibili con legni anteriori alla basilica dell’XI secolo. Non ne attribuisce nessuna alla prima chiesa e le età radiocarboniche vanno da 1176 a 905 BP. La data di ciascuna lettura della prima chiesa resta perciò C, dedotta dal testamento e dalla cronologia tradizionale."
+      }
     }
   },
   "features": [
@@ -284,7 +293,8 @@
         "sourceIds": [
           "lorenzoni",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "cattaneo"
@@ -346,7 +356,8 @@
           "lorenzoni",
           "di-lenardo-2025",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "forlati"
@@ -408,7 +419,8 @@
           "lorenzoni",
           "di-lenardo-2025",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "dorigo"
@@ -532,7 +544,8 @@
         "sourceIds": [
           "lorenzoni",
           "will-829",
-          "procuratoria-chronology"
+          "procuratoria-chronology",
+          "basilica-timbers"
         ],
         "site": "ducal-centre",
         "reading": "herzner"
