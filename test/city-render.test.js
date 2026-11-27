@@ -36,8 +36,21 @@ test('the shore, kerbs and ground shade appear only in the normal render', () =>
       assert.equal(style.sources.shore, undefined)
     }
   }
-  assert.match(cityStyle('1997').sources.shore.tiles[0], /\/city\/shore-1997\//)
-  assert.match(cityStyle('today').sources.shore.tiles[0], /\/city\/shore\//)
+  for (const era of editions) assert.match(cityStyle(era).sources.shore.tiles[0], new RegExp(`/city/shore/${era}/`))
+})
+
+test('the shore draws above the dated ground it was baked from', () => {
+  for (const era of editions) {
+    const ids = cityStyle(era).layers.map(layer => layer.id)
+    const edges = ids.indexOf('city-water-depth')
+    for (const ground of ['city-historic-ground', 'city-raised-ground', 'city-giudecca-c1863-ground', 'city-giudecca-water']) {
+      if (ids.includes(ground)) assert.ok(ids.indexOf(ground) < edges, `${era} ${ground}`)
+    }
+    assert.deepEqual(ids.slice(edges, edges + 3), ['city-water-depth', 'city-water-line', 'city-kerbs'])
+    assert.ok(edges < ids.indexOf('city-buildings'))
+  }
+  const today = cityStyle('today').layers.map(layer => layer.id)
+  assert.ok(today.indexOf('city-kerbs') < today.indexOf('city-present-bridges'))
 })
 
 test('the inspection views keep the original water, land and shoreline', () => {

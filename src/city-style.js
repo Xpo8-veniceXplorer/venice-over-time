@@ -58,8 +58,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (id === '1913' && !tracings) walls.push(['!', ['has', 'landmark_anchor']])
   /** @type {import('maplibre-gl').FilterSpecification} */
   const surfaces = ['all', dated, ['==', ['geometry-type'], 'Polygon']]
-  // Shore lines come from the water tiles with the seams between adjacent water
-  // polygons removed (scripts/shore-tiles.mjs). Water lies to their right.
+  // Shore lines come from each edition's water and dated ground, with the seams
+  // between adjacent water polygons removed (scripts/shore-tiles.mjs). Water lies
+  // to their right.
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const waterEdges = [
     {
@@ -146,7 +147,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       ...(plain ? {
         shore: {
           type: 'vector',
-          tiles: [location.origin + releasePath(`/city/${giudecca ? 'shore-1997' : 'shore'}/{z}/{x}/{y}.pbf`)],
+          tiles: [location.origin + releasePath(`/city/shore/${id}/{z}/{x}/{y}.pbf`)],
           minzoom: 12,
           maxzoom: 14,
           bounds: cityModelBounds,
@@ -191,7 +192,6 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'water',
         paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': plain ? water : shore },
       },
-      ...(plain ? waterEdges : []),
       {
         id: 'city-quays',
         type: 'line',
@@ -207,18 +207,6 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
           'line-width': ['interpolate', ['linear'], ['zoom'], 13, 0.4, 17, 1.7],
         },
       },
-      ...(plain && id === 'today' ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
-        id: 'city-present-bridges',
-        type: 'fill',
-        source: 'venice',
-        'source-layer': 'transportation',
-        minzoom: 14,
-        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]],
-        paint: {
-          'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
-          'fill-outline-color': '#9d9384',
-        },
-      })] : []),
       {
         id: 'city-present-gardens',
         type: 'fill',
@@ -528,6 +516,23 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         },
       })
     }
+  }
+  if (plain) {
+    // The shore follows the dated ground, so it draws above every ground fill,
+    // and the present bridges cross over it.
+    const bridges = id === 'today' ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
+      id: 'city-present-bridges',
+      type: 'fill',
+      source: 'venice',
+      'source-layer': 'transportation',
+      minzoom: 14,
+      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['in', ['get', 'class'], ['literal', ['bridge', 'pier']]]],
+      paint: {
+        'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
+        'fill-outline-color': '#9d9384',
+      },
+    })] : []
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-buildings'), 0, ...waterEdges, ...bridges)
   }
   return style
 }
