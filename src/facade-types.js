@@ -172,7 +172,7 @@ export function typeFacadeEligible(eraId, properties) {
   const edition = Object.hasOwn(facadeTypeEditions, eraId) ? domesticFacadeEditions.indexOf(eraId) : -1
   const { building_id: id, tier, base, height, first, last, height_source: source } = properties
   return edition >= 0 && tier === 'wall' && base === 0 && typeof id === 'string' &&
-    typeof height === 'number' && height >= 4 && height <= 32 &&
+    typeof height === 'number' && Number.isFinite(height) && height > 0 &&
     Number.isInteger(first) && Number.isInteger(last) && Number(first) <= edition && edition <= Number(last) &&
     ordinarySources.includes(String(source)) && !Object.hasOwn(properties, 'landmark_anchor') &&
     !Object.hasOwn(properties, 'ordinary_review') && !isRialtoNonHouse(id) && !bespokeFrontages.has(eraId + '/' + id) &&

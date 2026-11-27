@@ -15,8 +15,6 @@ import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-m
  *   apron: number, worldExtent: number, repaint?: () => void}} Helpers */
 
 const { MercatorCoordinate } = maplibregl
-// Match the canonical tiles in scripts/tile-city.mjs.
-const tileExtent = 4096
 // The nearest walls come first. One indexed draw stays under about 32 000 vertices.
 const maxEdges = 8000
 const arches = { flat: 0, round: 1, pointed: 2 }
@@ -42,32 +40,29 @@ export function bayLayout(rule, length, main) {
   return { bays, spacing: bays > 1 ? usable / (bays - 1) : 0, polifora: group > 0 && group + frame <= length }
 }
 
-/** @typedef {{key: string, metrics?: FootprintMetrics, edges?: ExposedEdge[], complete?: boolean}} FootprintRecord */
+/** @typedef {{metrics?: FootprintMetrics, edges?: ExposedEdge[], complete?: boolean}} FootprintRecord */
 
 /**
- * The tile holding a building's anchor point, a point inside its footprint. A few shipped
- * walls carry unusable anchor values. Those are drawn with their height-based type.
- * @param {Record<string, any>} properties @param {{x: number, y: number}} tile @param {number} worldExtent
+ * A building's anchor point, inside its footprint, in global tile-grid units.
+ * @param {Record<string, any>} properties @param {number} worldExtent @returns {Point | undefined}
  */
-function anchorTile({ building_lon: lng, building_lat: lat }, tile, worldExtent) {
-  if (!(Math.abs(lng) <= 180 && Math.abs(lat) <= 85)) return ''
+function anchorPoint({ building_lon: lng, building_lat: lat }, worldExtent) {
+  if (!(Math.abs(lng) <= 180 && Math.abs(lat) <= 85)) return undefined
   const { x, y } = MercatorCoordinate.fromLngLat([lng, lat])
-  const ax = Math.floor(x * worldExtent / tileExtent)
-  const ay = Math.floor(y * worldExtent / tileExtent)
-  return Math.abs(ax - tile.x) > 1 || Math.abs(ay - tile.y) > 1 ? '' : `${ax}/${ay}`
+  return [x * worldExtent, y * worldExtent]
 }
 
-/**
- * One measurement per building from the parts in its anchor tile. A part cut by that tile's
- * edge leaves the height-based type.
- * @param {FootprintRecord[]} parts @returns {FootprintMetrics | undefined}
- */
-function anchoredMetrics(parts) {
-  if (!parts.length || parts.some(part => !part.metrics)) return undefined
-  const measured = /** @type {(FootprintRecord & {metrics: FootprintMetrics})[]} */ (parts)
-  const largest = measured.reduce((a, b) => a.metrics.area > b.metrics.area ||
-    (a.metrics.area === b.metrics.area && a.key < b.key) ? a : b)
-  return { area: measured.reduce((sum, part) => sum + part.metrics.area, 0), aspect: largest.metrics.aspect }
+/** Ray crossings over all rings, so holes are excluded. @param {Point[][]} rings @param {Point} point */
+function containsAnchor(rings, [x, y]) {
+  let inside = false
+  for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const [ax, ay] = ring[i - 1]
+      const [bx, by] = ring[i]
+      if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside
+    }
+  }
+  return inside
 }
 
 export function typeFacadeMemo() {
@@ -75,6 +70,7 @@ export function typeFacadeMemo() {
     /** @type {Map<string, boolean>} */ eligible: new Map(),
     /** @type {Map<string, FootprintRecord>} */ footprints: new Map(),
     /** @type {Map<string, Color>} */ colours: new Map(),
+    /** @type {Map<string, FootprintMetrics>} */ measured: new Map(),
   }
 }
 
@@ -96,14 +92,10 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   const originY = origin.y * worldExtent
   const centreX = (bounds.minX + bounds.maxX) / 2
   const centreY = (bounds.minY + bounds.maxY) / 2
-  const { eligible, footprints, colours: tints } = memo
+  const { eligible, footprints, colours: tints, measured } = memo
   if (footprints.size > 60000) footprints.clear()
-  /** @type {Map<string, FootprintRecord[]>} */
-  const anchored = new Map()
-  /** @type {Map<string, string>} */
-  const anchors = new Map()
   /** @type {{footprint: Footprint, neighbours: Footprint[], record: FootprintRecord, distance: number}[]} */
-  let candidates = []
+  const candidates = []
   for (const neighbours of tiles.values()) {
     for (const footprint of neighbours) {
       const { feature: { properties, tile }, rings: [ring], minX, minY, maxX, maxY } = footprint
@@ -114,27 +106,19 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
       const cacheKey = `${tile.x}/${tile.y}|${id}|${ring[0]}|${ring.length}`
       let record = footprints.get(cacheKey)
       if (!record) {
-        const unclipped = ring.every(point => !isClipVertex(point, tile))
-        footprints.set(cacheKey, record = { key: cacheKey,
-          metrics: unclipped ? footprintMetrics(footprint.rings, metresPerUnit) : undefined })
+        // Only the footprint part holding the building's anchor point measures it. Every uncut
+        // copy of that part is the same polygon, whichever tile supplies it.
+        const anchor = anchorPoint(properties, worldExtent)
+        const measures = anchor && ring.every(point => !isClipVertex(point, tile)) && containsAnchor(footprint.rings, anchor)
+        footprints.set(cacheKey, record = { metrics: measures ? footprintMetrics(footprint.rings, metresPerUnit) : undefined })
       }
-      // Only the building's anchor tile measures it, so its type does not depend on which other tiles have loaded.
-      if (!anchors.has(id)) anchors.set(id, anchorTile(properties, tile, worldExtent))
-      if (`${tile.x}/${tile.y}` === anchors.get(id)) {
-        if (!anchored.has(id)) anchored.set(id, [])
-        anchored.get(id)?.push(record)
-      }
+      // The first measurement is kept for the edition, so a measured type never changes as tiles
+      // load or unload. Until one exists the building draws with its height-based type.
+      if (record.metrics && !measured.has(id)) measured.set(id, record.metrics)
       if (minX > bounds.maxX || minY > bounds.maxY || maxX < bounds.minX || maxY < bounds.minY) continue
       candidates.push({ footprint, neighbours, record, distance: (minX + maxX - 2 * centreX) ** 2 + (minY + maxY - 2 * centreY) ** 2 })
     }
   }
-  // A building waits for its anchor tile, so a drawn type is always the measured one.
-  candidates = candidates.filter(({ footprint }) => {
-    const id = footprint.feature.properties.building_id
-    return !anchors.get(id) || anchored.has(id)
-  })
-  /** @type {Map<string, FootprintMetrics | undefined>} */
-  const metrics = new Map([...anchored].map(([id, parts]) => [id, anchoredMetrics(parts)]))
   candidates.sort((a, b) => a.distance - b.distance ||
     a.footprint.feature.properties.building_id.localeCompare(b.footprint.feature.properties.building_id))
 
@@ -148,7 +132,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
     const { feature, rings: [ring] } = footprint
     const properties = feature.properties
     const id = properties.building_id
-    const resolved = facadeTypeFor(properties, metrics.get(id))
+    const resolved = facadeTypeFor(properties, measured.get(id))
     const rule = /** @type {FacadeRule} */ (facadeTypeRule(eraId, resolved.type))
     if (!tints.has(id)) {
       const hex = appearanceFor(eraId, id, properties)?.colour?.value ?? ''

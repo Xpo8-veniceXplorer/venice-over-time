@@ -28,20 +28,27 @@ const years = { '1500': 1500, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 188
 
 function buildingTile(tile) {
   const { x, y, z } = tile
-  const layer = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)))).layers.buildings
+  // A standalone byte array, as MapLibre decodes, keeps fixed-width numbers aligned.
+  const bytes = Uint8Array.from(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)))
+  const layer = new VectorTile(new Pbf(bytes)).layers.buildings
   return Array.from({ length: layer.length }, (_, i) => ({ ...layer.feature(i).toGeoJSON(x, y, z), tile }))
 }
 
 function mapWith(features, bounds) {
   const listeners = new Map()
   return {
+    features,
     getZoom: () => 18,
     getBounds: () => bounds,
     getSource: () => ({}),
-    querySourceFeatures: () => features,
+    querySourceFeatures() { return this.features },
     on: (type, listener) => listeners.set(type, listener),
     off: type => listeners.delete(type),
     triggerRepaint() {},
+    load(next) {
+      this.features = next
+      listeners.get('sourcedata')?.({ sourceId: 'buildings', isSourceLoaded: true })
+    },
   }
 }
 
@@ -172,6 +179,9 @@ test('listed, audited and bespoke walls keep their own treatment', () => {
     assert.equal(typeFacadeEligible('c1729', { ...plain.properties, [key]: 'x' }), false, key)
   }
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
+  // Tall ordinary walls qualify too. Only a missing or non-positive height excludes a wall.
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 32.48 }), true)
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 0 }), false)
   assert.equal(typeFacadeEligible('c1346', plain.properties), false)
   const audited = santaCroce1913Audit.ordinary.filter(row => 'title' in row).map(({ id }) => ({ edition: '1913', wallId: id }))
   assert.equal(audited.length, 4)
@@ -236,36 +246,45 @@ test('the inspector reports the drawn type at grade C with its typology sources'
   assert.equal(typeFacadeFor('1846', properties).value, inferFacadeType(properties))
 })
 
-test('only the anchor tile measures a building, so loading other tiles never changes its type', () => {
+test('a building is measured once from its anchor part and always draws', () => {
   const cases = [
-    // Anchored in 35010, where it is whole, and cut in 35009.
-    ['1846', 'osm-18047380-4235ff7623a260db', 23463, 1, 'footprint'],
-    // Anchored in 35009, where one of its parts is cut. Another part is whole in 35010.
-    ['today', 'osm-23827960-29248c1918f3cdab', 23464, 0, 'height'],
+    // Whole in 35010, where its anchor lies, and cut in 35009.
+    ['1846', 'osm-18047380-4235ff7623a260db', 35009, 35010, 23463, 1],
+    // The anchor part is whole in 35009. Another part lies in 35010.
+    ['today', 'osm-23827960-29248c1918f3cdab', 35009, 35010, 23464, 0],
+    // A visible edge in 35018. The anchor lies offscreen in 35019, and no tile has the anchor part uncut.
+    ['today', 'osm-19222710-9baaca4d3d59c621', 35018, 35019, 23464, -1],
   ]
-  for (const [eraId, id, y, anchor, basis] of cases) {
-    const left = buildingTile({ x: 35009, y, z: 16 })
-    const right = buildingTile({ x: 35010, y, z: 16 })
+  for (const [eraId, id, xa, xb, y, measuring] of cases) {
+    const tiles = [buildingTile({ x: xa, y, z: 16 }), buildingTile({ x: xb, y, z: 16 })]
     const edition = domesticFacadeEditions.indexOf(eraId)
-    const wall = [...left, ...right].find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
+    const wall = tiles.flat().find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
       p.base === 0 && p.first <= edition && p.last >= edition)
     assert.ok(wall, id)
     const { building_lon: lng, building_lat: lat } = wall.properties
     const bounds = new LngLatBounds([lng - 0.002, lat - 0.0015], [lng + 0.002, lat + 0.0015])
-    const drawnType = features => {
+    const fallback = { type: inferFacadeType(wall.properties), basis: 'height' }
+    const drawn = scene => scene.children.find(child => child.geometry.userData.typeFacades)?.geometry.userData.typeFacades.types.get(id)
+    const loads = [tiles[0], tiles[1], [...tiles[0], ...tiles[1]], [...tiles[1], ...tiles[0]]].map(features => {
       const scene = new Scene()
       const dispose = attachOrdinaryFacades(mapWith(features, bounds), scene, eraId, origin, scale, appearanceFor, typeFacades)
-      const mesh = scene.children.find(child => child.geometry.userData.typeFacades)
-      const type = mesh?.geometry.userData.typeFacades.types.get(id)
+      const type = drawn(scene)
       dispose()
       return type
-    }
-    const [alone, other, both, reversed] = [[left, right][anchor], [right, left][anchor], [...left, ...right], [...right, ...left]]
-      .map(drawnType)
-    assert.equal(alone?.basis, basis, id)
-    assert.deepEqual(both, alone, id)
-    assert.deepEqual(reversed, alone, id)
-    // Without its anchor tile the building waits rather than drawing a provisional type.
-    assert.equal(other, undefined, id)
+    })
+    // Every load draws the building, measured or with its height-based type.
+    const measured = measuring < 0 ? fallback : loads[measuring]
+    assert.equal(measured.basis, measuring < 0 ? 'height' : 'footprint', id)
+    assert.deepEqual(loads[2], measured, id)
+    assert.deepEqual(loads[3], measured, id)
+    for (const [index, type] of loads.slice(0, 2).entries()) assert.deepEqual(type, index === measuring ? measured : fallback, id)
+    if (measuring < 0) continue
+    // Once measured, unloading the measuring tile keeps the type.
+    const map = mapWith([...tiles[0], ...tiles[1]], bounds)
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades)
+    map.load(tiles[1 - measuring])
+    assert.deepEqual(drawn(scene), measured, id)
+    dispose()
   }
 })
