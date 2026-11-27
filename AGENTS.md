@@ -2,12 +2,12 @@
 
 ## Parallel agents
 
-When working through a plan or backlog, such as [the citywide plan](docs/citywide-3d-delivery-plan.md), run one agent for each independent backlog item whose files no other agent is editing. Measure progress by accepted area–editions (out of 86) and merged PRs, not by how many agents are running.
+When working through a plan or backlog, such as [the citywide plan](docs/citywide-3d-delivery-plan.md), run one agent for each independent backlog item whose files no other agent is editing. Measure progress by accepted area–editions (out of 86) and merged PRs, not by how many agents are running. An area–edition counts as accepted once `data/city-reviews.json` records `passed` for its research, artist, editor and independent stages, and for archaeology from 421 to c. 840. Agents send their review decisions and evidence records to the coordinator, who records them.
 
 - When a subagent finishes, start the next backlog item in the same step.
-- No two agents edit the same file. Give each agent its own files or its own worktree. Only the coordinating thread edits shared registries such as `data/tracing-publication.json` and `data/city-reviews.json` and merges changes to them. One agent per wave, named by the coordinator, re-bakes `public/city/tiles` and `public/roofscape`.
-- Build the ordinary city with citywide pipelines graded honestly, then refine where a dated source exists. Model an individual frontage only where a dated depiction shows it. Record holds, exclusions and evidence limits as rows in the relevant data or inventory file inside a larger PR, not as a PR of their own. Batch reader text by area–edition.
-- Keep about 10 PRs open at most. Merge before opening more.
+- No two agents edit the same file. Give each agent its own files or its own worktree. Only the coordinating thread edits shared registries such as `data/tracing-publication.json` and `data/city-reviews.json` and merges changes to them. One agent per wave, named by the coordinator, re-bakes `public/city/tiles` and `public/roofscape`. A PR that changes an input to the bake merges together with its re-baked surfaces, tiles and roofs, or waits for that wave's re-bake.
+- Build the ordinary city with citywide pipelines graded honestly, then refine where a dated source exists. Model an individual ordinary frontage only where a dated depiction shows it. Detailed sites follow the plan's evidence rules. Record holds, exclusions and evidence limits as rows in the relevant data or inventory file inside a larger PR, not as a PR of their own. Batch reader text by area–edition.
+- Keep about 10 PRs open at most. Merge before opening more. The coordinator can open an extra slot for a PR that unblocks others.
 - Split verification and review work by district and hand it to agents too, instead of running it in the coordinating thread.
 - Put the accepted area–edition count, the open PR count and the running agent count in every progress update.
 - Grade D may appear in a detailed site only for the height and roof of a feature dated before 900. Every other detailed-site attribute is A, B or C with its reasoning recorded.
