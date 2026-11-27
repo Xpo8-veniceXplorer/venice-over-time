@@ -310,6 +310,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="${donatoId}">${locale === 'it' ? 'Scheda dell’abside e del pavimento' : 'Apse and pavement record'}</button>` : ''
   const note = `<h3>${h(observation.title[locale])}</h3><p>${h(observation.text[locale])}</p>
     ${storyCitation(observation.url, observation.source)}
+    ${(observation.citations ?? []).map(source => storyCitation(source.url, source.title[locale])).join('')}
     ${apostoli1200 ? storyCitation(releasePath('/reviews/paolino-c1346.json'), locale === 'it' ? 'Registro della pianta di fra Paolino' : 'Fra Paolino plan register') : ''}
     ${era.id === 'c840' && place.id === 'early-ammiana' ?
       storyCitation(pact.sources['pactum-lotharii-840'].url, locale === 'it' ? 'Patto di Lotario (840)' : 'Pact of Lothair (840)') : ''}

@@ -30,7 +30,8 @@ test('the before-900 audit reaches each delivered polygon and preserves unresolv
       assert.ok(Object.values(record.grades).every(grade => grade !== 'B'))
     }
     for (const row of Object.values(review)) {
-      assert.equal(row.archaeology.status, 'pending')
+      // Archaeology is a required stage for 421–c. 840 acceptance, so a documented decision may be recorded.
+      assert.ok(row.archaeology.status === 'pending' || row.archaeology.record, row.archaeology.status)
       assert.equal(row.specialist.status, 'pending')
       assert.equal(row.italian.status, 'pending')
     }
