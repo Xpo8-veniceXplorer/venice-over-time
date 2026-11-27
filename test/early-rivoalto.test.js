@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
+import { createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import pact from '../data/early-pact.json' with { type: 'json' }
 import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
 import { earlyInventory } from '../scripts/early-coverage.mjs'
@@ -126,7 +126,7 @@ test('Rivoalto structures dated by tree rings or radiocarbon carry date A and ci
     'malibran-reclamation': ['c700', 'meadows-2012-ca-foscari', /bark edge/],
     'ex-cinema-reclamation': ['c700', 'meadows-2012-ca-foscari', /US1282/],
     'san-lorenzo-reclamation': ['c700', 'meadows-2018-supplement', /stake driven into a canal bank/],
-    'san-lorenzo-early-church': ['c840', 'meadows-2018-supplement', /three structural timbers/],
+    'san-lorenzo-early-church': ['c840', 'meadows-2018-supplement', /three structural timbers.*combines two of the timbers/],
   }
   for (const [id, [era, sourceId, evidence]] of Object.entries(dated)) {
     const { properties, sources } = earlySiteRecord(id, era)
@@ -175,7 +175,7 @@ test('c. 700 shows the canal being filled under the later basilica, dated by fin
     for (const key of properties.sourceIds) assert.ok(card.includes(sources[key].url), key)
     const c700 = earlyEditions(locale).find(era => era.id === 'c700')
     const notes = earlyEditionNotes(c700, locale)
-    assert.match(notes, locale === 'en' ? /canal being filled/ : /interramento di un canale/)
+    assert.match(notes, locale === 'en' ? /interpret as the filling of a canal/ : /interpretano come interramento di un canale/)
     assert.ok(notes.includes('https://doi.org/10.15184/aqy.2017.164'))
   }
 })
@@ -192,13 +192,24 @@ test('c. 700 reclamations stay reclaimed in c. 840 unless a source records their
       continue
     }
     const point = centroid(geometry.coordinates)
-    const site = sites.find(feature => covers(feature.geometry, point))
+    const site = sites.find(feature => feature.properties.kind !== 'water' && covers(feature.geometry, point))
     const ground = terrain.find(feature => covers(feature.geometry, point))
     assert.ok(site || ground?.properties.classification === 'land', id)
+    const carried = id.replace('-reclamation', '-reclaimed-ground')
+    assert.deepEqual(sites.find(feature => feature.properties.id === carried)?.geometry, geometry, carried)
+  }
+  const fill = (id, water) => {
+    const style = earlyStyle('c840', { water })
+    const { properties } = style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
+    const paint = style.layers.find(layer => layer.id === 'early-site').paint['fill-color']
+    return createExpression(paint).value.evaluate({ zoom: 17 }, { type: 3, properties })
   }
   for (const site of ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo']) {
     const id = site + '-reclaimed-ground'
     for (const era of earlyEditionIds) assert.equal(Boolean(earlySiteRecord(id, era)), era === 'c840', id + ' ' + era)
+    assert.equal(fill(id, 'low'), fill(id, 'working'), id)
+    assert.notEqual(fill(id, 'high'), fill(id, 'working'), id)
+    assert.match(String(fill(id, 'high')), /^rgba\(.*, 0\.16\)$/, id)
     const { properties, sources } = earlySiteRecord(id, 'c840')
     assert.equal(properties.kind, 'land', id)
     assert.deepEqual(properties.grades, {
