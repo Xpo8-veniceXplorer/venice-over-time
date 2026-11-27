@@ -159,10 +159,21 @@ function dieciSaviEvidence() {
   }
 }
 
+const arsenaleDial = {
+  title: bi('West tower · campo-facing clock dial', 'Torre occidentale · quadrante verso il campo'),
+  grade: 'B',
+  note: bi(
+    'Ponti (c. 1860–70), Naya (by 1882) and the Library of Congress photochrom (c. 1890–1900) show a pale, round dial below the gallery on the campo face of the west water-gate tower. The atlas carries this visible form into c. 1886. The modeled dimensions and placement are schematic. The hands, mechanism and installation date remain unresolved.',
+    'Ponti (1860–70 circa), Naya (entro il 1882) e la fotocromia della Library of Congress (1890–1900 circa) mostrano un quadrante chiaro e circolare sotto il ballatoio, sul fronte verso il campo della torre occidentale della porta d’acqua. L’atlante ripropone questa forma visibile per il 1886 circa. Le dimensioni e la collocazione nel modello sono schematiche. Restano da verificare le lancette, il meccanismo e la data di installazione.',
+  ),
+  sourceIds: ['arsenale-ponti', 'arsenale-naya', 'arsenale-photochrom'],
+}
+
 /**
  * @param {string} eraId
  * @param {string} id
- * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>> & { ordinaryReview?: boolean }) | undefined}
+ * @returns {(ReturnType<typeof entry> & Partial<Pick<ReturnType<typeof dieciSaviEvidence>, 'roofFitting'>> &
+ *   { ordinaryReview?: boolean, arsenaleDial?: typeof arsenaleDial }) | undefined}
  */
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
@@ -323,6 +334,9 @@ export function featureEvidence(eraId, id) {
       ...Object.values(record.attributes).flatMap(({ sourceIds }) => sourceIds),
       ...(landmarkResearch[id] ?? []),
     ])]
+    if (id === 'arsenale' && eraId === 'c1886') {
+      return { ...record, arsenaleDial, sourceIds: [...new Set([...record.sourceIds, ...arsenaleDial.sourceIds])] }
+    }
     return record
   }
   if (revision) {
