@@ -17,6 +17,7 @@ import { appearanceFor as periodAppearance, periodMaterials } from '../src/perio
 import { featureCard, traceCard } from '../src/review-reader.js'
 import { dolfin1913 } from '../src/rialto-right-bank-1913.js'
 import { rialtoTodayFrontage } from '../src/rialto-today-frontage.js'
+import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -893,6 +894,91 @@ function featureFor(features, id, edition, tier = 'wall') {
   assert.ok(feature, id)
   return feature
 }
+
+test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall', () => {
+  const { id, wallId, edge, wallHeight } = campo1501Frontage
+  const tile = { x: 35012, y: 23461, z: 16 }
+  const features = buildingTile(tile)
+  const [start, end] = edge.map(point => MercatorCoordinate.fromLngLat(point))
+  const [a, b] = [start, end].map(({ x, y }) => new Vector3((x - origin.x) / scale, (origin.y - y) / scale, 0))
+  const tangent = b.clone().sub(a)
+  const outward = new Vector3(tangent.y, -tangent.x, 0).normalize()
+  const target = featureFor(features, wallId, 7)
+  const rear = features.find(feature => feature.properties.building_id === wallId &&
+    feature.properties.first === 7 && feature.properties.tier === 'wall' && feature !== target)
+  const survey = featureFor(features, 'ctrn-2843144-0b682140ef1d16bc', 7)
+  const next = featureFor(features, 'osm-20223010-6cee6aed19801351', 7)
+  const historical = featureFor(features, wallId, 6)
+  assert.equal(target.properties.height, wallHeight)
+  assert.equal(historical.properties.appearance_grade, 'D')
+  assert.ok(rear)
+  assert.ok(target.geometry.coordinates[0].slice(1).some((point, i) =>
+    JSON.stringify([point, target.geometry.coordinates[0][i]]) === JSON.stringify(edge)))
+
+  const scene = new Scene()
+  const map = mapWith([next, survey, rear, historical, target], 18)
+  map.bounds = new LngLatBounds([12.3274, 45.4402], [12.3282, 45.4408])
+  const dispose = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  const [mesh] = scene.children.filter(mesh => mesh.userData.facadeId === id)
+  assert.ok(mesh)
+  assert.equal(mesh.material.opacity, 1)
+
+  function colour(u, z, side = 1) {
+    const point = a.clone().addScaledVector(tangent, u).addScaledVector(outward, side)
+    point.z = z
+    const [hit] = new Raycaster(point, outward.clone().multiplyScalar(-side), 0, 1)
+      .intersectObject(mesh)
+    return hit && new Color().fromBufferAttribute(mesh.geometry.attributes.color, hit.face.a).getHexString()
+  }
+
+  assert.equal(colour(.50, 5), 'cfb377')
+  assert.equal(colour(.33, 5), '303632')
+  assert.equal(colour(.76, 5), '303632')
+  assert.equal(colour(.44, 5), 'cfb377')
+  assert.equal(colour(.33, 3.8), 'ddd3bb')
+  assert.equal(colour(.39, 11.6), '303632')
+  assert.equal(colour(.85, 8), '303632')
+  for (const [u, z, side] of [[.50, 1, 1], [.5, 15, 1], [1.06, 8, 1], [-.06, 8, 1], [.5, 8, -1]]) {
+    assert.equal(colour(u, z, side), undefined)
+  }
+  dispose()
+  assert.equal(scene.children.length, 0)
+
+  map.features = [next, survey, rear, historical]
+  const detach = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
+  assert.ok(scene.children.every(mesh => mesh.userData.facadeId !== id))
+  detach()
+  map.features.push(target)
+  const historicalOnly = attachOrdinaryFacades(map, scene, '1997', origin, scale, periodAppearance)
+  assert.ok(scene.children.every(mesh => mesh.userData.facadeId !== id))
+  historicalOnly()
+
+  for (const [era, present, absent] of [['today', [target, rear, next, survey], historical], ['1997', [historical], target]]) {
+    const layer = cityStyle(era).layers.find(({ id }) => id === 'city-buildings')
+    const filter = createExpression(layer.filter)
+    assert.equal(filter.result, 'success')
+    for (const { properties } of present) assert.equal(filter.value.evaluate({ zoom: 18 }, { type: 3, properties }), true)
+    assert.equal(filter.value.evaluate({ zoom: 18 }, { type: 3, properties: absent.properties }), false)
+  }
+
+  for (const [locale, depicted, inferred, date] of [
+    ['en', 'B · Depicted', 'C · Inferred', '21 September 2006'],
+    ['it', 'B · Raffigurato', 'C · Inferito', '21 settembre 2006'],
+  ]) {
+    const section = /<details data-santa-croce-campo-1501 open>[\s\S]*?<\/details>/
+    const picked = { ...target.properties, facade_id: id }
+    const html = featureCard('today', 'ordinary-building', locale, picked).match(section)?.[0]
+    assert.ok(html)
+    for (const text of [depicted, inferred, date, '331813870/history/2', '762194307/history/5', 'CC BY-SA 4.0']) {
+      assert.ok(html.includes(text), text)
+    }
+    for (const properties of [target.properties, rear.properties, { ...picked, tier: 'roof' },
+      { ...next.properties, facade_id: id }]) {
+      assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
+    }
+    assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...historical.properties, facade_id: id }), section)
+  }
+})
 
 test('both shipped Fregnan polygons retain the city paint and only the courtyard edge receives concrete backing', () => {
   const tiles = [{ x: 17505, y: 11732, z: 15 }, { x: 35010, y: 23464, z: 16 }]

@@ -10,6 +10,7 @@ import { fregnanCourtyard, fregnanWallSwatch, giudeccaFacadeWall } from './giude
 import { mendicantiFrontage, mendicantiFrontageMesh } from './mendicanti-1913-frontage.js'
 import { isRialtoTodayWall, rialtoTodayFrontage, rialtoTodayMesh } from './rialto-today-frontage.js'
 import { santElenaFrontage, santElenaFrontageMesh } from './sant-elena-frontage.js'
+import { campo1501Frontage, campo1501Mesh } from './santa-croce-campo-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 
 const { MercatorCoordinate } = maplibregl
@@ -51,6 +52,7 @@ const [fregnanCourtyardStart, fregnanCourtyardEnd] = fregnanCourtyard.edge.map(g
 const [fraternaStart, fraternaEnd] = fraternaFrontage.edge.map(gridPoint)
 const [mendicantiStart, mendicantiEnd] = mendicantiFrontage.edge.map(gridPoint)
 const [santElenaStart, santElenaEnd] = santElenaFrontage.edge.map(gridPoint)
+const [campo1501Start, campo1501End] = campo1501Frontage.edge.map(gridPoint)
 
 const canalHouseStart = gridPoint(cannaregioHouse.start)
 const canalHouseEnd = gridPoint(cannaregioHouse.end)
@@ -600,8 +602,11 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   /** @type {ReturnType<typeof rialtoTodayMesh> | undefined} */
   let rialtoToday
 
+  /** @type {ReturnType<typeof campo1501Mesh> | undefined} */
+  let campo1501
+
   function clear() {
-    for (const frontage of [orbi, castello5136?.relief, castello5136?.pickBand, fraterna, mendicanti, santElena, rialtoToday]) {
+    for (const frontage of [orbi, castello5136?.relief, castello5136?.pickBand, fraterna, mendicanti, santElena, rialtoToday, campo1501]) {
       if (!frontage) continue
       scene.remove(frontage)
       frontage.geometry.dispose()
@@ -613,6 +618,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     mendicanti = undefined
     santElena = undefined
     rialtoToday = undefined
+    campo1501 = undefined
     for (const batch of batches) {
       if (!batch.mesh) continue
       scene.remove(batch.mesh)
@@ -700,6 +706,16 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
         scene.add(santElena)
       }
     }
+    if (eraId === campo1501Frontage.edition) {
+      const { tileKey, wallId, wallHeight } = campo1501Frontage
+      if (tiles.get(tileKey)?.some(({ feature, rings: [ring] }) =>
+        feature.properties.building_id === wallId && feature.properties.height === wallHeight &&
+        ring.slice(1).some((point, index) => sameGridPoint(ring[index], campo1501End) &&
+          sameGridPoint(point, campo1501Start)))) {
+        campo1501 = campo1501Mesh(origin, scale, fade.value)
+        scene.add(campo1501)
+      }
+    }
     if (eraId === rialtoTodayFrontage.edition) {
       const { start, end, tileKey } = rialtoTodayFrontage
       if (end[0] >= viewport.minX && start[0] <= viewport.maxX && start[1] >= viewport.minY && end[1] <= viewport.maxY &&
@@ -726,6 +742,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     if (castello5136) castello5136.relief.material.opacity = fade.value
     if (santElena) santElena.material.opacity = fade.value
     if (rialtoToday) rialtoToday.material.opacity = fade.value
+    if (campo1501) campo1501.material.opacity = fade.value
     if (!wasClose && fade.value) update()
     if (wasClose && !fade.value) {
       signature = ''
