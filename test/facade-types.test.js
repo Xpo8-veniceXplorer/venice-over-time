@@ -164,6 +164,9 @@ test('listed, audited and bespoke walls keep their own treatment', () => {
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 31.9 }), true)
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38 }), false)
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type: 'institutional' }), true)
+  for (const facade_type of ['church', '']) {
+    assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type }), false, facade_type)
+  }
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 0 }), false)
   assert.equal(typeFacadeEligible('c1346', plain.properties), false)
   const audited = santaCroce1913Audit.ordinary.filter(row => 'title' in row).map(({ id }) => ({ edition: '1913', wallId: id }))

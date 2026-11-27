@@ -30,8 +30,8 @@ export const facadeTypeEditions = /** @type {Record<string, number>} */ (data.ed
 export const facadeTypeSources = data.sources
 const rules = /** @type {Record<string, Record<FacadeType, FacadeRule>>} */ (/** @type {unknown} */ (data.rules))
 const ordinarySources = ['atlas-modern-massing', 'arpav-ctrn-edifici']
-// Ordinary walls above 32 m are churches and bell towers held at the 38 m massing cap, not houses.
-// They draw a generated façade only once the city tiles assign a type.
+// A conservative cutoff: above 32 m the shipped ordinary walls are mostly churches and bell towers at
+// the 38 m massing cap. A few taller surveyed buildings in Today wait with them until the tiles assign a type.
 const houseHeightLimit = 32
 
 // Cards that cover only a roof or chimney leave the wall below its generated façade.
@@ -94,7 +94,7 @@ export function typeFacadeEligible(eraId, properties) {
   const { building_id: id, tier, base, height, first, last, height_source: source } = properties
   return edition >= 0 && tier === 'wall' && base === 0 && typeof id === 'string' &&
     typeof height === 'number' && Number.isFinite(height) && height > 0 &&
-    (height <= houseHeightLimit || typeof properties.facade_type === 'string') &&
+    (height <= houseHeightLimit || facadeTypeIds.includes(/** @type {FacadeType} */ (properties.facade_type))) &&
     Number.isInteger(first) && Number.isInteger(last) && Number(first) <= edition && edition <= Number(last) &&
     ordinarySources.includes(String(source)) && !Object.hasOwn(properties, 'landmark_anchor') &&
     !Object.hasOwn(properties, 'ordinary_review') && !isRialtoNonHouse(id) && !bespokeFrontages.has(eraId + '/' + id) &&
