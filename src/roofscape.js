@@ -98,9 +98,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const roof = appearanceFor(eraId).roof.value
   const fallback = new Color(periodMaterials[roof].baseColor)
   const tones = roofTones(eraId).map(tone => new Color(tone))
-  const ridgeColors = batches.some(([first, last, , , lines, id]) =>
-    first <= edition && edition <= last && lines.length && typeof id === 'string' && giudeccaRoofColour(eraId, id),
-  ) ? [] : undefined
+  const ridgeColors = []
   for (const [first, last, bin, vertices, lines, key, extraReferences] of batches) {
     if (edition < first || edition > last) continue
     // The extrusion tiles carry the same tone bin, so a roof keeps its tone as the mesh appears.
@@ -146,9 +144,9 @@ export function roofscapeBuffers(batches, edition, quantization) {
       faceColours.push(faceColor === fallback ? tone : faceColor)
     }
     for (const coordinate of lines) ridges.push(coordinate / quantization)
-    if (ridgeColors) {
-      for (let i = 0; i < lines.length; i += 3) ridgeColors.push(color.r, color.g, color.b)
-    }
+    // Ridges take the same evidence colour or tone bin as their roof faces.
+    const ridge = colour ? color : tone
+    for (let i = 0; i < lines.length; i += 3) ridgeColors.push(ridge.r, ridge.g, ridge.b)
   }
   const heights = positions.filter((_, i) => i % 3 === 2)
   const { roofs, find } = roofComponents(keys, heights)
@@ -160,8 +158,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
     colors.push(color.r, color.g, color.b)
     rise.push(high - low > 0.2 ? (heights[i] - low) / (high - low) : 1)
   }
-  return { positions, colors, rise, ridges, ...(ordinaryReviews.length && { ordinaryReviews }),
-    ...(ridgeColors && { ridgeColors }) }
+  return { positions, colors, rise, ridges, ridgeColors, ...(ordinaryReviews.length && { ordinaryReviews }) }
 }
 
 // Illustrative weathering: tile mottling in two sizes that fades before it can
@@ -214,7 +211,7 @@ function shadeRoofs(material, key) {
   return material
 }
 
-function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
+function chunkGroup(buffers, material, lineMaterial) {
   const group = new Group()
   if (buffers.positions.length) {
     const surface = new BufferGeometry()
@@ -229,8 +226,8 @@ function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
   if (buffers.ridges.length) {
     const ridge = new BufferGeometry()
     ridge.setAttribute('position', new Float32BufferAttribute(buffers.ridges, 3))
-    if (buffers.ridgeColors) ridge.setAttribute('color', new Float32BufferAttribute(buffers.ridgeColors, 3))
-    group.add(new LineSegments(ridge, buffers.ridgeColors ? colouredLineMaterial : lineMaterial))
+    ridge.setAttribute('color', new Float32BufferAttribute(buffers.ridgeColors, 3))
+    group.add(new LineSegments(ridge, lineMaterial))
   }
   return group
 }
@@ -251,9 +248,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 0.92 })
   if (engrave) engrave(material)
   else shadeRoofs(material, 'ordinary-roofs')
-  const roofFinish = periodMaterials[appearanceFor(eraId).roof.value]
-  const ridgeMaterial = new LineBasicMaterial({ color: roofFinish.baseColor, opacity: 0.45, transparent: true })
-  let colouredRidgeMaterial
+  const ridgeMaterial = new LineBasicMaterial({ vertexColors: true, opacity: 0.45, transparent: true })
   /** @type {Map<string, Group>} */
   const mounted = new Map()
   let sequence = 0
@@ -330,8 +325,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       const roofBatches = eraId === '1913' && !engrave && id === '0_0'
         ? liftCamerlenghiRoof(data, index.quantization) : data
       const buffers = roofscapeBuffers(roofBatches, edition, index.quantization)
-      if (buffers.ridgeColors) colouredRidgeMaterial ??= new LineBasicMaterial({ vertexColors: true, opacity: 0.45, transparent: true })
-      const group = chunkGroup(buffers, material, ridgeMaterial, colouredRidgeMaterial)
+      const group = chunkGroup(buffers, material, ridgeMaterial)
       group.scale.setScalar(ratio)
       group.position.set(x * ratio + dx, y * ratio + dy, 0)
       mounted.set(id, group)
@@ -367,6 +361,5 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
     for (const [id, group] of mounted) detachChunk(id, group)
     material.dispose()
     ridgeMaterial.dispose()
-    colouredRidgeMaterial?.dispose()
   }
 }

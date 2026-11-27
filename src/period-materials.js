@@ -47,6 +47,8 @@ export const periodAppearanceSources = {
  *   surface?: AppearanceField<MaterialId>,
  *   tread?: AppearanceField<MaterialId>,
  *   treadColour?: AppearanceField<string>,
+ *   trimColour?: AppearanceField<string>,
+ *   roofColour?: AppearanceField<string>,
  * }} Appearance */
 /** @typedef {{eraIds: string[]} & Partial<Appearance>} AppearanceOverride */
 
@@ -221,6 +223,13 @@ export function appearanceFor(eraId, buildingId, properties) {
     ...(observed?.surface && { surface: observed.surface }),
     ...(observed?.tread && { tread: observed.tread }),
     ...(observed?.treadColour && { treadColour: observed.treadColour }),
+    // The palette tones the façades and roofs draw for this building, when its attributes are known.
+    ...(palette && properties && !observed?.trim && { trimColour: {
+      value: trimTone(eraId, buildingId).colour, grade: 'C', sourceIds: paletteSources('trim'),
+    } }),
+    ...(palette && typeof properties?.tone === 'number' && !observed?.roof && { roofColour: {
+      value: roofTone(eraId, properties.tone).colour, grade: 'C', sourceIds: paletteSources('roof'), note: paletteNote(eraId, 'roof'),
+    } }),
   }
 }
 

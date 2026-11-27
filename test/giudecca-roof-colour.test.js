@@ -5,13 +5,11 @@ import { Color } from 'three'
 import data from '../data/giudecca-roof-colour.json' with { type: 'json' }
 import { cityStyle } from '../src/city-style.js'
 import { featureCard } from '../src/review-reader.js'
-import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
 import { roofTone, wallToneExpression } from '../src/city-tones.js'
 
 globalThis.location ??= new URL('https://example.com')
 
-const fallback = periodMaterials[appearanceFor('1997').roof.value].baseColor
 const extrusionColour = latest['paint_fill-extrusion']['fill-extrusion-color']
 const [paintedId] = data.paintedIds
 const held = 'osm-1388412270-311173ca3e88306d'
@@ -54,8 +52,9 @@ test('close roof and ridge buffers preserve geometry and the legacy and historic
   assert.deepEqual(candidate.positions, prior.positions)
   assert.deepEqual(candidate.ridges, prior.ridges)
   assert.deepEqual(candidate.colors, [...original, ...original, ...original, ...family, ...family, ...family])
-  const legacyRidge = new Color(fallback).toArray()
-  assert.deepEqual(candidate.ridgeColors, [...legacyRidge, ...legacyRidge, ...family, ...family])
+  // Ridges follow their roof faces: the tone bin, or the family colour where it applies.
+  assert.deepEqual(prior.ridgeColors, [...original, ...original, ...original, ...original])
+  assert.deepEqual(candidate.ridgeColors, [...original, ...original, ...family, ...family])
   for (const edition of [0, 5, 7]) assert.deepEqual(roofscapeBuffers(batches, edition, 16), roofscapeBuffers(base, edition, 16))
 })
 

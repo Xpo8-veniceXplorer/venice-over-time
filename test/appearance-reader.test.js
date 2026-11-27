@@ -28,7 +28,7 @@ test('ordinary building picks show localised materials, a swatch, façade and in
     assert.ok(markup)
     assert.equal((card.split('<details data-appearance-evidence>')[0].match(/<dt>/g) ?? []).length, 6)
     assert.equal((markup.match(/<dt>/g) ?? []).length, 5)
-    for (const [index, field] of Object.keys(appearance).entries()) {
+    for (const [index, field] of ['wall', 'trim', 'roof', 'colour', 'facade'].entries()) {
       const fieldRow = row(markup, labels[index])
       assert.ok(fieldRow?.includes(descriptions[index]), labels[index])
       assert.match(fieldRow, /C · (Inferred|Inferito)/)

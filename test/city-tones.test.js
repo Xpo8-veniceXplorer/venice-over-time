@@ -95,6 +95,10 @@ test('the reader and the façades take the same tone as the extrusion', () => {
       assert.equal(appearance.trim.value, trimTone(eraId, id).material)
       assert.equal(appearance.roof.grade, 'C')
       assert.ok(appearance.colour.sourceIds.includes('period-palette-samples'))
+      assert.equal(appearance.trimColour?.value, trimTone(eraId, id).colour)
+      assert.equal(appearance.roofColour, undefined)
+      // A roof feature carries its baked tone bin, as the extrusion and the close-up mesh use it.
+      assert.equal(appearanceFor(eraId, id, { building_id: id, tone: 4 }).roofColour?.value, roofTone(eraId, 4).colour)
     }
     assert.equal(appearanceFor(eraId).colour.value, wallTone(eraId).colour)
   }
