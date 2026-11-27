@@ -12,7 +12,7 @@ This note explains [medieval-edges.json](../data/period-city/medieval-edges.json
 
 The online chapters carry no page numbers, so the data cites the chapter and the note numbers they give. Licensing or redrawing the plates stays open as a human item.
 
-**Subtract dated zones from today’s land.** Each area starts from its OSM district boundary minus the wide water of the bundled OpenFreeMap extract. A 10 m opening keeps rii narrower than about 20 m inside, so the result is an envelope of built ground, not a canal network. Fifty dated zones are then painted in file order for each edition, and the last active zone wins. Each zone has a state per edition:
+**Subtract dated zones from today’s land.** Each area starts from its OSM district boundary minus the wide water of the bundled OpenFreeMap extract. A 10 m opening keeps rii narrower than about 20 m inside, so the result is an envelope of built ground, not a canal network. Fifty-one dated zones are then painted in file order for each edition, and the last active zone wins. Each zone has a state per edition:
 
 - **built**: houses, yards, campi and gardens between houses
 - **reclaimed**: filled in the preceding few decades, lots laid out, houses sparse
@@ -61,7 +61,7 @@ Areas are in hectares of the modern land of each production area, including its 
 
 | Area | Edition | Built ground (ha) | Modern land (ha) | Share | Reclaimed (ha) | Marsh or open (ha) | Water (ha) | Uncertainty | Grades |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| Cannaregio | c. 1200 | 65.3 | 131.9 | 50% | 0 | 53.6 | 12.9 | ±200 m | C D C |
+| Cannaregio | c. 1200 | 65.7 | 131.9 | 50% | 0 | 53.2 | 12.9 | ±200 m | C D C |
 | Cannaregio | c. 1346 | 83.1 | 131.9 | 63% | 16.9 | 35.8 | 12.9 | ±150 m | C D B |
 | Castello | c. 1200 | 62.8 | 164.0 | 38% | 0 | 44.8 | 56.3 | ±200 m | C D C |
 | Castello | c. 1346 | 102.6 | 164.0 | 63% | 33.0 | 4.6 | 56.7 | ±150 m | C D B |
@@ -76,7 +76,7 @@ Areas are in hectares of the modern land of each production area, including its 
 | Giudecca | c. 1200 | 3.9 | 80.4 | 5% | 0 | 56.2 | 20.3 | ±200 m | C D C |
 | Giudecca | c. 1346 | 28.7 | 80.4 | 36% | 15.1 | 31.2 | 20.3 | ±150 m | C D B |
 
-- **Cannaregio.** In c. 1200, built ground is the Grand Canal belt up to the Rio della Misericordia and the Rio di Santa Caterina. Dorigo reads Paolino’s north front as the city breaking into marsh, and the long Gothic lots as the fruit of that reclamation. By c. 1346 the San Marziale and San Marcuola fills of the 1330s, the Santa Caterina front (from 1254) and the Canaleclo banks, which Paolino shows lined with houses, are added. So is the Santa Lucia ground of the city bake’s 1500 edition, marsh in c. 1200 and newly reclaimed in c. 1346, because no record places settled ground there before the fourteenth century.
+- **Cannaregio.** In c. 1200, built ground is the Grand Canal belt up to the Rio della Misericordia and the Rio di Santa Caterina. Dorigo reads Paolino’s north front as the city breaking into marsh, and the long Gothic lots as the fruit of that reclamation. By c. 1346 the San Marziale and San Marcuola fills of the 1330s, the Santa Caterina front (from 1254) and the Canaleclo banks, which Paolino shows lined with houses, are added. So is the Santa Lucia ground of the city bake’s 1500 edition, newly reclaimed in c. 1346. In c. 1200 only a 40 m pad at the church is dry ground. A church of Santa Lucia stood in the city from the second half of the twelfth century and a new one was consecrated in 1313. The marsh around it in c. 1200 is an inference from the parish’s fourteenth-century advance.
 - **Castello.** The north and east fronts are the most dated in the city: the Dominicans (1234), the Vergini (about 1224, extended in 1239), the hermits at San Pietro (1242), Sant’Anna (1297), San Domenico and Gualtieri’s hospital (1317–1324), and the Arsenale Nuovo (1325–1326).
 - **Dorsoduro.** San Gregorio was reclaimed by contract from 1200, its last marsh gone by about 1300. The Angelo Raffaele lake was drained in 1330–1334 and Santa Marta was built up from 1318. San Basilio was still marsh early in the fourteenth century.
 - **San Marco.** The whole envelope is built ground at both dates. Crouzet-Pavan says the fishponds and marsh of San Samuele, San Maurizio and San Salvador were drained by the end of the thirteenth century, but a public piscina at San Samuele was still there in 1335 (Grazie, reg. 6, c. 52). Dorigo records orchards and vineyards along the Canal at San Moisè in 1144. None of these is located, so they are open plots inside the edge. The builder should leave gaps there in c. 1200, and at San Samuele in c. 1346 too.
@@ -115,6 +115,7 @@ Dorigo gives measured plans for Ca’ Loredan (70 × 100 Roman feet), Ca’ Fars
 - **Where Giudecca Nuova begins.** The data puts the boundary between old and new ground 60 m east of Santa Croce della Giudecca, because the monastery was a landmark of the 1254 plan and received the first lot in 1329. The perpendicular drainage canal Crouzet-Pavan describes could instead be the Rio de la Croce, about 200 m further west.
 - **The size of the Badoer lake.** The packet polygon runs from the Frari to San Giacomo dell’Orio, but it covers Campo San Stin, documented on the lake margin from 1038. A 40 m disc there is kept as built ground. Crouzet-Pavan calls the marsh ‘vast’, which may mean it was wider than the packet’s 3.5 ha.
 - **The Ghetto Nuovo island** rests on one secondary account of consolidation from 1350.
+- **Santa Lucia in c. 1200.** The sanctuary history dates the first church to the second half of the twelfth century but does not place it. The pad assumes it stood where the 1313 church stood until 1861.
 - **North-east Castello in the lagoon packet** is land at working water in c. 1200 and marsh in c. 1346. Both are unbuilt here.
 - **Sant’Elena.** The city bake’s historic islet lies about 300 m south-west of the church site used by the woodcut controls. This file uses the church site.
 - **Sacca San Biagio.** The event list dates the first patch to 1863–1886 from the city plans. Italian Wikipedia dates the island to the 1930s–1950s. Both are after 1346, so the edges do not depend on it.

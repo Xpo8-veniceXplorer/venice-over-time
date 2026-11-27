@@ -243,7 +243,8 @@ test('built ground in c. 1200 is still built ground in c. 1346', () => {
   for (const area of data.areas) {
     const { c1200, c1346 } = data.edges[area]
     // Exact, from the generator before simplification. The 1 m² tolerance covers rounding zones to about 0.1 m.
-    assert.ok(c1346.lostSinceC1200M2 < 1, `${area} loses ${c1346.lostSinceC1200M2} m² of c. 1200 built ground by c. 1346`)
+    const lost = c1346.lostSinceC1200M2
+    assert.ok(typeof lost === 'number' && Number.isFinite(lost) && lost >= 0 && lost < 1, `${area} loses ${lost} m² of c. 1200 built ground by c. 1346`)
     for (const point of samples) {
       if (covers(c1200.geometry, point) && !covers(c1346.geometry, point)) {
         assert.ok(distanceToEdge(c1346.geometry, point) <= tolerance, `${area}: ${point} is lost between c. 1200 and c. 1346`)
