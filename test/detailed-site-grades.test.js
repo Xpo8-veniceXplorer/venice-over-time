@@ -39,13 +39,8 @@ const pending = [
     keys: keys(['c540'], altinumMonuments, ['date']),
   },
   {
-    owner: 'L2',
-    reason: 'Torcello church and baptistery footprints before 900.',
-    keys: keys(['c700', 'c840'], ['torcello-cathedral-first', 'torcello-baptistery-first'], ['footprint']),
-  },
-  {
-    owner: 'L2',
-    reason: 'The rest of Torcello’s grade D: the excavation markers before 900, the first baptistery’s appearance, and after 900 the baptistery’s height and roof and the roof coverings of the cathedral, campanile and Santa Fosca.',
+    owner: 'unassigned',
+    reason: 'The rest of Torcello’s grade D, outside L2’s brief: the excavation markers before 900, the first baptistery’s appearance, and after 900 the baptistery’s height and roof and the roof coverings of the cathedral, campanile and Santa Fosca.',
     keys: [
       ...keys(['421'], ['torcello-late-roman-occupation'], ['footprint', 'appearance']),
       ...keys(['c700'], ['torcello-port-bank-evidence', 'torcello-canal-housing-evidence'], ['footprint', 'date']),

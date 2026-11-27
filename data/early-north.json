@@ -342,6 +342,14 @@
         "en": "Press report of the excavators’ findings. Cited for the remains of the forum, its shops, the basilica and the theatre, and for stripping that began in the seventh century without a secure date.",
         "it": "Resoconto giornalistico dei risultati dello scavo. Citato per i resti del foro, delle botteghe, della basilica e del teatro e per la spoliazione iniziata nel VII secolo, non ancora datata con certezza."
       }
+    },
+    "torcello-port-2018": {
+      "title": "Ca’ Foscari, the 2018 Torcello excavation, reported by Phys.org (2 October 2018)",
+      "url": "https://phys.org/news/2018-10-eighth-century-skeleton-torcello.html",
+      "rights": {
+        "en": "University press release cited for warehouses active from AD 500 to 600 and built of reused Roman brick, which supports a sixth-century start rather than the late fifth century.",
+        "it": "Comunicato universitario citato per i magazzini attivi tra il 500 e il 600 d.C. e costruiti con laterizi romani di reimpiego, a sostegno di un impianto nel VI secolo e non alla fine del V."
+      }
     }
   },
   "features": [
@@ -1786,7 +1794,8 @@
           "calaon-2019",
           "calaon-2021",
           "torcello-warehouse-context",
-          "osm-torcello"
+          "osm-torcello",
+          "torcello-port-2018"
         ],
         "site": "torcello"
       }
@@ -2020,12 +2029,12 @@
           "it": "Torcello · Pavimento della prima chiesa episcopale"
         },
         "note": {
-          "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a schematic 31 × 17 m envelope. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi read the 639 inscription as a local foundation. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
-          "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro schematico di 31 × 17 m. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi lessero l’epigrafe del 639 come attestazione di una fondazione locale. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
+          "en": "Excavations identified a cocciopesto floor. Calaon places the early church and the first baptistery in the late seventh or early eighth century, so their presence around 700 is tentative. A smaller, rectangular basilica with three aisles has been proposed at the later cathedral site. The coloured area indicates the material within a 31 × 17 m envelope that follows this proposal: a rectangle inside the later cathedral, on its axis (C). The excavation plans (Leciejewicz, Tabaczyńska and Tabaczyński 1977; De Min 2000–2001) could not be consulted online, so the walls and exact extent remain unresolved. The building’s exact plan, elevation and roof are unresolved. Lazzarini and Pertusi read the 639 inscription as a local foundation. Cessi proposed reuse from Cittanova, and Gelichi questioned the stone’s origin and authenticity and proposed a later episcopal transfer. The later floor attributed to 864–867 follows both editions.",
+          "it": "Gli scavi hanno individuato un pavimento in cocciopesto. Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La loro presenza intorno al 700 resta quindi ipotetica. Nell’area della cattedrale successiva è stata ipotizzata una basilica più piccola, rettangolare e a tre navate. L’area colorata indica il materiale entro un ingombro di 31 × 17 m che segue questa ipotesi: un rettangolo interno alla cattedrale successiva e allineato al suo asse (C). Non è stato possibile consultare online le piante di scavo (Leciejewicz, Tabaczyńska e Tabaczyński 1977; De Min 2000–2001), perciò murature ed estensione esatta restano incerte. Pianta esatta, alzati e copertura restano incerti. Lazzarini e Pertusi lessero l’epigrafe del 639 come attestazione di una fondazione locale. Cessi propose un reimpiego da Cittanova e Gelichi mise in dubbio l’origine e l’autenticità della pietra e ipotizzò un trasferimento della sede vescovile più tardo. Il pavimento successivo, attribuito al periodo 864–867, è posteriore a entrambe le edizioni."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "C",
@@ -2123,12 +2132,12 @@
           "it": "Torcello · Sito del primo battistero"
         },
         "note": {
-          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The octagon marks their vicinity and represents one proposed exterior form. Exact early corners, dimensions and roof are unresolved.",
-          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. L’ottagono ne indica i dintorni e rappresenta una delle forme esterne proposte. Vertici, dimensioni e copertura della prima fase restano incerti."
+          "en": "Excavations date the first baptistery to the late seventh or early eighth century, so its presence around 700 is tentative. A few eastern remains survive in front of the church. The current reading gives the first baptistery an octagonal exterior, so the octagon is centred on and sized to the mapped remains (C). The excavation plans could not be consulted online, so the exact early corners, dimensions and roof are unresolved.",
+          "it": "Gli scavi datano il primo battistero tra la fine del VII e l’inizio dell’VIII secolo. La sua presenza intorno al 700 è quindi ipotetica. Davanti alla chiesa si conservano pochi resti sul lato orientale. Secondo la lettura corrente il primo battistero aveva un perimetro esterno ottagonale, perciò l’ottagono è centrato sui resti cartografati e commisurato a essi (C). Non è stato possibile consultare online le piante di scavo, perciò vertici, dimensioni e copertura della prima fase restano incerti."
         },
         "grades": {
           "position": "C",
-          "footprint": "D",
+          "footprint": "C",
           "height": "D",
           "roof": "D",
           "appearance": "D",
