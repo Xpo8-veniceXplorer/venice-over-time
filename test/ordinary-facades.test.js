@@ -1186,7 +1186,7 @@ test('the c. 1729 Castello doorway and sills are limited to the Salizada dei Gre
   ]
   for (const era of ['1500', 'c1729', '1846', '1913']) {
     const remove = attachOrdinaryFacades(map, scene, era, origin, scale, periodAppearance)
-    const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades.batch === 'block')
+    const block = scene.children.find(mesh => mesh.geometry.userData.domesticFacades?.batch === 'block')
     const detailed = block ? wallLayouts(block.geometry).filter(({ entrance }) => entrance === 1) : []
     if (era === 'c1729') {
       assert.equal(block.material.customProgramCacheKey(), 'c1729-block-facades')

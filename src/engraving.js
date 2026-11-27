@@ -5,6 +5,7 @@ import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { gradeColors } from './grade-colors.js'
 import { formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
+import { fraternaFrontage } from './fraterna-1913-frontage.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
 import { fregnanCourtyard, fregnanWallId } from './giudecca-domestic-facades.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
@@ -445,19 +446,20 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       const gradenigoWall = eraId === gradenigo1997.edition && features.find(feature =>
         feature.layer.id === 'city-buildings' && feature.properties.building_id === gradenigo1997.wallId)
       const hit = pick(point, canvas, part => part.userData.ordinaryReviews ||
-        part.userData.castello5136Wall || part.userData.mendicantiWall ||
+        part.userData.castello5136Wall || part.userData.fraternaWall || part.userData.mendicantiWall ||
         (dolfinWall && part.userData.dolfinFrontage) ||
         (benvenutiWall && part.userData.benvenutiFrontage) || (mostoWall && part.userData.mostoFrontage) ||
         (gradenigoWall && part.userData.gradenigoFrontage))
       const condulmerFace = pickCondulmerFace(point, canvas, features, hit)
       if (condulmerFace) return condulmerFace
       if (!hit) return
-      const { castello5136Wall, mendicantiWall } = hit.object.userData
-      const foreground = dolfinWall || benvenutiWall || mostoWall || gradenigoWall || castello5136Wall || mendicantiWall
+      const { castello5136Wall, fraternaWall, mendicantiWall } = hit.object.userData
+      const foreground = dolfinWall || benvenutiWall || mostoWall || gradenigoWall || castello5136Wall || fraternaWall || mendicantiWall
         ? features : features.slice(0, 1)
       if (foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
 
       if (castello5136Wall) return { ...castello5136Wall, facade_id: castello5136Frontage.id }
+      if (fraternaWall) return { ...fraternaWall, facade_id: fraternaFrontage.id }
       if (mendicantiWall) return { ...mendicantiWall, facade_id: mendicantiFrontage.id }
       if (dolfinWall && hit.object.userData.dolfinFrontage) return { ...dolfinWall.properties, dolfinFrontage: true }
       if (benvenutiWall && hit.object.userData.benvenutiFrontage) return { ...benvenutiWall.properties, benvenutiFrontage: true }
