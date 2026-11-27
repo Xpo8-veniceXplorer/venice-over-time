@@ -279,15 +279,9 @@ const textures = {
       const next = random(31)
       const community = noise(size, 4, 32, 4)
       const red = noise(size, 7, 33, 3)
-      const pans = noise(size, 10, 34, 2)
       const spartina = hex('#2c4424')
       const salicornia = hex('#9b6a42')
-      const pool = hex('#3f625f')
-      const rim = hex('#c3c49c')
       paintField(context, size, 2, (x, y) => {
-        const p = near ? pans(x, y) : 0
-        if (p > 0.76) return [pool, Math.min(0.85, (p - 0.76) * 9)]
-        if (p > 0.73) return [rim, (p - 0.73) * 4]
         const v = community(x, y)
         if (v < 0.45) return [spartina, Math.min(0.3, (0.45 - v) * 1.4)]
         const r = red(x, y)
@@ -299,7 +293,6 @@ const textures = {
       for (let i = 0; i < 14000; i++) {
         const x = next() * size
         const y = next() * size
-        if (near && pans(x, y) > 0.71) continue
         const r = near ? 0.45 + next() * 0.9 : 0.35 + next() * 0.45
         const tone = tones[Math.floor(next() * tones.length)]
         const alpha = 0.22 + next() * 0.38
