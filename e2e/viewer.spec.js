@@ -139,6 +139,23 @@ test('mobile search, place sheet, print locator, and Italian deep links', async 
   )
 })
 
+test('the tall woodcut locator stays visible and clickable below the full Places list', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 })
+  await page.goto('/?era=1500&view=print')
+  const places = page.locator('#places')
+  const list = places.locator('#place-list')
+  const locator = page.locator('.woodcut-locator')
+  await expect(places).toBeVisible()
+  await expect(list.locator('button').first()).toBeVisible()
+  await expect(locator).toHaveAttribute('open', '')
+  expect(await list.evaluate((el) => el.scrollHeight)).toBeGreaterThan(await list.evaluate((el) => el.clientHeight))
+  const placeBox = await places.boundingBox()
+  const locatorBox = await locator.boundingBox()
+  expect(locatorBox.y - (placeBox.y + placeBox.height)).toBeGreaterThanOrEqual(15)
+  await locator.locator('summary').click()
+  await expect(locator).not.toHaveAttribute('open', '')
+})
+
 test('historical request failure keeps the modern map and recovers on retry', async ({
   page,
 }) => {

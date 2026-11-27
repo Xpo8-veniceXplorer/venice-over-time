@@ -524,7 +524,7 @@ body:has(#reader:target) #app {
   left: 16px;
   width: var(--left);
   /* Clear the credits and keep the lower map clickable beside the list. */
-  max-height: min(calc(100% - 80px), max(16rem, 55%));
+  max-height: min(calc(100% - var(--places-bottom-clearance, 80px)), max(16rem, 55%));
   display: flex;
   flex-direction: column;
   overflow: hidden;

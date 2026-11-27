@@ -98,7 +98,13 @@
 }
 /* Tall screens leave room under the place list: the locator joins that column. */
 @media (min-width: 761px) and (min-height: 50em) {
-  .woodcut-locator { inset-block-end: 16px; inset-inline-start: 16px; width: var(--left); }
+  .pictorial .stage { --woodcut-locator-max-height: 208px; }
+  /* Leave 16px above Places, below the locator and between them. */
+  .pictorial #places { --places-bottom-clearance: calc(var(--woodcut-locator-max-height) + 48px); }
+  .woodcut-locator {
+    inset-block-end: 16px; inset-inline-start: 16px; width: var(--left);
+    max-height: var(--woodcut-locator-max-height); overflow: auto;
+  }
 }
 .woodcut-locator summary {
   display: flex; align-items: center; gap: 7px; padding: 10px 13px; list-style: none;
