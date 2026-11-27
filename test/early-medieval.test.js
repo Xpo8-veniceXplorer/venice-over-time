@@ -70,7 +70,8 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     assert.ok(types.includes(kind), id)
     assert.deepEqual(Object.keys(grades).sort(), attributes, id)
     assert.ok(Object.entries(grades).every(([attribute, grade]) =>
-      /^[A-D]$/.test(grade) || (attribute === 'roof' && height === 0 && grade === 'N')), id)
+      /^[A-D]$/.test(grade) || (grade === 'N' && (kind === 'locator' ? !['position', 'date'].includes(attribute)
+        : attribute === 'roof' && height === 0))), id)
     assert.equal(grades.date, unresolvedShapes.has(id) ? 'D' : 'C', id)
     if (unresolvedShapes.has(id)) assert.equal(grades.footprint, 'D', id)
     assert.ok(Number.isFinite(height) && height >= 0 && Number.isFinite(base) && base >= 0 && base <= height, id)
@@ -85,7 +86,10 @@ test('medieval features have closed local geometry and bilingual evidence', () =
     }
     if (geometry.type === 'Point') {
       assert.ok(inScene(geometry.coordinates), id)
-      assert.deepEqual(grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
+      // A point draws no form: its form attributes are either placeholders or, in a detailed site, not applicable.
+      const form = grades.footprint
+      assert.match(form, /^[DN]$/, id)
+      assert.deepEqual(grades, { position: 'C', footprint: form, height: form, roof: form, appearance: form, date: 'C' })
       continue
     }
     const parts = polygons(geometry)

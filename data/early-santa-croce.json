@@ -69,8 +69,8 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Stae", "it": "San Stae"},
-        "note": {"en": "The church is attested in 1127 and recorded as a collegiate church in 1331. Its medieval plan, elevations and tower position remain uncertain. The present façade follows Rossi’s design of 1709.", "it": "La chiesa è attestata nel 1127 e ricordata come collegiata nel 1331. Restano incerti la pianta, gli alzati e la posizione del campanile medievale. La facciata attuale segue il progetto di Rossi del 1709."},
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "note": {"en": "The church is attested in 1127 and recorded as a collegiate church in 1331. No plan, elevation or tower position of the medieval church is known, so this edition marks the site with a label and draws no building. Footprint, height, roof and appearance therefore do not apply. The present façade follows Rossi’s design of 1709.", "it": "La chiesa è attestata nel 1127 e ricordata come collegiata nel 1331. Non si conoscono la pianta, gli alzati né la posizione del campanile della chiesa medievale, perciò l’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio. Pianta, altezza, copertura e aspetto non sono quindi pertinenti. La facciata attuale segue il progetto di Rossi del 1709."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
         "sourceIds": ["med-stae", "med-modern-map"],
         "site": "medieval-santa-croce",
         "placeId": "san-stae"
