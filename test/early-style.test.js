@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { Color, createExpression, createPropertyExpression, featureFilter, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { editions, placeForEra } from '../src/catalog.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
@@ -32,10 +32,14 @@ test('textures load as one version per zoom range, and only where the browser ca
     const patterned = style.layers.filter(lagoon)
     assert.ok(patterned.length, id)
     for (const layer of patterned) {
-      // A zoom-dependent pattern would pack the close and wide versions into the same tile.
-      assert.equal(typeof layer.paint['fill-pattern'], 'string', layer.id)
+      // A zoom-dependent pattern would pack the close and wide versions into the same tile,
+      // and a constant one would be packed into every tile, so it must read the feature.
+      const pattern = createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+      assert.equal(pattern.result, 'success', layer.id)
+      assert.equal(pattern.value.kind, 'source', layer.id)
+      const image = pattern.value.evaluate({ zoom: 14 }, { type: 3, properties: {} }).name
       assert.ok((layer.maxzoom === 15) !== (layer.minzoom === 15), layer.id)
-      assert.equal(layer.paint['fill-pattern'].endsWith('-far'), layer.maxzoom === 15, layer.id)
+      assert.equal(image.endsWith('-far'), layer.maxzoom === 15, layer.id)
     }
     const plain = earlyStyle(id)
     assert.equal(plain.sprite, undefined)

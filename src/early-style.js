@@ -141,7 +141,9 @@ export function earlyStyle(eraId, {
     if (!textured) return []
     const id = (source === 'early-sites' ? 'early-site-texture-' : 'early-texture-') + name
     const paint = (/** @type {string} */ image) => /** @type {import('maplibre-gl').FillLayerSpecification['paint']} */ ({
-      'fill-pattern': texture(image),
+      // No feature has a texture property. Reading one makes MapLibre collect the pattern
+      // per drawn feature, so a tile packs only the textures its features use.
+      'fill-pattern': ['image', ['coalesce', ['get', 'texture'], texture(image)]],
       'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, opacity * 0.45, 14, opacity * 0.85, 16, opacity],
     })
     // Separate zoom ranges, rather than a zoom expression, so each tile packs one version of each texture.
@@ -174,7 +176,8 @@ export function earlyStyle(eraId, {
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': mix(channelColor, colors.shallows, (index + 1) / bands.length),
-        'line-width': metres(shallows * reach, 1 + bands.length - index, bufferedWidth),
+        // Capping each band in proportion keeps their spacing at close zoom.
+        'line-width': metres(shallows * reach, 1 + bands.length - index, bufferedWidth * reach),
         'line-blur': metres(shallows * 0.07, 1),
       },
     })),
