@@ -28,7 +28,7 @@ const { LngLat, MercatorCoordinate } = maplibregl
  */
 
 export const roofFittingsMinZoom = 16.2
-export const roofFittingsMaxDistance = 350
+export const roofFittingsMaxDistance = 280
 
 /** @type {readonly RoofFittingPlacement[]} */
 export const rialtoRoofFittings = [dieciSaviChimney]
@@ -109,7 +109,7 @@ export function attachRoofFittings(map, scene, eraId, origin, scale, placements)
       transform.rotation.z = MathUtils.degToRad(90 - bearing)
       transform.scale.set(width * ratio, depth * ratio, height * ratio)
       transform.updateMatrix()
-      return { featureId, position, matrix: transform.matrix.clone(), placement }
+      return { featureId, x: anchor.x, y: anchor.y, matrix: transform.matrix.clone(), placement }
     })
     if (!records.length) continue
 
@@ -129,12 +129,17 @@ export function attachRoofFittings(map, scene, eraId, origin, scale, placements)
   let lastCenter
   function update() {
     const center = map.getZoom() >= roofFittingsMinZoom ? map.getCenter() : null
-    if (lastCenter === center || (center && lastCenter?.lng === center.lng && lastCenter?.lat === center.lat)) return
+    if (lastCenter === center || (center && lastCenter &&
+        Math.abs(lastCenter.lng - center.lng) < 1e-8 && Math.abs(lastCenter.lat - center.lat) < 1e-8)) return
     lastCenter = center
+    const anchor = center && MercatorCoordinate.fromLngLat(center)
+    const distance = anchor ? roofFittingsMaxDistance * anchor.meterInMercatorCoordinateUnits() : 0
+    const radiusSquared = distance * distance
     let changed = false
     for (const batch of batches) {
       const { mesh, records, visible } = batch
-      const nearby = center ? records.filter(record => center.distanceTo(record.position) <= roofFittingsMaxDistance) : []
+      const nearby = anchor ? records.filter(record =>
+        (anchor.x - record.x) ** 2 + (anchor.y - record.y) ** 2 <= radiusSquared) : []
       if (nearby.length === visible.length && nearby.every((record, index) => record === visible[index])) continue
       nearby.forEach(({ matrix }, index) => mesh.setMatrixAt(index, matrix))
       batch.visible = nearby
