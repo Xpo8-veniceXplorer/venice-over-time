@@ -98,33 +98,33 @@
   "rivoalto/421": {
     "research": {
       "status": "passed",
-      "reviewer": "Atlas research review R421",
-      "date": "2026-11-23",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
       "note": {
-        "en": "The evidence supports showing the future Rialto, Piazza San Marco and Olivolo as a schematic tidal landscape in the 421 edition, with no reconstructed settlement. The year belongs to the founding tradition. The exact banks and channel courses remain uncertain, as does any local activity at that date.",
-        "it": "Le fonti consentono di rappresentare l’area dei futuri Rialto, piazza San Marco e Olivolo come un paesaggio tidale schematico nell’edizione del 421, senza ricostruire insediamenti. L’anno appartiene alla tradizione della fondazione. Restano incerti il tracciato delle rive e dei canali e l’eventuale frequentazione locale in quella data."
+        "en": "The sources support a schematic tidal landscape at Rivoalto and Olivolo in 421 with no structures. The founding date is legend and stays in the edition note. Published accounts start Olivolo’s first waterfront phase in the fourth, the mid-fifth or the sixth century. No dated local shore or channel control exists, so terrain dates and channel positions stay D.",
+        "it": "Le fonti sostengono per il 421 un paesaggio di marea schematico a Rivoalto e Olivolo, senza strutture. La data della fondazione è leggendaria e resta nella nota dell’edizione. Le pubblicazioni fanno iniziare la prima fase di sponda di Olivolo nel IV, alla metà del V o nel VI secolo. Non esistono riscontri locali datati per rive e canali, per cui le date del terreno e le posizioni dei canali restano D."
       },
-      "record": "/reviews/district-audits/rivoalto-421-research.json"
+      "record": "/reviews/district-audits/rivoalto-421-research-rerun.json"
     },
     "artist": {
       "status": "passed",
-      "reviewer": "Codex, artist metadata QA",
-      "date": "2026-11-23",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
       "note": {
-        "en": "All 14 Rivoalto and Olivolo terrain cells have evidence grades and linked sources. The two channel courses are illustrative and cell dates remain uncertain. The model shows no settlement structures here. Twelve cells change class between the low and high water scenarios, covering 9.82 km².",
-        "it": "Tutte le 14 unità di terreno di Rivoalto e Olivolo hanno gradi di evidenza e fonti consultabili tramite collegamento. I tracciati dei due canali sono schematici e la datazione delle singole unità resta incerta. Il modello non rappresenta strutture insediative. Tra lo scenario basso e quello alto cambiano classe 12 unità, per una superficie di 9,82 km²."
+        "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+        "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
       },
-      "record": "/reviews/district-audits/rivoalto-421-artist.json"
+      "record": "/reviews/district-audits/rivoalto-421-artist-rerun.json"
     },
     "editor": {
       "status": "passed",
-      "reviewer": "Atlas historical editor 421-HE-4f61 (Codex)",
-      "date": "2026-11-24",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
       "note": {
-        "en": "421 is a legendary date. The map shows schematic tidal ground around the future Rialto and Olivolo. The channel routes and the fifth-century shoreline are uncertain. About 9.8 km² of terrain changes class between the model’s low and high mean sea-level scenarios. No structures are shown for this date.",
-        "it": "Il 421 è una data leggendaria. La mappa mostra in modo schematico il paesaggio di marea attorno ai futuri siti di Rialto e Olivolo. Il tracciato dei canali e la linea di riva del V secolo restano incerti. Tra lo scenario basso e quello alto del livello medio del mare, circa 9,8 km² di superficie modellata cambiano classe. Per questa data non sono raffigurate strutture."
+        "en": "All 14 terrain cells were checked against their sources, and all 84 stored grades are supported. The future Piazza marker is an orientation point. The earlier editor record linked the Meadows corrigendum to an unrelated review; this record gives the correct link. About 9.82 km² changes class between the low and high water scenarios.",
+        "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza è un riferimento di orientamento. Il precedente rapporto redazionale collegava la rettifica di Meadows a una recensione non pertinente; questo rapporto riporta il collegamento corretto. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
       },
-      "record": "/reviews/district-audits/rivoalto-421-editor.json"
+      "record": "/reviews/district-audits/rivoalto-421-editor-rerun.json"
     },
     "independent": {
       "status": "corrections-required",
@@ -553,6 +553,36 @@
         "en": "The map now assigns grade D to all 14 terrain dates and 2 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The ex-Cinema marker now distinguishes the floating timber sequence from calendar dates and records the published discrepancy in the ring count.",
         "it": "La mappa assegna ora il grado D alle date delle 14 aree modellate e alle 2 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. Il segno dell’ex cinema distingue ora la sequenza dendrocronologica relativa dalle date di calendario e segnala la discrepanza pubblicata nel conteggio degli anelli."
       }
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The sources cover the four dated reclamation sites, the canal being filled under the later basilica and the Olivolo sequence. The dating study, its 2012 predecessor and Ammerman et al. 2017 were read in full. Trench plans and core logs remain archive requests, so site positions stay C and terrain dates D.",
+        "it": "Le fonti coprono i quattro siti di bonifica datati, il canale in corso di interramento sotto la futura basilica e la sequenza di Olivolo. Lo studio cronologico, quello del 2012 che lo precede e Ammerman et al. 2017 sono stati letti integralmente. Le piante di scavo e i registri dei carotaggi restano da richiedere agli archivi, per cui le posizioni dei siti restano C e le date del terreno D."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 5 sites and 14 terrain cells carry source IDs and a grade for each attribute. Ground patches and terrain now have roof N instead of D, as in 421 and c. 540. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. In the fixed-camera views only the roof review colours change.",
+        "it": "I 5 siti e le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Le aree di bonifica e il terreno hanno ora copertura N invece di D, come nel 421 e nel 540 circa. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Nelle viste dalle camere fisse cambiano solo i colori di revisione della copertura."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every site and polygon was checked: 5 sites and 14 terrain cells, 114 stored grades. 18 roof grades were corrected from D to N, 15.8% of the grades before correction and none after. The ex-Cinema tree-ring years match the published figure. About 9.82 km² changes class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 5 siti e 14 unità di terreno, 114 gradi registrati. 18 gradi della copertura sono stati corretti da D a N, il 15,8% dei gradi prima della correzione e nessuno dopo. Gli anni dendrocronologici dell’ex cinema corrispondono alla figura pubblicata. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/rivoalto-c700-editor.json"
     }
   },
   "rivoalto/c840": {
@@ -569,6 +599,36 @@
         "en": "The map now assigns grade D to all 17 terrain dates and 4 locally unverified watercourse positions. The terrain geometry and the three water scenarios are preserved. The opening view now follows Dorigo’s compact basilica with a western atrium. All four readings remain available. The eleven site records distinguish the evidence for wall materials from unresolved roof coverings and colours.",
         "it": "La mappa assegna ora il grado D alle date delle 17 aree modellate e alle 4 posizioni idrografiche prive di riscontri locali. Le geometrie del terreno e i tre scenari idrici sono conservati. La vista iniziale segue ora la basilica compatta con atrio occidentale proposta da Dorigo. Restano disponibili tutte e quattro le letture. Le undici schede distinguono i riscontri per i materiali murari dalle incertezze sui manti di copertura e sui colori."
       }
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The sources cover the ducal seat, the four readings of the first San Marco, San Zaccaria, San Lorenzo, Olivolo and the 840 pact. The wills, the pact, Lorenzoni, Galli, the relic translation, the MUVE guide and Di Lenardo et al. were read. Herzner’s article could not be reached, so his reading was checked against Lorenzoni’s account. The MUVE page numbers were wrong and are corrected. The dating model assigns none of Martinelli’s basilica timbers to the first church, so its readings keep date C.",
+        "it": "Le fonti coprono la sede ducale, le quattro letture della prima San Marco, San Zaccaria, San Lorenzo, Olivolo e il patto dell’840. Sono stati letti i testamenti, il patto, Lorenzoni, Galli, la traslazione delle reliquie, la guida MUVE e Di Lenardo et al. Non è stato possibile consultare l’articolo di Herzner, per cui la sua lettura è stata verificata sul resoconto di Lorenzoni. I numeri di pagina della guida MUVE erano errati e sono corretti. Il modello cronologico non attribuisce alla prima chiesa nessuno dei legni della basilica datati da Martinelli, per cui le sue letture mantengono la data C."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only heights and roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
+        "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo altezze e coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 29 grades were corrected: 20 roofs to N, the 8 schematic ducal heights from C to D, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+        "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 29 gradi: 20 coperture portate a N, le 8 altezze schematiche del centro ducale da C a D e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/rivoalto-c840-editor.json"
     }
   },
   "rivoalto/c540": {
@@ -581,6 +641,36 @@
         "en": "The candidate is suitable for a schematic research preview. All 14 cell dates and both channel positions are grade D. Terrain roofs are inapplicable, and the central scene shows no reconstructed settlement. Possible early activity at Olivolo has a disputed date. The local shoreline, channel routes and elevations remain unresolved, and full release remains open.",
         "it": "La proposta è adatta a un’anteprima di ricerca schematica. Le date delle 14 unità e le posizioni dei due canali hanno grado D. I tetti non sono pertinenti al terreno e la scena del centro non ricostruisce insediamenti. L’eventuale prima frequentazione di Olivolo è di datazione discussa. Restano incerti la linea di riva, i tracciati dei canali e le quote locali. La pubblicazione definitiva resta aperta."
       }
+    },
+    "research": {
+      "status": "passed",
+      "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "The sources support schematic tidal ground at Rivoalto and Olivolo around 540 with no reconstructed settlement. Cassiodorus’s letter of 537–538 gives regional context only, and its setting is debated. Olivolo’s first phase has a contested date. Terrain dates and channel positions stay D for want of dated local controls.",
+        "it": "Le fonti sostengono intorno al 540 un terreno di marea schematico a Rivoalto e Olivolo, senza insediamenti ricostruiti. La lettera di Cassiodoro del 537–538 offre solo un quadro regionale e il contesto descritto è discusso. La prima fase di Olivolo ha una datazione discussa. In mancanza di riscontri locali datati, le date del terreno e le posizioni dei canali restano D."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-research.json"
+    },
+    "artist": {
+      "status": "passed",
+      "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 14 terrain cells carry source IDs and a grade for each attribute, with roof N. The polygon audit finds no engineering errors, and all 42 water-scenario classes match. The fixed-camera views are unchanged.",
+        "it": "Le 14 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo, con copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 42 classi degli scenari idrici corrispondono. Le viste dalle camere fisse restano invariate."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-artist.json"
+    },
+    "editor": {
+      "status": "passed",
+      "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
+      "date": "2026-11-27",
+      "note": {
+        "en": "All 14 terrain cells were checked against their sources, and all 84 stored grades are supported. The future Piazza marker said the square lay on the lagoon shore. It now says the shoreline there around 540 is unknown, as the D terrain dates require. About 9.82 km² changes class between the low and high water scenarios.",
+        "it": "Le 14 unità di terreno sono state verificate sulle fonti e tutti gli 84 gradi registrati risultano sostenuti. Il segno della futura Piazza indicava la piazza sulla riva lagunare. Ora dice che la linea di riva in quel punto intorno al 540 è ignota, come richiedono le date D del terreno. Circa 9,82 km² cambiano classe tra lo scenario basso e quello alto."
+      },
+      "record": "/reviews/district-audits/rivoalto-c540-editor.json"
     }
   },
   "san-marco/1997": {
