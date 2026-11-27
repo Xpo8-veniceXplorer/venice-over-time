@@ -10,12 +10,12 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 
 | Edition | Site records / polygon parts | Alternative site records | Site records with D | Terrain polygons | Working channel / mudflat / marsh / land | Scenario-sensitive cells / area |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 421 · legendary | 12 / 39 | 0 | 12 | 55 | 14 / 18 / 8 / 15 | 32 / 141.46 km² |
-| c. 540 | 15 / 44 | 1 | 13 | 60 | 15 / 18 / 16 / 11 | 37 / 140.89 km² |
-| c. 700 | 11 / 11 | 0 | 11 | 59 | 15 / 14 / 13 / 17 | 30 / 138.73 km² |
-| c. 840 | 20 / 22 | 5 | 20 | 61 | 17 / 17 / 6 / 21 | 27 / 137.77 km² |
+| 421 · legendary | 12 / 39 | 0 | 12 | 55 | 14 / 18 / 8 / 15 | 18 / 70.25 km² |
+| c. 540 | 15 / 44 | 1 | 13 | 60 | 15 / 18 / 16 / 11 | 33 / 133.74 km² |
+| c. 700 | 11 / 11 | 0 | 11 | 59 | 15 / 14 / 13 / 17 | 26 / 130.96 km² |
+| c. 840 | 20 / 22 | 5 | 20 | 61 | 17 / 17 / 6 / 21 | 21 / 132.77 km² |
 | c. 1200 | — | — | — | 64 | 16 / 7 / 6 / 35 | 26 / 133.45 km² |
-| c. 1346 | — | — | — | 68 | 16 / 9 / 5 / 38 | 29 / 134.40 km² |
+| c. 1346 | — | — | — | 68 | 16 / 9 / 5 / 38 | 28 / 134.33 km² |
 
 All six editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². The Shapely 2.2 waterfront tests check that each terrain union equals the scene rectangle with no positive-area overlap. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)
 
