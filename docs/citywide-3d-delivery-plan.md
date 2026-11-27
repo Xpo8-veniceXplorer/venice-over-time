@@ -69,7 +69,7 @@ Accuracy means every visible form can be traced to evidence of its date, and the
 
 | Grade | Meaning | Where it may appear |
 | --- | --- | --- |
-| A · Measured | A survey of the edition's date or the nearest bracketing dates fixes the attribute: a cadastral sheet, aerial photograph, LiDAR or measured drawing. | Anywhere |
+| A · Measured | A survey of the edition's date or the nearest bracketing dates fixes the attribute: a cadastral sheet, aerial photograph, LiDAR or measured drawing. For a date, a primary record or a scientific date fixes it. | Anywhere |
 | B · Depicted | A dated view, photograph or plan shows the attribute without measuring it. | Anywhere, with the source cited |
 | C · Inferred | Reasoned from building type, neighboring evidence or persistence from a later survey, with the reasoning recorded. | Anywhere, with the reasoning recorded |
 | D · Placeholder | Nothing is known beyond the presence of built land. | Distant massing, and ordinary buildings where nothing more is known. In a detailed site, only the height and roof of a feature dated before 900. Highlighted in review. |
@@ -88,11 +88,11 @@ Accuracy means every visible form can be traced to evidence of its date, and the
 - **Ordinary houses follow their type.** A façade laid out from the building type of its date, with its colour from the dated plaster studies, is grade C, with the type and study cited. Replace it wherever a dated depiction shows the real frontage.
 - **Paintings have a purpose.** Painters moved viewpoints and adjusted buildings. Check each painted frontage against the plan or print of the same date before using it.
 - **Nothing appears before its date.** A material or form appears only from its first supported date, such as Istrian stone trim from the second half of the 13th century and *marmorino* from the 15th. [Dated forms that must not appear early](period-appearance.md#dated-forms-that-must-not-appear-early)
-- **Excavated material is evidence.** Before 900, an excavated material is grade A at the excavated part. Its colour and the roof above it stay C.
+- **Excavated material is evidence.** Before 900, an excavated material is grade A at the excavated part. Its colour stays C, and the roof above it C or D.
 
 **Evidence before 1500.** The grades stay the same. These rules apply them to archaeology and documents.
 
-- **No pictures before 900.** Grade B is unavailable for 421 to c. 840. An excavated or imaged part of a structure is grade A for position and footprint, taken from its published plan with a recorded georeferencing residual. Its date is A when tree rings or radiocarbon date a structural element, and C when pottery or finds date it. No excavation preserves a wall height or roof, so heights and roofs stay C or D. They are the only attributes of a detailed site that may be D. Every other attribute of a detailed site is A, B or C, with its reasoning recorded.
+- **No pictures before 900.** Grade B is unavailable for 421 to c. 840. An excavated or imaged part of a structure is grade A for position and footprint, taken from its published plan with a recorded georeferencing residual. Its date is A when tree rings or radiocarbon date a structural element, and C when pottery or finds date it. No excavation preserves a wall height or roof, so heights and roofs stay C or D. They are the only attributes of a detailed site that may be D. Every other applicable attribute of a detailed site is A, B or C, with its reasoning recorded.
 - **Documents date places, not shapes.** A will, pact or chronicle can grade a place's presence and date. A primary document that dates a structure grades its date A. A secondary source that reports the date grades it C. A document gives no position or form unless it describes one. An unlocated place such as Metamauco is a label, never geometry.
 - **Water has a range.** Each edition has low, working and high water surfaces from the measured index points. Land that changes class between them is drawn as uncertain shoreline, and the source note states its area.
 - **Legend is text.** The 421 founding, the Paduan consuls and the first church at Rialto appear only in the edition note, with their first written sources. The edition is labelled "legendary".
