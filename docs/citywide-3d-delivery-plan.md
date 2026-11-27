@@ -240,7 +240,7 @@ Each edition from 1500 delivers a navigable scene for the six sestieri and Giude
 
 - **Research first.** Order the Marciana master of Fra Paolino's plan (Lat. Z. 399, fol. 7r). Check whether Vat. lat. 1960 holds a second copy, because its fol. 270v may be his plan of Rome. The plan's date is contested between the 1320s and 1346, and its geometry may be older. Date each label by its building's own record.
 - **Establish the geography.** Raise the water to about −0.8 m. Fit the plan topologically to about 60 church symbols and publish the held-out residuals. Use it for which churches, islands and canals existed, not for footprints. The Fondamente Nove do not exist yet.
-- **Build the changes since c. 1200.** Raise the basilica's outer domes and add the horses. Replace the crossing with the 1255 timber bridge on piles. Start the Doge's Palace basin wing (1340) and the baptistery. Show the Frari and Santi Giovanni e Paolo as building sites. Add the Arsenale Nuovo basin (1325), Ca' da Mosto and the towered frontage of Ca' Palmieri-Pesaro, later the Fondaco dei Turchi.
+- **Build the changes since c. 1200.** Raise the basilica's outer domes and add the horses. Replace the crossing with the 1255 timber bridge on piles. Start the Doge's Palace basin wing (1340) and Dandolo's fitting-out of the older Baptistery. Show the Frari and Santi Giovanni e Paolo as building sites. Add the Arsenale Nuovo basin (1325), Ca' da Mosto and the towered frontage of Ca' Palmieri-Pesaro, later the Fondaco dei Turchi.
 - **Accept the scene.** The palace's Piazzetta front is still Ziani's, and the campanile keeps its spire. Switching to 1500 replaces the spire with the plank roof and adds the Gothic Piazzetta wing.
 
 ### 1500 · Venice in de’ Barbari’s woodcut
