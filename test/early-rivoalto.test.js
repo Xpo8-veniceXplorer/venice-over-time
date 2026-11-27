@@ -94,6 +94,13 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     assert.match(laterChannel, channel)
     assert.match(laterChannel, /c540-rivoalto-channel-1/)
     assert.ok(card('c540-olivolo-1', later).includes(forti))
+    for (const [id, edition] of [['421-olivolo-1', era], ['c540-olivolo-1', later]]) {
+      const olivolo = card(id, edition)
+      assert.ok(olivolo.includes('https://doi.org/10.1007/s12520-025-02317-0'), id)
+      assert.match(olivolo, locale === 'en'
+        ? /fourth to the mid-sixth century.*Forti’s account.*mid-fifth century.*Ammerman et al\..*sixth-century or later/
+        : /tra il IV e la metà del VI secolo.*Forti.*metà del V secolo.*Ammerman et al\..*VI secolo o dopo/, id)
+    }
     assert.match(card('c540-rivoalto-flats-1', later), /537–538/)
     assert.match(card('c700-rivoalto-channel-1', after), roof)
     assert.doesNotMatch(card('421-altinum-1'), localArea)
@@ -256,7 +263,7 @@ test('the c. 840 Vendramin excavation is a pickable site locator across water sc
     assert.ok(!matches('early-site-volume'))
     assert.ok(!earlySceneLandmarks('c840', features, 'dorigo', '', water).some(f => f.id === id))
     assert.deepEqual(properties.grades, {
-      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
+      position: 'C', footprint: 'D', height: 'D', roof: 'N', appearance: 'D', date: 'C',
     })
     const { classification } = style.sources['early-landscape'].data.features
       .find(f => f.id === 'c840-rivoalto-north-1').properties
@@ -271,8 +278,8 @@ test('the c. 840 Vendramin excavation is a pickable site locator across water sc
   for (const locale of ['en', 'it']) {
     const card = earlyFeatureCard(id, 'c840', undefined, locale)
     assert.match(card, locale === 'en'
-      ? /west garden.*horizontal timbers and built hearths.*Gobbo.*ninth-century.*glazed pottery.*grade C.*around 700 or 840 is uncertain/
-      : /giardino occidentale.*elementi lignei orizzontali e focolari strutturati.*IX secolo.*ceramica invetriata.*grado C.*intorno al 700 o all’840/)
+      ? /west garden.*horizontal timbers and built hearths.*Gobbo.*ninth-century.*earliest pottery associations to the eighth and ninth centuries.*grade C.*around 700 or 840 is uncertain/
+      : /giardino occidentale.*elementi lignei orizzontali e focolari strutturati.*IX secolo.*associazioni ceramiche.*grado C.*intorno al 700 o all’840/)
     for (const key of properties.sourceIds) assert.ok(card.includes(sources[key].url), key)
   }
   const row = earlyInventory().rows.find(({ eraId, areaId }) => eraId === 'c840' && areaId === 'rivoalto')

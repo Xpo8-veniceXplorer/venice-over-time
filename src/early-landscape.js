@@ -419,7 +419,7 @@ export function earlyLandscape(eraId, water = 'working') {
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
           sourceIds: rivoalto && properties.zone === 'olivolo'
-            ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo']
+            ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : properties.sourceIds,
           classification,
