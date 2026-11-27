@@ -11,10 +11,42 @@ import { earlyTextureSprite } from '../src/early-textures.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 
+/** Build styles as a browser with the canvas APIs the textures need would. */
+function withTextures(run) {
+  const saved = [globalThis.OffscreenCanvas, globalThis.createImageBitmap]
+  globalThis.OffscreenCanvas = class {}
+  globalThis.createImageBitmap = async () => ({})
+  try {
+    return run()
+  } finally {
+    [globalThis.OffscreenCanvas, globalThis.createImageBitmap] = saved
+  }
+}
+
+test('textures load as one version per zoom range, and only where the browser can draw them', () => {
+  for (const id of earlyEditionIds) {
+    const style = withTextures(() => earlyStyle(id))
+    assert.deepEqual(style.sprite, earlyTextureSprite)
+    const lagoon = (/** @type {any} */ layer) => String(layer.paint?.['fill-pattern'] ?? '').startsWith('lagoon:') ||
+      JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:')
+    const patterned = style.layers.filter(lagoon)
+    assert.ok(patterned.length, id)
+    for (const layer of patterned) {
+      // A zoom-dependent pattern would pack the close and wide versions into the same tile.
+      assert.equal(typeof layer.paint['fill-pattern'], 'string', layer.id)
+      assert.ok((layer.maxzoom === 15) !== (layer.minzoom === 15), layer.id)
+      assert.equal(layer.paint['fill-pattern'].endsWith('-far'), layer.maxzoom === 15, layer.id)
+    }
+    const plain = earlyStyle(id)
+    assert.equal(plain.sprite, undefined)
+    assert.ok(!plain.layers.some(lagoon), id)
+  }
+})
+
 test('all early editions load only landscape and dated sites in both views', () => {
   for (const id of earlyEditionIds) {
-    const scene = earlyStyle(id)
-    const flat = earlyStyle(id, { flat: true })
+    const scene = withTextures(() => earlyStyle(id))
+    const flat = withTextures(() => earlyStyle(id, { flat: true }))
     for (const style of [scene, flat]) {
       assert.deepEqual(validateStyleMin(style), [], id)
       assert.deepEqual(Object.keys(style.sources), ['early-landscape',
@@ -112,7 +144,7 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
 
   for (const era of ['c1200', 'c1346']) {
     for (const water of ['low', 'working', 'high']) {
-      const style = earlyStyle(era, { water })
+      const style = withTextures(() => earlyStyle(era, { water }))
       const layer = id => style.layers.find(layer => layer.id === id)
       const landscape = style.sources['early-landscape'].data.features
       const sites = style.sources['early-sites'].data.features
@@ -141,6 +173,13 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
       const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)
       assert.equal(overlays.length, era === 'c1200' ? 3 : 4)
       assert.ok(overlays.every(({ properties }) => !passes(layer('early-site'), properties, 3)))
+      // Nor do the texture and water passes redraw them.
+      const passesOnSites = style.layers.filter(({ id, source }) => source === 'early-sites' &&
+        /^early-site-(texture|water$)/.test(id))
+      assert.ok(passesOnSites.length >= 7)
+      for (const pass of passesOnSites) {
+        assert.ok(overlays.every(({ properties }) => !passes(pass, properties, 3)), pass.id)
+      }
       const buildings = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height > 0)
       assert.ok(buildings.length && buildings.every(({ properties }) => passes(layer('early-site-volume'), properties, 3)))
     }
