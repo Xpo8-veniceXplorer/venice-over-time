@@ -577,9 +577,10 @@ export function attachFregnanCourtyard(map, scene, origin, scale) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {AppearanceFor} appearanceFor
+ * @param {typeof import('./type-facades.js').typeFacades} [typeFacades] Generated façades for the remaining ordinary walls.
  * @returns {() => void}
  */
-export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor) {
+export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades) {
   const edition = domesticFacadeEditions.indexOf(eraId)
   if (edition < 0 || !appearanceFor) return () => {}
   const fade = { value: 0 }
@@ -588,6 +589,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
   const block = earlyBlockPeriods[edition] ?? (edition >= 6 ? blockPeriod : undefined)
   if (block) batches.push({ batch: 'block', period: block, material: facadeMaterial(block, fade) })
   if (eraId === 'today') batches.push({ batch: 'giudecca', period: giudeccaPeriod, material: facadeMaterial(giudeccaPeriod, fade) })
+  const generated = typeFacades?.(scene, eraId, origin, scale, appearanceFor, fade)
   let signature = ''
   let contextLost = false
   /** @type {ReturnType<typeof calleOrbiMesh> | undefined} */
@@ -747,6 +749,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
       batch.mesh = new Mesh(geometry, batch.material)
       scene.add(batch.mesh)
     }
+    generated?.update(tiles, viewport, { exposedEdges, isClipVertex, apron, worldExtent, repaint: () => map.triggerRepaint() })
     map.triggerRepaint()
   }
 
@@ -764,6 +767,7 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     if (wasClose && !fade.value) {
       signature = ''
       clear()
+      generated?.clear()
       map.triggerRepaint()
     }
   }
@@ -777,11 +781,13 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     contextLost = true
     signature = ''
     clear()
+    generated?.clear()
   }
 
   function restoreContext() {
     contextLost = false
     for (const { material } of batches) material.needsUpdate = true
+    generated?.restore()
     update()
   }
 
@@ -799,5 +805,6 @@ export function attachOrdinaryFacades(map, scene, eraId, origin, scale, appearan
     map.off('webglcontextrestored', restoreContext)
     clear()
     for (const { material } of batches) material.dispose()
+    generated?.dispose()
   }
 }

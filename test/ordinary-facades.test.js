@@ -1340,7 +1340,9 @@ test('dated Castello façades use the same inference in the scene, card and grad
   for (const [locale, grade, source] of [['en', 'C · Inferred', '1740 register'], ['it', 'C · Inferito', 'Catastici del 1740']]) {
     const html = featureCard('c1729', 'ordinary-building', locale, house.properties)
     assert.ok(html.includes(grade) && html.includes(source))
-    assert.doesNotMatch(featureCard('1500', 'ordinary-building', locale, house.properties), /Façade type|Tipo di facciata/)
+    const early = featureCard('1500', 'ordinary-building', locale, house.properties)
+    assert.doesNotMatch(early, /1740 register|Catastici del 1740/)
+    assert.match(early, /Small palace \(palazzetto\) · C · Inferred|Palazzetto · C · Inferito/)
   }
   const grade = paintFor('c1729', { grade: 'appearance' })
   assert.equal(grade(house.properties, 18), '#c69338')

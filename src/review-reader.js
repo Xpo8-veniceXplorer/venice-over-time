@@ -5,6 +5,7 @@ import castello1913Inspector from '../data/district-work/castello-1913-inspector
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
+import { typeFacadeFor } from './facade-types.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { appearanceSection } from './appearance-reader.js'
@@ -401,6 +402,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     properties.building_id === fregnanWallId ? properties.facade_id : properties.building_id) : undefined
   const inferredFacade = parcelFrontageRequiresHit(eraId, domestic?.parcelEdges) &&
     properties.facade_id !== properties.building_id ? undefined : domestic?.facade
+  const generated = featureId === 'ordinary-building' && f.id === 'ordinary-building' ? typeFacadeFor(eraId, properties) : undefined
   const auditedDorsoduro1846 = eraId === '1846' && f.area === 'dorsoduro' && f.ordinaryReview
   const exactWall = featureId === 'ordinary-building' && properties.tier === 'wall' && properties.building_id
     ? appearanceFieldsFor(eraId, properties.building_id) : []
@@ -467,6 +469,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
       } },
       roof,
       colour,
+      ...(generated && { facade: generated }),
     }, locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)

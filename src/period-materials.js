@@ -10,12 +10,13 @@ import { sanNicoloAppearance, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from
 import { donatoBlocksId, donatoBrickColour, donatoId, donatoPacket } from './murano-donato.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
 import data from '../data/period-appearance.json' with { type: 'json' }
+import facadeTypes from '../data/facade-types.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials
 export const periodAppearanceSources = {
   ...data.sources, ...domesticSources, ...cannaregioAppearanceSources, ...earlyDomesticSources, ...mostoSources,
-  ...giudeccaEarlyFrontages.sources,
+  ...giudeccaEarlyFrontages.sources, ...facadeTypes.sources,
   'san-nicolo-survey': sanNicoloSurvey,
   'murano-donato-ruskin': {
     ...donatoPacket.sources.ruskin,
@@ -29,7 +30,8 @@ export const periodAppearanceSources = {
 /** @typedef {'none' | 'lagoon-house' | 'romanesque-house' | 'gothic-house' |
  * 'veneto-byzantine-arcade' | 'early-modern-house' | 'modern-house' | 'rialto-timber-bridge' | 'rialto-stone-bridge' |
  * 'fregnan-lot-1-panels' | 'sacca-fisola-housing' | 'nineteenth-century-domestic-frontage' |
- * 'historic-domestic-frontage' | 'residential-block' | 'residential-frontage' | 'recessed-campanile-face' | 'palladian-temple-front'} Facade */
+ * 'historic-domestic-frontage' | 'residential-block' | 'residential-frontage' | 'recessed-campanile-face' | 'palladian-temple-front' |
+ * import('./facade-types.js').FacadeType} Facade */
 /** @template T @typedef {{value: T, grade: 'A' | 'B' | 'C' | 'D', sourceIds: SourceId[], illustrative?: boolean,
  * note?: {en: string, it: string}}} AppearanceField */
 /** @typedef {{
