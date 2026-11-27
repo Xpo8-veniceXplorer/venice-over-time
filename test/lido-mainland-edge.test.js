@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
-import { earlyCoverageRows } from '../src/early-editions.js'
+import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyLandscapeCard } from '../src/early-reader.js'
 
@@ -42,5 +42,16 @@ test('each Lido row states the number and area of its water-sensitive cells', ()
     assert.ok(limit.en.includes(`about ${km2.toFixed(1)} km²`), eraId)
     assert.ok(limit.it.includes(count.it[sensitive.length]) && limit.it.includes(`circa ${km2.toFixed(1).replace('.', ',')} km²`), eraId)
     assert.equal(accuracy.en, 'Reconstructed from archaeology. No picture survives.')
+  }
+})
+
+test('the c. 840 Fusina pin keeps the radiocarbon date and names the other reports, which the row cites', () => {
+  const fusina = earlyPlaces.find(place => place.id === 'early-fusina').observations.find(entry => entry.year === 840)
+  assert.ok(!/landing/i.test(fusina.title.en + fusina.text.en))
+  assert.ok(fusina.text.en.includes('radiocarbon-dated to the eighth century') && fusina.text.en.includes('Roman pier base'))
+  assert.ok(fusina.text.it.includes('datati al radiocarbonio') && fusina.text.it.includes('molo di età romana'))
+  const urls = earlyCoverageRows.find(row => row.eraId === 'c840' && row.areaId === edge).citations.map(({ url }) => url)
+  for (const url of [fusina.url, 'https://www.archeosub.it/aiasub/anzio.htm', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm']) {
+    assert.ok(urls.includes(url), url)
   }
 })
