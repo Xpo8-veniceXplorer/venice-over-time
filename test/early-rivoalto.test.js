@@ -34,6 +34,23 @@ test('the 14 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
   assert.ok(earlyLandscape('1500').features.some(({ properties }) => properties.grades.date === 'B'))
 })
 
+test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 and c. 840', () => {
+  const { rows } = earlyInventory()
+  for (const [era, cells] of [['c700', 14], ['c840', 17]]) {
+    const row = rows.find(({ eraId, areaId }) => eraId === era && areaId === 'rivoalto')
+    const terrain = earlyLandscape(era).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
+    assert.equal(terrain.length, cells, era)
+    for (const { properties: { id, grades } } of terrain) {
+      assert.equal(grades.roof, 'N', id)
+      assert.equal(grades.date, 'D', id)
+    }
+    const ground = earlySiteFeatures(era).features.map(({ properties }) => properties)
+      .filter(({ id, kind }) => row.featureIds.includes(id) && ['land', 'water'].includes(kind))
+    assert.equal(ground.length, era === 'c700' ? 5 : 6, era)
+    for (const { id, grades } of ground) assert.equal(grades.roof, 'N', id)
+  }
+})
+
 test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify the historical evidence', () => {
   const examples = {
     en: [/9\.82 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
@@ -78,7 +95,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     assert.match(laterChannel, /c540-rivoalto-channel-1/)
     assert.ok(card('c540-olivolo-1', later).includes(forti))
     assert.match(card('c540-rivoalto-flats-1', later), /537–538/)
-    assert.doesNotMatch(card('c700-rivoalto-channel-1', after), roof)
+    assert.match(card('c700-rivoalto-channel-1', after), roof)
     assert.doesNotMatch(card('421-altinum-1'), localArea)
     assert.doesNotMatch(earlyEditionNotes(later, locale), localArea)
     const gaps = earlyCoverageRows.find(({ areaId, eraId }) => areaId === 'rivoalto' && eraId === '421').gaps
@@ -101,7 +118,7 @@ test('Rivoalto locators and church diagrams load only in their editions with mod
       assert.equal(earlySiteRecord(id, era === 'c700' ? 'c840' : 'c700'), undefined)
       const datedOnSite = [...reclamation, 'san-lorenzo-early-church', 'olivolo-castle'].includes(id)
       assert.equal(feature.properties.date_grade, datedOnSite ? 'A' : 'C', id)
-      assert.equal(properties.grades.roof, 'D', id)
+      assert.equal(properties.grades.roof, churches.includes(id) ? 'D' : 'N', id)
       assert.equal(properties.height > 0, churches.includes(id), id)
       assert.ok(properties.sourceIds.some(sourceId => /ODbL 1\.0|CC0 1\.0/.test(sources[sourceId].rights)), id)
       if (documentaryLocators.includes(id)) {
@@ -239,7 +256,7 @@ test('the c. 840 Vendramin excavation is a pickable site locator across water sc
     assert.ok(!matches('early-site-volume'))
     assert.ok(!earlySceneLandmarks('c840', features, 'dorigo', '', water).some(f => f.id === id))
     assert.deepEqual(properties.grades, {
-      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'D',
+      position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C',
     })
     const { classification } = style.sources['early-landscape'].data.features
       .find(f => f.id === 'c840-rivoalto-north-1').properties
@@ -254,8 +271,8 @@ test('the c. 840 Vendramin excavation is a pickable site locator across water sc
   for (const locale of ['en', 'it']) {
     const card = earlyFeatureCard(id, 'c840', undefined, locale)
     assert.match(card, locale === 'en'
-      ? /west garden.*horizontal timbers and built hearths.*Gobbo.*ninth-century.*around 700 or 840 is uncertain/
-      : /giardino occidentale.*elementi lignei orizzontali e focolari strutturati.*IX secolo.*intorno al 700 o all’840/)
+      ? /west garden.*horizontal timbers and built hearths.*Gobbo.*ninth-century.*glazed pottery.*grade C.*around 700 or 840 is uncertain/
+      : /giardino occidentale.*elementi lignei orizzontali e focolari strutturati.*IX secolo.*ceramica invetriata.*grado C.*intorno al 700 o all’840/)
     for (const key of properties.sourceIds) assert.ok(card.includes(sources[key].url), key)
   }
   const row = earlyInventory().rows.find(({ eraId, areaId }) => eraId === 'c840' && areaId === 'rivoalto')

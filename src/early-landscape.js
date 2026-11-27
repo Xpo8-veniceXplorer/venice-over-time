@@ -426,7 +426,9 @@ export function earlyLandscape(eraId, water = 'working') {
           kind: scenario === 1 && uncertain ? 'uncertain' : classification,
           uncertain,
           grades: {
-            ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id],
+            ...featureGrades, ...lidoTerrainGrades[properties.id],
+            // Terrain has no roof, as in the 421 and c540 Rivoalto cells.
+            ...(rivoaltoTerrainGrades[properties.id] ? { roof: 'N', ...rivoaltoTerrainGrades[properties.id] } : {}),
             ...(medievalGround ? { date: 'D' } : {}),
             ...(medievalNote ? { roof: 'N' } : {}),
             ...(giudeccaNote ? { roof: 'N',
