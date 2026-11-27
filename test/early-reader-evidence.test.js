@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'
@@ -423,18 +424,19 @@ test('source notes link the license beside localized rights when available', () 
   }
 })
 
-test('early coverage distinguishes required independent review from optional archaeology', () => {
-  for (const [locale, independent, reviewed, archaeology, pending] of [
-    ['en', 'Independent review', 'Corrections required', 'Archaeology review (optional)', 'Pending'],
-    ['it', 'Revisione indipendente', 'Correzioni necessarie', 'Revisione archeologica (facoltativa)', 'In attesa'],
+test('early coverage shows the recorded independent and archaeology decisions', () => {
+  const { independent: decision, archaeology: recorded } = reviewRecords['rivoalto/c540']
+  for (const [locale, independent, archaeology, statuses] of [
+    ['en', 'Independent review', 'Archaeology review', { passed: 'Passed', 'corrections-required': 'Corrections required', pending: 'Pending' }],
+    ['it', 'Revisione indipendente', 'Revisione archeologica', { passed: 'Approvata', 'corrections-required': 'Correzioni necessarie', pending: 'In attesa' }],
   ]) {
     const eras = editions(locale)
     const era = eras.find(item => item.id === 'c540')
     const state = readState('?era=c540', eras, allPlaces)
     const markup = earlyReview(era, state, locale)
-    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${reviewed} · Independent atlas review · Rivoalto c. 540 integration recheck`))
-    assert.ok(markup.includes('/reviews/district-audits/rivoalto-c540.json'))
-    assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${pending}<`))
+    assert.ok(markup.includes(`data-review-stage="independent">${independent} · ${statuses[decision.status]} · ${escape(decision.reviewer)}`))
+    assert.ok(markup.includes(decision.record))
+    assert.ok(markup.includes(`data-review-stage="archaeology">${archaeology} · ${statuses[recorded?.status ?? 'pending']}`))
   }
 })
 

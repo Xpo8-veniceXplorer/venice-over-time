@@ -89,7 +89,7 @@ export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
     artist: it ? 'Verifica del modello' : 'Model review',
     editor: it ? 'Verifica del campione' : 'Sample audit',
     independent: words[locale].approvals,
-    archaeology: it ? 'Revisione archeologica (facoltativa)' : 'Archaeology review (optional)',
+    archaeology: it ? 'Revisione archeologica' : 'Archaeology review',
     specialist: it ? 'Revisione specialistica facoltativa' : 'Optional specialist review',
     italian: it ? 'Revisione linguistica facoltativa' : 'Optional Italian language review',
   }
