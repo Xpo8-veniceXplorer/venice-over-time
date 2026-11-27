@@ -1,38 +1,18 @@
 import data from '../data/facade-types.json' with { type: 'json' }
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
-import { barbarigoFrontage } from './barbarigo-1913-evidence.js'
-import { benvenuti1913 } from './benvenuti-1913.js'
 import { bovolo } from './bovolo.js'
-import { bragora1913 } from './bragora-1913-frontage.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
-import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { botera1500Appearance, featureEvidence } from './city-evidence.js'
-import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, formentiSouthWallId, heldWalls } from './domestic-facades.js'
-import { fraternaFrontage } from './fraterna-1913-frontage.js'
-import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
+import { domesticFacadeEditions, domesticFacadeFor, heldWalls } from './domestic-facades.js'
+import { evidenceCards } from './evidence-cards/index.js'
 import { giudecca1913Disposition } from './giudecca-1913-audit.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { grassiGardenDisposition } from './grassi-garden-1913.js'
-import { gradenigo1997 } from './gradenigo-1997-evidence.js'
-import { grana1913Frontage } from './grana-1913-frontage.js'
-import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
-import { mosto1913 } from './mosto-1913-frontage.js'
-import { paradisoHouse } from './paradiso-house.js'
 import { appearanceFieldsFor } from './period-materials.js'
-import { pieta1913Frontage } from './pieta-1913-frontage.js'
-import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
-import { ramoQuintoTodayFrontage } from './ramo-quinto-today-frontage.js'
-import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
-import { rialtoTodayFrontage } from './rialto-today-frontage.js'
 import { sanLucaFrontage } from './san-luca-frontage.js'
-import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
-import { santElenaFrontage } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
-import { campo1501Frontage } from './santa-croce-campo-frontage.js'
-import { santaGiustina } from './santa-giustina-c1886-evidence.js'
-import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 
 /** @typedef {'casa' | 'casa-a-schiera' | 'palazzetto' | 'palazzo' | 'institutional' | 'industrial'} FacadeType */
 /** @typedef {'flat' | 'round' | 'pointed'} Arch */
@@ -52,26 +32,16 @@ export const facadeTypeSources = data.sources
 const rules = /** @type {Record<string, Record<FacadeType, FacadeRule>>} */ (/** @type {unknown} */ (data.rules))
 const ordinarySources = ['atlas-modern-massing', 'arpav-ctrn-edifici']
 
-// Frontages modeled or held from dated depictions keep their individual treatment.
-// The walls given by ID have reader sections defined in src/review-reader.js.
+// Walls with their own evidence card, and frontages modeled or held from dated depictions,
+// keep their individual treatment.
 const bespokeFrontages = new Set([
-  ...[bragora1913, barbarigoFrontage, benvenuti1913, bovolo, castello5136Frontage, gradenigo1997, giustinianRecanatiGate,
-    mendicantiFrontage, grana1913Frontage, pontePiccoloFrontage, paradisoHouse, mosto1913, pieta1913Frontage,
-    rialtoTodayFrontage, dolfin1913, santElenaFrontage, santaCroceFrontage, fraternaFrontage, ramoQuintoTodayFrontage,
-    campo1501Frontage, santaGiustina].map(({ edition, wallId }) => edition + '/' + wallId),
-  '1500/' + botera1500Appearance.wallId,
+  ...evidenceCards.flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
+    [match.building ?? match.sample ?? []].flat().map(id => era + '/' + id))),
+  ...[bovolo, giustinianRecanatiGate, santaCroceFrontage].map(({ edition, wallId }) => edition + '/' + wallId),
+  // The Rio della Pietà frontage is a landmark card. Its mesh module stays out of the reader.
+  '1913/osm-19269730-9eeceed61e81c698',
   ...Object.keys(sanLucaFrontage.editions).map(edition => edition + '/' + sanLucaFrontage.wallId),
-  ...['1997', 'today'].flatMap(edition => [edition + '/' + ghettoNuovoFrontage.wallId, edition + '/' + formentiSouthWallId]),
-  'c1863/' + cannaregioHouse.id, 'c1863/' + calleOrbiWallId,
-  ...Object.keys(santaSofiaFrontageHolds).map(id => '1500/' + id),
-  ...[...sanSimeonWalls.keys()].map(id => '1913/' + id),
-  '1846/osm-19269730-13c6cad667f24749', // Castello 6218
-  '1913/osm-19269730-e441812e00ec301d', // Querini
-  '1997/osm-20804300-53dc9ee65759e2ef', // Ramo Quinto
-  '1997/osm-18047380-aa91d5a16d30a405', // Chiovere
-  '1846/osm-20223010-e6d950de06605680', // Casa Zane
-  'c1863/osm-20901570-76246bef9cc7a54f', // Ponte Renier
-  'c1886/osm-20223010-ad2bb690f152cc28', // Papadopoli
+  'c1863/' + cannaregioHouse.id, '1500/' + botera1500Appearance.wallId,
   // Fixed-sample audit draws with their own cards.
   ...[sanPolo1913Audit, santaCroce1913Audit].flatMap(({ edition, ordinary }) =>
     ordinary.filter(row => 'title' in row).map(row => edition + '/' + row.id)),
