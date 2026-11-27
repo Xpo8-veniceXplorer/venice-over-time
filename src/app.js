@@ -2,16 +2,16 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
-import { escape as h, icon, illustration, placeIcon } from './template.js'
+import { escape as h, icon, illustration, placeIcon } from './markup.js'
 import { churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
-import { attributeName, bovoloCard, cadastreCredit, featureCard, fixedSampleDisposition, gradeLegend, reviewPanel, reviewWords, santaCroce1913SampleCard, santaCroce1913SamplePath, traceCard } from './review-reader.js'
+import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
 import { bovolo } from './bovolo.js'
 import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
-import { evidenceEditionIds, productionAreas } from './city-evidence.js'
+import { evidenceEditionIds } from './evidence-editions.js'
 import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
@@ -48,6 +48,22 @@ function loadEarlyReader() {
     module => (earlyReader = module),
     () => (earlyReader = null),
   )
+}
+// The city inspector, its evidence cards and their dependencies load on first use.
+let inspector, inspectorLoad
+function loadInspector() {
+  inspectorLoad ??= import('./review-reader.js').then(module => (inspector = module), error => {
+    inspectorLoad = undefined
+    throw error
+  })
+  return inspectorLoad
+}
+function withInspector(run) {
+  if (inspector) return run(inspector)
+  loadInspector().then(run, error => {
+    console.error(error)
+    $('notice').textContent = rt.inspectorUnavailable
+  })
 }
 function earlyReaderFallback() {
   return `<p><a href="#reader" data-reader-fallback>${h(t.reader)}</a>
@@ -259,7 +275,7 @@ async function showTrace(target, opener) {
   const action = ++traceAction
   try {
     const { id, area } = await target
-    const { records, sources } = await loadTraceRecord(area)
+    const [{ records, sources }, { traceCard }] = await Promise.all([loadTraceRecord(area), loadInspector()])
     if (token !== revision || action !== traceAction) return
     const f = records[id]
     if (!traceInEdition(f, edition)) throw new Error('Tracing outside edition')
@@ -318,13 +334,15 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const earlyDetails = city && !state.terrainReference && ['c540', 'c840', 'c1200', 'c1346'].includes(era.id)
-      if (!geography || (early && !earlyRenderer) || (legacyCity && !reconstruction) || (earlyDetails && !earlyReconstruction)) {
+      if (!geography || (early && !earlyRenderer) || (legacyCity && (!reconstruction || !inspector)) || (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([
           geography ?? import('./geography.js').then(module => (geography = module)),
           early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
           legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
+          // Building picks in the 3D city open evidence records, so load the inspector with the scene.
+          legacyCity && loadInspector(),
           earlyDetails && (earlyReconstruction ?? import('./early-reconstruction.js').then(module => (earlyReconstruction = module))),
         ])
         if (currentRevision !== revision) return
@@ -388,6 +406,11 @@ async function renderMap() {
 }
 function openFeatureRecord(featureId, properties = {}) {
   const era = state.era
+  withInspector(module => {
+    if (state.era === era) showFeatureRecord(module, era, featureId, properties)
+  })
+}
+function showFeatureRecord({ featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath }, era, featureId, properties) {
   const id = properties.building_id ?? featureId
   const auditPath = santaCroce1913SamplePath(era, id)
   const host = $('dialog-content')
@@ -411,7 +434,7 @@ function openFeatureRecord(featureId, properties = {}) {
 function sampleOmission(eraId, id) {
   if (eraId === zeccaCourt.edition && id === zeccaCourt.id)
     return { title: zeccaCourt.title[locale], notice: zeccaCourt.omission[locale] }
-  const disposition = fixedSampleDisposition(eraId, id)
+  const disposition = inspector.fixedSampleDisposition(eraId, id)
   if (disposition) return { title: disposition.title[locale], notice: rt.sampleOmitted(eraId) }
 }
 function renderReviewKey() {
@@ -425,7 +448,8 @@ function renderReviewKey() {
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
-  if (inspect && state.building && !early) {
+  if (inspect && state.building && !early && !inspector) loadInspector().then(renderReviewKey, error => console.error(error))
+  else if (inspect && state.building && !early) {
     const disposition = sampleOmission(state.era, state.building)
     const giudeccaSite = giudecca1913Disposition(state.era, state.building)
     const label = disposition?.title ??
@@ -586,9 +610,12 @@ function info() {
 }
 function openBovolo() {
   if (state.era !== bovolo.edition || state.view !== '3d') return
-  $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
-  if (!infoControl.open) infoControl.showModal()
-  $('bovolo-card-title').focus()
+  withInspector(({ bovoloCard }) => {
+    if (state.era !== bovolo.edition || state.view !== '3d') return
+    $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
+    if (!infoControl.open) infoControl.showModal()
+    $('bovolo-card-title').focus()
+  })
 }
 
 function openEarlyReview(featureId = '', focus = false) {
@@ -679,88 +706,89 @@ document.addEventListener('click', (event) => {
   }
   if (button.hasAttribute('data-open-trace'))
     return showTrace(findEditionTrace(state.trace, evidenceEditionIds.indexOf(state.era)), button)
-  if (button.hasAttribute('data-open-building')) {
+  if (button.hasAttribute('data-open-building')) return withInspector(({ santaCroce1913SamplePath }) => {
     if (sampleOmission(state.era, state.building) || giudecca1913Disposition(state.era, state.building) ||
         santaCroce1913SamplePath(state.era, state.building))
       return openFeatureRecord(state.building)
     if (!map?.inspectBuilding()) $('notice').textContent = rt.buildingOffscreen
-    return
-  }
+  })
   if (button.dataset.earlyTerrain) return openEarlyTerrain(button.dataset.earlyTerrain, true)
   if (button.dataset.reviewFeature) return openEarlyReview(button.dataset.reviewFeature, Boolean(button.closest('#info')))
   if (button.hasAttribute('data-review')) {
     if (findEra().mode === 'early') return openEarlyReview()
-    $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
-    const coverage = /** @type {HTMLDetailsElement} */ ($('district-coverage'))
-    coverage.addEventListener('toggle', async () => {
-      if (!coverage.open) return
-      try {
-        const response = await fetch(releasePath('/reviews/traced-extents.json'))
-        if (!response.ok) throw new Error()
-        const report = await response.json()
-        const number = new Intl.NumberFormat(locale)
-        for (const row of report.rows.filter(row => row.edition === state.era)) {
-          const host = coverage.querySelector('[data-area-extent="' + CSS.escape(row.area) + '"]')
-          if (!(host instanceof HTMLElement)) continue
-          host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
-            rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
-          if (Number.isInteger(row.buildingCandidates) && Number.isInteger(row.blockCandidates))
-            host.textContent += ' ' + rt.buildingsTraced + ' · ' + number.format(row.buildingCandidates) + '. ' +
-              rt.blocksTraced + ' · ' + number.format(row.blockCandidates) + '.'
-          host.hidden = false
-        }
-      } catch { $('notice').textContent = rt.unavailable }
+    return withInspector(({ reviewPanel }) => {
+      $('dialog-content').innerHTML = reviewPanel(findEra(), findPlace(), places, state.inspection, locale)
+      const coverage = /** @type {HTMLDetailsElement} */ ($('district-coverage'))
+      coverage.addEventListener('toggle', async () => {
+        if (!coverage.open) return
+        try {
+          const response = await fetch(releasePath('/reviews/traced-extents.json'))
+          if (!response.ok) throw new Error()
+          const report = await response.json()
+          const number = new Intl.NumberFormat(locale)
+          for (const row of report.rows.filter(row => row.edition === state.era)) {
+            const host = coverage.querySelector('[data-area-extent="' + CSS.escape(row.area) + '"]')
+            if (!(host instanceof HTMLElement)) continue
+            host.textContent = rt.tracedArea + ' · ' + number.format(row.tracedInsideModernAreaM2) + ' m². ' +
+              rt.uncoveredArea + ' · ' + number.format(row.modernAreaWithoutTracingsM2) + ' m².'
+            if (Number.isInteger(row.buildingCandidates) && Number.isInteger(row.blockCandidates))
+              host.textContent += ' ' + rt.buildingsTraced + ' · ' + number.format(row.buildingCandidates) + '. ' +
+                rt.blocksTraced + ' · ' + number.format(row.blockCandidates) + '.'
+            host.hidden = false
+          }
+        } catch { $('notice').textContent = rt.unavailable }
+      })
+      const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
+      samples.addEventListener('toggle', async () => {
+        if (!samples.open) return
+        const host = samples.querySelector('div')
+        try {
+          const response = await fetch(releasePath('/reviews/building-draws.json'))
+          if (!response.ok) throw new Error()
+          const { packets } = await response.json()
+          const groups = packets.filter(p => p.eraId === state.era).map(p => {
+            const option = (id, lng, lat, label) =>
+              `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
+            const rows = p.ordinary.map(([id, lng, lat], index) => {
+              const site = sampleOmission(p.eraId, id)
+              const target = giudecca1913Target(p.eraId, id)
+              const giudeccaSite = giudecca1913Disposition(p.eraId, id)
+              const draw = p.area === 'dorsoduro' && p.eraId === 'today'
+                ? (locale === 'it' ? 'Estrazione n.' : 'Draw') + ' ' + (index + 1) + ' · ' : ''
+              const label = site ? `${site.title} · ${site.notice}`
+                : giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : target?.label[locale]
+              if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
+                return option(id, lng, lat, label ? `${label} · ${id}` : draw + id)
+              return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
+                option(marketId, market.anchor[0], market.anchor[1], market.label[locale])).join('')
+            })
+            return `<optgroup label="${h(p.area)}">${rows.join('')}</optgroup>`
+          }).join('')
+          host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
+            <button class="notes">${h(rt.go)}</button></form>`
+        } catch { host.textContent = rt.unavailable }
+      })
+      const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
+      chooser.addEventListener('toggle', async () => {
+        if (!chooser.open) return
+        const host = chooser.querySelector('div')
+        try {
+          const index = evidenceEditionIds.indexOf(state.era)
+          const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
+          if (pendingTrace === state) await restoreTrace()
+          const { productionAreas } = await import('./city-evidence.js')
+          const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
+          const groups = districts.map(([area, district]) =>
+            `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
+              `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</optgroup>`).join('')
+          const downloads = districts.map(([area, district]) =>
+            `<a href="${h(releasePath('/district-tracings/' + area + '.geojson'))}" download>${h(district.name)}</a>`).join(' · ')
+          host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${groups}</select></label>
+            <button class="notes">${h(rt.go)}</button></form><p>${h(rt.districtData)}<br>${downloads}</p>` : '<p>' + h(rt.noTraces) + '</p>'
+        } catch { host.textContent = rt.unavailable }
+      })
+      infoControl.showModal()
     })
-    const samples = /** @type {HTMLDetailsElement} */ ($('sample-chooser'))
-    samples.addEventListener('toggle', async () => {
-      if (!samples.open) return
-      const host = samples.querySelector('div')
-      try {
-        const response = await fetch(releasePath('/reviews/building-draws.json'))
-        if (!response.ok) throw new Error()
-        const { packets } = await response.json()
-        const groups = packets.filter(p => p.eraId === state.era).map(p => {
-          const option = (id, lng, lat, label) =>
-            `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
-          const rows = p.ordinary.map(([id, lng, lat], index) => {
-            const site = sampleOmission(p.eraId, id)
-            const target = giudecca1913Target(p.eraId, id)
-            const giudeccaSite = giudecca1913Disposition(p.eraId, id)
-            const draw = p.area === 'dorsoduro' && p.eraId === 'today'
-              ? (locale === 'it' ? 'Estrazione n.' : 'Draw') + ' ' + (index + 1) + ' · ' : ''
-            const label = site ? `${site.title} · ${site.notice}`
-              : giudeccaSite ? giudecca1913DispositionLabel(giudeccaSite, locale) : target?.label[locale]
-            if (p.area !== sanPoloMarket1997.area || p.eraId !== sanPoloMarket1997.edition || id !== sanPoloMarket1997.stockId)
-              return option(id, lng, lat, label ? `${label} · ${id}` : draw + id)
-            return Object.entries(sanPoloMarket1997.markets).map(([marketId, market]) =>
-              option(marketId, market.anchor[0], market.anchor[1], market.label[locale])).join('')
-          })
-          return `<optgroup label="${h(p.area)}">${rows.join('')}</optgroup>`
-        }).join('')
-        host.innerHTML = `<form id="sample-form"><label>${h(rt.sample)}<select name="building">${groups}</select></label>
-          <button class="notes">${h(rt.go)}</button></form>`
-      } catch { host.textContent = rt.unavailable }
-    })
-    const chooser = /** @type {HTMLDetailsElement} */ ($('trace-chooser'))
-    chooser.addEventListener('toggle', async () => {
-      if (!chooser.open) return
-      const host = chooser.querySelector('div')
-      try {
-        const index = evidenceEditionIds.indexOf(state.era)
-        const available = (await loadTraceRecord()).filter(f => traceInEdition(f, index))
-        if (pendingTrace === state) await restoreTrace()
-        const districts = Object.entries(productionAreas).filter(([area]) => available.some(f => f.area === area))
-        const groups = districts.map(([area, district]) =>
-          `<optgroup label="${h(district.name)}">${available.filter(f => f.area === area).map(f =>
-            `<option value="${h(f.id)}">${h(f.label[locale])}</option>`).join('')}</optgroup>`).join('')
-        const downloads = districts.map(([area, district]) =>
-          `<a href="${h(releasePath('/district-tracings/' + area + '.geojson'))}" download>${h(district.name)}</a>`).join(' · ')
-        host.innerHTML = available.length ? `<form id="trace-form"><label>${h(rt.tracings)}<select name="feature">${groups}</select></label>
-          <button class="notes">${h(rt.go)}</button></form><p>${h(rt.districtData)}<br>${downloads}</p>` : '<p>' + h(rt.noTraces) + '</p>'
-      } catch { host.textContent = rt.unavailable }
-    })
-    infoControl.showModal()
-    return
   }
   if (button.dataset.orbit) return benchmark(button.dataset.orbit)
   if (button.dataset.approach === 'camerlenghi-1913' && hasCamerlenghiView(state.era, state.place)) {
@@ -853,7 +881,7 @@ infoControl.addEventListener('submit', async (event) => {
   if (form.id === 'sample-form') {
     const option = form.querySelector('option:checked')
     if (!(option instanceof HTMLOptionElement)) return
-    const disposition = fixedSampleDisposition(state.era, option.value)
+    const disposition = inspector.fixedSampleDisposition(state.era, option.value)
     if (disposition) state.view = '3d'
     state.inspection = 'height'
     const target = giudecca1913Target(state.era, option.value)

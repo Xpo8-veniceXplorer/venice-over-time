@@ -1,6 +1,7 @@
 import { bilingual as bi } from '../evidence-sources.js'
 import { alaNapoleonicaId } from '../ala-napoleonica-1913.js'
 import { alaNapoleonica1886Id } from '../ala-napoleonica-c1886.js'
+import { rialtoTodayPhotos } from '../rialto-comparison-views.js'
 
 /** @type {import('./index.js').EvidenceCard[]} */
 export default [
@@ -53,16 +54,7 @@ export default [
       },
     ],
     sources: [
-      {
-        title: bi('Rialto from the north · 5 April 2024', 'Rialto da nord · 5 aprile 2024'),
-        url: 'https://commons.wikimedia.org/wiki/File:Pont_du_Rialto_vu_depuis_le_grand_canal.jpg',
-        rights: bi('Alex Sirac · CC BY 4.0', 'Alex Sirac · CC BY 4.0'),
-      },
-      {
-        title: bi('Rialto from the southwest · 11 December 2024', 'Rialto da sud-ovest · 11 dicembre 2024'),
-        url: 'https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg',
-        rights: bi('kallerna · CC BY-SA 4.0', 'kallerna · CC BY-SA 4.0'),
-      },
+      ...rialtoTodayPhotos,
       {
         title: bi('Residential footprint 450089509', 'Sagoma residenziale 450089509'),
         url: 'https://www.openstreetmap.org/way/450089509',

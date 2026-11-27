@@ -1,4 +1,4 @@
-import { escape as h } from './template.js'
+import { escape as h } from './markup.js'
 import rules from '../data/roof-fitting-rules.json' with { type: 'json' }
 
 const cecchetti27 = ['Bartolomeo Cecchetti · Archivio veneto 27, p. 27',
