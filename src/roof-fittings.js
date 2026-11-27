@@ -27,7 +27,7 @@ const { LngLat, MercatorCoordinate } = maplibregl
  * @property {readonly string[]} editions - Edition IDs directly supported by evidence.
  */
 
-export const roofFittingsMinZoom = 16.2
+export const roofFittingsMinZoom = 16.5
 export const roofFittingsMaxDistance = 280
 
 /** @type {readonly RoofFittingPlacement[]} */
