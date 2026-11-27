@@ -31,10 +31,13 @@ export const facadeTypeSources = data.sources
 const rules = /** @type {Record<string, Record<FacadeType, FacadeRule>>} */ (/** @type {unknown} */ (data.rules))
 const ordinarySources = ['atlas-modern-massing', 'arpav-ctrn-edifici']
 
+// Cards that cover only a roof or chimney leave the wall below its generated façade.
+const roofOnlyCards = new Set(['san-polo-dieci-savi-roof', 'santa-croce-ponte-croce-c1729-chimney'])
+
 // Walls with their own evidence card, and frontages modeled or held from dated depictions,
 // keep their individual treatment.
 const bespokeFrontages = new Set([
-  ...evidenceCards.flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
+  ...evidenceCards.filter(({ id }) => !roofOnlyCards.has(id)).flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
     [match.building ?? match.sample ?? []].flat().map(id => era + '/' + id))),
   ...[bovolo, giustinianRecanatiGate, santaCroceFrontage].map(({ edition, wallId }) => edition + '/' + wallId),
   // The Rio della Pietà frontage is a landmark card. Its mesh module stays out of the reader.

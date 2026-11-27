@@ -8,6 +8,7 @@ import { Scene, ShaderLib } from 'three'
 import data from '../data/facade-types.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
+import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, inferFacadeType, trimWidth, typeFacadeEligible,
   typeFacadeFor } from '../src/facade-types.js'
 import { fraternaFrontage } from '../src/fraterna-1913-frontage.js'
@@ -259,5 +260,32 @@ test('a building keeps the type it first draws with, whatever tiles load and in 
     const [[type]] = sessions
     assert.ok(type, id)
     for (const types of sessions) assert.deepEqual(types, [type, type, type], id)
+  }
+})
+
+test('an evidence card about a chimney leaves the wall its generated façade', () => {
+  const id = 'osm-20804300-2f35176fd10fb478'
+  assert.ok(evidenceCards.some(({ id: card, match }) => card === 'santa-croce-ponte-croce-c1729-chimney' && match.building === id))
+  const features = [35010, 35011].flatMap(x => buildingTile({ x, y: 23461, z: 16 }))
+  const wall = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first <= 1 && p.last >= 1)
+  assert.ok(wall)
+  assert.equal(typeFacadeEligible('c1729', wall.properties), true)
+  assert.equal(typeFacadeFor('c1729', wall.properties).value, inferFacadeType(wall.properties))
+  const { building_lon: lng, building_lat: lat } = wall.properties
+  const map = mapWith(features, new LngLatBounds([lng - 0.002, lat - 0.0015], [lng + 0.002, lat + 0.0015]))
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, appearanceFor, typeFacades)
+  const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
+  assert.ok(generated?.geometry.userData.typeFacades.buildings.includes(id))
+  dispose()
+  // Every card about a wall's frontage or appearance still keeps its wall out.
+  for (const { id: card, edition, match } of evidenceCards) {
+    if (['santa-croce-ponte-croce-c1729-chimney', 'san-polo-dieci-savi-roof'].includes(card)) continue
+    for (const eraId of [edition].flat().filter(era => domesticFacadeEditions.includes(era))) {
+      const index = domesticFacadeEditions.indexOf(eraId)
+      for (const building of [match.building ?? match.sample ?? []].flat()) {
+        assert.equal(typeFacadeEligible(eraId, { ...wall.properties, building_id: building, first: index, last: index }), false, card)
+      }
+    }
   }
 })
