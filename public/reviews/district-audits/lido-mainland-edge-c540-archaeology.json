@@ -3,13 +3,17 @@
   "edition": "c540",
   "key": "lido-mainland-edge/c540",
   "stage": "archaeology",
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "blocking": {
+    "en": "The low and high water surfaces are editorial scenario choices without a derivation from measured index points with indicative ranges, which the accuracy standard requires. The same gap applies to every early edition, so it needs a lagoon-wide derivation.",
+    "it": "Le superfici dell’acqua bassa e alta sono scelte editoriali di scenario, non derivate da punti indice misurati con i relativi intervalli indicativi, come richiede lo standard di accuratezza. La stessa lacuna riguarda tutte le edizioni antiche e richiede una derivazione per l’intera laguna."
+  },
   "note": {
-    "en": "No archaeological site lies in this area around 540. The landward margin follows the late Roman transgression reported by Favero and Serandrei Barbero (1983), and the western flats follow Bondesan and Furlanetto (2012). Excavation at present-day Malamocco reaches no further back than the twelfth century. The water levels remain provisional scenarios; their numerical check against the central curves is open.",
-    "it": "Intorno al 540 in quest’area non vi sono siti archeologici. Il margine di terraferma segue la trasgressione tardoromana descritta da Favero e Serandrei Barbero (1983) e le piane occidentali seguono Bondesan e Furlanetto (2012). Gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo. I livelli dell’acqua restano scenari provvisori; la loro verifica numerica sulle curve del centro è aperta."
+    "en": "No dated site is shown for this edition. The landward margin follows the late Roman transgression reported by Favero and Serandrei Barbero (1983), and the western flats follow Bondesan and Furlanetto (2012). Excavation at present-day Malamocco reaches no further back than the twelfth century. Corrections are still required: the working level matches Ammerman et al.’s published values, but the low and high water bounds have no derivation from measured index points.",
+    "it": "Per questa edizione non sono raffigurati siti datati. Il margine di terraferma segue la trasgressione tardoromana descritta da Favero e Serandrei Barbero (1983) e le piane occidentali seguono Bondesan e Furlanetto (2012). Gli scavi nel borgo attuale di Malamocco non risalgono oltre il XII secolo. Restano necessarie correzioni: il livello di riferimento corrisponde ai valori pubblicati da Ammerman et al., ma i limiti basso e alto non derivano da punti indice misurati."
   },
   "scope": "Each archaeological and geomorphological reading shown for the area–edition, checked against its published report.",
   "readings": [
@@ -93,8 +97,8 @@
         "finding": "ZMPS is the mean tide level of 1884–1909, central year 1897, adopted in 1910. Relative sea level rose about 2.5 mm/yr over the last 150 years."
       },
       "record": "§2.1",
-      "verdict": "datum verified; numerical level open",
-      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level comes from curves not reopened in this pass (research record, water.verification), and the low and high values are editorial bounds. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
+      "verdict": "open: bounds not derived from measured index points",
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is checked against Ammerman et al. 2017, p. 1625 (research record, water.verification.workingLevel). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
     },
     {
       "id": "lido-settlement",

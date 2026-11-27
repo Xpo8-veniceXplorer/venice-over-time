@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
   "note": {
-    "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102 km² change class between the low and high water scenarios. No dated site lies in this area at this date.",
-    "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102 km², cambiano classe tra lo scenario basso e quello alto. In quest’area non vi sono siti datati per questa data."
+    "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102 km² change class between the low and high water scenarios. No dated site is shown in this area for this edition.",
+    "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102 km², cambiano classe tra lo scenario basso e quello alto. Per questa edizione non sono raffigurati siti datati in quest’area."
   },
   "scope": "Editor audit of every land and water polygon and every dated site in the area–edition (no sampling), tracing each attribute to its source.",
   "gradeScore": {
@@ -1515,31 +1515,31 @@
       "id": "adriatic-class",
       "finding": "The evidence card called the open Adriatic a channel.",
       "fix": "fixed",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "terrain-roof",
       "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
       "fix": "fixed: roof marked not applicable (N) on every cell",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "san-nicolo-label",
       "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
       "fix": "fixed",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "row-limits",
       "finding": "The limits only asked to confirm river mouths and inlets and did not describe the scene or its water-sensitive area.",
       "fix": "fixed: count and area stated in both languages, with the no-picture line",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "seventh-century-emergence",
       "finding": "The audit recorded Favero and Serandrei Barbero’s seventh-century emergence, but the reader omitted it.",
       "fix": "fixed: published in the c. 700 Lido note with its citation",
-      "commit": "90e6e698"
+      "commit": "9f9c9001"
     }
   ],
   "sources": {

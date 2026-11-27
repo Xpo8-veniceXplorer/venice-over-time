@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
   "note": {
-    "en": "The register for c. 540 was rechecked against the published reports. They support schematic terrain in which the landward margin was invaded by the lagoon after the late Roman transgression. No dwelling is attested in this area around 540. The shore, the inlet positions and local levels remain unresolved. The water levels are provisional scenarios; their numerical check against the central curves remains open.",
-    "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. Le fonti sostengono un terreno schematico in cui il margine di terraferma fu invaso dalla laguna dopo la trasgressione tardoromana. In quest’area non sono attestate abitazioni intorno al 540. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I livelli dell’acqua sono scenari provvisori; la loro verifica numerica sulle curve del centro resta aperta."
+    "en": "The register for c. 540 was rechecked against the published reports. They support schematic terrain in which the landward margin was invaded by the lagoon after the late Roman transgression. No dwelling is attested in this area around 540. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+    "it": "Il registro delle fonti per il 540 circa è stato riverificato sui rapporti pubblicati. Le fonti sostengono un terreno schematico in cui il margine di terraferma fu invaso dalla laguna dopo la trasgressione tardoromana. In quest’area non sono attestate abitazioni intorno al 540. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
   },
   "scope": "Source register, dated event list and contested readings for the area–edition, rechecked against the published reports.",
   "sources": [
@@ -156,8 +156,8 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "docs/early-lagoon.md chose -1.7 m ZMPS from interpolation, with Cittanova as context. The Ammerman et al. curves (1999, 2017) and McClennen and Housley (2006) were not reopened in this pass, so the number is not verified here.",
-      "bounds": "The low (-2 m) and high (-1.1 m) values are editorial scenario choices (docs/early-lagoon.md, Water level by edition), not measured limits."
+      "workingLevel": "−1.67 m at AD 540 from the same interpolation; the working value −1.7 m matches it. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "bounds": "No published index-point set or uncertainty band supports the low (−2 m) and high (−1.1 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [
       {
@@ -171,8 +171,8 @@
         "id": "landscape/central2017",
         "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
         "url": "https://doi.org/10.15184/aqy.2017.164",
-        "reopened": false,
-        "note": "Eighth-century central level about −1.6 to −1.4 m on the 1897 datum, per docs/early-lagoon.md."
+        "reopened": true,
+        "note": "p. 1625: about −2 m in the second century AD and −1.6 to −1.4 m by the eighth century, on the 1897 datum, from the 1999 curve. No uncertainty band."
       },
       {
         "id": "mcclennen2006",

@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
   "note": {
-    "en": "The register for the 421 Lido and mainland edge was rechecked against the published geological, river and archaeological reports. They support a schematic barrier, lagoon, tidal flats and mainland margin, with no settlement or route at this date. The Fusina structure dates to the eighth century; the Sant’Ilario chapel is first recorded in 819 and Metamauco is named in the 840 pact, and their earlier history is unresolved. The fifth-century shore, the inlet positions and local levels remain unresolved. The water levels are provisional scenarios; their numerical check against the central curves remains open.",
-    "it": "Il registro delle fonti per il Lido e il margine di terraferma nel 421 è stato riverificato sui rapporti geologici, fluviali e archeologici pubblicati. Le fonti sostengono una rappresentazione schematica del cordone litoraneo, della laguna, delle piane di marea e del margine di terraferma, senza insediamenti o percorsi per questa data. La struttura di Fusina risale all’VIII secolo; la cappella di Sant’Ilario è attestata per la prima volta nell’819 e Metamauco è nominata nel patto dell’840, mentre la loro storia precedente resta incerta. Restano incerte la linea di riva del V secolo, la posizione delle bocche e le quote locali. I livelli dell’acqua sono scenari provvisori; la loro verifica numerica sulle curve del centro resta aperta."
+    "en": "The register for the 421 Lido and mainland edge was rechecked against the published geological, river and archaeological reports. They support a schematic barrier, lagoon, tidal flats and mainland margin. No dated site, settlement or route is shown for this edition. The Fusina structure dates to the eighth century; the Sant’Ilario chapel is first recorded in 819 and Metamauco is named in the 840 pact, and their earlier history is unresolved. The fifth-century shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+    "it": "Il registro delle fonti per il Lido e il margine di terraferma nel 421 è stato riverificato sui rapporti geologici, fluviali e archeologici pubblicati. Le fonti sostengono una rappresentazione schematica del cordone litoraneo, della laguna, delle piane di marea e del margine di terraferma. Per questa edizione non sono raffigurati siti, insediamenti o percorsi datati. La struttura di Fusina risale all’VIII secolo; la cappella di Sant’Ilario è attestata per la prima volta nell’819 e Metamauco è nominata nel patto dell’840, mentre la loro storia precedente resta incerta. Restano incerte la linea di riva del V secolo, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
   },
   "scope": "Source register, dated event list and contested readings for the area–edition, rechecked against the published reports.",
   "sources": [
@@ -154,8 +154,8 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "docs/early-lagoon.md chose -1.8 m ZMPS from the Ammerman et al. curve, San Francesco del Deserto and Cittanova. The Ammerman et al. curves (1999, 2017) and McClennen and Housley (2006) were not reopened in this pass, so the number is not verified here.",
-      "bounds": "The low (-2.2 m) and high (-1.3 m) values are editorial scenario choices (docs/early-lagoon.md, Water level by edition), not measured limits."
+      "workingLevel": "−1.77 m at AD 421 from a linear interpolation of Ammerman et al. 2017, p. 1625 (about −2 m in the second century, −1.6 to −1.4 m by the eighth); the working value −1.8 m matches it. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "bounds": "No published index-point set or uncertainty band supports the low (−2.2 m) and high (−1.3 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [
       {
@@ -169,8 +169,8 @@
         "id": "landscape/central2017",
         "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
         "url": "https://doi.org/10.15184/aqy.2017.164",
-        "reopened": false,
-        "note": "Eighth-century central level about −1.6 to −1.4 m on the 1897 datum, per docs/early-lagoon.md."
+        "reopened": true,
+        "note": "p. 1625: about −2 m in the second century AD and −1.6 to −1.4 m by the eighth century, on the 1897 datum, from the 1999 curve. No uncertainty band."
       },
       {
         "id": "mcclennen2006",

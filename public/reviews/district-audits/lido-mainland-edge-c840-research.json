@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas research review R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
   "note": {
-    "en": "The register for c. 840 was rechecked against the published reports. The event list holds the Sant’Ilario chapel granted in May 819, the eighth-century Fusina structure with its other published readings, and Metamauco, named in the 840 pact and still unlocated. The shore, the inlet positions and local levels remain unresolved. The water levels are provisional scenarios; their numerical check against the central curves remains open.",
-    "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. L’elenco degli eventi comprende la cappella di Sant’Ilario concessa nel maggio 819, la struttura di Fusina dell’VIII secolo con le altre letture pubblicate e Metamauco, nominata nel patto dell’840 e ancora da localizzare. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I livelli dell’acqua sono scenari provvisori; la loro verifica numerica sulle curve del centro resta aperta."
+    "en": "The register for c. 840 was rechecked against the published reports. The event list holds the Sant’Ilario chapel granted in May 819, the eighth-century Fusina structure with its other published readings, and Metamauco, named in the 840 pact and still unlocated. The shore, the inlet positions and local levels remain unresolved. The low and high water bounds lack a derivation from measured index points and remain open.",
+    "it": "Il registro delle fonti per l’840 circa è stato riverificato sui rapporti pubblicati. L’elenco degli eventi comprende la cappella di Sant’Ilario concessa nel maggio 819, la struttura di Fusina dell’VIII secolo con le altre letture pubblicate e Metamauco, nominata nel patto dell’840 e ancora da localizzare. Restano incerte la linea di riva, la posizione delle bocche e le quote locali. I limiti basso e alto del livello dell’acqua non derivano ancora da punti indice misurati e restano aperti."
   },
   "scope": "Source register, dated event list and contested readings for the area–edition, rechecked against the published reports.",
   "sources": [
@@ -73,9 +73,9 @@
       "id": "landscape/central2017",
       "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
       "url": "https://doi.org/10.15184/aqy.2017.164",
-      "record": "Article",
-      "access": "Not reopened: Cambridge returned HTTP 403.",
-      "finding": "Water scenario context for c. 700 and c. 840 (8th-century central level about −1.6 to −1.4 m on the 1897 datum, per docs/early-lagoon.md)."
+      "record": "p. 1625",
+      "access": "Publisher returned HTTP 403; the open full text on Zenodo (https://zenodo.org/records/14350090) was read.",
+      "finding": "From the curve of Ammerman et al. 1999 (fig. 3), relative sea level was approximately −2 m in the second century AD and had risen to −1.6 to −1.4 m by the eighth century, on the 1897 tide-gauge standard. No uncertainty band is given for the curve."
     },
     {
       "id": "housley2004",
@@ -131,7 +131,7 @@
       "url": "https://www.archeosub.it/aiasub/anzio.htm",
       "record": "Conference abstract",
       "access": "Open; read.",
-      "finding": "Summary of the 1996 paper: remains in the Malamocco–Marghera canal are read as a production settlement that, after the Brenta mouth was diverted into the area after 1400, supplied drinking water to Venice; butchered animal bones confirm sources placing a slaughterhouse there. Only the diversion is dated; no radiocarbon date is given. The summary predates the 1997 season reported by Calaon."
+      "finding": "Summary of the 1996 paper: remains in the Malamocco–Marghera canal are read as a production settlement intended, after the Brenta mouth was diverted into the area after 1400, to supply drinking water to Venice; butchered animal bones confirm sources placing a slaughterhouse there. Only the diversion is dated; no radiocarbon date is given. The summary predates the 1997 season reported by Calaon."
     },
     {
       "id": "fusinaPark",
@@ -215,8 +215,8 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "docs/early-lagoon.md chose -1.35 m ZMPS from editorial interpolation, with Cittanova as an external comparison. The Ammerman et al. curves (1999, 2017) and McClennen and Housley (2006) were not reopened in this pass, so the number is not verified here.",
-      "bounds": "The low (-1.6 m) and high (-0.8 m) values are editorial scenario choices (docs/early-lagoon.md, Water level by edition), not measured limits."
+      "workingLevel": "The working value −1.35 m lies above the published eighth-century range of −1.6 to −1.4 m. It is an editorial interpolation toward later editions, with no published value for c. 840. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "bounds": "No published index-point set or uncertainty band supports the low (−1.6 m) and high (−0.8 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [
       {
@@ -230,8 +230,8 @@
         "id": "landscape/central2017",
         "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice",
         "url": "https://doi.org/10.15184/aqy.2017.164",
-        "reopened": false,
-        "note": "Eighth-century central level about −1.6 to −1.4 m on the 1897 datum, per docs/early-lagoon.md."
+        "reopened": true,
+        "note": "p. 1625: about −2 m in the second century AD and −1.6 to −1.4 m by the eighth century, on the 1897 datum, from the 1999 curve. No uncertainty band."
       },
       {
         "id": "mcclennen2006",
@@ -278,7 +278,7 @@
     },
     {
       "reading": "Fusina 1",
-      "note": "Calaon reports eighth-century radiocarbon dates. The summary of Fozzati and Bressan’s 1996 paper reads a production settlement that supplied drinking water after the Brenta mouth was diverted there after 1400; the lagoon park list reports a Roman pier base found in 1994. The card names and links all three."
+      "note": "Calaon reports eighth-century radiocarbon dates. The summary of Fozzati and Bressan’s 1996 paper reads a production settlement intended to supply drinking water after the Brenta mouth was diverted there after 1400; the lagoon park list reports a Roman pier base found in 1994. The card names and links all three."
     }
   ],
   "georeferencing": "No survey of this date exists; the first surveyed lagoon maps are Sabbadino’s of the 1540s–1550s. No sheet is registered for this area–edition, so there are no held-out residuals to publish.",

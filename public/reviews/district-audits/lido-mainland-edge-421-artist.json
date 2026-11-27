@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas artist check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
   "note": {
     "en": "All 21 terrain cells carry source links, labels in both languages and a grade for each attribute; roofs are marked not applicable. The card calls the Adriatic open sea and the San Nicolò opening is labelled schematic. Both saved views open the Lido reader in English and Italian at all three water levels.",
     "it": "Tutte le 21 unità di terreno hanno collegamenti alle fonti, etichette nelle due lingue e un grado per ogni attributo; il tetto è indicato come non applicabile. La scheda indica l’Adriatico come mare aperto e la bocca di San Nicolò è etichettata come schematica. Entrambe le viste salvate aprono la scheda del Lido in inglese e in italiano con tutti e tre i livelli dell’acqua."
@@ -109,19 +109,19 @@
       "id": "adriatic-class",
       "finding": "The card already read “Open sea” for 421.",
       "status": "verified",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "terrain-roof",
       "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
       "status": "fixed: roof marked not applicable (N) on every cell",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "san-nicolo-label",
       "finding": "The label already read “Schematic San Nicolò inlet”.",
       "status": "verified",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "saved-views",
@@ -132,13 +132,13 @@
       "id": "row-limits",
       "finding": "The limits did not state the row’s water-sensitive area.",
       "status": "fixed: count and area stated in both languages, with the no-picture line",
-      "commit": "ad5da215"
+      "commit": "4c410caa"
     },
     {
       "id": "later-attestations",
-      "finding": "The row said the Sant’Ilario chapel belongs to later centuries; it is first recorded in 819 and its earlier history is unresolved.",
+      "finding": "The row said the Sant’Ilario chapel belongs to later centuries and gave no attestation for Metamauco. The chapel is first recorded in 819, and the 840 pact names Metamauco; their earlier history is unresolved.",
       "status": "fixed",
-      "commit": "90e6e698"
+      "commit": "9f9c9001, 8c928f60"
     }
   ],
   "previousReviews": [

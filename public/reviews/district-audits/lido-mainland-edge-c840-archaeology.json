@@ -3,13 +3,17 @@
   "edition": "c840",
   "key": "lido-mainland-edge/c840",
   "stage": "archaeology",
-  "status": "passed",
+  "status": "corrections-required",
   "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
+  "reviewedRevision": "8c928f60dd6ae7e176082dc4691710da845bce49",
+  "blocking": {
+    "en": "The low and high water surfaces are editorial scenario choices without a derivation from measured index points with indicative ranges, which the accuracy standard requires. The same gap applies to every early edition, so it needs a lagoon-wide derivation.",
+    "it": "Le superfici dell’acqua bassa e alta sono scelte editoriali di scenario, non derivate da punti indice misurati con i relativi intervalli indicativi, come richiede lo standard di accuratezza. La stessa lacuna riguarda tutte le edizioni antiche e richiede una derivazione per l’intera laguna."
+  },
   "note": {
-    "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named and linked in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated. The water levels remain provisional scenarios; their numerical check against the central curves is open.",
-    "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate e collegate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare. I livelli dell’acqua restano scenari provvisori; la loro verifica numerica sulle curve del centro è aperta."
+    "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named and linked in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated. Corrections are still required: the −1.35 m working level is an editorial interpolation, and the low and high water bounds have no derivation from measured index points.",
+    "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate e collegate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare. Restano necessarie correzioni: il livello di riferimento di −1,35 m è un’interpolazione editoriale e i limiti basso e alto non derivano da punti indice misurati."
   },
   "scope": "Each archaeological and geomorphological reading shown for the area–edition, checked against its published report.",
   "readings": [
@@ -92,8 +96,8 @@
         "finding": "ZMPS is the mean tide level of 1884–1909, central year 1897, adopted in 1910. Relative sea level rose about 2.5 mm/yr over the last 150 years."
       },
       "record": "§2.1",
-      "verdict": "datum verified; numerical level open",
-      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level comes from curves not reopened in this pass (research record, water.verification), and the low and high values are editorial bounds. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
+      "verdict": "open: bounds not derived from measured index points",
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level is checked against Ammerman et al. 2017, p. 1625 (research record, water.verification.workingLevel). The low and high values are editorial bounds with no index-point derivation. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
     },
     {
       "id": "lido-settlement",
