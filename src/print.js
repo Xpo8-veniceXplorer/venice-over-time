@@ -2,7 +2,7 @@ import OpenSeadragon from 'openseadragon'
 import woodcutControls from '../data/woodcut-controls.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
 import { releasePath } from './release-path.js'
-import { icon } from './template.js'
+import { icon } from './markup.js'
 import './print.css'
 
 // Fractions of the uncropped Cleveland impression.
