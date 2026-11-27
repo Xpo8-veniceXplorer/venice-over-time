@@ -110,8 +110,11 @@ function siteRecords(era, rows, sources) {
       const { properties } = feature
       if (index && !properties.reading) continue
       const record = checkRecord(feature, era, rows, sources, { reading })
+      // Before 900 a building may show schematic massing with height D (owner's rule, 27 Nov).
+      // Any other record with height D stays flat.
       if (!Number.isFinite(properties.height) || properties.height < (properties.base ?? 0) ||
-          !Number.isFinite(properties.base ?? 0) || (properties.grades.height === 'D' && properties.height !== 0)) {
+          !Number.isFinite(properties.base ?? 0) ||
+          (properties.grades.height === 'D' && properties.height !== 0 && properties.kind !== 'building')) {
         record.errors.push('inconsistent-extrusion')
       }
       records.push({
