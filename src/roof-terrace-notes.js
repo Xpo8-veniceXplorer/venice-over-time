@@ -31,14 +31,33 @@ const notes = {
   },
 }
 
-export function roofTerraceNotes(eraId, locale) {
+const rialto1500Detail = {
+  en: [
+    'In the museum image, look just right of the square bell tower for the low deck on slender supports above the pitched tiles. The open railing has upright divisions and a panel hangs from it.',
+    'Below and to the left of the deck, the round sign shows a sturgeon in a wreath. Together with the patriarch’s loggia at San Silvestro, the Storione sign at Calle del Sturion and Riva del Vin identifies the San Polo waterfront. The canopy and overlapping buildings obscure the connection to the deck. Its supporting roof, bank and survival to 1500 remain unknown. The atlas leaves it unplaced.',
+  ],
+  it: [
+    'Nell’immagine del museo, appena a destra del campanile quadrato, si vede un piano rialzato su sostegni sottili sopra le falde a coppi. Il parapetto aperto è scandito da montanti e vi è appeso un pannello.',
+    'Più in basso a sinistra, l’insegna rotonda raffigura uno storione in una ghirlanda. Insieme alla loggia del patriarca a San Silvestro, l’insegna dello Storione all’angolo tra Calle del Sturion e Riva del Vin identifica la riva di San Polo. La tettoia e gli edifici sovrapposti nascondono il collegamento con la piattaforma. Restano ignoti il tetto d’appoggio, la sponda e la permanenza della struttura fino al 1500. L’atlante la lascia senza collocazione.',
+  ],
+  image: 'https://gallerieaccademia.it/wp-content/immagini-opere/gallery-354a2093eb046967d5f5c62b4baff346.jpg',
+  storione: 'https://www.conoscerevenezia.it/?p=62444',
+}
+
+export function roofTerraceNotes(eraId, locale, placeId = '') {
   if (!Object.hasOwn(notes, eraId)) return ''
   const note = notes[eraId]
   const chimney = note.chimney?.[locale]
+  const rialto = eraId === '1500' && placeId === 'ponte-di-rialto'
   const title = locale === 'it' ? 'Altane' : 'Roof terraces (altane)'
   const chimneyTitle = locale === 'it' ? ' e comignoli' : ' and chimneys'
   return `<details data-roof-terrace-notes><summary>${title}${chimney ? chimneyTitle : ''}</summary>
     <p>${h(note[locale])}</p>${chimney ? `
     <p>${h(chimney)}</p>` : ''}
-    <ul>${note.sources.map(([label, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(label)}</a></li>`).join('')}</ul></details>`
+    ${rialto ? `<div data-rialto-altana-detail>
+      ${rialto1500Detail[locale].map(paragraph => `<p>${h(paragraph)}</p>`).join('')}
+    </div>` : ''}
+    <ul>${note.sources.map(([label, url]) => `<li><a href="${h(url)}" target="_blank" rel="noopener">${h(label)}</a></li>`).join('')}
+      ${rialto ? `<li><a href="${h(rialto1500Detail.image)}" target="_blank" rel="noopener">${locale === 'it' ? 'Carpaccio · immagine del museo' : 'Carpaccio · museum image'}</a></li>
+      <li><a href="${h(rialto1500Detail.storione)}" target="_blank" rel="noopener">Giovanni Malgarotto · L’osteria del Sturion</a></li>` : ''}</ul></details>`
 }

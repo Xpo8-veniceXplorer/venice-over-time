@@ -64,3 +64,29 @@ test('only the 1500 notes describe the painted chimney and its unresolved placem
     }
   }
 })
+
+test('only 1500 Rialto identifies the Storione sign and locates the platform in the painting', () => {
+  for (const [locale, limits] of [
+    ['en', /supporting roof, bank and survival to 1500 remain unknown.*leaves it unplaced/],
+    ['it', /Restano ignoti il tetto d’appoggio, la sponda e la permanenza della struttura fino al 1500.*senza collocazione/],
+  ]) {
+    for (const era of editions(locale)) {
+      const general = roofTerraceNotes(era.id, locale)
+      const rialto = roofTerraceNotes(era.id, locale, 'ponte-di-rialto')
+      for (const nearby of ['campo-san-polo', 'san-stae']) {
+        assert.equal(roofTerraceNotes(era.id, locale, nearby), general)
+      }
+      if (era.id !== '1500') {
+        assert.equal(rialto, general)
+        continue
+      }
+      assert.match(rialto, /data-rialto-altana-detail/)
+      assert.match(rialto, /(?:square bell tower.*slender supports above the pitched tiles.*open railing|campanile quadrato.*sostegni sottili sopra le falde a coppi.*parapetto aperto)/)
+      assert.match(rialto, /San Silvestro.*Storione.*Calle del Sturion.*Riva del Vin.*San Polo/)
+      assert.match(rialto, limits)
+      assert.match(rialto, /href="https:\/\/gallerieaccademia\.it\/wp-content\/immagini-opere\/gallery-354a2093eb046967d5f5c62b4baff346\.jpg"/)
+      assert.match(rialto, /href="https:\/\/www\.conoscerevenezia\.it\/\?p=62444"/)
+      assert.doesNotMatch(rialto, /<img\b|Ca[’'] da Mosto/)
+    }
+  }
+})
