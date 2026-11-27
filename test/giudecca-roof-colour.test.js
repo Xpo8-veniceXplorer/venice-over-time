@@ -12,6 +12,7 @@ import { roofTone, roofTones, wallToneExpression } from '../src/city-tones.js'
 globalThis.location ??= new URL('https://example.com')
 
 const fallback = periodMaterials[appearanceFor('1997').roof.value].baseColor
+const extrusionColour = latest['paint_fill-extrusion']['fill-extrusion-color']
 const [paintedId] = data.paintedIds
 const held = 'osm-1388412270-311173ca3e88306d'
 const flat = 'giudecca-ex-fregnan-lot-1-ctrn-2826073-1997'
@@ -21,14 +22,20 @@ test('distant Giudecca roof and ridge paint follows the exact dated building ID'
   assert.deepEqual(validateStyleMin(style), [])
   for (const layer of ['city-roofs', 'city-ridges']) {
     const paint = style.layers.find(item => item.id === layer).paint['fill-extrusion-color']
-    const result = createPropertyExpression(paint, latest['paint_fill-extrusion']['fill-extrusion-color'])
+    const result = createPropertyExpression(paint, extrusionColour)
     assert.equal(result.result, 'success')
     for (const [id, colour] of [[paintedId, data.familyColour], [held, roofTone(fallback, held)], [undefined, fallback]]) {
       const value = result.value.evaluate({ zoom: 14.8 }, { properties: id ? { building_id: id } : {} })
       assert.deepEqual(value, StyleColor.parse(colour))
     }
-    const late = cityStyle('1913').layers.find(item => item.id === layer).paint['fill-extrusion-color']
-    assert.doesNotMatch(JSON.stringify(late), new RegExp(data.familyColour))
+    const late = createPropertyExpression(cityStyle('1913').layers.find(item => item.id === layer).paint['fill-extrusion-color'],
+      extrusionColour)
+    assert.equal(late.result, 'success')
+    const lateFallback = periodMaterials[appearanceFor('1913').roof.value].baseColor
+    for (const id of [paintedId, held]) {
+      assert.deepEqual(late.value.evaluate({ zoom: 14.8 }, { properties: { building_id: id } }),
+        StyleColor.parse(roofTone(lateFallback, id)))
+    }
   }
   assert.deepEqual(cityStyle('1997').layers.find(item => item.id === 'city-buildings').paint['fill-extrusion-color'],
     wallToneExpression(appearanceFor('1997').colour.value))

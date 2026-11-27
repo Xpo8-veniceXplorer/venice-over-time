@@ -42,6 +42,7 @@ import { sites } from './evidence-landmarks.js'
 import { grandCanalMouthAppearance, grandCanalMouthSource, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 import { giudeccaEarlyFrontage } from './giudecca-early-frontages.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources } from './period-materials.js'
+import { wallTone } from './city-tones.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { gradeColors } from './review-style.js'
 import { reviewRoute } from './review-cameras.js'
@@ -1189,7 +1190,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         it: 'Tavolozza indicativa dell’edizione. Restano da verificare i materiali e il colore di questo edificio.',
       } },
       roof,
-      colour,
+      colour: { ...colour, value: wallTone(colour.value, properties.building_id) },
     }, locale)
   } else if (properties.id === f.id && Object.hasOwn(sites, f.id) && ['present', 'inferred'].includes(f.state)) {
     const fields = appearanceFieldsFor(eraId, f.id)

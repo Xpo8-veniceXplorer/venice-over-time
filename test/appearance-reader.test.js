@@ -3,6 +3,7 @@ import test from 'node:test'
 import giudeccaModern from '../data/district-work/giudecca-modern.json' with { type: 'json' }
 import { appearanceSection } from '../src/appearance-reader.js'
 import { editions, places } from '../src/catalog.js'
+import { wallTone } from '../src/city-tones.js'
 import { evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
 import { featureCard, reviewPanel, traceCard } from '../src/review-reader.js'
@@ -54,9 +55,21 @@ test('residential frontage and the edition palette disclose different evidence i
     assert.match(card, type)
     assert.match(card, analogy)
     assert.match(card, date)
-    const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: 'ctrn-unmatched' })
+    const buildingId = 'ctrn-unmatched-1a'
+    const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: buildingId })
     assert.doesNotMatch(fallback, /Façade type|Tipo di facciata/)
     assert.match(fallback, palette)
+    const colourRow = row(fallback, locale === 'en' ? 'Wall colour' : 'Colore dei muri')
+    const roofRow = row(fallback, locale === 'en' ? 'Roof material' : 'Materiale della copertura')
+    const { colour, roof } = appearanceFor('today')
+    const swatch = wallTone(colour.value, buildingId)
+    assert.notEqual(swatch, colour.value)
+    assert.ok(colourRow.includes(`style="background:${swatch}"`))
+    for (const [fieldRow, field] of [[colourRow, colour], [roofRow, roof]]) {
+      assert.match(fieldRow, /C · (Inferred|Inferito)/)
+      assert.ok(fieldRow.includes(escape(field.note[locale])))
+      assert.ok(fieldRow.includes(escape(periodAppearanceSources[field.sourceIds[0]].url)))
+    }
   }
 })
 
