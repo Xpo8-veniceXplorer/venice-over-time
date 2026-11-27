@@ -12,7 +12,9 @@
 - Primary records that could be read online: the *Gazzetta di Venezia* for 1870–1899 on archive.org, the 1808 register transcribed by EPFL, and dated plans and photographs already registered in the atlas.
 - Secondary histories and lists, cited as such.
 
-**The 1808 check.** The Napoleonic cadastre is a dated survey that falls between the c. 1729 and 1846 editions. Its sheets record surveys of 1808–09, so ranges bracketed by it use 1808 as the earliest year and 1809 as the latest. Every canal fill was tested against it, except the Rio de la Crea, whose surviving street is too short. The Rio de Sant’Andrea was checked at its western end. Each present street on a filled course was taken from OpenStreetMap (Overpass, 27 November 2026). Points were sampled about every 4 m along it, and the EPFL 1808 class under each point was recorded: water, street, building or courtyard. The shares are quoted in each record. Above about 40% water, the canal was still open in 1808. Below 5% water, with mostly street or building, it was already filled. Anything between is reported as ambiguous. The vector edition is weakest at canal banks (its authors aligned it to OSM), so the 1808 sheets themselves still need a check (see open items).
+**The 1808 check.** The Napoleonic cadastre is a dated survey that falls between the c. 1729 and 1846 editions. Its sheets record surveys of 1808–09, so ranges bracketed by it use 1808 as the earliest year and 1809 as the latest. Every canal fill was tested against it. Each present street on a filled course was taken from OpenStreetMap (Overpass, 27 November 2026). Points were sampled about every 4 m along it, and the EPFL 1808 class under each point was recorded: water, street, building or courtyard. The shares are quoted in each record. Above about 40% water, the canal was still open in 1808. Below 5% water, with mostly street or building, it was already filled. Water at the very ends of a street, where it meets a surviving canal, is discounted; this applies to Via Eugenia (7%) and Santi Apostoli (6%). Anything else between is inconclusive. Those records have no primary record and say why.
+
+Three canals were checked differently. The Rio de Sant’Andrea was checked at its western end. The Rio de la Crea, whose surviving street is a 9 m stub, was checked against the 1808 water polygon on its filled reach. The San Leonardo and Rio de la Crea records carry the changed reach as a polygon, and the full route is only the `site`. The vector edition is weakest at canal banks (its authors aligned it to OSM), so the 1808 sheets themselves still need a check (see open items).
 
 **Fields.** `earliest` and `latest` are the supported bounds of the change, from its first visible works to the first record of the completed state. `effect` assigns each edition slot (0 = 1500 … 7 = Today) to `before` or `after`. A slot whose nominal year falls inside the range carries an `effectNote` with the chosen default and how to settle it. Nominal years are 1500, 1729, 1846, 1863, 1886, 1913, 1997 and 2026. `geometryRef` is a list. Each entry has a role (`before`, `after`, `both` or `site`) and one of four types: an OSM way, relation or node; a repository feature ID; EPFL 1808 feature IDs with their `geometry_id` (null for water and street features, which have none); or a lon/lat polygon with its derivation. `primaryRecord.inspected` says whether the record itself was read for this list. A record cited only through a study stays `false`.
 
@@ -24,7 +26,7 @@
 - **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 35.
 - **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 86.
 
-Every canal fill is C. The Conoscere Venezia list and the Wikipedia list both come from Zucchetta, so they are not independent. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
+Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
 ## Coverage
 
@@ -80,7 +82,8 @@ These are the slots where the evidence does not settle the state. Each record ca
 - **Ala Napoleonica in 1846 and c. 1863.** Correr dates completion only to the Austrian period.
 - **Cotonificio Veneziano and Junghans in c. 1886 and 1913:** first mill and first Giudecca plant undated.
 - **Arsenale Piemonte dock in 1913.** The event defaults to before, but the bake shows the headland in 1913. One of them has to change once the 1903–17 works are dated.
-- **Marittima western mole doubling (1907–15)** in 1913, and **Sant’Elena’s fill after 1911** in 1913. Both default to before, which matches the bake. The Sant’Elena fill has no dated depiction between 1913 and the August 1996 aerial.
+- **Marittima western mole doubling (1907–15)** in 1913, and **Sant’Elena’s fill after 1911** in 1913. Both default to before, which matches the bake. The Sant’Elena fill has no dated depiction between 1913 and the August 1996 aerial. Its footprint is the part of the 1997 trace outside the 1913 traces and the parade ground. The Baedeker neatline clips the 1913 trace on the east, so that edge may include older land.
+- **Rio de la Crea:** only the last ~57 m before the Cannaregio Canal was filled in 1834 and reopened. The 1998 decision and the 21 July 2012 OSM mapping bound the reopening; 1997 keeps the street.
 - **Molino Stucky:** the first mill (1883–84) is dated by the *Gazzetta*. The later phases (1890–96, 1907, 1920–25) rest on one secondary history, and the c. 1886 trace is an approximate group.
 
 ## Not yet covered

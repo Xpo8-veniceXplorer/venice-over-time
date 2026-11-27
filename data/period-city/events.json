@@ -475,11 +475,11 @@
       "geometryRef": [
         {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             172321023
           ],
-          "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
+          "note": "Present Rio Terà San Leonardo; the reach polygon below carries the state."
         },
         {
           "type": "polygon",
@@ -574,17 +574,17 @@
         },
         {
           "type": "repo",
-          "role": "both",
+          "role": "site",
           "file": "public/city/revisions.geojson",
           "ids": [
             "rio-de-san-leonardo",
             "rio-terra-san-leonardo"
           ],
-          "note": "Atlas water (editions 0–1) and street (editions 2–7) on this course."
+          "note": "Atlas water (editions 0–1) and street (editions 2–7) on the whole course."
         },
         {
           "type": "repo",
-          "role": "both",
+          "role": "site",
           "file": "data/district-work/cannaregio.json",
           "ids": [
             "cannaregio-san-leonardo-rio-1729",
@@ -649,11 +649,11 @@
       "geometryRef": [
         {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             172321023
           ],
-          "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
+          "note": "Present Rio Terà San Leonardo; the reach polygon below carries the state."
         },
         {
           "type": "polygon",
@@ -712,7 +712,7 @@
         },
         {
           "type": "repo",
-          "role": "both",
+          "role": "site",
           "file": "public/city/revisions.geojson",
           "ids": [
             "rio-de-san-leonardo",
@@ -2122,12 +2122,8 @@
       ],
       "earliest": 1807,
       "latest": 1811,
-      "primaryRecord": {
-        "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
-        "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 176246344: building 65%, courtyard 19%, water 15%. The vector edition was inspected; the original 1808 sheet was not.",
-        "inspected": true
-      },
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No works record was found online, and the 1808 vector result is inconclusive here (EPFL 1808 check along OSM way 176246344: building 65%, courtyard 19%, water 15%) pending an alignment check against the original sheet. The range comes from the compiled lists.",
       "secondarySources": [
         {
           "title": "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
@@ -2253,12 +2249,8 @@
       ],
       "earliest": 1818,
       "latest": 1850,
-      "primaryRecord": {
-        "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
-        "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 311044691: street 53%, building 47%, which is ambiguous. The vector edition was inspected; the original 1808 sheet was not.",
-        "inspected": true
-      },
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No works record was found online, and the 1808 vector result is inconclusive here (EPFL 1808 check along OSM way 311044691: street 53%, building 47%, which is ambiguous) pending an alignment check against the original sheet. The range comes from the compiled lists.",
       "secondarySources": [
         {
           "title": "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
@@ -2529,12 +2521,8 @@
       ],
       "earliest": 1827,
       "latest": 1835,
-      "primaryRecord": {
-        "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
-        "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 172380688: street 67%, water 16%, building 12%. The vector edition was inspected; the original 1808 sheet was not.",
-        "inspected": true
-      },
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No works record was found online, and the 1808 vector result is inconclusive here (EPFL 1808 check along OSM way 172380688: street 67%, water 16%, building 12%) pending an alignment check against the original sheet. The range comes from the compiled lists.",
       "secondarySources": [
         {
           "title": "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
@@ -2589,7 +2577,7 @@
       "primaryRecord": {
         "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
         "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. The surviving Rio Terà de la Crea way (181733347) is too short (~9 m) for a useful 1808 check. The vector edition was inspected; the original 1808 sheet was not.",
+        "note": "The 1808 survey brackets the fill. EPFL 1808 water polygon way/23459 (660 m²) lies on the last ~57 m of the Rio de la Crea before the Cannaregio Canal, so that reach was open in 1808. The vector edition was inspected; the original 1808 sheet was not.",
         "inspected": true
       },
       "secondarySources": [
@@ -2620,15 +2608,61 @@
           "ways": [
             181733347
           ],
-          "note": "Present street on the filled course (OSM, extract of 27 November 2026)."
+          "note": "Surviving 9 m stub of the Rio Terà de la Crea (OSM, extract of 27 November 2026)."
+        },
+        {
+          "type": "epfl-1808",
+          "role": "before",
+          "features": [
+            {
+              "id": "way/23459",
+              "geometryId": null
+            }
+          ],
+          "note": "1808 water polygon on the course of the canal."
+        },
+        {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3211844,
+              45.4446375
+            ],
+            [
+              12.3214594,
+              45.4449622
+            ],
+            [
+              12.3215527,
+              45.4450778
+            ],
+            [
+              12.3216418,
+              45.4450423
+            ],
+            [
+              12.3215475,
+              45.4449255
+            ],
+            [
+              12.3212726,
+              45.4446009
+            ],
+            [
+              12.3211844,
+              45.4446375
+            ]
+          ],
+          "derivation": "The last ~57 m of OSM way 172380675 before the Cannaregio Canal: the part lying on EPFL 1808 water polygon way/23459 (buffered 3 m), beside the surviving Rio Terà de la Crea, buffered 4 m either side. The history limits the 1834 fill to this reach."
         },
         {
           "type": "osm",
-          "role": "before",
+          "role": "site",
           "ways": [
             172380675
           ],
-          "note": "Present reopened canal; its course approximates the filled reach."
+          "note": "The whole present canal; only the clipped reach was filled."
         }
       ],
       "dateGrade": "C",
@@ -2660,12 +2694,8 @@
       ],
       "earliest": 1856,
       "latest": 1856,
-      "primaryRecord": {
-        "title": "Napoleonic cadastre of 1808, vector edition by EPFL (di Lenardo et al.), pinned commit 15dafe2",
-        "url": "https://doi.org/10.5281/zenodo.16761169",
-        "note": "The 1808 survey brackets the fill. EPFL 1808 check along OSM way 172448000: building 50%, courtyard 30%, water 10%, street 10%. The vector edition was inspected; the original 1808 sheet was not.",
-        "inspected": true
-      },
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No works record was found online, and the 1808 vector result is inconclusive here (EPFL 1808 check along OSM way 172448000: building 50%, courtyard 30%, water 10%, street 10%) pending an alignment check against the original sheet. The range comes from the compiled lists.",
       "secondarySources": [
         {
           "title": "Conoscere Venezia, Elenco dei rio terà (canali interrati) esistenti a Venezia",
@@ -5841,7 +5871,7 @@
       "geometryRef": [
         {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             138841259
           ],
@@ -5901,10 +5931,11 @@
       "geometryRef": [
         {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             138841259
-          ]
+          ],
+          "note": "Present complex; the addition is not separated within it."
         }
       ],
       "dateGrade": "C",
@@ -5948,10 +5979,11 @@
       "geometryRef": [
         {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             138841259
-          ]
+          ],
+          "note": "Present complex; the addition is not separated within it."
         }
       ],
       "dateGrade": "C",
@@ -5995,10 +6027,11 @@
       "geometryRef": [
         {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             138841259
-          ]
+          ],
+          "note": "Present complex; the addition is not separated within it."
         }
       ],
       "dateGrade": "C",
@@ -6713,13 +6746,207 @@
       ],
       "geometryRef": [
         {
+          "type": "polygon",
+          "role": "after",
+          "coordinates": [
+            [
+              12.3651123,
+              45.4287265
+            ],
+            [
+              12.3662066,
+              45.4292084
+            ],
+            [
+              12.366786,
+              45.4283651
+            ],
+            [
+              12.3665929,
+              45.4276272
+            ],
+            [
+              12.3670864,
+              45.4257899
+            ],
+            [
+              12.3667216,
+              45.4252327
+            ],
+            [
+              12.3656702,
+              45.4249014
+            ],
+            [
+              12.3643827,
+              45.4246454
+            ],
+            [
+              12.3630953,
+              45.4247508
+            ],
+            [
+              12.3616791,
+              45.4250219
+            ],
+            [
+              12.3603916,
+              45.4254436
+            ],
+            [
+              12.3595333,
+              45.4260459
+            ],
+            [
+              12.3589325,
+              45.4266333
+            ],
+            [
+              12.3590455,
+              45.4270055
+            ],
+            [
+              12.3603788,
+              45.4264719
+            ],
+            [
+              12.3613035,
+              45.4260431
+            ],
+            [
+              12.36114,
+              45.42597
+            ],
+            [
+              12.36162,
+              45.42541
+            ],
+            [
+              12.36249,
+              45.42534
+            ],
+            [
+              12.3629,
+              45.42574
+            ],
+            [
+              12.36262,
+              45.42615
+            ],
+            [
+              12.3619,
+              45.42631
+            ],
+            [
+              12.3616975,
+              45.4262194
+            ],
+            [
+              12.3616829,
+              45.4267691
+            ],
+            [
+              12.36262,
+              45.4266
+            ],
+            [
+              12.36411,
+              45.42797
+            ],
+            [
+              12.3641308,
+              45.4286454
+            ],
+            [
+              12.3651123,
+              45.4287265
+            ]
+          ],
+          "derivation": "Part of the castello-santelena-1997 Landsat trace outside the 1913 Sant’Elena and gardens traces, the historic islet and the bake’s c. 1886–1913 parade ground (149,998 m²). The Baedeker neatline clips the 1913 trace on its east side, so land east of it may already have existed in 1913; the 1997 trace mixes 30 m pixels."
+        },
+        {
+          "type": "polygon",
+          "role": "after",
+          "coordinates": [
+            [
+              12.3594904,
+              45.4307444
+            ],
+            [
+              12.3596621,
+              45.4316629
+            ],
+            [
+              12.3608208,
+              45.4321448
+            ],
+            [
+              12.3618722,
+              45.4323405
+            ],
+            [
+              12.3626447,
+              45.4321448
+            ],
+            [
+              12.363224,
+              45.4315274
+            ],
+            [
+              12.3626661,
+              45.4313919
+            ],
+            [
+              12.362709,
+              45.4307142
+            ],
+            [
+              12.362748,
+              45.4305979
+            ],
+            [
+              12.3615797,
+              45.430656
+            ],
+            [
+              12.3615777,
+              45.4307321
+            ],
+            [
+              12.3595001,
+              45.4306867
+            ],
+            [
+              12.3594904,
+              45.4307444
+            ]
+          ],
+          "derivation": "Part of the castello-santelena-1997 Landsat trace outside the 1913 Sant’Elena and gardens traces, the historic islet and the bake’s c. 1886–1913 parade ground (39,998 m²). The Baedeker neatline clips the 1913 trace on its east side, so land east of it may already have existed in 1913; the 1997 trace mixes 30 m pixels."
+        },
+        {
           "type": "repo",
-          "role": "both",
+          "role": "before",
+          "file": "data/district-work/castello.json",
+          "ids": [
+            "castello-santelena-1913"
+          ]
+        },
+        {
+          "type": "repo",
+          "role": "after",
+          "file": "data/district-work/castello.json",
+          "ids": [
+            "castello-santelena-1997"
+          ]
+        },
+        {
+          "type": "repo",
+          "role": "site",
           "file": "public/city/revisions.geojson",
           "ids": [
             "santelena-modern-reclamation"
           ],
-          "note": "The bake’s water mask over the land reclaimed after 1913; it approximates the increment."
+          "note": "The bake’s broad display mask; it also covers older land and is not the footprint."
         }
       ],
       "dateGrade": "C",
@@ -7850,7 +8077,7 @@
         "cannaregio"
       ],
       "earliest": 1998,
-      "latest": 2018,
+      "latest": 2012,
       "primaryRecord": null,
       "primaryRecordMissing": "Primary record not found. The municipal decision of 1998 and the works dates were not located.",
       "secondarySources": [
@@ -7863,19 +8090,59 @@
           "title": "Wikipedia (it), Rio terà, chronological list of fills",
           "url": "https://it.wikipedia.org/wiki/Rio_ter%C3%A0",
           "note": "The 1834 fill was later reopened."
+        },
+        {
+          "title": "OpenStreetMap, history of way 172380675",
+          "url": "https://www.openstreetmap.org/way/172380675/history"
         }
       ],
       "geometryRef": [
         {
+          "type": "polygon",
+          "role": "both",
+          "coordinates": [
+            [
+              12.3211844,
+              45.4446375
+            ],
+            [
+              12.3214594,
+              45.4449622
+            ],
+            [
+              12.3215527,
+              45.4450778
+            ],
+            [
+              12.3216418,
+              45.4450423
+            ],
+            [
+              12.3215475,
+              45.4449255
+            ],
+            [
+              12.3212726,
+              45.4446009
+            ],
+            [
+              12.3211844,
+              45.4446375
+            ]
+          ],
+          "derivation": "The last ~57 m of OSM way 172380675 before the Cannaregio Canal: the part lying on EPFL 1808 water polygon way/23459 (buffered 3 m), beside the surviving Rio Terà de la Crea, buffered 4 m either side. The history limits the 1834 fill to this reach."
+        },
+        {
           "type": "osm",
-          "role": "after",
+          "role": "site",
           "ways": [
             172380675
-          ]
+          ],
+          "note": "Version 1, 21 July 2012, already runs to the Cannaregio Canal bank (end node 1832894439 at 12.3216834, 45.4451774)."
         }
       ],
       "dateGrade": "C",
-      "dateNote": "The Comune decided the reopening in 1998; the works year is not given. The page’s photograph of the reopened canal is stored under an April 2018 upload path, which is an inference, not a dated record. Recorded because modern sources show water that 1997 did not have.",
+      "dateNote": "The Comune decided the reopening in 1998; the works year is not given. OSM version 1 of the canal, mapped on 21 July 2012, already reaches the Cannaregio Canal, which bounds the reopening by 2012. A mapping date is not a works record. Recorded because modern sources show water that 1997 did not have.",
       "effect": {
         "before": [
           0,
