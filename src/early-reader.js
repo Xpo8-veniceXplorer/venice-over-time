@@ -442,7 +442,7 @@ export function earlyLandscapeCard(id, era, { water, terrainReference }, locale)
   const sources = feature?.sourceIds.map(key => rivoalto421 && key === 'cassiodorus'
     ? { ...earlyLandscapeSources[key], note: t.rivoalto421.cassiodorus }
     : earlyLandscapeSources[key]).filter(Boolean) || []
-  const classLabel = terrainId === '421' && feature?.zone === 'adriatic'
+  const classLabel = feature?.zone === 'adriatic'
     ? (locale === 'en' ? 'Open sea' : 'Mare aperto')
     : t.landscapeKinds[feature?.classification]
   const terrainClass = feature && [classLabel, feature.uncertain && t.landscapeKinds.uncertain]
