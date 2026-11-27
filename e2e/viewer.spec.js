@@ -156,6 +156,45 @@ test('the tall woodcut locator stays visible and clickable below the full Places
   await expect(locator).not.toHaveAttribute('open', '')
 })
 
+test('Whole print fits the open window again after a resize', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 })
+  await page.goto('/?era=1500&view=print')
+  const sheet = page.locator('.woodcut-sheet')
+  const frame = page.locator('.woodcut-window')
+  const fits = async () => {
+    const [outer, inner] = [await frame.boundingBox(), await sheet.boundingBox()]
+    return inner.x >= outer.x - 2 && inner.x + inner.width <= outer.x + outer.width + 2 &&
+      inner.y >= outer.y - 2 && inner.y + inner.height <= outer.y + outer.height + 2
+  }
+  await page.getByRole('button', { name: 'Whole print' }).click()
+  await expect.poll(fits).toBe(true)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(fits).toBe(true)
+})
+
+test('woodcut pins behind the cards leave the tab order', async ({ page }) => {
+  await page.setViewportSize({ width: 761, height: 900 })
+  await page.goto('/?era=1500&view=print&place=san-pietro-di-castello')
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toBeVisible()
+  // Pins under a card leave the tab order; pins in the open window stay in it.
+  const covered = async () => page.evaluate(() => {
+    const within = (/** @type {DOMRect | undefined} */ box, /** @type {number} */ x, /** @type {number} */ y) =>
+      Boolean(box) && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+    const cards = ['places', 'detail'].map(id => document.getElementById(id)?.getBoundingClientRect())
+    const open = document.querySelector('.woodcut-window')?.getBoundingClientRect()
+    return [...document.querySelectorAll('.woodcut-pin')].filter(pin => getComputedStyle(pin).visibility === 'visible').map(pin => {
+      const { x, y, width, height } = pin.getBoundingClientRect()
+      const [cx, cy] = [x + width / 2, y + height / 2]
+      return { under: cards.some(card => within(card, cx, cy)), open: within(open, cx, cy), tabIndex: pin.tabIndex }
+    })
+  })
+  await expect.poll(async () => (await covered()).some(pin => pin.under)).toBe(true)
+  for (const pin of await covered()) {
+    if (pin.under) expect(pin.tabIndex).toBe(-1)
+    if (pin.open) expect(pin.tabIndex).toBe(0)
+  }
+})
+
 test('historical request failure keeps the modern map and recovers on retry', async ({
   page,
 }) => {

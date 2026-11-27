@@ -64,6 +64,8 @@ export function mountPrint(container, {place, locale, onSelect}) {
   let marker
   let loadingLocator = false
   let printFailed = false
+  // Whether the view shows the whole print, so a resize can fit it again.
+  let whole = false
   const overlays = []
   // The print fills the stage under the floating cards. Its whole-print view
   // fits the open window between them, which print.css lays out.
@@ -98,11 +100,16 @@ export function mountPrint(container, {place, locale, onSelect}) {
     const chosen = lookup()
     const occupied = []
     const ordered = chosen ? [chosen, ...overlays.filter(pin => pin !== chosen)] : overlays
+    // Pins outside the open window sit behind the cards; the Places list still reaches them.
+    const { left, top, right, bottom } = margins()
+    const { width, height } = plane.getBoundingClientRect()
     for (const pin of ordered) {
       const position = viewer.viewport.pixelFromPoint(pin.location, true)
       // A close-up reveals the adjacent buildings in San Marco. At city scale they overlap.
       const visible = occupied.every(other => position.distanceTo(other) >= 40)
+      const open = position.x >= left && position.x <= width - right && position.y >= top && position.y <= height - bottom
       pin.button.style.visibility = visible ? 'visible' : 'hidden'
+      pin.button.tabIndex = open ? 0 : -1
       pin.button.setAttribute('aria-pressed', String(pin === chosen))
       if (visible) occupied.push(position)
     }
@@ -110,6 +117,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
 
   function focus(immediately = true) {
     const target = lookup()
+    whole = !target
     if (target) {
       const zoom = Math.min(viewer.viewport.getMaxZoom(), Math.max(4, viewer.viewport.getHomeZoom() * 4))
       viewer.viewport.zoomTo(zoom, null, immediately)
@@ -156,15 +164,22 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   })
   viewer.addHandler('animation', positionPins)
-  viewer.addHandler('resize', () => {
+  for (const name of /** @type {const} */ (['canvas-drag', 'canvas-scroll', 'canvas-pinch', 'canvas-key', 'canvas-double-click'])) {
+    viewer.addHandler(name, () => { whole = false })
+  }
+  // OpenSeadragon restores its own centre and zoom after 'after-resize', so refit once it is done.
+  viewer.addHandler('after-resize', () => queueMicrotask(() => {
+    if (disposed) return
     viewer.viewport.setMargins(margins())
+    if (whole) viewer.viewport.goHome(true)
     positionPins()
-  })
+  }))
   viewer.addOnceHandler('tile-drawn', () => { root.querySelector('img').hidden = true })
   viewer.addHandler('tile-load-failed', () => { printFailed = true; report() })
   for (const button of buttons) {
     button.onclick = () => {
-      if (!button.dataset.zoom) { viewer.viewport.goHome(reduced); return }
+      whole = !button.dataset.zoom
+      if (whole) { viewer.viewport.goHome(reduced); return }
       viewer.viewport.zoomBy(Number(button.dataset.zoom), null, reduced)
       viewer.viewport.applyConstraints(reduced)
     }
