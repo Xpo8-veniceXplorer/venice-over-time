@@ -1,4 +1,5 @@
 import { caDaMosto, mostoSources } from './ca-da-mosto.js'
+import { wallTone } from './city-tones.js'
 import giudeccaEarlyFrontages from '../data/giudecca-early-frontages.json' with { type: 'json' }
 import { earlyDomesticSources } from './early-domestic-facades.js'
 import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
@@ -188,6 +189,8 @@ export function appearanceFor(eraId, buildingId, properties) {
   const observed = overrideFor(eraId, buildingId)
   const finish = observed ? undefined : rialtoWallFinish(eraId, buildingId, properties)
   const wall = observed?.wall ?? finish?.wall ?? { value: type.wall, grade: 'C', sourceIds: [type.wallSource] }
+  const baseColour = periodMaterials[wall.value].baseColor
+  const variedWall = cityPalette && !observed?.wall
 
   return {
     wall,
@@ -197,8 +200,9 @@ export function appearanceFor(eraId, buildingId, properties) {
       it: 'La tavolozza dell’edizione rappresenta i coppi con tonalità e patine diverse. Restano da verificare il manto e la tinta esatta di questa copertura.',
     } }) },
     colour: observed?.colour ?? finish?.colour ?? {
-      value: periodMaterials[wall.value].baseColor, grade: 'C', sourceIds: [type.colourSource],
-      ...(cityPalette && !observed?.wall && { note: {
+      value: variedWall && properties ? wallTone(baseColour, buildingId) : baseColour,
+      grade: 'C', sourceIds: [type.colourSource],
+      ...(variedWall && { note: {
         en: 'The period finishes inform the illustrative palette. The model varies the tone by building ID. This wall’s historical colour remains unverified.',
         it: 'Le finiture dell’epoca orientano la tavolozza indicativa. Il modello varia la tonalità in base all’identificativo dell’edificio. La tinta storica di questo muro resta da verificare.',
       } }),

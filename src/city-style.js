@@ -39,11 +39,14 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const modern = /** @type {import('maplibre-gl').VectorSourceSpecification} */ (sources.venice)
   const giudecca = id === '1997' && !cadastre && !tracings
   const detailed1846 = id === '1846' && !cadastre && !tracings
+  const plain = !cadastre && !grade && !tracings
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
   // The helpers accept an expression wherever they place the period fallback.
   const asFallback = (/** @type {unknown} */ paint) => /** @type {string} */ (paint)
-  const roofColour = ordinaryRoofColour(id, asFallback(roofToneExpression(periodMaterials[appearance.roof.value].baseColor)))
+  const baseRoof = periodMaterials[appearance.roof.value].baseColor
+  const roofColour = ordinaryRoofColour(id, plain ? asFallback(roofToneExpression(baseRoof)) : baseRoof)
+  const wallColour = plain ? asFallback(wallToneExpression(appearance.colour.value)) : appearance.colour.value
   /** @type {import('maplibre-gl').FilterSpecification} */
   const dated = ['all', ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition]]
   /** @type {import('maplibre-gl').FilterSpecification} */
@@ -51,7 +54,6 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (id === '1913' && !tracings) walls.push(['!', ['has', 'landmark_anchor']])
   /** @type {import('maplibre-gl').FilterSpecification} */
   const surfaces = ['all', dated, ['==', ['geometry-type'], 'Polygon']]
-  const plain = !cadastre && !grade && !tracings
   // Shore lines come from the water tiles with the seams between adjacent water
   // polygons removed (scripts/shore-tiles.mjs). Water lies to their right.
   /** @type {import('maplibre-gl').LayerSpecification[]} */
@@ -367,7 +369,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'source-layer': 'buildings',
         filter: walls,
         paint: {
-          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, asFallback(wallToneExpression(appearance.colour.value)))),
+          'fill-extrusion-color': domesticWallPaint(id, ordinaryWallColour(id, wallColour)),
           'fill-extrusion-height': ['get', 'height'],
           'fill-extrusion-base': ['coalesce', ['get', 'base'], 0],
           'fill-extrusion-vertical-gradient': false,

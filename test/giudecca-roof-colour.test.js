@@ -7,7 +7,7 @@ import { cityStyle } from '../src/city-style.js'
 import { featureCard } from '../src/review-reader.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
-import { roofTone, roofTones, wallToneExpression } from '../src/city-tones.js'
+import { roofTone, wallToneExpression } from '../src/city-tones.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -48,9 +48,9 @@ test('close roof and ridge buffers preserve geometry and the legacy and historic
   const base = batches.map(batch => batch.slice(0, 5))
   const prior = roofscapeBuffers(base, 6, 16)
   const candidate = roofscapeBuffers(batches, 6, 16)
-  // The unkeyed roof keeps one illustrative tone of the period tile.
-  const original = prior.colors.slice(0, 3)
-  assert.ok(roofTones(fallback).some(tone => new Color(tone).toArray().every((value, i) => value === original[i])))
+  // This triangle keeps its stable illustrative tone under either batch layout.
+  const original = new Color('#b37455').toArray()
+  assert.deepEqual(prior.colors, [...original, ...original, ...original, ...original, ...original, ...original])
   const family = new Color(data.familyColour).toArray()
   assert.deepEqual(candidate.positions, prior.positions)
   assert.deepEqual(candidate.ridges, prior.ridges)
