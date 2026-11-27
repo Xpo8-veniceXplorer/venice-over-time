@@ -22,6 +22,7 @@ import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-c1863.js
 import { carminiEdition, carminiTowerId } from './carmini-1846.js'
 import { carminiEvidence } from './carmini-1846-evidence.js'
 import { fondacoTurchiEvidence } from './fondaco-turchi-evidence.js'
+import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { procuratie1500Id } from './landmark-procuratie.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
@@ -279,11 +280,14 @@ export function featureEvidence(eraId, id) {
     const dateIds = [...new Set(events.flatMap(({ sourceIds }) => sourceIds))]
     const visualIds = current.extra.length ? current.extra : [eraId, positionSources[id]]
     const sourceIds = [...new Set([positionSources[id], ...visualIds, ...dateIds])]
-    const record = entry(id, site.area, current.state, frontage?.title ?? current.label, current.grades, sourceIds, site.gap, events)
+    const fondaco1913 = id === 'fondaco-dei-tedeschi' && eraId === '1913' ? fondaco1913Evidence : undefined
+    const record = entry(id, site.area, current.state, frontage?.title ?? current.label,
+      current.grades, sourceIds, fondaco1913?.note ?? site.gap, events)
     record.attributes.position.sourceIds = [positionSources[id], eraId]
     record.attributes.footprint.sourceIds = [...new Set([positionSources[id], ...visualIds])]
     record.attributes.date.sourceIds = dateIds
     for (const attribute of ['height', 'roof', 'appearance']) record.attributes[attribute].sourceIds = visualIds
+    if (fondaco1913) Object.assign(record.attributes, fondaco1913.attributes)
     if (id === 'campanile-di-san-marco' && eraId === '1913') {
       record.attributes.height.note = campanile1913Dimensions
     }

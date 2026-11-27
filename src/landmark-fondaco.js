@@ -11,6 +11,7 @@ export function fondaco(year, overview = false) {
   }
 
   // The historic plan puts the open courtyard at about 40% of the block width.
+  const is1913 = year === 1913
   const covered = year >= 1997
   const height = 21.8
   const front = 23.75
@@ -75,8 +76,10 @@ export function fondaco(year, overview = false) {
     g.box(x, front + 0.05, 22.12, 0.77, 0.7, 0.86, 'trim')
     g.gable(x, front + 0.05, 22.98, 0.77, 0.7, 0.51, 'trim')
   }
-  for (let i = -8; i <= 8; i++) {
-    const x = i * 2.62
+  const windowCenters = is1913
+    ? [-20.96, ...[-15.7, -10.5, -5.1, 0, 5.3, 10.7, 15.8].flatMap(x => [x - 0.95, x + 0.95]), 20.96]
+    : Array.from({ length: 17 }, (_, i) => (i - 8) * 2.62)
+  for (const x of windowCenters) {
     g.archedPanel(x, front + 0.05, 7.56, 1.13, 3.18)
     g.box(x, front + 0.05, 13.55, 1.19, 0.24, 2.21, 'ink')
     g.box(x, front + 0.05, 18.1, 1.19, 0.24, 2.15, 'ink')
@@ -87,6 +90,24 @@ export function fondaco(year, overview = false) {
       g.box(side * (15.2 + i * 2.8), front + 0.03, 2.12, 1.22, 0.24, 1.5, 'ink')
     }
     g.box(side * 18.27, front + 0.28, 6.74, 10.56, 0.82, 0.37, 'trim')
+  }
+
+  if (is1913) {
+    // Filippi shows exterior shutters and slender stacks with simple caps.
+    if (!overview) {
+      for (const [window, z] of [[2, 13.55], [6, 13.55], [11, 13.55], [5, 18.1], [13, 18.1]]) {
+        for (const side of [-1, 1]) {
+          g.box(windowCenters[window] + side * 0.84, front + 0.19, z, 0.42, 0.16, 2.1, 'wood')
+        }
+      }
+    }
+    for (const [x, top] of [[-14.3, 25.4], [-5.7, 24.95], [4.6, 25.25], [13.8, 25.55]]) {
+      const shoulder = top - 0.16
+      g.profile([
+        [x - 0.37, height], [x + 0.37, height], [x + 0.37, shoulder], [x + 0.49, shoulder],
+        [x + 0.49, top], [x - 0.49, top], [x - 0.49, shoulder], [x - 0.37, shoulder],
+      ], front - 2.3, 0.8, 'brick')
+    }
   }
 
   if (year === 1729) {
@@ -100,6 +121,25 @@ export function fondaco(year, overview = false) {
 
   g.box(0, 0, 0, courtyard * 2, courtyard * 2, 0.28, 'trim')
   g.round(0, -6.8, 0.28, 0.75, 0.75, 0.82)
+  if (is1913) {
+    // The cover is documented. Its section and framing use schematic dimensions.
+    const eave = height - 0.08
+    const ridge = height + 0.68
+    const span = courtyard * 2 + 0.35
+    for (const side of [-1, 1]) {
+      g.beam([0, side * courtyard, eave], [0, 0, ridge], span, 0.12, 'glass')
+      g.box(0, side * courtyard, eave, span, 0.16, 0.19, 'iron')
+      if (!overview) {
+        for (let i = -3; i <= 3; i++) {
+          const x = i * 3.2
+          g.beam([x, side * courtyard, eave + 0.07], [x, 0, ridge + 0.07], 0.12, 0.12, 'iron')
+        }
+      }
+    }
+    g.box(0, 0, ridge, span, 0.16, 0.16, 'iron')
+    return g.finish('Fondaco dei Tedeschi with a schematic iron-and-glass courtyard cover')
+  }
+
   if (covered) {
     // Show the covered courtyard at the scale of the roof opening.
     g.box(0, 0, 20.65, courtyard * 2 + 0.35, courtyard * 2 + 0.35, 0.48, 'lead')
