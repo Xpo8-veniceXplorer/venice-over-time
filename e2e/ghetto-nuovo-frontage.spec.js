@@ -7,7 +7,7 @@ const camera = 'view=3d&place=ghetto-novo&cam=12.32656,45.44547,18.00,60,315'
 for (const [path, frontY, picks, photographDate, todayLimits, comparisonLimits] of [
   ['/', 315, [[620, 278, wall], [683, 332, memorial], [591, 321, wall]], '22 May 2014', 'Dimensions, surround material and exact colours remain unresolved.',
     'The openings, finishes and colours of the elevation on 17 September 1997 remain unresolved.'],
-  ['/it/', 307, [[644, 268, wall], [676, 321, memorial], [580, 330, wall]], '22 maggio 2014', 'Restano da verificare dimensioni, materiale delle cornici e colori esatti.',
+  ['/it/', 315, [[620, 278, wall], [683, 332, memorial], [591, 321, wall]], '22 maggio 2014', 'Restano da verificare dimensioni, materiale delle cornici e colori esatti.',
     'Restano da verificare aperture, finiture e colori del prospetto al 17 settembre 1997.'],
 ]) {
   test(`Ghetto Nuovo apartment wall picks show the evidence for each edition (${path})`, async ({ page }) => {

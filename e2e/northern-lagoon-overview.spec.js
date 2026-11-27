@@ -69,7 +69,7 @@ for (const locale of ['en', 'it']) {
     const client = await context.newCDPSession(page)
     const url = overviewURL(baseURL, locale)
     expect(ids).toHaveLength(12)
-    let previousZoom
+    let previousZoom, previousHeight
     for (const [width, height] of viewports) {
       await test.step(`${width} × ${height}`, async () => {
         await page.setViewportSize({ width, height })
@@ -81,8 +81,13 @@ for (const locale of ['en', 'it']) {
         expect(view.margin).toBeGreaterThan(15)
         expect(view.covered).toEqual([])
         await expect(page.locator('#geography .pins')).toBeHidden()
-        if (previousZoom !== undefined) expect(view.zoom).toBeGreaterThan(previousZoom)
+        if (previousZoom !== undefined) {
+          // A wider viewport of the same height keeps the same height-limited fit.
+          if (height === previousHeight) expect(view.zoom).toBeGreaterThanOrEqual(previousZoom)
+          else expect(view.zoom).toBeGreaterThan(previousZoom)
+        }
         previousZoom = view.zoom
+        previousHeight = height
         expect(params(page).get('frame')).toBe('northern-lagoon')
         expect(params(page).has('cam')).toBe(false)
       })

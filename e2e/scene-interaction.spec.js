@@ -40,7 +40,7 @@ test('the Altinum roof and the landscape beside it open their own evidence', asy
   }
 })
 
-for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 345, 310, 276]]) {
+for (const [path, wallY, roofY, ridgeY] of [['/', 354, 318, 284], ['/it/', 354, 318, 284]]) {
   test(`1500 Santa Margherita keeps the window comparison on the wall (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=1500&view=3d&cam=12.32327,45.43516,18,45,90`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
@@ -92,7 +92,7 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
 
 for (const [path, roofY, wallY, title] of [
   ['/', 334, 358, 'Palazzo Dolfin in the 1912 autochrome'],
-  ['/it/', 326, 350, 'Palazzo Dolfin nell’autocromia del 1912'],
+  ['/it/', 334, 358, 'Palazzo Dolfin nell’autocromia del 1912'],
 ]) {
   test(`1913 Dolfin roof and photographed strip open distinct evidence (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=1913&view=3d&cam=12.33602,45.43957,18.00,60.0,58.0`)
@@ -184,7 +184,7 @@ for (const fail of [false, true]) {
 }
 
 for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
-  for (const [path, roofY, ridgeX, ridgeY] of [['/', 291, 640, 290], ['/it/', 287, 642, 281]]) {
+  for (const [path, roofY, ridgeX, ridgeY] of [['/', 291, 640, 290], ['/it/', 291, 640, 290]]) {
     test(`${era} parcel 2091 keeps its lane evidence on the wall (${path})`, async ({ page }) => {
       await page.goto(`${path}?era=${era}&view=3d&cam=12.33739,45.43659,18,60,44`)
       await expect(map(page)).toHaveAttribute('aria-busy', 'false')
@@ -202,7 +202,7 @@ for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
   }
 }
 
-for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 334, 286, 293]]) {
+for (const [path, wallY, slopeY, ridgeY] of [['/', 342, 294, 301], ['/it/', 342, 294, 301]]) {
   test(`c. 1729 San Polo keeps the sill comparison on the wall (${path})`, async ({ page }) => {
     await page.goto(`${path}?era=c1729&view=3d&place=campo-san-polo&cam=12.32845,45.43920,18,55,0`)
     await expect(map(page)).toHaveAttribute('aria-busy', 'false')
