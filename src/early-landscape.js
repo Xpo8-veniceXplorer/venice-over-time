@@ -325,12 +325,12 @@ const cannaregio1200Terrain = {
     it: 'Il grado C per posizione e data riguarda il corso generale e la presenza del Canal Grande. Linee di sponda, larghezze, quota del fondo e rivestimenti sono schematici o ignoti.',
   },
   'rivoalto-north': {
-    en: 'The regional model assigns this cell a schematic surface of +0.30 m ZMPS and a land class in all three scenarios. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or consolidation is grade D. Boundaries, elevations and wet pockets remain uncertain.',
-    it: 'Il modello regionale assegna a questa unità una quota schematica di +0,30 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
+    en: 'The regional model assigns this cell a schematic surface of +0.43 m ZMPS and a land class in all three scenarios. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or consolidation is grade D. Boundaries, elevations and wet pockets remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità una quota schematica di +0,43 m ZMPS e la classifica come emersa nei tre scenari. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o consolidamento è di grado D. Restano incerti i limiti, le quote e le zone umide locali.',
   },
   'rivoalto-flats': {
-    en: 'The regional model sets this shared Rivoalto cell at −0.37 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
-    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,37 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
+    en: 'The regional model sets this shared Rivoalto cell at −0.24 m ZMPS. It changes from land at low and working water to marsh at high water. The change shows model sensitivity. Date grade C refers to the assignment of this cell to the c. 1200 edition. The local date of emergence or reclamation is grade D. The cell boundary and local ground level remain uncertain.',
+    it: 'Il modello regionale assegna a questa unità condivisa di Rivoalto una quota di −0,24 m ZMPS. Passa da terreno emerso negli scenari basso e di riferimento a barena nello scenario alto. Il passaggio indica la sensibilità del modello. Il grado C per la data riguarda l’attribuzione della cella all’edizione del 1200 circa. La data locale di emersione o bonifica è di grado D. Restano incerti il limite dell’unità e la quota locale.',
   },
 }
 

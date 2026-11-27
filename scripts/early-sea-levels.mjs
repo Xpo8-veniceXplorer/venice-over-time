@@ -1,9 +1,9 @@
 // Derive each early edition's low, working and high mean sea level (m ZMPS)
 // from the index-point ledger. Run with `node scripts/early-sea-levels.mjs`
 // to rewrite data/early-lagoon/sea-levels.json, then rebuild the terrain.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import process from 'node:process'
-import { URL, pathToFileURL } from 'node:url'
+import { URL, fileURLToPath } from 'node:url'
 
 const ledgerFile = new URL('../data/early-lagoon/sea-level-index-points.json', import.meta.url)
 const outputFile = new URL('../data/early-lagoon/sea-levels.json', import.meta.url)
@@ -12,16 +12,31 @@ export const editionYears = { '421': 421, c540: 540, c700: 700, c840: 840, c1200
 // Index points from the last 3,000 years bracket the editions by about
 // 1,500 years on the older side. The compilation has none after AD 1424.
 export const windowCalBP = 3000
+const sensitivityWindows = [2500, 3000, 3500, 4000, 4500]
 const northLatitude = 45.46
 const centreYear = 1000
 const round = (value, digits = 2) => Number(value.toFixed(digits))
+const time = year => (year - centreYear) / 1000
+const midYear = point => 1950 - (point.calBP[0] + point.calBP[1]) / 2
+const reference = point => point.originalReference.split(';')[0].trim()
 
-export function fitPoints(ledger) {
+export function fitPoints(ledger, window = windowCalBP) {
   const [west, south, east, north] = ledger.extent
   return ledger.points.filter(point => point.source === 'vacchi2016' &&
     ['intercalated', 'basal'].includes(point.indexType) &&
     point.lon >= west && point.lon <= east && point.lat >= south && point.lat <= north &&
-    (point.calBP[0] + point.calBP[1]) / 2 <= windowCalBP)
+    (point.calBP[0] + point.calBP[1]) / 2 <= window)
+}
+
+// Each datum group spans the ties that could apply to its compiled heights.
+// The conversion takes the middle of that span, with a uniform uncertainty.
+export function datumGroups(ledger) {
+  const ties = Object.fromEntries(ledger.datumTies.map(tie => [tie.id, tie.offsetRangeM ?? [tie.offsetM]]))
+  return Object.fromEntries(ledger.datumGroups.map(group => {
+    const offsets = group.ties.flatMap(id => ties[id])
+    const [low, high] = [Math.min(...offsets), Math.max(...offsets)]
+    return [group.id, { low, high, offset: (low + high) / 2, sigma: (high - low) / Math.sqrt(12) }]
+  }))
 }
 
 function invert(matrix) {
@@ -42,12 +57,12 @@ function invert(matrix) {
   return rows.map(row => row.slice(size))
 }
 
-// Weighted least squares of RSL on time in ka from AD 1000. Each point's
-// calibrated 2σ range gives an age σ of a quarter of its width, which enters
-// the weight through the fitted rate (effective variance), iterated to a
-// fixed point. Published vertical errors count as one standard deviation and
-// scale up, never down, when the scatter exceeds them.
-function weightedFit(points, columns) {
+// Weighted least squares of RSL on time in ka from AD 1000, treating points as
+// independent. Each point's calibrated 2σ range gives an age σ of a quarter
+// of its width, which enters the weight through the fitted rate (effective
+// variance), iterated to a fixed point. Published vertical errors count as one
+// standard deviation and scale up, never down, when the scatter exceeds them.
+function weightedFit(points, values, columns) {
   let rate = 0
   let result
   for (let iteration = 0; iteration < 100; iteration++) {
@@ -58,44 +73,77 @@ function weightedFit(points, columns) {
     })
     const normal = rows[0].map((_, i) => rows[0].map((_, j) =>
       rows.reduce((sum, row, k) => sum + weights[k] * row[i] * row[j], 0)))
-    const covariance = invert(normal)
-    const moments = rows[0].map((_, i) => rows.reduce((sum, row, k) => sum + weights[k] * row[i] * points[k].rslM, 0))
-    const beta = covariance.map(row => row.reduce((sum, value, j) => sum + value * moments[j], 0))
+    const unscaled = invert(normal)
+    const moments = rows[0].map((_, i) => rows.reduce((sum, row, k) => sum + weights[k] * row[i] * values[k], 0))
+    const beta = unscaled.map(row => row.reduce((sum, value, j) => sum + value * moments[j], 0))
     const chiSquare = rows.reduce((sum, row, k) =>
-      sum + weights[k] * (points[k].rslM - row.reduce((fit, value, j) => fit + value * beta[j], 0)) ** 2, 0)
-    result = { beta, covariance, reducedChiSquare: chiSquare / (points.length - beta.length) }
+      sum + weights[k] * (values[k] - row.reduce((fit, value, j) => fit + value * beta[j], 0)) ** 2, 0)
+    result = { beta, unscaled, rows, weights, reducedChiSquare: chiSquare / (points.length - beta.length) }
     if (Math.abs(beta[1] - rate) < 1e-12) break
     rate = beta[1]
   }
   const inflation = Math.max(1, result.reducedChiSquare)
-  return { ...result, covariance: result.covariance.map(row => row.map(value => value * inflation)) }
+  return { ...result, covariance: result.unscaled.map(row => row.map(value => value * inflation)) }
+}
+
+function fitLevels(ledger, { window = windowCalBP, exclude = '', datum = 'offset' } = {}) {
+  const groups = datumGroups(ledger)
+  const points = fitPoints(ledger, window).filter(point => reference(point) !== exclude)
+  const values = points.map(point => point.rslM + groups[point.datumGroup][datum])
+  const fit = weightedFit(points, values, point => [1, time(midYear(point))])
+  return { points, groups, fit, values }
+}
+
+function working(levels, year) {
+  return levels.fit.beta[0] + levels.fit.beta[1] * time(year)
+}
+
+function workingByEdition(levels) {
+  return Object.fromEntries(Object.entries(editionYears).map(([eraId, year]) => [eraId, round(working(levels, year))]))
+}
+
+function sensitivityCases(ledger, points) {
+  return {
+    datumAtLowestTies: fitLevels(ledger, { datum: 'low' }),
+    datumAtHighestTies: fitLevels(ledger, { datum: 'high' }),
+    windowCalBP: Object.fromEntries(sensitivityWindows.map(window => [window, fitLevels(ledger, { window })])),
+    withoutReference: Object.fromEntries([...new Set(points.map(reference))].map(name =>
+      [name, fitLevels(ledger, { exclude: name })])),
+  }
 }
 
 export function deriveSeaLevels(ledger) {
-  const points = fitPoints(ledger)
-  const time = year => (year - centreYear) / 1000
-  const { beta, covariance, reducedChiSquare } = weightedFit(points, point =>
-    [1, time(1950 - (point.calBP[0] + point.calBP[1]) / 2)])
-  // The compiled "MSL" has no stated benchmark. Spread a uniform offset over
-  // every tie in the ledger, from compiled-minus-survey to recent mean sea level.
-  const offsets = ledger.datumTies.flatMap(tie => tie.offsetRangeM ?? [tie.offsetM])
-  const [low, high] = [Math.min(...offsets), Math.max(...offsets)]
-  const datumOffset = (low + high) / 2
-  const datumSigma = (high - low) / Math.sqrt(12)
-  const north = weightedFit(points, point =>
-    [1, time(1950 - (point.calBP[0] + point.calBP[1]) / 2), Number(point.lat >= northLatitude)])
+  const levels = fitLevels(ledger)
+  const { points, groups, fit } = levels
+  const cases = sensitivityCases(ledger, points)
+  const caseLevels = [cases.datumAtLowestTies, cases.datumAtHighestTies,
+    ...Object.values(cases.windowCalBP), ...Object.values(cases.withoutReference)]
+  const north = weightedFit(points, levels.values, point =>
+    [1, time(midYear(point)), Number(point.lat >= northLatitude)])
   const editions = Object.fromEntries(Object.entries(editionYears).map(([eraId, year]) => {
-    const x = time(year)
-    const working = beta[0] + beta[1] * x + datumOffset
-    const fitVariance = covariance[0][0] + 2 * x * covariance[0][1] + x * x * covariance[1][1]
-    const sigma = Math.sqrt(fitVariance + datumSigma ** 2)
+    const x = [1, time(year)]
+    const mean = working(levels, year)
+    const fitVariance = x.reduce((sum, xi, i) => sum + xi * x.reduce((inner, xj, j) => inner + fit.covariance[i][j] * xj, 0), 0)
+    // The level is linear in the point values, so each group's datum offset
+    // moves it by the summed weight of that group's points.
+    const shares = {}
+    fit.rows.forEach((row, k) => {
+      const weight = x.reduce((sum, xi, i) => sum + xi * row.reduce((inner, value, j) => inner + fit.unscaled[i][j] * value, 0), 0) * fit.weights[k]
+      shares[points[k].datumGroup] = (shares[points[k].datumGroup] ?? 0) + weight
+    })
+    const datumVariance = Object.entries(shares).reduce((sum, [group, share]) => sum + (groups[group].sigma * share) ** 2, 0)
+    const sigma = Math.sqrt(fitVariance + datumVariance)
+    // Low and high also cover every sensitivity case, so no tested datum tie,
+    // age window or omitted source moves the working level outside them.
+    const alternatives = caseLevels.map(alternative => working(alternative, year))
     const dated = points.filter(point => 1950 - point.calBP[1] <= year && year <= 1950 - point.calBP[0])
     return [eraId, {
       year,
-      low: round(working - sigma),
-      working: round(working),
-      high: round(working + sigma),
+      low: round(Math.min(mean - sigma, ...alternatives)),
+      working: round(mean),
+      high: round(Math.max(mean + sigma, ...alternatives)),
       sigmaM: round(sigma),
+      twoSigma: [round(mean - 2 * sigma), round(mean + 2 * sigma)],
       indexPointIds: dated.map(point => point.id),
     }]
   }))
@@ -103,13 +151,17 @@ export function deriveSeaLevels(ledger) {
   return {
     format: 1,
     ledger: 'sea-level-index-points.json',
-    method: 'Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, converted to ZMPS; working is the fitted mean at the edition year and low and high are ±1σ, combining the fit and datum-tie uncertainty.',
+    method: 'Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, each converted to ZMPS by the middle of its datum group’s candidate ties. Working is the fitted mean at the edition year. Low and high are the wider of ±1σ (fit and datum-group uncertainty) and the range of working levels across the sensitivity cases. The levels are conditional on the linear model, independent point errors and the assumed conversion.',
     fit: {
       points: points.length,
-      rateMmPerYear: round(beta[1]),
-      reducedChiSquare: round(reducedChiSquare),
-      datumOffsetM: round(datumOffset, 3),
-      datumSigmaM: round(datumSigma, 3),
+      rateMmPerYear: round(fit.beta[1]),
+      reducedChiSquare: round(fit.reducedChiSquare),
+      datumGroups: Object.fromEntries(Object.entries(groups).map(([id, group]) => [id, {
+        points: points.filter(point => point.datumGroup === id).length,
+        candidateRangeM: [group.low, group.high],
+        offsetM: round(group.offset, 3),
+        sigmaM: round(group.sigma, 3),
+      }])),
     },
     north: {
       latitudeFrom: northLatitude,
@@ -118,6 +170,12 @@ export function deriveSeaLevels(ledger) {
       resolved: Math.abs(north.beta[2]) > 2 * northSigma,
     },
     editions,
+    sensitivity: {
+      datumAtLowestTies: workingByEdition(cases.datumAtLowestTies),
+      datumAtHighestTies: workingByEdition(cases.datumAtHighestTies),
+      windowCalBP: Object.fromEntries(Object.entries(cases.windowCalBP).map(([window, alternative]) => [window, workingByEdition(alternative)])),
+      withoutReference: Object.fromEntries(Object.entries(cases.withoutReference).map(([name, alternative]) => [name, workingByEdition(alternative)])),
+    },
   }
 }
 
@@ -125,6 +183,6 @@ export function readLedger() {
   return JSON.parse(readFileSync(ledgerFile, 'utf8'))
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   writeFileSync(outputFile, JSON.stringify(deriveSeaLevels(readLedger()), null, 2) + '\n')
 }

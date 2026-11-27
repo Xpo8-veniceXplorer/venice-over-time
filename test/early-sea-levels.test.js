@@ -62,8 +62,24 @@ test('the ledger records each fitted point with its source, age, elevation, indi
     assert.ok(point.rslErrorM > 0, point.id)
   }
   for (const tie of ledger.datumTies) assert.ok(ledger.sources[tie.source]?.url, tie.id)
+  const groups = new Map(ledger.datumGroups.map(group => [group.id, group]))
+  for (const point of fitted) assert.ok(groups.has(point.datumGroup), point.id)
+  for (const group of groups.values()) {
+    assert.ok(group.basis && group.ties.every(id => ledger.datumTies.some(tie => tie.id === id)), group.id)
+  }
   assert.ok(earlyLandscapeSources.index2016.note.en.includes(`the ${fitted.length} points`))
   assert.ok(earlyLandscapeSources.index2016.note.it.includes(`dai ${fitted.length} punti`))
+})
+
+test('low and high cover ±1σ and every sensitivity case', () => {
+  const { datumAtLowestTies, datumAtHighestTies, windowCalBP, withoutReference } = derived.sensitivity
+  const cases = [datumAtLowestTies, datumAtHighestTies, ...Object.values(windowCalBP), ...Object.values(withoutReference)]
+  assert.ok(Object.keys(withoutReference).length >= 5)
+  for (const era of eras) {
+    const { low, working, high, sigmaM } = derived.editions[era]
+    assert.ok(low <= working - sigmaM + 0.011 && high >= working + sigmaM - 0.011, era)
+    for (const alternative of cases) assert.ok(low <= alternative[era] && alternative[era] <= high, era)
+  }
 })
 
 test('matched northern and central points leave the spatial difference unresolved', () => {
@@ -79,9 +95,9 @@ test('reader numbers follow the regenerated terrain', () => {
 
   const north = sensitive('421', 'northern-lagoon')
   const note = earlyCoverageRows.find(row => row.eraId === '421' && row.areaId === 'northern-lagoon').releaseNotes[1]
-  assert.equal(north.length, 14)
-  assert.ok(note.en.includes(`Fourteen cells covering about ${area(north).toFixed(1)} km²`))
-  assert.ok(note.it.includes(`Quattordici unità, per circa ${area(north).toFixed(1).replace('.', ',')} km²`))
+  assert.equal(north.length, 12)
+  assert.ok(note.en.includes(`Twelve cells covering about ${area(north).toFixed(1)} km²`))
+  assert.ok(note.it.includes(`Dodici unità, per circa ${area(north).toFixed(1).replace('.', ',')} km²`))
 
   const rivoalto = area(sensitive('421', 'rivoalto')).toFixed(2)
   assert.ok(copy.en.early.rivoalto421.sensitivity.endsWith(`${rivoalto} km²`))

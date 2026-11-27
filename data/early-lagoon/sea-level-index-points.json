@@ -14,7 +14,7 @@
   {
    "id": "zmps",
    "offsetM": 0,
-   "statement": "ZMPS is the mean tide level of 1884–1909 at Punta della Salute.",
+   "statement": "ZMPS, adopted in 1910, is the mean tide level of 1884–1909 (central year 1897), computed from the high and low waters measured at Santo Stefano.",
    "source": "zanchettin2021",
    "locator": "§2.1"
   },
@@ -45,12 +45,33 @@
    "checked": false
   }
  ],
+ "datumGroups": [
+  {
+   "id": "survey-crosswalk",
+   "ties": [
+    "san-francesco-compilation",
+    "zmps",
+    "igm1942",
+    "recent-msl"
+   ],
+   "basis": "McClennen and Housley (2006) surveyed against ZMPS with a tide correction, but several compiled altitudes sit 0.21–0.30 m above that survey (recorded from an earlier reading, not re-checked). The compiled reference is therefore unresolved and spans the crosswalk and the three standard ties."
+  },
+  {
+   "id": "unresolved",
+   "ties": [
+    "zmps",
+    "igm1942",
+    "recent-msl"
+   ],
+   "basis": "The original publications were not read in this pass, and the compiled \"MSL\" names no benchmark. It could be ZMPS, IGM1942 or a recent mean sea level. Fontana et al. (2017, p. 5) refer their site elevations to IGM1942, but that statement covers their LiDAR-surveyed sites rather than the SG26 cores."
+  }
+ ],
  "sources": {
   "vacchi2016": {
    "title": "Vacchi et al. (2016), Multiproxy assessment of Holocene relative sea-level changes in the western Mediterranean, Earth-Science Reviews 155, 172–197, supplementary workbook (region 16, Venice lagoon and Friuli lagoons)",
    "url": "https://doi.org/10.1016/j.earscirev.2016.02.002",
    "dataUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
-   "access": "Workbook downloaded and read row by row. The article text was not reachable in this pass; its method is read from the workbook columns (RSL = sample altitude minus the reference water level, error = the listed terms combined in quadrature) and from Fontana et al. (2017, p. 6), who apply the same protocol."
+   "access": "Workbook downloaded and read row by row. The article text was not reachable in this pass; its method is read from the workbook columns and from Fontana et al. (2017, p. 6), who apply the same protocol. RSL is the sample altitude minus the reference water level. For most rows the published ± error equals the indicative half-range and the listed terms combined in quadrature; rows 616–618 publish ±1.00 m where that combination gives ±1.10 m. The workbook does not state a confidence level for the errors; treating them as 1σ is a modelling convention of this ledger."
   },
   "fontana2017": {
    "title": "Fontana et al. (2017), Lagoonal settlements and relative sea level during Bronze Age in Northern Adriatic, Quaternary International 439, 17–36",
@@ -141,6 +162,7 @@
    "referenceWaterLevelM": -1.02,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -172,6 +194,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.1,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -203,6 +226,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -234,6 +258,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -265,6 +290,7 @@
    "referenceWaterLevelM": 0.07,
    "indicativeRangeM": null,
    "rslErrorM": 0.81,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -296,6 +322,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -327,6 +354,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -358,6 +386,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -389,6 +418,7 @@
    "referenceWaterLevelM": 0.07,
    "indicativeRangeM": null,
    "rslErrorM": 0.67,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -420,6 +450,7 @@
    "referenceWaterLevelM": 0.07,
    "indicativeRangeM": null,
    "rslErrorM": 0.67,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -451,6 +482,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.65,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -482,6 +514,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -513,6 +546,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -544,6 +578,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "note": "The workbook assigns this 1570 BP result to OxA-10722; the primary report identifies OxA-10721.",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -576,6 +611,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -607,6 +643,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -638,6 +675,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -669,6 +707,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -700,6 +739,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -731,6 +771,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -762,6 +803,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -793,6 +835,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -824,6 +867,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "survey-crosswalk",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -855,6 +899,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.58,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -886,6 +931,7 @@
    "referenceWaterLevelM": 0.3,
    "indicativeRangeM": 0.6,
    "rslErrorM": 0.65,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -917,6 +963,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -948,6 +995,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1.2,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -979,6 +1027,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1010,6 +1059,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1041,6 +1091,7 @@
    "referenceWaterLevelM": 0.3,
    "indicativeRangeM": 0.6,
    "rslErrorM": 0.54,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1072,6 +1123,7 @@
    "referenceWaterLevelM": -0.52,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1103,6 +1155,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.7,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1134,6 +1187,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1165,6 +1219,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1196,6 +1251,7 @@
    "referenceWaterLevelM": -1,
    "indicativeRangeM": 2,
    "rslErrorM": 1,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1227,6 +1283,7 @@
    "referenceWaterLevelM": -0.5,
    "indicativeRangeM": 1,
    "rslErrorM": 0.6,
+   "datumGroup": "unresolved",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
   {
@@ -1255,6 +1312,8 @@
     -694,
     -153
    ],
+   "rslErrorM": 0.2,
+   "datumGroup": "unresolved",
    "note": "Tidal-channel deposit: mean sea level lay above the sample altitude.",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1284,6 +1343,8 @@
     126,
     381
    ],
+   "rslErrorM": 0.2,
+   "datumGroup": "unresolved",
    "note": "Tidal-channel deposit: mean sea level lay above the sample altitude.",
    "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
   },
@@ -1361,7 +1422,7 @@
    "indicativeRangeM": 0.3,
    "rslM": -1.3,
    "rslErrorM": 0.682,
-   "note": "Table 2 prints 1100–900 CE; p. 14 dates the matching US 4056 at 1.3 m MSL to 600–900 CE. Outside the atlas extent, 33 km north-east, in a separate subsidence setting."
+   "note": "Table 2 gives US-1064 as an early medieval silt layer and prints its age as 1100–900 CE. A separate observation, US 4056 in Area 4000, lies at 1.3 m below MSL and formed between 600 and 900 CE (p. 14). Outside the atlas extent, 33 km north-east, in a separate subsidence setting."
   },
   {
    "id": "fontana2017-roman",
