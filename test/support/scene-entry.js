@@ -152,6 +152,7 @@ export function installSceneDoubles() {
     document, window, matchMedia,
     history: { replaceState: (_, __, url) => setURL(url), pushState: (_, __, url) => setURL(url) },
     ResizeObserver: class { observe() {} disconnect() {} },
+    MutationObserver: class { observe() {} disconnect() {} },
     fetch: async path => new Response(await readFile(new URL(path.slice(1), publicRoot))),
     sceneEntryDoubles: {
       maplibre: { ...maplibregl, Map: class extends TestMap {

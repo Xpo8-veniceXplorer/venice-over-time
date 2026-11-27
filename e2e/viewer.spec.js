@@ -139,6 +139,117 @@ test('mobile search, place sheet, print locator, and Italian deep links', async 
   )
 })
 
+test('the tall woodcut locator stays visible and clickable below the full Places list', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 })
+  await page.goto('/?era=1500&view=print')
+  const places = page.locator('#places')
+  const list = places.locator('#place-list')
+  const locator = page.locator('.woodcut-locator')
+  await expect(places).toBeVisible()
+  await expect(list.locator('button').first()).toBeVisible()
+  await expect(locator).toHaveAttribute('open', '')
+  expect(await list.evaluate((el) => el.scrollHeight)).toBeGreaterThan(await list.evaluate((el) => el.clientHeight))
+  const placeBox = await places.boundingBox()
+  const locatorBox = await locator.boundingBox()
+  expect(locatorBox.y - (placeBox.y + placeBox.height)).toBeGreaterThanOrEqual(15)
+  await locator.locator('summary').click()
+  await expect(locator).not.toHaveAttribute('open', '')
+})
+
+test('Whole print fits the open window again after a resize', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 })
+  await page.goto('/?era=1500&view=print')
+  const sheet = page.locator('.woodcut-sheet')
+  const frame = page.locator('.woodcut-window')
+  const fits = async () => {
+    const [outer, inner] = [await frame.boundingBox(), await sheet.boundingBox()]
+    return inner.x >= outer.x - 2 && inner.x + inner.width <= outer.x + outer.width + 2 &&
+      inner.y >= outer.y - 2 && inner.y + inner.height <= outer.y + outer.height + 2
+  }
+  await page.getByRole('button', { name: 'Whole print' }).click()
+  await expect.poll(fits).toBe(true)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(fits).toBe(true)
+})
+
+test('a zoom after Whole print survives a resize', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 })
+  await page.goto('/?era=1500&view=print')
+  const sheet = page.locator('.woodcut-sheet')
+  const frame = page.locator('.woodcut-window')
+  await page.getByRole('button', { name: 'Whole print' }).click()
+  await expect.poll(async () => (await sheet.boundingBox()).width).toBeLessThanOrEqual((await frame.boundingBox()).width + 2)
+  // A click on the print away from the pins zooms in.
+  const box = await frame.boundingBox()
+  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.92)
+  await expect.poll(async () => (await sheet.boundingBox()).width).toBeGreaterThan((await frame.boundingBox()).width * 1.5)
+  await page.waitForTimeout(1000)
+  await page.setViewportSize({ width: 900, height: 800 })
+  await page.waitForTimeout(500)
+  expect((await sheet.boundingBox()).width).toBeGreaterThan((await frame.boundingBox()).width * 1.5)
+})
+
+test('a resize during a zoom after Whole print keeps the zoom', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 })
+  await page.goto('/?era=1500&view=print')
+  const sheet = page.locator('.woodcut-sheet')
+  const frame = page.locator('.woodcut-window')
+  await page.getByRole('button', { name: 'Whole print' }).click()
+  await expect.poll(async () => (await sheet.boundingBox()).width).toBeLessThanOrEqual((await frame.boundingBox()).width + 2)
+  await page.waitForTimeout(800)
+  const box = await frame.boundingBox()
+  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.92)
+  await page.setViewportSize({ width: 900, height: 800 })
+  await expect.poll(async () => (await sheet.boundingBox()).width).toBeGreaterThan((await frame.boundingBox()).width * 1.5)
+})
+
+test('woodcut pins under the open Places sheet leave the tab order on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?era=1500&view=print')
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toBeVisible()
+  await page.locator('#places-toggle').click()
+  await expect(page.locator('#places')).toBeVisible()
+  const pins = async () => page.evaluate(() => {
+    const within = (/** @type {DOMRect | undefined} */ box, /** @type {number} */ x, /** @type {number} */ y) =>
+      Boolean(box) && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+    const card = document.getElementById('places')?.getBoundingClientRect()
+    const open = document.querySelector('.woodcut-window')?.getBoundingClientRect()
+    return [...document.querySelectorAll('.woodcut-pin')].filter(pin => getComputedStyle(pin).visibility === 'visible').map(pin => {
+      const { x, y, width, height } = pin.getBoundingClientRect()
+      const [cx, cy] = [x + width / 2, y + height / 2]
+      return { under: within(card, cx, cy), open: within(open, cx, cy), tabIndex: pin.tabIndex }
+    })
+  })
+  await expect.poll(async () => (await pins()).some(pin => pin.under)).toBe(true)
+  await expect.poll(async () => (await pins()).filter(pin => pin.under).every(pin => pin.tabIndex === -1)).toBe(true)
+  // A search with no matches shrinks the card and uncovers pins.
+  await page.locator('#query').fill('zzzz')
+  await expect.poll(async () => (await pins()).filter(pin => pin.open && !pin.under).every(pin => pin.tabIndex === 0)).toBe(true)
+})
+
+test('woodcut pins behind the cards leave the tab order', async ({ page }) => {
+  await page.setViewportSize({ width: 761, height: 900 })
+  await page.goto('/?era=1500&view=print&place=san-pietro-di-castello')
+  await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toBeVisible()
+  // Pins under a card leave the tab order; pins in the open window stay in it.
+  const covered = async () => page.evaluate(() => {
+    const within = (/** @type {DOMRect | undefined} */ box, /** @type {number} */ x, /** @type {number} */ y) =>
+      Boolean(box) && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+    const cards = ['places', 'detail'].map(id => document.getElementById(id)?.getBoundingClientRect())
+    const open = document.querySelector('.woodcut-window')?.getBoundingClientRect()
+    return [...document.querySelectorAll('.woodcut-pin')].filter(pin => getComputedStyle(pin).visibility === 'visible').map(pin => {
+      const { x, y, width, height } = pin.getBoundingClientRect()
+      const [cx, cy] = [x + width / 2, y + height / 2]
+      return { under: cards.some(card => within(card, cx, cy)), open: within(open, cx, cy), tabIndex: pin.tabIndex }
+    })
+  })
+  await expect.poll(async () => (await covered()).some(pin => pin.under)).toBe(true)
+  for (const pin of await covered()) {
+    if (pin.under) expect(pin.tabIndex).toBe(-1)
+    if (pin.open) expect(pin.tabIndex).toBe(0)
+  }
+})
+
 test('historical request failure keeps the modern map and recovers on retry', async ({
   page,
 }) => {
