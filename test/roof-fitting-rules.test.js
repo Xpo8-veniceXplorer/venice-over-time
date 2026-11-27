@@ -59,7 +59,7 @@ test('procedural placement is deterministic, respects the active tile and mounts
   const wall = { tile, properties: { building_id: id, building_lon: center.lng, building_lat: center.lat,
     height: 12, height_source: 'atlas-modern-massing' }, geometry: { type: 'Polygon', coordinates: [ring] } }
   const place = (wall, roofHeight = (x => 13 + x * 0.1), reserved = new Set()) =>
-    ordinaryRoofFitting(wall, '1500', origin, scale, roofHeight, center, 100, reserved)
+    ordinaryRoofFitting(wall, '1500', origin, scale, roofHeight, reserved)
 
   const fitting = place(wall)
   assert.ok(fitting)

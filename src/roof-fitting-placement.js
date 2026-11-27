@@ -68,13 +68,11 @@ function inside(polygon, lng, lat) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {RoofHeight} roofHeight
- * @param {import('maplibre-gl').LngLat} center
- * @param {number} range
  * @param {ReadonlySet<string>} reserved
  * @param {string} defaultFacade
  * @returns {RoofFittingPlacement | undefined}
  */
-export function ordinaryRoofFitting(wall, eraId, origin, scale, roofHeight, center, range, reserved,
+export function ordinaryRoofFitting(wall, eraId, origin, scale, roofHeight, reserved,
   defaultFacade = appearanceFor(eraId).facade.value) {
   const { building_id: id, building_lon: lng, building_lat: lat, height: wallHeight, landmark_anchor: landmark,
     roofless, height_source: source } = wall.properties
@@ -83,7 +81,6 @@ export function ordinaryRoofFitting(wall, eraId, origin, scale, roofHeight, cent
       !['atlas-modern-massing', 'arpav-ctrn-edifici'].includes(source) ||
       !(wallHeight >= minimumWallHeight && wallHeight <= maximumWallHeight) ||
       !Number.isFinite(lng) || !Number.isFinite(lat) ||
-      Math.abs(center.lng - lng) > range / 77000 || Math.abs(center.lat - lat) > range / 111000 ||
       isRialtoNonHouse(id)) return
   const anchor = MercatorCoordinate.fromLngLat([lng, lat])
   const tile = wall.tile
@@ -154,8 +151,9 @@ export function roofHeightSampler(mesh) {
   const points = mesh.geometry.getAttribute('position')
   const { position: { x: dx, y: dy }, scale: { x: scale } } = mesh.parent
   const cell = 12
-  const key = (x, y) => Math.floor(x / cell) + '/' + Math.floor(y / cell)
-  /** @type {Map<string, number[]>} */
+  // Each chunk spans 540 m. Pack the signed cell indices as a single numeric key.
+  const key = (col, row) => col * 65536 + row
+  /** @type {Map<number, number[]>} */
   const grid = new Map()
   for (let i = 0; i < points.count; i += 3) {
     const ax = points.getX(i), bx = points.getX(i + 1), cx = points.getX(i + 2)
@@ -166,9 +164,10 @@ export function roofHeightSampler(mesh) {
     const top = Math.floor(Math.max(ay, by, cy) / cell)
     for (let col = left; col <= right; col++) {
       for (let row = bottom; row <= top; row++) {
-        const id = col + '/' + row
-        if (!grid.has(id)) grid.set(id, [])
-        grid.get(id).push(i)
+        const id = key(col, row)
+        let triangles = grid.get(id)
+        if (!triangles) grid.set(id, triangles = [])
+        triangles.push(i)
       }
     }
   }
@@ -176,7 +175,7 @@ export function roofHeightSampler(mesh) {
     const x = (worldX - dx) / scale
     const y = (worldY - dy) / scale
     let z
-    for (const i of grid.get(key(x, y)) ?? []) {
+    for (const i of grid.get(key(Math.floor(x / cell), Math.floor(y / cell))) ?? []) {
       const ax = points.getX(i), ay = points.getY(i)
       const ux = points.getX(i + 1) - ax, uy = points.getY(i + 1) - ay
       const vx = points.getX(i + 2) - ax, vy = points.getY(i + 2) - ay

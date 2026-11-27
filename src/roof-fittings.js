@@ -216,16 +216,21 @@ export function attachCityRoofFittings(map, scene, eraId, origin, scale) {
       const roofZ = sample((anchor.x - origin.x) / scale, (origin.y - anchor.y) / scale)
       return roofZ === undefined ? [] : [{ ...record, roofZ }]
     })
+    const range = roofFittingsMaxDistance + margin
+    const longitude = range / 77000
+    const latitude = range / 111000
+    // Filter by the wall's anchor before MapLibre materializes source features.
     const features = map.querySourceFeatures('buildings', { sourceLayer: 'buildings', filter: ['all',
       ['==', ['get', 'tier'], 'wall'], ['==', ['get', 'base'], 0],
       ['<=', ['get', 'first'], edition], ['>=', ['get', 'last'], edition],
+      ['>=', ['get', 'building_lon'], center.lng - longitude], ['<=', ['get', 'building_lon'], center.lng + longitude],
+      ['>=', ['get', 'building_lat'], center.lat - latitude], ['<=', ['get', 'building_lat'], center.lat + latitude],
     ] })
     const ordinary = new Map()
     for (const wall of features) {
       const id = wall.properties.building_id
       if (ordinary.has(id)) continue
-      const placement = ordinaryRoofFitting(wall, eraId, origin, scale, sample, center,
-        roofFittingsMaxDistance + margin, reserved, defaultFacade)
+      const placement = ordinaryRoofFitting(wall, eraId, origin, scale, sample, reserved, defaultFacade)
       if (placement) ordinary.set(id, placement)
     }
     const placements = [...documented, ...featured, ...[...ordinary.values()]
