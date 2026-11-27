@@ -137,8 +137,9 @@ function chunkGroup(buffers, material, lineMaterial, colouredLineMaterial) {
  * @param {number} scale
  * @param {(material: import('three').MeshStandardMaterial) => void} [engrave]
  * @param {(busy:boolean) => void} [onBusy]
+ * @param {(surfaces: Mesh[]) => void} [onSurfaces]
  */
-export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy) {
+export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBusy, onSurfaces) {
   const edition = evidenceEditionIds.indexOf(eraId)
   const material = new MeshStandardMaterial({ side: DoubleSide, vertexColors: true, roughness: 1 })
   engrave?.(material)
@@ -172,6 +173,7 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
     const current = ++sequence
     if (map.getZoom() < roofscapeMinZoom) {
       for (const [id, group] of mounted) detachChunk(id, group)
+      onSurfaces?.([])
       onBusy?.(false)
       return
     }
@@ -237,7 +239,10 @@ export function attachRoofscape(map, scene, eraId, origin, scale, engrave, onBus
       }
       map.triggerRepaint()
     }))
-    if (current === sequence) onBusy?.(false)
+    if (current === sequence) {
+      onSurfaces?.([...mounted.values()].flatMap(group => group.children[0] instanceof Mesh ? [group.children[0]] : []))
+      onBusy?.(false)
+    }
   }
 
   map.on('moveend', update)

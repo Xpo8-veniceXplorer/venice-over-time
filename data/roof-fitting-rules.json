@@ -1,0 +1,186 @@
+{
+  "sources": {
+    "carpaccio": {
+      "title": { "en": "Vittore Carpaccio, Miracle of the Relic of the Cross at the Rialto Bridge, 1496, Gallerie dell’Accademia cat. 566", "it": "Vittore Carpaccio, Miracolo della reliquia della Croce al ponte di Rialto, 1496, Gallerie dell’Accademia cat. 566" },
+      "url": "https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/"
+    },
+    "barbari": {
+      "title": { "en": "Jacopo de’ Barbari, View of Venice, 1500, Cleveland Museum of Art 1949.565", "it": "Jacopo de’ Barbari, Veduta di Venezia, 1500, Cleveland Museum of Art 1949.565" },
+      "url": "https://www.clevelandart.org/art/1949.565"
+    },
+    "dorigo": {
+      "title": { "en": "Wladimiro Dorigo, Le espressioni d’arte. Gli edifici, Storia di Venezia", "it": "Wladimiro Dorigo, Le espressioni d’arte. Gli edifici, Storia di Venezia" },
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+    },
+    "cecchetti": {
+      "title": { "en": "Bartolomeo Cecchetti, Vita veneziana fino al secolo XVI. La casa, Archivio veneto 27, p. 27", "it": "Bartolomeo Cecchetti, Vita veneziana fino al secolo XVI. La casa, Archivio veneto 27, p. 27" },
+      "url": "https://archive.org/details/ArchivioVeneto27/page/n34/mode/1up"
+    },
+    "lorenzi": {
+      "title": { "en": "Giambattista Lorenzi, Monumenti per servire alla storia del Palazzo Ducale, doc. 129 (1401)", "it": "Giambattista Lorenzi, Monumenti per servire alla storia del Palazzo Ducale, doc. 129 (1401)" },
+      "url": "https://books.google.com/books?id=PYFGbQpoqT8C&pg=PA49"
+    },
+    "canaletto": {
+      "title": { "en": "Canaletto, Venice: The Rialto Bridge from the North, c. 1726–27, Royal Collection RCIN 400668", "it": "Canaletto, Il ponte di Rialto da nord, 1726–27 circa, Royal Collection RCIN 400668" },
+      "url": "https://col.rct.uk/collection/400668/venice-the-rialto-bridge-from-the-north"
+    },
+    "carlevarijs": {
+      "title": { "en": "Luca Carlevarijs, Altra veduta del ponte di Rialto, 1703, Le fabriche e vedute di Venetia", "it": "Luca Carlevarijs, Altra veduta del ponte di Rialto, 1703, Le fabriche e vedute di Venetia" },
+      "url": "https://commons.wikimedia.org/wiki/File:Luca_Carlevarijs_-_The_Rialto_Bridge_-_WGA4237.jpg"
+    },
+    "bridge-photo": {
+      "title": { "en": "Palazzo Dolfin Manin and Ponte Manin, 1850s, attributed to Carlo Ponti or Domenico Bresolin", "it": "Palazzo Dolfin Manin e ponte Manin, anni 1850, attribuita a Carlo Ponti o Domenico Bresolin" },
+      "url": "https://commons.wikimedia.org/wiki/File:Venetian_palazzo_05.jpg"
+    },
+    "rialto-photo": {
+      "title": { "en": "Auguste Léon, Grand Canal et palais des Camerlenghi, October 1912, Musée départemental Albert-Kahn A 4 012", "it": "Auguste Léon, Grand Canal et palais des Camerlenghi, ottobre 1912, Musée départemental Albert-Kahn A 4 012" },
+      "url": "https://collections.albert-kahn.hauts-de-seine.fr/document/grand-canal-et-palais-des-camerlenghi/617a7a43cf8b8968b337e65a"
+    },
+    "rialto-today": {
+      "title": { "en": "kallerna, Rialto from the southwest, 11 December 2024", "it": "kallerna, Rialto da sud-ovest, 11 dicembre 2024" },
+      "url": "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg"
+    },
+    "altana-today": {
+      "title": { "en": "Abxbay, timber altana on Via Garibaldi, 12 August 2023", "it": "Abxbay, altana lignea in via Garibaldi, 12 agosto 2023" },
+      "url": "https://commons.wikimedia.org/wiki/File:Altana_venezia.jpg"
+    },
+    "dieci-savi-photo": {
+      "title": { "en": "Gerda Arendt, Rialto Bridge from the Fondaco terrace, 20 September 2024", "it": "Gerda Arendt, Ponte di Rialto dalla terrazza del Fondaco, 20 settembre 2024" },
+      "url": "https://commons.wikimedia.org/wiki/File:Rialto_Bridge_from_roof_terrace,_Venice.jpg"
+    },
+    "aima": {
+      "title": { "en": "AIMA black-and-white orthophoto mosaic, Venice flight-index samples, August 1996", "it": "Ortofoto AIMA in bianco e nero, campioni dell’indice di volo a Venezia, agosto 1996" },
+      "url": "https://www.pcn.minambiente.it/mattm/servizio-wms/"
+    }
+  },
+  "forms": {
+    "funnel": {
+      "kind": "chimney", "firstYear": 1496, "dimensions": [1.45, 1.45, 3.05], "minimumSpan": 3,
+      "appearanceGrade": "C", "sourceIds": ["carpaccio", "barbari", "dorigo"],
+      "label": { "en": "Inverted-cone chimney", "it": "Comignolo a cono rovesciato" },
+      "note": { "en": "Carpaccio shows tall narrow shafts with widely flared mouths. The woodcut gives citywide roof context. The place, size and finish of an ordinary example are illustrative.", "it": "Carpaccio raffigura fusti alti e sottili con bocche molto svasate. La xilografia documenta il contesto delle coperture cittadine. Posizione, dimensioni e finitura di un esemplare ordinario sono indicative." }
+    },
+    "flared-square": {
+      "kind": "chimney", "firstYear": 1496, "dimensions": [1.15, 1, 2.35], "minimumSpan": 3,
+      "appearanceGrade": "C", "sourceIds": ["carpaccio", "canaletto", "carlevarijs", "rialto-today"],
+      "label": { "en": "Flared masonry chimney", "it": "Comignolo in muratura svasato" },
+      "note": { "en": "Carpaccio shows a splayed mouth with straight edges. Canaletto and Carlevarijs show caps against the Rialto skyline. The atlas simplifies the shaft and cap. The dimensions are illustrative.", "it": "Carpaccio raffigura una bocca svasata dai bordi rettilinei. Canaletto e Carlevarijs mostrano comignoli sul profilo di Rialto. L’atlante semplifica fusto e testa. Le dimensioni sono indicative." }
+    },
+    "short-stack": {
+      "kind": "chimney", "firstYear": 1703, "dimensions": [0.85, 0.7, 1.35], "minimumSpan": 3,
+      "appearanceGrade": "C", "sourceIds": ["carlevarijs", "canaletto", "bridge-photo", "rialto-photo", "rialto-today"],
+      "label": { "en": "Short masonry chimney", "it": "Comignolo basso in muratura" },
+      "note": { "en": "Compact stacks appear among larger caps in the views and photographs of Rialto. The proportions and muted terracotta tint are model choices.", "it": "Nelle vedute e nelle fotografie di Rialto compaiono fusti compatti fra comignoli più grandi. Le proporzioni e il tono tenue del cotto sono scelte del modello." }
+    },
+    "timber-deck": {
+      "kind": "altana", "firstYear": 1496, "dimensions": [4, 2.7, 2.65], "minimumSpan": 6,
+      "appearanceGrade": "C", "sourceIds": ["carpaccio", "lorenzi", "altana-today"],
+      "label": { "en": "Timber roof terrace (altana)", "it": "Altana lignea" },
+      "note": { "en": "Carpaccio depicts a raised railed platform above the tiles. The earlier ducal order leaves the supporting surface unspecified. The current photograph illustrates a later timber deck. The atlas infers each deck’s roof, size and construction.", "it": "Carpaccio raffigura una piattaforma rialzata con parapetto sopra i coppi. L’ordine ducale precedente lascia indeterminata la superficie d’appoggio. La fotografia attuale illustra una piattaforma lignea più tarda. L’atlante ipotizza tetto, dimensioni e struttura di ogni altana." }
+    }
+  },
+  "editions": {
+    "421": { "year": 421, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo"] },
+    "c540": { "year": 540, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo"] },
+    "c700": { "year": 700, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo"] },
+    "c840": { "year": 840, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo"] },
+    "c1200": { "year": 1200, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo", "cecchetti"] },
+    "c1346": { "year": 1346, "chimney": [], "altana": [], "appearanceGrade": "C", "sourceIds": ["dorigo", "cecchetti", "lorenzi"] },
+    "1500": { "year": 1500, "chimney": ["funnel", "funnel", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["carpaccio", "barbari"] },
+    "c1729": { "year": 1729, "chimney": ["flared-square", "short-stack", "funnel"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["canaletto", "carlevarijs"] },
+    "1846": { "year": 1846, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["bridge-photo"] },
+    "c1863": { "year": 1863, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["bridge-photo"] },
+    "c1886": { "year": 1886, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["bridge-photo", "rialto-photo"] },
+    "1913": { "year": 1913, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["rialto-photo"] },
+    "1997": { "year": 1997, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["aima", "bridge-photo", "rialto-photo"] },
+    "today": { "year": 2025, "chimney": ["short-stack", "short-stack", "flared-square"], "altana": ["timber-deck"], "appearanceGrade": "C", "sourceIds": ["rialto-today", "altana-today"] }
+  },
+  "density": {
+    "gothic-house": { "chimney": 0.75, "altana": 0.055 },
+    "early-modern-house": { "chimney": 0.62, "altana": 0.065 },
+    "nineteenth-century-domestic-frontage": { "chimney": 0.49, "altana": 0.06 },
+    "historic-domestic-frontage": { "chimney": 0.46, "altana": 0.085 },
+    "modern-house": { "chimney": 0.31, "altana": 0.035 },
+    "residential-frontage": { "chimney": 0.24, "altana": 0.025 },
+    "residential-block": { "chimney": 0.08, "altana": 0.01 }
+  },
+  "placement": {
+    "minimumWallHeight": 5.5, "maximumWallHeight": 24, "maxRoofRise": 6,
+    "appearanceGrade": "C", "sourceIds": ["carpaccio", "barbari", "canaletto", "rialto-today", "altana-today"],
+    "grades": { "position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C" },
+    "note": { "en": "A stable draw keyed to the building ID uses the façade type’s illustrative probabilities. Each ordinary wall can support one fitting. The mounting point and supports follow the baked roof. The density values are editorial estimates.", "it": "Un sorteggio stabile basato sull’identificativo dell’edificio usa le probabilità indicative del tipo di facciata. Ogni muro ordinario può sostenere un elemento. Il punto d’appoggio e i sostegni seguono il tetto del modello. Le densità sono stime editoriali." },
+    "earlyNote": { "en": "The medieval records do not establish a roof chimney profile or a rooftop deck at c. 1200 or c. 1346. Both editions omit these fittings.", "it": "Le fonti medievali lasciano incerti il profilo dei comignoli e le terrazze sopra i tetti nel 1200 circa e nel 1346 circa. Entrambe le edizioni omettono questi elementi." }
+  },
+  "carpaccio": [
+    {
+      "id": "carpaccio-san-silvestro-left",
+      "featureId": "osm-19269730-c59d6d3d67a3dbec",
+      "form": "funnel",
+      "coordinate": [12.3334, 45.437315],
+      "dimensions": [1.75, 1.75, 3.75],
+      "bearing": 63,
+      "edition": "1500",
+      "appearanceGrade": "B",
+      "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "B", "date": "B"},
+      "sourceIds": ["carpaccio", "barbari", "dorigo"],
+      "label": {"en": "San Silvestro, large left chimney", "it": "San Silvestro, grande comignolo a sinistra"},
+      "note": {"en": "The large stack above the left end of the loggia roof has a pale shaft and a dark opening in its flared head. Dorigo identifies the loggia as the projecting range of the patriarch’s palace. Its roof in the view overlaps the chimney shaft.", "it": "Il grande comignolo sopra l’estremità sinistra del tetto della loggia ha fusto chiaro e un’apertura scura nella testa svasata. Dorigo identifica la loggia con il corpo avanzato del palazzo patriarcale. Nel dipinto il tetto si sovrappone al fusto."}
+    },
+    {
+      "id": "carpaccio-san-silvestro-gable",
+      "featureId": "osm-21069800-ff80a2dd0b27c3d2",
+      "form": "funnel",
+      "coordinate": [12.333505, 45.437313],
+      "dimensions": [1.55, 1.55, 4.15],
+      "bearing": 63,
+      "edition": "1500",
+      "appearanceGrade": "B",
+      "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "B", "date": "B"},
+      "sourceIds": ["carpaccio", "barbari", "dorigo"],
+      "label": {"en": "San Silvestro, tall chimney at the gable", "it": "San Silvestro, alto comignolo sul timpano"},
+      "note": {"en": "The tall, pale shaft to the right of the large left stack crosses the pale gable above the patriarchal loggia. The flared head and long shaft distinguish it from the shorter pot behind the gable.", "it": "Il fusto alto e chiaro a destra del grande comignolo attraversa il timpano chiaro sopra la loggia patriarcale. La testa svasata e il lungo fusto lo distinguono dal comignolo più basso dietro il timpano."}
+    },
+    {
+      "id": "carpaccio-san-silvestro-canal",
+      "featureId": "osm-19269730-c59d6d3d67a3dbec",
+      "form": "flared-square",
+      "coordinate": [12.33365, 45.437276],
+      "dimensions": [1.45, 1.3, 3.65],
+      "bearing": 63,
+      "edition": "1500",
+      "appearanceGrade": "B",
+      "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "B", "date": "B"},
+      "sourceIds": ["carpaccio", "barbari", "dorigo"],
+      "label": {"en": "San Silvestro, canal-edge chimney", "it": "San Silvestro, comignolo sul lato del canale"},
+      "note": {"en": "The reddish shaft beside the hanging poles rises against the sky at the canal end of the same painted palace frontage. The model follows the red, straight-sided cap below the taller openwork profile.", "it": "Il fusto rossastro accanto alle pertiche si staglia contro il cielo all’estremità sul canale dello stesso fronte del palazzo. Il modello segue la testa rossa a lati rettilinei sotto il profilo traforato più alto."}
+    },
+    {
+      "id": "carpaccio-rialto-market-roofs",
+      "featureId": "osm-18041640-ad1ed85fce4e8716",
+      "form": "funnel",
+      "coordinate": [12.335155, 45.438277],
+      "dimensions": [1.18, 1.18, 2.65],
+      "bearing": 45,
+      "edition": "1500",
+      "appearanceGrade": "B",
+      "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "B", "date": "B"},
+      "sourceIds": ["carpaccio", "barbari"],
+      "label": {"en": "Rialto market approach, paired roofline", "it": "Accesso al mercato di Rialto, profilo dei due comignoli"},
+      "note": {"en": "A narrow funnel at the left of the distant bell tower rises from the stepped bank roofs above the San Polo ramp. The ramp and the continuation of the bank place it in the market approach group. The atlas uses the near edge of that group as its proxy.", "it": "Un comignolo stretto e svasato a sinistra del campanile lontano emerge dai tetti digradanti sopra la rampa di San Polo. La rampa e la prosecuzione della riva lo collocano nel gruppo di accesso al mercato. L’atlante usa come riferimento il margine vicino del gruppo."}
+    },
+    {
+      "id": "carpaccio-rialto-east-approach",
+      "featureId": "osm-1388022190-95b07b2addc3ff60",
+      "form": "funnel",
+      "coordinate": [12.336181, 45.437731],
+      "dimensions": [1.3, 1.3, 2.9],
+      "bearing": 35,
+      "edition": "1500",
+      "appearanceGrade": "B",
+      "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "B", "date": "B"},
+      "sourceIds": ["carpaccio", "barbari"],
+      "label": {"en": "Rialto east approach, chimney above the shaded range", "it": "Accesso orientale di Rialto, comignolo sopra il corpo in ombra"},
+      "note": {"en": "A slender flared chimney rises above the shaded roofs beside the right bridge approach. The bridge ramp and the continuous bank frontage distinguish this stack from the taller pots farther behind the crossing. The selected San Marco roof is a group-level match.", "it": "Un comignolo sottile e svasato emerge dai tetti in ombra presso l’accesso destro al ponte. La rampa e il fronte continuo sulla riva distinguono questo comignolo da quelli più alti dietro l’attraversamento. Il tetto scelto a San Marco è una corrispondenza a livello di gruppo."}
+    }
+  ]
+}

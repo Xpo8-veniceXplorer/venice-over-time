@@ -44,10 +44,10 @@ test('the bilingual roof terrace notes distinguish frontage records from the dep
   }
 })
 
-test('only the 1500 notes describe the painted chimney and its unresolved placement', () => {
+test('the Rialto notes distinguish modeled frontage groups from medieval omissions', () => {
   for (const [locale, description] of [
-    ['en', /supporting roof unidentified\.<\/p>\s*<p>Carpaccio also shows a tall chimney.*shaft disappears behind the tiles.*San Silvestro.*possible location.*roof slope and actual dimensions remain unknown.*leaves this chimney unplaced/],
-    ['it', /tetto che la sorreggeva\.<\/p>\s*<p>Carpaccio raffigura anche un alto comignolo.*fusto scompare dietro i coppi.*San Silvestro.*possibile collocazione.*falda d’appoggio e le dimensioni reali.*senza collocazione nella ricostruzione del 1500/],
+    ['en', /supporting roof unidentified\.<\/p>\s*<p>Carpaccio also shows a tall chimney.*shaft disappears behind the tiles.*San Silvestro.*possible location.*roof slope and actual dimensions remain unknown.*models five painted chimneys/],
+    ['it', /tetto che la sorreggeva\.<\/p>\s*<p>Carpaccio raffigura anche un alto comignolo.*fusto scompare dietro i coppi.*San Silvestro.*possibile collocazione.*falda d’appoggio e le dimensioni reali.*colloca cinque comignoli dipinti/],
   ]) {
     const heading = locale === 'it' ? 'Altane' : 'Roof terraces (altane)'
     const chimneyHeading = locale === 'it' ? `${heading} e comignoli` : `${heading} and chimneys`
@@ -58,7 +58,8 @@ test('only the 1500 notes describe the painted chimney and its unresolved placem
         assert.match(section, description)
         assert.match(section, /treccani\.it\/enciclopedia\/le-espressioni-d-arte-gli-edifici_/)
       } else {
-        assert.doesNotMatch(section, /comignol|chimney|chimneys|San Silvestro/)
+        if (section) assert.match(section, /omit these fittings|omette questi elementi|omettono questi elementi/)
+        assert.doesNotMatch(section, /San Silvestro/)
         if (section) assert.ok(section.includes(`<summary>${heading}</summary>`))
       }
     }

@@ -1,3 +1,4 @@
+import { roofFittingCard } from './roof-fitting-evidence.js'
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import giudecca1500GroupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
@@ -957,6 +958,7 @@ export function santaCroce1913SampleCard(audit, id, locale) {
 }
 
 export function featureCard(eraId, featureId, locale, properties = {}) {
+  if (featureId === 'roof-fitting') return roofFittingCard(eraId, properties, locale)
   const marketId = properties.building_id
   const market = featureId === 'ordinary-building' && marketRoof1997(eraId, marketId)
   if (market) {

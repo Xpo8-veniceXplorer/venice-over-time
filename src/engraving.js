@@ -182,7 +182,7 @@ export function pickBoteraSurface(eraId, ray, features, localToMercator, roof) {
  * @returns {import('maplibre-gl').CustomLayerInterface & {
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
- *     layer: 'city-landmark' | 'city-buildings', properties: object
+ *     layer: 'city-landmark' | 'city-buildings' | 'city-roof-fitting', properties: object
  *   } | undefined,
  *   pickOrdinarySurface(point: { x: number, y: number }, canvas: HTMLCanvasElement, features: import('maplibre-gl').MapGeoJSONFeature[], map: import('maplibre-gl').Map): object | undefined
  * }}
@@ -414,7 +414,13 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       return id
     },
     pickCityLandmark(point, map) {
-      const hit = pickLandmarkHit(point, map.getCanvas())
+      const canvas = map.getCanvas()
+      const hit = pickLandmarkHit(point, canvas)
+      const fitting = pick(point, canvas, part => part.userData.roofFittings?.length)
+      if (fitting && (!hit || fitting.distance < hit.distance) && extrusionsForVisibleMesh(point, map, fitting)) {
+        const record = fitting.object.userData.roofFittings[fitting.instanceId]
+        if (record) return { layer: 'city-roof-fitting', properties: { id: 'roof-fitting', roofFitting: record } }
+      }
       if (!hit) return pickRegisteredDomesticFrontage(point, map) ?? pickRegisteredFacade(point, map)
       const { id, checkExtrusions } = pickableMeshes.get(hit.object)
       if (checkExtrusions && !extrusionsForVisibleMesh(point, map, hit)) return
