@@ -11,6 +11,7 @@ const sanStae = reference('Canal Grande di Venezia · San Stae church', 'Canal G
 const guglie = reference('Giuseppe Tassini · Cannaregio bridge', 'Giuseppe Tassini · Ponte di Cannaregio', 'https://www.conoscerevenezia.it/?p=37190')
 const arsenalRecords = reference('Archivio di Stato di Venezia · Commemoriali II, acts 1, 454, 462–463', 'Archivio di Stato di Venezia · Commemoriali II, atti 1, 454, 462–463', 'https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i')
 const arsenalGate = reference('Giuseppe Tassini · The Arsenale land portal', 'Giuseppe Tassini · Porta monumentale dell’Arsenale', 'https://www.conoscerevenezia.it/?p=36418')
+const isolotto = reference('Claudio Menichelli · The surviving fourteenth-century slip on the Isolotto', 'Claudio Menichelli · La tesa trecentesca superstite dell’Isolotto', 'https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf')
 const redentore = reference('Palladio Museum · Church of the Redentore, record 9', 'Palladio Museum · Chiesa del Redentore, scheda 9', 'https://mediateca.palladiomuseum.org/palladio/opera.php?id=9')
 
 const before1200 = ['421', 'c540', 'c700', 'c840']
@@ -81,12 +82,12 @@ const histories = {
     phase(before1200, 'absent', bi('Before the documented state shipyard', 'Prima del cantiere di Stato documentato'),
       bi('Dorigo places the early state shipyard in the twelfth century. The earlier editions predate that yard and the later monumental gateways. The local shore and any earlier uses remain uncertain.',
         'Dorigo colloca il primo cantiere di Stato nel XII secolo. Le edizioni precedono quel cantiere e gli ingressi monumentali successivi. Restano incerti la riva e gli eventuali usi precedenti.'), dorigo, arsenalRecords),
-    phase(['c1200'], 'present', bi('Early state shipyard and water entrance', 'Primo cantiere di Stato e ingresso d’acqua'),
-      bi('An act of 1220 names the adjacent arsena. The scene follows Dorigo in placing the old yard and its water access around 1200. Their outlines are schematic. The Porta Magna dates to about 1460.',
-        'Un atto del 1220 cita l’arsena confinante. Seguendo Dorigo, la scena colloca il cantiere antico e il suo ingresso d’acqua intorno al 1200. Le sagome sono schematiche. La Porta Magna risale al 1460 circa.'), arsenalRecords, dorigo, arsenalGate),
-    phase(['c1346'], 'present', bi('Expanded shipyard before the Porta Magna', 'Cantiere ampliato prima della Porta Magna'),
-      bi('Acts of 1325–1326 document acquisition for the Arsenale Nuovo. The scene shows the two basins schematically. The medieval gateway elevations remain uncertain, and the monumental land portal dates to about 1460.',
-        'Gli atti del 1325–1326 documentano le acquisizioni per l’Arsenale Nuovo. La scena mostra i due bacini in forma schematica. Restano incerti gli alzati medievali degli ingressi. Il portale monumentale di terra risale al 1460 circa.'), arsenalRecords, dorigo, arsenalGate),
+    phase(['c1200'], 'present', bi('Walled state yard with a towered water gate', 'Cantiere di Stato murato con porta d’acqua turrita'),
+      bi('Dorigo dates the first state yard to the twelfth century: a walled enclosure of 480 × 600 Roman feet with corner towers, a towered water entrance and a basin between two rows of slips. An act of 1220 names the adjacent arsena. The scene sets the yard on the Darsena Vecchia. Heights, roofs and wall lines are inferred. The Porta Magna dates to about 1460.',
+        'Dorigo data al XII secolo il primo cantiere di Stato: un recinto murato di 480 × 600 piedi romani con torri angolari, un ingresso d’acqua turrito e un bacino tra due file di scali. Un atto del 1220 cita l’arsena confinante. La scena colloca il cantiere sulla Darsena Vecchia. Altezze, coperture e tracciati delle mura sono ipotetici. La Porta Magna risale al 1460 circa.'), dorigo, arsenalRecords, arsenalGate),
+    phase(['c1346'], 'present', bi('Old and new yards before the Porta Magna', 'Arsenale Vecchio e Nuovo prima della Porta Magna'),
+      bi('Acts of 1325–1326 document the acquisition for the Arsenale Nuovo. The scene adds its basin, the canal from the old yard, the west wall recorded in 1329, a north wall along the San Daniele embankment and a row of eighteen covered slips, of which one survives. Heights and roofs are inferred. The monumental land portal dates to about 1460.',
+        'Gli atti del 1325–1326 documentano le acquisizioni per l’Arsenale Nuovo. La scena aggiunge la darsena, il canale dal cantiere vecchio, il muro ovest attestato nel 1329, un muro nord lungo l’argine di San Daniele e una fila di diciotto scali coperti, di cui uno si conserva. Altezze e coperture sono ipotetiche. Il portale monumentale di terra risale al 1460 circa.'), arsenalRecords, dorigo, isolotto, arsenalGate),
   ],
   'il-redentore': [
     phase(before1200, 'absent', bi('Before the Palladian church', 'Prima della chiesa palladiana'),
