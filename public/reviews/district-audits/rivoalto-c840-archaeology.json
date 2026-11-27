@@ -18,7 +18,7 @@
   "branch": "t3/rivoalto-four-editions-acceptance",
   "reviewedFiles": {
     "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
-    "data/early-ducal.json": "3a96eb5fb39b80b5623327dd74ae9a1d6874de3cf9aff36b0e6cc5ee53ec188c",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
     "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
@@ -114,10 +114,10 @@
       "checked": "A stone wall 1.50 m wide crossing the rooms, with two faces of dressed stone filled with stones and brick."
     },
     "muve": {
-      "reference": "MUVE, Doge’s Palace guide (2025, English), pp. 1 and 16",
+      "reference": "MUVE, Doge’s Palace guide (2025, English), pp. 1, 7 and 16",
       "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
       "access": "publisher PDF read",
-      "checked": "p. 1: seat moved to Rivoalto in 810; no trace remains of the 9th-century building; “The Old Castle (10th–11th Century)” with stout walls and massive corner towers; p. 16: armoury on the site of a corner tower of the earlier castle. The atlas source title said pp. 3 and 24 and is corrected."
+      "checked": "p. 1: seat moved to Rivoalto in 810; no trace remains of the 9th-century building; “The Old Castle (10th–11th Century)” with stout walls and massive corner towers; p. 7: Great Council Hall 53 × 25 m; p. 16: armoury on the site of a corner tower of the earlier castle. The atlas source title and the ducal workpaper said pp. 3 and 24 and are corrected."
     },
     "translatio": {
       "reference": "Translatio Marci, ch. XVI.4–5, Colombi’s edition via History Walks",
@@ -212,7 +212,7 @@
         "muve",
         "translatio"
       ],
-      "verdict": "supported as grade C massing with MUVE’s alternative stated"
+      "verdict": "supported as grade C footprints with schematic heights D; MUVE’s alternative stated"
     },
     {
       "reading": "Four first-church plans",

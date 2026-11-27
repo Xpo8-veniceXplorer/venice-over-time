@@ -8,8 +8,8 @@
   "date": "2026-11-27",
   "record": "/reviews/district-audits/rivoalto-c840-editor.json",
   "note": {
-    "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 21 grades were corrected: 20 roofs to N, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
-    "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 21 gradi: 20 coperture portate a N e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+    "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 29 grades were corrected: 20 roofs to N, the 8 schematic ducal heights from C to D, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+    "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 29 gradi: 20 coperture portate a N, le 8 altezze schematiche del centro ducale da C a D e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -18,7 +18,7 @@
   "branch": "t3/rivoalto-four-editions-acceptance",
   "reviewedFiles": {
     "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
-    "data/early-ducal.json": "3a96eb5fb39b80b5623327dd74ae9a1d6874de3cf9aff36b0e6cc5ee53ec188c",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
     "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
@@ -32,9 +32,9 @@
     "storedSlots": 210,
     "notApplicable": 24,
     "applicable": 186,
-    "correctedInThisBranch": 21,
+    "correctedInThisBranch": 29,
     "failingAfterCorrection": 0,
-    "failurePercentBeforeCorrection": 10.0,
+    "failurePercentBeforeCorrection": 13.81,
     "failurePercentAfterCorrection": 0
   },
   "checks": {
@@ -523,9 +523,10 @@
           "basis": "Quadrangular enclosure by analogy with Split (Lorenzoni n. 20). Grade C massing, as the plan allows for the castrum."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Schematic 7 m."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "The 7 m wall height is schematic; no source gives it. Corrected from C to D, as the rule allows before 900."
         },
         "roof": {
           "grade": "D",
@@ -566,9 +567,10 @@
           "basis": "Schematic squares at those positions."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Schematic 13 m."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "The 13 m tower height is schematic; no source gives it. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -609,9 +611,10 @@
           "basis": "Approximation."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "An upper room (“per cenaculi scalam”) supports at least two storeys; 9 m display."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "An upper room (“per cenaculi scalam”) implies an upper storey, but no source gives a height; the 9 m display is illustrative. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -654,9 +657,10 @@
           "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "No source measures a ninth-century height; the displayed heights are schematic, and Di Lenardo et al. find Forlati’s published elevation implausible. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -700,9 +704,10 @@
           "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "No source measures a ninth-century height; the displayed heights are schematic, and Di Lenardo et al. find Forlati’s published elevation implausible. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -746,9 +751,10 @@
           "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "No source measures a ninth-century height; the displayed heights are schematic, and Di Lenardo et al. find Forlati’s published elevation implausible. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -789,9 +795,10 @@
           "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "No source measures a ninth-century height; the displayed heights are schematic, and Di Lenardo et al. find Forlati’s published elevation implausible. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -834,9 +841,10 @@
           "basis": "Each reading’s plan as reported by Lorenzoni and compared by Di Lenardo et al. §3.2.4."
         },
         "height": {
-          "grade": "C",
-          "outcome": "supported",
-          "basis": "Display heights; Di Lenardo et al. find Forlati’s published elevation implausible."
+          "grade": "D",
+          "before": "C",
+          "outcome": "corrected",
+          "basis": "No source measures a ninth-century height; the displayed heights are schematic, and Di Lenardo et al. find Forlati’s published elevation implausible. Corrected from C to D."
         },
         "roof": {
           "grade": "D",
@@ -1705,7 +1713,11 @@
     },
     {
       "id": "muve-pages",
-      "resolution": "Source title corrected from pp. 3 and 24 to pp. 1 and 16."
+      "resolution": "Source title corrected from pp. 3 and 24 to pp. 1, 7 and 16; the ducal workpaper citations corrected to match."
+    },
+    {
+      "id": "ducal-heights",
+      "resolution": "The enclosure, towers, hall, four church readings and atrium show schematic heights that no source gives, so height is corrected from C to D, as the owner’s rule allows before 900. Dorigo’s note now says its displayed height is schematic."
     },
     {
       "id": "default-reading",
@@ -1774,8 +1786,8 @@
     "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
     "date": "2026-11-27",
     "note": {
-      "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 21 grades were corrected: 20 roofs to N, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
-      "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 21 gradi: 20 coperture portate a N e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+      "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 29 grades were corrected: 20 roofs to N, the 8 schematic ducal heights from C to D, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+      "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 29 gradi: 20 coperture portate a N, le 8 altezze schematiche del centro ducale da C a D e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
     },
     "record": "/reviews/district-audits/rivoalto-c840-editor.json"
   }

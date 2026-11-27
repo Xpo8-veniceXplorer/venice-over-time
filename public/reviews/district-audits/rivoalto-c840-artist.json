@@ -8,8 +8,8 @@
   "date": "2026-11-27",
   "record": "/reviews/district-audits/rivoalto-c840-artist.json",
   "note": {
-    "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
-    "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo le coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
+    "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only heights and roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
+    "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo altezze e coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -18,7 +18,7 @@
   "branch": "t3/rivoalto-four-editions-acceptance",
   "reviewedFiles": {
     "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
-    "data/early-ducal.json": "3a96eb5fb39b80b5623327dd74ae9a1d6874de3cf9aff36b0e6cc5ee53ec188c",
+    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
     "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
@@ -239,7 +239,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -256,7 +256,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -273,7 +273,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -292,7 +292,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -312,7 +312,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -332,7 +332,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -349,7 +349,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -368,7 +368,7 @@
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
+        "height": "D",
         "roof": "D",
         "appearance": "C",
         "date": "C"
@@ -673,7 +673,7 @@
       "engineeringErrors": []
     }
   ],
-  "gradeDRule": "Detailed site ducal-centre in c. 840: D appears only for roof on the castrum, towers, hall and the five first-church records; every other attribute is C.",
+  "gradeDRule": "Detailed site ducal-centre in c. 840: D appears only for height and roof on the castrum, towers, hall and the five first-church records; every other attribute is C.",
   "visual": {
     "method": "Release builds of origin/main 413c3b9c and of this branch, served locally and captured in Chrome 158.0.8127.37 at 1280 × 800 with the fixed Rivoalto overview and boundary cameras and the ducal camera. Canvas images were compared byte for byte.",
     "cameras": {
@@ -718,8 +718,8 @@
     "reviewer": "Atlas artist check · Rivoalto 421–c. 840 (Claude)",
     "date": "2026-11-27",
     "note": {
-      "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
-      "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo le coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
+      "en": "All 18 site records, including the four switchable readings and Dorigo’s atrium, and all 17 terrain cells carry source IDs and a grade for each attribute. In the ducal centre only heights and roofs are D, as the rule allows before 900. Ground, locators and terrain now have roof N. The polygon audit finds no engineering errors, and all 51 water-scenario classes match.",
+      "it": "I 18 siti, comprese le quattro letture selezionabili e l’atrio di Dorigo, e le 17 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. Nel centro ducale solo altezze e coperture sono D, come la regola consente prima del 900. Terreni bonificati, segni di localizzazione e terreno hanno ora copertura N. La verifica dei poligoni non rileva errori tecnici e tutte le 51 classi degli scenari idrici corrispondono."
     },
     "record": "/reviews/district-audits/rivoalto-c840-artist.json"
   }
