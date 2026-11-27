@@ -131,6 +131,31 @@ test('c. 1346 Malamocco grades location and date at village scale in the map and
   }
 })
 
+test('Campo della Chiesa documents village activity only in the c. 1346 Malamocco housing card', () => {
+  const blocks = 'medieval-new-malamocco-blocks'
+  const ground = 'medieval-new-malamocco-ground'
+  const citations = ['https://www.mar-ve.it/?p=4550', 'https://www.openstreetmap.org/way/130205042/history/7']
+  for (const [locale, finds, distance, limit] of [
+    ['en', /pottery and maiolica.*thirteenth century.*medieval activity in the village/,
+      /today’s square lies about 42 m from the nearest modeled block/,
+      /no surveyed trench locations, secure dates of deposition, or domestic building fabric dated to around 1346/],
+    ['it', /ceramiche e maioliche.*XIII secolo.*attività medievali nel borgo/,
+      /piazza attuale dista circa 42 m dal volume più vicino nel modello/,
+      /non fornisce un rilievo della posizione dei saggi, date certe di deposizione o strutture abitative datate intorno al 1346/],
+  ]) {
+    const card = earlyFeatureCard(blocks, 'c1346', undefined, locale)
+    for (const url of citations) assert.ok(card.includes(`href="${url}"`), locale)
+    assert.match(card, finds)
+    assert.match(card, distance)
+    assert.match(card, limit)
+    for (const [id, era] of [[ground, 'c1346'], [blocks, 'c840'], [blocks, 'c1200'], [blocks, '1500']]) {
+      const otherCard = earlyFeatureCard(id, era, undefined, locale)
+      for (const url of citations) assert.ok(!otherCard.includes(`href="${url}"`), era + ' / ' + id)
+      assert.doesNotMatch(otherCard, /Campo della Chiesa/)
+    }
+  }
+})
+
 test('every medieval site has a local anchor and carries the modern extract credit', () => {
   const { edition, dataset, credits, sourceId, coordinateOrder, sites } = modernAnchors
   assert.equal(edition, 'today')
