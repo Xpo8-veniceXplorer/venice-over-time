@@ -31,14 +31,20 @@ const giudeccaTerrainOverlays = [
 const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
 
 // These Rivoalto polygons mark the locations of trenches and documentary evidence.
-/** @type {import('maplibre-gl').ExpressionSpecification} */
-const siteMarker = ['all', ['!', hasVolume], ['any',
-  ['==', ['get', 'kind'], 'block'],
-  ['in', ['get', 'id'], ['literal', [
-    'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
-    'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle',
-  ]]],
-]]
+const markerIds = [
+  'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
+  'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle', 'san-marco-canal-fill',
+]
+// The bank tops of the c. 840 reclaimed patches are unknown, so high water shows them as markers.
+const reclaimedGroundIds = ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo'].map(site => site + '-reclaimed-ground')
+
+/** @param {string} water @returns {import('maplibre-gl').ExpressionSpecification} */
+function siteMarkerFor(water) {
+  return ['all', ['!', hasVolume], ['any',
+    ['==', ['get', 'kind'], 'block'],
+    ['in', ['get', 'id'], ['literal', water === 'high' ? [...markerIds, ...reclaimedGroundIds] : markerIds]],
+  ]]
+}
 
 function markerTint(hex) {
   const rgb = Number.parseInt(hex.slice(1), 16)
@@ -60,6 +66,7 @@ export function earlyStyle(eraId, {
   water = 'working', reading = defaultChurchReading, flat = false, grade = '', terrainReference = false, arcades = '',
 } = {}) {
   const landscape = earlyLandscape(terrainReference ? '1500' : eraId, water)
+  const siteMarker = siteMarkerFor(water)
   const banks = !terrainReference && Object.hasOwn(medievalWaterwayBanks, eraId) ? medievalWaterwayBanks[eraId] : null
   const materialOrColourGrade = grade === 'material' || grade === 'colour'
   const landscapeGrade = grade && !terrainReference && !materialOrColourGrade

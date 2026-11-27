@@ -105,9 +105,76 @@
       "title": "OpenStreetMap · San Zaccaria",
       "url": "https://www.openstreetmap.org/way/162035005",
       "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern site vicinity."
+    },
+    "ammerman-2017-san-marco": {
+      "title": {
+        "en": "Ammerman, Pearson, Kuniholm, Selleck and Vio · Beneath the Basilica of San Marco (2017), figs. 1–2",
+        "it": "Ammerman, Pearson, Kuniholm, Selleck e Vio · Beneath the Basilica of San Marco (2017), figg. 1–2"
+      },
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "rights": { "en": "Citation only.", "it": "Solo citazione." }
+    },
+    "osm-san-marco-basilica": {
+      "title": "OpenStreetMap · Basilica di San Marco",
+      "url": "https://www.openstreetmap.org/way/138800932",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern church outline used to place the core locator approximately."
     }
   },
   "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3400396, 45.43468],
+            [12.3400276, 45.4347115],
+            [12.3399948, 45.4347345],
+            [12.33995, 45.4347429],
+            [12.3399052, 45.4347345],
+            [12.3398724, 45.4347115],
+            [12.3398604, 45.43468],
+            [12.3398724, 45.4346485],
+            [12.3399052, 45.4346255],
+            [12.33995, 45.4346171],
+            [12.3399948, 45.4346255],
+            [12.3400276, 45.4346485],
+            [12.3400396, 45.43468]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-marco-canal-fill",
+        "eras": [
+          "c700"
+        ],
+        "kind": "water",
+        "height": 0,
+        "label": {
+          "en": "San Marco · canal being filled under the later basilica",
+          "it": "San Marco · interramento di un canale sotto la futura basilica"
+        },
+        "note": {
+          "en": "Core BS4, drilled through the floor of the later basilica, met anthropic sediment that Ammerman et al. link to the filling of a canal. Two peach stones from it, at −2.77 and −2.75 m on the 1897 tide-gauge datum, and a nearby fragment of elm charcoal give calibrated dates between AD 650 and 770 (95%). Core B5, in front of the main door, held elm and oak wood at −3.55 and −4.3 m, which the authors take to come from a canal of reasonable size. The dated samples are finds in the fill, not structural timbers, so the date is grade C. Meadows, Martinelli and Fozzati note that cored samples may be redeposited. The water tint shows this interpretation. The samples lie below the authors’ estimated eighth-century sea level of −1.6 to −1.4 m, but how far the fill had risen by 700 is unknown. The circle marks the position of BS4 on the authors’ location map, read approximately against the modern basilica. The canal’s course, width, banks and depth around 700, and whether both cores record the same canal, are unknown.",
+          "it": "Il carotaggio BS4, eseguito attraverso il pavimento della futura basilica, ha incontrato un sedimento antropico che Ammerman et al. collegano all’interramento di un canale. Due noccioli di pesca, a −2,77 e −2,75 m rispetto allo zero mareografico del 1897, e un vicino frammento di carbone di olmo danno date calibrate tra il 650 e il 770 d.C. (95%). Il carotaggio B5, davanti al portale maggiore, ha restituito legno di olmo e di quercia a −3,55 e −4,3 m, che gli autori attribuiscono a un canale di discrete dimensioni. I campioni datati sono reperti del riempimento, non legni strutturali, per cui la data ha grado C. Meadows, Martinelli e Fozzati osservano che i campioni da carotaggio possono trovarsi in giacitura secondaria. La tinta dell’acqua rappresenta questa interpretazione. I campioni si trovano sotto il livello del mare che gli autori stimano per l’VIII secolo, tra −1,6 e −1,4 m, ma resta ignoto fin dove fosse salito il riempimento nel 700. Il cerchio indica la posizione di BS4 sulla mappa degli autori, riportata in modo approssimativo sulla basilica attuale. Restano ignoti il percorso, la larghezza, le sponde e la profondità del canale intorno al 700, e se i due carotaggi documentino lo stesso canale."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "ammerman-2017-san-marco",
+          "meadows-2018-supplement",
+          "osm-san-marco-basilica"
+        ],
+        "site": "san-marco-cores",
+        "surfaceColour": "rgba(106, 150, 145, 0.35)"
+      }
+    },
     {
       "type": "Feature",
       "geometry": {
@@ -183,14 +250,60 @@
           "it": "Ca’ Foscari · bonifica in graticciato"
         },
         "note": {
-          "en": "The excavation found successive banks of posts and woven branches behind which sediment was laid. The first excavated structure is modelled to cal AD 610–665 and the latest to cal AD 690–770 (95% probability). The marker uses the 22 × 5.5 m courtyard trench as a guide. Its placement and orientation are approximate. The extent and condition of the banks around 700 are inferred. The woven timber boxes contained redeposited sediment. The 22 × 5.5 m extent describes the excavation, not a surveyed early shoreline. Published depths below present mean sea level do not determine the water level or bank top in c. 700.",
-          "it": "Lo scavo ha individuato più sponde di pali e rami intrecciati, dietro le quali fu accumulato sedimento. Il modello data la prima struttura scavata al 610–665 d.C. e la più tarda al 690–770 d.C. (date calibrate, probabilità del 95%). Il segno riprende le dimensioni della trincea del cortile, 22 × 5,5 m. Posizione e orientamento sono approssimativi. L’estensione e lo stato delle sponde intorno al 700 sono ipotetici. Le casse lignee in graticciato contenevano sedimento di riporto. Le dimensioni di 22 × 5,5 m riguardano lo scavo, non una linea di riva antica rilevata. Le profondità pubblicate rispetto al livello medio marino attuale non determinano la quota dell’acqua o della sommità della sponda nel 700 circa."
+          "en": "The excavation found successive banks of posts and woven branches behind which sediment was laid. Radiocarbon dates on the wattles and posts and tree-ring cross-matching of the planks date the structures themselves. The first excavated structure is modelled to cal AD 610–665 and the latest to cal AD 690–770 (95% probability). The marker uses the 22 × 5.5 m courtyard trench as a guide. Its placement and orientation are approximate. The extent and condition of the banks around 700 are inferred. The woven timber boxes contained redeposited sediment. The 22 × 5.5 m extent describes the excavation, not a surveyed early shoreline. Published depths below present mean sea level do not determine the water level or bank top in c. 700.",
+          "it": "Lo scavo ha individuato più sponde di pali e rami intrecciati, dietro le quali fu accumulato sedimento. Le datazioni al radiocarbonio dei graticci e dei pali e il confronto dendrocronologico delle tavole datano le strutture stesse. Il modello data la prima struttura scavata al 610–665 d.C. e la più tarda al 690–770 d.C. (date calibrate, probabilità del 95%). Il segno riprende le dimensioni della trincea del cortile, 22 × 5,5 m. Posizione e orientamento sono approssimativi. L’estensione e lo stato delle sponde intorno al 700 sono ipotetici. Le casse lignee in graticciato contenevano sedimento di riporto. Le dimensioni di 22 × 5,5 m riguardano lo scavo, non una linea di riva antica rilevata. Le profondità pubblicate rispetto al livello medio marino attuale non determinano la quota dell’acqua o della sommità della sponda nel 700 circa."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
           "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2012-ca-foscari",
+          "meadows-2018-supplement",
+          "fozzati-bortoletto-2022",
+          "osm-ca-foscari"
+        ],
+        "site": "ca-foscari"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.326287, 45.434496],
+            [12.3265548, 45.434557],
+            [12.326533, 45.434604],
+            [12.3262652, 45.434543],
+            [12.326287, 45.434496]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ca-foscari-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Ca’ Foscari · reclaimed ground",
+          "it": "Ca’ Foscari · terreno bonificato"
+        },
+        "note": {
+          "en": "The c. 700 wattle reclamation is kept as ground. After the wattle phases the excavators recorded dumped layers and occupation levels with seventh- and eighth-century pottery. Natural sandy layers then partly covered them, and a timber waterfront was built lower down the bank, followed later by a stone one. These later phases are not dated in the sources read. No source reports that the reclaimed ground was abandoned. Meadows et al. read the last wattle structures, within decades of AD 700, as a possible pause in new reclamation. The patch repeats the c. 700 trench guide and marks only this Grand Canal waterfront. It does not show the wider island of Dorsoduro as reclaimed. The extent and level of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The bank top is unknown, so at high water the patch is drawn as a translucent marker.",
+          "it": "La bonifica in graticciato del 700 circa è mantenuta come terreno. Dopo le fasi dei graticci lo scavo ha documentato strati di riporto e livelli d’uso con ceramica del VII e dell’VIII secolo. Strati sabbiosi naturali li hanno poi coperti in parte. Più in basso lungo la sponda fu costruita una riva in legno e in seguito una riva in pietra. Le fonti consultate non datano queste fasi successive. Nessuna fonte riferisce l’abbandono del terreno bonificato. Meadows et al. interpretano le ultime strutture in graticcio, entro pochi decenni dal 700, come una possibile pausa nelle nuove bonifiche. L’area riprende la traccia della trincea usata per il 700 circa e indica solo questa riva sul Canal Grande. Non rappresenta come bonificata l’isola più ampia di Dorsoduro. Estensione e quota del terreno intorno all’840 sono ignote. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. La quota della sponda è ignota, per cui con l’acqua alta l’area è resa come segno semitrasparente."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -229,14 +342,59 @@
           "it": "Teatro Malibran · legni datati"
         },
         "note": {
-          "en": "Structure E cross-matches to year 212 of the floating eastern Veneto oak chronology. Radiocarbon calibration puts it roughly in the mid to later 7th century. The ground patch marks the theatre site approximately. The trench plan and the length and survival of the bank at exactly AD 700 are unresolved. Year 212 is a relative tree-ring year, not AD 212. Dated timber does not establish an exposed timber facade, roof material or a continuous reclaimed bank at this date.",
-          "it": "La struttura E corrisponde all’anno 212 della cronologia fluttuante del rovere dell’area veneta orientale. La calibrazione radiocarbonica la colloca all’incirca tra la metà e la seconda parte del VII secolo. L’area piana indica la posizione approssimativa del sito del teatro. La planimetria dello scavo, la lunghezza della sponda e la sua persistenza esattamente nel 700 restano da chiarire. L’anno 212 è un anno relativo della sequenza dendrocronologica, non il 212 d.C. Il legno datato non dimostra la presenza di una facciata lignea, il materiale di una copertura o una sponda bonificata continua a questa data."
+          "en": "Structure E cross-matches to year 212 of the floating eastern Veneto oak chronology. Its oak timbers keep the bark edge, so year 212 is their felling year. Tree rings date the structure itself. Radiocarbon calibration puts it roughly in the mid to later 7th century. The ground patch marks the theatre site approximately. The trench plan and the length and survival of the bank at exactly AD 700 are unresolved. Year 212 is a relative tree-ring year, not AD 212. Dated timber does not establish an exposed timber facade, roof material or a continuous reclaimed bank at this date.",
+          "it": "La struttura E corrisponde all’anno 212 della cronologia fluttuante del rovere dell’area veneta orientale. I suoi legni di rovere conservano l’ultimo anello sotto la corteccia, quindi l’anno 212 è quello dell’abbattimento. Gli anelli datano la struttura stessa. La calibrazione radiocarbonica la colloca all’incirca tra la metà e la seconda parte del VII secolo. L’area piana indica la posizione approssimativa del sito del teatro. La planimetria dello scavo, la lunghezza della sponda e la sua persistenza esattamente nel 700 restano da chiarire. L’anno 212 è un anno relativo della sequenza dendrocronologica, non il 212 d.C. Il legno datato non dimostra la presenza di una facciata lignea, il materiale di una copertura o una sponda bonificata continua a questa data."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
           "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "meadows-2012-ca-foscari",
+          "osm-malibran"
+        ],
+        "site": "malibran"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3380412, 45.4389654],
+            [12.3381908, 45.4389142],
+            [12.3382188, 45.4389546],
+            [12.3380692, 45.4390058],
+            [12.3380412, 45.4389654]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "malibran-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Teatro Malibran · reclaimed ground",
+          "it": "Teatro Malibran · terreno bonificato"
+        },
+        "note": {
+          "en": "The timber reclamation dated here for c. 700 is kept as ground. No source reports its abandonment. The patch repeats the approximate c. 700 marker at the theatre. The extent, level and use of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The bank top is unknown, so at high water the patch is drawn as a translucent marker.",
+          "it": "La bonifica lignea datata qui per il 700 circa è mantenuta come terreno. Nessuna fonte riferisce l’abbandono del terreno. L’area riprende il segno approssimativo del 700 circa presso il teatro. Estensione, quota e uso del terreno intorno all’840 sono ignoti. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. La quota della sponda è ignota, per cui con l’acqua alta l’area è resa come segno semitrasparente."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -274,14 +432,60 @@
           "it": "Ex Cinema San Marco · opere di sponda"
         },
         "note": {
-          "en": "Excavators recorded piles and bank works near the former Cinema San Marco. For post US1282 the 2012 study gives ring 191 at the heartwood–sapwood boundary. Adding 11–40 estimated missing rings gives felling rings 202–231 in the floating oak chronology, broadly in the seventh century. The updated supplement repeats the estimate and also prints 201 in one model comment. The marker uses published vicinity maps. The trench position, extent of the works and their condition around 700 are uncertain.",
-          "it": "Lo scavo presso l’ex Cinema San Marco ha documentato pali e opere di sponda. Per il palo US1282 lo studio del 2012 indica l’anello 191 al limite tra durame e alburno. Aggiungendo gli 11–40 anelli mancanti stimati si ottengono gli anelli di abbattimento 202–231 della cronologia fluttuante del rovere, indicativamente nel VII secolo. Il supplemento aggiornato ripete la stima e in un commento al modello riporta anche 201. Il segno si basa sulle mappe d’insieme pubblicate. Restano incerti la posizione della trincea, l’estensione delle opere e il loro stato intorno al 700."
+          "en": "Excavators recorded piles and bank works near the former Cinema San Marco. For post US1282 the 2012 study gives ring 191 at the heartwood–sapwood boundary. Adding 11–40 estimated missing rings gives felling rings 202–231 in the floating oak chronology, broadly in the seventh century. The updated supplement repeats the estimate and also prints 201 in one model comment. The dated post is a structural timber of the works. The marker uses published vicinity maps. The trench position, extent of the works and their condition around 700 are uncertain.",
+          "it": "Lo scavo presso l’ex Cinema San Marco ha documentato pali e opere di sponda. Per il palo US1282 lo studio del 2012 indica l’anello 191 al limite tra durame e alburno. Aggiungendo gli 11–40 anelli mancanti stimati si ottengono gli anelli di abbattimento 202–231 della cronologia fluttuante del rovere, indicativamente nel VII secolo. Il supplemento aggiornato ripete la stima e in un commento al modello riporta anche 201. Il palo datato è un elemento strutturale delle opere. Il segno si basa sulle mappe d’insieme pubblicate. Restano incerti la posizione della trincea, l’estensione delle opere e il loro stato intorno al 700."
         },
         "grades": {
           "position": "C",
           "footprint": "C",
           "height": "D",
           "roof": "D",
+          "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "meadows-2012-ca-foscari",
+          "fozzati-bortoletto-2022",
+          "osm-san-moise"
+        ],
+        "site": "ex-cinema"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3363266, 45.4332549],
+            [12.3364971, 45.4332938],
+            [12.3364734, 45.4333451],
+            [12.3363029, 45.4333062],
+            [12.3363266, 45.4332549]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ex-cinema-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Former Cinema San Marco · reclaimed ground",
+          "it": "Ex Cinema San Marco · terreno bonificato"
+        },
+        "note": {
+          "en": "The bank works dated here for c. 700 are kept as ground. Meadows et al. place the last dated structures within decades of AD 700. No source reports that the ground was abandoned. The patch repeats the approximate c. 700 marker near San Moisè. The extent, level and use of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The bank top is unknown, so at high water the patch is drawn as a translucent marker.",
+          "it": "Le opere di sponda datate qui per il 700 circa sono mantenute come terreno. Meadows et al. collocano le ultime strutture datate entro pochi decenni dal 700. Nessuna fonte riferisce l’abbandono del terreno. L’area riprende il segno approssimativo del 700 circa presso San Moisè. Estensione, quota e uso del terreno intorno all’840 sono ignoti. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. La quota della sponda è ignota, per cui con l’acqua alta l’area è resa come segno semitrasparente."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
           "appearance": "C",
           "date": "C"
         },
@@ -320,8 +524,8 @@
           "it": "San Lorenzo di Castello · bonifica di sponda"
         },
         "note": {
-          "en": "Radiocarbon and stratigraphy support 7th-century activity. Excavators found a reed structure, a stake in a canal bank and a layer of twigs and canes from reclamation west of the first church. The marker sits west of the modern church. The extent and survival of the bank around 700 are inferred. A proposed late-7th-century church remains disputed. Reeds and twigs support a reclamation technique, not the appearance of a church. The competing church dates are kept separate from the evidence for ground consolidation.",
-          "it": "Radiocarbonio e stratigrafia indicano attività nel VII secolo. Lo scavo ha individuato un’opera in canne, un paletto in una sponda di canale e uno strato di rametti e canne di una bonifica a ovest della prima chiesa. Il segno si trova a ovest della chiesa attuale. L’estensione e la persistenza della sponda intorno al 700 sono ipotetiche. Resta discussa l’ipotesi di una chiesa alla fine del VII secolo. Canne e rametti documentano una tecnica di bonifica, non l’aspetto di una chiesa. Le diverse proposte di datazione della chiesa restano distinte dalle prove del consolidamento del terreno."
+          "en": "Radiocarbon dates a reed structure, a stake driven into a canal bank and a layer of twigs and canes laid as reclamation west of the first church. The published model places the start of this activity in the 7th century. The marker sits west of the modern church. The extent and survival of the bank around 700 are inferred. A proposed late-7th-century church remains disputed. Reeds and twigs support a reclamation technique, not the appearance of a church. The competing church dates are kept separate from the evidence for ground consolidation.",
+          "it": "Il radiocarbonio data un’opera in canne, un paletto infisso in una sponda di canale e uno strato di rametti e canne posto come bonifica a ovest della prima chiesa. Il modello pubblicato colloca l’inizio di questa attività nel VII secolo. Il segno si trova a ovest della chiesa attuale. L’estensione e la persistenza della sponda intorno al 700 sono ipotetiche. Resta discussa l’ipotesi di una chiesa alla fine del VII secolo. Canne e rametti documentano una tecnica di bonifica, non l’aspetto di una chiesa. Le diverse proposte di datazione della chiesa restano distinte dalle prove del consolidamento del terreno."
         },
         "grades": {
           "position": "C",
@@ -329,11 +533,57 @@
           "height": "D",
           "roof": "D",
           "appearance": "C",
+          "date": "A"
+        },
+        "sourceIds": [
+          "meadows-2018-supplement",
+          "gelichi-ferri-moine-2017",
+          "osm-san-lorenzo"
+        ],
+        "site": "san-lorenzo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3453449, 45.4372233],
+            [12.3454082, 45.43736],
+            [12.3453351, 45.4373767],
+            [12.3452718, 45.43724],
+            [12.3453449, 45.4372233]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-lorenzo-reclaimed-ground",
+        "eras": [
+          "c840"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Lorenzo di Castello · reclaimed ground",
+          "it": "San Lorenzo di Castello · terreno bonificato"
+        },
+        "note": {
+          "en": "The reclamation west of the first church is kept as ground. The church was built on the site in the early 9th century, and Orso’s will of 853 names it. No source reports that the reclaimed ground was abandoned. The patch repeats the approximate c. 700 marker west of the modern church. The extent and level of the ground around 840 are unknown. Its presence at this date is inferred, so the date is grade C. The land tint is inferred from the reclamation technique. The bank top is unknown, so at high water the patch is drawn as a translucent marker.",
+          "it": "La bonifica a ovest della prima chiesa è mantenuta come terreno. La chiesa fu costruita sul sito all’inizio del IX secolo e il testamento di Orso dell’853 la nomina. Nessuna fonte riferisce l’abbandono del terreno bonificato. L’area riprende il segno approssimativo del 700 circa a ovest della chiesa attuale. Estensione e quota del terreno intorno all’840 sono ignote. La sua presenza a questa data è dedotta, per cui la data ha grado C. La tinta del terreno è dedotta dalla tecnica di bonifica. La quota della sponda è ignota, per cui con l’acqua alta l’area è resa come segno semitrasparente."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "N",
+          "appearance": "C",
           "date": "C"
         },
         "sourceIds": [
           "meadows-2018-supplement",
           "gelichi-ferri-moine-2017",
+          "orso-will",
           "osm-san-lorenzo"
         ],
         "site": "san-lorenzo"
@@ -365,8 +615,8 @@
           "it": "San Lorenzo di Castello · prima chiesa"
         },
         "note": {
-          "en": "Excavation recovered walls, floors, timbers and burials. The timbers and burials are attributed to the early 9th century in the published dating model. Bishop Orso names the basilica in his will of 853, preserved in an 11th-century copy. The model uses an inferred volume and approximate site. The complete plan, wall height and roof are unknown. The excavated wall and floor fragments do not establish the complete c. 840 elevation, facade material or roof covering; those aspects of the displayed mass remain illustrative.",
-          "it": "Lo scavo ha restituito muri, pavimenti, legni e sepolture. Il modello cronologico pubblicato attribuisce i legni e le sepolture all’inizio del IX secolo. Il vescovo Orso cita la basilica nel testamento dell’853, conservato in una copia dell’XI secolo. Il volume è ipotetico e la posizione approssimativa. Pianta completa, altezza dei muri e copertura sono ignote. I frammenti di muri e pavimenti scavati non definiscono l’intero alzato dell’840 circa, il materiale della facciata o il manto di copertura; questi aspetti del volume mostrato restano indicativi."
+          "en": "Excavation recovered walls, floors, timbers and burials. Radiocarbon dates three structural timbers and three burials. The dating study attributes the church to the early 9th century. Its model combines two of the timbers to date the first church and places the burials after its construction and before the third timber was felled. Bishop Orso names the basilica in his will of 853, preserved in an 11th-century copy. The model uses an inferred volume and approximate site. The complete plan, wall height and roof are unknown. The excavated wall and floor fragments do not establish the complete c. 840 elevation, facade material or roof covering; those aspects of the displayed mass remain illustrative.",
+          "it": "Lo scavo ha restituito muri, pavimenti, legni e sepolture. Il radiocarbonio data tre legni strutturali e tre sepolture. Lo studio cronologico attribuisce la chiesa all’inizio del IX secolo. Il suo modello combina due dei legni per datare la prima chiesa e colloca le sepolture dopo la costruzione e prima dell’abbattimento del terzo legno. Il vescovo Orso cita la basilica nel testamento dell’853, conservato in una copia dell’XI secolo. Il volume è ipotetico e la posizione approssimativa. Pianta completa, altezza dei muri e copertura sono ignote. I frammenti di muri e pavimenti scavati non definiscono l’intero alzato dell’840 circa, il materiale della facciata o il manto di copertura; questi aspetti del volume mostrato restano indicativi."
         },
         "grades": {
           "position": "C",
@@ -374,7 +624,7 @@
           "height": "C",
           "roof": "D",
           "appearance": "D",
-          "date": "C"
+          "date": "A"
         },
         "sourceIds": [
           "meadows-2018-supplement",

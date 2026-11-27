@@ -29,6 +29,7 @@ const siteAreas = {
   malibran: ['cannaregio'],
   'vendramin-calergi': ['cannaregio'],
   'ex-cinema': ['san-marco'],
+  'san-marco-cores': ['san-marco'],
   'san-lorenzo': ['castello'],
   olivolo: ['castello'],
   'san-zaccaria': ['castello'],

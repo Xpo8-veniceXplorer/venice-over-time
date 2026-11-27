@@ -61,16 +61,16 @@ const editionData = [
   {
     id: 'c700', year: 700, label: bi('c. 700', '700 circa'),
     title: bi('Reclaiming ground at Rivoalto', 'Le colmate di Rivoalto'), source: sources.foscari,
-    depiction: bi('Excavated timber and wattle structures show local reclamation. They establish dates at individual sites.',
-      'Le strutture in legno e graticcio rinvenute negli scavi documentano colmate locali. Le datazioni riguardano i singoli siti.'),
-    accuracy: noPicture, citations: [sources.foscari, sources.torcello, sources.palaeogeography,
+    depiction: bi('Excavated timber and wattle structures show local reclamation. They establish dates at individual sites. A core beneath the later basilica of San Marco held sediment that Ammerman et al. interpret as the filling of a canal.',
+      'Le strutture in legno e graticcio rinvenute negli scavi documentano colmate locali. Le datazioni riguardano i singoli siti. Un carotaggio sotto la futura basilica di San Marco ha restituito un sedimento che Ammerman et al. interpretano come interramento di un canale.'),
+    accuracy: noPicture, citations: [sources.foscari, sources.sanMarco, sources.torcello, sources.palaeogeography,
       sources.olivolo, sources.olivoloWest, sources.olivoloMonograph],
   },
   {
     id: 'c840', year: 840, label: bi('c. 840', '840 circa'),
     title: bi('The ducal seat at Rivoalto', 'La sede ducale a Rivoalto'), source: sources.pact,
-    depiction: bi('The 840 pact names Rivoalto and Olivolo. The plans and elevations of the first ducal complex and church of San Marco remain provisional.',
-      'Il patto dell’840 nomina Rivoalto e Olivolo. Piante e alzati del primo complesso ducale e della prima chiesa di San Marco restano provvisori.'),
+    depiction: bi('The 840 pact names Rivoalto and Olivolo. The plans and elevations of the first ducal complex and church of San Marco remain provisional. The ground reclaimed at the excavated seventh-century sites is still shown as land.',
+      'Il patto dell’840 nomina Rivoalto e Olivolo. Piante e alzati del primo complesso ducale e della prima chiesa di San Marco restano provvisori. Il terreno bonificato nei siti scavati del VII secolo è ancora rappresentato come terreno emerso.'),
     accuracy: noPicture, citations: [sources.sanMarco, sources.pact, sources.foscari, sources.metamauco, sources.ilario],
   },
   {
