@@ -207,6 +207,12 @@
       "path": "data/early-lagoon/geometry.json",
       "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/data/early-lagoon/geometry.json",
       "access": "Repository file at 345f8463, used read-only."
+    },
+    "period-city-events": {
+      "title": "Citywide dated event list (period-city-events/1)",
+      "path": "data/period-city/events.json",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/413c3b9c/data/period-city/events.json",
+      "access": "Repository file at 413c3b9c, used read-only for the later-land cross-reference."
     }
   },
   "baseLand": {
@@ -1034,9 +1040,9 @@
         "c1346": "water"
       },
       "dates": {
-        "earliest": 1500,
-        "latest": 1589,
-        "text": "Filled in the sixteenth century between the end of the Sacca della Misericordia and Santa Giustina. A Senate decree of 1589 ordered the quays in stone. The 1500 woodcut shows the shore about 100 m behind today’s quay."
+        "earliest": 1588,
+        "latest": 1641,
+        "text": "Quay built 1588–1607 and the sacche behind it filled and sold as lots 1593–1641 (events.json). A Senate decree of 1589 ordered the quays in stone. The 1500 woodcut shows the shore about 100 m behind today’s quay."
       },
       "uncertaintyM": 50,
       "grades": {
@@ -1044,7 +1050,7 @@
         "footprint": "C",
         "date": "C"
       },
-      "sourceIds": ["itwiki-fondamente-nove", "barbari-1500", "osm-extract"],
+      "sourceIds": ["itwiki-fondamente-nove", "barbari-1500", "osm-extract", "period-city-events"],
       "derivation": "A 100 m buffer of the OSM street line of the Fondamente Nove. The band lies in the lagoon on its outer side, so only the landward 100 m affects the edge. The city bake’s 1500 edition does not yet remove this band.",
       "geometry": {
         "type": "MultiPolygon",
@@ -1891,7 +1897,7 @@
       "dates": {
         "earliest": 1839,
         "latest": 1974,
-        "text": "Early deposits on plans of 1839–1840, completion after 1880, housing 1960–1974. Sacca San Biagio was formed between the 1930s and 1950s."
+        "text": "Sacca Fisola: early deposits on plans of 1839–1840, a first patch drawn by c. 1886, completion 1913–1960 and housing 1960–1974. Sacca San Biagio: events.json dates the first patch to 1863–1886 from the city plans, while Italian Wikipedia gives the 1930s–1950s. Both are long after 1346."
       },
       "uncertaintyM": 60,
       "grades": {
@@ -1899,7 +1905,7 @@
         "footprint": "C",
         "date": "B"
       },
-      "sourceIds": ["city-bake-1500", "conoscerevenezia-sacca-fisola", "itwiki-sacca-san-biagio"],
+      "sourceIds": ["city-bake-1500", "conoscerevenezia-sacca-fisola", "itwiki-sacca-san-biagio", "period-city-events"],
       "derivation": "Copied from the city bake surface sacca-fisola-before-housing (slots 0–5).",
       "geometry": {
         "type": "MultiPolygon",
@@ -1998,9 +2004,9 @@
         "c1346": "water"
       },
       "dates": {
-        "earliest": 1920,
+        "earliest": 1881,
         "latest": 1930,
-        "text": "Most of the quarter was reclaimed in the 1920s from a sacca used for military drill, joining the islet of the church to Castello."
+        "text": "A first extension and parade ground in 1881–1889, then most of the quarter in the 1920s from a sacca used for military drill, joining the islet of the church to Castello (events.json)."
       },
       "uncertaintyM": 40,
       "grades": {
@@ -2008,7 +2014,7 @@
         "footprint": "A",
         "date": "B"
       },
-      "sourceIds": ["production-areas", "itwiki-sant-elena"],
+      "sourceIds": ["production-areas", "itwiki-sant-elena", "period-city-events"],
       "derivation": "The whole Sant’Elena production feature. The medieval islet is restored at the end of the painting order.",
       "geometry": {
         "type": "MultiPolygon",
@@ -2040,7 +2046,7 @@
       "dates": {
         "earliest": 1808,
         "latest": 1812,
-        "text": "Water in the city bake’s 1500 and c. 1729 editions. The gardens were laid out in 1808–1812 and the ground consolidated with the demolition rubble."
+        "text": "Water in the city bake’s 1500 and c. 1729 editions. The gardens were laid out in 1808–1812 and the ground consolidated with the demolition rubble. events.json dates the filling of the Sacca di Sant’Antonio for the gardens to 1807–1846."
       },
       "uncertaintyM": 60,
       "grades": {
@@ -2048,7 +2054,7 @@
         "footprint": "C",
         "date": "B"
       },
-      "sourceIds": ["city-bake-1500", "itwiki-giardini"],
+      "sourceIds": ["city-bake-1500", "itwiki-giardini", "period-city-events"],
       "derivation": "Copied from the city bake surface eastern-castello-before-gardens (slots 0–1).",
       "geometry": {
         "type": "MultiPolygon",
@@ -3497,47 +3503,56 @@
       {
         "place": "Fondamente Nove",
         "zoneIds": ["fondamente-nove-band"],
-        "absent": "Lagoon at both dates. Filled in the sixteenth century, about 100 m deep."
+        "absent": "Lagoon at both dates. Quay built 1588–1607 and the sacche behind it filled and sold 1593–1641 (events.json). The 1500 woodcut shows the shore about 100 m behind today’s quay.",
+        "eventIds": ["fondamente-nove-quay", "fondamente-nove-sacche-filled"]
       },
       {
         "place": "Zattere",
         "zoneIds": [],
-        "absent": "Not evidenced. No reclamation date was found for the Zattere frontage. Timber was left to dry at the Zattere in 1325, so a bank existed there. The modern quay line is kept with 40 m uncertainty. The continuous stone quay must not be carried back."
+        "absent": "Not evidenced as later land. The stone quay was decreed on 8 February 1519 more veneto (1520) and is drawn continuous by Ughi (events.json, zattere-quay). Whether the quay moved the shore is not stated, and timber dried at the Zattere in 1325, so a bank existed there. The modern quay line is kept with 40 m uncertainty. The continuous stone quay must not be carried back.",
+        "eventIds": ["zattere-quay"]
       },
       {
         "place": "Giudecca’s south and interior",
         "zoneIds": ["giudecca-behind-front", "bake-sacca-fisola-before-housing", "sacca-fisola-area"],
-        "absent": "Marsh or garden behind a 90 m canal-front strip at both dates. Sacca Fisola, Sacca San Biagio and the western fills are water."
+        "absent": "Marsh or garden behind a 90 m canal-front strip at both dates. Sacca Fisola, Sacca San Biagio and the western fills are water.",
+        "eventIds": ["sacca-fisola-first-patch", "sacca-fisola-completed", "sacca-san-biagio-reclaimed", "junghans-factory"]
       },
       {
         "place": "Giudecca Nuova",
         "zoneIds": ["giudecca-nuova"],
-        "absent": "Velma in c. 1200. Reclaimed in 1329–1334, so present in c. 1346."
+        "absent": "Velma in c. 1200. Reclaimed in 1329–1334, so present in c. 1346.",
+        "eventIds": []
       },
       {
         "place": "Sant’Elena",
         "zoneIds": ["sant-elena-area", "sant-elena-islet"],
-        "absent": "The 1920s quarter is water. Only the islet of the church remains."
+        "absent": "The 1920s quarter is water. Only the islet of the church remains.",
+        "eventIds": ["sant-elena-first-reclamation", "sant-elena-1920s-reclamation"]
       },
       {
         "place": "Castello gardens and the eastern point",
         "zoneIds": ["bake-eastern-castello-before-gardens", "castello-garibaldi-south"],
-        "absent": "Water at both dates south of about 45.4306 N. The strip behind it is marsh in c. 1200 and newly reclaimed in c. 1346."
+        "absent": "Water at both dates south of about 45.4306 N. The strip behind it is marsh in c. 1200 and newly reclaimed in c. 1346.",
+        "eventIds": ["giardini-napoleonici-reclamation", "via-eugenia-fill"]
       },
       {
         "place": "Arsenale north and docks",
         "zoneIds": ["arsenale-north-marsh", "bake-arsenale-before-dry-docks"],
-        "absent": "Marsh or water. The Novissimo is from 1473."
+        "absent": "Marsh or water. The Novissimo is from 1473.",
+        "eventIds": ["arsenale-dry-docks", "arsenale-isolotto-removed"]
       },
       {
         "place": "Piazzale Roma, Santa Lucia yards, Stazione Marittima and Tronchetto",
         "zoneIds": ["bake-pedestrian-terminal-before-road", "bake-western-lagoon-before-port", "stazione-marittima-area", "bake-campo-di-marte-earlier-water"],
-        "absent": "Water at both dates."
+        "absent": "Water at both dates.",
+        "eventIds": ["piazzale-roma", "santa-lucia-rail-yard", "stazione-marittima-first-basin", "stazione-marittima-west-mole", "tronchetto-reclaimed"]
       }
     ],
     "eventsFile": {
       "path": "data/period-city/events.json",
-      "status": "Not on origin/main at 345f8463 (checked 27 November 2026). Cross-reference when it merges."
+      "status": "Merged on origin/main in PR #218 (413c3b9c). Each later-land item lists the events that date its fill.",
+      "sourceIds": ["period-city-events"]
     }
   },
   "palaces": [

@@ -196,7 +196,12 @@ test('material shares, events and later land carry evidence', () => {
     assert.ok((event.zoneIds ?? []).every(id => zones.has(id)), event.id)
     assert.ok(event.areas.every(area => data.areas.includes(area)), event.id)
   }
-  for (const item of data.laterLand.items) assert.ok(item.zoneIds.every(id => zones.has(id)), item.place)
+  const periodEvents = new Set(read('data/period-city/events.json').events.map(event => event.id))
+  for (const item of data.laterLand.items) {
+    assert.ok(item.zoneIds.every(id => zones.has(id)), item.place)
+    assert.ok(item.eventIds.every(id => periodEvents.has(id)), `${item.place}: unknown period event`)
+  }
+  assertSources(data.laterLand.eventsFile.sourceIds, 'laterLand.eventsFile')
   for (const item of data.openItems) assertSources(item.sourceIds, item.id)
   assert.ok(data.openItems.some(item => item.id === 'dorigo-plates' && item.kind === 'human'))
 })

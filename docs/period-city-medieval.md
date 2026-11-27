@@ -78,19 +78,19 @@ No dated **Rialto fire** between 1200 and 1346 was found. A grazia cited by Crou
 
 ## Later land absent at each date
 
-| Place | c. 1200 | c. 1346 | Evidence |
-| --- | --- | --- | --- |
-| Fondamente Nove | Lagoon | Lagoon | Sixteenth-century fill about 100 m deep. 1589 decree. [it.wikipedia](https://it.wikipedia.org/wiki/Fondamente_Nove) |
-| Zattere | Kept | Kept | No reclamation date found. Timber dried at the Zattere in 1325. The stone quay must not be carried back. |
-| Giudecca south and interior | Marsh | Marsh or garden | Behind a 90 m canal-front strip (rule). 1500 woodcut. Lagoon packet. |
-| Giudecca Nuova | Velma | Reclaimed | Lots of 1329–1334. [Crouzet-Pavan 1997](https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/) |
-| Sacca Fisola and Sacca San Biagio | Water | Water | 1839–1974 and the 1930s–1950s |
-| Sant’Elena | Water, with the church islet unbuilt | Water, with the islet built | 1920s fill. Relics 1211. |
-| Castello gardens | Water | Water | City bake’s 1500 water. Gardens 1808–1812. |
-| Arsenale north and docks | Marsh or water | Marsh or water | Novissimo from 1473. Docks nineteenth century. |
-| Piazzale Roma, rail yards, Stazione Marittima, Tronchetto, Campo di Marte | Water | Water | 1860–1880, 1933 and the city bake |
+Each row lists the dated fills from the [citywide event list](../data/period-city/events.json) (merged in PR #218) and the zone that removes the ground.
 
-`data/period-city/events.json` was not on `origin/main` when this was written. Cross-reference it when it merges.
+| Place | c. 1200 | c. 1346 | Dated fill | Events |
+| --- | --- | --- | --- | --- |
+| Fondamente Nove | Lagoon | Lagoon | Quay 1588–1607, sacche filled and sold 1593–1641. The 1500 woodcut shows the shore about 100 m back. | `fondamente-nove-quay`, `fondamente-nove-sacche-filled` |
+| Zattere | Kept | Kept | Stone quay decreed 8 February 1519 m.v. (1520). No fill date found, and timber dried there in 1325. The quay must not be carried back. | `zattere-quay` |
+| Giudecca south and interior | Marsh | Marsh or garden | Behind a 90 m canal-front strip (modeling rule), from the 1500 woodcut and the lagoon packet | `junghans-factory` |
+| Giudecca Nuova | Velma | Reclaimed | Lots of 1329–1334 ([Crouzet-Pavan 1997](https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/)) | none |
+| Sacca Fisola and Sacca San Biagio | Water | Water | Sacca Fisola 1839–1960. Sacca San Biagio 1863–1886 in the event list, the 1930s–1950s in Italian Wikipedia | `sacca-fisola-first-patch`, `sacca-fisola-completed`, `sacca-san-biagio-reclaimed` |
+| Sant’Elena | Water, church islet unbuilt | Water, islet built | 1881–1889 and the 1920s. Relics 1211. | `sant-elena-first-reclamation`, `sant-elena-1920s-reclamation` |
+| Castello gardens | Water | Water | Sacca di Sant’Antonio filled 1807–1846 | `giardini-napoleonici-reclamation`, `via-eugenia-fill` |
+| Arsenale north and docks | Marsh or water | Marsh or water | Novissimo from 1473. Paludo degli Ebrei filled 1875–1880. | `arsenale-dry-docks`, `arsenale-isolotto-removed` |
+| Piazzale Roma, rail yards, Stazione Marittima, Tronchetto, Campo di Marte | Water | Water | 1846–1969 | `piazzale-roma`, `santa-lucia-rail-yard`, `stazione-marittima-first-basin`, `stazione-marittima-west-mole`, `tronchetto-reclaimed` |
 
 ## Measured palaces
 
@@ -104,6 +104,7 @@ Dorigo gives measured plans for Ca’ Loredan (70 × 100 Roman feet), Ca’ Fars
 - **The Ghetto Nuovo island** rests on one secondary account of consolidation from 1350.
 - **North-east Castello in the lagoon packet** is land at working water in c. 1200 and marsh in c. 1346. Both are unbuilt here.
 - **Sant’Elena.** The city bake’s historic islet lies about 300 m south-west of the church site used by the woodcut controls. This file uses the church site.
+- **Sacca San Biagio.** The event list dates the first patch to 1863–1886 from the city plans. Italian Wikipedia dates the island to the 1930s–1950s. Both are after 1346, so the edges do not depend on it.
 - **Material shares.** No source gives a share for either date. The ranges are reasoned from Dorigo’s 200 domus, the deeds and the fourteenth-century roof rules.
 
 ## Questions for the reviewer
