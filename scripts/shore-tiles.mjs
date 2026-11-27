@@ -24,6 +24,9 @@ const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'to
 const groundLayers = new Set(['city-historic-ground', 'city-raised-ground', 'city-raised-ground-1846',
   'city-filled-streets', 'city-giudecca-1846-ground', 'city-giudecca-c1863-ground',
   'city-giudecca-land', 'city-giudecca-water', 'city-giudecca-square', 'city-giudecca-building'])
+// Timber landing decks and canopies stand over the bank, so the shore runs beneath
+// them; the style draws them above it.
+const overhangs = new Set(['deck', 'canopy-projection'])
 const extent = 4096
 // About 1.5 m at z14: wide enough to step over hairline gaps between seams.
 const probe = 4
@@ -205,7 +208,7 @@ const geojson = new Map()
  * Each dated ground polygon the edition paints, in paint order, in lon/lat.
  * @param {string} id
  */
-function datedGround(id) {
+export function datedGround(id) {
   const style = cityStyle(id)
   const waterLayer = style.layers.find(layer => layer.id === 'city-water')
   const waterColour = /** @type {string} */ (waterLayer?.type === 'fill' && waterLayer.paint?.['fill-color'])
@@ -225,11 +228,12 @@ function datedGround(id) {
     const painted = []
     for (const feature of geojson.get(path).features) {
       const { type, coordinates } = feature.geometry
-      if (type !== 'Polygon' && type !== 'MultiPolygon') continue
+      if ((type !== 'Polygon' && type !== 'MultiPolygon') || overhangs.has(feature.properties.kind)) continue
       const candidate = { type: 3, properties: feature.properties, id: feature.id }
       if (!filter.filter({ zoom: 14 }, /** @type {any} */ (candidate))) continue
       const fill = colour.value.evaluate({ zoom: 14 }, /** @type {any} */ (candidate))
       painted.push({
+        id: feature.properties.id,
         polygons: type === 'Polygon' ? [coordinates] : coordinates,
         water: fill.r === wet.r && fill.g === wet.g && fill.b === wet.b,
         key: order?.result === 'success' ? order.value.evaluate({ zoom: 14 }, /** @type {any} */ (candidate)) : 0,

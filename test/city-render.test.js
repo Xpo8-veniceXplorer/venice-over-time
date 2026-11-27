@@ -50,7 +50,14 @@ test('the shore draws above the dated ground it was baked from', () => {
     assert.ok(edges < ids.indexOf('city-buildings'))
   }
   const today = cityStyle('today').layers.map(layer => layer.id)
-  assert.ok(today.indexOf('city-kerbs') < today.indexOf('city-present-bridges'))
+  // Decks, canopies and bridges stand over the shore; the context mask covers it outside the city.
+  assert.deepEqual(today.slice(today.indexOf('city-kerbs') + 1, today.indexOf('city-buildings')),
+    ['city-overhangs', 'city-present-bridges', 'lagoon-context'])
+  for (const era of editions) {
+    const ids = cityStyle(era).layers.map(layer => layer.id)
+    assert.ok(ids.indexOf('city-kerbs') < ids.indexOf('lagoon-context'), era)
+    assert.equal(cityStyle(era, { cadastre: true }).layers.some(layer => layer.id === 'city-overhangs'), false)
+  }
 })
 
 test('the inspection views keep the original water, land and shoreline', () => {

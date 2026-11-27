@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import { shoreLines } from '../scripts/shore-tiles.mjs'
+import { datedGround, shoreLines } from '../scripts/shore-tiles.mjs'
 
 const extent = 4096
 const square = (/** @type {number} */ west, /** @type {number} */ north, /** @type {number} */ east, /** @type {number} */ south) =>
@@ -104,3 +104,15 @@ test('the restored Rio de San Leonardo has kerbs only while it is open', () => {
   }
 })
 
+test('timber decks and canopies leave the shore beneath them', () => {
+  const revisions = JSON.parse(readFileSync('public/city/revisions.geojson', 'utf8'))
+  const overhangs = new Set(revisions.features
+    .filter((/** @type {any} */ feature) => ['deck', 'canopy-projection'].includes(feature.properties.kind))
+    .map((/** @type {any} */ feature) => feature.properties.id))
+  assert.ok(overhangs.size >= 6)
+  for (const edition of ['c1886', '1997', 'today']) {
+    const ids = datedGround(edition).map(item => item.id)
+    assert.ok(ids.length && ids.every(Boolean), edition)
+    assert.deepEqual(ids.filter(id => overhangs.has(id)), [], edition)
+  }
+})

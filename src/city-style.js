@@ -518,8 +518,15 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     }
   }
   if (plain) {
-    // The shore follows the dated ground, so it draws above every ground fill,
-    // and the present bridges cross over it.
+    // The shore follows the dated ground, so it draws above every ground fill.
+    // Timber decks, canopies and the present bridges stand over it, and the
+    // lagoon context still masks everything outside the city model.
+    const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
+    const overhangs = raised?.type === 'fill' ? [{
+      ...raised, id: 'city-overhangs',
+      filter: /** @type {import('maplibre-gl').FilterSpecification} */ (['all', surfaces,
+        ['in', ['get', 'kind'], ['literal', ['deck', 'canopy-projection']]]]),
+    }] : []
     const bridges = id === 'today' ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
       id: 'city-present-bridges',
       type: 'fill',
@@ -532,7 +539,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'fill-outline-color': '#9d9384',
       },
     })] : []
-    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-buildings'), 0, ...waterEdges, ...bridges)
+    const context = style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 1)
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-buildings'), 0,
+      ...waterEdges, ...overhangs, ...bridges, ...context)
   }
   return style
 }
