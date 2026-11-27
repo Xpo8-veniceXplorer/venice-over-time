@@ -8,8 +8,8 @@ import { Scene, ShaderLib } from 'three'
 import data from '../data/facade-types.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
-import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, inferFacadeType, trimWidth,
-  typeFacadeEligible, typeFacadeFor } from '../src/facade-types.js'
+import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, inferFacadeType, trimWidth, typeFacadeEligible,
+  typeFacadeFor } from '../src/facade-types.js'
 import { fraternaFrontage } from '../src/fraterna-1913-frontage.js'
 import { mendicantiFrontage } from '../src/mendicanti-1913-frontage.js'
 import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
@@ -51,9 +51,6 @@ function mapWith(features, bounds) {
     },
   }
 }
-
-const square = side => [[[0, 0], [side, 0], [side, side], [0, side], [0, 0]]]
-const rectangle = (a, b) => [[[0, 0], [a, 0], [a, b], [0, b], [0, 0]]]
 
 test('every city edition has a sourced grade-C rule for each façade type', () => {
   assert.deepEqual(Object.keys(facadeTypeEditions).toSorted(), domesticFacadeEditions.toSorted())
@@ -107,34 +104,16 @@ test('no stone trim appears before its first supported year', () => {
   assert.match(shader.fragmentShader, /if \(detail <= 0\.0\) discard;/)
 })
 
-test('the inferred type is deterministic for the same wall and footprint', () => {
+test('the inferred type depends only on properties shared by every tile copy', () => {
   const props = { building_id: 'osm-trial', tier: 'wall', base: 0, height: 15.2, first: 0, last: 7 }
   const shuffled = Object.fromEntries(Object.entries(props).reverse())
-  const metrics = footprintMetrics(rectangle(300, 40), 0.1)
-  assert.equal(Math.round(metrics.area), 120)
-  assert.ok(Math.abs(metrics.aspect - 7.5) < 1e-9)
-  // Winding, starting corner and unit scale leave the measurement unchanged.
-  const reversed = footprintMetrics([rectangle(300, 40)[0].toReversed()], 0.1)
-  const rotated = footprintMetrics([[[300, 0], [300, 40], [0, 40], [0, 0], [300, 0]]], 0.1)
-  for (const other of [reversed, rotated]) {
-    assert.ok(Math.abs(other.area - metrics.area) < 1e-9 && Math.abs(other.aspect - metrics.aspect) < 1e-9)
-  }
-  assert.ok(Math.abs(footprintMetrics(square(100), 1).aspect - 1) < 1e-9)
-  assert.equal(footprintMetrics([square(100)[0], [[10, 10], [20, 10], [20, 20], [10, 20], [10, 10]]], 1).area, 9900)
-  for (let run = 0; run < 3; run++) {
-    assert.deepEqual(facadeTypeFor(props, metrics), facadeTypeFor(shuffled, { ...metrics }))
+  for (let run = 0; run < 3; run++) assert.deepEqual(facadeTypeFor(props), facadeTypeFor(shuffled))
+  assert.deepEqual(facadeTypeFor(props), { type: 'palazzetto', basis: 'height' })
+  for (const [height, type] of [[18, 'palazzo'], [16, 'palazzo'], [15.9, 'palazzetto'], [11, 'palazzetto'], [10.9, 'casa'], [5, 'casa']]) {
+    assert.equal(inferFacadeType({ ...props, height }), type, String(height))
   }
   const casa = { ...props, height: 9 }
-  assert.equal(inferFacadeType(casa, footprintMetrics(rectangle(120, 100), 0.1)), 'casa')
-  assert.equal(inferFacadeType(casa, footprintMetrics(rectangle(300, 60), 0.1)), 'casa-a-schiera')
-  assert.equal(inferFacadeType(props, footprintMetrics(square(150), 0.1)), 'palazzetto')
-  assert.equal(inferFacadeType({ ...props, height: 18 }, footprintMetrics(square(25), 1)), 'palazzo')
-  assert.equal(inferFacadeType({ ...props, height: 18 }, footprintMetrics(square(45), 1)), 'institutional')
-  assert.equal(inferFacadeType({ ...props, height: 10 }, footprintMetrics(square(50), 1)), 'industrial')
-  assert.equal(inferFacadeType({ ...props, height: 18 }), 'palazzo')
-  assert.equal(inferFacadeType({ ...props, height: 12 }), 'palazzetto')
-  assert.equal(inferFacadeType(casa), 'casa')
-  assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'industrial' }, metrics), { type: 'industrial', basis: 'tiles' })
+  assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'industrial' }), { type: 'industrial', basis: 'tiles' })
   assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'church' }), { type: 'casa', basis: 'height' })
 })
 
@@ -221,14 +200,13 @@ test('the inspector reports the drawn type at grade C with its typology sources'
   assert.ok(generated)
   const { types } = generated.geometry.userData.typeFacades
   const walls = features.filter(({ properties: p }) => p.tier === 'wall' && p.base === 0 && p.first <= 2 && p.last >= 2)
-  const id = [...types.keys()].find(key => types.get(key).basis === 'footprint' &&
-    inferFacadeType(walls.find(({ properties: p }) => p.building_id === key).properties) !== types.get(key).type)
+  const id = [...types.keys()].find(key => types.get(key).type !== 'casa')
   assert.ok(id)
   const { properties } = walls.find(({ properties: p }) => p.building_id === id)
   const facade = typeFacadeFor('1846', properties)
   assert.equal(facade.grade, 'C')
   assert.equal(facade.value, types.get(id).type)
-  assert.match(facade.note.en, /inferred from the wall height and footprint size/)
+  assert.match(facade.note.en, /inferred from the wall height\./)
   assert.ok(facade.sourceIds.includes('lazzarini-istrian-stone'))
   const label = data.types[facade.value].label
   for (const [locale, grade] of [['en', 'C · Inferred'], ['it', 'C · Inferito']]) {
@@ -238,53 +216,48 @@ test('the inspector reports the drawn type at grade C with its typology sources'
     assert.match(card, /<dt>(?:Appearance|Aspetto)<\/dt><dd><details><summary>D · /)
     assert.ok(card.includes('https://opac.sbn.it/bid/'))
   }
-  // An eligible wall without a drawn strip, and every wall after teardown, report the height-based type.
+  // A wall without a drawn strip, or after teardown, reports the type it would draw with.
   const undrawn = walls.find(({ properties: p }) => typeFacadeEligible('1846', p) && !types.has(p.building_id))
   assert.ok(undrawn)
-  assert.match(typeFacadeFor('1846', undrawn.properties).note.en, /inferred from the wall height\./)
+  assert.equal(typeFacadeFor('1846', undrawn.properties).value, inferFacadeType(undrawn.properties))
   dispose()
-  assert.equal(typeFacadeFor('1846', properties).value, inferFacadeType(properties))
+  assert.equal(typeFacadeFor('1846', properties).value, types.get(id).type)
 })
 
-test('a building is measured once from its anchor part and always draws', () => {
+test('a building keeps the type it first draws with, whatever tiles load and in any order', () => {
   const cases = [
+    // The anchor part is whole in 35009, and another part lies in 35010.
+    ['today', 'osm-23827960-29248c1918f3cdab', 35009, 35010, 23464],
     // Whole in 35010, where its anchor lies, and cut in 35009.
-    ['1846', 'osm-18047380-4235ff7623a260db', 35009, 35010, 23463, 1],
-    // The anchor part is whole in 35009. Another part lies in 35010.
-    ['today', 'osm-23827960-29248c1918f3cdab', 35009, 35010, 23464, 0],
-    // A visible edge in 35018. The anchor lies offscreen in 35019, and no tile has the anchor part uncut.
-    ['today', 'osm-19222710-9baaca4d3d59c621', 35018, 35019, 23464, -1],
+    ['1846', 'osm-18047380-4235ff7623a260db', 35010, 35009, 23463],
+    // The anchor lies in 35019, and no tile holds the anchor part uncut.
+    ['today', 'osm-19222710-9baaca4d3d59c621', 35019, 35018, 23464],
   ]
-  for (const [eraId, id, xa, xb, y, measuring] of cases) {
-    const tiles = [buildingTile({ x: xa, y, z: 16 }), buildingTile({ x: xb, y, z: 16 })]
+  for (const [eraId, id, anchorX, otherX, y] of cases) {
+    const anchor = buildingTile({ x: anchorX, y, z: 16 })
+    const other = buildingTile({ x: otherX, y, z: 16 })
     const edition = domesticFacadeEditions.indexOf(eraId)
-    const wall = tiles.flat().find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
+    const wall = [...anchor, ...other].find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
       p.base === 0 && p.first <= edition && p.last >= edition)
     assert.ok(wall, id)
     const { building_lon: lng, building_lat: lat } = wall.properties
     const bounds = new LngLatBounds([lng - 0.002, lat - 0.0015], [lng + 0.002, lat + 0.0015])
-    const fallback = { type: inferFacadeType(wall.properties), basis: 'height' }
     const drawn = scene => scene.children.find(child => child.geometry.userData.typeFacades)?.geometry.userData.typeFacades.types.get(id)
-    const loads = [tiles[0], tiles[1], [...tiles[0], ...tiles[1]], [...tiles[1], ...tiles[0]]].map(features => {
+    // Load one tile, then both, then only the other one: the anchor tile last, and in the reverse order.
+    const sessions = [[other, anchor], [anchor, other]].map(([first, second]) => {
+      const map = mapWith(first, bounds)
       const scene = new Scene()
-      const dispose = attachOrdinaryFacades(mapWith(features, bounds), scene, eraId, origin, scale, appearanceFor, typeFacades)
-      const type = drawn(scene)
+      const dispose = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades)
+      const types = [drawn(scene)]
+      map.load([...first, ...second])
+      types.push(drawn(scene))
+      map.load(second)
+      types.push(drawn(scene))
       dispose()
-      return type
+      return types
     })
-    // Every load draws the building, measured or with its height-based type.
-    const measured = measuring < 0 ? fallback : loads[measuring]
-    assert.equal(measured.basis, measuring < 0 ? 'height' : 'footprint', id)
-    assert.deepEqual(loads[2], measured, id)
-    assert.deepEqual(loads[3], measured, id)
-    for (const [index, type] of loads.slice(0, 2).entries()) assert.deepEqual(type, index === measuring ? measured : fallback, id)
-    if (measuring < 0) continue
-    // Once measured, unloading the measuring tile keeps the type.
-    const map = mapWith([...tiles[0], ...tiles[1]], bounds)
-    const scene = new Scene()
-    const dispose = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor, typeFacades)
-    map.load(tiles[1 - measuring])
-    assert.deepEqual(drawn(scene), measured, id)
-    dispose()
+    const [[type]] = sessions
+    assert.ok(type, id)
+    for (const types of sessions) assert.deepEqual(types, [type, type, type], id)
   }
 })

@@ -22,8 +22,7 @@ import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
  *   door: Opening & {every: number}, stringCourses: boolean,
  *   trim: {material: keyof typeof data.trimMaterials, firstYear: number, width: number},
  *   grade: 'C', sourceIds: (keyof typeof data.sources)[]}} FacadeRule */
-/** @typedef {{area: number, aspect: number}} FootprintMetrics */
-/** @typedef {'tiles' | 'footprint' | 'height'} TypeBasis */
+/** @typedef {'tiles' | 'height'} TypeBasis */
 
 /** @type {FacadeType[]} */
 export const facadeTypeIds = ['casa', 'casa-a-schiera', 'palazzetto', 'palazzo', 'institutional', 'industrial']
@@ -59,77 +58,23 @@ export function trimWidth(eraId, rule) {
 }
 
 /**
- * Area and principal-axis aspect of a footprint in metres, from its outer ring and holes.
- * @param {[number, number][][]} rings @param {number} metresPerUnit
- * @returns {FootprintMetrics}
- */
-export function footprintMetrics(rings, metresPerUnit) {
-  const [x0, y0] = rings[0][0]
-  let area = 0
-  let outer = 0
-  let sx = 0
-  let sy = 0
-  let sxx = 0
-  let syy = 0
-  let sxy = 0
-  for (const [index, ring] of rings.entries()) {
-    let ringArea = 0
-    for (let i = 1; i < ring.length; i++) {
-      const ax = (ring[i - 1][0] - x0) * metresPerUnit
-      const ay = (ring[i - 1][1] - y0) * metresPerUnit
-      const bx = (ring[i][0] - x0) * metresPerUnit
-      const by = (ring[i][1] - y0) * metresPerUnit
-      const cross = ax * by - bx * ay
-      ringArea += cross
-      if (index) continue
-      sx += (ax + bx) * cross
-      sy += (ay + by) * cross
-      sxx += (ax * ax + ax * bx + bx * bx) * cross
-      syy += (ay * ay + ay * by + by * by) * cross
-      sxy += (ax * by + 2 * ax * ay + 2 * bx * by + bx * ay) * cross
-    }
-    if (!index) outer = ringArea / 2
-    area += Math.abs(ringArea / 2) * (index ? -1 : 1)
-  }
-  if (!outer) return { area: 0, aspect: 1 }
-  // Central second moments of the outer ring give the elongation of an equivalent rectangle.
-  // Dividing by the signed area makes them independent of the ring's winding.
-  const cx = sx / (6 * outer)
-  const cy = sy / (6 * outer)
-  const ixx = (syy / 12) / outer - cy * cy
-  const iyy = (sxx / 12) / outer - cx * cx
-  const ixy = (sxy / 24) / outer - cx * cy
-  const mean = (ixx + iyy) / 2
-  const spread = Math.hypot((ixx - iyy) / 2, ixy)
-  const aspect = mean - spread > 0 ? Math.sqrt((mean + spread) / (mean - spread)) : Infinity
-  return { area: Math.max(0, area), aspect }
-}
-
-/**
- * Infer the building type of an ordinary wall from its height and, where the renderer has it, its footprint.
- * @param {Record<string, unknown>} properties @param {FootprintMetrics} [footprint]
+ * Infer the building type of an ordinary wall from its height. Every tile copy of a building
+ * carries the same height, so the type never changes as tiles load or unload.
+ * @param {Record<string, unknown>} properties
  * @returns {FacadeType}
  */
-export function inferFacadeType(properties, footprint) {
+export function inferFacadeType(properties) {
   const height = Number(properties.height)
-  if (!footprint) return height >= 16 ? 'palazzo' : height >= 11 ? 'palazzetto' : 'casa'
-  const { area, aspect } = footprint
-  if (area >= 2000 && height < 14) return 'industrial'
-  if (area >= 1500) return 'institutional'
-  if (area >= 400 && height >= 14.5) return 'palazzo'
-  if (area >= 150 && height >= 10.5) return 'palazzetto'
-  if (area >= 60 && aspect >= 2.6 && height <= 12) return 'casa-a-schiera'
-  return 'casa'
+  return height >= 16 ? 'palazzo' : height >= 11 ? 'palazzetto' : 'casa'
 }
 
-/** @param {Record<string, unknown>} properties @param {FootprintMetrics} [footprint]
- * @returns {{type: FacadeType, basis: TypeBasis}} */
-export function facadeTypeFor(properties, footprint) {
+/** @param {Record<string, unknown>} properties @returns {{type: FacadeType, basis: TypeBasis}} */
+export function facadeTypeFor(properties) {
   const assigned = properties.facade_type
   if (typeof assigned === 'string' && facadeTypeIds.includes(/** @type {FacadeType} */ (assigned))) {
     return { type: /** @type {FacadeType} */ (assigned), basis: 'tiles' }
   }
-  return { type: inferFacadeType(properties, footprint), basis: footprint ? 'footprint' : 'height' }
+  return { type: inferFacadeType(properties), basis: 'height' }
 }
 
 /**
@@ -150,18 +95,8 @@ export function typeFacadeEligible(eraId, properties) {
     !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id) && !domesticFacadeFor(eraId, properties)
 }
 
-// The scene publishes the types of the façades it currently draws, so the inspector
-// reports the same type. A wall without a drawn façade reports its height-based type.
-let drawn = { eraId: '', types: /** @type {Map<string, {type: FacadeType, basis: TypeBasis}>} */ (new Map()) }
-
-/** @param {string} eraId @param {Map<string, {type: FacadeType, basis: TypeBasis}>} types */
-export function publishFacadeTypes(eraId, types) {
-  drawn = { eraId, types }
-}
-
 const basisNotes = {
   tiles: { en: 'The city tiles assign this type.', it: 'Le tessere della città assegnano questo tipo.' },
-  footprint: { en: 'The type is inferred from the wall height and footprint size.', it: 'Il tipo è dedotto dall’altezza del muro e dalla superficie della sagoma.' },
   height: { en: 'The type is inferred from the wall height.', it: 'Il tipo è dedotto dall’altezza del muro.' },
 }
 
@@ -171,7 +106,7 @@ const basisNotes = {
  */
 export function typeFacadeFor(eraId, properties) {
   if (!typeFacadeEligible(eraId, properties)) return undefined
-  const { type, basis } = (drawn.eraId === eraId && drawn.types.get(String(properties.building_id))) || facadeTypeFor(properties)
+  const { type, basis } = facadeTypeFor(properties)
   const rule = /** @type {FacadeRule} */ (facadeTypeRule(eraId, type))
   const { note } = data.types[type]
   const trim = trimWidth(eraId, rule) ? data.trimMaterials[rule.trim.material].sourceIds : []

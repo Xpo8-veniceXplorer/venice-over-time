@@ -1,11 +1,8 @@
-import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
-import { archFor, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, publishFacadeTypes, trimWidth,
-  typeFacadeEligible } from './facade-types.js'
+import { archFor, facadeTypeFor, facadeTypeIds, facadeTypeRule, trimWidth, typeFacadeEligible } from './facade-types.js'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
 
 /** @typedef {import('./facade-types.js').FacadeRule} FacadeRule */
-/** @typedef {import('./facade-types.js').FootprintMetrics} FootprintMetrics */
 /** @typedef {[number, number]} Point */
 /** @typedef {{feature: {tile: {x: number, y: number, z: number}, properties: Record<string, any>}, rings: Point[][],
  *   minX: number, minY: number, maxX: number, maxY: number}} Footprint */
@@ -14,7 +11,6 @@ import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-m
  *   isClipVertex: (point: Point, tile: {x: number, y: number}, margin?: number) => boolean,
  *   apron: number, worldExtent: number, repaint?: () => void}} Helpers */
 
-const { MercatorCoordinate } = maplibregl
 // The nearest walls come first. One indexed draw stays under about 32 000 vertices.
 const maxEdges = 8000
 const arches = { flat: 0, round: 1, pointed: 2 }
@@ -40,37 +36,13 @@ export function bayLayout(rule, length, main) {
   return { bays, spacing: bays > 1 ? usable / (bays - 1) : 0, polifora: group > 0 && group + frame <= length }
 }
 
-/** @typedef {{metrics?: FootprintMetrics, edges?: ExposedEdge[], complete?: boolean}} FootprintRecord */
-
-/**
- * A building's anchor point, inside its footprint, in global tile-grid units.
- * @param {Record<string, any>} properties @param {number} worldExtent @returns {Point | undefined}
- */
-function anchorPoint({ building_lon: lng, building_lat: lat }, worldExtent) {
-  if (!(Math.abs(lng) <= 180 && Math.abs(lat) <= 85)) return undefined
-  const { x, y } = MercatorCoordinate.fromLngLat([lng, lat])
-  return [x * worldExtent, y * worldExtent]
-}
-
-/** Ray crossings over all rings, so holes are excluded. @param {Point[][]} rings @param {Point} point */
-function containsAnchor(rings, [x, y]) {
-  let inside = false
-  for (const ring of rings) {
-    for (let i = 1; i < ring.length; i++) {
-      const [ax, ay] = ring[i - 1]
-      const [bx, by] = ring[i]
-      if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside
-    }
-  }
-  return inside
-}
+/** @typedef {{edges?: ExposedEdge[], complete?: boolean}} FootprintRecord */
 
 export function typeFacadeMemo() {
   return {
     /** @type {Map<string, boolean>} */ eligible: new Map(),
     /** @type {Map<string, FootprintRecord>} */ footprints: new Map(),
     /** @type {Map<string, Color>} */ colours: new Map(),
-    /** @type {Map<string, FootprintMetrics>} */ measured: new Map(),
   }
 }
 
@@ -92,7 +64,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   const originY = origin.y * worldExtent
   const centreX = (bounds.minX + bounds.maxX) / 2
   const centreY = (bounds.minY + bounds.maxY) / 2
-  const { eligible, footprints, colours: tints, measured } = memo
+  const { eligible, footprints, colours: tints } = memo
   if (footprints.size > 60000) footprints.clear()
   /** @type {{footprint: Footprint, neighbours: Footprint[], record: FootprintRecord, distance: number}[]} */
   const candidates = []
@@ -102,20 +74,11 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
       const id = properties.building_id
       if (!eligible.has(id)) eligible.set(id, typeFacadeEligible(eraId, properties))
       if (!eligible.get(id)) continue
-      // Tile contents are fixed for an edition, so a footprint keeps its measurements and open edges.
+      if (minX > bounds.maxX || minY > bounds.maxY || maxX < bounds.minX || maxY < bounds.minY) continue
+      // Tile contents are fixed for an edition, so a footprint keeps its open edges.
       const cacheKey = `${tile.x}/${tile.y}|${id}|${ring[0]}|${ring.length}`
       let record = footprints.get(cacheKey)
-      if (!record) {
-        // Only the footprint part holding the building's anchor point measures it. Every uncut
-        // copy of that part is the same polygon, whichever tile supplies it.
-        const anchor = anchorPoint(properties, worldExtent)
-        const measures = anchor && ring.every(point => !isClipVertex(point, tile)) && containsAnchor(footprint.rings, anchor)
-        footprints.set(cacheKey, record = { metrics: measures ? footprintMetrics(footprint.rings, metresPerUnit) : undefined })
-      }
-      // The first measurement is kept for the edition, so a measured type never changes as tiles
-      // load or unload. Until one exists the building draws with its height-based type.
-      if (record.metrics && !measured.has(id)) measured.set(id, record.metrics)
-      if (minX > bounds.maxX || minY > bounds.maxY || maxX < bounds.minX || maxY < bounds.minY) continue
+      if (!record) footprints.set(cacheKey, record = {})
       candidates.push({ footprint, neighbours, record, distance: (minX + maxX - 2 * centreX) ** 2 + (minY + maxY - 2 * centreY) ** 2 })
     }
   }
@@ -132,7 +95,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
     const { feature, rings: [ring] } = footprint
     const properties = feature.properties
     const id = properties.building_id
-    const resolved = facadeTypeFor(properties, measured.get(id))
+    const resolved = facadeTypeFor(properties)
     const rule = /** @type {FacadeRule} */ (facadeTypeRule(eraId, resolved.type))
     if (!tints.has(id)) {
       const hex = appearanceFor(eraId, id, properties)?.colour?.value ?? ''
@@ -382,7 +345,6 @@ export function typeFacades(scene, eraId, origin, scale, appearanceFor, fade) {
     }
     mesh = geometry && new Mesh(geometry, material)
     if (mesh) scene.add(mesh)
-    publishFacadeTypes(eraId, geometry?.userData.typeFacades.types ?? new Map())
   }
   function cancel() {
     if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame)
