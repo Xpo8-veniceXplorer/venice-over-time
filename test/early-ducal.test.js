@@ -75,22 +75,22 @@ test('the four church readings change the plan and its roof without moving the c
   assert.deepEqual(earlyDucalLandmarks('1500'), [])
 })
 
-test('the c. 840 enclosure exposes inferred masonry and unknown rock in either language', () => {
+test('the c. 840 enclosure exposes inferred masonry and unidentified rock in either language', () => {
   const id = 'ducal-castrum'
   const { wall, colour, roof, facade } = appearanceFor('c840', id)
   assert.deepEqual([wall.value, wall.grade], ['masonry', 'C'])
-  assert.deepEqual([colour.value, colour.grade, roof.value, roof.grade], ['#817a6c', 'D', 'unspecified', 'D'])
-  assert.deepEqual([facade.value, facade.grade], ['none', 'D'])
+  assert.deepEqual([colour.value, colour.grade, roof.value, roof.grade], ['#817a6c', 'C', 'unspecified', 'D'])
+  assert.deepEqual([facade.value, facade.grade], ['none', 'C'])
   const galli = periodAppearanceSources['galli-ducal-exposures'].url
   const controlIds = ['ducal-castrum-towers', 'ducal-castrum-hall']
   for (const control of controlIds) {
     const { wall } = appearanceFor('c840', control)
-    assert.deepEqual([wall.value, wall.grade], ['unspecified', 'D'], control)
+    assert.deepEqual([wall.value, wall.grade], ['masonry', 'C'], control)
     assert.ok(!wall.sourceIds.includes('galli-ducal-exposures'), control)
   }
   for (const [locale, label, title, placeholder, limits] of [
-    ['en', 'Ducal castrum, enclosure', 'Masonry · C · Inferred', 'D · Placeholder', 'The rock type and source of the c. 840 enclosure remain unknown (D).'],
-    ['it', 'Castrum ducale, cinta', 'Muratura · C · Inferito', 'D · Segnaposto', 'Il tipo e la provenienza della pietra della cinta intorno all’840 restano ignoti (D).'],
+    ['en', 'Ducal castrum, enclosure', 'Masonry · C · Inferred', 'D · Placeholder', 'The rock type and source of the c. 840 enclosure remain unidentified, so the model shows generic masonry.'],
+    ['it', 'Castrum ducale, cinta', 'Muratura · C · Inferito', 'D · Segnaposto', 'Il tipo e la provenienza della pietra della cinta intorno all’840 restano non identificati, perciò il modello mostra una muratura generica.'],
   ]) {
     const eras = editions(locale)
     const era = eras.find(item => item.id === 'c840')
@@ -106,7 +106,7 @@ test('the c. 840 enclosure exposes inferred masonry and unknown rock in either l
       assert.deepEqual(enclosure.geometry, features.find(feature => feature.properties.id === id).geometry)
       const { height, date_grade, material_grade, colour_grade, appearance_grade, roof_grade, wall_colour } = enclosure.properties
       assert.deepEqual([height, date_grade, material_grade, colour_grade, appearance_grade, roof_grade, wall_colour],
-        [7, 'C', 'C', 'D', 'D', 'D', '#817a6c'])
+        [7, 'C', 'C', 'C', 'C', 'D', '#817a6c'])
       const review = earlyReview(era, state, locale, id)
       for (const text of [`value="${id}" selected>${label}`, title, limits, galli, placeholder]) {
         assert.ok(review.includes(text), reading + '/' + locale)
@@ -124,8 +124,8 @@ test('the c. 840 church cards show inferred grades and cite the project and cons
   for (const reading of readings) {
     for (const locale of ['en', 'it']) {
       const card = earlyFeatureCard('ducal-first-' + reading, 'c840', reading, locale)
-      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 4, reading + '/' + locale)
-      assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 2, reading + '/' + locale)
+      assert.equal((card.match(/<dd>C<\/dd>/g) || []).length, 5, reading + '/' + locale)
+      assert.equal((card.match(/<dd>D<\/dd>/g) || []).length, 1, reading + '/' + locale)
       assert.ok(card.includes(sources.lorenzoni.url))
       assert.ok(card.includes(sources['will-829'].url))
       assert.ok(card.includes(sources['will-829'].note[locale]))
@@ -134,15 +134,15 @@ test('the c. 840 church cards show inferred grades and cite the project and cons
   }
 })
 
-test('the first church roof meshes and massing use the same declared placeholder finishes as their cards', () => {
+test('the first church roof meshes and massing use the same declared finishes as their cards', () => {
   for (const reading of readings) {
     const [{ id, build }] = earlyDucalLandmarks('c840', reading)
     const appearance = appearanceFor('c840', id)
     const style = earlyStyle('c840', { reading })
     const { properties } = style.sources['early-sites'].data.features.find(site => site.properties.id === id)
     assert.equal(properties.wall_colour, appearance.colour.value, id)
-    assert.equal(properties.material_grade, 'D', id)
-    assert.equal(properties.colour_grade, 'D', id)
+    assert.equal(properties.material_grade, 'C', id)
+    assert.equal(properties.colour_grade, 'C', id)
     for (const overview of [false, true]) {
       const meshes = build(overview).children
       assert.deepEqual(meshes.map(mesh => mesh.material.name).sort(), ['landmark-roof', 'landmark-wall'])
