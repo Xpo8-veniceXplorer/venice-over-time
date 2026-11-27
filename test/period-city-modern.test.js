@@ -57,6 +57,7 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
       assert.ok(properties.sources[name].every(source => historical.sources[source]), id)
     }
     assert.equal(properties.grades.height, properties.height_source === 'arpav-ctrn-edifici' ? 'B' : 'C', id)
+    if (properties.height_source === 'ctrn-block-median') assert.ok(properties.surveyIds.length, id)
   }
 
   for (const entry of inventory.entries) {
@@ -69,6 +70,9 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
       }
     }
   }
+
+  assert.ok(!features.has('osm-2526376932-4679db2e23631b5d'), 'Campanile model')
+  assert.ok(!features.has('osm-4307632002-898437d3eae43291'), 'Salute dome model')
 
   assert.ok(checks.buildings.length >= 40)
   assert.ok(checks.buildings.filter(row => today[row.buildingId].grade === 'A').length >= 40)

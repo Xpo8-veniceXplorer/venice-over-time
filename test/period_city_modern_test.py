@@ -35,6 +35,18 @@ class ModernPeriodCityTest(unittest.TestCase):
         )
         self.assertEqual(rows['3']['surveyIds'], ['42'])
 
+    def test_fractional_level_tags(self):
+        self.assertIsNone(modern.tagged_levels('14.78'))
+        self.assertEqual(modern.tagged_levels('2.5'), 2.5)
+
+    def test_storey_calibration_targets_eaves_elevation(self):
+        survey = {str(n): dict(eaves(str(n), 8), survey_height_m=6, iou=1) for n in range(1, 7)}
+        osm = {key: dict(tags={'building:levels': '2'}) for key in survey}
+        fit = modern.calibrate(survey, osm)
+        self.assertEqual(fit['storeyHeightM'], 4)
+        self.assertEqual(fit['heldOut'], 1)
+        self.assertEqual(fit['heldOutMAEM'], 0)
+
     def test_aggregate_stock_uses_an_observed_eaves_and_counts_overlap_once(self):
         buildings = {'stock': box(0, 0, 30, 10)}
         pieces = [

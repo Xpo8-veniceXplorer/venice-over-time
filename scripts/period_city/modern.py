@@ -201,7 +201,7 @@ def tagged_levels(value):
         levels = float(value)
     except (ValueError, TypeError):
         return None
-    return levels if isfinite(levels) and 1 <= levels <= 30 else None
+    return levels if isfinite(levels) and 1 <= levels <= 30 and (2 * levels).is_integer() else None
 
 
 def calibrate(survey, osm):
@@ -211,7 +211,7 @@ def calibrate(survey, osm):
         levels = tagged_levels(row.get('tags', {}).get('building:levels'))
         if levels is None or measurement['iou'] < .5:
             continue
-        height = measurement['survey_height_m']
+        height = measurement['survey_eaves_m']
         # A survey component provides at most one calibration row.
         ref = measurement['height_source_id']
         candidate = (measurement['iou'], key, height, levels)
@@ -359,8 +359,8 @@ def historical_feature(key, footprint, entry, check, unresolved):
         height_sources.append(CTRN)
     if grade == 'B':
         height_note = dict(
-            en='CTRN survey 2007 or earlier is the nearest bracketing survey. Persistence to 1997 is assumed.',
-            it='Il rilievo CTRN del 2007 o antecedente è il più vicino. Si presume la permanenza fino al 1997.')
+            en='CTRN mapping based on surveys from 2007 or earlier supplies the nearest measured eaves. Persistence to 1997 is assumed.',
+            it='La CTRN, basata su rilievi del 2007 o precedenti, fornisce la misura di gronda più vicina. Si presume la permanenza fino al 1997.')
     else:
         height_note = dict(
             en='Height is inferred from modern tags or surveyed comparables.',
@@ -388,10 +388,12 @@ def historical_feature(key, footprint, entry, check, unresolved):
                       note={lang: date_note[lang] + ' ' + height_note[lang] for lang in date_note},
                       height_source=entry['source'])
     feature = dict(type='Feature', id=key, geometry=mapping(geometry), properties=properties)
-    if grade == 'B':
-        feature['properties'].update(surveyCover=entry['surveyCover'], surveyIds=entry['surveyIds'])
+    if 'surveyCover' in entry:
+        properties['surveyCover'] = entry['surveyCover']
+    if 'surveyIds' in entry:
+        properties['surveyIds'] = entry['surveyIds']
     if 'sourceId' in entry:
-        feature['properties']['height_source_id'] = entry['sourceId']
+        properties['height_source_id'] = entry['sourceId']
     return feature
 
 
@@ -418,7 +420,8 @@ def build(extract, output=OUTPUT, overpass=None):
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])
 
-    inventory = read_json(output / 'post-1997.json')['entries']
+    packet = read_json(output / 'post-1997.json')
+    inventory = packet['entries']
     identified = {key: row for row in inventory for key in row['buildingIds']}
     if unknown := identified.keys() - buildings.keys():
         raise ValueError(f'Post-1997 inventory refers to missing stock: {sorted(unknown)}')
@@ -429,6 +432,17 @@ def build(extract, output=OUTPUT, overpass=None):
     historical, giudecca = giudecca_stock(buildings)
     removed = omitted.intersection(historical)
     historical = {key: footprint for key, footprint in historical.items() if key not in omitted}
+    landmark_mask = union_all([bake.project(shape(item['geometry'])) for item in packet['landmarkMasks']])
+    prior = len(historical)
+    for key, footprint in list(historical.items()):
+        if footprint.intersects(landmark_mask):
+            parts = [part for part in bake.features(footprint.difference(landmark_mask), 'Polygon')
+                     if part.area >= 18]
+            if parts:
+                historical[key] = union_all(parts)
+            else:
+                del historical[key]
+    landmark_removed = prior - len(historical)
     if unknown := aerial.keys() - buildings.keys():
         raise ValueError(f'Aerial audit refers to missing stock: {sorted(unknown)}')
     carry = match_survey(historical, survey_pieces(historical, records))
@@ -443,13 +457,30 @@ def build(extract, output=OUTPUT, overpass=None):
     write_json(output / 'city-1997.geojson.gz',
                dict(type='FeatureCollection', edition='1997-09-17', sources=source_urls, features=features))
     write_json(output / 'today-heights.json.gz', today)
+    ordinary_reviews = {}
+    for packet_name in ('dorsoduro-1997', 'santa-croce-1997'):
+        path = DATA / 'district-work' / f'{packet_name}-ordinary-review.json'
+        profiles = read_json(path)['profiles']
+        conflicting = sum(key in heights and heights[key]['grade'] != row['attributes']['height']['grade']
+                          for row in profiles.values() for key in row['ids'])
+        ordinary_reviews[str(path.relative_to(ROOT))] = conflicting
     summary = dict(
         today=counts(today), city1997=counts(heights), calibration=calibration,
-        baseline=dict(today=dict(surveyWalls=7644, assignedWalls=13350, surveyPercent=57.26),
-                      city1997=dict(surveyPercent=0)),
-        coverage=dict(todaySurveyPercent=round(100 * len(survey) / len(today), 2),
+        baseline=dict(
+            briefToday=dict(population='assigned baked wall IDs', source='P4 implementation brief',
+                            surveyWalls=7644, assignedWalls=13350, surveyPercent=57.26),
+            publishedOsmWalls=dict(population='distinct OSM wall IDs in the pinned zoom-16 city tiles',
+                                   source='public/city/tiles/16',
+                                   sourceCommit='1620d215c4c2ed8c6d59106caa61e95c7ef8af20',
+                                   today=dict(total=6033, byGrade={'D': 6033}),
+                                   city1997=dict(total=6199, byGrade={'D': 6199})),
+        ),
+        coverage=dict(population='candidate OSM stock footprint IDs',
+                      todaySurveyPercent=round(100 * len(survey) / len(today), 2),
                       city1997SurveyPercent=round(100 * len(carry) / len(heights), 2),
                       todayWithSourcePercent=100, city1997WithSourcePercent=100),
+        integration=dict(landmarkStockOmitted=landmark_removed,
+                         signed1997HeightGradeConflicts=ordinary_reviews),
         post1997=dict(stockOmitted=len(removed), alsoInGiudeccaCutout=len(omitted) - len(removed),
                       unresolvedRetained=len(unresolved.keys() & historical.keys()),
                       inventoryEntries=dict(Counter(row['action'] for row in inventory))),
