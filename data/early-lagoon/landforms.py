@@ -4,13 +4,11 @@ import json
 from pathlib import Path
 
 BOUNDS = (12.24, 45.33, 12.52, 45.56)
+# scripts/early-sea-levels.mjs derives the six early editions from the
+# index-point ledger. The 1500 reference keeps its back-calculated range.
+DERIVED_LEVELS = json.loads(Path(__file__).with_name("sea-levels.json").read_text(encoding="utf-8"))["editions"]
 LEVELS = {
-    "421": (-2.2, -1.8, -1.3),
-    "c540": (-2.0, -1.7, -1.1),
-    "c700": (-1.7, -1.5, -0.9),
-    "c840": (-1.6, -1.35, -0.8),
-    "c1200": (-1.1, -0.95, -0.6),
-    "c1346": (-1.1, -0.8, -0.5),
+    **{era: (level["low"], level["working"], level["high"]) for era, level in DERIVED_LEVELS.items()},
     "1500": (-0.8, -0.65, -0.45),
 }
 

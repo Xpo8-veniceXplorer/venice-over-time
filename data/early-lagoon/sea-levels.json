@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "ledger": "sea-level-index-points.json",
+  "method": "Weighted linear fit of the Venice-lagoon index points of the last 3,000 years, converted to ZMPS; working is the fitted mean at the edition year and low and high are ±1σ, combining the fit and datum-tie uncertainty.",
+  "fit": {
+    "points": 24,
+    "rateMmPerYear": 0.42,
+    "reducedChiSquare": 0.39,
+    "datumOffsetM": 0.015,
+    "datumSigmaM": 0.182
+  },
+  "north": {
+    "latitudeFrom": 45.46,
+    "offsetM": -0.21,
+    "sigmaM": 0.35,
+    "resolved": false
+  },
+  "editions": {
+    "421": {
+      "year": 421,
+      "low": -1.32,
+      "working": -1.08,
+      "high": -0.83,
+      "sigmaM": 0.24,
+      "indexPointIds": [
+        "vacchi2016-row585",
+        "vacchi2016-row597",
+        "vacchi2016-row614"
+      ]
+    },
+    "c540": {
+      "year": 540,
+      "low": -1.27,
+      "working": -1.03,
+      "high": -0.78,
+      "sigmaM": 0.25,
+      "indexPointIds": [
+        "vacchi2016-row585",
+        "vacchi2016-row597",
+        "vacchi2016-row616"
+      ]
+    },
+    "c700": {
+      "year": 700,
+      "low": -1.21,
+      "working": -0.96,
+      "high": -0.7,
+      "sigmaM": 0.26,
+      "indexPointIds": [
+        "vacchi2016-row586",
+        "vacchi2016-row599",
+        "vacchi2016-row616"
+      ]
+    },
+    "c840": {
+      "year": 840,
+      "low": -1.17,
+      "working": -0.9,
+      "high": -0.63,
+      "sigmaM": 0.27,
+      "indexPointIds": [
+        "vacchi2016-row586",
+        "vacchi2016-row599",
+        "vacchi2016-row600",
+        "vacchi2016-row616",
+        "vacchi2016-row618"
+      ]
+    },
+    "c1200": {
+      "year": 1200,
+      "low": -1.06,
+      "working": -0.75,
+      "high": -0.44,
+      "sigmaM": 0.31,
+      "indexPointIds": [
+        "vacchi2016-row596",
+        "vacchi2016-row619"
+      ]
+    },
+    "c1346": {
+      "year": 1346,
+      "low": -1.02,
+      "working": -0.69,
+      "high": -0.35,
+      "sigmaM": 0.33,
+      "indexPointIds": [
+        "vacchi2016-row613"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1566 @@
+{
+ "format": 1,
+ "purpose": "Measured sea-level index points for the early lagoon editions, with their source, age, elevation, indicative meaning and datum. scripts/early-sea-levels.mjs fits the points marked \"fit\" and writes sea-levels.json. Other entries are recorded for comparison or as duplicates.",
+ "extent": [
+  12.24,
+  45.33,
+  12.52,
+  45.56
+ ],
+ "selection": "Every intercalated or basal index point in Vacchi et al. (2016) region 16 inside the atlas extent whose calibrated age midpoint lies in the last 3,000 years.",
+ "coordinates": "Vacchi points carry the workbook coordinates. Comparison sites inside the map use the anchors of the repository site packets.",
+ "ageConvention": "calYear is 1950 minus the calibrated BP range (negative years are BCE). The workbook does not state the confidence of its calibrated ranges; they are read as 2σ, the level Fontana et al. (2017, p. 6) give for the same protocol.",
+ "datumTies": [
+  {
+   "id": "zmps",
+   "offsetM": 0,
+   "statement": "ZMPS is the mean tide level of 1884–1909 at Punta della Salute.",
+   "source": "zanchettin2021",
+   "locator": "§2.1"
+  },
+  {
+   "id": "igm1942",
+   "offsetM": 0.2356,
+   "statement": "The Comune places the IGM Genova 1942 zero at +0.2356 m ZMPS, a likely reference for heights reported as \"m s.l.m.\".",
+   "source": "comune",
+   "locator": "Riferimenti altimetrici",
+   "checked": false
+  },
+  {
+   "id": "recent-msl",
+   "offsetM": 0.33,
+   "statement": "Mean sea level at Punta della Salute has stood at about +33 cm ZMPS over the last fifteen years of the series (\"attestandosi nell’ultimo quindicennio a circa +33 cm rispetto allo ZMPS\").",
+   "source": "ispra2024",
+   "locator": "p. 2"
+  },
+  {
+   "id": "san-francesco-compilation",
+   "offsetRangeM": [
+    -0.3,
+    -0.21
+   ],
+   "statement": "Several San Francesco altitudes in the compilation sit 0.21–0.30 m above the original ZMPS tide-corrected survey (compare row 597 at −1.74 m with OxA-10721 at −1.995 to −1.970 m).",
+   "source": "mcclennen2006",
+   "locator": "tables 1–2; Vacchi workbook rows 595–606",
+   "checked": false
+  }
+ ],
+ "sources": {
+  "vacchi2016": {
+   "title": "Vacchi et al. (2016), Multiproxy assessment of Holocene relative sea-level changes in the western Mediterranean, Earth-Science Reviews 155, 172–197, supplementary workbook (region 16, Venice lagoon and Friuli lagoons)",
+   "url": "https://doi.org/10.1016/j.earscirev.2016.02.002",
+   "dataUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx",
+   "access": "Workbook downloaded and read row by row. The article text was not reachable in this pass; its method is read from the workbook columns (RSL = sample altitude minus the reference water level, error = the listed terms combined in quadrature) and from Fontana et al. (2017, p. 6), who apply the same protocol."
+  },
+  "fontana2017": {
+   "title": "Fontana et al. (2017), Lagoonal settlements and relative sea level during Bronze Age in Northern Adriatic, Quaternary International 439, 17–36",
+   "url": "https://doi.org/10.1016/j.quaint.2016.12.038",
+   "openUrl": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Adriatic/Adriatic-Fontana2017.pdf",
+   "access": "Open PDF read; page numbers are PDF pages."
+  },
+  "ammerman2017": {
+   "title": "Ammerman et al. (2017), Beneath the Basilica of San Marco: new light on the origins of Venice, Antiquity 91, 1620–1629",
+   "url": "https://doi.org/10.15184/aqy.2017.164",
+   "openUrl": "https://zenodo.org/records/14350090",
+   "access": "Open copy read."
+  },
+  "ammerman1999": {
+   "title": "Ammerman, McClennen, De Min and Housley (1999), Sea-level change and the archaeology of early Venice, Antiquity 73, 303–312",
+   "url": "https://doi.org/10.1017/S0003598X00088268",
+   "access": "Not openly available; no open copy was found. Its fig. 3 curve and point table are not in this ledger."
+  },
+  "housley2004": {
+   "title": "Housley, Ammerman and McClennen (2004), That Sinking Feeling: Wetland Investigations of the Origins of Venice, Journal of Wetland Archaeology 4, 139–153",
+   "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+   "access": "Open PDF read. p. 144: all recorded elevations of the investigations are relative to the 1897 reference point."
+  },
+  "mcclennen2006": {
+   "title": "McClennen and Housley (2006), Late-Holocene Channel Meander Migration and Mudflat Accumulation Rates, Lagoon of Venice, Journal of Coastal Research 22, tables 1–2",
+   "url": "https://doi.org/10.2112/03-0113.1",
+   "access": "Paywalled. Recorded in docs/early-lagoon.md from an earlier reading; the source was not reachable in this pass."
+  },
+  "beltrame2025": {
+   "title": "Beltrame et al. (2025), Geophysical Prospecting for the Detection of Buried and Shallow Submerged Archaeological Sites of Roman Period in the Lagoon of Venice, Archaeological Prospection",
+   "url": "https://doi.org/10.1002/arp.70004",
+   "openUrl": "https://hdl.handle.net/10278/5093888",
+   "access": "Open access, but the publisher and both repositories returned HTTP 403 in this pass. Recorded in docs/early-lagoon.md from an earlier reading; the source was not reachable in this pass."
+  },
+  "serandrei1997": {
+   "title": "Serandrei Barbero et al. (1997), Palaeogeography, Palaeoclimatology, Palaeoecology 136, cited by Beltrame et al. (2023, 2025)",
+   "url": "https://doi.org/10.1016/S0031-0182(97)00090-4",
+   "access": "Paywalled; known only through later citations. Recorded in docs/early-lagoon.md from an earlier reading; the source was not reachable in this pass."
+  },
+  "camuffo2022": {
+   "title": "Camuffo (2022), A discussion on sea level rise, rate and acceleration. Venice as a case study, Research Square preprint, eqs. 7a–b",
+   "url": "https://doi.org/10.21203/rs.3.rs-1073418/v1",
+   "access": "Open preprint read (not peer reviewed). Its fits summarise the 1350–2016 multiproxy series of Camuffo et al. (2017), whose table was not read."
+  },
+  "zanchettin2021": {
+   "title": "Zanchettin et al. (2021), Sea-level rise in Venice, NHESS 21, §2.1",
+   "url": "https://doi.org/10.5194/nhess-21-2643-2021",
+   "access": "Cited for the ZMPS definition in docs/early-lagoon.md."
+  },
+  "ispra2024": {
+   "title": "ISPRA, Indicatore: livello medio del mare a Venezia (series through 2022)",
+   "url": "https://climadat.isprambiente.it/wp-content/uploads/2024/01/Indicatore-Lmm-a-Venezia.pdf",
+   "access": "Open PDF read."
+  },
+  "comune": {
+   "title": "Comune di Venezia, Riferimenti altimetrici",
+   "url": "https://www.comune.venezia.it/it/content/riferimenti-altimetrici",
+   "access": "The page returned no text in this pass. Recorded in docs/early-lagoon.md from an earlier reading; the source was not reachable in this pass."
+  }
+ },
+ "points": [
+  {
+   "id": "vacchi2016-row584",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 584",
+   "site": "Venice lagoon",
+   "lat": 45.54,
+   "lon": 12.44,
+   "originalReference": "Tosi et al., 2007",
+   "labCode": "CARG-12",
+   "material": "na",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    2971,
+    3215
+   ],
+   "sampleAltitudeM": -1.9,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,5); Environmental (0,2)",
+   "rslM": -0.88,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -1265,
+    -1021
+   ],
+   "referenceWaterLevelM": -1.02,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row585",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 585",
+   "site": "Venice lagoon",
+   "lat": 45.49,
+   "lon": 12.35,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZ-G317",
+   "material": "Shell",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1321,
+    1742
+   ],
+   "sampleAltitudeM": -1.25,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,1); Environmental (0,2)",
+   "rslM": -0.25,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    208,
+    629
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.1,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row586",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 586",
+   "site": "Venice lagoon",
+   "lat": 45.49,
+   "lon": 12.35,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZ-G411",
+   "material": "Peat",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "basal",
+   "calBP": [
+    934,
+    1279
+   ],
+   "sampleAltitudeM": -1.75,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,1); Environmental (0,2)",
+   "rslM": -1.25,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    671,
+    1016
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.6,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row587",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 587",
+   "site": "Venice lagoon",
+   "lat": 45.48,
+   "lon": 12.33,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZ-G311",
+   "material": "Shell",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    804,
+    1055
+   ],
+   "sampleAltitudeM": -1.35,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,1); Environmental (0,2)",
+   "rslM": -0.85,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    895,
+    1146
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.6,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row588",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 588",
+   "site": "Venice lagoon, Burano",
+   "lat": 45.48,
+   "lon": 12.41,
+   "originalReference": "Lezziero et al., 2002",
+   "labCode": "GX-26939",
+   "material": "Peat",
+   "facies": "Undifferentiated brackish",
+   "indexType": "basal",
+   "calBP": [
+    4526,
+    4820
+   ],
+   "sampleAltitudeM": -4.2,
+   "indicativeMeaning": "HAT - MLW",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,1); Environmental (0,5)",
+   "rslM": -4.27,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -2870,
+    -2576
+   ],
+   "referenceWaterLevelM": 0.07,
+   "indicativeRangeM": null,
+   "rslErrorM": 0.81,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row589",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 589",
+   "site": "Venice lagoon, San Francesco",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "Zoppi et al., 2001; Serandrei-Barbero et al., 1997",
+   "labCode": "OxA-6784",
+   "material": "Wood",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1569,
+    1823
+   ],
+   "sampleAltitudeM": -1.1,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,05); Levelling (0,2); Environmental (0,2)",
+   "rslM": -0.6,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    127,
+    381
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.65,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row590",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 590",
+   "site": "Venice lagoon, San Francesco",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "Zoppi et al., 2001; Serandrei-Barbero et al., 1997",
+   "labCode": "OxA-8629",
+   "material": "Leaf",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1724,
+    1924
+   ],
+   "sampleAltitudeM": -1.4,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,05); Levelling (0,2); Environmental (0,2)",
+   "rslM": -0.9,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    26,
+    226
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.65,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row591",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 591",
+   "site": "Venice lagoon, San Francesco",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "Zoppi et al., 2001; Serandrei-Barbero et al., 1997",
+   "labCode": "OZ-E696",
+   "material": "Shell (Forams)",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1849,
+    2245
+   ],
+   "sampleAltitudeM": -1.5,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,05); Levelling (0,2); Environmental (0,2)",
+   "rslM": -1,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -295,
+    101
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.65,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row592",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 592",
+   "site": "Venice lagoon, San Francesco",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "Zoppi et al., 2001; Serandrei-Barbero et al., 1997",
+   "labCode": "OZ-E697",
+   "material": "Shell (Ostracods)",
+   "facies": "Undifferentiated brackish",
+   "indexType": "intercalated",
+   "calBP": [
+    3374,
+    3748
+   ],
+   "sampleAltitudeM": -2.1,
+   "indicativeMeaning": "HAT - MLW",
+   "errorTerms": "Tidal (0,3); Sampling (0,05); Levelling (0,2); Environmental (0,2)",
+   "rslM": -2.17,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -1798,
+    -1424
+   ],
+   "referenceWaterLevelM": 0.07,
+   "indicativeRangeM": null,
+   "rslErrorM": 0.67,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row593",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 593",
+   "site": "Venice lagoon, San Francesco",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "Zoppi et al., 2001; Serandrei-Barbero et al., 1997",
+   "labCode": "OZ-E698",
+   "material": "Shell (Forams)",
+   "facies": "Undifferentiated brackish",
+   "indexType": "intercalated",
+   "calBP": [
+    3447,
+    3823
+   ],
+   "sampleAltitudeM": -2.1,
+   "indicativeMeaning": "HAT - MLW",
+   "errorTerms": "Tidal (0,3); Sampling (0,05); Levelling (0,2); Environmental (0,2)",
+   "rslM": -2.17,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -1873,
+    -1497
+   ],
+   "referenceWaterLevelM": 0.07,
+   "indicativeRangeM": null,
+   "rslErrorM": 0.67,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row594",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 594",
+   "site": "Venice lagoon, San Francesco",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "Zoppi et al., 2001; Serandrei-Barbero et al., 1997",
+   "labCode": "OZ-E699",
+   "material": "Shell (Forams)",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    3982,
+    4396
+   ],
+   "sampleAltitudeM": -2.3,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,05); Levelling (0,2); Environmental (0,2)",
+   "rslM": -1.8,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -2446,
+    -2032
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.65,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row595",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 595",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10716",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    833,
+    1055
+   ],
+   "sampleAltitudeM": -2.26,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.26,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    895,
+    1117
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row596",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 596",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10717",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    710,
+    914
+   ],
+   "sampleAltitudeM": -2.59,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.59,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    1036,
+    1240
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row597",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 597",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10722",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1379,
+    1547
+   ],
+   "sampleAltitudeM": -1.74,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -0.74,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    403,
+    571
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "note": "The workbook assigns this 1570 BP result to OxA-10722; the primary report identifies OxA-10721.",
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row598",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 598",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-1076",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    4093,
+    4407
+   ],
+   "sampleAltitudeM": -1.97,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -0.97,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -2457,
+    -2143
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row599",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 599",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10767",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1014,
+    1294
+   ],
+   "sampleAltitudeM": -2.17,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.17,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    656,
+    936
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row600",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 600",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10881",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    976,
+    1237
+   ],
+   "sampleAltitudeM": -2.97,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.97,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    713,
+    974
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row601",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 601",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10748",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    2069,
+    2328
+   ],
+   "sampleAltitudeM": -3.07,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -2.07,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -378,
+    -119
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row602",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 602",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OZF-486",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    2959,
+    3207
+   ],
+   "sampleAltitudeM": -3.37,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -2.37,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -1257,
+    -1009
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row603",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 603",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OZF-484",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    3733,
+    4416
+   ],
+   "sampleAltitudeM": -2.95,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.95,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -2466,
+    -1783
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row604",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 604",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10765",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    2490,
+    2783
+   ],
+   "sampleAltitudeM": -2.66,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.66,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -833,
+    -540
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row605",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 605",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OxA-10766",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    2754,
+    3055
+   ],
+   "sampleAltitudeM": -3.11,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -2.11,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -1105,
+    -804
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row606",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 606",
+   "site": "Venice lagoon",
+   "lat": 45.47,
+   "lon": 12.41,
+   "originalReference": "McClennen and Housley, 2006",
+   "labCode": "OZF-487",
+   "material": "Plant remains",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1614,
+    1866
+   ],
+   "sampleAltitudeM": -2.39,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,1); Levelling (0,2); Environmental (0,5)",
+   "rslM": -1.39,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    84,
+    336
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row607",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 607",
+   "site": "Venice lagoon, SG26",
+   "lat": 45.47,
+   "lon": 12.29,
+   "originalReference": "Madricardo and Donnici, 2015",
+   "labCode": "LTL-1631A",
+   "material": "Peat",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    2312,
+    2694
+   ],
+   "sampleAltitudeM": -1.89,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,1)",
+   "rslM": -1.39,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -744,
+    -362
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.58,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row608",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 608",
+   "site": "Venice lagoon, SG26",
+   "lat": 45.47,
+   "lon": 12.29,
+   "originalReference": "Madricardo and Donnici, 2015",
+   "labCode": "LTL-1616A",
+   "material": "Peat",
+   "facies": "Saltmarsh",
+   "indexType": "basal",
+   "calBP": [
+    2755,
+    2869
+   ],
+   "sampleAltitudeM": -2.21,
+   "indicativeMeaning": "HAT-MSL",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,1)",
+   "rslM": -2.51,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -919,
+    -805
+   ],
+   "referenceWaterLevelM": 0.3,
+   "indicativeRangeM": 0.6,
+   "rslErrorM": 0.65,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row609",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 609",
+   "site": "Venice lagoon, Tronchetto-CNR1",
+   "lat": 45.44,
+   "lon": 12.3,
+   "originalReference": "Bortolami et al., 1977",
+   "labCode": "CNR1_345",
+   "material": "Shell",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    3526,
+    4095
+   ],
+   "sampleAltitudeM": -3.45,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,2); Environmental (0,5); Angle (0,06)",
+   "rslM": -2.45,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -2145,
+    -1576
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row610",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 610",
+   "site": "Venice lagoon, Piazza S.Marco",
+   "lat": 45.43,
+   "lon": 12.34,
+   "originalReference": "McClennen et al., 1997",
+   "labCode": "S6",
+   "material": "Charcoal",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    5304,
+    5718
+   ],
+   "sampleAltitudeM": -4.6,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,2); Environmental (0,5)",
+   "rslM": -3.6,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -3768,
+    -3354
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1.2,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row611",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 611",
+   "site": "Venice lagoon, Piazza S. Marco",
+   "lat": 45.43,
+   "lon": 12.33,
+   "originalReference": "Serandrei-Barbero et al., 2001",
+   "labCode": "OZD-608",
+   "material": "Shell",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    4232,
+    4805
+   ],
+   "sampleAltitudeM": -5.8,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3);Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -5.3,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -2855,
+    -2282
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.6,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row612",
+   "use": "outside-window",
+   "source": "vacchi2016",
+   "locator": "Workbook row 612",
+   "site": "Venice lagoon, Arsenale",
+   "lat": 45.43,
+   "lon": 12.45,
+   "originalReference": "Donnici et al., 2012; Serandrei-Barbero et al., 2005",
+   "labCode": "OZF-080",
+   "material": "Shell",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "basal",
+   "calBP": [
+    5319,
+    5792
+   ],
+   "sampleAltitudeM": -3.51,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2); Angle (0,05)",
+   "rslM": -3.01,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -3842,
+    -3369
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.6,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row613",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 613",
+   "site": "Mestre",
+   "lat": 45.4,
+   "lon": 12.25,
+   "originalReference": "Mozzi et al. 2003",
+   "labCode": "ROME-1205",
+   "material": "Peat",
+   "facies": "Saltmarsh",
+   "indexType": "intercalated",
+   "calBP": [
+    526,
+    657
+   ],
+   "sampleAltitudeM": -0.8,
+   "indicativeMeaning": "HAT-MSL",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -1.1,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    1293,
+    1424
+   ],
+   "referenceWaterLevelM": 0.3,
+   "indicativeRangeM": 0.6,
+   "rslErrorM": 0.54,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row614",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 614",
+   "site": "Venice lagoon",
+   "lat": 45.36,
+   "lon": 12.25,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZG-320",
+   "material": "Shell",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1468,
+    1891
+   ],
+   "sampleAltitudeM": -1.6,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -1.08,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    59,
+    482
+   ],
+   "referenceWaterLevelM": -0.52,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.6,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row615",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 615",
+   "site": "Venice lagoon",
+   "lat": 45.35,
+   "lon": 12.32,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZG-322",
+   "material": "Forams",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "basal",
+   "calBP": [
+    2351,
+    2816
+   ],
+   "sampleAltitudeM": -1.85,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -1.35,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -866,
+    -401
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.7,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row616",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 616",
+   "site": "Venice lagoon",
+   "lat": 45.35,
+   "lon": 12.32,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZG-332",
+   "material": "Shell",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1062,
+    1460
+   ],
+   "sampleAltitudeM": -1.4,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -0.4,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    490,
+    888
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row617",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 617",
+   "site": "Venice lagoon",
+   "lat": 45.35,
+   "lon": 12.32,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZG-333",
+   "material": "Shell",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    1589,
+    2023
+   ],
+   "sampleAltitudeM": -1.68,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -0.68,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -73,
+    361
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row618",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 618",
+   "site": "Venice lagoon",
+   "lat": 45.35,
+   "lon": 12.32,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZG-304",
+   "material": "Shell",
+   "facies": "Open lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    969,
+    1180
+   ],
+   "sampleAltitudeM": -0.7,
+   "indicativeMeaning": "MSL to -2",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": 0.3,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    770,
+    981
+   ],
+   "referenceWaterLevelM": -1,
+   "indicativeRangeM": 2,
+   "rslErrorM": 1,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row619",
+   "use": "fit",
+   "source": "vacchi2016",
+   "locator": "Workbook row 619",
+   "site": "Venice lagoon",
+   "lat": 45.35,
+   "lon": 12.32,
+   "originalReference": "Serandrei-Barbero et al., 2006",
+   "labCode": "OZG-805",
+   "material": "Shell",
+   "facies": "Semi enclosed lagoon",
+   "indexType": "intercalated",
+   "calBP": [
+    673,
+    892
+   ],
+   "sampleAltitudeM": -1.2,
+   "indicativeMeaning": "MSL to -1",
+   "errorTerms": "Tidal (0,3); Sampling (0,2); Levelling (0,2); Environmental (0,2)",
+   "rslM": -0.7,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    1058,
+    1277
+   ],
+   "referenceWaterLevelM": -0.5,
+   "indicativeRangeM": 1,
+   "rslErrorM": 0.6,
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row631",
+   "use": "limiting-marine",
+   "source": "vacchi2016",
+   "locator": "Workbook row 631",
+   "site": "Venice lagoon, SG24",
+   "lat": 45.46,
+   "lon": 12.3,
+   "originalReference": "Madricardo and Donnici, 2015",
+   "labCode": "LTL-1612A",
+   "material": "Shell",
+   "facies": "Tidal channel",
+   "indexType": "marine limiting",
+   "calBP": [
+    2103,
+    2644
+   ],
+   "sampleAltitudeM": -2.61,
+   "indicativeMeaning": "Below MSL",
+   "errorTerms": "Sampling (0,2); Levelling (0,1)",
+   "rslM": -2.61,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    -694,
+    -153
+   ],
+   "note": "Tidal-channel deposit: mean sea level lay above the sample altitude.",
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "vacchi2016-row632",
+   "use": "limiting-marine",
+   "source": "vacchi2016",
+   "locator": "Workbook row 632",
+   "site": "Venice lagoon, SG26",
+   "lat": 45.47,
+   "lon": 12.29,
+   "originalReference": "Madricardo and Donnici, 2015",
+   "labCode": "LTL-1615A",
+   "material": "Peat",
+   "facies": "Tidal channel",
+   "indexType": "marine limiting",
+   "calBP": [
+    1569,
+    1824
+   ],
+   "sampleAltitudeM": -1.5,
+   "indicativeMeaning": "Below MSL",
+   "errorTerms": "Sampling (0,2); Levelling (0,1)",
+   "rslM": -1.5,
+   "datum": "MSL as compiled; benchmark and epoch not stated",
+   "calYear": [
+    126,
+    381
+   ],
+   "note": "Tidal-channel deposit: mean sea level lay above the sample altitude.",
+   "sourceUrl": "https://ars.els-cdn.com/content/image/1-s2.0-S0012825216300241-mmc1.xlsx"
+  },
+  {
+   "id": "fontana2017-V1",
+   "use": "duplicate",
+   "duplicateOf": "vacchi2016-row608",
+   "source": "fontana2017",
+   "locator": "Table 2, row V1, p. 8; text p. 16",
+   "site": "SG26, Venice lagoon",
+   "lat": 45.4672,
+   "lon": 12.2894,
+   "labCode": "LTL1616A",
+   "material": "peat",
+   "facies": "salt marsh",
+   "indexType": "basal",
+   "calYear": [
+    -919,
+    -805
+   ],
+   "sampleAltitudeM": -2.21,
+   "datum": "IGM1942 (Fontana et al. p. 5: about 0.10 m below current MSL)",
+   "indicativeMeaning": "RWL +0.30 m, IR 0.30 m",
+   "referenceWaterLevelM": 0.3,
+   "indicativeRangeM": 0.3,
+   "rslM": -2.51,
+   "rslErrorM": 0.394,
+   "note": "Same sample and RSL as Vacchi row 608; not counted twice. p. 16: RSL around 850 BCE at −2.5 ± 0.4 m MSL."
+  },
+  {
+   "id": "fontana2017-V2",
+   "use": "duplicate",
+   "duplicateOf": "vacchi2016-row607",
+   "source": "fontana2017",
+   "locator": "Table 2, row V2, p. 8",
+   "site": "SG26, Venice lagoon",
+   "lat": 45.4672,
+   "lon": 12.2894,
+   "labCode": "LTL1631A",
+   "material": "peat",
+   "facies": "intertidal–subtidal",
+   "indexType": "intercalated",
+   "calYear": [
+    -744,
+    -362
+   ],
+   "sampleAltitudeM": -1.89,
+   "datum": "IGM1942 (Fontana et al. p. 5)",
+   "indicativeMeaning": "RWL −0.22 m, IR 0.45 m",
+   "referenceWaterLevelM": -0.22,
+   "indicativeRangeM": 0.45,
+   "rslM": -1.67,
+   "rslErrorM": 0.719,
+   "note": "Same sample as Vacchi row 607 (−1.39 ± 0.58 m with \"MSL to −1\"). The fit keeps the compilation value for one consistent protocol."
+  },
+  {
+   "id": "fontana2017-C7",
+   "use": "comparison",
+   "source": "fontana2017",
+   "locator": "Table 2, row C7, p. 8; §4.5, p. 14",
+   "site": "Cittanova (Eraclea), US-1064",
+   "lat": 45.638,
+   "lon": 12.667,
+   "material": "early medieval silt layer",
+   "facies": "salt marsh",
+   "indexType": "intercalated",
+   "calYear": [
+    900,
+    1100
+   ],
+   "sampleAltitudeM": -1,
+   "datum": "IGM1942 (Fontana et al. p. 5)",
+   "indicativeMeaning": "RWL +0.30 m, IR 0.30 m",
+   "referenceWaterLevelM": 0.3,
+   "indicativeRangeM": 0.3,
+   "rslM": -1.3,
+   "rslErrorM": 0.682,
+   "note": "Table 2 prints 1100–900 CE; p. 14 dates the matching US 4056 at 1.3 m MSL to 600–900 CE. Outside the atlas extent, 33 km north-east, in a separate subsidence setting."
+  },
+  {
+   "id": "fontana2017-roman",
+   "use": "comparison",
+   "source": "fontana2017",
+   "locator": "p. 17 (conclusions); p. 14 (points M6 and A4)",
+   "site": "Grado and Marano lagoons",
+   "calYear": [
+    -150,
+    50
+   ],
+   "datum": "IGM1942 framework with local MSL term",
+   "rslM": -1.1,
+   "rslErrorM": 0.3,
+   "note": "p. 17: \"RSL to −1.1 ± 0.3 m MSL during the first part of the Roman period, around 50 BCE\". p. 14 gives the same Roman points as below −1.1 ± 0.6 m MSL. Outside the atlas extent."
+  },
+  {
+   "id": "ammerman2017-2nd-century",
+   "use": "comparison",
+   "source": "ammerman2017",
+   "locator": "p. 1625",
+   "site": "Venetian lagoon (curve)",
+   "calYear": [
+    101,
+    200
+   ],
+   "datum": "ZMPS (\"the 1897 tide-gauge standard\")",
+   "rslM": -2,
+   "note": "Curve estimate \"approximately −2m in elevation in the second century AD\", read from Ammerman et al. 1999, fig. 3 and Ammerman 2005, fig. 13.2. No uncertainty is published and the underlying points are not openly available."
+  },
+  {
+   "id": "ammerman2017-8th-century",
+   "use": "comparison",
+   "source": "ammerman2017",
+   "locator": "p. 1625",
+   "site": "Venetian lagoon (curve)",
+   "calYear": [
+    701,
+    800
+   ],
+   "datum": "ZMPS",
+   "rslRangeM": [
+    -1.6,
+    -1.4
+   ],
+   "note": "Curve estimate: \"By the eighth century, it had risen to an elevation in the range of −1.6 to −1.4m.\""
+  },
+  {
+   "id": "ammerman2017-bs4",
+   "use": "limiting-marine",
+   "source": "ammerman2017",
+   "locator": "pp. 1623 and 1626",
+   "site": "Basilica of San Marco, core BS4",
+   "lat": 45.43468,
+   "lon": 12.34004,
+   "labCode": "X29596, X29597",
+   "material": "peach stones in anthropic canal fill",
+   "calYear": [
+    650,
+    770
+   ],
+   "sampleAltitudeM": -2.75,
+   "datum": "ZMPS",
+   "note": "Fruit stones at −2.77 and −2.75 m, dated with a nearby charcoal to AD 650–770 at 95% (p. 1623). Ammerman et al. link the samples to the filling of canals, below sea level in the seventh and eighth centuries (p. 1625)."
+  },
+  {
+   "id": "housley2004-sfd-boat",
+   "use": "comparison",
+   "source": "housley2004",
+   "locator": "p. 148",
+   "site": "San Francesco del Deserto, north side",
+   "lat": 45.47371,
+   "lon": 12.4172,
+   "material": "boat",
+   "calYear": [
+    425,
+    550
+   ],
+   "sampleAltitudeM": -1.67,
+   "datum": "ZMPS",
+   "note": "Boat built AD 425–550 by AMS dates on two pegs. Its relation to the contemporary tide is unknown."
+  },
+  {
+   "id": "housley2004-sfd-wharf",
+   "use": "comparison",
+   "source": "housley2004",
+   "locator": "p. 148",
+   "site": "San Francesco del Deserto, north side",
+   "lat": 45.47371,
+   "lon": 12.4172,
+   "material": "vertical and horizontal poles, possible wharf or enclosure",
+   "calYear": [
+    425,
+    550
+   ],
+   "sampleAltitudeM": -1.8,
+   "datum": "ZMPS",
+   "note": "Described as of similar age to the boat. Its working tide is unknown."
+  },
+  {
+   "id": "housley2004-san-lorenzo-horizon",
+   "use": "comparison",
+   "source": "housley2004",
+   "locator": "p. 147",
+   "site": "San Lorenzo di Castello",
+   "lat": 45.43738,
+   "lon": 12.34534,
+   "material": "building debris and a matted reed structure",
+   "calYear": [
+    550,
+    700
+   ],
+   "sampleAltitudeM": -1.9,
+   "datum": "ZMPS",
+   "note": "Cultural horizon \"around −1.9 m\", AMS-dated to AD 550–700. Whether it was dry ground or fill laid in water is not stated."
+  },
+  {
+   "id": "housley2004-san-lorenzo-piles",
+   "use": "comparison",
+   "source": "housley2004",
+   "locator": "p. 147",
+   "site": "San Lorenzo di Castello",
+   "lat": 45.43738,
+   "lon": 12.34534,
+   "material": "tops of foundation piles",
+   "calYear": [
+    801,
+    950
+   ],
+   "sampleAltitudeM": -0.8,
+   "datum": "ZMPS",
+   "note": "Pile tops at −0.8 m, probably ninth or first half of the tenth century. p. 142 states that floors were generally built at least 100 cm above the mean sea level of their time, a freeboard rule rather than a measurement."
+  },
+  {
+   "id": "mcclennen2006-oxa10721",
+   "use": "comparison",
+   "source": "mcclennen2006",
+   "locator": "tables 1–2",
+   "site": "San Francesco del Deserto offshore, E32-1",
+   "labCode": "OxA-10721",
+   "material": "plant remains in a channel-bank sequence",
+   "calYear": [
+    410,
+    600
+   ],
+   "sampleAltitudeRangeM": [
+    -1.995,
+    -1.97
+   ],
+   "datum": "ZMPS, tide-corrected survey",
+   "checked": false,
+   "note": "The original survey value behind workbook row 597. The palaeo-water depth of the channel bank is unknown."
+  },
+  {
+   "id": "serandrei1997-sfd",
+   "use": "comparison",
+   "source": "serandrei1997",
+   "locator": "via Beltrame et al. 2023 and 2025",
+   "site": "San Francesco del Deserto",
+   "calYear": [
+    301,
+    450
+   ],
+   "datum": "\"MSL\", tie unverified",
+   "rslM": -2.15,
+   "checked": false,
+   "note": "Reported marsh estimate of about −2.15 m relative sea level for the fourth or early fifth century. The two later citations assign different ages. The same site appears in workbook rows 589–594 at −0.6 to −1.0 m."
+  },
+  {
+   "id": "beltrame2025-north",
+   "use": "comparison",
+   "source": "beltrame2025",
+   "locator": "p. 2",
+   "site": "Northern lagoon (synthesis)",
+   "calYear": [
+    1,
+    50
+   ],
+   "datum": "\"MSL\", tie unreported",
+   "rslM": -2.5,
+   "checked": false,
+   "note": "Early first-century estimate of about −2.5 m without a supporting point table."
+  },
+  {
+   "id": "camuffo2022-1350",
+   "use": "comparison",
+   "source": "camuffo2022",
+   "locator": "eqs. 7a–b",
+   "site": "Venice, Grand Canal water stairs (fit)",
+   "calYear": [
+    1350,
+    1350
+   ],
+   "datum": "Year-2000 level of the multiproxy series, not ZMPS",
+   "rslRangeM": [
+    -1.231,
+    -1.187
+   ],
+   "note": "Eq. 7a gives −1.187 m and eq. 7b −1.231 m at 1350 relative to the year-2000 level. Converting needs the year-2000 mean on ZMPS, which the sources read here do not tabulate."
+  }
+ ]
+}

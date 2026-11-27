@@ -65,7 +65,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
-    assert.match(markup, /147[,.]46 km²/)
+    assert.match(markup, /141[,.]46 km²/)
     assert.match(markup, /Sanudo.*1514.*1152/)
     assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
     for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {
@@ -267,7 +267,7 @@ test('the c. 840 Vendramin excavation is a pickable site locator across water sc
     })
     const { classification } = style.sources['early-landscape'].data.features
       .find(f => f.id === 'c840-rivoalto-north-1').properties
-    assert.equal(classification, water === 'high' ? 'marsh' : 'land')
+    assert.equal(classification, 'land')
     assert.ok(!earlyStyle('c840', { water, terrainReference: true }).sources['early-sites'])
   }
   for (const era of earlyEditionIds.filter(era => era !== 'c840')) {
@@ -338,7 +338,7 @@ test('ordinary 3D keeps c. 700 excavation evidence off the terrain and c. 840 Ol
         const terrain = sources['early-landscape'].data.features.filter(({ properties }) =>
           ['olivolo', 'olivolo-channel'].includes(properties.zone))
         assert.deepEqual(terrain.map(({ properties }) => [properties.zone, properties.classification]), [
-          ['olivolo', era === 'c700' && water === 'high' ? 'marsh' : 'land'], ['olivolo-channel', 'channel'],
+          ['olivolo', 'land'], ['olivolo-channel', 'channel'],
         ])
       }
     }
