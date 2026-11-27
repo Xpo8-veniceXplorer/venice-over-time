@@ -16,8 +16,9 @@ export { northernLagoonSiteBounds } from './early-sites.js'
 
 // Each water scenario shifts the lagoon's tone: paler and siltier at low water,
 // deeper and cooler at high water. Ground classes keep one hue across all three.
+// Settled and reclaimed ground stands above the tidal range, so low water leaves it as at working water.
 const palettes = {
-  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#ada189', settled: '#b9ad90', dune: '#cbbf9c' },
+  low: { water: '#6c968e', sea: '#4c7c80', shallows: '#a9c0a4', land: '#b9b38b', marsh: '#8b9762', mudflat: '#ada189', settled: '#b5a98c', dune: '#cbbf9c' },
   working: { water: '#5d8c88', sea: '#44767d', shallows: '#93b5a6', land: '#b4af89', marsh: '#82905d', mudflat: '#a2967f', settled: '#b5a98c', dune: '#c7bb98' },
   high: { water: '#518280', sea: '#3c6e78', shallows: '#83aba2', land: '#afab87', marsh: '#7a8a5b', mudflat: '#988d7a', settled: '#b0a488', dune: '#c2b694' },
 }
