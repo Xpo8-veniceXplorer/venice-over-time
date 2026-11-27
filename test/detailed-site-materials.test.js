@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Mesh } from 'three'
+import { Color, Mesh } from 'three'
 import { editions } from '../src/catalog.js'
 import { detailedSiteIds } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { landmarkMaterialId } from '../src/engraving.js'
+import { finishLandmarkMesh, landmarkMaterialId } from '../src/engraving.js'
 import { periodMaterials } from '../src/period-materials.js'
 
 // The plan's three early detailed sites, and the early features that carry a city
@@ -40,4 +40,18 @@ test('every tone drawn for a detailed site is a library material dated by its ed
   }
   assert.ok(tones > 500, `${tones} tones`)
   assert.deepEqual([...undated], [])
+})
+
+test('Rialto’s Today treads keep the photographed charcoal as trachyte', () => {
+  const [bridge] = landmarkDefinitions('today').filter(({ id }) => id === 'ponte-di-rialto')
+  const treads = []
+  bridge.build(false).traverse(part => {
+    if (part instanceof Mesh && part.material.name === 'landmark-tread') treads.push(part)
+  })
+  assert.ok(treads.length)
+  for (const mesh of treads) {
+    finishLandmarkMesh(mesh, 'today', 'ponte-di-rialto')
+    assert.equal(mesh.material.color.getHexString(), new Color('#535658').getHexString())
+    assert.equal(mesh.material.roughness, periodMaterials['euganean-stone'].roughness)
+  }
 })

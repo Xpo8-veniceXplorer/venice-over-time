@@ -46,12 +46,13 @@ export const periodAppearanceSources = {
  *   upperWall?: AppearanceField<MaterialId>,
  *   surface?: AppearanceField<MaterialId>,
  *   tread?: AppearanceField<MaterialId>,
+ *   treadColour?: AppearanceField<string>,
  * }} Appearance */
 /** @typedef {{eraIds: string[]} & Partial<Appearance>} AppearanceOverride */
 
 const overrides = /** @type {Record<string, AppearanceOverride[]>} */ (data.overrides)
 /** @type {(keyof Appearance)[]} */
-const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface', 'tread']
+const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface', 'tread', 'treadColour']
 
 const dorigoBuildings = /** @type {SourceId[]} */ (['dorigo-buildings'])
 /** @type {Partial<Appearance>} */
@@ -219,6 +220,7 @@ export function appearanceFor(eraId, buildingId, properties) {
     ...(observed?.upperWall && { upperWall: observed.upperWall }),
     ...(observed?.surface && { surface: observed.surface }),
     ...(observed?.tread && { tread: observed.tread }),
+    ...(observed?.treadColour && { treadColour: observed.treadColour }),
   }
 }
 
@@ -227,7 +229,7 @@ function paletteNote(eraId, part) {
   const { basis } = paletteFor(eraId, part)
   const monochrome = ['1846', 'c1863', 'c1886'].includes(eraId)
   const pick = part === 'roof'
-    ? { en: 'The roof’s tone bin selects this tone.', it: 'La classe di tono del tetto seleziona questa tinta.' }
+    ? { en: 'The roof’s tone bin selects its tone from this palette.', it: 'La classe di tono del tetto ne seleziona la tinta da questa tavolozza.' }
     : { en: 'The building ID selects this tone.', it: 'L’identificativo dell’edificio seleziona questa tinta.' }
   const source = {
     sampled: {

@@ -31,7 +31,7 @@ AGENT = 'atlas-period-palettes/1.0'
 YEARS = {'1500': 1500, 'c1729': 1729, '1846': 1846, 'c1863': 1863, 'c1886': 1886, '1913': 1913, '1997': 1997, 'today': 2026}
 SLOTS = {'1500': 0, 'c1729': 1, '1846': 2, 'c1863': 3, 'c1886': 4, '1913': 5, '1997': 6, 'today': 7}
 MATERIALS = {'wall': 'lime-plaster', 'trim': 'istrian-stone', 'roof': 'clay-roof-tile'}
-CLUSTERS = {'wall': 4, 'roof': 3, 'trim': 2}
+CLUSTERS = {'wall': 4, 'trim': 2}
 LIT = 0.09  # Relative luminance below this marks a face the source shows in shade.
 # Dated views show roof slopes obliquely, mostly in shade, under darkened varnish or through
 # haze. Their roof boxes are measured and recorded, but only the orthophotos grade roof colour.

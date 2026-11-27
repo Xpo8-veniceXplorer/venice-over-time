@@ -93,7 +93,7 @@ function landmarkFinish(material, eraId, id) {
   const useWallColour = exact.includes('colour') && materialId === wall &&
     (['wall', 'stone', 'brick', 'wood', 'iron'].includes(part) || (part === 'trim' && stoneWall))
   const surfaceColour = grandCanalMouthSurfaceColour(eraId, id, material.userData.surface)
-  const memberColour = part === 'foundation' ? appearance.foundationColour?.value : undefined
+  const memberColour = { foundation: appearance.foundationColour?.value, tread: appearance.treadColour?.value }[part]
   material.color.set(surfaceColour ?? memberColour ?? (useWallColour ? appearance.colour.value : finish.baseColor))
   material.roughness = finish.roughness
   material.metalness = finish.metalness
