@@ -73,6 +73,8 @@ test('modern height lookup and 1997 stock have traceable, non-placeholder height
 
   assert.ok(!features.has('osm-2526376932-4679db2e23631b5d'), 'Campanile model')
   assert.ok(!features.has('osm-4307632002-898437d3eae43291'), 'Salute dome model')
+  assert.ok(!features.has('osm-19269730-a80af33be9cb7afb'), 'Accademia platform')
+  assert.ok(!features.has('osm-19269730-d1f9d46499b7d838'), 'Accademia platform')
 
   assert.ok(checks.buildings.length >= 40)
   assert.ok(checks.buildings.filter(row => today[row.buildingId].grade === 'A').length >= 40)

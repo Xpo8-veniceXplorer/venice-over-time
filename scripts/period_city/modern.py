@@ -432,17 +432,19 @@ def build(extract, output=OUTPUT, overpass=None):
     historical, giudecca = giudecca_stock(buildings)
     removed = omitted.intersection(historical)
     historical = {key: footprint for key, footprint in historical.items() if key not in omitted}
-    landmark_mask = union_all([bake.project(shape(item['geometry'])) for item in packet['landmarkMasks']])
+    masks = [bake.project(shape(item['geometry'])) for item in packet['landmarkMasks']]
+    masks.extend(geometry for first, last, geometry in bake.build_masks if first <= 6 <= last)
+    historical_mask = union_all(masks)
     prior = len(historical)
     for key, footprint in list(historical.items()):
-        if footprint.intersects(landmark_mask):
-            parts = [part for part in bake.features(footprint.difference(landmark_mask), 'Polygon')
+        if footprint.intersects(historical_mask):
+            parts = [part for part in bake.features(footprint.difference(historical_mask), 'Polygon')
                      if part.area >= 18]
             if parts:
                 historical[key] = union_all(parts)
             else:
                 del historical[key]
-    landmark_removed = prior - len(historical)
+    masked = prior - len(historical)
     if unknown := aerial.keys() - buildings.keys():
         raise ValueError(f'Aerial audit refers to missing stock: {sorted(unknown)}')
     carry = match_survey(historical, survey_pieces(historical, records))
@@ -479,7 +481,7 @@ def build(extract, output=OUTPUT, overpass=None):
                       todaySurveyPercent=round(100 * len(survey) / len(today), 2),
                       city1997SurveyPercent=round(100 * len(carry) / len(heights), 2),
                       todayWithSourcePercent=100, city1997WithSourcePercent=100),
-        integration=dict(landmarkStockOmitted=landmark_removed,
+        integration=dict(bakeMaskStockOmitted=masked,
                          signed1997HeightGradeConflicts=ordinary_reviews),
         post1997=dict(stockOmitted=len(removed), alsoInGiudeccaCutout=len(omitted) - len(removed),
                       unresolvedRetained=len(unresolved.keys() & historical.keys()),

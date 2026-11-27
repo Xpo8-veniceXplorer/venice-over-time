@@ -74,16 +74,16 @@
       "dorsoduro": {
         "byGrade": {
           "B": 38,
-          "C": 631
+          "C": 629
         },
         "bySource": {
           "arpav-ctrn-edifici": 38,
           "ctrn-block-median": 81,
-          "ctrn-type-median": 373,
+          "ctrn-type-median": 371,
           "osm-height": 81,
           "osm-levels": 96
         },
-        "total": 669
+        "total": 667
       },
       "giudecca": {
         "byGrade": {
@@ -158,16 +158,16 @@
     },
     "byGrade": {
       "B": 547,
-      "C": 5668
+      "C": 5666
     },
     "bySource": {
       "arpav-ctrn-edifici": 547,
       "ctrn-block-median": 1015,
-      "ctrn-type-median": 2418,
+      "ctrn-type-median": 2416,
       "osm-height": 764,
       "osm-levels": 1471
     },
-    "total": 6215
+    "total": 6213
   },
   "coverage": {
     "city1997SurveyPercent": 8.8,
@@ -183,7 +183,7 @@
     "stockSuppressed": 93
   },
   "integration": {
-    "landmarkStockOmitted": 33,
+    "bakeMaskStockOmitted": 35,
     "signed1997HeightGradeConflicts": {
       "data/district-work/dorsoduro-1997-ordinary-review.json": 666,
       "data/district-work/santa-croce-1997-ordinary-review.json": 730
