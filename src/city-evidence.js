@@ -12,7 +12,7 @@ import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
-import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note } from './evidence-landmarks.js'
+import { sites, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
@@ -327,6 +327,13 @@ export function featureEvidence(eraId, id) {
     if (fondaco1913) Object.assign(record.attributes, fondaco1913.attributes)
     if (id === 'campanile-di-san-marco' && eraId === '1913') {
       record.attributes.height.note = campanile1913Dimensions
+    }
+    if (id === 'san-stae' && edition >= 1) {
+      const rebuilt = sanStaeRebuilt(eraId)
+      for (const attribute of ['position', 'footprint']) {
+        Object.assign(record.attributes[attribute], rebuilt[attribute])
+        record.sourceIds = [...new Set([...record.sourceIds, ...rebuilt[attribute].sourceIds])]
+      }
     }
     if (current.state === 'absent') {
       const absentNote = bi('The structure is absent in this edition. The grade applies to the open site interpretation.', 'La struttura è assente in questa edizione. Il grado riguarda la ricostruzione del sito libero.')
