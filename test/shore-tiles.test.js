@@ -21,6 +21,36 @@ test('a dated surface moves the kerb to its own edge', () => {
   for (const bank of [2000, 2100]) assert.ok(points(canal).some(([, y]) => y === bank), String(bank))
 })
 
+test('every kerb keeps the water on its right whatever the ring winding', () => {
+  const water = [square(1000, 1000, 3000, 3000)]
+  const land = square(2000, 900, 3100, 3100)
+  const wet = (/** @type {number} */ x, /** @type {number} */ y) => x > 1000 && x < 2000 && y > 1000 && y < 3000
+  for (const rings of [land, land.map(ring => [...ring].reverse())]) {
+    const lines = shoreLines(water, [{ rings, box: [2000, 900, 3100, 3100], water: false }])
+    assert.ok(lines.length)
+    for (const line of lines) {
+      for (let i = 0; i + 1 < line.length; i++) {
+        const [[ax, ay], [bx, by]] = [line[i], line[i + 1]]
+        const length = Math.hypot(bx - ax, by - ay)
+        // Right of a→b with y pointing down.
+        const [nx, ny] = [(ay - by) / length, (bx - ax) / length]
+        const [mx, my] = [(ax + bx) / 2, (ay + by) / 2]
+        assert.equal(wet(mx + nx * 3, my + ny * 3), true, JSON.stringify(line))
+        assert.equal(wet(mx - nx * 3, my - ny * 3), false, JSON.stringify(line))
+      }
+    }
+  }
+})
+
+test('a bank meets the dated edge that ends it', () => {
+  // The dated land edge falls inside a 48-unit piece of the north bank.
+  const lines = shoreLines([square(1000, 1000, 3000, 3000)], [{ rings: square(1976, 900, 3100, 3100), box: [1976, 900, 3100, 3100], water: false }])
+  const north = points(lines).filter(([, y]) => y === 1000).map(([x]) => x)
+  const edge = points(lines).filter(([x]) => x === 1976).map(([, y]) => y)
+  assert.ok(Math.max(...north) >= 1974, String(Math.max(...north)))
+  assert.ok(Math.min(...edge) <= 1002, String(Math.min(...edge)))
+})
+
 test('a shore crossing the tile edge reaches the edge', () => {
   // The east bank's last piece has its midpoint outside the tile.
   const lines = shoreLines([square(-200, 1000, extent + 30, 3000)], [])
@@ -73,3 +103,4 @@ test('the restored Rio de San Leonardo has kerbs only while it is open', () => {
     assert.equal(nearest(shore(edition, x, y), px, py) < 8, open, edition)
   }
 })
+

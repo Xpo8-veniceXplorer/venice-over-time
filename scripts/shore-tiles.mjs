@@ -28,6 +28,7 @@ const extent = 4096
 // About 1.5 m at z14: wide enough to step over hairline gaps between seams.
 const probe = 4
 const piece = 48
+const fine = 2
 
 /** @typedef {{x: number, y: number}} Point */
 /** @typedef {{rings: Point[][], box: number[], water: boolean}} Surface */
@@ -56,8 +57,8 @@ function box(rings) {
 }
 
 /**
- * Clip a segment to the tile square (Liang–Barsky).
- * @param {Point} a @param {Point} b @returns {[Point, Point] | undefined}
+ * The part of a segment inside the tile square (Liang–Barsky), as a range of t.
+ * @param {Point} a @param {Point} b @returns {[number, number] | undefined}
  */
 function clip(a, b) {
   let low = 0
@@ -74,11 +75,12 @@ function clip(a, b) {
     else high = Math.min(high, t)
     if (low >= high) return
   }
-  return [{ x: a.x + dx * low, y: a.y + dy * low }, { x: a.x + dx * high, y: a.y + dy * high }]
+  return [low, high]
 }
 
 /**
- * Shore lines in tile coordinates. Later surfaces paint over earlier ones, as in the style.
+ * Shore lines in tile coordinates, each with the water on its right, as the
+ * style's line offsets expect. Later surfaces paint over earlier ones, as in the style.
  * @param {Point[][][]} water The base water polygons.
  * @param {Surface[]} surfaces The dated ground, in paint order.
  */
@@ -93,44 +95,93 @@ export function shoreLines(water, surfaces) {
     }
     return wet
   }
+  /** @type {number[][][]} */
   const lines = []
+  // Base water and dated ground can trace the same bank; draw it once.
+  /** @type {Map<string, number[][]>} */
+  const drawn = new Map()
+  const cell = (/** @type {number} */ x, /** @type {number} */ y) => `${Math.floor(x / 16)},${Math.floor(y / 16)}`
+  const repeats = (/** @type {number[]} */ from, /** @type {number[]} */ to) => {
+    const [mx, my] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (const [ax, ay, bx, by] of drawn.get(cell(mx + dx * 16, my + dy * 16)) ?? []) {
+          const length = Math.hypot(bx - ax, by - ay) || 1
+          const along = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / length ** 2
+          const across = Math.abs((mx - ax) * (by - ay) - (my - ay) * (bx - ax)) / length
+          const aligned = (to[0] - from[0]) * (bx - ax) + (to[1] - from[1]) * (by - ay) > 0
+          if (aligned && along >= 0 && along <= 1 && across <= 1.5) return true
+        }
+      }
+    }
+    return false
+  }
   for (const rings of [...water, ...surfaces.map(surface => surface.rings)]) {
     for (const ring of rings) {
       /** @type {number[][]} */
       let run = []
+      let side = 0
       const close = () => {
-        if (run.length > 1) lines.push(run)
+        if (run.length > 1) lines.push(side < 0 ? run.reverse() : run)
         run = []
+      }
+      /** @param {number[]} from @param {number[]} to @param {number} state */
+      const add = (from, to, state) => {
+        const [start, end] = state < 0 ? [to, from] : [from, to]
+        if (!state || (from[0] === to[0] && from[1] === to[1]) || repeats(start, end)) {
+          close()
+          return
+        }
+        const last = run.at(-1)
+        if (last && (state !== side || last[0] !== from[0] || last[1] !== from[1])) close()
+        if (!run.length) {
+          run.push(from)
+          side = state
+        }
+        run.push(to)
+        const key = cell((from[0] + to[0]) / 2, (from[1] + to[1]) / 2)
+        drawn.set(key, [...drawn.get(key) ?? [], [...start, ...end]])
       }
       for (let i = 0; i < ring.length - 1; i++) {
         const a = ring[i]
         const b = ring[i + 1]
         const length = Math.hypot(b.x - a.x, b.y - a.y)
-        if (!length) continue
+        const range = length ? clip(a, b) : undefined
+        if (!range) {
+          close()
+          continue
+        }
+        // The unit normal points to the right of a→b in tile coordinates (y down).
         const nx = (a.y - b.y) / length
         const ny = (b.x - a.x) / length
-        const steps = Math.max(1, Math.ceil(length / piece))
+        const at = (/** @type {number} */ t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
+        // 1 with water on the right, -1 with water on the left, 0 off the shore.
+        const state = (/** @type {number} */ t) => {
+          const point = at(t)
+          const right = isWater({ x: point.x + nx * probe, y: point.y + ny * probe })
+          return right === isWater({ x: point.x - nx * probe, y: point.y - ny * probe }) ? 0 : right ? 1 : -1
+        }
+        const point = (/** @type {number} */ t) => {
+          const { x, y } = at(t)
+          return [Math.round(x), Math.round(y)]
+        }
+        // Split where the shore starts or stops inside a piece, down to about 1 m.
+        const refine = (/** @type {number} */ t0, /** @type {number} */ t1, /** @type {number} */ s0, /** @type {number} */ s1) => {
+          const middle = (t0 + t1) / 2
+          const sm = state(middle)
+          if ((s0 === sm && sm === s1) || (t1 - t0) * length <= fine) add(point(t0), point(t1), sm)
+          else {
+            refine(t0, middle, s0, sm)
+            refine(middle, t1, sm, s1)
+          }
+        }
+        const [low, high] = range
+        const steps = Math.max(1, Math.ceil((high - low) * length / piece))
+        const inset = Math.min(0.5 / length, (high - low) / steps / 4)
         for (let step = 0; step < steps; step++) {
-          const clipped = clip(
-            { x: a.x + (b.x - a.x) * step / steps, y: a.y + (b.y - a.y) * step / steps },
-            { x: a.x + (b.x - a.x) * (step + 1) / steps, y: a.y + (b.y - a.y) * (step + 1) / steps },
-          )
-          if (!clipped) {
-            close()
-            continue
-          }
-          const [start, end] = clipped
-          const middle = { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 }
-          if (isWater({ x: middle.x + nx * probe, y: middle.y + ny * probe }) ===
-              isWater({ x: middle.x - nx * probe, y: middle.y - ny * probe })) {
-            close()
-            continue
-          }
-          const from = [Math.round(start.x), Math.round(start.y)]
-          const last = run.at(-1)
-          if (last && (last[0] !== from[0] || last[1] !== from[1])) close()
-          if (!run.length) run.push(from)
-          run.push([Math.round(end.x), Math.round(end.y)])
+          const t0 = low + (high - low) * step / steps
+          const t1 = low + (high - low) * (step + 1) / steps
+          refine(t0, t1, state(t0 + inset), state(t1 - inset))
         }
       }
       close()
