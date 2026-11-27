@@ -53,7 +53,7 @@ const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
   'https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up', {
     record: '1852 · p. 44', publication: bi('1852', '1852'), acquisition: 'inspected', rights: bi('Public domain', 'Pubblico dominio'),
     limits: bi('The guide states the total height of the old campanile as 98.6 m and its width as 12.8 m, tapering by about 1 m to the belfry. It gives no levels for the belfry, attic or spire and does not say whether the total includes the angel.',
-      'La guida indica per il vecchio campanile un’altezza totale di 98,6 m e una larghezza di 12,8 m, che si rastrema di circa 1 m fino alla cella. Non indica le quote della cella, dell’attico e della cuspide né precisa se l’altezza comprenda l’angelo.'),
+      'La guida indica per il vecchio campanile un’altezza totale di 98,6 m e una larghezza di 12,8 m. Il campanile si rastrema di circa 1 m fino alla cella. La guida non indica le quote della cella, dell’attico e della cuspide né precisa se l’altezza comprenda l’angelo.'),
   })
 
 const ordinaryNotes = [
@@ -323,8 +323,8 @@ export function featureEvidence(eraId, id) {
     if (id === 'campanile-di-san-marco' && eraId === 'c1886') {
       record.note = campanile1886Note
       record.attributes.height = { grade: 'C', sourceIds: [campanile1852Height, campanile1886Photo], note: bi(
-        'Selvatico and Lazari’s 1852 guide gives the old tower’s total height as 98.6 m and its width as 12.8 m. The 1883 photograph shows the belfry, attic and spire the guide describes, so the figure is carried forward to this edition. The model’s angel reaches 99.2 m, 0.6 m above the stated total. The shaft, belfry, attic and spire levels are proportioned from the 1883 photograph.',
-        'La guida di Selvatico e Lazari del 1852 indica per la vecchia torre un’altezza totale di 98,6 m e una larghezza di 12,8 m. La fotografia del 1883 mostra la cella, l’attico e la cuspide descritti dalla guida, perciò la misura è riportata a quest’edizione. L’angelo del modello arriva a 99,2 m, 0,6 m sopra l’altezza indicata. Le quote della canna, della cella campanaria, dell’attico e della cuspide sono proporzionate sulla fotografia del 1883.') }
+        'Selvatico and Lazari’s 1852 guide gives the old tower’s total height as 98.6 m and its width as 12.8 m. The photograph in the album dated 1883 shows the belfry, attic and spire the guide describes, so the total is carried forward to this edition. The model’s angel reaches 99.2 m, 0.6 m above the stated total. The photograph supports the silhouette. The shaft, belfry, attic and spire levels remain estimates.',
+        'La guida di Selvatico e Lazari del 1852 indica per la vecchia torre un’altezza totale di 98,6 m e una larghezza di 12,8 m. La fotografia dell’album datato 1883 mostra la cella, l’attico e la cuspide descritti dalla guida, perciò l’altezza totale è riportata a quest’edizione. L’angelo del modello arriva a 99,2 m, 0,6 m sopra l’altezza indicata. La fotografia documenta il profilo. Le quote della canna, della cella campanaria, dell’attico e della cuspide restano stimate.') }
       record.attributes.roof = { grade: 'C', sourceIds: [campanile1886Photo, 'campanile-cap'], note: bi(
         'The photograph supports the spire silhouette. The lead shader is illustrative. Exact dimensions and the period covering finish remain unresolved.',
         'La fotografia documenta il profilo della cuspide. La resa grafica del piombo è indicativa. Restano da verificare le misure esatte e la finitura del manto dell’epoca.') }
