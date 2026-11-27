@@ -144,9 +144,9 @@ class Builder:
         return geometry
 
 
-def clean(geometry, minimum=MIN_PART_M2):
+def clean(geometry, minimum=MIN_PART_M2, tolerance=SIMPLIFY_M):
     parts = []
-    for polygon in polygons(make_valid(geometry).simplify(SIMPLIFY_M)):
+    for polygon in polygons(make_valid(geometry).simplify(tolerance)):
         holes = [ring for ring in polygon.interiors if Polygon(ring).area >= minimum]
         polygon = Polygon(polygon.exterior, holes)
         if polygon.area >= minimum:
@@ -165,7 +165,7 @@ def lonlat_geometry(geometry):
 
 
 def paint(base, zones, edition):
-    """Paint zones in order and return the area left in each state."""
+    """Paint zones in order and return the area left in each state. The last active zone wins."""
     state = {'built': base}
     for zone, geometry in zones:
         value = zone['states'].get(edition)
@@ -190,23 +190,28 @@ def run(path):
     for zone in document['zones']:
         geometry = builder.build(zone['construction'])
         # Only the part over the city can change an edge, so store that part.
-        zone['geometry'] = lonlat_geometry(clean(geometry.intersection(bounds), 20))
-        zones.append((zone, geometry))
+        zone['geometry'] = lonlat_geometry(clean(geometry.intersection(bounds), 20, 0))
+        # Paint with the published geometry so the edges can be repainted from the file alone.
+        zones.append((zone, to_metric(shape(zone['geometry']))))
     edges = {}
     for area in document['areas']:
         boundary = union_all([to_metric(shape(f['geometry'])) for f in areas['features']
                               if f['properties']['areaId'] == area])
         base = clean(boundary.difference(wide_water))
         edges[area] = {}
+        painted = {}
         for edition in EDITIONS:
             state = paint(base, zones, edition)
-            built = clean(union_all([state.get(name, Polygon()) for name in RESTORE]))
+            painted[edition] = union_all([state.get(name, Polygon()) for name in RESTORE])
+            built = clean(painted[edition])
             edges[area][edition] = {
                 'geometry': lonlat_geometry(built),
                 'areaM2': round(built.area),
                 'modernLandM2': round(base.area),
                 'stateAreasM2': {name: round(state[name].area) for name in sorted(state) if state[name].area >= 1},
             }
+        # Exact, before simplification: built ground of c. 1200 that c. 1346 does not keep.
+        edges[area]['c1346']['lostSinceC1200M2'] = round(painted['c1200'].difference(painted['c1346']).area)
     document['edges'] = edges
     text = json.dumps(document, ensure_ascii=False, indent=2)
     # Keep each coordinate pair on one line.
