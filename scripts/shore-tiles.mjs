@@ -104,16 +104,15 @@ export function shoreLines(water, surfaces) {
   /** @type {Map<string, number[][]>} */
   const drawn = new Map()
   const cell = (/** @type {number} */ x, /** @type {number} */ y) => `${Math.floor(x / 16)},${Math.floor(y / 16)}`
-  const repeats = (/** @type {number[]} */ from, /** @type {number[]} */ to) => {
-    const [mx, my] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]
-    for (let dx = -1; dx <= 1; dx++) {
-      for (let dy = -1; dy <= 1; dy++) {
-        for (const [ax, ay, bx, by] of drawn.get(cell(mx + dx * 16, my + dy * 16)) ?? []) {
+  // Whether a drawn kerb running the same way already passes this point.
+  const drawnAt = (/** @type {Point} */ point, /** @type {number} */ dx, /** @type {number} */ dy) => {
+    for (let i = -1; i <= 1; i++) {
+      for (let j = -1; j <= 1; j++) {
+        for (const [ax, ay, bx, by] of drawn.get(cell(point.x + i * 16, point.y + j * 16)) ?? []) {
           const length = Math.hypot(bx - ax, by - ay) || 1
-          const along = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / length ** 2
-          const across = Math.abs((mx - ax) * (by - ay) - (my - ay) * (bx - ax)) / length
-          const aligned = (to[0] - from[0]) * (bx - ax) + (to[1] - from[1]) * (by - ay) > 0
-          if (aligned && along >= 0 && along <= 1 && across <= 1.5) return true
+          const along = ((point.x - ax) * (bx - ax) + (point.y - ay) * (by - ay)) / length ** 2
+          const across = Math.abs((point.x - ax) * (by - ay) - (point.y - ay) * (bx - ax)) / length
+          if (dx * (bx - ax) + dy * (by - ay) > 0 && along >= 0 && along <= 1 && across <= 1.5) return true
         }
       }
     }
@@ -131,7 +130,7 @@ export function shoreLines(water, surfaces) {
       /** @param {number[]} from @param {number[]} to @param {number} state */
       const add = (from, to, state) => {
         const [start, end] = state < 0 ? [to, from] : [from, to]
-        if (!state || (from[0] === to[0] && from[1] === to[1]) || repeats(start, end)) {
+        if (!state || (from[0] === to[0] && from[1] === to[1])) {
           close()
           return
         }
@@ -158,11 +157,14 @@ export function shoreLines(water, surfaces) {
         const nx = (a.y - b.y) / length
         const ny = (b.x - a.x) / length
         const at = (/** @type {number} */ t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
-        // 1 with water on the right, -1 with water on the left, 0 off the shore.
+        // 1 with water on the right, -1 with water on the left, 0 off the shore
+        // or where an earlier ring already drew this bank.
         const state = (/** @type {number} */ t) => {
           const point = at(t)
           const right = isWater({ x: point.x + nx * probe, y: point.y + ny * probe })
-          return right === isWater({ x: point.x - nx * probe, y: point.y - ny * probe }) ? 0 : right ? 1 : -1
+          if (right === isWater({ x: point.x - nx * probe, y: point.y - ny * probe })) return 0
+          const side = right ? 1 : -1
+          return drawnAt(point, side * (b.x - a.x), side * (b.y - a.y)) ? 0 : side
         }
         const point = (/** @type {number} */ t) => {
           const { x, y } = at(t)

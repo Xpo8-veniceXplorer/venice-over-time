@@ -51,6 +51,21 @@ test('a bank meets the dated edge that ends it', () => {
   assert.ok(Math.min(...edge) <= 1002, String(Math.min(...edge)))
 })
 
+test('a bank drawn twice keeps the part only one ring draws', () => {
+  // A 2-unit base kerb sits at the middle of a 48-unit piece of the dated bank.
+  const lines = shoreLines([square(1975, 1000, 1977, 1010)], [{ rings: square(1000, 1000, 3000, 3000), box: [1000, 1000, 3000, 3000], water: true }])
+  const covered = new Set()
+  for (const line of lines) {
+    for (let i = 0; i + 1 < line.length; i++) {
+      const [[ax, ay], [bx, by]] = [line[i], line[i + 1]]
+      if (ay !== 1000 || by !== 1000) continue
+      for (let x = Math.min(ax, bx); x < Math.max(ax, bx); x++) covered.add(x)
+    }
+  }
+  const missing = Array.from({ length: 2000 }, (_, i) => 1000 + i).filter(x => !covered.has(x))
+  assert.ok(missing.length <= 4, String(missing))
+})
+
 test('a shore crossing the tile edge reaches the edge', () => {
   // The east bank's last piece has its midpoint outside the tile.
   const lines = shoreLines([square(-200, 1000, extent + 30, 3000)], [])
