@@ -224,7 +224,8 @@ test('the inspector reports the drawn type at grade C with its typology sources'
   for (const [locale, grade] of [['en', 'C · Inferred'], ['it', 'C · Inferito']]) {
     const card = featureCard('1846', 'ordinary-building', locale, properties)
     assert.ok(card.includes(`${label[locale]} · ${grade}`), locale)
-    assert.match(card, /<dt>(?:Appearance|Aspetto)<\/dt><dd><details><summary>C · /)
+    // The whole-wall grade stays with the ordinary-building record, as in the grade map.
+    assert.match(card, /<dt>(?:Appearance|Aspetto)<\/dt><dd><details><summary>D · /)
     assert.ok(card.includes('https://opac.sbn.it/bid/'))
   }
   // An eligible wall without a drawn strip, and every wall after teardown, report the height-based type.
@@ -235,23 +236,36 @@ test('the inspector reports the drawn type at grade C with its typology sources'
   assert.equal(typeFacadeFor('1846', properties).value, inferFacadeType(properties))
 })
 
-test('a clipped tile copy never sets the type, so loading another copy cannot change a measured type', () => {
-  // The reviewer's regression wall lies in tile 35010 and reaches into the buffer of 35009.
-  const id = 'osm-18047380-4235ff7623a260db'
-  const bounds = new LngLatBounds([12.3137, 45.4306], [12.3177, 45.4336])
-  const left = buildingTile({ x: 35009, y: 23463, z: 16 })
-  const right = buildingTile({ x: 35010, y: 23463, z: 16 })
-  const drawnType = features => {
-    const scene = new Scene()
-    const dispose = attachOrdinaryFacades(mapWith(features, bounds), scene, '1846', origin, scale, appearanceFor, typeFacades)
-    const mesh = scene.children.find(child => child.geometry.userData.typeFacades)
-    const type = mesh?.geometry.userData.typeFacades.types.get(id)
-    dispose()
-    return type
+test('only the anchor tile measures a building, so loading other tiles never changes its type', () => {
+  const cases = [
+    // Anchored in 35010, where it is whole, and cut in 35009.
+    ['1846', 'osm-18047380-4235ff7623a260db', 23463, 1, 'footprint'],
+    // Anchored in 35009, where one of its parts is cut. Another part is whole in 35010.
+    ['today', 'osm-23827960-29248c1918f3cdab', 23464, 0, 'height'],
+  ]
+  for (const [eraId, id, y, anchor, basis] of cases) {
+    const left = buildingTile({ x: 35009, y, z: 16 })
+    const right = buildingTile({ x: 35010, y, z: 16 })
+    const edition = domesticFacadeEditions.indexOf(eraId)
+    const wall = [...left, ...right].find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
+      p.base === 0 && p.first <= edition && p.last >= edition)
+    assert.ok(wall, id)
+    const { building_lon: lng, building_lat: lat } = wall.properties
+    const bounds = new LngLatBounds([lng - 0.002, lat - 0.0015], [lng + 0.002, lat + 0.0015])
+    const drawnType = features => {
+      const scene = new Scene()
+      const dispose = attachOrdinaryFacades(mapWith(features, bounds), scene, eraId, origin, scale, appearanceFor, typeFacades)
+      const mesh = scene.children.find(child => child.geometry.userData.typeFacades)
+      const type = mesh?.geometry.userData.typeFacades.types.get(id)
+      dispose()
+      return type
+    }
+    const [alone, other, both, reversed] = [[left, right][anchor], [right, left][anchor], [...left, ...right], [...right, ...left]]
+      .map(drawnType)
+    assert.equal(alone?.basis, basis, id)
+    assert.deepEqual(both, alone, id)
+    assert.deepEqual(reversed, alone, id)
+    // Without its anchor tile the building waits rather than drawing a provisional type.
+    assert.equal(other, undefined, id)
   }
-  const [clipped, complete, both] = [drawnType(left), drawnType(right), drawnType([...left, ...right])]
-  const { properties } = left.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first <= 2 && p.last >= 2)
-  assert.deepEqual(clipped, { type: inferFacadeType(properties), basis: 'height' })
-  assert.equal(complete.basis, 'footprint')
-  assert.deepEqual(both, complete)
 })

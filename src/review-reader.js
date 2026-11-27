@@ -544,7 +544,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${properties.height_source_id ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${evidenceAttributes.map((attr, index) => {
       const inferred = attr === 'appearance' && !botera && !f.ordinaryReview && !domestic?.parcelEdges
-        ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade ?? generated) : undefined
+        ? (domestic?.canalHouse?.appearance.facade ?? inferredFacade) : undefined
       const observedGrade = attr === 'height' && f.id !== balbiId && !auditedDorsoduro1846 ? properties.height_grade :
         attr === 'roof' && intro?.tileRoofGrade ? properties.roof_grade : undefined
       const attribute = attr === 'appearance' && botera ? botera : f.attributes[attr]
