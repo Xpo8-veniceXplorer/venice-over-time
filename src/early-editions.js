@@ -33,6 +33,9 @@ const sources = {
   torcello: citation('Gelichi and Moine · Northern lagoon archaeology', 'Gelichi e Moine · Archeologia della laguna settentrionale', 'https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf'),
   coast: citation('Beltrame et al. · Northern lagoon survey', 'Beltrame et al. · Indagini nella laguna settentrionale', 'https://doi.org/10.1002/arp.70004'),
   palaeogeography: citation('Fontana et al. · Lagoon palaeogeography', 'Fontana et al. · Paleogeografia lagunare', 'https://doi.org/10.1016/j.quaint.2016.12.038'),
+  fusinaAiasub: citation('Fozzati and Bressan · Fusina 1, a submerged site (AIASub, Anzio 1996)', 'Fozzati e Bressan · Fusina 1. Un sito sommerso nella laguna di Venezia (AIASub, Anzio 1996)', 'https://www.archeosub.it/aiasub/anzio.htm'),
+  fusinaPark: citation('Archeosub · Fusina in the lagoon archaeological park list', 'Archeosub · Fusina nell’elenco del parco archeologico della laguna', 'https://www.archeosub.it/articoli/laguna/lgnparco.htm'),
+  faveroEmergence: citation('Favero and Serandrei Barbero (1983) · Seventh-century emergence, p. 100', 'Favero e Serandrei Barbero (1983) · Emersione del VII secolo, p. 100', 'https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf'),
   metamauco: citation('Calaon · Archaeology of Metamauco', 'Calaon · Archeologia di Metamauco', 'https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf'),
   rivers: citation('D’Alpaos · Evolution of the Venetian lagoon', 'D’Alpaos · Evoluzione della laguna di Venezia', 'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf'),
   dorigo: citation('Dorigo · Medieval buildings and documentary evidence', 'Dorigo · Edifici medievali e fonti documentarie', 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/'),
@@ -119,6 +122,9 @@ const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
 
 const observation = (year, title, text, source) => ({ year, title, text, source: source.title.en, url: source.url })
+
+// A first observation can carry its evidence date and further readings linked after its main source.
+const annotateFirst = (entry, extra) => ({ ...entry, observations: entry.observations.map((item, index) => index ? item : { ...item, ...extra }) })
 
 // The grade covers the historical position implied by the locator.
 /** @param {[number, number]} coordinate @param {'site' | 'edge' | 'locator'} type @param {'C' | 'D'} positionGrade */
@@ -230,9 +236,9 @@ export const earlyPlaces = [
     bi('Present-day Malamocco', 'Malamocco attuale'),
     bi('The pin marks the present-day village on the Lido. Excavations there reached twelfth-century deposits. The older settlement, Metamauco, appears as Madamauci in the 840 pact. Its location remains unknown, and the pact register lists it as unlocated.',
       'Il punto indica il borgo attuale sul Lido. Gli scavi nel borgo hanno raggiunto depositi del XII secolo. L’abitato più antico, Metamauco, compare come Madamauci nel patto dell’840. La sua ubicazione resta ignota e il registro del patto lo elenca tra i luoghi non localizzati.'), sources.metamauco, 'D'),
-  place('fusina', 'Fusina', ['Medoacus', 'Brenta'], edge, [12.2567, 45.4192], 'https://it.wikipedia.org/wiki/Fusina', 'site', 840,
-    bi('An early landing at the mainland margin', 'Un primo approdo al margine di terraferma'),
-    bi('Excavated piles are reported as eighth-century evidence of local activity; continued use in 840 is unproven. The marker gives a broad locality only. The exact position, historical river mouth, landing extent and dimensions remain uncertain.', 'I pali rinvenuti sono riferiti all’VIII secolo come testimonianza di attività locale; la continuità d’uso nell’840 non è dimostrata. Il simbolo indica soltanto la località generale. La posizione esatta, la foce storica, l’estensione dell’approdo e le dimensioni restano incerte.'), sources.metamauco),
+  annotateFirst(place('fusina', 'Fusina', ['Medoacus', 'Brenta'], edge, [12.2567, 45.4192], 'https://it.wikipedia.org/wiki/Fusina', 'site', 840,
+    bi('An eighth-century timber structure at Fusina', 'Una struttura lignea dell’VIII secolo a Fusina'),
+    bi('Calaon reports that piles at the Fusina 1 site, excavated in 1997, belong to a timber structure radiocarbon-dated to the eighth century. A summary of Fozzati and Bressan’s 1996 conference paper reads the submerged remains as a production settlement intended, after the Brenta mouth was diverted there after 1400, to supply drinking water to Venice. The lagoon park list records a Roman pier base found at Fusina in 1994. Use of the structure in 840 is unproven. The marker gives a broad locality only. The exact position, the historical river mouth and the structure’s extent and dimensions remain uncertain.', 'Calaon riferisce che i pali del sito di Fusina 1, scavato nel 1997, appartengono a una struttura lignea datata al radiocarbonio all’VIII secolo. Il resoconto della relazione di Fozzati e Bressan al convegno del 1996 interpreta i resti sommersi come un insediamento produttivo destinato, dopo la deviazione della foce del Brenta in quell’area dopo il 1400, all’approvvigionamento di acqua potabile per Venezia. L’elenco del parco archeologico lagunare segnala la base di un molo di età romana individuata a Fusina nel 1994. L’uso della struttura nell’840 non è dimostrato. Il simbolo indica soltanto la località generale. Restano incerte la posizione esatta, la foce storica, l’estensione e le dimensioni della struttura.'), sources.metamauco), { dateLabel: bi('Eighth century', 'VIII secolo'), citations: [sources.fusinaAiasub, sources.fusinaPark] }),
   place('cittanova', 'Cittanova', ['Eraclea', 'Heracliana'], north, [12.6586, 45.6383], 'https://it.wikipedia.org/wiki/Cittanova_(Eraclea)', 'edge', 700,
     bi('Early settlement at the northeastern edge', 'Insediamento antico al margine nord-orientale'),
     bi('This edge label uses the modern village as a reference. Excavations distinguish former fields from the island-like patterns in aerial photographs. The point gives no position for a medieval centre or government building.', 'Questa etichetta marginale usa il borgo attuale come riferimento. Gli scavi distinguono i campi antichi dalle forme simili a isole nelle fotografie aeree. Il punto non localizza un centro medievale o un edificio di governo.'), sources.northSites),
@@ -287,15 +293,25 @@ const north840ReleaseNote = bi(
   'La matrice stratigrafica dell’Area 5000 colloca la spoliazione e l’abbandono dell’abitazione lignea tra la fine dell’VIII e l’inizio del IX secolo. La scheda di Torcello descrive il battuto e il focolare rinvenuti come testimonianze dell’abitazione precedente.',
 )
 
-const edge421Gap = bi(
-  'The coast, inlets and western flats are schematic. The water scenarios show how the modelled terrain changes class. The position of older Metamauco remains unresolved. The Fusina piles and the Sant’Ilario chapel belong to later centuries.',
-  'La costa, le bocche lagunari e le piane di marea occidentali sono schematiche. Gli scenari del livello del mare mostrano come cambia la classificazione del terreno ricostruito. L’ubicazione dell’antica Metamauco resta incerta. I pali di Fusina e la cappella di Sant’Ilario appartengono a secoli successivi.',
-)
-
-const edge540Limit = bi(
-  'Twenty-three schematic terrain polygons represent the coast, marshes, tidal flats and lagoon inlets. The water scenarios show how the terrain classification can change. Local archaeological evidence has yet to identify any dwellings here from around 540 or establish how they were built and finished.',
-  'Ventitré poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Gli scenari del livello del mare mostrano come può cambiare la classificazione del terreno. I riscontri archeologici locali non permettono di individuare eventuali abitazioni risalenti al 540 circa né di stabilire come fossero costruite e rifinite.',
-)
+// Sensitive cells change class between the low and high water scenarios.
+const edgeLimits = {
+  '421': bi(
+    'The coast, inlets and western flats are schematic. Nine of the 21 terrain cells, covering about 103.3 km², change class between the low and high modelled mean sea levels. The position of older Metamauco, named in the 840 pact, remains unresolved. The Fusina piles date to the eighth century. The Sant’Ilario chapel is first recorded in 819, and its earlier history is unresolved.',
+    'La costa, le bocche lagunari e le piane di marea occidentali sono schematiche. Nove delle 21 unità di terreno, per circa 103,3 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. L’ubicazione dell’antica Metamauco, nominata nel patto dell’840, resta incerta. I pali di Fusina risalgono all’VIII secolo. La cappella di Sant’Ilario è attestata per la prima volta nell’819 e la sua storia precedente resta incerta.',
+  ),
+  c540: bi(
+    'Twenty-three schematic terrain polygons represent the coast, marshes, tidal flats and lagoon inlets. Ten of them, covering about 102.0 km², change class between the low and high modelled mean sea levels. Local archaeological evidence has yet to identify any dwellings here from around 540 or establish how they were built and finished. River mouths, inlet positions and the location of older Metamauco remain unresolved.',
+    'Ventitré poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Dieci di essi, per circa 102,0 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. I riscontri archeologici locali non permettono di individuare eventuali abitazioni risalenti al 540 circa né di stabilire come fossero costruite e rifinite. Restano incerte le foci fluviali, la posizione delle bocche lagunari e l’ubicazione dell’antica Metamauco.',
+  ),
+  c700: bi(
+    'Twenty-three schematic terrain polygons represent the coast, marshes, tidal flats and lagoon inlets. Ten of them, covering about 102.0 km², change class between the low and high modelled mean sea levels. Favero and Serandrei Barbero propose a brief, rapid fall in sea level that exposed lagoon floors in the seventh century; the low water scenario shows how the terrain responds to a lower level. No dated settlement, structure or route is shown here for c. 700. River mouths, inlet positions and the location of older Metamauco remain unresolved.',
+    'Ventitré poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Dieci di essi, per circa 102,0 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. Favero e Serandrei Barbero ipotizzano un breve e rapido abbassamento del livello del mare che nel VII secolo fece emergere i fondali lagunari; lo scenario basso mostra come il terreno risponde a un livello inferiore. Per il 700 circa qui non sono raffigurati insediamenti, strutture o percorsi datati. Restano incerte le foci fluviali, la posizione delle bocche lagunari e l’ubicazione dell’antica Metamauco.',
+  ),
+  c840: bi(
+    'Twenty-two schematic terrain polygons represent the coast, marshes, tidal flats and lagoon inlets. Nine of them, covering about 101.9 km², change class between the low and high modelled mean sea levels. Pins mark present-day Malamocco and the Fusina excavation locality. An edge label points to the area of the later Sant’Ilario abbey, west of the modelled terrain. None of them gives a surveyed position. Older Metamauco, named in the 840 pact, remains unlocated. River mouths and inlet positions remain unresolved.',
+    'Ventidue poligoni schematici rappresentano la costa, le aree paludose, le piane di marea e le bocche lagunari. Nove di essi, per circa 101,9 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello. Due segnaposto indicano Malamocco attuale e la località degli scavi di Fusina. Un’etichetta marginale indica la zona della successiva abbazia di Sant’Ilario, a ovest del terreno modellato. Nessuno di essi fornisce una posizione rilevata. L’antica Metamauco, nominata nel patto dell’840, resta da localizzare. Restano incerte le foci fluviali e la posizione delle bocche lagunari.',
+  ),
+}
 
 const santaCroce1346Gaps = [
   bi('San Giacomo dall’Orio, San Stae and San Zan Degolà have selectable site markers. Their medieval building phases and forms remain uncertain. The Megio marker indicates the locality of inferred salt storage. The medieval canal mouth and bank remain unresolved.',
@@ -322,13 +338,14 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
     gaps: eraId === '421' && areaId === 'rivoalto' ? [...rivoalto421Gaps, accuracy]
-      : eraId === 'c540' && areaId === edge ? [edge540Limit, areaGaps[edge]]
+      : areaId === edge && edgeLimits[eraId] ? [edgeLimits[eraId], accuracy]
       : eraId === 'c1346' && areaId === 'santa-croce' ? [...santaCroce1346Gaps, accuracy]
-      : [eraId === '421' && areaId === edge ? edge421Gap
-        : eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit
+      : [eraId === 'c540' && areaId === 'rivoalto' ? rivoalto540Limit
         : (areaId === north && northPhaseGaps[eraId]) || areaGaps[areaId], accuracy],
     citations: [...new Set([...(areaEvidence[areaId] ?? [sources.dorigo]), ...citations,
-      ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : [])])],
+      ...(eraId === 'c540' && areaId === 'rivoalto' ? [forti540Citation] : []),
+      ...(eraId === 'c700' && areaId === edge ? [sources.faveroEmergence] : []),
+      ...(eraId === 'c840' && areaId === edge ? [sources.fusinaAiasub, sources.fusinaPark] : [])])],
     ...(eraId === '421' && areaId === north ? { releaseNotes: north421ReleaseNotes } : {}),
     ...(eraId === 'c840' && areaId === north ? { releaseNotes: [north840ReleaseNote] } : {}),
     ...(eraId === 'c1200' && areaId === 'cannaregio' ? { releaseNotes: cannaregio1200Notes } : {}),

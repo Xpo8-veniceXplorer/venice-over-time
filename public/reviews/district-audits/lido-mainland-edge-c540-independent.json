@@ -1,0 +1,86 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c540",
+  "key": "lido-mainland-edge/c540",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review (GPT Sol)",
+  "date": "2026-11-27",
+  "reviewedRevision": "bd6396288eb3853be4c1150986b6ec1d64459d4e",
+  "note": {
+    "en": "The c. 540 view shows a schematic mainland margin whose water range still needs to be derived from measured index points.",
+    "it": "La veduta del 540 circa mostra un margine di terraferma schematico, per il quale l’intervallo dei livelli dell’acqua resta da ricavare da punti indice misurati."
+  },
+  "scope": "Independent area–edition review from the fixed cameras with the reader and the research, artist, editor and archaeology records. The reviewer did not produce the batch.",
+  "reasons": "The views show the schematic mainland margin and inlets, and the reader accurately describes the limits of the local dwelling evidence. Before acceptance, derive the water surfaces currently set to −2.0, −1.7 and −1.1 m and update the published shoreline sensitivity.",
+  "lagoonWide": "All four editions need a lagoon-wide derivation of the low, working and high surfaces from measured index points on ZMPS, with documented indicative ranges and uncertainty. Recompute the area that changes class and update the reader and audits against those surfaces.",
+  "requiredBeforeAcceptance": [
+    {
+      "item": "Derive the −2.0, −1.7 and −1.1 m water surfaces from measured index points on ZMPS and update the published shoreline sensitivity.",
+      "addressedAfterReview": false,
+      "reReviewed": false
+    }
+  ],
+  "checked": {
+    "cameras": [
+      "overview",
+      "boundary"
+    ],
+    "cameraSource": "scripts/review-cameras.mjs lagoonCameras['lido-mainland-edge'] with area=lido-mainland-edge",
+    "viewport": "1280 × 800, Chrome through Playwright",
+    "languages": [
+      "en",
+      "it"
+    ],
+    "waterLevels": [
+      "low",
+      "working",
+      "high"
+    ],
+    "alsoChecked": [
+      "date switching",
+      "adjacent Rivoalto and northern lagoon boundary links"
+    ],
+    "terrainRecordsCompared": 89,
+    "sourcesOpened": [
+      "https://zenodo.org/records/14350090",
+      "https://nhess.copernicus.org/articles/21/2643/2021/",
+      "https://caiscuola.cai.it/wp-content/uploads/2022/08/favero.pdf",
+      "https://journals.openedition.org/geomorphologie/9815",
+      "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Adriatic/Adriatic-Fontana2017.pdf",
+      "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "https://www.archeosub.it/aiasub/anzio.htm",
+      "https://www.archeosub.it/articoli/laguna/lgnparco.htm",
+      "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "https://fontesistrie.eu/840_PL"
+    ],
+    "unavailable": [
+      "Ammerman et al. 1999 full text",
+      "McClennen and Housley 2006 full text",
+      "Fusina 1 excavation report and laboratory table"
+    ]
+  },
+  "reviewRounds": [
+    {
+      "round": 1,
+      "head": "2be971e909be6af356a595c996ed21a6540015ba",
+      "verdict": "CHANGES",
+      "row": "corrections-required"
+    },
+    {
+      "round": 2,
+      "head": "59a720ee52626326b98bc556db233dd8ee76af5b",
+      "verdict": "CHANGES",
+      "row": "corrections-required"
+    },
+    {
+      "round": 3,
+      "head": "bd6396288eb3853be4c1150986b6ec1d64459d4e",
+      "verdict": "CHANGES",
+      "row": "corrections-required"
+    }
+  ],
+  "addressedAfterReview": "Round-3 findings 1–5 were fixed in PR #222 after head bd639628 (commit “Address review: link the other Fusina readings in the static index” and the regenerated stage records). They have not been re-reviewed. The water-surface derivation remains open.",
+  "record": "/reviews/district-audits/lido-mainland-edge-c540-independent.json"
+}
