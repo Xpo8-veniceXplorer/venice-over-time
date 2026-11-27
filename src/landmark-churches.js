@@ -198,6 +198,11 @@ function alongX(g, points, x, length, tone) {
   g.profile(points, -x, length, tone, tone, Math.PI / 2)
 }
 
+// Centroid of the mapped bell tower, OSM way 1041600655, in the San Stae
+// frame. The EPFL 1808 tower polygon lies 2.2 m away, so every edition keeps
+// the tower here.
+export const sanStaeBellTowerSite = [-7.3, -16.2]
+
 // The 1500 woodcut, as read by Veneziamuseo, shows the old church with its
 // façade on the salizada, its apse on the Rio de San Stae and its left flank
 // to the Grand Canal. Local -X faces the salizada. The crenellated tower
@@ -223,7 +228,8 @@ function medievalSanStae(g) {
   }
   alongX(g, door, west - 0.1, 0.24, 'ink')
 
-  const [x, y, size, height] = [-7.3, -16.2, 6.9, 21]
+  const [x, y] = sanStaeBellTowerSite
+  const [size, height] = [6.9, 21]
   g.box(x, y, 0, size, size, height, 'brick')
   // The merlons are the depicted feature. One notched parapet per face keeps
   // them at both detail levels.
@@ -257,8 +263,10 @@ export function sanStae(earlier, overview = false, portal = false) {
   g.box(0, 1.5, 0, 23, 34.5, 14.7, 'brick')
   g.box(0, 1.5, 0, 15.6, 34.65, 18.4, 'brick')
   g.gable(0, 1.5, 18.4, 16.5, 34.85, 4.75)
-  g.box(0, -17, 0, 15.1, 8.3, 12.15, 'brick')
-  g.gable(0, -17, 12.15, 15.7, 8.8, 3.8)
+  // OSM and the 1808 register both map the chancel about 10 m wide, with the
+  // bell tower against its west wall.
+  g.box(0, -17, 0, 9.7, 8.3, 12.15, 'brick')
+  g.gable(0, -17, 12.15, 10.3, 8.8, 2.5)
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       g.box(side * 11.55, -10 + i * 7.6, 1.5, 0.6, 0.7, 12.86, 'trim')
@@ -286,11 +294,12 @@ export function sanStae(earlier, overview = false, portal = false) {
   pediment(g, 19.9, 16.92, 21.32, 4.4, 1.93)
   for (const x of [-10, 0, 10]) finial(g, x, 19.9, x === 0 ? 21.42 : 17.04, 1.2)
 
-  g.box(-10.15, 13.2, 0, 4.7, 4.6, 24.2, 'brick')
-  g.box(-10.15, 13.2, 24.2, 5.03, 4.93, 0.75)
-  g.box(-10.15, 13.2, 24.95, 4.72, 4.65, 3.95, 'stone')
-  g.archedPanel(-10.15, 15.57, 25.45, 1.6, 2.85)
-  g.round(-10.15, 13.2, 28.9, 3.65, 0.18, 4.22, 'lead', 4, Math.PI / 4)
-  cross(g, -10.15, 13.2, 33.12, 1.25)
+  const [towerX, towerY] = sanStaeBellTowerSite
+  g.box(towerX, towerY, 0, 4.7, 4.6, 24.2, 'brick')
+  g.box(towerX, towerY, 24.2, 5.03, 4.93, 0.75)
+  g.box(towerX, towerY, 24.95, 4.72, 4.65, 3.95, 'stone')
+  g.archedPanel(towerX, towerY + 2.37, 25.45, 1.6, 2.85)
+  g.round(towerX, towerY, 28.9, 3.65, 0.18, 4.22, 'lead', 4, Math.PI / 4)
+  cross(g, towerX, towerY, 33.12, 1.25)
   return g.finish('San Stae with Rossi’s façade')
 }

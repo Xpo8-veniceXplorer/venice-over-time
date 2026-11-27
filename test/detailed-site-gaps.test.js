@@ -63,6 +63,49 @@ test('the 1500 San Stae runs parallel to the canal with a crenellated tower and 
   }
 })
 
+test('from c. 1729 the San Stae campanile stands on its surveyed site behind the church', () => {
+  // OSM way 1041600655 (version 1) and the EPFL 1808 tower, way/21524 in parcel SM.
+  const mapped = [[12.3303847, 45.4412257], [12.3304347, 45.4412796], [12.3305088, 45.4412457], [12.3304726, 45.4412069], [12.3304586, 45.4411918]]
+  const register1808 = [[12.3304561, 45.4412334], [12.3304823, 45.4412586], [12.3304211, 45.4412887], [12.3303704, 45.4412399], [12.3304306, 45.4412085]]
+  const north = 2 * Math.PI * 6371008.8 / 360
+  const east = north * Math.cos(45.44132 * Math.PI / 180)
+  const metres = ([lon, lat], [lon0, lat0]) => [(lon - lon0) * east, (lat - lat0) * north]
+  const centroid = (ring, origin) => {
+    const points = ring.map(point => metres(point, origin))
+    let [area, x, y] = [0, 0, 0]
+    points.forEach(([x1, y1], index) => {
+      const [x2, y2] = points[(index + 1) % points.length]
+      const cross = x1 * y2 - x2 * y1
+      area += cross / 2
+      x += (x1 + x2) * cross
+      y += (y1 + y2) * cross
+    })
+    return [x / (6 * area), y / (6 * area)]
+  }
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']) {
+    const { coordinate, bearing, build } = landmarkDefinitions(era).find(({ id }) => id === 'san-stae')
+    const church = build(false)
+    // Only the belfry, spire and cross rise above the nave ridge.
+    const top = new Box3()
+    for (const mesh of church.children) {
+      const position = mesh.geometry.attributes.position
+      for (let index = 0; index < position.count; index++) {
+        if (position.getZ(index) > 24.5) top.expandByPoint(new Vector3().fromBufferAttribute(position, index))
+      }
+    }
+    const [x, y] = [(top.min.x + top.max.x) / 2, (top.min.y + top.max.y) / 2]
+    const angle = bearing * Math.PI / 180
+    const tower = [x * Math.cos(angle) + y * Math.sin(angle), y * Math.cos(angle) - x * Math.sin(angle)]
+    const distance = (ring) => Math.hypot(...centroid(ring, coordinate).map((value, index) => value - tower[index]))
+    assert.ok(distance(mapped) < 1, `${era} ${distance(mapped)}`)
+    assert.ok(distance(register1808) < 3, `${era} ${distance(register1808)}`)
+    // No second tower is left beside the façade, and the chancel clears the tower's east face.
+    assert.ok(hit(church, [-10.15, 13.2, 40], [0, 0, -1]).point.z < 15, era)
+    const towerEast = hit(church, [40, y, 22], [-1, 0, 0]).point.x
+    assert.ok(hit(church, [-40, y - 3.8, 6], [1, 0, 0]).point.x > towerEast, era)
+  }
+})
+
 test('measured principal dimensions are graded A only for a measurement of the edition date', () => {
   const height = (era, id) => featureEvidence(era, id).attributes.height
   const footprint = (era, id) => featureEvidence(era, id).attributes.footprint
