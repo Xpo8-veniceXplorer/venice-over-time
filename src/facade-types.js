@@ -5,8 +5,9 @@ import { bovolo } from './bovolo.js'
 import { bragora1913 } from './bragora-1913-frontage.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
-import { featureEvidence } from './city-evidence.js'
+import { botera1500Appearance, featureEvidence } from './city-evidence.js'
 import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, formentiSouthWallId } from './domestic-facades.js'
+import { fraternaFrontage } from './fraterna-1913-frontage.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
@@ -17,6 +18,7 @@ import { paradisoHouse } from './paradiso-house.js'
 import { appearanceFieldsFor } from './period-materials.js'
 import { pieta1913Frontage } from './pieta-1913-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
+import { ramoQuintoTodayFrontage } from './ramo-quinto-today-frontage.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'
 import { rialtoTodayFrontage } from './rialto-today-frontage.js'
@@ -24,6 +26,8 @@ import { sanLucaFrontage } from './san-luca-frontage.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { santaCroceFrontage } from './santa-croce-c1729-frontage.js'
+import { campo1501Frontage } from './santa-croce-campo-frontage.js'
+import { santaGiustina } from './santa-giustina-c1886-evidence.js'
 import { santaSofiaFrontageHolds } from './santa-sofia-frontage-evidence.js'
 
 /** @typedef {'casa' | 'casa-a-schiera' | 'palazzetto' | 'palazzo' | 'institutional' | 'industrial'} FacadeType */
@@ -45,11 +49,13 @@ const rules = /** @type {Record<string, Record<FacadeType, FacadeRule>>} */ (/**
 const ordinarySources = ['atlas-modern-massing', 'arpav-ctrn-edifici']
 
 // Frontages modeled or held from dated depictions keep their individual treatment.
-// The last four walls have reader sections defined in src/review-reader.js.
+// The walls given by ID have reader sections defined in src/review-reader.js.
 const bespokeFrontages = new Set([
   ...[bragora1913, barbarigoFrontage, benvenuti1913, bovolo, castello5136Frontage, gradenigo1997, giustinianRecanatiGate,
     mendicantiFrontage, grana1913Frontage, pontePiccoloFrontage, paradisoHouse, mosto1913, pieta1913Frontage,
-    rialtoTodayFrontage, dolfin1913, santElenaFrontage, santaCroceFrontage].map(({ edition, wallId }) => edition + '/' + wallId),
+    rialtoTodayFrontage, dolfin1913, santElenaFrontage, santaCroceFrontage, fraternaFrontage, ramoQuintoTodayFrontage,
+    campo1501Frontage, santaGiustina].map(({ edition, wallId }) => edition + '/' + wallId),
+  '1500/' + botera1500Appearance.wallId,
   ...Object.keys(sanLucaFrontage.editions).map(edition => edition + '/' + sanLucaFrontage.wallId),
   ...['1997', 'today'].flatMap(edition => [edition + '/' + ghettoNuovoFrontage.wallId, edition + '/' + formentiSouthWallId]),
   'c1863/' + cannaregioHouse.id, 'c1863/' + calleOrbiWallId,
@@ -59,6 +65,9 @@ const bespokeFrontages = new Set([
   '1913/osm-19269730-e441812e00ec301d', // Querini
   '1997/osm-20804300-53dc9ee65759e2ef', // Ramo Quinto
   '1997/osm-18047380-aa91d5a16d30a405', // Chiovere
+  '1846/osm-20223010-e6d950de06605680', // Casa Zane
+  'c1863/osm-20901570-76246bef9cc7a54f', // Ponte Renier
+  'c1886/osm-20223010-ad2bb690f152cc28', // Papadopoli
 ])
 
 /** @param {string} eraId @param {string} type @returns {FacadeRule | undefined} */

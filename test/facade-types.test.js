@@ -9,7 +9,10 @@ import data from '../data/facade-types.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
 import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, inferFacadeType, trimWidth,
   typeFacadeEligible, typeFacadeFor } from '../src/facade-types.js'
+import { fraternaFrontage } from '../src/fraterna-1913-frontage.js'
 import { mendicantiFrontage } from '../src/mendicanti-1913-frontage.js'
+import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
+import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
 import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
@@ -157,10 +160,12 @@ test('listed, audited and bespoke walls keep their own treatment', () => {
   }
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
   assert.equal(typeFacadeEligible('c1346', plain.properties), false)
-  const { edition, wallId } = mendicantiFrontage
-  const index = domesticFacadeEditions.indexOf(edition)
-  assert.equal(typeFacadeEligible(edition, { ...plain.properties, building_id: wallId, first: index, last: index }), false)
-  assert.equal(typeFacadeFor(edition, { ...plain.properties, building_id: wallId, first: index, last: index }), undefined)
+  for (const { edition, wallId } of [mendicantiFrontage, fraternaFrontage, ramoQuintoTodayFrontage, campo1501Frontage]) {
+    const index = domesticFacadeEditions.indexOf(edition)
+    const bespoke = { ...plain.properties, building_id: wallId, first: index, last: index }
+    assert.equal(typeFacadeEligible(edition, bespoke), false, wallId)
+    assert.equal(typeFacadeFor(edition, bespoke), undefined, wallId)
+  }
 
   const { x, y } = MercatorCoordinate.fromLngLat([12.336, 45.4375])
   const tile = { x: Math.floor(x * 2 ** 16), y: Math.floor(y * 2 ** 16), z: 16 }
