@@ -186,6 +186,7 @@ test('c. 700 reclamations stay reclaimed in c. 840 unless a source records their
   assert.equal(reclamations.length, 4)
   const sites = earlySiteFeatures('c840').features
   const terrain = earlyLandscape('c840', 'working').features
+  const carriedIds = []
   for (const { geometry, properties: { id, abandonmentSourceIds = [] } } of reclamations) {
     if (abandonmentSourceIds.length) {
       assert.ok(abandonmentSourceIds.every(key => rivoalto.sources[key]?.url), id)
@@ -197,6 +198,7 @@ test('c. 700 reclamations stay reclaimed in c. 840 unless a source records their
     assert.ok(site || ground?.properties.classification === 'land', id)
     const carried = id.replace('-reclamation', '-reclaimed-ground')
     assert.deepEqual(sites.find(feature => feature.properties.id === carried)?.geometry, geometry, carried)
+    carriedIds.push(carried)
   }
   const fill = (id, water) => {
     const style = earlyStyle('c840', { water })
@@ -204,8 +206,7 @@ test('c. 700 reclamations stay reclaimed in c. 840 unless a source records their
     const paint = style.layers.find(layer => layer.id === 'early-site').paint['fill-color']
     return createExpression(paint).value.evaluate({ zoom: 17 }, { type: 3, properties })
   }
-  for (const site of ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo']) {
-    const id = site + '-reclaimed-ground'
+  for (const id of carriedIds) {
     for (const era of earlyEditionIds) assert.equal(Boolean(earlySiteRecord(id, era)), era === 'c840', id + ' ' + era)
     assert.equal(fill(id, 'low'), fill(id, 'working'), id)
     assert.notEqual(fill(id, 'high'), fill(id, 'working'), id)
@@ -221,7 +222,7 @@ test('c. 700 reclamations stay reclaimed in c. 840 unless a source records their
   }
   for (const locale of ['en', 'it']) {
     const c840 = earlyEditions(locale).find(era => era.id === 'c840')
-    assert.match(earlyEditionNotes(c840, locale), locale === 'en' ? /reclaimed .* still shown as land/ : /bonificato .* terraferma/)
+    assert.match(earlyEditionNotes(c840, locale), locale === 'en' ? /reclaimed .* still shown as land/ : /bonificato .* terreno emerso/)
   }
 })
 
