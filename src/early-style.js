@@ -19,7 +19,13 @@ const landColor = '#b8b48f'
 const marshColor = '#889b75'
 const mudflatColor = '#b39e84'
 
-const bankedWaterways = ['medieval-grand-canal', 'medieval-giudecca-channel']
+const bankedWaterways = ['medieval-grand-canal']
+// Keep the dated site records in the evidence inventory. The terrain draws
+// these surfaces so the water scenario can change their appearance.
+const giudeccaTerrainOverlays = [
+  'medieval-giudecca-channel', 'medieval-spinale-settled-core', 'medieval-giudecca-back-marsh',
+  'medieval-giudecca-west-convent-ground', 'medieval-giudecca-back-fill',
+]
 
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
@@ -99,7 +105,7 @@ export function earlyStyle(eraId, {
       {
         id: 'early-landscape-ink', type: 'line', source: 'early-landscape',
         filter: banks ? ['all', definiteLandscape, ['!', ['in', ['get', 'zone'],
-          ['literal', ['medieval-grand-canal', 'san-marco-basin']]]]] : definiteLandscape,
+          ['literal', ['medieval-grand-canal', 'san-marco-basin', 'giudecca-channel']]]]] : definiteLandscape,
         paint: landscapeEdge,
       },
       ...(banks ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
@@ -183,7 +189,8 @@ export function earlyStyle(eraId, {
     : grade ? gradeColor(gradeProperty) : naturalSiteColor
   style.layers.push({
     id: 'early-site', type: 'fill', source: 'early-sites',
-    filter: ['==', ['geometry-type'], 'Polygon'],
+    filter: ['all', ['==', ['geometry-type'], 'Polygon'],
+      ['!', ['in', ['get', 'id'], ['literal', giudeccaTerrainOverlays]]]],
     layout: {
       // Dated waterways cut local ground. Site evidence and structures sit above both.
       'fill-sort-key': ['case', hasVolume, 3, ['boolean', ['get', 'surfaceDetail'], false], 2.5,

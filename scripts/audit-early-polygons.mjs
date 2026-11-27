@@ -1,13 +1,14 @@
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { evidenceAttributes } from '../src/city-evidence.js'
+import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyLandscape, earlyLandscapeBounds, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { churchReadings, defaultChurchReading, waterLevels } from '../src/state.js'
 import { earlyEvidence, earlyInventory } from './early-coverage.mjs'
 
 const auditPath = 'reviews/early-polygon-audit.json'
-const editions = ['421', 'c540', 'c700', 'c840']
+const siteEditions = ['421', 'c540', 'c700', 'c840']
 const [west, south, east, north] = earlyLandscapeBounds
 const metresPerDegree = Math.PI * 6371008.8 / 180
 const areaScale = metresPerDegree ** 2 * Math.cos((south + north) * Math.PI / 360)
@@ -72,7 +73,7 @@ function checkRecord(feature, era, rowSet, sources, { reading = defaultChurchRea
   if (!label?.en || !label.it || (!landscape && (!note?.en || !note.it))) errors.push('missing-translation')
   const invalidGrade = evidenceAttributes.some(attribute =>
     !(attribute === 'roof' && grades.roof === 'N') && !/^[ACD]$/.test(grades[attribute]))
-  if (invalidGrade) errors.push('invalid-pre-900-grade')
+  if (invalidGrade) errors.push(landscape ? 'invalid-terrain-grade' : 'invalid-pre-900-grade')
   const polygons = checkParts(feature.geometry)
   if (!polygons.length) errors.push('missing-polygon')
   const placeholderAttributes = evidenceAttributes.filter(attribute => grades[attribute] === 'D')
@@ -179,9 +180,10 @@ function checkAbsences(era, rows, sites, working) {
 export function auditEarlyPolygons() {
   const inventory = earlyInventory()
   const allSourceIds = new Set()
-  const results = editions.map(eraId => {
+  const results = earlyEditionIds.map(eraId => {
     const rows = inventory.rows.filter(row => row.eraId === eraId)
-    const sites = siteRecords(eraId, rows, inventory.sources)
+    const siteAudit = siteEditions.includes(eraId)
+    const sites = siteAudit ? siteRecords(eraId, rows, inventory.sources) : []
     const { records: terrain, working, byScenario } = terrainRecords(eraId, rows, inventory.sources)
     const records = [...sites, ...terrain]
     records.flatMap(record => record.sourceIds).forEach(id => allSourceIds.add(id))
@@ -193,7 +195,7 @@ export function auditEarlyPolygons() {
       .reduce((sum, record) => sum + record.polygons.reduce((m2, part) => m2 + part.areaM2, 0), 0)
     const areaError = terrainArea - extentAreaM2
     const sensitivityError = sensitivityArea - water.uncertaintyAreaM2
-    const absence = checkAbsences(eraId, rows, sites, working)
+    const absence = siteAudit ? checkAbsences(eraId, rows, sites, working) : { unbuiltAreas: [], checks: [] }
     const errors = []
     if (!(water.low < water.working && water.working < water.high)) errors.push('water-scenario-order')
     if (Math.abs(areaError) >= 1) errors.push('terrain-area-total')
@@ -206,7 +208,7 @@ export function auditEarlyPolygons() {
     const placeholderSites = sites.filter(record => record.placeholderAttributes.length)
     const geometryErrors = records.filter(record => record.errors.length || record.polygons.some(part => part.errors.length)).length
     return {
-      eraId, errors, water: { ...water, sourceIds: waterSourceIds },
+      eraId, siteAudit, errors, water: { ...water, sourceIds: waterSourceIds },
       review: Object.fromEntries(rows.map(row => [row.areaId, row.review])),
       totals: {
         sites: sites.length,

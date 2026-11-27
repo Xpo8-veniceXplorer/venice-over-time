@@ -9,7 +9,7 @@ from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
-from landforms import BOUNDS, CASTELLO_EAST_SECTOR, CHANNELS, LAND_FORMS, LEVELS
+from landforms import BOUNDS, CASTELLO_EAST_SECTOR, CHANNELS, LAND_FORMS, LEVELS, MEDIEVAL_PACKET
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
 EARTH_RADIUS_M = 6371008.8
@@ -118,23 +118,15 @@ def edition(era, index, levels):
     }
 
 
-def waterway_banks(terrain, giudecca, cannaregio=None):
-    zones = {
-        zone: unary_union([shape(feature["geometry"]) for feature in terrain if feature["zone"] == zone])
-        for zone in ("san-marco-basin", "medieval-grand-canal")
-    }
-    basin = zones["san-marco-basin"]
-    # Draw a single shoreline around the joined waters. The Giudecca overlay
-    # has its own banks, which end where that channel enters the basin.
-    joined = basin.union(zones["medieval-grand-canal"])
-    banks = {
-        "channel": joined.boundary,
-        "water": line_merge(giudecca.boundary.difference(basin)),
-    }
+def waterway_banks(terrain, cannaregio=None):
+    # Draw a single shoreline around the basin and both connected channels.
+    joined = unary_union([shape(feature["geometry"]) for feature in terrain
+                         if feature["zone"] in ("san-marco-basin", "medieval-grand-canal", "giudecca-channel")])
+    banks = {"channel": joined.boundary}
     if cannaregio is not None:
         # Keep only the exposed banks at the c. 1200 Cannaregio junction.
         banks["channel"] = line_merge(banks["channel"].difference(cannaregio))
-        banks["water"] = unary_union([banks["water"], cannaregio.boundary.difference(joined)])
+        banks["water"] = cannaregio.boundary.difference(joined)
     return {
         "type": "FeatureCollection",
         "features": [
@@ -150,12 +142,9 @@ if __name__ == "__main__":
         for index, (era, levels) in enumerate(LEVELS.items())
     }
     OUTPUT.write_text(json.dumps({"bounds": BOUNDS, "editions": result}, separators=(",", ":")) + "\n")
-    medieval = json.loads((OUTPUT.parent.parent / "early-medieval.json").read_text())
-    giudecca = next(shape(feature["geometry"]) for feature in medieval["features"]
-                   if feature["properties"]["id"] == "medieval-giudecca-channel")
-    cannaregio = shape(medieval["c1200SiteGeometry"]["medieval-cannaregio-channel"])
+    cannaregio = shape(MEDIEVAL_PACKET["c1200SiteGeometry"]["medieval-cannaregio-channel"])
     banks = {
-        "c1200": waterway_banks(result["c1200"]["features"], giudecca, cannaregio),
-        "c1346": waterway_banks(result["c1346"]["features"], giudecca),
+        "c1200": waterway_banks(result["c1200"]["features"], cannaregio),
+        "c1346": waterway_banks(result["c1346"]["features"]),
     }
     OUTPUT.with_name("waterway-banks.json").write_text(json.dumps(banks, separators=(",", ":")) + "\n")

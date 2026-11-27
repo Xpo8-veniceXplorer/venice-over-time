@@ -1,6 +1,6 @@
-# Engineering audit of the editions before 900
+# Engineering audit of early polygons
 
-Run the audit from the repository root. It reads the same site, landscape, sources and area ownership used by the atlas. Standard output is a deterministic JSON report. The command exits with status 1 for a recorded engineering failure. The versioned build serves the same report at `/reviews/early-polygon-audit.json` within each release. The 30-row early coverage inventory remains a separate document. [Audit command](../../scripts/audit-early-polygons.mjs) · [Coverage generator](../../scripts/early-coverage.mjs)
+Run the audit from the repository root. It reads the same site, landscape, sources and area ownership used by the atlas. The report covers terrain in all six early editions and site polygons from 421 through c. 840 (`siteAudit: true`). Standard output is a deterministic JSON report. The command exits with status 1 for a recorded engineering failure. The versioned build serves the same report at `/reviews/early-polygon-audit.json` within each release. The 30-row early coverage inventory remains a separate document. [Audit command](../../scripts/audit-early-polygons.mjs) · [Coverage generator](../../scripts/early-coverage.mjs)
 
 ```sh
 node scripts/audit-early-polygons.mjs > early-polygon-audit.json
@@ -14,8 +14,10 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | c. 540 | 15 / 17 | 0 | 14 | 60 | 15 / 18 / 16 / 11 | 39 / 145.02 km² |
 | c. 700 | 10 / 10 | 0 | 10 | 59 | 15 / 14 / 13 / 17 | 38 / 145.02 km² |
 | c. 840 | 17 / 19 | 5 | 17 | 61 | 17 / 17 / 6 / 21 | 34 / 143.90 km² |
+| c. 1200 | — | — | — | 64 | 16 / 7 / 6 / 35 | 27 / 135.32 km² |
+| c. 1346 | — | — | — | 68 | 16 / 9 / 5 / 38 | 29 / 134.40 km² |
 
-All four editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². An independent Shapely 2.2 check found all four terrain unions equal to the scene rectangle with no positive-area overlap and validated the site and terrain polygon topology. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)
+All six editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². The Shapely 2.2 waterfront tests check that each terrain union equals the scene rectangle with no positive-area overlap. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)
 
 The report enumerates every site and terrain record and each polygon part within it, including extent, area, ring and vertex counts. It checks the support IDs against the viewer records, preserves their bilingual notes, and exposes all six grades. The terrain records recompute the class from the fixed surface and each low, working and high mean level. They verify that all scenarios use the same coordinates and height, and that the working rendering marks a change between low and high as sensitive. Counts report the cell classification before that display treatment. These are sensitivity counts for the model’s scenario bounds. [Landscape record implementation](../../src/early-landscape.js) · [Matched datum and proxy limits](../early-lagoon.md#what-the-observations-resolve)
 

@@ -56,6 +56,39 @@ test('the later dry-dock sector is water-sensitive while the episcopal locality 
   }
 })
 
+test('Giudecca keeps both church localities dry and uses the three water scenarios behind the ridge', () => {
+  const eufemia = [12.323656, 45.426874]
+  const biagio = [12.3194, 45.4279]
+  const canal = [12.32453, 45.428576]
+  const garden = [12.327, 45.4255]
+  const westernApproach = [12.3159, 45.4309]
+  for (const [index, water] of scenarios.entries()) {
+    for (const era of ['c1200', 'c1346']) {
+      const { features } = earlyLandscape(era, water)
+      const at = point => {
+        const cells = features.filter(({ geometry }) => includesPoint(geometry, point))
+        assert.equal(cells.length, 1)
+        assert.ok(cells[0].properties.note?.en && cells[0].properties.note?.it)
+        return cells[0].properties
+      }
+      assert.equal(at(eufemia).zone, 'giudecca-settled-core')
+      assert.equal(at(eufemia).classification, 'land')
+      assert.equal(at(biagio).zone, era === 'c1200' ? 'giudecca-west-church' : 'giudecca-west-convent')
+      assert.equal(at(biagio).classification, 'land')
+      assert.equal(at(canal).zone, 'giudecca-channel')
+      assert.equal(at(canal).classification, 'channel')
+      assert.equal(at(westernApproach).zone, 'giudecca-shoals')
+      assert.equal(at(westernApproach).classification,
+        (era === 'c1200' ? ['mudflat', 'mudflat', 'channel'] : ['marsh', 'mudflat', 'channel'])[index])
+      assert.equal(at(garden).zone, era === 'c1200' ? 'giudecca-back-marsh' : 'giudecca-back-fill')
+      assert.equal(at(garden).classification, era === 'c1200' ? ['marsh', 'marsh', 'mudflat'][index] : 'land')
+    }
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840', '1500']) {
+    assert.ok(!earlyLandscape(era).features.some(({ properties }) => properties.zone.startsWith('giudecca-') && properties.zone !== 'giudecca-channel-1500'))
+  }
+})
+
 for (const [era, levels] of Object.entries(editions)) {
   test(`${era} preserves a consistent partition across three water levels`, () => {
     const water = earlySeaLevels[era]

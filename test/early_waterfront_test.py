@@ -152,7 +152,6 @@ class MedievalWaterfrontTest(unittest.TestCase):
     def test_rendered_waterway_banks_end_at_the_basin(self):
         model = load("early-lagoon/geometry.json")
         banks = load("early-lagoon/waterway-banks.json")
-        giudecca = self.medieval["medieval-giudecca-channel"].boundary
         cannaregio = shape(load("early-medieval.json")["c1200SiteGeometry"]["medieval-cannaregio-channel"])
         self.assertEqual(set(banks), set(CROSSINGS))
         for era, bank_features in banks.items():
@@ -160,22 +159,24 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 zones = {
                     zone: union_all([shape(f["geometry"]) for f in model["editions"][era]["features"]
                                      if f["zone"] == zone])
-                    for zone in ("medieval-grand-canal", "san-marco-basin")
+                    for zone in ("medieval-grand-canal", "san-marco-basin", "giudecca-channel")
                 }
                 canal = zones["medieval-grand-canal"]
                 basin = zones["san-marco-basin"]
                 strokes = {f["properties"]["kind"]: shape(f["geometry"]) for f in bank_features["features"]}
-                shared = canal.boundary.intersection(basin.boundary)
-                self.assertGreater(shared.length, 0)
-                self.assertEqual(strokes["channel"].intersection(shared).length, 0)
-                self.assertGreater(giudecca.intersection(basin).length, 0)
-                channel_strokes = canal.union(basin).boundary
-                overlay_strokes = giudecca.difference(basin)
+                giudecca = zones["giudecca-channel"]
+                self.assertLess(giudecca.union(basin).symmetric_difference(
+                    self.medieval["medieval-giudecca-channel"].union(basin)).area * METRES_PER_DEGREE * METRES_PER_LONGITUDE, 1)
+                for waterway in (canal, giudecca):
+                    shared = waterway.boundary.intersection(basin.boundary)
+                    self.assertGreater(shared.length, 0)
+                    self.assertEqual(strokes["channel"].intersection(shared).length, 0)
+                joined = union_all([canal, basin, giudecca])
+                channel_strokes = joined.boundary
                 if era == "c1200":
                     channel_strokes = channel_strokes.difference(cannaregio)
-                    overlay_strokes = overlay_strokes.union(cannaregio.boundary.difference(canal.union(basin)))
+                    self.assertTrue(strokes["water"].equals(cannaregio.boundary.difference(joined)))
                 self.assertTrue(strokes["channel"].equals(channel_strokes))
-                self.assertTrue(strokes["water"].equals(overlay_strokes))
 
     def test_c1200_cannaregio_opens_into_the_grand_canal(self):
         data = load("early-medieval.json")
