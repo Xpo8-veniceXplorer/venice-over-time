@@ -120,7 +120,7 @@ test('the rebuilt Campanile cites the west belfry photograph only for 1913', () 
   const id = 'campanile-di-san-marco'
   const photo = 'campanile-loc-2002716890'
   const { height, appearance } = featureEvidence('1913', id).attributes
-  assert.deepEqual(height.sourceIds, ['campanile-cap'])
+  assert.deepEqual(height.sourceIds, ['campanile-cap', 'campanile-donghi-1913'])
   assert.equal(appearance.grade, 'B')
   assert.deepEqual(appearance.sourceIds, [photo])
   assert.match(evidenceSources[photo].url, /loc\.gov\/item\/2002716890\/$/)

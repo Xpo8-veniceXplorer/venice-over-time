@@ -11,6 +11,7 @@ import { scalziDefinition } from './landmark-scalzi.js'
 import { medievalProcuratie, procuratie1500Anchor, procuratie1500Bearing, procuratie1500Id } from './landmark-procuratie.js'
 import { alaNapoleonica1886Landmark, alaNapoleonicaLandmark } from './landmark-ala-napoleonica.js'
 import { clockTower1500 } from './landmark-clock-tower.js'
+import { trinita1500 } from './trinita-1500.js'
 import { sanPoloMarketC1729 } from './san-polo-market-c1729.js'
 import { railwayApproach1846 } from './railway-1846-approach.js'
 import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
@@ -26,11 +27,14 @@ function campanile(year, overview = false, piazza1886 = false) {
   const g = new LandmarkGeometry(overview)
   const medieval = year < 1513
   const rebuilt = year >= 1912
-  // The Procuratoria gives the rebuilt brick shaft as 12 m square and 53.75 m high.
-  const shaft = rebuilt ? 53.75 : 52.7
+  // Donghi's 1913 section measures the rebuilt tower from the foot of its
+  // five-step base: 1.35 m of steps, a 53.80 m brick shaft and 100.06 m in all.
+  // Above the steps these agree with the Procuratoria's 53.75 m and 98.6 m.
+  const base = rebuilt ? 1.35 : 1.4
+  const shaft = rebuilt ? base + 53.8 : 52.7
   const shaftWidth = rebuilt ? 12 : 11.85
-  g.box(0, 0, 0, 12.9, 12.9, 1.4, 'stone')
-  g.box(0, 0, 1.4, shaftWidth, shaftWidth, shaft - 1.4, 'brick')
+  g.box(0, 0, 0, 12.9, 12.9, base, 'stone')
+  g.box(0, 0, base, shaftWidth, shaftWidth, shaft - base, 'brick')
   for (const edge of [-5.1, 5.1]) {
     for (const side of [-1, 1]) {
       g.box(edge, side * 5.93, 2.0, 0.64, 0.32, shaft - 2.0, 'brick')
@@ -103,7 +107,7 @@ function campanile(year, overview = false, piazza1886 = false) {
   const roof = gallery + 1.45 + attic
   g.box(0, 0, roof, 12.9, 12.9, 0.9, 'trim')
   const angelHeight = rebuilt ? 3.1 : 2.7
-  const spire = rebuilt ? 98.6 - roof - 1.55 - angelHeight : 21.1
+  const spire = rebuilt ? 100.06 - roof - 1.55 - angelHeight : 21.1
   g.round(0, 0, roof + 0.9, 9.05, 0.55, spire, 'lead', 4, Math.PI / 4)
   g.round(0, 0, roof + spire + 0.9, 0.55, 0.42, 0.65, 'trim', 8)
   g.box(0, 0, roof + spire + 1.55, 0.66, 0.65, angelHeight, 'trim')
@@ -280,7 +284,7 @@ export function landmarkDefinitions(eraId) {
   if (eraId === '1500') landmarks.push(sanLorenzoBridge, eufemiaBellTower1500)
   if (eraId === '1500') landmarks.push({ id: procuratie1500Id, coordinate: procuratie1500Anchor,
     bearing: procuratie1500Bearing, build: medievalProcuratie })
-  if (eraId === '1500') landmarks.push(clockTower1500)
+  if (eraId === '1500') landmarks.push(clockTower1500, trinita1500)
   if (eraId === 'c1729') landmarks.push(sanPoloMarketC1729)
   if (eraId === carminiEdition) landmarks.push(carminiLandmark)
   if (eraId === fondacoTurchiEdition) landmarks.push(fondacoTurchiLandmark)

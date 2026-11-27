@@ -42,6 +42,53 @@ export const campanile1886Note = bi(
   'The Hallwyl album dated 1883 shows four belfry arches on the face toward the west end of the Piazza, above the brick shaft and below the framed attic and spire. The Procuratoria dates the replacement angel on the old tower to 1822, before the 1902 collapse. The model simplifies the attic relief and uses an illustrative lead shader. The other faces, exact shaft and spire dimensions, and period finishes remain unresolved.',
   'L’album Hallwyl datato 1883 mostra quattro archi della cella campanaria sul lato verso l’estremità occidentale della Piazza, sopra la canna in laterizio e sotto l’attico incorniciato e la cuspide. La Procuratoria data al 1822 la sostituzione dell’angelo sulla torre crollata nel 1902. Il modello semplifica il rilievo dell’attico e usa una resa grafica indicativa del piombo. Restano da verificare gli altri lati, le misure esatte della canna e della cuspide e le finiture dell’epoca.')
 
+// Measured records and dated readings behind the detailed-site grades.
+addReference('campanile-donghi-1913', 'La ricostruzione del Campanile di S. Marco a Venezia · fig. 15', 'Daniele Donghi · Giornale del Genio Civile',
+  'https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf', {
+    record: 'p. 340, fig. 15', publication: bi('30 June 1913', '30 giugno 1913'), acquisition: 'inspected',
+    limits: bi('The dimensioned section of the rebuilt tower gives 1.35 m for the stepped base, 53.80 m for the brick shaft, 8.835 m for the belfry, 9.83 m for the attic, 20.65 m for the spire, 1.91 m for the finial and 3.685 m for the angel, 100.06 m in all.',
+      'La sezione quotata del campanile ricostruito indica 1,35 m per la base a gradoni, 53,80 m per la canna in laterizio, 8,835 m per la cella campanaria, 9,83 m per il dado, 20,65 m per la cuspide, 1,91 m per l’acroterio e 3,685 m per l’angelo, 100,06 m in tutto.'),
+  })
+addReference('salute-diedo-full-section', 'Spaccato per lungo del Tempio di S. Maria della Salute · tav. 213', 'Diedo · Getty Research Institute',
+  'https://archive.org/details/gri_33125014244046/page/n298/mode/1up', {
+    publication: bi('1858', '1858'), acquisition: 'inspected',
+    limits: bi('The longitudinal section marks 168 Venetian feet, about 58.4 m, from its base line to the top of the lantern cap. The model reaches that level at 58.0 m.',
+      'La sezione longitudinale indica 168 piedi veneti, circa 58,4 m, dalla linea di base alla sommità del cupolino della lanterna. Il modello raggiunge quella quota a 58,0 m.'),
+  })
+addReference('salute-trinita-history', 'Chiesa e Monastero della Santissima Trinità', 'Conoscere Venezia',
+  'https://www.conoscerevenezia.it/?p=24289', {
+    limits: bi('Reproduces an eighteenth-century history. The Teutonic Knights held the church and monastery from the thirteenth century, and the church, monastery and adjoining scuola were demolished for the votive church in 1631. A photograph caption places the church on today’s Campo della Salute. No plan or dimensions are given.',
+      'Riproduce una storia settecentesca. I Cavalieri Teutonici tennero la chiesa e il monastero dal XIII secolo; chiesa, monastero e scuola adiacente furono demoliti nel 1631 per la chiesa votiva. Una didascalia colloca la chiesa nell’odierno Campo della Salute. Non sono indicate piante né misure.'),
+  })
+addReference('salute-trinita-detail', 'Santissima Trinità de Barbari.jpg', 'Wikimedia Commons · National Gallery of Art impression',
+  'https://commons.wikimedia.org/wiki/File:Santissima_Trinit%C3%A0_de_Barbari.jpg', {
+    depiction: bi('1500 · Jacopo de’ Barbari', '1500 · Jacopo de’ Barbari'), acquisition: 'inspected',
+    limits: bi('A detail of another impression captioned as the Santissima Trinità. It shows the same precinct beside the inscription. Which range is the church is not stated.',
+      'Dettaglio di un altro esemplare con didascalia Santissima Trinità. Mostra lo stesso complesso accanto all’iscrizione. Non indica quale corpo sia la chiesa.'),
+  })
+addReference('san-stae-veneziamuseo', 'Chiesa di San Eustachio', 'Veneziamuseo',
+  'https://www.veneziamuseo.it/terra/santa_croce/Stae/stae_cie_stae.htm', {
+    acquisition: 'inspected',
+    limits: bi('Reads the 1500 view: the façade faced the salizada, the apse the Rio de San Stae and the left flank the Grand Canal, with a crenellated tower without a roof right of the façade. Cites Franzoi and Di Stefano (1975) and Sammartini and Resini (2002).',
+      'Legge la veduta del 1500: la facciata dava sulla salizada, l’abside sul Rio de San Stae e il fianco sinistro sul Canal Grande, con una torre merlata senza tetto a destra della facciata. Cita Franzoi e Di Stefano (1975) e Sammartini e Resini (2002).'),
+  })
+addReference('san-stae-orientation', 'Chiesa di San Stae', 'Wikipedia, citing Lino Moretti (1995), p. 553',
+  'https://it.wikipedia.org/wiki/Chiesa_di_San_Stae', {
+    limits: bi('The rebuilding turned the church from its traditional eastward orientation to face the Grand Canal.',
+      'La ricostruzione abbandonò il tradizionale orientamento verso est e rivolse la chiesa al Canal Grande.'),
+  })
+addReference('san-stae-bell-tower-osm', 'Campanile di San Stae', 'OpenStreetMap', 'https://www.openstreetmap.org/way/1041600655', {
+  acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+})
+
+const saluteMeasured = ['salute-diedo-section', 'salute-diedo-full-section']
+// The plates' drawing date is unestablished, so the measured height corroborates
+// the model without fixing any edition's date.
+const saluteWithPlates = (first, eraId) => form(first, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore',
+  'CCCCCC', [eraId, 'santa-maria-della-salute-osm', ...saluteMeasured], 1)
+const rebuiltCampanile = (first, grades) => form(first, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912',
+  grades, ['campanile-cap', 'campanile-donghi-1913'], 1)
+
 export const sites = {
   'ponte-di-rialto': civil('san-polo', [
     form(0, 'present', 'Timber ramps and lifting leaves', 'Rampe e impalcato mobile in legno', 'CCCBBB', ['1500', 'carpaccio-rialto']),
@@ -55,16 +102,21 @@ export const sites = {
   'campanile-di-san-marco': civil('san-marco', [
     form(0, 'present', 'Earlier tower with temporary timber cap', 'Campanile precedente con copertura provvisoria in legno', 'CCCBBC', ['1500', 'campanile-cap']),
     form(1, 'present', 'Earlier tower with spire', 'Campanile precedente con cuspide', 'CCCCCC', ['campanile-cap']),
-    form(5, 'present', 'Rebuilt campanile inaugurated in 1912', 'Campanile ricostruito, inaugurato nel 1912', 'CCCCCC', ['campanile-cap'], 1),
-  ], bi('The earlier and rebuilt towers have similar silhouettes. The Procuratoria reports a total height of 98.6 m for the rebuilt tower. Belfry details and the earlier tower’s dimensions remain approximate.', 'Il campanile precedente e quello ricostruito hanno profili simili. La Procuratoria indica 98,6 m di altezza complessiva per il campanile ricostruito. Restano approssimativi i dettagli della cella campanaria e le dimensioni del campanile precedente.')),
+    rebuiltCampanile(5, 'CCACCC'), rebuiltCampanile(6, 'CCCCCC'),
+  ], bi('The earlier and rebuilt towers have similar silhouettes. Donghi’s dimensioned section of June 1913 measures the rebuilt tower at 100.06 m from the foot of its stepped base, and the model follows it. The Procuratoria’s undated 98.6 m agrees with it above the steps. The measurement is of the 1913 edition’s date, so the height is graded A in 1913. Later editions carry it forward unchanged and stay C until a dated measurement supports A. Belfry details and the earlier tower’s dimensions remain approximate.', 'Il campanile precedente e quello ricostruito hanno profili simili. La sezione quotata di Donghi del giugno 1913 misura il campanile ricostruito in 100,06 m dal piede della base a gradoni e il modello la segue. I 98,6 m non datati indicati dalla Procuratoria vi corrispondono al di sopra dei gradoni. La misura è coeva all’edizione del 1913, perciò l’altezza ha grado A nel 1913. Le edizioni successive la riprendono invariata e restano C finché una misura datata non giustifichi il grado A. Restano approssimativi i dettagli della cella campanaria e le dimensioni del campanile precedente.')),
   'santa-maria-della-salute': civil('dorsoduro', [
-    form(0, 'absent', 'Waterfront before the votive church', 'Fronte d’acqua prima della chiesa votiva', 'CCCCBC', ['1500']),
-    form(1, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore', 'CCCCCC'),
-  ], bi('Modern massing and plan inform the octagon, domes and towers. Confirm dated dimensions and the earlier waterfront fabric.', 'Volumi e pianta odierni guidano ottagono, cupole e torri. Verificare le dimensioni datate e il tessuto precedente lungo la riva.')),
+    form(0, 'inferred', 'Santissima Trinità precinct before the votive church', 'Complesso della Santissima Trinità prima della chiesa votiva', 'CCCCCC',
+      ['1500', 'salute-trinita-history', 'salute-trinita-detail']),
+    form(1, 'present', 'Votive church with principal and secondary domes', 'Chiesa votiva con cupola principale e cupola minore', 'CCBCCC',
+      ['c1729', 'santa-maria-della-salute-osm', 'salute-canaletto-400519', ...saluteMeasured]),
+    saluteWithPlates(2, '1846'), saluteWithPlates(3, 'c1863'), saluteWithPlates(4, 'c1886'), saluteWithPlates(5, '1913'),
+    saluteWithPlates(6, '1997'), saluteWithPlates(7, 'today'),
+  ], bi('In 1500 the woodcut labels the Santissima Trinità precinct on the future site. Its church, convent ranges, cloister and corner tower are read from the print and fitted to the open site. The dated woodcut grades the date B. Every other attribute is grade C. Which range was the church, and the precinct’s wall lines and heights, are estimated. For the votive church, Diedo’s plates 213 and 214 measure 168 Venetian feet (about 58.4 m) from the base line to the top of the lantern cap, against 58.0 m in the model. The plates were published in 1858 and the date of the measurement is unestablished, so no edition has a survey of its own date. The height is graded B in c. 1729, where Canaletto’s view shows the domes, and C in later editions, with the plates cited as corroboration. The octagon, secondary dome and towers follow the modern massing and plan.', 'Nel 1500 la xilografia indica il complesso della Santissima Trinità sul futuro sito. Chiesa, corpi del convento, chiostro e torre d’angolo sono letti dalla stampa e adattati all’area libera. La xilografia datata dà alla data il grado B. Ogni altro attributo ha grado C. Restano stimati quale corpo fosse la chiesa, il tracciato dei muri e le altezze. Per la chiesa votiva, le tavole 213 e 214 di Diedo misurano 168 piedi veneti (circa 58,4 m) dalla linea di base alla sommità del cupolino della lanterna, contro 58,0 m nel modello. Le tavole furono pubblicate nel 1858 e la data della misura resta da stabilire, perciò nessuna edizione dispone di un rilievo coevo. L’altezza ha grado B nel 1729 circa, dove la veduta di Canaletto mostra le cupole, e C nelle edizioni successive, con le tavole citate a conferma. Ottagono, cupola minore e campanili seguono volumi e pianta odierni.')),
   'san-stae': civil('santa-croce', [
-    form(0, 'inferred', 'Earlier church, inferred nave and tower', 'Chiesa precedente, navata e torre ipotetiche', 'CCCCCC'),
+    form(0, 'inferred', 'Earlier church with its nave parallel to the canal', 'Chiesa precedente con la navata parallela al canale', 'CCCCCB',
+      ['1500', 'san-stae-veneziamuseo', 'san-stae-orientation', 'san-stae-bell-tower-osm']),
     form(1, 'present', 'Rossi façade facing the Grand Canal', 'Facciata di Rossi sul Canal Grande', 'CCCCCC'),
-  ], bi('The earlier nave, height and tower position are conjectural. Seek a securely identified depiction or measured plan of the earlier church.', 'Navata, altezza e posizione della torre precedente sono ipotetiche. Cercare una veduta identificata con certezza o una pianta quotata della chiesa precedente.')),
+  ], bi('The 1500 woodcut labels S. Stai beside a crenellated tower without a roof. Veneziamuseo reads the print as showing the old church with its façade on the salizada, its apse on the Rio de San Stae and its flank to the canal, and the rebuilding begun in 1678 turned it to face the canal. The 1500 model follows that reading and places the tower on the mapped bell-tower site. The five aisles are documented. Their widths, the heights, the roofs and the finishes are estimated, so those attributes stay C.', 'La xilografia del 1500 indica S. Stai accanto a una torre merlata senza tetto. Veneziamuseo legge nella stampa la chiesa antica con la facciata sulla salizada, l’abside sul Rio de San Stae e il fianco sul canale; la ricostruzione avviata nel 1678 la rivolse al canale. Il modello del 1500 segue questa lettura e colloca la torre sul sito cartografato del campanile. Le cinque navate sono documentate. Larghezze, altezze, coperture e finiture sono stimate, perciò questi attributi restano C.')),
   'ponte-delle-guglie': civil('cannaregio', [
     form(0, 'inferred', 'Earlier timber crossing', 'Ponte precedente in legno', 'CCCCCC', ['guglie-earlier', 'guglie-accessibilita', '1500']),
     form(1, 'present', 'Arch before the pinnacles', 'Arcata prima delle guglie', 'CCCCCC', ['guglie-earlier']),
@@ -78,7 +130,7 @@ export const sites = {
   'il-redentore': civil('giudecca', [
     form(0, 'absent', 'Giudecca waterfront before the church', 'Riva della Giudecca prima della chiesa', 'CCCCBC', ['1500']),
     form(1, 'present', 'Palladian church with dome and twin towers', 'Chiesa palladiana con cupola e campanili gemelli', 'CCCCCC'),
-  ], bi('The contemporary footprint informs the later church. Verify dimensions, historical roof details and the 1500 shoreline locally.', 'La pianta odierna guida la chiesa successiva. Verificare dimensioni, dettagli storici delle coperture e linea di riva del 1500.')),
+  ], bi('The contemporary footprint informs the later church. On CISA’s 1:100 survey plan of July 1961 the nave and side chapels measure about 28.4–29.5 m across and about 71–73 m from the apse to the façade wall, against 28.8 m and 71.3 m in the model. Those two dimensions corroborate the model. The plan’s rectangular rooms beside the apse differ from the modeled round tower bases, and no survey matches an edition’s date, so the footprint stays C. Verify historical roof details and the 1500 shoreline locally.', 'La pianta odierna guida la chiesa successiva. Nella pianta di rilievo CISA in scala 1:100 del luglio 1961 il corpo della navata con le cappelle laterali misura circa 28,4–29,5 m di larghezza e circa 71–73 m dall’abside al muro di facciata, contro 28,8 m e 71,3 m nel modello. Le due misure confermano il modello. Gli ambienti rettangolari della pianta ai lati dell’abside differiscono dalle basi circolari delle torri nel modello e nessun rilievo coincide con la data di un’edizione, perciò la pianta resta C. Verificare i dettagli storici delle coperture e la linea di riva del 1500.')),
   'fondaco-dei-tedeschi': civil('san-marco', [
     form(0, 'inferred', 'Earlier depot', 'Fondaco precedente', 'CCCCCC'),
     form(1, 'present', 'Rebuilt depot with courtyard', 'Fondaco ricostruito con cortile', 'CCCCBC', ['fondaco-canaletto', 'c1729']),

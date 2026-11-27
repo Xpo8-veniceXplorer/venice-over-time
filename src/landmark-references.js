@@ -74,8 +74,8 @@ const campanile1913Belfry = bi(
   'La fotografia della Piazza del 1912 mostra quattro campate aperte ad arco a tutto sesto sul lato occidentale. Le dimensioni delle aperture sono schematiche. Gli altri lati restano da verificare.',
 )
 export const campanile1913Dimensions = bi(
-  'The Procuratoria gives the brick shaft as 12 m square and 53.75 m high, and the total height as 98.6 m. The belfry and spire levels are schematic.',
-  'La Procuratoria indica un fusto in laterizio a pianta quadrata di 12 m di lato, alto 53,75 m, e un’altezza complessiva di 98,6 m. Le quote della cella campanaria e della cuspide sono schematiche.',
+  'Donghi’s dimensioned section of 30 June 1913 gives a 1.35 m stepped base, a 53.80 m brick shaft and 100.06 m to the top of the angel. Above the steps these agree with the Procuratoria’s 12 m square shaft, 53.75 m high, and total height of 98.6 m. The model follows Donghi’s base, shaft and overall height. The belfry and spire levels are schematic.',
+  'La sezione quotata di Donghi del 30 giugno 1913 indica una base a gradoni di 1,35 m, una canna in laterizio di 53,80 m e 100,06 m fino alla sommità dell’angelo. Al di sopra dei gradoni le misure corrispondono a quelle della Procuratoria: fusto a pianta quadrata di 12 m di lato, alto 53,75 m, e altezza complessiva di 98,6 m. Il modello segue la base, la canna e l’altezza complessiva di Donghi. Le quote della cella campanaria e della cuspide sono schematiche.',
 )
 export const campanile1913Photo = art('campanile-loc-2002716890',
   'The Piazza di San Marco, with the cathedral and rebuilt campanile', 'Library of Congress', 'LCCN 2002716890',
@@ -145,6 +145,18 @@ export const landmarkResearch = {
   'il-redentore': ['redentore-iuav-survey', 'redentore-iuav-models', 'redentore-cisa-plan'],
 }
 
+const woodcut = 'Jacopo de’ Barbari · Cleveland Museum of Art 1949.565'
+addReference('salute-trinita-woodcut-1500', 'View of Venice · trinita', woodcut, 'https://www.clevelandart.org/art/1949.565', {
+  record: 'Proof x 828, y 1017', depiction: bi('1500', '1500'), acquisition: 'inspected',
+  limits: bi('The woodcut labels the Santissima Trinità precinct on its Grand Canal front, which dates it to 1500. The eighteenth-century history dates the demolition of its church, monastery and scuola to 1631.',
+    'La xilografia indica il complesso della Santissima Trinità sul fronte verso il Canal Grande e ne attesta la presenza nel 1500. La storia settecentesca data al 1631 la demolizione di chiesa, monastero e scuola.'),
+})
+addReference('san-stae-woodcut-1500', 'View of Venice · S. Stai', woodcut, 'https://www.clevelandart.org/art/1949.565', {
+  record: 'Proof x 967, y 470', depiction: bi('1500', '1500'), acquisition: 'inspected',
+  limits: bi('The woodcut labels S. Stai beside a crenellated tower without a roof, with the church behind it, which dates both to 1500. Their dimensions are not measured.',
+    'La xilografia indica S. Stai accanto a una torre merlata senza tetto, con la chiesa alle spalle, e ne attesta la presenza nel 1500. Le misure non sono rilevate.'),
+})
+
 export const landmarkDepictions = {
   'ponte-di-rialto': { c1729: { appearance: 'rialto-canaletto' } },
   'ponte-dell-accademia': {
@@ -157,8 +169,11 @@ export const landmarkDepictions = {
     c1729: { roof: 'campanile-canaletto', appearance: 'campanile-canaletto' },
     1913: { appearance: campanile1913Photo },
   },
-  'santa-maria-della-salute': { c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id } },
-  'san-stae': { today: { appearance: 'san-stae-photo' } },
+  'santa-maria-della-salute': {
+    1500: { date: 'salute-trinita-woodcut-1500' },
+    c1729: { roof: grandCanalMouthSource.id, appearance: grandCanalMouthSource.id },
+  },
+  'san-stae': { 1500: { date: 'san-stae-woodcut-1500' }, today: { appearance: 'san-stae-photo' } },
   'ponte-delle-guglie': { c1729: { appearance: 'guglie-sayer' } },
   arsenale: { c1729: { appearance: 'arsenale-canaletto' } },
   'il-redentore': { c1729: { appearance: 'redentore-berardi' } },

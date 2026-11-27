@@ -32,8 +32,7 @@ test('dated transitions distinguish known absences from undocumented site condit
   const earlier = earlyEditionIds.slice(0, 4)
   const stateOf = (era, siteId) => earlyLandmarksForEra(era).find(row => row.siteId === siteId).state
   for (const era of earlier) {
-    assert.equal(stateOf(era, 'san-stae'), 'unresolved')
-    assert.ok(earlyLandmarksForEra(era).every(row => row.siteId === 'san-stae' || row.state === 'absent'))
+    assert.ok(earlyLandmarksForEra(era).every(row => row.state === 'absent'), era)
   }
   for (const siteId of ['ponte-di-rialto', 'campanile-di-san-marco', 'san-stae', 'arsenale']) {
     assert.equal(stateOf('c1200', siteId), 'present')

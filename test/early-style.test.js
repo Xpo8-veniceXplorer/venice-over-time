@@ -307,7 +307,7 @@ test('Santa Croce presence markers open bilingual records and carry no building 
       assert.equal(geometry.type, 'Point')
       assert.equal(properties.height, 0)
       assert.ok(marker.filter({ zoom: 18 }, { type: 1, properties }))
-      assert.equal(earlySiteRecord(id, 'c1200'), undefined)
+      assert.equal(Boolean(earlySiteRecord(id, 'c1200')), id === 'medieval-san-stae')
       assert.equal(earlySiteRecord(id, '1500'), undefined)
       for (const [index, locale] of ['en', 'it'].entries()) {
         const card = earlyFeatureCard(id, 'c1346', undefined, locale)

@@ -28,7 +28,7 @@ test('landmark chronology distinguishes absences, predecessors and replacements'
   assert.match(later['ponte-delle-guglie'].name, /with stone pinnacles/)
   assert.ok(ughi['il-redentore'] && ughi['santa-maria-della-salute'])
   assert.equal(early['il-redentore'], undefined)
-  assert.equal(early['santa-maria-della-salute'], undefined)
+  assert.match(early['santa-maria-della-salute'].name, /Trinità/)
   assert.equal(later['ponte-dell-accademia'], undefined)
   assert.match(iron['ponte-dell-accademia'].name, /Iron/)
   assert.match(satellite['ponte-dell-accademia'].name, /Timber/)
@@ -245,24 +245,25 @@ test('the 1913 Campanile has four open round-headed west bays in both meshes', (
       .intersectObject(model).some(({ point }) => side * point.x > 5)
   for (const overview of [false, true]) {
     const rebuilt = tower('1913').build(overview)
+    // Donghi's 1.35 m base and 53.80 m shaft raise the belfry 1.4 m above the earlier probes.
     for (const bay of [-4.125, -1.375, 1.375, 4.125]) {
-      assert.equal(face(rebuilt, bay, 58), false)
-      assert.equal(face(rebuilt, bay, 62.8), false)
-      assert.equal(face(rebuilt, bay + 0.9, 62.8), true)
-      assert.equal(face(rebuilt, bay, 63.4), true)
+      assert.equal(face(rebuilt, bay, 59.4), false)
+      assert.equal(face(rebuilt, bay, 64.2), false)
+      assert.equal(face(rebuilt, bay + 0.9, 64.2), true)
+      assert.equal(face(rebuilt, bay, 64.8), true)
     }
-    for (const pier of [-2.75, 0, 2.75]) assert.equal(face(rebuilt, pier, 58), true)
-    assert.equal(face(rebuilt, 1.85, 58, 1), true)
-    assert.equal(face(rebuilt, 0, 58, 1), false)
+    for (const pier of [-2.75, 0, 2.75]) assert.equal(face(rebuilt, pier, 59.4), true)
+    assert.equal(face(rebuilt, 1.85, 59.4, 1), true)
+    assert.equal(face(rebuilt, 0, 59.4, 1), false)
     assert.equal(face(tower('c1886').build(overview), 1.6, 62.8), true)
     for (const era of ['1997', 'today']) {
-      assert.equal(face(tower(era).build(overview), 0, 58), false, era)
+      assert.equal(face(tower(era).build(overview), 0, 59.4), false, era)
     }
     const westSurface = z => new Raycaster(new Vector3(-20, 0, z), new Vector3(1, 0, 0))
       .intersectObject(rebuilt)[0].object.material.name
-    assert.equal(westSurface(53.74), 'landmark-brick')
-    assert.equal(westSurface(53.76), 'landmark-trim')
-    assert.ok(Math.abs(new Box3().setFromObject(rebuilt).max.z - 98.6) < 0.01)
+    assert.equal(westSurface(55.14), 'landmark-brick')
+    assert.equal(westSurface(55.16), 'landmark-trim')
+    assert.ok(Math.abs(new Box3().setFromObject(rebuilt).max.z - 100.06) < 0.01)
   }
 })
 
@@ -270,7 +271,7 @@ test('the rebuilt tower and Salute lantern retain their documented heights at bo
   for (const overview of [false,true]) {
     const site = id => landmarkDefinitions('today').find(feature => feature.id === id).build(overview)
     const tower = new Box3().setFromObject(site('campanile-di-san-marco'))
-    assert.ok(Math.abs(tower.max.z - 98.6) < 0.01)
+    assert.ok(Math.abs(tower.max.z - 100.06) < 0.01)
     const lead = site('santa-maria-della-salute').children.find(mesh => mesh.material.name === 'landmark-lead')
     const cap = new Box3().setFromObject(lead)
     assert.ok(Math.abs(cap.max.z - 33.35 - 71 * 0.347735) < 0.01)
