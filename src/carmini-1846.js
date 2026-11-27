@@ -1,5 +1,5 @@
 import { ExtrudeGeometry, Shape, Vector2 } from 'three'
-import { carminiTowerId } from './carmini-1846-evidence.js'
+import { carminiTowerCoordinate, carminiTowerId } from './carmini-1846-evidence.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
 export { carminiDrawId, carminiEdition, carminiPlaceId, carminiTowerId } from './carmini-1846-evidence.js'
@@ -63,5 +63,5 @@ function tower(overview) {
 
 /** @type {ReturnType<typeof import('./city-landmarks.js').landmarkDefinitions>[number]} */
 export const carminiLandmark = {
-  id: carminiTowerId, coordinate: [12.3222072, 45.4330421], bearing: 61, checkExtrusions: true, build: tower,
+  id: carminiTowerId, coordinate: carminiTowerCoordinate, bearing: 61, checkExtrusions: true, build: tower,
 }

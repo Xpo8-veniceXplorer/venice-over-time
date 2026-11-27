@@ -1,0 +1,13 @@
+export const palmieriHouse = 'medieval-ca-palmieri-pesaro'
+export const palmieriTowers = 'medieval-ca-palmieri-towers'
+
+export const palmieriNotes = {
+  [palmieriHouse]: {
+    en: 'Dorigo’s reconstruction, dated to c. 1225 on chronicle evidence, is shown in c. 1346 as grade-C relief. The north canal front is 25 + 96 + 24 Roman feet (about 43 m). The lower portico arch system is 15 + 6 feet high (6.2 m), and the upper loggia is 12 + 3 feet (4.4 m). The ten lower and eighteen upper bays, their spacing and the trim are illustrative. The rear outline and total wall height are schematic (D). The neutral flat top is a grade-D placeholder. The map pin marks this modeled canal front. The modeled apron is schematic and offset from the present Fondaco footprint. The medieval bank position and the building’s relationship to it remain unresolved. The model omits the attic openings and merlons. The palace is absent in c. 1200.',
+    it: 'La ricostruzione di Dorigo, datata al 1225 circa su base cronachistica, è resa a rilievo di grado C nel 1346 circa. Il fronte nord sul canale misura 25 + 96 + 24 piedi romani (circa 43 m). Il sistema d’archi del portico inferiore è alto 15 + 6 piedi (6,2 m) e quello della loggia superiore 12 + 3 piedi (4,4 m). I dieci fornici inferiori e i diciotto superiori, i loro interassi e le finiture sono indicativi. Il profilo posteriore e l’altezza muraria complessiva sono schematici (D). La sommità piana di tinta neutra è una chiusura indicativa di grado D. Il punto in mappa indica il fronte sul canale del modello. Lo spazio davanti al palazzo è schematico e spostato rispetto al perimetro del Fondaco odierno. Restano incerti la posizione della riva medievale e il suo rapporto con l’edificio. Il modello omette le aperture del sottotetto e i merli. Il palazzo è assente nel 1200 circa.',
+  },
+  [palmieriTowers]: {
+    en: 'Dorigo’s reconstruction and the museum’s building history identify corner towers. Their presence in c. 1346 is inferred (C). The locations within the end sections, square plans and 15 m model height are illustrative (D). The neutral flat tops are grade-D placeholders for unknown crowns and coverings. The towers are absent in c. 1200.',
+    it: 'La ricostruzione di Dorigo e la storia dell’edificio pubblicata dal museo indicano torri d’angolo. La loro presenza nel 1346 circa è inferita (C). Posizione nelle sezioni laterali, piante quadrate e altezza di 15 m nel modello sono indicative (D). Le sommità piane di tinta neutra sono chiusure indicative di grado D per coronamenti e coperture ignoti. Le torri sono assenti nel 1200 circa.',
+  },
+}

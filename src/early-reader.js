@@ -1,4 +1,4 @@
-import { palmieriHouse } from './early-palmieri.js'
+import { palmieriHouse } from './early-palmieri-evidence.js'
 import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './evidence-editions.js'
 import { places } from './catalog.js'

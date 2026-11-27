@@ -1,4 +1,4 @@
-import { eufemiaBellTower1500, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontages.js'
+import { eufemiaBellTowerId, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontage-evidence.js'
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
 import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
@@ -18,21 +18,16 @@ import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute19
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
-import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-c1863.js'
-import { carminiEdition, carminiTowerId } from './carmini-1846.js'
-import { carminiEvidence } from './carmini-1846-evidence.js'
-import { fondacoTurchiEvidence } from './fondaco-turchi-evidence.js'
+import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
+import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
-import { procuratie1500Id } from './landmark-procuratie.js'
-import { clockTower1500 } from './landmark-clock-tower.js'
+import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
-import { frari1913Edition, frari1913Id } from './frari-1913.js'
-import { frari1913Evidence } from './frari-1913-evidence.js'
-import { sanGiorgioCrossingId } from './san-giorgio-1913.js'
-import { sanGiorgioCrossingEvidence } from './san-giorgio-1913-evidence.js'
+import { frari1913Edition, frari1913Evidence, frari1913Id } from './frari-1913-evidence.js'
+import { sanGiorgioCrossingEvidence, sanGiorgioCrossingId } from './san-giorgio-1913-evidence.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
@@ -305,7 +300,7 @@ export function featureEvidence(eraId, id) {
     }
   }
   const frontage = giudeccaEarlyFrontage(eraId, id)
-  if (frontage && id === eufemiaBellTower1500.id) {
+  if (frontage && id === eufemiaBellTowerId) {
     const record = entry(id, 'giudecca', 'present', frontage.title, 'CCDCBB', ['1500', eufemiaPlan], frontage.scope, [])
     for (const attribute of ['position', 'footprint']) record.attributes[attribute].sourceIds = [eufemiaPlan]
     for (const attribute of ['height', 'roof', 'appearance', 'date']) record.attributes[attribute].sourceIds = ['1500']
@@ -393,7 +388,7 @@ export function featureEvidence(eraId, id) {
     record.attributes.date = { grade: 'B', sourceIds: views, note: form.note }
     return record
   }
-  if (eraId === '1500' && id === clockTower1500.id) {
+  if (eraId === '1500' && id === clockTower1500Id) {
     const history = 'san-marco-muve-clock-phases'
     const depiction = ['1500', history]
     const record = entry(id, 'san-marco', 'present', bi('Clock Tower, central body', 'Torre dell’Orologio, corpo centrale'),

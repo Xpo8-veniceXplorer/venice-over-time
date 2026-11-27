@@ -1,4 +1,5 @@
 import { ExtrudeGeometry, Path, Shape } from 'three'
+import { eufemiaBellTowerId } from './giudecca-early-frontage-evidence.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 
 export { giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontage-evidence.js'
@@ -46,7 +47,7 @@ function bellTower(overview) {
 
 /** @type {{id: string, coordinate: [number, number], bearing: number, checkExtrusions: boolean, build: (overview: boolean) => import('three').Group}} */
 export const eufemiaBellTower1500 = {
-  id: 'sant-eufemia-bell-tower',
+  id: eufemiaBellTowerId,
   coordinate: [12.3238051, 45.4269166],
   bearing: 201,
   checkExtrusions: true,

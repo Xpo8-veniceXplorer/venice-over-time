@@ -1,7 +1,8 @@
 import { LatheGeometry, Vector2 } from 'three'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { sanGiorgioCrossingId } from './san-giorgio-1913-evidence.js'
 
-export const sanGiorgioCrossingId = 'osm-3978244582-ff984173b2dd1d17'
+export { sanGiorgioCrossingId }
 
 // Radial sections in metres above approximate local exterior grade. The shell
 // follows Mazzoleni's south elevation R0000089, checked against section R0000083.

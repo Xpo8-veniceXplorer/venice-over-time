@@ -1,8 +1,8 @@
 import maplibregl from 'maplibre-gl'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { fondacoTurchiEdition, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 
-export const fondacoTurchiId = 'fondaco-dei-turchi'
-export const fondacoTurchiEdition = 'c1863'
+export { fondacoTurchiEdition, fondacoTurchiId }
 
 // Canal edge of the courtyard volume in tile 16/35012/23460, west to east.
 /** @type {[[number, number], [number, number]]} */

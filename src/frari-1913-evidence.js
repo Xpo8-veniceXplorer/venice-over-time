@@ -1,5 +1,8 @@
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
+export const frari1913Id = 'osm-8154422202-d4c62db875f9a624'
+export const frari1913Edition = '1913'
+
 const shaft = addReference('frari-osm-shaft', 'OpenStreetMap · 157571079 v3', 'OpenStreetMap contributors',
   'https://www.openstreetmap.org/way/157571079/history/3', { rights: bi('ODbL 1.0', 'ODbL 1.0') })
 const crown = addReference('frari-osm-crown', 'OpenStreetMap · 815442220 v1', 'OpenStreetMap contributors',
