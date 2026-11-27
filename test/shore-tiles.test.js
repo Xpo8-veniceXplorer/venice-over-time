@@ -66,6 +66,12 @@ test('a bank drawn twice keeps the part only one ring draws', () => {
   assert.ok(missing.length <= 4, String(missing))
 })
 
+test('a bank that two rings trace is drawn once', () => {
+  const lines = shoreLines([square(1000, 1000, 3000, 3000)], [{ rings: square(1000, 1000, 3000, 3000), box: [1000, 1000, 3000, 3000], water: true }])
+  const length = lines.reduce((sum, line) => sum + line.slice(1).reduce((part, [x, y], i) => part + Math.hypot(x - line[i][0], y - line[i][1]), 0), 0)
+  assert.ok(Math.abs(length - 8000) <= 8, String(length))
+})
+
 test('a shore crossing the tile edge reaches the edge', () => {
   // The east bank's last piece has its midpoint outside the tile.
   const lines = shoreLines([square(-200, 1000, extent + 30, 3000)], [])

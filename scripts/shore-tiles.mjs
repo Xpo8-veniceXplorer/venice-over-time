@@ -104,10 +104,11 @@ export function shoreLines(water, surfaces) {
   /** @type {Map<string, number[][]>} */
   const drawn = new Map()
   const cell = (/** @type {number} */ x, /** @type {number} */ y) => `${Math.floor(x / 16)},${Math.floor(y / 16)}`
-  // Whether a drawn kerb running the same way already passes this point.
+  // Whether a drawn kerb running the same way already passes this point. Kerbs
+  // are filed by their midpoint, up to half a piece (24 units) from either end.
   const drawnAt = (/** @type {Point} */ point, /** @type {number} */ dx, /** @type {number} */ dy) => {
-    for (let i = -1; i <= 1; i++) {
-      for (let j = -1; j <= 1; j++) {
+    for (let i = -2; i <= 2; i++) {
+      for (let j = -2; j <= 2; j++) {
         for (const [ax, ay, bx, by] of drawn.get(cell(point.x + i * 16, point.y + j * 16)) ?? []) {
           const length = Math.hypot(bx - ax, by - ay) || 1
           const along = ((point.x - ax) * (bx - ax) + (point.y - ay) * (by - ay)) / length ** 2
