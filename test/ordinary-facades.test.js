@@ -1566,7 +1566,7 @@ test('a cadastral edge adds only its windows and keeps Castello’s whole-wall a
   }
 })
 
-test('a matched edge on an unaudited wall retains the whole-wall grade and omits trim', () => {
+test('a matched edge on an unaudited wall keeps the extrusion tone and whole-wall grade and omits trim', () => {
   const properties = { building_id: 'osm-19269730-0e7f27eed43ce3fc', tier: 'wall',
     first: 0, last: 7, height: 5, base: 0, height_source: 'atlas-modern-massing' }
   const house = featureFor(buildingTile({ x: 35013, y: 23462, z: 16 }), properties.building_id, 2)
@@ -1575,7 +1575,12 @@ test('a matched edge on an unaudited wall retains the whole-wall grade and omits
   const scene = new Scene()
   const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, periodAppearance)
   assert.equal(scene.children.length, 1)
-  assert.deepEqual([...scene.children[0].geometry.attributes.facadeTrim.array], [0, 0, 0, 0])
+  const { color, facadeTrim } = scene.children[0].geometry.attributes
+  assert.deepEqual([...facadeTrim.array], [0, 0, 0, 0])
+  const hex = paintFor('1846')(house.properties, 18)
+  assert.notEqual(hex, periodAppearance('1846').colour.value)
+  const rgb = new Color(hex).toArray().map(Math.fround)
+  assert.deepEqual([...color.array], [...rgb, ...rgb, ...rgb, ...rgb])
   dispose()
 
   for (const [locale, attribute, field] of [['en', 'Appearance', 'Façade type'], ['it', 'Aspetto', 'Tipo di facciata']]) {
