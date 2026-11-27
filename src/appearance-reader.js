@@ -10,7 +10,7 @@ const words = {
     bridgeFields: { wall: 'Visible bridge material', colour: 'Bridge colour' },
     fields: { wall: 'Wall material', trim: 'Trim material', roof: 'Roof material', colour: 'Wall colour', facade: 'Façade type',
       foundation: 'Southwest foundation material', foundationColour: 'Foundation display colour', floor: 'Hall floor material',
-      upperWall: 'Upper wall material', surface: 'Material indicated by the marker' },
+      upperWall: 'Upper wall material', surface: 'Material indicated by the marker', tread: 'Stair tread material' },
     grades: { A: 'Measured', B: 'Depicted', C: 'Inferred', D: 'Placeholder' },
     inferredColour: 'Illustrative colour inferred from period materials and finishes.',
     illustrativeFinish: 'Illustrative finish inferred from frontage types around Rialto. The finish of this building remains unknown.',
@@ -22,7 +22,7 @@ const words = {
     bridgeFields: { wall: 'Materiale visibile del ponte', colour: 'Colore del ponte' },
     fields: { wall: 'Materiale dei muri', trim: 'Materiale delle cornici', roof: 'Materiale della copertura', colour: 'Colore dei muri', facade: 'Tipo di facciata',
       foundation: 'Materiale della fondazione sud-occidentale', foundationColour: 'Tinta illustrativa della fondazione', floor: 'Materiale del pavimento dell’aula',
-      upperWall: 'Materiale dell’alzato superiore', surface: 'Materiale indicato dal segno in pianta' },
+      upperWall: 'Materiale dell’alzato superiore', surface: 'Materiale indicato dal segno in pianta', tread: 'Materiale delle pedate' },
     grades: { A: 'Misurato', B: 'Raffigurato', C: 'Inferito', D: 'Segnaposto' },
     inferredColour: 'Tinta indicativa dedotta dai materiali e dalle finiture dell’epoca.',
     illustrativeFinish: 'Finitura indicativa dedotta dai tipi di facciata attorno a Rialto. La finitura di questo edificio resta sconosciuta.',
@@ -64,6 +64,7 @@ const materialNames = {
   'patinated-bronze': ['Patinated bronze', 'Bronzo patinato'],
   'sheet-metal': ['Sheet metal', 'Lamiera'],
   'prefabricated-reinforced-concrete': ['Prefabricated reinforced concrete', 'Calcestruzzo armato prefabbricato'],
+  'gilded-copper': ['Gilded copper', 'Rame dorato'],
 }
 
 const facadeNames = {

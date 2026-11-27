@@ -32,7 +32,8 @@
     "iron": { "baseColor": "#555b59", "roughness": 0.78, "metalness": 0.6, "firstYear": 1854 },
     "patinated-bronze": { "baseColor": "#575c4f", "roughness": 0.82, "metalness": 0.55, "firstYear": 1887 },
     "sheet-metal": { "baseColor": "#858c8e", "roughness": 0.78, "metalness": 0.52, "firstYear": 1729 },
-    "prefabricated-reinforced-concrete": { "baseColor": "#b1ab9e", "roughness": 0.9, "metalness": 0, "firstYear": 1989 }
+    "prefabricated-reinforced-concrete": { "baseColor": "#b1ab9e", "roughness": 0.9, "metalness": 0, "firstYear": 1989 },
+    "gilded-copper": { "baseColor": "#b49a58", "roughness": 0.62, "metalness": 0.65, "firstYear": 1156 }
   },
   "editions": {
     "421": "lagoon",
@@ -706,6 +707,18 @@
       "rights": {
         "en": "Viewing service of the Ministry of the Environment.",
         "it": "Servizio di consultazione del Ministero dell’Ambiente."
+      }
+    },
+    "masegno-paving": {
+      "kind": "study",
+      "title": {
+        "en": "Masegno, the trachyte paving of Venice",
+        "it": "Masegno, la pavimentazione in trachite di Venezia"
+      },
+      "url": "https://it.wikipedia.org/wiki/Masegno",
+      "note": {
+        "en": "Grey trachyte from the Euganean Hills paves the streets and campi of Venice.",
+        "it": "La trachite grigia dei Colli Euganei pavimenta calli e campi di Venezia."
       }
     },
     "rialto-carpaccio-frontages": {
@@ -1582,7 +1595,16 @@
     ],
     "ducal-campanile": [
       {
-        "eraIds": ["c1200", "c1346"],
+        "eraIds": ["c1200"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-cap"] },
+        "trim": { "value": "timber", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": {
+          "en": "The belfry piers, arches and cornices take the period’s timber trim. Istrian stone reached Venice only in the second half of the 13th century. The belfry’s own trim material is unknown.",
+          "it": "Pilastri, archi e cornici della cella campanaria usano le cornici lignee dell’epoca. La pietra d’Istria giunse a Venezia solo nella seconda metà del Duecento. Il materiale effettivo delle cornici della cella è ignoto."
+        } },
+        "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-cap"] }
+      },
+      {
+        "eraIds": ["c1346"],
         "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["campanile-cap"] },
         "facade": { "value": "none", "grade": "C", "sourceIds": ["campanile-cap"] }
       }
@@ -1688,7 +1710,11 @@
         "trim": { "value": "istrian-stone", "grade": "C", "sourceIds": ["rialto-sirac-2024", "rialto-stone-material"] },
         "roof": { "value": "sheet-metal", "grade": "C", "sourceIds": ["rialto-arendt-2024"] },
         "colour": { "value": "#ddd8ca", "grade": "B", "sourceIds": ["rialto-sirac-2024"] },
-        "facade": { "value": "rialto-stone-bridge", "grade": "B", "sourceIds": ["rialto-sirac-2024", "rialto-chralowicz-2026"] }
+        "facade": { "value": "rialto-stone-bridge", "grade": "B", "sourceIds": ["rialto-sirac-2024", "rialto-chralowicz-2026"] },
+        "tread": { "value": "euganean-stone", "grade": "C", "sourceIds": ["rialto-chralowicz-2026", "masegno-paving"], "note": {
+          "en": "The photograph shows charcoal-grey treads. They are drawn as Euganean trachyte, the city’s paving stone. The stone type is unverified.",
+          "it": "La fotografia mostra pedate grigio antracite. Sono rese come trachite euganea, la pietra delle pavimentazioni cittadine. Il tipo di pietra non è verificato."
+        } }
       },
       {
         "eraIds": ["1846", "c1863", "c1886", "1913", "1997"],

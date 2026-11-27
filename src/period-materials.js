@@ -45,12 +45,13 @@ export const periodAppearanceSources = {
  *   floor?: AppearanceField<MaterialId>,
  *   upperWall?: AppearanceField<MaterialId>,
  *   surface?: AppearanceField<MaterialId>,
+ *   tread?: AppearanceField<MaterialId>,
  * }} Appearance */
 /** @typedef {{eraIds: string[]} & Partial<Appearance>} AppearanceOverride */
 
 const overrides = /** @type {Record<string, AppearanceOverride[]>} */ (data.overrides)
 /** @type {(keyof Appearance)[]} */
-const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface']
+const fields = ['wall', 'trim', 'roof', 'colour', 'facade', 'foundation', 'foundationColour', 'floor', 'upperWall', 'surface', 'tread']
 
 const dorigoBuildings = /** @type {SourceId[]} */ (['dorigo-buildings'])
 /** @type {Partial<Appearance>} */
@@ -217,6 +218,7 @@ export function appearanceFor(eraId, buildingId, properties) {
     ...(observed?.floor && { floor: observed.floor }),
     ...(observed?.upperWall && { upperWall: observed.upperWall }),
     ...(observed?.surface && { surface: observed.surface }),
+    ...(observed?.tread && { tread: observed.tread }),
   }
 }
 
