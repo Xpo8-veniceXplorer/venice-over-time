@@ -35,15 +35,6 @@ export function hasGrandCanalMouthView(eraId, placeId) {
   return eraId === 'c1729' && placeId === saluteId
 }
 
-export function isGrandCanalMouthCamera(camera) {
-  const saved = grandCanalMouthView.camera
-  const bearing = ((camera.bearing % 360) + 360) % 360
-  return camera.center.every((value, index) => Math.abs(value - saved.center[index]) < 0.000005) &&
-    Math.abs(camera.zoom - saved.zoom) < 0.005 &&
-    Math.abs(camera.pitch - saved.pitch) < 0.05 &&
-    Math.abs(bearing - saved.bearing) < 0.05
-}
-
 export function grandCanalMouthSurfaceColour(eraId, placeId, surface) {
   return hasGrandCanalMouthView(eraId, placeId) && Object.hasOwn(surfaceColours, surface)
     ? surfaceColours[surface] : undefined

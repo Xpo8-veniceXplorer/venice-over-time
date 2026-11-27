@@ -12,13 +12,14 @@ import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Targ
 import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
 import { evidenceEditionIds, productionAreas } from './city-evidence.js'
-import { districtCamera, nearestPlace, reviewCamera } from './review-cameras.js'
+import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { arcadeReading } from './grand-canal-arcades.js'
-import { grandCanalMouthView, hasGrandCanalMouthView, isGrandCanalMouthCamera } from './grand-canal-mouth.js'
+import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
+import { rialtoComparisonView } from './rialto-comparison-views.js'
 import { sanPoloMarket1997 } from './san-polo-market-1997.js'
 
 performance.setResourceTimingBufferSize(5000)
@@ -69,8 +70,10 @@ let listOpen = false,
 const small = matchMedia('(max-width: 760px)')
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
-  $('app').classList.toggle('canaletto-comparison', state.view === '3d' && !state.inspection &&
-    hasGrandCanalMouthView(state.era, state.place) && isGrandCanalMouthCamera(state.camera))
+  const comparison = hasGrandCanalMouthView(state.era, state.place)
+    ? grandCanalMouthView : rialtoComparisonView(state.era, state.place)
+  $('app').classList.toggle('appearance-comparison', state.view === '3d' && !state.inspection &&
+    Boolean(comparison && isComparisonCamera(state.camera, comparison.camera)))
   $('angles').textContent =
     Math.round(state.camera.pitch) + '° / ' + heading() + '°'
   $('angles').setAttribute(
@@ -172,6 +175,12 @@ function renderStory() {
   const model = state.view === '3d' ? reconstructionNotes(era.id, p.id, locale) : null
   const mouthView = hasGrandCanalMouthView(era.id, p.id)
     ? `<button class="notes" data-approach="grand-canal-mouth">${h(grandCanalMouthView.label[locale])}</button>` : ''
+  const rialtoView = model && rialtoComparisonView(era.id, p.id)
+  const rialto = rialtoView ? `<section class="model-note">
+    <button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>
+    ${rialtoView.sources.map(source => `<p><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])} · ${h(source.credit[locale])}</a></p>`).join('')}
+    <p>${h(rialtoView.note[locale])}</p>
+    </section>` : ''
   const camerlenghi = model && hasCamerlenghiView(era.id, p.id)
     ? `<details class="model-note" data-camerlenghi-evidence><summary>${h(camerlenghiView.title[locale])}</summary>
       <p>${h(camerlenghiView.note[locale])}</p>
@@ -184,7 +193,7 @@ function renderStory() {
       : ''
   $('story').innerHTML =
     header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${closest.year}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
+    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>${rialto}
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${o.year}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
@@ -761,7 +770,8 @@ document.addEventListener('click', (event) => {
   if (button.dataset.approach) {
     if (button.dataset.approach === 'grand-canal-mouth') state.inspection = ''
     const approach = button.dataset.approach
-    if (approach === 'murano-donato' ||
+    const rialto = rialtoComparisonView(state.era, state.place)
+    if (approach === rialto?.approach || approach === 'murano-donato' ||
         (approach === 'grand-canal-arcades' && state.era === 'c1200' && state.place === 'ponte-di-rialto')) {
       state.view = '3d'
       state.inspection = ''
