@@ -292,7 +292,8 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
         ${terrainLink}
       </div>
     </section>`
-  const exact = observation.year === era.year
+  const exact = observation.year === era.year && !observation.dateLabel
+  const evidenceDate = observation.dateLabel?.[locale] ?? observation.year
   const northernLocator = era.id === 'c840' && ['early-altinum', 'early-ammiana'].includes(place.id)
   const evidenceLabel = place.type === 'future-site' || northernLocator ? t.early.orientationPoint : exact ? t.evidence : t.nearest
   const oldAnchor = !place.id.startsWith('early-') && !exact
@@ -326,7 +327,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
   return `${inscription}${arcades}<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : ''}
-    ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(observation.year)}</span>${h(evidenceLabel)}</p>${note}` : ''}
+    ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(evidenceDate)}</span>${h(evidenceLabel)}</p>${note}` : ''}
     ${campoRialtoNote}${campoRialtoLink}
     ${rivoalto421 ? rivoalto421Notes(locale) : ''}
     ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}
@@ -343,7 +344,7 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
       </div>
     </section>
     ${oldAnchor ? `<section class="across"><details>
-      <summary><b>${h(observation.year)}</b> ${h(t.nearest)}</summary>${note}</details></section>` : ''}`
+      <summary><b>${h(evidenceDate)}</b> ${h(t.nearest)}</summary>${note}</details></section>` : ''}`
 }
 
 function gradesList(grades, locale) {
