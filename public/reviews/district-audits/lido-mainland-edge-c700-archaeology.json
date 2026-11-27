@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
+  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
   "note": {
-    "en": "No archaeological site lies in this area around 700; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and their proposed seventh-century emergence is recorded as contested.",
-    "it": "Intorno al 700 in quest’area non vi sono siti archeologici; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo da loro proposta è registrata come lettura discussa."
+    "en": "No archaeological site lies in this area around 700; the Fusina structure dates to the eighth century. The terrain readings match Favero and Serandrei Barbero (1983) and Bondesan and Furlanetto (2012), and their proposed seventh-century emergence is published in the reader as an alternative reading. The water levels remain provisional scenarios; their numerical check against the central curves is open.",
+    "it": "Intorno al 700 in quest’area non vi sono siti archeologici; la struttura di Fusina risale all’VIII secolo. Le letture del terreno concordano con Favero e Serandrei Barbero (1983) e con Bondesan e Furlanetto (2012); l’emersione del VII secolo da loro proposta è pubblicata nella scheda come lettura alternativa. I livelli dell’acqua restano scenari provvisori; la loro verifica numerica sulle curve del centro è aperta."
   },
   "scope": "Each archaeological and geomorphological reading shown for the area–edition, checked against its published report.",
   "readings": [
@@ -80,7 +80,7 @@
     },
     {
       "id": "water-level",
-      "reading": "Provisional lagoon-wide mean sea level -1.5 m ZMPS (-1.7 to -0.9).",
+      "reading": "Provisional lagoon-wide mean sea-level scenarios on ZMPS: working -1.5 m, with editorial low and high bounds of -1.7 and -0.9 m.",
       "appliesTo": [
         "all cells"
       ],
@@ -93,8 +93,8 @@
         "finding": "ZMPS is the mean tide level of 1884–1909, central year 1897, adopted in 1910. Relative sea level rose about 2.5 mm/yr over the last 150 years."
       },
       "record": "§2.1",
-      "verdict": "consistent at grade C",
-      "note": "Datum verified. The central curves (Ammerman 1999, 2017) were not reopened; Fontana’s Cittanova series is an external comparison on another datum and is recorded as contested."
+      "verdict": "datum verified; numerical level open",
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level comes from curves not reopened in this pass (research record, water.verification), and the low and high values are editorial bounds. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
     },
     {
       "id": "lido-settlement",
@@ -129,8 +129,8 @@
         "finding": "p. 84: a 50 cm change in sea level can submerge or expose 50% of the lagoon basin, and the first sector against the coast is of littoral sands. p. 85: in the fourth sector, nearest the mainland, the base of the lagoon deposits lies about 2.5 m deep or less, and Roman building remains show that lagoon water invaded it after the marine ingression at the end of the Roman period, or later in some zones. p. 100: the late Roman transgression submerged settlements; a brief, rapid fall in sea level favoured the emergence of lagoon floors in the seventh century."
       },
       "record": "p. 100",
-      "verdict": "recorded as contested",
-      "note": "Not drawn as a separate state; the low scenario covers a lower surface."
+      "verdict": "consistent; published as an alternative reading",
+      "note": "The c. 700 Lido note states it with its citation; the low scenario illustrates sensitivity to a lower level."
     }
   ],
   "previousReviews": [

@@ -6,10 +6,10 @@
   "status": "passed",
   "reviewer": "Atlas archaeology check R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
+  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
   "note": {
-    "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated.",
-    "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare."
+    "en": "Calaon reports eighth-century radiocarbon dates for the Fusina 1 piles. The 1996 AIASub abstract and the lagoon park list give other readings, now named and linked in the reader. The excavation report and laboratory table were not available. The Sant’Ilario grant of May 819 matches the SAAME edition, and Metamauco stays unlocated. The water levels remain provisional scenarios; their numerical check against the central curves is open.",
+    "it": "Calaon riferisce datazioni al radiocarbonio dell’VIII secolo per i pali di Fusina 1. L’abstract AIASub del 1996 e l’elenco del parco archeologico lagunare propongono altre letture, ora citate e collegate nella scheda. Il rapporto di scavo e la tabella di laboratorio non erano disponibili. La concessione di Sant’Ilario del maggio 819 corrisponde all’edizione SAAME e Metamauco resta da localizzare. I livelli dell’acqua restano scenari provvisori; la loro verifica numerica sulle curve del centro è aperta."
   },
   "scope": "Each archaeological and geomorphological reading shown for the area–edition, checked against its published report.",
   "readings": [
@@ -79,7 +79,7 @@
     },
     {
       "id": "water-level",
-      "reading": "Provisional lagoon-wide mean sea level -1.35 m ZMPS (-1.6 to -0.8).",
+      "reading": "Provisional lagoon-wide mean sea-level scenarios on ZMPS: working -1.35 m, with editorial low and high bounds of -1.6 and -0.8 m.",
       "appliesTo": [
         "all cells"
       ],
@@ -92,8 +92,8 @@
         "finding": "ZMPS is the mean tide level of 1884–1909, central year 1897, adopted in 1910. Relative sea level rose about 2.5 mm/yr over the last 150 years."
       },
       "record": "§2.1",
-      "verdict": "consistent at grade C",
-      "note": "Datum verified. The central curves (Ammerman 1999, 2017) were not reopened; Fontana’s Cittanova series is an external comparison on another datum and is recorded as contested."
+      "verdict": "datum verified; numerical level open",
+      "note": "Zanchettin §2.1 verifies the ZMPS datum. The working level comes from curves not reopened in this pass (research record, water.verification), and the low and high values are editorial bounds. The dated observations reopened (Housley et al. 2004; Favero and Serandrei Barbero p. 100; Fontana et al. p. 16) are activity levels or regional context and do not fix it. The reader presents the three levels as provisional model sensitivity, not dated flooding."
     },
     {
       "id": "lido-settlement",
@@ -129,7 +129,7 @@
       },
       "record": "PDF p. 17",
       "verdict": "consistent with its published report; primary excavation report not available",
-      "note": "The reader attributes the date to Calaon and names the AIASub 1996 and lagoon-park readings. The excavation report and laboratory table (Bressan 1997; Bressan and Fozzati 1997) were not available online; Fusina therefore stays a pin with no geometry."
+      "note": "The reader attributes the date to Calaon and names and links the summary of the AIASub 1996 paper (which dates only the Brenta diversion to after 1400) and the lagoon park list. The excavation report and laboratory table (Bressan 1997; Bressan and Fozzati 1997) were not available online; Fusina therefore stays a pin with no geometry."
     },
     {
       "id": "sant-ilario",

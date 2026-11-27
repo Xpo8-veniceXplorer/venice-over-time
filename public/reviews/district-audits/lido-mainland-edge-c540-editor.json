@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
+  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
   "note": {
     "en": "Every one of the 23 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Ten cells covering about 102 km² change class between the low and high water scenarios. No dated site lies in this area at this date.",
     "it": "Tutti i 23 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Dieci unità, per circa 102 km², cambiano classe tra lo scenario basso e quello alto. In quest’area non vi sono siti datati per questa data."
@@ -1515,25 +1515,25 @@
       "id": "adriatic-class",
       "finding": "The evidence card called the open Adriatic a channel.",
       "fix": "fixed",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "terrain-roof",
       "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
       "fix": "fixed: roof marked not applicable (N) on every cell",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "san-nicolo-label",
       "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
       "fix": "fixed",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "row-limits",
       "finding": "The limits did not state the row’s water-sensitive area.",
       "fix": "fixed: count and area stated in both languages, with the no-picture line",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     }
   ],
   "sources": {
@@ -1546,6 +1546,8 @@
     "landscape/datum": "https://doi.org/10.5194/nhess-21-2643-2021",
     "landscape/central1999": "https://doi.org/10.1017/S0003598X00088268",
     "landscape/north2025": "https://doi.org/10.1002/arp.70004",
+    "housley2004": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "mcclennen2006": "https://doi.org/10.2112/03-0113.1",
     "metamauco": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf"
   },
   "previousReviews": [

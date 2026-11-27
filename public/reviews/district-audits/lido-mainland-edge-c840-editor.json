@@ -6,7 +6,7 @@
   "status": "passed",
   "reviewer": "Atlas historical editor R-LME (Claude Opus 5.5)",
   "date": "2026-11-27",
-  "reviewedRevision": "ad283ef5f2f14cfece1adf11f710c7c018d2ad1a",
+  "reviewedRevision": "90e6e6988107b934d4c58d2ca7a858d5ad4d7337",
   "note": {
     "en": "Every one of the 22 terrain polygons was checked against its cited sources. Position C holds only for broad regional orientation, and the two inlets are D. Footprint, height, appearance and date are D, and roofs are not applicable. No attribute fails its stated grade. Nine cells covering about 101.9 km² change class between the low and high water scenarios. The Malamocco, Fusina and Sant’Ilario places match their sources after the Fusina text was corrected.",
     "it": "Tutti i 22 poligoni del terreno sono stati verificati sulle fonti citate. Il grado C della posizione vale solo per l’orientamento regionale generale e le due bocche sono di grado D. Sagoma, altezza, aspetto e data sono di grado D e il tetto non è applicabile. Nessun attributo smentisce il grado dichiarato. Nove unità, per circa 101,9 km², cambiano classe tra lo scenario basso e quello alto. I luoghi di Malamocco, Fusina e Sant’Ilario corrispondono alle fonti dopo la correzione del testo su Fusina."
@@ -1486,8 +1486,8 @@
         "it": "Una struttura lignea dell’VIII secolo a Fusina"
       },
       "text": {
-        "en": "Calaon reports that piles at the Fusina 1 site, excavated in 1997, belong to a timber structure radiocarbon-dated to the eighth century. Other notices of submerged remains at Fusina report a Roman pier base and a production site of after 1400. Use of the structure in 840 is unproven. The marker gives a broad locality only. The exact position, the historical river mouth and the structure’s extent and dimensions remain uncertain.",
-        "it": "Calaon riferisce che i pali del sito di Fusina 1, scavato nel 1997, appartengono a una struttura lignea datata al radiocarbonio all’VIII secolo. Altre notizie sui resti sommersi di Fusina riferiscono la base di un molo di età romana e un sito produttivo successivo al 1400. L’uso della struttura nell’840 non è dimostrato. Il simbolo indica soltanto la località generale. Restano incerte la posizione esatta, la foce storica, l’estensione e le dimensioni della struttura."
+        "en": "Calaon reports that piles at the Fusina 1 site, excavated in 1997, belong to a timber structure radiocarbon-dated to the eighth century. A summary of Fozzati and Bressan’s 1996 conference paper reads the submerged remains as a production settlement that supplied drinking water to Venice after the Brenta mouth was diverted there after 1400. The lagoon park list records a Roman pier base found at Fusina in 1994. Use of the structure in 840 is unproven. The marker gives a broad locality only. The exact position, the historical river mouth and the structure’s extent and dimensions remain uncertain.",
+        "it": "Calaon riferisce che i pali del sito di Fusina 1, scavato nel 1997, appartengono a una struttura lignea datata al radiocarbonio all’VIII secolo. Il resoconto della relazione di Fozzati e Bressan al convegno del 1996 interpreta i resti sommersi come un insediamento produttivo destinato, dopo la deviazione della foce del Brenta in quell’area dopo il 1400, all’approvvigionamento di acqua potabile per Venezia. L’elenco del parco archeologico lagunare segnala la base di un molo di età romana individuata a Fusina nel 1994. L’uso della struttura nell’840 non è dimostrato. Il simbolo indica soltanto la località generale. Restano incerte la posizione esatta, la foce storica, l’estensione e le dimensioni della struttura."
       },
       "source": "Calaon · Archaeology of Metamauco",
       "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
@@ -1523,31 +1523,31 @@
       "id": "adriatic-class",
       "finding": "The evidence card called the open Adriatic a channel.",
       "fix": "fixed",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "terrain-roof",
       "finding": "Terrain cells carried roof grade D, shown as a placeholder in roof inspection.",
       "fix": "fixed: roof marked not applicable (N) on every cell",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "san-nicolo-label",
       "finding": "The San Nicolò opening was labelled without qualification although its position is D.",
       "fix": "fixed",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "row-limits",
       "finding": "The limits only asked to confirm river mouths and inlets and did not describe the scene or its water-sensitive area.",
       "fix": "fixed: count and area stated in both languages, with the no-picture line",
-      "commit": "0995f111"
+      "commit": "ad5da215"
     },
     {
       "id": "fusina-pin-text",
       "finding": "The Fusina pin called the site a landing, which its source does not say.",
-      "fix": "fixed: names the radiocarbon-dated timber structure and the other published readings",
-      "commit": "ad283ef5"
+      "fix": "fixed: credits the radiocarbon-dated timber structure to Calaon, dates only the Brenta diversion to after 1400, and links the AIASub summary and the park list",
+      "commit": "c6a4ee8d, 90e6e698"
     }
   ],
   "sources": {
@@ -1559,6 +1559,8 @@
     "landscape/altinum": "https://doi.org/10.1126/science.1174206",
     "landscape/datum": "https://doi.org/10.5194/nhess-21-2643-2021",
     "landscape/central2017": "https://doi.org/10.15184/aqy.2017.164",
+    "housley2004": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+    "mcclennen2006": "https://doi.org/10.2112/03-0113.1",
     "metamauco": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
     "pact": "https://fontesistrie.eu/840_PL",
     "ilario": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
