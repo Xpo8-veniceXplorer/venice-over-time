@@ -1,0 +1,4101 @@
+{
+  "id": "medieval-edges",
+  "title": {
+    "en": "Edges of built ground, c. 1200 and c. 1346",
+    "it": "Margini dell’area edificata, 1200 circa e 1346 circa"
+  },
+  "status": "research",
+  "method": "docs/period-city-medieval.md",
+  "editions": ["c1200", "c1346"],
+  "areas": ["cannaregio", "castello", "dorsoduro", "san-marco", "san-polo", "santa-croce", "giudecca"],
+  "cityBounds": [12.3, 45.42, 12.372, 45.452],
+  "regenerate": "uv run --python 3.13 --with 'shapely==2.2.0' --with 'mapbox-vector-tile==2.1.0' python -B -m scripts.period_city.medieval_edges",
+  "gradeLegend": {
+    "A": "Measured: surviving fabric measured today and dated to the period.",
+    "B": "Depicted or recorded: a dated document, plan or view of the period records the attribute.",
+    "C": "Inferred: reasoned from dated records located by parish, from type or from a later survey, with the reasoning recorded.",
+    "D": "Placeholder: nothing beyond the presence of the locality is known."
+  },
+  "stateLegend": {
+    "built": "Inside the built ground: houses, yards, campi, gardens between houses and narrow rii.",
+    "reclaimed": "Filled within the preceding few decades. Lots laid out, houses sparse. Counted as built ground but should carry the outskirts or new-fringe material mix.",
+    "open": "Dry ground without houses: vineyards, orchards, empty plots, gardens behind a canal-front strip.",
+    "marsh": "Paludes or velme: ground flooded at the higher tides, or tidal flat.",
+    "water": "Open water or channel."
+  },
+  "sources": {
+    "dorigo-1995": {
+      "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II, L’età del Comune (Treccani, 1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "Full text and notes read online, 27 November 2026."
+    },
+    "crouzet-pavan-1995": {
+      "title": "Élisabeth Crouzet-Pavan, ‘La conquista e l’organizzazione dello spazio urbano’, in Storia di Venezia II, L’età del Comune (Treccani, 1995), pp. 549–576",
+      "url": "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
+      "access": "Full text read online, 27 November 2026. The online edition gives no page numbers for passages."
+    },
+    "crouzet-pavan-1997": {
+      "title": "Élisabeth Crouzet-Pavan, ‘Sviluppo e articolazione della città’, in Storia di Venezia III, La formazione dello Stato patrizio (Treccani, 1997), pp. 729–781",
+      "url": "https://www.treccani.it/enciclopedia/sviluppo-e-articolazione-della-citta_(Storia-di-Venezia)/",
+      "access": "Full text and notes read online, 27 November 2026. The online edition gives no page numbers for passages."
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "Text searched online, 27 November 2026."
+    },
+    "dorigo-2003": {
+      "title": "Wladimiro Dorigo, Venezia romanica. La formazione della città medioevale fino all’età gotica (Istituto Veneto and Cierre, 2003), atlas plates",
+      "url": "https://www.wladimirodorigo.eu/soloWladimiro.htm",
+      "access": "Not consulted. The plates are in copyright and not online. Bibliographic record only."
+    },
+    "schulz-2004-review": {
+      "title": "Debra Pincus, review of Juergen Schulz, The New Palaces of Medieval Venice (2004), caa.reviews, 5 April 2006",
+      "url": "https://doi.org/10.3202/caa.reviews.2006.37",
+      "access": "Review only. The book was not consulted."
+    },
+    "sanudo-1105-fire": {
+      "title": "Marin Sanudo, Vite dei duchi di Venezia, on the fire of January 1105, quoted in Conoscere Venezia, ‘Rio Terà dei Santi Apostoli’",
+      "url": "https://www.conoscerevenezia.it/?p=38281",
+      "access": "Quotation read online. The Sanudo manuscript and edition were not consulted."
+    },
+    "malgarotto-1926": {
+      "title": "Giovanni Malgarotto, Il Gazzettino, 29 September 1926, excerpt in Conoscere Venezia",
+      "url": "https://www.conoscerevenezia.it/?p=120369",
+      "access": "Secondary. Already used in data/early-medieval.json as med-misericordia."
+    },
+    "itwiki-fondamente-nove": {
+      "title": "Italian Wikipedia, ‘Fondamente Nove’",
+      "url": "https://it.wikipedia.org/wiki/Fondamente_Nove",
+      "access": "Secondary. Read 27 November 2026. Reads the 1500 woodcut for the earlier shore and cites the 1589 Senate decree."
+    },
+    "itwiki-sant-elena": {
+      "title": "Italian Wikipedia, ‘Sant’Elena (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Sant%27Elena_(Venezia)",
+      "access": "Secondary. Read 27 November 2026."
+    },
+    "itwiki-sant-elena-church": {
+      "title": "Italian Wikipedia, ‘Chiesa di Sant’Elena (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Elena_(Venezia)",
+      "access": "Secondary. Already used in data/early-castello-c1346.json as med-sant-elena."
+    },
+    "itwiki-piazzale-roma": {
+      "title": "Italian Wikipedia, ‘Piazzale Roma’",
+      "url": "https://it.wikipedia.org/wiki/Piazzale_Roma",
+      "access": "Secondary. Read 27 November 2026."
+    },
+    "itwiki-porto": {
+      "title": "Italian Wikipedia, ‘Porto di Venezia’, on the Stazione Marittima works of 1869–1880",
+      "url": "https://it.wikipedia.org/wiki/Porto_di_Venezia",
+      "access": "Secondary. Read 27 November 2026."
+    },
+    "itwiki-santa-lucia-station": {
+      "title": "Italian Wikipedia, ‘Stazione di Venezia Santa Lucia’",
+      "url": "https://it.wikipedia.org/wiki/Stazione_di_Venezia_Santa_Lucia",
+      "access": "Secondary. Read 27 November 2026."
+    },
+    "itwiki-sacca-san-biagio": {
+      "title": "Italian Wikipedia, ‘Sacca San Biagio’",
+      "url": "https://it.wikipedia.org/wiki/Sacca_San_Biagio",
+      "access": "Secondary. Read 27 November 2026."
+    },
+    "itwiki-giardini": {
+      "title": "Italian Wikipedia, ‘Giardini Napoleonici’",
+      "url": "https://it.wikipedia.org/wiki/Giardini_Napoleonici",
+      "access": "Secondary. Read 27 November 2026."
+    },
+    "itwiki-san-giacomo-rialto": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Giacomo di Rialto’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giacomo_di_Rialto",
+      "access": "Secondary. Read 27 November 2026. Quotes the May 1152 record of the plebanus sancti Johannis et sancti Jacobi de Rivoalto."
+    },
+    "conoscerevenezia-sacca-fisola": {
+      "title": "Conoscere Venezia, Sacca Fisola housing history",
+      "url": "https://www.conoscerevenezia.it/?p=42565",
+      "access": "Secondary. Already cited in docs/city-sources.md."
+    },
+    "santuario-lucia": {
+      "title": "Santuario di Lucia, ‘Il Santuario’ (San Geremia)",
+      "url": "https://www.santuariodilucia.it/project/il-santuario/",
+      "access": "Secondary. Read 27 November 2026. Already used in data/early-medieval.json as med-san-geremia."
+    },
+    "chorus-giacomo": {
+      "title": "Chorus Venezia, Chiesa di San Giacomo dall’Orio: rebuilding in 1225",
+      "url": "https://chorusvenezia.org/visita/chiesa-di-san-giacomo-dallorio/",
+      "access": "Secondary. Already used in data/early-santa-croce.json as med-giacomo."
+    },
+    "canalgrande-stae": {
+      "title": "Canal Grande di Venezia, Chiesa di San Stae",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/71-chiesa-di-san-stae",
+      "access": "Secondary. Already used in data/early-santa-croce.json as med-stae."
+    },
+    "venice-tourism-degola": {
+      "title": "Venice Tourism, San Zan Degolà",
+      "url": "https://www.venice-tourism.com/en/luoghi/santa-croce-district/san-zan-degol%C3%A0-st-johan-beheaded",
+      "access": "Secondary. Already used in data/early-santa-croce.json as med-degola."
+    },
+    "gloria-1164": {
+      "title": "Andrea Gloria, Codice diplomatico padovano, II, no. 851, p. 125 (15 July 1164)",
+      "url": "https://books.google.ch/books?id=79Y4AQAAMAAJ&pg=PA125",
+      "access": "Published transcription. Already used in data/early-medieval.json as med-san-silvestro-gloria."
+    },
+    "asve-biagio-cataldo": {
+      "title": "Archivio di Stato di Venezia, institution record, Santi Biagio e Cataldo della Giudecca",
+      "url": "https://web.archive.org/web/20150518085402/http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Chiave=710&Tipo=ente",
+      "access": "Archived institution record. Already cited in docs/early-lagoon.md."
+    },
+    "abbey-san-giorgio": {
+      "title": "Abbazia di San Giorgio Maggiore, Comunità benedettina: 982 grant and monastery",
+      "url": "https://www.abbaziasangiorgio.it/comunita-benedettina/",
+      "access": "Institution page. Already used in data/early-medieval.json as med-san-giorgio."
+    },
+    "procuratoria-chronology": {
+      "title": "Procuratoria di San Marco, essential chronology of the basilica",
+      "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
+      "access": "Institution page. Already cited in docs/early-1200-1346.md."
+    },
+    "zanipolo-history": {
+      "title": "Santi Giovanni e Paolo, Mission and history: 1234 grant",
+      "url": "https://santigiovanniepaolo.it/en/mission-and-history/",
+      "access": "Institution page. Already used in data/early-medieval.json as med-zanipolo."
+    },
+    "frari-history": {
+      "title": "Frari, Frati Minori Conventuali: foundation, 1250 church and Gothic works",
+      "url": "https://www.basilicadeifrari.it/frati-minori-conventuali/",
+      "access": "Institution page. Already used in data/early-medieval.json as med-frari."
+    },
+    "commemoriali": {
+      "title": "Archivio di Stato di Venezia, Commemoriali II, acts 1, 454, 462–463 (1220, 1325–1326), regesta ed. Predelli (1876)",
+      "url": "https://archive.org/details/i-libri-commemoriali-della-republica-di-venezia.-tomo-i",
+      "access": "Public-domain printed regesta. Already used in data/early-medieval.json as med-commemoriali."
+    },
+    "niero-2015": {
+      "title": "Marina Niero, Edilizia minore a Venezia tra il XIII e il XIV secolo (PhD thesis, Ca’ Foscari, 2015)",
+      "url": "https://iris.unive.it/handle/10579/5624",
+      "access": "Open repository. Pages 175–180 already used in data/early-medieval.json. The full thesis was not read for this file."
+    },
+    "barbari-1500": {
+      "title": "Jacopo de’ Barbari, View of Venice (1500), Cleveland Museum of Art 1949.565",
+      "url": "https://www.clevelandart.org/art/1949.565",
+      "access": "CC0 image. Used through the woodcut controls and the city bake."
+    },
+    "osm-extract": {
+      "title": "© OpenStreetMap contributors · OpenFreeMap planet 20261115_080022_pt, bundled Venice extract (public/modern), ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Read from the bundled z14 tiles: water polygons, named canal lines, street names and places of worship."
+    },
+    "production-areas": {
+      "title": "Atlas production areas (OSM district boundaries)",
+      "path": "data/production-areas.geojson",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Repository file."
+    },
+    "city-bake-1500": {
+      "title": "City bake, edition slot 0 (1500) dated surfaces",
+      "path": "scripts/city-geography.py",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/scripts/city-geography.py",
+      "access": "Repository file at 345f8463. Traces registered on the city plans, used here read-only."
+    },
+    "early-medieval-packet": {
+      "title": "Dated medieval site packet",
+      "path": "data/early-medieval.json",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/data/early-medieval.json",
+      "access": "Repository file at 345f8463, used read-only."
+    },
+    "early-lagoon-packet": {
+      "title": "Early lagoon landform cells",
+      "path": "data/early-lagoon/geometry.json",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/data/early-lagoon/geometry.json",
+      "access": "Repository file at 345f8463, used read-only."
+    }
+  },
+  "baseLand": {
+    "text": "Each area starts from its OSM district boundary in data/production-areas.geojson, minus every water polygon of the bundled OpenFreeMap extract that survives a 10 m morphological opening. The opening keeps rii narrower than about 20 m inside the envelope, so the polygon is an envelope of built ground, not a canal network. Bacino Orseolo (dug 1869) and the Rio Novo (1932–1933) are modern water that was land at both dates. Both are narrower than 30 m and leave small artefacts that are left in place. Today’s shore is position A where no later reclamation is recorded, and carries the uncertainty of the adjoining zone otherwise.",
+    "sourceIds": ["production-areas", "osm-extract"],
+    "grades": {
+      "position": "A",
+      "date": "C"
+    }
+  },
+  "coreRule": {
+    "coreRadiusM": 100,
+    "text": "A parish core is the ground within 100 m of a parish church listed below for that edition, plus the Rialto–San Marco spine. Dorigo puts about forty early pievi on about 300 ha, a mean of about 7.5 ha each, a disc of about 155 m radius. The inner 100 m (about 40% of that area) holds the church, its campo and the canal fronts where Dorigo’s domus a statio stood. The radius is a modeling rule, grade C.",
+    "sourceIds": ["dorigo-1995"],
+    "grade": "C",
+    "spines": [
+      {
+        "id": "rialto-san-marco-spine",
+        "label": {
+          "en": "Rialto–San Marco spine",
+          "it": "Asse Rialto–San Marco"
+        },
+        "editions": ["c1200", "c1346"],
+        "construction": {
+          "type": "buffer",
+          "metres": 60,
+          "line": [[12.33593, 45.43804], [12.33646, 45.43755], [12.33655, 45.43669], [12.33864, 45.43581], [12.33982, 45.43455]]
+        },
+        "text": "Crouzet-Pavan describes the first continuous built space along the Grand Canal between Rialto and San Marco, ringed by more scattered communities. The line joins Rialto, San Bartolomeo, San Salvador, San Zulian and the basilica, the route paved as the Merceria in 1269–1272 (Dorigo). The 60 m width is a modeling rule.",
+        "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "date": "B"
+        }
+      }
+    ]
+  },
+  "areaEditions": {
+    "cannaregio": {
+      "c1200": {
+        "summary": "Built ground is the belt along the Grand Canal from San Geremia to Santi Apostoli and inland to the Rio della Misericordia and the Rio di Santa Caterina. North of that line is marsh with scattered religious houses, among them the Crociferi. The north-west beyond the Rio de la Crea and the later Fondamente Nove band are excluded.",
+        "uncertaintyM": 200,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "C"
+        },
+        "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "itwiki-fondamente-nove", "early-medieval-packet"]
+      },
+      "c1346": {
+        "summary": "The fills of the 1330s between the Misericordia and the Sensa, the Santa Caterina–Crociferi front and the banks of the Canaleclo are added. The northernmost band at the later Madonna dell’Orto and Sant’Alvise stays marsh. The Fondamente Nove band is still lagoon.",
+        "uncertaintyM": 150,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "malgarotto-1926", "dorigo-1995", "itwiki-fondamente-nove"]
+      }
+    },
+    "castello": {
+      "c1200": {
+        "summary": "Built ground runs from San Zaccaria and Santa Maria Formosa east through the Bragora, Santa Ternita and San Biagio to the old Arsenale, with the Olivolo island. North of the Barbaria de le Tole and Santi Giovanni e Paolo, around the Celestia and Vergini, and east of the Arsenale toward San Pietro and Sant’Anna is marsh. Sant’Elena is a separate islet.",
+        "uncertaintyM": 200,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "C"
+        },
+        "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "early-medieval-packet", "itwiki-sant-elena"]
+      },
+      "c1346": {
+        "summary": "The thirteenth- and early fourteenth-century fronts are added: the Dominican precinct and the fills north of the Barbaria de le Tole, the Celestia and Vigna ground, the Vergini–San Pietro marsh, and the San Domenico and Gualtieri point south of the rio di Castello (1317–1324). The Arsenale Nuovo basin is water. The north-east beyond the Arsenale, the later gardens and modern Sant’Elena are excluded.",
+        "uncertaintyM": 150,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "commemoriali", "zanipolo-history", "city-bake-1500"]
+      }
+    },
+    "dorsoduro": {
+      "c1200": {
+        "summary": "Separate parish groups at the Mendicoli, Angelo Raffaele, San Pantalon, the Carità and San Gregorio sit on dry ground. The lacus of Angelo Raffaele, the water west of San Pantalon toward Santa Margherita, the San Basilio marsh, the palude of San Gregorio and the Santa Marta tip are excluded, as are the later port and Campo di Marte.",
+        "uncertaintyM": 200,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "C"
+        },
+        "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "malgarotto-1926", "city-bake-1500"]
+      },
+      "c1346": {
+        "summary": "San Gregorio is fully built (stone houses after 1262). The Santa Margherita and San Pantalon fronts, the Angelo Raffaele lake (drained 1330–1334) and the Santa Marta tip (1318–1340) are reclaimed. The San Basilio marsh remains. The Zattere quay line is kept at today’s position with a wider uncertainty, because no reclamation date was found.",
+        "uncertaintyM": 150,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "dorigo-1995"]
+      }
+    },
+    "san-marco": {
+      "c1200": {
+        "summary": "Almost all of San Marco is built ground: the first continuous space along the Grand Canal between Rialto and San Marco. Interior fishponds and marsh pockets at San Samuele, San Maurizio and San Salvador, and orchards and vineyards along the Canal at San Moisè, are recorded but not located. They are listed as open plots inside the edge, not drawn. San Giorgio is a monastery island.",
+        "uncertaintyM": 60,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "abbey-san-giorgio"]
+      },
+      "c1346": {
+        "summary": "Same edge. The interior pockets were drained and the piscine filled by the end of the thirteenth century. The San Giorgio harbour wall is later.",
+        "uncertaintyM": 50,
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "city-bake-1500"]
+      }
+    },
+    "san-polo": {
+      "c1200": {
+        "summary": "Built ground at Rialto, San Silvestro, San Polo, San Cassiano, San Tomà and San Stin. The lacus Badovariorum between the Frari site and San Giacomo dell’Orio, with its marshy margin, is excluded.",
+        "uncertaintyM": 120,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "early-medieval-packet"]
+      },
+      "c1346": {
+        "summary": "The lake of the Frari was filled in the last third of the thirteenth century. The palude of San Matteo at Rialto was filled in 1256. A small remnant shown on Paolino’s plan stays marsh.",
+        "uncertaintyM": 100,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "early-medieval-packet"]
+      }
+    },
+    "santa-croce": {
+      "c1200": {
+        "summary": "Luprio’s parish groups at San Giacomo dall’Orio, San Stae, Santa Maria Mater Domini, San Zan Degolà, San Simeone and Santi Simone e Giuda are built ground. The northern part of the lacus Badovariorum, the Zirada marsh, Santa Chiara’s spit, and the later Piazzale Roma, port and Marittima are excluded.",
+        "uncertaintyM": 200,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "C"
+        },
+        "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "city-bake-1500", "itwiki-piazzale-roma", "itwiki-porto"]
+      },
+      "c1346": {
+        "summary": "Santa Chiara (after 1237) and the lake margin are added. The Zirada stays marsh, with the hospital of 1329 at its edge. The convent of 1346 was founded in the edition year.",
+        "uncertaintyM": 150,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "city-bake-1500"]
+      }
+    },
+    "giudecca": {
+      "c1200": {
+        "summary": "Only the settled ground at Sant’Eufemia on Spinale and the pad of Santi Biagio e Cataldo (consecrated 1188) are built. The rest of the island is marsh or open canal-front ground, consistent with the shoals of the lagoon packet. Giudecca Nuova, Sacca Fisola and the later western fills are absent.",
+        "uncertaintyM": 200,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "C"
+        },
+        "sourceIds": ["dorigo-1995", "asve-biagio-cataldo", "early-medieval-packet", "early-lagoon-packet"]
+      },
+      "c1346": {
+        "summary": "A canal-front strip about 90 m deep is built from Santi Biagio e Cataldo to Santa Croce della Giudecca, with marsh and gardens behind it. Giudecca Nuova between Santa Croce and San Giorgio was lotted and filled in 1329–1334 and is reclaimed ground.",
+        "uncertaintyM": 150,
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "date": "B"
+        },
+        "sourceIds": ["crouzet-pavan-1997", "dorigo-1995", "barbari-1500", "early-medieval-packet"]
+      }
+    }
+  },
+  "zones": [
+    {
+      "id": "cannaregio-north-west-belt",
+      "label": {
+        "en": "North Cannaregio beyond the Misericordia",
+        "it": "Cannaregio settentrionale oltre la Misericordia"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.319, 45.4482], [12.32157, 45.44714], [12.32447, 45.44645], [12.32653, 45.44592], [12.32771, 45.4456], [12.32947, 45.4452], [12.33033, 45.44494], [12.33194, 45.44452], [12.33298, 45.44397], [12.33368, 45.44355], [12.33434, 45.44299], [12.33506, 45.44317], [12.3355, 45.4437], [12.33604, 45.44425], [12.3365, 45.447], [12.333, 45.4505], [12.319, 45.4505], [12.319, 45.4482]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "text": "Marsh in c. 1200. Reclamation from the Rio della Misericordia northward is recorded from the 1330s (see the next zone). No dated fill north of the Rio della Sensa before 1346 was found."
+      },
+      "uncertaintyM": 200,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "osm-extract"],
+      "derivation": "South edge traced on the OSM centre lines of the Rio di San Girolamo and the Rio della Misericordia, then north along the Canale della Misericordia. Dorigo reads Paolino’s north front between the Canaleclo and the Arsenale as the city breaking into marsh, and the long Gothic lots of Cannaregio as products of that reclamation. Crouzet-Pavan says the conquest of these frontiers advanced from the Rio della Misericordia.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.333, 45.4505], [12.3365, 45.447], [12.33604, 45.44425], [12.33506, 45.44317], [12.33434, 45.44299], [12.33368, 45.44355], [12.33194, 45.44452], [12.32947, 45.4452], [12.32771, 45.4456], [12.32447, 45.44645], [12.32157, 45.44714], [12.319, 45.4482], [12.319, 45.4505], [12.333, 45.4505]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cannaregio-ghetto-nuovo-island",
+      "label": {
+        "en": "Ghetto Nuovo island",
+        "it": "Isola del Ghetto Nuovo"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.32608, 45.4455], [12.32638, 45.44525], [12.32653, 45.44507], [12.32667, 45.44481], [12.32688, 45.44485], [12.32721, 45.44496], [12.32737, 45.44508], [12.32756, 45.44535], [12.32771, 45.4456], [12.32653, 45.44592], [12.3262, 45.44575], [12.32608, 45.4455]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "earliest": 1350,
+        "text": "A 1926 newspaper account dates the consolidation of the Ghetto ground from 1350. Secondary only."
+      },
+      "uncertaintyM": 80,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "date": "D"
+      },
+      "sourceIds": ["malgarotto-1926", "osm-extract"],
+      "derivation": "The island as bounded today by the Rio del Ghetto Nuovo and the Rio di San Girolamo (OSM centre lines). The date rests on one secondary account.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32653, 45.44592], [12.32771, 45.4456], [12.32737, 45.44508], [12.32721, 45.44496], [12.32667, 45.44481], [12.32638, 45.44525], [12.32608, 45.4455], [12.3262, 45.44575], [12.32653, 45.44592]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cannaregio-san-giobbe-crea",
+      "label": {
+        "en": "San Giobbe and the Crea",
+        "it": "San Giobbe e la Crea"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.32152, 45.44496], [12.32235, 45.445], [12.3216, 45.44519], [12.32057, 45.44569], [12.31926, 45.44647], [12.31841, 45.44682], [12.3165, 45.4482], [12.314, 45.4462], [12.31672, 45.44439], [12.31744, 45.44419], [12.3179, 45.44386], [12.31928, 45.44294], [12.31979, 45.44272], [12.3201, 45.44303], [12.32078, 45.44378], [12.32113, 45.44451], [12.32152, 45.44496]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "text": "No dated settlement or fill before 1346 was found for the ground north of the Rio de la Crea and west of the Canaleclo."
+      },
+      "uncertaintyM": 200,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "D"
+      },
+      "sourceIds": ["early-medieval-packet", "osm-extract"],
+      "derivation": "Bounded by the OSM centre lines of the Rio de la Crea and the Canale di Cannaregio. The medieval packet leaves the north-west approach unmodeled. The marsh state is an inference from the absence of any record, so the date grade is D.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32078, 45.44378], [12.31979, 45.44272], [12.31928, 45.44294], [12.31744, 45.44419], [12.31672, 45.44439], [12.314, 45.4462], [12.3165, 45.4482], [12.31841, 45.44682], [12.31926, 45.44647], [12.32057, 45.44569], [12.3216, 45.44519], [12.32235, 45.445], [12.32152, 45.44496], [12.32113, 45.44451], [12.32078, 45.44378]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cannaregio-misericordia-sensa",
+      "label": {
+        "en": "Misericordia and San Marziale fills",
+        "it": "Colmate della Misericordia e di San Marziale"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "bufferMetres": 8,
+        "coordinates": [[12.32653, 45.44592], [12.32771, 45.4456], [12.32947, 45.4452], [12.33033, 45.44494], [12.33194, 45.44452], [12.33298, 45.44397], [12.33434, 45.44299], [12.33524, 45.44349], [12.33466, 45.44381], [12.33363, 45.44448], [12.33272, 45.44503], [12.33173, 45.44542], [12.3295, 45.44602], [12.32779, 45.4465], [12.3267, 45.44683], [12.32653, 45.44592]]
+      },
+      "states": {
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1330,
+        "latest": 1341,
+        "text": "Grazie for identical lots in the fills of San Marziale and San Marcuola (1330s). In 1341 the vicini of San Marcuola and San Marziale had raised new buildings on drained ground without gutters. A 1926 account dates a Misericordia fill to 1332."
+      },
+      "uncertaintyM": 120,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "malgarotto-1926", "osm-extract"],
+      "derivation": "The insula between the OSM centre lines of the Rio della Misericordia and the Rio della Sensa, buffered 8 m to include both banks. Crouzet-Pavan places the 1330s fills on the north-western margins at San Marziale and San Marcuola. Which insula each grazia concerns is not stated, so the footprint is D.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.326731, 45.446899], [12.33178, 45.445483], [12.332787, 45.445085], [12.335311, 45.443542], [12.33533, 45.443455], [12.334404, 45.442934], [12.334299, 45.442924], [12.332912, 45.443916], [12.33189, 45.444456], [12.329434, 45.445133], [12.327678, 45.445531], [12.326484, 45.445856], [12.326428, 45.445923], [12.326598, 45.446839], [12.326731, 45.446899]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "canaleclo-banks",
+      "label": {
+        "en": "Banks of the Canaleclo",
+        "it": "Rive del Canaleclo"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "buffer",
+        "metres": 45,
+        "line": [[12.32539, 45.44376], [12.32478, 45.44408], [12.32401, 45.44445], [12.32308, 45.44479], [12.3216, 45.44519], [12.32057, 45.44569], [12.31926, 45.44647], [12.31841, 45.44682]]
+      },
+      "states": {
+        "c1346": "built"
+      },
+      "dates": {
+        "text": "Dorigo reads Paolino’s plan (1320s–1346) as showing the western front on the Canaleclo edged with houses. The timber bridge at the later Guglie dates from 1285 (Tassini, quoting a chronicler)."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "derivation": "A 45 m buffer of the OSM centre line of the Canale di Cannaregio north of the Guglie, leaving roughly a 20 m house strip on each bank. The strip depth is a modeling rule.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.322843, 45.44442], [12.321331, 45.444832], [12.320243, 45.445357], [12.318926, 45.446138], [12.317987, 45.446545], [12.317835, 45.446796], [12.317944, 45.447058], [12.31821, 45.4472], [12.318544, 45.447214], [12.319551, 45.446819], [12.320921, 45.446012], [12.321871, 45.445551], [12.323346, 45.445149], [12.324276, 45.444809], [12.325105, 45.444414], [12.325854, 45.444], [12.325949, 45.443857], [12.325949, 45.44366], [12.325852, 45.443518], [12.325685, 45.443412], [12.325473, 45.443359], [12.325248, 45.443367], [12.323713, 45.444102], [12.322843, 45.44442]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cannaregio-north-east",
+      "label": {
+        "en": "Santa Caterina and Crociferi front",
+        "it": "Fronte di Santa Caterina e dei Crociferi"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.33524, 45.44349], [12.33722, 45.44289], [12.3392, 45.44239], [12.33904, 45.44193], [12.3405, 45.4412], [12.34111, 45.4414], [12.34153, 45.44206], [12.342, 45.44259], [12.344, 45.445], [12.34, 45.447], [12.3365, 45.447], [12.33604, 45.44425], [12.3355, 45.4437], [12.33524, 45.44349]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1254,
+        "text": "In 1254 the Sacchini settled on ground ‘aqua super labente’ sold by the Crociferi, whose house at Santa Sofia had been founded about a century earlier. Fills north of Santa Caterina are among the fronts active at the start of the fourteenth century."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "derivation": "North of the OSM centre lines of the Rio de Santa Caterina and the Rio dei Gesuiti to the Rio de la Panada and the lagoon. The Fondamente Nove band is removed later in the painting order.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.33604, 45.44425], [12.3365, 45.447], [12.34, 45.447], [12.344, 45.445], [12.34153, 45.44206], [12.34111, 45.4414], [12.3405, 45.4412], [12.33904, 45.44193], [12.3392, 45.44239], [12.33722, 45.44289], [12.33524, 45.44349], [12.33604, 45.44425]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "crociferi-islet",
+      "label": {
+        "en": "Crociferi hospital",
+        "it": "Ospedale dei Crociferi"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "buffer",
+        "metres": 40,
+        "line": [[12.33833, 45.44311]]
+      },
+      "states": {
+        "c1200": "built"
+      },
+      "dates": {
+        "text": "Founded about a century before the 1254 sale to the Sacchini, so by the 1150s."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "derivation": "A 40 m disc around today’s Oratorio dei Crociferi (OSM). The size of the medieval house is unknown.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.338782, 45.44294], [12.338655, 45.442832], [12.338479, 45.442765], [12.33828, 45.442752], [12.338089, 45.442792], [12.337934, 45.442882], [12.33784, 45.443005], [12.33782, 45.443145], [12.337878, 45.44328], [12.338005, 45.443388], [12.338181, 45.443455], [12.33838, 45.443468], [12.338571, 45.443428], [12.338726, 45.443338], [12.33882, 45.443215], [12.33884, 45.443075], [12.338782, 45.44294]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "castello-north-fills",
+      "label": {
+        "en": "North of the Barbaria de le Tole",
+        "it": "A nord della Barbaria de le Tole"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.33985, 45.43889], [12.341, 45.4389], [12.3427, 45.439], [12.3443, 45.4389], [12.34591, 45.43885], [12.34618, 45.43991], [12.34632, 45.44012], [12.3485, 45.4415], [12.344, 45.445], [12.342, 45.44259], [12.34153, 45.44206], [12.34111, 45.4414], [12.34051, 45.44047], [12.34004, 45.43986], [12.33985, 45.43889]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1234,
+        "latest": 1340,
+        "text": "June 1234 grant to the Dominicans of a ‘pecia de terra aqua superlabente’ at Santa Maria Formosa. Three texts of 1278 measure progress. Fills west of the rio of Santi Giovanni e Paolo and north of the Barbaria de le Tole follow. Early fourteenth-century inspections validated back-fills behind the houses along the Barbaria."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "zanipolo-history", "osm-extract"],
+      "derivation": "Between the OSM centre lines of the Rio de la Panada and the Rio de Santa Giustina, north of a line about 25 m behind the Barbaria de le Tole street line, because the owners filled behind their buildings.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.34051, 45.44047], [12.34153, 45.44206], [12.344, 45.445], [12.3485, 45.4415], [12.34632, 45.44012], [12.34618, 45.43991], [12.34591, 45.43885], [12.3427, 45.439], [12.341, 45.4389], [12.33985, 45.43889], [12.34004, 45.43986], [12.34051, 45.44047]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zanipolo-grant",
+      "label": {
+        "en": "Dominican grant at Santi Giovanni e Paolo",
+        "it": "Concessione ai domenicani dei Santi Giovanni e Paolo"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-zanipolo-marsh"
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1234,
+        "latest": 1333,
+        "text": "Grant of 1234. First church mid-thirteenth century, demolished in 1333 for the new church."
+      },
+      "uncertaintyM": 80,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["zanipolo-history", "crouzet-pavan-1995", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1200 marsh polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.34283, 45.44022], [12.34339, 45.43946], [12.34291, 45.43891], [12.34178, 45.43872], [12.34095, 45.43894], [12.34103, 45.43995], [12.34167, 45.44036], [12.34283, 45.44022]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "castello-celestia-vigna",
+      "label": {
+        "en": "Celestia and Vigna ground",
+        "it": "Terreni della Celestia e della Vigna"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.34591, 45.43885], [12.34575, 45.4379], [12.34633, 45.43784], [12.34737, 45.43776], [12.34857, 45.43752], [12.35005, 45.43695], [12.3503, 45.4385], [12.351, 45.441], [12.3485, 45.4415], [12.34632, 45.44012], [12.34618, 45.43991], [12.34591, 45.43885]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "text": "Crouzet-Pavan describes the north margin of Castello taken first by the Dominicans and the city then advancing east, with a first base fixed between Santa Maria della Celestia and San Pietro di Castello in the period of the Vergini (about 1224) and its 1239 extension."
+      },
+      "uncertaintyM": 200,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "derivation": "North of the OSM centre line of the Rio di San Francesco della Vigna–Celestia, between the Rio de Santa Giustina and the Arsenale wall on the Rio de le Gorne.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.34632, 45.44012], [12.3485, 45.4415], [12.351, 45.441], [12.3503, 45.4385], [12.35005, 45.43695], [12.34857, 45.43752], [12.34737, 45.43776], [12.34575, 45.4379], [12.34591, 45.43885], [12.34618, 45.43991], [12.34632, 45.44012]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "arsenale-north-marsh",
+      "label": {
+        "en": "North of the medieval Arsenale",
+        "it": "A nord dell’Arsenale medievale"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.3503, 45.4372], [12.36, 45.4372], [12.361, 45.4425], [12.3505, 45.4425], [12.3503, 45.4372]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "text": "The Novissimo yards date from 1473 and the northern docks from the nineteenth century. The c. 1346 yard ground of the medieval packet stops at about 45.4373 N."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["dorigo-1995", "early-medieval-packet", "early-lagoon-packet"],
+      "derivation": "Box north of the c. 1346 Arsenale yard ground in the medieval packet. The lagoon packet classifies this ground as land in c. 1200 and marsh in c. 1346 at working level. Both are unbuilt, so the zone is marsh at both dates.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.361, 45.4425], [12.36, 45.4372], [12.3503, 45.4372], [12.3505, 45.4425], [12.361, 45.4425]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "arsenale-nuovo-ground",
+      "label": {
+        "en": "Arsenale Nuovo yard ground",
+        "it": "Terreni dell’Arsenale Nuovo"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-arsenale-yard-ground-late"
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1325,
+        "latest": 1326,
+        "text": "Acquisition of the San Daniele lake in December 1325 and approvals in April 1326. A 1220 act describes a lake with banks, land and foundations bordering the arsena."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["commemoriali", "dorigo-1995", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1346 yard-ground polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.351171, 45.434603], [12.352038, 45.434503], [12.352103, 45.434783], [12.352399, 45.435267], [12.35254, 45.43516], [12.3534, 45.43507], [12.35435, 45.43524], [12.35487, 45.43556], [12.35462, 45.43626], [12.3538, 45.43653], [12.35275, 45.43667], [12.35229, 45.43629], [12.35204, 45.43554], [12.352224, 45.4354], [12.352027, 45.435052], [12.351109, 45.435157], [12.3502, 45.434946], [12.350353, 45.434619], [12.350119, 45.434157], [12.34963, 45.43415], [12.34917, 45.43459], [12.349391, 45.434933], [12.34901, 45.43552], [12.35013, 45.43688], [12.35172, 45.43733], [12.35399, 45.43728], [12.35493, 45.43688], [12.35523, 45.43556], [12.3544, 45.43465], [12.35243, 45.43441], [12.35239, 45.43427], [12.35108, 45.43417], [12.35031, 45.434159], [12.350451, 45.434436], [12.351171, 45.434603]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "arsenale-vecchio-ground",
+      "label": {
+        "en": "Arsenale Vecchio yard ground",
+        "it": "Terreni dell’Arsenale Vecchio"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-arsenale-yard-ground-early"
+      },
+      "states": {
+        "c1200": "built"
+      },
+      "dates": {
+        "text": "Dorigo argues for a twelfth-century state yard of 480 × 600 Roman feet with corner towers."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["dorigo-1995", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1200 yard-ground polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.35009, 45.43567], [12.352526, 45.435611], [12.35265, 45.43518], [12.35239, 45.43427], [12.35108, 45.43417], [12.35031, 45.434159], [12.350451, 45.434436], [12.351171, 45.434603], [12.352038, 45.434503], [12.352162, 45.435037], [12.351109, 45.435157], [12.3502, 45.434946], [12.350353, 45.434619], [12.350119, 45.434157], [12.34963, 45.43415], [12.34917, 45.43459], [12.34964, 45.43532], [12.35009, 45.43567]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "san-daniele-lake",
+      "label": {
+        "en": "Lake of San Daniele",
+        "it": "Lago di San Daniele"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-san-daniele-lake"
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "text": "A lake in 1220. Part of the Arsenale Nuovo basin after 1325–1326."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["commemoriali", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1200 lake polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.35396, 45.43613], [12.35433, 45.43557], [12.35384, 45.43524], [12.3532, 45.43519], [12.35251, 45.43556], [12.35273, 45.43625], [12.35328, 45.43643], [12.35396, 45.43613]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "arsenale-nuovo-basin",
+      "label": {
+        "en": "Arsenale Nuovo basin",
+        "it": "Darsena dell’Arsenale Nuovo"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-arsenale-nuovo"
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1325,
+        "latest": 1326,
+        "text": "The basin follows the 1325–1326 acquisition."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["commemoriali", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1346 basin polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.35462, 45.43626], [12.35487, 45.43556], [12.35435, 45.43524], [12.3534, 45.43507], [12.35254, 45.43516], [12.352399, 45.435267], [12.352103, 45.434783], [12.352162, 45.435037], [12.352027, 45.435052], [12.352224, 45.4354], [12.35204, 45.43554], [12.35229, 45.43629], [12.35275, 45.43667], [12.3538, 45.43653], [12.35462, 45.43626]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "castello-vergini-san-pietro",
+      "label": {
+        "en": "Vergini and San Pietro marsh",
+        "it": "Palude delle Vergini e di San Pietro"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.3552, 45.4372], [12.3552, 45.43245], [12.35592, 45.4325], [12.35732, 45.43258], [12.35855, 45.43285], [12.35863, 45.43269], [12.35814, 45.43365], [12.3581, 45.43414], [12.35832, 45.43458], [12.35876, 45.43525], [12.3599, 45.43584], [12.36, 45.4372], [12.3552, 45.4372]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1224,
+        "latest": 1297,
+        "text": "Santa Maria delle Vergini built about 1224 ‘in the middle of the marshes’ and allowed to expand into the palude of San Pietro in 1239. The Augustinian hermits held ground between the palude and the rio di Castello from 1242. Sant’Anna passed to Benedictines in 1297."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "derivation": "East of the c. 1346 Arsenale yard ground of the medieval packet (about 12.3552 E), north of the Rio de Sant’Ana and west of the OSM centre line of the Canale di San Pietro, up to the Arsenale’s north line. The Cistercian house of San Daniele (1138) stood near this zone. Its site is not located here.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3552, 45.4372], [12.36, 45.4372], [12.3599, 45.43584], [12.35876, 45.43525], [12.3581, 45.43414], [12.35814, 45.43365], [12.358549, 45.43285], [12.35732, 45.43258], [12.3552, 45.43245], [12.3552, 45.4372]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "castello-garibaldi-south",
+      "label": {
+        "en": "San Domenico and the Gualtieri point",
+        "it": "San Domenico e la punta di Gualtieri"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.3512, 45.43185], [12.35414, 45.43241], [12.35555, 45.43248], [12.35732, 45.43258], [12.35903, 45.43198], [12.36, 45.4265], [12.356, 45.4255], [12.3512, 45.429], [12.3512, 45.43185]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1317,
+        "latest": 1324,
+        "text": "Dominicans settled south of the rio di Castello in 1317. The surgeon Gualtieri was granted a point of land between San Biagio, Sant’Elena and Sant’Anna for a sailors’ hospital in 1317. Seven years later the drainage toward the mouth of the rio di Castello was well advanced."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "itwiki-giardini", "city-bake-1500"],
+      "derivation": "South of the rio di Castello, traced on the rio-de-castelo line of the city bake and the OSM Rio de Santa Anna, east of San Biagio and down to the Rio dei Giardini, the point facing Sant’Elena. The city bake’s 1500 water south of about 45.4306 N is removed later in the painting order. San Domenico and the Ospitale dei Marinai were demolished for the gardens in 1808–1812.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.35732, 45.43258], [12.35903, 45.43198], [12.36, 45.4265], [12.356, 45.4255], [12.3512, 45.429], [12.3512, 45.43185], [12.35414, 45.43241], [12.35732, 45.43258]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "fondamente-nove-band",
+      "label": {
+        "en": "Later Fondamente Nove fill",
+        "it": "Interramento delle Fondamente Nove"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "buffer",
+        "metres": 100,
+        "line": [[12.33681, 45.445112], [12.33947, 45.443663], [12.339969, 45.443384], [12.341681, 45.442406], [12.341895, 45.442285], [12.342474, 45.441958], [12.34278, 45.441789], [12.343783, 45.441201], [12.343923, 45.441122], [12.345682, 45.44011], [12.345994, 45.439922]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1500,
+        "latest": 1589,
+        "text": "Filled in the sixteenth century between the end of the Sacca della Misericordia and Santa Giustina. A Senate decree of 1589 ordered the quays in stone. The 1500 woodcut shows the shore about 100 m behind today’s quay."
+      },
+      "uncertaintyM": 50,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "date": "C"
+      },
+      "sourceIds": ["itwiki-fondamente-nove", "barbari-1500", "osm-extract"],
+      "derivation": "A 100 m buffer of the OSM street line of the Fondamente Nove. The band lies in the lagoon on its outer side, so only the landward 100 m affects the edge. The city bake’s 1500 edition does not yet remove this band.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.346919, 45.440545], [12.347187, 45.440249], [12.347274, 45.439903], [12.347166, 45.43956], [12.34688, 45.439272], [12.346459, 45.439083], [12.346092, 45.439025], [12.345717, 45.439043], [12.34526, 45.439184], [12.339167, 45.442682], [12.33593, 45.444458], [12.335698, 45.444666], [12.335562, 45.444912], [12.335575, 45.445349], [12.335798, 45.445663], [12.336175, 45.445894], [12.336649, 45.446005], [12.337147, 45.44598], [12.337594, 45.445823], [12.340267, 45.444367], [12.346919, 45.440545]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lacus-badovariorum-margin",
+      "label": {
+        "en": "Margin of the Badoer lake",
+        "it": "Margine del lago dei Badoer"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "difference",
+        "of": {
+          "type": "feature",
+          "path": "data/early-medieval.json",
+          "id": "medieval-badoer-low-ground",
+          "bufferMetres": 40
+        },
+        "minus": {
+          "type": "buffer",
+          "metres": 40,
+          "line": [[12.32697, 45.438]]
+        }
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "text": "Crouzet-Pavan describes a vast marsh between the first settlements of Luprio and Dorsoduro, attacked first from San Giacomo dell’Orio, with ponds still shaping these parishes in the first decades of the thirteenth century."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "early-medieval-packet"],
+      "derivation": "The c. 1200 low-ground polygon of the medieval packet buffered by 40 m. The buffer width is a modeling rule. A 40 m disc around Campo San Stin is left out: the packet polygon covers the campo, but San Stin is documented on the lake margin from 1038.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.326496, 45.439811], [12.326843, 45.439806], [12.327791, 45.439536], [12.327944, 45.439402], [12.327992, 45.439234], [12.327652, 45.438215], [12.327811, 45.437438], [12.327599, 45.436593], [12.327381, 45.43641], [12.326232, 45.43606], [12.325987, 45.436096], [12.325827, 45.436181], [12.324776, 45.437018], [12.324678, 45.437242], [12.325491, 45.438614], [12.326225, 45.43966], [12.326496, 45.439811]],
+            [[12.327396, 45.4382], [12.327255, 45.438299], [12.32707, 45.438353], [12.32687, 45.438353], [12.326685, 45.438299], [12.326544, 45.4382], [12.326468, 45.43807], [12.326468, 45.43793], [12.326544, 45.4378], [12.326685, 45.437701], [12.32687, 45.437647], [12.32707, 45.437647], [12.327255, 45.437701], [12.327396, 45.4378], [12.327472, 45.43793], [12.327472, 45.43807], [12.327396, 45.4382]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lacus-badovariorum",
+      "label": {
+        "en": "Badoer lake and lake of the Frari",
+        "it": "Lacus Badovariorum e lago dei Frari"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "difference",
+        "of": {
+          "type": "feature",
+          "path": "data/early-medieval.json",
+          "id": "medieval-badoer-low-ground"
+        },
+        "minus": {
+          "type": "buffer",
+          "metres": 40,
+          "line": [[12.32697, 45.438]]
+        }
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1234,
+        "latest": 1300,
+        "text": "The Badoer divided the lake in 1038. Giovanni Badoer gave the Franciscans a plot of 174 × 100 feet in 1234. The ‘lago dei Frari’ still separated the Frari from San Giovanni Evangelista in the last third of the thirteenth century and was then filled."
+      },
+      "uncertaintyM": 120,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "frari-history", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1200 low-ground polygon of the medieval packet, which runs from the Frari site north toward San Giacomo dell’Orio. A 40 m disc around Campo San Stin is left out: the packet polygon covers the campo, but San Stin is documented on the lake margin from 1038.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32621, 45.43642], [12.32519, 45.43723], [12.32596, 45.43847], [12.32666, 45.43947], [12.32748, 45.43925], [12.327165, 45.438333], [12.32692, 45.438358], [12.326685, 45.438299], [12.326544, 45.4382], [12.32646, 45.438035], [12.326497, 45.437862], [12.326685, 45.437701], [12.32697, 45.43764], [12.327248, 45.437698], [12.3273, 45.43746], [12.32712, 45.43672], [12.32621, 45.43642]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "badoer-remnant",
+      "label": {
+        "en": "Remnant of the Badoer lake",
+        "it": "Residuo del lago dei Badoer"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-badoer-remnant"
+      },
+      "states": {
+        "c1346": "marsh"
+      },
+      "dates": {
+        "text": "Dorigo reads Paolino’s plan as still showing a remnant of the lacus between San Giacomo dell’Orio and the Frari."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["dorigo-1995", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1346 remnant polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32669, 45.4381], [12.32604, 45.43835], [12.3267, 45.4393], [12.32713, 45.4391], [12.32669, 45.4381]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "santa-margherita-west-water",
+      "label": {
+        "en": "Water west of San Pantalon",
+        "it": "Specchio d’acqua a ovest di San Pantalon"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.32, 45.435], [12.3226, 45.4347], [12.324, 45.4352], [12.3245, 45.4362], [12.3238, 45.437], [12.3215, 45.4372], [12.32, 45.4366], [12.32, 45.435]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1222,
+        "text": "From 1222 the pievano of San Pantalon, Angelo Semitecolo, drained part of the large sheet of water that held back building south-west of Dorsoduro. The Carmelites, backed by lay owners, advanced the southern margin at Santa Margherita."
+      },
+      "uncertaintyM": 200,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "malgarotto-1926"],
+      "derivation": "West of San Pantalon and north of Campo Santa Margherita, between the Rio de San Pantalon and the Rio dei Tre Ponti. A secondary account puts water nearly to Santa Margherita. The outline is a placeholder for the sheet of water the records describe.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3215, 45.4372], [12.3238, 45.437], [12.3245, 45.4362], [12.324, 45.4352], [12.3226, 45.4347], [12.32, 45.435], [12.32, 45.4366], [12.3215, 45.4372]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "angelo-raffaele-lacus",
+      "label": {
+        "en": "Lake of Angelo Raffaele",
+        "it": "Lago dell’Angelo Raffaele"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.3165, 45.4332], [12.3196, 45.433], [12.32, 45.4339], [12.3195, 45.4347], [12.3172, 45.4347], [12.3163, 45.434], [12.3165, 45.4332]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1330,
+        "latest": 1335,
+        "text": "Grazie of July 1330, May 1331, January 1333 and April 1334 for draining the lacus of Sant’Angelo Raffaele. A canal 4 passi wide was required in 1332 and a wider one in 1335. Works then turned to the lagoon toward San Secondo."
+      },
+      "uncertaintyM": 200,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "derivation": "North of the church between the OSM centre lines of the Rio de l’Arzere, the Rio del Tintòr and the Rio dei Carmini. The lake’s outline is not described. The north-west placement follows the later works toward San Secondo.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3172, 45.4347], [12.3195, 45.4347], [12.32, 45.4339], [12.3196, 45.433], [12.3165, 45.4332], [12.3163, 45.434], [12.3172, 45.4347]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "san-basilio-marsh",
+      "label": {
+        "en": "Marsh behind San Basilio",
+        "it": "Palude dietro San Basilio"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.317, 45.4309], [12.3205, 45.4309], [12.3205, 45.4318], [12.317, 45.4321], [12.317, 45.4309]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "text": "At the start of the fourteenth century the works at San Basilio were still dealing with marsh. A fill was made behind the church, with a public riva of 10 feet."
+      },
+      "uncertaintyM": 200,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997"],
+      "derivation": "Behind the waterfront at today’s San Basilio landing. The demolished church’s site is not located here.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3205, 45.4318], [12.3205, 45.4309], [12.317, 45.4309], [12.317, 45.4321], [12.3205, 45.4318]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "santa-marta-tip",
+      "label": {
+        "en": "Santa Marta tip",
+        "it": "Punta di Santa Marta"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.308, 45.43], [12.315, 45.43], [12.3154, 45.4325], [12.315, 45.4345], [12.308, 45.4345], [12.308, 45.43]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1316,
+        "latest": 1340,
+        "text": "Licence to build sought in July 1316 and granted in July 1318. Grazie from 1330 extended the ground toward San Giorgio in Alga, with rive of 15 and 16 feet. A deadline of Michaelmas 1340 was set for the works."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "derivation": "West of the Rio de San Nicolò and the Rio de le Terese (OSM centre lines), around today’s Santa Marta. The later port is removed by the city-bake zone further down.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.315, 45.4345], [12.3154, 45.4325], [12.315, 45.43], [12.308, 45.43], [12.308, 45.4345], [12.315, 45.4345]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "san-gregorio-palude",
+      "label": {
+        "en": "Palude of San Gregorio",
+        "it": "Palude di San Gregorio"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.3326, 45.4289], [12.335, 45.4291], [12.3352, 45.4302], [12.333, 45.4303], [12.3326, 45.4289]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1200,
+        "latest": 1300,
+        "text": "Reclamation contracts from 1200. A ‘rio nuovo’ at the marsh edge in 1256. The marsh is still named in 1263–1292 and disappears from the records at the end of the century. Timber houses were common until then; stone houses spread after 1262."
+      },
+      "uncertaintyM": 120,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995"],
+      "derivation": "The southern part of San Gregorio parish between the Rio de la Fornasa and the Rio della Salute, toward the Giudecca Canal, where the third front of the mid-thirteenth century worked.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3352, 45.4302], [12.335, 45.4291], [12.3326, 45.4289], [12.333, 45.4303], [12.3352, 45.4302]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zirada-marsh",
+      "label": {
+        "en": "Caò di Zirada",
+        "it": "Caò di Zirada"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "polygon",
+        "coordinates": [[12.315, 45.437], [12.3192, 45.437], [12.3194, 45.4382], [12.3185, 45.4395], [12.316, 45.4398], [12.315, 45.439], [12.315, 45.437]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "earliest": 1329,
+        "latest": 1346,
+        "text": "Licence for a hospital at Sant’Andrea de Zirada in 1329, where the Grand Canal ends in marsh. In 1334 the hospital, open on the palude with no stone or timber enclosure, received public aid for a protective wall. The convent dates from 1346."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "derivation": "Around today’s Sant’Andrea della Zirada (OSM), west of the Giardino Papadopoli.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.316, 45.4398], [12.3185, 45.4395], [12.3194, 45.4382], [12.3192, 45.437], [12.315, 45.437], [12.315, 45.439], [12.316, 45.4398]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zirada-hospital",
+      "label": {
+        "en": "Sant’Andrea de Zirada hospital",
+        "it": "Ospedale di Sant’Andrea de Zirada"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "buffer",
+        "metres": 25,
+        "line": [[12.31629, 45.43825]]
+      },
+      "states": {
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1329,
+        "text": "Hospital licensed in 1329 and aided in 1334."
+      },
+      "uncertaintyM": 80,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "derivation": "A 25 m disc around today’s church (OSM). The hospital’s size is unknown.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.316493, 45.438076], [12.316259, 45.438026], [12.316043, 45.438107], [12.315971, 45.438272], [12.316087, 45.438424], [12.316321, 45.438474], [12.316537, 45.438393], [12.316609, 45.438228], [12.316493, 45.438076]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "giudecca-behind-front",
+      "label": {
+        "en": "Giudecca behind the canal front",
+        "it": "Giudecca dietro il fronte sul canale"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "difference",
+        "of": {
+          "type": "productionArea",
+          "name": "Giudecca"
+        },
+        "minus": {
+          "type": "buffer",
+          "metres": 90,
+          "line": [[12.3189, 45.42858], [12.32042, 45.42823], [12.32303, 45.42721], [12.32354, 45.42707], [12.32676, 45.42631], [12.32695, 45.42626], [12.32873, 45.4259], [12.32929, 45.42575], [12.33357, 45.42538], [12.33378, 45.42536], [12.33772, 45.42651], [12.33936, 45.42712], [12.34066, 45.42775]]
+        }
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "marsh"
+      },
+      "dates": {
+        "text": "The 1500 woodcut shows houses on the canal front and cultivated or enclosed ground behind them. Castagnetti reads the long serial plots of late reclamation zones, including the Giudecca, as slow settlement. The lagoon packet keeps the island’s interior as shoal and back marsh in both editions."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["barbari-1500", "castagnetti-1992", "early-lagoon-packet", "osm-extract"],
+      "derivation": "The Giudecca production area minus a 90 m buffer of the OSM quay streets on the Giudecca Canal (Fondamenta San Biagio to Fondamenta San Giovanni). The 90 m depth is a modeling rule. Part of this ground was garden by 1346; it is unbuilt either way.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.341807, 45.427102], [12.341739, 45.426678], [12.341056, 45.425016], [12.3394, 45.423929], [12.33923, 45.423864], [12.339265, 45.423816], [12.33919, 45.423792], [12.339235, 45.423722], [12.339096, 45.423681], [12.33906, 45.423736], [12.338924, 45.423695], [12.338961, 45.423631], [12.338849, 45.423596], [12.338821, 45.423636], [12.338546, 45.423555], [12.33856, 45.423529], [12.338003, 45.423422], [12.336967, 45.423132], [12.334011, 45.423056], [12.333141, 45.423162], [12.332337, 45.423203], [12.331643, 45.423133], [12.330687, 45.423143], [12.330608, 45.423106], [12.32973, 45.423201], [12.32979, 45.423424], [12.329703, 45.423433], [12.329647, 45.423212], [12.329541, 45.423227], [12.32965, 45.423721], [12.329227, 45.423771], [12.329108, 45.42331], [12.327739, 45.423437], [12.326479, 45.423482], [12.32647, 45.423418], [12.326255, 45.423437], [12.326263, 45.4235], [12.326199, 45.423517], [12.324677, 45.423656], [12.324346, 45.423654], [12.32431, 45.42358], [12.324122, 45.423604], [12.324094, 45.423499], [12.323722, 45.423576], [12.323709, 45.423536], [12.323374, 45.42358], [12.323318, 45.423539], [12.322518, 45.423661], [12.322569, 45.423833], [12.322455, 45.423852], [12.322408, 45.423726], [12.322178, 45.423831], [12.322138, 45.423934], [12.320987, 45.424186], [12.321021, 45.424229], [12.320788, 45.424329], [12.320817, 45.424366], [12.317453, 45.425748], [12.316396, 45.425854], [12.314629, 45.425414], [12.31373, 45.425246], [12.313068, 45.425182], [12.313046, 45.425067], [12.312478, 45.424977], [12.312259, 45.424988], [12.311693, 45.425075], [12.311621, 45.425265], [12.311513, 45.425332], [12.310009, 45.425743], [12.309794, 45.425676], [12.307529, 45.426401], [12.307412, 45.426493], [12.307401, 45.426636], [12.307623, 45.426886], [12.308283, 45.427206], [12.311037, 45.42813], [12.312388, 45.427812], [12.312696, 45.428387], [12.313127, 45.428773], [12.314163, 45.428903], [12.314155, 45.428935], [12.314291, 45.428989], [12.314417, 45.428971], [12.314432, 45.428932], [12.31473, 45.429013], [12.314997, 45.428993], [12.317778, 45.428762], [12.317751, 45.428518], [12.317826, 45.428287], [12.317993, 45.42808], [12.318335, 45.427874], [12.319956, 45.427484], [12.322611, 45.426455], [12.326546, 45.425501], [12.329149, 45.424946], [12.333868, 45.424552], [12.334222, 45.424612], [12.338162, 45.425762], [12.340014, 45.426453], [12.341314, 45.427083], [12.341561, 45.427245], [12.341731, 45.427451], [12.341812, 45.427762], [12.341718, 45.428071], [12.341532, 45.428279], [12.341659, 45.428351], [12.341834, 45.428191], [12.341807, 45.427102]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "giudecca-front-west",
+      "label": {
+        "en": "Giudecca canal front, west",
+        "it": "Fronte della Giudecca sul canale, ovest"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "intersection",
+        "of": [
+          {
+            "type": "buffer",
+            "metres": 90,
+            "line": [[12.3189, 45.42858], [12.32042, 45.42823], [12.32303, 45.42721], [12.32354, 45.42707], [12.32676, 45.42631]]
+          },
+          {
+            "type": "box",
+            "bounds": [12.316, 45.4255, 12.3236, 45.43]
+          }
+        ]
+      },
+      "states": {
+        "c1200": "open",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1188,
+        "latest": 1329,
+        "text": "Santi Biagio e Cataldo consecrated 1188, monastery 1222. By 1329 the old Giudecca was a continuous formation that the new lots of Giudecca Nuova were joined to."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["asve-biagio-cataldo", "crouzet-pavan-1997", "osm-extract"],
+      "derivation": "The 90 m canal-front strip between Santi Biagio e Cataldo and Sant’Eufemia. Settlement continuity before 1329 is not documented, so the strip is open in c. 1200.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3236, 45.427923], [12.3236, 45.426201], [12.32247, 45.426502], [12.319956, 45.427484], [12.318335, 45.427874], [12.317993, 45.42808], [12.31779, 45.428362], [12.317756, 45.428677], [12.317896, 45.428978], [12.318189, 45.429217], [12.31859, 45.42936], [12.31915, 45.429371], [12.32098, 45.428938], [12.3236, 45.427923]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "giudecca-front-east",
+      "label": {
+        "en": "Giudecca canal front, east",
+        "it": "Fronte della Giudecca sul canale, est"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "intersection",
+        "of": [
+          {
+            "type": "buffer",
+            "metres": 90,
+            "line": [[12.32676, 45.42631], [12.32695, 45.42626], [12.32873, 45.4259], [12.32929, 45.42575], [12.33357, 45.42538], [12.33378, 45.42536], [12.33772, 45.42651]]
+          },
+          {
+            "type": "box",
+            "bounds": [12.3266, 45.424, 12.3361, 45.4285]
+          }
+        ]
+      },
+      "states": {
+        "c1200": "open",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1236,
+        "latest": 1254,
+        "text": "Furriers were moved across the canal Vigano to Sant’Eufemia from 1236. Santa Croce della Giudecca is named as a landmark in the reclamation plan of 1254. The island was called Zueca by the end of the thirteenth century."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["dorigo-1995", "crouzet-pavan-1997", "osm-extract"],
+      "derivation": "The 90 m canal-front strip from east of the Sant’Eufemia core to 60 m east of Santa Croce della Giudecca.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32957, 45.426542], [12.333624, 45.426192], [12.3361, 45.426914], [12.3361, 45.42516], [12.334222, 45.424612], [12.333747, 45.42455], [12.329012, 45.424964], [12.3266, 45.425489], [12.3266, 45.427112], [12.327056, 45.427093], [12.32957, 45.426542]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "giudecca-nuova",
+      "label": {
+        "en": "Giudecca Nuova",
+        "it": "Giudecca nuova"
+      },
+      "kind": "reclamation-front",
+      "construction": {
+        "type": "intersection",
+        "of": [
+          {
+            "type": "productionArea",
+            "name": "Giudecca"
+          },
+          {
+            "type": "box",
+            "bounds": [12.3361, 45.423, 12.345, 45.43]
+          }
+        ]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "reclaimed"
+      },
+      "dates": {
+        "earliest": 1329,
+        "latest": 1334,
+        "text": "Planned from 1254 between San Giorgio and Santa Croce. First surviving concession 1329, to Santa Croce della Giudecca; grazie followed in 1329 and 1330–1333, with canons paid to 1334. Lots of 25 passi of velma with a 10-foot quay on the canal and 10-foot calli between lots. The bridge to the old island was decided in 1330."
+      },
+      "uncertaintyM": 150,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "crouzet-pavan-1995", "osm-extract"],
+      "derivation": "The Giudecca east of a line 60 m east of Santa Croce della Giudecca, between the canal and the lagoon, because the front advanced between the lagoon and the Giudecca Canal toward San Giorgio. The boundary between old and new ground is contested (see the method note).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.338431, 45.426854], [12.339344, 45.427147], [12.340627, 45.427765], [12.341659, 45.428351], [12.341834, 45.428191], [12.341807, 45.427102], [12.341739, 45.426678], [12.341056, 45.425016], [12.3394, 45.423929], [12.33923, 45.423864], [12.339265, 45.423816], [12.33919, 45.423792], [12.339235, 45.423722], [12.339096, 45.423681], [12.33906, 45.423736], [12.338924, 45.423695], [12.338961, 45.423631], [12.338849, 45.423596], [12.338821, 45.423636], [12.338546, 45.423555], [12.33856, 45.423529], [12.338003, 45.423422], [12.337055, 45.423146], [12.3361, 45.42311], [12.3361, 45.425937], [12.338431, 45.426854]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "santa-croce-giudecca-monastery",
+      "label": {
+        "en": "Santa Croce della Giudecca",
+        "it": "Santa Croce della Giudecca"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "buffer",
+        "metres": 50,
+        "line": [[12.33528, 45.42486]]
+      },
+      "states": {
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1254,
+        "text": "Named as a landmark in the reclamation plan of 1254. Received the first concession of Giudecca Nuova in 1329."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "derivation": "A 50 m disc around today’s church (OSM), which stands about 96 m back from the canal quay, just beyond the 90 m canal-front strip. The size of the medieval precinct is unknown.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.335845, 45.424648], [12.335686, 45.424512], [12.335466, 45.424429], [12.335217, 45.424412], [12.334978, 45.424463], [12.334785, 45.424574], [12.334667, 45.424729], [12.334643, 45.424904], [12.334715, 45.425072], [12.334874, 45.425208], [12.335094, 45.425291], [12.335343, 45.425308], [12.335582, 45.425257], [12.335775, 45.425146], [12.335893, 45.424991], [12.335917, 45.424816], [12.335845, 45.424648]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "spinale-core",
+      "label": {
+        "en": "Sant’Eufemia on Spinale",
+        "it": "Sant’Eufemia su Spinale"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-spinale-settled-core"
+      },
+      "states": {
+        "c1200": "built",
+        "c1346": "built"
+      },
+      "dates": {
+        "text": "Dorigo locates Sant’Eufemia on Spinale, the long-settled core of the island."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["dorigo-1995", "early-medieval-packet"],
+      "derivation": "Reuses the settled-core polygon of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32665, 45.42654], [12.32646, 45.42586], [12.32471, 45.42587], [12.32331, 45.42621], [12.32188, 45.42672], [12.32193, 45.42718], [12.32343, 45.42725], [12.32665, 45.42654]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "giudecca-west-convent",
+      "label": {
+        "en": "Santi Biagio e Cataldo convent",
+        "it": "Convento dei Santi Biagio e Cataldo"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-medieval.json",
+        "id": "medieval-giudecca-west-convent-ground"
+      },
+      "states": {
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1222,
+        "text": "Monastery founded 1222."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["asve-biagio-cataldo", "early-medieval-packet"],
+      "derivation": "Reuses the c. 1346 convent ground of the medieval packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.32114, 45.42756], [12.32024, 45.42728], [12.31936, 45.42754], [12.31864, 45.42782], [12.31869, 45.42826], [12.31981, 45.42838], [12.32109, 45.42807], [12.32114, 45.42756]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "giudecca-west-church",
+      "label": {
+        "en": "Santi Biagio e Cataldo church pad",
+        "it": "Area della chiesa dei Santi Biagio e Cataldo"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "feature",
+        "path": "data/early-lagoon/geometry.json",
+        "id": "c1200-giudecca-west-church-1"
+      },
+      "states": {
+        "c1200": "built"
+      },
+      "dates": {
+        "earliest": 1188,
+        "text": "Church consecrated in 1188."
+      },
+      "uncertaintyM": 100,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "B"
+      },
+      "sourceIds": ["asve-biagio-cataldo", "early-lagoon-packet"],
+      "derivation": "Reuses the c. 1200 church cell of the lagoon packet.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.31897, 45.42788], [12.31916, 45.42812], [12.31978, 45.42816], [12.32013, 45.42797], [12.31987, 45.42769], [12.31925, 45.42768], [12.31897, 45.42788]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-western-lagoon-before-port",
+      "label": {
+        "en": "Later port and western fills",
+        "it": "Porto e colmate occidentali successive"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[-1, 47], [16.8, 47], [17, 45.2], [17.4, 44.2], [18.6, 42.8], [19.3, 41.4], [19.1, 40.6], [17.2, 39.8], [16.2, 38.7], [15.3, 37.8], [15.4, 36.4], [14.8, 34.3], [13.8, 33.4], [10.2, 32.4], [9.1, 31.15], [8.5, 30.7], [-1, 30.5]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1860,
+        "latest": 1880,
+        "text": "Water in the city bake’s 1500 edition. The railway was built 1860–1865 and the Stazione Marittima 1869–1880."
+      },
+      "uncertaintyM": 60,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "B"
+      },
+      "sourceIds": ["city-bake-1500", "itwiki-porto", "itwiki-santa-lucia-station"],
+      "derivation": "Copied from the city bake surface western-lagoon-before-port (edition slots 0–3). Anything water in 1500 is taken as water in c. 1346 and c. 1200.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.317, 45.4452], [12.3174, 45.4442], [12.3186, 45.4428], [12.3193, 45.4414], [12.3191, 45.4406], [12.3172, 45.4398], [12.3153, 45.4378], [12.3154, 45.4364], [12.3148, 45.4343], [12.3138, 45.4334], [12.3102, 45.4324], [12.3091, 45.43115], [12.3085, 45.4307], [12.3, 45.430521], [12.3, 45.447], [12.3168, 45.447], [12.317, 45.4452]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-pedestrian-terminal-before-road",
+      "label": {
+        "en": "Later Piazzale Roma",
+        "it": "Piazzale Roma successivo"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[16.9, 40.1], [18.0, 40.1], [19.0, 39.6], [19.13, 38.7], [18.6, 37.45], [17.8, 37.3], [17.35, 37.65], [17.55, 38.5]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1931,
+        "latest": 1933,
+        "text": "Piazzale Roma was inaugurated on 25 April 1933."
+      },
+      "uncertaintyM": 60,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "B"
+      },
+      "sourceIds": ["city-bake-1500", "itwiki-piazzale-roma"],
+      "derivation": "Copied from the city bake surface pedestrian-terminal-before-road (slots 0–5).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.319, 45.4396], [12.31913, 45.4387], [12.3186, 45.43745], [12.3178, 45.4373], [12.31735, 45.43765], [12.31755, 45.4385], [12.3169, 45.4401], [12.318, 45.4401], [12.319, 45.4396]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-campo-di-marte-earlier-water",
+      "label": {
+        "en": "Later Campo di Marte",
+        "it": "Campo di Marte successivo"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[10.1, 32.36], [13.6, 33.15], [15.2, 33.75], [15.0, 36.9], [14.8, 38.1], [13.5, 37.6], [10.2, 34.1]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "text": "Water in the city bake’s 1500 and c. 1729 editions."
+      },
+      "uncertaintyM": 60,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "C"
+      },
+      "sourceIds": ["city-bake-1500"],
+      "derivation": "Copied from the city bake surface campo-di-marte-earlier-water (slots 0–1).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.3135, 45.4376], [12.3148, 45.4381], [12.315, 45.4369], [12.3152, 45.43375], [12.3136, 45.43315], [12.3101, 45.43236], [12.3102, 45.4341], [12.3135, 45.4376]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-sacca-fisola-before-housing",
+      "label": {
+        "en": "Later Sacca Fisola and western Giudecca fills",
+        "it": "Sacca Fisola e colmate occidentali della Giudecca successive"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[5.0, 30.3], [18.95, 29.47], [18.93, 28.85], [17.52, 26.04], [18.35, 25.35], [17.7, 23.3], [5.0, 23.0]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1839,
+        "latest": 1974,
+        "text": "Early deposits on plans of 1839–1840, completion after 1880, housing 1960–1974. Sacca San Biagio was formed between the 1930s and 1950s."
+      },
+      "uncertaintyM": 60,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "B"
+      },
+      "sourceIds": ["city-bake-1500", "conoscerevenezia-sacca-fisola", "itwiki-sacca-san-biagio"],
+      "derivation": "Copied from the city bake surface sacca-fisola-before-housing (slots 0–5).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.31893, 45.42885], [12.31752, 45.42604], [12.31835, 45.42535], [12.3177, 45.4233], [12.305, 45.423], [12.305, 45.4303], [12.31895, 45.42947], [12.31893, 45.42885]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sacca-fisola-area",
+      "label": {
+        "en": "Sacca Fisola",
+        "it": "Sacca Fisola"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "productionArea",
+        "name": "Sacca Fisola"
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1839,
+        "text": "See the zone above."
+      },
+      "uncertaintyM": 40,
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "date": "B"
+      },
+      "sourceIds": ["production-areas", "conoscerevenezia-sacca-fisola"],
+      "derivation": "The whole Sacca Fisola production feature.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.311201, 45.425599], [12.311724, 45.42649], [12.311881, 45.42688], [12.312696, 45.428387], [12.313127, 45.428773], [12.314163, 45.428903], [12.314155, 45.428935], [12.314291, 45.428989], [12.314417, 45.428971], [12.314432, 45.428932], [12.31473, 45.429013], [12.317659, 45.428773], [12.318463, 45.428671], [12.316987, 45.425795], [12.316396, 45.425854], [12.314629, 45.425414], [12.31373, 45.425246], [12.313068, 45.425182], [12.313046, 45.425067], [12.312478, 45.424977], [12.311693, 45.425075], [12.311557, 45.425318], [12.310526, 45.425581], [12.310418, 45.425646], [12.310468, 45.425749], [12.311201, 45.425599]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stazione-marittima-area",
+      "label": {
+        "en": "Stazione Marittima and Tronchetto",
+        "it": "Stazione Marittima e Tronchetto"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "productionArea",
+        "name": "Stazione Marittima"
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1869,
+        "text": "Works for the new Stazione Marittima began in 1869 and it opened on 1 March 1880."
+      },
+      "uncertaintyM": 40,
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "date": "B"
+      },
+      "sourceIds": ["production-areas", "itwiki-porto"],
+      "derivation": "The whole Stazione Marittima production feature.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.315526, 45.441835], [12.316086, 45.441484], [12.316199, 45.441484], [12.316482, 45.441365], [12.316934, 45.441009], [12.316837, 45.440959], [12.317512, 45.440307], [12.317581, 45.440335], [12.317695, 45.440206], [12.317629, 45.440175], [12.317685, 45.440111], [12.316808, 45.439731], [12.316413, 45.439525], [12.316444, 45.439499], [12.31629, 45.439393], [12.316199, 45.439456], [12.316115, 45.439402], [12.316197, 45.439329], [12.316093, 45.439244], [12.316001, 45.439303], [12.315524, 45.438809], [12.31525, 45.438689], [12.315047, 45.438524], [12.315045, 45.438397], [12.314828, 45.438334], [12.314782, 45.438194], [12.314501, 45.43794], [12.314394, 45.437974], [12.309179, 45.431883], [12.308023, 45.432361], [12.312188, 45.437205], [12.311959, 45.437302], [12.312698, 45.438157], [12.311058, 45.438834], [12.306284, 45.433227], [12.304047, 45.434177], [12.30387, 45.43397], [12.303421, 45.434159], [12.303353, 45.434351], [12.303767, 45.434826], [12.304054, 45.4347], [12.30934, 45.440879], [12.314117, 45.441274], [12.314795, 45.441855], [12.315526, 45.441835]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sant-elena-area",
+      "label": {
+        "en": "Modern Sant’Elena",
+        "it": "Sant’Elena moderna"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "productionArea",
+        "name": "Sant’Elena"
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1920,
+        "latest": 1930,
+        "text": "Most of the quarter was reclaimed in the 1920s from a sacca used for military drill, joining the islet of the church to Castello."
+      },
+      "uncertaintyM": 40,
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "date": "B"
+      },
+      "sourceIds": ["production-areas", "itwiki-sant-elena"],
+      "derivation": "The whole Sant’Elena production feature. The medieval islet is restored at the end of the painting order.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.363879, 45.424804], [12.363063, 45.428828], [12.363262, 45.428847], [12.363267, 45.428772], [12.364571, 45.428742], [12.364565, 45.428666], [12.36464, 45.428663], [12.364646, 45.428742], [12.365606, 45.428734], [12.365997, 45.429031], [12.366207, 45.429129], [12.366116, 45.42922], [12.366169, 45.429242], [12.366443, 45.429039], [12.369034, 45.426159], [12.368165, 45.42576], [12.367215, 45.425508], [12.367306, 45.425587], [12.368127, 45.42579], [12.368964, 45.426166], [12.367237, 45.428102], [12.367081, 45.428218], [12.366078, 45.427838], [12.36604, 45.427906], [12.365885, 45.427864], [12.365938, 45.427755], [12.36574, 45.427703], [12.365761, 45.427661], [12.365949, 45.427706], [12.366212, 45.426927], [12.366357, 45.42666], [12.366298, 45.426652], [12.366711, 45.425402], [12.366588, 45.425263], [12.366346, 45.425169], [12.366276, 45.425263], [12.365735, 45.425086], [12.365713, 45.42518], [12.365654, 45.425173], [12.365686, 45.425037], [12.365418, 45.42495], [12.365364, 45.42506], [12.365316, 45.425056], [12.365338, 45.424965], [12.364828, 45.424792], [12.364073, 45.424663], [12.363879, 45.424804]]
+          ],
+          [
+            [[12.361727, 45.432702], [12.361711, 45.432815], [12.361813, 45.432822], [12.361829, 45.432709], [12.362446, 45.432732], [12.362859, 45.432619], [12.363809, 45.431727], [12.364479, 45.430955], [12.364474, 45.430891], [12.363675, 45.431659], [12.363406, 45.431584], [12.362725, 45.432262], [12.362012, 45.432047], [12.362135, 45.431825], [12.362425, 45.431908], [12.3625, 45.43178], [12.362741, 45.431851], [12.362768, 45.431825], [12.362232, 45.431663], [12.362698, 45.429766], [12.362859, 45.428696], [12.363723, 45.42474], [12.363675, 45.424687], [12.362822, 45.424822], [12.361609, 45.425127], [12.360064, 45.425865], [12.358905, 45.426715], [12.35897, 45.426863], [12.3589, 45.426874], [12.359501, 45.429186], [12.359635, 45.430349], [12.359442, 45.431659], [12.359394, 45.431652], [12.359383, 45.431787], [12.359517, 45.431994], [12.35949, 45.432066], [12.361636, 45.432728], [12.361727, 45.432702]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-eastern-castello-before-gardens",
+      "label": {
+        "en": "Water before the Castello gardens",
+        "it": "Acque prima dei Giardini di Castello"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[53.9, 30.56], [55.04, 30.0], [56.01, 29.41], [57.32, 27.6], [58.08, 27.73], [57.27, 29.01], [57.1, 29.7], [58.04, 30.43], [58.55, 30.66], [59.04, 31.11], [59.45, 30.17], [58.85, 26.54], [54.17, 26.42], [52.46, 28.13]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "earliest": 1808,
+        "latest": 1812,
+        "text": "Water in the city bake’s 1500 and c. 1729 editions. The gardens were laid out in 1808–1812 and the ground consolidated with the demolition rubble."
+      },
+      "uncertaintyM": 60,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "B"
+      },
+      "sourceIds": ["city-bake-1500", "itwiki-giardini"],
+      "derivation": "Copied from the city bake surface eastern-castello-before-gardens (slots 0–1).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.35601, 45.42941], [12.35732, 45.4276], [12.35808, 45.42773], [12.35727, 45.42901], [12.3571, 45.4297], [12.35804, 45.43043], [12.35855, 45.43066], [12.35904, 45.43111], [12.35945, 45.43017], [12.35885, 45.42654], [12.35417, 45.42642], [12.35246, 45.42813], [12.3539, 45.43056], [12.35504, 45.43], [12.35601, 45.42941]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-arsenale-before-dry-docks",
+      "label": {
+        "en": "Water before the Arsenale dry docks",
+        "it": "Acque prima dei bacini di carenaggio dell’Arsenale"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[55.4, 38.06], [55.71, 38.61], [56.968, 38.86], [56.968, 39.16], [59.0, 40.4], [62.53, 41.13], [63.49, 39.86], [63.49, 37.94], [63.0, 36.7], [61.2, 35.98], [59.04, 35.548], [57.945, 36.376], [58.589, 36.993], [57.302, 37.309], [56.5, 37.682]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "text": "Water in the city bake’s 1500 edition, traced on Ughi’s bank."
+      },
+      "uncertaintyM": 60,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "C"
+      },
+      "sourceIds": ["city-bake-1500"],
+      "derivation": "Copied from the city bake surface arsenale-before-dry-docks (slot 0).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.356968, 45.43886], [12.356968, 45.43916], [12.359, 45.4404], [12.36253, 45.44113], [12.36349, 45.43986], [12.36349, 45.43794], [12.363, 45.4367], [12.3612, 45.43598], [12.35904, 45.435548], [12.357945, 45.436376], [12.358589, 45.436993], [12.357302, 45.437309], [12.3565, 45.437682], [12.3554, 45.43806], [12.35571, 45.43861], [12.356968, 45.43886]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-san-giorgio-before-harbor-wall",
+      "label": {
+        "en": "Water before the San Giorgio harbour wall",
+        "it": "Acque prima della diga di San Giorgio"
+      },
+      "kind": "later-land",
+      "construction": {
+        "type": "offsets",
+        "points": [[46.248, 29.28], [43.183, 30.064], [43.095, 30.098], [43.11, 30.202], [43.441, 30.33], [43.75, 30.323], [45.918, 29.749], [46.124, 29.653], [46.268, 29.501], [46.334, 29.341]]
+      },
+      "states": {
+        "c1200": "water",
+        "c1346": "water"
+      },
+      "dates": {
+        "text": "Water in the city bake’s 1500 and c. 1729 editions."
+      },
+      "uncertaintyM": 40,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "C"
+      },
+      "sourceIds": ["city-bake-1500"],
+      "derivation": "Copied from the city bake surface san-giorgio-before-harbor-wall (slots 0–1).",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.343095, 45.430098], [12.34311, 45.430202], [12.343441, 45.43033], [12.34375, 45.430323], [12.345918, 45.429749], [12.346124, 45.429653], [12.346334, 45.429341], [12.346248, 45.42928], [12.343095, 45.430098]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bake-santa-chiara",
+      "label": {
+        "en": "Santa Chiara",
+        "it": "Santa Chiara"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "offsets",
+        "points": [[16.9, 39.95], [17.55, 40.38], [18.15, 39.93], [17.68, 39.43], [17.38, 39.39]]
+      },
+      "states": {
+        "c1200": "marsh",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1237,
+        "text": "After 1237 the foundation of Santa Chiara consolidated one of the projections of the city’s western edge."
+      },
+      "uncertaintyM": 80,
+      "grades": {
+        "position": "B",
+        "footprint": "C",
+        "date": "B"
+      },
+      "sourceIds": ["city-bake-1500", "crouzet-pavan-1995"],
+      "derivation": "Copied from the city bake surface santa-chiara (land, slots 0–3). The spit is taken as unbuilt in c. 1200.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.31815, 45.43993], [12.31768, 45.43943], [12.31738, 45.43939], [12.3169, 45.43995], [12.31755, 45.44038], [12.31815, 45.43993]]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sant-elena-islet",
+      "label": {
+        "en": "Sant’Elena islet",
+        "it": "Isolotto di Sant’Elena"
+      },
+      "kind": "restoration",
+      "construction": {
+        "type": "buffer",
+        "metres": 70,
+        "line": [[12.365659, 45.42712]]
+      },
+      "states": {
+        "c1200": "open",
+        "c1346": "built"
+      },
+      "dates": {
+        "earliest": 1211,
+        "text": "The Augustinian settlement and the tradition of the relics arriving in 1211 precede the Olivetans (1407). No settlement before 1211 was verified."
+      },
+      "uncertaintyM": 120,
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      },
+      "sourceIds": ["itwiki-sant-elena-church", "barbari-1500", "osm-extract"],
+      "derivation": "A 70 m disc around the church site used by the woodcut controls (OSM). The city bake’s historic-santelena-islet polygon lies about 300 m to the south-west of this church site. The discrepancy is recorded in the method note.",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.366449, 45.426823], [12.366228, 45.426633], [12.365919, 45.426517], [12.365571, 45.426493], [12.365236, 45.426564], [12.364966, 45.42672], [12.364801, 45.426937], [12.364767, 45.427182], [12.364869, 45.427417], [12.36509, 45.427607], [12.365399, 45.427723], [12.365747, 45.427747], [12.366082, 45.427676], [12.366352, 45.42752], [12.366517, 45.427303], [12.366551, 45.427058], [12.366449, 45.426823]]
+          ]
+        ]
+      }
+    }
+  ],
+  "parishCores": [
+    {
+      "id": "santi-apostoli",
+      "area": "cannaregio",
+      "name": "Santi Apostoli",
+      "coordinate": [12.33675, 45.44049],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 942,
+        "text": "The Rivoaltum forum of 942–959 lay between San Demetrio and Santi Apostoli. The fire of January 1105 started from a house in the parish."
+      },
+      "sourceIds": ["dorigo-1995", "sanudo-1105-fire", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "santa-sofia",
+      "area": "cannaregio",
+      "name": "Santa Sofia",
+      "coordinate": [12.33507, 45.44104],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1154,
+        "approximate": true,
+        "text": "The Crociferi house in the contrada of Santa Sofia was founded about a century before 1254."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-marziale",
+      "area": "cannaregio",
+      "name": "San Marziale",
+      "coordinate": [12.33294, 45.44382],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1236,
+        "text": "An August 1236 deed places property on the Rio di San Marziale with marsh opposite (Niero, via the medieval packet)."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "niero-2015", "early-medieval-packet", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. The 1236 deed already names the parish rio."
+    },
+    {
+      "id": "san-marcuola",
+      "area": "cannaregio",
+      "name": "San Marcuola (Santi Ermagora e Fortunato)",
+      "coordinate": [12.32868, 45.44293],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1341,
+        "text": "Grazia of 1341 to the vicini of San Marcuola and San Marziale. This is the earliest date verified here, not the foundation."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century."
+    },
+    {
+      "id": "santa-lucia",
+      "area": "cannaregio",
+      "name": "Santa Lucia (demolished 1861)",
+      "coordinate": [12.32103, 45.44108],
+      "editions": ["c1346"],
+      "firstSecureDate": {
+        "year": 1280,
+        "approximate": true,
+        "text": "After pilgrims drowned in 1279 the relics were moved from San Giorgio to a church in the city. Santa Lucia was among the peripheral parishes pushing west and north in the early fourteenth century."
+      },
+      "sourceIds": ["santuario-lucia", "crouzet-pavan-1995", "itwiki-santa-lucia-station"],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "santa-maria-formosa",
+      "area": "castello",
+      "name": "Santa Maria Formosa",
+      "coordinate": [12.34104, 45.43703],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1088,
+        "text": "A calle given to the parish church in 1088."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-zaccaria",
+      "area": "castello",
+      "name": "San Zaccaria",
+      "coordinate": [12.34357, 45.43471],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1086,
+        "text": "Deed of 1086. Rebuilt after the fire of 1106."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "santa-ternita",
+      "area": "castello",
+      "name": "Santa Ternita (demolished)",
+      "coordinate": [12.34872, 45.43728],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1130,
+        "text": "Sale of 1130 of a stone house with vineyard, garden, fishpond, well and oven."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-giovanni-in-bragora",
+      "area": "castello",
+      "name": "San Giovanni in Bragora",
+      "coordinate": [12.34699, 45.43434],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1215,
+        "approximate": true,
+        "text": "Ziani’s arbitration between the people of the Bragora and the nuns of San Zaccaria, dated 1215 with a query by Dorigo."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract", "early-medieval-packet"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. The Bragora parish rows are part of the medieval packet’s c. 1200 Castello."
+    },
+    {
+      "id": "san-biagio",
+      "area": "castello",
+      "name": "San Biagio",
+      "coordinate": [12.35028, 45.43251],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1266,
+        "text": "The ripa sancti Blasii and its bridge needed repair in 1266."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century."
+    },
+    {
+      "id": "san-pietro-di-castello",
+      "area": "castello",
+      "name": "San Pietro di Castello (Olivolo)",
+      "coordinate": [12.35982, 45.43454],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1120,
+        "text": "The bishop’s palace burned with neighbouring houses in 1120."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "santa-marina",
+      "area": "castello",
+      "name": "Santa Marina (demolished)",
+      "coordinate": [12.33938, 45.43841],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1224,
+        "text": "Building infractions by families at Rialto, Santa Marina and San Polo in 1224."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century."
+    },
+    {
+      "id": "basilica-di-san-marco",
+      "area": "san-marco",
+      "name": "San Marco",
+      "coordinate": [12.33982, 45.43455],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1094,
+        "text": "Consecration of the Contarini church in 1094."
+      },
+      "sourceIds": ["procuratoria-chronology", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-moise",
+      "area": "san-marco",
+      "name": "San Moisè",
+      "coordinate": [12.33617, 45.43309],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1144,
+        "text": "Gardens and vineyards along the Canal in 1144. Boundary stones in 1191."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "santa-maria-zobenigo",
+      "area": "san-marco",
+      "name": "Santa Maria Zobenigo (Jubanico)",
+      "coordinate": [12.3328, 45.43262],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 976,
+        "text": "The fire of 976 burned 300 mansiones between the ducal chapels and Santa Maria Jubanico (John the Deacon, via Dorigo). A deed of February 1199 describes timber building covered with coppi."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-salvador",
+      "area": "san-marco",
+      "name": "San Salvador",
+      "coordinate": [12.33655, 45.43669],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1153,
+        "text": "Deed of 1153."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-zulian",
+      "area": "san-marco",
+      "name": "San Zulian",
+      "coordinate": [12.33864, 45.43581],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1115,
+        "text": "A stone house with a solario on the bank, given in 1115."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-bartolomeo",
+      "area": "san-marco",
+      "name": "San Bartolomeo (San Demetrio)",
+      "coordinate": [12.33646, 45.43755],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 942,
+        "text": "As San Demetrio, beside the Rivoaltum forum of 942–959."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-benetto",
+      "area": "san-marco",
+      "name": "San Benetto",
+      "coordinate": [12.33239, 45.43566],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1069,
+        "text": "Giovanni Aurio’s two-storey timber house on monastery ground in 1069."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-samuele",
+      "area": "san-marco",
+      "name": "San Samuele",
+      "coordinate": [12.32829, 45.43362],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1150,
+        "approximate": true,
+        "text": "Crouzet-Pavan names the parish network between San Marco and San Samuele as closing up in the twelfth century."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "santo-stefano",
+      "area": "san-marco",
+      "name": "Santo Stefano",
+      "coordinate": [12.33109, 45.43366],
+      "editions": ["c1346"],
+      "firstSecureDate": {
+        "year": 1295,
+        "approximate": true,
+        "text": "The Augustinian hermits moved to Santo Stefano at the end of the thirteenth century."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "area": "san-marco",
+      "name": "San Giorgio Maggiore",
+      "coordinate": [12.34328, 45.42939],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 982,
+        "text": "Benedictine since the grant of 982."
+      },
+      "sourceIds": ["abbey-san-giorgio", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-giacomo-di-rialto",
+      "area": "san-polo",
+      "name": "San Giacomo di Rialto",
+      "coordinate": [12.33546, 45.4385],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1152,
+        "text": "First certain mention in May 1152. The 421 foundation is legend."
+      },
+      "sourceIds": ["itwiki-san-giacomo-rialto", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-silvestro",
+      "area": "san-polo",
+      "name": "San Silvestro",
+      "coordinate": [12.3334, 45.43743],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1164,
+        "text": "The patriarch’s palatium at San Silvestro is named in a record of 15 July 1164."
+      },
+      "sourceIds": ["gloria-1164", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-polo",
+      "area": "san-polo",
+      "name": "San Polo",
+      "coordinate": [12.32968, 45.43716],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1224,
+        "text": "Building infractions at Rialto, Santa Marina and San Polo in 1224. Dorigo notes a tradition of an ancient market in its campo."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. Dorigo records a tradition of an ancient market in its campo."
+    },
+    {
+      "id": "san-cassiano",
+      "area": "san-polo",
+      "name": "San Cassiano",
+      "coordinate": [12.33214, 45.43971],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1105,
+        "text": "Burned in the fire of January 1105."
+      },
+      "sourceIds": ["sanudo-1105-fire", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-toma",
+      "area": "san-polo",
+      "name": "San Tomà",
+      "coordinate": [12.32776, 45.43594],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1121,
+        "text": "Division of 1121 of a house with well, oven, calle and a shared piscina."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-stin",
+      "area": "san-polo",
+      "name": "San Stin (demolished)",
+      "coordinate": [12.32697, 45.438],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1038,
+        "text": "Division of the Badoer property at San Stin in 1038. Burned in January 1105."
+      },
+      "sourceIds": ["dorigo-1995", "sanudo-1105-fire", "osm-extract"],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      }
+    },
+    {
+      "id": "sant-agostin",
+      "area": "san-polo",
+      "name": "Sant’Agostin (demolished)",
+      "coordinate": [12.32857, 45.43865],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1088,
+        "text": "Tiepolo of the confinio of Sant’Agostino in 1088. Burned in January 1105."
+      },
+      "sourceIds": ["castagnetti-1992", "sanudo-1105-fire", "osm-extract"],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-giacomo-dall-orio",
+      "area": "santa-croce",
+      "name": "San Giacomo dall’Orio",
+      "coordinate": [12.32742, 45.44012],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1225,
+        "text": "Rebuilding began in 1225. Dorigo lists the parish on the urbanized margins of the Badoer lake."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "chorus-giacomo", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. Dorigo lists the parish on the margins of the Badoer lake, urbanized by the early thirteenth century."
+    },
+    {
+      "id": "san-stae",
+      "area": "santa-croce",
+      "name": "San Stae",
+      "coordinate": [12.33066, 45.44133],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1127,
+        "text": "Attested in 1127."
+      },
+      "sourceIds": ["canalgrande-stae", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "santa-maria-mater-domini",
+      "area": "santa-croce",
+      "name": "Santa Maria Mater Domini",
+      "coordinate": [12.33034, 45.44005],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1105,
+        "text": "Burned in the fire of January 1105."
+      },
+      "sourceIds": ["sanudo-1105-fire", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-zan-degola",
+      "area": "santa-croce",
+      "name": "San Zan Degolà",
+      "coordinate": [12.3279, 45.4416],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1007,
+        "text": "Records from 1007 cited by a secondary source."
+      },
+      "sourceIds": ["venice-tourism-degola", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-simeone-profeta",
+      "area": "santa-croce",
+      "name": "San Simeone Profeta",
+      "coordinate": [12.32451, 45.4407],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1222,
+        "approximate": true,
+        "text": "Dorigo lists the parish on the urbanized margins of the Badoer lake, citing Corner for 1222 and 1230."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. Dorigo lists the parish on the margins of the Badoer lake."
+    },
+    {
+      "id": "santi-simone-e-giuda",
+      "area": "santa-croce",
+      "name": "Santi Simone e Giuda (San Simeon Piccolo)",
+      "coordinate": [12.32241, 45.4403],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1222,
+        "approximate": true,
+        "text": "As San Simeone Profeta."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. Dorigo lists the parish on the margins of the Badoer lake."
+    },
+    {
+      "id": "san-nicolo-dei-mendicoli",
+      "area": "dorsoduro",
+      "name": "San Nicolò dei Mendicoli",
+      "coordinate": [12.3159, 45.43252],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1316,
+        "text": "Earliest date verified here: Iacobina Scorpioni’s foundation of Santa Marta in the parish, 1316. Dorigo and Crouzet-Pavan treat the Mendigola as one of the oldest settled areas."
+      },
+      "sourceIds": ["crouzet-pavan-1997", "crouzet-pavan-1995", "dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. Both authors treat the Mendigola as one of the oldest settled areas."
+    },
+    {
+      "id": "angelo-raffaele",
+      "area": "dorsoduro",
+      "name": "Angelo Raffaele",
+      "coordinate": [12.31899, 45.43244],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1330,
+        "text": "Earliest date verified here: the grazie for draining the parish lake from July 1330."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "crouzet-pavan-1997", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century."
+    },
+    {
+      "id": "san-pantalon",
+      "area": "dorsoduro",
+      "name": "San Pantalon",
+      "coordinate": [12.32473, 45.43571],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1222,
+        "text": "The pievano Angelo Semitecolo began draining from 1222."
+      },
+      "sourceIds": ["crouzet-pavan-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      },
+      "c1200Basis": "Crouzet-Pavan: the parish network was complete in the twelfth century. Its pievano was already active in 1222."
+    },
+    {
+      "id": "santa-maria-della-carita",
+      "area": "dorsoduro",
+      "name": "Santa Maria della Carità (now the Gallerie)",
+      "coordinate": [12.32809, 45.43137],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1109,
+        "text": "Monastic foundation of 1109."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract"],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-gregorio",
+      "area": "dorsoduro",
+      "name": "San Gregorio",
+      "coordinate": [12.33396, 45.43067],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1197,
+        "text": "The monastery’s kiln paid 12,000 coppi a year in ground rent in 1197."
+      },
+      "sourceIds": ["dorigo-1995", "crouzet-pavan-1995", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "san-trovaso",
+      "area": "dorsoduro",
+      "name": "San Trovaso",
+      "coordinate": [12.32603, 45.43079],
+      "editions": ["c1346"],
+      "firstSecureDate": {
+        "year": 1340,
+        "approximate": true,
+        "text": "Fourteenth-century grazie for a straw roof needing special permission and a tiled squero at San Trovaso. The registers’ years were not checked."
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "sant-eufemia",
+      "area": "giudecca",
+      "name": "Sant’Eufemia",
+      "coordinate": [12.32366, 45.42687],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1236,
+        "text": "Furriers moved to Sant’Eufemia from 17 August 1236. Dorigo locates the church on Spinale."
+      },
+      "sourceIds": ["dorigo-1995", "osm-extract", "early-medieval-packet"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      },
+      "c1200Basis": "Dorigo places Sant’Eufemia on Spinale, the long-settled core of the Giudecca. The medieval packet shows the settled core in c. 1200."
+    },
+    {
+      "id": "santi-biagio-e-cataldo",
+      "area": "giudecca",
+      "name": "Santi Biagio e Cataldo (demolished)",
+      "coordinate": [12.31955, 45.42795],
+      "editions": ["c1200", "c1346"],
+      "firstSecureDate": {
+        "year": 1188,
+        "text": "Consecrated in 1188. Monastery 1222."
+      },
+      "sourceIds": ["asve-biagio-cataldo", "early-lagoon-packet"],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      }
+    },
+    {
+      "id": "santa-croce-della-giudecca",
+      "area": "giudecca",
+      "name": "Santa Croce della Giudecca",
+      "coordinate": [12.33528, 45.42486],
+      "editions": ["c1346"],
+      "firstSecureDate": {
+        "year": 1254,
+        "text": "Named as a landmark in the reclamation plan of 1254. First concession of Giudecca Nuova, 1329."
+      },
+      "sourceIds": ["crouzet-pavan-1997", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "date": "B"
+      }
+    }
+  ],
+  "materialMix": {
+    "evidence": [
+      {
+        "id": "deeds-before-1100",
+        "text": "Of 57 deeds before 1100 that describe buildings, four show a house with an upper floor and three show masonry.",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "domus-maiores",
+        "text": "The city grew through a few two-storey domus maiores and a multitude of timber and thatched single-storey houses (case lignee e paliadiciae pedeplanae).",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "domucellae",
+        "text": "Twelfth-century deeds trade plots of 15–30 feet a side carrying domucellae, often without walls and without coppi.",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "two-hundred-domus",
+        "text": "Dorigo estimates about 200 casa-fondaco domus at the start of the thirteenth century, from the families who guaranteed the loan of 1164. Traces of about 120 notable thirteenth-century buildings survive, with at least 20 more known from images.",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "mixed-roofs",
+        "text": "Shingle roofs on masonry walls at San Marco in 1161. Timber building covered with coppi at Santa Maria Jubanico in February 1199.",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "tile-kiln-1197",
+        "text": "The San Gregorio kiln paid its ground rent in 12,000 coppi a year in 1197. A second kiln at San Gregorio is known in 1292. The 1229 capitolare required coppi and bricks made to the Rialto mould.",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "brick-diffusion",
+        "text": "Dorigo places the mass diffusion of brick construction in the first half of the thirteenth century.",
+        "sourceIds": ["dorigo-1995"]
+      },
+      {
+        "id": "san-gregorio-stone",
+        "text": "At San Gregorio, light timber houses were common until the end of the thirteenth century. Stone houses spread after 1262 and became general between the monastery and the rio as the last fills were made.",
+        "sourceIds": ["crouzet-pavan-1995"]
+      },
+      {
+        "id": "straw-ban",
+        "text": "New houses could not be roofed with straw. The ban was enforced: a straw roof at San Trovaso needed a special grazia. The signori di notte could clear dangerous stores of grass, hay and straw.",
+        "sourceIds": ["crouzet-pavan-1997"]
+      },
+      {
+        "id": "gutters-1334",
+        "text": "After 1334 the Great Council required gutters on all new houses. Tile roofs were spreading in the reclaimed and rebuilt contrade, and in 1341 new houses on drained ground at San Marcuola and San Marziale had been built without them.",
+        "sourceIds": ["crouzet-pavan-1997"]
+      },
+      {
+        "id": "peripheral-stock",
+        "text": "In the fourteenth century the peripheral parishes of San Nicolò dei Mendicoli, Santa Lucia, San Geremia and San Gregorio still kept stables, haylofts and small flocks.",
+        "sourceIds": ["crouzet-pavan-1997"]
+      },
+      {
+        "id": "rialto-timber",
+        "text": "Timber shacks crowded the Rialto market for centuries around simple roofed stationes.",
+        "sourceIds": ["dorigo-1995"]
+      }
+    ],
+    "shares": [
+      {
+        "edition": "c1200",
+        "setting": "core",
+        "masonryHousesPct": [20, 40],
+        "tileRoofsPct": [30, 60],
+        "strawOrShingleRoofsPct": [40, 70],
+        "storeys": "One to two. Domus a statio about 9–10 m to the loggia.",
+        "evidenceIds": ["two-hundred-domus", "domus-maiores", "mixed-roofs", "tile-kiln-1197"]
+      },
+      {
+        "edition": "c1200",
+        "setting": "outskirts",
+        "masonryHousesPct": [0, 10],
+        "tileRoofsPct": [5, 20],
+        "strawOrShingleRoofsPct": [80, 95],
+        "storeys": "One, ground-floor houses with timber service sheds.",
+        "evidenceIds": ["deeds-before-1100", "domucellae", "domus-maiores"]
+      },
+      {
+        "edition": "c1346",
+        "setting": "core",
+        "masonryHousesPct": [60, 85],
+        "tileRoofsPct": [80, 95],
+        "strawOrShingleRoofsPct": [5, 20],
+        "storeys": "Two to three. A second piano nobile appears from the fourteenth century.",
+        "evidenceIds": ["brick-diffusion", "san-gregorio-stone", "gutters-1334", "straw-ban"]
+      },
+      {
+        "edition": "c1346",
+        "setting": "outskirts",
+        "masonryHousesPct": [25, 50],
+        "tileRoofsPct": [50, 80],
+        "strawOrShingleRoofsPct": [20, 50],
+        "storeys": "One to two.",
+        "evidenceIds": ["straw-ban", "peripheral-stock", "san-gregorio-stone"]
+      },
+      {
+        "edition": "c1346",
+        "setting": "reclaimed",
+        "masonryHousesPct": [10, 35],
+        "tileRoofsPct": [40, 70],
+        "strawOrShingleRoofsPct": [30, 60],
+        "storeys": "One to two, on new lots with gaps.",
+        "evidenceIds": ["gutters-1334", "san-gregorio-stone", "straw-ban"]
+      }
+    ],
+    "grade": "C",
+    "reasoning": "No source gives a share for either date, so these ranges are inferences, not figures. Dorigo’s 200 domus at the start of the thirteenth century against ‘a multitude’ of timber houses keeps masonry well under a tenth of houses citywide around 1200, concentrated in the cores. His deeds show tiles on some timber houses and shingles on some masonry ones, so roof shares do not follow wall shares. By 1346 brick had spread in the first half of the thirteenth century, stone houses generalized at San Gregorio after 1262, straw was barred on new roofs and gutters were required from 1334. The cores are taken as mostly masonry and tiled, and the outskirts and new fills as mixed. Ranges are wide on purpose and should narrow with Niero’s parish studies.",
+    "settings": "Core is the coreRule ground for the edition. Reclaimed is ground in the reclaimed state. Outskirts is the rest of the built ground."
+  },
+  "events": [
+    {
+      "id": "fire-976",
+      "date": {
+        "earliest": 976,
+        "latest": 976
+      },
+      "kind": "fire",
+      "areas": ["san-marco"],
+      "text": "Fire set at the palatium spread through 300 mansiones between the ducal chapels and Santa Maria Jubanico.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "fire-1105-1106-january",
+      "date": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": "28 January 1106 (Dorigo). Sanudo writes January 1105."
+      },
+      "kind": "fire",
+      "areas": ["cannaregio", "san-polo", "santa-croce"],
+      "text": "A fire from the house of Arrigo Dandolo (or Zeno) at Santi Apostoli burned the parish and, driven by wind across the Grand Canal, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo), Sant’Agostino and San Stefano Confessore (San Stin). The 1105 and 1106 dates are read here as the same event. Sanudo’s January 1105 would be 1106 if he counts the year from 1 March, as Venetian dating did. That reading is an inference.",
+      "sourceIds": ["dorigo-1995", "sanudo-1105-fire"],
+      "grade": "B"
+    },
+    {
+      "id": "fire-1106-april",
+      "date": {
+        "earliest": 1106,
+        "latest": 1106,
+        "text": "5 April 1106"
+      },
+      "kind": "fire",
+      "areas": ["castello", "san-marco"],
+      "text": "Second fire of 1106. San Zaccaria and San Lorenzo were rebuilt after it.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "fire-1117",
+      "date": {
+        "earliest": 1117,
+        "latest": 1117
+      },
+      "kind": "fire",
+      "areas": [],
+      "text": "Fire recorded by Andrea Dandolo. Its area is not given in the sources read.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "C"
+    },
+    {
+      "id": "fire-1120",
+      "date": {
+        "earliest": 1120,
+        "latest": 1120
+      },
+      "kind": "fire",
+      "areas": ["castello"],
+      "text": "The whole episcopal palace at Castello burned with several adjoining houses.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "fire-1149",
+      "date": {
+        "earliest": 1149,
+        "latest": 1149
+      },
+      "kind": "fire",
+      "areas": [],
+      "text": "Fire recorded by Andrea Dandolo. Its area is not given in the sources read.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "C"
+    },
+    {
+      "id": "fire-1167",
+      "date": {
+        "earliest": 1167,
+        "latest": 1167
+      },
+      "kind": "fire",
+      "areas": [],
+      "text": "Fire recorded by Andrea Dandolo. Its area is not given in the sources read. Dorigo reads the twelfth-century fires as pushing building toward brick.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "C"
+    },
+    {
+      "id": "dandolo-houses-1147",
+      "date": {
+        "earliest": 1147,
+        "latest": 1147
+      },
+      "kind": "demolition",
+      "areas": ["san-marco"],
+      "text": "Demolition of 1147, after which Ca’ Dandolo (Ca’ Farsetti) was rebuilt from the foundations on a raised level.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "reclamation-san-gregorio",
+      "date": {
+        "earliest": 1200,
+        "latest": 1300
+      },
+      "kind": "reclamation",
+      "areas": ["dorsoduro"],
+      "zoneIds": ["san-gregorio-palude"],
+      "text": "Serial reclamation contracts at San Gregorio from 1200, a rio nuovo in 1256, the marsh gone from the records by about 1300.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "reclamation-san-pantalon",
+      "date": {
+        "earliest": 1222
+      },
+      "kind": "reclamation",
+      "areas": ["dorsoduro"],
+      "zoneIds": ["santa-margherita-west-water"],
+      "text": "Draining begun by the pievano of San Pantalon.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "earthquake-1223",
+      "date": {
+        "earliest": 1223,
+        "latest": 1223
+      },
+      "kind": "earthquake",
+      "areas": ["san-marco"],
+      "text": "San Giorgio Maggiore destroyed by an earthquake and rebuilt.",
+      "sourceIds": ["abbey-san-giorgio"],
+      "grade": "C"
+    },
+    {
+      "id": "vergini-1224",
+      "date": {
+        "earliest": 1224,
+        "latest": 1239
+      },
+      "kind": "reclamation",
+      "areas": ["castello"],
+      "zoneIds": ["castello-vergini-san-pietro"],
+      "text": "Santa Maria delle Vergini built about 1224 among the marshes, allowed to expand into the palude of San Pietro in 1239.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "frari-zanipolo-1234",
+      "date": {
+        "earliest": 1234,
+        "latest": 1234
+      },
+      "kind": "reclamation",
+      "areas": ["san-polo", "castello"],
+      "zoneIds": ["lacus-badovariorum", "zanipolo-grant", "castello-north-fills"],
+      "text": "Giovanni Badoer’s gift to the Franciscans and the doge’s grant of waterlogged ground to the Dominicans, both in 1234.",
+      "sourceIds": ["crouzet-pavan-1995", "zanipolo-history", "frari-history"],
+      "grade": "B"
+    },
+    {
+      "id": "furriers-1236",
+      "date": {
+        "earliest": 1236,
+        "latest": 1236
+      },
+      "kind": "regulation",
+      "areas": ["giudecca"],
+      "text": "Furriers moved beyond the canal Vigano to Sant’Eufemia from 17 August 1236.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "santa-chiara-1237",
+      "date": {
+        "earliest": 1237
+      },
+      "kind": "construction",
+      "areas": ["santa-croce"],
+      "zoneIds": ["bake-santa-chiara"],
+      "text": "Santa Chiara founded on a western projection of the city.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "eremitani-1242",
+      "date": {
+        "earliest": 1242,
+        "latest": 1243
+      },
+      "kind": "reclamation",
+      "areas": ["castello"],
+      "zoneIds": ["castello-vergini-san-pietro"],
+      "text": "Augustinian hermits acquire ground between the palude and the rio di Castello.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "riva-1247",
+      "date": {
+        "earliest": 1215,
+        "latest": 1247
+      },
+      "kind": "regulation",
+      "areas": ["castello", "san-marco"],
+      "text": "Ziani’s arbitration (1215?) and the 1247 concession make the bank toward the Bragora a public fondamenta 10 feet wide.",
+      "sourceIds": ["dorigo-1995", "crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "public-waters-1254",
+      "date": {
+        "earliest": 1254,
+        "latest": 1297
+      },
+      "kind": "regulation",
+      "areas": [],
+      "text": "From 1254 the commune claims waters and marshes. The piovego court is created in 1282 and a general rule on concessions follows in 1297.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "sacchini-1254",
+      "date": {
+        "earliest": 1254,
+        "latest": 1254
+      },
+      "kind": "reclamation",
+      "areas": ["cannaregio"],
+      "zoneIds": ["cannaregio-north-east"],
+      "text": "The Sacchini settle on waterlogged ground sold by the Crociferi.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "rialto-bridge-1255",
+      "date": {
+        "earliest": 1255,
+        "latest": 1255
+      },
+      "kind": "construction",
+      "areas": ["san-polo", "san-marco"],
+      "text": "The crossing on boats is replaced by a timber bridge on piles.",
+      "sourceIds": ["early-medieval-packet"],
+      "grade": "C"
+    },
+    {
+      "id": "san-matteo-palude-1256",
+      "date": {
+        "earliest": 1256,
+        "latest": 1256
+      },
+      "kind": "reclamation",
+      "areas": ["san-polo"],
+      "text": "The palude of San Matteo, which blocked the market, is filled, paved and joined to the Canal. Too small and unlocated to draw as a zone.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "san-gregorio-stone-1262",
+      "date": {
+        "earliest": 1262
+      },
+      "kind": "construction",
+      "areas": ["dorsoduro"],
+      "text": "Stone houses begin to replace timber ones at San Gregorio.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "merceria-1269",
+      "date": {
+        "earliest": 1269,
+        "latest": 1272
+      },
+      "kind": "construction",
+      "areas": ["san-marco"],
+      "text": "The Merceria is paved in brick and its houses must fit gutters.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "dominican-fills-1278",
+      "date": {
+        "earliest": 1278,
+        "latest": 1278
+      },
+      "kind": "reclamation",
+      "areas": ["castello"],
+      "zoneIds": ["castello-north-fills"],
+      "text": "Three texts measure the progress of the Dominican reclamation.",
+      "sourceIds": ["crouzet-pavan-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "rialto-novo-1288",
+      "date": {
+        "earliest": 1288,
+        "latest": 1288
+      },
+      "kind": "construction",
+      "areas": ["san-polo"],
+      "text": "The commune lays out the campo of Rialto Novo behind San Giovanni.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "rialto-curfew-1291",
+      "date": {
+        "earliest": 1291,
+        "latest": 1320
+      },
+      "kind": "regulation",
+      "areas": ["san-polo"],
+      "text": "Fire prevention: no candles, lanterns or fires in the commune’s Rialto shops after the evening bell from 1291, extended to all market shops in 1307 with exceptions in 1320.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "querini-1310",
+      "date": {
+        "earliest": 1310,
+        "latest": 1310
+      },
+      "kind": "demolition",
+      "areas": ["san-polo"],
+      "text": "The Querini Ca’ mazor at Rialto is confiscated and largely demolished after the Tiepolo conspiracy. The bridge is broken.",
+      "sourceIds": ["dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "castello-1317",
+      "date": {
+        "earliest": 1317,
+        "latest": 1324
+      },
+      "kind": "reclamation",
+      "areas": ["castello"],
+      "zoneIds": ["castello-garibaldi-south"],
+      "text": "San Domenico and Gualtieri’s sailors’ hospital south of the rio di Castello. Drainage well advanced by 1324.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "santa-marta-1318",
+      "date": {
+        "earliest": 1316,
+        "latest": 1340
+      },
+      "kind": "reclamation",
+      "areas": ["dorsoduro"],
+      "zoneIds": ["santa-marta-tip"],
+      "text": "Santa Marta founded and its ground extended.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "arsenale-nuovo-1325",
+      "date": {
+        "earliest": 1325,
+        "latest": 1326
+      },
+      "kind": "construction",
+      "areas": ["castello"],
+      "zoneIds": ["arsenale-nuovo-ground", "arsenale-nuovo-basin"],
+      "text": "The commune acquires the San Daniele lake for the Arsenale Nuovo.",
+      "sourceIds": ["commemoriali", "dorigo-1995"],
+      "grade": "B"
+    },
+    {
+      "id": "giudecca-nuova-1329",
+      "date": {
+        "earliest": 1329,
+        "latest": 1334
+      },
+      "kind": "reclamation",
+      "areas": ["giudecca"],
+      "zoneIds": ["giudecca-nuova"],
+      "text": "Giudecca Nuova lotted and filled under public control. Bridge decided in 1330.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "zirada-1329",
+      "date": {
+        "earliest": 1329,
+        "latest": 1346
+      },
+      "kind": "construction",
+      "areas": ["santa-croce"],
+      "zoneIds": ["zirada-marsh", "zirada-hospital"],
+      "text": "Hospital at Sant’Andrea de Zirada licensed, convent 1346.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "angelo-raffaele-1330",
+      "date": {
+        "earliest": 1330,
+        "latest": 1335
+      },
+      "kind": "reclamation",
+      "areas": ["dorsoduro"],
+      "zoneIds": ["angelo-raffaele-lacus"],
+      "text": "The lacus of Sant’Angelo Raffaele is drained.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "misericordia-1332",
+      "date": {
+        "earliest": 1330,
+        "latest": 1341
+      },
+      "kind": "reclamation",
+      "areas": ["cannaregio"],
+      "zoneIds": ["cannaregio-misericordia-sensa"],
+      "text": "Fills at San Marziale, San Marcuola and the Misericordia.",
+      "sourceIds": ["crouzet-pavan-1997", "malgarotto-1926"],
+      "grade": "B"
+    },
+    {
+      "id": "gutters-1334",
+      "date": {
+        "earliest": 1334,
+        "latest": 1341
+      },
+      "kind": "regulation",
+      "areas": [],
+      "text": "Gutters required on new houses. The commune fits them at Rialto in 1341.",
+      "sourceIds": ["crouzet-pavan-1997"],
+      "grade": "B"
+    },
+    {
+      "id": "rialto-burned-undated",
+      "date": {
+        "text": "Undated in the chapter. A grazia in Cassiere della Bolla ducale, Grazie, reg. 13, c. 41, recalls that ‘totus Rivoalto fuisse combustus’."
+      },
+      "kind": "fire",
+      "areas": ["san-polo"],
+      "text": "A Rialto fire remembered in a fourteenth-century grazia. Its year was not verified. No other dated Rialto fire between 1200 and 1346 was found. The great Rialto fire of January 1514 is after both editions.",
+      "sourceIds": ["crouzet-pavan-1997", "itwiki-san-giacomo-rialto"],
+      "grade": "C"
+    }
+  ],
+  "laterLand": {
+    "text": "Ground that is modern land but absent at both dates. Each entry points to the zone that removes it.",
+    "items": [
+      {
+        "place": "Fondamente Nove",
+        "zoneIds": ["fondamente-nove-band"],
+        "absent": "Lagoon at both dates. Filled in the sixteenth century, about 100 m deep."
+      },
+      {
+        "place": "Zattere",
+        "zoneIds": [],
+        "absent": "Not evidenced. No reclamation date was found for the Zattere frontage. Timber was left to dry at the Zattere in 1325, so a bank existed there. The modern quay line is kept with 40 m uncertainty. The continuous stone quay must not be carried back."
+      },
+      {
+        "place": "Giudecca’s south and interior",
+        "zoneIds": ["giudecca-behind-front", "bake-sacca-fisola-before-housing", "sacca-fisola-area"],
+        "absent": "Marsh or garden behind a 90 m canal-front strip at both dates. Sacca Fisola, Sacca San Biagio and the western fills are water."
+      },
+      {
+        "place": "Giudecca Nuova",
+        "zoneIds": ["giudecca-nuova"],
+        "absent": "Velma in c. 1200. Reclaimed in 1329–1334, so present in c. 1346."
+      },
+      {
+        "place": "Sant’Elena",
+        "zoneIds": ["sant-elena-area", "sant-elena-islet"],
+        "absent": "The 1920s quarter is water. Only the islet of the church remains."
+      },
+      {
+        "place": "Castello gardens and the eastern point",
+        "zoneIds": ["bake-eastern-castello-before-gardens", "castello-garibaldi-south"],
+        "absent": "Water at both dates south of about 45.4306 N. The strip behind it is marsh in c. 1200 and newly reclaimed in c. 1346."
+      },
+      {
+        "place": "Arsenale north and docks",
+        "zoneIds": ["arsenale-north-marsh", "bake-arsenale-before-dry-docks"],
+        "absent": "Marsh or water. The Novissimo is from 1473."
+      },
+      {
+        "place": "Piazzale Roma, Santa Lucia yards, Stazione Marittima and Tronchetto",
+        "zoneIds": ["bake-pedestrian-terminal-before-road", "bake-western-lagoon-before-port", "stazione-marittima-area", "bake-campo-di-marte-earlier-water"],
+        "absent": "Water at both dates."
+      }
+    ],
+    "eventsFile": {
+      "path": "data/period-city/events.json",
+      "status": "Not on origin/main at 345f8463 (checked 27 November 2026). Cross-reference when it merges."
+    }
+  },
+  "palaces": [
+    {
+      "id": "ca-loredan",
+      "name": "Ca’ Loredan (Corner-Piscopia)",
+      "area": "san-marco",
+      "coordinate": [12.33445, 45.4363],
+      "editions": ["c1200", "c1346"],
+      "date": "Late twelfth to early thirteenth century, with fourteenth-century carving above.",
+      "dimensions": "70 × 100 Roman feet (about 20.8 × 29.7 m). T plan. Portico columns buried about 50 cm, lower than Ca’ Farsetti.",
+      "featureId": "medieval-ca-loredan",
+      "sourceIds": ["dorigo-1995", "early-medieval-packet", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "ca-farsetti",
+      "name": "Ca’ Farsetti (Ca’ Dandolo)",
+      "area": "san-marco",
+      "coordinate": [12.33404, 45.43623],
+      "editions": ["c1200", "c1346"],
+      "date": "Rebuilt from the foundations after the demolition of 1147. Façade partly renewed late in the thirteenth century.",
+      "dimensions": "79 × 100 Roman feet (about 23.4 × 29.7 m). The first loggia may have had 16 openings.",
+      "featureId": "medieval-ca-farsetti",
+      "sourceIds": ["dorigo-1995", "early-medieval-packet", "osm-extract"],
+      "grades": {
+        "position": "A",
+        "footprint": "A",
+        "date": "B"
+      }
+    },
+    {
+      "id": "ca-palmieri-pesaro",
+      "name": "Ca’ Palmieri-Pesaro (later Fondaco dei Turchi)",
+      "area": "santa-croce",
+      "coordinate": null,
+      "editions": ["c1346"],
+      "date": "Chronicle hint of about 1225.",
+      "dimensions": "Front 25 + 96 + 24 Roman feet (145, read as 144; about 43 m). Loggia and retrologgia 24 + 24 feet deep. Portico arches 15 + 6 = 21 feet, loggia 12 + 3 = 15 feet.",
+      "featureId": "medieval-ca-palmieri-pesaro",
+      "sourceIds": ["dorigo-1995", "early-medieval-packet"],
+      "grades": {
+        "position": "C",
+        "footprint": "B",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-da-mosto",
+      "name": "Ca’ da Mosto",
+      "area": "cannaregio",
+      "coordinate": null,
+      "editions": ["c1346"],
+      "date": "Perhaps mid-thirteenth century, reworked in the early fourteenth.",
+      "dimensions": "48 Venetian feet of front by 30 deep (about 16.7 × 10.4 m). Portico of five arches with a larger centre, loggia 1 + 7 + 1.",
+      "featureId": "medieval-ca-da-mosto",
+      "sourceIds": ["dorigo-1995", "early-medieval-packet"],
+      "grades": {
+        "position": "C",
+        "footprint": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "patriarch-palace-san-silvestro",
+      "name": "Patriarch’s palace, San Silvestro (Ca’ del Papa)",
+      "area": "san-polo",
+      "coordinate": null,
+      "editions": ["c1200", "c1346"],
+      "date": "Raised 1156–1164; named in 1164. Enlarged about the mid-thirteenth century.",
+      "dimensions": "Not measured in the chapter. Built between the Canal, the campo and the rio of San Silvestro.",
+      "featureId": "medieval-san-silvestro-palace",
+      "sourceIds": ["dorigo-1995", "gloria-1164", "early-medieval-packet"],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "date": "B"
+      }
+    },
+    {
+      "id": "ca-barzizza",
+      "name": "Ca’ Barzizza, San Silvestro",
+      "area": "san-polo",
+      "coordinate": null,
+      "editions": ["c1200", "c1346"],
+      "date": "Early thirteenth century, with interventions over about 150 years.",
+      "dimensions": "45 × 75 Venetian feet (about 15.6 × 26.1 m). T plan, portico of five equal arches, continuous loggia of nine openings, a rear loggia of six.",
+      "locator": "On the Grand Canal at San Silvestro. Not located against the 1808 parcels yet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "C",
+        "footprint": "A",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-businello",
+      "name": "Ca’ Businello, San Silvestro",
+      "area": "san-polo",
+      "coordinate": null,
+      "editions": ["c1200", "c1346"],
+      "date": "Early thirteenth century.",
+      "dimensions": "Portico columns buried over 50 cm. Two loggias of six openings in a T plan.",
+      "locator": "On the Grand Canal at San Silvestro. Not located against the 1808 parcels yet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-dona-dolcetti",
+      "name": "Ca’ Donà-Dolcetti alla Madonnetta",
+      "area": "san-polo",
+      "coordinate": null,
+      "editions": ["c1200", "c1346"],
+      "date": "Early thirteenth century. The portico was gone before 1500.",
+      "dimensions": "About half a façade survives. Not measured in the chapter.",
+      "locator": "On the Grand Canal at the Madonnetta. Not located against the 1808 parcels yet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-foscolo",
+      "name": "Palazzo Foscolo on the rio Nuovo",
+      "area": "dorsoduro",
+      "coordinate": null,
+      "editions": ["c1346"],
+      "date": "First half of the thirteenth century, from its carved remains.",
+      "dimensions": "Not measured in the chapter.",
+      "locator": "On the rio Nuovo. Not located against the 1808 parcels yet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-priuli-bon",
+      "name": "Ca’ Priuli-Bon, San Stae",
+      "area": "santa-croce",
+      "coordinate": null,
+      "editions": ["c1346"],
+      "date": "Second half of the thirteenth century; rebuilt in the fifteenth.",
+      "dimensions": "Portico of five arches. Not measured in the chapter.",
+      "locator": "At San Stae on the Grand Canal. Not located against the 1808 parcels yet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-molin-bragora",
+      "name": "Ca’ Molin della Ca’ Granda, San Giovanni in Bragora",
+      "area": "castello",
+      "coordinate": null,
+      "editions": ["c1346"],
+      "date": "Thirteenth-century castle type, known from structural traces. One corner tower survives in calle del Dose.",
+      "dimensions": "Not measured in the chapter.",
+      "locator": "Now the Caserma Cornoldi. Not located against the 1808 parcels yet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "C",
+        "footprint": "D",
+        "date": "C"
+      }
+    },
+    {
+      "id": "domus-a-statio-type",
+      "name": "Domus a statio (type)",
+      "area": null,
+      "coordinate": null,
+      "editions": ["c1200", "c1346"],
+      "date": "End of the twelfth and thirteenth centuries.",
+      "dimensions": "Usually 60 × 90 Roman feet (17.80 × 26.60 m), sometimes 60 × 60 at first. Later lots of 50 × 75 or 70 × 100 Venetian feet. Outer walls 2 Roman feet (59 cm). Height 30 or 42 feet.",
+      "sourceIds": ["dorigo-1995"],
+      "grades": {
+        "position": "D",
+        "footprint": "C",
+        "date": "B"
+      }
+    }
+  ],
+  "openItems": [
+    {
+      "id": "dorigo-plates",
+      "kind": "human",
+      "text": "License or redraw the plates of Dorigo’s Venezia romanica (2003) from the Istituto Veneto, Cierre and the heirs, and ask for their scale. Until then every edge here is built from dated records located by parish, not from his parcel plates.",
+      "sourceIds": ["dorigo-2003"]
+    },
+    {
+      "id": "grazie-registers",
+      "kind": "human",
+      "text": "Order the ASVe Cassiere della Bolla ducale, Grazie, registers 8–13 to date the San Trovaso straw-roof permit and the grazia recalling that all Rialto had burned.",
+      "sourceIds": ["crouzet-pavan-1997"]
+    },
+    {
+      "id": "crouzet-pavan-1992",
+      "kind": "source",
+      "text": "Read Crouzet-Pavan, ‘Sopra le acque salse’ (Rome, 1992) for parish-level reclamation maps. Not consulted.",
+      "sourceIds": ["crouzet-pavan-1995"]
+    },
+    {
+      "id": "niero-full",
+      "kind": "source",
+      "text": "Read Niero (2015) in full for parish housing shares. The thesis exceeds the fetch size.",
+      "sourceIds": ["niero-2015"]
+    },
+    {
+      "id": "schulz-2004",
+      "kind": "source",
+      "text": "Read Schulz, The New Palaces of Medieval Venice (2004) for the palace frontages. Only a review was read.",
+      "sourceIds": ["schulz-2004-review"]
+    },
+    {
+      "id": "sant-elena-bake-islet",
+      "kind": "coordinator",
+      "text": "The city bake’s historic-santelena-islet lies about 300 m south-west of the church site used by the woodcut controls. Check which is right before the 1500 edition is reviewed.",
+      "sourceIds": ["city-bake-1500", "osm-extract"]
+    }
+  ],
+  "edges": {
+    "cannaregio": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.31979, 45.44272], [12.32078, 45.44378], [12.32113, 45.44451], [12.32152, 45.44496], [12.321979, 45.444982], [12.322194, 45.444934], [12.323562, 45.444524], [12.323681, 45.444538], [12.323712, 45.444657], [12.323475, 45.444766], [12.321589, 45.445318], [12.321022, 45.445526], [12.320003, 45.446226], [12.318463, 45.446934], [12.318996, 45.447704], [12.320081, 45.447754], [12.321511, 45.447164], [12.321439, 45.447151], [12.321415, 45.447065], [12.321478, 45.447001], [12.321588, 45.446996], [12.321667, 45.447057], [12.321639, 45.447124], [12.32642, 45.445948], [12.326305, 45.445834], [12.326309, 45.445806], [12.3262, 45.44575], [12.326125, 45.445594], [12.326052, 45.445586], [12.325984, 45.445535], [12.325995, 45.445457], [12.326088, 45.445411], [12.326159, 45.445434], [12.32638, 45.44525], [12.32667, 45.44481], [12.32721, 45.44496], [12.32737, 45.44508], [12.32771, 45.4456], [12.32947, 45.4452], [12.33194, 45.44452], [12.33368, 45.44355], [12.33434, 45.44299], [12.335142, 45.443179], [12.335437, 45.443459], [12.33722, 45.44289], [12.3392, 45.44239], [12.33904, 45.44193], [12.3405, 45.4412], [12.34111, 45.4414], [12.34051, 45.44047], [12.34004, 45.43986], [12.33985, 45.43889], [12.340743, 45.438898], [12.340649, 45.438562], [12.338695, 45.438939], [12.338079, 45.43852], [12.338006, 45.438518], [12.33779, 45.438281], [12.337337, 45.438438], [12.336375, 45.438578], [12.33639, 45.438776], [12.336156, 45.439447], [12.335914, 45.439606], [12.335628, 45.439907], [12.334554, 45.440432], [12.33431, 45.440468], [12.334151, 45.440545], [12.334095, 45.44061], [12.333378, 45.440956], [12.33306, 45.441197], [12.332247, 45.441644], [12.331515, 45.441939], [12.331268, 45.442102], [12.33093, 45.442131], [12.330845, 45.442204], [12.330666, 45.442251], [12.329133, 45.442563], [12.328559, 45.442615], [12.328315, 45.442583], [12.327615, 45.442635], [12.326413, 45.442643], [12.326263, 45.4427], [12.326076, 45.442896], [12.325987, 45.442925], [12.325887, 45.442895], [12.325856, 45.442822], [12.326054, 45.442511], [12.324128, 45.441912], [12.323415, 45.441585], [12.322713, 45.441374], [12.322026, 45.44108], [12.320123, 45.439242], [12.319754, 45.439068], [12.319606, 45.439071], [12.319418, 45.439176], [12.319423, 45.43943], [12.318647, 45.440409], [12.3191, 45.4406], [12.3193, 45.4414], [12.3186, 45.4428], [12.317399, 45.444201], [12.31928, 45.44294], [12.31979, 45.44272]],
+              [[12.325607, 45.443268], [12.325787, 45.443252], [12.325836, 45.44333], [12.325747, 45.443627], [12.325522, 45.44377], [12.325375, 45.443697], [12.325607, 45.443268]]
+            ],
+            [
+              [[12.338479, 45.442765], [12.33828, 45.442752], [12.337968, 45.442855], [12.337857, 45.442972], [12.337818, 45.44311], [12.337951, 45.443352], [12.338757, 45.442911], [12.338479, 45.442765]]
+            ]
+          ]
+        },
+        "areaM2": 693050,
+        "modernLandM2": 1318672,
+        "stateAreasM2": {
+          "built": 693392,
+          "marsh": 493642,
+          "water": 131637
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.340649, 45.438562], [12.338695, 45.438939], [12.338079, 45.43852], [12.338006, 45.438518], [12.33779, 45.438281], [12.337337, 45.438438], [12.336375, 45.438578], [12.33639, 45.438776], [12.336156, 45.439447], [12.335914, 45.439606], [12.335628, 45.439907], [12.334554, 45.440432], [12.33431, 45.440468], [12.334151, 45.440545], [12.334095, 45.44061], [12.333378, 45.440956], [12.33306, 45.441197], [12.332247, 45.441644], [12.331515, 45.441939], [12.331268, 45.442102], [12.33093, 45.442131], [12.330845, 45.442204], [12.330666, 45.442251], [12.329133, 45.442563], [12.328559, 45.442615], [12.328315, 45.442583], [12.327615, 45.442635], [12.326413, 45.442643], [12.326263, 45.4427], [12.326076, 45.442896], [12.325987, 45.442925], [12.325887, 45.442895], [12.325856, 45.442822], [12.326054, 45.442511], [12.324128, 45.441912], [12.323415, 45.441585], [12.322713, 45.441374], [12.322026, 45.44108], [12.320123, 45.439242], [12.319754, 45.439068], [12.319606, 45.439071], [12.319418, 45.439176], [12.319423, 45.43943], [12.318647, 45.440409], [12.3191, 45.4406], [12.3193, 45.4414], [12.3186, 45.4428], [12.317399, 45.444201], [12.31928, 45.44294], [12.31979, 45.44272], [12.32078, 45.44378], [12.32113, 45.44451], [12.321392, 45.444812], [12.320243, 45.445357], [12.318926, 45.446138], [12.318098, 45.44648], [12.318356, 45.446708], [12.319146, 45.446404], [12.31971, 45.446115], [12.320887, 45.44533], [12.321495, 45.44509], [12.322194, 45.444934], [12.323562, 45.444524], [12.323681, 45.444538], [12.323712, 45.444657], [12.323475, 45.444766], [12.321589, 45.445318], [12.321022, 45.445526], [12.320003, 45.446226], [12.318463, 45.446934], [12.318996, 45.447704], [12.320081, 45.447754], [12.321511, 45.447164], [12.321439, 45.447151], [12.321415, 45.447065], [12.321478, 45.447001], [12.321588, 45.446996], [12.321667, 45.447057], [12.321639, 45.447124], [12.32642, 45.445948], [12.3262, 45.44575], [12.326125, 45.445594], [12.325984, 45.445535], [12.325995, 45.445457], [12.326088, 45.445411], [12.326159, 45.445434], [12.32638, 45.44525], [12.32667, 45.44481], [12.32721, 45.44496], [12.32737, 45.44508], [12.327673, 45.445533], [12.326636, 45.445814], [12.326682, 45.445903], [12.326612, 45.445964], [12.326435, 45.445962], [12.3266, 45.446846], [12.326682, 45.446901], [12.331767, 45.445487], [12.332787, 45.445085], [12.335116, 45.44365], [12.334791, 45.443321], [12.33491, 45.443215], [12.33464, 45.443065], [12.335142, 45.443179], [12.335988, 45.444041], [12.33595, 45.444158], [12.336039, 45.444248], [12.336134, 45.444198], [12.336207, 45.444302], [12.34202, 45.441062], [12.341712, 45.440639], [12.340743, 45.438898], [12.340649, 45.438562]],
+              [[12.325787, 45.443252], [12.325836, 45.44333], [12.325816, 45.443487], [12.325747, 45.443627], [12.325522, 45.44377], [12.325375, 45.443697], [12.325607, 45.443268], [12.325787, 45.443252]]
+            ]
+          ]
+        },
+        "areaM2": 828007,
+        "modernLandM2": 1318672,
+        "stateAreasM2": {
+          "built": 696922,
+          "marsh": 358428,
+          "reclaimed": 131684,
+          "water": 131637
+        }
+      }
+    },
+    "castello": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.363723, 45.42474], [12.363691, 45.424758], [12.363029, 45.427916], [12.363723, 45.42474]]
+            ],
+            [
+              [[12.358551, 45.432148], [12.35732, 45.43258], [12.358247, 45.432783], [12.35821, 45.432736], [12.358822, 45.431702], [12.358551, 45.432148]]
+            ],
+            [
+              [[12.359697, 45.432367], [12.359657, 45.432284], [12.35934, 45.432175], [12.359233, 45.432228], [12.358864, 45.432625], [12.358945, 45.432705], [12.358902, 45.432856], [12.358787, 45.432975], [12.358482, 45.433579], [12.35853, 45.433676], [12.358453, 45.433973], [12.358359, 45.434031], [12.358364, 45.434136], [12.35846, 45.434186], [12.358713, 45.43461], [12.359164, 45.434924], [12.35922, 45.435066], [12.359147, 45.435179], [12.359282, 45.435245], [12.359308, 45.435375], [12.359721, 45.435578], [12.359788, 45.43549], [12.360621, 45.435248], [12.360715, 45.435309], [12.360852, 45.435257], [12.360774, 45.435171], [12.36141, 45.434428], [12.361534, 45.434101], [12.361347, 45.433741], [12.36142, 45.433597], [12.361368, 45.433372], [12.361154, 45.433295], [12.360786, 45.432891], [12.360475, 45.432712], [12.360519, 45.432669], [12.36, 45.432513], [12.359697, 45.432367]]
+            ],
+            [
+              [[12.351383, 45.434738], [12.35172, 45.434692], [12.351837, 45.434532], [12.352152, 45.434493], [12.352353, 45.434588], [12.352476, 45.434571], [12.35243, 45.43441], [12.353081, 45.434489], [12.354394, 45.434311], [12.354618, 45.434419], [12.35512, 45.435439], [12.3552, 45.435527], [12.3552, 45.432463], [12.35414, 45.43241], [12.3512, 45.43185], [12.3512, 45.431599], [12.350615, 45.431869], [12.349434, 45.432476], [12.349589, 45.432644], [12.349544, 45.432742], [12.3494, 45.432748], [12.349214, 45.432589], [12.347747, 45.433416], [12.346785, 45.433625], [12.344404, 45.433835], [12.342909, 45.433736], [12.341178, 45.433472], [12.341065, 45.433501], [12.340292, 45.435701], [12.340055, 45.435863], [12.339764, 45.435735], [12.339279, 45.436256], [12.338998, 45.436435], [12.338682, 45.436509], [12.338005, 45.436507], [12.337718, 45.436604], [12.337568, 45.436758], [12.337555, 45.436919], [12.33782, 45.437805], [12.33779, 45.438281], [12.338006, 45.438518], [12.338079, 45.43852], [12.338695, 45.438939], [12.340649, 45.438562], [12.340745, 45.438906], [12.341083, 45.438905], [12.34178, 45.43872], [12.34291, 45.43891], [12.342974, 45.438983], [12.34591, 45.43885], [12.34575, 45.4379], [12.34737, 45.43776], [12.34857, 45.43752], [12.35005, 45.43695], [12.350357, 45.438702], [12.3503, 45.4372], [12.350951, 45.4372], [12.350888, 45.437095], [12.35013, 45.43688], [12.34901, 45.43552], [12.349391, 45.434933], [12.34964, 45.43532], [12.349933, 45.435548], [12.349968, 45.435454], [12.349807, 45.435112], [12.350086, 45.434991], [12.350138, 45.434885], [12.350257, 45.434871], [12.350586, 45.435341], [12.350731, 45.43542], [12.350693, 45.435544], [12.350752, 45.43566], [12.35168, 45.435642], [12.351481, 45.435341], [12.351351, 45.435271], [12.351385, 45.435168], [12.351376, 45.435127], [12.351301, 45.43479], [12.351383, 45.434738]],
+              [[12.341106, 45.438417], [12.341093, 45.438494], [12.340938, 45.438561], [12.340818, 45.438551], [12.340764, 45.43846], [12.340854, 45.438389], [12.341032, 45.438359], [12.341106, 45.438417]]
+            ],
+            [
+              [[12.369033, 45.426159], [12.367113, 45.42826], [12.366445, 45.429036], [12.369033, 45.426159]]
+            ]
+          ]
+        },
+        "areaM2": 633985,
+        "modernLandM2": 1640004,
+        "stateAreasM2": {
+          "built": 634106,
+          "marsh": 437178,
+          "open": 12595,
+          "water": 556124
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.359341, 45.429005], [12.359123, 45.428191], [12.35936, 45.429624], [12.359407, 45.429596], [12.359341, 45.429005]]
+            ],
+            [
+              [[12.35904, 45.43111], [12.35855, 45.43066], [12.35804, 45.43043], [12.3571, 45.4297], [12.35727, 45.42901], [12.35808, 45.42773], [12.357593, 45.427647], [12.35675, 45.428388], [12.35601, 45.42941], [12.35504, 45.43], [12.3539, 45.43056], [12.353814, 45.430415], [12.350615, 45.431869], [12.349434, 45.432476], [12.349589, 45.432644], [12.349544, 45.432742], [12.3494, 45.432748], [12.349214, 45.432589], [12.347747, 45.433416], [12.346785, 45.433625], [12.344404, 45.433835], [12.342909, 45.433736], [12.341178, 45.433472], [12.341065, 45.433501], [12.340292, 45.435701], [12.340055, 45.435863], [12.339764, 45.435735], [12.339279, 45.436256], [12.338998, 45.436435], [12.338682, 45.436509], [12.338005, 45.436507], [12.337718, 45.436604], [12.337568, 45.436758], [12.337555, 45.436919], [12.33782, 45.437805], [12.33779, 45.438281], [12.338006, 45.438518], [12.338079, 45.43852], [12.338695, 45.438939], [12.340649, 45.438562], [12.340745, 45.438906], [12.341493, 45.440247], [12.341712, 45.440639], [12.34202, 45.441062], [12.345161, 45.439239], [12.345479, 45.439098], [12.345841, 45.439028], [12.346339, 45.439055], [12.346785, 45.439214], [12.347084, 45.439452], [12.347199, 45.439394], [12.350359, 45.438776], [12.3503, 45.4372], [12.350951, 45.4372], [12.350694, 45.436765], [12.350708, 45.43669], [12.351332, 45.436506], [12.35147, 45.436554], [12.351792, 45.43714], [12.351755, 45.437211], [12.351585, 45.437292], [12.35172, 45.43733], [12.353312, 45.437295], [12.35323, 45.437099], [12.353094, 45.437104], [12.353014, 45.437051], [12.353038, 45.436943], [12.353112, 45.436892], [12.352973, 45.43664], [12.35275, 45.43667], [12.35229, 45.43629], [12.352071, 45.435632], [12.351723, 45.435706], [12.351481, 45.435341], [12.351351, 45.435271], [12.351385, 45.435168], [12.351301, 45.43479], [12.351383, 45.434738], [12.35172, 45.434692], [12.351837, 45.434532], [12.352152, 45.434493], [12.352353, 45.434588], [12.354394, 45.434311], [12.354618, 45.434419], [12.355188, 45.435577], [12.355103, 45.435719], [12.355156, 45.435819], [12.355343, 45.435879], [12.355505, 45.436135], [12.356081, 45.436023], [12.356383, 45.436121], [12.356433, 45.436289], [12.356574, 45.436248], [12.356676, 45.436278], [12.356721, 45.436355], [12.356653, 45.436444], [12.357254, 45.436308], [12.357352, 45.436337], [12.357414, 45.436432], [12.357758, 45.436368], [12.357851, 45.436251], [12.358185, 45.436195], [12.359009, 45.435571], [12.358636, 45.435365], [12.357944, 45.434572], [12.357802, 45.434109], [12.357899, 45.433635], [12.358283, 45.43283], [12.35821, 45.432736], [12.358341, 45.432494], [12.358822, 45.431702], [12.358933, 45.431668], [12.359169, 45.431728], [12.359056, 45.431635], [12.359211, 45.431238], [12.359089, 45.431149], [12.359122, 45.430922], [12.35904, 45.43111]],
+              [[12.351004, 45.436146], [12.351135, 45.436437], [12.351083, 45.436521], [12.350649, 45.436648], [12.350481, 45.436598], [12.34993, 45.435554], [12.349968, 45.435454], [12.349807, 45.435112], [12.350086, 45.434991], [12.350138, 45.434885], [12.350257, 45.434871], [12.350586, 45.435341], [12.350731, 45.43542], [12.350693, 45.435544], [12.350902, 45.435958], [12.351392, 45.435839], [12.351526, 45.435874], [12.35156, 45.435957], [12.351507, 45.436024], [12.351004, 45.436146]],
+              [[12.341093, 45.438494], [12.340938, 45.438561], [12.340818, 45.438551], [12.340764, 45.43846], [12.340854, 45.438389], [12.341032, 45.438359], [12.341106, 45.438417], [12.341093, 45.438494]]
+            ],
+            [
+              [[12.35846, 45.434186], [12.358713, 45.43461], [12.359164, 45.434924], [12.35922, 45.435066], [12.359147, 45.435179], [12.359282, 45.435245], [12.359308, 45.435375], [12.359721, 45.435578], [12.359788, 45.43549], [12.360621, 45.435248], [12.360715, 45.435309], [12.360852, 45.435257], [12.360774, 45.435171], [12.36141, 45.434428], [12.361534, 45.434101], [12.361347, 45.433741], [12.36142, 45.433597], [12.361368, 45.433372], [12.361154, 45.433295], [12.360786, 45.432891], [12.360475, 45.432712], [12.360519, 45.432669], [12.36, 45.432513], [12.359697, 45.432367], [12.359657, 45.432284], [12.35934, 45.432175], [12.359233, 45.432228], [12.358864, 45.432625], [12.358945, 45.432705], [12.358902, 45.432856], [12.358787, 45.432975], [12.358482, 45.433579], [12.35853, 45.433676], [12.358453, 45.433973], [12.358359, 45.434031], [12.358364, 45.434136], [12.35846, 45.434186]]
+            ],
+            [
+              [[12.358247, 45.436665], [12.357995, 45.436704], [12.35783, 45.436629], [12.357297, 45.436752], [12.357314, 45.436847], [12.357229, 45.436906], [12.355816, 45.4372], [12.357746, 45.4372], [12.358589, 45.436993], [12.358247, 45.436665]]
+            ],
+            [
+              [[12.363029, 45.427916], [12.363723, 45.42474], [12.363691, 45.424758], [12.363029, 45.427916]]
+            ],
+            [
+              [[12.36509, 45.426633], [12.364869, 45.426823], [12.364767, 45.427058], [12.364801, 45.427303], [12.364966, 45.42752], [12.365236, 45.427676], [12.365571, 45.427747], [12.365858, 45.427734], [12.36574, 45.427703], [12.365761, 45.427661], [12.36595, 45.427704], [12.366332, 45.426705], [12.365919, 45.426517], [12.365659, 45.42649], [12.365399, 45.426517], [12.36509, 45.426633]]
+            ]
+          ]
+        },
+        "areaM2": 1032789,
+        "modernLandM2": 1640004,
+        "stateAreasM2": {
+          "built": 701848,
+          "marsh": 46417,
+          "reclaimed": 331994,
+          "water": 559745
+        }
+      }
+    },
+    "dorsoduro": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.316078, 45.435118], [12.316195, 45.435061], [12.316283, 45.434715], [12.32, 45.435464], [12.32, 45.435], [12.3226, 45.4347], [12.324, 45.4352], [12.3245, 45.4362], [12.324459, 45.436247], [12.324607, 45.436531], [12.32647, 45.435845], [12.327521, 45.435161], [12.327001, 45.434849], [12.326749, 45.434835], [12.326664, 45.434764], [12.326694, 45.43469], [12.326789, 45.434659], [12.326837, 45.43405], [12.327014, 45.43359], [12.327008, 45.433199], [12.327083, 45.432975], [12.327449, 45.43234], [12.328382, 45.431657], [12.328925, 45.431394], [12.329972, 45.431114], [12.330157, 45.431027], [12.330683, 45.431012], [12.331054, 45.430939], [12.331662, 45.430967], [12.331821, 45.430906], [12.333819, 45.431049], [12.334622, 45.431037], [12.335181, 45.431079], [12.335347, 45.431052], [12.335605, 45.431087], [12.337115, 45.430955], [12.335759, 45.430311], [12.335596, 45.430066], [12.335103, 45.429667], [12.3352, 45.4302], [12.333, 45.4303], [12.3326, 45.4289], [12.334192, 45.429033], [12.332829, 45.428497], [12.331864, 45.428365], [12.329812, 45.428617], [12.326186, 45.429457], [12.326135, 45.42936], [12.325771, 45.42945], [12.325822, 45.429547], [12.325754, 45.429566], [12.32565, 45.429712], [12.325405, 45.429653], [12.322964, 45.430263], [12.322911, 45.430141], [12.323462, 45.430009], [12.323412, 45.429913], [12.322058, 45.430233], [12.322103, 45.430327], [12.322655, 45.430199], [12.322719, 45.430326], [12.32169, 45.430598], [12.320423, 45.430828], [12.320309, 45.430601], [12.319095, 45.4309], [12.3205, 45.4309], [12.3205, 45.4318], [12.317, 45.4321], [12.317, 45.431198], [12.315658, 45.431281], [12.315202, 45.43126], [12.3154, 45.4325], [12.315153, 45.433733], [12.3152, 45.43375], [12.315099, 45.435345], [12.3154, 45.4364], [12.315385, 45.436613], [12.315584, 45.436193], [12.315568, 45.436116], [12.315892, 45.435577], [12.316078, 45.435118]],
+              [[12.32, 45.4339], [12.3195, 45.4347], [12.3172, 45.4347], [12.316622, 45.434251], [12.316463, 45.434446], [12.316361, 45.43447], [12.316276, 45.434438], [12.316322, 45.434113], [12.316397, 45.434076], [12.3163, 45.434], [12.3165, 45.4332], [12.3196, 45.433], [12.32, 45.4339]],
+              [[12.315773, 45.432002], [12.315607, 45.432068], [12.315523, 45.432019], [12.315584, 45.431893], [12.315763, 45.431935], [12.315773, 45.432002]]
+            ],
+            [
+              [[12.320202, 45.436933], [12.320057, 45.436977], [12.320048, 45.437007], [12.320183, 45.437045], [12.320216, 45.43714], [12.321174, 45.437053], [12.320318, 45.436727], [12.320202, 45.436933]]
+            ]
+          ]
+        },
+        "areaM2": 583863,
+        "modernLandM2": 904100,
+        "stateAreasM2": {
+          "built": 583895,
+          "marsh": 102842,
+          "water": 217364
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.310403, 45.432428], [12.3136, 45.43315], [12.3152, 45.43375], [12.315099, 45.435345], [12.3154, 45.4364], [12.315385, 45.436613], [12.315584, 45.436193], [12.315568, 45.436116], [12.315892, 45.435577], [12.316078, 45.435118], [12.316195, 45.435061], [12.316283, 45.434715], [12.320427, 45.435551], [12.32024, 45.436205], [12.320482, 45.436223], [12.320553, 45.436311], [12.320202, 45.436933], [12.320057, 45.436977], [12.320048, 45.437007], [12.320183, 45.437045], [12.320216, 45.43714], [12.321174, 45.437053], [12.322509, 45.436608], [12.322491, 45.436517], [12.322621, 45.436226], [12.322754, 45.436172], [12.323091, 45.436165], [12.323192, 45.436121], [12.323247, 45.436022], [12.323204, 45.435508], [12.324068, 45.435492], [12.324607, 45.436531], [12.32647, 45.435845], [12.327521, 45.435161], [12.327001, 45.434849], [12.326749, 45.434835], [12.326664, 45.434764], [12.326694, 45.43469], [12.326789, 45.434659], [12.326837, 45.43405], [12.327014, 45.43359], [12.327008, 45.433199], [12.327083, 45.432975], [12.327449, 45.43234], [12.328382, 45.431657], [12.328925, 45.431394], [12.329972, 45.431114], [12.330157, 45.431027], [12.330683, 45.431012], [12.331054, 45.430939], [12.331662, 45.430967], [12.331821, 45.430906], [12.333819, 45.431049], [12.334622, 45.431037], [12.335181, 45.431079], [12.335347, 45.431052], [12.335605, 45.431087], [12.337115, 45.430955], [12.335759, 45.430311], [12.335596, 45.430066], [12.33476, 45.429389], [12.334083, 45.428964], [12.332829, 45.428497], [12.331864, 45.428365], [12.329812, 45.428617], [12.326186, 45.429457], [12.326135, 45.42936], [12.325771, 45.42945], [12.325822, 45.429547], [12.325754, 45.429566], [12.32565, 45.429712], [12.325405, 45.429653], [12.322964, 45.430263], [12.322911, 45.430141], [12.323462, 45.430009], [12.323412, 45.429913], [12.322058, 45.430233], [12.322103, 45.430327], [12.322655, 45.430199], [12.322719, 45.430326], [12.32169, 45.430598], [12.320423, 45.430828], [12.320309, 45.430601], [12.319095, 45.4309], [12.3205, 45.4309], [12.3205, 45.4318], [12.317, 45.4321], [12.317, 45.431198], [12.315658, 45.431281], [12.311903, 45.431113], [12.311924, 45.430899], [12.311747, 45.430891], [12.3098, 45.431734], [12.310403, 45.432428]],
+              [[12.316361, 45.43447], [12.316276, 45.434438], [12.316322, 45.434113], [12.316686, 45.433933], [12.316799, 45.434034], [12.316463, 45.434446], [12.316361, 45.43447]],
+              [[12.315523, 45.432019], [12.315584, 45.431893], [12.315763, 45.431935], [12.315773, 45.432002], [12.315607, 45.432068], [12.315523, 45.432019]]
+            ]
+          ]
+        },
+        "areaM2": 783399,
+        "modernLandM2": 904100,
+        "stateAreasM2": {
+          "built": 606906,
+          "marsh": 28422,
+          "reclaimed": 176431,
+          "water": 92341
+        }
+      }
+    },
+    "san-marco": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.342635, 45.429935], [12.342952, 45.429886], [12.343059, 45.430017], [12.343079, 45.429959], [12.344349, 45.429665], [12.346151, 45.429162], [12.346177, 45.42921], [12.346219, 45.429197], [12.346025, 45.42886], [12.346072, 45.428565], [12.346325, 45.428497], [12.346037, 45.427936], [12.345936, 45.427844], [12.345725, 45.427813], [12.34571, 45.427779], [12.345667, 45.42779], [12.345727, 45.427913], [12.34506, 45.428081], [12.344893, 45.427756], [12.345557, 45.427589], [12.345614, 45.427701], [12.345665, 45.427688], [12.34586, 45.427493], [12.345858, 45.427316], [12.345366, 45.425967], [12.34404, 45.425715], [12.343971, 45.425739], [12.3424, 45.42826], [12.342099, 45.42911], [12.342419, 45.429504], [12.342635, 45.429935]]
+            ],
+            [
+              [[12.33779, 45.438281], [12.33782, 45.437805], [12.337555, 45.436919], [12.337568, 45.436758], [12.337718, 45.436604], [12.338005, 45.436507], [12.338682, 45.436509], [12.338998, 45.436435], [12.339279, 45.436256], [12.339764, 45.435735], [12.340055, 45.435863], [12.340292, 45.435701], [12.341065, 45.433501], [12.340956, 45.43344], [12.338186, 45.432686], [12.337805, 45.432552], [12.337827, 45.432513], [12.336484, 45.432119], [12.33641, 45.43205], [12.336198, 45.432002], [12.335975, 45.432063], [12.334946, 45.431829], [12.333559, 45.431644], [12.332961, 45.431621], [12.331828, 45.431497], [12.330343, 45.431584], [12.329962, 45.431626], [12.329308, 45.431784], [12.328514, 45.432154], [12.328093, 45.432484], [12.327809, 45.433261], [12.327773, 45.433522], [12.327674, 45.433602], [12.327584, 45.433897], [12.327513, 45.434354], [12.32776, 45.434686], [12.329167, 45.435183], [12.329843, 45.435341], [12.33155, 45.435863], [12.332271, 45.436031], [12.334225, 45.43668], [12.335205, 45.437139], [12.335461, 45.437309], [12.335981, 45.437792], [12.336007, 45.437872], [12.336309, 45.438097], [12.336459, 45.438478], [12.336423, 45.438556], [12.337337, 45.438438], [12.33779, 45.438281]],
+              [[12.337075, 45.434279], [12.336989, 45.43433], [12.336891, 45.434321], [12.336828, 45.434257], [12.336851, 45.434189], [12.337026, 45.434157], [12.337075, 45.434279]]
+            ]
+          ]
+        },
+        "areaM2": 574510,
+        "modernLandM2": 574510,
+        "stateAreasM2": {
+          "built": 574510
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.342635, 45.429935], [12.342952, 45.429886], [12.343059, 45.430017], [12.343079, 45.429959], [12.344349, 45.429665], [12.346151, 45.429162], [12.346177, 45.42921], [12.346219, 45.429197], [12.346025, 45.42886], [12.346072, 45.428565], [12.346325, 45.428497], [12.346037, 45.427936], [12.345936, 45.427844], [12.345725, 45.427813], [12.34571, 45.427779], [12.345667, 45.42779], [12.345727, 45.427913], [12.34506, 45.428081], [12.344893, 45.427756], [12.345557, 45.427589], [12.345614, 45.427701], [12.345665, 45.427688], [12.34586, 45.427493], [12.345858, 45.427316], [12.345366, 45.425967], [12.34404, 45.425715], [12.343971, 45.425739], [12.3424, 45.42826], [12.342099, 45.42911], [12.342419, 45.429504], [12.342635, 45.429935]]
+            ],
+            [
+              [[12.33779, 45.438281], [12.33782, 45.437805], [12.337555, 45.436919], [12.337568, 45.436758], [12.337718, 45.436604], [12.338005, 45.436507], [12.338682, 45.436509], [12.338998, 45.436435], [12.339279, 45.436256], [12.339764, 45.435735], [12.340055, 45.435863], [12.340292, 45.435701], [12.341065, 45.433501], [12.340956, 45.43344], [12.338186, 45.432686], [12.337805, 45.432552], [12.337827, 45.432513], [12.336484, 45.432119], [12.33641, 45.43205], [12.336198, 45.432002], [12.335975, 45.432063], [12.334946, 45.431829], [12.333559, 45.431644], [12.332961, 45.431621], [12.331828, 45.431497], [12.330343, 45.431584], [12.329962, 45.431626], [12.329308, 45.431784], [12.328514, 45.432154], [12.328093, 45.432484], [12.327809, 45.433261], [12.327773, 45.433522], [12.327674, 45.433602], [12.327584, 45.433897], [12.327513, 45.434354], [12.32776, 45.434686], [12.329167, 45.435183], [12.329843, 45.435341], [12.33155, 45.435863], [12.332271, 45.436031], [12.334225, 45.43668], [12.335205, 45.437139], [12.335461, 45.437309], [12.335981, 45.437792], [12.336007, 45.437872], [12.336309, 45.438097], [12.336459, 45.438478], [12.336423, 45.438556], [12.337337, 45.438438], [12.33779, 45.438281]],
+              [[12.337075, 45.434279], [12.336989, 45.43433], [12.336891, 45.434321], [12.336828, 45.434257], [12.336851, 45.434189], [12.337026, 45.434157], [12.337075, 45.434279]]
+            ]
+          ]
+        },
+        "areaM2": 574510,
+        "modernLandM2": 574510,
+        "stateAreasM2": {
+          "built": 574510
+        }
+      }
+    },
+    "san-polo": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.3238, 45.437088], [12.32321, 45.437326], [12.322886, 45.437625], [12.322867, 45.437768], [12.323016, 45.438339], [12.323125, 45.438521], [12.323661, 45.438923], [12.324825, 45.438597], [12.325426, 45.43851], [12.324703, 45.437342], [12.324694, 45.437141], [12.324807, 45.436991], [12.325862, 45.436156], [12.326082, 45.436071], [12.326332, 45.43607], [12.327381, 45.43641], [12.327599, 45.436593], [12.327811, 45.437438], [12.327652, 45.438215], [12.327992, 45.439254], [12.32835, 45.439452], [12.328291, 45.439524], [12.32859, 45.439757], [12.329072, 45.439507], [12.330013, 45.438893], [12.329815, 45.438734], [12.33033, 45.438312], [12.330627, 45.438529], [12.331264, 45.439157], [12.331605, 45.439609], [12.332628, 45.440619], [12.333759, 45.439969], [12.333893, 45.439969], [12.334015, 45.44008], [12.334641, 45.439735], [12.335538, 45.439083], [12.335842, 45.438783], [12.335989, 45.438439], [12.335874, 45.438226], [12.335688, 45.438062], [12.335524, 45.438027], [12.335091, 45.437715], [12.334339, 45.437339], [12.333486, 45.437015], [12.33215, 45.436613], [12.330238, 45.436146], [12.330024, 45.436116], [12.329868, 45.436147], [12.329787, 45.436064], [12.329275, 45.435837], [12.328446, 45.435529], [12.328332, 45.435522], [12.328103, 45.435394], [12.327864, 45.435386], [12.327521, 45.435161], [12.32647, 45.435845], [12.324607, 45.436531], [12.324621, 45.43663], [12.3238, 45.437088]]
+            ],
+            [
+              [[12.327422, 45.43783], [12.327295, 45.437722], [12.327119, 45.437655], [12.32692, 45.437642], [12.326729, 45.437682], [12.326574, 45.437772], [12.32648, 45.437895], [12.32646, 45.438035], [12.326518, 45.43817], [12.326645, 45.438278], [12.326821, 45.438345], [12.32702, 45.438358], [12.327211, 45.438318], [12.327366, 45.438228], [12.32746, 45.438105], [12.32748, 45.437965], [12.327422, 45.43783]]
+            ]
+          ]
+        },
+        "areaM2": 254559,
+        "modernLandM2": 309054,
+        "stateAreasM2": {
+          "built": 254384,
+          "marsh": 27126,
+          "water": 27544
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.326432, 45.438914], [12.32604, 45.43835], [12.32669, 45.4381], [12.32702, 45.438911], [12.327551, 45.439012], [12.32835, 45.439452], [12.328291, 45.439524], [12.32859, 45.439757], [12.329072, 45.439507], [12.330013, 45.438893], [12.329815, 45.438734], [12.33033, 45.438312], [12.330627, 45.438529], [12.331264, 45.439157], [12.331605, 45.439609], [12.332628, 45.440619], [12.333759, 45.439969], [12.333893, 45.439969], [12.334015, 45.44008], [12.334641, 45.439735], [12.335538, 45.439083], [12.335842, 45.438783], [12.335989, 45.438439], [12.335874, 45.438226], [12.335688, 45.438062], [12.335524, 45.438027], [12.335091, 45.437715], [12.334339, 45.437339], [12.333486, 45.437015], [12.33215, 45.436613], [12.330238, 45.436146], [12.330024, 45.436116], [12.329868, 45.436147], [12.329787, 45.436064], [12.329275, 45.435837], [12.328446, 45.435529], [12.328332, 45.435522], [12.328103, 45.435394], [12.327864, 45.435386], [12.327521, 45.435161], [12.32647, 45.435845], [12.324607, 45.436531], [12.324621, 45.43663], [12.3238, 45.437088], [12.32321, 45.437326], [12.322886, 45.437625], [12.322867, 45.437768], [12.323016, 45.438339], [12.323125, 45.438521], [12.323661, 45.438923], [12.324825, 45.438597], [12.325572, 45.438489], [12.326118, 45.438916], [12.326432, 45.438914]]
+            ]
+          ]
+        },
+        "areaM2": 304936,
+        "modernLandM2": 309054,
+        "stateAreasM2": {
+          "built": 254116,
+          "marsh": 4239,
+          "reclaimed": 50698
+        }
+      }
+    },
+    "santa-croce": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.327992, 45.439254], [12.327863, 45.439489], [12.327708, 45.439572], [12.326843, 45.439806], [12.326545, 45.439821], [12.326362, 45.439763], [12.326225, 45.43966], [12.325426, 45.43851], [12.324825, 45.438597], [12.323661, 45.438923], [12.323125, 45.438521], [12.322993, 45.438288], [12.322867, 45.437768], [12.322886, 45.437625], [12.32321, 45.437326], [12.3238, 45.437088], [12.324621, 45.43663], [12.324443, 45.436265], [12.3238, 45.437], [12.3215, 45.4372], [12.321141, 45.437056], [12.320216, 45.43714], [12.320175, 45.437206], [12.320072, 45.437233], [12.319959, 45.437161], [12.319955, 45.437064], [12.320057, 45.436977], [12.319964, 45.436873], [12.32004, 45.436616], [12.32, 45.4366], [12.32, 45.435464], [12.316283, 45.434715], [12.316195, 45.435061], [12.316288, 45.435088], [12.316324, 45.435162], [12.316087, 45.436226], [12.315954, 45.436289], [12.315583, 45.436193], [12.315385, 45.436612], [12.315357, 45.437], [12.3192, 45.437], [12.3194, 45.4382], [12.319101, 45.438632], [12.319122, 45.43868], [12.319252, 45.438612], [12.319876, 45.438606], [12.319955, 45.438728], [12.320979, 45.439249], [12.322125, 45.440485], [12.322924, 45.440997], [12.324347, 45.441532], [12.325943, 45.441987], [12.326685, 45.442105], [12.328094, 45.442221], [12.329001, 45.442046], [12.329133, 45.44209], [12.32954, 45.442028], [12.330021, 45.441904], [12.331458, 45.441361], [12.331906, 45.441107], [12.331942, 45.441014], [12.332628, 45.440619], [12.331605, 45.439609], [12.331264, 45.439157], [12.330627, 45.438529], [12.33033, 45.438312], [12.329815, 45.438734], [12.330013, 45.438893], [12.329072, 45.439507], [12.32859, 45.439757], [12.328291, 45.439524], [12.32835, 45.439452], [12.327992, 45.439254]],
+              [[12.320199, 45.437548], [12.320053, 45.437583], [12.319938, 45.437436], [12.319998, 45.437323], [12.320177, 45.437303], [12.320241, 45.437396], [12.320199, 45.437548]]
+            ]
+          ]
+        },
+        "areaM2": 360791,
+        "modernLandM2": 905081,
+        "stateAreasM2": {
+          "built": 360636,
+          "marsh": 81579,
+          "water": 462866
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.316283, 45.434715], [12.316195, 45.435061], [12.316288, 45.435088], [12.316324, 45.435162], [12.316087, 45.436226], [12.315954, 45.436289], [12.315583, 45.436193], [12.315385, 45.436612], [12.315357, 45.437], [12.3192, 45.437], [12.3194, 45.4382], [12.319101, 45.438632], [12.319122, 45.43868], [12.319252, 45.438612], [12.319876, 45.438606], [12.319955, 45.438728], [12.320979, 45.439249], [12.322125, 45.440485], [12.322924, 45.440997], [12.324347, 45.441532], [12.325943, 45.441987], [12.326685, 45.442105], [12.328094, 45.442221], [12.329001, 45.442046], [12.329133, 45.44209], [12.32954, 45.442028], [12.330021, 45.441904], [12.331458, 45.441361], [12.331906, 45.441107], [12.331942, 45.441014], [12.332628, 45.440619], [12.331605, 45.439609], [12.331264, 45.439157], [12.330627, 45.438529], [12.33033, 45.438312], [12.329815, 45.438734], [12.330013, 45.438893], [12.329072, 45.439507], [12.32859, 45.439757], [12.328291, 45.439524], [12.32835, 45.439452], [12.327551, 45.439012], [12.327055, 45.438918], [12.32713, 45.4391], [12.3267, 45.4393], [12.326432, 45.438914], [12.326118, 45.438916], [12.325572, 45.438489], [12.324825, 45.438597], [12.323661, 45.438923], [12.323125, 45.438521], [12.322993, 45.438288], [12.322867, 45.437768], [12.322886, 45.437625], [12.32321, 45.437326], [12.3238, 45.437088], [12.324621, 45.43663], [12.324068, 45.435492], [12.323204, 45.435508], [12.323247, 45.436022], [12.323192, 45.436121], [12.323091, 45.436165], [12.322754, 45.436172], [12.322621, 45.436226], [12.322491, 45.436517], [12.322509, 45.436608], [12.321174, 45.437053], [12.320216, 45.43714], [12.320175, 45.437206], [12.320072, 45.437233], [12.319959, 45.437161], [12.319955, 45.437064], [12.320057, 45.436977], [12.319964, 45.436873], [12.320144, 45.436264], [12.32024, 45.436205], [12.320427, 45.435551], [12.316283, 45.434715]],
+              [[12.320053, 45.437583], [12.319938, 45.437436], [12.319998, 45.437323], [12.320177, 45.437303], [12.320241, 45.437396], [12.320199, 45.437548], [12.320053, 45.437583]]
+            ],
+            [
+              [[12.316197, 45.438035], [12.316008, 45.438144], [12.315984, 45.438315], [12.316139, 45.438448], [12.316383, 45.438465], [12.316572, 45.438356], [12.316596, 45.438185], [12.316441, 45.438052], [12.316197, 45.438035]]
+            ],
+            [
+              [[12.317926, 45.439692], [12.31768, 45.43943], [12.31738, 45.43939], [12.317169, 45.439636], [12.317688, 45.439775], [12.317926, 45.439692]]
+            ],
+            [
+              [[12.317684, 45.440111], [12.317012, 45.439819], [12.3169, 45.43995], [12.317483, 45.440335], [12.317512, 45.440307], [12.31758, 45.440334], [12.317695, 45.440206], [12.317629, 45.440175], [12.317684, 45.440111]]
+            ]
+          ]
+        },
+        "areaM2": 401958,
+        "modernLandM2": 905081,
+        "stateAreasM2": {
+          "built": 365631,
+          "marsh": 43910,
+          "reclaimed": 36530,
+          "water": 459011
+        }
+      }
+    },
+    "giudecca": {
+      "c1200": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.3266, 45.425489], [12.325011, 45.425868], [12.32471, 45.42587], [12.32331, 45.42621], [12.32188, 45.42672], [12.32193, 45.42718], [12.323232, 45.427241], [12.323612, 45.42709], [12.3266, 45.426361], [12.3266, 45.425489]]
+            ],
+            [
+              [[12.31978, 45.42816], [12.32013, 45.42797], [12.31987, 45.42769], [12.31925, 45.42768], [12.31897, 45.42788], [12.319143, 45.428099], [12.31978, 45.42816]]
+            ]
+          ]
+        },
+        "areaM2": 38771,
+        "modernLandM2": 803534,
+        "stateAreasM2": {
+          "built": 39360,
+          "marsh": 468579,
+          "open": 93033,
+          "water": 202561
+        }
+      },
+      "c1346": {
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[12.338433, 45.426853], [12.339344, 45.427147], [12.340627, 45.427765], [12.341659, 45.42835], [12.341834, 45.428191], [12.341807, 45.427102], [12.341739, 45.426678], [12.341056, 45.425016], [12.339403, 45.423932], [12.33923, 45.423864], [12.339265, 45.423816], [12.33919, 45.423792], [12.339234, 45.423723], [12.339096, 45.423682], [12.33906, 45.423736], [12.338924, 45.423695], [12.338961, 45.423633], [12.338849, 45.423596], [12.338821, 45.423636], [12.338546, 45.423555], [12.338559, 45.423529], [12.338003, 45.423422], [12.337056, 45.423147], [12.3361, 45.423119], [12.3361, 45.42516], [12.335836, 45.425083], [12.335917, 45.424816], [12.335775, 45.424574], [12.335525, 45.424444], [12.33528, 45.42441], [12.334874, 45.424512], [12.334663, 45.424741], [12.334107, 45.424583], [12.333747, 45.42455], [12.328893, 45.42499], [12.329198, 45.425786], [12.331053, 45.425568], [12.333797, 45.425394], [12.334892, 45.425721], [12.335919, 45.425871], [12.338433, 45.426853]]
+            ],
+            [
+              [[12.320247, 45.428304], [12.320286, 45.428382], [12.320435, 45.42834], [12.32039, 45.428261], [12.320486, 45.428215], [12.321299, 45.428007], [12.323612, 45.42709], [12.326938, 45.426291], [12.328838, 45.425895], [12.328558, 45.425079], [12.325011, 45.425868], [12.32471, 45.42587], [12.32331, 45.42621], [12.32188, 45.42672], [12.320373, 45.427321], [12.32024, 45.42728], [12.318515, 45.427817], [12.318883, 45.428608], [12.320247, 45.428304]]
+            ]
+          ]
+        },
+        "areaM2": 287698,
+        "modernLandM2": 803534,
+        "stateAreasM2": {
+          "built": 137957,
+          "marsh": 312248,
+          "reclaimed": 150767,
+          "water": 202561
+        }
+      }
+    }
+  }
+}
