@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Color, createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
 import { buildingHash, roofTone, roofToneExpression, roofTones, wallTone, wallToneExpression, wallTones } from '../src/city-tones.js'
+import { Color as ThreeColor } from 'three'
+import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { roofscapeBuffers } from '../src/roofscape.js'
 
 const colour = latest['paint_fill-extrusion']['fill-extrusion-color']
@@ -16,16 +18,22 @@ test('the building hash reads the last two hexadecimal characters of the ID', ()
 })
 
 test('the extrusion expressions pick the same tone as the JavaScript mirror', () => {
-  for (const [base, expression, mirror] of [
-    ['#c8a580', wallToneExpression, wallTone], ['#ab6354', wallToneExpression, wallTone], ['#a6573c', roofToneExpression, roofTone],
-  ]) {
-    const paint = createPropertyExpression(expression(base), colour)
+  for (const base of ['#c8a580', '#ab6354']) {
+    const paint = createPropertyExpression(wallToneExpression(base), colour)
     assert.equal(paint.result, 'success')
     for (const id of ids) {
-      assert.deepEqual(paint.value.evaluate({ zoom: 16 }, { properties: { building_id: id } }), Color.parse(mirror(base, id)), id)
+      assert.deepEqual(paint.value.evaluate({ zoom: 16 }, { properties: { building_id: id } }), Color.parse(wallTone(base, id)), id)
     }
     assert.deepEqual(paint.value.evaluate({ zoom: 16 }, { properties: {} }), Color.parse(base))
   }
+  // Roofs follow the baked tone bin that the close-up roof meshes share.
+  const roof = createPropertyExpression(roofToneExpression('#a6573c'), colour)
+  assert.equal(roof.result, 'success')
+  for (let bin = 0; bin < 6; bin++) {
+    const value = roof.value.evaluate({ zoom: 16 }, { properties: { tone: bin, building_id: ids[bin] } })
+    assert.deepEqual(value, Color.parse(roofTone('#a6573c', bin)), String(bin))
+  }
+  assert.deepEqual(roof.value.evaluate({ zoom: 16 }, { properties: {} }), Color.parse('#a6573c'))
 })
 
 test('each palette keeps the period colour first and varies around it', () => {
@@ -36,10 +44,11 @@ test('each palette keeps the period colour first and varies around it', () => {
   }
   const suffixes = Array.from({ length: 256 }, (_, i) => 'osm-1-' + i.toString(16).padStart(2, '0'))
   assert.equal(new Set(suffixes.map(id => wallTone('#c8a580', id))).size, wallTones('#c8a580').length)
-  assert.equal(new Set(suffixes.map(id => roofTone('#a6573c', id))).size, roofTones('#a6573c').length)
+  // One roof tone for each of the six baked tone bins.
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(bin => roofTone('#a6573c', bin)), roofTones('#a6573c'))
 })
 
-test('each pitched roof takes one stable tone and an eaves-to-ridge position', () => {
+test('each pitched roof takes its tone bin and an eaves-to-ridge position', () => {
   // Two slopes of one gable meet at a ridge 2 m above the eaves; a separate roof stands 40 m away.
   const q = 16
   const gable = [0, 0, 10, 8, 0, 10, 4, 3, 12, 8, 0, 10, 8, 6, 10, 4, 3, 12].map(value => value * q)
@@ -47,10 +56,12 @@ test('each pitched roof takes one stable tone and an eaves-to-ridge position', (
   const together = roofscapeBuffers([[0, 7, 0, [...gable, ...shed], []]], 3, q)
   const apart = roofscapeBuffers([[0, 7, 4, shed, []], [0, 7, 1, gable, []]], 3, q)
   const vertex = (colors, i) => colors.slice(3 * i, 3 * i + 3)
-  for (let i = 1; i < 6; i++) assert.deepEqual(vertex(together.colors, i), vertex(together.colors, 0))
-  // The same roof keeps its tone whatever batch it arrives in.
-  assert.deepEqual(vertex(apart.colors, 3), vertex(together.colors, 0))
-  assert.deepEqual(vertex(apart.colors, 0), vertex(together.colors, 6))
+  const base = periodMaterials[appearanceFor('c1863').roof.value].baseColor
+  const tone = bin => new ThreeColor(roofTone(base, bin)).toArray()
+  for (let i = 0; i < 9; i++) assert.deepEqual(vertex(together.colors, i), tone(0))
+  // The extrusion tiles carry the same bin, so the tone holds as the mesh appears.
+  for (let i = 0; i < 3; i++) assert.deepEqual(vertex(apart.colors, i), tone(4))
+  for (let i = 3; i < 9; i++) assert.deepEqual(vertex(apart.colors, i), tone(1))
   assert.deepEqual(together.rise.slice(0, 6), [0, 0, 1, 0, 0, 1])
   // A flat roof has no slope to shade.
   assert.deepEqual(together.rise.slice(6), [1, 1, 1])

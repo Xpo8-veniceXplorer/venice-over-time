@@ -47,7 +47,7 @@ function roofAsset(id) {
 
 /**
  * Group triangles that share a quantized vertex, so each pitched roof gets one
- * illustrative tile tone and an eaves-to-ridge position for its shading.
+ * eaves-to-ridge position for its shading.
  * @param {number[]} keys Quantized vertex keys, three per triangle.
  * @param {number[]} heights Vertex heights in metres.
  */
@@ -66,26 +66,18 @@ function roofComponents(keys, heights) {
     if (owner === undefined) owners.set(keys[i], triangle)
     else parent[find(owner)] = find(triangle)
   }
-  /** @type {Map<number, {key: number, low: number, high: number}>} */
+  /** @type {Map<number, {low: number, high: number}>} */
   const roofs = new Map()
   for (let i = 0; i < keys.length; i++) {
     const root = find(Math.floor(i / 3))
     const roof = roofs.get(root)
-    if (!roof) roofs.set(root, { key: keys[i], low: heights[i], high: heights[i] })
+    if (!roof) roofs.set(root, { low: heights[i], high: heights[i] })
     else {
-      roof.key = Math.min(roof.key, keys[i])
       roof.low = Math.min(roof.low, heights[i])
       roof.high = Math.max(roof.high, heights[i])
     }
   }
   return { roofs, find }
-}
-
-/** @param {number} key A stable vertex key. @param {number} count */
-function toneIndex(key, count) {
-  const high = Math.floor(key / 2 ** 26)
-  const low = key - high * 2 ** 26
-  return ((Math.imul(high ^ 0x5bd1e995, 0x27d4eb2d) ^ Math.imul(low, 0x165667b1)) >>> 0) % count
 }
 
 /**
@@ -100,8 +92,8 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const ridges = []
   const ordinaryReviews = []
   const keys = []
-  /** @type {(Color | undefined)[]} */
-  const fixed = []
+  /** @type {Color[]} */
+  const faceColours = []
   const eraId = evidenceEditionIds[edition]
   const roof = appearanceFor(eraId).roof.value
   const fallback = new Color(periodMaterials[roof].baseColor)
@@ -109,8 +101,10 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const ridgeColors = batches.some(([first, last, , , lines, id]) =>
     first <= edition && edition <= last && lines.length && typeof id === 'string' && giudeccaRoofColour(eraId, id),
   ) ? [] : undefined
-  for (const [first, last, , vertices, lines, key, extraReferences] of batches) {
+  for (const [first, last, bin, vertices, lines, key, extraReferences] of batches) {
     if (edition < first || edition > last) continue
+    // The extrusion tiles carry the same tone bin, so a roof keeps its tone as the mesh appears.
+    const tone = tones[bin % tones.length]
     const references = Array.isArray(key) ? key : extraReferences
     let referenceIndex = 0
     let surfaceColor
@@ -149,7 +143,7 @@ export function roofscapeBuffers(batches, edition, quantization) {
         keys.push(((vertices[j] + 65536) * 131072 + vertices[j + 1] + 65536) * 8192 + vertices[j + 2])
       }
       // Family and surface colours are evidence; only the period fallback varies.
-      fixed.push(faceColor === fallback ? undefined : faceColor)
+      faceColours.push(faceColor === fallback ? tone : faceColor)
     }
     for (const coordinate of lines) ridges.push(coordinate / quantization)
     if (ridgeColors) {
@@ -161,8 +155,8 @@ export function roofscapeBuffers(batches, edition, quantization) {
   const rise = []
   for (let i = 0; i < keys.length; i++) {
     const triangle = Math.floor(i / 3)
-    const { key, low, high } = roofs.get(find(triangle))
-    const color = fixed[triangle] ?? tones[toneIndex(key, tones.length)]
+    const { low, high } = roofs.get(find(triangle))
+    const color = faceColours[triangle]
     colors.push(color.r, color.g, color.b)
     rise.push(high - low > 0.2 ? (heights[i] - low) / (high - low) : 1)
   }

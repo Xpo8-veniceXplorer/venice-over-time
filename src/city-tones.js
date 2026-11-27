@@ -1,13 +1,16 @@
 // Illustrative finish variety for ordinary buildings, not evidence. The period
-// colour anchors each palette, and a stable hash of the building chooses a
-// nearby Venetian plaster or tile tone. Exact evidence colours never pass here.
+// colour anchors each palette. A stable hash of the building ID chooses a nearby
+// Venetian plaster tone, and the building's baked tone bin (0–5), which the
+// extrusion tiles and the close-up roof meshes share, chooses its tile tone.
+// Exact evidence colours never pass here.
 
 const hexDigits = '0123456789abcdef'
 // Lime-plaster families: rosso veneziano, rose, salmon, ochre, sand, cream,
 // terracotta, peach and a weathered stone grey.
 const plasters = ['#a9503e', '#c98a7b', '#d49b7d', '#cfa560', '#dcc9a3', '#e4dac4', '#b66b4e', '#d8b08f', '#cdc6b8']
-// Coppi: fresh orange, aged brown, rose, faded, dark red and lichened.
-const tiles = ['#bd6a40', '#8b5a45', '#ab5a4b', '#b8805f', '#92483a', '#9a6b4f']
+// Coppi: fresh orange, aged brown, rose, faded and dark red. With the period
+// colour, one tone for each of the six baked tone bins.
+const tiles = ['#bd6a40', '#8b5a45', '#ab5a4b', '#b8805f', '#92483a']
 
 /** @param {string} hex */
 function rgb(hex) {
@@ -45,20 +48,27 @@ const hashExpression = ['let', 'id', ['to-string', ['get', 'building_id']], ['+'
   ['*', 16, ['max', 0, ['index-of', ['slice', ['var', 'id'], -2, -1], hexDigits]]],
   ['max', 0, ['index-of', ['slice', ['var', 'id'], -1], hexDigits]]]]
 
-/** @param {string[]} tones @returns {import('maplibre-gl').ExpressionSpecification} */
-function toneExpression(tones) {
-  return /** @type {import('maplibre-gl').ExpressionSpecification} */ (['match', ['%', hashExpression, tones.length],
+/** @type {import('maplibre-gl').ExpressionSpecification} */
+const binExpression = ['to-number', ['get', 'tone'], 0]
+
+/**
+ * @param {string[]} tones
+ * @param {import('maplibre-gl').ExpressionSpecification} key
+ * @returns {import('maplibre-gl').ExpressionSpecification}
+ */
+function toneExpression(tones, key) {
+  return /** @type {import('maplibre-gl').ExpressionSpecification} */ (['match', ['%', key, tones.length],
     ...tones.slice(1).flatMap((tone, i) => [i + 1, tone]), tones[0]])
 }
 
 /** @param {string} base */
 export function wallToneExpression(base) {
-  return toneExpression(wallTones(base))
+  return toneExpression(wallTones(base), hashExpression)
 }
 
 /** @param {string} base */
 export function roofToneExpression(base) {
-  return toneExpression(roofTones(base))
+  return toneExpression(roofTones(base), binExpression)
 }
 
 /** @param {string} base @param {string} [id] */
@@ -67,8 +77,8 @@ export function wallTone(base, id) {
   return tones[buildingHash(id) % tones.length]
 }
 
-/** @param {string} base @param {string} [id] */
-export function roofTone(base, id) {
+/** @param {string} base @param {number} [bin] The building's baked tone bin. */
+export function roofTone(base, bin = 0) {
   const tones = roofTones(base)
-  return tones[buildingHash(id) % tones.length]
+  return tones[bin % tones.length]
 }
