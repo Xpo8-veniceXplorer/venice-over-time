@@ -99,28 +99,52 @@ test('from c. 1729 the San Stae campanile stands on its surveyed site behind the
     const distance = (ring) => Math.hypot(...centroid(ring, coordinate).map((value, index) => value - tower[index]))
     assert.ok(distance(mapped) < 1, `${era} ${distance(mapped)}`)
     assert.ok(distance(register1808) < 3, `${era} ${distance(register1808)}`)
-    // No second tower is left beside the façade, and the chancel clears the tower's east face.
+    // No second tower is left beside the façade.
     assert.ok(hit(church, [-10.15, 13.2, 40], [0, 0, -1]).point.z < 15, era)
-    const towerEast = hit(church, [40, y, 22], [-1, 0, 0]).point.x
-    assert.ok(hit(church, [-40, y - 3.8, 6], [1, 0, 0]).point.x > towerEast, era)
-  }
-  // Only the current map shows the tower at an edition's date. Earlier editions carry it back.
-  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997']) {
-    assert.equal(grades(era, 'san-stae'), 'CCCCCC', era)
-    const { position } = featureEvidence(era, 'san-stae').attributes
-    for (const id of ['san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'san-stae-veneziamuseo', 'san-stae-lovisa-1720']) {
-      assert.ok(position.sourceIds.includes(id), `${era} ${id}`)
+    // Through the shaft's depth, no nave or chancel wall or roof enters it, at either detail level.
+    for (const model of [church, build(true)]) {
+      const west = hit(model, [-40, y, 16], [1, 0, 0]).point.x
+      const east = hit(model, [40, y, 22], [-1, 0, 0]).point.x
+      for (const depth of [-2.25, -1.2, 0, 1.2, 2.25]) {
+        for (const z of [6, 12.2, 14, 16, 19.5]) {
+          for (const [start, direction] of [[-40, 1], [40, -1]]) {
+            const crossings = new Raycaster(new Vector3(start, y + depth, z), new Vector3(direction, 0, 0)).intersectObject(model)
+            const inside = crossings.filter(({ point }) => point.x > west + 0.01 && point.x < east - 0.01)
+            assert.deepEqual(inside.map(({ point }) => point.x), [], `${era} ${depth} ${z}`)
+          }
+        }
+      }
     }
-    assert.match(position.note.en, /2\.2 m.*C, carried back from the 1808 register/)
-    assert.match(position.note.it, /2,2 m.*C, ripresa dal catasto del 1808/)
   }
+  // Only the current map shows the tower at an edition's date. Earlier editions carry the 1808 site back or forward.
+  const mappedIds = ['san-stae-osm', 'san-stae-bell-tower-osm', 'san-stae-campanile-1808']
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']) {
+    const record = featureEvidence(era, 'san-stae')
+    const { position, footprint } = record.attributes
+    assert.equal(grades(era, 'san-stae'), era === 'today' ? 'BCCCBC' : 'CCCCCC', era)
+    for (const id of mappedIds) assert.ok(position.sourceIds.includes(id) && footprint.sourceIds.includes(id), `${era} ${id}`)
+    for (const id of [...position.sourceIds, ...footprint.sourceIds]) assert.ok(record.sourceIds.includes(id) && evidenceSources[id], `${era} ${id}`)
+    assert.match(footprint.note.en, /9\.9 m wide, between the 9\.5 m of the 1808 register and the 10\.2 m/)
+    assert.match(footprint.note.it, /9,9 m, tra i 9,5 m del catasto del 1808 e i 10,2 m/)
+    // Only c. 1729 rests on the renewal record and the view of about 1720.
+    const before1808 = ['san-stae-veneziamuseo', 'san-stae-lovisa-1720']
+    assert.equal(before1808.every(id => position.sourceIds.includes(id)), era === 'c1729', era)
+    // The Austrian sheet corroborates 1846 without raising its grade.
+    assert.equal(position.sourceIds.includes('san-stae-santa-croce-iii'), era === '1846', era)
+  }
+  const note = era => featureEvidence(era, 'san-stae').attributes.position.note
+  assert.match(note('c1729').en, /model infers the same site.*C, carried back from the 1808 register/)
+  assert.match(note('c1729').it, /modello deduce lo stesso sito.*C, ripresa a ritroso dal catasto del 1808/)
+  for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
+    assert.match(note(era).en, /2\.2 m.*C, carried forward from the 1808 register/, era)
+    assert.match(note(era).it, /2,2 m.*C, ripresa dal catasto del 1808/, era)
+  }
+  assert.match(note('1846').en, /parcel M.*does not raise the grade/)
+  assert.match(note('1846').it, /particella.*non alza il grado/)
   // The 2012 façade photograph already grades Today's appearance B.
-  assert.equal(grades('today', 'san-stae'), 'BCCCBC')
-  const today = featureEvidence('today', 'san-stae')
-  assert.ok(['san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'arpav-ctrn-edifici'].every(id => today.attributes.position.sourceIds.includes(id)))
-  assert.ok(today.attributes.position.sourceIds.every(id => today.sourceIds.includes(id) && evidenceSources[id]))
-  assert.match(today.attributes.position.note.en, /position is B/)
-  assert.match(today.attributes.position.note.it, /posizione è B/)
+  assert.ok(featureEvidence('today', 'san-stae').attributes.position.sourceIds.includes('arpav-ctrn-edifici'))
+  assert.match(note('today').en, /position is B/)
+  assert.match(note('today').it, /posizione è B/)
 })
 
 test('measured principal dimensions are graded A only for a measurement of the edition date', () => {

@@ -259,14 +259,19 @@ export function sanStae(earlier, overview = false, portal = false) {
     return g.finish('Inferred medieval San Stae, nave parallel to the canal')
   }
 
+  // The nave ends at the bell tower's front face, 0.3 m from the mapped rear
+  // wall. OSM and the 1808 register both map the chancel about 10 m wide, with
+  // the tower against its west wall, so the chancel and its roof stop there too.
+  const [towerX, towerY] = sanStaeBellTowerSite
+  // The shaft is 4.7 by 4.6 m.
+  const rear = towerY + 2.3
+  const chancelWidth = -2 * (towerX + 2.35)
   plinth(g, 0, 18.5, 19.5, 4.2, 4, 0.2)
-  g.box(0, 1.5, 0, 23, 34.5, 14.7, 'brick')
-  g.box(0, 1.5, 0, 15.6, 34.65, 18.4, 'brick')
-  g.gable(0, 1.5, 18.4, 16.5, 34.85, 4.75)
-  // OSM and the 1808 register both map the chancel about 10 m wide, with the
-  // bell tower against its west wall.
-  g.box(0, -17, 0, 9.7, 8.3, 12.15, 'brick')
-  g.gable(0, -17, 12.15, 10.3, 8.8, 2.5)
+  g.box(0, (rear + 18.75) / 2, 0, 23, 18.75 - rear, 14.7, 'brick')
+  g.box(0, (rear + 18.825) / 2, 0, 15.6, 18.825 - rear, 18.4, 'brick')
+  g.gable(0, (rear + 18.925) / 2, 18.4, 16.5, 18.925 - rear, 4.75)
+  g.box(0, -17, 0, chancelWidth, 8.3, 12.15, 'brick')
+  g.gable(0, -17, 12.15, chancelWidth, 8.8, 2.5)
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
       g.box(side * 11.55, -10 + i * 7.6, 1.5, 0.6, 0.7, 12.86, 'trim')
@@ -294,7 +299,6 @@ export function sanStae(earlier, overview = false, portal = false) {
   pediment(g, 19.9, 16.92, 21.32, 4.4, 1.93)
   for (const x of [-10, 0, 10]) finial(g, x, 19.9, x === 0 ? 21.42 : 17.04, 1.2)
 
-  const [towerX, towerY] = sanStaeBellTowerSite
   g.box(towerX, towerY, 0, 4.7, 4.6, 24.2, 'brick')
   g.box(towerX, towerY, 24.2, 5.03, 4.93, 0.75)
   g.box(towerX, towerY, 24.95, 4.72, 4.65, 3.95, 'stone')

@@ -116,8 +116,8 @@ const landmarks = {
       it: 'Una chiesa è documentata qui già nel 1127. La xilografia indica S. Stai accanto a una torre merlata senza tetto. Secondo la lettura della stampa, la chiesa antica era parallela al canale, con la facciata sulla salizada e l’abside sul Rio de San Stae. La forma dell’edificio precedente è ipotetica: larghezze delle navate, altezze e coperture non sono documentate. La ricostruzione iniziò nel 1678 su progetto di Giovanni Grassi e rivolse la chiesa al canale.',
     },
     { from: 1713, evidence: { source: 'Fulvio Lenzo · Rossi, Domenico, Dizionario Biografico degli Italiani', url: 'https://www.treccani.it/enciclopedia/domenico-rossi_(Dizionario-Biografico)/' },
-      en: 'Domenico Rossi’s 1709 design gave San Stae its sculpted Grand Canal façade. The bell tower stands behind the church against the chancel, on the site of the medieval tower, and was renewed about 1700. The model simplifies the sculpture and masonry.',
-      it: 'Il progetto di Domenico Rossi del 1709 diede a San Stae la facciata scolpita sul Canal Grande. Il campanile sorge dietro la chiesa, addossato al presbiterio, sul sito della torre medievale, e fu rinnovato verso il 1700. Statue e muratura sono semplificate.',
+      en: 'Domenico Rossi’s 1709 design gave San Stae its sculpted Grand Canal façade. The model simplifies the sculpture and masonry.',
+      it: 'Il progetto di Domenico Rossi del 1709 diede a San Stae la facciata scolpita sul Canal Grande. Statue e muratura sono semplificate.',
     },
   ],
   'il-redentore': [
@@ -206,8 +206,8 @@ export function reconstructionNotes(eraId, placeId, locale) {
     return {
       edition: editionNotes[era.id][language],
       place: language === 'it'
-        ? 'L’incisione di Lovisa del 1720 circa raffigura la facciata di Domenico Rossi, progettata nel 1709 e compiuta nel 1713. Il modello riprende la cornice architettonica del portale, con due colonne minori e un timpano spezzato sopra l’arco centrale. Il campanile, rinnovato verso il 1700, sorge dietro la chiesa sul sito della torre medievale e nell’incisione non compare. Le proporzioni sono approssimative e i colori indicativi.'
-        : 'Lovisa’s engraving of about 1720 shows Domenico Rossi’s 1709 design as built by 1713. The model depicts the architectural frame of the entrance, with two smaller columns and a broken pediment above the central arch. The bell tower, renewed about 1700, stands behind the church on the site of the medieval tower and does not appear in the engraving. Proportions are approximate and colours are illustrative.',
+        ? 'L’incisione di Lovisa del 1720 circa raffigura la facciata di Domenico Rossi, progettata nel 1709 e compiuta nel 1713. Il modello riprende la cornice architettonica del portale, con due colonne minori e un timpano spezzato sopra l’arco centrale. Le proporzioni sono approssimative e i colori indicativi.'
+        : 'Lovisa’s engraving of about 1720 shows Domenico Rossi’s 1709 design as built by 1713. The model depicts the architectural frame of the entrance, with two smaller columns and a broken pediment above the central arch. Proportions are approximate and colours are illustrative.',
       url: 'https://commons.wikimedia.org/wiki/File:Veduta_della_facciata_della_chiesa_di_S._Eustachio_spora_il_canal_grande_di_venetia_LCCN2003671463.jpg',
       credit: 'Domenico Lovisa · Library of Congress · LCCN 2003671463',
     }
