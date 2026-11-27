@@ -2,7 +2,7 @@ import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' wit
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
-import { arsenaleMeshIds } from './early-arsenale.js'
+import { arsenaleMeshIds } from './early-arsenale-ids.js'
 import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround, santaCroceHousing } from './early-sites.js'
 import { gradeColors } from './grade-colors.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'

@@ -1,16 +1,13 @@
 import maplibregl from 'maplibre-gl'
+import { arsenaleMeshIds, arsenaleTimberSlips as timberSlips, arsenaleTowerIds as towerIds, arsenaleWallIds as wallIds } from './early-arsenale-ids.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { arsenaleGate } from './scene-location.js'
+
+export { arsenaleMeshIds }
 
 // The plan is drawn in metres from the water gate. Local +x crosses the old basin
 // toward the east and +y runs north along it, on the axis of the present Darsena Vecchia.
 export const arsenaleBearing = 20
-
-const wallIds = ['medieval-arsenale-walls', 'medieval-arsenale-gorne-wall', 'medieval-arsenale-north-wall']
-const towerIds = ['medieval-arsenale-corner-towers', 'medieval-arsenale-water-gate']
-const timberSlips = 'medieval-arsenale-old-sheds'
-const masonrySlips = 'medieval-arsenale-new-yards'
-export const arsenaleMeshIds = [...wallIds, ...towerIds, timberSlips, masonrySlips]
 
 const merlon = { height: 1.2, width: 1.1, spacing: 2.2 }
 // Twelve 12.2 m slips a side in the old yard. Menichelli counts eighteen in the Isolotto row.
