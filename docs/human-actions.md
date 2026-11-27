@@ -334,7 +334,7 @@ Row 25. Send one message to each holder, keeping only its own dataset in the bra
 
 > **Oggetto:** Dati di ricerca per un atlante storico digitale della laguna di Venezia
 >
-> Per Venice Over Time, un atlante digitale bilingue di Venezia e della sua laguna dal 421 a oggi ([Project URL]), vorremmo usare [CNR-ISMAR: gli strati GIS alla base di Madricardo e Donnici (2014) / Dendrodata: le serie anulari originali alla base dello studio di Martinelli e Pignatelli *Indagini dendrocronologiche nella città di Venezia*]. Servirebbero a [CNR-ISMAR: datare i canali sepolti della laguna altomedievale / Dendrodata: datare le strutture lignee mostrate nelle edizioni del 700 e dell'840 circa]. Potreste condividerli, e possiamo pubblicarne linee o datazioni derivate, citando la fonte?
+> Per Venice Over Time, un atlante digitale bilingue di Venezia e della sua laguna dal 421 a oggi ([Project URL]), vorremmo usare [CNR-ISMAR: i livelli GIS alla base dello studio di Madricardo e Donnici (2014) / Dendrodata: le serie grezze di misure della larghezza degli anelli di accrescimento usate da Martinelli e Pignatelli in *Indagini dendrocronologiche nella città di Venezia*]. Servirebbero a [CNR-ISMAR: datare i canali sepolti della laguna altomedievale / Dendrodata: datare le strutture lignee mostrate nelle edizioni del 700 e dell'840 circa]. Potreste condividerli, e possiamo pubblicarne linee o datazioni derivate, citando la fonte?
 
 ### 22. Any other holder
 
