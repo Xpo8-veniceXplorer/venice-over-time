@@ -159,8 +159,11 @@ test('listed, audited and bespoke walls keep their own treatment', () => {
     assert.equal(typeFacadeEligible('c1729', { ...plain.properties, [key]: 'x' }), false, key)
   }
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
-  // Tall ordinary walls qualify too. Only a missing or non-positive height excludes a wall.
-  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 32.48 }), true)
+  // Tall houses qualify. Above 32 m (churches and bell towers at the 38 m massing cap) a wall
+  // waits for a type assigned by the city tiles.
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 31.9 }), true)
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38 }), false)
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 38, facade_type: 'institutional' }), true)
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height: 0 }), false)
   assert.equal(typeFacadeEligible('c1346', plain.properties), false)
   const audited = santaCroce1913Audit.ordinary.filter(row => 'title' in row).map(({ id }) => ({ edition: '1913', wallId: id }))
