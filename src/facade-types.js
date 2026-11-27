@@ -1,4 +1,6 @@
 import data from '../data/facade-types.json' with { type: 'json' }
+import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
+import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { barbarigoFrontage } from './barbarigo-1913-evidence.js'
 import { benvenuti1913 } from './benvenuti-1913.js'
 import { bovolo } from './bovolo.js'
@@ -6,10 +8,12 @@ import { bragora1913 } from './bragora-1913-frontage.js'
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { botera1500Appearance, featureEvidence } from './city-evidence.js'
-import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, formentiSouthWallId } from './domestic-facades.js'
+import { calleOrbiWallId, domesticFacadeEditions, domesticFacadeFor, formentiSouthWallId, heldWalls } from './domestic-facades.js'
 import { fraternaFrontage } from './fraterna-1913-frontage.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
+import { giudecca1913Disposition } from './giudecca-1913-audit.js'
 import { giustinianRecanatiGate } from './giustinian-recanati-1913.js'
+import { grassiGardenDisposition } from './grassi-garden-1913.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
 import { mendicantiFrontage } from './mendicanti-1913-frontage.js'
@@ -68,6 +72,9 @@ const bespokeFrontages = new Set([
   '1846/osm-20223010-e6d950de06605680', // Casa Zane
   'c1863/osm-20901570-76246bef9cc7a54f', // Ponte Renier
   'c1886/osm-20223010-ad2bb690f152cc28', // Papadopoli
+  // Fixed-sample audit draws with their own cards.
+  ...[sanPolo1913Audit, santaCroce1913Audit].flatMap(({ edition, ordinary }) =>
+    ordinary.filter(row => 'title' in row).map(row => edition + '/' + row.id)),
 ])
 
 /** @param {string} eraId @param {string} type @returns {FacadeRule | undefined} */
@@ -169,16 +176,17 @@ export function typeFacadeEligible(eraId, properties) {
     Number.isInteger(first) && Number.isInteger(last) && Number(first) <= edition && edition <= Number(last) &&
     ordinarySources.includes(String(source)) && !Object.hasOwn(properties, 'landmark_anchor') &&
     !Object.hasOwn(properties, 'ordinary_review') && !isRialtoNonHouse(id) && !bespokeFrontages.has(eraId + '/' + id) &&
+    !heldWalls.has(id) && !giudecca1913Disposition(eraId, id) && !grassiGardenDisposition(eraId, id) &&
     !appearanceFieldsFor(eraId, id).length && !featureEvidence(eraId, id) && !domesticFacadeFor(eraId, properties)
 }
 
-// The renderer records the type it drew so the inspector reports the same type.
-/** @type {Map<string, {type: FacadeType, basis: TypeBasis}>} */
-const drawnTypes = new Map()
+// The scene publishes the types of the façades it currently draws, so the inspector
+// reports the same type. A wall without a drawn façade reports its height-based type.
+let drawn = { eraId: '', types: /** @type {Map<string, {type: FacadeType, basis: TypeBasis}>} */ (new Map()) }
 
-/** @param {string} eraId @param {string} id @param {{type: FacadeType, basis: TypeBasis}} resolved */
-export function recordFacadeType(eraId, id, resolved) {
-  drawnTypes.set(eraId + '/' + id, resolved)
+/** @param {string} eraId @param {Map<string, {type: FacadeType, basis: TypeBasis}>} types */
+export function publishFacadeTypes(eraId, types) {
+  drawn = { eraId, types }
 }
 
 const basisNotes = {
@@ -193,7 +201,7 @@ const basisNotes = {
  */
 export function typeFacadeFor(eraId, properties) {
   if (!typeFacadeEligible(eraId, properties)) return undefined
-  const { type, basis } = drawnTypes.get(eraId + '/' + properties.building_id) ?? facadeTypeFor(properties)
+  const { type, basis } = (drawn.eraId === eraId && drawn.types.get(String(properties.building_id))) || facadeTypeFor(properties)
   const rule = /** @type {FacadeRule} */ (facadeTypeRule(eraId, type))
   const { note } = data.types[type]
   const trim = trimWidth(eraId, rule) ? data.trimMaterials[rule.trim.material].sourceIds : []

@@ -6,6 +6,7 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Scene, ShaderLib } from 'three'
 import data from '../data/facade-types.json' with { type: 'json' }
+import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
 import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, inferFacadeType, trimWidth,
   typeFacadeEligible, typeFacadeFor } from '../src/facade-types.js'
@@ -130,15 +131,27 @@ test('the inferred type is deterministic for the same wall and footprint', () =>
   assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'church' }), { type: 'casa', basis: 'height' })
 })
 
-test('the window group sits in the centre bay of the entrance front only when it fits', () => {
+test('every opening and its stone frame stay inside their own bay', () => {
   const palazzo = facadeTypeRule('1500', 'palazzo')
-  const front = bayLayout(palazzo, 18, true)
-  assert.equal(front.bays % 2, 1)
-  assert.ok(front.polifora)
   const group = palazzo.polifora.lights * palazzo.polifora.width + (palazzo.polifora.lights - 1) * 0.2
-  assert.ok(front.spacing >= group / 2 + palazzo.window.width / 2 + 0.4)
+  // The shader gives each pixel to its nearest bay, so a half-bay must hold half the opening and its frame.
+  for (const length of [6, 13.3, 18, 40]) {
+    const front = bayLayout(palazzo, length, true)
+    assert.equal(front.bays % 2, 1, String(length))
+    assert.ok(front.polifora, String(length))
+    if (front.bays > 1) assert.ok(front.spacing / 2 >= group / 2 + palazzo.trim.width, String(length))
+  }
   assert.equal(bayLayout(palazzo, 18, false).polifora, false)
-  assert.equal(bayLayout(palazzo, 3.5, true).polifora, false)
+  assert.equal(bayLayout(palazzo, 3.4, true).polifora, false)
+  for (const eraId of Object.keys(years)) {
+    for (const type of facadeTypeIds) {
+      const rule = facadeTypeRule(eraId, type)
+      for (const length of [4.8, 7.5, 12.4, 25]) {
+        const { bays, spacing } = bayLayout(rule, length, true)
+        if (bays > 1) assert.ok(spacing / 2 >= rule.door.width / 2 + rule.trim.width, `${eraId} ${type} ${length}`)
+      }
+    }
+  }
   const casa = facadeTypeRule('1846', 'casa')
   const long = bayLayout(casa, 30, false)
   assert.equal(long.bays, Math.round((30 - 2 * Math.max(1, casa.rhythm * 0.45)) / casa.rhythm) + 1)
@@ -160,7 +173,10 @@ test('listed, audited and bespoke walls keep their own treatment', () => {
   }
   assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
   assert.equal(typeFacadeEligible('c1346', plain.properties), false)
-  for (const { edition, wallId } of [mendicantiFrontage, fraternaFrontage, ramoQuintoTodayFrontage, campo1501Frontage]) {
+  const audited = santaCroce1913Audit.ordinary.filter(row => 'title' in row).map(({ id }) => ({ edition: '1913', wallId: id }))
+  assert.equal(audited.length, 4)
+  for (const { edition, wallId } of [mendicantiFrontage, fraternaFrontage, ramoQuintoTodayFrontage, campo1501Frontage,
+    { edition: 'today', wallId: 'osm-20804210-7fffe6c949b2c3d5' }, ...audited]) {
     const index = domesticFacadeEditions.indexOf(edition)
     const bespoke = { ...plain.properties, building_id: wallId, first: index, last: index }
     assert.equal(typeFacadeEligible(edition, bespoke), false, wallId)
@@ -193,11 +209,15 @@ test('the inspector reports the drawn type at grade C with its typology sources'
   const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, appearanceFor, typeFacades)
   const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
   assert.ok(generated)
-  const [id] = generated.geometry.userData.typeFacades.buildings
-  const properties = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
-    p.first <= 2 && p.last >= 2).properties
+  const { types } = generated.geometry.userData.typeFacades
+  const walls = features.filter(({ properties: p }) => p.tier === 'wall' && p.base === 0 && p.first <= 2 && p.last >= 2)
+  const id = [...types.keys()].find(key => types.get(key).basis === 'footprint' &&
+    inferFacadeType(walls.find(({ properties: p }) => p.building_id === key).properties) !== types.get(key).type)
+  assert.ok(id)
+  const { properties } = walls.find(({ properties: p }) => p.building_id === id)
   const facade = typeFacadeFor('1846', properties)
   assert.equal(facade.grade, 'C')
+  assert.equal(facade.value, types.get(id).type)
   assert.match(facade.note.en, /inferred from the wall height and footprint size/)
   assert.ok(facade.sourceIds.includes('lazzarini-istrian-stone'))
   const label = data.types[facade.value].label
@@ -207,5 +227,31 @@ test('the inspector reports the drawn type at grade C with its typology sources'
     assert.match(card, /<dt>(?:Appearance|Aspetto)<\/dt><dd><details><summary>C · /)
     assert.ok(card.includes('https://opac.sbn.it/bid/'))
   }
+  // An eligible wall without a drawn strip, and every wall after teardown, report the height-based type.
+  const undrawn = walls.find(({ properties: p }) => typeFacadeEligible('1846', p) && !types.has(p.building_id))
+  assert.ok(undrawn)
+  assert.match(typeFacadeFor('1846', undrawn.properties).note.en, /inferred from the wall height\./)
   dispose()
+  assert.equal(typeFacadeFor('1846', properties).value, inferFacadeType(properties))
+})
+
+test('a clipped tile copy never sets the type, so loading another copy cannot change a measured type', () => {
+  // The reviewer's regression wall lies in tile 35010 and reaches into the buffer of 35009.
+  const id = 'osm-18047380-4235ff7623a260db'
+  const bounds = new LngLatBounds([12.3137, 45.4306], [12.3177, 45.4336])
+  const left = buildingTile({ x: 35009, y: 23463, z: 16 })
+  const right = buildingTile({ x: 35010, y: 23463, z: 16 })
+  const drawnType = features => {
+    const scene = new Scene()
+    const dispose = attachOrdinaryFacades(mapWith(features, bounds), scene, '1846', origin, scale, appearanceFor, typeFacades)
+    const mesh = scene.children.find(child => child.geometry.userData.typeFacades)
+    const type = mesh?.geometry.userData.typeFacades.types.get(id)
+    dispose()
+    return type
+  }
+  const [clipped, complete, both] = [drawnType(left), drawnType(right), drawnType([...left, ...right])]
+  const { properties } = left.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' && p.first <= 2 && p.last >= 2)
+  assert.deepEqual(clipped, { type: inferFacadeType(properties), basis: 'height' })
+  assert.equal(complete.basis, 'footprint')
+  assert.deepEqual(both, complete)
 })

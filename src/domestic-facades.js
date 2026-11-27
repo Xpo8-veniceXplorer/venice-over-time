@@ -29,7 +29,7 @@ const domesticPeriodEdges = /** @type {Record<string, ParcelEdge[]>} */ (/** @ty
 export const parcel2091WallId = 'osm-4492680980-d07a8da04fae4d6d'
 const reservedFrontages = new Set([paradisoHouse.wallId, cannaregioHouse.id, 'osm-19269730-85198f5bbbd31cdc'])
 
-const heldWalls = new Set([
+export const heldWalls = new Set([
   'osm-19269730-c4878cc25064f2d5', // Calle Gambara court
   'osm-19269730-46761328914815a2', // Accademia proxy spanning two lots
   'osm-18041640-e2969aa41c8d605a', // San Gallo parcel boundary

@@ -1,5 +1,5 @@
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, MeshStandardMaterial, Vector4 } from 'three'
-import { archFor, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, recordFacadeType, trimWidth,
+import { archFor, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, publishFacadeTypes, trimWidth,
   typeFacadeEligible } from './facade-types.js'
 import { appearanceFor as ordinaryAppearance, periodMaterials } from './period-materials.js'
 
@@ -20,26 +20,25 @@ const mullion = 0.2
 const stone = new Color(periodMaterials['istrian-stone'].baseColor)
 
 /**
- * Bays fill the wall at the type's rhythm. A type with a window group keeps it in the
- * centre bay of the entrance front, with room for the plain windows on either side.
+ * Bays fill the wall at the type's rhythm. The shader gives each pixel to its nearest bay,
+ * so every opening and its stone frame must fit within its bay's width. A type with a window
+ * group keeps it in the centre bay of the entrance front.
  * @param {FacadeRule} rule @param {number} length @param {boolean} main
  */
 export function bayLayout(rule, length, main) {
   const margin = Math.max(1, rule.rhythm * 0.45)
   const usable = length - 2 * margin
-  const minimum = rule.window.width + 0.5
-  let bays = usable > 0 ? Math.round(usable / rule.rhythm) + 1 : 1
-  while (bays > 1 && usable / (bays - 1) < minimum) bays--
+  const frame = 2 * rule.trim.width + 0.2
   const group = rule.polifora && main
     ? rule.polifora.lights * rule.polifora.width + (rule.polifora.lights - 1) * mullion : 0
-  if (group) {
-    if (bays % 2 === 0) bays--
-    while (bays > 1 && usable / (bays - 1) < group / 2 + rule.window.width / 2 + 0.4) bays -= 2
-  }
-  return { bays, spacing: bays > 1 ? usable / (bays - 1) : 0, polifora: group > 0 && group + 1 <= length }
+  const minimum = Math.max(rule.window.width + 0.5, main ? rule.door.width + frame : 0, group && group + frame)
+  let bays = usable > 0 ? Math.round(usable / rule.rhythm) + 1 : 1
+  if (group && bays % 2 === 0) bays--
+  while (bays > 1 && usable / (bays - 1) < minimum) bays -= group ? 2 : 1
+  return { bays, spacing: bays > 1 ? usable / (bays - 1) : 0, polifora: group > 0 && group + frame <= length }
 }
 
-/** @typedef {{metrics: FootprintMetrics, edges?: ExposedEdge[], complete?: boolean}} FootprintRecord */
+/** @typedef {{metrics?: FootprintMetrics, edges?: ExposedEdge[], complete?: boolean}} FootprintRecord */
 
 export function typeFacadeMemo() {
   return {
@@ -82,9 +81,13 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
       // Tile contents are fixed for an edition, so a footprint keeps its measurements and open edges.
       const cacheKey = `${tile.x}/${tile.y}|${id}|${ring[0]}|${ring.length}`
       let record = footprints.get(cacheKey)
-      if (!record) footprints.set(cacheKey, record = { metrics: footprintMetrics(footprint.rings, metresPerUnit) })
-      // A clipped copy can only undercount, so the largest copy measures the footprint.
-      if (!(metrics.get(id)?.area >= record.metrics.area)) metrics.set(id, record.metrics)
+      if (!record) {
+        const unclipped = ring.every(point => !isClipVertex(point, tile))
+        footprints.set(cacheKey, record = { metrics: unclipped ? footprintMetrics(footprint.rings, metresPerUnit) : undefined })
+      }
+      // Only an unclipped copy measures the footprint. A building cut by every tile it
+      // crosses keeps its height-based type, whichever tiles have loaded.
+      if (record.metrics) metrics.set(id, record.metrics)
       if (minX > bounds.maxX || minY > bounds.maxY || maxX < bounds.minX || maxY < bounds.minY) continue
       candidates.push({ footprint, neighbours, record, distance: (minX + maxX - 2 * centreX) ** 2 + (minY + maxY - 2 * centreY) ** 2 })
     }
@@ -92,7 +95,8 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   candidates.sort((a, b) => a.distance - b.distance ||
     a.footprint.feature.properties.building_id.localeCompare(b.footprint.feature.properties.building_id))
 
-  /** @type {Map<string, ExposedEdge & {id: string, height: number, type: number, rule: FacadeRule, colour: Color, polifora: number}>} */
+  /** @type {Map<string, ExposedEdge & {id: string, height: number, resolved: ReturnType<typeof facadeTypeFor>, rule: FacadeRule,
+   *   colour: Color, polifora: number}>} */
   const edges = new Map()
   /** @type {Map<string, {key: string, length: number}>} */
   const doors = new Map()
@@ -103,7 +107,6 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
     const id = properties.building_id
     const resolved = facadeTypeFor(properties, metrics.get(id))
     const rule = /** @type {FacadeRule} */ (facadeTypeRule(eraId, resolved.type))
-    recordFacadeType(eraId, id, resolved)
     if (!tints.has(id)) {
       const hex = appearanceFor(eraId, id, properties)?.colour?.value ?? ''
       tints.set(id, /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) ? new Color(hex) : fallback)
@@ -117,7 +120,7 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
       if (!edges.has(key)) {
         if (edges.size >= maxEdges) break
         const polifora = rule.polifora ? arches[archFor(rule.polifora.arch, id)] : 0
-        edges.set(key, { ...edge, id, height: properties.height, type: facadeTypeIds.indexOf(resolved.type), rule, colour, polifora })
+        edges.set(key, { ...edge, id, height: properties.height, resolved, rule, colour, polifora })
       }
       // One entrance front per building, on its longest open edge.
       if (!complete || !edge.broad || edge.length < 4.8) continue
@@ -137,7 +140,8 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   const layouts = []
   const types = []
   const indices = []
-  for (const [key, { start, end, length, flip, height, type, rule, colour, polifora }] of edges) {
+  for (const [key, { start, end, length, flip, height, resolved, rule, colour, polifora }] of edges) {
+    const type = facadeTypeIds.indexOf(resolved.type)
     const ax = (start[0] - originX) * metresPerUnit
     const ay = (originY - start[1]) * metresPerUnit
     const bx = (end[0] - originX) * metresPerUnit
@@ -163,7 +167,8 @@ export function typeFacadeGeometry(tiles, eraId, origin, scale, appearanceFor, b
   geometry.setAttribute('typeFacadePosition', new Float32BufferAttribute(coordinates, 3))
   geometry.setAttribute('typeFacadeLayout', new Float32BufferAttribute(layouts, 3))
   geometry.setAttribute('typeFacadeType', new Float32BufferAttribute(types, 1))
-  geometry.userData.typeFacades = { buildings: [...new Set([...edges.values()].map(({ id }) => id))], edges: edges.size }
+  const drawnTypes = new Map([...edges.values()].map(({ id, resolved }) => [id, resolved]))
+  geometry.userData.typeFacades = { buildings: [...drawnTypes.keys()], types: drawnTypes, edges: edges.size }
   geometry.setIndex(indices)
   geometry.computeVertexNormals()
   return geometry
@@ -350,6 +355,7 @@ export function typeFacades(scene, eraId, origin, scale, appearanceFor, fade) {
     }
     mesh = geometry && new Mesh(geometry, material)
     if (mesh) scene.add(mesh)
+    publishFacadeTypes(eraId, geometry?.userData.typeFacades.types ?? new Map())
   }
   function cancel() {
     if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame)
