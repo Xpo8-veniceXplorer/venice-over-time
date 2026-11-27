@@ -3,13 +3,16 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
+import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { churchReadings, waterLevels } from '../src/state.js'
 import { auditEarlyPolygons, earlyPolygonAuditPlugin } from '../scripts/audit-early-polygons.mjs'
 
 test('the before-900 audit reaches each delivered polygon and preserves unresolved evidence', () => {
   const result = auditEarlyPolygons()
-  assert.deepEqual(result.editions.map(edition => edition.eraId), ['421', 'c540', 'c700', 'c840'])
-  for (const edition of result.editions) {
+  const siteEditions = result.editions.filter(edition => edition.siteAudit)
+  assert.deepEqual(result.editions.map(edition => edition.eraId), earlyEditionIds)
+  assert.deepEqual(siteEditions.map(edition => edition.eraId), ['421', 'c540', 'c700', 'c840'])
+  for (const edition of siteEditions) {
     const { eraId, sites, terrain, totals, checks, review } = edition
     assert.deepEqual(edition.errors, [])
     assert.equal(totals.geometryErrors, 0)
@@ -38,9 +41,31 @@ test('the before-900 audit reaches each delivered polygon and preserves unresolv
     }
   }
   assert.equal(result.editions[0].checks.find(check => check.id === 'rialto-anchor').classification, 'channel')
-  const capital = result.editions.at(-1)
+  const capital = siteEditions.at(-1)
   assert.deepEqual(new Set(capital.sites.map(record => record.reading).filter(Boolean)), new Set(churchReadings))
   assert.ok(capital.sites.find(record => record.id === 'olivolo-castle').placeholderAttributes.includes('footprint'))
+})
+
+test('the medieval terrain audit includes all Giudecca cells and their published sensitivity areas', () => {
+  const report = auditEarlyPolygons()
+  const docs = readFileSync(new URL('../docs/early-lagoon.md', import.meta.url), 'utf8')
+  for (const [eraId, count, areaM2] of [['c1200', 5, 1073015], ['c1346', 6, 1047186]]) {
+    const edition = report.editions.find(entry => entry.eraId === eraId)
+    assert.equal(edition.siteAudit, false)
+    assert.deepEqual(edition.errors, [])
+    assert.equal(edition.totals.geometryErrors, 0)
+    assert.deepEqual(edition.terrain.map(record => record.id), earlyLandscape(eraId).features.map(feature => feature.id))
+    const cells = edition.terrain.filter(record => record.areaIds.includes('giudecca'))
+    assert.equal(cells.length, count)
+    const sensitive = cells.filter(record => record.sensitive)
+    assert.equal(sensitive.length, 2)
+    assert.equal(Math.round(sensitive.flatMap(record => record.polygons).reduce((sum, part) => sum + part.areaM2, 0)), areaM2)
+    const suffix = `| ${count} | 2 | ${areaM2.toLocaleString('en-US')} m² |`
+    assert.ok(docs.split('\n').some(line => line.startsWith(`| c. ${eraId.slice(1)} |`) && line.endsWith(suffix)))
+    const { releaseNotes } = earlyCoverageRows.find(row => row.eraId === eraId && row.areaId === 'giudecca')
+    const areaKm2 = (areaM2 / 1e6).toFixed(3)
+    assert.ok(releaseNotes.some(note => note.en.includes(`${areaKm2} km²`) && note.it.includes(`${areaKm2.replace('.', ',')} km²`)))
+  }
 })
 
 test('the northern 421 engineering audit carries the editor’s roof applicability and applicable grades', () => {

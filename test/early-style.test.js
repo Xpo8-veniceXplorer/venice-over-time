@@ -116,12 +116,14 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
       const sites = style.sources['early-sites'].data.features
       const basin = landscape.find(({ properties }) => properties.zone === 'san-marco-basin').properties
       const canal = landscape.find(({ properties }) => properties.zone === 'medieval-grand-canal').properties
+      const giudecca = landscape.find(({ properties }) => properties.zone === 'giudecca-channel').properties
       const bank = landscape.find(({ properties }) => properties.zone === 'rialto-east-bank').properties
       const color = paint(layer('early-landscape'), 'fill-color', basin)
       const ink = layer('early-landscape-ink')
-      assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3))
+      assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3) && !passes(ink, giudecca, 3))
+      assert.equal(paint(layer('early-landscape'), 'fill-color', giudecca), color)
       assert.ok(passes(ink, bank, 3))
-      const waterways = ['medieval-grand-canal', 'medieval-giudecca-channel']
+      const waterways = ['medieval-grand-canal']
       if (era === 'c1200') waterways.push('medieval-cannaregio-channel')
       for (const id of waterways) {
         const { properties } = sites.find(feature => feature.properties.id === id)
@@ -134,6 +136,11 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
           feature.properties.kind === kind)
         assert.ok(passes(layer(id), properties, 2), id)
       }
+      const overlays = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height === 0)
+      assert.equal(overlays.length, era === 'c1200' ? 3 : 4)
+      assert.ok(overlays.every(({ properties }) => !passes(layer('early-site'), properties, 3)))
+      const buildings = sites.filter(({ properties }) => properties.site === 'medieval-giudecca' && properties.height > 0)
+      assert.ok(buildings.length && buildings.every(({ properties }) => passes(layer('early-site-volume'), properties, 3)))
     }
   }
 })

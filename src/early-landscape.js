@@ -349,6 +349,37 @@ const medievalGrandCanal = {
   it: 'Il percorso generale e le sue connessioni sono attestati (C). I margini, la larghezza e la sezione del canale sono schematici (D). Resta incerta la posizione dello sbocco medievale del Megio.',
 }
 
+const giudeccaTerrain = {
+  'giudecca-channel': {
+    en: 'The rivus vicanus separated Spinale from Dorsoduro. The dated overlay supplies an approximate course. The bank lines, width and bed level are schematic.',
+    it: 'Il rivus vicanus separava Spinale da Dorsoduro. La geometria medievale indica il tracciato approssimativo. Sponde, larghezza e quota del fondo sono schematiche.',
+  },
+  'giudecca-settled-core': {
+    en: 'Sant’Eufemia locates the occupied waterfront on Spinale. The dated overlay gives a schematic extent. The surface elevation is inferred from the need for dry ground.',
+    it: 'Sant’Eufemia localizza la riva abitata di Spinale. La geometria medievale ne indica l’estensione schematica. La quota del suolo è dedotta dalla necessità di terreno asciutto.',
+  },
+  'giudecca-west-church': {
+    en: 'The western church was consecrated in 1188. A small dry cell locates its vicinity. Its medieval outline and ground level are unresolved.',
+    it: 'La chiesa occidentale fu consacrata nel 1188. Una piccola unità di terreno emerso indica la zona. Restano incerti il perimetro medievale e la quota del suolo.',
+  },
+  'giudecca-west-convent': {
+    en: 'The monastery founded in 1222 occupied the western site. The dated overlay supplies the illustrative extent of its dry ground. The medieval shoreline and ground level remain uncertain.',
+    it: 'Il monastero fondato nel 1222 occupava il sito occidentale. La geometria medievale indica l’estensione ipotetica del terreno emerso. Restano incerte la linea di riva medievale e la quota del suolo.',
+  },
+  'giudecca-back-marsh': {
+    en: 'A low patch behind the settled ridge illustrates a possible marsh margin. Its boundary, elevation and age are schematic. The water scenarios show how this patch changes class.',
+    it: 'Una zona bassa dietro il dosso abitato rappresenta un possibile margine di barena. Perimetro, quota e datazione sono schematici. Gli scenari idrici mostrano come cambia la classe di quest’area.',
+  },
+  'giudecca-back-fill': {
+    en: 'This dry patch illustrates possible reclamation for gardens by c. 1346. The 1500 view shows later cultivation. The date, extent and elevation of this fill remain unresolved.',
+    it: 'Quest’area emersa illustra una possibile bonifica a orto entro il 1346 circa. La veduta del 1500 mostra coltivazioni più tarde. Restano incerte datazione, estensione e quota della bonifica.',
+  },
+  'giudecca-shoals': {
+    en: 'This schematic shallow-water cell surrounds the island and opens the west end of the canal. Its extent, elevation and date are unresolved. The outline marks sensitivity to the modelled water levels.',
+    it: 'Questa unità schematica di bassifondi circonda l’isola e apre l’imboccatura occidentale del canale. Restano incerte estensione, quota e datazione. Il contorno indica la sensibilità ai livelli idrici del modello.',
+  },
+}
+
 /**
  * @param {string} eraId
  * @param {'low' | 'working' | 'high'} [water]
@@ -375,6 +406,7 @@ export function earlyLandscape(eraId, water = 'working') {
       const medievalCanal = eraId === 'c1346' && properties.zone === 'medieval-grand-canal'
       const northScenario = (eraId === 'c700' || eraId === 'c840') && northScenarioZones.has(properties.zone)
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
+      const giudeccaNote = giudeccaTerrain[properties.zone]
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
@@ -397,6 +429,9 @@ export function earlyLandscape(eraId, water = 'working') {
             ...featureGrades, ...lidoTerrainGrades[properties.id], ...rivoaltoTerrainGrades[properties.id],
             ...(medievalGround ? { date: 'D' } : {}),
             ...(medievalNote ? { roof: 'N' } : {}),
+            ...(giudeccaNote ? { roof: 'N',
+              ...(properties.sourceIds.includes('giudecca-settlement') ? { position: 'D', date: 'D' } : {}),
+            } : {}),
             ...(castelloNote ? { roof: 'N', date: 'D',
               ...(properties.id === 'c1346-olivolo-channel-1' ? { position: 'D' } : {}),
             } : {}),
@@ -405,6 +440,7 @@ export function earlyLandscape(eraId, water = 'working') {
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
           ...(medievalNote ? { note: medievalNote } : {}),
+          ...(giudeccaNote ? { note: giudeccaNote } : {}),
           ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
           ...(lidoTerrainGrades[properties.id] ? { note: {

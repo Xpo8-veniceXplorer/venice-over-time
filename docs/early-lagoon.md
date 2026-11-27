@@ -201,6 +201,19 @@ The contested Treporti ridge appears under Contested readings below. No physical
 8. **Grade each polygon** by position, extent, elevation and date. A dated excavation surface is A for position and measured present depth; its height above the edition's water stays C. Extents before 1500 are C at best. In 1500 only features shown on the woodcut are B. Metamauco is a label only, no geometry.
 9. **Keep contested items separate.** Record hypotheses about local emersion, channel changes and the Treporti ridge with their citations. A separate water scenario requires evidence that distinguishes a lagoon-wide change from local geomorphology.
 
+### Giudecca in c. 1200 and c. 1346
+
+Dorigo locates Sant’Eufemia on Spinale (Spina Longa, Zueca by the late thirteenth century) and identifies the *rivus vicanus* as the precursor of the Giudecca Canal. The state archive’s institution record dates the consecration of Santi Biagio e Cataldo at the west end to 1188 and the adjoining monastery’s foundation to 1222. The c. 1200 terrain gives the western church a small dry pad. The c. 1346 edition uses the existing convent-ground outline. Both use the existing Sant’Eufemia and channel outlines, with the channel joined to the San Marco basin. [Dorigo](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/) · [Archivio di Stato di Venezia](https://web.archive.org/web/20150518085402/http://www.archiviodistatovenezia.it/siasve/cgi-bin/pagina.pl?Chiave=710&Tipo=ente) · [Dated site packet](../data/early-medieval.json)
+
+Castagnetti describes the elongated pattern of reclaimed areas and gradual settlement. The 1500 woodcut shows buildings on the canal front and cultivated or enclosed ground behind them. The terrain uses the c. 1200 marsh overlay behind the settled ridge in both dates. For c. 1346 it raises the part defined by the existing fill overlay as possible garden ground. The medieval dates and parcels of gardens, the extent of fill, and local ground and bed heights tied to ZMPS remain unresolved. The occupied localities and broad canal course carry grade C. The footprint, height and appearance of each terrain cell and the position and date of the marsh, flats and fill carry grade D. [Castagnetti](https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/) · [De’ Barbari, 1500](https://www.clevelandart.org/art/1949.565)
+
+| Edition | Working water (ZMPS) | Giudecca terrain cells | Cells changing class from low to high | Scenario-sensitive area |
+| --- | ---: | ---: | ---: | ---: |
+| c. 1200 | −0.95 m | 5 | 2 | 1,073,015 m² |
+| c. 1346 | −0.80 m | 6 | 2 | 1,047,186 m² |
+
+The areas include the modeled tidal flats south and west of Spinale, including the western canal approach, and the remaining back marsh. Each area is the sum of the cells whose class changes between the low and high scenarios, rounded to the nearest square metre. [Landform inputs](../data/early-lagoon/landforms.py)
+
 ## Scene footprint
 
 | Point | WGS84 | From Rialto |

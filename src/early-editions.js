@@ -311,6 +311,13 @@ const cannaregio1200Notes = [
     'Per questa lettura di Cannaregio il grado C della posizione riguarda l’orientamento regionale nelle due unità c1200-rivoalto-north e in tutte e sette le unità c1200-rivoalto-flats. Estensione locale, quote, aspetto e datazione al 1200 circa restano incerti (grado D). Le unità settentrionali restano classificate come emerse. Le piane passano da emerse a barena per effetto della sensibilità del modello. L’unità del Canal Grande indica il corso generale e la presenza ipotizzata (C), con sponde e fondo schematici (D). Manca un dato locale intorno al 1200 su suolo, acqua o fondo riferito allo ZMPS.'),
 ]
 
+const giudeccaNotes = {
+  c1200: bi('The marsh and tidal flats, including the western channel approach, cover about 1.073 km² that change class between low and high water. The shoreline and ground elevations are schematic.',
+    'La barena e le velme, compreso l’accesso occidentale al canale, coprono circa 1,073 km² che cambiano classe tra il livello basso e quello alto. La linea di riva e le quote del terreno sono schematiche.'),
+  c1346: bi('The remaining marsh and tidal flats, including the western channel approach, cover about 1.047 km² that change class between low and high water. The extent and elevation of the possible garden fill are schematic.',
+    'La barena residua e le velme, compreso l’accesso occidentale al canale, coprono circa 1,047 km² che cambiano classe tra il livello basso e quello alto. L’estensione e la quota della possibile bonifica a orto sono schematiche.'),
+}
+
 export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citations, accuracy }) =>
   (year < 1200 ? earlyAreaIds : medievalAreaIds).map(areaId => ({
     areaId, eraId, name: areas[areaId],
@@ -325,5 +332,6 @@ export const earlyCoverageRows = editionData.flatMap(({ id: eraId, year, citatio
     ...(eraId === '421' && areaId === north ? { releaseNotes: north421ReleaseNotes } : {}),
     ...(eraId === 'c840' && areaId === north ? { releaseNotes: [north840ReleaseNote] } : {}),
     ...(eraId === 'c1200' && areaId === 'cannaregio' ? { releaseNotes: cannaregio1200Notes } : {}),
+    ...(areaId === 'giudecca' ? { releaseNotes: [giudeccaNotes[eraId]] } : {}),
     ...areaReview(areaId, eraId, undefined, true),
   })))
