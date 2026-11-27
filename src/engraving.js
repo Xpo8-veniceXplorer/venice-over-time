@@ -18,6 +18,7 @@ import { dolfin1913 } from './rialto-right-bank-1913.js'
 import { ghettoNuovoFrontage } from './ghetto-nuovo-frontage.js'
 import { grana1913Frontage } from './grana-1913-frontage.js'
 import { isRialtoTodayWall, rialtoTodayFrontage } from './rialto-today-frontage.js'
+import { isRamoQuintoTodayWall, ramoQuintoTodayFrontage } from './ramo-quinto-today-frontage.js'
 import { pontePiccoloFrontage } from './ponte-piccolo-frontage.js'
 import { santElenaFrontage } from './sant-elena-frontage.js'
 import { campo1501Frontage } from './santa-croce-campo-frontage.js'
@@ -33,6 +34,7 @@ const registeredFacadeWalls = new Map([
   [grana1913Frontage.id, grana1913Frontage.wallId],
   [ghettoNuovoFrontage.id, ghettoNuovoFrontage.wallId],
   [rialtoTodayFrontage.id, rialtoTodayFrontage.wallId],
+  [ramoQuintoTodayFrontage.id, ramoQuintoTodayFrontage.wallId],
 ])
 
 // The geometry names the physical part. Recessed openings keep their shadow colour.
@@ -276,9 +278,10 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     const hit = pick(point, map.getCanvas(), part => registeredFacadeWalls.has(part.userData.facadeId))
     if (!hit) return
     const facadeId = hit.object.userData.facadeId
-    const wall = extrusionsForVisibleMesh(point, map, hit)?.find(feature =>
-      feature.layer.id === 'city-buildings' && (facadeId === rialtoTodayFrontage.id
-        ? isRialtoTodayWall(eraId, feature.properties) : feature.properties.building_id === registeredFacadeWalls.get(facadeId)))
+    const wall = extrusionsForVisibleMesh(point, map, hit)?.find(({ layer, properties }) =>
+      layer.id === 'city-buildings' && properties.building_id === registeredFacadeWalls.get(facadeId) &&
+      (facadeId !== rialtoTodayFrontage.id || isRialtoTodayWall(eraId, properties)) &&
+      (facadeId !== ramoQuintoTodayFrontage.id || isRamoQuintoTodayWall(eraId, properties)))
     if (!wall) return
     return { layer: /** @type {const} */ ('city-buildings'),
       properties: { ...wall.properties, facade_id: facadeId } }
