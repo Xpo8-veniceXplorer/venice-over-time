@@ -18,15 +18,6 @@
         "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
       }
     },
-    "medieval-arsenale-yard-ground-late": {
-      "properties": {
-        "note": {
-          "en": "The records support working ground beside the basins. This overlay keeps that relationship visible where the regional terrain model draws a channel. The perimeter, extent of dry fill, surface and elevation of the yard remain uncertain in all three scenarios.",
-          "it": "I documenti attestano terreni di lavoro accanto ai bacini. Il poligono conserva questa relazione dove il modello regionale mostra un canale. Perimetro, estensione dei riporti asciutti, superficie e quota del cantiere restano incerti in tutti e tre gli scenari."
-        },
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
-      }
-    },
     "medieval-zanipolo-site": {
       "properties": {
         "note": {
@@ -39,32 +30,75 @@
     "medieval-arsenale-vecchio": {
       "properties": {
         "note": {
-          "en": "The older yard had an inner basin and a water entrance from the Bacino. The opening to the Arsenale Nuovo around 1346 is inferred. The outline, bank alignment, width of the opening and date of its completion remain uncertain.",
-          "it": "Il cantiere più antico aveva un bacino interno e un accesso d’acqua dal Bacino. L’apertura verso l’Arsenale Nuovo intorno al 1346 è ipotetica. Restano incerti la sagoma, il tracciato delle sponde, la larghezza del varco e la data del suo completamento."
+          "en": "The old basin persists. Between 1303 and 1325 the canale delle Stoppare was opened towards the San Daniele lake, which became the new basin. The cut follows the southern arm of the present Darsena Vecchia and passes through the east wall. Its width, banks and date of completion are inferred.",
+          "it": "Il bacino antico rimane. Tra il 1303 e il 1325 fu aperto il canale delle Stoppare verso il lago di San Daniele, divenuto la nuova darsena. Il varco segue il braccio meridionale dell’attuale Darsena Vecchia e attraversa il muro est. Larghezza, sponde e data di completamento sono ipotetiche."
         },
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
-        "separateBankLine": true
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "N", "appearance": "C", "date": "C"},
+        "separateBankLine": true,
+        "sourceIds": [
+          "med-commemoriali",
+          "med-dorigo",
+          "med-arsenale-comune",
+          "med-arsenale-osm",
+          "med-modern-map"
+        ]
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.352103, 45.434783], [12.352162, 45.435037], [12.351109, 45.435157], [12.3502, 45.434946], [12.350353, 45.434619], [12.349469, 45.432878], [12.348794, 45.432113], [12.348946, 45.432047], [12.349631, 45.432822], [12.350451, 45.434436], [12.351171, 45.434603], [12.352038, 45.434503], [12.352103, 45.434783]]
+          [[12.351325, 45.435162], [12.351412, 45.435331], [12.350678, 45.435518], [12.350903, 45.435956], [12.351007, 45.436145], [12.35109, 45.436306], [12.350412, 45.436479], [12.349891, 45.435474], [12.349967, 45.435452], [12.349802, 45.435155], [12.349788, 45.435087], [12.350089, 45.43499], [12.35009, 45.434866], [12.350091, 45.434756], [12.350062, 45.434584], [12.350012, 45.434312], [12.349955, 45.433985], [12.349826, 45.433662], [12.349618, 45.433199], [12.349469, 45.432878], [12.348794, 45.432113], [12.348945, 45.432047], [12.349631, 45.432822], [12.349776, 45.43312], [12.349988, 45.433593], [12.350146, 45.433963], [12.350187, 45.434092], [12.35025, 45.434565], [12.350299, 45.434803], [12.35034, 45.434931], [12.350582, 45.435342], [12.350587, 45.43535], [12.351325, 45.435162]]
         ]
       }
     },
     "medieval-arsenale-nuovo": {
       "properties": {
-        "note": {
-          "en": "The Commemoriali record acquisition of the San Daniele property in December 1325 and approvals in April 1326. Its conversion to a second basin and its opening to the Vecchio around 1346 are inferred. The basin extent, banks, width of the cut and date of completion remain uncertain.",
-          "it": "I Commemoriali registrano l’acquisizione della proprietà di San Daniele nel dicembre 1325 e le approvazioni nell’aprile 1326. La trasformazione in un secondo bacino e il varco verso il Vecchio intorno al 1346 sono ipotetici. Restano incerti l’estensione del bacino, le sponde, la larghezza del varco e la data di completamento."
-        },
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
         "separateBankLine": true
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.352162, 45.435037], [12.352103, 45.434783], [12.352117, 45.434779], [12.352357, 45.43519], [12.352399, 45.435267], [12.35254, 45.43516], [12.3534, 45.43507], [12.35435, 45.43524], [12.35487, 45.43556], [12.35462, 45.43626], [12.3538, 45.43653], [12.35275, 45.43667], [12.35229, 45.43629], [12.35204, 45.43554], [12.352224, 45.4354], [12.352143, 45.43525], [12.352027, 45.435053], [12.352162, 45.435037]]
+          [[12.351412, 45.435331], [12.351325, 45.435162], [12.351347, 45.434968], [12.351508, 45.434953], [12.352688, 45.4349], [12.353064, 45.434645], [12.353869, 45.434622], [12.35388, 45.435736], [12.353086, 45.435909], [12.352291, 45.436097], [12.351819, 45.43624], [12.351379, 45.435593], [12.351412, 45.435331]]
+        ]
+      }
+    },
+    "medieval-arsenale-walls": {
+      "properties": {
+        "note": {
+          "en": "The walls of the old yard remain, opened on the east for the canal to the new basin. The west side is the 1329 wall on the Rio delle Gorne. Dorigo dates a wall along the San Daniele embankment shortly after 1329, closing the 1325 extension on the north. It is drawn along the north side of the embankment, joined to the old yard’s north-east tower. Its line, 7 m wall-walk and merlons are inferred.",
+          "it": "Restano le mura del cantiere vecchio, aperte a est per il canale verso la nuova darsena. Il lato ovest è il muro del 1329 sul rio delle Gorne. Dorigo data poco dopo il 1329 un muro lungo l’argine di San Daniele, che chiudeva a nord l’ampliamento del 1325. È reso lungo il lato nord dell’argine e collegato alla torre nord-est del cantiere vecchio. Tracciato, cammino di ronda a 7 m e merli sono ipotetici."
+        },
+        "sourceIds": [
+          "med-dorigo",
+          "med-barbari",
+          "med-arsenale-1846",
+          "med-arsenale-osm",
+          "med-modern-map"
+        ]
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.349092, 45.435112], [12.350068, 45.434863], [12.350075, 45.434875], [12.349099, 45.435125], [12.349092, 45.435112]]
+          ],
+          [
+            [[12.350327, 45.434797], [12.350808, 45.434674], [12.350814, 45.434687], [12.350334, 45.434809], [12.350327, 45.434797]]
+          ],
+          [
+            [[12.350802, 45.434682], [12.35082, 45.434678], [12.351101, 45.435219], [12.351083, 45.435223], [12.350802, 45.434682]]
+          ],
+          [
+            [[12.35117, 45.435392], [12.351188, 45.435388], [12.351601, 45.436183], [12.351583, 45.436187], [12.35117, 45.435392]]
+          ],
+          [
+            [[12.349873, 45.436617], [12.351588, 45.436179], [12.351595, 45.436191], [12.349879, 45.43663], [12.349873, 45.436617]]
+          ],
+          [
+            [[12.351583, 45.436187], [12.351601, 45.436183], [12.351836, 45.436636], [12.351818, 45.436641], [12.351583, 45.436187]]
+          ],
+          [
+            [[12.351811, 45.436628], [12.354077, 45.43605], [12.354083, 45.436062], [12.351818, 45.436641], [12.351811, 45.436628]]
+          ]
         ]
       }
     },
@@ -108,47 +142,19 @@
       }
     },
     "medieval-arsenale-old-sheds": {
-      "properties": {
-        "note": {
-          "en": "Dorigo describes covered slips along the inner basin. Dante attests repair work in the early fourteenth century. The flat shapes indicate their approximate locality. The number of slips, bays, supports, walls, heights and roof forms remain uncertain.",
-          "it": "Dorigo descrive scali coperti lungo il bacino interno. Dante attesta lavori di riparazione all’inizio del Trecento. Le forme piane indicano la zona in cui si trovavano. Restano incerti il numero degli scali, le campate, i sostegni, le pareti, le altezze e le forme delle coperture."
-        },
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
-        "kind": "block",
-        "height": 0
-      },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
           [
-            [[12.351245, 45.4345], [12.351229, 45.434393], [12.351675, 45.43436], [12.351691, 45.434467], [12.351245, 45.4345]]
+            [[12.34921, 45.435319], [12.349728, 45.435186], [12.35037, 45.436424], [12.349851, 45.436556], [12.34921, 45.435319]]
           ],
           [
-            [[12.351465, 45.435327], [12.350981, 45.435291], [12.350995, 45.435193], [12.351479, 45.435229], [12.351465, 45.435327]]
+            [[12.350427, 45.435008], [12.350907, 45.434885], [12.351068, 45.435195], [12.350587, 45.435317], [12.350427, 45.435008]]
+          ],
+          [
+            [[12.350694, 45.435524], [12.351175, 45.435401], [12.351549, 45.436122], [12.351068, 45.436245], [12.350694, 45.435524]]
           ]
         ]
-      }
-    },
-    "medieval-arsenale-new-yards": {
-      "properties": {
-        "note": {
-          "en": "Early rope-making is associated with the expanded yard. These flat shapes indicate a working locality. The number and outlines of the ranges, wall materials, heights, roofs and finishes remain uncertain. The large-brick evidence concerns the early enclosure.",
-          "it": "La produzione di cordame è attestata nell’area del cantiere ampliato. Le forme piane indicano una zona di lavoro. Restano incerti il numero e la pianta degli edifici, i materiali delle pareti, le altezze, le coperture e le finiture. Le attestazioni di grandi mattoni riguardano la recinzione del primo Trecento."
-        },
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
-        "kind": "block",
-        "height": 0
-      }
-    },
-    "medieval-arsenale-gorne-wall": {
-      "properties": {
-        "note": {
-          "en": "Dorigo cites the 1329 Piovego judgment for a stretch of the western wall by the Rio delle Gorne and associates large Gothic brick with the early enclosure. The line indicates the wall’s locality. Its bends, section, height, bond, coping and exposed finish remain uncertain.",
-          "it": "Dorigo cita la sentenza del Piovego del 1329 per un tratto del muro occidentale presso il Rio delle Gorne e associa i grandi mattoni gotici alla recinzione del primo Trecento. La linea indica la zona del muro. Restano incerti svolte, sezione, altezza, tessitura, coronamento e finitura a vista."
-        },
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
-        "kind": "block",
-        "height": 0
       }
     },
     "medieval-castello-late": {

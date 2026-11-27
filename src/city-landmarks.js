@@ -266,7 +266,8 @@ function vittorioEmanueleMonument() {
  */
 export function landmarkDefinitions(eraId) {
   const year = years.get(eraId)
-  if (!year) return []
+  // Editions before 1500 use the early renderer. The Arsenale model includes the c. 1460 Porta Magna.
+  if (!year || year < 1500) return []
   /** @type {ReturnType<typeof landmarkDefinitions>} */
   const landmarks = [
     { id: 'fondaco-dei-tedeschi', coordinate: [12.33669, 45.438257], bearing: -75, build: overview => fondaco(year, overview) },

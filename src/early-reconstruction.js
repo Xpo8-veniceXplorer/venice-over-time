@@ -3,6 +3,7 @@ import { BufferGeometry, ConeGeometry, ExtrudeGeometry, Float32BufferAttribute, 
 import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
 import { earlyArcadeLandmarks } from './early-arcades.js'
+import { arsenaleMeshIds, earlyArsenaleLandmarks } from './early-arsenale.js'
 import { earlyDonatoLandmarks } from './early-donato.js'
 import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
@@ -169,6 +170,7 @@ export function earlySceneLandmarks(eraId, features, reading, arcades = '', wate
     ...earlyDonatoLandmarks(eraId, features),
     ...earlyArcadeLandmarks(eraId, arcades),
     ...earlyPalmieriLandmarks(features),
+    ...earlyArsenaleLandmarks(features),
     ...earlyOrdinaryRoofs(eraId, features, water),
   ]
 }
@@ -186,7 +188,8 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (grade !== 'material') return donatoAppearance.colour.grade
       return (tone === 'donato-marble' ? donatoAppearance.trim : donatoAppearance.wall).grade
     }
-    if ((id === sanNicoloId || ordinaryEarlyRoof(eraId, id)) && (grade === 'material' || grade === 'colour')) {
+    if ((id === sanNicoloId || arsenaleMeshIds.includes(id) || ordinaryEarlyRoof(eraId, id)) &&
+      (grade === 'material' || grade === 'colour')) {
       const appearance = appearanceFor(eraId, id)
       if (grade === 'colour') return appearance.colour.grade
       return tone === 'roof' ? appearance.roof.grade : appearance.wall.grade
