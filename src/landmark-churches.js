@@ -193,16 +193,57 @@ export function redentore(overview = false, periodFrontage = false) {
   return g.finish('Il Redentore')
 }
 
+/** Extrudes a profile of [y, z] points along local X, centred on x. */
+function alongX(g, points, x, length, tone) {
+  g.profile(points, -x, length, tone, tone, Math.PI / 2)
+}
+
+// The 1500 woodcut, as read by Veneziamuseo, shows the old church with its
+// façade on the salizada, its apse on the Rio de San Stae and its left flank
+// to the Grand Canal. Local -X faces the salizada. The crenellated tower
+// without a roof stands right of the façade, on the mapped bell-tower site.
+function medievalSanStae(g) {
+  const [west, east, south, north] = [-11, 15, -12, 6]
+  const length = east - west
+  const middle = (west + east) / 2
+  const centre = (south + north) / 2
+  g.box(middle, centre, 0, length, north - south, 7, 'brick')
+  g.box(middle, centre, 7, length, 8, 3.6, 'brick')
+  alongX(g, [[centre - 4.3, 10.6], [centre + 4.3, 10.6], [centre, 13.6]], middle, length + 0.6, 'roof')
+  for (const side of [-1, 1]) {
+    const outer = centre + side * 9.3
+    const inner = centre + side * 4
+    alongX(g, [[outer, 7], [inner, 7], [inner, 9.2]], middle, length + 0.4, 'roof')
+  }
+  g.round(east, centre, 0, 3.6, 3.6, 8.6, 'brick', 10)
+  const door = [[centre - 1.4, 0], [centre + 1.4, 0]]
+  for (let i = 0; i <= 10; i++) {
+    const angle = Math.PI * i / 10
+    door.push([centre + 1.4 * Math.cos(angle), 3.8 + 1.4 * Math.sin(angle)])
+  }
+  alongX(g, door, west - 0.1, 0.24, 'ink')
+
+  const [x, y, size, height] = [-7.3, -16.2, 6.9, 21]
+  g.box(x, y, 0, size, size, height, 'brick')
+  if (g.overview) return
+  for (const offset of [-2.2, 2.2]) {
+    g.archedPanel(x + offset, y - size / 2 - 0.1, 15.2, 1.2, 3.6)
+    g.archedPanel(x + offset, y + size / 2 + 0.1, 15.2, 1.2, 3.6)
+  }
+  for (let i = 0; i < 4; i++) {
+    const along = -size / 2 + 0.55 + i * (size - 1.1) / 3
+    for (const side of [-1, 1]) {
+      g.box(x + along, y + side * (size / 2 - 0.3), height, 0.9, 0.6, 1.2, 'brick')
+      g.box(x + side * (size / 2 - 0.3), y + along, height, 0.6, 0.9, 1.2, 'brick')
+    }
+  }
+}
+
 export function sanStae(earlier, overview = false, portal = false) {
   const g = new LandmarkGeometry(overview)
   if (earlier) {
-    g.box(0, -1.0, 0, 15, 30, 10.4, 'brick')
-    g.gable(0, -1, 10.4, 15.8, 30.6, 5.3)
-    g.archedPanel(0, 14.14, 0.6, 2.8, 5.2)
-    g.round(0, 14.19, 8.0, 0.98, 0.98, 0.37, 'trim', 10)
-    g.box(-9.2, -12.85, 0, 5.35, 5.9, 18.3, 'brick')
-    g.round(-9.2, -12.85, 18.3, 4.1, 0.15, 5.1, 'roof', 4, Math.PI / 4)
-    return g.finish('Inferred medieval San Stae')
+    medievalSanStae(g)
+    return g.finish('Inferred medieval San Stae, nave parallel to the canal')
   }
 
   plinth(g, 0, 18.5, 19.5, 4.2, 4, 0.2)

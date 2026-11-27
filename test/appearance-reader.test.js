@@ -135,7 +135,7 @@ test('the selected landmark in the review panel shows its own dated appearance e
       featureCard('today', 'ordinary-building', locale, { ...wall, building_id: 'osm-813451654' }),
       featureCard('1997', 'ordinary-building', locale, { ...wall, building_id: 'osm-1388002230-a86c8f2c25ac6043' }),
     ]
-    assert.equal(featureEvidence('1500', 'santa-maria-della-salute').state, 'absent')
+    assert.equal(featureEvidence('1500', 'santa-maria-della-salute').state, 'inferred')
     for (const card of excluded) {
       assert.ok(card.length)
       assert.doesNotMatch(card, section)

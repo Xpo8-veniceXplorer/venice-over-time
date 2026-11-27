@@ -74,8 +74,8 @@ const campanile1913Belfry = bi(
   'La fotografia della Piazza del 1912 mostra quattro campate aperte ad arco a tutto sesto sul lato occidentale. Le dimensioni delle aperture sono schematiche. Gli altri lati restano da verificare.',
 )
 export const campanile1913Dimensions = bi(
-  'The Procuratoria gives the brick shaft as 12 m square and 53.75 m high, and the total height as 98.6 m. The belfry and spire levels are schematic.',
-  'La Procuratoria indica un fusto in laterizio a pianta quadrata di 12 m di lato, alto 53,75 m, e un’altezza complessiva di 98,6 m. Le quote della cella campanaria e della cuspide sono schematiche.',
+  'Donghi’s dimensioned section of 30 June 1913 gives a 1.35 m stepped base, a 53.80 m brick shaft and 100.06 m to the top of the angel. Above the steps these agree with the Procuratoria’s 12 m square shaft, 53.75 m high, and total height of 98.6 m. The model follows Donghi’s base, shaft and overall height. The belfry and spire levels are schematic.',
+  'La sezione quotata di Donghi del 30 giugno 1913 indica una base a gradoni di 1,35 m, una canna in laterizio di 53,80 m e 100,06 m fino alla sommità dell’angelo. Al di sopra dei gradoni le misure corrispondono a quelle della Procuratoria: fusto a pianta quadrata di 12 m di lato, alto 53,75 m, e altezza complessiva di 98,6 m. Il modello segue la base, la canna e l’altezza complessiva di Donghi. Le quote della cella campanaria e della cuspide sono schematiche.',
 )
 export const campanile1913Photo = art('campanile-loc-2002716890',
   'The Piazza di San Marco, with the cathedral and rebuilt campanile', 'Library of Congress', 'LCCN 2002716890',
