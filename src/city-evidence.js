@@ -51,7 +51,7 @@ const campanile1852Height = addReference('campanile-selvatico-lazari-1852',
       'La guida indica per il vecchio campanile un’altezza totale di 98,6 m e una larghezza di 12,8 m. Il campanile si rastrema di circa 1 m fino alla cella. La guida non indica le quote della cella, dell’attico e della cuspide né precisa se l’altezza comprenda l’angelo.'),
   })
 
-// Reviewed in 21849f86 and aa88a7f8: evidence only, no assigned finish.
+// Reviewed in PR #204 against Squassina 2011, pp. 267–269, fig. 24a: evidence only, no assigned finish.
 export const botera1500Appearance = {
   wallId: 'osm-19269990-8886bd4e0fbc6eb1',
   facadeId: 'botera-1500-west-edge',

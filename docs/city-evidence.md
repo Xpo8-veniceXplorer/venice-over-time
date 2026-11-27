@@ -25,6 +25,20 @@ An evidence request contains `eraId` and `id`, for example `{"eraId":"1846","id"
 
 The district and building inventories awaiting archival checks remain open. The register includes only the evidence and review records available in the repository. [Citywide accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard)
 
+## Evidence cards
+
+Per-building evidence cards are data. Each production area has one module in [`src/evidence-cards/`](../src/evidence-cards/index.js), and the reader looks cards up by edition and by the picked feature. To add a card, add one record to the module for the building’s area. The reader needs no change.
+
+- `id`: a stable, unique name. Use the façade or feature ID when there is one.
+- `edition`: an edition ID, or a list of them.
+- `slot`: where the card appears. `card` replaces the whole record and needs `recordId`. `appearance` replaces the period-material section. `section` adds a collapsible section to the record. `record` adds one under the record ID. `intro` replaces the opening note with `text`. `trace` adds a section to a period tracing. `place` adds the record of `feature` to a landmark’s review panel.
+- `match`: what the pick must carry. `feature` is the picked ID, `ordinary-building` for city walls. `building` is the wall ID or a list of them, and `facade` the face ID. `tier`, `base` and `height` must equal the tile values. `range` is `within` when the wall’s edition span includes the edition and `exact` when it covers that edition only. `flag` names a tile property that must be set. `trace`, `place`, `sample` and `heightSource` name a tracing, a place, a building or feature ID, or a height source. `parcelEdges: true` limits the card to walls drawn with dated parcel edges.
+- `title` and `marker`: the section heading and the `data-` attribute that tests and end-to-end specs select.
+- `blocks`: the paragraphs in order. `{ grade, label, text }` is a graded paragraph, where `label` is `measured`, `depicted`, `inferred`, `placeholder` or `unresolved`. `{ text }` is a plain paragraph and `{ paragraphs }` splits a note at blank lines. `{ findings }` lists graded attributes, and `view` or `link` adds a link to a camera or a released file.
+- `sources`: records with `title`, `url` and `rights`, or IDs from [`evidence-sources.js`](../src/evidence-sources.js).
+
+Write each text as `{ en, it }`, usually with `bi()`. Area modules hold data and may import other data modules, never a mesh module. Mesh modules keep their geometry and read card fields from the registry when they need them. A new kind of block or slot is a reader change: add it to the renderer in [`review-reader.js`](../src/review-reader.js) and to this list. [Registry checks](../test/evidence-registry.test.js)
+
 ## Prepared building samples
 
 The atlas includes one reproducible draw for each of the 56 city area–edition records from 1500 through Today. The baseline is the published wall population for the named run. Open **Inspect the reconstruction → Building audit sample** to choose a building, read its grade or share its camera and stable ID. The downloadable file includes the mandatory features and event records for each area alongside its sampled ordinary building IDs. Each packet still needs its six attribute checks and review findings.
