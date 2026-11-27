@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { earlyCoverageRows, earlyPlaces } from '../src/early-editions.js'
 import { earlyLandscape } from '../src/early-landscape.js'
+import { reader } from '../src/template.js'
 import { editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 
@@ -58,8 +59,10 @@ test('the c. 840 Fusina card keeps the radiocarbon date and links each published
     const place = placeForEra(era, 'early-fusina', locale)
     const card = earlyStory(era, place, nearestObservation(place, era.year), { reading: 'forlati', water: 'working' }, locale, '/')
     assert.ok(card.includes(`<span>${locale === 'it' ? 'VIII secolo' : 'Eighth century'}</span>`) && !card.includes('<span>840</span>'), locale)
+    const index = reader(locale)
     for (const url of urls) {
       assert.ok(card.includes(`href="${url}"`), `${locale} ${url}`)
+      assert.ok(index.includes(`href="${url}"`), `static ${locale} ${url}`)
       assert.ok(row.includes(url), url)
     }
   }
