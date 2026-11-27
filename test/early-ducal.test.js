@@ -77,10 +77,10 @@ test('the four church readings change the plan and its roof without moving the c
 
 test('the c. 840 enclosure exposes inferred masonry and unidentified rock in either language', () => {
   const id = 'ducal-castrum'
-  const { wall, colour, roof, facade } = appearanceFor('c840', id)
+  const { wall, colour, roof } = appearanceFor('c840', id)
   assert.deepEqual([wall.value, wall.grade], ['masonry', 'C'])
   assert.deepEqual([colour.value, colour.grade, roof.value, roof.grade], ['#817a6c', 'C', 'unspecified', 'D'])
-  assert.deepEqual([facade.value, facade.grade], ['none', 'C'])
+  assert.deepEqual(appearanceFieldsFor('c840', id), ['wall', 'roof', 'colour'])
   const galli = periodAppearanceSources['galli-ducal-exposures'].url
   const controlIds = ['ducal-castrum-towers', 'ducal-castrum-hall']
   for (const control of controlIds) {
