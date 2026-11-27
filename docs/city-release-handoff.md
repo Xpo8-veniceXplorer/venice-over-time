@@ -59,6 +59,7 @@ Chrome kept a baseline Rialto print tab usable after publication. The candidate 
 - **Historical verification.** Complete the district sample audits, held-out cadastral checks and eaves persistence checks. An independent reviewer who did not produce the batch checks its source register, dated events, geometry, competing readings and findings. Each area–edition records the reviewer, date and decision. Additional historical, archaeological and native Italian opinions can be filed when available. [Early coverage](../scripts/early-coverage.mjs) · [Cadastral results](cadastre.md) · [Survey evidence](city-survey-evidence.md) · [Italian editorial check](italian-editorial-check.md) · [City review records](../data/city-reviews.json)
 - **Device acceptance.** Run the two saved orbits on a physical midrange phone with total process or GPU memory profiling. Record frame times, bytes and memory, verify the 30 fps target and establish cold-load and date-switch budgets on that device. [Release criteria](citywide-3d-delivery-plan.md#citywide-release-checks)
 - **Rights.** Obtain and file written clearance for each proposed use of Austrian cadastral reproductions, control points and derived geometry as applicable. Confirm aerial and early manuscript reuse terms before distributing restricted material. [Archive procedure](#archival-material-and-independent-review) · [Aerial rights](city-survey-evidence.md) · [Medieval source terms](early-1200-1346.md)
+- **Human-only actions.** Archive requests, permissions, purchases, the phone run and public deployment are listed with their status and ready-to-send drafts. [Human-only actions](human-actions.md)
 
 ## Eight-edition baseline — 23 November 2026
 
@@ -158,11 +159,7 @@ The automated benchmark uses desktop Chromium with a 390 × 844 viewport, DPR 2,
 
 The Archivio di Stato di Venezia publishes two different forms covering fee-exempt use and use by concession. It requests an application and confirms clearance in writing. The group and sheet URLs in the register identify the originals. The San Marco IV pilot gives one worked example of intended use and measured uncertainty. [Archive policy](https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/) · [Fee-exempt form](https://archiviodistatovenezia.it//wp-content/uploads/2026/11/richiesta_utilizzo_in_esenzione.pdf) · [Concession form](https://archiviodistatovenezia.it//wp-content/uploads/2026/11/richiesta_utilizzo_in_concessione.pdf) · [Sheet register](austrian-cadastre-sheets.csv)
 
-Proposed enquiry for the archive’s published contact, **as-ve@cultura.gov.it**:
-
-> Oggetto — Catasto austriaco, mappe di Venezia e rettifiche. Condizioni d’uso per un atlante storico digitale
->
-> Stiamo preparando un atlante bilingue della città di Venezia. Per confrontare le particelle napoleoniche con le mappe austriache vorremmo consultare i fogli dei sestieri e le rettifiche per la Giudecca. Il registro allegato identifica le schede e i manifesti IIIF. Potete indicarci le condizioni applicabili separatamente alla pubblicazione di ritagli delle immagini, di coordinate di controllo e di geometrie vettoriali ottenute dal confronto? Chiediamo anche la dicitura di credito, l’eventuale canone, i tempi per il rilascio del nulla osta e le date di rilevamento e rettifica disponibili per i singoli fogli. La richiesta riguarda informazioni e preventivo.
+The current enquiry, in English and Italian, is [draft 1 of the human-only actions](human-actions.md#1-asve-austrian-cadastre-sheets).
 
 This enquiry is prepared for the project’s rights holder to submit with the applicable publication details. Record the archive’s actual reply, permitted uses and costs against each affected area. Attribute-level checks and residuals may proceed on reference material as its terms allow.
 

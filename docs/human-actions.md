@@ -1,0 +1,273 @@
+# Human-only actions
+
+Agents build, check and review the atlas. The actions on this page need a person: the project owner or someone the owner appoints. They cover archive and permission requests, buying or borrowing books, a run on a physical phone, public deployment and any specialist review the owner wants. Modeling never waits for them. A rights row does gate publication of the material it names. [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling) · [Release gates](city-release-handoff.md#release-gates-still-open)
+
+The linked records remain the source of truth for evidence, grades and limits. When a request is sent or answered, change its status here and file the reply, permitted uses and cost in the linked record. **Status** is open (not yet sent), sent or received. On 27 November 2026 every row is open. Area–edition keys follow the review register, for example `rivoalto/c700`. `*/1846` means all seven city districts in 1846.
+
+## Actions
+
+| # | Action | Who to contact | What it unblocks | Lead time | Cost | Status | Where it is recorded |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Send [draft 1](#1-asve-austrian-cadastre-sheets) with the archive's fee-exempt or concession form. File the written clearance (*nulla osta*) for each proposed use: sheet crops, control-point coordinates and geometry derived from the sheets. Ask for each sheet's survey and correction dates. | Archivio di Stato di Venezia, photoreproduction service. [Contacts](https://archiviodistatovenezia.it/chi-siamo/contatti/) · [Use of images and forms](https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/) | The Rights gate for Austrian material. Any Austrian crop, or outline clipped to an Austrian sheet, in the seven `*/1846` rows and in Austrian-dated changes for `*/c1863`, `*/c1886` and `*/1913`. Sheet dates for the 1846 held-out checks. | 30 days for a concession, per the archive. No time is stated for fee-exempt clearance. | €16 revenue stamp on the application. A concession adds €16 on the deed and the fee in the [ministerial tariff](https://archiviodistatovenezia.it//wp-content/uploads/2025/07/DM_21_marzo_2024_rep._108-signed.pdf). Fee-exempt uses, such as scientific work and open access, pay no concession fee. | Open. The earlier draft was never sent. | [Austrian sheets](cadastre.md#austrian-city-sheets-18381846) · [Archive procedure](city-release-handoff.md#archival-material-and-independent-review) · [Sheet register](austrian-cadastre-sheets.csv) |
+| 2 | Request scans and reuse terms for Sabbadino's lagoon maps: ASVe, S.E.A., disegni, Laguna nn. 9 (1546), 13 (1556, copied 1695) and 14 (1557), and the 1557 Brondolo map at the Marciana, mss. it. IV, 485 (=5350). Drafts [2](#2-asve-sabbadinos-lagoon-maps-and-the-san-daniele-maps) and [3](#3-marciana-fra-paolinos-plan-and-sabbadinos-brondolo-map). | ASVe, as row 1. Biblioteca Nazionale Marciana, photoreproduction service. [Request form](https://bibliotecanazionalemarciana.cultura.gov.it/servizi/fotoriproduzioni/richiesta-fotoriproduzione-pubblicazione/) · [Contacts](https://bibliotecanazionalemarciana.cultura.gov.it/biblioteca/contatti/) | The first surveyed lagoon: the 1500 lagoon edge and, carried back, the land and water of all 30 early rows. Features taken from these maps alone are grade C. | ASVe as row 1. Not stated by the Marciana. | ASVe as row 1. The Marciana's contractor sends a non-binding quote based on its [price list](https://bibliotecanazionalemarciana.cultura.gov.it/wp-content/uploads/2026/01/serv-riproduzioni-digitali-listino.pdf). | Open | [Lagoon gaps](early-lagoon.md#gaps-and-sources-to-acquire) · [Lagoon method](early-lagoon.md#method-for-building-each-editions-land-and-water) · [Plan sources](citywide-3d-delivery-plan.md#sources-for-the-editions-before-1500) |
+| 3 | Ask ASVe to identify and reproduce the maps of 1289 and 1325 that show the San Daniele *agger*, which Dorigo cites, and the 1291 glass decree. Part of [draft 2](#2-asve-sabbadinos-lagoon-maps-and-the-san-daniele-maps). | ASVe, as row 1 | `castello/c1200` and `castello/c1346`: the San Daniele bank lines and the connection to the Arsenale basin, both now inferred. | As row 1 | As row 1 | Open | [c. 1200 and c. 1346 gaps](early-1200-1346.md#gaps-and-sources-to-acquire) · [Medieval workpaper](early-work/medieval.md) |
+| 4 | Order a high-resolution master of Fra Paolino's plan, Marciana Lat. Z. 399 (=1610), fol. 7r, with commercial reuse terms. Ask how to obtain Marcon's 2020 codicological study. Part of [draft 3](#3-marciana-fra-paolinos-plan-and-sabbadinos-brondolo-map). | Marciana, as row 2. [Reproduction rights](https://bibliotecanazionalemarciana.cultura.gov.it/servizi/fotoriproduzioni/diritti-di-riproduzione/) | The nine `*/c1346` rows: reading damaged labels and a denser registration on the archival master, where the pilot used a 1,536 × 2,126 px web file. Publishing any crop, since the web files are CC BY-NC-SA 3.0 IT. | Not stated | Quote, as row 2 | Open | [Fra Paolino's plan](early-1200-1346.md#fra-paolinos-plan) · [Registration and access](early-work/paolino-registration.md) |
+| 5 | Vat. lat. 1960: the online check is done. Fols. 264v–270v hold no Venice plan, and fol. 270v depicts Rome. Ask the library whether any other folio holds a Venice plan, and for its terms for publishing a BAV image such as Vat. lat. 1960 or Vat. lat. 5273. [Draft 4](#4-vatican-library-vat-lat-1960). | Biblioteca Apostolica Vaticana, Reproductions and Rights Office. [Reproductions and rights](https://www.vaticanlibrary.va/it/studio-e-consultazione/fotoriproduzioni.html) · [Professional-use form](https://www.vaticanlibrary.va/en/information-readers/fotoriproduzione-uso-professionale.html?n=1) | A possible second witness for the `*/c1346` fit. Publishing any BAV image. No current scene shows one. | Not stated | A quote for each request, paid in advance, plus publication rights | Open. The online check is recorded. | [Facsimile comparison](early-work/paolino-registration.md#manuscript-access-and-identification) · [Depictions before 1500](early-1200-1346.md#depictions-before-1500) |
+| 6 | Book a consultation of the excavation reports for Ca' Foscari, Teatro Malibran, ex-Cinema San Marco and San Lorenzo di Castello, and the other centre reports in the record. Copy their trench plans, sections and levels, and ask permission to publish outlines traced from them. Ask Ca' Foscari for its own site plans. Drafts [5](#5-soprintendenza-excavation-reports) and [6](#6-ca-foscari-trench-plans-and-surveys). | Soprintendenza Archeologia, belle arti e paesaggio per la città metropolitana di Venezia, archaeological archive (former NAUSICAA unit). [Archives and request form](http://www.soprintendenza.venezia.beniculturali.it/it/servizi/archivi/archivi) · [New site](https://veneto.cultura.gov.it/). Università Ca' Foscari, Dipartimento di Studi Umanistici, Centro Studi Archeologia Venezia. [Contacts](https://www.unive.it/pag/32776/) | `rivoalto/c700` and `rivoalto/c840`: georeferenced trench positions with residuals, and the dated reclamation boxes, banks and timber structures, which are now approximate markers. | By appointment after a written request. No time stated. | Not stated | Open | [Centre excavations](early-700-840.md#excavations-and-cores-in-the-historic-centre) · [c. 700 and c. 840 gaps](early-700-840.md#gaps-and-sources-to-acquire) · [Rivoalto placement](early-work/rivoalto.md) |
+| 7 | Request the surveyed plans and levels for Torcello (*Torcello scavata* vol. 2 and the 1961–62 Polish finds), San Lorenzo di Ammiana, Lio Piccolo, San Francesco del Deserto and Olivolo, the 2025–2026 Altinum church and forum trenches, and surveyed corners for the Altinum harbour gate. Drafts [5](#5-soprintendenza-excavation-reports) and [6](#6-ca-foscari-trench-plans-and-surveys). | As row 6 | `northern-lagoon/421` to `northern-lagoon/c840`: surveyed footprints for the Torcello quay and warehouse, Ammiana, Sparesera and the Altinum church and gate, which are now generalized markers. The Olivolo phases in `rivoalto/c540` to `rivoalto/c840`. | As row 6 | Not stated | Open | [421 and c. 540 holders](early-421-540.md#gaps-and-sources-to-acquire) · [Northern geometry](early-work/north.md) · [421 pilot](early-work/421-pilot.md) |
+| 8 | Ask whether the coordinate extracts for GNA projects 295 (Campo Rialto, Altinum) and 189 (Sparesera, Lio Piccolo) may be republished. [Draft 7](#7-national-archaeology-geoportal-coordinate-extracts). | Ministero della cultura, Geoportale Nazionale per l'Archeologia. [Contacts](https://gna.cultura.gov.it/contatti.html) | `northern-lagoon/421` and `northern-lagoon/c540`: published coordinates in place of placements taken from the locality descriptions. | Not stated | Not stated | Open | [Altinum geometry](early-work/north.md#altinum) · [Other northern sites](early-work/north.md#other-northern-sites) |
+| 9 | Request the drawings of the 73 San Marco cores (Ammerman et al. 2017, Table S1) and Forlati's excavation records. Also request a dated, measured section of the inner and outer domes and the reuse terms for the Sant'Alipio mosaic photograph. [Draft 8](#8-procuratoria-di-san-marco). | Procuratoria di San Marco. Its contacts are in the footer of [basilicasanmarco.it](https://www.basilicasanmarco.it/). | `rivoalto/c700` and `rivoalto/c840`: the canal filled under the later basilica and the ground of the ducal centre. `san-marco/c1200` and `san-marco/c1346`: the dome profiles, now grade C, and display of the mosaic photograph. | Not stated | Not stated | Open | [c. 700 and c. 840 gaps](early-700-840.md#gaps-and-sources-to-acquire) · [c. 1200 and c. 1346 gaps](early-1200-1346.md#gaps-and-sources-to-acquire) · [Ducal workpaper](early-work/ducal.md) |
+| 10 | Request the July 2007 Altinum aerial plan (Ninfo et al. 2009) and the geophysical grids (Mozzi et al. 2016) in their original reference system, with control points and permission to publish outlines traced from them. [Draft 9](#9-university-of-padua-altinum-aerial-and-geophysics). | Università di Padova, Dipartimento di Geoscienze. [Sede e contatti](https://www.geoscienze.unipd.it/sede-contatti) | `northern-lagoon/421` and `northern-lagoon/c540`: tracing Altinum's walls, streets, canals, forum, theatres and harbour gate. The 421 pilot names this access as its critical dependency. | Not stated | Not stated | Open | [Altinum](early-421-540.md#altinum) · [Altinum geometry](early-work/north.md#altinum) · [421 pilot](early-work/421-pilot.md) |
+| 11 | Ask the Istituto Veneto and Cierre, and through them Dorigo's heirs, for a licence to use the *Venezia romanica* (2003) plates and for the plates' scale. Otherwise borrow the out-of-print atlas and redraw from the deeds and dated maps it cites, after legal advice on how closely a redraw may follow the plates. [Draft 10](#10-istituto-veneto-and-cierre-dorigos-plates). | Istituto Veneto di Scienze, Lettere ed Arti. [Contatti](https://www.istitutoveneto.it/contatti/). Cierre Edizioni. [Contatti](https://edizioni.cierrenet.it/contatti/) | The seven city areas in c. 1200 and c. 1346 (14 rows): block groups and the edge of built ground, position and footprint C. | Not stated | Not stated | Open | [Plan reconstructions](early-1200-1346.md#plan-reconstructions) |
+| 12 | Buy or borrow Doglioni, Scappin, Squassina and Trovò, *Conoscenza e restauro degli intonaci e delle superfici murarie esterne di Venezia* (Il Prato, 2017, ISBN 9788863364033). | Il Prato, publisher. [Book page](https://ilprato.com/libro/conoscenza-e-restauro-intonaci-di-venezia/). Or a library loan. | The Appearance release check: dated, building-level plaster and brick finishes in place of the grade-C edition palettes for ordinary buildings. | Not known | €45 list price at Il Prato | Open | [The materials](period-appearance.md#the-materials) · [Open questions](period-appearance.md#open-questions) · [How each date looks](citywide-3d-delivery-plan.md#how-each-date-looks) |
+| 13 | Buy or borrow Trincanato, *Venezia minore* (Edizioni del Milione, 1948), and Gianighian and Pavanini (eds), *Dietro i palazzi: tre secoli di architettura minore a Venezia, 1492–1803* (Arsenale, 1984). Match each plate's address and date to a traced building before using its section. | A library loan through [OPAC SBN](https://opac.sbn.it/). Catalogue records: [*Venezia minore*](https://openlibrary.org/books/OL6055279M/Venezia_minore) · [*Dietro i palazzi*](https://openlibrary.org/books/OL43748883M) | Façade types and the inferred storeys and roof forms (grade C) of ordinary buildings from 1500 to 1913, and the C-grade carry-back to c. 1346. | Not known | Not known | Open | [Ordinary housing comparisons](city-evidence.md#ordinary-housing-comparisons) · [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling) · [Ordinary housing and fabric](early-1200-1346.md#ordinary-housing-and-fabric) |
+| 14 | Buy, borrow or request the other titles and datasets in each research note's gaps list. These include paywalled articles, excavation monographs, the Padua 1611 terrain model, the CNR-ISMAR palaeochannel layers and the Dendrodata raw series. [Draft 16](#16-any-other-holder) serves as a template. | The holder named in each list | The rows each list names | Not recorded | Not recorded | Open | [421 and c. 540](early-421-540.md#gaps-and-sources-to-acquire) · [c. 700 and c. 840](early-700-840.md#gaps-and-sources-to-acquire) · [c. 1200 and c. 1346](early-1200-1346.md#gaps-and-sources-to-acquire) · [Lagoon](early-lagoon.md#gaps-and-sources-to-acquire) |
+| 15 | Obtain full-resolution copies of colour frames 1284–1286 of strip 45, flight `1999venetocent`, exposed on 31 August 1999, and of any Regione frames nearer 17 September 1997. Confirm that the Region's IODL 2.0 terms cover them. The IUAV originals request needs an institutional email address. [Draft 11](#11-regione-del-veneto-aerial-frames). | Regione del Veneto, Aerofototeca. [Catalogue page](https://idt2.regione.veneto.it/portfolio/aereofototeca/) · [Archived copy](https://web.archive.org/web/20260218213502/https://idt2.regione.veneto.it/portfolio/aereofototeca/). Università Iuav di Venezia, Laboratorio CIRCE. [Original request](https://circe.iuav.it/scarica/wm/scaricaimg.php?app=faven&ci=1999venetocent_45_1285.jpg) | The seven `*/1997` rows: building-level perimeters, roofs and changes between 1997 and Today, beyond the 30 m Landsat extent and the WMS views. | Not stated | The Region's own 1978–2013 JPEG frames are free under IODL 2.0. | Open | [Regional color coverage after 1997](city-survey-evidence.md#regional-color-coverage-after-1997) · [1997](city-survey-evidence.md#1997) |
+| 16 | Ask whether outlines traced from the AIMA August 1996 and AGEA 30 May 2012 orthophotos, viewed through the national WMS, may be published, and with what credit. Nine AIMA and three AGEA study outlines in Dorsoduro wait on the answer. [Draft 12](#12-geoportale-nazionale-orthophoto-outlines). | Ministero dell'Ambiente e della Sicurezza Energetica, Geoportale Nazionale. [Contatti](https://gn.mase.gov.it/portale/contatti) · [Note legali](https://gn.mase.gov.it/portale/note-legali) | `dorsoduro/1997` and the other 1997 study outlines traced from these orthophotos | Not stated | Not stated | Open | [1997](city-survey-evidence.md#1997) · [Dorsoduro images](district-work/dorsoduro.md#context-from-additional-images) |
+| 17 | Ask for permission to show thumbnails and crops of the dated views proposed for display beside the 3D scene. These are Carpaccio's Rialto (Gallerie dell'Accademia cat. 566) and Bellini's *Procession* (cat. 567, with a high-resolution copy), Canaletto's mouth of the Grand Canal (Royal Collection RCIN 400519) and stone Rialto (Philadelphia inv. 1404), and eligible copies of Canaletto's regatta (National Gallery NG938) and Wallace Collection P511. [Draft 13](#13-gallerie-dellaccademia-images) covers the Gallerie. The other holders' terms pages are in the record. | Gallerie dell'Accademia di Venezia. [Image requests](https://www.gallerieaccademia.it/collezioni/richiesta-uso-immagini/) | Showing these images beside the 3D scene. The Appearance check itself can run against the catalogue links. | Not stated | Not stated | Open | [Open questions, item 6](period-appearance.md#open-questions) · [Sources that show colour](period-appearance.md#sources-that-show-colour) · [c. 1200 and c. 1346 gaps](early-1200-1346.md#gaps-and-sources-to-acquire) |
+| 18 | Order the pen drawing of Venice in Niccolò da Poggibonsi's account, BNCF II.IV.101, fol. 1v, and ask permission to publish it. [Draft 14](#14-national-central-library-florence-poggibonsi-drawing). | Biblioteca Nazionale Centrale di Firenze. [Reproductions](https://bncf.cultura.gov.it/biblioteca/riproduzioni/) · [Procedures and contacts](https://bncf.cultura.gov.it/amministrazione/attivita-e-procedimenti/) | The `*/c1346` waterfront comparison (weak B for about 1350) and display of the drawing | Not stated | Not stated | Open | [Depictions before 1500](early-1200-1346.md#depictions-before-1500) · [c. 1200 and c. 1346 gaps](early-1200-1346.md#gaps-and-sources-to-acquire) |
+| 19 | Agree the target midrange phone. Run the two saved rooftop orbits, Rialto (dense) and Accademia (boundary), on it with total process or GPU memory profiling. Record frame times, bytes and memory, check the 30 fps target, and set cold-load and date-switch budgets for that device and network. Also try sharing and both languages on the phone. | The project owner, with the device in hand. No outside contact. | The Device acceptance gate and the plan's usability and performance check. The 23 November 2026 emulation exceeded 30 fps in every scene. It does not replace this run. | Not recorded | A phone, if none is available | Open | [Release gates](city-release-handoff.md#release-gates-still-open) · [Inspect a release, step 5](city-release-handoff.md#inspect-a-release) · [Release checks](citywide-3d-delivery-plan.md#citywide-release-checks) |
+| 20 | Choose the public host and address, publish the verified collection and repeat the rollback drill there. The host serves both language entries and keeps earlier version directories while their open tabs and shared links need them. Publish only material that rows 1–18 allow. | The project owner. No host is recorded. | The public release, and dossier links that reviewers can open | Depends on the host | Depends on the host | Open | [Publish and restore](city-release-handoff.md#publish-and-restore) · [Verify and publish](../README.md#verify-and-publish) · [Release checks](citywide-3d-delivery-plan.md#citywide-release-checks) |
+| 21 | Optional. If the owner wants specialist opinions, commission an independent Venetian architectural or urban historian, an archaeologist of the early lagoon and a native Italian historical proofreader. Record each finding with its feature ID, edition, attribute, decision and citation beside the agent reviews. [Draft 15](#15-specialist-review). | Ateneo Veneto, journal editorial office. [Contatti](https://ateneoveneto.org/it/contatti/). Fondazione Giorgio Cini, [Istituto di Storia dell'Arte](https://www.cini.it/istituti-e-centri/istituto-di-storia-dellarte). No archaeology contact is recorded. | Nothing waits for them. Their decisions can be added to any of the 86 rows, and a native proof to the Italian reader text. | Not known | The plan allows 30–40 specialist-days, plus 10–15 days of archaeology review and 8–12 historian-days for the early editions. | Open | [Archival material and independent review](city-release-handoff.md#archival-material-and-independent-review) · [Staffing](citywide-3d-delivery-plan.md#staffing-cost-and-release-decisions) · [Italian editorial check](italian-editorial-check.md) |
+
+## Drafts
+
+Send each draft from the project's address. Replace `[Name]`, `[Email]` and `[Project URL]`, choose between the bracketed options, and attach the holder's form where the draft names one. Submit through the contact page or form given in the table. The Italian text has had no native-speaker review. After sending, mark the row **sent** and file the reply in the linked record.
+
+Close each English draft with *Kind regards, [Name], Venice Over Time, [Project URL], [Email]*, and each Italian draft with *Cordiali saluti, [Name], Venice Over Time, [Project URL], [Email]*.
+
+### 1. ASVe, Austrian cadastre sheets
+
+Row 1. Attach the completed fee-exempt or concession form and the [sheet register](austrian-cadastre-sheets.csv).
+
+> **Subject:** Austrian cadastre, Venice city sheets and corrections: terms of use for a digital historical atlas
+>
+> We are preparing Venice Over Time, a bilingual digital atlas of Venice from 421 to the present, published as [non-commercial, open-access / commercial] work at [Project URL]. For the 1846 edition we compare the Napoleonic parcels with the Austrian city sheets of 1838–1846 and their corrections, including the 1841 Giudecca corrections. The attached register lists the 81 catalogue records we consulted, in all eight city groups, and their 80 IIIF manifests.
+>
+> The atlas currently links to your IIIF images and reproduces none of them. It publishes coordinates of control points and vertices read on some sheets, with the measured offsets. Its building outlines come from the licensed EPFL dataset of the 1808 cadastre.
+>
+> Please tell us your conditions for each of these uses separately: (1) publishing crops or reduced images of the sheets; (2) publishing control-point coordinates read on the sheets; (3) publishing vector outlines derived from the sheets or clipped to them. Please also tell us the credit line, any fee, the time needed to issue the clearance, which of your two forms applies, and the survey and correction dates known for individual sheets. This is a request for information and a quote.
+
+> **Oggetto:** Catasto austriaco, mappe della città di Venezia e rettifiche. Condizioni d'uso per un atlante storico digitale
+>
+> Stiamo preparando Venice Over Time, un atlante digitale bilingue di Venezia dal 421 a oggi, pubblicato come opera [non commerciale ad accesso aperto / commerciale] all'indirizzo [Project URL]. Per l'edizione del 1846 confrontiamo le particelle napoleoniche con le mappe austriache della città (1838–1846) e con le rettifiche, comprese quelle del 1841 per la Giudecca. Il registro allegato elenca le 81 schede consultate, in tutti gli otto gruppi della città, e i relativi 80 manifesti IIIF.
+>
+> Al momento l'atlante rimanda alle vostre immagini IIIF senza riprodurne alcuna. Pubblica le coordinate di punti di controllo e di vertici lette su alcuni fogli, con gli scarti misurati. Le sagome degli edifici provengono dal dataset EPFL del catasto del 1808, distribuito con licenza.
+>
+> Vi chiediamo le condizioni applicabili, separatamente, a: (1) la pubblicazione di ritagli o immagini ridotte dei fogli; (2) la pubblicazione di coordinate di punti di controllo lette sui fogli; (3) la pubblicazione di geometrie vettoriali ricavate dai fogli o ritagliate sul loro perimetro. Vi chiediamo inoltre la dicitura di credito, l'eventuale canone, i tempi per il rilascio del nulla osta, quale dei due moduli utilizzare e le date di rilevamento e di rettifica note per i singoli fogli. La richiesta riguarda informazioni e preventivo.
+
+### 2. ASVe, Sabbadino's lagoon maps and the San Daniele maps
+
+Rows 2 and 3. Attach the form the archive asks for.
+
+> **Subject:** Sabbadino's lagoon maps and two medieval maps of San Daniele: reproductions and terms of use
+>
+> For the same atlas ([Project URL]) we are drawing the lagoon of 1500 from Cristoforo Sabbadino's surveys. We would like digital reproductions, at a resolution suitable for georeferencing, of S.E.A., disegni, Laguna n. 9 (1546), n. 13 (1556 survey, 1695 copy) and n. 14 (1557). We would publish vector lines for channels and marsh edges traced from them, and possibly reduced images.
+>
+> Wladimiro Dorigo cites maps of 1289 and 1325 that show the *agger* of San Daniele, and a decree of 1291 on glassmaking. Could you help us identify their current references and order copies?
+>
+> Please send the conditions for these uses, the credit line, the costs and the expected times.
+
+> **Oggetto:** Mappe della laguna di Sabbadino e due mappe medievali di San Daniele. Riproduzioni e condizioni d'uso
+>
+> Per lo stesso atlante ([Project URL]) stiamo disegnando la laguna del 1500 a partire dai rilievi di Cristoforo Sabbadino. Vorremmo riproduzioni digitali, a una risoluzione adatta alla georeferenziazione, di S.E.A., disegni, Laguna n. 9 (1546), n. 13 (rilievo del 1556, copia del 1695) e n. 14 (1557). Pubblicheremmo linee vettoriali di canali e margini di barena ricavate da queste mappe ed eventualmente immagini ridotte.
+>
+> Wladimiro Dorigo cita mappe del 1289 e del 1325 che mostrano l'*agger* di San Daniele e un decreto del 1291 sull'arte vetraria. Potete aiutarci a individuarne le segnature attuali e a ordinarne le copie?
+>
+> Vi chiediamo le condizioni per questi usi, la dicitura di credito, i costi e i tempi previsti.
+
+### 3. Marciana, Fra Paolino's plan and Sabbadino's Brondolo map
+
+Rows 2 and 4. Paste into the library's request form.
+
+> **Subject:** Lat. Z. 399 (=1610), fol. 7r, and mss. it. IV, 485 (=5350): high-resolution reproductions and permission to publish
+>
+> For Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), we would like a high-resolution master of Fra Paolino's plan of Venice, Lat. Z. 399 (=1610), fol. 7r, and of Sabbadino's 1557 map of Brondolo, mss. it. IV, 485 (=5350). We use the plan to date churches, islands and canals in the c. 1346 edition and would like to show crops of it beside the scene. The atlas is a [non-commercial, open-access / commercial] publication.
+>
+> Please send a quote and the conditions for publishing crops online. We would also be grateful for guidance on obtaining the 2020 codicological study of the codex by Marcon.
+
+> **Oggetto:** Lat. Z. 399 (=1610), c. 7r, e mss. it. IV, 485 (=5350). Riproduzioni ad alta risoluzione e autorizzazione alla pubblicazione
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), vorremmo una riproduzione ad alta risoluzione della pianta di Venezia di fra Paolino, Lat. Z. 399 (=1610), c. 7r, e della mappa di Brondolo di Sabbadino del 1557, mss. it. IV, 485 (=5350). La pianta serve a datare chiese, isole e canali nell'edizione del 1346 circa, e vorremmo mostrarne alcuni dettagli accanto alla scena. L'atlante è una pubblicazione [non commerciale ad accesso aperto / commerciale].
+>
+> Vi chiediamo un preventivo e le condizioni per pubblicare i dettagli online. Vi saremmo grati anche di indicazioni su come consultare lo studio codicologico del codice pubblicato da Marcon nel 2020.
+
+### 4. Vatican Library, Vat. lat. 1960
+
+Row 5. Send to the Reproductions and Rights Office.
+
+> **Subject:** Vat. lat. 1960: a possible plan of Venice, and terms for publication
+>
+> For Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), we compared Paolino Veneto's maps in Vat. lat. 1960 with the plan of Venice in Marciana Lat. Z. 399, fol. 7r. In the DigiVatLib images of fols. 264v–270v we found no plan of Venice, and fol. 270v depicts Rome. Does any other folio of the codex contain a plan of Venice?
+>
+> If we later wish to show a small image from Vat. lat. 1960 or Vat. lat. 5273 in the atlas, which is a [non-commercial, open-access / commercial] publication, what are the conditions and costs?
+
+> **Oggetto:** Vat. lat. 1960. Un'eventuale pianta di Venezia e condizioni di pubblicazione
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), abbiamo confrontato le carte di Paolino Veneto nel Vat. lat. 1960 con la pianta di Venezia del Marciano Lat. Z. 399, c. 7r. Nelle immagini DigiVatLib dei ff. 264v–270v non abbiamo trovato una pianta di Venezia, e il f. 270v raffigura Roma. Il codice contiene una pianta di Venezia in un altro foglio?
+>
+> Se in seguito volessimo mostrare nell'atlante, pubblicazione [non commerciale ad accesso aperto / commerciale], una piccola immagine del Vat. lat. 1960 o del Vat. lat. 5273, quali sarebbero le condizioni e i costi?
+
+### 5. Soprintendenza, excavation reports
+
+Rows 6 and 7. Attach the archive access form, with a phone number and an ordinary (non-PEC) email address, as the archive asks.
+
+> **Subject:** Request to consult excavation reports for a digital historical atlas
+>
+> For Venice Over Time, a bilingual digital atlas of Venice from 421 to the present ([Project URL]), we would like to consult and copy the trench plans, sections and levels in the reports for these sites: Ca' Foscari, Teatro Malibran, ex-Cinema San Marco (1999–2000), San Lorenzo di Castello, Santa Chiara, Manifattura Tabacchi, Bacchini delle Palme, San Samuele, Sant'Alvise, Piazzetta, San Polo 1777, Olivolo (San Pietro di Castello) and San Francesco del Deserto. If they can be consulted, we would also like to see the finds and records of the 1961–62 Polish excavations at Torcello.
+>
+> The atlas shows the dated works of the 7th to 9th centuries at approximate positions. With the plans we would place them more precisely and publish simplified outlines, crediting each report. Please let us know whether that use needs permission and what conditions apply.
+
+> **Oggetto:** Richiesta di consultazione di relazioni di scavo per un atlante storico digitale
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia dal 421 a oggi ([Project URL]), chiediamo di consultare e copiare le piante, le sezioni e le quote di scavo contenute nelle relazioni relative a: Ca' Foscari, Teatro Malibran, ex cinema San Marco (1999–2000), San Lorenzo di Castello, Santa Chiara, Manifattura Tabacchi, Bacchini delle Palme, San Samuele, Sant'Alvise, Piazzetta, San Polo 1777, Olivolo (San Pietro di Castello) e San Francesco del Deserto. Se consultabili, vorremmo vedere anche i reperti e la documentazione degli scavi polacchi del 1961–62 a Torcello.
+>
+> L'atlante mostra le opere datate fra VII e IX secolo in posizioni approssimative. Con le piante potremmo collocarle con maggiore precisione e pubblicarne sagome semplificate, citando ogni relazione. Vi chiediamo se questo uso richiede un'autorizzazione e a quali condizioni.
+
+### 6. Ca' Foscari, trench plans and surveys
+
+Rows 6 and 7.
+
+> **Subject:** Georeferenced trench plans for a digital historical atlas of the lagoon
+>
+> For Venice Over Time, a bilingual digital atlas of Venice and its lagoon from 421 to the present ([Project URL]), we cite the university's excavations at Torcello, San Lorenzo di Ammiana, Lio Piccolo and Altinum, including the 2025–2026 church and forum trenches and the 2020 survey of the harbour gate. The atlas now shows these sites as generalized markers. We would also welcome any plans the university holds for the Ca' Foscari site excavation.
+>
+> Could you share the trench plans and levels in their original reference system, in any format (CAD, GIS or a plan with surveyed points), and tell us whether we may publish simplified outlines traced from them, with credit? We will follow any embargo on unpublished work.
+
+> **Oggetto:** Piante di scavo georeferenziate per un atlante storico digitale della laguna
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia e della sua laguna dal 421 a oggi ([Project URL]), citiamo gli scavi dell'Università a Torcello, San Lorenzo di Ammiana, Lio Piccolo e Altino, compresi i saggi del 2025–2026 nell'area della chiesa e del foro e il rilievo del 2020 della porta-approdo. Al momento l'atlante rappresenta questi siti con simboli generalizzati. Saremmo grati anche di eventuali piante dello scavo di Ca' Foscari conservate dall'Università.
+>
+> Potreste condividere le piante e le quote di scavo nel loro sistema di riferimento originale, in qualsiasi formato (CAD, GIS o pianta con punti rilevati), e dirci se possiamo pubblicarne sagome semplificate, con la citazione della fonte? Rispetteremo ogni vincolo sui dati inediti.
+
+### 7. National archaeology geoportal, coordinate extracts
+
+Row 8.
+
+> **Subject:** Reuse of coordinates for projects 295 and 189
+>
+> Venice Over Time, a bilingual digital atlas of the Venetian lagoon ([Project URL]), places archaeological sites at Campo Rialto (Altinum, project 295) and Sparesera (Lio Piccolo, project 189). We would like to use the coordinates shown on the Geoportale Nazionale per l'Archeologia instead of positions estimated from the excavation descriptions. May we republish those coordinates, and what credit should we give?
+
+> **Oggetto:** Riuso delle coordinate dei progetti 295 e 189
+>
+> Venice Over Time, un atlante digitale bilingue della laguna di Venezia ([Project URL]), colloca siti archeologici a Campo Rialto (Altino, progetto 295) e a Sparesera (Lio Piccolo, progetto 189). Vorremmo usare le coordinate pubblicate sul Geoportale Nazionale per l'Archeologia al posto delle posizioni stimate dalle descrizioni di scavo. Possiamo ripubblicare queste coordinate, e con quale dicitura di credito?
+
+### 8. Procuratoria di San Marco
+
+Row 9.
+
+> **Subject:** San Marco cores, dome sections and the Sant'Alipio mosaic: a request for a digital historical atlas
+>
+> For Venice Over Time, a bilingual digital atlas of Venice from 421 to the present ([Project URL]), we would like to consult the drawings of the 73 cores described by Ammerman and colleagues (2017, Table S1) and Forlati's excavation records. They would date the ground and the filled canal beneath the basilica in our c. 700 and c. 840 editions.
+>
+> For c. 1200 and c. 1346, we would also like a dated, measured section of the inner and outer domes, and the conditions for showing the Procuratoria's photograph of the Sant'Alipio mosaic. Please tell us whether this is possible and on what terms.
+
+> **Oggetto:** Carotaggi di San Marco, sezioni delle cupole e mosaico di Sant'Alipio. Richiesta per un atlante storico digitale
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia dal 421 a oggi ([Project URL]), vorremmo consultare i disegni dei 73 carotaggi descritti da Ammerman e colleghi (2017, Table S1) e la documentazione degli scavi di Forlati. Servirebbero a datare il terreno e il canale interrato sotto la basilica nelle edizioni del 700 e dell'840 circa.
+>
+> Per il 1200 e il 1346 circa vorremmo anche una sezione datata e misurata delle cupole interne ed esterne, e le condizioni per mostrare la fotografia del mosaico di Sant'Alipio pubblicata dalla Procuratoria. Vi chiediamo se sia possibile e a quali condizioni.
+
+### 9. University of Padua, Altinum aerial and geophysics
+
+Row 10.
+
+> **Subject:** Altinum aerial plan and geophysics for a digital historical atlas
+>
+> For Venice Over Time, a bilingual digital atlas of the Venetian lagoon ([Project URL]), we show Altinum in 421 and c. 540 from published figures and descriptions, including Ninfo et al. (2009) and Mozzi et al. (2016). To trace the walls, streets, canals, forum, theatres and harbour gate more precisely, we would like the July 2007 aerial plan and the geophysical grids in their original reference system, with their control points. May we publish simplified outlines traced from them, with credit, and on what conditions?
+>
+> We would also be grateful for a contact for the 1611 lagoon terrain reconstruction by Tommasini and colleagues.
+
+> **Oggetto:** Pianta aerea e geofisica di Altino per un atlante storico digitale
+>
+> Per Venice Over Time, un atlante digitale bilingue della laguna di Venezia ([Project URL]), rappresentiamo Altino nel 421 e nel 540 circa sulla base di figure e descrizioni pubblicate, fra cui Ninfo et al. (2009) e Mozzi et al. (2016). Per tracciare con maggiore precisione mura, strade, canali, foro, teatri e porta-approdo, vorremmo la pianta da foto aerea del luglio 2007 e le griglie geofisiche nel loro sistema di riferimento originale, con i relativi punti di controllo. Possiamo pubblicarne sagome semplificate, con la citazione della fonte, e a quali condizioni?
+>
+> Vi saremmo grati anche di un contatto per la ricostruzione del terreno lagunare del 1611 di Tommasini e colleghi.
+
+### 10. Istituto Veneto and Cierre, Dorigo's plates
+
+Row 11. Send to both.
+
+> **Subject:** Wladimiro Dorigo, *Venezia romanica* (2003): licensing the plates
+>
+> For Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), the c. 1200 and c. 1346 editions draw on Dorigo's reconstruction of the medieval city. We would like to know whether the plates of *Venezia romanica* can be licensed for a [non-commercial, open-access / commercial] digital atlas, as images or as outlines traced from them, and who holds the rights, including the author's heirs. Could you also tell us the scale of the plates? If a licence is not possible, we will cite the dates and facts and redraw from the documents the plates cite.
+
+> **Oggetto:** Wladimiro Dorigo, *Venezia romanica* (2003). Licenza d'uso delle tavole
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), le edizioni del 1200 e del 1346 circa si basano sulla ricostruzione della città medievale di Dorigo. Vorremmo sapere se le tavole di *Venezia romanica* possono essere concesse in licenza per un atlante digitale [non commerciale ad accesso aperto / commerciale], come immagini o come sagome ricavate dalle tavole, e chi ne detiene i diritti, compresi gli eredi dell'autore. Potete indicarci anche la scala delle tavole? Se la licenza non fosse possibile, citeremo date e fatti e ridisegneremo a partire dai documenti citati nelle tavole.
+
+### 11. Regione del Veneto, aerial frames
+
+Row 15.
+
+> **Subject:** Full-resolution aerial frames of Venice, 1997–1999
+>
+> For Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), the 17 September 1997 edition needs aerial frames close to that date. We would like full-resolution copies of frames 1284, 1285 and 1286 of strip 45, flight 1999venetocent, exposed on 31 August 1999, and of any Aerofototeca frames of central Venice nearer 17 September 1997. Do the Region's IODL 2.0 terms cover these frames, which CGR–Parma flew for the Region? Please also tell us how to obtain the files and any costs.
+
+> **Oggetto:** Fotogrammi aerei di Venezia ad alta risoluzione, 1997–1999
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), l'edizione del 17 settembre 1997 richiede fotogrammi aerei vicini a quella data. Vorremmo copie ad alta risoluzione dei fotogrammi 1284, 1285 e 1286 della strisciata 45 del volo 1999venetocent, ripresi il 31 agosto 1999, e di eventuali fotogrammi dell'Aerofototeca del centro storico più vicini al 17 settembre 1997. I termini IODL 2.0 della Regione si applicano a questi fotogrammi, eseguiti da CGR–Parma per la Regione? Vi chiediamo anche come ottenere i file e gli eventuali costi.
+
+### 12. Geoportale Nazionale, orthophoto outlines
+
+Row 16.
+
+> **Subject:** Publishing outlines traced from the AIMA 1996 and AGEA 2012 orthophotos
+>
+> Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), compares buildings in 1997 with the AIMA orthophotos of August 1996 and the AGEA orthophotos of 30 May 2012, viewed through the national WMS. May we publish simplified building and quay outlines traced from these views, with credit? If so, what credit line should we use?
+
+> **Oggetto:** Pubblicazione di sagome ricavate dalle ortofoto AIMA 1996 e AGEA 2012
+>
+> Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), confronta gli edifici del 1997 con le ortofoto AIMA dell'agosto 1996 e AGEA del 30 maggio 2012, consultate tramite il servizio WMS nazionale. Possiamo pubblicare sagome semplificate di edifici e rive ricavate da queste immagini, citando la fonte? In caso affermativo, quale dicitura di credito dobbiamo usare?
+
+### 13. Gallerie dell'Accademia, images
+
+Row 17. Use the Gallerie's image request procedure.
+
+> **Subject:** Image use in a digital historical atlas: cat. 566 and 567
+>
+> Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), compares its 1500 scene with Carpaccio's *Miracle of the Relic of the Cross at the Rialto Bridge* (cat. 566) and Gentile Bellini's *Procession in Piazza San Marco* (cat. 567). We would like to show a thumbnail and up to [number] crops of each beside the 3D scene, in a [non-commercial, open-access / commercial] publication, and to obtain a high-resolution file of cat. 567. Please send the conditions, credit line and costs.
+
+> **Oggetto:** Uso di immagini in un atlante storico digitale: cat. 566 e 567
+>
+> Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), confronta la scena del 1500 con il *Miracolo della reliquia della Croce al ponte di Rialto* di Carpaccio (cat. 566) e la *Processione in piazza San Marco* di Gentile Bellini (cat. 567). Vorremmo mostrare accanto alla scena 3D una miniatura e fino a [number] dettagli di ciascuna opera, in una pubblicazione [non commerciale ad accesso aperto / commerciale], e ottenere un file ad alta risoluzione del cat. 567. Vi chiediamo le condizioni, la dicitura di credito e i costi.
+
+### 14. National Central Library, Florence, Poggibonsi drawing
+
+Row 18.
+
+> **Subject:** II.IV.101, fol. 1v: reproduction and permission to publish
+>
+> For Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), we would like a reproduction of the pen drawing of Venice in Niccolò da Poggibonsi's account, II.IV.101, fol. 1v, and permission to show it beside our c. 1346 scene in a [non-commercial, open-access / commercial] publication. Please send the conditions, credit line and costs.
+
+> **Oggetto:** II.IV.101, c. 1v. Riproduzione e autorizzazione alla pubblicazione
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), vorremmo una riproduzione del disegno a penna di Venezia nel resoconto di Niccolò da Poggibonsi, II.IV.101, c. 1v, e l'autorizzazione a mostrarlo accanto alla scena del 1346 circa, in una pubblicazione [non commerciale ad accesso aperto / commerciale]. Vi chiediamo le condizioni, la dicitura di credito e i costi.
+
+### 15. Specialist review
+
+Row 21. Optional. Send to Ateneo Veneto, or adapt for the Cini institute.
+
+> **Subject:** Independent review of a digital historical atlas of Venice
+>
+> Venice Over Time ([Project URL]) is a bilingual atlas that reconstructs Venice in 3D at fourteen dates, from 421 to the present. Each feature carries its sources and an evidence grade for each attribute. We are looking for independent reviewers who took no part in its production: a Venetian architectural or urban historian, an archaeologist of the early lagoon, and a native Italian proofreader for the historical text.
+>
+> A first assignment would cover the Rialto and Accademia records, their source comparisons and the relevant samples. The reviewer would return, for each finding, the feature ID, edition, attribute, decision and citation. Could you suggest suitable people, or forward this request? [Terms and fee.]
+
+> **Oggetto:** Revisione indipendente di un atlante storico digitale di Venezia
+>
+> Venice Over Time ([Project URL]) è un atlante bilingue che ricostruisce Venezia in 3D in quattordici date, dal 421 a oggi. Ogni elemento riporta le fonti e un grado di attendibilità per ciascun attributo. Cerchiamo revisori indipendenti, estranei alla produzione: uno storico dell'architettura o della città di Venezia, un archeologo della laguna altomedievale e un revisore madrelingua italiano per i testi storici.
+>
+> Un primo incarico riguarderebbe le schede di Rialto e dell'Accademia, i confronti con le fonti e i relativi campioni. Il revisore indicherebbe, per ogni osservazione, l'identificativo dell'elemento, l'edizione, l'attributo, la decisione e la citazione. Potreste suggerirci persone adatte o inoltrare questa richiesta? [Condizioni e compenso.]
+
+### 16. Any other holder
+
+Row 14. Fill in the brackets from the gaps list.
+
+> **Subject:** [Item]: access and terms of use for a digital historical atlas
+>
+> For Venice Over Time, a bilingual digital atlas of Venice ([Project URL]), we would like to consult [item, with its reference]. We would use it to [purpose, with the edition] and would publish [what: citation only / simplified outlines / reduced images], with credit. Please tell us whether this is possible, on what conditions, at what cost and how long it would take.
+
+> **Oggetto:** [Item]. Accesso e condizioni d'uso per un atlante storico digitale
+>
+> Per Venice Over Time, un atlante digitale bilingue di Venezia ([Project URL]), vorremmo consultare [item, with its reference]. Lo useremmo per [purpose, with the edition] e pubblicheremmo [what: solo la citazione / sagome semplificate / immagini ridotte], citando la fonte. Vi chiediamo se sia possibile, a quali condizioni, con quali costi e in quali tempi.
