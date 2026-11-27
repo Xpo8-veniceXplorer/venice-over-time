@@ -6,6 +6,9 @@ const protocol = 'early-texture'
 /** @type {import('maplibre-gl').SpriteSpecification} */
 export const earlyTextureSprite = [{ id: 'lagoon', url: protocol + '://lagoon' }]
 export const texture = name => 'lagoon:' + name
+// Browsers without OffscreenCanvas or createImageBitmap keep the plain fills.
+export const texturesSupported = () =>
+  typeof globalThis.OffscreenCanvas === 'function' && typeof globalThis.createImageBitmap === 'function'
 
 /** @param {number} seed */
 function random(seed) {
@@ -314,15 +317,6 @@ const textures = {
         })
       }
       context.globalAlpha = 1
-      // A few smooth tidal creeks (ghebi) with silty banks.
-      const creeks = Array.from({ length: near ? 3 : 0 }, () => ({
-        path: meander(next, next() * size, next() * size, next() * Math.PI * 2, 120 + next() * 160, 3, 0.14), width: 2.2,
-      }))
-      taperedStrokes(context, size, ratio, creeks, [
-        { colour: '#c4b88c', alpha: 0.3, scale: 1, add: 2.2 },
-        { colour: '#3a5c5a', alpha: 0.75, scale: 1 },
-        { colour: '#b0ceca', alpha: 0.35, scale: 0.4, offset: [-0.3, -0.3] },
-      ], 0.7)
     },
   },
   land: {
@@ -450,36 +444,12 @@ const textures = {
       })
       paintGrain(context, size, ratio, 0.05, 54)
       if (!near) return
-      context.lineCap = 'round'
-      context.lineJoin = 'round'
-      // Worn tracks across open ground.
-      for (let i = 0; i < 5; i++) {
-        const path = meander(next, next() * size, next() * size, next() * Math.PI * 2, 160 + next() * 200, 4, 0.05)
-        context.lineWidth = 3
-        context.strokeStyle = 'rgba(236, 226, 202, 0.28)'
-        strokePath(context, size, path)
-        context.lineWidth = 1
-        context.strokeStyle = 'rgba(112, 96, 72, 0.12)'
-        strokePath(context, size, path, [0.8, 1.2])
-      }
-      // Scattered kitchen gardens and orchards, each with a few trees beside it.
+      // Scattered clumps of trees; no tracks or plots that could read as mapped features.
       for (let i = 0; i < 9; i++) {
         const x = next() * size
         const y = next() * size
         const w = 12 + next() * 26
         const h = 9 + next() * 18
-        const angle = (next() - 0.5) * 0.7
-        const tone = ['rgba(108, 124, 70, 0.42)', 'rgba(132, 128, 76, 0.36)', 'rgba(124, 104, 70, 0.3)'][Math.floor(next() * 3)]
-        wrapped(size, x, y, Math.hypot(w, h), (cx, cy) => {
-          context.save()
-          context.translate(cx, cy)
-          context.rotate(angle)
-          context.fillStyle = tone
-          context.fillRect(-w / 2, -h / 2, w, h)
-          context.fillStyle = 'rgba(64, 56, 38, 0.14)'
-          for (let r = -h / 2 + 1.5; r < h / 2; r += 3) context.fillRect(-w / 2, r, w, 0.8)
-          context.restore()
-        })
         for (let t = 0; t < 3 + next() * 5; t++) {
           const tx = x + (next() - 0.5) * (w + 22)
           const ty = y + (next() - 0.5) * (h + 22)
@@ -534,7 +504,9 @@ function atlas(ratio) {
 }
 
 maplibregl.addProtocol(protocol, async ({ url }) => {
-  const ratio = url.includes('@2x') ? 2 : 1
+  // One pixel ratio for every screen keeps each tile's pattern atlas small; the
+  // textures are soft enough to scale up on dense screens.
+  const ratio = 1
   if (!atlases.has(ratio)) atlases.set(ratio, atlas(ratio))
   const { index, sheet } = atlases.get(ratio)
   // An ImageBitmap skips encoding and decoding a PNG.
