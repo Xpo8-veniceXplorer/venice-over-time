@@ -6,7 +6,7 @@ import { attachBenvenutiFrontage } from './benvenuti-frontage.js'
 import { appearanceFor } from './period-materials.js'
 import { attachFregnanCourtyard, attachOrdinaryFacades } from './ordinary-facades.js'
 import { attachGradenigoFrontage } from './gradenigo-1997-frontage.js'
-import { attachRoofFittings, rialtoRoofFittings } from './roof-fittings.js'
+import { attachCityRoofFittings } from './roof-fittings.js'
 import { attachCamerlenghiFrontage } from './camerlenghi-frontage.js'
 import { attachBarbarigoFrontage } from './barbarigo-frontage.js'
 import { attachBragoraFrontage } from './bragora-1913-frontage.js'
@@ -40,10 +40,10 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   return renderLandmarks(landmarks,
     grade ? id => id === gate?.id ? 'B' : evidenceGrade(eraId, id, grade) : undefined, eraId,
     grade ? undefined : (map, scene, origin, scale) => {
-      const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy)
+      const fittings = attachCityRoofFittings(map, scene, eraId, origin, scale)
+      const removeRoofs = attachRoofscape(map, scene, eraId, origin, scale, undefined, onBusy, fittings.setRoofs)
       const removeFacades = attachOrdinaryFacades(map, scene, eraId, origin, scale, appearanceFor)
       const removeFregnan = eraId === 'today' ? attachFregnanCourtyard(map, scene, origin, scale) : undefined
-      const removeFittings = attachRoofFittings(map, scene, eraId, origin, scale, rialtoRoofFittings)
       const removeCamerlenghi = eraId === '1913' ? attachCamerlenghiFrontage(map, scene, origin, scale) : undefined
       const removeBarbarigo = attachBarbarigoFrontage(map, scene, eraId, origin, scale)
       const removeBenvenuti = attachBenvenutiFrontage(map, scene, eraId, origin, scale)
@@ -71,7 +71,7 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
         removeBenvenuti?.()
         removeBarbarigo?.()
         removeCamerlenghi?.()
-        removeFittings()
+        fittings.remove()
         removeFregnan?.()
         removeFacades()
         removeRoofs()
