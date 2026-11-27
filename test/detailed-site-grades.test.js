@@ -98,10 +98,17 @@ function sitesOf(era, properties) {
 function gradeRows() {
   const rows = []
   const add = (sites, era, id, attribute, grade) => rows.push({ sites, era, id, attribute, grade, key: `${era}/${id}/${attribute}` })
+  const addFields = (sites, era, id) => {
+    const appearance = appearanceFor(era, id)
+    for (const field of appearanceFieldsFor(era, id)) {
+      add(sites, era, id, field === 'roof' ? 'roof.material' : 'appearance.' + field, appearance[field].grade)
+    }
+  }
   for (const era of evidenceEditionIds) {
     for (const id of detailedSiteIds) {
       const { attributes } = featureEvidence(era, id)
       for (const attribute of evidenceAttributes) add([id], era, id, attribute, attributes[attribute].grade)
+      addFields([id], era, id)
     }
   }
   for (const era of earlyEditionIds) {
@@ -110,10 +117,7 @@ function gradeRows() {
       if (!sites.length) continue
       const { id } = properties
       for (const attribute of evidenceAttributes) add(sites, era, id, attribute, properties.grades[attribute])
-      const appearance = appearanceFor(era, id)
-      for (const field of appearanceFieldsFor(era, id)) {
-        add(sites, era, id, field === 'roof' ? 'roof.material' : 'appearance.' + field, appearance[field].grade)
-      }
+      addFields(sites, era, id)
       for (const [key, grade] of Object.entries(properties)) {
         const field = key.match(/^(.+)_grade$/)?.[1]
         if (field && !evidenceAttributes.includes(field)) add(sites, era, id, 'appearance.' + field, grade)
