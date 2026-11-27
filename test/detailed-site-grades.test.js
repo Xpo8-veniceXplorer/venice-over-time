@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { detailedSiteIds, evidenceAttributes, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyEditionIds, earlyEditions } from '../src/early-editions.js'
+import { earlyPiazzaId } from '../src/early-piazza.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
@@ -75,6 +76,19 @@ const pending = [
   },
 ]
 
+// Grade N marks an attribute the feature does not have. A label draws no form, the Piazza
+// paving patch is a material sample whose edges claim no extent, and open ground, water,
+// paving and roofless structures have no roof.
+const roofless = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-amphitheatre',
+  'altinum-canal-alignment', 'torcello-late-roman-occupation', 'medieval-arsenale-gorne-wall'])
+function notApplicable({ id, kind, attribute }) {
+  const base = attribute.split('.')[0]
+  if (kind === 'locator') return !['position', 'date'].includes(base)
+  if (base === 'roof') return ['land', 'water', 'marsh', 'surface'].includes(kind) || roofless.has(id)
+  if (base === 'height') return ['land', 'surface'].includes(kind)
+  return base === 'footprint' && id === earlyPiazzaId
+}
+
 const allowsD = ({ era, attribute }) => before900.has(era) && ['height', 'roof'].includes(attribute.split('.')[0])
 const violations = rows => rows.filter(row => row.grade === 'D' && !allowsD(row)).map(row => row.key)
 
@@ -97,11 +111,12 @@ function sitesOf(era, properties) {
 // Appearance fields such as wall or colour count as appearance. The roof covering counts as roof.
 function gradeRows() {
   const rows = []
-  const add = (sites, era, id, attribute, grade) => rows.push({ sites, era, id, attribute, grade, key: `${era}/${id}/${attribute}` })
-  const addFields = (sites, era, id) => {
+  const add = (sites, era, id, attribute, grade, kind = undefined) =>
+    rows.push({ sites, era, id, kind, attribute, grade, key: `${era}/${id}/${attribute}` })
+  const addFields = (sites, era, id, kind = undefined) => {
     const appearance = appearanceFor(era, id)
     for (const field of appearanceFieldsFor(era, id)) {
-      add(sites, era, id, field === 'roof' ? 'roof.material' : 'appearance.' + field, appearance[field].grade)
+      add(sites, era, id, field === 'roof' ? 'roof.material' : 'appearance.' + field, appearance[field].grade, kind)
     }
   }
   for (const era of evidenceEditionIds) {
@@ -115,19 +130,19 @@ function gradeRows() {
     for (const properties of earlyFeatures(era)) {
       const sites = sitesOf(era, properties)
       if (!sites.length) continue
-      const { id } = properties
-      for (const attribute of evidenceAttributes) add(sites, era, id, attribute, properties.grades[attribute])
-      addFields(sites, era, id)
+      const { id, kind } = properties
+      for (const attribute of evidenceAttributes) add(sites, era, id, attribute, properties.grades[attribute], kind)
+      addFields(sites, era, id, kind)
       for (const [key, grade] of Object.entries(properties)) {
         const field = key.match(/^(.+)_grade$/)?.[1]
-        if (field && !evidenceAttributes.includes(field)) add(sites, era, id, 'appearance.' + field, grade)
+        if (field && !evidenceAttributes.includes(field)) add(sites, era, id, 'appearance.' + field, grade, kind)
       }
     }
   }
   return rows
 }
 
-test('the rule allows grade D only for height and roof before 900', () => {
+test('the rule allows grade D only for height and roof before 900, and N only where an attribute does not apply', () => {
   assert.deepEqual([...before900], ['421', 'c540', 'c700', 'c840'])
   const row = (era, attribute) => ({ era, attribute, grade: 'D', key: `${era}/${attribute}` })
   assert.deepEqual(violations([
@@ -136,6 +151,10 @@ test('the rule allows grade D only for height and roof before 900', () => {
     row('c1200', 'height'), row('c1346', 'roof'), row('c1346', 'roof.material'), row('1500', 'height'),
   ]), ['c840/appearance', 'c840/appearance.colour', 'c700/footprint', 'c540/date',
     'c1200/height', 'c1346/roof', 'c1346/roof.material', '1500/height'])
+  assert.ok(notApplicable({ id: 'medieval-san-stae', kind: 'locator', attribute: 'footprint' }))
+  assert.ok(!notApplicable({ id: 'medieval-san-stae', kind: 'locator', attribute: 'date' }))
+  assert.ok(!notApplicable({ id: 'ducal-castrum', kind: 'building', attribute: 'footprint' }))
+  assert.ok(!notApplicable({ id: 'ducal-castrum', kind: 'building', attribute: 'roof' }))
   const rows = gradeRows()
   const clean = rows.find(({ key, grade }) => key === 'c1346/ducal-basilica/appearance' && grade === 'C')
   assert.ok(clean)
@@ -151,9 +170,9 @@ test('the eleven detailed sites have grades in all fourteen editions', () => {
   for (const [site, eras] of Object.entries(earlySites)) for (const era of eras) assert.ok(covered.has(`${site}/${era}`), `${site}/${era}`)
   for (const pair of ['ponte-di-rialto/c1200', 'ponte-di-rialto/c1346', 'campanile-di-san-marco/c1200', 'campanile-di-san-marco/c1346',
     'san-stae/c1346', 'ponte-delle-guglie/c1346', 'arsenale/c1200', 'arsenale/c1346']) assert.ok(covered.has(pair), pair)
-  for (const { key, attribute, grade } of rows) {
-    assert.match(grade, /^[ABCDN]$/, key)
-    if (['position', 'date'].includes(attribute)) assert.notEqual(grade, 'N', key)
+  for (const row of rows) {
+    assert.match(row.grade, /^[ABCDN]$/, row.key)
+    if (row.grade === 'N') assert.ok(notApplicable(row), `${row.key} is graded N but the attribute applies`)
   }
 })
 

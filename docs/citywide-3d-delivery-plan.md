@@ -73,7 +73,7 @@ Accuracy means every visible form can be traced to evidence of its date, and the
 | B · Depicted | A dated view, photograph or plan shows the attribute without measuring it. | Anywhere, with the source cited |
 | C · Inferred | Reasoned from building type, neighboring evidence or persistence from a later survey, with the reasoning recorded. | Anywhere, with the reasoning recorded |
 | D · Placeholder | Nothing is known beyond the presence of built land. | Distant massing, and ordinary buildings where nothing more is known. In a detailed site, only the height and roof of a feature dated before 900. Highlighted in review. |
-| N · Not applicable | The feature has no such attribute, such as a label's footprint or the roof of open ground, water or paving. | Anywhere, with the reason. Never for position or date. |
+| N · Not applicable | The feature has no such attribute, such as the footprint of a label or material sample, or the roof of open ground, water or paving. | Anywhere, with the reason. Never for position or date. |
 
 **Proposed targets.**
 
