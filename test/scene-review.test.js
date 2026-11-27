@@ -81,7 +81,8 @@ test('Appearance keeps the base water grade on the shoreline over a subdued wate
     assert.equal(water()['fill-color'], '#5d918d')
     for (const grade of evidenceAttributes.filter(attribute => attribute !== 'appearance')) {
       assert.equal(water(grade)['fill-color'], gradeColors[evidenceGrade(era.id, 'modern-water', grade)])
-      assert.equal(water(grade)['fill-outline-color'], water()['fill-outline-color'])
+      // The grade views keep the original shoreline outline; the normal render's kerbs replace it.
+      assert.equal(water(grade)['fill-outline-color'], era.id === '1997' ? undefined : '#637a6d')
     }
   }
 })

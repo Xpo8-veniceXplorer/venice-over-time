@@ -39,3 +39,19 @@ test('the shore, kerbs and ground shade appear only in the normal render', () =>
   assert.match(cityStyle('1997').sources.shore.tiles[0], /\/city\/shore-1997\//)
   assert.match(cityStyle('today').sources.shore.tiles[0], /\/city\/shore\//)
 })
+
+test('the inspection views keep the original water, land and shoreline', () => {
+  for (const era of editions) {
+    for (const options of modes.slice(1)) {
+      const style = cityStyle(era, options)
+      const layer = (/** @type {string} */ id) => /** @type {any} */ (style.layers.find(item => item.id === id))
+      assert.equal(layer('city-paper').paint['background-color'], '#c6bcab')
+      if (!options.grade) {
+        assert.equal(layer('city-water').paint['fill-color'], '#709b98', `${era} ${JSON.stringify(options)}`)
+        if (era !== '1997') assert.equal(layer('city-water').paint['fill-outline-color'], '#637a6d')
+      }
+      assert.notEqual(layer('city-quays').layout?.visibility, 'none')
+    }
+    assert.equal(/** @type {any} */ (cityStyle(era).layers.find(item => item.id === 'city-water')).paint['fill-color'], '#5d918d')
+  }
+})

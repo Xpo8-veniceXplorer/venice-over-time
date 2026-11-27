@@ -14,10 +14,13 @@ import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEv
 import { roofToneExpression, wallToneExpression } from './city-tones.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-const water = '#5d918d'
-const land = '#c4baa9'
-// Trachyte paving of the campi and calli, and the Istrian stone of small bridges.
-const paving = '#d3ccbf'
+// The normal render's palette, with the trachyte paving of the campi and calli.
+// The cadastre, grade and tracing views keep the original palette.
+const palettes = {
+  plain: { water: '#5d918d', land: '#c4baa9', paving: '#d3ccbf' },
+  inspection: { water: '#709b98', land: '#c6bcab', paving: '#c9c0af' },
+}
+// The Istrian stone of small bridges.
 const bridgeStone = '#e4ded2'
 const shore = '#637a6d'
 // Wet stone at the water line and the Istrian stone kerbs above it.
@@ -40,6 +43,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const giudecca = id === '1997' && !cadastre && !tracings
   const detailed1846 = id === '1846' && !cadastre && !tracings
   const plain = !cadastre && !grade && !tracings
+  const { water, land, paving } = palettes[plain ? 'plain' : 'inspection']
   const baseWater = giudecca ? 'giudecca-water' : 'venice'
   const appearance = appearanceFor(id)
   // The helpers accept an expression wherever they place the period fallback.
@@ -185,7 +189,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'fill',
         source: baseWater,
         'source-layer': 'water',
-        paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': water },
+        paint: giudecca ? { 'fill-color': water, 'fill-antialias': false } : { 'fill-color': water, 'fill-outline-color': plain ? water : shore },
       },
       ...(plain ? waterEdges : []),
       {
