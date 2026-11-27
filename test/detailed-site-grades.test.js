@@ -64,23 +64,13 @@ const pending = [
       ...keys(['c1200', 'c1346'], ['torcello-cathedral-orseolo', 'torcello-campanile', 'torcello-santa-fosca'], ['roof.material']),
     ],
   },
-  {
-    owner: 'L8a',
-    reason: 'The medieval Arsenale in c. 1200 and c. 1346.',
-    keys: [
-      ...keys(['c1200'], ['medieval-arsenale-yard-ground-early', 'medieval-arsenale-vecchio', 'medieval-san-daniele-lake'], ['height', 'roof']),
-      ...keys(['c1346'], ['medieval-arsenale-yard-ground-late', 'medieval-arsenale-vecchio', 'medieval-arsenale-nuovo', 'medieval-arsenale-gorne-wall'],
-        ['footprint', 'height', 'appearance']),
-      ...keys(['c1346'], ['medieval-arsenale-old-sheds', 'medieval-arsenale-new-yards'], ['footprint', 'height', 'roof', 'appearance']),
-    ],
-  },
 ]
 
 // Grade N marks an attribute the feature does not have. A label draws no form, the Piazza
 // paving patch is a material sample whose edges claim no extent, and open ground, water,
 // paving and roofless structures have no roof.
 const roofless = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-amphitheatre',
-  'altinum-canal-alignment', 'torcello-late-roman-occupation', 'medieval-arsenale-gorne-wall'])
+  'altinum-canal-alignment', 'torcello-late-roman-occupation'])
 function notApplicable({ id, kind, attribute }) {
   const base = attribute.split('.')[0]
   if (kind === 'locator') return !['position', 'date'].includes(base)
@@ -180,7 +170,7 @@ test('no detailed site carries grade D outside height and roof before 900', () =
   const found = violations(gradeRows())
   const listed = pending.flatMap(({ keys }) => keys)
   assert.equal(new Set(listed).size, listed.length)
-  for (const { owner, reason } of pending) assert.ok(['L2', 'L8a', 'unassigned'].includes(owner) && reason)
+  for (const { owner, reason } of pending) assert.ok(['L2', 'unassigned'].includes(owner) && reason)
   assert.deepEqual(found.filter(key => !listed.includes(key)), [],
     'Grade D in a detailed site is allowed only for height and roof before 900')
   assert.deepEqual(listed.filter(key => !found.includes(key)), [],

@@ -719,6 +719,62 @@
     }
   },
   "overrides": {
+    "medieval-arsenale-walls": [
+      {
+        "eraIds": ["c1200", "c1346"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Dorigo describes the small altinella brick as the main building brick until the end of the thirteenth century.", "it": "Dorigo indica l’altinella come principale laterizio edilizio fino alla fine del Duecento." } },
+        "roof": { "value": "altinella-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The crenellated top is of the same brick. Its merlon forms are inferred.", "it": "Il coronamento merlato è dello stesso laterizio. La forma dei merli è ipotetica." } },
+        "colour": { "value": "#ac7054", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
+    "medieval-arsenale-north-wall": [
+      {
+        "eraIds": ["c1346"],
+        "wall": { "value": "gothic-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Dorigo describes the 1329 wall on the Gorne and the wall along the San Daniele embankment as built of large Gothic brick from the kilns ordered in 1327.", "it": "Dorigo descrive il muro del 1329 sulle Gorne e il muro lungo l’argine di San Daniele come costruiti con i grossi mattoni gotici delle fornaci deliberate nel 1327." } },
+        "roof": { "value": "gothic-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The crenellated top is of the same brick. Its merlon forms are inferred.", "it": "Il coronamento merlato è dello stesso laterizio. La forma dei merli è ipotetica." } },
+        "colour": { "value": "#a8624c", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
+    "medieval-arsenale-gorne-wall": [
+      {
+        "eraIds": ["c1346"],
+        "wall": { "value": "gothic-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Dorigo describes the 1329 wall on the Gorne and the wall along the San Daniele embankment as built of large Gothic brick from the kilns ordered in 1327.", "it": "Dorigo descrive il muro del 1329 sulle Gorne e il muro lungo l’argine di San Daniele come costruiti con i grossi mattoni gotici delle fornaci deliberate nel 1327." } },
+        "roof": { "value": "gothic-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The crenellated top is of the same brick. Its merlon forms are inferred.", "it": "Il coronamento merlato è dello stesso laterizio. La forma dei merli è ipotetica." } },
+        "colour": { "value": "#a8624c", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
+    "medieval-arsenale-corner-towers": [
+      {
+        "eraIds": ["c1200", "c1346"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Dorigo describes the small altinella brick as the main building brick until the end of the thirteenth century.", "it": "Dorigo indica l’altinella come principale laterizio edilizio fino alla fine del Duecento." } },
+        "roof": { "value": "altinella-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The crenellated top is of the same brick. Its merlon forms are inferred.", "it": "Il coronamento merlato è dello stesso laterizio. La forma dei merli è ipotetica." } },
+        "colour": { "value": "#ac7054", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
+    "medieval-arsenale-water-gate": [
+      {
+        "eraIds": ["c1200", "c1346"],
+        "wall": { "value": "altinella-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Dorigo describes the small altinella brick as the main building brick until the end of the thirteenth century.", "it": "Dorigo indica l’altinella come principale laterizio edilizio fino alla fine del Duecento." } },
+        "roof": { "value": "altinella-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The crenellated top is of the same brick. Its merlon forms are inferred.", "it": "Il coronamento merlato è dello stesso laterizio. La forma dei merli è ipotetica." } },
+        "colour": { "value": "#ac7054", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
+    "medieval-arsenale-old-sheds": [
+      {
+        "eraIds": ["c1200", "c1346"],
+        "wall": { "value": "timber", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Dorigo describes the first slip covers as simple roofs on posts or piers, probably of timber.", "it": "Dorigo descrive le prime coperture degli scali come semplici tetti su sostegni o pilastri, probabilmente in legno." } },
+        "roof": { "value": "timber", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Plank roofs are inferred from the timber covers Dorigo describes.", "it": "I tetti di tavole sono dedotti dalle coperture lignee descritte da Dorigo." } },
+        "colour": { "value": "#8a684b", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
+    "medieval-arsenale-new-yards": [
+      {
+        "eraIds": ["c1346"],
+        "wall": { "value": "gothic-brick", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The surviving slip keeps much of its original brickwork. The brick type is inferred from Dorigo’s account of the walls of the same phase.", "it": "Lo scalo superstite conserva gran parte delle murature originarie. Il tipo di mattone è dedotto dalla descrizione di Dorigo delle mura della stessa fase." } },
+        "roof": { "value": "clay-roof-tile", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "The tiled covering is inferred. The cited sources describe the surviving slip’s timber roof structure, not its covering.", "it": "Il manto in coppi è ipotetico. Le fonti citate descrivono l’orditura lignea dello scalo superstite, non il suo manto." } },
+        "colour": { "value": "#a8624c", "grade": "C", "sourceIds": ["dorigo-buildings"], "note": { "en": "Display colour for the material. No colour source survives for the medieval Arsenale.", "it": "Tinta di rappresentazione del materiale. Per l’Arsenale medievale non resta alcuna fonte sul colore." } }
+      }
+    ],
     "medieval-cannaregio-early": [
       {
         "eraIds": ["c1200"],

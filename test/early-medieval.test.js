@@ -310,7 +310,8 @@ test('reclamation, construction and storage features use the correct edition', (
   for (const id of persistent) assert.deepEqual(get(id).properties.eras, ['c1200', 'c1346'], id)
 
   const sanDaniele = modernAnchors.sites['medieval-arsenale']['San Daniele basin, model reference']
-  const connectingCut = [12.35225, 45.43525]
+  // The mouth of the canal lies in the new basin, outside the earlier lake.
+  const connectingCut = [12.351413, 45.435254]
   assert.ok(covers('san-daniele-lake', sanDaniele) && covers('arsenale-nuovo', sanDaniele))
   assert.ok(!covers('arsenale-vecchio', sanDaniele))
   assert.ok(!covers('san-daniele-lake', connectingCut) && covers('arsenale-nuovo', connectingCut))
@@ -322,8 +323,8 @@ test('reclamation, construction and storage features use the correct edition', (
 test('c. 1346 Arsenale water records share an uninked edge and keep their external banks', () => {
   const basinIds = ['medieval-arsenale-vecchio', 'medieval-arsenale-nuovo']
   const zoom = { zoom: 17 }
-  const alongCut = [[12.35199, 45.43491], [12.35206, 45.43491], [12.35212, 45.43491],
-    [12.35217, 45.43491], [12.35219, 45.43491]]
+  // A line across the canal, two points in each basin either side of the shared edge.
+  const alongCut = [[12.351345, 45.435281], [12.351369, 45.435274], [12.351442, 45.435256], [12.351466, 45.43525]]
   for (const water of ['low', 'working', 'high']) {
     const style = earlyStyle('c1346', { water })
     const siteLayer = style.layers.find(layer => layer.id === 'early-site')
@@ -333,7 +334,7 @@ test('c. 1346 Arsenale water records share an uninked edge and keep their extern
     assert.ok(alongCut.every(point => rings.some(ring => includesPoint(ring, point))))
     const lines = style.sources['early-waterway-banks'].data.features
     for (const [i, { properties }] of basins.entries()) {
-      assert.equal(properties.footprint_grade, 'D')
+      assert.equal(properties.footprint_grade, 'C')
       const feature = { type: 3, properties }
       assert.ok(featureFilter(siteLayer.filter).filter(zoom, feature))
       assert.equal(Color.parse(createExpression(siteLayer.paint['fill-outline-color']).value.evaluate(zoom, feature)).a, 0)
@@ -357,8 +358,7 @@ test('c. 1346 Arsenale water records share an uninked edge and keep their extern
 
 test('Castello localities have scoped grades and one illustrative tile roof', () => {
   const id = 'medieval-castello-late'
-  const markerIds = ['zanipolo-gothic-works', 'arsenale-old-sheds', 'arsenale-new-yards',
-    'arsenale-gorne-wall', 'san-biagio-granary', 'sant-elena-site']
+  const markerIds = ['zanipolo-gothic-works', 'san-biagio-granary', 'sant-elena-site']
   const sites = earlySiteFeatures('c1346').features
   for (const name of markerIds) {
     const feature = sites.find(f => f.properties.id === 'medieval-' + name)
@@ -366,10 +366,12 @@ test('Castello localities have scoped grades and one illustrative tile roof', ()
     assert.equal(feature.properties.height, 0, name)
     assert.equal(feature.properties.grades.footprint, 'D', name)
   }
+  // The canal to the new basin divides the east row of slips in c. 1346.
   const earlierSheds = earlySiteFeatures('c1200').features.find(f => f.properties.id === 'medieval-arsenale-old-sheds')
-  assert.equal(earlierSheds.properties.height, 6)
-  assert.equal(earlierSheds.geometry.coordinates.length, 3)
-  assert.equal(sites.find(f => f.properties.id === earlierSheds.properties.id).geometry.coordinates.length, 2)
+  const laterSheds = sites.find(f => f.properties.id === earlierSheds.properties.id)
+  assert.deepEqual([earlierSheds, laterSheds].map(f => [f.properties.kind, f.properties.height]), [['building', 6.4], ['building', 6.4]])
+  assert.equal(earlierSheds.geometry.coordinates.length, 2)
+  assert.equal(laterSheds.geometry.coordinates.length, 3)
   const houses = sites.find(f => f.properties.id === id)
   assert.equal(houses.properties.height, 6.5)
   assert.deepEqual(houses.properties.grades, { position: 'C', footprint: 'D', height: 'D', roof: 'D', appearance: 'D', date: 'C' })
