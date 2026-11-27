@@ -123,7 +123,7 @@ class Builder:
         elif kind == 'buffer':
             line = recipe['line']
             base = Point(line[0]) if len(line) == 1 else LineString(line)
-            geometry = to_metric(base).buffer(recipe['metres'])
+            geometry = to_metric(base).buffer(recipe['metres'], cap_style=recipe.get('cap', 'round'))
         elif kind == 'feature':
             geometry = self.packet_feature(recipe['path'], recipe['id'])
         elif kind == 'productionArea':
@@ -211,7 +211,8 @@ def run(path):
                 'stateAreasM2': {name: round(state[name].area) for name in sorted(state) if state[name].area >= 1},
             }
         # Exact, before simplification: built ground of c. 1200 that c. 1346 does not keep.
-        edges[area]['c1346']['lostSinceC1200M2'] = round(painted['c1200'].difference(painted['c1346']).area)
+        # Rounding the published zones to about 0.1 m leaves slivers well under 1 m².
+        edges[area]['c1346']['lostSinceC1200M2'] = round(painted['c1200'].difference(painted['c1346']).area, 2)
     document['edges'] = edges
     text = json.dumps(document, ensure_ascii=False, indent=2)
     # Keep each coordinate pair on one line.

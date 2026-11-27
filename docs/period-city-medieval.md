@@ -20,7 +20,7 @@ The online chapters carry no page numbers, so the data cites the chapter and the
 - **marsh**: paludes or velme
 - **water**: open water
 
-Water, marsh and open zones are removed. Built and reclaimed zones restore modern land. Painting uses the published zone geometry, unsimplified and rounded to about 0.1 m, so anyone can repaint the edges from the file alone. Only the edges are simplified, by 3 m. The edge is what remains as built or reclaimed. A zone that has no state for an edition is skipped. The `stateAreasM2` of each edge reports how the area’s land divides between the states.
+Water, marsh and open zones are removed. Built and reclaimed zones restore modern land. Painting uses the published zone geometry, unsimplified and rounded to about 0.1 m. Given the starting land, the zones in the file reproduce the edges. The starting land itself needs two more inputs: `data/production-areas.geojson` and the bundled OpenFreeMap tiles in `public/modern/14`. Only the edges are simplified, by 3 m. The edge is what remains as built or reclaimed. A zone that has no state for an edition is skipped. The `stateAreasM2` of each edge reports how the area’s land divides between the states.
 
 **Order.** The dated fronts come first. Next come the city bake’s 1500 water surfaces, because anything water in 1500 was water in c. 1346 and c. 1200. Among them is the rio di Castello, filled for Via Eugenia in 1807–1809. It bounds the Castello fronts and is about 18 m wide, so it is painted as water at both dates. Other filled rii narrower than about 20 m stay inside the envelope like open ones; the [event list](../data/period-city/events.json) dates them. The 1500 land surfaces of Santa Lucia, Santa Chiara and the Sant’Elena islet come last. The bake traces are copied into the file in the bake’s own offset form so they can be compared line by line with `scripts/city-geography.py`. That file is not edited.
 
@@ -40,7 +40,8 @@ The script rewrites only the zone geometries and the `edges` block, and a second
 - every claim has a source with a URL
 - the painted areas add up
 - every parish core and located palace lies inside the built ground of its editions
-- no built ground of c. 1200 is lost by c. 1346: exactly from the generator’s `lostSinceC1200M2`, and by sampling the published polygons
+- no built ground of c. 1200 is lost by c. 1346. `lostSinceC1200M2` is computed exactly before simplification and must stay under 1 m², the slivers left by rounding the zones; San Polo has 0.11 m². The published polygons are also sampled.
+- every zone reclaimed by c. 1346 states its c. 1200 condition
 - ground whose last active zone is water, marsh or open lies outside the edges, sampled zone by zone
 - the filled rio di Castello is water at both dates
 - a parish core whose first secure date does not reach an edition states its basis for that edition
@@ -60,9 +61,9 @@ Areas are in hectares of the modern land of each production area, including its 
 
 | Area | Edition | Built ground (ha) | Modern land (ha) | Share | Reclaimed (ha) | Marsh or open (ha) | Water (ha) | Uncertainty | Grades |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| Cannaregio | c. 1200 | 69.3 | 131.9 | 53% | 0 | 49.4 | 13.2 | ±200 m | C D C |
+| Cannaregio | c. 1200 | 65.3 | 131.9 | 50% | 0 | 53.6 | 12.9 | ±200 m | C D C |
 | Cannaregio | c. 1346 | 83.1 | 131.9 | 63% | 16.9 | 35.8 | 12.9 | ±150 m | C D B |
-| Castello | c. 1200 | 62.9 | 164.0 | 38% | 0 | 44.8 | 56.3 | ±200 m | C D C |
+| Castello | c. 1200 | 62.8 | 164.0 | 38% | 0 | 44.8 | 56.3 | ±200 m | C D C |
 | Castello | c. 1346 | 102.6 | 164.0 | 63% | 33.0 | 4.6 | 56.7 | ±150 m | C D B |
 | Dorsoduro | c. 1200 | 58.4 | 90.4 | 65% | 0 | 10.3 | 21.7 | ±200 m | C D C |
 | Dorsoduro | c. 1346 | 78.3 | 90.4 | 87% | 17.6 | 2.8 | 9.2 | ±150 m | C D B |
@@ -75,7 +76,7 @@ Areas are in hectares of the modern land of each production area, including its 
 | Giudecca | c. 1200 | 3.9 | 80.4 | 5% | 0 | 56.2 | 20.3 | ±200 m | C D C |
 | Giudecca | c. 1346 | 28.7 | 80.4 | 36% | 15.1 | 31.2 | 20.3 | ±150 m | C D B |
 
-- **Cannaregio.** In c. 1200, built ground is the Grand Canal belt up to the Rio della Misericordia and the Rio di Santa Caterina. Dorigo reads Paolino’s north front as the city breaking into marsh, and the long Gothic lots as the fruit of that reclamation. By c. 1346 the San Marziale and San Marcuola fills of the 1330s, the Santa Caterina front (from 1254) and the Canaleclo banks, which Paolino shows lined with houses, are added. So is the Santa Lucia ground of the city bake’s 1500 edition, as newly reclaimed land.
+- **Cannaregio.** In c. 1200, built ground is the Grand Canal belt up to the Rio della Misericordia and the Rio di Santa Caterina. Dorigo reads Paolino’s north front as the city breaking into marsh, and the long Gothic lots as the fruit of that reclamation. By c. 1346 the San Marziale and San Marcuola fills of the 1330s, the Santa Caterina front (from 1254) and the Canaleclo banks, which Paolino shows lined with houses, are added. So is the Santa Lucia ground of the city bake’s 1500 edition, marsh in c. 1200 and newly reclaimed in c. 1346, because no record places settled ground there before the fourteenth century.
 - **Castello.** The north and east fronts are the most dated in the city: the Dominicans (1234), the Vergini (about 1224, extended in 1239), the hermits at San Pietro (1242), Sant’Anna (1297), San Domenico and Gualtieri’s hospital (1317–1324), and the Arsenale Nuovo (1325–1326).
 - **Dorsoduro.** San Gregorio was reclaimed by contract from 1200, its last marsh gone by about 1300. The Angelo Raffaele lake was drained in 1330–1334 and Santa Marta was built up from 1318. San Basilio was still marsh early in the fourteenth century.
 - **San Marco.** The whole envelope is built ground at both dates. Crouzet-Pavan says the fishponds and marsh of San Samuele, San Maurizio and San Salvador were drained by the end of the thirteenth century, but a public piscina at San Samuele was still there in 1335 (Grazie, reg. 6, c. 52). Dorigo records orchards and vineyards along the Canal at San Moisè in 1144. None of these is located, so they are open plots inside the edge. The builder should leave gaps there in c. 1200, and at San Samuele in c. 1346 too.
@@ -86,7 +87,7 @@ Areas are in hectares of the modern land of each production area, including its 
 
 The file lists 37 events. The fires that set the fabric of c. 1200 are those of 976, January and April 1106, 1117, 1120, 1149 and 1167. Dorigo reads the twelfth-century fires as pushing building toward brick. The **fire of 1105** in the task brief is the January fire: Sanudo writes January 1105 and Dorigo 28 January 1106. Reading Sanudo’s year as starting on 1 March, as Venetian dating did, would reconcile them, but that is an inference. Sanudo’s account starts it at Santi Apostoli and carries it across the Grand Canal to San Cassiano, Santa Maria Mater Domini, San Boldo, Sant’Agostin and San Stin. [Conoscere Venezia](https://www.conoscerevenezia.it/?p=38281)
 
-No dated **Rialto fire** between 1200 and 1346 was found. A grazia cited by Crouzet-Pavan (Grazie, reg. 13, c. 41) recalls that ‘all Rialto had burned’. Register 13 follows register 11 of 1341, so the grazia is from 1341 or later. The year of the fire it recalls is unknown. The commune banned lights in the Rialto shops after the evening bell from 1291. The great Rialto fire of 1514 is after both editions. Between the editions, the changes to the fabric come from reclamation, the 1310 demolition of the Querini house, the Arsenale Nuovo, the paving of the Merceria (1269–1272) and the spread of tiles and gutters (required on new houses from 1334).
+No dated **Rialto fire** between 1200 and 1346 was found. A grazia cited by Crouzet-Pavan (Grazie, reg. 13, c. 41) recalls that ‘all Rialto had burned’. Register 13 follows register 11 of 1341, so the grazia is from 1341 or later. The fire it recalls is undated and could be earlier. The commune banned lights in the Rialto shops after the evening bell from 1291. The great Rialto fire of 1514 is after both editions. Between the editions, the changes to the fabric come from reclamation, the 1310 demolition of the Querini house, the Arsenale Nuovo, the paving of the Merceria (1269–1272) and the spread of tiles and gutters (required on new houses from 1334).
 
 ## Later land absent at each date
 

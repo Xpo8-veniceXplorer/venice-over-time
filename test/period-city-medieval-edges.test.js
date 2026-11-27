@@ -126,6 +126,8 @@ test('zones are valid, dated, sourced and point to existing records', () => {
     assert.ok(editions.length > 0 && editions.every(edition => data.editions.includes(edition)), label)
     assert.ok(Object.values(zone.states).every(state => states.has(state)), label)
     assert.ok(zone.uncertaintyM > 0 && zone.derivation.length > 0 && zone.dates.text.length > 0, label)
+    // Ground reclaimed by c. 1346 must say what it was in c. 1200.
+    if (zone.states.c1346 === 'reclaimed') assert.ok(['water', 'marsh', 'open'].includes(zone.states.c1200), `${label}: no c. 1200 state for reclaimed ground`)
     assertGrades(zone.grades, label)
     assertSources(zone.sourceIds, label)
     assertGeometry(zone.geometry, label)
@@ -240,8 +242,8 @@ const tolerance = 5
 test('built ground in c. 1200 is still built ground in c. 1346', () => {
   for (const area of data.areas) {
     const { c1200, c1346 } = data.edges[area]
-    // Exact, from the generator before simplification.
-    assert.equal(c1346.lostSinceC1200M2, 0, `${area} loses c. 1200 built ground by c. 1346`)
+    // Exact, from the generator before simplification. The 1 m² tolerance covers rounding zones to about 0.1 m.
+    assert.ok(c1346.lostSinceC1200M2 < 1, `${area} loses ${c1346.lostSinceC1200M2} m² of c. 1200 built ground by c. 1346`)
     for (const point of samples) {
       if (covers(c1200.geometry, point) && !covers(c1346.geometry, point)) {
         assert.ok(distanceToEdge(c1346.geometry, point) <= tolerance, `${area}: ${point} is lost between c. 1200 and c. 1346`)
@@ -289,7 +291,11 @@ test('the filled rio di Castello is water at both dates', () => {
   const rio = zones.get('bake-rio-de-castelo')
   assert.deepEqual(rio.states, { c1200: 'water', c1346: 'water' })
   for (const edition of data.editions) {
-    for (const point of rio.construction.line) assert.ok(!covers(data.edges.castello[edition].geometry, point), `${edition}: ${point}`)
+    // Midpoints of the centre line: with flat caps the end points lie on the zone's boundary.
+    const line = rio.construction.line
+    for (const point of line.slice(1).map(([lon, lat], i) => [(lon + line[i][0]) / 2, (lat + line[i][1]) / 2])) {
+      assert.ok(!covers(data.edges.castello[edition].geometry, point), `${edition}: ${point}`)
+    }
   }
   assert.ok(data.laterLand.items.some(item => item.eventIds.includes('via-eugenia-fill') && item.zoneIds.includes('bake-rio-de-castelo')))
 })
