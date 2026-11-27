@@ -8136,7 +8136,7 @@
               45.4450005
             ]
           ],
-          "derivation": "OSM water polygon 323785154 (Rio di Crea) clipped to 15 m either side of the reach of way 172380675 that lies on EPFL 1808 water way/23459: the last ~57 m before the Cannaregio Canal."
+          "derivation": "OSM water polygon 323785154 (Rio di Crea) clipped to a 15 m buffer with flat end caps around the reach of way 172380675 that lies on EPFL 1808 water way/23459 buffered by 3 m: the last ~57 m before the Cannaregio Canal (273 m²)."
         },
         {
           "type": "osm",
