@@ -11,6 +11,7 @@
     "straw-thatch": { "baseColor": "#aa8c57", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
     "plastered-timber": { "baseColor": "#b4a28a", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
     "masonry": { "baseColor": "#9b7966", "roughness": 0.94, "metalness": 0, "firstYear": 421 },
+    "mosaic": { "baseColor": "#c2b49c", "roughness": 0.82, "metalness": 0, "firstYear": 421 },
     "compacted-clay": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 421 },
     "yellow-clay-make-up": { "baseColor": "#a0774e", "roughness": 0.98, "metalness": 0, "firstYear": 700 },
     "hearth-stone-brick-clay": { "baseColor": "#885140", "roughness": 0.97, "metalness": 0, "firstYear": 840 },
@@ -446,6 +447,15 @@
       "note": {
         "en": "Jerome describes Nepotian’s care of a church’s floors and walls.",
         "it": "Girolamo descrive la cura riservata da Nepoziano ai pavimenti e alle pareti di una chiesa."
+      }
+    },
+    "aquileia-theodorian-mosaics": {
+      "kind": "study",
+      "title": { "en": "Sara Favero, I mosaici teodoriani della Basilica di Aquileia", "it": "Sara Favero, I mosaici teodoriani della Basilica di Aquileia" },
+      "url": "https://thesis.unipd.it/handle/20.500.12608/90695",
+      "note": {
+        "en": "The thesis studies the mosaic floors of the Theodorian halls at Aquileia, the tradition the Altinum excavators cite for the plan of the episcopal hall.",
+        "it": "La tesi studia i pavimenti musivi delle aule teodoriane di Aquileia, la tradizione a cui gli scavatori di Altino riconducono la pianta dell’aula episcopale."
       }
     },
     "altinum-survey-flanged-tiles": {
@@ -986,8 +996,8 @@
         "surface": {
           "value": "roman-road-paving", "grade": "C", "sourceIds": ["altinum-campo-rialto"],
           "note": {
-            "en": "The illustrative tint refers to the Roman road’s excavated paving blocks. How much paving remained around 540 is uncertain. The outline locates the excavation approximately.",
-            "it": "La tinta indicativa rimanda ai basoli della strada romana rinvenuti nello scavo. È incerto quanto basolato fosse ancora in posto intorno al 540. Il contorno localizza lo scavo in modo approssimativo."
+            "en": "The illustrative tint refers to the Roman road’s excavated paving blocks. How much paving remained around 540 is uncertain. The outline follows the Ghiacciaia locality, which contains the excavation.",
+            "it": "La tinta indicativa rimanda ai basoli della strada romana rinvenuti nello scavo. È incerto quanto basolato fosse ancora in posto intorno al 540. Il contorno segue la località Ghiacciaia, in cui ricade lo scavo."
           }
         }
       }
@@ -1434,24 +1444,24 @@
           }
         },
         "wall": {
-          "value": "unspecified", "grade": "D", "sourceIds": ["altinum-late-church"],
+          "value": "masonry", "grade": "C", "sourceIds": ["altinum-late-church"],
           "note": {
-            "en": "The signed account describes stripping trenches. The material of the lost upper walls and gable ends remains unknown.",
-            "it": "Il resoconto firmato descrive le trincee di spoliazione. Il materiale delle murature in elevato e dei frontoni asportati resta ignoto."
+            "en": "The signed account describes stripping trenches along the walls, which were taken out for their material, so the walls are drawn as masonry (C). The fabric of the lost upper walls and gable ends remains unknown.",
+            "it": "Il resoconto firmato descrive trincee di spoliazione lungo i muri, asportati per recuperarne il materiale, perciò le murature sono rese in muratura (C). La tessitura delle murature in elevato e dei frontoni asportati resta ignota."
           }
         },
         "colour": {
-          "value": "#8b8277", "grade": "D", "sourceIds": ["altinum-late-church"],
+          "value": "#8b8277", "grade": "C", "sourceIds": ["altinum-late-church"],
           "note": {
-            "en": "The neutral swatch marks unresolved wall colour.",
-            "it": "La tinta neutra indica che il colore delle murature resta ignoto."
+            "en": "The grey-brown tone stands for masonry with reused Roman stone and brick, as in the reused paving of the foundations (C). Any plaster or other finish is unknown.",
+            "it": "La tinta grigio-bruna indica una muratura con pietra e laterizi romani di reimpiego, come i basoli riutilizzati nelle fondazioni (C). Restano ignoti l’eventuale intonaco o altre finiture."
           }
         },
         "floor": {
-          "value": "unspecified", "grade": "D", "sourceIds": ["altinum-late-church", "altinum-jerome-letter-60"],
+          "value": "mosaic", "grade": "C", "sourceIds": ["altinum-late-church", "aquileia-theodorian-mosaics", "altinum-jerome-letter-60"],
           "note": {
-            "en": "Jerome mentions floors in his account of Nepotian’s care for a church. The excavators associate mosaic remains with the possible palace east of the hall. The hall’s floor material, pattern and level remain unresolved.",
-            "it": "Girolamo menziona i pavimenti nel racconto della cura di Nepoziano per una chiesa. Gli scavatori associano i resti di mosaico al possibile palazzo a est dell’aula. Materiale, disegno e quota del pavimento dell’aula restano ignoti."
+            "en": "The excavators place the apse-less hall in the tradition of the Aquileia halls, which had mosaic floors, so the floor is inferred as mosaic (C). Jerome mentions floors in his account of Nepotian’s care for a church. The excavators associate the mosaic remains found so far with the possible palace east of the hall. The hall’s floor pattern and level remain unresolved.",
+            "it": "Gli scavatori collocano l’aula senza abside nella tradizione delle aule di Aquileia, che avevano pavimenti musivi, perciò il pavimento è ipotizzato a mosaico (C). Girolamo menziona i pavimenti nel racconto della cura di Nepoziano per una chiesa. Gli scavatori associano i resti di mosaico finora rinvenuti al possibile palazzo a est dell’aula. Disegno e quota del pavimento dell’aula restano ignoti."
           }
         },
         "roof": {

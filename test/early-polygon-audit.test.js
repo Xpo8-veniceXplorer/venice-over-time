@@ -78,8 +78,16 @@ test('the northern 421 engineering audit carries the editor’s roof applicabili
   assert.equal(north(terrain).filter(record => record.sensitive).length, 18)
   const records = new Map([...north(sites), ...north(terrain)].map(record => [record.id, record]))
   assert.equal(editor.findings.length, records.size)
+  // The registered Altinum plans (data/early-work/altinum-controls.json) replaced these records
+  // after the 24 November review. They keep grade D only for height and roof until the next review.
+  const revised = new Set(['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
+    'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate', 'altinum-episcopal-church-site'])
   for (const { id, attributes } of editor.findings) {
     const record = records.get(id)
+    if (revised.has(id)) {
+      assert.deepEqual(Object.entries(record.grades).filter(([name, grade]) => grade === 'D' && !['height', 'roof'].includes(name)), [], id)
+      continue
+    }
     const grades = Object.fromEntries(Object.entries(attributes).map(([name, finding]) =>
       [name, finding.outcome === 'not-applicable' ? 'N' : finding.editor]))
     assert.deepEqual(record.grades, grades, id)

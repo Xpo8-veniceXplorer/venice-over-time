@@ -34,19 +34,9 @@ const altinumMonuments = ['altinum-city-wall', 'altinum-forum', 'altinum-theatre
 // Grade D attributes that other agents are fixing. Remove an entry when its grade changes.
 const pending = [
   {
-    owner: 'L2',
-    reason: 'Altinum footprints and appearance wait for the georeferenced plan of the city.',
-    keys: [
-      ...keys(['421', 'c540'], altinumMonuments, ['footprint', 'appearance']),
-      ...keys(['421'], ['altinum-episcopal-church-site'], ['footprint', 'appearance']),
-      ...keys(['c540'], ['altinum-campo-rialto-late'], ['footprint', 'appearance']),
-      ...keys(['c540'], ['altinum-episcopal-church'], ['appearance', 'appearance.wall', 'appearance.colour', 'appearance.floor']),
-    ],
-  },
-  {
     owner: 'unassigned',
-    reason: 'site421Grades and site540Grades in src/early-sites.js set these dates to D because identifying a Roman monument does not show it survived to the edition. Regrade from a survival source or drop the monument from the edition.',
-    keys: keys(['421', 'c540'], altinumMonuments, ['date']),
+    reason: 'site540Grades in src/early-sites.js sets these dates to D because identifying a Roman monument does not show it survived to c. 540. Regrade from a survival source or drop the monument from the edition.',
+    keys: keys(['c540'], altinumMonuments, ['date']),
   },
   {
     owner: 'L2',

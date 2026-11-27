@@ -59,6 +59,7 @@ const materialNames = {
   regalzier: ['Regalzier', 'Regalzier'],
   'lime-plaster': ['Lime plaster', 'Intonaco a calce'],
   cocciopesto: ['Cocciopesto', 'Cocciopesto'],
+  mosaic: ['Mosaic', 'Mosaico'],
   marmorino: ['Marmorino', 'Marmorino'],
   iron: ['Iron', 'Ferro'],
   'patinated-bronze': ['Patinated bronze', 'Bronzo patinato'],
