@@ -20,11 +20,12 @@ async function ready(page) {
 }
 
 async function inspectMap(client) {
-  // Find the real MapLibre instance in the shipped entry without adding a window hook.
+  // Find the real MapLibre instance in its shipped chunk without adding a window hook.
   const objectGroup = 'northern-lagoon'
   try {
     const prototype = await client.send('Runtime.evaluate', {
-      expression: `import(document.querySelector('script[type=module][src]').src).then(exports =>
+      expression: `import(performance.getEntriesByType('resource').map(entry => entry.name)
+        .find(name => /\\/assets\\/maplibre-gl-[\\w-]+\\.js$/.test(name))).then(exports =>
         Object.values(exports).find(value => value?.Map?.prototype?.queryRenderedFeatures).Map.prototype)`,
       awaitPromise: true, objectGroup,
     })
