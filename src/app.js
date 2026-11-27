@@ -58,9 +58,11 @@ function loadInspector() {
   })
   return inspectorLoad
 }
+// A click made while the chunk loads is dropped if the view has changed since.
 function withInspector(run) {
   if (inspector) return run(inspector)
-  loadInspector().then(run, error => {
+  const token = revision
+  loadInspector().then(module => token === revision && run(module), error => {
     console.error(error)
     $('notice').textContent = rt.inspectorUnavailable
   })
@@ -334,7 +336,7 @@ async function renderMap() {
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
       const earlyDetails = city && !state.terrainReference && ['c540', 'c840', 'c1200', 'c1346'].includes(era.id)
-      if (!geography || (early && !earlyRenderer) || (legacyCity && (!reconstruction || !inspector)) || (earlyDetails && !earlyReconstruction)) {
+      if (!geography || (early && !earlyRenderer) || (legacyCity && !reconstruction) || (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([
@@ -342,7 +344,8 @@ async function renderMap() {
           early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
           legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
           // Building picks in the 3D city open evidence records, so load the inspector with the scene.
-          legacyCity && loadInspector(),
+          // A failed load leaves the map usable and each record entry point retries.
+          legacyCity && !inspector && loadInspector().catch(error => console.error(error)),
           earlyDetails && (earlyReconstruction ?? import('./early-reconstruction.js').then(module => (earlyReconstruction = module))),
         ])
         if (currentRevision !== revision) return
@@ -406,9 +409,7 @@ async function renderMap() {
 }
 function openFeatureRecord(featureId, properties = {}) {
   const era = state.era
-  withInspector(module => {
-    if (state.era === era) showFeatureRecord(module, era, featureId, properties)
-  })
+  withInspector(module => showFeatureRecord(module, era, featureId, properties))
 }
 function showFeatureRecord({ featureCard, santaCroce1913SampleCard, santaCroce1913SamplePath }, era, featureId, properties) {
   const id = properties.building_id ?? featureId
@@ -611,7 +612,6 @@ function info() {
 function openBovolo() {
   if (state.era !== bovolo.edition || state.view !== '3d') return
   withInspector(({ bovoloCard }) => {
-    if (state.era !== bovolo.edition || state.view !== '3d') return
     $('dialog-content').innerHTML = `<div class="review-panel"><h2>${h(rt.record)}</h2>${bovoloCard(locale)}</div>`
     if (!infoControl.open) infoControl.showModal()
     $('bovolo-card-title').focus()
