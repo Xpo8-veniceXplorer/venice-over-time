@@ -72,12 +72,18 @@ addReference('san-stae-veneziamuseo', 'Chiesa di San Eustachio', 'Veneziamuseo',
     limits: bi('Reads the 1500 view: the façade faced the salizada, the apse the Rio de San Stae and the left flank the Grand Canal, with a crenellated tower without a roof right of the façade. Cites Franzoi and Di Stefano (1975) and Sammartini and Resini (2002). Dates the tower to the thirteenth century and its structural renewal to the late seventeenth or early eighteenth century, with MDCCII cut on the portal. It also says only an angel sculpture survives from the medieval tower, so how much of the shaft predates about 1700 is unresolved.',
       'Legge la veduta del 1500: la facciata dava sulla salizada, l’abside sul Rio de San Stae e il fianco sinistro sul Canal Grande, con una torre merlata senza tetto a destra della facciata. Cita Franzoi e Di Stefano (1975) e Sammartini e Resini (2002). Data la torre al XIII secolo e il suo rinnovo per esigenze statiche tra la fine del Seicento e l’inizio del Settecento, con la data MDCCII incisa sul portale. Afferma anche che della torre medievale resta solo la scultura di un angelo, perciò resta da chiarire quanto della canna sia anteriore al 1700 circa.'),
   })
-addReference('san-stae-campanile-1808', 'Campanile di San Stae · catasto napoleonico', 'EPFL · Venice 1808 land register',
+addReference('san-stae-campanile-1808', 'San Stae · catasto napoleonico', 'EPFL · Venice 1808 land register',
   'https://doi.org/10.5281/zenodo.16761169', {
-    record: 'way/21524 · parcel SM', publication: bi('Survey of 1808, released 2025', 'Rilievo del 1808, pubblicato nel 2025'),
+    record: 'way/21524 and way/22412 · parcel SM', publication: bi('Survey of 1808, released 2025', 'Rilievo del 1808, pubblicato nel 2025'),
     rights: bi('CC BY 4.0', 'CC BY 4.0'), acquisition: 'inspected',
-    limits: bi('The church parcel includes a separate building about 6 by 7 m at the church’s rear west corner, against the chancel. Its centroid lies 2.2 m from the mapped bell tower. The dataset’s absolute alignment error at this site is unmeasured.',
-      'La particella della chiesa comprende un edificio distinto di circa 6 per 7 m sull’angolo posteriore ovest della chiesa, addossato al presbiterio. Il suo baricentro dista 2,2 m dal campanile cartografato. L’errore assoluto di allineamento del dataset in questo punto non è misurato.'),
+    limits: bi('The church parcel includes a separate building about 6 by 7 m at the church’s rear west corner, against the chancel. Its centroid lies 2.2 m from the mapped bell tower. The church outline in the same parcel gives a chancel about 9.5 m wide. The dataset’s absolute alignment error at this site is unmeasured.',
+      'La particella della chiesa comprende un edificio distinto di circa 6 per 7 m sull’angolo posteriore ovest della chiesa, addossato al presbiterio. Il suo baricentro dista 2,2 m dal campanile cartografato. La sagoma della chiesa nella stessa particella dà un presbiterio largo circa 9,5 m. L’errore assoluto di allineamento del dataset in questo punto non è misurato.'),
+  })
+addReference('san-stae-santa-croce-iii', 'Città di Venezia · 4. Santa Croce, foglio 3', 'Archivio di Stato di Venezia · Catasto austriaco',
+  'https://asve.arianna4.cloud/patrimonio/32a7bf2b-82da-40b5-a223-45dcb1af7450', {
+    acquisition: 'inspected',
+    limits: bi('Letters a parcel M at the church’s rear west corner, beside the Calle del Campaniel o dei Preti. The catalogue record establishes neither the date of that marking nor M’s identity as the tower.',
+      'Indica con la lettera M una particella sull’angolo posteriore ovest della chiesa, accanto alla Calle del Campaniel o dei Preti. La scheda di catalogo non stabilisce né la data di quel segno né che M sia la torre.'),
   })
 addReference('san-stae-lovisa-1720', 'Veduta della facciata della chiesa di S. Eustachio sopra il Canal Grande', 'Domenico Lovisa · Library of Congress',
   'https://commons.wikimedia.org/wiki/File:Veduta_della_facciata_della_chiesa_di_S._Eustachio_spora_il_canal_grande_di_venetia_LCCN2003671463.jpg', {
@@ -94,20 +100,37 @@ addReference('san-stae-bell-tower-osm', 'Campanile di San Stae', 'OpenStreetMap'
   acquisition: 'atlas', rights: bi('ODbL 1.0', 'ODbL 1.0'),
 })
 
-const sanStaeTowerNote = bi(
-  'The bell tower stands against the chancel at the church’s rear west corner, on the mapped tower outline. The 1808 land register draws it as a separate building in the church parcel, 2.2 m from the mapped centre. Veneziamuseo dates the tower to the thirteenth century and its structural renewal to about 1700, so it stood here by c. 1729. Ughi’s plan shows the church without a tower, and Lovisa’s view of about 1720 shows none beside the façade. No source of an edition’s date locates the tower, so the position is C, carried back from the 1808 register and the modern map.',
-  'Il campanile è addossato al presbiterio sull’angolo posteriore ovest della chiesa, sulla sagoma cartografata della torre. Il catasto del 1808 lo disegna come edificio distinto nella particella della chiesa, a 2,2 m dal centro cartografato. Veneziamuseo data la torre al XIII secolo e il suo rinnovo statico al 1700 circa, perciò nel 1729 circa si trovava già qui. La pianta di Ughi mostra la chiesa senza torre e la veduta di Lovisa del 1720 circa non ne mostra alcuna accanto alla facciata. Nessuna fonte coeva a un’edizione localizza la torre, perciò la posizione è C, ripresa dal catasto del 1808 e dalla cartografia odierna.')
-const sanStaeTodayNote = bi(
+const towerSite = bi(
+  'The bell tower stands against the chancel at the church’s rear west corner, on the mapped tower outline. The 1808 land register draws it as a separate building in the church parcel, 2.2 m from the mapped centre.',
+  'Il campanile è addossato al presbiterio sull’angolo posteriore ovest della chiesa, sulla sagoma cartografata della torre. Il catasto del 1808 lo disegna come edificio distinto nella particella della chiesa, a 2,2 m dal centro cartografato.')
+const towerBefore1808 = bi(
+  'Veneziamuseo dates the tower to the thirteenth century and a structural renewal to about 1700. No move is recorded between that renewal and 1808, so the model infers the same site in c. 1729. Ughi’s plan shows the church without a tower, and Lovisa’s view of about 1720 shows none beside the façade. No source of this date locates the tower, so the position is C, carried back from the 1808 register, with the modern map as corroboration.',
+  'Veneziamuseo data la torre al XIII secolo e un rinnovo statico al 1700 circa. Tra quel rinnovo e il 1808 non è documentato alcuno spostamento, perciò il modello deduce lo stesso sito nel 1729 circa. La pianta di Ughi mostra la chiesa senza torre e la veduta di Lovisa del 1720 circa non ne mostra alcuna accanto alla facciata. Nessuna fonte di questa data localizza la torre, perciò la posizione è C, ripresa a ritroso dal catasto del 1808, con la cartografia odierna a conferma.')
+const towerAfter1808 = bi(
+  'No source of this edition’s date locates the tower, so the position is C, carried forward from the 1808 register, with the modern map as corroboration.',
+  'Nessuna fonte coeva a questa edizione localizza la torre, perciò la posizione è C, ripresa dal catasto del 1808, con la cartografia odierna a conferma.')
+const austrianSheet = bi(
+  'Austrian sheet Santa Croce III letters a parcel M at the same corner. Neither the date of that marking nor M’s identity as the tower is established, so the sheet does not raise the grade.',
+  'Il foglio austriaco Santa Croce III indica con la lettera M una particella sullo stesso angolo. Non sono accertati né la data di quel segno né che M sia la torre, perciò il foglio non alza il grado.')
+const towerToday = bi(
   'The bell tower stands against the chancel at the church’s rear west corner. The current map shows the church and tower outlines, so the position is B. The 1808 land register draws the tower in the same place, 2.2 m away. The 2020 CTRN records a unit 30.25 m high over the tower, but the atlas copy of its outline is too simplified to fix a position.',
   'Il campanile è addossato al presbiterio sull’angolo posteriore ovest della chiesa. La cartografia attuale mostra le sagome della chiesa e della torre, perciò la posizione è B. Il catasto del 1808 disegna la torre nello stesso punto, a 2,2 m di distanza. La CTRN del 2020 registra sulla torre un’unità alta 30,25 m, ma la copia della sua sagoma nell’atlante è troppo semplificata per fissare una posizione.')
+const rebuiltFootprint = bi(
+  'The rebuilt church follows the mapped outline. Its 23 m nave ends at the bell tower’s front face, 0.3 m from the mapped rear wall. Its chancel is 9.9 m wide, between the 9.5 m of the 1808 register and the 10.2 m of the modern map, and meets the tower’s east face. The tower shaft is 4.7 m square, against about 6 to 7 m in both outlines. No plan of an edition’s date measures the church, so every edition from c. 1729 uses the same footprint at grade C.',
+  'La chiesa ricostruita segue la sagoma cartografata. La navata, larga 23 m, termina sul fronte del campanile, a 0,3 m dal muro posteriore cartografato. Il presbiterio è largo 9,9 m, tra i 9,5 m del catasto del 1808 e i 10,2 m della cartografia odierna, e si appoggia al lato est della torre. La canna della torre misura 4,7 m di lato, contro circa 6–7 m in entrambe le sagome. Nessuna pianta coeva a un’edizione misura la chiesa, perciò dal 1729 circa ogni edizione usa la stessa pianta con grado C.')
+const join = (...notes) => bi(notes.map(({ en }) => en).join(' '), notes.map(({ it }) => it).join(' '))
 
-/** Position evidence for the campanile behind the rebuilt church, from c. 1729. */
-export function sanStaeTowerPosition(eraId) {
-  const today = eraId === 'today'
-  const sourceIds = today
-    ? ['san-stae-osm', 'san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'arpav-ctrn-edifici']
-    : ['san-stae-osm', eraId, 'san-stae-bell-tower-osm', 'san-stae-campanile-1808', 'san-stae-veneziamuseo', 'c1729', 'san-stae-lovisa-1720']
-  return { sourceIds: [...new Set(sourceIds)], note: today ? sanStaeTodayNote : sanStaeTowerNote }
+/** Position and footprint evidence for the rebuilt church and its campanile, from c. 1729. */
+export function sanStaeRebuilt(eraId) {
+  const mapped = ['san-stae-osm', 'san-stae-bell-tower-osm', 'san-stae-campanile-1808']
+  const footprint = { sourceIds: [...mapped, eraId], note: rebuiltFootprint }
+  if (eraId === 'today') return { position: { sourceIds: [...mapped, 'arpav-ctrn-edifici'], note: towerToday }, footprint }
+  if (eraId === 'c1729') {
+    return { footprint, position: { sourceIds: [...mapped, eraId, 'san-stae-veneziamuseo', 'san-stae-lovisa-1720'], note: join(towerSite, towerBefore1808) } }
+  }
+  const sheet = eraId === '1846' ? ['san-stae-santa-croce-iii'] : []
+  const note = eraId === '1846' ? join(towerSite, austrianSheet, towerAfter1808) : join(towerSite, towerAfter1808)
+  return { footprint, position: { sourceIds: [...mapped, eraId, ...sheet], note } }
 }
 
 const saluteMeasured = ['salute-diedo-section', 'salute-diedo-full-section']
