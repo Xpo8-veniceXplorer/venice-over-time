@@ -64,8 +64,8 @@
     "medieval-arsenale-walls": {
       "properties": {
         "note": {
-          "en": "The walls of the old yard remain, opened on the east for the canal to the new basin. The west side is the 1329 wall on the Rio delle Gorne. Dorigo dates a wall along the San Daniele embankment shortly after 1329, closing the 1325 extension on the north. It is drawn behind the Isolotto slips and joined to the old yard’s north-east tower. Its line, 7 m wall-walk and merlons are inferred.",
-          "it": "Restano le mura del cantiere vecchio, aperte a est per il canale verso la nuova darsena. Il lato ovest è il muro del 1329 sul rio delle Gorne. Dorigo data poco dopo il 1329 un muro lungo l’argine di San Daniele, che chiudeva a nord l’ampliamento del 1325. È reso dietro gli scali dell’Isolotto e collegato alla torre nord-est del cantiere vecchio. Tracciato, cammino di ronda a 7 m e merli sono ipotetici."
+          "en": "The walls of the old yard remain, opened on the east for the canal to the new basin. The 1329 wall on the Rio delle Gorne replaces the west side, and a new wall closes the embankment on the north. Dorigo documents large Gothic brick for those newer walls, so these older sides keep the earlier brick. Their 7 m wall-walk and merlons are inferred.",
+          "it": "Restano le mura del cantiere vecchio, aperte a est per il canale verso la nuova darsena. Il muro del 1329 sul rio delle Gorne sostituisce il lato ovest e un nuovo muro chiude a nord l’argine. Dorigo documenta i grossi mattoni gotici per quelle mura più recenti, perciò questi lati più antichi conservano il laterizio precedente. Il cammino di ronda a 7 m e i merli sono ipotetici."
         },
         "sourceIds": [
           "med-dorigo",
@@ -92,12 +92,6 @@
           ],
           [
             [[12.349873, 45.436617], [12.351588, 45.436179], [12.351595, 45.436191], [12.349879, 45.43663], [12.349873, 45.436617]]
-          ],
-          [
-            [[12.351583, 45.436187], [12.351601, 45.436183], [12.351674, 45.436324], [12.351656, 45.436328], [12.351583, 45.436187]]
-          ],
-          [
-            [[12.351649, 45.436316], [12.355612, 45.435303], [12.355619, 45.435316], [12.351656, 45.436328], [12.351649, 45.436316]]
           ]
         ]
       }

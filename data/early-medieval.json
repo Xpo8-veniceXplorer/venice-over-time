@@ -226,7 +226,7 @@
       "rights": "Citation only. Text and images retain their original rights."
     },
     "med-arsenale-menichelli": {
-      "title": "Claudio Menichelli, L’Arsenale di Venezia e l’arte contemporanea, Materiali e Strutture n.s. VII, 14 (2018), pp. 18–19",
+      "title": "Claudio Menichelli, L’Arsenale di Venezia e l’arte contemporanea, Materiali e Strutture n.s. VII, 14 (2018), p. 15, fig. 2, and pp. 18–19",
       "url": "https://dsdra.web.uniroma1.it/sites/default/files/Materiali%20e%20strutture%2014.pdf",
       "rights": "Open journal issue. Citation only. Text and images retain their original rights."
     },
@@ -1904,7 +1904,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[12.351496, 45.435922], [12.35539, 45.434927], [12.355583, 45.435299], [12.351689, 45.436293], [12.351496, 45.435922]]
+          [[12.351759, 45.435854], [12.35539, 45.434927], [12.355583, 45.435299], [12.351952, 45.436226], [12.351759, 45.435854]]
         ]
       },
       "properties": {
@@ -1913,12 +1913,12 @@
         "kind": "building",
         "height": 6.4,
         "label": {"en": "Isolotto covered slips", "it": "Scali coperti dell’Isolotto"},
-        "note": {"en": "Menichelli and the Soprintendenza identify the south row of the Isolotto as eighteen covered slips of the first half of the fourteenth century. One survives north of the Artiglierie, with much of its original brickwork and timber roof. The regional survey records its eaves 6.4 m above the ground and a plan of about 19 × 44 m. The row runs eighteen bays of 18 m west from that slip to the old yard, with open fronts on the new basin. The 4.3 m roof rise and the tiled roofs are inferred.", "it": "Menichelli e la Soprintendenza identificano nella fila sud dell’Isolotto diciotto scali coperti della prima metà del Trecento. Uno si conserva a nord delle Artiglierie, con gran parte delle murature e dell’orditura lignea originarie. Il rilievo regionale ne registra la gronda a 6,4 m dal suolo e una pianta di circa 19 × 44 m. La fila si estende per diciotto campate di 18 m da quello scalo fino al cantiere vecchio, con i fronti aperti sulla nuova darsena. Il colmo 4,3 m più alto e i tetti in coppi sono ipotetici."},
+        "note": {"en": "Menichelli and the Soprintendenza identify the south row of the Isolotto as eighteen covered slips of the first half of the fourteenth century. One survives north of the Artiglierie, with much of its original brickwork and timber roof. The regional survey records its eaves 6.4 m above the ground and a plan of about 19 × 44 m. The row runs eighteen bays of about 17 m west from that slip along the north bank of the new basin, with open fronts on the water. The 4 m roof rise and the tiled roofs are inferred.", "it": "Menichelli e la Soprintendenza identificano nella fila sud dell’Isolotto diciotto scali coperti della prima metà del Trecento. Uno si conserva a nord delle Artiglierie, con gran parte delle murature e dell’orditura lignea originarie. Il rilievo regionale ne registra la gronda a 6,4 m dal suolo e una pianta di circa 19 × 44 m. La fila si estende per diciotto campate di circa 17 m da quello scalo verso ovest lungo la sponda nord della nuova darsena, con i fronti aperti sull’acqua. Il colmo 4 m più alto e i tetti in coppi sono ipotetici."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-arsenale-menichelli", "med-arsenale-isolotto", "med-arsenale-ctrn", "med-arsenale-comune", "med-dorigo", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "brick",
-        "roofRise": 4.3
+        "roofRise": 4
       }
     },
     {
@@ -1940,6 +1940,32 @@
         "note": {"en": "Dorigo cites the Piovego judgment of 21 July 1329 for a stretch of the west wall on the Rio delle Gorne. The walls of this phase used the large Gothic brick from the two kilns ordered in 1327. The wall follows the east bank of the rio along the whole west side of the old yard. No medieval wall height is recorded. The 7 m wall-walk and square merlons are inferred, as for the rest of the enclosure.", "it": "Dorigo cita la sentenza del Piovego del 21 luglio 1329 per un tratto del muro ovest sul rio delle Gorne. Le mura di questa fase impiegavano i grossi mattoni gotici delle due fornaci deliberate nel 1327. Il muro segue la riva est del rio lungo tutto il lato ovest del cantiere vecchio. Nessuna fonte registra l’altezza medievale. Il cammino di ronda a 7 m e i merli quadrati sono ipotetici, come nel resto del recinto."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-arsenale-osm", "med-modern-map"],
+        "site": "medieval-arsenale",
+        "material": "brick"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.351583, 45.436187], [12.351601, 45.436183], [12.351674, 45.436324], [12.351656, 45.436328], [12.351583, 45.436187]]
+          ],
+          [
+            [[12.351649, 45.436316], [12.355612, 45.435303], [12.355619, 45.435316], [12.351656, 45.436328], [12.351649, 45.436316]]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "medieval-arsenale-north-wall",
+        "eras": ["c1346"],
+        "kind": "building",
+        "height": 8.2,
+        "label": {"en": "Arsenale north wall on the San Daniele embankment", "it": "Muro nord dell’Arsenale sull’argine di San Daniele"},
+        "note": {"en": "Dorigo dates a wall along the San Daniele embankment shortly after 1329, closing the 1325 extension on the north. He describes the walls of this phase as built of large Gothic brick from the two kilns ordered in 1327. The wall is drawn behind the Isolotto slips and joined to the old yard’s north-east tower. Its line is inferred. No medieval height is recorded, so the 7 m wall-walk and square merlons follow the rest of the enclosure.", "it": "Dorigo data poco dopo il 1329 un muro lungo l’argine di San Daniele, che chiudeva a nord l’ampliamento del 1325. Descrive le mura di questa fase come costruite con i grossi mattoni gotici delle due fornaci deliberate nel 1327. Il muro è reso dietro gli scali dell’Isolotto e collegato alla torre nord-est del cantiere vecchio. Il tracciato è ipotetico. Nessuna fonte registra l’altezza medievale, perciò il cammino di ronda a 7 m e i merli quadrati seguono il resto del recinto."},
+        "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
+        "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-arsenale",
         "material": "brick"
       }

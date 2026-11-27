@@ -35,6 +35,27 @@ function reaches(group, { west, south, east, north }, height) {
   })
 }
 
+// Distinct ridge lines among the highest vertices, measured along the given local axis.
+// The sign of the other axis keeps the two slip rows on either side of the old basin apart.
+function ridgeCount(group, axis) {
+  const tops = group.children.flatMap(({ geometry }) => {
+    const position = geometry.getAttribute('position')
+    return Array.from({ length: position.count }, (_, i) => [position.getX(i), position.getY(i), position.getZ(i)])
+  })
+  const height = Math.max(...tops.map(([, , z]) => z))
+  return new Set(tops.filter(([, , z]) => z > height - 0.01)
+    .map(point => `${Math.sign(point[1 - axis])}:${Math.round(point[axis] * 10)}`)).size
+}
+
+function inside(ring, [x, y]) {
+  let result = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [[xi, yi], [xj, yj]] = [ring[i], ring[j]]
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) result = !result
+  }
+  return result
+}
+
 const landmark = (eraId, id) => earlyArsenaleLandmarks(arsenale(eraId)).find(item => item.id === id)
 
 function meshNames(eraId, features) {
@@ -51,7 +72,7 @@ test('both medieval editions show the corner towers and the towered water gate a
     for (const [id, towers, height] of [
       ['medieval-arsenale-corner-towers', 4, 13.2],
       ['medieval-arsenale-water-gate', 2, 15.2],
-      ['medieval-arsenale-walls', eraId === 'c1200' ? 5 : 7, 8.2],
+      ['medieval-arsenale-walls', 5, 8.2],
       ['medieval-arsenale-old-sheds', eraId === 'c1200' ? 2 : 3, 6.4],
     ]) {
       const { geometry, properties } = feature(eraId, id)
@@ -71,10 +92,12 @@ test('both medieval editions show the corner towers and the towered water gate a
       for (const plan of arsenalePlans(geometry)) assert.ok(reaches(group, plan, properties.height), `${eraId} ${id}`)
     }
   }
+  const laterOnly = ['medieval-arsenale-gorne-wall', 'medieval-arsenale-north-wall', 'medieval-arsenale-new-yards']
   const later = new Set(meshNames('c1346', earlySiteFeatures('c1346').features).map(([id]) => id))
-  assert.ok(later.has('medieval-arsenale-gorne-wall') && later.has('medieval-arsenale-new-yards'))
+  assert.ok(laterOnly.every(id => later.has(id)))
   const earlier = new Set(meshNames('c1200', earlySiteFeatures('c1200').features).map(([id]) => id))
-  assert.ok(!earlier.has('medieval-arsenale-gorne-wall') && !earlier.has('medieval-arsenale-new-yards'))
+  assert.ok(laterOnly.every(id => !earlier.has(id)))
+  assert.equal(arsenalePlans(feature('c1346', 'medieval-arsenale-north-wall').geometry).length, 2)
 })
 
 test('the corner towers keep Dorigo’s 480 by 600 Roman feet in both editions', () => {
@@ -144,7 +167,7 @@ test('close views keep the far Isolotto slips and north wall, and distant slip r
   // A close view over the east end of the Isolotto lies far from the gate anchor.
   const view = /** @type {[number, number, number, number]} */ ([12.3536, 45.4348, 12.3560, 45.4362])
   assert.ok(!landmarkNearView({ coordinate: arsenaleGate }, view))
-  for (const id of ['medieval-arsenale-new-yards', 'medieval-arsenale-walls']) {
+  for (const id of ['medieval-arsenale-new-yards', 'medieval-arsenale-north-wall']) {
     assert.ok(landmarkNearView(landmark('c1346', id), view), id)
   }
   assert.ok(!landmarkNearView(landmark('c1346', 'medieval-arsenale-water-gate'), view))
@@ -175,7 +198,8 @@ test('each Arsenale mesh has its own sourced material and colour record', () => 
   const expected = {
     c1200: { 'medieval-arsenale-walls': ['altinella-brick', 'altinella-brick'], 'medieval-arsenale-corner-towers': ['altinella-brick', 'altinella-brick'],
       'medieval-arsenale-water-gate': ['altinella-brick', 'altinella-brick'], 'medieval-arsenale-old-sheds': ['timber', 'timber'] },
-    c1346: { 'medieval-arsenale-walls': ['gothic-brick', 'gothic-brick'], 'medieval-arsenale-gorne-wall': ['gothic-brick', 'gothic-brick'],
+    c1346: { 'medieval-arsenale-walls': ['altinella-brick', 'altinella-brick'], 'medieval-arsenale-gorne-wall': ['gothic-brick', 'gothic-brick'],
+      'medieval-arsenale-north-wall': ['gothic-brick', 'gothic-brick'],
       'medieval-arsenale-corner-towers': ['altinella-brick', 'altinella-brick'], 'medieval-arsenale-water-gate': ['altinella-brick', 'altinella-brick'],
       'medieval-arsenale-old-sheds': ['timber', 'timber'], 'medieval-arsenale-new-yards': ['gothic-brick', 'clay-roof-tile'] },
   }
@@ -189,6 +213,22 @@ test('each Arsenale mesh has its own sourced material and colour record', () => 
         assert.equal(appearance[field].grade, 'C', `${eraId} ${id} ${field}`)
         assert.ok(appearance[field].note.en && appearance[field].note.it, `${eraId} ${id} ${field}`)
       }
+    }
+  }
+})
+
+test('the slip rows build their counted bays and every Isolotto slip opens onto the new basin', () => {
+  const sheds = eraId => landmark(eraId, 'medieval-arsenale-old-sheds').build(false)
+  assert.equal(ridgeCount(sheds('c1200'), 1), 24)
+  assert.equal(ridgeCount(sheds('c1346'), 1), 22)
+  const isolotto = landmark('c1346', 'medieval-arsenale-new-yards').build(false)
+  assert.equal(ridgeCount(isolotto, 0), 18)
+  const [row] = arsenalePlans(feature('c1346', 'medieval-arsenale-new-yards').geometry)
+  const basin = feature('c1346', 'medieval-arsenale-nuovo').geometry.coordinates[0].map(arsenaleLocal)
+  const bay = (row.east - row.west) / 18
+  for (let i = 0; i < 18; i++) {
+    for (const offset of [0.25, 0.5, 0.75]) {
+      assert.ok(inside(basin, [row.west + (i + offset) * bay, row.south - 2]), `bay ${i + 1}`)
     }
   }
 })

@@ -6,15 +6,16 @@ import { arsenaleGate } from './scene-location.js'
 // toward the east and +y runs north along it, on the axis of the present Darsena Vecchia.
 export const arsenaleBearing = 20
 
-const wallIds = ['medieval-arsenale-walls', 'medieval-arsenale-gorne-wall']
+const wallIds = ['medieval-arsenale-walls', 'medieval-arsenale-gorne-wall', 'medieval-arsenale-north-wall']
 const towerIds = ['medieval-arsenale-corner-towers', 'medieval-arsenale-water-gate']
 const timberSlips = 'medieval-arsenale-old-sheds'
 const masonrySlips = 'medieval-arsenale-new-yards'
 export const arsenaleMeshIds = [...wallIds, ...towerIds, timberSlips, masonrySlips]
 
 const merlon = { height: 1.2, width: 1.1, spacing: 2.2 }
-// Twelve slips a side in the old yard and eighteen on the Isolotto.
-const bayWidths = { [timberSlips]: 12.2, [masonrySlips]: 166 / 18 }
+// Twelve 12.2 m slips a side in the old yard. Menichelli counts eighteen in the Isolotto row.
+const timberBay = 12.2
+const isolottoBays = 18
 
 const anchor = maplibregl.MercatorCoordinate.fromLngLat(arsenaleGate)
 const metres = anchor.meterInMercatorCoordinateUnits()
@@ -76,7 +77,7 @@ function tower(g, { west, south, east, north }, height) {
 // Overview geometry drops slender parts, so distant rows keep thicker posts at each end.
 /** @param {LandmarkGeometry} g */
 function timberSlipRow(g, { west, south, east, north }, eaves, rise) {
-  const count = Math.round((north - south) / bayWidths[timberSlips])
+  const count = Math.round((north - south) / timberBay)
   const bay = (north - south) / count
   const depth = east - west
   const posts = g.overview ? 2 : Math.round(depth / 5) + 1
@@ -95,7 +96,7 @@ function timberSlipRow(g, { west, south, east, north }, eaves, rise) {
 // Brick party walls and a back wall carry tiled gables. The fronts open onto the basin.
 /** @param {LandmarkGeometry} g */
 function masonrySlipRow(g, { west, south, east, north }, eaves, rise) {
-  const count = Math.round((east - west) / bayWidths[masonrySlips])
+  const count = isolottoBays
   const bay = (east - west) / count
   const depth = north - south
   for (let i = 0; i <= count; i++) g.box(west + i * bay, (south + north) / 2, 0, 0.6, depth, eaves, 'brick')
