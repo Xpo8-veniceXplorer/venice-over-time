@@ -11,8 +11,8 @@ const editions = [
 ]
 
 for (const [locale, prePort, port, transition, episcopal, cathedral] of [
-  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'A canal house and the early episcopal site', 'The cathedral complex after 1008'],
-  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Una casa sul canale e il primo sito episcopale', 'Il complesso della cattedrale dopo il 1008'],
+  ['en', 'Late Roman activity at Torcello', 'The early port quarter', 'From warehouse to timber housing', 'Earlier housing and the episcopal site', 'The cathedral complex after 1008'],
+  ['it', 'Frequentazione tardoromana a Torcello', 'Il primo quartiere portuale', 'Dal magazzino alle abitazioni lignee', 'Le abitazioni precedenti e il sito episcopale', 'Il complesso della cattedrale dopo il 1008'],
 ]) {
   test(`the static ${locale} reader includes the dated Torcello phases and citations`, () => {
     const html = reader(locale)
@@ -27,5 +27,11 @@ for (const [locale, prePort, port, transition, episcopal, cathedral] of [
       [`840 · ${episcopal}`, excavationSource],
       [`1200 · ${cathedral}`, cathedralSource],
     ])
+    assert.match(article, locale === 'it'
+      ? /all’inizio dell’VIII secolo.*Area 6000.*argilla compatta.*possibile presenza di un assito.*soglie in pietra.*XIII–XV secolo.*incerti.*posizione dell’ingresso/
+      : /beginning of the eighth century.*Area 6000.*compact clay make-up.*infer a plank floor.*stone thresholds.*thirteenth to fifteenth centuries.*doorway location remain uncertain/)
+    assert.match(article, locale === 'it'
+      ? /seconda metà dell’VIII secolo.*spoliazione e l’abbandono.*fine dell’VIII e l’inizio del IX secolo/
+      : /second half of the eighth century.*stripping and abandonment.*late eighth or early ninth century/)
   })
 }

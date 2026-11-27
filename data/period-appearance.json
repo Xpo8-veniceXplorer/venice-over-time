@@ -775,18 +775,6 @@
         }
       }
     ],
-    "torcello-canal-house-hearth": [
-      {
-        "eraIds": ["c840"],
-        "surface": {
-          "value": "hearth-stone-brick-clay", "grade": "C", "sourceIds": ["torcello-scavata-surfaces"],
-          "note": {
-            "en": "The illustrative tint marks the hearth made with reused stone, brick fragments and burnt clay inside the beaten-clay floor. A measured 1.1 m side informs the schematic hearth.",
-            "it": "La tinta indicativa distingue il focolare in pietra e frammenti di laterizi di reimpiego e argilla bruciata, all’interno del battuto d’argilla. Un lato misurato di 1,1 m è alla base dello schema."
-          }
-        }
-      }
-    ],
         "ca-foscari-reclamation": [
         {
           "eraIds": [
@@ -1185,23 +1173,6 @@
       {
         "eraIds": ["c540"],
         "wall": { "value": "timber", "grade": "C", "sourceIds": ["early-lagoon-housing"] }
-      }
-    ],
-    "torcello-canal-timber-houses": [
-      {
-        "eraIds": ["c840"],
-          "surface": {
-            "value": "compacted-clay",
-            "grade": "C",
-            "sourceIds": [
-              "torcello-scavata-surfaces", "torcello-calaon-materials", "period-appearance-plan"
-            ],
-            "note": {
-              "en": "The tint represents the excavated beaten-clay floor. Plaster fragments from later houses elsewhere on Torcello (Area 1000, Period VII, pp. 72–74) support a comparison with plastered timber walls. The wall finish and roof of this Area 5000 house remain unknown.",
-              "it": "La tinta rappresenta il battuto d’argilla rinvenuto. Frammenti di intonaco da case più tarde in un altro settore di Torcello (Area 1000, periodo VII, pp. 72–74) offrono un confronto per le pareti lignee intonacate. La finitura delle pareti e la copertura di questa casa dell’Area 5000 restano ignote."
-            }
-          },
-        "wall": { "value": "timber", "grade": "C", "sourceIds": ["torcello-scavata-surfaces"] }
       }
     ],
     "altinum-episcopal-church": [
