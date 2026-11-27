@@ -22,8 +22,8 @@ const views = [
   {
     path: '/it/',
     picks: {
-      18: [[556, 366], [655, 245], [598, 414], [765, 513], [620, 286]],
-      14.9: [[630, 361], [642, 350], [635, 368], [654, 377], [636, 351]],
+      18: [[556, 375], [655, 253], [598, 422], [765, 521], [620, 294]],
+      14.9: [[630, 370], [642, 358], [635, 376], [654, 385], [636, 360]],
     },
     names: ['Stalon, mercato del pesce al minuto', 'Pescheria, mercato del pesce all’ingrosso'],
     limits: 'Restano da verificare il tracciato dei muri a terra',
