@@ -8,8 +8,8 @@
   "date": "2026-11-27",
   "record": "/reviews/district-audits/rivoalto-c840-research.json",
   "note": {
-    "en": "The sources cover the ducal seat, the four readings of the first San Marco, San Zaccaria, San Lorenzo, Olivolo and the 840 pact. The wills, the pact, Lorenzoni, Galli, the relic translation, the MUVE guide and Di Lenardo et al. were read. The MUVE page numbers were wrong and are corrected. The dating model assigns none of Martinelli’s basilica timbers to the first church, so its readings keep date C.",
-    "it": "Le fonti coprono la sede ducale, le quattro letture della prima San Marco, San Zaccaria, San Lorenzo, Olivolo e il patto dell’840. Sono stati letti i testamenti, il patto, Lorenzoni, Galli, la traslazione delle reliquie, la guida MUVE e Di Lenardo et al. I numeri di pagina della guida MUVE erano errati e sono corretti. Il modello cronologico non attribuisce alla prima chiesa nessuno dei legni della basilica datati da Martinelli, per cui le sue letture mantengono la data C."
+    "en": "The sources cover the ducal seat, the four readings of the first San Marco, San Zaccaria, San Lorenzo, Olivolo and the 840 pact. The wills, the pact, Lorenzoni, Galli, the relic translation, the MUVE guide and Di Lenardo et al. were read. Herzner’s article could not be reached, so his reading was checked against Lorenzoni’s account. The MUVE page numbers were wrong and are corrected. The dating model assigns none of Martinelli’s basilica timbers to the first church, so its readings keep date C.",
+    "it": "Le fonti coprono la sede ducale, le quattro letture della prima San Marco, San Zaccaria, San Lorenzo, Olivolo e il patto dell’840. Sono stati letti i testamenti, il patto, Lorenzoni, Galli, la traslazione delle reliquie, la guida MUVE e Di Lenardo et al. Non è stato possibile consultare l’articolo di Herzner, per cui la sua lettura è stata verificata sul resoconto di Lorenzoni. I numeri di pagina della guida MUVE erano errati e sono corretti. Il modello cronologico non attribuisce alla prima chiesa nessuno dei legni della basilica datati da Martinelli, per cui le sue letture mantengono la data C."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -17,14 +17,14 @@
   },
   "branch": "t3/rivoalto-four-editions-acceptance",
   "reviewedFiles": {
-    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
-    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "3a96eb5fb39b80b5623327dd74ae9a1d6874de3cf9aff36b0e6cc5ee53ec188c",
     "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
     "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
-    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
-    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-landscape.js": "b8b7cbe32843605c9fe814fe9c500973566c868215bc562d22e5f7003804613b",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
     "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
     "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
   },
@@ -48,10 +48,10 @@
       "checked": "22 × 5.5 m courtyard area excavated in 2004 to 1.8 m below MSL; wattle structures dated by 14C on bark-edge samples; first structure cal AD 610–665, latest cal AD 690–770 (95%); fig. 6: Malibran structure E oak to year 212 complete to bark edge; ex-Cinema US 1282 oak to year 191 at the heartwood/sapwood boundary with 11–40 lost rings; last wattle structures within decades of AD 700, a possible pause in reclamation."
     },
     "supplement": {
-      "reference": "Meadows, Martinelli and Fozzati, online supplement (2020 update), pp. 2–6, 11–13",
+      "reference": "Meadows, Martinelli and Fozzati, online supplement (2020 update), pp. 2–6, 12–14",
       "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
       "access": "full text (archived copy of the publisher PDF)",
-      "checked": "Martinelli (2003): seven AMS and ten radiometric dates on wood from basilica coring; model places them after the traditional start of 828 as “structural timbers”, consistent with timbers predating the 11th-century basilica; none assigned to the first church; phase ages 1176–905 BP. San Lorenzo: reed structure OxA-3339, stake in a canal bank OxA-6769, twigs and canes OxA-7012/8199; three structural timbers and three burials “believed to originate in the early ninth century”; first church = combine of two timbers. Model comment prints 201 for US1282 but codes the 202–231 range."
+      "checked": "Martinelli (2003): seven AMS and ten radiometric dates on wood from basilica coring; the model (pp. 12–13) places them, later remeasurements and a newly dated pole after a start of 828 that it assumes from tradition, as “structural timbers”, consistent with timbers predating the 11th-century basilica; none assigned to the first church; phase ages 1176–905 BP. San Lorenzo: reed structure OxA-3339, stake in a canal bank OxA-6769, twigs and canes OxA-7012/8199; three structural timbers and three burials “believed to originate in the early ninth century”; first church = combine of two timbers. Model comment prints 201 for US1282 but codes the 202–231 range."
     },
     "gfm2017": {
       "reference": "Gelichi, Ferri and Moine 2017, Venezia e la laguna tra IX e X secolo, pp. 94–98, 102",
@@ -134,20 +134,26 @@
     "herzner": {
       "reference": "Herzner 1985",
       "url": "https://doi.org/10.7767/wjk-1985-0102",
-      "access": "not read in full; the reading follows Lorenzoni, as its note says",
-      "checked": "DOI resolves."
+      "access": "not read: the publisher site blocks automated access behind a security check",
+      "checked": "DOI resolves. The Herzner reading was checked against Lorenzoni’s account (nn. 39–40) only, and its note says so."
     },
     "venturi": {
       "reference": "Venturi 2018, San Zaccaria pavement, pp. 40–41",
       "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
       "access": "not retrieved (403; archived copy truncated)",
-      "checked": "The San Zaccaria note already presents the fragment’s identity as uncertain. No grade depends on it."
+      "checked": "The unverified wave-pattern attribution is removed from the San Zaccaria note, which now cites Lorenzoni and Barral only."
     },
     "barral": {
       "reference": "Barral i Altet 1978, pp. 93–94",
       "url": "https://doi.org/10.3406/bsnaf.1978.8449",
-      "access": "p. 93 excerpt only",
-      "checked": "Preliminary report on an opus tessellatum and opus sectile pavement. The dating on p. 94 was not seen."
+      "access": "Persée text of pp. 93–94 read",
+      "checked": "An opus tessellatum and opus sectile pavement in the older building now the San Tarasio chapel, dated to the first half of the 12th century by comparison with San Donato at Murano (1141). Page 94 does not discuss the lower fragment Lorenzoni cites."
+    },
+    "gliozzo2025": {
+      "reference": "Gliozzo, Ferri and Braschi 2025, Archaeological and Anthropological Sciences 17, pp. 1, 3",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0",
+      "access": "article text read on the publisher page (CC BY 4.0) in a browser; the PDF and the Florence repository refused automated download",
+      "checked": "Period 1 waterfront structures, 4th to mid-6th century; Period 2 roads linking a building to the lagoon, end of the 6th to end of the 7th century; Period 3 replacement building on foundations of bricks, roof tiles and reused stone with clay floors and a likely timber superstructure, beginning of the 8th to beginning of the 9th century, abandoned before or around the building of the episcopal church."
     },
     "palaeochannels": {
       "reference": "Madricardo and Donnici 2014",
@@ -199,7 +205,7 @@
     {
       "event": "San Lorenzo first church",
       "earliest": "early 9th century",
-      "record": "14C on structural timbers; supplement pp. 4, 13",
+      "record": "14C on structural timbers; supplement pp. 4, 13–14",
       "grade": "A"
     },
     {
@@ -218,7 +224,7 @@
       "event": "Ninth-century dwelling at Ca’ Vendramin",
       "earliest": "8th century",
       "latest": "9th century",
-      "record": "Gelichi 2010, p. 9; Gelichi, Ferri and Moine 2017, p. 102 (pottery)",
+      "record": "Gelichi 2010, p. 9 (pottery); Gelichi 2015, fig. 4; Gelichi, Ferri and Moine 2017, p. 102",
       "grade": "C"
     },
     {
@@ -260,8 +266,8 @@
     },
     {
       "id": "san-zaccaria-pavement",
-      "en": "Venturi 2018 and Barral 1978, p. 94, could not be read; no grade depends on them.",
-      "it": "Non è stato possibile leggere Venturi 2018 e Barral 1978, p. 94; nessun grado dipende da essi."
+      "en": "Venturi 2018 could not be read, so its attribution is removed from the San Zaccaria note. Barral pp. 93–94 was read.",
+      "it": "Non è stato possibile leggere Venturi 2018, per cui la sua attribuzione è stata tolta dalla nota di San Zaccaria. Barral, pp. 93–94, è stato letto."
     }
   ],
   "acquisitions": [
@@ -286,8 +292,8 @@
     "reviewer": "Atlas research review · Rivoalto 421–c. 840 (Claude)",
     "date": "2026-11-27",
     "note": {
-      "en": "The sources cover the ducal seat, the four readings of the first San Marco, San Zaccaria, San Lorenzo, Olivolo and the 840 pact. The wills, the pact, Lorenzoni, Galli, the relic translation, the MUVE guide and Di Lenardo et al. were read. The MUVE page numbers were wrong and are corrected. The dating model assigns none of Martinelli’s basilica timbers to the first church, so its readings keep date C.",
-      "it": "Le fonti coprono la sede ducale, le quattro letture della prima San Marco, San Zaccaria, San Lorenzo, Olivolo e il patto dell’840. Sono stati letti i testamenti, il patto, Lorenzoni, Galli, la traslazione delle reliquie, la guida MUVE e Di Lenardo et al. I numeri di pagina della guida MUVE erano errati e sono corretti. Il modello cronologico non attribuisce alla prima chiesa nessuno dei legni della basilica datati da Martinelli, per cui le sue letture mantengono la data C."
+      "en": "The sources cover the ducal seat, the four readings of the first San Marco, San Zaccaria, San Lorenzo, Olivolo and the 840 pact. The wills, the pact, Lorenzoni, Galli, the relic translation, the MUVE guide and Di Lenardo et al. were read. Herzner’s article could not be reached, so his reading was checked against Lorenzoni’s account. The MUVE page numbers were wrong and are corrected. The dating model assigns none of Martinelli’s basilica timbers to the first church, so its readings keep date C.",
+      "it": "Le fonti coprono la sede ducale, le quattro letture della prima San Marco, San Zaccaria, San Lorenzo, Olivolo e il patto dell’840. Sono stati letti i testamenti, il patto, Lorenzoni, Galli, la traslazione delle reliquie, la guida MUVE e Di Lenardo et al. Non è stato possibile consultare l’articolo di Herzner, per cui la sua lettura è stata verificata sul resoconto di Lorenzoni. I numeri di pagina della guida MUVE erano errati e sono corretti. Il modello cronologico non attribuisce alla prima chiesa nessuno dei legni della basilica datati da Martinelli, per cui le sue letture mantengono la data C."
     },
     "record": "/reviews/district-audits/rivoalto-c840-research.json"
   }

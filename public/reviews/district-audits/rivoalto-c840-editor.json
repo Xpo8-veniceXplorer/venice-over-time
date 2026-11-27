@@ -8,8 +8,8 @@
   "date": "2026-11-27",
   "record": "/reviews/district-audits/rivoalto-c840-editor.json",
   "note": {
-    "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 20 grades were corrected: 19 roofs to N, and Ca’ Vendramin’s date from D to C. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
-    "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 20 gradi: 19 coperture portate a N e la data di Ca’ Vendramin da D a C. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+    "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 21 grades were corrected: 20 roofs to N, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+    "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 21 gradi: 20 coperture portate a N e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -17,24 +17,24 @@
   },
   "branch": "t3/rivoalto-four-editions-acceptance",
   "reviewedFiles": {
-    "data/early-rivoalto.json": "e27930a9b8bd9297c7f9f77b171620193cb66016cc5847ca1c51037f4d619b6b",
-    "data/early-ducal.json": "a758fdeceb361a1f65824162233d8be0119a5c510dc6b52fff4bf8de6a716280",
+    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "data/early-ducal.json": "3a96eb5fb39b80b5623327dd74ae9a1d6874de3cf9aff36b0e6cc5ee53ec188c",
     "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
     "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
     "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
     "data/period-appearance.json": "ce8f65f92a6b57981befa4a42964d1cda5ad75edc63c6d68c9213306eea227c1",
-    "src/early-landscape.js": "c61b07f1339814235c355aa8e62c72602c919b0462bc12bfada8dbce9ba87a81",
-    "src/early-landscape-sources.js": "7503b831b303bce74538aacefba60c6e4ff3978a099511615befab0dfed210ff",
+    "src/early-landscape.js": "b8b7cbe32843605c9fe814fe9c500973566c868215bc562d22e5f7003804613b",
+    "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
     "src/early-editions.js": "40de9f7404b4391a0bf1bd589a442d9d9bfabe1260598e36396591dcf2eb80cc",
     "src/catalog.js": "005828c762ba54a559eea763e0313cd5519bf960dd687e43111fdb0b9f15b387"
   },
   "gradeScore": {
     "storedSlots": 210,
-    "notApplicable": 23,
-    "applicable": 187,
-    "correctedInThisBranch": 20,
+    "notApplicable": 24,
+    "applicable": 186,
+    "correctedInThisBranch": 21,
     "failingAfterCorrection": 0,
-    "failurePercentBeforeCorrection": 9.52,
+    "failurePercentBeforeCorrection": 10.0,
     "failurePercentAfterCorrection": 0
   },
   "checks": {
@@ -77,12 +77,13 @@
         "height": {
           "grade": "D",
           "outcome": "supported",
-          "basis": "Flat marker; the house’s height is unknown (D allowed before 900)."
+          "basis": "Flat marker; the house’s height is unknown."
         },
         "roof": {
-          "grade": "D",
-          "outcome": "supported",
-          "basis": "Unknown (D allowed before 900)."
+          "grade": "N",
+          "before": "D",
+          "outcome": "corrected",
+          "basis": "The flat locator has no roof. Corrected from D; the note keeps the house’s roof as unresolved."
         },
         "appearance": {
           "grade": "D",
@@ -93,7 +94,7 @@
           "grade": "C",
           "before": "D",
           "outcome": "corrected",
-          "basis": "Corrected from D to C. Gelichi 2010, p. 9, dates the earliest pottery to the 8th–9th century, and Gelichi, Ferri and Moine 2017, p. 102, report ninth-century dwelling structures dated by glazed pottery."
+          "basis": "Corrected from D to C. Gelichi 2010, p. 9, dates the earliest pottery associations to the 8th–9th century; Gelichi 2015, fig. 4, captions Gobbo’s plan as ninth-century; Gelichi, Ferri and Moine 2017, p. 102, report ninth-century dwelling structures."
         }
       },
       "engineeringErrors": []
@@ -317,7 +318,7 @@
         "date": {
           "grade": "A",
           "outcome": "supported",
-          "basis": "Three structural timbers dated by 14C; the model combines two for the first church (supplement pp. 4, 13)."
+          "basis": "Three structural timbers dated by 14C; the model combines two for the first church (supplement pp. 4, 13–14)."
         }
       },
       "engineeringErrors": []
@@ -463,7 +464,6 @@
       "sourceIds": [
         "justinian-will",
         "lorenzoni-1992",
-        "venturi-san-zaccaria-pavement",
         "barral-san-zaccaria-pavement",
         "gelichi-ferri-moine-2017",
         "osm-san-zaccaria"
@@ -497,7 +497,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "The will of [829] attests the monastery; Lorenzoni n. 24 notes a probable ninth-century mosaic fragment."
+          "basis": "The will of [829] attests the monastery. Lorenzoni n. 24 notes a probable ninth-century mosaic fragment below the San Tarasio floor; Barral dates the medieval pavement there to the first half of the 12th century. The note now cites only these two."
         }
       },
       "engineeringErrors": []
@@ -671,7 +671,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+          "basis": "Will of [829] and the consecration tradition (C). The dating model assumes a start of 828 and assigns none of the basilica’s cored structural timbers to the first church, so no A."
         }
       },
       "engineeringErrors": []
@@ -717,7 +717,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+          "basis": "Will of [829] and the consecration tradition (C). The dating model assumes a start of 828 and assigns none of the basilica’s cored structural timbers to the first church, so no A."
         }
       },
       "engineeringErrors": []
@@ -763,7 +763,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+          "basis": "Will of [829] and the consecration tradition (C). The dating model assumes a start of 828 and assigns none of the basilica’s cored structural timbers to the first church, so no A."
         }
       },
       "engineeringErrors": []
@@ -806,7 +806,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+          "basis": "Will of [829] and the consecration tradition (C). The dating model assumes a start of 828 and assigns none of the basilica’s cored structural timbers to the first church, so no A."
         }
       },
       "engineeringErrors": []
@@ -851,7 +851,7 @@
         "date": {
           "grade": "C",
           "outcome": "supported",
-          "basis": "Will of [829] and the consecration tradition (C). The basilica’s cored structural timbers are not assigned to the first church in the dating model, so no A."
+          "basis": "Will of [829] and the consecration tradition (C). The dating model assumes a start of 828 and assigns none of the basilica’s cored structural timbers to the first church, so no A."
         }
       },
       "engineeringErrors": []
@@ -1721,7 +1721,19 @@
     },
     {
       "id": "vendramin-date",
-      "resolution": "Date corrected from D to C on pottery-dated ninth-century dwelling structures."
+      "resolution": "Date corrected from D to C: Gelichi 2010, p. 9, dates the earliest pottery associations to the 8th–9th century; Gelichi 2015, fig. 4, captions the plan as ninth-century; Gelichi, Ferri and Moine 2017, p. 102, report ninth-century dwellings."
+    },
+    {
+      "id": "vendramin-roof",
+      "resolution": "The flat locator’s roof corrected from D to N; the note keeps the house’s roof unresolved."
+    },
+    {
+      "id": "san-zaccaria-note",
+      "resolution": "The unverified Venturi attribution is replaced by Barral’s twelfth-century date for the San Tarasio pavement, and the lower fragment’s identity stays uncertain."
+    },
+    {
+      "id": "basilica-timbers-citation",
+      "resolution": "Supplement cited at pp. 3–5 and 12–13, and 828 described as the model’s assumed start."
     }
   ],
   "placesChecked": [
@@ -1762,8 +1774,8 @@
     "reviewer": "Atlas historical editor · Rivoalto 421–c. 840 (Claude)",
     "date": "2026-11-27",
     "note": {
-      "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 20 grades were corrected: 19 roofs to N, and Ca’ Vendramin’s date from D to C. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
-      "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 20 gradi: 19 coperture portate a N e la data di Ca’ Vendramin da D a C. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
+      "en": "Every site and polygon was checked: 18 sites and 17 terrain cells, 210 stored grades. 21 grades were corrected: 20 roofs to N, and Ca’ Vendramin’s date from D to C. The San Zaccaria note now cites only the sources read. The opening reading follows Dorigo’s plan with an atrium, which Di Lenardo et al. favour. About 8.83 km² changes class between the low and high water scenarios.",
+      "it": "Ogni sito e poligono è stato verificato: 18 siti e 17 unità di terreno, 210 gradi registrati. Sono stati corretti 21 gradi: 20 coperture portate a N e la data di Ca’ Vendramin da D a C. La nota di San Zaccaria cita ora solo le fonti lette. La lettura iniziale segue la pianta di Dorigo con atrio, preferita da Di Lenardo et al. Circa 8,83 km² cambiano classe tra lo scenario basso e quello alto."
     },
     "record": "/reviews/district-audits/rivoalto-c840-editor.json"
   }
