@@ -57,7 +57,8 @@ test('residential frontage and the edition palette disclose different evidence i
     assert.match(card, date)
     const buildingId = 'ctrn-unmatched-1a'
     const fallback = featureCard('today', 'ordinary-building', locale, { ...house, building_id: buildingId })
-    assert.doesNotMatch(fallback, /Façade type|Tipo di facciata/)
+    assert.doesNotMatch(fallback, /Residential frontage|Fronte residenziale/)
+    assert.match(fallback, /House \(casa\) · C · Inferred|Casa · C · Inferito/)
     assert.match(fallback, palette)
     const colourRow = row(fallback, locale === 'en' ? 'Wall colour' : 'Colore dei muri')
     const roofRow = row(fallback, locale === 'en' ? 'Roof material' : 'Materiale della copertura')

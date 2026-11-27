@@ -1,0 +1,206 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import maplibregl from 'maplibre-gl'
+import Pbf from 'pbf'
+import { Scene, ShaderLib } from 'three'
+import data from '../data/facade-types.json' with { type: 'json' }
+import { domesticFacadeEditions, domesticFacadeFor } from '../src/domestic-facades.js'
+import { facadeTypeEditions, facadeTypeFor, facadeTypeIds, facadeTypeRule, footprintMetrics, inferFacadeType, trimWidth,
+  typeFacadeEligible, typeFacadeFor } from '../src/facade-types.js'
+import { mendicantiFrontage } from '../src/mendicanti-1913-frontage.js'
+import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
+import { appearanceFor, periodAppearanceSources } from '../src/period-materials.js'
+import { featureCard } from '../src/review-reader.js'
+import { bayLayout, typeFacadeMaterial, typeFacades } from '../src/type-facades.js'
+
+globalThis.location ??= new URL('https://example.com')
+
+const { LngLatBounds, MercatorCoordinate } = maplibregl
+const origin = MercatorCoordinate.fromLngLat([12.335, 45.435])
+const scale = origin.meterInMercatorCoordinateUnits()
+const years = { '1500': 1500, c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026 }
+
+function buildingTile(tile) {
+  const { x, y, z } = tile
+  const layer = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${z}/${x}/${y}.pbf`, import.meta.url)))).layers.buildings
+  return Array.from({ length: layer.length }, (_, i) => ({ ...layer.feature(i).toGeoJSON(x, y, z), tile }))
+}
+
+function mapWith(features, bounds) {
+  const listeners = new Map()
+  return {
+    getZoom: () => 18,
+    getBounds: () => bounds,
+    getSource: () => ({}),
+    querySourceFeatures: () => features,
+    on: (type, listener) => listeners.set(type, listener),
+    off: type => listeners.delete(type),
+    triggerRepaint() {},
+  }
+}
+
+const square = side => [[[0, 0], [side, 0], [side, side], [0, side], [0, 0]]]
+const rectangle = (a, b) => [[[0, 0], [a, 0], [a, b], [0, b], [0, 0]]]
+
+test('every city edition has a sourced grade-C rule for each façade type', () => {
+  assert.deepEqual(Object.keys(facadeTypeEditions).toSorted(), domesticFacadeEditions.toSorted())
+  assert.deepEqual(facadeTypeIds, Object.keys(data.types))
+  for (const [eraId, year] of Object.entries(years)) {
+    assert.equal(facadeTypeEditions[eraId], year)
+    for (const type of facadeTypeIds) {
+      const rule = facadeTypeRule(eraId, type)
+      const context = `${eraId} ${type}`
+      assert.ok(rule, context)
+      assert.equal(rule.grade, 'C', context)
+      assert.ok(rule.sourceIds.length, context)
+      for (const id of rule.sourceIds) assert.match(periodAppearanceSources[id].url, /^https:\/\/opac\.sbn\.it\/bid\/[A-Z]{3}\d{7}$/, context)
+      assert.ok(rule.ground > 2 && rule.nobile >= rule.storey - 0.5 && rule.storey > 2, context)
+      assert.ok(rule.window.width > 0 && rule.window.height > rule.window.width, context)
+      assert.ok(rule.rhythm > rule.window.width + 0.5, context)
+      assert.ok(rule.door.height < rule.ground, context)
+      assert.ok(['flat', 'round', 'pointed'].includes(rule.window.arch), context)
+      assert.equal(typeof rule.stringCourses, 'boolean', context)
+      if (rule.polifora) assert.ok(['palazzo', 'palazzetto'].includes(type) && rule.polifora.lights >= 2, context)
+    }
+  }
+  assert.equal(facadeTypeRule('c1346', 'casa'), undefined)
+  assert.equal(facadeTypeRule('1846', 'church'), undefined)
+  assert.equal(facadeTypeRule('1500', 'palazzo').polifora.arch, 'pointed')
+  assert.deepEqual(facadeTypeRule('1913', 'palazzo').polifora.arch, ['pointed', 'round'])
+})
+
+test('no stone trim appears before its first supported year', () => {
+  for (const [eraId, year] of Object.entries(years)) {
+    for (const type of facadeTypeIds) {
+      const rule = facadeTypeRule(eraId, type)
+      const material = data.trimMaterials[rule.trim.material]
+      assert.ok(material, rule.trim.material)
+      assert.equal(rule.trim.firstYear, material.firstYear)
+      assert.ok(year >= rule.trim.firstYear)
+      assert.equal(trimWidth(eraId, rule), rule.trim.width)
+    }
+  }
+  // Istrian stone is documented from the second half of the 13th century.
+  assert.equal(data.trimMaterials['istrian-stone'].firstYear, 1250)
+  const late = { ...facadeTypeRule('1500', 'palazzo'), trim: { material: 'istrian-stone', firstYear: 1501, width: 0.14 } }
+  assert.equal(trimWidth('1500', late), 0)
+  assert.equal(trimWidth('c1729', late), 0.14)
+  const shader = { ...ShaderLib.standard, uniforms: {} }
+  typeFacadeMaterial('1500', { value: 1 }).onBeforeCompile(shader)
+  assert.deepEqual(shader.uniforms.typePolifora.value.map(({ w }) => w),
+    facadeTypeIds.map(type => facadeTypeRule('1500', type).trim.width))
+  assert.match(shader.vertexShader, /vTypeStoreys = typeStoreys\[facadeType\];/)
+  assert.match(shader.fragmentShader, /diffuseColor = typeFacadeColour\(diffuseColor\.rgb\);/)
+  assert.match(shader.fragmentShader, /if \(detail <= 0\.0\) discard;/)
+})
+
+test('the inferred type is deterministic for the same wall and footprint', () => {
+  const props = { building_id: 'osm-trial', tier: 'wall', base: 0, height: 15.2, first: 0, last: 7 }
+  const shuffled = Object.fromEntries(Object.entries(props).reverse())
+  const metrics = footprintMetrics(rectangle(300, 40), 0.1)
+  assert.equal(Math.round(metrics.area), 120)
+  assert.ok(Math.abs(metrics.aspect - 7.5) < 1e-9)
+  // Winding, starting corner and unit scale leave the measurement unchanged.
+  const reversed = footprintMetrics([rectangle(300, 40)[0].toReversed()], 0.1)
+  const rotated = footprintMetrics([[[300, 0], [300, 40], [0, 40], [0, 0], [300, 0]]], 0.1)
+  for (const other of [reversed, rotated]) {
+    assert.ok(Math.abs(other.area - metrics.area) < 1e-9 && Math.abs(other.aspect - metrics.aspect) < 1e-9)
+  }
+  assert.ok(Math.abs(footprintMetrics(square(100), 1).aspect - 1) < 1e-9)
+  assert.equal(footprintMetrics([square(100)[0], [[10, 10], [20, 10], [20, 20], [10, 20], [10, 10]]], 1).area, 9900)
+  for (let run = 0; run < 3; run++) {
+    assert.deepEqual(facadeTypeFor(props, metrics), facadeTypeFor(shuffled, { ...metrics }))
+  }
+  const casa = { ...props, height: 9 }
+  assert.equal(inferFacadeType(casa, footprintMetrics(rectangle(120, 100), 0.1)), 'casa')
+  assert.equal(inferFacadeType(casa, footprintMetrics(rectangle(300, 60), 0.1)), 'casa-a-schiera')
+  assert.equal(inferFacadeType(props, footprintMetrics(square(150), 0.1)), 'palazzetto')
+  assert.equal(inferFacadeType({ ...props, height: 18 }, footprintMetrics(square(25), 1)), 'palazzo')
+  assert.equal(inferFacadeType({ ...props, height: 18 }, footprintMetrics(square(45), 1)), 'institutional')
+  assert.equal(inferFacadeType({ ...props, height: 10 }, footprintMetrics(square(50), 1)), 'industrial')
+  assert.equal(inferFacadeType({ ...props, height: 18 }), 'palazzo')
+  assert.equal(inferFacadeType({ ...props, height: 12 }), 'palazzetto')
+  assert.equal(inferFacadeType(casa), 'casa')
+  assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'industrial' }, metrics), { type: 'industrial', basis: 'tiles' })
+  assert.deepEqual(facadeTypeFor({ ...casa, facade_type: 'church' }), { type: 'casa', basis: 'height' })
+})
+
+test('the window group sits in the centre bay of the entrance front only when it fits', () => {
+  const palazzo = facadeTypeRule('1500', 'palazzo')
+  const front = bayLayout(palazzo, 18, true)
+  assert.equal(front.bays % 2, 1)
+  assert.ok(front.polifora)
+  const group = palazzo.polifora.lights * palazzo.polifora.width + (palazzo.polifora.lights - 1) * 0.2
+  assert.ok(front.spacing >= group / 2 + palazzo.window.width / 2 + 0.4)
+  assert.equal(bayLayout(palazzo, 18, false).polifora, false)
+  assert.equal(bayLayout(palazzo, 3.5, true).polifora, false)
+  const casa = facadeTypeRule('1846', 'casa')
+  const long = bayLayout(casa, 30, false)
+  assert.equal(long.bays, Math.round((30 - 2 * Math.max(1, casa.rhythm * 0.45)) / casa.rhythm) + 1)
+  assert.ok(long.spacing >= casa.window.width + 0.5)
+  assert.deepEqual(bayLayout(casa, 3.4, false), { bays: 1, spacing: 0, polifora: false })
+})
+
+test('listed, audited and bespoke walls keep their own treatment', () => {
+  const features = buildingTile({ x: 35014, y: 23461, z: 16 })
+  const listed = features.find(({ properties: p }) => p.tier === 'wall' && p.first <= 1 && p.last >= 1 &&
+    domesticFacadeFor('c1729', p))
+  assert.ok(listed)
+  assert.equal(typeFacadeEligible('c1729', listed.properties), false)
+  const plain = features.find(({ properties: p }) => p.tier === 'wall' && p.first <= 1 && p.last >= 1 &&
+    typeFacadeEligible('c1729', p))
+  assert.ok(plain)
+  for (const key of ['ordinary_review', 'landmark_anchor']) {
+    assert.equal(typeFacadeEligible('c1729', { ...plain.properties, [key]: 'x' }), false, key)
+  }
+  assert.equal(typeFacadeEligible('c1729', { ...plain.properties, height_source: 'atlas-historic-market' }), false)
+  assert.equal(typeFacadeEligible('c1346', plain.properties), false)
+  const { edition, wallId } = mendicantiFrontage
+  const index = domesticFacadeEditions.indexOf(edition)
+  assert.equal(typeFacadeEligible(edition, { ...plain.properties, building_id: wallId, first: index, last: index }), false)
+  assert.equal(typeFacadeFor(edition, { ...plain.properties, building_id: wallId, first: index, last: index }), undefined)
+
+  const { x, y } = MercatorCoordinate.fromLngLat([12.336, 45.4375])
+  const tile = { x: Math.floor(x * 2 ** 16), y: Math.floor(y * 2 ** 16), z: 16 }
+  const rialto = buildingTile(tile)
+  const map = mapWith(rialto, new LngLatBounds([12.3348, 45.4369], [12.3372, 45.4385]))
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, 'c1729', origin, scale, appearanceFor, typeFacades)
+  const listedDraws = scene.children.flatMap(mesh => mesh.geometry.userData.domesticFacades?.buildings ?? [])
+  const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
+  assert.ok(listedDraws.length && generated)
+  const typed = generated.geometry.userData.typeFacades.buildings
+  assert.ok(typed.length)
+  assert.ok(listedDraws.every(id => !typed.includes(id)))
+  const byId = new Map(rialto.filter(({ properties: p }) => p.tier === 'wall' && p.base === 0 && p.first <= 1 && p.last >= 1)
+    .map(feature => [feature.properties.building_id, feature.properties]))
+  assert.ok(typed.every(id => typeFacadeEligible('c1729', byId.get(id))))
+  dispose()
+  assert.equal(scene.children.length, 0)
+})
+
+test('the inspector reports the drawn type at grade C with its typology sources', () => {
+  const features = buildingTile({ x: 35014, y: 23461, z: 16 })
+  const map = mapWith(features, new LngLatBounds([12.3365, 45.4372], [12.3385, 45.4386]))
+  const scene = new Scene()
+  const dispose = attachOrdinaryFacades(map, scene, '1846', origin, scale, appearanceFor, typeFacades)
+  const generated = scene.children.find(mesh => mesh.geometry.userData.typeFacades)
+  assert.ok(generated)
+  const [id] = generated.geometry.userData.typeFacades.buildings
+  const properties = features.find(({ properties: p }) => p.building_id === id && p.tier === 'wall' &&
+    p.first <= 2 && p.last >= 2).properties
+  const facade = typeFacadeFor('1846', properties)
+  assert.equal(facade.grade, 'C')
+  assert.match(facade.note.en, /inferred from the wall height and footprint size/)
+  assert.ok(facade.sourceIds.includes('lazzarini-istrian-stone'))
+  const label = data.types[facade.value].label
+  for (const [locale, grade] of [['en', 'C · Inferred'], ['it', 'C · Inferito']]) {
+    const card = featureCard('1846', 'ordinary-building', locale, properties)
+    assert.ok(card.includes(`${label[locale]} · ${grade}`), locale)
+    assert.match(card, /<dt>(?:Appearance|Aspetto)<\/dt><dd><details><summary>C · /)
+    assert.ok(card.includes('https://opac.sbn.it/bid/'))
+  }
+  dispose()
+})
