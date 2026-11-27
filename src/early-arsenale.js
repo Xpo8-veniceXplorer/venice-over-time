@@ -28,11 +28,14 @@ export function arsenaleLocal([lng, lat]) {
   return [east * Math.cos(angle) + south * Math.sin(angle), east * Math.sin(angle) - south * Math.cos(angle)]
 }
 
+/** @param {GeoJSON.Geometry} geometry */
+function polygonsOf(geometry) {
+  return geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
+}
+
 /** The local bounds of each authored rectangle. @param {GeoJSON.Geometry} geometry */
 export function arsenalePlans(geometry) {
-  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates]
-    : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
-  return polygons.map(([ring]) => {
+  return polygonsOf(geometry).map(([ring]) => {
     const points = ring.map(arsenaleLocal)
     const xs = points.map(([x]) => x)
     const ys = points.map(([, y]) => y)
@@ -70,14 +73,16 @@ function tower(g, { west, south, east, north }, height) {
 }
 
 // Plank roofs on posts run from the wall down to the basin. The ridges cross the row.
+// Overview geometry drops slender parts, so distant rows keep thicker posts at each end.
 /** @param {LandmarkGeometry} g */
 function timberSlipRow(g, { west, south, east, north }, eaves, rise) {
   const count = Math.round((north - south) / bayWidths[timberSlips])
   const bay = (north - south) / count
   const depth = east - west
-  const posts = Math.round(depth / 5) + 1
+  const posts = g.overview ? 2 : Math.round(depth / 5) + 1
+  const post = g.overview ? 0.7 : 0.3
   for (let i = 0; i <= count; i++) {
-    for (let j = 0; j < posts; j++) g.box(west + j * depth / (posts - 1), south + i * bay, 0, 0.3, 0.3, eaves, 'wood')
+    for (let j = 0; j < posts; j++) g.box(west + j * depth / (posts - 1), south + i * bay, 0, post, post, eaves, 'wood')
   }
   for (let i = 0; i < count; i++) {
     const y = south + (i + 0.5) * bay
@@ -104,9 +109,14 @@ export function earlyArsenaleLandmarks(features) {
     const { id, height, roofRise } = properties
     if (!arsenaleMeshIds.includes(id)) return []
     const plans = arsenalePlans(geometry)
+    const points = polygonsOf(geometry).flat(2)
+    const lngs = points.map(([lng]) => lng)
+    const lats = points.map(([, lat]) => lat)
     return [{
       id,
       coordinate: arsenaleGate,
+      // Long walls and the Isolotto row reach far from the gate. Keep them while any part is in view.
+      bounds: /** @type {[number, number, number, number]} */ ([Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)]),
       bearing: arsenaleBearing,
       pickable: true,
       /** @param {boolean} overview */

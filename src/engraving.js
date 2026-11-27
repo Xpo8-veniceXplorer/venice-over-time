@@ -174,8 +174,17 @@ export function pickBoteraSurface(eraId, ray, features, localToMercator, roof) {
 }
 
 /**
- * @param {{id: string, coordinate: [number, number], bearing: number, pickable?: boolean,
- *   checkExtrusions?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
+ * A landmark is built while its anchor, or any part of its optional bounds, lies near the viewport.
+ * @param {{coordinate: [number, number], bounds?: [number, number, number, number]}} landmark
+ * @param {[number, number, number, number]} view West, south, east and north edges.
+ */
+export function landmarkNearView({ coordinate: [lng, lat], bounds = [lng, lat, lng, lat] }, [west, south, east, north]) {
+  return bounds[2] >= west - .002 && bounds[0] <= east + .002 && bounds[3] >= south - .0014 && bounds[1] <= north + .0014
+}
+
+/**
+ * @param {{id: string, coordinate: [number, number], bounds?: [number, number, number, number], bearing: number,
+ *   pickable?: boolean, checkExtrusions?: boolean, build: (overview: boolean) => THREE.Group}[]} landmarks
  * @param {((id: string, tone: string) => keyof typeof gradeColors) | undefined} gradeFor
  * @param {string} eraId
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
@@ -365,10 +374,9 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const bounds = map.getBounds()
         const overview = map.getZoom() < 15.5
         for (const model of models.values()) model.visible = false
+        const view = /** @type {[number, number, number, number]} */ (bounds.toArray().flat())
         for (const item of landmarks) {
-          const [lng,lat] = item.coordinate
-          if (lng < bounds.getWest() - .002 || lng > bounds.getEast() + .002 ||
-              lat < bounds.getSouth() - .0014 || lat > bounds.getNorth() + .0014) continue
+          if (!landmarkNearView(item, view)) continue
           const level = item.id + (overview ? '/overview' : '/detail')
           if (!models.has(level)) models.set(level, buildLandmark(item, overview))
           models.get(level).visible = true
