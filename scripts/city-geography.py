@@ -652,6 +652,7 @@ def santa_marta_cubo_1997():
                            **({'event_ids': event} if event in events else {}))
             revised.append(dict(item, geometry=mapping(filled), properties=dict(props, **changes)))
     buildings[:] = revised
+    return event if event in events else None
 
 
 def persist(path, collection, **metadata):
@@ -1247,7 +1248,8 @@ if __name__ == '__main__':
     # after 1997 stood in no earlier edition either.
     bake.retire(buildings, {identifier: set(range(7)) for identifier in modern['omitted']})
     modern['openAir'] = open_air_theatre()
-    santa_marta_cubo_1997()
+    if cubo_event := santa_marta_cubo_1997():
+        evidence.event(pipelines.events[cubo_event])
     # Ordinary-review omissions in 1913 mask the parcels like omit_stock.
     castello_review = json.loads((ROOT / 'data/district-work/castello-1913-ordinary-review.json').read_text())
     omitted_footprints[5].extend(project(make_valid(shape(item['geometry']))) for item in buildings

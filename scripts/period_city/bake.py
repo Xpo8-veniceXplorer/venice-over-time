@@ -553,16 +553,19 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 if method:
                     # The kept massing stays with the grade of the estimate it agrees with. A wall without its own
                     # reader record also takes that estimate's evidence.
-                    survey = dict(height_source_id=today[identifier]['sourceId'], survey_eaves_m=props['height']) \
+                    survey = dict(height_source_id=today[identifier]['sourceId'], survey_eaves_m=today[identifier]['height']) \
                         if method == 'arpav-ctrn-edifici' and today[identifier].get('sourceId') else {}
                     changes = dict(height_source=MODERN_SOURCES[edition], height_method=method, height_grade='C', **survey)
-                    if not any(treatment in reason for treatment in OWN_RECORDS):
+                    own = any(treatment in reason for treatment in OWN_RECORDS)
+                    # A signed 1997 review shows only the height of the pipeline record (src/pipeline-evidence.js).
+                    if not own or (edition, identifier) in reviewed:
                         en, it = TODAY_NOTES[method]
                         changes['evidence_id'] = evidence.key(
                             't' if edition == 7 else 'y', 'city-today' if edition == 7 else 'city-1997',
                             {'en': KEPT_NOTE[0] + en, 'it': KEPT_NOTE[1] + it}, {
                                 attribute: ['arpav-ctrn-edifici'] if attribute == 'height' and
                                 method.startswith(('arpav', 'ctrn')) else ['openstreetmap'] for attribute in ATTRIBUTES})
+                    if not own:
                         changes.update(grades({attribute: 'C' for attribute in ATTRIBUTES},
                                               **({'footprint': 'B'} if edition == 7 else {})))
                     plans[edition][identifier] = (changes, props['height'])
@@ -710,7 +713,8 @@ class Carryback:
                       for i in self.church_tree.query(footprint, predicate='intersects')
                       if edition not in self.demolished.get(religious[i][0]['id'], ())), default=(0, None))
         host = max(((footprint.intersection(parcels[i][1]).area, i)
-                    for i in self.parcel_tree.query(footprint, predicate='intersects')), default=(0, None))
+                    for i in self.parcel_tree.query(footprint, predicate='intersects')
+                    if edition not in self.demolished.get(parcels[i][0]['id'], ())), default=(0, None))
         tall = identifier in today and today_row(today, identifier, stock_height)['height'] >= MONUMENT_HEIGHT
         if not context.coverage.contains(anchor):
             return 'outside-1808-coverage'
