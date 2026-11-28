@@ -324,14 +324,20 @@ FACADE_CLASSES = {'tower': 'tower', 'church': 'church', 'small': 'pavilion', 'in
                   'public': 'commercial', 'palace': 'palazzo'}
 
 
+# A building part this tall on a smaller footprint is the upper stage of a tower or campanile.
+SLENDER_AREA = 150
+
+
 def facade_type(footprint, height, row):
     kind = component_class(row)
     if kind in FACADE_CLASSES:
         return FACADE_CLASSES[kind]
+    if tall_part(row) and footprint.area < SLENDER_AREA:
+        return 'tower'
     if kind == 'house':
         return 'casa'
-    if footprint.area >= 650 and height >= 10:
-        return 'palazzo'
+    # Size alone does not make a palace: a large untagged component often merges a block of houses
+    # (public/reviews/district-audits/castello-1997-editor.json). Only palace and castle tags give palazzo.
     if footprint.area <= 45 and height < 5:
         return 'pavilion'
     return 'casa'
