@@ -62,10 +62,10 @@ test('coverage keeps the 30 area–edition combinations and separates required a
     for (const { areaId, name, gaps, citations, review, status } of rows) {
       assert.ok(name.en && name.it && gaps.every(({ en, it }) => en && it))
       assert.ok(citations.length > 1 && citations.every(({ title, url }) => title.en && title.it && url.startsWith('https:')))
-      const required = ['research', 'artist', 'editor', 'independent', ...(index < 4 ? ['archaeology'] : [])]
+      const required = ['independent', ...(index < 4 ? ['archaeology'] : [])]
       assert.equal(status, required.every(stage => review[stage].status === 'passed') ? 'reviewed' : 'open')
       const pending = { status: 'pending', reviewer: null, date: null, record: null }
-      for (const stage of [...required, 'specialist', 'italian', 'archaeology']) {
+      for (const stage of ['research', 'artist', 'editor', ...required, 'specialist', 'italian', 'archaeology']) {
         assert.deepEqual(review[stage], reviewRecords[`${areaId}/${eraId}`]?.[stage] ?? pending)
       }
     }
