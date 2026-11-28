@@ -29,13 +29,18 @@ function wallsAt(lng, lat) {
   return tiles.get(path)
 }
 
+// The chooser resolves the 1997 market row to the two market roofs (src/app.js).
+const market = JSON.parse(readFileSync(resolve(root,'data/district-work/san-polo-market-1997.json'),'utf8'))
 const results = []
 for (const packet of packets.filter(p => ['today','1997'].includes(p.eraId))) {
   const edition = packet.eraId === 'today' ? 7 : 6
   // A frozen row names the wall now drawn at its anchor (public/reviews/building-draws.json).
   const successors = packet.frozen?.successors ?? {}
-  for (const [sampled, lng, lat] of packet.ordinary) {
-    const id = Object.hasOwn(successors, sampled) ? successors[sampled] : sampled
+  const rows = packet.ordinary.flatMap(([sampled, lng, lat]) =>
+    packet.eraId === market.edition && sampled === market.stockId
+      ? Object.entries(market.markets).map(([id, { anchor }]) => [sampled, id, ...anchor])
+      : [[sampled, Object.hasOwn(successors, sampled) ? successors[sampled] : sampled, lng, lat]])
+  for (const [sampled, id, lng, lat] of rows) {
     if (!id) continue
     const wall = wallsAt(lng,lat).find(p => p.building_id === id && p.first <= edition && edition <= p.last)
     if (!wall) throw new Error('Sample wall missing in its edition at its saved anchor: ' + id)
