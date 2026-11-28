@@ -229,32 +229,41 @@ function arsenale(year, overview = false) {
 
 function vittorioEmanueleMonument() {
   // OSM supplies the site axis. The Library of Congress photochroms show the
-  // stepped plinth, horse, rider and lower bronze groups. Sizes are schematic.
+  // stepped plinth, horse, rider and lower bronze groups. The 2011 restoration
+  // record gives a 4.50 m statue and 10.00 m overall, so the pedestal rises to
+  // 5.50 m and the bronze group drawn from 5.14 m to 8.72 m is scaled to 4.50 m.
   const g = new LandmarkGeometry()
   g.box(0, 0, 0, 8.9, 6.2, 0.28)
   g.box(0, 0, 0.28, 8.35, 5.65, 0.28)
   g.box(0, 0, 0.56, 7.75, 5.1, 0.28)
   g.box(0, 0, 0.84, 4.85, 3.72, 0.36)
-  g.box(0, 0, 1.2, 4.3, 3.2, 3.48)
-  g.box(0, 0, 4.68, 4.72, 3.58, 0.24, 'trim')
-  g.box(0, 0, 4.92, 4.98, 3.8, 0.22, 'trim')
+  g.box(0, 0, 1.2, 4.3, 3.2, 3.84)
+  g.box(0, 0, 5.04, 4.72, 3.58, 0.24, 'trim')
+  g.box(0, 0, 5.28, 4.98, 3.8, 0.22, 'trim')
+  const scale = 4.5 / (8.72 - 5.14)
+  const lift = ([x, y, z]) => [x * scale, y * scale, 5.5 + (z - 5.14) * scale]
+  const bronze = (points, depth) => g.profile(points.map(([x, z]) => {
+    const [px, , pz] = lift([x, 0, z])
+    return [px, pz]
+  }), 0, depth * scale, 'bronze')
+  const limb = (a, b, width, thickness) => g.beam(lift(a), lift(b), width * scale, thickness * scale, 'bronze')
 
   // The horse faces west along the quay. Keep the open space between its legs.
-  g.profile([[-1.62, 7.32], [-1.23, 7.67], [-0.9, 7.92], [-0.85, 7.53],
+  bronze([[-1.62, 7.32], [-1.23, 7.67], [-0.9, 7.92], [-0.85, 7.53],
     [-0.53, 6.8], [0.65, 6.69], [1.19, 6.4], [1.36, 5.96],
     [0.98, 5.69], [0.26, 5.64], [-0.58, 5.89], [-0.92, 6.38],
-    [-1.18, 7.08], [-1.67, 7.08]], 0, 0.83, 'bronze')
-  g.beam([-0.63, -0.33, 6.06], [-1.19, -0.38, 5.14], 0.26, 0.29, 'bronze')
-  g.beam([-0.64, 0.33, 6.15], [-1.26, 0.48, 5.81], 0.25, 0.24, 'bronze')
-  g.beam([-1.26, 0.48, 5.81], [-1.13, 0.48, 5.56], 0.19, 0.2, 'bronze')
-  g.beam([0.95, -0.33, 6], [0.63, -0.45, 5.14], 0.26, 0.26, 'bronze')
-  g.beam([1, 0.32, 5.98], [1.06, 0.43, 5.14], 0.26, 0.26, 'bronze')
-  g.beam([1.2, 0, 6.24], [1.87, 0.07, 5.68], 0.24, 0.24, 'bronze')
-  g.profile([[-0.39, 6.5], [-0.37, 6.96], [-0.2, 7.62], [-0.27, 7.98],
+    [-1.18, 7.08], [-1.67, 7.08]], 0.83)
+  limb([-0.63, -0.33, 6.06], [-1.19, -0.38, 5.14], 0.26, 0.29)
+  limb([-0.64, 0.33, 6.15], [-1.26, 0.48, 5.81], 0.25, 0.24)
+  limb([-1.26, 0.48, 5.81], [-1.13, 0.48, 5.56], 0.19, 0.2)
+  limb([0.95, -0.33, 6], [0.63, -0.45, 5.14], 0.26, 0.26)
+  limb([1, 0.32, 5.98], [1.06, 0.43, 5.14], 0.26, 0.26)
+  limb([1.2, 0, 6.24], [1.87, 0.07, 5.68], 0.24, 0.24)
+  bronze([[-0.39, 6.5], [-0.37, 6.96], [-0.2, 7.62], [-0.27, 7.98],
     [-0.14, 8.22], [0.18, 8.23], [0.33, 8.05], [0.24, 7.77],
-    [0.49, 7.56], [0.51, 6.93], [0.27, 6.52]], 0, 0.68, 'bronze')
-  g.beam([-0.09, 0.2, 7.49], [-0.72, 0.65, 7.82], 0.24, 0.25, 'bronze')
-  g.beam([-0.72, 0.65, 7.82], [-0.85, 0.7, 8.72], 0.1, 0.1, 'bronze')
+    [0.49, 7.56], [0.51, 6.93], [0.27, 6.52]], 0.68)
+  limb([-0.09, 0.2, 7.49], [-0.72, 0.65, 7.82], 0.24, 0.25)
+  limb([-0.72, 0.65, 7.82], [-0.85, 0.7, 8.72], 0.1, 0.1)
 
   g.profile([[-4.05, 0.84], [-3.86, 1.41], [-3.2, 1.52], [-2.85, 2.31],
     [-2.54, 2.64], [-2.27, 2.32], [-2.16, 1.48], [-2.33, 0.84]], 0, 1.9, 'bronze')

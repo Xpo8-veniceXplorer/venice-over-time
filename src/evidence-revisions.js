@@ -420,7 +420,16 @@ const monumentSources = [
       limits: bi('Shows the standing monument from the west and the alignment with the quay. The view is unscaled.',
         'Mostra il monumento da ovest e il suo allineamento con la riva. La veduta è priva di scala.'),
     }),
+  addReference('vittorio-emanuele-restoration-2011', 'Monumento a Vittorio Emanuele II · I luoghi della memoria, p. 256', 'Presidenza del Consiglio dei Ministri · MiBAC, 2011',
+    'https://web.archive.org/web/20151003094215/http://www.beniculturali.it/mibac/multimedia/MiBAC/documents/1332243637579_LuoghiMemoria_web.pdf', {
+      record: 'p. 256', publication: bi('2011', '2011'), acquisition: 'inspected',
+      limits: bi('The restoration record of the Unità Tecnica di Missione gives the dimensions as a 5.25 × 6.84 m base, a 4.50 m statue and 10.00 m overall. It does not say which parts the base figure covers or where the overall height is measured to.',
+        'La scheda di restauro dell’Unità Tecnica di Missione indica come dimensioni un basamento di 5,25 × 6,84 m, una statua di 4,50 m e un’altezza totale di 10,00 m. Non precisa a quali parti si riferisca la misura del basamento né il punto a cui è riferita l’altezza totale.'),
+    }),
 ]
+const monumentHeight = bi(
+  'The 2011 restoration record gives a 4.50 m statue and 10.00 m overall, and Wikidata repeats the overall and base figures. The model raises the pedestal to 5.50 m and scales the bronze group to 4.50 m, reaching 10.00 m. The record’s rounded figures do not state their measurement points, so the height is C. The monument is unchanged since 1887, so the same height applies to every edition.',
+  'La scheda di restauro del 2011 indica una statua di 4,50 m e un’altezza totale di 10,00 m, e Wikidata riporta le misure complessive e del basamento. Il modello alza il piedistallo a 5,50 m e scala il gruppo bronzeo a 4,50 m, raggiungendo 10,00 m. Le misure arrotondate della scheda non indicano i punti di riferimento, perciò l’altezza è C. Il monumento è invariato dal 1887 e la stessa altezza vale per ogni edizione.')
 
 export const modeledVolumes = {
   ...waterfrontVolumes,
@@ -431,12 +440,15 @@ export const modeledVolumes = {
   'atlas-transport-5': revision('castello', 5, 5, 'Schematic exhibition pavilion', 'Padiglione espositivo schematico', ['1913'], giardini),
   'vittorio-emanuele-ii-monument': {
     ...revision('castello', 5, 7, 'Monument to Vittorio Emanuele II', 'Monumento a Vittorio Emanuele II', monumentSources, [], bi(
-      'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups. Dimensions are schematic.',
-      'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori. Le dimensioni sono schematiche.')),
-    grades: { position: 'B', footprint: 'C', height: 'D', roof: 'N', appearance: 'C', date: 'B' },
-    attributes: { roof: { grade: 'N', sourceIds: [], note: bi(
-      'The monument is an open-air sculpture on a plinth, so it has no roof.',
-      'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') } },
+      'Ettore Ferrari’s equestrian monument on the Riva degli Schiavoni was inaugurated in 1887. The roofless model shows a stepped stone plinth, horse and rider, and lower bronze groups, 10.00 m high overall as the 2011 restoration record gives. The record’s 5.25 × 6.84 m base is smaller than the model’s 8.9 × 6.2 m lowest step, and it does not say which parts it covers, so the plan dimensions remain schematic.',
+      'Il monumento equestre di Ettore Ferrari sulla Riva degli Schiavoni fu inaugurato nel 1887. Il modello a cielo aperto raffigura un basamento in pietra a gradini, cavallo e cavaliere e i gruppi bronzei inferiori, alto in tutto 10,00 m come indica la scheda di restauro del 2011. Il basamento di 5,25 × 6,84 m della scheda è minore del gradino inferiore del modello, di 8,9 × 6,2 m, e la scheda non precisa a quali parti si riferisca, perciò le misure in pianta restano schematiche.')),
+    grades: { position: 'B', footprint: 'C', height: 'C', roof: 'N', appearance: 'C', date: 'B' },
+    attributes: {
+      height: { grade: 'C', sourceIds: ['vittorio-emanuele-restoration-2011', 'vittorio-emanuele-photochrom'], note: monumentHeight },
+      roof: { grade: 'N', sourceIds: [], note: bi(
+        'The monument is an open-air sculpture on a plinth, so it has no roof.',
+        'Il monumento è una scultura all’aperto su un basamento, quindi non ha copertura.') },
+    },
   },
 }
 
