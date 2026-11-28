@@ -4,6 +4,7 @@ import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'
 import { sanNicoloId } from './early-san-nicolo.js'
 import { arsenaleMeshIds } from './early-arsenale-ids.js'
+import { roofMeshVolumes } from './early-roof-forms.js'
 import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround } from './early-sites.js'
 import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { gradeColors } from './grade-colors.js'
@@ -405,7 +406,7 @@ export function earlyStyle(eraId, {
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
       ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
-        ...arsenaleMeshIds, ...Object.keys(arcadeModelsFor(eraId))]]]]],
+        ...arsenaleMeshIds, ...roofMeshVolumes, ...Object.keys(arcadeModelsFor(eraId))]]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],

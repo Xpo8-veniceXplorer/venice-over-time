@@ -247,6 +247,30 @@
       "rights": "© OpenStreetMap contributors. The adapted modern outline is distributed in this packet under ODbL 1.0.",
       "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
     },
+    "torcello-cathedral-iccd": {
+      "title": "Catalogo generale dei beni culturali, Chiesa di Santa Maria Assunta, Torcello (record 0500267157)",
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267157",
+      "rights": {
+        "en": "Soprintendenza record of the surviving cathedral, read through the catalogue’s open data at dati.beniculturali.it. Cited for “a pianta basilicale, a tre navate”, the “facciata centrale sopraelevata” and the “copertura a tetto a due falde in coppi”. It describes the present building, not the medieval roof.",
+        "it": "Scheda della Soprintendenza sulla cattedrale conservata, letta tramite i dati aperti del catalogo su dati.beniculturali.it. Citata per la “pianta basilicale, a tre navate”, la “facciata centrale sopraelevata” e la “copertura a tetto a due falde in coppi”. Descrive l’edificio attuale, non il tetto medievale."
+      }
+    },
+    "torcello-campanile-iccd": {
+      "title": "Catalogo generale dei beni culturali, campanile, Torcello (record CRV-A_0001706, Regione Veneto)",
+      "url": "https://catalogo.beniculturali.it/detail/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
+      "rights": {
+        "en": "Regional record of the eleventh-century tower behind the cathedral. Cited for the “cella campanaria a quadrifora su ciascun lato” and the “copertura a padiglione in coppi”. The catalogue page refuses automated reading, so the text was read from a search engine’s copy of the record. It describes the present tower, not the medieval roof.",
+        "it": "Scheda regionale del campanile dell’XI secolo dietro la cattedrale. Citata per la “cella campanaria a quadrifora su ciascun lato” e la “copertura a padiglione in coppi”. La pagina del catalogo non consente la lettura automatica, perciò il testo è stato letto dalla copia della scheda in un motore di ricerca. Descrive la torre attuale, non il tetto medievale."
+      }
+    },
+    "torcello-santa-fosca-iccd": {
+      "title": "Catalogo generale dei beni culturali, Chiesa di Santa Fosca Vergine, Torcello (record 0500267161)",
+      "url": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500267161",
+      "rights": {
+        "en": "Soprintendenza record of the surviving church, read through the catalogue’s open data at dati.beniculturali.it. Cited for the “pianta a croce greca” with a pentagonal apse, the portico on five sides and the “copertura in coppi”. It describes the present building, not the medieval roof.",
+        "it": "Scheda della Soprintendenza sulla chiesa conservata, letta tramite i dati aperti del catalogo su dati.beniculturali.it. Citata per la “pianta a croce greca” con abside pentagonale, il portico su cinque lati e la “copertura in coppi”. Descrive l’edificio attuale, non il tetto medievale."
+      }
+    },
     "torcello-scavata-quay": {
       "title": "Calaon, Torcello Scavata 2 (2014), §§ 2.3.2.3–5, pp. 56–60, figs. 2, 6–7",
       "url": "https://iris.unive.it/handle/10278/43962",
@@ -2240,8 +2264,8 @@
           "it": "Torcello · Santa Maria Assunta dopo il 1008"
         },
         "note": {
-          "en": "Orso Orseolo began the rebuilding in 1008. The outline carries back the surviving church as an approximation. Upper walls, roof and height are generalized.",
-          "it": "Orso Orseolo avviò la ricostruzione nel 1008. Il perimetro attuale è usato come approssimazione della chiesa medievale. Parti alte, copertura e altezza sono semplificate."
+          "en": "Orso Orseolo began the rebuilding in 1008. The outline carries back the surviving church as an approximation. The heritage catalogue records a basilica with three aisles, a raised central front and a two-pitched roof of curved tiles. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge. The aisles have lean-to roofs from 10.5 m eaves, three quarters of the nave height as in the atlas church type. These pitches and heights are inferred, not measured (C). The apse stays under the nave roof.",
+          "it": "Orso Orseolo avviò la ricostruzione nel 1008. Il perimetro attuale è usato come approssimazione della chiesa medievale. La scheda del catalogo dei beni culturali descrive una basilica a tre navate con facciata centrale sopraelevata e copertura a due falde in coppi. Il modello assegna alla navata centrale la metà mediana del perimetro, con muri fino alla gronda di 14 m e un tetto a due falde di 22° con colmo a 16,8 m. Le navate laterali hanno tetti a una falda dalla gronda di 10,5 m, tre quarti dell’altezza della navata come nel tipo di chiesa dell’atlante. Pendenze e altezze sono dedotte, non misurate (C). L’abside resta sotto il tetto della navata."
         },
         "grades": {
           "position": "C",
@@ -2254,7 +2278,8 @@
         "sourceIds": [
           "lorenzoni-1992",
           "torcello-cathedral-phases",
-          "osm-torcello-cathedral"
+          "osm-torcello-cathedral",
+          "torcello-cathedral-iccd"
         ],
         "site": "torcello"
       }
@@ -2287,8 +2312,8 @@
           "it": "Torcello · Campanile della cattedrale"
         },
         "note": {
-          "en": "The standing bell tower marks the medieval complex. The modern outline is carried back provisionally. The 55 m model height is approximate.",
-          "it": "Il campanile visibile oggi individua il complesso medievale. Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa."
+          "en": "The standing bell tower marks the medieval complex. The modern outline is carried back provisionally. The 55 m model height is approximate. The regional heritage record describes the eleventh-century tower with a pavilion roof of curved tiles. The model caps the shaft with a four-sided pyramid at the 22° pitch of the atlas tile roofs, rising 1.7 m. The pitch is inferred, not measured (C).",
+          "it": "Il campanile visibile oggi individua il complesso medievale. Il perimetro attuale è riportato alle due edizioni in via provvisoria. L’altezza di 55 m è indicativa. La scheda regionale descrive la torre dell’XI secolo con copertura a padiglione in coppi. Il modello chiude la canna con una piramide a quattro falde alla pendenza di 22° dei tetti in coppi dell’atlante, alta 1,7 m. La pendenza è dedotta, non misurata (C)."
         },
         "grades": {
           "position": "C",
@@ -2300,7 +2325,8 @@
         },
         "sourceIds": [
           "torcello-cathedral-phases",
-          "osm-torcello-campanile"
+          "osm-torcello-campanile",
+          "torcello-campanile-iccd"
         ],
         "site": "torcello"
       }
@@ -2342,8 +2368,8 @@
           "it": "Torcello · Santa Fosca"
         },
         "note": {
-          "en": "The church beside the cathedral was rebuilt in the medieval period. The standing outline is carried back at schematic height.",
-          "it": "La chiesa accanto alla cattedrale fu ricostruita in età medievale. Il perimetro attuale è riportato alle due edizioni con un’altezza schematica."
+          "en": "The church beside the cathedral was rebuilt in the medieval period. The standing outline is carried back at schematic height. The heritage catalogue records a Greek-cross plan with a pentagonal apse, a portico on five sides and a covering of curved tiles. The model covers the whole plan with one roof rising to its centre at the 22° tile pitch, limited to a 4.5 m rise as in the atlas block roofs. It stands for the central space of the cross. The separate roofs of the arms, the apse and the portico are not modelled, and the form is inferred (C).",
+          "it": "La chiesa accanto alla cattedrale fu ricostruita in età medievale. Il perimetro attuale è riportato alle due edizioni con un’altezza schematica. La scheda del catalogo descrive una pianta a croce greca con abside pentagonale, un portico su cinque lati e una copertura in coppi. Il modello copre l’intera pianta con un unico tetto che sale verso il centro, con la pendenza di 22° dei coppi e un’altezza massima di 4,5 m come nei tetti degli isolati dell’atlante. Il tetto rappresenta lo spazio centrale della croce. Non sono modellati i tetti distinti dei bracci, dell’abside e del portico, e la forma è dedotta (C)."
         },
         "grades": {
           "position": "C",
@@ -2356,7 +2382,8 @@
         "sourceIds": [
           "lorenzoni-1992",
           "torcello-cathedral-phases",
-          "osm-torcello-santa-fosca"
+          "osm-torcello-santa-fosca",
+          "torcello-santa-fosca-iccd"
         ],
         "site": "torcello"
       }
