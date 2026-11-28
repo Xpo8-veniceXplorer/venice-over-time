@@ -27,7 +27,8 @@ const roof = features.find(({ properties }) => properties.building_id === wallId
 
 test('the Bainsizza source is scoped to the matched Today face in both languages', () => {
   assert.ok(wall && roof)
-  assert.ok(matches.length > 1, 'one identifier covers several separate wall polygons')
+  // Today draws the whole outline, which CTRN survey walls no longer split into several polygons.
+  assert.equal(matches.length, 1)
   const selected = { ...wall.properties, facade_id: id }
   for (const locale of ['en', 'it']) {
     const html = featureCard('today', 'ordinary-building', locale, selected)

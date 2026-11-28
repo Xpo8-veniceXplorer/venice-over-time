@@ -388,8 +388,9 @@ test('Ramo de le Chioverete’s later photograph appears only on the exact 1997 
   const wall = id => tile.find(({ properties: p }) =>
     p.building_id === id && p.tier === 'wall' && p.first <= 6 && p.last >= 6).properties
   const target = wall(wallId)
+  // Today draws the whole stock outline, no longer split by CTRN survey walls.
   const today = tile.filter(({ properties: p }) => p.building_id === wallId && p.tier === 'wall' && p.last === 7)
-  assert.equal(today.length, 3)
+  assert.equal(today.length, 1)
   const section = /<details data-chioverete-frontage-evidence>[\s\S]*?<\/details>/
   for (const [locale, date, observation, hold] of [
     ['en', '21 April 2009', 'B · Depicted', '17 September 1997 remains unverified (grade D)'],
@@ -433,7 +434,9 @@ test('Ramo Quinto’s later photograph appears only on the exact 1997 ground-lev
       assert.ok(evidence.includes(detail), detail)
     }
     assert.match(evidence, /\((?:grade|grado) D\)/)
-    assert.equal(card.split(evidence)[0].match(/<summary>D · /g)?.length, 6)
+    // The signed review keeps its grades except height, which the 1997 pipeline supplies at C.
+    assert.equal(card.split(evidence)[0].match(/<summary>D · /g)?.length, 5)
+    assert.equal(card.split(evidence)[0].match(/<summary>C · /g)?.length, 1)
     assert.doesNotMatch(card, /data-appearance-evidence|<img/)
     assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, { ...target, base: 1 }), section)
     for (const { properties } of otherTiers) {
@@ -454,7 +457,7 @@ test('Today draws and picks the four photographed levels on the exact Ramo Quint
   const features = buildingTile(tile)
   const wall = featureFor(features, house.wallId, 7)
   const coordinates = ([x, y]) => new MercatorCoordinate(x / extent, y / extent).toLngLat().toArray()
-  assert.deepEqual(wall.geometry.coordinates[0].slice(2, 4), [coordinates(house.start), coordinates(house.end)])
+  assert.ok(hasEdge(wall.geometry.coordinates[0], [coordinates(house.start), coordinates(house.end)]))
   // The signed 1997 wall shares the Today outline and keeps its review grades.
   const wall1997 = featureFor(features, house.wallId, 6)
   assert.notEqual(wall1997, wall)
@@ -618,7 +621,8 @@ test('Formenti South’s later photographs appear only on its signed 1997 wall c
     assert.doesNotMatch(card, /data-appearance-evidence|<img/)
     assert.match(card, /\/reviews\/ordinary\/dorsoduro-1997\.json" download/)
     const grades = Array.from(card.split(evidence)[0].matchAll(/<summary>([CD]) · /g), match => match[1])
-    assert.deepEqual(grades, ['C', 'C', 'D', 'D', 'D', 'C'])
+    // Height comes from the 1997 pipeline at C; the signed profile keeps the other grades.
+    assert.deepEqual(grades, ['C', 'C', 'C', 'D', 'D', 'C'])
     for (const p of [...parts.filter(p => p !== wall), ...nearbyWalls, { ...wall, base: 1 }]) {
       assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, p), section)
     }
@@ -790,7 +794,7 @@ test('Condulmer’s 2015 evidence is limited to the registered canal face of the
   const neighbor = features.find(({ properties: p }) => p.building_id === 'osm-20804300-3fdd99c3d0fb8a43' &&
     p.tier === 'wall' && signed(p))
   assert.equal(edge.id, 'e3')
-  assert.deepEqual(edge.endpoints, wall.geometry.coordinates[0].slice(3, 5))
+  assert.ok(hasEdge(wall.geometry.coordinates[0], edge.endpoints))
   const section = /<details data-santa-croce-frontage-evidence>[\s\S]*?<\/details>/
   const picked = { ...wall.properties, facade_id: edge.id }
   for (const [locale, date, depicted, held, works] of [
@@ -805,9 +809,11 @@ test('Condulmer’s 2015 evidence is limited to the registered canal face of the
     assert.doesNotMatch(evidence, /263|<img|\d+ (?:May|maggio) 2015/)
     assert.doesNotMatch(card, /data-appearance-evidence/)
     assert.match(card, /\/reviews\/ordinary\/santa-croce-1997\.json" download/)
-    for (const field of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
+    // The 1997 pipeline supplies the height at C; the signed profile keeps the other grades.
+    for (const field of ['position', 'footprint', 'roof', 'appearance', 'date']) {
       assert.equal(wall.properties[field + '_grade'], 'D', field)
     }
+    assert.equal(wall.properties.height_grade, 'C')
     for (const properties of [wall.properties, { ...picked, facade_id: 'e2' }, { ...picked, base: 1 },
       { ...picked, last: 7 }, { ...roof.properties, facade_id: edge.id }, { ...neighbor.properties, facade_id: edge.id }]) {
       assert.doesNotMatch(featureCard('1997', 'ordinary-building', locale, properties), section)
@@ -854,9 +860,11 @@ test('Santa Croce later photographs describe openings only on their signed 1997 
       const walls = parts.filter(p => signed(p) && p.tier === 'wall')
       assert.equal(walls.length, wallCount, id)
       for (const wall of walls) {
-        for (const field of ['position', 'footprint', 'height', 'roof', 'appearance', 'date']) {
+        // The 1997 pipeline supplies the height at C; the signed profile keeps the other grades.
+        for (const field of ['position', 'footprint', 'roof', 'appearance', 'date']) {
           assert.equal(wall[field + '_grade'], 'D', field)
         }
+        assert.equal(wall.height_grade, 'C')
         const html = featureCard('1997', 'ordinary-building', locale, wall)
         const evidence = html.match(section)?.[0]
         assert.ok(evidence)
@@ -922,8 +930,9 @@ test('the shipped Giudecca walls draw one documented edge and two inferred range
 
 test('Giudecca evidence is bilingual and scoped to the supported dated wall or trace', () => {
   const features = buildingTile({ x: 35010, y: 23464, z: 16 })
+  // The raised canal range no longer splits the Today wall into two polygons.
   const walls = features.filter(({ properties: p }) => p.building_id === fregnanWallId && giudeccaFacadeWall(p))
-  assert.equal(walls.length, 2)
+  assert.equal(walls.length, 1)
   const [wall] = walls
   const estate = features.find(({ properties: p }) => p.building_id === 'osm-490573610-5e96c721866bda42' && giudeccaFacadeWall(p))
   const trace = {
@@ -955,7 +964,6 @@ test('Giudecca evidence is bilingual and scoped to the supported dated wall or t
   }
   for (const mismatch of [
     { building_id: 'osm-20804210-7fffe6c949b2c3d5' }, // held Lot 2 envelope
-    { building_id: 'ctrn-2826089-50b43dfb8db4f620' }, // raised canal range
     { building_id: 'osm-20804210-f6726d0537930a01' }, // Stucky
     { building_id: 'osm-20804210-9012c7bd7c0d2a73' }, // Junghans
     { building_id: 'il-redentore' }, { tier: 'roof' }, { base: 3.41 },
@@ -997,6 +1005,12 @@ function paintFor(era, options) {
   return (properties, zoom) => expression.value.evaluate({ zoom }, { type: 3, properties })
 }
 
+/** Whether two points are consecutive vertices of a ring, in either direction. */
+function hasEdge(ring, [a, b]) {
+  const same = (p, q) => p[0] === q[0] && p[1] === q[1]
+  return ring.slice(1).some((point, i) => (same(ring[i], a) && same(point, b)) || (same(ring[i], b) && same(point, a)))
+}
+
 function featureFor(features, id, edition, tier = 'wall') {
   const feature = features.find(({ properties: p }) =>
     p.building_id === id && p.tier === tier && p.first <= edition && p.last >= edition)
@@ -1021,19 +1035,20 @@ test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall
   const tangent = b.clone().sub(a)
   const outward = new Vector3(tangent.y, -tangent.x, 0).normalize()
   const target = featureFor(features, wallId, 7)
-  const rear = features.find(feature => feature.properties.building_id === wallId &&
-    feature.properties.first === 7 && feature.properties.tier === 'wall' && feature !== target)
-  const survey = featureFor(features, 'ctrn-2843144-0b682140ef1d16bc', 7)
+  // The CTRN 2843144 survey wall gave way to this wall's own outline. Use the adjoining Today wall as the control.
+  const survey = featureFor(features, 'osm-66393180-fbda65609abaa99c', 7)
   const next = featureFor(features, 'osm-20223010-6cee6aed19801351', 7)
   const historical = featureFor(features, wallId, 6)
   assert.equal(target.properties.height, wallHeight)
   assert.equal(historical.properties.appearance_grade, 'D')
-  assert.ok(rear)
+  // Today draws one outline for the wall, no longer split by a CTRN survey wall.
+  assert.ok(!features.some(feature => feature.properties.building_id === wallId &&
+    feature.properties.first === 7 && feature.properties.tier === 'wall' && feature !== target))
   assert.ok(target.geometry.coordinates[0].slice(1).some((point, i) =>
     JSON.stringify([point, target.geometry.coordinates[0][i]]) === JSON.stringify(edge)))
 
   const scene = new Scene()
-  const map = mapWith([next, survey, rear, historical, target], 18)
+  const map = mapWith([next, survey, historical, target], 18)
   map.bounds = new LngLatBounds([12.3274, 45.4402], [12.3282, 45.4408])
   const dispose = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
   const [mesh] = scene.children.filter(mesh => mesh.userData.facadeId === id)
@@ -1061,7 +1076,7 @@ test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall
   dispose()
   assert.equal(scene.children.length, 0)
 
-  map.features = [next, survey, rear, historical]
+  map.features = [next, survey, historical]
   const detach = attachOrdinaryFacades(map, scene, 'today', origin, scale, periodAppearance)
   assert.ok(scene.children.every(mesh => mesh.userData.facadeId !== id))
   detach()
@@ -1070,7 +1085,7 @@ test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall
   assert.ok(scene.children.every(mesh => mesh.userData.facadeId !== id))
   historicalOnly()
 
-  for (const [era, present, absent] of [['today', [target, rear, next, survey], historical], ['1997', [historical], target]]) {
+  for (const [era, present, absent] of [['today', [target, next, survey], historical], ['1997', [historical], target]]) {
     const layer = cityStyle(era).layers.find(({ id }) => id === 'city-buildings')
     const filter = createExpression(layer.filter)
     assert.equal(filter.result, 'success')
@@ -1089,7 +1104,7 @@ test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall
     for (const text of [depicted, inferred, date, '331813870/history/2', '762194307/history/5', 'CC BY-SA 4.0']) {
       assert.ok(html.includes(text), text)
     }
-    for (const properties of [target.properties, rear.properties, { ...picked, tier: 'roof' },
+    for (const properties of [target.properties, { ...picked, tier: 'roof' },
       { ...next.properties, facade_id: id }]) {
       assert.doesNotMatch(featureCard('today', 'ordinary-building', locale, properties), section)
     }
@@ -1097,7 +1112,7 @@ test('Today Santa Croce 1501 draws only on the campo edge of the dated tile wall
   }
 })
 
-test('both shipped Fregnan polygons retain the city paint and only the courtyard edge receives concrete backing', () => {
+test('the shipped Fregnan polygon retains the city paint and only the courtyard edge receives concrete backing', () => {
   const tiles = [{ x: 17505, y: 11732, z: 15 }, { x: 35010, y: 23464, z: 16 }]
   const paint = paintFor('today')
   const paint1997 = paintFor('1997')
@@ -1119,8 +1134,9 @@ test('both shipped Fregnan polygons retain the city paint and only the courtyard
   }
   for (const tile of tiles) {
     const features = buildingTile(tile)
+    // One polygon for 1997 and Today, no longer split by the raised canal range's CTRN wall.
     const walls = features.filter(({ properties: p }) => p.building_id === fregnanWallId && p.tier === 'wall')
-    assert.equal(walls.length, 2)
+    assert.equal(walls.length, 1)
     const hasCourtyardEdge = ({ geometry: { coordinates: [ring] } }) =>
       ring.slice(1).some((point, i) => [ring[i], point].every(([lng, lat], j) =>
         Math.abs(lng - [start, end][j][0]) < 1e-10 && Math.abs(lat - [start, end][j][1]) < 1e-10))
@@ -1158,7 +1174,7 @@ test('Rialto wall finishes match the close shader, extrusion and bilingual evide
     ]],
     ['today', 7, 'Ponte_di_Rialto_Venice_1.jpg', [
       [eastLanding, '#e1dacb', 'Lime plaster', 'Intonaco a calce'],
-      ['ctrn-2847706-b8a06ac0a8b1d60b', '#b56a51', 'Lime plaster', 'Intonaco a calce'],
+      ['osm-4494298920-31d0cd4733efcb23', '#b56a51', 'Lime plaster', 'Intonaco a calce'],
     ]],
   ]) {
     const paint = paintFor(era)
@@ -1268,7 +1284,7 @@ test('the photographed Rialto elevation has bilingual evidence for one surface a
   const wall = featureFor(features, wallId, 7).properties
   const roof = featureFor(features, wallId, 7, 'roof').properties
   const hotel = featureFor(features, 'osm-1388022190-95b07b2addc3ff60', 7).properties
-  const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7).properties
+  const camerlenghi = featureFor(features, 'osm-19269990-0f41ec2fda59daaa', 7).properties
   const dolfin = featureFor(features, dolfin1913.wallId, 5).properties
   const named = /data-rialto-today-frontage/
   for (const [locale, text] of [
@@ -1308,7 +1324,7 @@ test('the finish trial skips named non-house forms, roofs, outside walls and oth
   const features = buildingTile(west)
   const outside = drawnAt(features, 'osm-20223010-34168c03afb53da1', 0)
   const sanBartolomeo = featureFor(features, 'osm-1388006700-23c82af9fe860342', 0)
-  const camerlenghi = featureFor(features, 'ctrn-2850058-e0d93454b513f347', 7)
+  const camerlenghi = featureFor(features, 'osm-19269990-0f41ec2fda59daaa', 7)
   const rialtoFerry = featureFor(features, 'osm-1388002230-18500f85a49267fe', 7)
   const eastLanding = 'osm-1388022190-dc6844bdc5aecf3c'
   const roof = featureFor(features, eastLanding, 0, 'roof')
@@ -1666,7 +1682,8 @@ test('parcel 2091 illustrates only the west lane face with the shipped adjoining
   assert.equal(ring.length, 8)
   assert.ok(westIndex >= 0)
   assert.deepEqual(ring.slice(westIndex, westIndex + 2), westEdge)
-  assert.notDeepEqual(today.geometry, house.geometry)
+  // Today draws the same outline, which no CTRN survey wall cuts any more.
+  assert.deepEqual(today.geometry, house.geometry)
   // Keep every shipped neighbour's footprint and remove only its eligibility to draw a strip.
   const adjacent = features.filter(feature => feature !== house && feature !== today)
     .map(feature => ({ ...feature, properties: { ...feature.properties, height_source: undefined } }))
@@ -1687,16 +1704,18 @@ test('parcel 2091 illustrates only the west lane face with the shipped adjoining
 
   for (const era of ['1846', 'c1863', 'c1886', '1913', '1997']) {
     assert.deepEqual(render(era, [ordinary, ...adjacent]), [], era)
-    const edges = render(era, [house, ...adjacent])
+    // In 1997 the kept wall takes the agreeing pipeline grade in its own run.
+    const eraHouse = era === '1997' ? featureFor(features, id, 6) : house
+    const edges = render(era, [eraHouse, ...adjacent])
     assert.deepEqual(edges.map(edge => edge.endpoints), [westEdge], era)
     assert.equal(edges[0].entrance, 0)
     assert.ok(!domesticIdsFor(era).includes(id))
-    assert.deepEqual(domesticFacadeFor(era, house.properties)?.parcelEdges, [[124, '2091', ...westEdge.flat()]])
+    assert.deepEqual(domesticFacadeFor(era, eraHouse.properties)?.parcelEdges, [[124, '2091', ...westEdge.flat()]])
     for (const [locale, grade, description] of [
       ['en', 'C · Inferred', /illustrative windows only along this lane face/],
       ['it', 'C · Inferito', /finestre indicative soltanto sul fronte lungo la calle/],
     ]) {
-      const card = featureCard(era, 'ordinary-building', locale, house.properties)
+      const card = featureCard(era, 'ordinary-building', locale, eraHouse.properties)
       assert.match(card, /2091.*Ramo Calle de Mezo/s)
       assert.match(card, description)
       assert.match(card, /ASVE_MA_003229/)

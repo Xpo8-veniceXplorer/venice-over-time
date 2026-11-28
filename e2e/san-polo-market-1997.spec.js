@@ -8,25 +8,26 @@ const stock = 'osm-19269730-14165384c0729b4b'
 const atlas = (path, era, zoom) =>
   `${path}?era=${era}&view=3d&place=ponte-di-rialto&cam=12.33404,45.43968,${zoom},25,0`
 
-// Pitched meshes at zoom 18 and vector roof tiers at 14.9.
+// Pitched meshes at zoom 18 and vector roof tiers at 14.9. The last pick lands in the open notch between the
+// 12 m walls the volumes carry from their 1913 records.
 const views = [
   {
     path: '/',
     picks: {
-      18: [[556, 375], [655, 253], [598, 422], [765, 521], [620, 294]],
-      14.9: [[630, 370], [642, 358], [635, 376], [654, 385], [636, 360]],
+      18: [[556, 375], [655, 253], [598, 422], [765, 521], [628, 294]],
+      14.9: [[630, 370], [642, 358], [635, 376], [654, 385], [636, 357]],
     },
     names: ['Stalon, retail fish market', 'Pescheria, wholesale fish market'],
-    limits: 'Ground-wall lines, any small link by the rio',
+    limits: 'The walls carry the 1913 records’ 12 m height and outlines.',
   },
   {
     path: '/it/',
     picks: {
-      18: [[556, 375], [655, 253], [598, 422], [765, 521], [620, 294]],
-      14.9: [[630, 370], [642, 358], [635, 376], [654, 385], [636, 360]],
+      18: [[556, 375], [655, 253], [598, 422], [765, 521], [628, 294]],
+      14.9: [[630, 370], [642, 358], [635, 376], [654, 385], [636, 357]],
     },
     names: ['Stalon, mercato del pesce al minuto', 'Pescheria, mercato del pesce all’ingrosso'],
-    limits: 'Restano da verificare il tracciato dei muri a terra',
+    limits: 'I muri riportano l’altezza di 12 m e i perimetri delle schede del 1913.',
   },
 ]
 
@@ -79,11 +80,12 @@ for (const { path, picks, names, limits } of views) {
   })
 }
 
-test('the 1913 market records and Today survey remain separately selectable', async ({ page }) => {
+test('the 1913 market records and the Today stock remain separately selectable', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   for (const [era, checks] of [
     ['1913', [[556, 356, 'san-polo-pescaria-stalon-1913'], [655, 259, 'san-polo-pescaria-wholesale-loggia-1913']]],
-    ['today', [[556, 356, stock], [655, 259, 'ctrn-2849990-d7bcd1e2206507d1']]],
+    // Today draws the market stock outline where the CTRN 2849990 survey wall stood.
+    ['today', [[556, 356, stock], [655, 259, stock]]],
   ]) {
     await page.goto(atlas('/', era, 18))
     await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')

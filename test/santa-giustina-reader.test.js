@@ -78,7 +78,7 @@ test('the reader keeps other Castello walls and earlier and later editions outsi
     ['c1863', wallAt('c1863', wing, 'epfl1808-15778')],
     ['1913', wallAt('1913', wing, 'epfl1808-15778')],
     ['today', wallAt('today', wing, wallId)],
-    ['today', wallAt('today', west, 'ctrn-2855144-a41552e70e166b21')],
+    ['today', wallAt('today', west, 'osm-19269990-5ddc7c024f31b27e')],
   ]
   for (const locale of ['en', 'it']) {
     for (const [era, properties] of controls) {

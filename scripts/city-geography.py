@@ -426,19 +426,19 @@ def building(first, last, footprint, height, tone, building_id, anchor, *, wall_
 
 
 def san_giorgio_1997():
+    """Mazzoleni's 1970 survey readings for the campanile in 1997, carried forward to Today."""
     spire_id = 'osm-3978244592-6130e9187370a4aa'
     belfry_id = 'osm-7772233822-b93d68e722cba9d2'
     stock = {}
     for item in buildings:
         props = item['properties']
         identifier = props['building_id']
-        if identifier not in (spire_id, belfry_id) or not props['first'] <= 6 <= props['last']:
+        if identifier not in (spire_id, belfry_id) or props['last'] < 6:
             continue
-        if props['tier'] == 'wall':
+        if props['tier'] == 'wall' and props['first'] <= 6:
             stock[identifier] = item
         # Leave the stock outlines in the spatial index for the other editions.
-        props['ordinary_variants'] = [dict(first=first, last=last) for first, last in (
-            (props['first'], 5), (7, props['last'])) if first <= last]
+        props['ordinary_variants'] = [dict(first=props['first'], last=5)] if props['first'] <= 5 else []
 
     drum = project(shape(stock[spire_id]['geometry']))
     belfry = Polygon(project(shape(stock[belfry_id]['geometry'])).exterior)
@@ -450,11 +450,12 @@ def san_giorgio_1997():
     def add_part(footprint, identifier, base, height, tier='wall', **profile):
         props = stock[identifier]['properties']
         lon, lat = geographic(footprint.centroid.x, footprint.centroid.y)
+        # The survey readings support the seat and apex heights at C (src/evidence-cards/san-marco.js).
         buildings.append(feature(
-            footprint, coordinate_decimals=8, tier=tier, first=6, last=6,
+            footprint, coordinate_decimals=8, tier=tier, first=6, last=7,
             base=base, height=height, tone=props['tone'], building_id=identifier,
             building_lon=round(lon, 6), building_lat=round(lat, 6),
-            height_grade=props['height_grade'], roof_grade=props['roof_grade'],
+            height_grade='C', roof_grade=props['roof_grade'],
             height_source='san-giorgio-1970-local-model', **profile))
 
     add_part(shaft, belfry_id, 0, shaft_top, roofless=True)
@@ -577,6 +578,10 @@ def pescheria_1997():
     outlines = {item['properties']['id']: item['geometry'] for item in
                 json.loads((district / 'san-polo-market-1886-1913.json').read_text())['features']}
     edition = packet['editionIndex']
+    # The 1907 buildings stand in 1997. The volumes carry the 1913 records' height and grades forward
+    # and keep the 1997 roof envelopes (data/district-work/san-polo-market-1997.json).
+    records = {item['properties']['id']: item['properties'] for item in
+               json.loads((district / 'san-polo-market-1886-1913.json').read_text())['features']}
     revised = []
     for item in buildings:
         props = item['properties']
@@ -584,7 +589,7 @@ def pescheria_1997():
             revised.append(item)
             continue
         if props['tier'] == 'wall':
-            height, tone = props['height'], props['tone']
+            tone = props['tone']
         if props['first'] < edition:
             revised.append(dict(item, properties=dict(props, last=edition - 1)))
         if props['last'] > edition:
@@ -600,8 +605,54 @@ def pescheria_1997():
                                     item['properties']['tier'] == 'wall' and
                                     item['properties']['first'] <= edition <= item['properties']['last']])
             envelope = envelope.difference(neighbor)
-        building(edition, edition, envelope, height, tone, identifier, project(Point(*market['anchor'])),
-                 wall_decimals=8, height_grade='D', roof_grade='C', height_source='atlas-market-roof-proxy')
+        record = records[market['outlineId']]
+        grades = {f'{attribute}_grade': grade for attribute, grade in record['grades'].items()
+                  if attribute not in ('height', 'roof')}
+        # The pescheria-rebuilt event (1901–08, grade A) dates the buildings.
+        grades['date_grade'] = 'A'
+        building(edition, edition, envelope, record['height'], tone, identifier, project(Point(*market['anchor'])),
+                 wall_decimals=8, height_grade=record['grades']['height'], roof_grade='C',
+                 height_source='atlas-market-roof-proxy', **grades)
+
+
+# Teatro Verde, inaugurated in 1954, is an open-air theatre. OSM tags its stage part 0.75 m high, below the 2 m floor
+# of the height pipeline, and gives the cavea no height, so neither part is drawn as a roofed volume in 1997 or Today
+# (public/reviews/district-audits/san-marco-1997-editor.json). The earlier editions predate it, as the stock mask above says.
+TEATRO_VERDE = {
+    'osm-1187146480-4c6625b99b41efb0': 'stage, tagged 0.75 m (way 583886151)',
+    'osm-1187146480-b3f0c4bd2703d101': 'cavea, no height tag',
+}
+
+
+def open_air_theatre():
+    bake.retire(buildings, {identifier: set(range(8)) for identifier in TEATRO_VERDE})
+    return TEATRO_VERDE
+
+
+def santa_marta_cubo_1997():
+    """The Santa Marta Cubo had a continuous flat roof with small light wells in 1997. The inner court belongs
+    to the 2017–2019 conversion (public/reviews/district-audits/dorsoduro-1997-editor.json)."""
+    identifier, edition = 'osm-23758150-0fbc4444c2cdf5fc', 6
+    events = {row['id'] for row in json.loads((ROOT / 'data/period-city/events.json').read_text())['events']}
+    event = 'santa-marta-cubo-court-opened'
+    revised = []
+    for item in buildings:
+        props = item['properties']
+        if props['building_id'] != identifier or not props['first'] <= edition <= props['last']:
+            revised.append(item)
+            continue
+        if props['first'] < edition:
+            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+        if props['last'] > edition:
+            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+        # Only the wall stands in 1997, with the flat roof mesh of its filled outline.
+        if props['tier'] == 'wall':
+            filled = Polygon(shape(item['geometry']).exterior)
+            changes = dict(first=edition, last=edition, gable_across_rise=0,
+                           **({'event_ids': event} if event in events else {}))
+            revised.append(dict(item, geometry=mapping(filled), properties=dict(props, **changes)))
+    buildings[:] = revised
+    return event if event in events else None
 
 
 def persist(path, collection, **metadata):
@@ -629,40 +680,34 @@ def overlapping_geometry(tree, geometries, geometry, before=None):
     return unary_union([geometries[i] for i in indices])
 
 
-def survey_footprints(modern, bounds, mask):
+# The pinned CTRN snapshot keeps the survey attributes but reduces most outlines to triangles, segments or
+# points (docs/period-city-modern.md). Its records supply the eaves of the Today stock outlines through the
+# height lookup instead of walls of their own. Only these outlines are drawn as their own Today volumes: the
+# four reviewed close-scale units and the four-vertex unit that the Rialto bridge-facing frontage is fitted to.
+SURVEY_VOLUMES = {
+    *(row['newBuildingId'] for row in json.loads((ROOT / 'data/castello-today-ctrn.json').read_text())['changes']),
+    json.loads((ROOT / 'data/district-work/giudecca-today-ponte-scuole.json').read_text())['buildingId'],
+    'ctrn-2847779-7af0516f14ca3c0f',  # src/rialto-today-frontage.js
+}
+# This survey footprint covers the strip of the separately modeled Fondaco dei Tedeschi. It stays clear in Today.
+FONDACO_SURVEY = 'ctrn-2848960-9fb03bdf3b7a56b3'
+
+
+def survey_volumes(modern, bounds):
+    """The CTRN outlines drawn as their own Today volumes, with their cover by the modern fabric, and the Fondaco strip."""
     modern_tree = STRtree(modern)
-    candidates = []
+    volumes, fondaco = [], []
     for geometry, evidence in survey_records(project):
         for footprint in features(geometry, 'Polygon'):
-            if footprint.area < 18:
-                continue
-            # Compare with local modern building fabric. The generalized upstream
-            # tiles often merge adjoining buildings, so use covered area per survey polygon.
-            overlap = footprint.intersection(overlapping_geometry(modern_tree, modern, footprint))
-            if overlap.area < 0.75 * footprint.area:
-                continue
-            visible = footprint.intersection(bounds).difference(mask)
-            if visible.area >= 18:
-                candidates.append((footprint, visible, evidence, overlap.area / footprint.area))
-    visible_geometries = [visible for _, visible, _, _ in candidates]
-    tree = STRtree(visible_geometries)
-    occupied = []
-    for index, (footprint, visible, evidence, support) in enumerate(candidates):
-        visible = visible.difference(overlapping_geometry(tree, visible_geometries, visible, before=index))
-        if visible.area < 18:
-            continue
-        source_id = evidence['height_source_id']
-        identifier = f'ctrn-{source_id}-{footprint_digest(footprint)}'
-        for part in features(visible, 'Polygon'):
-            if part.area >= 18:
-                occupied.append(part)
-                # This survey footprint represents the separately modeled Fondaco.
-                # Keep it occupied so the OSM fallback cannot fill the same strip.
-                if identifier == 'ctrn-2848960-9fb03bdf3b7a56b3':
-                    continue
-                building(7, 7, part, evidence['survey_eaves_m'], int(source_id) % 6, identifier,
-                         footprint.representative_point(), survey_cover=round(support, 3), **evidence)
-    return occupied
+            identifier = f"ctrn-{evidence['height_source_id']}-{footprint_digest(footprint)}"
+            if identifier == FONDACO_SURVEY:
+                fondaco.append(footprint.intersection(bounds))
+            elif identifier in SURVEY_VOLUMES:
+                overlap = footprint.intersection(overlapping_geometry(modern_tree, modern, footprint))
+                volumes.append((identifier, footprint, evidence, round(overlap.area / footprint.area, 3)))
+    if {identifier for identifier, *_ in volumes} != SURVEY_VOLUMES or len(fondaco) != 1:
+        raise ValueError('The CTRN volumes drawn in Today changed')
+    return volumes, fondaco[0]
 
 
 def footprint_digest(footprint):
@@ -863,12 +908,20 @@ def extract_buildings(extract):
     silhouettes = {tile_id: part for tile_id, digest in silhouette_parts.items()
                    for part in features(landmark_parts.get(tile_id, Polygon()), 'Polygon')
                    if footprint_digest(part) == digest}
-    survey_mask = unary_union([masks[7], dome_mask, *silhouettes.values()])
     geometries = [geometry.intersection(bounds) for _, geometry in records]
     tree = STRtree(geometries)
     modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
-    surveyed = survey_footprints(modern, bounds, survey_mask)
-    survey_tree = STRtree(surveyed)
+    volumes, fondaco = survey_volumes(modern, bounds)
+    drawn = []
+    for identifier, footprint, evidence, cover in volumes:
+        for part in features(footprint.intersection(bounds).difference(masks[7]).difference(fondaco), 'Polygon'):
+            if part.area >= 18:
+                drawn.append(part)
+                building(7, 7, part, evidence['survey_eaves_m'], int(evidence['height_source_id']) % 6, identifier,
+                         footprint.representative_point(), survey_cover=cover, **evidence)
+    # The stock gives way to the Fondaco strip and the survey volumes in Today. They cut only the outlines they
+    # reach, so the other outlines keep the ring order of the edition mask.
+    today_cuts = unary_union([fondaco, *drawn])
     for index, (record, _) in enumerate(records):
         geometry = geometries[index]
         if geometry.is_empty:
@@ -896,8 +949,9 @@ def extract_buildings(extract):
                 today_silhouettes.add(building_id)
             footprint = footprint.simplify(0.4)
             inferred = 7.2 + (index % 5) * 1.1
+            # Towers and tall parts keep their full tagged height (the Frari campanile, San Giorgio).
             listed = record.get('height', 0)
-            height = round(min(38, listed if listed >= 5 else inferred), 1)
+            height = round(listed if listed >= 5 else inferred, 1)
             if shelter := waterfront_shelters.get(building_id):
                 landward = shelter.get('landward1997M', 0)
                 for edition, offset in ((6, landward), (7, 0)):
@@ -911,8 +965,8 @@ def extract_buildings(extract):
                 building_id, ferry_platform_first_editions.get(building_id, 0))
             for edition, mask in enumerate(masks[first_edition:], start=first_edition):
                 fragment = footprint.difference(mask)
-                if edition == 7:
-                    fragment = fragment.difference(overlapping_geometry(survey_tree, surveyed, fragment))
+                if edition == 7 and fragment.intersects(today_cuts):
+                    fragment = fragment.difference(today_cuts)
                 if fragment.area <= 18:
                     continue
                 if edition == 7 and today_silhouette:
@@ -1184,16 +1238,18 @@ if __name__ == '__main__':
     for edition in (6, 7):
         # The ex-Fregnan courtyard face is built to the 11 m envelope.
         special_stock[edition]['osm-20804210-d6f167d0264d1558'] = 'ex-fregnan-envelope'
-    for identifier in ('osm-3978244592-6130e9187370a4aa', 'osm-7772233822-b93d68e722cba9d2'):
-        special_stock[7][identifier] = 'san-giorgio-1997-tower'
     for edition in (6, 7):
         special_stock[edition].update({identifier: 'landmark-silhouette' for identifier in today_silhouettes})
     evidence = bake.Evidence()
     modern, carried_back, modern_sources = bake.modern_heights(buildings, bespoke, named_reviews(ROOT), special_stock,
                                                                evidence)
     apply_ordinary_reviews(ROOT, buildings)
-    # After the review variants, so that a reviewed wall loses its 1997 run too.
-    bake.retire(buildings, {identifier: {6} for identifier in modern['omitted']})
+    # After the review variants, so that a reviewed wall loses its 1997 run too. Stock that the inventory dates
+    # after 1997 stood in no earlier edition either.
+    bake.retire(buildings, {identifier: set(range(7)) for identifier in modern['omitted']})
+    modern['openAir'] = open_air_theatre()
+    if cubo_event := santa_marta_cubo_1997():
+        evidence.event(pipelines.events[cubo_event])
     # Ordinary-review omissions in 1913 mask the parcels like omit_stock.
     castello_review = json.loads((ROOT / 'data/district-work/castello-1913-ordinary-review.json').read_text())
     omitted_footprints[5].extend(project(make_valid(shape(item['geometry']))) for item in buildings

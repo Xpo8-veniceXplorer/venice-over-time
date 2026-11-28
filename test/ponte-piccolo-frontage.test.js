@@ -70,8 +70,8 @@ test('the upper windows and projected sills sit on the shipped north wall with c
   }
   assert.equal(sight(at(.36), 5), undefined, 'lower wall')
   assert.equal(sight(at(.36), 11.1), undefined, 'roof')
-  assert.equal(sight(.30, 9), undefined, 'brick neighbor')
-  assert.equal(sight(.96, 9), undefined, 'east neighbor')
+  assert.equal(sight(.192, 9), undefined, 'brick neighbor')
+  assert.equal(sight(.614, 9), undefined, 'east neighbor')
 
   detach()
   assert.equal(scene.children.length, 0)
@@ -94,7 +94,7 @@ test('the bilingual card requires a Today pick on the modeled upper face', () =>
       assert.ok(card.includes(detail), detail)
     for (const [era, props] of [
       ['today', wall], ['today', { ...sameBlockRoof, facade_id: id }],
-      ['today', { ...selected, building_id: 'ctrn-2812259-356cd73eb9294ce9' }],
+      ['today', { ...selected, building_id: 'osm-20804210-ed3b75f5efc83c8a' }],
       ['1997', { ...oldWall, facade_id: id }], ['1500', selected], ['c1729', selected],
     ]) assert.ok(!featureCard(era, 'ordinary-building', locale, props).includes(id), era)
   }

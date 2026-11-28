@@ -1,7 +1,7 @@
 """Bake pitched roof meshes from the same dated wall geometry as the city tiles.
 
 Run city-geography.py with --keep-buildings, then:
-uv run --with 'shapely==2.2.0' python scripts/roofscape-build.py
+uv run --python 3.13 --with 'shapely==2.2.0' python scripts/roofscape-build.py
 """
 
 from collections import defaultdict

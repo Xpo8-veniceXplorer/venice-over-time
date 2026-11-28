@@ -73,7 +73,13 @@ class ModernPeriodCityTest(unittest.TestCase):
                           (dict(tags={'building': 'yes', 'amenity': 'place_of_worship'}), 'church')):
             with self.subTest(row=row):
                 self.assertEqual(modern.facade_type(large, 20, row), kind)
-        self.assertEqual(modern.facade_type(large, 20, {}), 'palazzo')
+        # Size alone no longer makes a palace: an untagged large component is often a merged block of houses.
+        self.assertEqual(modern.facade_type(large, 20, {}), 'casa')
+        self.assertEqual(modern.facade_type(large, 20, dict(tags={'building': 'palace'})), 'palazzo')
+        # A tall building part on a slender footprint is the upper stage of a campanile.
+        crown = dict(ref='way/8', tags={'building:part': 'yes', 'height': '34'})
+        self.assertEqual(modern.facade_type(box(0, 0, 10, 10), 34, crown), 'tower')
+        self.assertEqual(modern.facade_type(large, 34, crown), 'casa')
 
     def test_small_structures_take_their_own_class_height(self):
         buildings = {'house': box(0, 0, 10, 10), 'hut': box(10, 0, 16, 7), 'shed': box(40, 0, 46, 7)}

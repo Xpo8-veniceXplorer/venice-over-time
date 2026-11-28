@@ -757,11 +757,12 @@ document.addEventListener('click', (event) => {
             const option = (id, lng, lat, label) =>
               `<option value="${h(id)}" data-lng="${h(lng)}" data-lat="${h(lat)}">${h(label)}</option>`
             const successors = p.frozen?.successors ?? {}
+            const frozenLabel = p.frozen?.label?.[locale] ?? rt.frozenSample
             const rows = p.ordinary.map(([id, lng, lat], index) => {
-              // The 1808 parcels replaced this stock wall. Open the wall now drawn at the sample anchor.
+              // A later bake replaced this wall. Open the wall now drawn at the sample anchor.
               if (Object.hasOwn(successors, id)) return successors[id]
-                ? option(successors[id], lng, lat, `${rt.frozenSample} · ${id} → ${successors[id]}`)
-                : option(id, lng, lat, `${rt.frozenSample} · ${id}`).replace('<option', '<option disabled')
+                ? option(successors[id], lng, lat, `${frozenLabel} · ${id} → ${successors[id]}`)
+                : option(id, lng, lat, `${frozenLabel} · ${id}`).replace('<option', '<option disabled')
               const site = sampleOmission(p.eraId, id)
               const target = giudecca1913Target(p.eraId, id)
               const giudeccaSite = giudecca1913Disposition(p.eraId, id)

@@ -22,29 +22,28 @@ export const marketReport1908 = {
 }
 
 /**
- * Per-attribute grades of the two drawn 1997 market volumes. They describe the
- * baked 5 m walls and roof envelopes; footprint, height and appearance change
- * only when the volumes are re-baked from the 1913 records.
+ * Per-attribute grades of the two drawn 1997 market volumes. The 1907 buildings stand in 1997, so the volumes
+ * carry their 1913 records forward (scripts/city-geography.py) and keep the 1997 roof envelopes.
  * @param {{form: {en: string, it: string}}} market
  */
 export function marketGrades1997(market) {
   return {
     position: { grade: 'C', note: packet.position },
-    footprint: { grade: 'D', note: {
-      en: 'The roof envelopes follow the 1913 outlines checked against both aerials. The ground-wall lines beneath them remain unverified, so the drawn walls are D.',
-      it: 'Le sagome delle coperture seguono i perimetri del 1913 verificati sulle due ortofoto. Il tracciato dei muri a terra resta da verificare, perciò i muri disegnati sono D.',
+    footprint: { grade: 'C', note: {
+      en: 'The walls follow the 1913 outlines of the same buildings, which the roof envelopes match in both aerials. As in 1913, the outline is graded C.',
+      it: 'I muri seguono i perimetri del 1913 degli stessi edifici, a cui corrispondono le sagome delle coperture in entrambe le ortofoto. Come nel 1913, la sagoma ha grado C.',
     } },
-    height: { grade: 'D', note: {
-      en: 'The 5 m wall height is a schematic display height. The 1913 records of the same buildings give about 12 m from the 1908 report, and carrying that height forward needs a re-bake.',
-      it: 'L’altezza dei muri di 5 m è un valore schematico di visualizzazione. Le schede del 1913 degli stessi edifici indicano circa 12 m dalla relazione del 1908, e riportare quell’altezza richiede un nuovo bake.',
+    height: { grade: 'C', note: {
+      en: 'The walls carry the 1913 records’ height of about 12 m, from Breda’s 1908 report, assuming the buildings persisted to 1997.',
+      it: 'I muri riportano l’altezza di circa 12 m delle schede del 1913, dalla relazione di Breda del 1908, nell’ipotesi che gli edifici siano rimasti fino al 1997.',
     } },
     roof: { grade: 'C', note: {
       en: `${market.form.en} Exact edges, ridge levels, pitch, eaves, covering and colours remain unresolved.`,
       it: `${market.form.it} Restano da verificare bordi esatti, quote del colmo, pendenze, gronde, manto e colori.`,
     } },
-    appearance: { grade: 'D', note: {
-      en: 'The 1997 volumes draw no façade materials, finishes, openings or trim. The 1908 photographs and the 1915 view show the buildings, which their 1913 records grade B.',
-      it: 'I volumi del 1997 non disegnano materiali, finiture, aperture né decorazioni dei prospetti. Le fotografie del 1908 e la veduta del 1915 mostrano gli edifici, che le schede del 1913 classificano B.',
+    appearance: { grade: 'B', note: {
+      en: 'The 1908 photographs and the 1915 view show the buildings, as for their 1913 records (B). The 1997 volumes draw no façade materials, finishes, openings or trim.',
+      it: 'Le fotografie del 1908 e la veduta del 1915 mostrano gli edifici, come per le schede del 1913 (B). I volumi del 1997 non disegnano materiali, finiture, aperture né decorazioni dei prospetti.',
     } },
     date: { grade: 'A', note: {
       en: 'The 1901 plan still shows the iron canopy, and Breda’s report of February 1908, a primary record, describes the new buildings, so the rebuilding falls between 1901 and 1908. Separately, the August 1996 and 9 July 1998 aerials show both roofs either side of 17 September 1997.',

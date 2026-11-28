@@ -36,10 +36,10 @@ test('the two 1913 stock parts leave source anchors but no overlapping extrusion
     assert.deepEqual(visible('1913', zoom, stock), [])
     assert.deepEqual(visible('1913', zoom, stock, { grade: 'height' }), [])
     // From 1500 the church parcel carries the components back with their Today heights: the tagged
-    // 61 m crown and the outer shaft at its extract height.
-    for (const [era, crown] of [['1500', 61], ['c1886', 61], ['1997', 61], ['today', 61]]) {
+    // 61 m crown and the outer shaft at its 55 m extract height, no longer capped at 38 m.
+    for (const era of ['1500', 'c1886', '1997', 'today']) {
       assert.deepEqual(visible(era, zoom, stock).map(({ properties: p }) => [p.building_id, p.tier, p.height]), [
-        [frari1913Id, 'wall', crown], [outer, 'wall', 38], [frari1913Id, 'roof', crown + 0.95], [outer, 'roof', 38.95],
+        [frari1913Id, 'wall', 61], [outer, 'wall', 55], [frari1913Id, 'roof', 61.95], [outer, 'roof', 55.95],
       ])
     }
   }
@@ -66,7 +66,7 @@ test('the two stock roof meshes are omitted only in 1913', () => {
       return count
     }, 0)
   }
-  assert.deepEqual([4, 5, 6, 7].map(roofTriangles), [85, 0, 85, 82])
+  assert.deepEqual([4, 5, 6, 7].map(roofTriangles), [85, 0, 85, 85])
 })
 
 test('the 1913 model has a filled shaft, open belfry, raised terrace and inset crown at both zoom levels', () => {

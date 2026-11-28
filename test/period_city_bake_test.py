@@ -13,7 +13,8 @@ from shapely.geometry import Polygon
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
-from period_city.bake import Carryback, Evidence, retire, restyle, ridge_bearing  # noqa: E402
+from period_city.bake import (Carryback, Evidence, agreeing_estimate, kept_reason_1997_today, retire, restyle,  # noqa: E402
+                              ridge_bearing)
 
 spec = spec_from_file_location('roofscape_build', SCRIPTS / 'roofscape-build.py')
 roofscape = module_from_spec(spec)
@@ -65,6 +66,33 @@ class Splitting(unittest.TestCase):
             ('wall', 0, 0, 9.3, 'C'), ('wall', 1, 3, 12.4, 'C'), ('wall', 4, 7, 10, 'D'),
             ('roof', 0, 0, 10.25, 'C'), ('roof', 1, 3, 13.35, 'C'), ('roof', 4, 7, 10.95, 'D'),
         ])
+
+
+class KeptWalls(unittest.TestCase):
+    def test_rialto_finishes_and_dated_stock_follow_the_pipeline_while_cards_keep_their_massing(self):
+        today = {'osm-1-a': {}, 'osm-2-b': {}, 'osm-3-c': {}}
+        bespoke = {7: {'osm-1-a': ['domestic-facade:rialto'], 'osm-2-b': ['card', 'frontage']},
+                   6: {'osm-2-b': ['domestic-facade:giudecca']}}
+        special = {6: {'osm-3-c': 'dated-stock'}, 7: {'osm-3-c': 'landmark-silhouette'}}
+        reviewed = {(6, 'osm-1-a')}
+        self.assertIsNone(kept_reason_1997_today('osm-1-a', 7, bespoke, reviewed, special, today))
+        self.assertEqual(kept_reason_1997_today('osm-2-b', 7, bespoke, reviewed, special, today), 'individual:card,frontage')
+        self.assertEqual(kept_reason_1997_today('osm-2-b', 6, bespoke, reviewed, special, today),
+                         'individual:domestic-facade:giudecca')
+        # The 1997 pipeline supersedes the signed reviews' placeholder height.
+        self.assertIsNone(kept_reason_1997_today('osm-1-a', 6, bespoke, reviewed, special, today))
+        self.assertIsNone(kept_reason_1997_today('osm-3-c', 6, bespoke, reviewed, special, today))
+        self.assertEqual(kept_reason_1997_today('osm-3-c', 7, bespoke, reviewed, special, today), 'special:landmark-silhouette')
+        self.assertEqual(kept_reason_1997_today('osm-4-d', 7, bespoke, reviewed, special, today), 'no-today-estimate')
+
+    def test_a_kept_height_publishes_only_an_estimate_within_half_a_metre(self):
+        row = {'source': 'arpav-ctrn-edifici', 'height': 16.8}
+        levels = {'tags': {'building:levels': '3'}}
+        self.assertEqual(agreeing_estimate(11, row, levels, 3.7112), 'osm-levels')
+        self.assertEqual(agreeing_estimate(16.5, row, levels, 3.7112), 'arpav-ctrn-edifici')
+        self.assertEqual(agreeing_estimate(17, None, {'tags': {'height': '17'}}, 3.7112), 'osm-height')
+        self.assertIsNone(agreeing_estimate(5, row, levels, 3.7112))
+        self.assertIsNone(agreeing_estimate(15, None, {'tags': {'height': 'tall'}}, 3.7112))
 
 
 def square(side):

@@ -50,11 +50,11 @@
       }
     },
     "height": {
-      "grade": "D",
-      "sourceIds": [],
+      "grade": "C",
+      "sourceIds": ["san-polo-roof-osm"],
       "note": {
-        "en": "The 15 m wall is schematic. A surveyed eaves elevation for this outline remains unconfirmed.",
-        "it": "Il muro di 15 m è schematico. Resta da verificare una quota di gronda rilevata per questa sagoma."
+        "en": "The 15 m wall agrees within 0.5 m with the OpenStreetMap count of four storeys at the atlas’s 3.71 m per storey. A surveyed eaves elevation for this outline remains unconfirmed.",
+        "it": "Il muro di 15 m concorda entro 0,5 m con i quattro piani di OpenStreetMap, a 3,71 m per piano come nell’atlante. Resta da verificare una quota di gronda rilevata per questa sagoma."
       }
     },
     "roof": {
@@ -66,11 +66,11 @@
       }
     },
     "appearance": {
-      "grade": "D",
-      "sourceIds": [],
+      "grade": "C",
+      "sourceIds": ["san-polo-roof-osm"],
       "note": {
-        "en": "The roof and façades use the atlas’s generic materials and colours.",
-        "it": "Il tetto e le facciate usano i materiali e i colori generici dell’atlante."
+        "en": "The roof and façades take the atlas’s illustrative Rialto palette for Today and a façade type inferred from the mapped building, not observed finishes.",
+        "it": "Il tetto e le facciate assumono la tavolozza indicativa di Rialto per Oggi e un tipo di facciata dedotto dall’edificio cartografato, non finiture osservate."
       }
     },
     "date": {
