@@ -444,12 +444,12 @@ def historical_feature(key, footprint, entry, check, unresolved):
         height_sources.append(CTRN)
     if entry['source'] == CTRN and grade == 'B':
         height_note = dict(
-            en='The height is the lower median of the CTRN eaves elevations whose records lie within this outline, to within 1.5 m. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
-            it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record ricadono entro questa sagoma, con una tolleranza di 1,5 m. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
+            en='The height is the lower median of the CTRN eaves elevations whose records are centred in this outline and have every vertex within 1.5 m of it. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record sono centrati in questa sagoma e hanno tutti i vertici entro 1,5 m da essa. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
     elif entry['source'] == CTRN:
         height_note = dict(
-            en='The height is the lower median of the CTRN eaves elevations whose records are centred in this outline. Their simplified geometry extends more than 1.5 m beyond it, so the match is uncertain. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
-            it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record sono centrati in questa sagoma. La loro geometria semplificata ne esce di oltre 1,5 m, per cui la corrispondenza è incerta. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
+            en='The height is the lower median of the CTRN eaves elevations whose records are centred in this outline. Each has a vertex of its simplified geometry more than 1.5 m outside it, so the match is uncertain. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record sono centrati in questa sagoma. Ciascuno ha un vertice della geometria semplificata a oltre 1,5 m da essa, per cui la corrispondenza è incerta. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
     else:
         height_note = dict(
             en='Height is inferred from modern tags or surveyed comparables.',
