@@ -1,0 +1,241 @@
+// Check every listed domestic façade edge against the shipped city tiles, edition by edition.
+// An edge is exposed when the renderer's clearance samples outside it are free of other walls.
+// Report: node scripts/listed-facade-exposure.mjs [--rev <git revision>]
+// Record:  node scripts/listed-facade-exposure.mjs --write  (data/domestic-facade-retirements.json)
+import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { log } from 'node:console'
+import { argv } from 'node:process'
+import { URL } from 'node:url'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
+import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
+import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
+import { domesticFacadeEditions, parcel2091WallId } from '../src/domestic-facades.js'
+import { earlyDomesticGroups } from '../src/early-domestic-facades.js'
+import { hasBespokeFrontage } from '../src/facade-types.js'
+import { sanLucaFrontage } from '../src/san-luca-frontage.js'
+
+const zoom = 16
+const extent = 4096
+const worldExtent = extent * 2 ** zoom
+const metresPerUnit = 40075016.686 * Math.cos(45.437 * Math.PI / 180) / worldExtent
+// The renderer's clearances: 0.55 m for every edge, 1.35 m except on a documented narrow lane.
+const near = 0.55
+const lane = 1.35
+const tilesDir = new URL('../public/city/tiles/16/', import.meta.url)
+export const retirementsPath = new URL('../data/domestic-facade-retirements.json', import.meta.url)
+
+/** @typedef {[number, number]} Point */
+/** @typedef {{id: string, rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} Footprint */
+/** @typedef {'parcel' | 'window-pair' | 'frontage' | 'lane-frontage' | 'canal-house'} Kind */
+/** @typedef {{kind: Kind, wall: string, edition: string, edge: number[], parcel?: string, narrowLane?: boolean}} ListedEdge */
+/** @typedef {'exposed' | 'interior' | 'partial' | 'narrow' | 'not-on-wall' | 'no-wall'} Status */
+/** @typedef {ListedEdge & {status: Status, coveredBy: string[]}} EdgeResult */
+
+/** @param {number[]} lngLat */
+function gridPoint([lng, lat]) {
+  const y = (180 - 180 / Math.PI * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) / 360
+  return [Math.round((lng + 180) / 360 * worldExtent), Math.round(y * worldExtent)]
+}
+
+/** Every specific edge the domestic façade records name, with its edition. */
+export function listedEdges() {
+  /** @type {ListedEdge[]} */
+  const edges = []
+  for (const [wall, rows] of Object.entries(periodEdges)) {
+    for (const [mask, parcel, ...edge] of /** @type {[number, string, ...number[]][]} */ (rows)) {
+      for (const [slot, edition] of domesticFacadeEditions.entries()) {
+        // Parcel 2091's single edge fronts a documented narrow lane (see domesticParcelFacade).
+        if (mask & (1 << slot)) edges.push({ kind: 'parcel', wall, edition, edge, parcel,
+          narrowLane: wall === parcel2091WallId && rows.length === 1 })
+      }
+    }
+  }
+  for (const { edition, windowPair, frontage } of earlyDomesticGroups) {
+    if (windowPair) edges.push({ kind: 'window-pair', wall: windowPair.buildingId, edition, edge: windowPair.edge,
+      ...('parcel' in windowPair && { parcel: windowPair.parcel }) })
+    if (frontage) edges.push({ kind: 'frontage', wall: frontage.buildingId, edition, edge: frontage.edge.flat() })
+  }
+  for (const edition of Object.keys(sanLucaFrontage.editions))
+    edges.push({ kind: 'lane-frontage', wall: sanLucaFrontage.wallId, edition, edge: sanLucaFrontage.edge })
+  edges.push({ kind: 'canal-house', wall: cannaregioHouse.id, edition: 'c1863',
+    edge: [...gridPoint(cannaregioHouse.start), ...gridPoint(cannaregioHouse.end)] })
+  return edges
+}
+
+/** @param {Point[][]} rings */
+function bounds(rings) {
+  const xs = rings.flat().map(([x]) => x)
+  const ys = rings.flat().map(([, y]) => y)
+  return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
+}
+
+/** Ray crossings over all rings subtract holes and join the parts of a multipolygon.
+ * @param {{rings: Point[][], minX: number, minY: number, maxX: number, maxY: number}} footprint
+ * @param {number} x @param {number} y */
+function contains({ rings, minX, minY, maxX, maxY }, x, y) {
+  if (x < minX || x > maxX || y < minY || y > maxY) return false
+  let inside = false
+  for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const [ax, ay] = ring[i - 1]
+      const [bx, by] = ring[i]
+      if ((ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside
+    }
+  }
+  return inside
+}
+
+/** @param {string} [rev] @returns {(key: string) => Buffer | undefined} */
+function tileReader(rev) {
+  if (!rev) {
+    const present = new Set(readdirSync(tilesDir).flatMap(x => readdirSync(new URL(`${x}/`, tilesDir))
+      .map(file => `${x}/${file.replace('.pbf', '')}`)))
+    return key => present.has(key) ? readFileSync(new URL(`${key}.pbf`, tilesDir)) : undefined
+  }
+  const prefix = 'public/city/tiles/16/'
+  const listing = execFileSync('git', ['ls-tree', '-r', '--name-only', rev, prefix], { encoding: 'utf8' })
+  const present = new Set(listing.split('\n').filter(Boolean).map(path => path.slice(prefix.length, -'.pbf'.length)))
+  return key => present.has(key) ? execFileSync('git', ['show', `${rev}:${prefix}${key}.pbf`], { maxBuffer: 1 << 28 }) : undefined
+}
+
+/** Ground-level walls of one tile drawn in each edition slot, in global z16 grid units.
+ * @param {Buffer} buffer @param {number} x @param {number} y */
+function tileWalls(buffer, x, y) {
+  const layer = new VectorTile(new Pbf(buffer)).layers.buildings
+  /** @type {Map<number, Footprint[]>} */
+  const editions = new Map(domesticFacadeEditions.map((_, slot) => [slot, []]))
+  for (let i = 0; i < (layer?.length ?? 0); i++) {
+    const feature = layer.feature(i)
+    const { tier, base, height, first, last, building_id: id } = feature.properties
+    if (tier !== 'wall' || base !== 0 || !(Number(height) > 0) || feature.type !== 3) continue
+    const rings = feature.loadGeometry().map(ring => ring.map(({ x: u, y: v }) => /** @type {Point} */ (
+      [x * extent + u, y * extent + v])))
+    const footprint = { id: String(id), rings, ...bounds(rings) }
+    for (let slot = Number(first); slot <= Number(last); slot++) editions.get(slot)?.push(footprint)
+  }
+  return editions
+}
+
+/** @param {Footprint} footprint @param {number[]} edge */
+function hasEdge({ rings }, [ax, ay, bx, by]) {
+  return rings.some(ring => ring.some(([x, y], i) => i > 0 && (
+    (ring[i - 1][0] === ax && ring[i - 1][1] === ay && x === bx && y === by) ||
+    (ring[i - 1][0] === bx && ring[i - 1][1] === by && x === ax && y === ay))))
+}
+
+/** Classify every listed edge against the shipped z16 tiles, or those of a git revision.
+ * @param {ListedEdge[]} [edges] @param {string} [rev] @returns {EdgeResult[]} */
+export function listedEdgeExposure(edges = listedEdges(), rev = undefined) {
+  const read = tileReader(rev)
+  /** @type {Map<string, Map<number, Footprint[]>>} */
+  const cache = new Map()
+  /** @param {string} key */
+  const tile = key => {
+    if (!cache.has(key)) {
+      const [x, y] = key.split('/').map(Number)
+      const buffer = read(key)
+      cache.set(key, buffer ? tileWalls(buffer, x, y) : new Map())
+    }
+    return /** @type {Map<number, Footprint[]>} */ (cache.get(key))
+  }
+  return edges.map(listed => {
+    const [ax, ay, bx, by] = listed.edge
+    const slot = domesticFacadeEditions.indexOf(listed.edition)
+    /** @type {(status: Status, coveredBy?: string[]) => EdgeResult} */
+    const result = (status, coveredBy = []) => ({ ...listed, status, coveredBy })
+    // Like the renderer, take the first tile copy whose buffer holds the whole edge.
+    const keys = [...new Set([[(ax + bx) / 2, (ay + by) / 2], [ax, ay], [bx, by]]
+      .map(([x, y]) => `${Math.floor(x / extent)}/${Math.floor(y / extent)}`))]
+    const copies = keys.map(key => tile(key).get(slot) ?? [])
+    const walls = copies.find(walls => walls.some(footprint => footprint.id === listed.wall && hasEdge(footprint, listed.edge)))
+    if (!walls) return result(copies.some(walls => walls.some(({ id }) => id === listed.wall)) ? 'not-on-wall' : 'no-wall')
+    const wall = /** @type {Footprint} */ (walls.find(footprint => footprint.id === listed.wall && hasEdge(footprint, listed.edge)))
+    const dx = bx - ax
+    const dy = by - ay
+    const length = Math.hypot(dx, dy)
+    // The outward side is the one the wall itself does not cover.
+    const probe = 2 / length
+    const outward = contains(wall, (ax + bx) / 2 - dy * probe, (ay + by) / 2 + dx * probe) ? -1 : 1
+    const samples = Math.max(3, Math.ceil(length * metresPerUnit / 1.6))
+    /** @param {number} metres */
+    const covers = metres => Array.from({ length: samples }, (_, sample) => {
+      const t = (sample + 0.5) / samples
+      const offset = outward * metres / metresPerUnit / length
+      return walls.filter(footprint => contains(footprint, ax + t * dx - dy * offset, ay + t * dy + dx * offset))
+        .map(({ id }) => id)
+    })
+    const inner = covers(near)
+    const blocked = inner.filter(ids => ids.length).length
+    const ids = (/** @type {string[][]} */ rows) => [...new Set(rows.flat())].sort()
+    if (blocked === samples) return result('interior', ids(inner))
+    if (blocked) return result('partial', ids(inner))
+    const outer = listed.narrowLane ? [] : covers(lane)
+    return outer.some(ids => ids.length) ? result('narrow', ids(outer)) : result('exposed')
+  })
+}
+
+/**
+ * Retire each parcel edge that no longer faces open ground in an edition. Bespoke frontages, and the
+ * early pair, frontage and lane edges whose groups describe them in their notes, stay as conflicts.
+ * @param {EdgeResult[]} results
+ */
+export function retirementRecord(results) {
+  /** @type {Map<string, {wall: string, parcel?: string, edge: number[], reason: Status, coveredBy: string[], editions: string[]}>} */
+  const retired = new Map()
+  /** @type {Map<string, {kind: Kind, wall: string, edge: number[], reason: Status, coveredBy: string[], editions: string[]}>} */
+  const conflicts = new Map()
+  for (const { kind, wall, edition, edge, parcel, status, coveredBy } of results) {
+    if (status === 'exposed') continue
+    const conflict = kind !== 'parcel' || hasBespokeFrontage(edition, wall)
+    const key = JSON.stringify([kind, wall, edge, status, coveredBy])
+    const rows = conflict ? conflicts : retired
+    if (!rows.has(key)) rows.set(key, conflict ? { kind, wall, edge, reason: status, coveredBy, editions: [] }
+      : { wall, parcel, edge, reason: status, coveredBy, editions: [] })
+    rows.get(key)?.editions.push(edition)
+  }
+  return {
+    note: 'Written by scripts/listed-facade-exposure.mjs --write from the shipped z16 city tiles. Each row withdraws a listed domestic façade edge in the named editions. The edge record stays in domestic-period-edges.json with its sources. Reasons: interior, another wall lies within 0.55 m along the whole outer side; partial, along part of it; narrow, within 1.35 m; not-on-wall, the edition wall no longer has this edge; no-wall, the wall is absent. coveredBy names the tile walls found there, usually 1808 parcels. Conflicts are bespoke or described edges that a retirement row cannot withdraw.',
+    retired: [...retired.values()],
+    conflicts: [...conflicts.values()],
+  }
+}
+
+const areas = JSON.parse(readFileSync(new URL('../data/production-areas.geojson', import.meta.url), 'utf8'))
+
+/** @param {number[]} edge */
+function areaOf([ax, ay, bx, by]) {
+  const x = (ax + bx) / 2 / worldExtent
+  const y = (ay + by) / 2 / worldExtent
+  const lng = x * 360 - 180
+  const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI
+  for (const { properties: { areaId }, geometry } of /** @type {{properties: {areaId: string}, geometry: {type: string, coordinates: any}}[]} */ (areas.features)) {
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates
+    if (polygons.some(rings => contains({ rings: /** @type {Point[][]} */ (rings), ...bounds(/** @type {Point[][]} */ (rings)) }, lng, lat)))
+      return areaId
+  }
+  return 'outside'
+}
+
+if (import.meta.url === `file://${argv[1]}`) {
+  const rev = argv.includes('--rev') ? argv[argv.indexOf('--rev') + 1] : undefined
+  const results = listedEdgeExposure(listedEdges(), rev)
+  if (argv.includes('--write')) {
+    const { note, retired, conflicts } = retirementRecord(results)
+    /** @param {object[]} rows */
+    const list = rows => rows.length ? `[\n    ${rows.map(row => JSON.stringify(row)).join(',\n    ')}\n  ]` : '[]'
+    writeFileSync(retirementsPath, `{\n  "note": ${JSON.stringify(note)},\n  "retired": ${list(retired)},\n  "conflicts": ${list(conflicts)}\n}\n`)
+  } else {
+    /** @type {Record<string, Record<string, number>>} */
+    const table = {}
+    for (const { edition, edge, status } of results) {
+      const row = `${edition} ${areaOf(edge)}`
+      table[row] ??= { listed: 0, exposed: 0 }
+      table[row].listed++
+      table[row][status] = (table[row][status] ?? 0) + 1
+    }
+    log(Object.fromEntries(Object.entries(table).sort(([a], [b]) =>
+      domesticFacadeEditions.indexOf(a.split(' ')[0]) - domesticFacadeEditions.indexOf(b.split(' ')[0]) || a.localeCompare(b))))
+  }
+}
