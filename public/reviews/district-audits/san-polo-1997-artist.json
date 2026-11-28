@@ -28,8 +28,8 @@
     "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
     "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
     "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
-    "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
-    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
+    "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
+    "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
     "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
   },
   "scope": "Mechanical check of every rendered San Polo wall, roof and ridge feature active in slot 6 at z16, through featureCard in English, plus the mandatory records through featureEvidence.",
@@ -87,7 +87,7 @@
     },
     {
       "id": "market-volumes-1997",
-      "attribute": "height, appearance, date",
+      "attribute": "footprint, height, appearance, date",
       "ids": [
         {
           "id": "san-polo-pescaria-stalon-1997",
@@ -99,8 +99,8 @@
         }
       ],
       "fix": {
-        "en": "The 1907 Pescheria buildings stand in 1997, yet the two 1997 volumes are drawn at 5 m with height and appearance D and no date grade. Carry the 1913 records forward: 12 m with height C, appearance B from the 1908 photographs and 1915 view, and date from the pescheria-rebuilt event (A), keeping the 1997 roof envelopes and notch from PR #150.",
-        "it": "Gli edifici della Pescheria del 1907 esistono nel 1997, ma i due volumi del 1997 sono disegnati a 5 m con altezza e aspetto D e senza grado per la data. Riportare in avanti le schede del 1913: 12 m con altezza C, aspetto B dalle fotografie del 1908 e dalla veduta del 1915, data dall’evento pescheria-rebuilt (A), mantenendo le sagome delle coperture e il varco del 1997 della PR #150."
+        "en": "The 1907 Pescheria buildings stand in 1997, yet the two 1997 volumes are drawn at 5 m with ground-wall footprint, height and appearance D and no date grade. Carry the 1913 records forward: footprint C, 12 m with height C, appearance B from the 1908 photographs and 1915 view, and date from the pescheria-rebuilt event (A), keeping the 1997 roof envelopes and notch from PR #150.",
+        "it": "Gli edifici della Pescheria del 1907 esistono nel 1997, ma i due volumi del 1997 sono disegnati a 5 m con sagoma dei muri a terra, altezza e aspetto D e senza grado per la data. Riportare in avanti le schede del 1913: sagoma C, 12 m con altezza C, aspetto B dalle fotografie del 1908 e dalla veduta del 1915, data dall’evento pescheria-rebuilt (A), mantenendo le sagome delle coperture e il varco del 1997 della PR #150."
       }
     },
     {

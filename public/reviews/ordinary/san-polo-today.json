@@ -1021,7 +1021,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2840566-6a36f08f5a263b83",
@@ -1261,7 +1261,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.973 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2847033-66d9fec9d4ef330a",
@@ -1645,7 +1645,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (6 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2838481-a85cf6c86ea4a509",
@@ -4121,8 +4121,8 @@
       "osm-8156214902-98e771def32ff67f"
     ],
     "inventoryCheck": {
-      "en": "The 950 IDs are distinct stable IDs from the z16 tiles, clipped to each tile core and assigned to San Polo by largest overlap; 8 also touch another area. Transport volumes, piers, the modelled market volumes and the reviewed Today walls are excluded by scripts/city-audit-inventory.py and reviewed as mandatory records where listed.",
-      "it": "I 950 identificativi sono codici stabili distinti delle tessere z16, ritagliati al nucleo di ciascuna tessera e assegnati a San Polo per sovrapposizione maggiore; 8 toccano anche un’altra zona. Volumi di trasporto, pontili, volumi modellati del mercato e muri rilevati dell’edizione attuale sono esclusi da scripts/city-audit-inventory.py e verificati come voci obbligatorie dove elencati."
+      "en": "The 950 IDs are distinct stable IDs from the z16 tiles, clipped to each tile core and assigned to San Polo by largest overlap; 8 also touch another area. scripts/city-audit-inventory.py excludes transport volumes, piers, the modelled 1886–1913 market and Arsenale volumes and the reviewed Today walls; the two reviewed San Polo walls are checked as mandatory records.",
+      "it": "I 950 identificativi sono codici stabili distinti delle tessere z16, ritagliati al nucleo di ciascuna tessera e assegnati a San Polo per sovrapposizione maggiore; 8 toccano anche un’altra zona. scripts/city-audit-inventory.py esclude volumi di trasporto, pontili, i volumi modellati del mercato e dell’Arsenale del 1886–1913 e i muri rilevati dell’edizione attuale; i due muri rilevati di San Polo sono verificati come voci obbligatorie."
     }
   },
   "aerialComparison": {

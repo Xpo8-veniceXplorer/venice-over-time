@@ -2386,8 +2386,8 @@
       "san-polo-pescaria-wholesale-loggia-1997"
     ],
     "inventoryCheck": {
-      "en": "The 321 IDs are distinct stable IDs from the z16 tiles, clipped to each tile core and assigned to San Polo by largest overlap; 4 also touch another area. Transport volumes, piers, the modelled market volumes and the reviewed Today walls are excluded by scripts/city-audit-inventory.py and reviewed as mandatory records where listed.",
-      "it": "I 321 identificativi sono codici stabili distinti delle tessere z16, ritagliati al nucleo di ciascuna tessera e assegnati a San Polo per sovrapposizione maggiore; 4 toccano anche un’altra zona. Volumi di trasporto, pontili, volumi modellati del mercato e muri rilevati dell’edizione attuale sono esclusi da scripts/city-audit-inventory.py e verificati come voci obbligatorie dove elencati."
+      "en": "The 321 IDs are distinct stable IDs from the z16 tiles, clipped to each tile core and assigned to San Polo by largest overlap; 4 also touch another area. scripts/city-audit-inventory.py excludes transport volumes, piers and the modelled 1886–1913 market and Arsenale volumes. The two 1997 market volumes stay in the population; the draw did not select them, so they are checked as supplementary mandatory records.",
+      "it": "I 321 identificativi sono codici stabili distinti delle tessere z16, ritagliati al nucleo di ciascuna tessera e assegnati a San Polo per sovrapposizione maggiore; 4 toccano anche un’altra zona. scripts/city-audit-inventory.py esclude volumi di trasporto, pontili e i volumi modellati del mercato e dell’Arsenale del 1886–1913. I due volumi del mercato del 1997 restano nella popolazione; il campione non li ha estratti, perciò sono verificati come voci obbligatorie aggiuntive."
     }
   },
   "aerialComparison": {
@@ -2425,9 +2425,9 @@
         "id": "san-polo-pescaria-stalon-1997",
         "draw": "supplementary",
         "attribute": "footprint",
-        "grade": "C",
-        "supportsGrade": true,
-        "record": "Stalon, retail fish market. The envelope follows the 1913 outline san-polo-pescaria-stalon-1913, clipped at the notch; both aerials support it approximately."
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Stalon, retail fish market. Fails the grade D rule. The footprint inspector grades the market ground walls D (test/san-polo-market-1997.test.js) and the card says the ground-wall lines remain unverified; only the roof envelope is graded C. The 1913 record of the same building, san-polo-pescaria-stalon-1913, grades its footprint C, and the 1907 building stands in 1997."
       },
       {
         "id": "san-polo-pescaria-stalon-1997",
@@ -2473,9 +2473,9 @@
         "id": "san-polo-pescaria-wholesale-loggia-1997",
         "draw": "supplementary",
         "attribute": "footprint",
-        "grade": "C",
-        "supportsGrade": true,
-        "record": "Pescheria, wholesale fish market. The envelope follows the 1913 outline san-polo-pescaria-wholesale-loggia-1913, clipped at the notch; both aerials support it approximately."
+        "grade": "D",
+        "supportsGrade": false,
+        "record": "Pescheria, wholesale fish market. Fails the grade D rule. The footprint inspector grades the market ground walls D (test/san-polo-market-1997.test.js) and the card says the ground-wall lines remain unverified; only the roof envelope is graded C. The 1913 record of the same building, san-polo-pescaria-wholesale-loggia-1913, grades its footprint C, and the 1907 building stands in 1997."
       },
       {
         "id": "san-polo-pescaria-wholesale-loggia-1997",
@@ -2512,8 +2512,8 @@
     ],
     "combinedScore": {
       "expected": 234,
-      "failed": 11,
-      "failureRate": 0.047,
+      "failed": 13,
+      "failureRate": 0.0556,
       "status": "corrections-required"
     }
   }
