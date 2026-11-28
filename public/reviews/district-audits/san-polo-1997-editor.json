@@ -1,0 +1,262 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+  "date": "2026-11-28",
+  "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "record": "/reviews/district-audits/san-polo-1997-editor.json",
+  "note": {
+    "en": "The draw of 30 of 321 ordinary walls and 7 mandatory records gives 222 attribute checks, of which 3 fail (1.4%). Every sampled height traces to its tag, survey or median, and 29 of the 30 outlines match a roof in both the 1996 and 1998 aerials; the thirtieth, at a garden edge, is inconclusive. The failures are the San Rocco dome, drawn with a house façade and a flat cap, and the Rialto roofs, which the cited source does not describe.",
+    "it": "Il campione di 30 dei 321 muri ordinari e le 7 voci obbligatorie danno 222 verifiche, di cui 3 non superate (1,4%). Ogni altezza campionata risale al proprio attributo, rilievo o mediana, e 29 delle 30 sagome corrispondono a un tetto nelle ortofoto del 1996 e del 1998; la trentesima, al margine di un giardino, resta incerta. Le verifiche non superate riguardano la cupola di San Rocco, disegnata con facciata da casa e copertura piana, e i tetti del ponte di Rialto, che la fonte citata non descrive."
+  },
+  "provenance": {
+    "en": "Run by the agent that drew the sample and wrote these records. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente che ha estratto il campione e redatto queste schede. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-san-polo-1997-today",
+  "reviewedFiles": {
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
+    "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
+    "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
+  },
+  "scope": "Editor sample audit: 30 ordinary walls drawn by auditPlan and all 7 mandatory records, six attributes each, traced to their sources.",
+  "run": "san-polo-1997-wave2-c0246a4b",
+  "drawFile": "/reviews/ordinary/san-polo-1997.json",
+  "method": {
+    "en": "Heights were traced from the tile to the 1997 pipeline row and then to the OSM tag, storey multiplier, CTRN eaves or neighbour median, and compared with every CTRN unit under the wall. Outlines were overlaid on the August 1996 and 9 July 1998 orthophotos. Church parts were identified through the OSM API.",
+    "it": "Le altezze sono state ricondotte dalla tessera alla riga della pipeline del 1997 e da questa all’attributo OSM, al moltiplicatore per piano, alla gronda CTRN o alla mediana dei vicini, e confrontate con ogni unità CTRN sotto il muro. Le sagome sono state sovrapposte alle ortofoto di agosto 1996 e del 9 luglio 1998. Le parti di chiese sono state identificate tramite l’API di OSM."
+  },
+  "thresholdFailedAttributeFraction": 0.02,
+  "score": {
+    "status": "passed",
+    "expected": 222,
+    "checked": 222,
+    "failed": 3,
+    "failureRate": 0.0135
+  },
+  "failures": [
+    {
+      "id": "osm-1388430950-e98c7e7b8d7dc461",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Draw 15. Fails. The tiles draw a 0.95 m schematic cap over a 26 m wall. OSM tags a 4.5 m metal dome on this part, and both aerials show a bright round dome."
+    },
+    {
+      "id": "osm-1388430950-e98c7e7b8d7dc461",
+      "attribute": "appearance",
+      "grade": "C",
+      "record": "Draw 15. Fails. The wall is the drum of the dome of the Chiesa di San Rocco: OSM way 815455016 is a part of building relation 11197554 (Chiesa di San Rocco), tagged roof:shape=dome and roof:material=metal. The card gives it a house (casa) façade with ground-floor door and upper windows, and clay roof tiles."
+    },
+    {
+      "id": "ponte-di-rialto",
+      "attribute": "roof",
+      "grade": "C",
+      "record": "Detailed site. Fails. The roof row cites only Italia.it (rialto-size), which does not describe the shop-row or central roofs; no dated depiction of the roofs is cited for this edition (correction rialto-roof-source)."
+    }
+  ],
+  "flags": [
+    {
+      "draw": 1,
+      "id": "osm-20223010-9bc228c2fedcee53",
+      "en": "OSM storeys give 15.08 m; CTRN unit 2841408 (22.20 m) covers 38% of the wall.",
+      "it": "I piani OSM danno 15,08 m; l’unità CTRN 2841408 (22,20 m) copre il 38% del muro."
+    },
+    {
+      "draw": 13,
+      "id": "osm-19269730-1ba6497730037fcc",
+      "en": "A 70 m² wing at a garden edge takes the 23.2 m block median; no survey covers it and the aerials are inconclusive.",
+      "it": "Un corpo di 70 m² al margine di un giardino riceve la mediana d’isolato di 23,2 m; nessun rilievo lo copre e le ortofoto non sono risolutive."
+    },
+    {
+      "draw": 14,
+      "id": "osm-19269730-38f2478c00ec5973",
+      "en": "The OSM height of 4.2 m sits inside CTRN unit 2843424 (15.90 m), which covers 81% of the wall but only 22% of itself lies on it; the shaded interior in both aerials supports the low structure.",
+      "it": "L’altezza OSM di 4,2 m ricade nell’unità CTRN 2843424 (15,90 m), che copre l’81% del muro ma vi sovrappone solo il 22% di sé; l’interno in ombra in entrambe le ortofoto sostiene il corpo basso."
+    },
+    {
+      "draw": 16,
+      "id": "osm-19269730-2a5f093d569f106f",
+      "en": "The type median 13.99 m lies 5.94 m below the CTRN units covering 44% of the wall.",
+      "it": "La mediana di tipo di 13,99 m è 5,94 m sotto le unità CTRN che coprono il 44% del muro."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "id": "church-part-facade-types",
+      "attribute": "appearance",
+      "ids": [
+        {
+          "id": "osm-8154422202-d4c62db875f9a624",
+          "osm": "way 815442220",
+          "what": "Frari bell tower, top part (min_height 55, height 61, pyramidal metal roof)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8154422150-0217af1ded36a8b9",
+          "osm": "way 815442226",
+          "what": "Frari church part (height 30, gabled tiled roof)",
+          "facadeType": "palazzo",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-1388430950-e98c7e7b8d7dc461",
+          "osm": "way 815455016",
+          "what": "San Rocco church, dome drum (height 26, metal dome)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8154550122-d49104f3144d64fa",
+          "osm": "way 815455012",
+          "what": "San Rocco church part (height 26)",
+          "facadeType": "casa",
+          "editions": [
+            "1997"
+          ]
+        },
+        {
+          "id": "osm-1388437500-a4595043605d1312",
+          "osm": "way 815455017",
+          "what": "San Rocco church part (height 20)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        },
+        {
+          "id": "osm-8156214902-98e771def32ff67f",
+          "osm": "way 815621490",
+          "what": "San Giovanni Elemosinario bell tower, top part (height 34, pyramidal tiled roof)",
+          "facadeType": "casa",
+          "editions": [
+            "1997",
+            "today"
+          ]
+        }
+      ],
+      "fix": {
+        "en": "In scripts/period_city/modern.py facade_type(), a building part of an OSM church or bell-tower relation, or a part at least 20 m tall on a footprint under 150 m², should map to none (or tower) instead of casa or palazzo, so the bake draws no house façade on it. Keep the OSM roof:shape (dome, pyramidal) for its roof. Re-bake 1997 and Today.",
+        "it": "In scripts/period_city/modern.py facade_type(), una parte di edificio appartenente a una relazione OSM di chiesa o campanile, o una parte alta almeno 20 m su un’impronta inferiore a 150 m², dovrebbe ricevere none (o tower) invece di casa o palazzo, così che il bake non vi disegni una facciata domestica. Mantenere il roof:shape OSM (cupola, piramide) per la copertura. Rifare il bake del 1997 e di Oggi."
+      }
+    },
+    {
+      "id": "frari-bell-tower-massing",
+      "attribute": "height",
+      "ids": [
+        {
+          "id": "osm-1575710792-f6fa751025c864d2",
+          "what": "Frari bell tower shaft, drawn at the 38 m render-height cap (pipeline row: 13.995 m type median)"
+        },
+        {
+          "id": "osm-8154422202-d4c62db875f9a624",
+          "what": "Frari bell tower top part, drawn from 0 to 61 m although OSM tags min_height 55"
+        }
+      ],
+      "fix": {
+        "en": "Honour OSM min_height for building parts and lift the 38 m cap where tagged parts of the same relation reach higher, or model the Frari bell tower as a landmark. The shaft then reaches the 55 m base of the top part. Applies to 1997 and Today.",
+        "it": "Rispettare il min_height OSM delle parti di edificio e superare il limite di 38 m dove le parti etichettate della stessa relazione salgono più in alto, oppure modellare il campanile dei Frari come monumento. La canna arriva allora ai 55 m della base della parte sommitale. Vale per il 1997 e per Oggi."
+      }
+    },
+    {
+      "id": "1997-walls-with-today-record",
+      "attribute": "position, footprint, roof, date (reasoning)",
+      "ids": [
+        "osm-1388418192-0bb877bd5dd0eb53",
+        "osm-1388418192-15e339ba72eecb2e",
+        "osm-1388418192-1c93c42468588003",
+        "osm-1388418192-420312cc0d5316af",
+        "osm-1388418192-8247dad1a7002aff",
+        "osm-1388418192-824f3ce9d630bdaa",
+        "osm-1388437500-3d67f76079bec580",
+        "osm-1575710792-f6fa751025c864d2",
+        "osm-176512880-ac545bc7724b5fd3",
+        "osm-8154422150-1889a9fe7f363cd6",
+        "osm-8154422150-2896174feb968c54",
+        "osm-8154422150-a95052559413544c",
+        "osm-8154422150-afa27acbf39ab501"
+      ],
+      "fix": {
+        "en": "These 1997 walls take the tall-component render height and the Today evidence key t1, so the card shows the Today form label and a note that omits the carry-back to 1997. Give osm-render-height walls in slot 6 a city-1997 evidence record that states the carry-back, or extend the per-attribute note of open PR #245 (which covers only height_source period-city-today) to them.",
+        "it": "Questi muri del 1997 usano l’altezza di resa dei componenti alti e la chiave t1 dell’edizione attuale, perciò la scheda mostra l’etichetta di Oggi e una nota che omette il riporto al 1997. Assegnare ai muri osm-render-height dello slot 6 una scheda city-1997 che dichiari il riporto, oppure estendere a essi la nota per attributo della PR #245 ancora aperta, che copre solo height_source period-city-today."
+      }
+    }
+  ],
+  "otherCorrections": [
+    {
+      "id": "market-roof-cards-1997",
+      "ids": [
+        "san-polo-pescaria-stalon-1997",
+        "san-polo-pescaria-wholesale-loggia-1997"
+      ],
+      "fix": {
+        "en": "The reader shows these six picks as a C paragraph and a D paragraph. Add per-attribute grades to data/district-work/san-polo-market-1997.json and render six rows in the market branch of featureCard.",
+        "it": "Il lettore mostra questi sei elementi con un paragrafo C e uno D. Aggiungere i gradi per attributo a data/district-work/san-polo-market-1997.json e mostrare sei righe nel ramo del mercato di featureCard."
+      }
+    },
+    {
+      "id": "rialto-roof-source",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "fix": {
+        "en": "The roof row of the stone bridge cites only Italia.it, which does not describe the roofs. Cite a dated depiction of the shop-row and central roofs: the 9 July 1998 orthophoto for 1997 and a dated photograph for Today (src/evidence-landmarks.js or landmarkDepictions).",
+        "it": "La riga della copertura del ponte in pietra cita solo Italia.it, che non descrive i tetti. Citare una rappresentazione datata delle coperture delle botteghe e di quella centrale: l’ortofoto del 9 luglio 1998 per il 1997 e una fotografia datata per Oggi (src/evidence-landmarks.js o landmarkDepictions)."
+      }
+    },
+    {
+      "id": "rialto-span",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "fix": {
+        "en": "The model’s 31.8 m span is uncited. English Wikipedia gives 31.80 m citing Structurae; Italian Wikipedia gives 28 m. Cite the span, publish the 28 m alternative reading in the note and replace both with the IUAV survey (lead rialto-iuav-survey) once acquired.",
+        "it": "La luce di 31,8 m del modello non ha citazione. Wikipedia in inglese indica 31,80 m citando Structurae; Wikipedia in italiano 28 m. Citare la luce, pubblicare nella nota la lettura alternativa di 28 m e sostituire entrambe con il rilievo IUAV (pista rialto-iuav-survey) una volta acquisito."
+      }
+    },
+    {
+      "id": "rialto-stone-note",
+      "ids": [
+        "ponte-di-rialto"
+      ],
+      "fix": {
+        "en": "The bridge note opens with the timber crossing’s supports in every stone edition. Keep that sentence for 1500 and give the stone editions only the stone-arch sentence.",
+        "it": "La nota del ponte apre con i sostegni del ponte ligneo anche nelle edizioni in pietra. Tenere quella frase per il 1500 e lasciare alle edizioni in pietra solo la frase sull’arcata."
+      }
+    }
+  ],
+  "inventoryComplete": true,
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Atlas historical editor · San Polo 1997 and Today (Claude Opus 5.5)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The draw of 30 of 321 ordinary walls and 7 mandatory records gives 222 attribute checks, of which 3 fail (1.4%). Every sampled height traces to its tag, survey or median, and 29 of the 30 outlines match a roof in both the 1996 and 1998 aerials; the thirtieth, at a garden edge, is inconclusive. The failures are the San Rocco dome, drawn with a house façade and a flat cap, and the Rialto roofs, which the cited source does not describe.",
+      "it": "Il campione di 30 dei 321 muri ordinari e le 7 voci obbligatorie danno 222 verifiche, di cui 3 non superate (1,4%). Ogni altezza campionata risale al proprio attributo, rilievo o mediana, e 29 delle 30 sagome corrispondono a un tetto nelle ortofoto del 1996 e del 1998; la trentesima, al margine di un giardino, resta incerta. Le verifiche non superate riguardano la cupola di San Rocco, disegnata con facciata da casa e copertura piana, e i tetti del ponte di Rialto, che la fonte citata non descrive."
+    },
+    "record": "/reviews/district-audits/san-polo-1997-editor.json"
+  }
+}
