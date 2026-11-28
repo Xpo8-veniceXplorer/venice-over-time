@@ -41,8 +41,8 @@ const packets = [north, rivoalto, ducal, medievalPacket, castelloPacket, earlyPi
 }]
 
 // Scope these historical-editor corrections to 421; later editions retain their grades.
-// The Altinum monuments keep their stored date grade in 421: each note gives the evidence
-// that dates the monument's presence then.
+// The Altinum monuments keep their stored date grade in 421 and c. 540: each note gives the
+// evidence for the monument's presence in 421 and its survival to c. 540.
 const site421Grades = {
   'altinum-city-wall': { roof: 'N' },
   'altinum-forum': { roof: 'N' },
@@ -52,31 +52,6 @@ const site421Grades = {
   'lio-piccolo-timber-building': { appearance: 'D' },
   'torcello-late-roman-occupation': { roof: 'N' },
   'san-francesco-north-bank-palisades': { roof: 'N' },
-}
-
-// Roman identification does not establish monument survival in c540.
-const site540Grades = {
-  "altinum-city-wall": {
-    "date": "D"
-  },
-  "altinum-forum": {
-    "date": "D"
-  },
-  "altinum-theatre": {
-    "date": "D"
-  },
-  "altinum-odeon": {
-    "date": "D"
-  },
-  "altinum-amphitheatre": {
-    "date": "D"
-  },
-  "altinum-canal-alignment": {
-    "date": "D"
-  },
-  "altinum-harbour-gate": {
-    "date": "D"
-  }
 }
 
 export const santaCroceGround = 'medieval-santa-croce-parish-ground'
@@ -124,7 +99,7 @@ function propertiesForEra(properties, era) {
   const medievalEvidence = era === 'c1200' ? medieval.c1200SiteEvidence[properties.id]
     : era === 'c1346' ? medieval.c1346SiteEvidence[properties.id] : undefined
   if (medievalEvidence) return { ...properties, ...medievalEvidence }
-  const correction = era === '421' ? site421Grades[properties.id] : era === 'c540' ? site540Grades[properties.id] : null
+  const correction = era === '421' ? site421Grades[properties.id] : null
   return correction ? { ...properties, grades: { ...properties.grades, ...correction } } : properties
 }
 

@@ -56,9 +56,9 @@ test('the controls name both sources, and the sources cite the controls', () => 
 test('Altinum in 421 and c. 540 has no placeholder grade outside height and roof', () => {
   const imaged = ['altinum-city-wall', 'altinum-theatre', 'altinum-odeon', 'altinum-amphitheatre', 'altinum-canal-alignment']
   const expected = era => [
-    ...imaged.map(id => [id, { position: 'A', footprint: 'A', appearance: 'C', date: era === '421' ? 'C' : 'D' }]),
-    ['altinum-forum', { position: 'C', footprint: 'C', appearance: 'C', date: era === '421' ? 'C' : 'D' }],
-    ['altinum-harbour-gate', { position: 'C', footprint: 'C', appearance: 'C', date: era === '421' ? 'C' : 'D' }],
+    ...imaged.map(id => [id, { position: 'A', footprint: 'A', appearance: 'C', date: 'C' }]),
+    ['altinum-forum', { position: 'C', footprint: 'C', appearance: 'C', date: 'C' }],
+    ['altinum-harbour-gate', { position: 'C', footprint: 'C', appearance: 'C', date: 'C' }],
     ...(era === '421'
       ? [['altinum-episcopal-church-site', { position: 'C', footprint: 'C', appearance: 'C', date: 'C' }]]
       : [['altinum-campo-rialto-late', { position: 'C', footprint: 'C', appearance: 'C', date: 'C' }],
@@ -75,5 +75,13 @@ test('Altinum in 421 and c. 540 has no placeholder grade outside height and roof
     for (const [locale, error] of [['en', /10\.4 m RMS, 19\.2 m at the 90th percentile/], ['it', /10,4 m in media quadratica, 19,2 m al 90° percentile/]]) {
       assert.match(earlySiteRecord(id, '421').properties.note[locale], error, id)
     }
+  }
+  // Each Roman monument's c. 540 date rests on a stripping or continued-occupation source.
+  for (const id of [...imaged, 'altinum-forum', 'altinum-harbour-gate']) {
+    const { properties, sources } = earlySiteRecord(id, 'c540')
+    assert.match(properties.note.en, /around 540/, id)
+    assert.match(properties.note.it, /intorno al 540/, id)
+    assert.ok(properties.sourceIds.some(key => ['altinum-forum-phases-2026', 'altinum-romanus-590', 'altinum-marano-590',
+      'altinum-vitality-2021'].includes(key) && sources[key]), id)
   }
 })

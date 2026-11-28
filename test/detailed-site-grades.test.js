@@ -28,16 +28,9 @@ const cityFeatures = {
 
 const keys = (eras, ids, attributes) =>
   eras.flatMap(era => ids.flatMap(id => attributes.map(attribute => `${era}/${id}/${attribute}`)))
-const altinumMonuments = ['altinum-city-wall', 'altinum-forum', 'altinum-theatre', 'altinum-odeon',
-  'altinum-amphitheatre', 'altinum-canal-alignment', 'altinum-harbour-gate']
 
 // Grade D attributes that other agents are fixing. Remove an entry when its grade changes.
 const pending = [
-  {
-    owner: 'unassigned',
-    reason: 'site540Grades in src/early-sites.js sets these dates to D because identifying a Roman monument does not show it survived to c. 540. Regrade from a survival source or drop the monument from the edition.',
-    keys: keys(['c540'], altinumMonuments, ['date']),
-  },
   {
     owner: 'unassigned',
     reason: 'The rest of Torcello’s grade D, outside L2’s brief: the excavation markers before 900, the first baptistery’s appearance, and after 900 the baptistery’s height and roof and the roof coverings of the cathedral, campanile and Santa Fosca.',
