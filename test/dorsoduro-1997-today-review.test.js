@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
 import audit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
 import { featureEvidence } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
@@ -20,6 +23,13 @@ test('The Salute and San Stae landing shelters cite sources for every graded att
 test('Dorsoduro Today draw cards mark the placeholder wall tops that the Today pipeline replaced', () => {
   const placeholders = [...audit.previousOrdinary, ...audit.ordinary].filter(row => row.height?.grade === 'D')
   assert.equal(placeholders.length, 33)
+  // The note holds only while the pipeline draws every one of these walls.
+  for (const row of placeholders) {
+    const layer = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${row.wall.tile}.pbf`, import.meta.url)))).layers.buildings
+    const walls = Array.from({ length: layer.length }, (_, i) => layer.feature(i).properties)
+      .filter(p => p.building_id === row.id && p.tier === 'wall' && p.first <= 7 && p.last >= 7)
+    assert.ok(walls.length && walls.every(p => p.height_source === 'period-city-today' && p.height_grade === 'C'), `draw ${row.draw}`)
+  }
   const notes = {
     en: 'The Today height pipeline has since replaced this placeholder. The height grade below describes the wall as drawn now.',
     it: 'La pipeline delle altezze di Oggi ha poi sostituito questo valore provvisorio. Il grado dell’altezza riportato più sotto descrive il muro come è disegnato ora.',
@@ -46,5 +56,50 @@ test('A 1997 review wall with a pipeline height is not labelled schematic', () =
     assert.ok(!card.includes(schematic))
     assert.ok(card.includes(plain + ' · '))
     assert.ok(featureCard('1997', 'ordinary-building', locale, placeholder).includes(schematic + ' · '))
+  }
+})
+
+const stageRecord = (era, stage) =>
+  JSON.parse(readFileSync(new URL(`../public/reviews/district-audits/dorsoduro-${era}-${stage}.json`, import.meta.url), 'utf8'))
+
+test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active walls and score every finding', () => {
+  for (const [era, slot] of /** @type {const} */ ([['1997', 6], ['today', 7]])) {
+    const records = ['research', 'artist', 'editor'].map(stage => stageRecord(era, stage))
+    assert.equal(new Set(records.map(record => record.reviewer)).size, 3)
+    for (const [index, record] of records.entries()) {
+      assert.equal(record.key, `dorsoduro/${era}`)
+      assert.equal(record.record, `/reviews/district-audits/dorsoduro-${era}-${['research', 'artist', 'editor'][index]}.json`)
+      assert.ok(record.note.en && record.note.it && record.note.en !== record.note.it)
+    }
+    const editor = records[2]
+    const { population, ordinaryCount, mandatoryCount } = editor.sampling
+    assert.equal(ordinaryCount, Math.max(30, Math.ceil(population * 0.05)))
+    assert.equal(editor.ordinary.length, ordinaryCount)
+    assert.equal(editor.mandatory.length, mandatoryCount)
+    assert.deepEqual(editor.ordinary.map(row => row.draw), Array.from({ length: ordinaryCount }, (_, i) => i + 1))
+    const layers = new Map()
+    for (const row of editor.ordinary) {
+      const walls = row.tiles.flatMap(tile => {
+        if (!layers.has(tile)) {
+          const layer = new VectorTile(new Pbf(readFileSync(new URL(`../public/city/tiles/${tile}.pbf`, import.meta.url)))).layers.buildings
+          layers.set(tile, Array.from({ length: layer.length }, (_, i) => layer.feature(i).properties))
+        }
+        return layers.get(tile).filter(p => p.building_id === row.id && p.tier === 'wall' && p.first <= slot && slot <= p.last)
+      })
+      assert.equal(walls.length, row.parts, `${era} draw ${row.draw}`)
+      assert.equal(walls[0].height, row.tileHeightM, `${era} draw ${row.draw}`)
+      for (const attribute of evidenceAttributes) {
+        const finding = row.attributes[attribute]
+        assert.equal(finding.grade, walls[0][attribute + '_grade'] ?? 'C', `${era} draw ${row.draw} ${attribute}`)
+        for (const id of finding.sourceIds) assert.ok(editor.sources[id], id)
+      }
+    }
+    const findings = [...editor.ordinary, ...editor.mandatory].flatMap(row => Object.values(row.attributes))
+      .filter(finding => finding.outcome !== 'not-applicable')
+    const failed = findings.filter(finding => finding.outcome.startsWith('fails'))
+    assert.equal(editor.gradeScore.applicableChecks, findings.length)
+    assert.equal(editor.gradeScore.failed, failed.length)
+    assert.equal(editor.gradeScore.failedOverclaim, failed.filter(finding => finding.outcome === 'fails-overclaim').length)
+    assert.equal(editor.status, failed.length / findings.length > 0.02 ? 'corrections-required' : 'passed')
   }
 })

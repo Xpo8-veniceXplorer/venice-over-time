@@ -1,0 +1,255 @@
+{
+ "area": "dorsoduro",
+ "edition": "today",
+ "key": "dorsoduro/today",
+ "stage": "research",
+ "status": "corrections-required",
+ "reviewer": "Atlas research review · Dorsoduro 1997 and Today (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-today-research.json",
+ "note": {
+  "en": "Sources for Today are registered and dated: the 15 November 2026 extract, the 30 March 2025 WorldView-3 image and the CTRN eaves. The pinned CTRN snapshot is not adequate for outlines. The WMS response stored 98% of its records as triangles, and 917 of the 923 Dorsoduro survey walls are drawn from them. The event list lacks the 2017–2019 opening of the Cubo court that separates Today from 1997.",
+  "it": "Le fonti per Oggi sono registrate e datate: l’estratto del 15 novembre 2026, l’immagine WorldView-3 del 30 marzo 2025 e le gronde CTRN. La copia fissata della CTRN non è adeguata per le sagome. La risposta WMS ha conservato come triangoli il 98% dei record, e 917 dei 923 muri di rilievo di Dorsoduro ne derivano. Nell’elenco degli eventi manca l’apertura della corte del Cubo nel 2017–2019, che distingue Oggi dal 1997."
+ },
+ "provenance": {
+  "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+  "it": "Eseguito dall’agente che ha apportato le correzioni di questo ramo. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+ },
+ "branch": "t3/reaudit-dorsoduro-1997-today",
+ "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+ "reviewedFiles": {
+  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "data/district-work/dorsoduro-1997-ordinary-review.json": "6b982db44e7bfe00f3921eaadc59101354b256caa11aaa5d6da048e1629d941f",
+  "public/reviews/ordinary/dorsoduro-1997.json": "6c0fdf5b90d620294d3ee03e50e40d03f3dcd1b403b28278b047136e8b0b0b1e",
+  "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "public/reviews/building-draws.json": "3fc01e7e57ed6e04a895acd83aa6bca540ee3e4f19bd06d3a32967230a9934ca",
+  "public/reviews/district-audits/dorsoduro-today.json": "01d26217b21fc8bf67abaa03f157f8f968e2d501f72b875fb572267501e14325",
+  "public/city/tiles (path + content digest)": "68cc22742dd9c19e4c1b4c931a1bde3c28dc662d1728a10ba2f3721ae0191ded"
+ },
+ "sources": {
+  "aima-1996": {
+   "title": {
+    "en": "AIMA b/w orthophoto, frames 127160w and 128130w, August 1996",
+    "it": "Ortofoto AIMA in bianco e nero, fotogrammi 127160w e 128130w, agosto 1996"
+   },
+   "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+   "layer": "OI.ORTOIMMAGINI.1994.32",
+   "flightIndex": "OI.DATEVOLO.1994",
+   "date": "1996-08"
+  },
+  "mase-1998": {
+   "title": {
+    "en": "MASE colour orthophoto, frames 127160 and 128130, 9 July 1998",
+    "it": "Ortofoto a colori MASE, fotogrammi 127160 e 128130, 9 luglio 1998"
+   },
+   "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+   "layer": "OI.ORTOIMMAGINI.2000.32",
+   "flightIndex": "OI.DATEVOLO.2000",
+   "date": "1998-07-09"
+  },
+  "mase-2006": {
+   "title": {
+    "en": "MASE colour orthophoto, 2006 series",
+    "it": "Ortofoto a colori MASE, serie 2006"
+   },
+   "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_06.map&service=WMS&request=GetCapabilities",
+   "layer": "OI.ORTOIMMAGINI.2006.32",
+   "year": 2006
+  },
+  "worldview-2025": {
+   "title": {
+    "en": "Esri / Vantor WorldView-3, 30 March 2025, 0.31 m",
+    "it": "Esri / Vantor WorldView-3, 30 marzo 2025, 0,31 m"
+   },
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=json&geometry=12.32735,45.429769&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=0&mapExtent=12.3269,45.4294,12.3278,45.4301&imageDisplay=400,400,96&returnGeometry=false",
+   "date": "2025-03-30"
+  },
+  "osm-overpass-2026-11-15": {
+   "title": {
+    "en": "OpenStreetMap building tags and outlines at 15 November 2026, 08:00 UTC (Overpass, ODbL)",
+    "it": "Attributi e sagome degli edifici OpenStreetMap al 15 novembre 2026, ore 08:00 UTC (Overpass, ODbL)"
+   },
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Bdate%3A%222026-11-15T08%3A00%3A22Z%22%5D%3B%28way%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3Brelation%5B%22building%22%5D%2845.4255%2C12.3050%2C45.4385%2C12.3380%29%3B%29%3Bout%20tags%20geom%3B"
+  },
+  "arpav-ctrn-snapshot": {
+   "title": {
+    "en": "ARPAV Edifici / CTRN, pinned snapshot data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)",
+    "it": "ARPAV Edifici / CTRN, copia fissata data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)"
+   },
+   "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+   "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+   "note": {
+    "en": "The live service did not answer from the audit host on 28 November 2026. Values are traced to the pinned snapshot.",
+    "it": "Il servizio non ha risposto dall’host della verifica il 28 novembre 2026. I valori sono ricondotti alla copia fissata."
+   }
+  },
+  "period-city-1997": {
+   "title": {
+    "en": "1997 height pipeline rows, data/period-city/city-1997.geojson.gz",
+    "it": "Righe della pipeline delle altezze 1997, data/period-city/city-1997.geojson.gz"
+   },
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/docs/period-city-modern.md",
+   "sha256": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654"
+  },
+  "period-city-today": {
+   "title": {
+    "en": "Today height pipeline rows, data/period-city/today-heights.json.gz",
+    "it": "Righe della pipeline delle altezze di Oggi, data/period-city/today-heights.json.gz"
+   },
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/docs/period-city-modern.md",
+   "sha256": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7"
+  },
+  "trincanato-housing": {
+   "title": {
+    "en": "Trincanato, Venezia minore (1948), domestic typology",
+    "it": "Trincanato, Venezia minore (1948), tipologia domestica"
+   },
+   "url": "https://archive.org/details/guidetovenetiand0000trin"
+  },
+  "cmb-santa-marta": {
+   "title": {
+    "en": "CMB · Santa Marta student residence, conversion and works dates",
+    "it": "CMB · residenza universitaria di Santa Marta, trasformazione e date dei lavori"
+   },
+   "url": "https://www.cmbcarpi.com/progetti/studentato-di-santa-marta"
+  },
+  "cdp-2019-12-09": {
+   "title": {
+    "en": "CDP · Santa Marta residence inauguration, 9 December 2019",
+    "it": "CDP · inaugurazione della residenza di Santa Marta, 9 dicembre 2019"
+   },
+   "url": "https://www.cdp.it/resources/cms/documents/CS_Inagurazione%20Santa%20Marta_2019-12-09.pdf",
+   "date": "2019-12-09"
+  },
+  "osm-152080675": {
+   "title": {
+    "en": "OSM changeset 152080675, Cubo inner ring, 31 May 2024",
+    "it": "OSM changeset 152080675, anello interno del Cubo, 31 maggio 2024"
+   },
+   "url": "https://www.openstreetmap.org/changeset/152080675",
+   "date": "2024-05-31"
+  },
+  "santa-marta-estates": {
+   "title": {
+    "en": "Conoscere Venezia · Santa Marta housing estates from 1924 (lead)",
+    "it": "Conoscere Venezia · case popolari di Santa Marta dal 1924 (pista)"
+   },
+   "url": "https://www.conoscerevenezia.it/?p=43647"
+  }
+ },
+ "flightDates": {
+  "checked": "OI.DATEVOLO.1994 and OI.DATEVOLO.2000 GetFeatureInfo at four Dorsoduro points",
+  "results": [
+   {
+    "point": [
+     12.311117,
+     45.432461
+    ],
+    "aima": "127160w, 8/1996",
+    "mase": "127160, 09/07/98"
+   },
+   {
+    "point": [
+     12.3246,
+     45.4316
+    ],
+    "aima": "127160w, 8/1996",
+    "mase": "127160, 09/07/98"
+   },
+   {
+    "point": [
+     12.333,
+     45.4305
+    ],
+    "aima": "128130w, 8/1996",
+    "mase": "128130, 09/07/98"
+   },
+   {
+    "point": [
+     12.319,
+     45.435
+    ],
+    "aima": "127160w, 8/1996",
+    "mase": "127160, 09/07/98"
+   }
+  ]
+ },
+ "eventList": {
+  "file": "data/period-city/events.json",
+  "sha256": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+  "dorsoduroEvents": [
+   "rio-dei-ognissanti-fill",
+   "rio-dei-sechi-fill",
+   "rielo-de-san-sebastian-fill",
+   "rio-de-ca-canal-fill",
+   "rio-dei-catecumeni-fill",
+   "rio-dei-saloni-fill",
+   "rielo-de-la-lanza-fill",
+   "rio-de-la-carita-fill",
+   "rio-de-sant-agnese-north-fill",
+   "rio-de-sant-agnese-south-fill",
+   "zattere-quay",
+   "trinita-cleared-for-salute",
+   "salute-built",
+   "dogana-da-mar-built",
+   "santa-marta-beach-enlarged",
+   "san-basilio-demolished",
+   "accademia-iron-bridge",
+   "stazione-marittima-first-basin",
+   "cotonificio-veneziano",
+   "rio-novo-cut",
+   "accademia-timber-bridge"
+  ],
+  "missing": [
+   {
+    "id": "santa-marta-cubo-court-opened",
+    "editions": [
+     "1997",
+     "today"
+    ],
+    "dates": "2017–2019",
+    "evidence": [
+     "aima-1996",
+     "mase-1998",
+     "mase-2006",
+     "cmb-santa-marta",
+     "cdp-2019-12-09",
+     "osm-152080675"
+    ],
+    "note": {
+     "en": "The 1996, 1998 and 2006 frames show a continuous flat roof. The court appears with the student residence. A primary works record or permit would raise the date grade.",
+     "it": "I fotogrammi del 1996, 1998 e 2006 mostrano una copertura piana continua. La corte compare con la residenza universitaria. Un documento primario dei lavori o un titolo edilizio alzerebbe il grado della data."
+    }
+   }
+  ]
+ },
+ "adequacy": {
+  "ctrnGeometry": {
+   "en": "The CTRN eaves values trace exactly for every sampled survey wall. The snapshot geometry is generalised to triangles and cannot support outlines.",
+   "it": "Le quote di gronda CTRN corrispondono per ogni muro di rilievo campionato. La geometria della copia è generalizzata in triangoli e non può sostenere le sagome."
+  },
+  "osmTags": {
+   "en": "The pipeline’s OSM tag snapshot omits the building value, so church, hut and industrial outlines are typed as housing.",
+   "it": "La copia degli attributi OSM della pipeline omette il valore building, per cui le sagome di chiese, capanni ed edifici industriali sono classificate come abitazioni."
+  }
+ },
+ "missingSources": [
+  {
+   "en": "Close-scale CTRN outlines (per-record WMS requests or a WFS export) for the Today survey walls.",
+   "it": "Sagome CTRN a scala ravvicinata (richieste WMS per singolo record o esportazione WFS) per i muri di rilievo di Oggi."
+  },
+  {
+   "en": "A works record or building permit for the Santa Marta residence (2017–2019).",
+   "it": "Un documento dei lavori o un titolo edilizio per la residenza di Santa Marta (2017–2019)."
+  }
+ ],
+ "frozenRecords": [
+  "/reviews/district-audits/dorsoduro-today.json"
+ ]
+}
