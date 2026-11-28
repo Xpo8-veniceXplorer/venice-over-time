@@ -25,6 +25,7 @@ METERS_PER_WORLD = 2 * math.pi * 6371008.8 * math.cos(math.radians(ORIGIN[1]))
 CHUNK_SIZE = 540
 QUANTIZATION = 16
 # The wall properties that the inspector reads for a pipeline roof (src/engraving.js pipelineTags).
+BLOCK_SOURCE = 'period-city-blocks'
 PIPELINE_TAGS = {'evidence_id', 'event_ids', 'position_grade', 'footprint_grade', 'height_grade', 'roof_grade',
                  'appearance_grade', 'date_grade'}
 
@@ -163,13 +164,31 @@ def tapered_roof(polygon, seat, rise, offset_x, offset_y):
     return [v for a, b in zip(rim, rim[1:]) for v in a + b + apex], []
 
 
+def merge_unchanged_blocks(footprints):
+    """Join the 1500 and c. 1729 runs of a block roof unit whose wall, height, tone and ridge are unchanged.
+    The tiles keep both runs for their edition evidence. One roof mesh serves both editions."""
+    runs = defaultdict(list)
+    for item in footprints:
+        props = item['properties']
+        if props['tier'] == 'wall' and props.get('height_source') == BLOCK_SOURCE and props['first'] == props['last']:
+            runs[json.dumps([props['building_id'], item['geometry'], props['height'], props['tone'], props.get('ridge_deg'),
+                             props.get('base', 0)])].append(item)
+    merged = set()
+    for items in runs.values():
+        if sorted(item['properties']['first'] for item in items) == [0, 1]:
+            early, late = sorted(items, key=lambda item: item['properties']['first'])
+            early['properties'] = dict(early['properties'], last=1)
+            merged.add(id(late))
+    return [item for item in footprints if id(item) not in merged]
+
+
 def main():
     colour = json.loads((ROOT / 'data/giudecca-roof-colour.json').read_text())
     painted_ids = set(colour['paintedIds'])
     colour_edition = colour['editionIndex']
     chunks = defaultdict(lambda: defaultdict(list))
     bounds = {}
-    footprints = json.loads(SOURCE.read_text())['features']
+    footprints = merge_unchanged_blocks(json.loads(SOURCE.read_text())['features'])
     san_polo_roof = json.loads(SAN_POLO_TODAY_ROOF.read_text())['buildingId']
     landings = json.loads((ROOT / 'data/waterfront-landings.json').read_text())['landings']
     shelter_ids = {landing['buildingId'] for landing in landings.values()}

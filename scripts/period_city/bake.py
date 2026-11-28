@@ -734,14 +734,21 @@ class Carryback:
 
 def kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan):
     """Plan pipeline heights for the stock walls kept where no 1808 parcel or block exists. Walls with their own
-    treatment keep their massing."""
+    treatment keep their massing. Returns those exceptions by edition with the reason."""
+    exceptions = defaultdict(dict)
     for (identifier, edition), geometries in sorted(pieces.items()):
         kind = classes[edition].get(identifier)
-        if kind not in STOREY_NOTES or identifier in bespoke.get(edition, {}) or (edition, identifier) in extra \
-                or identifier in special.get(edition, {}):
+        if kind not in STOREY_NOTES:
+            continue
+        reason = (','.join(bespoke[edition][identifier]) if identifier in bespoke.get(edition, {}) else
+                  'held' if (edition, identifier) in extra else
+                  'special:' + special[edition][identifier] if identifier in special.get(edition, {}) else None)
+        if reason:
+            exceptions[edition][identifier] = reason
             continue
         plan[identifier][edition] = carryback.storey_rule(kind, identifier, edition, union_all(geometries),
                                                           stock_heights[identifier])
+    return exceptions
 
 
 def restyled_runs(plan):
@@ -788,7 +795,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
         classes[edition][identifier] = kind
         if kind.startswith(('event:', 'persisted:')):
             plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier])
-    kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
+    exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
 
     retire(buildings, {identifier: {edition for edition in PARCEL_EDITIONS if classes[edition].get(identifier) == 'retired'}
                        for identifier in {i for rows in classes.values() for i, kind in rows.items() if kind == 'retired'}})
@@ -865,6 +872,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
     summary = {
         'byEdition': classes,
         'plan': plan,
+        'storeyRuleExceptions': exceptions,
         'removedParcels': {identifier: sorted(events) for identifier, events in sorted(removed.items()) if events},
         'parcelRuns': sum(emitted.values()),
     }
@@ -919,7 +927,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
         classes[edition][identifier] = kind
         if kind.startswith(('event:', 'persisted:')):
             plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier])
-    kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
+    exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
     retire(buildings, {identifier: {edition for edition in BLOCK_EDITIONS if classes[edition].get(identifier) == 'retired'}
                        for identifier in {i for rows in classes.values() for i, kind in rows.items() if kind == 'retired'}})
 
@@ -947,6 +955,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
 
     emitted = defaultdict(int)
     hidden = defaultdict(lambda: defaultdict(int))
+    parcel_records = {props['id']: props for props, _ in carryback.parcels}
     for edition in BLOCK_EDITIONS:
         categories, tree = cutters[edition]
         for props, geometry in units[edition]:
@@ -964,6 +973,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             parcel = None if group else identifier[len('roof-'):-len(props['block_id']) - 1]
             religious = context.religious.get(geometry_id(parcel)) if parcel else None
             note = props['note']
+            height = props['height']
             basin = geometry.intersection(basins).area / geometry.area
             if basin >= BASIN_SHARE:
                 basin_units[f'{edition}/{identifier}'] = round(basin, 2)
@@ -980,6 +990,14 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                     'it': note['it'] + ' Il catasto del 1808 registra questa particella come ' + ', '.join(RELIGIOUS[q][1] for q in religious) +
                           '. L’atlante non vi disegna una facciata domestica.',
                 }
+                # The 1500 storey reduction describes housing, so a church, tower or chapel keeps the 1808 estimate.
+                record = parcel_records.get(parcel)
+                if edition == 0 and record and record['height'] - props.get('base', 0) > height - props.get('base', 0):
+                    height = record['height']
+                    note = {
+                        'en': note['en'] + ' It is not housing, so it keeps the 1808 eaves estimate.',
+                        'it': note['it'] + ' Non è un’abitazione: mantiene la stima della gronda del 1808.',
+                    }
             for event_id in props['events']:
                 evidence.event(context.events[event_id])
             key = evidence.key('b', 'block-group' if group else 'block', note, props['sources'])
@@ -992,13 +1010,14 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             if props['events']:
                 common['event_ids'] = ','.join(sorted(props['events']))
             for part in parts:
-                building(edition, edition, part, props['height'], tone(identifier), identifier, part.representative_point(),
+                building(edition, edition, part, height, tone(identifier), identifier, part.representative_point(),
                          base=props.get('base', 0), wall_decimals=7, **common)
                 emitted[edition] += 1
 
     return {
         'byEdition': classes,
         'plan': plan,
+        'storeyRuleExceptions': exceptions,
         'blockWalls': {str(edition): count for edition, count in sorted(emitted.items())},
         'blocksWithoutWall': {str(edition): dict(sorted(rows.items())) for edition, rows in sorted(hidden.items())},
         'arsenaleBasinOverlap': dict(sorted(basin_units.items())),
@@ -1040,6 +1059,8 @@ def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, eve
         blockWalls={eras[int(edition)]: count for edition, count in blocks['blockWalls'].items()},
         blocksWithoutWall={eras[int(edition)]: rows for edition, rows in blocks['blocksWithoutWall'].items()},
         arsenaleBasinOverlap=blocks['arsenaleBasinOverlap'],
+        storeyRuleExceptions={eras[edition]: dict(sorted(rows.items())) for edition, rows in
+                              sorted({**blocks['storeyRuleExceptions'], **parcels['storeyRuleExceptions']}.items())},
         bespokeWalls={eras[edition]: rows for edition, rows in sorted(bespoke.items())},
         removedParcels=parcels['removedParcels'],
         omittedStockMasks={eras[edition]: count for edition, count in sorted(omitted.items())},
