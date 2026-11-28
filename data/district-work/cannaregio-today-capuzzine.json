@@ -132,8 +132,8 @@
           "it": "Fondamenta de le Capuzzine · edificio sul canale"
         },
         "note": {
-          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The cap and facade finish are schematic.",
-          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. La superficie sommitale e la finitura delle facciate sono schematiche."
+          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The roof and the façade are inferred from the building type.",
+          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. Il tetto e la facciata sono dedotti dal tipo edilizio."
         },
         "survey": {
           "piedeM": 0.88,
@@ -176,23 +176,23 @@
             }
           },
           "roof": {
-            "grade": "D",
+            "grade": "C",
             "sourceIds": [
               "cannaregio-wv3"
             ],
             "note": {
-              "en": "The canal-side roof has several planes and a ridge broadly parallel to the canal. Exact ridge height and roof-wall junctions remain unresolved. The flat cap marks the model’s eaves only.",
-              "it": "La copertura sul canale mostra più falde e un colmo pressoché parallelo al rio. Altezza esatta del colmo e raccordi fra tetto e muri restano incerti. La superficie piana indica soltanto la gronda del modello."
+              "en": "The canal-side roof has several planes and a ridge broadly parallel to the canal. The roof bake infers a pitched roof from the outline with the ridge along the 17.8 m canal front, as the aerial shows. The pitch and ridge height follow the atlas roof type and are not measured.",
+              "it": "Il tetto sul canale ha più falde e un colmo all’incirca parallelo al canale. Il calcolo dei tetti ricava dalla sagoma un tetto a falde con il colmo lungo il fronte di 17,8 m sul canale, come mostra la ripresa aerea. Pendenza e quota del colmo seguono il tipo di copertura dell’atlante e non sono misurate."
             }
           },
           "appearance": {
-            "grade": "D",
+            "grade": "C",
             "sourceIds": [
               "cannaregio-wv3"
             ],
             "note": {
-              "en": "The aerial view shows contrasting roof tones and shadows. The surfaces use generic colours; finishes and façade details remain unverified.",
-              "it": "La ripresa aerea mostra coperture di toni diversi e ombre. Le superfici hanno colori generici; finiture e dettagli delle facciate restano da verificare."
+              "en": "The aerial view shows contrasting roof tones and shadows. The walls take the type façade of a house, as the modern pipeline types this untagged outline; the façade details are inferred from the type, not observed.",
+              "it": "La ripresa aerea mostra toni e ombre contrastanti sui tetti. I muri hanno la facciata tipo di una casa, come la pipeline moderna classifica questa sagoma priva di attributi; i dettagli della facciata sono dedotti dal tipo e non osservati."
             }
           },
           "date": {
@@ -211,7 +211,9 @@
           "cannaregio-ctrn",
           "cannaregio-osm-414602136",
           "cannaregio-wv3"
-        ]
+        ],
+        "facadeType": "casa",
+        "ridgeDeg": 108.7
       }
     },
     {
@@ -269,8 +271,8 @@
           "it": "Fondamenta de le Capuzzine · ala orientale della corte"
         },
         "note": {
-          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The cap and facade finish are schematic.",
-          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. La superficie sommitale e la finitura delle facciate sono schematiche."
+          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The roof and the façade are inferred from the building type.",
+          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. Il tetto e la facciata sono dedotti dal tipo edilizio."
         },
         "survey": {
           "piedeM": 1.13,
@@ -314,23 +316,23 @@
             }
           },
           "roof": {
-            "grade": "D",
+            "grade": "C",
             "sourceIds": [
               "cannaregio-wv3"
             ],
             "note": {
-              "en": "Elongated roof planes follow the east side of the courtyard; the wall line beneath the inner slope is partly obscured. Exact ridge height and roof-wall junctions remain unresolved. The flat cap marks the model’s eaves only.",
-              "it": "Le falde allungate seguono il lato orientale della corte; il muro sotto la falda interna è in parte nascosto. Altezza esatta del colmo e raccordi fra tetto e muri restano incerti. La superficie piana indica soltanto la gronda del modello."
+              "en": "Elongated roof planes follow the east side of the courtyard; the wall line beneath the inner slope is partly obscured. The roof bake infers a pitched roof with the ridge along the long courtyard side, as the aerial shows. The pitch and ridge height follow the atlas roof type and are not measured.",
+              "it": "Falde allungate seguono il lato orientale della corte; la linea del muro sotto la falda interna è in parte nascosta. Il calcolo dei tetti ricava un tetto a falde con il colmo lungo il lato lungo della corte, come mostra la ripresa aerea. Pendenza e quota del colmo seguono il tipo di copertura dell’atlante e non sono misurate."
             }
           },
           "appearance": {
-            "grade": "D",
+            "grade": "C",
             "sourceIds": [
               "cannaregio-wv3"
             ],
             "note": {
-              "en": "The aerial view shows contrasting roof tones and shadows. The surfaces use generic colours; finishes and façade details remain unverified.",
-              "it": "La ripresa aerea mostra coperture di toni diversi e ombre. Le superfici hanno colori generici; finiture e dettagli delle facciate restano da verificare."
+              "en": "The aerial view shows contrasting roof tones and shadows. The walls take the type façade of a house, as the modern pipeline types this untagged outline; the façade details are inferred from the type, not observed.",
+              "it": "La ripresa aerea mostra toni e ombre contrastanti sui tetti. I muri hanno la facciata tipo di una casa, come la pipeline moderna classifica questa sagoma priva di attributi; i dettagli della facciata sono dedotti dal tipo e non osservati."
             }
           },
           "date": {
@@ -349,7 +351,8 @@
           "cannaregio-ctrn",
           "cannaregio-osm-414602154",
           "cannaregio-wv3"
-        ]
+        ],
+        "facadeType": "casa"
       }
     },
     {
@@ -395,8 +398,8 @@
           "it": "Fondamenta de le Capuzzine · ala occidentale della corte"
         },
         "note": {
-          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The cap and facade finish are schematic.",
-          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. La superficie sommitale e la finitura delle facciate sono schematiche."
+          "en": "Surveyed ground outline and eaves, with the courtyard ranges shown separately. The roof and the façade are inferred from the building type.",
+          "it": "Sagoma e gronda da rilievo, con le ali della corte distinte. Il tetto e la facciata sono dedotti dal tipo edilizio."
         },
         "survey": {
           "piedeM": 0.95,
@@ -440,23 +443,23 @@
             }
           },
           "roof": {
-            "grade": "D",
+            "grade": "C",
             "sourceIds": [
               "cannaregio-wv3"
             ],
             "note": {
-              "en": "The west range has a long roof with an apparent hipped end. Shadow obscures part of its courtyard side. Exact ridge height and roof-wall junctions remain unresolved. The flat cap marks the model’s eaves only.",
-              "it": "L’ala occidentale presenta un tetto lungo con una testata apparentemente a padiglione. L’ombra ne copre parte del lato verso la corte. Altezza esatta del colmo e raccordi fra tetto e muri restano incerti. La superficie piana indica soltanto la gronda del modello."
+              "en": "The west range has a long roof with an apparent hipped end. Shadow obscures part of its courtyard side. The roof bake infers a pitched roof with the ridge along the long courtyard side, as the aerial shows. The pitch and ridge height follow the atlas roof type and are not measured.",
+              "it": "L’ala occidentale ha un lungo tetto con un’apparente testata a padiglione. L’ombra nasconde parte del lato verso la corte. Il calcolo dei tetti ricava un tetto a falde con il colmo lungo il lato lungo della corte, come mostra la ripresa aerea. Pendenza e quota del colmo seguono il tipo di copertura dell’atlante e non sono misurate."
             }
           },
           "appearance": {
-            "grade": "D",
+            "grade": "C",
             "sourceIds": [
               "cannaregio-wv3"
             ],
             "note": {
-              "en": "The aerial view shows contrasting roof tones and shadows. The surfaces use generic colours; finishes and façade details remain unverified.",
-              "it": "La ripresa aerea mostra coperture di toni diversi e ombre. Le superfici hanno colori generici; finiture e dettagli delle facciate restano da verificare."
+              "en": "The aerial view shows contrasting roof tones and shadows. The walls take the type façade of a house, as the modern pipeline types this untagged outline; the façade details are inferred from the type, not observed.",
+              "it": "La ripresa aerea mostra toni e ombre contrastanti sui tetti. I muri hanno la facciata tipo di una casa, come la pipeline moderna classifica questa sagoma priva di attributi; i dettagli della facciata sono dedotti dal tipo e non osservati."
             }
           },
           "date": {
@@ -475,7 +478,8 @@
           "cannaregio-ctrn",
           "cannaregio-osm-414602156",
           "cannaregio-wv3"
-        ]
+        ],
+        "facadeType": "casa"
       }
     }
   ]

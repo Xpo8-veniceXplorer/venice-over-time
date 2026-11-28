@@ -2364,7 +2364,7 @@
           7
         ]
       },
-      "effectNote": "Unresolved. 1846 to 1913 fall inside the range. The default keeps the water until 1913, following the 1915 date, because the name Rio Morto suggests a dead-end reach left after the 1818 works. Check the 1846, Ettling, Wagner & Debes and Baedeker plans."
+      "effectNote": "1846 to 1913 fall inside the range. The default keeps the water until 1913, following the 1915 date. The registered Wagner & Debes (c. 1886) and Baedeker (1913) plans both colour the reach along today’s Rio Terà Farsetti as water, so it was still open in 1913 (public/reviews/district-audits/cannaregio-1913-independent-final.json). The review records cite no check of the 1846 or Ettling plans."
     },
     {
       "id": "rio-de-la-carita-fill",
@@ -11115,6 +11115,205 @@
           7
         ]
       }
+    },
+    {
+      "id": "san-simeon-piccolo-rebuilt",
+      "title": {
+        "en": "San Simeon Piccolo rebuilt as a domed rotunda",
+        "it": "Ricostruzione di San Simeon Piccolo a rotonda con cupola"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1718,
+      "latest": 1738,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The inscription on the pronaos names Giovanni Scalfarotto; the building accounts and the consecration record were not located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Simeon Piccolo",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Simeon_Piccolo",
+          "note": "In 1718 the parish priest gave the rebuilding to Giovanni Scalfarotto; the works ended with the consecration of 27 April 1738."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841179,
+            816952444,
+            816952443
+          ],
+          "note": "The present church outline with its drum and dome parts (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia names the start in 1718 and the consecration in 1738. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 falls inside the range. The medieval church had been taken down and the rotunda was unfinished, so the bake draws neither the medieval church nor the completed rotunda then. The roof unit of the 1808 church parcel stands for the building site, as for the medieval church in 1500."
+    },
+    {
+      "id": "san-nicola-da-tolentino-built",
+      "title": {
+        "en": "San Nicola da Tolentino built by Scamozzi",
+        "it": "Costruzione di San Nicola da Tolentino di Scamozzi"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1591,
+      "latest": 1602,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Theatines’ building records were not located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Nicola da Tolentino (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicola_da_Tolentino_(Venezia)",
+          "note": "Vincenzo Scamozzi designed and built the church for the Theatines between 1591 and 1602: the first stone was laid in November 1591 and the church was consecrated on 12 November 1602."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138841815,
+            817545723,
+            817545727
+          ],
+          "note": "The present church outline and its two tagged parts (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia gives the first stone in November 1591 and the consecration on 12 November 1602. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "ca-pesaro-built",
+      "title": {
+        "en": "Ca’ Pesaro built by Longhena and Gaspari",
+        "it": "Costruzione di Ca’ Pesaro di Longhena e Gaspari"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1628,
+      "latest": 1710,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The Pesaro purchase deeds and Giovanni Pesaro’s 1652 will were not located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Ca’ Pesaro",
+          "url": "https://it.wikipedia.org/wiki/Ca%27_Pesaro",
+          "note": "The Pesaro bought the Contarini, Morosini and Trevisan houses between 1558 and 1628. Work began from the rear in 1628 and the palace was completed by Antonio Gaspari in 1710; the page also gives 1652 for the start of Longhena’s building."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            343543714
+          ],
+          "note": "The outer way of the Ca’ Pesaro multipolygon, relation 2382783 (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A general encyclopaedia gives 1628 or 1652 for the start and 1710 for the completion. The primary records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "c. 1729 follows the completion in 1710."
+    },
+    {
+      "id": "zitelle-church-built",
+      "title": {
+        "en": "Le Zitelle church built to Palladio’s design",
+        "it": "Costruzione della chiesa delle Zitelle su progetto di Palladio"
+      },
+      "kind": "construction",
+      "area": [
+        "giudecca"
+      ],
+      "earliest": 1586,
+      "latest": 1586,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The consecration and building records were not located online.",
+      "secondarySources": [
+        {
+          "title": "FAI, Chiesa di Santa Maria della Presentazione, detta delle Zitelle",
+          "url": "https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle",
+          "note": "Built to Palladio’s design and inaugurated in 1586; a large central dome rises over the octagonal interior."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "osm",
+          "role": "after",
+          "ways": [
+            138803385
+          ],
+          "note": "The outer way of the church-and-hospice multipolygon, relation 2382773 (OSM, fetched 28 November 2026)."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "A heritage foundation’s page gives the inauguration in 1586. The building records were not checked.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "effectNote": "1500 precedes the church; c. 1729 follows it (public/reviews/district-audits/giudecca-1500-independent-final.json)."
     }
   ]
 }
