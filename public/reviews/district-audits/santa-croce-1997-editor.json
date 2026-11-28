@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
   "note": {
-    "en": "The draw of 37 of 730 ordinary walls and all 15 mandatory records gives 312 attribute checks, of which 16 fail (5.1%). Two sampled walls, part of Cruise Terminal 103 and a government building at Piazzale Roma, stand on ground that the 1996 and 1998 frames show open, so all their attributes fail. The road causeway’s roof should be not applicable, the Santa Lucia dates need a second source and the Rio Novo date B is unconfirmed. Ten walls must be removed from 1997 in the next bake.",
-    "it": "Il campione di 37 dei 730 muri ordinari e tutte le 15 voci obbligatorie danno 312 verifiche, di cui 16 non superate (5,1%). Due muri campionati, parte del Terminal Crociere 103 e di un edificio pubblico a Piazzale Roma, sorgono su aree che i fotogrammi del 1996 e del 1998 mostrano libere, perciò nessuno dei loro attributi è sostenuto. Il tetto del ponte stradale andrebbe indicato come non applicabile, le date di Santa Lucia richiedono una seconda fonte e il grado B della data del Rio Novo non è confermato. Dieci muri vanno tolti dal 1997 nel prossimo calcolo."
+    "en": "The draw of 37 of 730 ordinary walls and all 15 mandatory records gives 312 attribute checks, of which 19 fail (6.1%). Two sampled walls, part of Cruise Terminal 103 and a government building at Piazzale Roma, stand on ground that the 1996 and 1998 frames show open, so all their attributes fail. The roofs of the causeway and the access deck and the height and roof of the absent fourth bridge should be not applicable, the Santa Lucia dates need a second source and the Rio Novo date B is unconfirmed. Ten walls must be removed from 1997 in the next bake.",
+    "it": "Il campione di 37 dei 730 muri ordinari e tutte le 15 voci obbligatorie danno 312 verifiche, di cui 19 non superate (6,1%). Due muri campionati, parte del Terminal Crociere 103 e di un edificio pubblico a Piazzale Roma, sorgono su aree che i fotogrammi del 1996 e del 1998 mostrano libere, perciò nessuno dei loro attributi è sostenuto. I tetti del ponte stradale e della passerella d’accesso, e l’altezza e il tetto del quarto ponte non ancora costruito, andrebbero indicati come non applicabili; le date di Santa Lucia richiedono una seconda fonte e il grado B della data del Rio Novo non è confermato. Dieci muri vanno tolti dal 1997 nel prossimo calcolo."
   },
   "scope": "Editor sample audit: 37 ordinary walls drawn by auditPlan and all 15 mandatory records, six attributes each, traced to their sources.",
   "run": "santa-croce-1997-wave2-c0246a4b",
@@ -22,8 +22,8 @@
   "score": {
     "expected": 312,
     "checked": 312,
-    "failed": 16,
-    "failureRate": 0.0513
+    "failed": 19,
+    "failureRate": 0.0609
   },
   "failures": [
     {
@@ -66,37 +66,37 @@
       "id": "osm-8185499342-911fadc76c9494b7",
       "attribute": "position",
       "supportsGrade": false,
-      "record": "Draw 35, position D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+      "record": "Draw 35, position D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
     },
     {
       "id": "osm-8185499342-911fadc76c9494b7",
       "attribute": "footprint",
       "supportsGrade": false,
-      "record": "Draw 35, footprint D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+      "record": "Draw 35, footprint D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
     },
     {
       "id": "osm-8185499342-911fadc76c9494b7",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "Draw 35, height C: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+      "record": "Draw 35, height C: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
     },
     {
       "id": "osm-8185499342-911fadc76c9494b7",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "Draw 35, roof D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+      "record": "Draw 35, roof D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
     },
     {
       "id": "osm-8185499342-911fadc76c9494b7",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "Draw 35, appearance D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+      "record": "Draw 35, appearance D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
     },
     {
       "id": "osm-8185499342-911fadc76c9494b7",
       "attribute": "date",
       "supportsGrade": false,
-      "record": "Draw 35, date D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+      "record": "Draw 35, date D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
     },
     {
       "id": "period-city-rio-novo-cut",
@@ -105,10 +105,28 @@
       "record": "period-city-rio-novo-cut, date: Date B rests on the Giacomelli photograph of the 25 April 1933 opening, which the event list marks as not inspected; its host returned 403 to this audit. The IUAV and Ordine degli Ingegneri accounts support 1932–1933 at C, and the 1996 and 1998 frames show the canal. Inspect the photograph or publish C."
     },
     {
+      "id": "ponte-della-costituzione",
+      "attribute": "height",
+      "supportsGrade": false,
+      "record": "ponte-della-costituzione, height: Height C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
+    },
+    {
+      "id": "ponte-della-costituzione",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "ponte-della-costituzione, roof: Roof C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
+    },
+    {
       "id": "rome-causeway",
       "attribute": "roof",
       "supportsGrade": false,
       "record": "rome-causeway, roof: Roof C, but the road causeway has no roof. The standard grades a missing attribute N (“the roof of open ground, water or paving”). The revision() default CCCCCC in src/evidence-revisions.js causes this."
+    },
+    {
+      "id": "san-stae-landing-deck-1997",
+      "attribute": "roof",
+      "supportsGrade": false,
+      "record": "san-stae-landing-deck-1997, roof: Roof D, but the access deck is an uncovered walkway with no roof; the standard asks for N."
     },
     {
       "id": "santa-lucia-1861",
@@ -123,7 +141,7 @@
       "record": "santa-lucia-1934, date: The 1934 competition rests on one page of the station operator (Grandi Stazioni). The date rule needs a primary record or a second independent source."
     }
   ],
-  "inventoryComplete": false,
+  "inventoryComplete": true,
   "aerialSheets": {
     "en": "All 37 sampled outlines were drawn over both frames. 35 sit on roof fabric or on parts of larger roofs; draws 9 and 35 sit on open ground.",
     "it": "Tutte le 37 sagome campionate sono state sovrapposte a entrambi i fotogrammi. 35 ricadono su coperture o su parti di coperture più ampie; le estrazioni 9 e 35 ricadono su aree libere."
@@ -142,10 +160,10 @@
         "osm-23758150-4bb5aa9c45d8a3db"
       ],
       "attribute": "all six (presence)",
-      "fix": "Add an omit entry terminal-103 to data/period-city/post-1997.json with date {after: 1998-07-09, by: 2012-06-16} and the frame URLs below, then re-bake so these walls draw nothing in 1997 and stay in Today.",
+      "fix": "Add an omit entry terminal-103 to data/period-city/post-1997.json with date {after: 1998-07-09, by: 2012-05-30} and the frame URLs below, then re-bake so these walls draw nothing in 1997 and stay in Today.",
       "evidence": {
-        "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA 2012 frame shows the building. Search results attribute 2003 to the operator VTP, but its Terminal 103 page returned 404 on 28 November 2026, so that year is unverified.",
-        "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 2012 mostra l’edificio. I risultati di ricerca attribuiscono al gestore VTP la data del 2003, ma la sua pagina sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò quell’anno resta da verificare."
+        "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA frame of 30 May 2012 shows the building. The operator’s Terminal 103 page returned 404 on 28 November 2026, so no opening year is cited.",
+        "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 30 maggio 2012 mostra l’edificio. La pagina del gestore sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò non si cita un anno di apertura."
       },
       "urls": [
         "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
@@ -193,6 +211,20 @@
       ],
       "attribute": "roof",
       "fix": "Grade the causeway roof N. The revision() default CCCCCC in src/evidence-revisions.js gives every revision a roof C, so the fix is citywide."
+    },
+    {
+      "ids": [
+        "ponte-della-costituzione"
+      ],
+      "attribute": "height, roof",
+      "fix": "Grade the absent bridge’s height and roof N in 1997 (the absent form in src/evidence-landmarks.js)."
+    },
+    {
+      "ids": [
+        "san-stae-landing-deck-1997"
+      ],
+      "attribute": "roof",
+      "fix": "Grade the uncovered access deck’s roof N (src/waterfront-evidence.js, shared with the Salute landing)."
     }
   ],
   "screenedPresent": {

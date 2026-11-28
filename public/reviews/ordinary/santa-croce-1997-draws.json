@@ -28,7 +28,7 @@
     "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
     "eraId": "1997",
     "area": "santa-croce",
-    "inventoryComplete": false,
+    "inventoryComplete": true,
     "population": 730,
     "populationSha256": "038ee70af35f53c9d026b242655de39b30413bf862668114060016d9f820952d",
     "sampling": "auditPlan in scripts/evidence-audit.mjs: rank by SHA-256 of [area, era, run, id], take 5% rounded up, at least 30.",
@@ -91,8 +91,8 @@
     "score": {
       "expected": 312,
       "checked": 312,
-      "failed": 16,
-      "failureRate": 0.0513,
+      "failed": 19,
+      "failureRate": 0.0609,
       "status": "corrections-required"
     },
     "findings": [
@@ -1324,37 +1324,37 @@
         "id": "osm-8185499342-911fadc76c9494b7",
         "attribute": "position",
         "supportsGrade": false,
-        "record": "Draw 35, position D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+        "record": "Draw 35, position D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
       },
       {
         "id": "osm-8185499342-911fadc76c9494b7",
         "attribute": "footprint",
         "supportsGrade": false,
-        "record": "Draw 35, footprint D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+        "record": "Draw 35, footprint D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
       },
       {
         "id": "osm-8185499342-911fadc76c9494b7",
         "attribute": "height",
         "supportsGrade": false,
-        "record": "Draw 35, height C: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+        "record": "Draw 35, height C: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
       },
       {
         "id": "osm-8185499342-911fadc76c9494b7",
         "attribute": "roof",
         "supportsGrade": false,
-        "record": "Draw 35, roof D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+        "record": "Draw 35, roof D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
       },
       {
         "id": "osm-8185499342-911fadc76c9494b7",
         "attribute": "appearance",
         "supportsGrade": false,
-        "record": "Draw 35, appearance D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+        "record": "Draw 35, appearance D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
       },
       {
         "id": "osm-8185499342-911fadc76c9494b7",
         "attribute": "date",
         "supportsGrade": false,
-        "record": "Draw 35, date D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). VTP gives 2003 for its opening, and the 2012 AGEA frame shows the building. It must not stand in 1997."
+        "record": "Draw 35, date D: Both frames show open quay at this outline, which is a 31 m metal part (OSM way 818549934) of Cruise Terminal 103 (relation 11223235, outline way 496166049). The AGEA frame of 30 May 2012 shows the building, so it was built between July 1998 and May 2012 and must not stand in 1997."
       },
       {
         "id": "osm-20901570-f24b5564673f517d",
@@ -1623,14 +1623,14 @@
       {
         "id": "ponte-della-costituzione",
         "attribute": "height",
-        "supportsGrade": true,
-        "record": "ponte-della-costituzione, height: C for the open-channel state. The bridge opened in 2008 (two sources), so the 1997 channel is open; the grade applies to the evidence of absence, as docs/city-evidence.md specifies. Supported."
+        "supportsGrade": false,
+        "record": "ponte-della-costituzione, height: Height C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
       },
       {
         "id": "ponte-della-costituzione",
         "attribute": "roof",
-        "supportsGrade": true,
-        "record": "ponte-della-costituzione, roof: C for the open-channel state. The bridge opened in 2008 (two sources), so the 1997 channel is open; the grade applies to the evidence of absence, as docs/city-evidence.md specifies. Supported."
+        "supportsGrade": false,
+        "record": "ponte-della-costituzione, roof: Roof C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
       },
       {
         "id": "ponte-della-costituzione",
@@ -1678,7 +1678,7 @@
         "id": "ponte-della-costituzione-2007",
         "attribute": "date",
         "supportsGrade": true,
-        "record": "ponte-della-costituzione-2007, date: Archiportale (29 August 2007) reports the side sections moved on 27–28 July and the central section along the Grand Canal on 7–8 August 2007; Venice Tourism agrees. Supported."
+        "record": "ponte-della-costituzione-2007, date: Both sources place the installation in 2007: Venice Tourism has a barge carry the three parts on 28 July 2007, and Archiportale (29 August 2007) reports the side sections moved on 27–28 July and the central section along the Grand Canal on 7–8 August. The days differ; the year is supported."
       },
       {
         "id": "ponte-della-costituzione-2008",
@@ -1881,8 +1881,8 @@
       {
         "id": "san-stae-landing-deck-1997",
         "attribute": "roof",
-        "supportsGrade": true,
-        "record": "san-stae-landing-deck-1997, roof: D. The AIMA mosaic shows access from the quay to the covered platform; the single deck strip is schematic. Grade holds."
+        "supportsGrade": false,
+        "record": "san-stae-landing-deck-1997, roof: Roof D, but the access deck is an uncovered walkway with no roof; the standard asks for N."
       },
       {
         "id": "san-stae-landing-deck-1997",
@@ -2702,8 +2702,8 @@
       "osm-918676790-f9b3d53e9a7b9ee2"
     ],
     "inventoryCheck": {
-      "en": "Left incomplete: ten of the 730 IDs belong to buildings that did not exist in September 1997 (see bakeCorrections).",
-      "it": "Lasciato incompleto: dieci dei 730 identificativi appartengono a edifici che nel settembre 1997 non esistevano (vedi bakeCorrections)."
+      "en": "The 730 IDs are distinct stable IDs of the published walls, clipped at tile seams and assigned to Santa Croce by largest overlap; 15 also touch another area and 2 owned elsewhere touch Santa Croce. The count matches docs/city-production-inventory.md. Ten of them belong to buildings that did not exist in September 1997; they are scored as failures and listed under bakeCorrections.",
+      "it": "I 730 identificativi sono codici stabili distinti dei muri pubblicati, ritagliati ai bordi delle tessere e assegnati a Santa Croce per sovrapposizione prevalente; 15 toccano anche un’altra area e 2 assegnati altrove toccano Santa Croce. Il conteggio coincide con docs/city-production-inventory.md. Dieci appartengono a edifici che nel settembre 1997 non esistevano; sono conteggiati come non superati ed elencati in bakeCorrections."
     }
   }
 }

@@ -80,7 +80,7 @@
     {
       "id": "agea-2012",
       "title": "AGEA colour orthophoto, layer OI.ORTOIMMAGINI.2012.32",
-      "date": "30 May and 16 June 2012",
+      "date": "30 May 2012 at Terminal 103 (flight index OI.DATEVOLO.2012)",
       "role": "Later state for dating omissions",
       "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities",
       "assessment": "Shows Cruise Terminal 103 built."
@@ -112,7 +112,7 @@
         "Venice Tourism",
         "Archiportale, 29 August 2007"
       ],
-      "assessment": "Two independent accounts after this PR; Archiportale is contemporary trade press."
+      "assessment": "Two independent accounts of the 2007 installation after this PR. Venice Tourism gives 28 July for all three parts; Archiportale, contemporary trade press, gives 27–29 July for the side sections and 7–8 August for the central one."
     },
     {
       "id": "ponte-della-costituzione-2008",
@@ -197,11 +197,11 @@
       ],
       "state": {
         "after": "1998-07-09",
-        "by": "2012-06-16"
+        "by": "2012-05-30"
       },
       "evidence": {
-        "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA 2012 frame shows the building. Search results attribute 2003 to the operator VTP, but its Terminal 103 page returned 404 on 28 November 2026, so that year is unverified.",
-        "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 2012 mostra l’edificio. I risultati di ricerca attribuiscono al gestore VTP la data del 2003, ma la sua pagina sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò quell’anno resta da verificare."
+        "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA frame of 30 May 2012 shows the building. The operator’s Terminal 103 page returned 404 on 28 November 2026, so no opening year is cited.",
+        "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 30 maggio 2012 mostra l’edificio. La pagina del gestore sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò non si cita un anno di apertura."
       },
       "urls": [
         "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.31060%2C45.43800%2C12.31360%2C45.43960&width=700&height=520&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",

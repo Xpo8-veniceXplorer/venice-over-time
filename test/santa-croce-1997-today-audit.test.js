@@ -6,6 +6,7 @@ import { auditPlan, auditResult } from '../scripts/evidence-audit.mjs'
 import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { evidenceSources } from '../src/evidence-sources.js'
 import { pipelineEvidence } from '../src/pipeline-evidence.js'
+import { featureCard } from '../src/review-reader.js'
 
 const editions = ['1997', 'today']
 
@@ -15,6 +16,11 @@ test('each Santa Croce 1997 and Today dated change at San Stae and the fourth br
       for (const { id, sourceIds } of featureEvidence(era, site).events) {
         const distinct = new Set(sourceIds.map(sourceId => evidenceSources[sourceId]?.url))
         assert.ok(distinct.size >= 2 && !distinct.has(undefined), `${era} ${id}`)
+      }
+      // The reader labels them as corroborated, not as leads still needing a record.
+      for (const [locale, label] of [['en', 'Two independent sources'], ['it', 'Due fonti indipendenti']]) {
+        const card = featureCard(era, site, locale)
+        assert.equal(card.split(label).length - 1, 2, `${era} ${site} ${locale}`)
       }
     }
   }
@@ -63,8 +69,7 @@ test('the Santa Croce 1997 and Today editor draws reproduce from their populatio
     assert.deepEqual([plan.ordinary, plan.mandatory, plan.population], [draw.ordinary, draw.mandatory, draw.population], era)
     const score = auditResult(plan, draw.findings)
     assert.deepEqual([score.checked, score.failed], [draw.score.checked, draw.score.failed], era)
-    // A tile inventory that still holds later buildings stays incomplete, so the script leaves 1997 pending.
-    assert.equal(score.status, era === 'today' ? 'passed' : 'pending')
+    assert.equal(score.status, status)
     assert.equal(score.failureRate > 0.02, status !== 'passed')
     const editor = read(record)
     assert.deepEqual([editor.stage, editor.status, editor.score.failed], ['editor', status, score.failed], era)

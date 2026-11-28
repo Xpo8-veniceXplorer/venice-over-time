@@ -106,8 +106,8 @@
     "score": {
       "expected": 462,
       "checked": 462,
-      "failed": 2,
-      "failureRate": 0.0043,
+      "failed": 3,
+      "failureRate": 0.0065,
       "status": "passed"
     },
     "findings": [
@@ -2665,7 +2665,7 @@
         "id": "ponte-della-costituzione-2007",
         "attribute": "date",
         "supportsGrade": true,
-        "record": "ponte-della-costituzione-2007, date: Archiportale (29 August 2007) reports the side sections moved on 27–28 July and the central section along the Grand Canal on 7–8 August 2007; Venice Tourism agrees. Supported."
+        "record": "ponte-della-costituzione-2007, date: Both sources place the installation in 2007: Venice Tourism has a barge carry the three parts on 28 July 2007, and Archiportale (29 August 2007) reports the side sections moved on 27–28 July and the central section along the Grand Canal on 7–8 August. The days differ; the year is supported."
       },
       {
         "id": "ponte-della-costituzione-2008",
@@ -2868,8 +2868,8 @@
       {
         "id": "san-stae-landing-deck-today",
         "attribute": "roof",
-        "supportsGrade": true,
-        "record": "san-stae-landing-deck-today, roof: D. OSM footway ways 175023350 and 175023359 (v7) map the two metal access decks; levels and installation date unverified. Grade holds."
+        "supportsGrade": false,
+        "record": "san-stae-landing-deck-today, roof: Roof D, but the access deck is an uncovered walkway with no roof; the standard asks for N."
       },
       {
         "id": "san-stae-landing-deck-today",

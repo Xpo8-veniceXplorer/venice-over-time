@@ -391,6 +391,7 @@ for (const [place, event, sourceId] of [
   const dated = placeEvents[place].find(({ id }) => id === event)
   if (!dated) throw new Error('Missing dated event ' + event)
   dated.sourceIds.push(sourceId)
+  dated.status = 'corroborated'
 }
 
 placeEvents['ponte-dell-accademia'].push(
