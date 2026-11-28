@@ -4,7 +4,7 @@ The [northern lagoon packet](../../data/early-north.json) supplies 32 features f
 
 | Site | 421 | c. 540 | c. 700 | c. 840 | c. 1200 | c. 1346 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Altinum | Roman monuments traced from the registered plans and possible episcopal church site | Same Roman monuments, schematic episcopal hall and late occupation at Campo Rialto | Former episcopal church site | Geographic locator | — | — |
+| Altinum | Roman monuments traced from the registered plans and possible episcopal church site | Same Roman monuments, schematic episcopal hall and Ghiacciaia survey area | Former episcopal church site | Geographic locator | — | — |
 | Torcello | Late Roman activity area | Warehouse, quay and small timber dwellings | Quay and early timber house locators, early church floor and tentative baptistery | Early church floor and baptistery site | Rebuilt cathedral, baptistery, campanile and Santa Fosca | Same cathedral group |
 | Lio Piccolo | Timber foundation at Sparesera | Foundations of an inferred open courtyard | — | — | — | — |
 | San Lorenzo di Ammiana | Possible villa site | Reclamation | Earlier burial evidence | Geographic locator during gap in excavated levels | Benedictine nunnery site | Benedictine nunnery site |
