@@ -4,9 +4,11 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { auditPlan, auditResult } from '../scripts/evidence-audit.mjs'
 import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
+import { placeEvents } from '../src/evidence-landmarks.js'
 import { evidenceSources } from '../src/evidence-sources.js'
 import { pipelineEvidence } from '../src/pipeline-evidence.js'
 import { featureCard } from '../src/review-reader.js'
+import { reader } from '../src/template.js'
 
 const editions = ['1997', 'today']
 
@@ -22,6 +24,19 @@ test('each Santa Croce 1997 and Today dated change at San Stae and the fourth br
         const card = featureCard(era, site, locale)
         assert.equal(card.split(label).length - 1, 2, `${era} ${site} ${locale}`)
       }
+    }
+  }
+})
+
+test('the Santa Lucia demolition and station competition show their sourced ranges in the evidence and the public reader', () => {
+  const ranges = { 'santa-lucia-1861': [1860, 1863], 'santa-lucia-1934': [1934, 1935] }
+  for (const { id, earliest, latest } of placeEvents['santa-lucia']) assert.deepEqual([earliest, latest], ranges[id], id)
+  for (const locale of ['en', 'it']) {
+    const article = reader(locale).match(/<article id="read-santa-lucia">.*?<\/article>/s)[0]
+    for (const { id, sourceIds } of placeEvents['santa-lucia']) {
+      const [earliest, latest] = ranges[id]
+      assert.ok(article.includes(`<h3>${earliest}–${String(latest).slice(2)} · `), `${locale} ${id}`)
+      for (const sourceId of sourceIds) assert.ok(article.includes(`href="${evidenceSources[sourceId].url}"`), `${locale} ${sourceId}`)
     }
   }
 })
