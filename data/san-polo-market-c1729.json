@@ -57,21 +57,21 @@
       "first": 1,
       "last": 1,
       "kind": "block",
-      "height": 11,
+      "height": 15.95,
       "label": {
         "en": "Fabbriche Nuove market frontage",
         "it": "Fronte di mercato delle Fabbriche Nuove"
       },
       "note": {
-        "en": "An 84.09 m sample of the Fabbriche Nuove frontage on the Grand Canal, placed from Ughi’s plan and the surviving named range. The Royal Collection identifies the arcade in Canaletto’s RCIN 400668 as the Fabbriche Vecchie and records changes to its painted proportions. The Nuove model’s arcade, upper storeys and roof are schematic. Ughi depicts the Pescaria bank, open market ground and the Rio de le Becarie reaching its first clear inland crossing. The exact bank, apron perimeter and both sides of the mouth remain unresolved.",
-        "it": "Campione di 84,09 m del fronte delle Fabbriche Nuove sul Canal Grande, collocato in base alla pianta di Ughi e al corpo superstite identificato per nome. La Royal Collection identifica il portico nella veduta di Canaletto RCIN 400668 come quello delle Fabbriche Vecchie e segnala le alterazioni delle proporzioni nel dipinto. Portico, piani superiori e tetto delle Nuove sono resi in modo schematico. Ughi raffigura la riva della Pescaria, lo spazio aperto del mercato e il Rio de le Becarie fino al primo attraversamento ben leggibile verso l’interno. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due lati della foce."
+        "en": "An 84.09 m sample of the Fabbriche Nuove frontage on the Grand Canal, placed from Ughi’s plan and the surviving named range. The Royal Collection identifies the arcade in Canaletto’s RCIN 400668 as the Fabbriche Vecchie and records changes to its painted proportions. The Nuove model’s arcade, upper storeys and roof are schematic, scaled to the surviving range’s surveyed eaves. Ughi depicts the Pescaria bank, open market ground and the Rio de le Becarie reaching its first clear inland crossing. The exact bank, apron perimeter and both sides of the mouth remain unresolved.",
+        "it": "Campione di 84,09 m del fronte delle Fabbriche Nuove sul Canal Grande, collocato in base alla pianta di Ughi e al corpo superstite identificato per nome. La Royal Collection identifica il portico nella veduta di Canaletto RCIN 400668 come quello delle Fabbriche Vecchie e segnala le alterazioni delle proporzioni nel dipinto. Portico, piani superiori e tetto delle Nuove sono resi in modo schematico, in scala con la gronda rilevata del corpo superstite. Ughi raffigura la riva della Pescaria, lo spazio aperto del mercato e il Rio de le Becarie fino al primo attraversamento ben leggibile verso l’interno. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due lati della foce."
       },
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "D",
-        "roof": "D",
-        "appearance": "D",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
         "date": "B"
       },
       "geometrySourceIds": [
@@ -85,7 +85,8 @@
         "sp1729-osm-fabbriche",
         "sp1729-canaletto-north",
         "sp1729-canaletto-look-north",
-        "sp1729-carlevarijs"
+        "sp1729-carlevarijs",
+        "arpav-ctrn-edifici"
       ],
       "attributes": {
         "position": {
@@ -113,27 +114,36 @@
           }
         },
         "height": {
-          "grade": "D",
-          "sourceIds": [],
+          "grade": "C",
+          "sourceIds": [
+            "arpav-ctrn-edifici",
+            "sp1729-osm-fabbriche",
+            "sp1729-canaletto-look-north"
+          ],
           "note": {
-            "en": "The model uses an arcade, two upper storeys and 11 m at the eaves as schematic dimensions. The c. 1729 storey count, height datum and eaves elevation for this range remain unverified.",
-            "it": "Il modello usa un portico, due piani superiori e una gronda a 11 m come riferimenti schematici. Restano da verificare il numero di piani, la quota di riferimento e la quota di gronda di questo corpo intorno al 1729."
+            "en": "The range built in 1554–56 survives. Four CTRN records centred inside the frontage (2844724, 2850051, 2850052 and 2850053) give 15.95 m at the eaves, and the model takes that height, assuming the range kept it since the edition. Canaletto’s view of about 1725 shows a ground arcade and two storeys. The survey’s date and the storey heights around 1729 remain unverified, so the height is C.",
+            "it": "Il corpo costruito nel 1554–56 esiste ancora. Quattro schede CTRN con centro all’interno del fronte (2844724, 2850051, 2850052 e 2850053) indicano una gronda a 15,95 m, e il modello adotta questa altezza, nell’ipotesi che il corpo l’abbia mantenuta dall’epoca dell’edizione. La veduta di Canaletto del 1725 circa mostra un portico al piano terra e due piani. Restano da verificare la data del rilievo e le altezze dei piani intorno al 1729, perciò l’altezza è C."
           }
         },
         "roof": {
-          "grade": "D",
-          "sourceIds": [],
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-canaletto-look-north",
+            "sp1729-osm-fabbriche"
+          ],
           "note": {
-            "en": "The model uses a longitudinal ridge, hipped ends and a 1.55 m rise as schematic geometry. The Nuove roof form, pitch and chimney positions around 1729 remain unverified.",
-            "it": "Il modello usa un colmo longitudinale, testate a padiglione e un rialzo di 1,55 m come geometria schematica. Restano da verificare la forma della copertura, la pendenza e la posizione dei camini delle Nuove intorno al 1729."
+            "en": "Canaletto’s view of about 1725 shows a pitched roof along the range. The model gives it a longitudinal ridge, hipped ends and a 1.55 m rise. The pitch, the end forms, the covering and the chimney positions are inferred, so the roof is C.",
+            "it": "La veduta di Canaletto del 1725 circa mostra un tetto a falde lungo il corpo. Il modello gli dà un colmo longitudinale, testate a padiglione e un rialzo di 1,55 m. Pendenza, forma delle testate, manto e posizione dei camini sono dedotti, perciò la copertura è C."
           }
         },
         "appearance": {
-          "grade": "D",
-          "sourceIds": [],
+          "grade": "C",
+          "sourceIds": [
+            "sp1729-canaletto-look-north"
+          ],
           "note": {
-            "en": "The round arches, two rows of rectangular windows and ochre walls with pale trim and red-brown roofing are illustrative. The Nuove openings, recesses, materials and colours around 1729 remain unverified.",
-            "it": "Le arcate a tutto sesto, le due file di finestre rettangolari, le pareti ocra con finiture chiare e la copertura rosso bruna sono illustrative. Restano da verificare le aperture, i rientri, i materiali e i colori delle Nuove intorno al 1729."
+            "en": "Canaletto’s view of about 1725 shows the round-arched ground arcade and two rows of rectangular windows. The model draws that composition with schematic bays and openings. The ochre walls, pale trim and red-brown roofing are illustrative colours, not observed ones, so the appearance is C.",
+            "it": "La veduta di Canaletto del 1725 circa mostra il portico ad arcate a tutto sesto al piano terra e due file di finestre rettangolari. Il modello riproduce questa composizione con campate e aperture schematiche. Le pareti ocra, le finiture chiare e la copertura rosso bruna sono colori indicativi, non osservati, perciò l’aspetto è C."
           }
         },
         "date": {

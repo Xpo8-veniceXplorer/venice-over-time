@@ -44,10 +44,14 @@ test('the c. 1729 Fabbriche Nuove card distinguishes its placement from the pict
   assert.equal(attributes.date.grade, 'B')
   assert.deepEqual(attributes.date.sourceIds, ['sp1729-ughi', 'sp1729-canaletto-look-north'])
   assert.ok(sourceIds.includes('sp1729-canaletto-north'))
+  // The range survives: CTRN gives its eaves, and Canaletto's view of about 1725 shows its arcade, storeys and roof.
   for (const attribute of ['height', 'roof', 'appearance']) {
-    assert.equal(attributes[attribute].grade, 'D')
-    assert.deepEqual(attributes[attribute].sourceIds, [])
+    assert.equal(attributes[attribute].grade, 'C')
+    assert.ok(attributes[attribute].sourceIds.includes('sp1729-canaletto-look-north'), attribute)
   }
+  assert.ok(attributes.height.sourceIds.includes('arpav-ctrn-edifici'))
+  assert.match(attributes.height.note.en, /15\.95 m/)
+  assert.match(attributes.height.note.it, /15,95 m/)
   for (const [locale, length, limit] of [
     ['en', '84.09 m', /apron perimeter/],
     ['it', '84,09 m', /perimetro dello spazio aperto/],

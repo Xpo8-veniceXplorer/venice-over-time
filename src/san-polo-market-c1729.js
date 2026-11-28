@@ -11,7 +11,9 @@ const eaves = market.feature.properties.height
 // Pair the traced canal and landward picks from northwest to southeast.
 const sectionIndices = [[0, 1], [9, 2], [8, 3], [7, 4], [6, 5]]
 const coordinate = /** @type {[number, number]} */ (ring[8])
-const arcadeTop = 3.8
+// The arcade and two window rows were laid out for 11 m eaves. They scale with the surveyed eaves.
+const rise = eaves / 11
+const arcadeTop = 3.8 * rise
 
 function surface(vertices, material) {
   const geometry = new BufferGeometry()
@@ -35,7 +37,7 @@ function frontage(length, materials) {
   const count = Math.round(length / 3.65)
   const bay = length / count
   const radius = bay * 0.34
-  const spring = 1.82
+  const spring = 1.82 * rise
   const arcade = new Shape()
   const upperWall = rectangle(new Shape(), 0, arcadeTop, length, eaves)
   arcade.moveTo(0, 0)
@@ -45,8 +47,8 @@ function frontage(length, materials) {
     arcade.lineTo(x - radius, spring)
     arcade.absarc(x, spring, radius, Math.PI, 0, true)
     arcade.lineTo(x + radius, 0)
-    for (const z of [4.4, 7.65]) {
-      upperWall.holes.push(rectangle(new Path(), x - 0.47, z, x + 0.47, z + 1.42))
+    for (const z of [4.4 * rise, 7.65 * rise]) {
+      upperWall.holes.push(rectangle(new Path(), x - 0.47, z, x + 0.47, z + 1.42 * rise))
     }
   }
   arcade.lineTo(length, 0)
