@@ -295,6 +295,14 @@ const northScenarioZones = new Set([
 const northScenarioChannels = new Set([
   'piave-vecchia', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-channel',
 ])
+// Terrain has no roof. The c. 1200 and c. 1346 northern and Lido cells follow the cells before 900.
+const medievalLagoonZones = new Set([
+  'adriatic', 'altinum', 'ammiana', 'ammiana-motta', 'brenta-sant-ilario', 'brenta-southern', 'costanziaco',
+  'costanziaco-la-cura', 'east-barrier', 'lagoon', 'landward-marsh', 'lido-barrier', 'mainland', 'malamocco-inlet',
+  'murano-flats', 'northern-margin', 'san-francesco-marsh', 'san-francesco-monastery-ground', 'san-nicolo-inlet',
+  'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel', 'torcello-delta',
+  'torcello-shore', 'treporti-flats', 'western-flats',
+])
 const northScenarioNote = {
   en: 'This cell is schematic. The exact boundary, ground level and date of the land or water class remain uncertain. The three water levels show how the model responds. The position of a named channel or inlet remains unresolved.',
   it: 'Questa cella è schematica. Restano incerti il confine, la quota del terreno e la datazione della classe di terra o acqua. I tre livelli del mare mostrano come varia il modello. Il tracciato dei canali o delle bocche citati resta incerto.',
@@ -439,7 +447,8 @@ export function earlyLandscape(eraId, water = 'working') {
           grades: {
             ...featureGrades, ...lidoTerrainGrades[properties.id],
             // Terrain has no roof. Every Rivoalto, northern and Lido cell before 900 carries N.
-            ...(before900.has(eraId) ? { roof: 'N' } : {}),
+            ...(before900.has(eraId) ||
+              ((eraId === 'c1200' || eraId === 'c1346') && medievalLagoonZones.has(properties.zone)) ? { roof: 'N' } : {}),
             // Terrain has no roof, as in the 421 and c540 Rivoalto cells.
             ...(rivoaltoTerrainGrades[properties.id] ? { roof: 'N', ...rivoaltoTerrainGrades[properties.id] } : {}),
             ...(medievalGround ? { date: 'D' } : {}),

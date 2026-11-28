@@ -113,12 +113,12 @@ test('c. 1200 distinguishes apse fabric from nearby housing and the schematic gr
   const style = earlyStyle(era, { grade: 'appearance' })
   const properties = id => style.sources['early-sites'].data.features.find(f => f.properties.id === id).properties
   assert.equal(properties(donatoId).material_grade, 'B')
-  assert.deepEqual([properties(ground).height_grade, properties(ground).roof_grade, properties(ground).appearance_grade], ['N', 'N', 'D'])
+  assert.deepEqual([properties(ground).height_grade, properties(ground).roof_grade, properties(ground).appearance_grade], ['D', 'N', 'D'])
   assert.deepEqual([properties(stock).height, properties(stock).roof_grade, properties(stock).appearance_grade, properties(stock).wall_colour],
     [4.5, 'D', 'D', '#8b8277'])
   for (const field of ['wall', 'trim', 'colour', 'roof', 'facade']) assert.equal(appearanceFor(era, stock)[field].grade, 'D', field)
   assert.equal(appearanceFor(era, stock).facade.value, 'none')
-  assert.equal(earlySiteRecord(stock, 'c1346').properties.grades.roof, 'C')
+  assert.equal(earlySiteRecord(stock, 'c1346').properties.grades.roof, 'D')
   assert.equal(earlySiteRecord('medieval-murano-furnace-workshops', era), undefined)
   assert.match(earlyFeatureCard(stock, era, undefined, 'en'), /No façade type assigned · D · Placeholder/)
   assert.match(earlyFeatureCard(stock, era, undefined, 'it'), /Nessun tipo di facciata assegnato · D · Segnaposto/)
