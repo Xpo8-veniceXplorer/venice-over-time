@@ -3740,6 +3740,14 @@
           "relations": [
             2317795
           ]
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/district-work/dorsoduro.json",
+          "ids": [
+            "dorsoduro-early-dogana-1500"
+          ]
         }
       ],
       "dateGrade": "C",
@@ -3759,6 +3767,7 @@
         ]
       },
       "repoEvidence": [
+        "data/district-work/dorsoduro.json",
         "data/places.json"
       ]
     },
