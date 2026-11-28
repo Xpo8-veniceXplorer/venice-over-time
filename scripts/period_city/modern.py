@@ -372,7 +372,7 @@ def height_estimates(buildings, areas, survey, osm, storey_height):
     for block in connected_blocks(buildings, areas):
         # Only surveyed houses set the housing median of their block.
         anchors = sorted({survey[key]['height_source_id']: survey[key]['survey_eaves_m']
-                          for key in block if key in survey and survey_types[key] not in NON_HOUSE}.items())
+                          for key in block if key in survey and survey_types[key] in ('casa', 'palazzo')}.items())
         for key in block:
             source_id = None
             osm_row = osm.get(key, {})
@@ -444,12 +444,12 @@ def historical_feature(key, footprint, entry, check, unresolved):
         height_sources.append(CTRN)
     if entry['source'] == CTRN and grade == 'B':
         height_note = dict(
-            en='The height is the median of the CTRN eaves elevations recorded inside this outline. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
-            it='L’altezza è la mediana delle quote di gronda CTRN registrate entro questa sagoma. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
+            en='The height is the lower median of the CTRN eaves elevations whose records lie within this outline, to within 1.5 m. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record ricadono entro questa sagoma, con una tolleranza di 1,5 m. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
     elif entry['source'] == CTRN:
         height_note = dict(
-            en='The height is the median of the CTRN eaves elevations whose records are centred in this outline. Their simplified geometry extends beyond it, so the match is uncertain. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
-            it='L’altezza è la mediana delle quote di gronda CTRN i cui record sono centrati in questa sagoma. La loro geometria semplificata ne esce, per cui la corrispondenza è incerta. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
+            en='The height is the lower median of the CTRN eaves elevations whose records are centred in this outline. Their simplified geometry extends more than 1.5 m beyond it, so the match is uncertain. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
+            it='L’altezza è la mediana inferiore delle quote di gronda CTRN i cui record sono centrati in questa sagoma. La loro geometria semplificata ne esce di oltre 1,5 m, per cui la corrispondenza è incerta. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.')
     else:
         height_note = dict(
             en='Height is inferred from modern tags or surveyed comparables.',

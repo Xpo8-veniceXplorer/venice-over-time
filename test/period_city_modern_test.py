@@ -96,20 +96,21 @@ class ModernPeriodCityTest(unittest.TestCase):
 
     def test_tall_tagged_parts_keep_their_height_and_houses_set_house_medians(self):
         buildings = {'tower': box(0, 0, 6, 6), 'campanile': box(6, 0, 12, 6), 'house': box(12, 0, 22, 10),
-                     'annex': box(22, 0, 32, 10), 'small': box(100, 0, 106, 6)}
+                     'annex': box(22, 0, 32, 10), 'hotel': box(32, 0, 42, 10), 'small': box(100, 0, 106, 6)}
         areas = dict.fromkeys(buildings, 'san-marco')
         osm = {'tower': dict(ref='way/1', tags={'building:part': 'yes', 'height': '50', 'man_made': 'tower'}),
                'campanile': dict(ref='way/2', tags={'man_made': 'tower'}),
+               'hotel': dict(ref='way/4', tags={'building': 'hotel'}),
                'small': dict(ref='way/3', tags={'building': 'house'})}
         records = [(Point(3, 3), eaves('1', 5.3)), (Point(9, 3), eaves('2', 74.65)),
-                   (Point(17, 5), eaves('3', 9.5)), (Point(103, 3), eaves('4', 4.2))]
+                   (Point(17, 5), eaves('3', 9.5)), (Point(37, 5), eaves('5', 30)), (Point(103, 3), eaves('4', 4.2))]
         survey = {key: row for key, row in modern.match_survey(modern.attach_records(buildings, records)).items()
                   if not modern.tall_part(osm.get(key, {}))}
-        self.assertEqual(survey.keys(), {'campanile', 'house', 'small'})
+        self.assertEqual(survey.keys(), {'campanile', 'house', 'hotel', 'small'})
         rows = modern.height_estimates(buildings, areas, survey, osm, 3.5)
         self.assertEqual((rows['tower']['source'], rows['tower']['height'], rows['tower']['type']),
                          ('osm-height', 50, 'tower'))
-        # The surveyed campanile does not raise the annex above its house neighbour.
+        # Neither the surveyed campanile nor the hotel raises the annex above its house neighbour.
         self.assertEqual((rows['annex']['source'], rows['annex']['height'], rows['annex']['surveyIds']),
                          ('ctrn-block-median', 9.5, ['3']))
         self.assertEqual(rows['small']['type'], 'casa')
