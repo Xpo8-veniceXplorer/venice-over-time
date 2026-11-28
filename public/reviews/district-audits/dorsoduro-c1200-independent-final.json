@@ -1,0 +1,695 @@
+{
+ "area": "dorsoduro",
+ "edition": "c1200",
+ "key": "dorsoduro/c1200",
+ "stage": "independent",
+ "status": "passed",
+ "reviewer": "Independent final review · dorsoduro (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/dorsoduro-c1200-independent-final.json",
+ "note": {
+  "en": "A seeded draw of nine houses and three open plots follows the method of the c. 1200 block groups: each lies inside its 1500 unit, takes the setting, storeys, walls and covering the rules give it, and touches no canal or church. The Angelo Raffaele, San Gregorio and Carità churches, the six dated canal fills and the absence of the Accademia bridge and the Salute are graded and sourced. The Dorsoduro shore carried an inapplicable roof grade D, now N with every other medieval terrain cell.",
+  "it": "Un’estrazione con seme fisso di nove case e tre lotti liberi rispetta il metodo degli isolati del 1200 circa: ognuno ricade nella propria unità del 1500, riceve l’ambito, i piani, le pareti e la copertura previsti dalle regole e non tocca canali né chiese. Le chiese dell’Angelo Raffaele, di San Gregorio e della Carità, i sei rii interrati datati e l’assenza del ponte dell’Accademia e della Salute hanno gradi e fonti. La riva di Dorsoduro aveva per la copertura un grado D non pertinente, ora N come ogni altra cella di terreno medievale."
+ },
+ "method": {
+  "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the block groups, canals and churches of PRs #244, #263 and #264 at origin/main 0beff464 (unchanged at 5464110d). Twelve houses and open plots were drawn from the row’s block export by the SHA-256 order of [area, edition, run, id], as auditPlan orders an inventory, and every church, site feature, dated canal fill, terrain cell and detailed-site state of the row was added. Each was checked against the method’s rules, its profile reasoning and sources, the 1500 units and the canals, and the row was viewed from its fixed district cameras in Chrome.",
+  "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sugli isolati, i canali e le chiese delle PR #244, #263 e #264 in origin/main 0beff464 (invariati in 5464110d). Dodici case e lotti liberi sono stati estratti dall’esportazione degli isolati della sezione secondo l’ordine SHA-256 di [area, edizione, estrazione, id], come auditPlan ordina un inventario, e sono stati aggiunti ogni chiesa, elemento dei siti, rio interrato datato, cella di terreno e stato dei siti di dettaglio della sezione. Ciascuno è stato confrontato con le regole del metodo, il ragionamento e le fonti del suo profilo, le unità del 1500 e i canali, e la sezione è stata osservata in Chrome dalle inquadrature fisse del sestiere."
+ },
+ "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+ "sample": {
+  "run": "dorsoduro-c1200-final-0beff464",
+  "method": "Houses and open plots of the row in data/period-city/blocks-c1200.geojson.gz, ordered by the SHA-256 hash of [area, edition, run, id] as auditPlan orders an inventory; the first 12 are drawn. auditPlan itself accepts only late coverage rows.",
+  "population": 1876,
+  "ordinary": [
+   "c1200-epfl1808-5294-block-062d37c5a05e27f4",
+   "c1200-epfl1808-5273-block-696deca4938ebd73",
+   "c1200-epfl1808-5478-block-9d2bcc1f1769415a",
+   "c1200-epfl1808-4514-way-30685-block-323cda211fef5001",
+   "c1200-epfl1808-3969-block-bb1c61353d3ea69f",
+   "c1200-epfl1808-5356-block-b724104ecfd5159b",
+   "c1200-epfl1808-4602-block-0865be9ad34d865f",
+   "c1200-epfl1808-4302-block-8cd96d86396908a0",
+   "c1200-epfl1808-4091-block-70103f9743e80972",
+   "c1200-epfl1808-4999-block-9a86fca2459341c2",
+   "c1200-epfl1808-4691-way-8782-block-29dc50f0c2938837",
+   "c1200-epfl1808-3257-block-f6ea19d12e7ae56c"
+  ],
+  "mandatory": [
+   "c1200-church-angelo-raffaele",
+   "c1200-church-san-gregorio",
+   "c1200-church-santa-maria-della-carita",
+   "c1200-canal-rielo-de-la-lanza",
+   "c1200-canal-rielo-de-san-sebastian",
+   "c1200-canal-rio-de-ca-canal",
+   "c1200-canal-rio-de-la-carita",
+   "c1200-canal-rio-de-sant-agnese-south",
+   "c1200-canal-rio-dei-ognissanti",
+   "c1200-built-ground-dorsoduro-1",
+   "c1200-dorsoduro-flats-1",
+   "c1200-dorsoduro-flats-2",
+   "c1200-medieval-grand-canal-1",
+   "c1200-rivoalto-flats-1",
+   "c1200-rivoalto-flats-2",
+   "c1200-rivoalto-flats-3",
+   "c1200-rivoalto-flats-4",
+   "c1200-rivoalto-flats-5",
+   "c1200-rivoalto-flats-6",
+   "c1200-rivoalto-flats-7",
+   "ponte-dell-accademia",
+   "santa-maria-della-salute"
+  ]
+ },
+ "audit": {
+  "attributesChecked": 192,
+  "failed": 2,
+  "failureRate": 0.0104,
+  "threshold": 0.02,
+  "visibleErrors": 0,
+  "verdictBeforeFix": "passed",
+  "verdict": "passed",
+  "ordinary": [
+   {
+    "id": "c1200-epfl1808-5294-block-062d37c5a05e27f4",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish santa-maria-della-carita at 219 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 111 m², 0.999 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-5273-block-696deca4938ebd73",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish santa-maria-della-carita at 183 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 54 m², 1.000 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-5478-block-9d2bcc1f1769415a",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish san-gregorio at 247 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 32 m², 1.000 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-4514-way-30685-block-323cda211fef5001",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish san-samuele at 209 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 16 m², 0.999 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-3969-block-bb1c61353d3ea69f",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the core setting (nearest listed parish angelo-raffaele at 78 m), timber walls, shingle, 1 storey(s) of 2 in 1500, 3.1 m; 84 m², 1.000 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-5356-block-b724104ecfd5159b",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish santa-maria-della-carita at 219 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 17 m², 0.999 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-4602-block-0865be9ad34d865f",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "check": "open-plot in the outskirts setting (nearest listed parish angelo-raffaele at 327 m); 48 m², 0.997 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-4302-block-8cd96d86396908a0",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "check": "open-plot in the outskirts setting (nearest listed parish san-pantalon at 109 m); 63 m², 1.000 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-4091-block-70103f9743e80972",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish angelo-raffaele at 190 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 174 m², 0.997 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-4999-block-9a86fca2459341c2",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish santa-maria-della-carita at 273 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 69 m², 0.999 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-4691-way-8782-block-29dc50f0c2938837",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "check": "open-plot in the outskirts setting (nearest listed parish santa-maria-della-carita at 347 m); 65 m², 0.995 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   },
+   {
+    "id": "c1200-epfl1808-3257-block-f6ea19d12e7ae56c",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "check": "roof-unit in the outskirts setting (nearest listed parish angelo-raffaele at 163 m), timber walls, straw-thatch, 1 storey(s) of 2 in 1500, 3.1 m; 35 m², 1.000 inside its 1500 unit; canal overlap 0.00 m².",
+    "decision": "holds"
+   }
+  ],
+  "churches": [
+   {
+    "id": "c1200-church-angelo-raffaele",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "parts": [
+     "aisle-left",
+     "aisle-right",
+     "nave"
+    ],
+    "sourceIds": [
+     "atlas-san-nicolo-lido",
+     "dorigo-1995",
+     "epfl-1808",
+     "itwiki-angelo-raffaele",
+     "medieval-edges",
+     "osm-extract",
+     "period-appearance"
+    ],
+    "decision": "holds",
+    "check": "Dorigo’s 60 × 90-foot type inside the 1808 parcel at the parish point, 9 m nave and 6.75 m aisles from the San Nicolò al Lido model, tile gable; date from the research layer’s first secure date. No D."
+   },
+   {
+    "id": "c1200-church-san-gregorio",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "parts": [
+     "aisle-left",
+     "aisle-right",
+     "nave"
+    ],
+    "sourceIds": [
+     "atlas-san-nicolo-lido",
+     "crouzet-pavan-1995",
+     "dorigo-1995",
+     "epfl-1808",
+     "medieval-edges",
+     "osm-extract",
+     "period-appearance"
+    ],
+    "decision": "holds",
+    "check": "Dorigo’s 60 × 90-foot type inside the 1808 parcel at the parish point, 9 m nave and 6.75 m aisles from the San Nicolò al Lido model, tile gable; date from the research layer’s first secure date. No D."
+   },
+   {
+    "id": "c1200-church-santa-maria-della-carita",
+    "grades": {
+     "appearance": "C",
+     "date": "B",
+     "footprint": "C",
+     "height": "C",
+     "position": "C",
+     "roof": "C"
+    },
+    "parts": [
+     "aisle-left",
+     "aisle-right",
+     "nave"
+    ],
+    "sourceIds": [
+     "atlas-san-nicolo-lido",
+     "dorigo-1995",
+     "epfl-1808",
+     "medieval-edges",
+     "osm-extract",
+     "period-appearance"
+    ],
+    "decision": "holds",
+    "check": "Dorigo’s 60 × 90-foot type inside the 1808 parcel at the parish point, 9 m nave and 6.75 m aisles from the San Nicolò al Lido model, tile gable; date from the research layer’s first secure date. No D."
+   }
+  ],
+  "siteFeatures": [],
+  "datedCanalFills": [
+   {
+    "id": "c1200-canal-rielo-de-la-lanza",
+    "event": "rielo-de-la-lanza-fill",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "dates": [
+     1754,
+     1755
+    ],
+    "decision": "holds",
+    "check": "Open in this edition because the register dates the fill to 1754–1755 (date grade C); 1808 water or the dated course, height and roof N."
+   },
+   {
+    "id": "c1200-canal-rielo-de-san-sebastian",
+    "event": "rielo-de-san-sebastian-fill",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "dates": [
+     1773,
+     1830
+    ],
+    "decision": "holds",
+    "check": "Open in this edition because the register dates the fill to 1773–1830 (date grade C); 1808 water or the dated course, height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-ca-canal",
+    "event": "rio-de-ca-canal-fill",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "dates": [
+     1862,
+     1863
+    ],
+    "decision": "holds",
+    "check": "Open in this edition because the register dates the fill to 1862–1863 (date grade C); 1808 water or the dated course, height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-la-carita",
+    "event": "rio-de-la-carita-fill",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "dates": [
+     1817,
+     1839
+    ],
+    "decision": "holds",
+    "check": "Open in this edition because the register dates the fill to 1817–1839 (date grade C); 1808 water or the dated course, height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-de-sant-agnese-south",
+    "event": "rio-de-sant-agnese-south-fill",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "dates": [
+     1863,
+     1865
+    ],
+    "decision": "holds",
+    "check": "Open in this edition because the register dates the fill to 1863–1865 (date grade C); 1808 water or the dated course, height and roof N."
+   },
+   {
+    "id": "c1200-canal-rio-dei-ognissanti",
+    "event": "rio-dei-ognissanti-fill",
+    "grades": {
+     "appearance": "C",
+     "date": "C",
+     "footprint": "C",
+     "height": "N",
+     "position": "C",
+     "roof": "N"
+    },
+    "dates": [
+     1866,
+     1867
+    ],
+    "decision": "holds",
+    "check": "Open in this edition because the register dates the fill to 1866–1867 (date grade C); 1808 water or the dated course, height and roof N."
+   }
+  ],
+  "terrain": [
+   {
+    "id": "c1200-built-ground-dorsoduro-1",
+    "zone": "built-ground-dorsoduro",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "medieval-edges",
+     "central2017",
+     "central1999"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-dorsoduro-flats-1",
+    "zone": "dorsoduro-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central2017",
+     "central1999"
+    ],
+    "decision": "fails",
+    "check": "Terrain has no roof, so roof D fails applicability; N after 126ef709. Position and date C from the cited basin studies; footprint, height and appearance D for a schematic terrain cell."
+   },
+   {
+    "id": "c1200-dorsoduro-flats-2",
+    "zone": "dorsoduro-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central2017",
+     "central1999"
+    ],
+    "decision": "fails",
+    "check": "Terrain has no roof, so roof D fails applicability; N after 126ef709. Position and date C from the cited basin studies; footprint, height and appearance D for a schematic terrain cell."
+   },
+   {
+    "id": "c1200-medieval-grand-canal-1",
+    "zone": "medieval-grand-canal",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "med-dorigo",
+     "med-paolino"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-1",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-2",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-3",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-4",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-5",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-6",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   },
+   {
+    "id": "c1200-rivoalto-flats-7",
+    "zone": "rivoalto-flats",
+    "grades": {
+     "position": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "N",
+     "appearance": "D",
+     "date": "C"
+    },
+    "sourceIds": [
+     "central1999",
+     "central2017",
+     "cassiodorus"
+    ],
+    "decision": "holds",
+    "check": "Position and date C, footprint, height and appearance D for a schematic terrain cell, roof N."
+   }
+  ],
+  "detailedSites": [
+   {
+    "id": "ponte-dell-accademia",
+    "state": "absent",
+    "decision": "holds",
+    "check": "src/early-landmark-history.js records the absence before Neville’s bridge of 1854, citing Revellini (IUAV handle; refuses automated requests with 403). No crossing is drawn."
+   },
+   {
+    "id": "santa-maria-della-salute",
+    "state": "absent",
+    "decision": "holds",
+    "check": "src/early-landmark-history.js records the waterfront before the votive church of 1631–1687, citing the basilica’s history (resolves) and Dorigo. No church is drawn; the Punta della Trinità ranges stand as c. 1346 context."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "ids": [
+    "c1200-dorsoduro-flats-1",
+    "c1200-dorsoduro-flats-2"
+   ],
+   "attributes": [
+    "roof"
+   ],
+   "stated": {
+    "roof": "D"
+   },
+   "finding": "These terrain cells graded the roof D. Terrain has no roof: src/early-landscape.js grades every cell before 900 N and #266 extended that to the northern and Lido zones, but the default for the other c. 1200 and c. 1346 cells stayed D.",
+   "resolution": "Fixed in 126ef709: the terrain default is now roof N in every edition, which also covers the same cause in the other city areas (52 c. 1200 and 62 c. 1346 cells had roof D). Re-checked: every Dorsoduro terrain cell of the row now grades the roof N."
+  }
+ ],
+ "recheck": {
+  "commits": [
+   "126ef709"
+  ],
+  "scope": "Only the failed roof grades above and the terrain cells with the same cause.",
+  "result": "Every terrain cell of the row grades the roof N in all three water scenarios; no other attribute changed.",
+  "tests": "test/medieval-terrain-roof.test.js failed on c1200-dorsoduro-flats-1 before the fix and passes after it."
+ },
+ "bakeCorrections": [],
+ "followUps": [
+  {
+   "id": "early-open-ground-site-roofs",
+   "blocking": false,
+   "finding": "Outside this row, open-ground, marsh and water site features in other areas still grade the roof D in c. 1200 and c. 1346, for example medieval-giudecca-channel, medieval-rialto-market-open and medieval-zanipolo-marsh.",
+   "change": "Their own reviewers can grade them N as #266 did for the northern and Lido rows."
+  }
+ ],
+ "checksRun": [
+  "Seeded draw of 12 houses and open plots over the row’s block export (script in the record’s method).",
+  "Each sampled unit: inside its 1500 unit, setting against every listed parish core within 100 m, storeys against the research range and the 1500 storeys, height against the masonry and timber rules, covering against the shingle and thatch rule, no overlap with the canals or the churches (shapely 2.2.0, UTM 33N).",
+  "Church records, site-feature records, dated canal-fill reaches and terrain grades from the exports, src/early-sites.js and src/early-landscape.js.",
+  "Source URLs fetched: Treccani (Dorigo, Crouzet-Pavan), EPFL 1808 DOI, Trincanato, Gianighian and Pavanini, Italian Wikipedia and OpenStreetMap resolve; the atlas’s own GitHub links answer 404 because the repository is private.",
+  "Fixed cameras: Dorsoduro overview and boundary at working water from scripts/review-cameras.mjs on a local release build, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome.",
+  "npm test after the fix: 730 tests, 0 failures."
+ ],
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Independent final review · dorsoduro (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "A seeded draw of nine houses and three open plots follows the method of the c. 1200 block groups: each lies inside its 1500 unit, takes the setting, storeys, walls and covering the rules give it, and touches no canal or church. The Angelo Raffaele, San Gregorio and Carità churches, the six dated canal fills and the absence of the Accademia bridge and the Salute are graded and sourced. The Dorsoduro shore carried an inapplicable roof grade D, now N with every other medieval terrain cell.",
+   "it": "Un’estrazione con seme fisso di nove case e tre lotti liberi rispetta il metodo degli isolati del 1200 circa: ognuno ricade nella propria unità del 1500, riceve l’ambito, i piani, le pareti e la copertura previsti dalle regole e non tocca canali né chiese. Le chiese dell’Angelo Raffaele, di San Gregorio e della Carità, i sei rii interrati datati e l’assenza del ponte dell’Accademia e della Salute hanno gradi e fonti. La riva di Dorsoduro aveva per la copertura un grado D non pertinente, ora N come ogni altra cella di terreno medievale."
+  },
+  "record": "/reviews/district-audits/dorsoduro-c1200-independent-final.json"
+ }
+}
