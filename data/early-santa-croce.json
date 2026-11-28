@@ -53,8 +53,8 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Giacomo dall’Orio", "it": "San Giacomo dall’Orio"},
-        "note": {"en": "Chorus dates the start of rebuilding to 1225 and records alterations in the fifteenth and sixteenth centuries. Temanza reads San Jacopo in Luprio on Paolino’s plan. The point locates the church approximately. Its exact plan, height and fabric in c. 1346 remain unresolved.", "it": "Chorus data al 1225 l’inizio della ricostruzione e ricorda modifiche nel Quattrocento e nel Cinquecento. Temanza legge San Jacopo in Luprio nella pianta di Paolino. Il punto localizza la chiesa in modo approssimativo. Restano incerti la pianta, l’altezza e le strutture della chiesa intorno al 1346."},
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "note": {"en": "Chorus dates the start of rebuilding to 1225 and records alterations in the fifteenth and sixteenth centuries. Temanza reads San Jacopo in Luprio on Paolino’s plan. The point locates the church approximately. Its exact plan, height and fabric in c. 1346 remain unresolved. The edition marks the site with a label and draws no building, so footprint, height, roof and appearance do not apply.", "it": "Chorus data al 1225 l’inizio della ricostruzione e ricorda modifiche nel Quattrocento e nel Cinquecento. Temanza legge San Jacopo in Luprio nella pianta di Paolino. Il punto localizza la chiesa in modo approssimativo. Restano incerti la pianta, l’altezza e le strutture della chiesa intorno al 1346. L’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
         "sourceIds": ["med-giacomo", "med-temanza", "med-modern-map"],
         "site": "medieval-santa-croce",
         "placeId": "san-giacomo-dallorio"
@@ -85,8 +85,8 @@
         "kind": "locator",
         "height": 0,
         "label": {"en": "San Zan Degolà", "it": "San Zan Degolà"},
-        "note": {"en": "Venice Tourism cites records from 1007 and dates rebuilding to the twelfth century. Malgarotto places a renewal in the thirteenth century. The sources support a church here by c. 1346. Its building phases, exact medieval outline and height remain unresolved.", "it": "Venice Tourism cita documenti del 1007 e colloca la ricostruzione nel XII secolo. Malgarotto riferisce un rifacimento nel XIII secolo. Le fonti attestano la presenza di una chiesa entro il 1346 circa. Restano incerte le fasi edilizie, la sagoma medievale esatta e l’altezza."},
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "note": {"en": "Venice Tourism cites records from 1007 and dates rebuilding to the twelfth century. Malgarotto places a renewal in the thirteenth century. The sources support a church here by c. 1346. Its building phases, exact medieval outline and height remain unresolved. The edition marks the site with a label and draws no building, so footprint, height, roof and appearance do not apply.", "it": "Venice Tourism cita documenti del 1007 e colloca la ricostruzione nel XII secolo. Malgarotto riferisce un rifacimento nel XIII secolo. Le fonti attestano la presenza di una chiesa entro il 1346 circa. Restano incerte le fasi edilizie, la sagoma medievale esatta e l’altezza. L’edizione ne segnala il sito con un’etichetta e non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
         "sourceIds": ["med-degola", "med-degola-malgarotto", "med-modern-map"],
         "site": "medieval-santa-croce",
         "placeId": "san-giovanni-decollato"
