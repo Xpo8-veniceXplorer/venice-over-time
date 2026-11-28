@@ -5,15 +5,16 @@
 // Forms that early-roof-meshes.js draws over the feature's own outline:
 // - gable: a gable over each part, its ridge along the part's long axis, or across it for 'across'.
 // - pyramid: a pavilion roof rising to the centre of a tower's square plan.
-// - drum: lower roofs rising to a central drum with a conical roof, for a centrally planned church.
+// - drum: a gable over the plan with a central drum and conical roof, for a centrally planned church.
 // - basilica: a nave gable above lean-to aisle roofs. It replaces the volume's flat extrusion.
+// - walls: an unroofed building site drawn as walls open above. It replaces the extrusion and its roof is N.
 // Forms drawn elsewhere:
 // - mesh: the feature's own model draws its roof (domes, spire, sheds, gables).
 // - crenellated: merlons crown a flat wall-walk or tower top, drawn by the feature's own model.
 // - terrace: the flat top is the documented form, such as the terrace over the San Marco narthex.
 // - none: an open crossing or a building site has no roof, so its roof grade is N.
 
-/** @typedef {{form: 'gable' | 'pyramid' | 'drum' | 'basilica' | 'mesh' | 'crenellated' | 'terrace' | 'none',
+/** @typedef {{form: 'gable' | 'pyramid' | 'drum' | 'basilica' | 'walls' | 'mesh' | 'crenellated' | 'terrace' | 'none',
  *   ridge?: 'long' | 'across'}} RoofForm */
 
 const torcello = /** @type {Record<string, RoofForm>} */ ({
@@ -53,7 +54,7 @@ export const earlyRoofForms = {
     ...arsenale,
     'ducal-basilica-west-marble': { form: 'terrace' },
     'ducal-basilica-narthex-turns': { form: 'terrace' },
-    'ducal-baptistery-works': { form: 'none' },
+    'ducal-baptistery-works': { form: 'walls' },
     'ducal-gothic-basin-works': { form: 'none' },
     'medieval-rialto-timber-decks': { form: 'none' },
     'medieval-rialto-timber-leaves': { form: 'none' },
@@ -82,15 +83,21 @@ export function earlyRoofForm(eraId, id) {
   return Object.hasOwn(earlyRoofForms, eraId) && Object.hasOwn(earlyRoofForms[eraId], id) ? earlyRoofForms[eraId][id] : undefined
 }
 
+/** True where the volume has no roof. @param {string} eraId @param {string} id */
+export function rooflessEarly(eraId, id) {
+  return ['none', 'walls'].includes(earlyRoofForm(eraId, id)?.form ?? '')
+}
+
 /** True where the volume has no roof in any of its editions. @param {{id: string, eras: string[]}} properties */
 export function rooflessEarlyVolume({ id, eras }) {
-  return eras.every(eraId => earlyRoofForm(eraId, id)?.form === 'none')
+  return eras.every(eraId => rooflessEarly(eraId, id))
 }
 
-/** True where early-roof-meshes.js draws the roof. @param {string} eraId @param {string} id */
+/** True where early-roof-meshes.js draws the roof, or the open walls. @param {string} eraId @param {string} id */
 export function drawsEarlyRoof(eraId, id) {
-  return ['gable', 'pyramid', 'drum', 'basilica'].includes(earlyRoofForm(eraId, id)?.form ?? '')
+  return ['gable', 'pyramid', 'drum', 'basilica', 'walls'].includes(earlyRoofForm(eraId, id)?.form ?? '')
 }
 
-// The basilica draws its own walls, so the map style leaves these volumes out of its extrusions.
-export const roofMeshVolumes = Object.keys(torcello).filter(id => torcello[id].form === 'basilica')
+// The basilica and open walls draw their own walls, so the map style leaves them out of its extrusions.
+export const roofMeshVolumes = [...new Set(Object.values(earlyRoofForms).flatMap(forms => Object.entries(forms)
+  .filter(([, { form }]) => form === 'basilica' || form === 'walls').map(([id]) => id)))]

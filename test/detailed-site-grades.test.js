@@ -4,7 +4,7 @@ import { detailedSiteIds, evidenceAttributes, evidenceEditionIds, featureEvidenc
 import { earlyEditionIds, earlyEditions } from '../src/early-editions.js'
 import { earlyPiazzaId } from '../src/early-piazza.js'
 import { earlyFeatureCard } from '../src/early-reader.js'
-import { earlyRoofForm } from '../src/early-roof-forms.js'
+import { rooflessEarly } from '../src/early-roof-forms.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
 import { churchReadings } from '../src/state.js'
@@ -42,7 +42,7 @@ function notApplicable({ id, era, kind, attribute }) {
   const base = attribute.split('.')[0]
   if (kind === 'locator') return !['position', 'date'].includes(base)
   if (base === 'roof') return ['land', 'water', 'marsh', 'surface', 'bridge'].includes(kind) || roofless.has(id) ||
-    earlyRoofForm(era, id)?.form === 'none'
+    rooflessEarly(era, id)
   if (base === 'height') return ['land', 'surface', 'water'].includes(kind)
   return base === 'footprint' && id === earlyPiazzaId
 }

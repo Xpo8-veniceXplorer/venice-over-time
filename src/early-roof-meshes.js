@@ -12,9 +12,11 @@ import { appearanceFor } from './period-materials.js'
 // The aisle eaves stand at 0.75 of the nave eaves, the 6.75 m to 9 m of the atlas model of San Nicolò
 // al Lido that the c. 1200 and c. 1346 church type also uses (data/period-city/medieval-landmarks.json).
 export const aisleShare = 0.75
-// A drum over a centrally planned church, as on the surviving Santa Fosca: the lower roofs rise from
-// the eaves to the drum, whose walls carry a conical roof. The proportions are schematic.
-export const drum = { radiusShare: 0.2, skirtRise: 2, wall: 3, sides: 16 }
+// A drum over a centrally planned church, as on the surviving Santa Fosca: a gable covers the plan and
+// the drum rises through it to carry a conical roof. The proportions are schematic.
+export const drum = { radiusShare: 0.2, aboveRidge: 2, sides: 16 }
+// The walls of an unroofed building site, open above.
+export const openWall = 0.6
 
 /** The covering's pitch from the period library, as for the block roofs. @param {string} eraId @param {string} id */
 export function earlyRoofPitch(eraId, id) {
@@ -134,28 +136,35 @@ function basilica(geometry, ring, eaves, pitch) {
   }
 }
 
-/** Lower roofs rising from the outline to a central drum, the drum's walls and its conical roof. */
+/** A gable over the whole plan, a drum rising through its ridge and the drum's conical roof. */
 function centralDrum(geometry, ring, eaves, pitch) {
   const centre = centroid(ring)
-  const radius = longAxis(ring).width * drum.radiusShare
+  const { angle, width } = longAxis(ring)
+  const radius = width * drum.radiusShare
   const circle = Array.from({ length: drum.sides }, (_, index) => {
-    const angle = 2 * Math.PI * index / drum.sides
-    return centre.clone().add(new Vector2(Math.cos(angle), Math.sin(angle)).multiplyScalar(radius))
+    const turn = 2 * Math.PI * index / drum.sides
+    return centre.clone().add(new Vector2(Math.cos(turn), Math.sin(turn)).multiplyScalar(radius))
   })
-  // Triangulate the ring around the drum. Points on the outline stay at the eaves and points on
-  // the drum rise by the skirt, so the lower roofs never overlap or leave the outline.
-  const hole = circle.slice().reverse()
-  const points = [...ring, ...hole]
-  const skirt = []
-  for (const face of ShapeUtils.triangulateShape(ring, [hole])) {
-    for (const index of face) skirt.push(points[index].x, points[index].y, index < ring.length ? eaves : eaves + drum.skirtRise)
-  }
-  addRoof(geometry, { roof: skirt, gables: [] })
-  const top = eaves + drum.skirtRise + drum.wall
+  // Every face of the gable falls at the pitch, so neither the arms nor the portico are flat.
+  const lower = roofTriangles([ring.map(({ x, y }) => [x, y])], eaves, bearingOf(angle), pitch, 0, Infinity)
+  addRoof(geometry, lower)
+  const ridge = Math.max(...lower.roof.filter((_, index) => index % 3 === 2))
+  const top = ridge + drum.aboveRidge
   walls(geometry, circle, top - eaves, eaves)
   // The cone keeps the covering's pitch across each face of the polygonal drum.
   const rise = radius * Math.cos(Math.PI / drum.sides) * Math.tan(pitch * Math.PI / 180)
   addRoof(geometry, apexTriangles([circle.map(({ x, y }) => [x, y])], top, [centre.x, centre.y], rise))
+}
+
+/** Walls along each edge of the outline, open above. */
+function openWalls(geometry, ring, height) {
+  for (let index = 0; index < ring.length; index++) {
+    const a = ring[index]
+    const b = ring[(index + 1) % ring.length]
+    // The ring runs anticlockwise, so the inside lies to the left of each edge.
+    const inward = new Vector2(a.y - b.y, b.x - a.x).normalize().multiplyScalar(openWall)
+    walls(geometry, [a, b, b.clone().add(inward), a.clone().add(inward)], height)
+  }
 }
 
 /**
@@ -182,12 +191,13 @@ export function earlyRoofLandmarks(eraId, features) {
       coordinate: /** @type {[number, number]} */ (centre.toLngLat().toArray()),
       bearing: 0,
       pickable: true,
-      // A basilica replaces its extrusion. The other roofs sit on one.
-      checkExtrusions: form !== 'basilica',
+      // A basilica and open walls replace their extrusions. The other roofs sit on one.
+      checkExtrusions: form !== 'basilica' && form !== 'walls',
       build(overview) {
         const mesh = new LandmarkGeometry(overview)
         for (const ring of parts) {
           if (form === 'basilica') basilica(mesh, ring, height, pitch)
+          else if (form === 'walls') openWalls(mesh, ring, height)
           else if (form === 'drum') centralDrum(mesh, ring, height, pitch)
           else if (form === 'pyramid') {
             // A pavilion over a tower's square plan: each face falls at the pitch to its eaves.
