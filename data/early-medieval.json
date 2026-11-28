@@ -452,7 +452,7 @@
         "height": 0,
         "label": {"en": "Rialto market bank", "it": "Riva del mercato di Rialto"},
         "note": {"en": "This local ground patch supports the market and San Silvestro approach. The bank edge follows the schematic Grand Canal corridor.", "it": "Questa zona locale raccorda il mercato e l’accesso da San Silvestro. Il margine segue il corridoio indicativo del Canal Grande."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-barbari", "med-modern-map"],
         "site": "medieval-rialto"
       }
@@ -637,7 +637,7 @@
         "height": 0,
         "label": {"en": "Rialto market ground", "it": "Suolo del mercato di Rialto"},
         "note": {"en": "The market grew around San Giacomo and the old ruga. The polygon suggests an open trading area between covered stalls.", "it": "Il mercato crebbe attorno a San Giacomo e alla ruga vecchia. Il poligono indica uno spazio di scambio all’aperto fra le botteghe coperte."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-paolino", "med-modern-map"],
         "site": "medieval-rialto"
       }
@@ -657,7 +657,7 @@
         "height": 0,
         "label": {"en": "Badoer low ground", "it": "Bassure dei Badoer"},
         "note": {"en": "Dorigo (note 88) places the Badoer lake and low ground in this belt, and the Franciscan account describes low marshy ground at the grant around 1231. The overlay represents a hypothesis about the c. 1200 landscape and stays fixed in all three water scenarios. The lake shore, the share of waterlogged ground and the extent of fill remain uncertain.", "it": "Dorigo (nota 88) colloca in questa fascia il lago e le bassure dei Badoer. Il racconto francescano descrive un terreno basso e paludoso alla concessione del 1231 circa. L’area rappresenta un’ipotesi sul paesaggio del 1200 circa e rimane fissa nei tre scenari idrici. Restano incerti la riva del lago, la porzione di terreno soggetta a ristagno e l’estensione dei riporti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-frari", "med-paolino", "med-modern-map"],
         "site": "medieval-frari"
       }
@@ -677,7 +677,7 @@
         "height": 0,
         "label": {"en": "Badoer wetland remnant", "it": "Residuo della zona umida dei Badoer"},
         "note": {"en": "Dorigo reads Paolino as showing a wetland remnant between San Giacomo and the Frari. The shape is schematic. Its area, the amount of wetland lost and the dates of the fill edges remain unresolved.", "it": "Dorigo legge nella pianta di Paolino un residuo della zona umida fra San Giacomo e i Frari. La sagoma è schematica. Restano ignote la sua estensione, la superficie bonificata e le date dei margini delle colmate."},
-        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-frari", "med-paolino", "med-modern-map"],
         "site": "medieval-frari"
       }
@@ -697,7 +697,7 @@
         "height": 0,
         "label": {"en": "Rio by the Frari", "it": "Rio presso i Frari"},
         "note": {"en": "The friars describe three chapels facing the rio in the church begun in 1250. The water ribbon infers that relationship around 1346. Its alignment and width are schematic.", "it": "I frati descrivono tre cappelle rivolte verso il rio nella chiesa iniziata nel 1250. La fascia d’acqua propone tale rapporto intorno al 1346. Tracciato e larghezza sono indicativi."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-frari", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-frari"
       }
