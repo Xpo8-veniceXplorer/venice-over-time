@@ -1,0 +1,50 @@
+{
+  "area": "giudecca",
+  "edition": "today",
+  "key": "giudecca/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Giudecca 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "note": {
+    "en": "The imagery corroborates three flat roofs drawn with ridges and the greenhouse rendered with a house façade. The recorded ordinary failures are provisional, and the placeholder heights and gaps in the Campo di Marte and Molino Stucky chronology remain open.",
+    "it": "Le immagini confermano tre tetti piani rappresentati con un colmo e una serra resa con una facciata domestica. Gli esiti negativi registrati per il campione ordinario sono provvisori. Restano da risolvere le altezze provvisorie e le lacune nella cronologia del Campo di Marte e del Molino Stucky."
+  },
+  "record": "/reviews/district-audits/giudecca-today-independent.json",
+  "reviewedRevision": "c1b7b92fdc80c70cfd0c7d6a404c519e3f054a49",
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #251 in its own checkout. The reviewer reproduced both draws and scores, traced all 73 sampled heights, viewed 29 MASE and Esri crops and checked the CCA citation.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #251 in una copia di lavoro separata. Il revisore ha riprodotto entrambe le estrazioni e i punteggi, ricondotto alle fonti tutte le 73 altezze del campione, esaminato 29 ritagli MASE ed Esri e controllato la citazione del CCA."
+  },
+  "pullRequest": 251,
+  "rounds": [
+    {
+      "round": 1,
+      "head": "a7fe3ab261c0d6b867c6cead2d1392065632d62b",
+      "status": "corrections-required"
+    }
+  ],
+  "camerasInspected": "District overview and boundary cameras and the Redentore and Sacca Fisola route stops (src/review-cameras.js); camera definitions checked against the artist records.",
+  "openItems": [
+    "Complete mandatory scoring.",
+    "Check the regional orthophotos.",
+    "Substantiate the missing events.",
+    "Correct the seven placeholder heights and the other recorded bake defects."
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/giudecca-today-research.json",
+    "artist": "/reviews/district-audits/giudecca-today-artist.json",
+    "editor": "/reviews/district-audits/giudecca-today-editor.json"
+  },
+  "previousIndependent": "/reviews/district-audits/giudecca-today.json",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review · Giudecca 1997 and Today (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The imagery corroborates three flat roofs drawn with ridges and the greenhouse rendered with a house façade. The recorded ordinary failures are provisional, and the placeholder heights and gaps in the Campo di Marte and Molino Stucky chronology remain open.",
+      "it": "Le immagini confermano tre tetti piani rappresentati con un colmo e una serra resa con una facciata domestica. Gli esiti negativi registrati per il campione ordinario sono provvisori. Restano da risolvere le altezze provvisorie e le lacune nella cronologia del Campo di Marte e del Molino Stucky."
+    },
+    "record": "/reviews/district-audits/giudecca-today-independent.json"
+  }
+}

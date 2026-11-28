@@ -1,0 +1,48 @@
+{
+  "area": "giudecca",
+  "edition": "1997",
+  "key": "giudecca/1997",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent atlas review · Giudecca 1997 and Today (GPT Sol)",
+  "date": "2026-11-28",
+  "note": {
+    "en": "The draw reproduces 25 recorded failures in 180 ordinary checks, above the 2% limit. The aerials corroborate the open cloister court, the quay wall, the flat sports hall roof and the absence of the later San Biagio range from both 1990s frames.",
+    "it": "L’estrazione riproduce 25 esiti negativi registrati su 180 verifiche del campione ordinario, oltre la soglia del 2%. Le riprese aeree confermano la corte scoperta del chiostro, il muro sulla riva, il tetto piano della palestra e l’assenza del corpo edilizio più recente di San Biagio in entrambi i fotogrammi degli anni Novanta."
+  },
+  "record": "/reviews/district-audits/giudecca-1997-independent.json",
+  "reviewedRevision": "c1b7b92fdc80c70cfd0c7d6a404c519e3f054a49",
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, on PR #251 in its own checkout. The reviewer reproduced both draws and scores, traced all 73 sampled heights, viewed 29 MASE and Esri crops and checked the CCA citation.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, sulla PR #251 in una copia di lavoro separata. Il revisore ha riprodotto entrambe le estrazioni e i punteggi, ricondotto alle fonti tutte le 73 altezze del campione, esaminato 29 ritagli MASE ed Esri e controllato la citazione del CCA."
+  },
+  "pullRequest": 251,
+  "rounds": [
+    {
+      "round": 1,
+      "head": "a7fe3ab261c0d6b867c6cead2d1392065632d62b",
+      "status": "corrections-required"
+    }
+  ],
+  "camerasInspected": "District overview and boundary cameras and the Redentore and Sacca Fisola route stops (src/review-cameras.js); camera definitions checked against the artist records.",
+  "openItems": [
+    "Apply the bake corrections and draw a fresh sample.",
+    "Complete the mandatory findings and resolve the San Biagio chronology, Sacca Fisola construction dates and pre-conversion Junghans footprint."
+  ],
+  "stageRecords": {
+    "research": "/reviews/district-audits/giudecca-1997-research.json",
+    "artist": "/reviews/district-audits/giudecca-1997-artist.json",
+    "editor": "/reviews/district-audits/giudecca-1997-editor.json"
+  },
+  "previousIndependent": "/reviews/district-audits/giudecca-1997.json",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent atlas review · Giudecca 1997 and Today (GPT Sol)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The draw reproduces 25 recorded failures in 180 ordinary checks, above the 2% limit. The aerials corroborate the open cloister court, the quay wall, the flat sports hall roof and the absence of the later San Biagio range from both 1990s frames.",
+      "it": "L’estrazione riproduce 25 esiti negativi registrati su 180 verifiche del campione ordinario, oltre la soglia del 2%. Le riprese aeree confermano la corte scoperta del chiostro, il muro sulla riva, il tetto piano della palestra e l’assenza del corpo edilizio più recente di San Biagio in entrambi i fotogrammi degli anni Novanta."
+    },
+    "record": "/reviews/district-audits/giudecca-1997-independent.json"
+  }
+}
