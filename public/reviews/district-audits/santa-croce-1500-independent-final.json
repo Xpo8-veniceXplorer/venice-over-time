@@ -1,0 +1,549 @@
+{
+  "area": "santa-croce",
+  "edition": "1500",
+  "key": "santa-croce/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · santa-croce (Claude)",
+  "date": "2026-11-28",
+  "reviewedRevision": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "record": "/reviews/district-audits/santa-croce-1500-independent-final.json",
+  "note": {
+    "en": "The sample of 12 of 1,574 roof units and all 22 mandatory records passes, with none of 204 attribute checks failed. The fixed boundary view and close views show later buildings carried back with their Today heights: the San Simeon Piccolo rotunda (1718–1738), the Tolentini church (1591–1602) and Ca’ Pesaro (1628–1710). Sixteen walls must leave 1500 at the next bake, so the row stays corrections-required.",
+    "it": "Il campione di 12 unità di tetto su 1.574 e tutte le 22 voci obbligatorie risultano conformi: nessuna delle 204 verifiche è non superata. La vista fissa di confine e le viste ravvicinate mostrano edifici successivi riportati con l’altezza odierna: la rotonda di San Simeon Piccolo (1718–1738), la chiesa dei Tolentini (1591–1602) e Ca’ Pesaro (1628–1710). Sedici muri vanno tolti dal 1500 nel prossimo calcolo, perciò la riga resta da correggere."
+  },
+  "scope": "Final independent sample audit after the last re-bake (PR #265), under the owner’s rules of 28 November: 12 ordinary walls drawn from the shipped tiles and every mandatory record, six attributes each, plus the fixed review cameras.",
+  "sample": {
+    "run": "santa-croce-1500-final-0beff464",
+    "population": 1574,
+    "method": "scripts/city-audit-tiles.mjs and scripts/city-audit-inventory.py on the shipped z16 tiles, then auditPlan in scripts/evidence-audit.mjs; the first 12 IDs of its hash order are the ordinary sample. The mandatory IDs are mandatoryAuditIds.",
+    "ordinary": [
+      "roof-epfl1808-397-block-2d930bebc2c2b02d",
+      "roof-epfl1808-2305-block-461391ea5fa86ba5",
+      "roof-epfl1808-1562-block-abae016dc6e48025",
+      "roof-epfl1808-2856-block-8eccc745802d4305",
+      "roof-epfl1808-2773-block-024e8afd228fc8e0",
+      "roof-epfl1808-2679-block-e5c8c798f100395f",
+      "roof-epfl1808-389-block-efdf79ba3eb765a4",
+      "roof-epfl1808-1682-block-cca9fcc07fbbafcf",
+      "roof-epfl1808-1141-block-24a09047457a0416",
+      "roof-epfl1808-1696-block-9e641de7d9b814c2",
+      "roof-epfl1808-1444-block-cf4ab549d1d510f0",
+      "roof-epfl1808-952-block-b585b9bf918d22e2"
+    ],
+    "mandatory": [
+      "lagoon-railway-bridge",
+      "pedestrian-terminal-before-road",
+      "period-city-rio-de-gesu-e-maria-fill",
+      "period-city-rio-de-l-isola-san-giacomo-fill",
+      "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+      "period-city-rio-dei-pensieri-fill",
+      "period-city-rio-novo-cut",
+      "ponte-della-costituzione",
+      "ponte-della-costituzione-2007",
+      "ponte-della-costituzione-2008",
+      "rio-de-gesu-e-maria-fill-before",
+      "rio-de-l-isola-san-giacomo-fill-before",
+      "rio-de-sant-andrea-piazzale-roma-fill-before",
+      "rio-dei-pensieri-fill-before",
+      "rio-novo-cut-before",
+      "san-stae",
+      "san-stae-1127",
+      "san-stae-1709",
+      "santa-chiara",
+      "santa-lucia-1861",
+      "santa-lucia-1934",
+      "western-lagoon-before-port"
+    ]
+  },
+  "score": {
+    "expected": 204,
+    "checked": 204,
+    "failed": 0,
+    "failureRate": 0,
+    "threshold": 0.02
+  },
+  "method": {
+    "en": "Each wall’s grades were read from the reader card in English and Italian and traced to its pipeline record and sources. Outlines were compared with the block or parcel export and the 1808 parcel, heights with the storey rule, and dates with the registered period plan. Every cited source URL was requested; hosts that refuse automated requests are listed under observations.",
+    "it": "I gradi di ogni muro sono stati letti nella scheda in inglese e in italiano e ricondotti alla voce della pipeline e alle sue fonti. Le sagome sono state confrontate con l’esportazione degli isolati o delle particelle e con la particella del 1808, le altezze con la regola dei piani e le date con la pianta d’epoca georeferenziata. Ogni fonte citata è stata richiesta in rete; i siti che rifiutano le richieste automatiche sono elencati tra le osservazioni."
+  },
+  "checks": {
+    "ordinary": [
+      {
+        "id": "roof-epfl1808-397-block-2d930bebc2c2b02d",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9868,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-2305-block-461391ea5fa86ba5",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.5034,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-1562-block-abae016dc6e48025",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.6501,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-2856-block-8eccc745802d4305",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9902,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-2773-block-024e8afd228fc8e0",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9896,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-2679-block-e5c8c798f100395f",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9892,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-389-block-efdf79ba3eb765a4",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9887,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-1682-block-cca9fcc07fbbafcf",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9865,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-1141-block-24a09047457a0416",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9713,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-1696-block-9e641de7d9b814c2",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9916,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-1444-block-cf4ab549d1d510f0",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9878,
+        "parts": 1,
+        "heightM": 6.2,
+        "storeys": 2,
+        "result": "supported"
+      },
+      {
+        "id": "roof-epfl1808-952-block-b585b9bf918d22e2",
+        "grades": "CCCCCC",
+        "iouWithExport": 0.9926,
+        "parts": 1,
+        "heightM": 9.3,
+        "storeys": 3,
+        "result": "supported"
+      }
+    ],
+    "datePlan": "No registered plan exists for the 1500 woodcut at unit scale (western regional P90 665 m). Each unit was checked against its 1808 parcel and block export; the date stays an inference at C, as its record states.",
+    "mandatory": [
+      {
+        "id": "lagoon-railway-bridge",
+        "kind": "dated change",
+        "host": "western-lagoon-before-port",
+        "years": "1846",
+        "status": "contemporary-record",
+        "sourceIds": [
+          "basso-opening-1846",
+          "combatti-railway-1846",
+          "1846",
+          "railway-1846",
+          "c1863"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "pedestrian-terminal-before-road",
+        "kind": "present",
+        "grades": "CCCNCC",
+        "result": "supported"
+      },
+      {
+        "id": "period-city-rio-de-gesu-e-maria-fill",
+        "kind": "dated change",
+        "host": "rio-de-gesu-e-maria-fill-before",
+        "years": "1856",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-de-gesu-e-maria-fill"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "period-city-rio-de-l-isola-san-giacomo-fill",
+        "kind": "dated change",
+        "host": "rio-de-l-isola-san-giacomo-fill-before",
+        "years": "1968",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-de-l-isola-san-giacomo-fill"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "period-city-rio-de-sant-andrea-piazzale-roma-fill",
+        "kind": "dated change",
+        "host": "rio-de-sant-andrea-piazzale-roma-fill-before",
+        "years": "1933–1949",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-de-sant-andrea-piazzale-roma-fill"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "period-city-rio-dei-pensieri-fill",
+        "kind": "dated change",
+        "host": "rio-dei-pensieri-fill-before",
+        "years": "1845–1846",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-dei-pensieri-fill"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "period-city-rio-novo-cut",
+        "kind": "dated change",
+        "host": "rio-novo-cut-before",
+        "years": "1932–1933",
+        "status": "lead",
+        "sourceIds": [
+          "period-city-event-rio-novo-cut"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "ponte-della-costituzione",
+        "kind": "absent",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "ponte-della-costituzione-2007",
+        "kind": "dated change",
+        "host": "ponte-della-costituzione",
+        "years": "2007",
+        "status": "corroborated",
+        "sourceIds": [
+          "ponte-della-costituzione-2007",
+          "costituzione-archiportale-2007"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "ponte-della-costituzione-2008",
+        "kind": "dated change",
+        "host": "ponte-della-costituzione",
+        "years": "2008",
+        "status": "corroborated",
+        "sourceIds": [
+          "ponte-della-costituzione-2008",
+          "costituzione-conoscerevenezia"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "rio-de-gesu-e-maria-fill-before",
+        "kind": "present",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "rio-de-l-isola-san-giacomo-fill-before",
+        "kind": "present",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "rio-de-sant-andrea-piazzale-roma-fill-before",
+        "kind": "present",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "rio-dei-pensieri-fill-before",
+        "kind": "present",
+        "grades": "CCNNCC",
+        "result": "supported"
+      },
+      {
+        "id": "rio-novo-cut-before",
+        "kind": "present",
+        "grades": "CCNNCB",
+        "result": "supported"
+      },
+      {
+        "id": "san-stae",
+        "kind": "inferred",
+        "grades": "CCCCCB",
+        "result": "supported"
+      },
+      {
+        "id": "san-stae-1127",
+        "kind": "dated change",
+        "host": "san-stae",
+        "years": "1127",
+        "status": "corroborated",
+        "sourceIds": [
+          "san-stae-1127",
+          "san-stae-veneziamuseo"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "san-stae-1709",
+        "kind": "dated change",
+        "host": "san-stae",
+        "years": "1709",
+        "status": "corroborated",
+        "sourceIds": [
+          "san-stae-1709",
+          "san-stae-veneziamuseo"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "santa-chiara",
+        "kind": "present",
+        "grades": "CCCNCC",
+        "result": "supported"
+      },
+      {
+        "id": "santa-lucia-1861",
+        "kind": "dated change",
+        "host": "western-lagoon-before-port",
+        "years": "1860–1863",
+        "status": "corroborated",
+        "sourceIds": [
+          "santa-lucia-1861",
+          "santa-lucia-tassini",
+          "santa-lucia-santuario",
+          "santa-lucia-tassini-1863"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "santa-lucia-1934",
+        "kind": "dated change",
+        "host": "western-lagoon-before-port",
+        "years": "1934–1935",
+        "status": "contemporary-record",
+        "sourceIds": [
+          "santa-lucia-1934",
+          "santa-lucia-vallot-jury-1935"
+        ],
+        "result": "supported",
+        "record": "A dated change has no position, footprint, height, roof or appearance; those five are not applicable. The date rests on the cited sources at the stated status."
+      },
+      {
+        "id": "western-lagoon-before-port",
+        "kind": "present",
+        "grades": "CCCNCC",
+        "result": "supported"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "santa-croce-later-landmarks-carried-back",
+      "kind": "visible",
+      "buildingIds": [
+        "osm-8154422150-df3a776b84ba4d50",
+        "osm-1388427630-ad93f98f5abd95ec",
+        "osm-560545670-ae58b7dfd61f483f",
+        "osm-8175457232-e2c174e57015bd83",
+        "osm-8175457290-c6652130901318a1",
+        "osm-8175457290-20447d9b26618362",
+        "osm-8175457290-db02e72a7049fa85",
+        "osm-8175457290-6868483d7476dda9",
+        "osm-23758130-cb12e695e93ebe8f",
+        "osm-20901590-c2cdea6135af82df",
+        "osm-20901590-27ad43ecc13200f5",
+        "osm-20901590-3bc86551b1cd21f5",
+        "osm-23758130-4e817393f5011036",
+        "osm-23758130-748d375a1ba7d36c",
+        "osm-23758130-6578b66d05e976c4",
+        "osm-19269990-9a1db32037494d5c"
+      ],
+      "record": "Seen from santa-croce-1500-boundary (the rotunda opposite the station) and close views at San Simeon Piccolo, the Tolentini and Ca’ Pesaro (beside the crenellated San Stae tower). The bake carries these modern outlines back as persisted church components or tall buildings (evidence keys c0, c1, c3), with date C “assuming it persisted”; their documented construction contradicts that in 1500."
+    }
+  ],
+  "observations": [
+    {
+      "id": "fill-event-year-source",
+      "ids": [
+        "period-city-rio-dei-pensieri-fill",
+        "period-city-rio-de-l-isola-san-giacomo-fill",
+        "period-city-rio-de-sant-andrea-piazzale-roma-fill"
+      ],
+      "note": {
+        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link. Grade C holds; the c. 1200 and c. 1346 canal cards already cite those lists.",
+        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega. Il grado C resta valido; le schede dei rii del 1200 e del 1346 citano già quegli elenchi."
+      }
+    },
+    {
+      "id": "papadopoli-paths",
+      "note": {
+        "en": "The city-paving style draws the modern Papadopoli garden paths as pale paving in 1500 and c. 1729, inside the Santa Croce convent ground that stood there until 1810. The contrast is low and the layer is citywide, so it is recorded here rather than counted.",
+        "it": "Lo stile city-paving disegna i vialetti moderni del giardino Papadopoli come pavimentazione chiara nel 1500 e nel 1729 circa, all’interno dell’area del convento di Santa Croce, che vi sorse fino al 1810. Il contrasto è basso e lo strato riguarda tutta la città, perciò è annotato qui e non conteggiato."
+      }
+    },
+    {
+      "id": "source-hosts",
+      "note": {
+        "en": "All 87 cited source URLs were requested. The Library of Congress, Gallica, IUAV and Album di Venezia return 403 and ARPAV times out for automated requests; Veneziamuseo, Chorus and the archived Rio Novo thesis were read directly. The GitHub links to atlas data and docs resolve in this repository but return 404 to readers outside it, because the repository is private.",
+        "it": "Sono state richieste tutte le 87 fonti citate. Library of Congress, Gallica, IUAV e Album di Venezia rispondono 403 e ARPAV non risponde alle richieste automatiche; Veneziamuseo, Chorus e la tesi archiviata sul Rio Novo sono stati letti direttamente. I collegamenti GitHub a dati e documenti dell’atlante esistono in questo repository ma restituiscono 404 ai lettori esterni, perché il repository è privato."
+      }
+    },
+    {
+      "id": "santa-chiara-1808-parcel",
+      "note": {
+        "en": "Same cause as the 1846 finding: the modern Santa Chiara outline stands in place of 1808 parcel 2706, whose 1500 roof unit is cut around it.",
+        "it": "Stessa causa del rilievo del 1846: la sagoma moderna di Santa Chiara sostituisce la particella 2706 del 1808, la cui unità di tetto del 1500 è ritagliata attorno a essa."
+      }
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "id": "santa-croce-later-landmarks-carried-back",
+      "buildingIds": [
+        "osm-8154422150-df3a776b84ba4d50",
+        "osm-1388427630-ad93f98f5abd95ec",
+        "osm-560545670-ae58b7dfd61f483f",
+        "osm-8175457232-e2c174e57015bd83",
+        "osm-8175457290-c6652130901318a1",
+        "osm-8175457290-20447d9b26618362",
+        "osm-8175457290-db02e72a7049fa85",
+        "osm-8175457290-6868483d7476dda9",
+        "osm-23758130-cb12e695e93ebe8f",
+        "osm-20901590-c2cdea6135af82df",
+        "osm-20901590-27ad43ecc13200f5",
+        "osm-20901590-3bc86551b1cd21f5",
+        "osm-23758130-4e817393f5011036",
+        "osm-23758130-748d375a1ba7d36c",
+        "osm-23758130-6578b66d05e976c4",
+        "osm-19269990-9a1db32037494d5c"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attribute": "all six (presence before construction)",
+      "fix": "Add three construction events to data/period-city/events.json so the bake stops carrying these walls back before their dates and the 1808-derived roof units take the ground: San Simeon Piccolo rebuilt 1718–1738 (the walls of OSM ways 816952444 and 816952443), San Nicola da Tolentino built 1591–1602 (way 138841815 and parts 817545723 and 817545727), and Ca’ Pesaro built 1628–1710 (relation 2382783). Then re-bake. The bake already holds stock inside a dated construction site until its date (scripts/period_city/bake.py, CarryBack.kind). Decide c. 1729 for San Simeon Piccolo from the event: it was under construction then.",
+      "evidence": {
+        "en": "San Simeon Piccolo’s medieval church was probably a three-aisled basilica parallel to the Grand Canal; the rotunda was begun in 1718 and consecrated on 27 April 1738. Scamozzi built the Tolentini church from November 1591 to its consecration on 12 November 1602, on the site of a small confraternity oratory. The Pesaro bought the Contarini, Morosini and Trevisan houses in 1558–1628; Longhena’s palace was built from 1628 or 1652 and completed by Gaspari in 1710. These are secondary accounts that lead to the primary records.",
+        "it": "La chiesa medievale di San Simeon Piccolo era probabilmente una basilica a tre navate parallela al Canal Grande; la rotonda fu iniziata nel 1718 e consacrata il 27 aprile 1738. Scamozzi costruì la chiesa dei Tolentini dal novembre 1591 alla consacrazione del 12 novembre 1602, dove sorgeva un piccolo oratorio di confraternita. I Pesaro acquistarono le case Contarini, Morosini e Trevisan tra il 1558 e il 1628; il palazzo di Longhena fu costruito dal 1628 o dal 1652 e completato da Gaspari nel 1710. Sono resoconti secondari che rimandano alle fonti primarie."
+      },
+      "sources": [
+        {
+          "title": "Chiesa di San Simeon Piccolo (Wikipedia, it)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Simeon_Piccolo"
+        },
+        {
+          "title": "Chiesa di San Nicola da Tolentino (Wikipedia, it)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicola_da_Tolentino_(Venezia)"
+        },
+        {
+          "title": "Ca’ Pesaro (Wikipedia, it)",
+          "url": "https://it.wikipedia.org/wiki/Ca%27_Pesaro"
+        }
+      ],
+      "alsoCheck": {
+        "buildingIds": [
+          "osm-19269730-0f1fa96540a557b8",
+          "osm-18047380-7470dca60f65a448",
+          "osm-20901590-b82949c4d8889252",
+          "osm-20223010-58c8daf1ed8859a6"
+        ],
+        "note": "The same rule (evidence key c3: a modern outline of at least 20 m inside one 1808 parcel keeps its Today height) carries these four Santa Croce walls back to 1500 at 21–22 m. Their construction dates were not researched in this review."
+      }
+    },
+    {
+      "id": "santa-chiara-1808-parcel",
+      "buildingIds": [
+        "osm-18047380-c5d68a8680935ea5",
+        "epfl1808-2706",
+        "roof-epfl1808-2706-block-1193cb420592379f"
+      ],
+      "editions": [
+        "1500",
+        "c1729",
+        "1846",
+        "c1863"
+      ],
+      "attribute": "footprint, roof",
+      "fix": "In scripts/period_city/bake.py the stock class outside-1808-coverage tests the wall against the production areas named after the six sestieri. The Santa Chiara police headquarters outline (OSM relation 2284203) lies in the Stazione Marittima polygon, so it is kept with the storey rule in 1500–c. 1863 although 1808 parcels cover 79% of its 4,456 m² outline and 71% of parcel 2706 lies beneath it. Test 1808 coverage against the register itself, so that parcel 2706 stands whole in 1846–c. 1863 and its roof unit stands whole in 1500 and c. 1729, then re-bake.",
+      "evidence": {
+        "en": "In 1846 the 4,954 m² parcel draws as ten fragments totalling 1,323 m² (overlap with its export 27%); 3,520 m² of it lies under the kept 12.4 m modern outline. From the close camera the two read as one courtyard building, so the error is not visible from the fixed views.",
+        "it": "Nel 1846 la particella di 4.954 m² è disegnata in dieci frammenti per complessivi 1.323 m² (sovrapposizione con l’esportazione del 27%); 3.520 m² ricadono sotto la sagoma moderna di 12,4 m mantenuta dal calcolo. Dalla vista ravvicinata i due volumi si leggono come un unico edificio a corte, perciò l’errore non è visibile dalle viste fisse."
+      },
+      "see": "/reviews/district-audits/santa-croce-1846-independent-final.json"
+    }
+  ],
+  "cameras": {
+    "fixed": [
+      "santa-croce-1500-overview",
+      "santa-croce-1500-boundary",
+      "san-stae-1500-first",
+      "san-stae-1500-second",
+      "san-stae-1500-third",
+      "santa-lucia-1500-route",
+      "ponte-della-costituzione-1500-first"
+    ],
+    "tool": "scripts/review-cameras.mjs (generateReviewGallery) on the release build, Chrome 1280 × 800; images not committed"
+  }
+}
