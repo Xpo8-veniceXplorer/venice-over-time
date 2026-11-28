@@ -1,6 +1,6 @@
 # Dated events for the citywide rebuild
 
-[`data/period-city/events.json`](../data/period-city/events.json) lists 146 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
+[`data/period-city/events.json`](../data/period-city/events.json) lists 148 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
 
 ## Method
 
@@ -24,7 +24,7 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 - **A:** a primary record read online fixes the dates. The test enforces this. There are 9: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria and the collapse of the Santa Ternita bell tower.
 - **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 40.
-- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 97.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 99.
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
@@ -42,23 +42,23 @@ Area rows count an event once in each area it names, so they sum to more than th
 
 | Area | 1500→1808 | 1808→1913 | 1913→1997 | After 1997 | Across | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 8 | 18 | 3 | 2 | 2 | 33 |
+| Cannaregio | 8 | 19 | 3 | 2 | 2 | 34 |
 | Castello | 4 | 12 | 3 | 0 | 6 | 25 |
-| Dorsoduro | 5 | 14 | 2 | 0 | 3 | 24 |
+| Dorsoduro | 5 | 15 | 2 | 0 | 3 | 25 |
 | Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
 | San Marco | 12 | 12 | 3 | 0 | 2 | 29 |
-| San Polo | 4 | 8 | 0 | 0 | 2 | 14 |
+| San Polo | 4 | 9 | 0 | 0 | 1 | 14 |
 | Santa Croce | 0 | 5 | 8 | 1 | 1 | 15 |
-| All events | 32 | 73 | 20 | 4 | 17 | 146 |
+| All events | 32 | 76 | 20 | 4 | 16 | 148 |
 
-The 17 events that cross a boundary are:
+The 16 events that cross a boundary are:
 
-- eight that straddle 1808, mostly canal fills, the Napoleonic gardens and San Mattio di Rialto
+- seven that straddle 1808, mostly canal fills and the Napoleonic gardens
 - the San Giorgio harbour wall and the Santa Marta beach, which also straddle 1808 and are each bracketed between two depictions
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
 - the Fenice reconstruction, which runs from 1996 to 2003
 
-By kind, there are 44 canal fills, 39 constructions, 29 demolitions, 13 reclamations, 9 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+By kind, there are 44 canal fills, 40 constructions, 30 demolitions, 13 reclamations, 9 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
 Five events end after 17 September 1997: the Fenice reconstruction (1996–2003), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot and the Ponte della Costituzione. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
 
@@ -73,19 +73,19 @@ The Sacca della Misericordia is not an event. Galeazzo (2019, p. 54) shows that 
 
 ## Churches demolished after 1808
 
-The bake carries every 1808 parcel into 1846–1913 unless an event removes it. To find the demolished churches it was still drawing, every register entry with the quality “CHIESA” (about 120) was matched against the list of demolished churches in [Chiese di Venezia](https://it.wikipedia.org/wiki/Chiese_di_Venezia). Seventeen demolitions of a church or bell tower were added, each pointing at its EPFL 1808 building features:
+The bake carries every 1808 parcel into 1846–1913 unless an event removes it. To find the demolished churches it was still drawing, every register entry with the quality “CHIESA” (about 120) was matched against the list of demolished churches in [Chiese di Venezia](https://it.wikipedia.org/wiki/Chiese_di_Venezia). Former churches are matched too: they are registered under other qualities, with “altre volte” or “soppressa” in the description, such as the Anconetta (“Locale altre volte ad uso di Chiesa”, quality LOCALE). Eighteen demolitions of a church, oratory or bell tower were added, each pointing at its EPFL 1808 building features:
 
 - **Corpus Domini, Santa Maria dei Servi and Santa Marina (B).** The Austrian cadastre sheets Cannaregio XI, Cannaregio VIII and Castello II were read through the archive’s IIIF service.
   - **Corpus Domini.** Cannaregio XI shows the convent ground as one unbuilt parcel and the church front as the “Campo del Corpus Domini”.
-  - **Servi.** Cannaregio VIII shows the church, the main cloister and the east wing as open parcels. The convent’s north range still stands on the fondamenta, so the event leaves that range and the north-east cloister in place.
+  - **Servi.** Cannaregio VIII shows the church nave, the west and east wings and most of both cloisters as open parcels. Buildings still stand on both fondamente: the north range, the north-east cloister’s frontage, a block north of the church’s north-west corner, and the south chapels. The sheet was fitted to the 1808 vector at three points with residuals under 1 m. The event records the cleared and the surviving parts as separate polygons cut from the 1808 outlines. Only the east wing is cleared whole, so a bake has to cut the other parcels.
   - **Santa Marina.** Castello II shows houses, not a church.
 - **Sant’Agostin (B)**, demolished in 1872–73. Tassini’s 1872 edition reports the work in progress.
 - **The Santa Ternita bell tower (A).** The *Gazzetta di Venezia* of 15 December 1880 reports its collapse, and gives it as 22 m tall.
-- **Twelve more (C):** San Vio, San Mattio, Santa Maria in Broglio, the Umiltà, San Boldo, San Severo, the Incurabili church, Sant’Angelo, the Santa Ternita church, the Santa Maria Nova bell tower and church, and San Stin. Each rests on Tassini’s *Curiosità veneziane* (1872) and Wikipedia, which may not be independent, or on one of them alone.
+- **Thirteen more (C):** San Vio, San Mattio, Santa Maria in Broglio, the Umiltà, San Boldo, San Severo, the Incurabili church, Sant’Angelo, the Santa Ternita church, the Santa Maria Nova bell tower and church, San Stin and the Anconetta oratory (1855). Each rests on Tassini’s *Curiosità veneziane* (1872) and Wikipedia, which may not be independent, or on one of them alone.
 
 Moschini’s 1815 guide calls several churches “atterrata” years before other accounts date their demolition, among them Santa Marina and San Nicolò della Lattuga. It is cited as a contemporary witness, never alone.
 
-Where houses or a public building replaced a church (Santa Marina, San Severo’s prisons, the 1864 chapel at San Vio, the Albergo Luna at the Ascensione), the bake’s church rule carries a modern outline lying mostly on the church parcel back to 1846, as part of the church. These events let the bake date it instead.
+Where houses or a public building replaced a church, the bake’s church rule carries a modern outline lying mostly on the church parcel back to 1846, as part of the church. Two replacements are now dated: the Santa Marina houses are the demolition’s after state, from 1846, and the San Vio chapel (1864–72) has its own construction event, from c. 1886. San Severo’s prisons and the Albergo Luna at the Ascensione have no replacement footprint or date in the list yet, so their modern outlines remain undated.
 
 ### Footprints for three constructions
 
@@ -126,10 +126,12 @@ These visible changes were found but not entered, because no dated source was re
 - the building-up of the Fondamente Nove lots, where the sales date only the land and Palazzo Donà (begun 1610) is the one dated building
 - San Provolo, made into houses in 1818, and San Giovanni Laterano, whose oratory went within a few years of the 1806 suppression: converted rather than cleanly demolished, with no dated outline of what was kept
 - the Celestia church, demolished after 1810 on no dated source
+- the churches of San Daniele (demolished 1839) and the Santo Sepolcro, which the register folds into their convents’ large outlines (relation/59 and relation/96), so no church outline can be removed on its own
+- the replacement footprints and dates for San Severo’s prisons (after 1829) and the Albergo Luna on the Ascensione site
 - buildings that went up on the cleared Corpus Domini ground and have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and Direzione Compartimentale (1913)
 - the Patronato for women released from prison, begun on the Servi site on 30 June 1862, which OpenStreetMap maps only as part of larger blocks
 
-The *Gazzetta di Venezia* run on archive.org (1870–74 and 1880–99, with gaps) produced four of the eight grade-A dates, and it is the quickest route to more.
+The *Gazzetta di Venezia* run on archive.org (1870–74 and 1880–99, with gaps) produced five of the nine grade-A dates, and it is the quickest route to more.
 
 ## Open items that need a person
 
