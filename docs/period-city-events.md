@@ -1,6 +1,6 @@
 # Dated events for the citywide rebuild
 
-[`data/period-city/events.json`](../data/period-city/events.json) lists 129 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
+[`data/period-city/events.json`](../data/period-city/events.json) lists 146 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../test/period-city-events.test.js) checks the schema.
 
 ## Method
 
@@ -9,7 +9,7 @@
 **Then the gaps.** The online research used three kinds of source:
 
 - Studies that cite archive records: Svalduz and Carraro in *Insula Quaderni* 17, Galeazzo in *Ateneo Veneto* (2019), Randolfi in *Insula Quaderni* 4, and Menichelli.
-- Primary records that could be read online: the *Gazzetta di Venezia* for 1870–1899 on archive.org, the 1808 register transcribed by EPFL, and dated plans and photographs already registered in the atlas.
+- Primary records that could be read online: the *Gazzetta di Venezia* for 1870–1899 on archive.org, the 1808 register transcribed by EPFL, the Austrian cadastre sheets of 1838–1846 through the archive’s IIIF service, and dated plans and photographs already registered in the atlas.
 - Secondary histories and lists, cited as such.
 
 **The 1808 check.** The Napoleonic cadastre is a dated survey that falls between the c. 1729 and 1846 editions. Its sheets record surveys of 1808–09, so ranges bracketed by it use 1808 as the earliest year and 1809 as the latest. Every canal fill was tested against it. Each present street on a filled course was taken from OpenStreetMap (Overpass, 27 November 2026). Points were sampled about every 4 m along it, and the EPFL 1808 class under each point was recorded: water, street, building or courtyard. The shares are quoted in each record. Above about 40% water, the canal was still open in 1808. Below 5% water, with mostly street or building, it was already filled. Water at the very ends of a street, where it meets a surviving canal, is discounted; this applies to Via Eugenia (7%) and Santi Apostoli (6%). Anything else between is inconclusive. Those records have no primary record and say why.
@@ -22,9 +22,9 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 **Date grades.** These follow the plan's [accuracy standard](citywide-3d-delivery-plan.md#accuracy-standard):
 
-- **A:** a primary record read online fixes the dates. The test enforces this. There are 8: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky and the 1901–08 Pescheria.
-- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 35.
-- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 86.
+- **A:** a primary record read online fixes the dates. The test enforces this. There are 9: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria and the collapse of the Santa Ternita bell tower.
+- **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. There are 40.
+- **C:** a single secondary account, compiled lists from one author, or brackets between plans of unknown survey date. There are 97.
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
@@ -42,23 +42,23 @@ Area rows count an event once in each area it names, so they sum to more than th
 
 | Area | 1500→1808 | 1808→1913 | 1913→1997 | After 1997 | Across | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cannaregio | 8 | 14 | 3 | 2 | 2 | 29 |
-| Castello | 4 | 8 | 3 | 0 | 6 | 21 |
-| Dorsoduro | 5 | 11 | 2 | 0 | 3 | 21 |
+| Cannaregio | 8 | 18 | 3 | 2 | 2 | 33 |
+| Castello | 4 | 12 | 3 | 0 | 6 | 25 |
+| Dorsoduro | 5 | 14 | 2 | 0 | 3 | 24 |
 | Giudecca | 2 | 7 | 4 | 2 | 1 | 16 |
-| San Marco | 12 | 10 | 3 | 0 | 2 | 27 |
-| San Polo | 4 | 5 | 0 | 0 | 1 | 10 |
+| San Marco | 12 | 12 | 3 | 0 | 2 | 29 |
+| San Polo | 4 | 8 | 0 | 0 | 2 | 14 |
 | Santa Croce | 0 | 5 | 8 | 1 | 1 | 15 |
-| All events | 32 | 57 | 20 | 4 | 16 | 129 |
+| All events | 32 | 73 | 20 | 4 | 17 | 146 |
 
-The 16 events that cross a boundary are:
+The 17 events that cross a boundary are:
 
-- seven that straddle 1808, mostly canal fills and the Napoleonic gardens
+- eight that straddle 1808, mostly canal fills, the Napoleonic gardens and San Mattio di Rialto
 - the San Giorgio harbour wall and the Santa Marta beach, which also straddle 1808 and are each bracketed between two depictions
 - the Rio Morto, the Rio dei Sechi, the Marittima western mole, the Junghans factory, the Piemonte dock and the later Sant’Elena fill, each of which crosses 1913
 - the Fenice reconstruction, which runs from 1996 to 2003
 
-By kind, there are 44 canal fills, 39 constructions, 13 reclamations, 12 demolitions, 9 bridges, 6 quays, 4 canal cuts and 2 street cuts.
+By kind, there are 44 canal fills, 39 constructions, 29 demolitions, 13 reclamations, 9 bridges, 6 quays, 4 canal cuts and 2 street cuts.
 
 Five events end after 17 September 1997: the Fenice reconstruction (1996–2003), the reopening of the Rio de la Crea, the Junghans conversion, the second ex-Fregnan lot and the Ponte della Costituzione. They are kept because 1997 comes from modern surveys, and these changes must be removed from them.
 
@@ -71,6 +71,28 @@ Five events end after 17 September 1997: the Fenice reconstruction (1996–2003)
 
 The Sacca della Misericordia is not an event. Galeazzo (2019, p. 54) shows that Contin's 1607 proposal to fill it was never carried out, so it stays water in every edition.
 
+## Churches demolished after 1808
+
+The bake carries every 1808 parcel into 1846–1913 unless an event removes it. To find the demolished churches it was still drawing, every register entry with the quality “CHIESA” (about 120) was matched against the list of demolished churches in [Chiese di Venezia](https://it.wikipedia.org/wiki/Chiese_di_Venezia). Seventeen demolitions of a church or bell tower were added, each pointing at its EPFL 1808 building features:
+
+- **Corpus Domini, Santa Maria dei Servi and Santa Marina (B).** The Austrian cadastre sheets Cannaregio XI, Cannaregio VIII and Castello II were read through the archive’s IIIF service.
+  - **Corpus Domini.** Cannaregio XI shows the convent ground as one unbuilt parcel and the church front as the “Campo del Corpus Domini”.
+  - **Servi.** Cannaregio VIII shows the church, the main cloister and the east wing as open parcels. The convent’s north range still stands on the fondamenta, so the event leaves that range and the north-east cloister in place.
+  - **Santa Marina.** Castello II shows houses, not a church.
+- **Sant’Agostin (B)**, demolished in 1872–73. Tassini’s 1872 edition reports the work in progress.
+- **The Santa Ternita bell tower (A).** The *Gazzetta di Venezia* of 15 December 1880 reports its collapse, and gives it as 22 m tall.
+- **Twelve more (C):** San Vio, San Mattio, Santa Maria in Broglio, the Umiltà, San Boldo, San Severo, the Incurabili church, Sant’Angelo, the Santa Ternita church, the Santa Maria Nova bell tower and church, and San Stin. Each rests on Tassini’s *Curiosità veneziane* (1872) and Wikipedia, which may not be independent, or on one of them alone.
+
+Moschini’s 1815 guide calls several churches “atterrata” years before other accounts date their demolition, among them Santa Marina and San Nicolò della Lattuga. It is cited as a contemporary witness, never alone.
+
+Where houses or a public building replaced a church (Santa Marina, San Severo’s prisons, the 1864 chapel at San Vio, the Albergo Luna at the Ascensione), the bake’s church rule carries a modern outline lying mostly on the church parcel back to 1846, as part of the church. These events let the bake date it instead.
+
+### Footprints for three constructions
+
+- **Cotonificio Veneziano.** The 1883 block survives as the IUAV Cotonificio (OSM way 138843454), with grade C for the footprint. The c. 1886 and 1913 plans draw one block of the same proportions. Its 55 m offset on the registered plans matches San Nicolò dei Mendicoli and the Terese beside it. The Wagner & Debes plan that defines c. 1886 labels the mill, so the event now covers 1882–83 and c. 1886 shows it.
+- **First Santa Lucia station (1861).** No defensible building footprint was found. The guidebook plans merge the passenger building with the train shed and sit 35–40 m off at the Scalzi, and the building was replaced. Only the yard extent is traced.
+- **Palazzo dell’Esposizione (1895).** No defensible footprint was found. The palace reused Meduna’s Cavallerizza and the 1887 Palazzo dei Concerti and was enlarged until 1977, so today’s outline is not the 1895 one. Only the guidebook site mark is traced.
+
 ## Defaults that need checking
 
 These are the slots where the evidence does not settle the state. Each record carries the default and the source that would settle it.
@@ -80,7 +102,8 @@ These are the slots where the evidence does not settle the state. Each record ca
 - **Maddalena in 1500 and San Paternian in c. 1729.** Check the woodcut and Ughi.
 - **Rio dei Sechi:** a partial fill before 1898 at an unknown place.
 - **Ala Napoleonica in 1846 and c. 1863.** Correr dates completion only to the Austrian period.
-- **Cotonificio Veneziano and Junghans in c. 1886 and 1913:** first mill and first Giudecca plant undated.
+- **Junghans in c. 1886 and 1913:** the first Giudecca plant is undated.
+- **San Stin in 1846.** Closed in 1810 and demolished “a few years later”. The default is after; the Austrian San Polo sheet would settle it.
 - **Arsenale Piemonte dock in 1913.** The event defaults to before, but the bake shows the headland in 1913. One of them has to change once the 1903–17 works are dated.
 - **Marittima western mole doubling (1907–15)** in 1913, and **Sant’Elena’s fill after 1911** in 1913. Both default to before, which matches the bake. The Sant’Elena fill has no dated depiction between 1913 and the August 1996 aerial. Its footprint is the part of the 1997 trace outside the 1913 traces and the parade ground. The Baedeker neatline clips the 1913 trace on the east, so that edge may include older land.
 - **Rio de la Crea:** only the last ~57 m before the Cannaregio Canal was filled in 1834 and reopened. The 1998 decision and the 21 July 2012 OSM mapping bound the reopening; 1997 keeps the street.
@@ -96,12 +119,15 @@ These visible changes were found but not entered, because no dated source was re
 - San Simeon Piccolo and the Gesuati, both under construction around 1729
 - Ca’ Pesaro and Ca’ Rezzonico
 - the Scalzi church and the rebuilt Fondaco dei Tedeschi
-- the Napoleonic demolitions of Corpus Domini, Santa Maria dei Servi and Santa Marina
 - the fills of the Isola delle Vergini (1869–71), the Darsena delle Galeazze (1810), the Sacca de la Toleta (1777) and the Rio de le Erbe
 - the Magazzini generali (1885–96), the Marittima silo demolition (1978) and the ex-Saffa housing (1981–85)
 - the date of the Campo di Marte reclamation in Dorsoduro
 - the Strada Nova from Santa Sofia to Santa Fosca, which the 1871 notice does not cover
 - the building-up of the Fondamente Nove lots, where the sales date only the land and Palazzo Donà (begun 1610) is the one dated building
+- San Provolo, made into houses in 1818, and San Giovanni Laterano, whose oratory went within a few years of the 1806 suppression: converted rather than cleanly demolished, with no dated outline of what was kept
+- the Celestia church, demolished after 1810 on no dated source
+- buildings that went up on the cleared Corpus Domini ground and have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and Direzione Compartimentale (1913)
+- the Patronato for women released from prison, begun on the Servi site on 30 June 1862, which OpenStreetMap maps only as part of larger blocks
 
 The *Gazzetta di Venezia* run on archive.org (1870–74 and 1880–99, with gaps) produced four of the eight grade-A dates, and it is the quickest route to more.
 

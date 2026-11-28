@@ -154,8 +154,8 @@ The bake reads [`events.json`](../data/period-city/events.json) and [`event-ways
 
 ### Open items
 
-- Constructions without a usable footprint: the c. 1863 Santa Lucia station (only the yard extent is traced, which now clears the parcels), the Cotonificio Veneziano (a node) and the Palazzo dell’Esposizione (a guidebook site mark). No geometry is invented. Footprints for them are being added to the event list in a separate change and will be baked in the next wave.
-- The Napoleonic demolitions of Corpus Domini, Santa Maria dei Servi and Santa Marina are not yet in the event list, so their 1808 parcels still stand in 1846. The next bake applies them once the event list has them.
+- Constructions without a usable footprint: the c. 1863 Santa Lucia station (only the yard extent is traced, which now clears the parcels) and the Palazzo dell’Esposizione (a guidebook site mark). [The events doc](period-city-events.md#footprints-for-three-constructions) records why neither has a defensible footprint. The Cotonificio Veneziano now names its surviving outline (OSM way 138843454) and shows from c. 1886, for the next re-bake to use. No geometry is invented.
+- The event list now dates 17 church and bell-tower demolitions after 1808, including Corpus Domini, Santa Maria dei Servi and Santa Marina ([Churches demolished after 1808](period-city-events.md#churches-demolished-after-1808)). Until the next re-bake wires them, their 1808 parcels still stand in 1846–1913.
 - Seven canal fills of 1808–1846 have no named 1808 polygon or pinned course, and canals filled before 1808 have none at all, so 1500 and c. 1729 show their courses as open ground between the roof units, not as water.
 - The Sant’Elena church and monastery are not drawn in 1500–1913. The hole of the `sant-elena-1920s-reclamation` polygon in the event list still follows the old islet trace.
 - The 159 walls in 1500 and 178 in c. 1729 kept for their own treatment, mostly the Rialto pilot façades, keep their placeholder massing. So do the walls listed in `storeyRuleExceptions`.
