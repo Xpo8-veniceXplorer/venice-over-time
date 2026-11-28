@@ -161,3 +161,37 @@ test('c. 540 Torcello follows Calaon’s warehouse reading and switches on the e
     assert.match(row.gaps[0][locale], locale === 'it' ? /precedente lettura delle fondazioni a nord della basilica come case lignee/ : /earlier reading of the footings north of the basilica as timber houses can be selected/)
   }
 })
+
+test('northern and Lido terrain and open ground in c. 1200 and c. 1346 grade the roof not applicable', () => {
+  const inventory = earlyInventory()
+  for (const row of inventory.rows.filter(row => ['northern-lagoon', 'lido-mainland-edge'].includes(row.areaId) &&
+    ['c1200', 'c1346'].includes(row.eraId))) {
+    const terrain = new Set(row.landscapeFeatureIds)
+    assert.ok(terrain.size > 20, `${row.eraId}/${row.areaId}`)
+    for (const { properties } of earlyLandscape(row.eraId).features.filter(({ properties }) => terrain.has(properties.id))) {
+      assert.equal(properties.grades.roof, 'N', `${row.eraId}/${properties.id}`)
+    }
+    for (const id of row.featureIds) {
+      const { kind, grades } = earlySiteRecord(id, row.eraId).properties
+      if (kind === 'land' || kind === 'water') assert.equal(grades.roof, 'N', `${row.eraId}/${id}`)
+    }
+  }
+})
+
+test('the Murano and Malamocco village records keep the same grades in c. 1200 and c. 1346', () => {
+  for (const [id, grades] of [
+    ['medieval-murano-donato-ground', ['C', 'C', 'N', 'N', 'D', 'C']],
+    ['medieval-murano-donato-blocks', ['C', 'C', 'C', 'D', 'D', 'C']],
+    ['medieval-new-malamocco-ground', ['C', 'D', 'D', 'N', 'D', 'C']],
+    ['medieval-new-malamocco-blocks', ['C', 'D', 'D', 'D', 'D', 'C']],
+  ]) {
+    for (const eraId of ['c1200', 'c1346']) {
+      const { properties } = earlySiteRecord(id, eraId)
+      assert.deepEqual(['position', 'footprint', 'height', 'roof', 'appearance', 'date'].map(attribute => properties.grades[attribute]),
+        grades, `${eraId}/${id}`)
+      // Each edition's note names its own date.
+      assert.match(properties.note.en, eraId === 'c1200' ? /around 1200/ : /around 1346/, `${eraId}/${id}`)
+      assert.match(properties.note.it, eraId === 'c1200' ? /1200/ : /1346/, `${eraId}/${id}`)
+    }
+  }
+})

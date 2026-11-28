@@ -388,9 +388,37 @@
         "med-dorigo",
         "med-modern-map"
       ]
+    },
+    "medieval-new-malamocco-ground": {
+      "note": {
+        "en": "Mannoni records that the sea destroyed the old settlement in 1107 and that it was rebuilt further inland on the Lido. Position and date (C) refer to the village as a whole around 1200. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
+        "it": "Mannoni riferisce che il mare distrusse l’antico abitato nel 1107 e che esso fu ricostruito più all’interno, sul Lido. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Il contorno, la quota e la tinta del poligono sono schematici. Restano ignoti la riva medievale, il tracciato delle vie, i riporti e la pavimentazione. L’antica Metamauco rimane senza localizzazione certa."
+      },
+      "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"}
+    },
+    "medieval-new-malamocco-blocks": {
+      "note": {
+        "en": "The two low blocks mark the approximate locality of the replacement village. Position and date (C) refer to the village as a whole around 1200. The number, placement, outlines, heights and flat tops of the blocks are schematic. The medieval streets, wall materials and finishes, roof forms and coverings, trim, and the position and form of doors and windows remain unknown.",
+        "it": "I due volumi bassi indicano la zona in cui sorse il nuovo borgo. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Numero, posizione, sagoma, altezza e sommità piana dei volumi sono schematici. Restano ignoti il tracciato delle vie medievali, i materiali e le finiture delle pareti, la forma e il manto dei tetti, gli elementi decorativi, nonché la posizione e la forma di porte e finestre."
+      },
+      "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"}
     }
   },
   "c1346SiteEvidence": {
+    "medieval-murano-donato-ground": {
+      "note": {
+        "en": "The twelfth-century church and its mosaic pavement attest the community at Santi Maria e Donato. The outline marks the approximate area of the settled bank around 1346. The extent of settlement, precinct boundary, ground level and surface finish remain unknown.",
+        "it": "La chiesa e il mosaico pavimentale del XII secolo attestano la comunità dei Santi Maria e Donato. Il poligono indica la zona approssimativa della riva abitata intorno al 1346. Restano ignoti l’estensione dell’abitato, il limite del complesso, la quota e la finitura del suolo."
+      },
+      "grades": {"position": "C", "footprint": "C", "height": "N", "roof": "N", "appearance": "D", "date": "C"}
+    },
+    "medieval-murano-donato-blocks": {
+      "note": {
+        "en": "Dorigo reads Fra Paolino’s plan, whose information spans the twelfth century to 1346, as showing Murano’s banks lined with houses. Two low, neutral volumes suggest settlement near the church around 1346. The grades for location, footprint, height and date (C) describe the schematic group. Individual house sites, outlines, heights and dates remain unknown, as do roof profiles and coverings, wall fabric and finishes, trim, doors and windows (D).",
+        "it": "Dorigo legge nella pianta di fra Paolino, che riflette informazioni dal XII secolo al 1346, rive di Murano orlate di abitazioni. Due bassi volumi di tinta neutra suggeriscono l’abitato intorno al 1346 presso la chiesa. I gradi di posizione, sagoma, altezza e data (C) si riferiscono al gruppo schematico. Restano ignote ubicazione, pianta, altezza e datazione dei singoli edifici, come pure forma e manto dei tetti, materiali e finiture delle pareti, elementi decorativi, porte e finestre (D)."
+      },
+      "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "D", "appearance": "D", "date": "C"}
+    },
     "medieval-new-malamocco-ground": {
       "note": {
         "en": "Twelfth-century deposits, records of waters used by the community and the reported parish foundation in 1300 support a settlement on the lagoon side of the Lido around 1346. Position and date (C) refer to the village as a whole. The drawn boundary, level and colour are schematic. The medieval bank, street layout, fill and paving remain unknown. The older Metamauco remains unlocated.",
@@ -1069,7 +1097,7 @@
         "height": 0,
         "label": {"en": "Murano · San Donato channel", "it": "Murano · canale di San Donato"},
         "note": {"en": "The broad alignment places the medieval church beside its waterway. The ribbon width is illustrative.", "it": "L’andamento generale colloca la chiesa medievale accanto al suo canale. La larghezza della fascia è indicativa."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-donato", "med-dorigo", "med-barbari", "med-modern-map"],
         "site": "medieval-murano-glass"
       }
@@ -1089,7 +1117,7 @@
         "height": 0,
         "label": {"en": "San Nicolò al Lido monastery ground", "it": "Terreno del monastero di San Nicolò al Lido"},
         "note": {"en": "The Romanesque monastery occupied the lagoon-facing side of the Lido. This patch locates its core beside the inlet. The medieval plot and building plan remain approximate.", "it": "Il monastero romanico occupava il lato lagunare del Lido. La zona indica il nucleo presso la bocca. Terreno e pianta medievali rimangono indicativi."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-lido", "med-barbari", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
@@ -1129,7 +1157,7 @@
         "height": 0,
         "label": {"en": "Brenta toward the Sant’Ilario delta", "it": "Brenta verso il delta di Sant’Ilario"},
         "note": {"en": "The 1143 diversion sent the Brenta into the lagoon at the Sant’Ilario delta. The mouth shifted and was reopened repeatedly. The ribbon suggests the direction near Fusina around 1200. The exact reach and banks are uncertain.", "it": "La deviazione del 1143 immise il Brenta in laguna nel delta di Sant’Ilario. La foce si spostò e fu riaperta più volte. La fascia suggerisce la direzione presso Fusina intorno al 1200. Il tracciato e le sponde esatti sono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
@@ -1149,7 +1177,7 @@
         "height": 0,
         "label": {"en": "Brenta turned to the south", "it": "Brenta deviato verso sud"},
         "note": {"en": "The 1324 works redirected the Brenta south via the Volpadego and Resta d’aio. The ribbon infers the direction around 1346. The exact course and banks are uncertain.", "it": "I lavori del 1324 deviarono il Brenta a sud per il Volpadego e la Resta d’aio. La fascia suggerisce la direzione intorno al 1346. Il corso e le sponde esatti sono incerti."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-brenta", "med-dalpaos", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }
@@ -1169,7 +1197,7 @@
         "height": 0,
         "label": {"en": "Early Fusina embankment", "it": "Primo argine presso Fusina"},
         "note": {"en": "D’Alpaos places the argine di intestadura works in the 14th century. A start in 1330 remains unverified. The short reach is a schematic location for the works. Their extent and stage of completion around 1346 are inferred.", "it": "D’Alpaos colloca nel XIV secolo i lavori dell’argine di intestadura. L’avvio nel 1330 resta da verificare. Il breve tratto indica schematicamente la zona dei lavori. Estensione e grado di completamento intorno al 1346 sono ipotetici."},
-        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "C", "date": "C"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "N", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dalpaos", "med-brenta", "med-modern-map"],
         "site": "medieval-lido-mainland"
       }

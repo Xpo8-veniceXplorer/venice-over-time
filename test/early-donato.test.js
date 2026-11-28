@@ -118,7 +118,7 @@ test('c. 1200 distinguishes apse fabric from nearby housing and the schematic gr
     [4.5, 'D', 'D', '#8b8277'])
   for (const field of ['wall', 'trim', 'colour', 'roof', 'facade']) assert.equal(appearanceFor(era, stock)[field].grade, 'D', field)
   assert.equal(appearanceFor(era, stock).facade.value, 'none')
-  assert.equal(earlySiteRecord(stock, 'c1346').properties.grades.roof, 'C')
+  assert.equal(earlySiteRecord(stock, 'c1346').properties.grades.roof, 'D')
   assert.equal(earlySiteRecord('medieval-murano-furnace-workshops', era), undefined)
   assert.match(earlyFeatureCard(stock, era, undefined, 'en'), /No façade type assigned · D · Placeholder/)
   assert.match(earlyFeatureCard(stock, era, undefined, 'it'), /Nessun tipo di facciata assegnato · D · Segnaposto/)

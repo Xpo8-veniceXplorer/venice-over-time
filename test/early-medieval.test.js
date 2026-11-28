@@ -131,7 +131,8 @@ test('c. 1346 Malamocco grades location and date at village scale in the map and
       assert.deepEqual([...card.matchAll(/<dd>(.*?)<\/dd>/g)].map(match => match[1]),
         grades.map(grade => grade === 'N' ? ['Not applicable', 'Non applicabile'][i] : grade))
     }
-    assert.deepEqual(earlySiteRecord(id, 'c1200').properties, byId.get(id).properties)
+    // The c. 1200 record grades the same schematic forms but keeps its own sources: the parish record of 1300 postdates it.
+    assert.deepEqual(earlySiteRecord(id, 'c1200').properties.sourceIds, byId.get(id).properties.sourceIds)
   }
 })
 
