@@ -160,11 +160,17 @@ function dieciSaviEvidence() {
   const photos = ['dieci-savi-arendt-2024', 'dieci-savi-kallerna-2024']
   const aerial = 'dieci-savi-agea-2012'
   const record = entry(featureId, dieciSaviArea, 'present', bi('Palazzo dei Dieci Savi', 'Palazzo dei Dieci Savi'),
-    'CCDCDC', ['today'], bi(
+    'CCCCCC', ['today'], bi(
       'The supporting wall and roof use the atlas’s modern massing. The documented chimney stands on the canal-facing slope nearest the Rialto Bridge.',
       'Il muro e il tetto di sostegno riprendono i volumi moderni dell’atlante. Il camino documentato si trova sulla falda verso il Canal Grande, vicino al ponte di Rialto.'), [])
-  record.attributes.appearance.note = bi('The finish and façade details of the supporting wall remain unresolved.',
-    'La finitura e i dettagli della facciata del muro di sostegno restano da verificare.')
+  record.attributes.height.note = bi(
+    'The 15 m supporting wall agrees within 0.5 m with the OpenStreetMap count of four storeys at the atlas’s 3.71 m per storey.',
+    'Il muro di sostegno di 15 m concorda entro 0,5 m con i quattro piani di OpenStreetMap, a 3,71 m per piano come nell’atlante.')
+  record.attributes.appearance = {
+    grade: 'C', sourceIds: photos, note: bi(
+      'The September and December 2024 photographs show the palace. The atlas draws the supporting wall in its illustrative Today palette without the façade detail, so the appearance is inferred.',
+      'Le fotografie di settembre e dicembre 2024 mostrano il palazzo. L’atlante disegna il muro di sostegno con la sua tavolozza indicativa di Oggi, senza i dettagli della facciata: l’aspetto è quindi dedotto.'),
+  }
   return {
     ...record,
     sourceIds: [...record.sourceIds, ...photos, aerial],
@@ -189,8 +195,8 @@ function dieciSaviEvidence() {
           label: bi('Mounting elevation', 'Quota di appoggio'),
           grade: 'D', sourceIds: [],
           note: bi(
-            `Interpolation on the Today roof mesh in chunk 0_0 gives a mounting elevation of ${en(roofZ)} local m. The supporting atlas massing has a D wall-height grade.`,
-            `L’interpolazione sulla maglia del tetto dell’edizione Oggi nel settore 0_0 dà una quota di appoggio di ${it(roofZ)} m locali. L’altezza dei muri del volume dell’atlante è di grado D.`),
+            `Interpolation on the Today roof mesh in chunk 0_0 gives a mounting elevation of ${en(roofZ)} local m. The generated roof slope above the 15 m wall is schematic.`,
+            `L’interpolazione sulla maglia del tetto dell’edizione Oggi nel settore 0_0 dà una quota di appoggio di ${it(roofZ)} m locali. La falda generata sopra il muro di 15 m è schematica.`),
         },
       ],
     },
