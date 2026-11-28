@@ -1,0 +1,169 @@
+{
+  "area": "castello",
+  "edition": "today",
+  "key": "castello/today",
+  "stage": "artist",
+  "status": "corrections-required",
+  "reviewer": "Atlas artist check · Castello 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/castello-today-artist.json",
+  "note": {
+    "en": "Of 3,332 ordinary buildings, 1,181 carry an evidence key and six grades. The 2,147 CTRN survey units carry only height and roof grades on the tiles. The reader gives them the generic Today record, C throughout. Four walls keep height D although an OSM height is known: the two domes, the San Giuseppe bell cap and the Calle Bainsizza frontage. Every cited source is registered. The fix needs a re-bake.",
+    "it": "Su 3.332 edifici ordinari, 1.181 hanno una chiave di riscontro e sei gradi. Le 2.147 unità del rilievo CTRN riportano nei tasselli solo i gradi di altezza e copertura. La scheda assegna loro il riscontro generico odierno, C per tutti gli attributi. Quattro muri mantengono l’altezza D benché sia nota un’altezza OSM: le due cupole, la cuspide di San Giuseppe e il fronte di Calle Bainsizza. Tutte le fonti citate sono registrate. La correzione richiede una nuova elaborazione."
+  },
+  "provenance": {
+    "en": "Run by the audit agent for this branch. It made the one correction recorded here. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+    "it": "Eseguito dall’agente di verifica di questo ramo, che ha apportato l’unica correzione qui registrata. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+  },
+  "branch": "t3/audit-castello-1997-today-geometry",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "reviewedFiles": {
+    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "data/castello-today-ctrn.json": "442f8e3ceb09573cf1dc9648d2af8ac64e10b2309899fa7e2b3b1431264f448e",
+    "data/district-work/castello-1913-ordinary-review.json": "02cac92e169a02f7c950d18f43fbb8d9b19cd18de3a000762939228f5a4a33f1",
+    "public/city/tiles (git tree)": "684a6f12318404213554dca4545e966b6941b439"
+  },
+  "method": "Decoded every z16 building feature in public/city/tiles at the reviewed revision. Assigned walls to Castello with scripts/city-audit-inventory.py (the documented inventory commands), then checked evidence_id, the six *_grade properties and the evidence record for each wall, roof and ridge of the row. Resolved every cited source ID against the evidence register and the pipeline references.",
+  "counts": {
+    "population": 3332,
+    "features": {
+      "wall": 4705,
+      "roof": 4636,
+      "ridge": 2011
+    },
+    "withEvidenceKeyAndSixGrades": {
+      "ids": 1181,
+      "features": 5969
+    },
+    "ctrnSurveyWalls": {
+      "ids": 2147,
+      "features": 5365,
+      "reason": "Tiles carry height and roof grades, the survey values and the CTRN ID, but no evidence key and no position, footprint, appearance or date grade. The reader and review mode fall back to the generic Today record (C throughout; sources today and arpav-ctrn-edifici)."
+    },
+    "genericFallback": {
+      "ids": 4,
+      "features": 18,
+      "reason": "The three kept silhouettes and the Calle Bainsizza frontage wall keep atlas-modern-massing with height D."
+    },
+    "heightSourcesOnWalls": {
+      "arpav-ctrn-edifici (survey walls)": 2418,
+      "ctrn-type-median": 856,
+      "ctrn-block-median": 482,
+      "arpav-ctrn-edifici (matched stock)": 442,
+      "osm-levels": 406,
+      "osm-height": 72,
+      "osm-render-height": 22,
+      "atlas-modern-massing": 7
+    },
+    "evidenceKeys": [
+      "t0",
+      "t1",
+      "t3",
+      "t4",
+      "t5",
+      "t6"
+    ]
+  },
+  "features": [
+    {
+      "id": "osm-8146217882-06325432c85e1012",
+      "form": "San Giorgio dei Greci dome",
+      "osm": "way/814621788",
+      "tileHeight": 28.0,
+      "tileGrades": {
+        "height": "D",
+        "roof": "C"
+      },
+      "readerGrades": "C C D C C C",
+      "finding": "The OSM height tag (way/814621788) gives 28 m and the Today pipeline grades it C."
+    },
+    {
+      "id": "osm-8149364012-4a716921fac5b7ba",
+      "form": "San Pietro di Castello dome",
+      "osm": "way/814936401",
+      "tileHeight": 35.0,
+      "tileGrades": {
+        "height": "D",
+        "roof": "C"
+      },
+      "readerGrades": "C C D C C C",
+      "finding": "The OSM height tag (way/814936401) gives 35 m and the Today pipeline grades it C."
+    },
+    {
+      "id": "osm-8201732402-19e65abfd80be860",
+      "form": "San Giuseppe di Castello bell cap",
+      "osm": "way/820173240",
+      "tileHeight": 34.0,
+      "tileGrades": {
+        "height": "D",
+        "roof": "C"
+      },
+      "readerGrades": "C C D C C C",
+      "finding": "The OSM height tag (way/820173240) gives 34 m and the Today pipeline grades it C."
+    },
+    {
+      "id": "osm-1388002970-7713250e7ddb8329",
+      "form": "Calle Bainsizza 1 frontage wall",
+      "tileHeight": 11,
+      "tileGrades": {
+        "height": "D",
+        "roof": "C"
+      },
+      "finding": "Kept for the frontage card with an 11 m schematic height. The pipeline has an OSM storey estimate of 11.31 m (way/138803932, C)."
+    }
+  ],
+  "unregisteredSources": 0,
+  "textFindings": [],
+  "bakeCorrections": [
+    {
+      "ids": [
+        "all 2,147 ctrn-* walls in Castello; 1,897 derive from three-vertex snapshot polygons"
+      ],
+      "attribute": [
+        "footprint",
+        "roof"
+      ],
+      "fix": "Stop drawing CTRN survey polygons from data/ctrn-venice.json.gz as wall outlines until a full-resolution export replaces the scale-generalized snapshot. Keep the OSM outline and attach the matched CTRN eaves to it as the modern pipeline already does (height_source arpav-ctrn-edifici). The three approved close-scale units (data/castello-today-ctrn.json) keep their corrected outlines."
+    },
+    {
+      "ids": [
+        "806 of 1,185 OSM stock walls in Castello lose at least 5% of their outline to CTRN triangles; 226,682 of 685,605 m²"
+      ],
+      "attribute": [
+        "footprint",
+        "roof"
+      ],
+      "fix": "Resolved by the CTRN change above: the stock walls then keep their whole outlines."
+    },
+    {
+      "ids": [
+        "osm-8146217882-06325432c85e1012",
+        "osm-8149364012-4a716921fac5b7ba",
+        "osm-8201732402-19e65abfd80be860",
+        "osm-1388002970-7713250e7ddb8329"
+      ],
+      "attribute": [
+        "height"
+      ],
+      "fix": "Give the three silhouette walls the Today pipeline evidence (osm-height, C). The Calle Bainsizza frontage wall keeps its massing for the frontage card, but its height grade should cite the OSM storey estimate (way/138803932, 11.31 m, C) instead of D."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Atlas artist check · Castello 1997 and Today (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "Of 3,332 ordinary buildings, 1,181 carry an evidence key and six grades. The 2,147 CTRN survey units carry only height and roof grades on the tiles. The reader gives them the generic Today record, C throughout. Four walls keep height D although an OSM height is known: the two domes, the San Giuseppe bell cap and the Calle Bainsizza frontage. Every cited source is registered. The fix needs a re-bake.",
+      "it": "Su 3.332 edifici ordinari, 1.181 hanno una chiave di riscontro e sei gradi. Le 2.147 unità del rilievo CTRN riportano nei tasselli solo i gradi di altezza e copertura. La scheda assegna loro il riscontro generico odierno, C per tutti gli attributi. Quattro muri mantengono l’altezza D benché sia nota un’altezza OSM: le due cupole, la cuspide di San Giuseppe e il fronte di Calle Bainsizza. Tutte le fonti citate sono registrate. La correzione richiede una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/castello-today-artist.json"
+  }
+}

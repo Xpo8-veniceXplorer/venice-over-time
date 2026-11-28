@@ -1,0 +1,3480 @@
+{
+  "area": "castello",
+  "edition": "1997",
+  "key": "castello/1997",
+  "stage": "editor",
+  "label": {
+    "en": "Castello · 17 September 1997 · ordinary building sample",
+    "it": "Castello · 17 settembre 1997 · campione di edifici ordinari"
+  },
+  "note": {
+    "en": "Fixed draw of 63 ordinary buildings from 1,251, each traced to its height source and checked against the August 1996 and July 1998 flights. Four façade types fail.",
+    "it": "Estrazione fissa di 63 edifici ordinari su 1.251, ciascuno ricondotto alla fonte dell’altezza e confrontato con i voli dell’agosto 1996 e del luglio 1998. Quattro tipi di facciata sono errati."
+  },
+  "run": "castello-1997-wave2-c0246a4b",
+  "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+  "tilesTree": "684a6f12318404213554dca4545e966b6941b439",
+  "population": 1251,
+  "inventoryComplete": false,
+  "sampleSize": 63,
+  "mandatory": [
+    "arsenale",
+    "arsenale-1579",
+    "arsenale-1980",
+    "arsenale-both-crossings-aerial",
+    "arsenale-crossings-unresolved",
+    "arsenale-early-gateway",
+    "arsenale-inner-iron-photochrom",
+    "arsenale-inner-iron-ponti",
+    "arsenale-later-monuments",
+    "arsenale-outer-iron-publication",
+    "arsenale-outer-timber",
+    "arsenale-standing-crossings",
+    "giardini-della-biennale-1895",
+    "giardini-della-biennale-1907",
+    "osm-1388002230-a86c8f2c25ac6043",
+    "osm-19269730-0d122d1c31d0507a",
+    "via-garibaldi",
+    "via-garibaldi-1807",
+    "via-garibaldi-1866",
+    "vittorio-emanuele-ii-monument"
+  ],
+  "score": {
+    "ordinaryAttributes": 378,
+    "ordinaryFailed": 4,
+    "ordinaryFailurePercent": 1.06,
+    "ordinaryFailedByAttribute": {
+      "appearance": 4
+    },
+    "mandatoryApplicable": 51,
+    "mandatoryNotApplicable": 75,
+    "mandatoryFailedBeforeCorrection": 8,
+    "mandatoryFailedAfterCorrection": 6,
+    "combinedApplicable": 429,
+    "combinedFailedAfterCorrection": 10,
+    "combinedFailurePercentAfterCorrection": 2.33,
+    "threshold": 2
+  },
+  "criteria": {
+    "position": "Supported unless the dated imagery contradicts a building at that place.",
+    "footprint": "Supported while the drawn outline is the cited outline (or its carried-back envelope) and the imagery does not contradict it.",
+    "height": "Supported when the tile height equals the value recomputed from the stated source: CTRN gronda, OSM height, OSM levels × 3.7692 m, the block or type median, or the extract render height.",
+    "roof": "Supported while the schematic roof sits on a supported outline and the imagery does not contradict it.",
+    "appearance": "Supported unless the imagery contradicts the façade type assigned by the documented rule.",
+    "date": "Supported unless the imagery or a dated record shows the building absent at the edition date."
+  },
+  "draws": [
+    {
+      "draw": 1,
+      "id": "osm-20716090-f8645205d3d107ca",
+      "anchor": [
+        12.349405,
+        45.435344
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.349078%2C45.435115%2C12.349732%2C45.435574&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.349078%2C45.435115%2C12.349732%2C45.435574&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 2,
+      "id": "osm-23733150-63d34bb01844fdb8",
+      "anchor": [
+        12.360654,
+        45.429355
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.360263%2C45.429096%2C12.361014%2C45.429622&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.360263%2C45.429096%2C12.361014%2C45.429622&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138804291 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 3,
+      "id": "osm-20223010-fa532e8263aed58c",
+      "anchor": [
+        12.34571,
+        45.434294
+      ],
+      "heightMethod": "arpav-ctrn-edifici",
+      "evidenceId": "y1",
+      "facadeType": "palazzo",
+      "tileHeight": 14.96,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345111%2C45.433741%2C12.346694%2C45.434852&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345111%2C45.433741%2C12.346694%2C45.434852&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "CTRN 2854487 gronda = 14.96 m. The tile height is 14.96 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type palazzo from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 4,
+      "id": "osm-66393180-5dfd6e6f856cf22c",
+      "anchor": [
+        12.343006,
+        45.437622
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 7.54,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "The narrow outline lies over a dark court or garden strip in both frames. A small structure can be neither confirmed nor excluded.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342703%2C45.437415%2C12.343319%2C45.437848&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342703%2C45.437415%2C12.343319%2C45.437848&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446912386 building:levels=2 x 3.7692 = 7.5384 m. The tile height is 7.54 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 5,
+      "id": "osm-20223010-20bd3df6b056ed56",
+      "anchor": [
+        12.340737,
+        45.436101
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340388%2C45.435881%2C12.341101%2C45.436381&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340388%2C45.435881%2C12.341101%2C45.436381&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/493488458 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 6,
+      "id": "osm-66393180-cb899333eb5597fe",
+      "anchor": [
+        12.344567,
+        45.438832
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 7.54,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344194%2C45.438563%2C12.344923%2C45.439075&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344194%2C45.438563%2C12.344923%2C45.439075&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/447536366 building:levels=2 x 3.7692 = 7.5384 m. The tile height is 7.54 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 7,
+      "id": "osm-1388040650-fde7e7f21e0220cf",
+      "anchor": [
+        12.342527,
+        45.439216
+      ],
+      "heightMethod": "osm-render-height",
+      "evidenceId": "t1",
+      "facadeType": "none",
+      "tileHeight": 27,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342072%2C45.438963%2C12.342781%2C45.439461&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342072%2C45.438963%2C12.342781%2C45.439461&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "The tile height 27 m equals the render height of the pinned OpenFreeMap extract component (public/modern z14). The pipeline median it replaces is 15.12 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type none from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 8,
+      "id": "osm-19269730-b8a7484a00b2b7bc",
+      "anchor": [
+        12.346205,
+        45.438919
+      ],
+      "heightMethod": "arpav-ctrn-edifici",
+      "evidenceId": "y1",
+      "facadeType": "palazzo",
+      "tileHeight": 18.91,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345503%2C45.438360%2C12.347090%2C45.439474&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345503%2C45.438360%2C12.347090%2C45.439474&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "CTRN 2856897 gronda = 18.91 m. The tile height is 18.91 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type palazzo from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 9,
+      "id": "osm-23733250-a1657895583ac6f6",
+      "anchor": [
+        12.357251,
+        45.431849
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356862%2C45.431577%2C12.357639%2C45.432122&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356862%2C45.431577%2C12.357639%2C45.432122&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138802467 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 10,
+      "id": "osm-19269730-87304d160c7b11de",
+      "anchor": [
+        12.348199,
+        45.435376
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.347785%2C45.435096%2C12.348600%2C45.435668&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.347785%2C45.435096%2C12.348600%2C45.435668&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 11,
+      "id": "osm-19269730-421c76daeabd3bc5",
+      "anchor": [
+        12.343508,
+        45.435766
+      ],
+      "heightMethod": "arpav-ctrn-edifici",
+      "evidenceId": "y1",
+      "facadeType": "institutional",
+      "tileHeight": 18.98,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343078%2C45.435510%2C12.343941%2C45.436116&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343078%2C45.435510%2C12.343941%2C45.436116&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "CTRN 2853515 gronda = 18.98 m. The tile height is 18.98 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type institutional from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 12,
+      "id": "osm-20716090-b3e8a8986b503983",
+      "anchor": [
+        12.350612,
+        45.437912
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 15.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.350130%2C45.437581%2C12.351122%2C45.438277&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.350130%2C45.437581%2C12.351122%2C45.438277&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / palazzo = 15.5 m. The tile height is 15.5 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type palazzo from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 13,
+      "id": "osm-19222710-508ed3de825b00d9",
+      "anchor": [
+        12.36163,
+        45.428975
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361315%2C45.428651%2C12.362124%2C45.429219&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361315%2C45.428651%2C12.362124%2C45.429219&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 14,
+      "id": "osm-20223010-4d5f0dc1e73e7251",
+      "anchor": [
+        12.33962,
+        45.436558
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.338999%2C45.436133%2C12.340205%2C45.436980&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.338999%2C45.436133%2C12.340205%2C45.436980&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138801136 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 15,
+      "id": "osm-19269730-8d0259e77eb9c94d",
+      "anchor": [
+        12.341646,
+        45.436528
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 14.59,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340715%2C45.435926%2C12.342431%2C45.437130&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340715%2C45.435926%2C12.342431%2C45.437130&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2850535 = 14.59 m. The tile height is 14.59 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": false,
+          "basis": "Both frames show a block of separate houses with their own roofs and light wells. The merged component exceeds 650 m², so the size rule assigns a palazzo façade. The houses should take the casa type."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 16,
+      "id": "osm-1388002230-f33e2624c50b61d5",
+      "anchor": [
+        12.344979,
+        45.434925
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 3.77,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "The 1998 frame shows mixed roof and court inside the outline. The 1996 frame is too coarse to separate them.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344658%2C45.434701%2C12.345296%2C45.435149&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344658%2C45.434701%2C12.345296%2C45.435149&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446552100 building:levels=1 x 3.7692 = 3.7692 m. The tile height is 3.77 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 17,
+      "id": "osm-23733150-36db32ee3e31fbe4",
+      "anchor": [
+        12.356983,
+        45.433359
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356524%2C45.433062%2C12.357446%2C45.433709&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356524%2C45.433062%2C12.357446%2C45.433709&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "relation/2373315 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 18,
+      "id": "osm-20716090-e875a90a351a9763",
+      "anchor": [
+        12.349007,
+        45.437927
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 15.78,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Roof present in both frames. The drawn part is a wedge left after the bake clipped an overlapping outline. The rest of the roof belongs to neighbouring walls.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.348561%2C45.437671%2C12.349365%2C45.438235&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.348561%2C45.437671%2C12.349365%2C45.438235&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2850371,2855432,2855482 = 15.78 m. The tile height is 15.78 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 19,
+      "id": "osm-19222710-fef2cacbab60d31e",
+      "anchor": [
+        12.361354,
+        45.428329
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361068%2C45.428066%2C12.361872%2C45.428630&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361068%2C45.428066%2C12.361872%2C45.428630&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 20,
+      "id": "osm-19270230-3c4c1be792bf4e7d",
+      "anchor": [
+        12.345777,
+        45.439758
+      ],
+      "heightMethod": "osm-height",
+      "evidenceId": "y0",
+      "facadeType": "institutional",
+      "tileHeight": 16,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344929%2C45.439075%2C12.346618%2C45.440260&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.344929%2C45.439075%2C12.346618%2C45.440260&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/447052562 height=16 = 16 m. The tile height is 16 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type institutional from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 21,
+      "id": "osm-19269990-e33e3f305a2454c2",
+      "anchor": [
+        12.341118,
+        45.436747
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340678%2C45.436417%2C12.341578%2C45.437050&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340678%2C45.436417%2C12.341578%2C45.437050&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "relation/4214064 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 22,
+      "id": "osm-19269730-6568b2727dc9f9fe",
+      "anchor": [
+        12.341425,
+        45.437974
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 13.66,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340562%2C45.437426%2C12.342203%2C45.438578&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340562%2C45.437426%2C12.342203%2C45.438578&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2853917 = 13.66 m. The tile height is 13.66 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": false,
+          "basis": "Both frames show a long row of separate houses. The merged component exceeds 650 m², so the size rule assigns a palazzo façade. The houses should take the casa type."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 23,
+      "id": "osm-20223010-61dc8776bb59aca8",
+      "anchor": [
+        12.345525,
+        45.435657
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345216%2C45.435443%2C12.345832%2C45.435875&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345216%2C45.435443%2C12.345832%2C45.435875&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446658108 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 24,
+      "id": "osm-19269730-68856be27b4e6b35",
+      "anchor": [
+        12.341281,
+        45.434381
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 12.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340884%2C45.434114%2C12.341678%2C45.434671&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340884%2C45.434114%2C12.341678%2C45.434671&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2847378,2848252,2848259,2848391,2852954 = 12.5 m. The tile height is 12.5 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 25,
+      "id": "osm-20716090-0b7bdde0fcc87694",
+      "anchor": [
+        12.360224,
+        45.433526
+      ],
+      "heightMethod": "arpav-ctrn-edifici",
+      "evidenceId": "y1",
+      "facadeType": "casa",
+      "tileHeight": 15.03,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.359826%2C45.433248%2C12.360625%2C45.433808&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.359826%2C45.433248%2C12.360625%2C45.433808&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "CTRN 2859103 gronda = 15.03 m. The tile height is 15.03 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 26,
+      "id": "osm-1388022602-d2bb579de9930eb7",
+      "anchor": [
+        12.365788,
+        45.427318
+      ],
+      "heightMethod": "osm-height",
+      "evidenceId": "y0",
+      "facadeType": "none",
+      "tileHeight": 45,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a small square tower with a long cast shadow, consistent with the 45 m tagged height.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365496%2C45.427112%2C12.366080%2C45.427522&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365496%2C45.427112%2C12.366080%2C45.427522&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138802260 height=45 = 45 m. The tile height is 45 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type none from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 27,
+      "id": "osm-19269730-9092c566cf1e19e8",
+      "anchor": [
+        12.342344,
+        45.44058
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 15.12,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340501%2C45.439222%2C12.344395%2C45.441954&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.340501%2C45.439222%2C12.344395%2C45.441954&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2851662,2851667,2851670,2855604 = 15.12 m. The tile height is 15.12 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type palazzo from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 28,
+      "id": "osm-20716090-9ba886ce8fa64fc5",
+      "anchor": [
+        12.355535,
+        45.431908
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.354904%2C45.431464%2C12.356170%2C45.432352&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.354904%2C45.431464%2C12.356170%2C45.432352&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 29,
+      "id": "osm-19222710-e8e27e8b0df6c793",
+      "anchor": [
+        12.357965,
+        45.428154
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "Tree canopy covers most of the outline in both frames. A pale roof shows at its centre.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.357589%2C45.427891%2C12.358339%2C45.428418&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.357589%2C45.427891%2C12.358339%2C45.428418&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 30,
+      "id": "osm-23179970-6b7eaa357fb45c95",
+      "anchor": [
+        12.342741,
+        45.434658
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342440%2C45.434445%2C12.343046%2C45.434870&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342440%2C45.434445%2C12.343046%2C45.434870&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446527994 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 31,
+      "id": "osm-20658830-73ddcff09fdc446c",
+      "anchor": [
+        12.348914,
+        45.434627
+      ],
+      "heightMethod": "osm-render-height",
+      "evidenceId": "t1",
+      "facadeType": "none",
+      "tileHeight": 20,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.348561%2C45.434381%2C12.349263%2C45.434874&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.348561%2C45.434381%2C12.349263%2C45.434874&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "The tile height 20 m equals the render height of the pinned OpenFreeMap extract component (public/modern z14). The pipeline median it replaces is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type none from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 32,
+      "id": "osm-23733150-31f0515123299efd",
+      "anchor": [
+        12.353407,
+        45.432128
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.353027%2C45.431863%2C12.353788%2C45.432397&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.353027%2C45.431863%2C12.353788%2C45.432397&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138803984 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 33,
+      "id": "osm-19222710-71a1b47d57bec0cb",
+      "anchor": [
+        12.366111,
+        45.427138
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "A narrow pale structure lies along the outline in both frames. Its width cannot be confirmed at this resolution.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365813%2C45.426938%2C12.366408%2C45.427356&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365813%2C45.426938%2C12.366408%2C45.427356&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 34,
+      "id": "osm-19269990-bc9a5a8526296a31",
+      "anchor": [
+        12.343267,
+        45.436564
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342802%2C45.436244%2C12.343713%2C45.436884&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342802%2C45.436244%2C12.343713%2C45.436884&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "relation/2373369 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 35,
+      "id": "osm-23733150-2fa3230cb7766070",
+      "anchor": [
+        12.356679,
+        45.430838
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356031%2C45.430443%2C12.357151%2C45.431230&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356031%2C45.430443%2C12.357151%2C45.431230&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138803356 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 36,
+      "id": "osm-20716090-22c961bddfb78500",
+      "anchor": [
+        12.349669,
+        45.43391
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.349100%2C45.433613%2C12.350033%2C45.434268&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.349100%2C45.433613%2C12.350033%2C45.434268&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 37,
+      "id": "osm-19269730-902e306c50e68d91",
+      "anchor": [
+        12.346788,
+        45.438136
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345999%2C45.437648%2C12.347603%2C45.438774&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.346300%2C45.437859%2C12.347302%2C45.438563&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 38,
+      "id": "osm-19269730-e8fecd343383fc7b",
+      "anchor": [
+        12.343472,
+        45.441218
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 15.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342979%2C45.440889%2C12.343933%2C45.441559&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342979%2C45.440889%2C12.343933%2C45.441559&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / palazzo = 15.5 m. The tile height is 15.5 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type palazzo from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 39,
+      "id": "osm-19269730-00a6fecee7a9540c",
+      "anchor": [
+        12.34544,
+        45.438911
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 17.21,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345119%2C45.438686%2C12.345760%2C45.439136&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345119%2C45.438686%2C12.345760%2C45.439136&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2856863 = 17.21 m. The tile height is 17.21 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 40,
+      "id": "osm-20716090-4ccfdd1237d47766",
+      "anchor": [
+        12.350657,
+        45.432384
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 15.59,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.350238%2C45.432130%2C12.350971%2C45.432644&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.350238%2C45.432130%2C12.350971%2C45.432644&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2857102 = 15.59 m. The tile height is 15.59 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 41,
+      "id": "osm-19222710-cec39d262dabc339",
+      "anchor": [
+        12.362834,
+        45.42739
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.362446%2C45.427104%2C12.363234%2C45.427657&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.362446%2C45.427104%2C12.363234%2C45.427657&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 42,
+      "id": "osm-20223010-bf05c7e3ee45f53c",
+      "anchor": [
+        12.341723,
+        45.434469
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.35,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.341214%2C45.434189%2C12.342018%2C45.434753&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.341214%2C45.434189%2C12.342018%2C45.434753&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2852997,2853151 = 13.35 m. The tile height is 13.35 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 43,
+      "id": "osm-19269730-c8654c64207392e0",
+      "anchor": [
+        12.341958,
+        45.437507
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 16.55,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.341608%2C45.437231%2C12.342343%2C45.437746&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.341608%2C45.437231%2C12.342343%2C45.437746&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2849172,2853852 = 16.55 m. The tile height is 16.55 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 44,
+      "id": "osm-1388010550-ecd1f53e6fe45cc7",
+      "anchor": [
+        12.355471,
+        45.430742
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "institutional",
+      "tileHeight": 3.77,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.354950%2C45.430413%2C12.355872%2C45.431060&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.354950%2C45.430413%2C12.355872%2C45.431060&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138801055 building:levels=1 x 3.7692 = 3.7692 m. The tile height is 3.77 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type institutional from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 45,
+      "id": "osm-19222710-9891e52c3c2bb1f1",
+      "anchor": [
+        12.361024,
+        45.428629
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 15.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.360724%2C45.428195%2C12.362017%2C45.429102&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.360724%2C45.428195%2C12.362017%2C45.429102&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / palazzo = 15.5 m. The tile height is 15.5 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type palazzo from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 46,
+      "id": "osm-19222710-0d895033a2186f47",
+      "anchor": [
+        12.366088,
+        45.428448
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "Tree canopy covers the outline in both frames.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365721%2C45.428192%2C12.366456%2C45.428707&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.365721%2C45.428192%2C12.366456%2C45.428707&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 47,
+      "id": "osm-20716090-7737e908062e3c3e",
+      "anchor": [
+        12.354504,
+        45.432173
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.354116%2C45.431953%2C12.354882%2C45.432491&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.354116%2C45.431953%2C12.354882%2C45.432491&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 48,
+      "id": "osm-20716090-f93aa3874e179a70",
+      "anchor": [
+        12.359424,
+        45.433498
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "Tree canopy covers most of the narrow outline in both frames.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.359072%2C45.433263%2C12.359785%2C45.433763&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.359072%2C45.433263%2C12.359785%2C45.433763&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 49,
+      "id": "osm-19269730-bff8de05a81ca21b",
+      "anchor": [
+        12.344029,
+        45.435591
+      ],
+      "heightMethod": "ctrn-block-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 15.59,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343617%2C45.435275%2C12.344513%2C45.435903&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343617%2C45.435275%2C12.344513%2C45.435903&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median gronda of CTRN 2846885,2846890,2853269,2853511,2853554 = 15.59 m. The tile height is 15.59 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 50,
+      "id": "osm-20716090-8e4c88ad2f7f0a72",
+      "anchor": [
+        12.353736,
+        45.431245
+      ],
+      "heightMethod": "arpav-ctrn-edifici",
+      "evidenceId": "y1",
+      "facadeType": "casa",
+      "tileHeight": 8.67,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.353214%2C45.430886%2C12.354238%2C45.431604&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.353214%2C45.430886%2C12.354238%2C45.431604&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "CTRN 2855815 gronda = 8.67 m. The tile height is 8.67 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 51,
+      "id": "osm-20716090-ad0b146137ef362e",
+      "anchor": [
+        12.361599,
+        45.431941
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 15.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361079%2C45.431622%2C12.362081%2C45.432325&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.361079%2C45.431622%2C12.362081%2C45.432325&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / palazzo = 15.5 m. The tile height is 15.5 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": false,
+          "basis": "Both frames show a multi-bay hall roof, which indicates a workshop or sports hall. The size rule assigns a palazzo façade."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 52,
+      "id": "osm-19269730-98cb39663155ff3f",
+      "anchor": [
+        12.348397,
+        45.434196
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "casa",
+      "tileHeight": 13.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.347963%2C45.433875%2C12.348847%2C45.434495&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.347963%2C45.433875%2C12.348847%2C45.434495&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / casa = 13.7 m. The tile height is 13.7 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 53,
+      "id": "osm-19269990-186390ab3cb28184",
+      "anchor": [
+        12.344186,
+        45.437351
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343805%2C45.437072%2C12.344556%2C45.437599&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343805%2C45.437072%2C12.344556%2C45.437599&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138804122 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 54,
+      "id": "osm-20658830-06d47f12a1508f12",
+      "anchor": [
+        12.338134,
+        45.437038
+      ],
+      "heightMethod": "osm-render-height",
+      "evidenceId": "t1",
+      "facadeType": "none",
+      "tileHeight": 20,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Roof present in both frames. The drawn part is a sliver about 1.5 m wide left after clipping a church outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.337703%2C45.436735%2C12.338574%2C45.437346&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.337703%2C45.436735%2C12.338574%2C45.437346&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "The tile height 20 m equals the render height of the pinned OpenFreeMap extract component (public/modern z14). The pipeline median it replaces is 18.55 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type none from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 55,
+      "id": "osm-23733250-3b495ea454ef3b7b",
+      "anchor": [
+        12.356855,
+        45.432002
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356433%2C45.431704%2C12.357280%2C45.432299&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.356433%2C45.431704%2C12.357280%2C45.432299&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138802386 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 56,
+      "id": "osm-23733250-535de8b4b923faa1",
+      "anchor": [
+        12.357501,
+        45.43274
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.357146%2C45.432495%2C12.357854%2C45.432992&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.357146%2C45.432495%2C12.357854%2C45.432992&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/138804399 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 57,
+      "id": "osm-20223010-38d26b6426ad796e",
+      "anchor": [
+        12.343138,
+        45.43701
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342842%2C45.436801%2C12.343437%2C45.437219&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342842%2C45.436801%2C12.343437%2C45.437219&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446912352 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 58,
+      "id": "osm-20716090-66b4b30539c60a49",
+      "anchor": [
+        12.354864,
+        45.432788
+      ],
+      "heightMethod": "ctrn-type-median",
+      "evidenceId": "y4",
+      "facadeType": "palazzo",
+      "tileHeight": 15.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.353745%2C45.431983%2C12.356073%2C45.433616&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.353745%2C45.431983%2C12.356073%2C45.433616&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "median surveyed eaves, castello / palazzo = 15.5 m. The tile height is 15.5 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": false,
+          "basis": "Both frames show a block of separate houses around light wells. The merged component exceeds 650 m², so the size rule assigns a palazzo façade. The houses should take the casa type."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 59,
+      "id": "osm-19269990-8118dc2ad38bb465",
+      "anchor": [
+        12.345347,
+        45.438139
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 11.31,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345007%2C45.437904%2C12.345747%2C45.438423&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345007%2C45.437904%2C12.345747%2C45.438423&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/447052552 building:levels=3 x 3.7692 = 11.3076 m. The tile height is 11.31 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 60,
+      "id": "osm-20223010-95416ad69337d85d",
+      "anchor": [
+        12.343131,
+        45.436688
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 15.08,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342716%2C45.436395%2C12.343579%2C45.437001&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342716%2C45.436395%2C12.343579%2C45.437001&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446912317 building:levels=4 x 3.7692 = 15.0768 m. The tile height is 15.08 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    },
+    {
+      "draw": 61,
+      "id": "osm-66393180-48c63f1a15b49b98",
+      "anchor": [
+        12.342572,
+        45.434784
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 7.54,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "The small outline lies at the edge of a dark court in 1996. The 1998 frame shows roof over part of it.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342308%2C45.434596%2C12.342839%2C45.434968&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342308%2C45.434596%2C12.342839%2C45.434968&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446527976 building:levels=2 x 3.7692 = 7.5384 m. The tile height is 7.54 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 62,
+      "id": "osm-66393180-fe7a8a4b7d99674a",
+      "anchor": [
+        12.342619,
+        45.43768
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 7.54,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "inconclusive",
+        "note": "The 1996 frame shows roof. The 1998 frame shows a dark strip along one side.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342322%2C45.437471%2C12.342917%2C45.437889&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.342322%2C45.437471%2C12.342917%2C45.437889&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Not contradicted by either flight (inconclusive)."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446912338 building:levels=2 x 3.7692 = 7.5384 m. The tile height is 7.54 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Not contradicted by either flight (inconclusive)."
+        }
+      }
+    },
+    {
+      "draw": 63,
+      "id": "osm-18041640-ec3a46cc9745744d",
+      "anchor": [
+        12.345452,
+        45.435674
+      ],
+      "heightMethod": "osm-levels",
+      "evidenceId": "y2",
+      "facadeType": "casa",
+      "tileHeight": 18.85,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "imagery": {
+        "result": "consistent",
+        "note": "Both frames show a roofed envelope matching the outline.",
+        "urls": {
+          "1996": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345135%2C45.435446%2C12.345768%2C45.435890&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+          "1998": "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_colore_00.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.345135%2C45.435446%2C12.345768%2C45.435890&width=300&height=300&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.2000.32"
+        }
+      },
+      "attributes": {
+        "position": {
+          "supportsGrade": true,
+          "basis": "Modern outline carried back. Consistent with both flights."
+        },
+        "footprint": {
+          "supportsGrade": true,
+          "basis": "Approximate envelope carried back. Consistent with both flights."
+        },
+        "height": {
+          "supportsGrade": true,
+          "basis": "way/446658137 building:levels=5 x 3.7692 = 18.846 m. The tile height is 18.85 m. Grade C: inferred or carried back without a dated measurement."
+        },
+        "roof": {
+          "supportsGrade": true,
+          "basis": "Schematic roof from the outline (Trincanato type). The flights show a roofed envelope and do not contradict it at about 1 m per pixel."
+        },
+        "appearance": {
+          "supportsGrade": true,
+          "basis": "Façade type casa from the documented tag and size rule. Not contradicted by the flights."
+        },
+        "date": {
+          "supportsGrade": true,
+          "basis": "Persistence to 17 September 1997 assumed. Consistent with both flights."
+        }
+      }
+    }
+  ],
+  "frozenDraws": [
+    {
+      "seed": "independent-castello-893fd56-1997-1",
+      "record": "/reviews/district-audits/castello-1997.json"
+    },
+    {
+      "seed": "independent-castello-893fd56-1997-2",
+      "record": "/reviews/district-audits/castello-1997.json"
+    }
+  ]
+}
