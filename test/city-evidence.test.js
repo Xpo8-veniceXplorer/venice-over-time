@@ -195,8 +195,11 @@ test('ordinary La Fenice cards link the exact footprint and ridge evidence in bo
   assert.equal(record?.state, 'present')
   assert.deepEqual(record.attributes.footprint.sourceIds, [osm])
   assert.deepEqual(record.attributes.height.sourceIds, [osm])
-  assert.equal(record.attributes.height.grade, 'D')
+  // Explicit OpenStreetMap heights are C, and the theatre's chronology dates the rebuilt tower.
+  assert.deepEqual(Object.values(record.attributes).map(({ grade }) => grade), ['B', 'B', 'C', 'B', 'C', 'C'])
   assert.deepEqual(record.attributes.roof.sourceIds, [osm, agea])
+  assert.deepEqual(record.attributes.date.sourceIds, ['fenice-reconstruction-chronology', agea])
+  assert.match(evidenceSources['fenice-reconstruction-chronology'].limits.en, /8 May 2004/)
   for (const era of evidenceEditionIds.slice(0, -1)) assert.equal(featureEvidence(era, id), undefined)
 
   for (const locale of ['en', 'it']) {
@@ -205,7 +208,8 @@ test('ordinary La Fenice cards link the exact footprint and ridge evidence in bo
     assert.match(card, /813451654 v1.*ODbL 1\.0/)
     assert.match(card, /api\.openstreetmap\.org\/api\/0\.6\/way\/813451654\/1/)
     assert.match(card, /AGEA 2012/)
-    assert.match(card, locale === 'en' ? /28\.0 m.*7\.6 m.*schematic/ : /28,0 m.*7,6 m.*schematici/)
+    assert.match(card, locale === 'en' ? /28\.0 m.*7\.6 m.*height tags/ : /28,0 m.*7,6 m.*tag di altezza/)
+    assert.match(card, locale === 'en' ? /14 December 2003.*8 May 2004/ : /14 dicembre 2003.*8 maggio 2004/)
     assert.match(card, locale === 'en' ? /height datum.*independent measurements/ : /riferimento altimetrico.*misure indipendenti/)
     assert.match(card, locale === 'en' ? /acquisition day at La Fenice remains unverified/ : /giorno della ripresa alla Fenice resta da verificare/)
   }

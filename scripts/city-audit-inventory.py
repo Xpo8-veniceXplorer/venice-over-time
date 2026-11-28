@@ -72,6 +72,8 @@ def catalog(stream, boundaries, anchor_footprints=None):
         san_polo_roof['buildingId'],
         ponte_scuole['buildingId'],
         'osm-20223010-54bfc881731a438c',
+        # La Fenice stage house has its own record (src/city-evidence.js).
+        'osm-813451654',
         *(item['properties']['id'] for item in junghans['features']),
         *(item['properties']['id'] for item in capuzzine['features']),
         *(item['newBuildingId'] for item in castello['changes']),
