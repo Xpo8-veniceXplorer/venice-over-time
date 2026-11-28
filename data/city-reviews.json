@@ -14,13 +14,13 @@
   "san-polo/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 01478d68",
-      "date": "2026-11-23",
-      "record": "/reviews/district-audits/san-polo-1846.json",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "In the 88-building sample, all 88 footprints and continuity dates lack parcel-level evidence for 1846. Four local checks on Austrian sheet II give a P90 of 8.73 m. Parcel 10410 and its courtyard are outside the control area. Campo San Polo is supported as broad open ground.",
-        "it": "Nel campione di 88 edifici, per tutte le sagome e le date di continuità manca una verifica particellare riferita al 1846. Quattro riscontri locali sul foglio austriaco II danno un P90 di 8,73 m. Il mappale 10410 e la sua corte ricadono fuori dall’area di controllo. Le fonti attestano Campo San Polo come spazio aperto."
-      }
+        "en": "The sample fails 10 of 88 applicable checks (11.4%): three houses are two or three storeys lower than the floors the 1808 register records, the Rialto roof cited only dimension sources, and the 1590 and 1592 Rialto dates and the years of the four canal fills this edition shows rest on one account each. This PR fixes the Rialto roof; the 231 San Polo parcels with the same height cause need a re-bake and the dates a primary record or an independent dated plan. The fixed views show no visible errors.",
+        "it": "Il campione non supera 10 verifiche applicabili su 88 (11,4%): tre case sono due o tre piani più basse dei piani registrati dal catasto del 1808, la copertura del ponte di Rialto citava solo fonti dimensionali, e le date del ponte del 1590 e del 1592 e gli anni dei quattro interramenti mostrati in questa edizione si basano ciascuno su un solo resoconto. Questa PR corregge la copertura di Rialto; le 231 particelle di San Polo con la stessa causa per le altezze richiedono un nuovo bake e le date una fonte primaria o una pianta datata indipendente. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/san-polo-1846-independent-final.json"
     }
   },
   "santa-croce/1846": {
@@ -86,13 +86,13 @@
   "giudecca/1997": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 58088618",
-      "date": "2026-11-23",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "In the 1997 Giudecca candidate, 16 of 180 checks failed across 30 sampled building outlines. Local P90 offsets of 4.00–8.33 m were measured at bridges and banks. Building-wall error is unknown. The review clears 118 individual flat features, including Rio Morto and four parts of ex-Fregnan Lot 1. The state of Lot 2 on 17 September remains uncertain.",
-        "it": "Per il lotto proposto per la Giudecca nel 1997, 16 verifiche su 180 hanno avuto esito negativo su un campione di 30 sagome di edifici. Gli scarti locali al 90º percentile, misurati su ponti e rive, vanno da 4,00 a 8,33 m. Lo scarto dei muri degli edifici resta ignoto. La revisione ammette 118 elementi in pianta, fra cui il Rio Morto e quattro parti del lotto 1 dell’area ex Fregnan. Lo stato del lotto 2 al 17 settembre resta incerto."
+        "en": "The 12 sampled walls match their CTRN records and grades, but 93 of the row’s mandatory buildings are drawn flat with height and roof graded D. Their records cite aerials that show each roof; 61 share an OpenStreetMap way with a wall measured by a CTRN eaves record, and the four Ex-Fregnan Lot 1 ranges, finished in 1989, have their own CTRN records. The Zitelle stand at 7.63 m without their dome.",
+        "it": "I 12 muri estratti corrispondono ai record CTRN e ai gradi, ma 93 degli edifici obbligatori della riga sono resi piani con altezza e copertura di grado D. Le loro schede citano foto aeree che mostrano ciascuna copertura; 61 condividono la via OpenStreetMap con un muro misurato da un record CTRN di gronda, e i quattro corpi del primo lotto ex Fregnan, completato nel 1989, hanno record CTRN propri. Le Zitelle sono alte 7,63 m e prive della cupola."
       },
-      "record": "/reviews/district-audits/giudecca-1997.json"
+      "record": "/reviews/district-audits/giudecca-1997-independent-final.json"
     }
   },
   "rivoalto/421": {
@@ -254,13 +254,13 @@
   "giudecca/1846": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Giudecca 1846 scene review (8f139d6)",
-      "date": "2026-11-24",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Three approximate ground outlines from the 1846 Combatti survey appear in the normal map: the San Biagio garden, the Convertite quay group and the eastern range on the south bank of the Palada. Three modern building proxies inside depicted open ground are omitted for this edition. At San Giacomo one retained wall covers both quay frontage and open ground. Lot 221 remains available in Tracings. The district review remains open.",
-        "it": "La mappa mostra tre sagome approssimative ricavate dal rilievo Combatti del 1846: l’orto a San Biagio, il gruppo edilizio sulla riva delle Convertite e il corpo orientale sulla riva sud della Palada. In questa edizione sono omessi tre volumi moderni che ricadevano negli spazi aperti raffigurati. A San Giacomo un volume conservato occupa sia il fronte sulla riva sia parte del terreno aperto. Il mappale 221 resta consultabile nei Tracciati d’epoca. La revisione della Giudecca rimane aperta."
+        "en": "Four of the 12 sampled walls stand on gardens or open ground of the registered 1846 plan, among them a modern greenhouse drawn as a 12.4 m house. Beyond the three walls the scene omits, the modern stock covers the gardens of the eastern end, and modern industrial structures of 33 m and 23 m stand in the San Biagio gardens. The Zitelle stand at 7.63 m without their dome.",
+        "it": "Quattro dei 12 muri estratti sorgono su orti o terreno libero della pianta del 1846 georeferenziata, tra cui una serra moderna resa come casa di 12,4 m. Oltre ai tre muri omessi dalla scena, il tessuto moderno copre gli orti della punta orientale, e strutture industriali moderne di 33 m e 23 m sorgono negli orti di San Biagio. Le Zitelle sono alte 7,63 m e prive della cupola."
       },
-      "record": "/reviews/district-audits/giudecca-1846.json"
+      "record": "/reviews/district-audits/giudecca-1846-independent-final.json"
     }
   },
   "san-marco/1500": {
@@ -278,13 +278,13 @@
   "giudecca/today": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review 9094824b",
-      "date": "2026-11-24",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Of 258 checks on 43 sampled buildings, 150 were supported, 12 failed and 96 remain unverified. The survey supports two approximate ground-floor outlines at the former Junghans factory. The tested horizontal opening is about 2.54 m in the source and 2.50 m in the map tiles. Its overhead clearance and the link between the survey and map elevation datums remain unknown.",
-        "it": "Su 258 verifiche relative a 43 edifici del campione, 150 hanno trovato riscontro, 12 hanno dato esito negativo e 96 restano aperte. Il rilievo documenta in modo approssimativo le sagome a terra di due corpi dell’ex fabbrica Junghans. L’apertura orizzontale sulla sezione verificata misura circa 2,54 m nella fonte e 2,50 m nelle tessere della mappa. Restano da verificare l’altezza libera del passaggio e il raccordo tra i riferimenti altimetrici del rilievo e della mappa."
+        "en": "The 12 sampled walls match their CTRN records, OpenStreetMap levels or type medians. Three reviewed walls keep grade D for a roof generated from the outline or observed in the 2025 image, and for a palette inferred from type, although the owner’s rule allows D only when nothing beyond built ground is known. The Zitelle stand at 7.63 m without their dome.",
+        "it": "I 12 muri estratti corrispondono ai record CTRN, ai piani di OpenStreetMap o alle mediane per tipo. Tre muri verificati mantengono il grado D per una copertura generata dalla sagoma o osservata nell’immagine del 2025 e per una tavolozza desunta dal tipo, benché la regola del proprietario ammetta D solo quando non si sa altro che la presenza di terreno edificato. Le Zitelle sono alte 7,63 m e prive della cupola."
       },
-      "record": "/reviews/district-audits/giudecca-today.json"
+      "record": "/reviews/district-audits/giudecca-today-independent-final.json"
     }
   },
   "dorsoduro/1997": {
@@ -576,25 +576,25 @@
   "san-polo/c1200": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent visual and picking reviewer (Codex)",
-      "date": "2026-11-24",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Rialto market and San Polo groups. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
-        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione dei gruppi originali di Rialto e San Polo. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+        "en": "The sample fails 7 of 169 applicable checks (4.1%). Three open ground and marsh features and the boat crossing carried a roof grade where none applies, now N in this PR and PR #271, and Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti, which Dorigo dates to the early thirteenth century, stand in c. 1200 although the same research keeps comparable dates out of the edition. Removing them, or recording why they stand, needs the medieval landmark records and block export rebuilt.",
+        "it": "Il campione non supera 7 verifiche applicabili su 169 (4,1%). Tre elementi di terreno aperto e palude e il passaggio su barche avevano un grado di copertura dove la copertura non esiste, ora N con questa PR e con la PR #271, e Ca’ Barzizza, Ca’ Businello e Ca’ Donà-Dolcetti, che Dorigo data all’inizio del Duecento, compaiono nel 1200 circa benché la stessa ricerca escluda dall’edizione date analoghe. Toglierli, o motivarne la presenza, richiede di rigenerare le schede dei monumenti medievali e l’esportazione a isolati."
       },
-      "record": "/reviews/district-audits/san-polo-c1200.json"
+      "record": "/reviews/district-audits/san-polo-c1200-independent-final.json"
     }
   },
   "san-polo/c1346": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent visual and picking reviewer (Codex)",
-      "date": "2026-11-24",
+      "status": "passed",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Trusted map clicks in English and Italian confirmed footprint and date grade D for the original Rialto market and San Polo groups. Notes, sources, all other grades and geometry match the baseline. The cited context locates activity at district scale; precise parcels and individual construction dates remain unresolved.",
-        "it": "Le selezioni effettive sulla mappa in inglese e italiano confermano il grado D per sagoma e datazione dei gruppi originali di Rialto e San Polo. Note, fonti, altri gradi e geometria coincidono con la base. Le fonti inquadrano l’attività a scala di quartiere; particelle precise e date dei singoli edifici restano irrisolte."
+        "en": "The sample failed 8 of 208 applicable checks (3.8%) on the audited revision: five open ground, marsh and water features and the three parts of the open timber Rialto crossing carried a roof grade where none applies. This PR grades four of those roofs N and PRs #268 and #271 the other four, and the re-check holds, so the row passes. The houses, churches, palaces and canal reaches all follow their recorded method and sources.",
+        "it": "Sulla revisione verificata il campione non superava 8 verifiche applicabili su 208 (3,8%): cinque elementi di terreno aperto, palude e acqua e le tre parti del passaggio ligneo scoperto di Rialto avevano un grado di copertura dove la copertura non esiste. Questa PR assegna N a quattro di quelle coperture e le PR #268 e #271 alle altre quattro, e la nuova verifica lo conferma, perciò la riga è approvata. Case, chiese, palazzi e tratti di rii seguono tutti il metodo e le fonti dichiarati."
       },
-      "record": "/reviews/district-audits/san-polo-c1346.json"
+      "record": "/reviews/district-audits/san-polo-c1346-independent-final.json"
     }
   },
   "santa-croce/c1200": {
@@ -998,29 +998,25 @@
   "san-polo/c1729": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review, Codex",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/san-polo-c1729.json",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Approve a locally registered 84.09 m sample of the Fabbriche Nuove and nine flat Ughi outlines. The earlier Pescaria bank, apron and Rio de le Becarie mouth still need a dated local fit. Wider c. 1729 parcel, roof and eaves checks remain open.",
-        "it": "Si approvano un campione delle Fabbriche Nuove di 84,09 m georeferenziato localmente e nove sagome piane da Ughi. Per la riva e lo spazio aperto della Pescaria e per la foce del Rio de le Becarie servono riscontri locali datati. Restano da verificare particelle, tetti e gronde nel resto del sestiere."
+        "en": "The sample fails 11 of 110 applicable checks (10.0%). A house over the public passage of the Sottoportico del Forner is two storeys lower than the floors the 1808 register records, the Fabbriche Nuove frontage kept placeholder height, roof and appearance although the range survives and Canaletto shows it, the Rialto roof lacked a depiction, and the 1590 and 1592 Rialto dates and four canal-fill years rest on one account each. This PR raises and regrades the Fabbriche frontage and cites dated views for the Rialto roof; the heights need a re-bake and the dates a primary record or an independent dated plan.",
+        "it": "Il campione non supera 11 verifiche applicabili su 110 (10,0%). Una casa sopra il passaggio pubblico del Sottoportico del Forner è due piani più bassa dei piani registrati dal catasto del 1808, il fronte delle Fabbriche Nuove aveva altezza, copertura e aspetto segnaposto benché il corpo esista ancora e Canaletto lo raffiguri, la copertura del ponte di Rialto non aveva una raffigurazione, e le date del ponte del 1590 e del 1592 e gli anni di quattro interramenti si basano ciascuno su un solo resoconto. Questa PR alza e riclassifica il fronte delle Fabbriche e cita vedute datate per la copertura di Rialto; le altezze richiedono un nuovo bake e le date una fonte primaria o una pianta datata indipendente."
       },
-      "followUp": {
-        "en": "On 25 November 2026, the local fit placed the Pescaria corridor approximately. The held-out 1808 mouth centre was 10.32 m away across the channel, exceeding the 6.27–6.39 m between the points picked on Ughi’s engraving. The exact bank, apron perimeter and both mouth returns remain on hold. RCIN 400668 depicts the Fabbriche Vecchie. The separately aligned 84.09 m Nuove sample remains in use, with grade D for its schematic height, roof and appearance.",
-        "it": "Il 25 novembre 2026, la georeferenziazione locale ha dato una posizione approssimativa del corridoio della Pescaria. Al centro della foce rilevato nel 1808 ed escluso dall’adattamento, lo scarto trasversale è di 10,32 m e supera i 6,27–6,39 m tra i punti letti nell’incisione di Ughi. Restano da definire il tracciato esatto della riva, il perimetro dello spazio aperto e i due risvolti della foce. RCIN 400668 raffigura le Fabbriche Vecchie. Il campione delle Nuove di 84,09 m, allineato separatamente, resta in uso, con grado D per altezza, copertura e aspetto schematici."
-      }
+      "record": "/reviews/district-audits/san-polo-c1729-independent-final.json"
     }
   },
   "giudecca/c1863": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent Giudecca c. 1863 scene reviewer",
-      "date": "2026-11-24",
-      "record": "/reviews/district-audits/giudecca-c1863.json",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
       "note": {
-        "en": "Four approximate ground selections show the western San Biagio bank, the pre-mill compound and its court, the Convertite quay group and a study window in the existing offshore water. Six modern building forms are omitted in c. 1863. Three independent alignment checks east of the controls differ by 10–33 m. The west tip and offshore window have no independent accuracy estimate. The exact bank, survey date, historic deposits and tidal conditions remain uncertain. The district review remains open.",
-        "it": "Quattro selezioni planimetriche approssimative mostrano la riva occidentale di San Biagio, il complesso precedente al mulino con il suo cortile, il gruppo edilizio sulla riva delle Convertite e un’area di confronto nello specchio d’acqua al largo già rappresentato. Nell’edizione del 1863 circa sono omessi sei volumi di edifici moderni. Tre verifiche indipendenti a est dei punti di allineamento danno scarti di 10–33 m. Per l’estremità occidentale e l’area al largo manca una stima indipendente della precisione. Restano incerti il tracciato esatto della riva, la data del rilievo, gli eventuali depositi storici e le condizioni di marea. La revisione della Giudecca rimane aperta."
-      }
+        "en": "Two of the 12 sampled walls stand on ground that the registered Ettling plan and the 1846 plan both show without buildings. The modern stock outside the four traced selections is carried back unmasked, and modern industrial structures of 33 m and 23 m stand on open ground at San Biagio. The Zitelle stand at 7.63 m without their dome.",
+        "it": "Due dei 12 muri estratti sorgono su terreno che la pianta di Ettling georeferenziata e quella del 1846 mostrano entrambe senza edifici. Il tessuto moderno esterno alle quattro selezioni tracciate è riportato senza maschera, e strutture industriali moderne di 33 m e 23 m sorgono su terreno libero a San Biagio. Le Zitelle sono alte 7,63 m e prive della cupola."
+      },
+      "record": "/reviews/district-audits/giudecca-c1863-independent-final.json"
     }
   },
   "cannaregio/1913": {
@@ -1142,13 +1138,13 @@
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+      "reviewer": "Independent final review · San Polo (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "The standard draw fails 5 of 222 checks (2.3%), above the 2% threshold, and the supplementary market checks add eight failures for 13 of 234. Two Rialto dates lack corroboration, and the market walls fail on footprint, height, appearance and date. The fixed frames were checked from the published tiles, not the live scene.",
-        "it": "Il campione ordinario non supera 5 verifiche su 222 (2,3%), oltre la soglia del 2%, e le verifiche aggiuntive del mercato aggiungono otto esiti negativi, per 13 su 234. Due date del ponte di Rialto non sono confermate e i muri del mercato non superano le verifiche di sagoma, altezza, aspetto e data. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+        "en": "The sample fails 2 of 84 applicable checks (2.4%), above the threshold: the 1590 crossing and the 1592 shops each rest on one account and need a primary record. The re-check of the earlier editor findings finds two still open, both needing a re-bake: the San Rocco dome drum keeps a flat schematic cap instead of its mapped dome, and the two market volumes keep appearance B while drawn as plain walls, the cause found in 1913.",
+        "it": "Il campione non supera 2 verifiche applicabili su 84 (2,4%), oltre la soglia: il passaggio del 1590 e le botteghe del 1592 si basano ciascuno su un solo resoconto e richiedono una fonte primaria. La nuova verifica dei rilievi precedenti dei redattori ne trova due ancora aperti, entrambi da risolvere con un nuovo bake: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola cartografata, e i due volumi del mercato mantengono l’aspetto B pur essendo disegnati come muri semplici, la causa riscontrata nel 1913."
       },
-      "record": "/reviews/district-audits/san-polo-1997-independent.json"
+      "record": "/reviews/district-audits/san-polo-1997-independent-final.json"
     }
   },
   "santa-croce/today": {
@@ -1226,13 +1222,13 @@
     },
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent atlas review · San Polo 1997 and Today (GPT-6.2 Sol)",
+      "reviewer": "Independent final review · San Polo (Claude)",
       "date": "2026-11-28",
       "note": {
-        "en": "The audit fails 78 of 342 checks (22.8%). Generalized survey rings and their clipped remnants account for 70 footprint and roof failures across the 35 sampled survey walls, and both reviewed Rialto walls keep unsupported D grades. The fixed frames were checked from the published tiles, not the live scene.",
-        "it": "La verifica non supera 78 controlli su 342 (22,8%). Gli anelli di rilievo generalizzati e i loro residui ritagliati causano 70 esiti negativi di sagoma e tetto nei 35 muri di rilievo campionati, e i due muri rilevati presso Rialto mantengono gradi D non giustificati. Le inquadrature fisse sono state controllate sulle tessere pubblicate, non sulla scena dal vivo."
+        "en": "The sample fails 2 of 96 applicable checks (2.1%), just above the threshold: the 1590 crossing and the 1592 shops each rest on one account and need a primary record. The earlier editor findings are resolved in the re-baked tiles except one: the San Rocco dome drum still carries a flat schematic cap instead of its mapped metal dome, so the row waits for the bake that draws it.",
+        "it": "Il campione non supera 2 verifiche applicabili su 96 (2,1%), appena oltre la soglia: il passaggio del 1590 e le botteghe del 1592 si basano ciascuno su un solo resoconto e richiedono una fonte primaria. I rilievi precedenti dei redattori sono risolti nelle tessere rigenerate tranne uno: il tamburo della cupola di San Rocco ha ancora una copertura piana schematica invece della cupola metallica cartografata, perciò la riga attende il bake che la disegni."
       },
-      "record": "/reviews/district-audits/san-polo-today-independent.json"
+      "record": "/reviews/district-audits/san-polo-today-independent-final.json"
     }
   },
   "castello/c1200": {
@@ -1593,6 +1589,126 @@
         "it": "Il recinto di San Nicolò, il suolo della basilica e la basilica poggiano ora su una nuova cella di riva del Lido con acqua bassa, di lavoro e alta, a circa 14 m dal suo margine, e il monastero non appare più come un isolotto. La cella di 71.847 m² è sottratta al bacino lagunare, ha grado C per posizione e data e D per perimetro e quota schematici, e cita il rilievo del 2025, la storia di Merlo e Villehardouin. La sezione conta ora 24 unità di terreno, di cui 10 cambiano ancora classe su circa 99,6 km², e restano validi i gradi di Malamocco e le correzioni delle coperture della revisione finale."
       },
       "record": "/reviews/district-audits/lido-mainland-edge-c1346-independent-final-recheck.json"
+    }
+  },
+  "san-polo/1500": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The 12 sampled roof units and 15 mandatory records fail 8 of 104 applicable checks (7.7%). Two houses are drawn two storeys lower than the floors the 1808 register records, a citywide cause that needs a re-bake, and the 1590 and 1592 Rialto dates and the years of four later canal fills each rest on one account, so they need a primary record or an independent dated plan. The fixed views show no floating, doubled or anachronistic forms.",
+        "it": "Le 12 unità di tetto estratte e i 15 elementi obbligatori non superano 8 verifiche applicabili su 104 (7,7%). Due case sono disegnate due piani più basse dei piani registrati dal catasto del 1808, una causa che riguarda tutta la città e richiede un nuovo bake, e le date del ponte di Rialto del 1590 e del 1592 e gli anni di quattro interramenti successivi si basano ciascuno su un solo resoconto, perciò richiedono una fonte primaria o una pianta datata indipendente. Le inquadrature fisse non mostrano forme sospese, doppie o anacronistiche."
+      },
+      "record": "/reviews/district-audits/san-polo-1500-independent-final.json"
+    }
+  },
+  "san-polo/c1863": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample fails 7 of 84 applicable checks (8.3%): four houses are two storeys lower than the floors the 1808 register records, the Rialto roof cited only dimension sources, and the 1590 and 1592 dates each rest on one account. This PR fixes the Rialto roof; the heights need the same re-bake as 1846 and the two dates a primary record. The fixed views show no visible errors.",
+        "it": "Il campione non supera 7 verifiche applicabili su 84 (8,3%): quattro case sono due piani più basse dei piani registrati dal catasto del 1808, la copertura del ponte di Rialto citava solo fonti dimensionali e le date del 1590 e del 1592 si basano ciascuna su un solo resoconto. Questa PR corregge la copertura di Rialto; le altezze richiedono lo stesso nuovo bake del 1846 e le due date una fonte primaria. Le inquadrature fisse non mostrano errori visibili."
+      },
+      "record": "/reviews/district-audits/san-polo-c1863-independent-final.json"
+    }
+  },
+  "san-polo/c1886": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample fails 6 of 90 applicable checks (6.7%): one house is two storeys lower than the floors the 1808 register records, the 1884 iron canopy of the fish market is graded for an inferred 6 m height and roof but drawn as a flat projection, the Rialto roof cited only dimension sources, and the 1590 and 1592 dates each rest on one account. This PR fixes the Rialto roof; the canopy and the heights need a re-bake and the two dates a primary record.",
+        "it": "Il campione non supera 6 verifiche applicabili su 90 (6,7%): una casa è due piani più bassa dei piani registrati dal catasto del 1808, la tettoia in ferro della Pescheria del 1884 ha gradi per un’altezza ipotizzata di 6 m e per la copertura ma è disegnata come proiezione piana, la copertura del ponte di Rialto citava solo fonti dimensionali e le date del 1590 e del 1592 si basano ciascuna su un solo resoconto. Questa PR corregge la copertura di Rialto; la tettoia e le altezze richiedono un nuovo bake e le due date una fonte primaria."
+      },
+      "record": "/reviews/district-audits/san-polo-c1886-independent-final.json"
+    }
+  },
+  "san-polo/1913": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · San Polo (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "The sample fails 8 of 101 applicable checks (7.9%): two houses are two storeys lower than the floors the 1808 register records, the rebuilt Stalon and wholesale loggia are graded B for appearance although drawn as plain volumes, the cleared campo graded its inapplicable height D, the Rialto roof cited only dimension sources, and the 1590 and 1592 dates each rest on one account. This PR fixes the campo and the Rialto roof; the rest needs a re-bake or a primary record.",
+        "it": "Il campione non supera 8 verifiche applicabili su 101 (7,9%): due case sono due piani più basse dei piani registrati dal catasto del 1808, lo Stalon ricostruito e la loggia all’ingrosso hanno aspetto B benché disegnati come volumi semplici, il campo liberato dava grado D a un’altezza non applicabile, la copertura del ponte di Rialto citava solo fonti dimensionali e le date del 1590 e del 1592 si basano ciascuna su un solo resoconto. Questa PR corregge il campo e la copertura di Rialto; il resto richiede un nuovo bake o una fonte primaria."
+      },
+      "record": "/reviews/district-audits/san-polo-1913-independent-final.json"
+    }
+  },
+  "giudecca/c1200": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "All ten Giudecca features in c. 1200 were checked: the Sant’Eufemia settled ground with its two low houses, the back marsh, the channel and six landscape cells, and the fixed views show no floating, misplaced or anachronistic geometry. The settled ground, back marsh and channel graded their roofs D although they have no roof, 5% of the attributes checked. They and the other flat Giudecca site patches now grade the roof N, and the re-check passes.",
+        "it": "Sono stati verificati tutti i dieci elementi della Giudecca intorno al 1200: il terreno abitato di Sant’Eufemia con le sue due case basse, la bassura retrostante, il canale e sei celle del paesaggio, e le vedute fisse non mostrano geometrie sospese, fuori posto o anacronistiche. Il terreno abitato, la bassura e il canale avevano il grado D per la copertura benché non ne abbiano, il 5% degli attributi verificati. Ora queste e le altre aree piane della Giudecca medievale portano N per la copertura, e la nuova verifica è superata."
+      },
+      "record": "/reviews/district-audits/giudecca-c1200-independent-final.json"
+    }
+  },
+  "giudecca/c1346": {
+    "independent": {
+      "status": "passed",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Twelve of the 17 ordinary Giudecca features in c. 1346, drawn with a fixed hash, were checked together with the dated Santi Biagio e Cataldo convent, its ground and the later Sant’Eufemia houses, and the fixed views show nothing out of place. The back fill and the convent ground graded their roofs D although they have no roof, 2.1% of the attributes checked. Every flat Giudecca site patch now grades the roof N, and the re-check passes.",
+        "it": "Sono stati verificati 12 dei 17 elementi ordinari della Giudecca intorno al 1346, estratti con un hash fisso, insieme al monastero datato dei Santi Biagio e Cataldo, al suo terreno e alle case più tarde di Sant’Eufemia, e le vedute fisse non mostrano nulla fuori posto. La bonifica retrostante e il terreno del monastero avevano il grado D per la copertura benché non ne abbiano, il 2,1% degli attributi verificati. Ora ogni area piana della Giudecca medievale porta N per la copertura, e la nuova verifica è superata."
+      },
+      "record": "/reviews/district-audits/giudecca-c1346-independent-final.json"
+    }
+  },
+  "giudecca/1500": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Giudecca in 1500 keeps 358 modern outlines with storey-rule heights and only two traced frontage groups. Two of the 12 sampled walls stand where de’ Barbari’s view and the registered Ughi plan show gardens or open shore, and a 33 m industrial structure, a 23 m industrial block and the Zitelle, inaugurated in 1586, also stand. The Redentore locator now grades its undrawn attributes N; the stock needs a period mask at the next bake.",
+        "it": "Nel 1500 la Giudecca conserva 358 sagome moderne con altezze dalla regola dei piani e solo due gruppi di fronte tracciati. Due dei 12 muri estratti sorgono dove la veduta di de’ Barbari e la pianta di Ughi georeferenziata mostrano orti o riva aperta, e sorgono anche una struttura industriale di 33 m, un corpo industriale di 23 m e le Zitelle, inaugurate nel 1586. Il punto del Redentore ha ora grado N per gli attributi non disegnati; il tessuto richiede una maschera d’epoca alla prossima elaborazione."
+      },
+      "record": "/reviews/district-audits/giudecca-1500-independent-final.json"
+    }
+  },
+  "giudecca/c1729": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Three of the 12 sampled walls stand in gardens on the registered Ughi plan, including the radiating garden where the 1846 scene already omits the same wall. The modern stock outside the two traced groups covers the gardens of the eastern end, and modern industrial structures of 33 m and 23 m stand in the San Biagio gardens. The Zitelle stand at 7.63 m without their dome.",
+        "it": "Tre dei 12 muri estratti sorgono in giardini della pianta di Ughi georeferenziata, compreso il giardino a raggiera dove la scena del 1846 omette già lo stesso muro. Il tessuto moderno esterno ai due gruppi tracciati copre i giardini della punta orientale, e strutture industriali moderne di 33 m e 23 m sorgono negli orti di San Biagio. Le Zitelle sono alte 7,63 m e prive della cupola."
+      },
+      "record": "/reviews/district-audits/giudecca-c1729-independent-final.json"
+    }
+  },
+  "giudecca/c1886": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Three of the 12 sampled walls stand in gardens on the registered Wagner & Debes plan, which still shows most of the southern and eastern Giudecca as gardens. Beside the flat first Stucky group, modern industrial structures of 33 m and 23 m stand in those gardens. The Zitelle stand at 7.63 m without their dome.",
+        "it": "Tre dei 12 muri estratti sorgono in orti della pianta di Wagner & Debes georeferenziata, che mostra ancora a orti gran parte della Giudecca meridionale e orientale. Accanto al primo gruppo Stucky, reso piano, strutture industriali moderne di 33 m e 23 m sorgono in quegli orti. Le Zitelle sono alte 7,63 m e prive della cupola."
+      },
+      "record": "/reviews/district-audits/giudecca-c1886-independent-final.json"
+    }
+  },
+  "giudecca/1913": {
+    "independent": {
+      "status": "corrections-required",
+      "reviewer": "Independent final review · Giudecca (Claude)",
+      "date": "2026-11-28",
+      "note": {
+        "en": "Four of the 12 sampled walls stand in gardens on the registered 1913 Baedeker plan, which shows the eastern end and much of the southern shore as gardens. The sampled Zitelle complex is drawn at 7.63 m without the dome that the 1911 photoplan shows, and walls that the earlier 1913 audit held on garden sites still stand. The stock needs a period mask at the next bake.",
+        "it": "Quattro dei 12 muri estratti sorgono in orti della pianta Baedeker del 1913 georeferenziata, che mostra a orti la punta orientale e gran parte della riva meridionale. Il complesso delle Zitelle, estratto nel campione, è alto 7,63 m e privo della cupola che il fotopiano del 1911 mostra, e restano in piedi muri che la verifica precedente del 1913 aveva sospeso su aree a orto. Il tessuto richiede una maschera d’epoca alla prossima elaborazione."
+      },
+      "record": "/reviews/district-audits/giudecca-1913-independent-final.json"
     }
   }
 }
