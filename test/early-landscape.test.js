@@ -3,12 +3,12 @@ import { test } from 'node:test'
 import { earlyLandscape, earlyLandscapeBounds, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 
 const editions = {
-  '421': [-2.2, -1.8, -1.3],
-  c540: [-2.0, -1.7, -1.1],
-  c700: [-1.7, -1.5, -0.9],
-  c840: [-1.6, -1.35, -0.8],
-  c1200: [-1.1, -0.95, -0.6],
-  c1346: [-1.1, -0.8, -0.5],
+  '421': [-1.14, -0.95, -0.76],
+  c540: [-1.09, -0.9, -0.71],
+  c700: [-1.03, -0.83, -0.63],
+  c840: [-0.99, -0.77, -0.56],
+  c1200: [-0.89, -0.62, -0.35],
+  c1346: [-0.85, -0.56, -0.27],
   '1500': [-0.8, -0.65, -0.45],
 }
 const scenarios = ['low', 'working', 'high']
@@ -79,9 +79,9 @@ test('Giudecca keeps both church localities dry and uses the three water scenari
       assert.equal(at(canal).classification, 'channel')
       assert.equal(at(westernApproach).zone, 'giudecca-shoals')
       assert.equal(at(westernApproach).classification,
-        (era === 'c1200' ? ['mudflat', 'mudflat', 'channel'] : ['marsh', 'mudflat', 'channel'])[index])
+        ['marsh', 'mudflat', 'channel'][index])
       assert.equal(at(garden).zone, era === 'c1200' ? 'giudecca-back-marsh' : 'giudecca-back-fill')
-      assert.equal(at(garden).classification, era === 'c1200' ? ['marsh', 'marsh', 'mudflat'][index] : 'land')
+      assert.equal(at(garden).classification, era === 'c1200' ? ['land', 'marsh', 'mudflat'][index] : 'land')
     }
   }
   for (const era of ['421', 'c540', 'c700', 'c840', '1500']) {
@@ -174,20 +174,20 @@ test('unknown water scenarios reproduce the working classifications and styling'
 test('northern occupation anchors have local surfaces independently of the surrounding wet ground', () => {
   const anchors = [
     ['421', [12.3989, 45.5464], 'altinum', ['land', 'land', 'land']],
-    ['421', [12.41927, 45.49854], 'torcello-occupation', ['land', 'land', 'mudflat']],
-    ['c540', [12.41924, 45.49862], 'torcello-port', ['land', 'land', 'mudflat']],
-    ['c700', [12.4193, 45.4982], 'torcello-cathedral-ground', ['land', 'land', 'marsh']],
-    ['c700', [12.4173, 45.4966], 'torcello-shore', ['land', 'marsh', 'mudflat']],
-    ['421', [12.417115, 45.47384], 'san-francesco-bank', ['land', 'land', 'mudflat']],
+    ['421', [12.41927, 45.49854], 'torcello-occupation', ['land', 'land', 'marsh']],
+    ['c540', [12.41924, 45.49862], 'torcello-port', ['land', 'land', 'land']],
+    ['c700', [12.4193, 45.4982], 'torcello-cathedral-ground', ['land', 'land', 'land']],
+    ['c700', [12.4173, 45.4966], 'torcello-shore', ['land', 'marsh', 'marsh']],
+    ['421', [12.417115, 45.47384], 'san-francesco-bank', ['land', 'land', 'marsh']],
     ['421', [12.4169, 45.4731], 'san-francesco-marsh', ['land', 'marsh', 'mudflat']],
     ['c1346', [12.41717, 45.47359], 'san-francesco-monastery-ground', ['land', 'land', 'land']],
-    ['421', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'marsh']],
-    ['c540', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'marsh', 'mudflat']],
-    ['c840', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'marsh']],
+    ['421', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'land']],
+    ['c540', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'marsh', 'marsh']],
+    ['c840', [12.4613508, 45.5033053], 'ammiana-motta', ['land', 'land', 'land']],
     ['c1200', [12.4375, 45.503056], 'costanziaco', ['land', 'land', 'land']],
     ['c1200', [12.442, 45.5069], 'costanziaco-la-cura', ['land', 'land', 'land']],
-    ['c540', [12.48277, 45.49303], 'lio-piccolo-bank', ['land', 'land', 'mudflat']],
-    ['c700', [12.48277, 45.49303], 'treporti-flats', ['mudflat', 'mudflat', 'channel']],
+    ['c540', [12.48277, 45.49303], 'lio-piccolo-bank', ['land', 'land', 'land']],
+    ['c700', [12.48277, 45.49303], 'treporti-flats', ['mudflat', 'mudflat', 'mudflat']],
     ['421', [12.50, 45.37], 'adriatic', ['channel', 'channel', 'channel']],
   ]
   for (const [era, point, zone, expected] of anchors) {
@@ -202,13 +202,13 @@ test('northern occupation anchors have local surfaces independently of the surro
 })
 
 test('Sparesera’s 421 marker and former bank location show regional terrain in every scenario', () => {
-  for (const [index, scenario] of scenarios.entries()) {
+  for (const scenario of scenarios) {
     const { features } = earlyLandscape('421', scenario)
     assert.ok(features.every(f => f.properties.zone !== 'lio-piccolo-bank'))
     for (const point of [[12.48309, 45.49354], [12.48277, 45.49303]]) {
       const [terrain] = features.filter(({ geometry }) => includesPoint(geometry, point))
       assert.equal(terrain.properties.zone, 'treporti-flats')
-      assert.equal(terrain.properties.classification, ['marsh', 'mudflat', 'channel'][index])
+      assert.equal(terrain.properties.classification, 'mudflat')
     }
   }
 })

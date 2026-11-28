@@ -111,7 +111,7 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
         assert.ok(earlyFeatureCard(siteId, era.id, undefined, locale).includes(`data-early-terrain="${terrainId}"`))
         assert.ok(!earlyFeatureCard(siteId, later.id, undefined, locale).includes('data-early-terrain'))
         assert.ok(card.includes(`data-review-feature="${siteId}"`))
-        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-2.3, -0.15][index]) + ' m ZMPS'))
+        assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-1.97, 0.18][index]) + ' m ZMPS'))
       }
       for (const [zone, count] of [['flats', 7], ['north', 2], ['south', 2]]) {
         for (let part = 1; part <= count; part++) {

@@ -35,7 +35,7 @@ test('Lido terrain has no roof grade and the San Nicolò opening is labelled sch
 })
 
 test('each Lido row states the number and area of its water-sensitive cells', () => {
-  const count = { en: { 9: 'Nine', 10: 'Ten' }, it: { 9: 'Nove', 10: 'Dieci' } }
+  const count = { en: { 3: 'Three', 9: 'Nine', 10: 'Ten' }, it: { 3: 'Tre', 9: 'Nove', 10: 'Dieci' } }
   for (const eraId of eras) {
     const sensitive = edgeTerrain(eraId).filter(record => record.sensitive)
     const km2 = sensitive.reduce((sum, record) => sum + record.polygons.reduce((m2, part) => m2 + part.areaM2, 0), 0) / 1e6
