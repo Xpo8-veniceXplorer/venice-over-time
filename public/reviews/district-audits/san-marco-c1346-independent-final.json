@@ -1,0 +1,602 @@
+{
+  "area": "san-marco",
+  "edition": "c1346",
+  "key": "san-marco/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · san-marco (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/san-marco-c1346-independent-final.json",
+  "note": {
+    "en": "A seeded draw of 12 roof units and open plots and all 18 site features, including the Gothic works of the ducal centre, hold their grades, and no attribute of the detailed site is D. The roofs of the Rialto bank, the Grand Canal and the San Giorgio ground, graded D on ground or water that has none, are corrected to not applicable (3 of 180 attributes). The fixed views show the lead-covered domes and the basin arcade under construction, with no visible errors.",
+    "it": "In un’estrazione con seme fisso di 12 unità di tetto e lotti liberi e in tutti i 18 elementi di sito, comprese le opere gotiche del centro ducale, i gradi risultano confermati e nessun attributo del sito di dettaglio è D. Le coperture della riva di Rialto, del Canal Grande e del suolo di San Giorgio, classificate D su terreno o acqua che non ne hanno, sono corrette come non applicabili (3 attributi su 180). Le viste fisse mostrano le cupole rivestite di piombo e il porticato sul bacino in costruzione, senza errori visibili."
+  },
+  "method": {
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464; main has since moved to 5464110d without touching these records. A seeded draw of 12 block-pipeline records and every site feature of the row were checked attribute by attribute against their recorded reasoning, the research profiles and the drawn geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464; il ramo principale è poi passato a 5464110d senza modificare queste schede. Un’estrazione con seme fisso di 12 schede della pipeline degli isolati e tutti gli elementi di sito della sezione sono stati verificati attributo per attributo rispetto alle motivazioni registrate, ai profili della ricerca e alla geometria disegnata. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+  },
+  "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "sample": {
+    "run": "san-marco-c1346-final-0beff46",
+    "method": "The ordinary population is every selectable record of the #244, #263 and #264 pipelines that San Marco owns: roof units and open plots of `data/period-city/blocks-c1346.geojson.gz`, its church and palace records, and the canal reaches whose largest overlap is San Marco. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn; `auditPlan` itself accepts only late rows. The mandatory IDs are every site feature of the row from `node scripts/evidence-audit.mjs inventory --early`, the early equivalent of `mandatoryAuditIds`.",
+    "population": 2302,
+    "ordinary": [
+      "c1346-epfl1808-12538-block-32d7c8e9c418d5bd",
+      "c1346-epfl1808-10398-block-022e5574465e6a5a",
+      "c1346-epfl1808-6489-block-e9b6d0a5ca53d0bb",
+      "c1346-epfl1808-3304-block-b88520d47ae5d088",
+      "c1346-epfl1808-15102-block-3f414cad8b52aa64",
+      "c1346-epfl1808-14869-block-3f414cad8b52aa64",
+      "c1346-epfl1808-6396-block-54518ca62fce3207",
+      "c1346-epfl1808-2971-block-1ea0a1666c51d345",
+      "c1346-epfl1808-13738-block-31e505b1440c8b69",
+      "c1346-epfl1808-8359-block-85d3c61a5b9db969",
+      "c1346-epfl1808-6537-block-ddccbf84e0fd380d",
+      "c1346-epfl1808-9955-block-894adc1573083b53"
+    ],
+    "mandatory": [
+      "ducal-baptistery-works",
+      "ducal-basilica",
+      "ducal-basilica-narthex-turns",
+      "ducal-basilica-west-marble",
+      "ducal-campanile",
+      "ducal-gothic-basin-works",
+      "ducal-ziani-piazzetta",
+      "ducal-ziani-towers",
+      "medieval-ca-farsetti",
+      "medieval-ca-loredan",
+      "medieval-fondaco-tedeschi",
+      "medieval-grand-canal",
+      "medieval-piazza-brick-paving",
+      "medieval-rialto-east-bank",
+      "medieval-rialto-timber-decks",
+      "medieval-rialto-timber-leaves",
+      "medieval-rialto-timber-piles",
+      "medieval-san-giorgio-monastic-ground"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 180,
+    "failed": 3,
+    "failureRate": 0.0167,
+    "threshold": 0.02,
+    "visibleErrors": 0,
+    "verdict": "passed",
+    "countingRule": "Each ordinary record and each site or revision counts six attributes; each dated event counts one, its date and record, because events carry no per-attribute grades. An attribute fails when its cited source or the drawn geometry does not support the grade, or when it is D although the atlas itself holds evidence for a better grade (the owner’s D rule).",
+    "ordinary": "Each sampled roof unit keeps its 1808 parcel inside the dated built edge, overlaps no canal, church, palace or other unit, and takes its storeys and height from its setting’s research range as the profile states: 3.1 m per timber storey, 4.45 m for one masonry storey and Dorigo’s 8.9 m and 12.4 m for two and three. Materials follow the edition’s shares. Open plots carry height and roof N and cite documented open ground or the setting’s share.",
+    "mandatory": [
+      {
+        "id": "ducal-baptistery-works",
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "The Procuratoria places the Baptistery under Andrea Dandolo (1343–1354) in an older space; the low unfinished volume and its unknown height are stated at C.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-basilica",
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "The church consecrated in 1094 stands on its surveyed site (position A). Boston College’s plan and the Procuratoria’s chronology support the cross plan and five domes at C and the 1094 date at B. The view shows the 13th-century lead-covered shells.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-basilica-narthex-turns",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "Schematic returns of the porch at C follow the chapter and the modern plan, as the note states.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-basilica-west-marble",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "The Sant’Alipio mosaic, dated c. 1265 by the Procuratoria, shows the marble front, the horses and three domes (appearance B); the dome sections and mounts are inferred (C).",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-campanile",
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "The Procuratoria records the rise to 60 m in 1148–1156 and the belfry of 1156–1172 (date B); the shaft takes the rebuilt tower’s 12 m square and the gilt spire is inferred (C). The view shows the spire.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-gothic-basin-works",
+        "grades": {
+          "position": "A",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "MUVE dates the rebuilding from about 1340; the waterfront range follows the surviving footprint (position A) and the amount completed by c. 1346 is stated as unknown (C). The view shows the arcade under construction.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-ziani-piazzetta",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "MUVE’s guide and di Lenardo et al. place Ziani’s court wing on the Piazzetta; its volume and arcade follow the Venetian-Byzantine analogy at C.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "ducal-ziani-towers",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Howard reads the crenellated towers in Poggibonsi’s drawing as possible remnants of the older palace; their locations and dimensions are inferred at C.",
+        "detailedSite": "ducal-centre"
+      },
+      {
+        "id": "medieval-ca-farsetti",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Dorigo’s plan of 79 × 100 Roman feet after the 1147 demolition supports position, footprint and height at C."
+      },
+      {
+        "id": "medieval-ca-loredan",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Dorigo’s 70 × 100 Roman-foot plan and his dating of the portico support C; the optional arcade may postdate the edition, as the note states."
+      },
+      {
+        "id": "medieval-fondaco-tedeschi",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The German merchants’ fondaco, founded in 1228, is drawn as a block on its later site at C."
+      },
+      {
+        "id": "medieval-grand-canal",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "Water with a schematic course and width; position and date C, and the D placeholders outside the detailed sites, hold. Roof D states a placeholder roof on ground or water that has none; it should be N."
+      },
+      {
+        "id": "medieval-piazza-brick-paving",
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "An illustrative paving sample inside the open Piazza of di Lenardo et al. (2025): position, appearance and date C, and footprint, height and roof N, hold."
+      },
+      {
+        "id": "medieval-rialto-east-bank",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "A land edge drawn at ground level. Position, footprint, appearance and date C and height D, a placeholder outside the detailed sites, hold. Roof D states a placeholder roof on ground or water that has none; it should be N."
+      },
+      {
+        "id": "medieval-rialto-timber-decks",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The timber bridge on piles with a movable centre holds at C, as Dorigo and Paolino describe it."
+      },
+      {
+        "id": "medieval-rialto-timber-leaves",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The open movable centre holds at C."
+      },
+      {
+        "id": "medieval-rialto-timber-piles",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The timber piles hold at C."
+      },
+      {
+        "id": "medieval-san-giorgio-monastic-ground",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "check": "The 982 grant names a church, a vineyard and reclaimable ground; the patch marks the precinct at ground level, with height D a placeholder outside the detailed sites. Roof D states a placeholder roof on ground or water that has none; it should be N."
+      }
+    ],
+    "ordinaryRecords": [
+      {
+        "id": "c1346-epfl1808-12538-block-32d7c8e9c418d5bd",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A core gothic-brick house of 3 storeys at 12.43 m (Dorigo’s 42 Roman feet (12.4 m)), no taller than its 1500 estimate of 3, with a clay-roof-tile roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-10398-block-022e5574465e6a5a",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts timber house of 1 storeys at 3.1 m (1 timber storeys of 3.1 m), no taller than its 1500 estimate of 2, with a straw-thatch roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-6489-block-e9b6d0a5ca53d0bb",
+        "kind": "open-plot",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "An open plot from the outskirts open-plot share, inside the dated built edge and clear of canals and other records. Height and roof N, and position, footprint, appearance and date C with the profile’s reasoning, hold."
+      },
+      {
+        "id": "c1346-epfl1808-3304-block-b88520d47ae5d088",
+        "kind": "open-plot",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "An open plot from the outskirts open-plot share, inside the dated built edge and clear of canals and other records. Height and roof N, and position, footprint, appearance and date C with the profile’s reasoning, hold."
+      },
+      {
+        "id": "c1346-epfl1808-15102-block-3f414cad8b52aa64",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A core timber house of 2 storeys at 6.2 m (2 timber storeys of 3.1 m), no taller than its 1500 estimate of 2, with a clay-roof-tile roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-14869-block-3f414cad8b52aa64",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts gothic-brick house of 2 storeys at 8.88 m (Dorigo’s 30 Roman feet (8.9 m)), no taller than its 1500 estimate of 2, with a shingle roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-6396-block-54518ca62fce3207",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts timber house of 1 storeys at 3.1 m (1 timber storeys of 3.1 m), no taller than its 1500 estimate of 3, with a clay-roof-tile roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-2971-block-1ea0a1666c51d345",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts gothic-brick house of 2 storeys at 8.88 m (Dorigo’s 30 Roman feet (8.9 m)), no taller than its 1500 estimate of 2, with a clay-roof-tile roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-13738-block-31e505b1440c8b69",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A core gothic-brick house of 3 storeys at 12.43 m (Dorigo’s 42 Roman feet (12.4 m)), no taller than its 1500 estimate of 4, with a shingle roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-8359-block-85d3c61a5b9db969",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts timber house of 1 storeys at 3.1 m (1 timber storeys of 3.1 m), no taller than its 1500 estimate of 2, with a straw-thatch roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-6537-block-ddccbf84e0fd380d",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts timber house of 1 storeys at 3.1 m (1 timber storeys of 3.1 m), no taller than its 1500 estimate of 4, with a clay-roof-tile roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      },
+      {
+        "id": "c1346-epfl1808-9955-block-894adc1573083b53",
+        "kind": "roof-unit",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A outskirts timber house of 1 storeys at 3.1 m (1 timber storeys of 3.1 m), no taller than its 1500 estimate of 4, with a clay-roof-tile roof; inside the dated edge and clear of canals, churches and other units. All six C grades hold with the profile’s reasoning."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "ids": [
+        "medieval-grand-canal",
+        "medieval-rialto-east-bank",
+        "medieval-san-giorgio-monastic-ground"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "stated": {
+        "roof": "D"
+      },
+      "finding": "Ground and water have no roof, so the attribute is not applicable (N), as the c. 1200 Grand Canal and the accepted rows before 900 already grade it. Roof D states a placeholder roof.",
+      "resolution": "Fixed in bf151ab4 in `data/early-medieval.json` and re-checked. The Grand Canal record is shared with San Polo, which gains the same correction."
+    }
+  ],
+  "recheck": {
+    "commit": "bf151ab4",
+    "scope": "Only the failed roof attributes and the San Marco ground and water features with the same cause.",
+    "result": "The three San Marco land and water site features now grade the roof N in both editions.",
+    "tests": "test/early-medieval.test.js: the new test failed before the fix (expected N, actual D) and passes after it."
+  },
+  "bakeCorrections": [],
+  "otherRows": "The same roof D appears on land features owned by other areas, such as the Rialto west bank in San Polo. They were not changed here.",
+  "visual": {
+    "cameras": [
+      "san-marco-c1346-overview",
+      "san-marco-c1346-boundary",
+      "san-marco-c1346-ducal"
+    ],
+    "result": "No floating or water-borne geometry, double roofs, anachronistic buildings or missing landmarks. Canals run between the block groups and the Piazza is open."
+  },
+  "checksRun": [
+    "The seeded draw above over `blocks-c1346.geojson.gz`, `canals-c1346.geojson.gz` and the landmark records.",
+    "Each sampled unit checked against its setting profile (storeys, masonry and timber heights, material shares, open-plot share and documented open ground) and for overlap with canals, churches, palaces and neighbouring units.",
+    "Every site feature read with `earlyEvidence` from `scripts/early-coverage.mjs`, its grades checked against its note and sources and against the D rule for detailed sites.",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: overview, boundary and the ducal basin view, on a local release build in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
+  ],
+  "sourcesOpened": [
+    "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
+    "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
+    "https://archive.org/details/guidetovenetiand0000trin",
+    "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up",
+    "https://archive.org/details/idiariidimarinos06sanu/page/n70/mode/1up",
+    "https://archive.org/details/idiariidimarinos16sanu/page/n81/mode/1up",
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7",
+    "https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg",
+    "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627",
+    "https://commons.wikimedia.org/?curid=53761611",
+    "https://commons.wikimedia.org/wiki/File:Canale_grande_Venedig_2018-04-16_-_2_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg",
+    "https://commons.wikimedia.org/wiki/File:Island_of_San_Giorgio_Maggiore_in_the_Venetian_Lagoon_(2023).jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Alipio_facade_door_of_Saint_Mark%27s_Basilica_of_Venice_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+    "https://doi.org/10.3202/caa.reviews.2006.37",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43",
+    "https://en.wikipedia.org/wiki/Piazza_San_Marco#Pavement",
+    "https://it.wikipedia.org/wiki/Masegno#Storia",
+    "https://library.bc.edu/venetianart/exhibits/show/byzantine-venice--basilica-of-/plan",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8547",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8557",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+    "https://openlibrary.org/books/OL43748883M",
+    "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+    "https://torreorologio.visitmuve.it/en/il-museo/building-and-history/",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+    "https://www.abbaziasangiorgio.it/comunita-benedettina/",
+    "https://www.basilicasanmarco.it/basilica/campanile-2/",
+    "https://www.basilicasanmarco.it/basilica/mosaici-2/il-patrimonio-musivo/le-cappelle/il-battistero/",
+    "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+    "https://www.basilicasanmarco.it/en/essential-chronology/",
+    "https://www.clevelandart.org/art/1949.565",
+    "https://www.conoscerevenezia.it/?p=1077",
+    "https://www.conoscerevenezia.it/?p=22584",
+    "https://www.conoscerevenezia.it/?p=51573",
+    "https://www.conoscerevenezia.it/?p=60253",
+    "https://www.electa.it/prodotto/il-fondaco-dei-tedeschi-a-venezia/",
+    "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/",
+    "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/node/7578687313",
+    "https://www.openstreetmap.org/way/138803475",
+    "https://www.openstreetmap.org/way/138804537",
+    "https://www.openstreetmap.org/way/449267983",
+    "https://www.openstreetmap.org/way/813451645/history/3",
+    "https://www.openstreetmap.org/way/813824921/history/2",
+    "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
+    "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+    "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore"
+  ],
+  "sourcesNotReached": [
+    "https://doi.org/10.3390/heritage8020075",
+    "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+    "https://www.loc.gov/item/2001620482/",
+    "https://www.loc.gov/item/2002716890/",
+    "https://www.loc.gov/item/2006629148/"
+  ],
+  "sourcesNotReachedNote": "These hosts refused or timed out on scripted access (HTTP 403 for MDPI’s DOI resolver and the Library of Congress, a timeout for ARPAV’s GAIA). The claims they support were read through the atlas’s recorded limits and the other cited sources.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · san-marco (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "A seeded draw of 12 roof units and open plots and all 18 site features, including the Gothic works of the ducal centre, hold their grades, and no attribute of the detailed site is D. The roofs of the Rialto bank, the Grand Canal and the San Giorgio ground, graded D on ground or water that has none, are corrected to not applicable (3 of 180 attributes). The fixed views show the lead-covered domes and the basin arcade under construction, with no visible errors.",
+      "it": "In un’estrazione con seme fisso di 12 unità di tetto e lotti liberi e in tutti i 18 elementi di sito, comprese le opere gotiche del centro ducale, i gradi risultano confermati e nessun attributo del sito di dettaglio è D. Le coperture della riva di Rialto, del Canal Grande e del suolo di San Giorgio, classificate D su terreno o acqua che non ne hanno, sono corrette come non applicabili (3 attributi su 180). Le viste fisse mostrano le cupole rivestite di piombo e il porticato sul bacino in costruzione, senza errori visibili."
+    },
+    "record": "/reviews/district-audits/san-marco-c1346-independent-final.json"
+  }
+}

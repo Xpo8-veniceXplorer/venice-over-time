@@ -1,0 +1,535 @@
+{
+  "area": "san-marco",
+  "edition": "c1863",
+  "key": "san-marco/c1863",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final review · san-marco (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/san-marco-c1863-independent-final.json",
+  "note": {
+    "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile, the Fondaco and San Giorgio hold their grades and dated events (0 of 100 attributes fail). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
+    "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile, il Fondaco e San Giorgio confermano gradi ed eventi datati (0 attributi su 100 non conformi). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
+  },
+  "method": {
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a 5464110d senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+  },
+  "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "sample": {
+    "run": "san-marco-c1863-final-0beff46",
+    "method": "`node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era c1863 --run san-marco-c1863-final-0beff46 | node scripts/evidence-audit.mjs sample -` orders the published ordinary walls by the SHA-256 hash of [area, edition, run, id]. The first 12 of that order are the sample, the brief’s draw of about 12 in place of the plan’s 5%. The mandatory IDs are `mandatoryAuditIds` for the row: its sites and revisions, and their dated events.",
+    "population": 2579,
+    "ordinary": [
+      "epfl1808-7133",
+      "epfl1808-6506",
+      "epfl1808-6607",
+      "epfl1808-9697",
+      "epfl1808-6564",
+      "epfl1808-7485",
+      "epfl1808-4073",
+      "epfl1808-12058",
+      "epfl1808-1613",
+      "epfl1808-4284",
+      "epfl1808-3104",
+      "epfl1808-14324"
+    ],
+    "mandatory": [
+      "campanile-di-san-marco",
+      "fondaco-dei-tedeschi",
+      "san-giorgio-maggiore",
+      "campanile-cap-replacement",
+      "campanile-di-san-marco-1902",
+      "campanile-di-san-marco-1912",
+      "fondaco-1505-fire",
+      "fondaco-2016-intervention",
+      "giorgio-harbor-wall-depictions",
+      "giorgio-palladian-church",
+      "giorgio-teatro-verde-1954",
+      "san-giorgio-maggiore-1791",
+      "san-giorgio-maggiore-1951"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 100,
+    "failed": 0,
+    "failureRate": 0.0,
+    "threshold": 0.02,
+    "visibleErrors": 0,
+    "verdict": "passed",
+    "countingRule": "Each ordinary record and each site or revision counts six attributes; each dated event counts one, its date and record, because events carry no per-attribute grades. An attribute fails when its cited source or the drawn geometry does not support the grade, or when it is D although the atlas itself holds evidence for a better grade (the owner’s D rule).",
+    "ordinary": "See `ordinaryRecords`: each sampled wall’s grades are read from its rendered card and checked against its evidence key, the drawn geometry and the cited sources.",
+    "mandatory": [
+      {
+        "id": "campanile-di-san-marco",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The earlier tower stood until 14 July 1902. Its dimensions follow Donghi’s 1913 section, carried back at C. No attribute is D."
+      },
+      {
+        "id": "fondaco-dei-tedeschi",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The 1505–08 building stands; its outline and the 21.8 m model, close to the 21 m tagged on OpenStreetMap way 449267983, hold at C."
+      },
+      {
+        "id": "san-giorgio-maggiore",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The grades hold as placeholders outside the detailed sites: the walls are modern outlines carried back and the bell tower is a placeholder block. The note described only the 1500 proxy; it now describes the c. 1729 to 1913 scene.",
+        "recordDefect": "Fixed in e52e6f3d and re-checked."
+      }
+    ],
+    "events": [
+      {
+        "id": "campanile-cap-replacement",
+        "dates": "1489–1513",
+        "decision": "holds",
+        "check": "The first-state woodcut shows the interim cap; Sanudo’s diary (vol. XVI, col. 140) records work on the top of the tower in April 1513, which supports the end of the interval. The 1489 start rests on the Procuratoria, as the event states."
+      },
+      {
+        "id": "campanile-di-san-marco-1902",
+        "dates": "1902",
+        "decision": "holds",
+        "check": "Donghi 1913, “Dati statistici” (p. 362) lists “Caduta del campanile, 14 luglio 1902”."
+      },
+      {
+        "id": "campanile-di-san-marco-1912",
+        "dates": "1912",
+        "decision": "holds",
+        "check": "Donghi 1913, “Dati statistici” lists “Inaugurazione del nuovo Campanile, 25 aprile 1912”."
+      },
+      {
+        "id": "fondaco-1505-fire",
+        "dates": "1505",
+        "decision": "holds",
+        "check": "Sanudo’s diary (vol. VI, col. 126) records the fire of the night of 27–28 January 1505."
+      },
+      {
+        "id": "fondaco-2016-intervention",
+        "dates": "2016",
+        "decision": "holds",
+        "check": "OMA’s project page gives 2009–2016 and the completed conversion; the event stays a lead, as stated."
+      },
+      {
+        "id": "giorgio-harbor-wall-depictions",
+        "dates": "1729–1841",
+        "decision": "holds",
+        "check": "Ughi shows an open quay and the 1841 correction sheet the detached wall, which bracket its first appearance as the event states."
+      },
+      {
+        "id": "giorgio-palladian-church",
+        "dates": "1565–1611",
+        "decision": "holds",
+        "check": "The Palladio Museum entry supports the 1565 project and the façade of 1607–11; the event states that a primary record is still needed."
+      },
+      {
+        "id": "giorgio-teatro-verde-1954",
+        "dates": "1954",
+        "decision": "holds",
+        "check": "The census entry states that work began in September 1952 and the theatre opened on 11 July 1954."
+      },
+      {
+        "id": "san-giorgio-maggiore-1791",
+        "dates": "1791",
+        "decision": "holds",
+        "check": "Levi (1890), §67, p. 42: the earlier tower fell on 27 February 1774 and Buratti’s tower was completed on 24 December 1791."
+      },
+      {
+        "id": "san-giorgio-maggiore-1951",
+        "dates": "1951",
+        "decision": "holds",
+        "check": "The Ministry’s census entry for Teatro Verde states that Vittorio Cini founded the foundation in 1951."
+      }
+    ],
+    "ordinaryRecords": [
+      {
+        "id": "epfl1808-7133",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Casa d'affitto”; “Piccolo magazeno in pian terreno”. 18.6 m is 6 storeys of 3.1 m, from surveyed comparables, as record p13 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-6506",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Casa d'affitto con N° 2 botteghe”. 12.4 m is 4 storeys of 3.1 m, from surveyed comparables, as record p8 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-6607",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Casa superiore in tutti li piani unita al subalterno N° 2 del Numero di Mappa 1803”; “Bottega d'affitto”. 15.5 m is 5 storeys of 3.1 m, from surveyed comparables, as record p1 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-9697",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Casa d'affitto”. 9.3 m is 3 storeys of 3.1 m, which the storey rule gives for its 65 m² parcel (two storeys below 50 m², three below 180 m², four above). The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-6564",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Casa d'affitto”. 15.5 m is 5 storeys of 3.1 m, from surveyed comparables, as record p1 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-7485",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its parcel (IoU 0.98). The register records ground-floor warehouses (“Magazzini terreni”), which does not exclude rooms above under another entry; three storeys from surveyed comparables hold at C, as record p12 states."
+      },
+      {
+        "id": "epfl1808-4073",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.98), where the register records “Casa e bottega d'affitto”. 6.2 m is 2 storeys of 3.1 m, which the storey rule gives for its 32 m² parcel (two storeys below 50 m², three below 180 m², four above). The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-12058",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Casa d'affitto”; “Casa d'affitto”. 9.3 m is 3 storeys of 3.1 m, from surveyed comparables, as record p12 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-1613",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.98), where the register records “Casa d'affitto”. 12.4 m is 4 storeys of 3.1 m, from surveyed comparables, as record p8 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-4284",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its parcel (IoU 0.99). The register records “Casa diroccata d’affitto”, a ruined house in 1808; three storeys from the 91 m² parcel by the storey rule are carried into c. 1863 pending the Austrian sheets, which the C grades and the record state. Whether the house was rebuilt is not checked here."
+      },
+      {
+        "id": "epfl1808-3104",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Case con corte d'affitto”. 12.4 m is 4 storeys of 3.1 m, from surveyed comparables, as record p8 states. The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      },
+      {
+        "id": "epfl1808-14324",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The drawn wall matches its 1808 parcel (IoU 0.99), where the register records “Case d'affitto”. 12.4 m is 4 storeys of 3.1 m, which the storey rule gives for its 370 m² parcel (two storeys below 50 m², three below 180 m², four above). The 1808 outline carried into c. 1863 pending the Austrian sheets supports position, footprint and date at C, and roof and façade type are inferred at C."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "ids": [
+        "san-giorgio-maggiore"
+      ],
+      "attributes": [
+        "note"
+      ],
+      "finding": "The note described only the 1500 proxy, not the c. 1729 to 1913 scene.",
+      "resolution": "Fixed in e52e6f3d and re-checked."
+    }
+  ],
+  "bakeCorrections": [],
+  "visual": {
+    "cameras": [
+      "san-marco-c1863-overview",
+      "san-marco-c1863-boundary",
+      "campanile-di-san-marco-c1863-first",
+      "campanile-di-san-marco-c1863-second",
+      "campanile-di-san-marco-c1863-third",
+      "san-giorgio-maggiore-c1863-route",
+      "san-giorgio-maggiore-c1863-first",
+      "fondaco-c1863-rialto-first"
+    ],
+    "result": "No visible errors. The iron Accademia bridge of 1854, the Ala Napoleonica and the spired campanile are present; the San Giorgio bell tower is a disclosed placeholder."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
+  ],
+  "nonBlocking": [
+    {
+      "ids": [
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-7772233822-b93d68e722cba9d2"
+      ],
+      "change": "Carry the 1970 survey model of the San Giorgio bell tower back to 1846–1913, as recorded in the 1846 record.",
+      "editions": [
+        "c1863"
+      ]
+    },
+    {
+      "ids": [
+        "osm-1388003650-8ede0ec5631879f3",
+        "osm-1388006700-0c0262ed8e4aa500",
+        "osm-1388006700-1f17c427574cd0e9",
+        "osm-1388006700-48b7afe3943b91cb",
+        "osm-1388006700-6312205bd4e8d829",
+        "osm-1388006700-77e889127e35a22c",
+        "osm-1388006700-d7f8725196e1e5f5",
+        "osm-1388006700-e86dff427f983d72",
+        "osm-1388008450-b52eb875ebd85e5f",
+        "osm-1388009632-3065db9a0a19e3f5",
+        "osm-1388013470-5134baa0d6344681",
+        "osm-1388013470-c4a4dd6cefccd1fa",
+        "osm-1388025550-a5990fdd7724038e",
+        "osm-1388025550-ad30c53bedd0b2e9",
+        "osm-1388042432-75beac5546a6cbe5",
+        "osm-176512910-07658f2688430445",
+        "osm-176512910-938545cb7f3fb40b",
+        "osm-176512910-b8eaaf018f5ede51",
+        "osm-18041640-2c0e9018a0f000ab",
+        "osm-18041640-4a30bd9d6adef691",
+        "osm-18041640-63e8f9eb71e4736e",
+        "osm-18041640-7b2757eda19391af",
+        "osm-18041640-89bdd42dabf33371",
+        "osm-18041640-9e7eecd9ad1e32e6",
+        "osm-18041640-b4f2f6378e822b7f",
+        "osm-18041640-c2b4310f9b26c644",
+        "osm-18041640-e2969aa41c8d605a",
+        "osm-18041640-edc0af6d72cbc545",
+        "osm-18041640-f0f719f16ce0ed28",
+        "osm-19269730-0370b6cd5fb81d64",
+        "osm-19269730-18502b0f75bb0439",
+        "osm-19269730-3835cb976936e32c",
+        "osm-19269730-5acbd30baa784373",
+        "osm-19269730-8815b644fd345b1a",
+        "osm-19269730-c484ce7b8d4ff34b",
+        "osm-19269730-d7d90be51cfb623f",
+        "osm-19269730-e560c7aec90fdf59",
+        "osm-19269730-f9587f4718ed3b06",
+        "osm-19269730-fcf595b942b9b675",
+        "osm-19269990-072dc395fcef174a",
+        "osm-19270040-f716a94d3f50096e",
+        "osm-19270230-aaa9b8a3e0f98a0f",
+        "osm-20223010-4d273af753a41e78",
+        "osm-20223010-aae9f2d4f2aabcbd",
+        "osm-20223010-bbf251c533756328",
+        "osm-20223010-bf93e80b5a2f9b42",
+        "osm-20223010-e77fbaa412c66c3d",
+        "osm-2063332422-12c3c1843ab03ac1",
+        "osm-2063332422-cf0164ae50bc9d32",
+        "osm-20658830-43d310f9b869af3f",
+        "osm-20658830-5d3d78397fd95275",
+        "osm-20658830-806df2c8340f5f49",
+        "osm-20658830-b818462088a70d73",
+        "osm-20658830-dbf990945bd22d33",
+        "osm-20717560-7cc2d7664e555cf8",
+        "osm-23733090-6e7ebeb90ce0b4c2",
+        "osm-23733090-78fab8e5f9da9675",
+        "osm-23733090-f351787831e82707",
+        "osm-4310036220-0596725981fdf3ca",
+        "osm-4310036220-7d6cd0d7228a44fc",
+        "osm-4316137040-2d5efd84780dbb8f",
+        "osm-4316137040-7f2229aeb077a9ba",
+        "osm-4492680980-947a515720677736",
+        "osm-4492680980-d07a8da04fae4d6d",
+        "osm-4492680980-e0fb09658d728c9d",
+        "osm-4492680980-eb4a5f752f6418f2",
+        "osm-4494299170-a63e2f20400b0be8",
+        "osm-4500894290-2f718d4352430e7a",
+        "osm-4514402262-b35e76efb527ef26",
+        "osm-4514402292-26acc53c3720e0b0",
+        "osm-4514402302-5eb602e831130335",
+        "osm-4514402542-ae084c52ffc9c552",
+        "osm-4515722582-198c0568549010f9",
+        "osm-66393180-3c0bb5c1acd9d43a",
+        "osm-8108088212-fff9be87f88c691c",
+        "osm-8125565770-847111eeecd45002",
+        "osm-8134516540-da53e793ec184949"
+      ],
+      "change": "The 77 kept walls of this edition share the cause that fails the c. 1729 and 1913 samples (height, appearance and date D on the district record). None was drawn here; the correction is listed in the c. 1729 record.",
+      "editions": [
+        "c1863"
+      ]
+    }
+  ],
+  "sourcesOpened": [
+    "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
+    "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
+    "https://archive.org/details/guidetovenetiand0000trin",
+    "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up",
+    "https://archive.org/details/idiariidimarinos06sanu/page/n70/mode/1up",
+    "https://archive.org/details/idiariidimarinos16sanu/page/n81/mode/1up",
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7",
+    "https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg",
+    "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627",
+    "https://commons.wikimedia.org/?curid=53761611",
+    "https://commons.wikimedia.org/wiki/File:Canale_grande_Venedig_2018-04-16_-_2_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg",
+    "https://commons.wikimedia.org/wiki/File:Island_of_San_Giorgio_Maggiore_in_the_Venetian_Lagoon_(2023).jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Alipio_facade_door_of_Saint_Mark%27s_Basilica_of_Venice_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+    "https://doi.org/10.3202/caa.reviews.2006.37",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43",
+    "https://en.wikipedia.org/wiki/Piazza_San_Marco#Pavement",
+    "https://it.wikipedia.org/wiki/Masegno#Storia",
+    "https://library.bc.edu/venetianart/exhibits/show/byzantine-venice--basilica-of-/plan",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8547",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8557",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+    "https://openlibrary.org/books/OL43748883M",
+    "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+    "https://torreorologio.visitmuve.it/en/il-museo/building-and-history/",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+    "https://www.abbaziasangiorgio.it/comunita-benedettina/",
+    "https://www.basilicasanmarco.it/basilica/campanile-2/",
+    "https://www.basilicasanmarco.it/basilica/mosaici-2/il-patrimonio-musivo/le-cappelle/il-battistero/",
+    "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+    "https://www.basilicasanmarco.it/en/essential-chronology/",
+    "https://www.clevelandart.org/art/1949.565",
+    "https://www.conoscerevenezia.it/?p=1077",
+    "https://www.conoscerevenezia.it/?p=22584",
+    "https://www.conoscerevenezia.it/?p=51573",
+    "https://www.conoscerevenezia.it/?p=60253",
+    "https://www.electa.it/prodotto/il-fondaco-dei-tedeschi-a-venezia/",
+    "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/",
+    "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/node/7578687313",
+    "https://www.openstreetmap.org/way/138803475",
+    "https://www.openstreetmap.org/way/138804537",
+    "https://www.openstreetmap.org/way/449267983",
+    "https://www.openstreetmap.org/way/813451645/history/3",
+    "https://www.openstreetmap.org/way/813824921/history/2",
+    "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
+    "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+    "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore"
+  ],
+  "sourcesNotReached": [
+    "https://doi.org/10.3390/heritage8020075",
+    "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+    "https://www.loc.gov/item/2001620482/",
+    "https://www.loc.gov/item/2002716890/",
+    "https://www.loc.gov/item/2006629148/"
+  ],
+  "sourcesNotReachedNote": "These hosts refused or timed out on scripted access (HTTP 403 for MDPI’s DOI resolver and the Library of Congress, a timeout for ARPAV’s GAIA). The claims they support were read through the atlas’s recorded limits and the other cited sources.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final review · san-marco (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "All 12 sampled walls match their 1808 parcels and the storey rule, and the campanile, the Fondaco and San Giorgio hold their grades and dated events (0 of 100 attributes fail). The San Giorgio card, which described only the 1500 proxy, now describes the scene from c. 1729 to 1913. The fixed views show the iron Accademia bridge of 1854 and no visible errors; the San Giorgio bell tower stays a placeholder block, as its D height states.",
+      "it": "Tutti i 12 muri del campione corrispondono alle particelle del 1808 e alla regola dei piani, e il campanile, il Fondaco e San Giorgio confermano gradi ed eventi datati (0 attributi su 100 non conformi). La scheda di San Giorgio, che descriveva solo il sostituto del 1500, descrive ora la scena dal 1729 circa al 1913. Le viste fisse mostrano il ponte in ferro dell’Accademia del 1854 e nessun errore visibile; il campanile di San Giorgio resta un volume segnaposto, come indica il grado D dell’altezza."
+    },
+    "record": "/reviews/district-audits/san-marco-c1863-independent-final.json"
+  }
+}

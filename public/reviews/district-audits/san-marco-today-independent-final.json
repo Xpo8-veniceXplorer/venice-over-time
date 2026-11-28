@@ -1,0 +1,565 @@
+{
+  "area": "san-marco",
+  "edition": "today",
+  "key": "san-marco/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final review · san-marco (Claude)",
+  "date": "2026-11-28",
+  "record": "/reviews/district-audits/san-marco-today-independent-final.json",
+  "note": {
+    "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and now grades its height C (3 of 106 attributes failed, one fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
+    "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e ora ne classifica l’altezza C (3 attributi su 106 non conformi, uno corretto). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
+  },
+  "method": {
+    "en": "One review pass under the owner’s rules of 28 November, by a Claude agent that did not build the row, on the shipped head 0beff464 after the #265 re-bake; main has since moved to 5464110d without touching the city tiles or these records. A seeded draw of 12 ordinary walls from the decoded tiles and every mandatory ID of the row were checked attribute by attribute against the reader card, the cited sources, the 1808 register and the tile geometry. The row was viewed from its fixed review cameras on a local release build. Failed attributes that needed no re-bake were fixed and only those were re-checked.",
+    "it": "Un solo passaggio di revisione secondo le regole del proprietario del 28 novembre, svolto da un agente Claude che non ha costruito la sezione, sulla versione pubblicata 0beff464 dopo la nuova elaborazione della #265; il ramo principale è poi passato a 5464110d senza modificare le tessere della città né queste schede. Un’estrazione con seme fisso di 12 muri ordinari dalle tessere decodificate e tutti gli identificativi obbligatori della sezione sono stati verificati attributo per attributo rispetto alla scheda di lettura, alle fonti citate, al catasto del 1808 e alla geometria delle tessere. La sezione è stata osservata dalle inquadrature fisse di revisione su una build locale. Gli attributi non conformi che non richiedevano una nuova elaborazione sono stati corretti, e solo questi sono stati riverificati."
+  },
+  "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
+  "sample": {
+    "run": "san-marco-today-final-0beff46",
+    "method": "`node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era today --run san-marco-today-final-0beff46 | node scripts/evidence-audit.mjs sample -` orders the published ordinary walls by the SHA-256 hash of [area, edition, run, id]. The first 12 of that order are the sample, the brief’s draw of about 12 in place of the plan’s 5%. The mandatory IDs are `mandatoryAuditIds` for the row: its sites and revisions, and their dated events.",
+    "population": 815,
+    "ordinary": [
+      "osm-19269730-a4bd43ce1079e81b",
+      "osm-2063332422-12c3c1843ab03ac1",
+      "osm-1388025550-3c331bdfe55dfc09",
+      "osm-19269730-f99ad71f74d48bb7",
+      "osm-19269730-56999dfb61644828",
+      "osm-1388008450-e64d481262ac1ac9",
+      "osm-19269730-333c134e1613f979",
+      "osm-1388006700-0c0262ed8e4aa500",
+      "osm-19269730-d0d29d2dca2962b7",
+      "osm-20658890-f098128518a0a95e",
+      "osm-4308969490-58f59cd31c6c6efb",
+      "osm-23733090-59e76961eb0a69d2"
+    ],
+    "mandatory": [
+      "campanile-di-san-marco",
+      "fondaco-dei-tedeschi",
+      "san-giorgio-maggiore",
+      "campanile-cap-replacement",
+      "campanile-di-san-marco-1902",
+      "campanile-di-san-marco-1912",
+      "fondaco-1505-fire",
+      "fondaco-2016-intervention",
+      "giorgio-harbor-wall-depictions",
+      "giorgio-palladian-church",
+      "giorgio-teatro-verde-1954",
+      "san-giorgio-maggiore-1791",
+      "san-giorgio-maggiore-1951"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 106,
+    "failed": 3,
+    "failureRate": 0.0283,
+    "threshold": 0.02,
+    "visibleErrors": 0,
+    "verdict": "corrections-required",
+    "countingRule": "Each ordinary record and each site or revision counts six attributes; each dated event counts one, its date and record, because events carry no per-attribute grades. An attribute fails when its cited source or the drawn geometry does not support the grade, or when it is D although the atlas itself holds evidence for a better grade (the owner’s D rule).",
+    "ordinary": "See `ordinaryRecords`: each sampled wall’s grades are read from its rendered card and checked against its evidence key, the drawn geometry and the cited sources.",
+    "mandatory": [
+      {
+        "id": "campanile-di-san-marco",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The tower inaugurated on 25 April 1912 is carried forward from Donghi’s section at C. No attribute is D."
+      },
+      {
+        "id": "fondaco-dei-tedeschi",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "B",
+          "date": "B"
+        },
+        "decision": "holds",
+        "check": "OMA documents the converted building and roof terrace (appearance and date B); the outline and model hold at C."
+      },
+      {
+        "id": "san-giorgio-maggiore",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "failedAttributes": [
+          "height"
+        ],
+        "check": "Height D said the tower was drawn at the 38 m cap, but the tiles draw Mazzoleni’s 1970 model in Today, as in 1997. Now graded C with the CTRN eaves, the pipeline and the 1970 survey; the roof note no longer mentions a capped tower. Position, footprint, roof, appearance and date hold.",
+        "resolution": "Fixed in e52e6f3d and re-checked."
+      }
+    ],
+    "events": [
+      {
+        "id": "campanile-cap-replacement",
+        "dates": "1489–1513",
+        "decision": "holds",
+        "check": "The first-state woodcut shows the interim cap; Sanudo’s diary (vol. XVI, col. 140) records work on the top of the tower in April 1513, which supports the end of the interval. The 1489 start rests on the Procuratoria, as the event states."
+      },
+      {
+        "id": "campanile-di-san-marco-1902",
+        "dates": "1902",
+        "decision": "holds",
+        "check": "Donghi 1913, “Dati statistici” (p. 362) lists “Caduta del campanile, 14 luglio 1902”."
+      },
+      {
+        "id": "campanile-di-san-marco-1912",
+        "dates": "1912",
+        "decision": "holds",
+        "check": "Donghi 1913, “Dati statistici” lists “Inaugurazione del nuovo Campanile, 25 aprile 1912”."
+      },
+      {
+        "id": "fondaco-1505-fire",
+        "dates": "1505",
+        "decision": "holds",
+        "check": "Sanudo’s diary (vol. VI, col. 126) records the fire of the night of 27–28 January 1505."
+      },
+      {
+        "id": "fondaco-2016-intervention",
+        "dates": "2016",
+        "decision": "holds",
+        "check": "OMA’s project page gives 2009–2016 and the completed conversion; the event stays a lead, as stated."
+      },
+      {
+        "id": "giorgio-harbor-wall-depictions",
+        "dates": "1729–1841",
+        "decision": "holds",
+        "check": "Ughi shows an open quay and the 1841 correction sheet the detached wall, which bracket its first appearance as the event states."
+      },
+      {
+        "id": "giorgio-palladian-church",
+        "dates": "1565–1611",
+        "decision": "holds",
+        "check": "The Palladio Museum entry supports the 1565 project and the façade of 1607–11; the event states that a primary record is still needed."
+      },
+      {
+        "id": "giorgio-teatro-verde-1954",
+        "dates": "1954",
+        "decision": "holds",
+        "check": "The census entry states that work began in September 1952 and the theatre opened on 11 July 1954."
+      },
+      {
+        "id": "san-giorgio-maggiore-1791",
+        "dates": "1791",
+        "decision": "holds",
+        "check": "Levi (1890), §67, p. 42: the earlier tower fell on 27 February 1774 and Buratti’s tower was completed on 24 December 1791."
+      },
+      {
+        "id": "san-giorgio-maggiore-1951",
+        "dates": "1951",
+        "decision": "holds",
+        "check": "The Ministry’s census entry for Teatro Verde states that Vittorio Cini founded the foundation in 1951."
+      }
+    ],
+    "ordinaryRecords": [
+      {
+        "id": "osm-19269730-a4bd43ce1079e81b",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "16.17 m equals the eaves of CTRN record 2840858 in the Today height table, as record t1 states. The mapped outline supports position and date at C and footprint at B. Roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-2063332422-12c3c1843ab03ac1",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "16.32 m equals the eaves of CTRN record 2842536 in the Today height table, as record t1 states. The mapped outline supports position and date at C and footprint at B. Roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-1388025550-3c331bdfe55dfc09",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A basilica component inside the church outline (way 138800932), kept at the 23 m height the OpenStreetMap extract renders, as record t2 states; C holds."
+      },
+      {
+        "id": "osm-19269730-f99ad71f74d48bb7",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "fails",
+        "failedAttributes": [
+          "appearance"
+        ],
+        "check": "OpenStreetMap way 138803094 is the Santa Maria del Giglio ferry platform, tagged building=roof, shelter=yes and man_made=pier: an open shelter. The tile draws a closed 4.58 m block (CTRN type median), which the façade-type appearance C does not describe. Position, footprint, height, roof and date hold."
+      },
+      {
+        "id": "osm-19269730-56999dfb61644828",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "12.73 m equals the eaves of CTRN record 2845074 in the Today height table, as record t1 states. The mapped outline supports position and date at C and footprint at B. Roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-1388008450-e64d481262ac1ac9",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "21 m follows the height tag of OpenStreetMap way/812556588, as record t0 states. The mapped outline supports position, footprint and date at C (footprint B); roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-19269730-333c134e1613f979",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "9.15 m equals the eaves of CTRN record 2846649 in the Today height table, as record t1 states. The mapped outline supports position and date at C and footprint at B. Roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-1388006700-0c0262ed8e4aa500",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "18 m follows the height tag of OpenStreetMap way/813451644, as record t0 states. The mapped outline supports position, footprint and date at C (footprint B); roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-19269730-d0d29d2dca2962b7",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "4.58 m is the CTRN median eaves for its type (pavilion), as record t5 states. The mapped outline supports position, footprint and date at C (footprint B); roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-20658890-f098128518a0a95e",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "22 m follows the height tag of OpenStreetMap way/450112702, as record t0 states. The mapped outline supports position, footprint and date at C (footprint B); roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-4308969490-58f59cd31c6c6efb",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "30 m follows the height tag of OpenStreetMap way/430896949, as record t0 states. The mapped outline supports position, footprint and date at C (footprint B); roof and appearance are inferred at C."
+      },
+      {
+        "id": "osm-23733090-59e76961eb0a69d2",
+        "grades": {
+          "position": "C",
+          "footprint": "B",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "15.58 m equals the eaves of CTRN record 2833614 in the Today height table, as record t1 states. The mapped outline supports position and date at C and footprint at B. Roof and appearance are inferred at C."
+      }
+    ],
+    "earlierAuditFeature": {
+      "id": "osm-813451654",
+      "grades": {
+        "position": "B",
+        "footprint": "B",
+        "height": "D",
+        "roof": "B",
+        "appearance": "C",
+        "date": "C"
+      },
+      "decision": "fails",
+      "failedAttributes": [
+        "height"
+      ],
+      "check": "Re-checked because the earlier Today editor added it as a mandatory record. Appearance C and date C now hold; height D remains in the tile."
+    }
+  },
+  "findings": [
+    {
+      "ids": [
+        "osm-813451654"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "D"
+      },
+      "finding": "The earlier audit’s height correction for the stage house was not applied in the #265 tiles.",
+      "resolution": "Needs a re-bake; listed under bakeCorrections."
+    },
+    {
+      "ids": [
+        "osm-19269730-f99ad71f74d48bb7"
+      ],
+      "attributes": [
+        "appearance"
+      ],
+      "stated": {
+        "appearance": "C"
+      },
+      "finding": "Open shelters tagged building=roof are drawn as closed blocks.",
+      "resolution": "Needs a re-bake; listed under bakeCorrections with the other ten shelters."
+    },
+    {
+      "ids": [
+        "san-giorgio-maggiore"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "stated": {
+        "height": "D"
+      },
+      "finding": "The record still described the 38 m cap removed by #265.",
+      "resolution": "Fixed in e52e6f3d and re-checked; test/open-structure-roofs.test.js pins the new grades."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "pipeline": "scripts/city-geography.py (fenice stage house) and scripts/period_city/bake.py",
+      "ids": [
+        "osm-813451654"
+      ],
+      "attribute": "height",
+      "change": "Grade the stage house’s height C in the tile, from the height tags of OpenStreetMap way 813451654 v1 (28.0 m eaves, 7.6 m rise), as its record already states.",
+      "editions": [
+        "today"
+      ]
+    },
+    {
+      "pipeline": "scripts/period_city/bake.py (Today stock) or data/ferry-pier-evidence.json",
+      "ids": [
+        "osm-1388002230-18500f85a49267fe",
+        "osm-1388002230-1ad4bd46c53b8ff5",
+        "osm-1388002230-d238095cd63288cf",
+        "osm-1388002230-e809a20713e6e9e8",
+        "osm-1388026500-84e91b3c4c279ddb",
+        "osm-19269730-85282d2dc06cfd9d",
+        "osm-19269730-b195092f8da1b1e1",
+        "osm-19269730-cb867f47dd06c397",
+        "osm-19269730-d5d3fcc20ce3df5a",
+        "osm-19269730-f99ad71f74d48bb7",
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attribute": "appearance",
+      "change": "These outlines are tagged building=roof, most of them ferry platforms. Draw them as roofs on open supports, or with the ferry piers, instead of closed blocks.",
+      "editions": [
+        "1997",
+        "today"
+      ]
+    }
+  ],
+  "visual": {
+    "cameras": [
+      "san-marco-today-overview",
+      "san-marco-today-boundary",
+      "campanile-di-san-marco-today-first",
+      "campanile-di-san-marco-today-second",
+      "campanile-di-san-marco-today-third",
+      "san-giorgio-maggiore-today-route",
+      "san-giorgio-maggiore-today-first",
+      "fondaco-today-rialto-first"
+    ],
+    "result": "No visible errors at the fixed cameras. The San Giorgio tower shows its belfry and spire, as in 1997."
+  },
+  "checksRun": [
+    "The seeded draw above, with `scripts/city-audit-tiles.mjs` and `scripts/city-audit-inventory.py` on the shipped tiles.",
+    "Every sampled wall’s reader card rendered with `featureCard` from `src/review-reader.js`, and its tile properties and evidence key read from `public/city/tiles`.",
+    "Drawn outlines compared with the 1808 parcels of `data/period-city/parcels-1846.geojson.gz` and the 1500 and c. 1729 block exports (IoU), heights with the storey rule, the Today height table and its CTRN record, and parcel uses with the pinned 1808 register (`venice_1808_landregister_textual_entries.csv` at commit 15dafe2, SHA-256 846f009f…f21f31).",
+    "`scripts/review-cameras.mjs` with the plan filtered to San Marco: the district overview and boundary, the Piazza north frontage where defined, the campanile’s three approaches, three San Giorgio views and the Rialto view of the Fondaco, on a local release build of the shipped head in Chrome at 1280×800.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, and the Playwright specs listed in the PR."
+  ],
+  "earlierAuditRechecks": {
+    "records": [
+      "public/reviews/district-audits/san-marco-today-editor.json"
+    ],
+    "items": [
+      {
+        "item": "1,204 three-vertex CTRN survey walls",
+        "result": "holds",
+        "check": "None is drawn in Today; one CTRN survey wall remains (ctrn-2847779-7af0516f14ca3c0f, 20.62 m, covering 87% of its outline), which is not a triangle record."
+      },
+      {
+        "item": "San Giorgio bell tower and crossing at the 38 m cap",
+        "result": "holds",
+        "check": "The tower now draws Mazzoleni’s 1970 model in Today, as in 1997; the crossing takes its OpenStreetMap height at C."
+      },
+      {
+        "item": "118 walls kept as earlier massing with height D",
+        "result": "fails",
+        "check": "117 now carry Today pipeline grades and keys; the La Fenice stage house (osm-813451654) still has height D in the tile, although its own record says the next Today bake would grade it C."
+      },
+      {
+        "item": "Teatro Verde drawn as a roofed palazzo block",
+        "result": "holds",
+        "check": "No longer drawn."
+      },
+      {
+        "item": "San Giorgio Today form",
+        "result": "fails",
+        "check": "The form added by #261 still graded height D and described the 38 m cap that #265 removed. Fixed in e52e6f3d: height C from the CTRN eaves, the pipeline and the 1970 survey."
+      },
+      {
+        "item": "La Fenice stage house grades",
+        "result": "fails",
+        "check": "Appearance C and date C (the theatre’s chronology, final delivery 8 May 2004) hold; height stays D in the tile."
+      },
+      {
+        "item": "Event records",
+        "result": "holds",
+        "check": "As for 1997."
+      }
+    ]
+  },
+  "sourcesOpened": [
+    "https://apollo-magazine.com/oldest-drawing-venice-niccolo-da-poggibonsi/",
+    "https://archive.org/details/guidaartisticae00selvgoog/page/n59/mode/1up",
+    "https://archive.org/details/guidetovenetiand0000trin",
+    "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up",
+    "https://archive.org/details/idiariidimarinos06sanu/page/n70/mode/1up",
+    "https://archive.org/details/idiariidimarinos16sanu/page/n81/mode/1up",
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+    "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+    "https://asve.arianna4.cloud/patrimonio/e786c656-01dc-49ff-88e5-d41c6b7fd6b7",
+    "https://cdn.sanity.io/images/5azy6oei/production/1dc1c8ca86ae373bb5d8e0ea80b5b9a2d31a3b5b-1024x771.jpg",
+    "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=4627",
+    "https://commons.wikimedia.org/?curid=53761611",
+    "https://commons.wikimedia.org/wiki/File:Canale_grande_Venedig_2018-04-16_-_2_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg",
+    "https://commons.wikimedia.org/wiki/File:Island_of_San_Giorgio_Maggiore_in_the_Venetian_Lagoon_(2023).jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Alipio_facade_door_of_Saint_Mark%27s_Basilica_of_Venice_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venedig,_Vedute_Erhard_Reuwichs_in_Peregrinationes_in_terram_sanctam,_Mainz_1486.jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_(178278658).jpg",
+    "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+    "https://cultura.gov.it/evento/rappresentare-il-mondo-ai-tempi-di-marco-polo-tesori-cartografici-dal-vaticano-a-confronto-con-fra-mauro",
+    "https://doi.org/10.3202/caa.reviews.2006.37",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf",
+    "https://elparondecasa.net/wp-content/uploads/2021/06/daniele-donghi-campanile-di-san-marco-el-paron-de-casa-venezia1600-download-pdf.pdf#page=43",
+    "https://en.wikipedia.org/wiki/Piazza_San_Marco#Pavement",
+    "https://it.wikipedia.org/wiki/Masegno#Storia",
+    "https://library.bc.edu/venetianart/exhibits/show/byzantine-venice--basilica-of-/plan",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8547",
+    "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=8557",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=34",
+    "https://openlibrary.org/books/OL43748883M",
+    "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+    "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+    "https://torreorologio.visitmuve.it/en/il-museo/building-and-history/",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities",
+    "https://www.abbaziasangiorgio.it/comunita-benedettina/",
+    "https://www.basilicasanmarco.it/basilica/campanile-2/",
+    "https://www.basilicasanmarco.it/basilica/mosaici-2/il-patrimonio-musivo/le-cappelle/il-battistero/",
+    "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+    "https://www.basilicasanmarco.it/en/essential-chronology/",
+    "https://www.clevelandart.org/art/1949.565",
+    "https://www.conoscerevenezia.it/?p=1077",
+    "https://www.conoscerevenezia.it/?p=22584",
+    "https://www.conoscerevenezia.it/?p=51573",
+    "https://www.conoscerevenezia.it/?p=60253",
+    "https://www.electa.it/prodotto/il-fondaco-dei-tedeschi-a-venezia/",
+    "https://www.gallerieaccademia.it/opera/processione-in-piazza-san-marco/",
+    "https://www.oma.com/projects/il-fondaco-dei-tedeschi",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/node/7578687313",
+    "https://www.openstreetmap.org/way/138803475",
+    "https://www.openstreetmap.org/way/138804537",
+    "https://www.openstreetmap.org/way/449267983",
+    "https://www.openstreetmap.org/way/813451645/history/3",
+    "https://www.openstreetmap.org/way/813824921/history/2",
+    "https://www.teatrolafenice.it/fondazione-teatro-la-fenice/storia/",
+    "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+    "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/island-san-giorgio-maggiore"
+  ],
+  "sourcesNotReached": [
+    "https://doi.org/10.3390/heritage8020075",
+    "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+    "https://www.loc.gov/item/2001620482/",
+    "https://www.loc.gov/item/2002716890/",
+    "https://www.loc.gov/item/2006629148/"
+  ],
+  "sourcesNotReachedNote": "These hosts refused or timed out on scripted access (HTTP 403 for MDPI’s DOI resolver and the Library of Congress, a timeout for ARPAV’s GAIA). The claims they support were read through the atlas’s recorded limits and the other cited sources.",
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final review · san-marco (Claude)",
+    "date": "2026-11-28",
+    "note": {
+      "en": "The La Fenice stage house still carries height D in the tiles, a correction the earlier audit asked for that #265 did not apply, and the Santa Maria del Giglio ferry shelter is drawn as a closed block; both need a re-bake. The San Giorgio card still described a 38 m tower that #265 had replaced with the 1970 survey model, and now grades its height C (3 of 106 attributes failed, one fixed). The other earlier corrections hold, including the removal of 1,204 triangular survey walls.",
+      "it": "La torre scenica della Fenice riporta ancora l’altezza D nelle tessere, una correzione chiesta dalla verifica precedente che la #265 non ha applicato, e la pensilina dell’imbarcadero di Santa Maria del Giglio è resa come un volume chiuso; entrambe richiedono una nuova elaborazione. La scheda di San Giorgio descriveva ancora un campanile di 38 m, che la #265 aveva sostituito con il modello del rilievo del 1970, e ora ne classifica l’altezza C (3 attributi su 106 non conformi, uno corretto). Le altre correzioni precedenti risultano applicate, compresa la rimozione di 1.204 muri triangolari del rilievo."
+    },
+    "record": "/reviews/district-audits/san-marco-today-independent-final.json"
+  }
+}
