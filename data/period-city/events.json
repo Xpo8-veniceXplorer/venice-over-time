@@ -3240,6 +3240,17 @@
             138803888
           ],
           "note": "Present Procuratie Nuove."
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-1500-procurators-range",
+            "san-marco-1500-ospizio-orseolo",
+            "san-marco-1500-west-wing-south"
+          ],
+          "note": "Traced 1500 footprints of the old south side and its west return."
         }
       ],
       "dateGrade": "B",
@@ -3257,7 +3268,10 @@
           6,
           7
         ]
-      }
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
     },
     {
       "id": "procuratie-nuove-built",
@@ -3298,6 +3312,15 @@
             "osm-176512910-938545cb7f3fb40b"
           ],
           "note": "Atlas footprints that already start in c. 1729."
+        },
+        {
+          "type": "repo",
+          "role": "after",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-c1729-procuratie-nuove-west-wing"
+          ],
+          "note": "Longhena’s west wing up to San Geminiano, traced for c. 1729 only; the Ala Napoleonica replaced it."
         }
       ],
       "dateGrade": "B",
@@ -3315,7 +3338,10 @@
           6,
           7
         ]
-      }
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
     },
     {
       "id": "libreria-sansoviniana-built",
@@ -3359,6 +3385,17 @@
             "osm-19270230-aaa9b8a3e0f98a0f"
           ],
           "note": "Two of the seven library components that the 1500 bake excludes."
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-1500-piazzetta-hostelries",
+            "san-marco-1500-piazzetta-bread-shops",
+            "san-marco-1500-beccheria"
+          ],
+          "note": "Traced 1500 footprints of the inns, the lean-to bread shops and the meat market."
         }
       ],
       "dateGrade": "B",
@@ -3378,7 +3415,8 @@
         ]
       },
       "repoEvidence": [
-        "docs/district-work/san-marco.md"
+        "docs/district-work/san-marco.md",
+        "data/period-city/san-marco-lost-buildings.json"
       ]
     },
     {
@@ -4360,6 +4398,15 @@
             "osm-1388006700-77e889127e35a22c"
           ],
           "note": "Napoleonic closure footprints, first shown in 1846."
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-c1729-san-geminiano"
+          ],
+          "note": "Sansovino’s church, traced for c. 1729."
         }
       ],
       "dateGrade": "B",
@@ -4377,7 +4424,10 @@
           6,
           7
         ]
-      }
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
     },
     {
       "id": "ala-napoleonica-built",
@@ -4421,6 +4471,16 @@
             "osm-20658830-b818462088a70d73",
             "osm-1388006700-77e889127e35a22c"
           ]
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-c1729-procuratie-vecchie-west-wing",
+            "san-marco-c1729-procuratie-nuove-west-wing"
+          ],
+          "note": "The two Procuratie wings beside San Geminiano, traced for c. 1729."
         }
       ],
       "dateGrade": "C",
@@ -4439,7 +4499,10 @@
           7
         ]
       },
-      "effectNote": "1846 and c. 1863 fall inside the range. The wing housed the Habsburg court on its visits, and the bake shows it from 1846. Check the Austrian San Marco sheet."
+      "effectNote": "1846 and c. 1863 fall inside the range. The wing housed the Habsburg court on its visits, and the bake shows it from 1846. Check the Austrian San Marco sheet.",
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
     },
     {
       "id": "granai-di-terranova-demolished",
@@ -4473,6 +4536,18 @@
             180833795
           ],
           "note": "Giardini Reali on the cleared site."
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-granaio-terranova-1",
+            "san-marco-granaio-terranova-2",
+            "san-marco-granaio-terranova-3",
+            "san-marco-granaio-terranova-4"
+          ],
+          "note": "The four granary buildings, traced for 1500 and c. 1729."
         }
       ],
       "dateGrade": "C",
@@ -4490,7 +4565,10 @@
           6,
           7
         ]
-      }
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
     },
     {
       "id": "giardini-reali-laid-out",
@@ -10378,6 +10456,607 @@
           3
         ],
         "after": [
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "san-geminiano-rebuilt",
+      "title": {
+        "en": "San Geminiano rebuilt by Cristoforo da Legname and Sansovino",
+        "it": "Ricostruzione di San Geminiano di Cristoforo da Legname e Sansovino"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1505,
+      "latest": 1557,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The histories give the start in 1505 and Sansovino’s completion in 1557 without naming a record.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Chiesa di San Geminiano (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Geminiano_(Venezia)",
+          "note": "Rebuilt from 1505 to Cristoforo da Legname’s design; Sansovino settled the final form, completed 1557."
+        },
+        {
+          "title": "Balletti, Dabrowski, Guerra and Vernier, Digital Reconstruction of a Lost Heritage: the San Geminiano’s Church (IMEKO TC-4 MetroArchaeo 2020)",
+          "url": "https://www.imeko.org/publications/tc4-Archaeo-2020/IMEKO-TC4-MetroArchaeo2020-057.pdf",
+          "note": "De’ Barbari shows the church with a Gothic front and a bell tower; a renovation begun by Cristoforo dal Legname in 1505 was completed by Sansovino in 1557."
+        },
+        {
+          "title": "Wikipedia (en), San Geminiano, Venice",
+          "url": "https://en.wikipedia.org/wiki/San_Geminiano,_Venice",
+          "note": "Construction began in 1505 to Cristoforo da Legname’s designs and was completed in 1557."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-1500-san-geminiano",
+            "san-marco-1500-san-geminiano-tower"
+          ],
+          "note": "The Gothic church and its bell tower in the 1500 woodcut."
+        },
+        {
+          "type": "repo",
+          "role": "after",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-c1729-san-geminiano"
+          ]
+        }
+      ],
+      "dateGrade": "B",
+      "dateNote": "Two secondary accounts agree on 1505 and 1557, and the 1500 woodcut shows the Gothic church before the works.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
+    },
+    {
+      "id": "procuratie-vecchie-rebuilt",
+      "title": {
+        "en": "Procuratie Vecchie rebuilt after the fire of 1512",
+        "it": "Ricostruzione delle Procuratie Vecchie dopo l’incendio del 1512"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1514,
+      "latest": 1538,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The procurators’ building records are cited only through secondary histories.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Procuratie Vecchie",
+          "url": "https://it.wikipedia.org/wiki/Procuratie_Vecchie",
+          "note": "A fire in June 1512 damaged the range; Bon rebuilt it from about 1514 and Sansovino finished the last bays and the five bays on the west side by 1538."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "src/san-marco-1500-landmarks.js",
+          "ids": [
+            "san-marco-medieval-procuratie-north-1500"
+          ],
+          "note": "The 1500 north range model."
+        },
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-1500-west-wing-north"
+          ]
+        },
+        {
+          "type": "repo",
+          "role": "after",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-c1729-procuratie-vecchie-west-wing"
+          ]
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "One secondary history; the 1500 north range record dates the start of demolition to 1513.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json",
+        "src/city-evidence.js"
+      ]
+    },
+    {
+      "id": "zecca-rebuilt",
+      "title": {
+        "en": "Zecca rebuilt by Sansovino",
+        "it": "Ricostruzione della Zecca di Sansovino"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1536,
+      "latest": 1545,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. No dated building record of the mint was located online.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Zecca di Venezia",
+          "url": "https://it.wikipedia.org/wiki/Zecca_di_Venezia",
+          "note": "Built between 1537 and 1545, at first with two storeys; the third was added later."
+        },
+        {
+          "title": "Wikipedia (it), Procuratie Vecchie",
+          "url": "https://it.wikipedia.org/wiki/Procuratie_Vecchie",
+          "note": "Names the Zecca, begun in 1536, in Sansovino’s programme for the Piazza."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "repo",
+          "role": "before",
+          "file": "data/period-city/san-marco-lost-buildings.json",
+          "ids": [
+            "san-marco-1500-zecca"
+          ],
+          "note": "Site of the old mint, located by the outline of Sansovino’s building."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Secondary accounts only, which differ on 1536 or 1537 for the start.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "repoEvidence": [
+        "data/period-city/san-marco-lost-buildings.json"
+      ]
+    },
+    {
+      "id": "teatro-san-benedetto-built",
+      "title": {
+        "en": "Teatro San Benedetto built",
+        "it": "Costruzione del Teatro San Benedetto"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1755,
+      "latest": 1756,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The 1808 register names the hall but does not date it.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro San Benedetto",
+          "url": "https://it.wikipedia.org/wiki/Teatro_San_Benedetto",
+          "note": "Built in 1755 for the Grimani on land of the Venier and Tiepolo; burnt on 5 February 1774 and rebuilt to a horseshoe plan."
+        },
+        {
+          "title": "Wikipedia (en), Teatro San Benedetto",
+          "url": "https://en.wikipedia.org/wiki/Teatro_San_Benedetto",
+          "note": "Inaugurated on 26 December 1755; rebuilt after the fire of 5 February 1774."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/7386",
+              "geometryId": 9185
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The Italian and English entries agree on 1755 but are not independent; the Italian one puts the opening on 26 December of the following year. Register: Reg. 1, p. 33, parcel 411.",
+      "effect": {
+        "before": [
+          0,
+          1
+        ],
+        "after": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-sant-angelo-built",
+      "title": {
+        "en": "Teatro Sant’Angelo built",
+        "it": "Costruzione del Teatro Sant’Angelo"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1676,
+      "latest": 1677,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The 1808 register names the hall but does not date it.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro Sant’Angelo",
+          "url": "https://it.wikipedia.org/wiki/Teatro_Sant%27Angelo",
+          "note": "Built by Santurini and opened in 1677; closed in 1804."
+        },
+        {
+          "title": "Wikipedia (en), Teatro Sant’Angelo",
+          "url": "https://en.wikipedia.org/wiki/Teatro_Sant%27Angelo",
+          "note": "Built on the sites of two demolished palazzi of the Marcello and Cappello; completed in 1676 and opened in 1677."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/8210",
+              "geometryId": 10055
+            },
+            {
+              "id": "way/8008",
+              "geometryId": 10044
+            },
+            {
+              "id": "way/8007",
+              "geometryId": 10033
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Encyclopedia entries only. The register (Reg. 1, p. 40, parcels 487–489) lists the hall and two timber porticoes used by the theatre, all three dated by this event.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-san-moise-built",
+      "title": {
+        "en": "Teatro San Moisè built",
+        "it": "Costruzione del Teatro San Moisè"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1620,
+      "latest": 1640,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The 1808 register names the hall but does not date it.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro San Moisè",
+          "url": "https://it.wikipedia.org/wiki/Teatro_San_Mois%C3%A8",
+          "note": "Built for the Giustinian of San Barnaba; active from 1640, when Monteverdi’s Arianna opened it."
+        },
+        {
+          "title": "Wikipedia (en), Teatro San Moisè",
+          "url": "https://en.wikipedia.org/wiki/Teatro_San_Mois%C3%A8",
+          "note": "Gives 1620 for the building."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/5622",
+              "geometryId": 14557
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The English entry gives 1620 for the building and the Italian one 1640 for the first opera season; the range spans both. Register: Reg. 1, p. 74, parcel 894.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-san-samuele-built",
+      "title": {
+        "en": "Teatro San Samuele built",
+        "it": "Costruzione del Teatro San Samuele"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1655,
+      "latest": 1656,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The 1808 register names the hall but does not date it.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro San Samuele",
+          "url": "https://it.wikipedia.org/wiki/Teatro_San_Samuele",
+          "note": "Built in 1656 for the Grimani; burnt in September 1747 and rebuilt by May 1748 on the same structure."
+        },
+        {
+          "title": "Wikipedia (en), Teatro San Samuele",
+          "url": "https://en.wikipedia.org/wiki/Teatro_San_Samuele",
+          "note": "Commissioned in 1655 and opened in 1656."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/6902",
+              "geometryId": 11623
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Encyclopedia entries only. Register: Reg. 1, p. 52, parcel 629.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-san-luca-built",
+      "title": {
+        "en": "Teatro San Luca (Vendramin) built",
+        "it": "Costruzione del Teatro San Luca (Vendramin)"
+      },
+      "kind": "construction",
+      "area": [
+        "san-marco"
+      ],
+      "earliest": 1595,
+      "latest": 1622,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The 1808 register names the hall but does not date it.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro Goldoni (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Teatro_San_Luca",
+          "note": "The Vendramin houses on the site burnt in 1595 and a comedy theatre was built in their place, opened in 1622."
+        },
+        {
+          "title": "Wikipedia (en), Teatro Goldoni (Venice)",
+          "url": "https://en.wikipedia.org/wiki/Teatro_Goldoni_(Venice)",
+          "note": "Founded in 1622 in the San Salvador district."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/12377",
+              "geometryId": 4173
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "From the fire of 1595 to the opening of 1622; encyclopedia entries only. Register: Reg. 1, p. 121, parcel 1375, “ora chiuso”.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-san-giovanni-grisostomo-built",
+      "title": {
+        "en": "Teatro San Giovanni Grisostomo built",
+        "it": "Costruzione del Teatro San Giovanni Grisostomo"
+      },
+      "kind": "construction",
+      "area": [
+        "cannaregio"
+      ],
+      "earliest": 1677,
+      "latest": 1678,
+      "primaryRecord": null,
+      "primaryRecordMissing": "Primary record not found. The 1808 register names the hall but does not date it.",
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro Malibran",
+          "url": "https://it.wikipedia.org/wiki/Teatro_Malibran",
+          "note": "Designed by Tommaso Bezzi for the Grimani on the site of the Polo houses burnt in 1597; opened in the carnival of 1678."
+        },
+        {
+          "title": "Wikipedia (en), Teatro Malibran",
+          "url": "https://en.wikipedia.org/wiki/Teatro_Malibran",
+          "note": "Inaugurated in 1678."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/13121",
+              "geometryId": 7773
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "Encyclopedia entries only. Register: Reg. 2, p. 86, parcel 2844.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "teatro-san-cassiano-built",
+      "title": {
+        "en": "Teatro San Cassiano built",
+        "it": "Costruzione del Teatro San Cassiano"
+      },
+      "kind": "construction",
+      "area": [
+        "santa-croce"
+      ],
+      "earliest": 1580,
+      "latest": 1581,
+      "primaryRecord": {
+        "title": "Letters of Ettore Tron to Alfonso II d’Este (4 January 1580 more veneto) and of Paolo Mori (7 October 1581)",
+        "url": null,
+        "note": "Cited by both encyclopedia entries. Not inspected.",
+        "inspected": false
+      },
+      "secondarySources": [
+        {
+          "title": "Wikipedia (it), Teatro San Cassiano",
+          "url": "https://it.wikipedia.org/wiki/Teatro_San_Cassiano",
+          "note": "The Tron theatre for comedies is first recorded in 1581; it burnt in 1629 and 1633 and opened as an opera house in 1637."
+        },
+        {
+          "title": "Wikipedia (en), Teatro San Cassiano",
+          "url": "https://en.wikipedia.org/wiki/Teatro_San_Cassiano",
+          "note": "Cites Paolo Mori’s letter of 7 October 1581 on the two purpose-built theatres at San Cassiano."
+        }
+      ],
+      "geometryRef": [
+        {
+          "type": "epfl-1808",
+          "role": "after",
+          "features": [
+            {
+              "id": "way/15690",
+              "geometryId": 420
+            }
+          ],
+          "note": "The hall the 1808 register names as a theatre. Before the theatre the parcel held houses whose division is not known."
+        }
+      ],
+      "dateGrade": "C",
+      "dateNote": "The first theatre on the site is recorded in 1581; the hall of 1808 is its rebuilding after the fires of 1629 and 1633, which no edition separates. Register: Reg. 6, p. 43, parcel 10376.",
+      "effect": {
+        "before": [
+          0
+        ],
+        "after": [
+          1,
+          2,
+          3,
           4,
           5,
           6,
