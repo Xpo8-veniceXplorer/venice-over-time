@@ -31,6 +31,7 @@ const forms = {
   block: bi('Roof unit of a block carried back from the 1808 cadastre', 'Unità di tetto di un isolato desunto dal catasto del 1808'),
   'block-group': bi('Block traced from a period source', 'Isolato da un tracciato d’epoca'),
   typology: bi('Ordinary building, height from the storey rule', 'Edificio ordinario, altezza dalla regola dei piani'),
+  'kept-tall': bi('Church, tower or tall building kept from the modern outline', 'Chiesa, torre o edificio alto dalla sagoma moderna'),
 }
 
 // A Today record's note explains only how the height was found. The other attributes rest on the mapped outline.

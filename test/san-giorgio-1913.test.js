@@ -30,7 +30,12 @@ test('the 1913 map retains the crossing footprint below the drum and removes the
     for (const grade of ['', 'height']) {
       assert.deepEqual(stockAt(tile, '1913', grade), [['wall', 0, 24, 'san-giorgio-1913-crossing']])
     }
-    for (const edition of ['1500', 'c1886', '1997', 'today']) {
+    // Outside the 1808 cadastre the church components keep their Today height before 1997. The landmark
+    // silhouette keeps its massing in 1997 and Today.
+    for (const edition of ['1500', 'c1886']) {
+      assert.deepEqual(stockAt(tile, edition), [['wall', 0, 40, 'period-city-typology'], ['roof', 40, 40.95, undefined]])
+    }
+    for (const edition of ['1997', 'today']) {
       assert.deepEqual(stockAt(tile, edition), [['wall', 0, 38, 'atlas-modern-massing'], ['roof', 38, 38.95, undefined]])
     }
   }

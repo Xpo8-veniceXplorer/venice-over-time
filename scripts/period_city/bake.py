@@ -706,10 +706,10 @@ class Carryback:
                 'en': f'{reason_en} It is a church or tower, or rises at least 20 m, and the storey rule describes housing, so it keeps its Today height, assuming it persisted.',
                 'it': f'{reason_it} È una chiesa o una torre, o supera i 20 m, e la regola dei piani descrive le abitazioni: mantiene quindi l’altezza odierna, nell’ipotesi che sia rimasto.',
             }
-            key = evidence.key('c', 'persisted', note, {
+            key = evidence.key('k', 'kept-tall', note, {
                 **{attribute: ['openstreetmap'] for attribute in ATTRIBUTES},
                 'height': ['arpav-ctrn-edifici'] if surveyed else ['openstreetmap']})
-            changes = dict(height_source=PERSISTED_SOURCE, height_method=row['source'],
+            changes = dict(height_source=TYPOLOGY_SOURCE, height_method=row['source'],
                            facade_type='none' if row['type'] in TALL_TYPES else modern_facade(row['type'], row['source']),
                            evidence_id=key, **grade)
             return changes, round(row['height'], 2)

@@ -23,9 +23,12 @@ const active = index => features.filter(({ properties: p }) => p.first <= index 
 const at1913 = active(5)
 const host = (tier, index = 5) => active(index).find(({ properties: p }) => p.building_id === wallId && p.tier === tier)
 const [wall, roof, ridge] = ['wall', 'roof', 'ridge'].map(tier => host(tier))
-// From 1846 the 1808 parcel epfl1808-9205 replaces the stock neighbour osm-20223010-1716eab5c61ac19d.
-const neighbors = ['osm-19269990-181421c05162c7ab', 'epfl1808-9205'].map(id =>
-  at1913.find(({ properties: p }) => p.building_id === id && p.tier === 'wall'))
+// From 1846 the 1808 parcel epfl1808-9205 replaces the stock neighbour osm-20223010-1716eab5c61ac19d. The other
+// neighbour, osm-19269990-181421c05162c7ab, was kept only for listed edges that are retired in 1913, so the
+// parcel at its anchor stands there too (data/domestic-facade-retirements.json).
+const retired = features.find(({ properties: p }) => p.building_id === 'osm-19269990-181421c05162c7ab' && p.tier === 'wall')
+const neighbors = [wallAt([retired.properties.building_lon, retired.properties.building_lat], 5).properties.building_id,
+  'epfl1808-9205'].map(id => at1913.find(({ properties: p }) => p.building_id === id && p.tier === 'wall'))
 const survey = active(7).find(({ properties: p }) => p.building_id === 'ctrn-2853584-ecc1c509bd146356' && p.tier === 'wall')
 const source = /IF56361/
 

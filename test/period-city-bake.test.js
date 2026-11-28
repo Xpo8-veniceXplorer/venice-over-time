@@ -40,11 +40,12 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     assert.deepEqual(tileEvidence.records[wall.evidence_id].note, record.note)
   }
   assert.deepEqual([...new Set(walls.map(wall => wall.position_grade + wall.footprint_grade))], ['BA'])
-  // Every parcel wall carries all six grades and a resolvable evidence key.
+  // Every parcel wall carries all six grades and a resolvable evidence key. Churches, towers and monuments
+  // are carried back to the 1500 and c. 1729 block roof units as well.
   for (const wall of overview.filter(p => p.tier === 'wall' && parcelSources.includes(p.height_source))) {
     for (const attribute of attributes) assert.match(wall[attribute + '_grade'], /^[ABC]$/, wall.building_id)
     assert.ok(Object.hasOwn(tileEvidence.records, wall.evidence_id), wall.building_id)
-    assert.ok(wall.first >= 2 && wall.last <= 5, wall.building_id)
+    assert.ok(wall.first >= (wall.height_source === 'period-city-persisted' ? 0 : 2) && wall.last <= 5, wall.building_id)
   }
 })
 

@@ -31,8 +31,9 @@ const dandolo = getFeature('epfl1808-9014', 'wall')
 test('the Mendicanti house card gives separate grades for the depicted strip and its proxy', () => {
   const ring = wall.geometry.coordinates[0]
   const { base, height, first, last } = wall.properties
-  // The 1997 height pipeline gives the next edition its own run.
-  assert.deepEqual([base, height, first, last], [0, proxyHeight, 0, 5])
+  // The 1997 height pipeline gives the next edition its own run. In 1500 the block roof units replace the
+  // stock wall, which c. 1729 keeps for its listed façade.
+  assert.deepEqual([base, height, first, last], [0, proxyHeight, 1, 5])
   assert.ok(ring.slice(1).some((point, i) => point.join() === edge[0].join() && ring[i].join() === edge[1].join()))
   const selection = { ...wall.properties, facade_id: id }
   for (const [locale, grades, words] of [

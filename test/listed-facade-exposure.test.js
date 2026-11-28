@@ -18,6 +18,8 @@ import { attachOrdinaryFacades } from '../src/ordinary-facades.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { featureCard } from '../src/review-reader.js'
 import { listedEdgeExposure, listedEdges, retirementRecord } from '../scripts/listed-facade-exposure.mjs'
+import { keptClass } from './support/bake-overrides.js'
+import { wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.org')
 
@@ -47,10 +49,11 @@ test('no listed edge in any edition lies inside the current geometry', () => {
       ?.parcelEdges.some(([, , ...listed]) => listed.join() === edge.join()))
     assert.equal(offered, status === 'exposed', `${edition} ${wall} ${edge} ${status}`)
   }
-  // The 1846–1913 parcels made 535 of the 1,060 parcel edge–editions interior, partial, narrow or cut.
+  // The 1846–1913 parcels made 543 of the 1,060 parcel edge–editions interior, partial, narrow or cut, or replaced
+  // the wall that the edges alone kept.
   const counts = Object.fromEntries(['1846', 'c1863', 'c1886', '1913'].map(edition => [edition,
     results.filter(row => row.kind === 'parcel' && row.edition === edition && row.status !== 'exposed').length]))
-  assert.deepEqual(counts, { '1846': 133, c1863: 133, c1886: 133, '1913': 136 })
+  assert.deepEqual(counts, { '1846': 135, c1863: 135, c1886: 135, '1913': 138 })
   // A clear segment that the renderer clips in every tile copy is not exposed.
   const [clipped] = listedEdgeExposure([{ kind: 'parcel', wall: 'osm-176512910-b8eaaf018f5ede51', edition: '1846',
     edge: [143417316, 96104452, 143417408, 96104422] }])
@@ -61,7 +64,7 @@ test('no listed edge in any edition lies inside the current geometry', () => {
   assert.deepEqual([boundary.status, boundary.coveredBy], ['interior', ['epfl1808-1385']])
 })
 
-test('the bake keep list still keeps every wall whose listed edges were retired', () => {
+test('a wall kept only for retired listed edges gives way to its 1808 parcel', () => {
   // Pass the shipped wall variants to the script the bake runs, as the bake does before integration.
   const walls = new Map()
   for (const { wall, edge } of retirements.retired) {
@@ -74,25 +77,43 @@ test('the bake keep list still keeps every wall whose listed edges were retired'
   const script = fileURLToPath(new URL('../scripts/period-city-bespoke.mjs', import.meta.url))
   const keep = JSON.parse(execFileSync(process.execPath, [script, input], { encoding: 'utf8' }))
   rmSync(directory, { recursive: true })
-  for (const { wall, editions } of retirements.retired)
-    for (const edition of editions) assert.ok(keep[edition]?.[wall]?.includes('domestic-facade:historic'), `${edition} ${wall}`)
+  let replaced = 0
+  for (const { wall, edge, editions, reason } of retirements.retired) {
+    for (const edition of editions) {
+      const index = domesticFacadeEditions.indexOf(edition)
+      if (reason === 'no-wall') {
+        // Nothing else keeps the wall, so the 1808 parcel stands in its place.
+        assert.equal(keptClass(index, wall), undefined, `${edition} ${wall}`)
+        assert.equal(wallFor(tileFeatures({ x: Math.floor(edge[0] / 4096), y: Math.floor(edge[1] / 4096) }), wall, index),
+          undefined, `${edition} ${wall}`)
+        replaced++
+      } else {
+        // A wall still drawn stays for another class, such as a carried-back church, or the keep list names a
+        // reason of its own: an exposed listed edge, a card, an audit record or a frontage.
+        const kept = keptClass(index, wall)
+        assert.ok(kept, `${edition} ${wall}`)
+        if (kept === 'bespoke') assert.ok(keep[edition]?.[wall]?.length, `${edition} ${wall}`)
+      }
+    }
+  }
+  assert.ok(replaced > 400)
 })
 
-test('a retired edge keeps its record and wall, and the wall takes its generated type façade', () => {
+test('a retired edge keeps its record, and the wall it alone kept takes the 1808 parcel', () => {
   const id = 'osm-18041640-658bf7b8c57bcc26'
   const edge = [143416772, 96100600, 143416896, 96100643]
   assert.ok(periodEdges[id].some(([, parcel, ...listed]) => parcel === '1818' && listed.join() === edge.join()))
-  assert.ok(retirements.retired.some(row => row.wall === id && row.parcel === '1818' && row.reason === 'interior' &&
+  assert.ok(retirements.retired.some(row => row.wall === id && row.parcel === '1818' && row.reason === 'no-wall' &&
     row.editions.join() === '1846,c1863,c1886,1913'))
-  const { properties } = wallFor(tileFeatures({ x: 35013, y: 23462 }), id, 2)
-  assert.equal(domesticFacadeFor('1846', properties), undefined)
-  // The bake's keep list still sees the record, so the wall stays in the tiles.
-  assert.equal(domesticFacadeFor('1846', properties, true)?.parcelEdges?.[0][1], '1818')
-  assert.equal(typeFacadeFor('1846', properties)?.value, 'palazzo')
+  const features = tileFeatures({ x: 35013, y: 23462 })
+  assert.equal(wallFor(features, id, 2), undefined)
+  const { properties: today } = wallFor(features, id, 7)
+  const parcel = wallAt([today.building_lon, today.building_lat], 2).properties
+  assert.match(parcel.building_id, /^epfl1808-/)
+  assert.equal(domesticFacadeFor('1846', parcel), undefined)
   for (const locale of ['en', 'it']) {
-    const card = featureCard('1846', 'ordinary-building', locale, properties)
+    const card = featureCard('1846', 'ordinary-building', locale, parcel)
     assert.doesNotMatch(card, /19th-century domestic frontage|Fronte residenziale ottocentesco/)
-    assert.ok(!card.includes('1818'))
   }
 })
 
