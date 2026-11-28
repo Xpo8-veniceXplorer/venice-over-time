@@ -201,6 +201,7 @@ export function landmarkNearView({ coordinate: [lng, lat], bounds = [lng, lat, l
  * @param {string} eraId
  * @param {(map: import('maplibre-gl').Map, scene: THREE.Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void} [attachRoofs]
  * @returns {import('maplibre-gl').CustomLayerInterface & {
+ *   pickFaceRecord(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickLandmark(point: { x: number, y: number }, canvas: HTMLCanvasElement, foreground?: import('maplibre-gl').MapGeoJSONFeature[]): string | undefined,
  *   pickCityLandmark(point: { x: number, y: number }, map: import('maplibre-gl').Map): {
  *     layer: 'city-landmark' | 'city-buildings' | 'city-roof-fitting', properties: object
@@ -433,6 +434,16 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       renderer.setViewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
       renderer.render(scene, camera)
       hasRendered = true
+    },
+    // A merged mesh whose triangles name their records, such as the early block roofs.
+    pickFaceRecord(point, canvas, foreground = []) {
+      const hit = pick(point, canvas, part => part instanceof THREE.Mesh && part.geometry.userData.faceRecords)
+      if (!(hit?.object instanceof THREE.Mesh) || hit.faceIndex === undefined) return
+      const landmark = pickLandmarkHit(point, canvas)
+      if ((landmark && landmark.distance < hit.distance) ||
+          foreground.some(feature => extrusionBeforeMesh(feature, hit, localToMercator))) return
+      const { ids, faces } = hit.object.geometry.userData.faceRecords
+      return ids[faces[hit.faceIndex]]
     },
     pickLandmark(point, canvas, foreground = []) {
       const hit = pickLandmarkHit(point, canvas)

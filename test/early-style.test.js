@@ -48,14 +48,17 @@ test('textures load as one version per zoom range, and only where the browser ca
   }
 })
 
-test('all early editions load only landscape and dated sites in both views', () => {
+test('all early editions load only landscape, dated sites and block groups in both views', () => {
   for (const id of earlyEditionIds) {
     const scene = withTextures(() => earlyStyle(id))
     const flat = withTextures(() => earlyStyle(id, { flat: true }))
+    const medieval = ['c1200', 'c1346'].includes(id)
     for (const style of [scene, flat]) {
       assert.deepEqual(validateStyleMin(style), [], id)
       assert.deepEqual(Object.keys(style.sources), ['early-landscape',
-        ...(['c1200', 'c1346'].includes(id) ? ['early-waterway-banks'] : []), 'early-sites'])
+        ...(medieval ? ['early-waterway-banks'] : []), 'early-sites', ...(medieval ? ['early-blocks'] : [])])
+      // The block groups load after the style. See attachEarlyBlocks.
+      if (medieval) assert.deepEqual(style.sources['early-blocks'].data, { type: 'FeatureCollection', features: [] })
       assert.equal(style.layers[0].id, 'early-water')
       // Only the locally generated texture sprite; no basemap sprite or glyphs load.
       assert.deepEqual(style.sprite, earlyTextureSprite)
@@ -71,7 +74,11 @@ test('all early editions load only landscape and dated sites in both views', () 
         }
       }
     }
-    assert.deepEqual(scene.layers.filter(layer => layer.type !== 'fill-extrusion'), flat.layers)
+    // From above, the flat view draws each house as its roof covering.
+    assert.deepEqual(scene.layers.filter(layer => layer.type !== 'fill-extrusion'),
+      flat.layers.filter(layer => layer.id !== 'early-block-footprint'))
+    assert.equal(flat.layers.some(layer => layer.id === 'early-block-footprint'), medieval)
+    assert.equal(scene.layers.some(layer => layer.id === 'early-block-volume'), medieval)
     assert.ok(scene.layers.some(layer => layer.type === 'fill-extrusion'))
   }
 })
@@ -220,8 +227,8 @@ test('rendered walls follow dated materials and site evidence in plan and volume
     ['c540', 'torcello-port-warehouse', 'reused-roman-brick'],
     ['c840', 'ducal-castrum', 'masonry', '#817a6c'],
     ['c1200', 'ducal-basilica-west', 'altinella-brick'],
-    ['c1200', 'medieval-rialto-market-early', 'timber'],
-    ['c1346', 'medieval-rialto-market-late', 'gothic-brick'],
+    ['c1200', 'medieval-giudecca-early', 'timber'],
+    ['c1346', 'medieval-giudecca-late', 'gothic-brick'],
     ['c1346', 'medieval-rialto-timber-decks', 'timber'],
   ]
   for (const [eraId, id, material, displayColour = periodMaterials[material].baseColor] of cases) {
@@ -328,7 +335,7 @@ test('Santa Croce presence markers open bilingual records and carry no building 
   }
 })
 
-test('Santa Croce shows high-water marsh through the parish envelope and omits the two western examples', () => {
+test('Santa Croce shows high-water marsh through the parish envelope, and block groups replace its examples', () => {
   const ground = (style, id) => style.sources['early-landscape'].data.features.find(feature => feature.id === id)
   const site = (style, id) => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id)
   const working = earlyStyle('c1346')
@@ -337,13 +344,10 @@ test('Santa Croce shows high-water marsh through the parish envelope and omits t
     const layer = style.layers.find(({ id }) => id === 'early-site')
     const opacity = createExpression(layer.paint['fill-opacity']).value
     const parish = site(style, santaCroceGround)
-    const houses = site(style, santaCroceHousing)
-    const parts = site(working, santaCroceHousing).geometry.coordinates
-    assert.deepEqual(houses.geometry.coordinates, water === 'high' ? parts.slice(2) : parts)
+    assert.equal(site(style, santaCroceHousing), undefined)
     assert.equal(parish.properties.terrainOverlay, true)
     assert.ok(opacity.evaluate({ zoom: 18 }, { type: 3, properties: parish.properties }) < 1)
     assert.deepEqual([parish.properties.footprint_grade, parish.properties.date_grade], ['D', 'D'])
-    assert.deepEqual([houses.properties.footprint_grade, houses.properties.date_grade], ['D', 'D'])
     const flat = ground(style, 'c1346-rivoalto-flats-1').properties
     assert.equal(flat.classification, water === 'high' ? 'marsh' : 'land')
     assert.deepEqual([flat.grades.position, flat.grades.footprint, flat.grades.date], ['C', 'D', 'D'])
@@ -352,8 +356,9 @@ test('Santa Croce shows high-water marsh through the parish envelope and omits t
     assert.equal(site(style, canal).properties.footprint_grade, bed.grades.footprint)
     assert.equal(bed.grades.footprint, 'D')
   }
-  assert.equal(site(earlyStyle('c1346', { grade: 'roof' }), santaCroceHousing).properties.roof_grade, 'D')
-  assert.equal(earlySiteRecord(santaCroceHousing, 'c1346').properties.grades.roof, 'C')
+  assert.equal(working.sources['early-sites'].data.features.length, earlySiteFeatures('c1346').features.length)
+  assert.deepEqual(earlySiteRecord(santaCroceHousing, 'c1346').properties.grades,
+    { position: 'C', footprint: 'D', height: 'C', roof: 'C', appearance: 'C', date: 'D' })
   const c1200 = site(earlyStyle('c1200', { water: 'high' }), santaCroceGround).properties
   assert.equal(c1200.terrainOverlay, undefined)
   assert.deepEqual([c1200.footprint_grade, c1200.date_grade], ['C', 'C'])
