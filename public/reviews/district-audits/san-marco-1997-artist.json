@@ -1,0 +1,74 @@
+{
+ "area": "san-marco",
+ "edition": "1997",
+ "key": "san-marco/1997",
+ "stage": "artist",
+ "status": "passed",
+ "reviewer": "Atlas artist check · San Marco 1997 and Today (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/san-marco-1997-artist.json",
+ "note": {
+  "en": "All 813 walls and the four mandatory records open a card with six grades and per-attribute sources in English and Italian. 761 walls carry the 1997 pipeline grades. The 52 walls that keep earlier massing carry only height D and a roof grade in the tiles and fall back to the district record, and 38 tall components cite the Today evidence key; the editor checks both. The fixed cameras show no floating or water-borne geometry, and the San Giorgio bell tower follows the 1970 survey.",
+  "it": "Tutti gli 813 muri e i quattro record obbligatori aprono una scheda con sei gradi e fonti per attributo in italiano e in inglese. 761 muri hanno i gradi della pipeline del 1997. I 52 muri che conservano il volume precedente hanno nei tasselli solo l’altezza D e il grado della copertura e ricadono sulla scheda del sestiere, e 38 elementi alti citano la chiave di evidenza di Oggi; entrambi i casi sono verificati dal redattore. Le inquadrature fisse non mostrano volumi sospesi o in acqua, e il campanile di San Giorgio segue il rilievo del 1970."
+ },
+ "provenance": {
+  "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+  "it": "Eseguito dall’agente di verifica di questo ramo, che non ha modificato geometrie né dati di evidenza. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+ },
+ "branch": "t3/audit-san-marco-1997-today",
+ "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+ "inputsUnchangedAt": {
+  "revision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "basis": "git diff of public/city, data/period-city, the CTRN snapshot, data/places.json and the evidence and reader modules is empty between the two revisions, and every card was re-rendered with the same tallies."
+ },
+ "reviewedFiles": {
+  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "data/places.json": "1b2c1a2c2142c58b758568b217b0d10e84d0ab19bed1113257a88d3217274d8a",
+  "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
+  "src/evidence-revisions.js": "eaf93469a29a7c8c5dadc55ea73ad784a0cd4b8850bcfe8ff11e17b2017c1d6b",
+  "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
+  "src/review-reader.js": "41175fb4004231f88dffd54c0b29d1c2e81d9e3f29507c2689c8b163b245d866",
+  "public/city/tiles/** (sorted path:sha256 list)": "87a9a1c1b357cdb4cc9ed4901596b790f0c2b95d08d1d1cfec436af66af34229"
+ },
+ "checks": {
+  "walls": 813,
+  "cardsWithSixGradesAndSourcesEN": 813,
+  "cardsWithSixGradesAndSourcesIT": 813,
+  "mandatoryFeatureRecords": 4,
+  "method": "featureCard() from src/review-reader.js rendered for every San Marco wall in the edition at zoom 16, parsing the six graded attributes and their source links in both locales. Appearance attributes on inferred façades list their sources in the materials section.",
+  "heightSources": {
+   "period-city-1997": 761,
+   "atlas-modern-massing": 50,
+   "san-giorgio-1970-local-model": 2
+  },
+  "gradeDRule": "The only detailed site in the row, the Campanile, is C for every attribute. The Rialto and Accademia landings that San Marco checks carry no D."
+ },
+ "visual": {
+  "method": "Release build of c0246a4b served on 127.0.0.1 and captured in Chrome at 1280 × 800 from the San Marco district overview and boundary cameras, the Campanile and San Giorgio route and first approaches, the Rialto second approach and a close view north of Rialto (12.3369, 45.4370, zoom 18.2). Screenshots are not committed.",
+  "pageErrors": 0,
+  "findings": [
+   "No floating geometry, buildings in canals or double roofs.",
+   "The San Giorgio bell tower stands at about 69 m with its green cladding."
+  ]
+ },
+ "heldForEditor": {
+  "keptMassingWalls": 52,
+  "todayKeyIn1997": 38
+ },
+ "registryEntry": {
+  "status": "passed",
+  "reviewer": "Atlas artist check · San Marco 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "All 813 walls and the four mandatory records open a card with six grades and per-attribute sources in English and Italian. 761 walls carry the 1997 pipeline grades. The 52 walls that keep earlier massing carry only height D and a roof grade in the tiles and fall back to the district record, and 38 tall components cite the Today evidence key; the editor checks both. The fixed cameras show no floating or water-borne geometry, and the San Giorgio bell tower follows the 1970 survey.",
+   "it": "Tutti gli 813 muri e i quattro record obbligatori aprono una scheda con sei gradi e fonti per attributo in italiano e in inglese. 761 muri hanno i gradi della pipeline del 1997. I 52 muri che conservano il volume precedente hanno nei tasselli solo l’altezza D e il grado della copertura e ricadono sulla scheda del sestiere, e 38 elementi alti citano la chiave di evidenza di Oggi; entrambi i casi sono verificati dal redattore. Le inquadrature fisse non mostrano volumi sospesi o in acqua, e il campanile di San Giorgio segue il rilievo del 1970."
+  },
+  "record": "/reviews/district-audits/san-marco-1997-artist.json"
+ }
+}

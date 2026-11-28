@@ -1,0 +1,131 @@
+{
+ "area": "san-marco",
+ "edition": "today",
+ "key": "san-marco/today",
+ "stage": "research",
+ "status": "corrections-required",
+ "reviewer": "Atlas research review · San Marco 1997 and Today (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/san-marco-today-research.json",
+ "note": {
+  "en": "The Today register holds the 15 November 2026 extract, the CTRN eaves and the 2012 colour orthophoto. The CTRN snapshot was read from a generalised map service: 1,204 of the 1,369 survey outlines used in San Marco are triangles, so the survey footprints need a close-scale acquisition. The regional 2024 orthophoto still refuses connections. The same six events need a primary record or a second independent source.",
+  "it": "Il registro di Oggi comprende l’estratto del 15 novembre 2026, le gronde CTRN e l’ortofoto a colori del 2012. L’istantanea CTRN è stata letta da un servizio cartografico generalizzato: 1.204 delle 1.369 sagome di rilievo usate a San Marco sono triangoli, per cui le impronte del rilievo vanno riacquisite a scala di dettaglio. L’ortofoto regionale del 2024 rifiuta ancora le connessioni. Gli stessi sei eventi richiedono un documento primario o una seconda fonte indipendente."
+ },
+ "provenance": {
+  "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+  "it": "Eseguito dall’agente di verifica di questo ramo, che non ha modificato geometrie né dati di evidenza. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+ },
+ "branch": "t3/audit-san-marco-1997-today",
+ "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+ "inputsUnchangedAt": {
+  "revision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "basis": "git diff of public/city, data/period-city, the CTRN snapshot, data/places.json and the evidence and reader modules is empty between the two revisions, and every card was re-rendered with the same tallies."
+ },
+ "reviewedFiles": {
+  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "data/places.json": "1b2c1a2c2142c58b758568b217b0d10e84d0ab19bed1113257a88d3217274d8a",
+  "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
+  "src/evidence-revisions.js": "eaf93469a29a7c8c5dadc55ea73ad784a0cd4b8850bcfe8ff11e17b2017c1d6b",
+  "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
+  "src/review-reader.js": "41175fb4004231f88dffd54c0b29d1c2e81d9e3f29507c2689c8b163b245d866",
+  "public/city/tiles/** (sorted path:sha256 list)": "87a9a1c1b357cdb4cc9ed4901596b790f0c2b95d08d1d1cfec436af66af34229"
+ },
+ "sourcesRead": {
+  "landsat-1997": "USGS Landsat 5 scene LT05_L2SP_191029_19970917 (17 September 1997), broad land extent only.",
+  "aima-1996": "MASE WMS ortofoto_bn_94, AIMA frames 128130w and 127160w, August 1996. Flight index read at six San Marco points on 28 November 2026.",
+  "mase-1998": "MASE WMS ortofoto_colore_00, frames 128130 and 127160, flown 9 July 1998. Flight index read at the same six points.",
+  "iuav-1999": "IUAV CIRCE frames 1284–1286 of 31 August 1999 (previews only; originals need an institutional request).",
+  "mase-2012": "MASE WMS ortofoto_colore_12, flown 30 May and 16 June 2012.",
+  "ctrn": "ARPAV Edifici snapshot data/ctrn-venice.json.gz, 30,832 records, read from the WMS GetFeatureInfo service.",
+  "osm-2026": "OpenFreeMap extract of 15 November 2026 and the osm-tags snapshot.",
+  "bon-1997": "Jerome Bon, San Giorgio Maggiore, August 1997 (Wikimedia Commons, CC BY 2.0).",
+  "mazzoleni-1970": "Silvio Mazzoleni’s 1970 survey sheets as read in src/evidence-cards/san-marco.js.",
+  "fenice-history": "Teatro La Fenice, Storia: the fire of 29 January 1996 and the reconstruction chronology.",
+  "post-1997": "data/period-city/post-1997.json: La Fenice is the only San Marco entry."
+ },
+ "eventList": [
+  {
+   "id": "campanile-cap-replacement",
+   "dates": "1489–1513",
+   "outcome": "pass",
+   "basis": "The first-state woodcut (Cleveland 1949.565) depicts the cap in 1500 and the Procuratoria records the 1513 spire. Two independent sources."
+  },
+  {
+   "id": "campanile-di-san-marco-1902",
+   "dates": "1902",
+   "outcome": "fail",
+   "basis": "Only the Procuratoria’s web page. Needs a primary record, such as the 1902 municipal or press report, or a second independent source like Donghi 1913, which the atlas already cites for the height."
+  },
+  {
+   "id": "campanile-di-san-marco-1912",
+   "dates": "1912",
+   "outcome": "fail",
+   "basis": "Only the Procuratoria’s web page. Needs the inauguration record or a second independent source."
+  },
+  {
+   "id": "fondaco-1505-fire",
+   "dates": "1505",
+   "outcome": "fail",
+   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record."
+  },
+  {
+   "id": "fondaco-2016-intervention",
+   "dates": "2016",
+   "outcome": "pass",
+   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention."
+  },
+  {
+   "id": "giorgio-palladian-church",
+   "dates": "1565–1611",
+   "outcome": "pass",
+   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex."
+  },
+  {
+   "id": "giorgio-harbor-wall-depictions",
+   "dates": "1729–1841",
+   "outcome": "pass",
+   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions."
+  },
+  {
+   "id": "san-giorgio-maggiore-1791",
+   "dates": "1791",
+   "outcome": "fail",
+   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source."
+  },
+  {
+   "id": "san-giorgio-maggiore-1951",
+   "dates": "1951",
+   "outcome": "fail",
+   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record."
+  },
+  {
+   "id": "giorgio-teatro-verde-1954",
+   "dates": "1954",
+   "outcome": "fail",
+   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record."
+  }
+ ],
+ "missingSources": [
+  "A primary record or second independent source for the six events marked fail in eventList. Places observations hold one source each, so adding a second needs a schema change in data/places.json.",
+  "A close-scale or WFS acquisition of the CTRN outlines (the GeoNode WFS reports an unknown feature type).",
+  "The regional 2024 orthophoto (rv:ortofoto_agea_2024), recorded as open in docs/period-appearance.md item 8.",
+  "Full-resolution 1997–1999 regional frames, which need an institutional request (docs/city-survey-evidence.md)."
+ ],
+ "completeness": "Today is the 15 November 2026 extract. The Fondaco conversion (2016) and the La Fenice reconstruction are the dated changes after 1997 in San Marco that the atlas records.",
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Atlas research review · San Marco 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "The Today register holds the 15 November 2026 extract, the CTRN eaves and the 2012 colour orthophoto. The CTRN snapshot was read from a generalised map service: 1,204 of the 1,369 survey outlines used in San Marco are triangles, so the survey footprints need a close-scale acquisition. The regional 2024 orthophoto still refuses connections. The same six events need a primary record or a second independent source.",
+   "it": "Il registro di Oggi comprende l’estratto del 15 novembre 2026, le gronde CTRN e l’ortofoto a colori del 2012. L’istantanea CTRN è stata letta da un servizio cartografico generalizzato: 1.204 delle 1.369 sagome di rilievo usate a San Marco sono triangoli, per cui le impronte del rilievo vanno riacquisite a scala di dettaglio. L’ortofoto regionale del 2024 rifiuta ancora le connessioni. Gli stessi sei eventi richiedono un documento primario o una seconda fonte indipendente."
+  },
+  "record": "/reviews/district-audits/san-marco-today-research.json"
+ }
+}

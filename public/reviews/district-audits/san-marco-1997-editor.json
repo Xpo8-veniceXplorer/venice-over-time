@@ -1,0 +1,1129 @@
+{
+ "area": "san-marco",
+ "edition": "1997",
+ "key": "san-marco/1997",
+ "stage": "editor",
+ "status": "corrections-required",
+ "reviewer": "Atlas historical editor · San Marco 1997 and Today (Claude)",
+ "date": "2026-11-28",
+ "record": "/reviews/district-audits/san-marco-1997-editor.json",
+ "note": {
+  "en": "In draw san-marco-1997-wave2-c0246a4, 41 of 813 walls and 14 mandatory records, 8 of 246 sampled attributes fail (3.3%). Four walls that keep earlier massing publish height D and date D, although the pipeline holds a grade C height for each and their presence is documented. All 37 pipeline heights match their tag, storey count or CTRN record, and the August 1996 and July 1998 frames contradict no outline. San Giorgio keeps D for height, roof and appearance with a note about 1500 only, and six of ten events lack a primary record.",
+  "it": "Nell’estrazione san-marco-1997-wave2-c0246a4, 41 degli 813 muri e 14 record obbligatori, 8 dei 246 attributi campionati non superano la verifica (3,3%). Quattro muri che conservano il volume precedente pubblicano altezza D e data D, benché la pipeline disponga per ciascuno di un’altezza di grado C e la loro presenza sia documentata. Tutte le 37 altezze della pipeline corrispondono all’attributo, al numero di piani o al record CTRN, e i fotogrammi dell’agosto 1996 e del luglio 1998 non contraddicono nessuna sagoma. San Giorgio mantiene D per altezza, copertura e aspetto con una nota che riguarda solo il 1500, e sei eventi su dieci non hanno un documento primario."
+ },
+ "provenance": {
+  "en": "Run by the audit agent for this branch, which changed no geometry or evidence data. Independence comes from the separate independent stage, run by a reviewer from another model family.",
+  "it": "Eseguito dall’agente di verifica di questo ramo, che non ha modificato geometrie né dati di evidenza. L’indipendenza è garantita dalla fase indipendente distinta, affidata a un revisore di un’altra famiglia di modelli."
+ },
+ "branch": "t3/audit-san-marco-1997-today",
+ "reviewedRevision": "c0246a4b338e871fcb53876a78bf10ad235c8851",
+ "inputsUnchangedAt": {
+  "revision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
+  "basis": "git diff of public/city, data/period-city, the CTRN snapshot, data/places.json and the evidence and reader modules is empty between the two revisions, and every card was re-rendered with the same tallies."
+ },
+ "reviewedFiles": {
+  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "data/places.json": "1b2c1a2c2142c58b758568b217b0d10e84d0ab19bed1113257a88d3217274d8a",
+  "src/evidence-landmarks.js": "9f77ce93f71994c4f8336ac91c5df47efa53aa48141296cc9d98623350726c2c",
+  "src/evidence-revisions.js": "eaf93469a29a7c8c5dadc55ea73ad784a0cd4b8850bcfe8ff11e17b2017c1d6b",
+  "src/pipeline-evidence.js": "2f0620cd2ee6170ee2deb7c3ebfa9159ea9216e8f7c9ddb676b83f77cef9b31d",
+  "src/review-reader.js": "41175fb4004231f88dffd54c0b29d1c2e81d9e3f29507c2689c8b163b245d866",
+  "public/city/tiles/** (sorted path:sha256 list)": "87a9a1c1b357cdb4cc9ed4901596b790f0c2b95d08d1d1cfec436af66af34229"
+ },
+ "draw": {
+  "run": "san-marco-1997-wave2-c0246a4",
+  "population": 813,
+  "sampled": 41,
+  "mandatory": 14,
+  "recordHref": "../ordinary/san-marco-1997.json",
+  "drawSHA256": "9a7410e1974a0a21b798b166b3be2e812f007639357847e9229907da2512cbb0",
+  "command": "node scripts/city-audit-tiles.mjs | uv run --with 'shapely==2.2.0' python scripts/city-audit-inventory.py --area san-marco --era 1997 --run san-marco-1997-wave2-c0246a4 | node scripts/evidence-audit.mjs sample -"
+ },
+ "gradeScore": {
+  "ordinary": {
+   "pass": 232,
+   "fail": 8,
+   "hold": 4,
+   "record-defect": 2,
+   "checked": 246,
+   "failurePercent": 3.25
+  },
+  "mandatoryFeatures": {
+   "checked": 24,
+   "failed": 3,
+   "holds": 3,
+   "recordDefects": 1
+  },
+  "events": {
+   "checked": 10,
+   "failed": 6
+  },
+  "threshold": "More than 2% of sampled ordinary attributes failing returns the batch for correction."
+ },
+ "mandatoryFindings": [
+  {
+   "id": "campanile-di-san-marco",
+   "grades": "CCCCCC",
+   "detailedSite": true,
+   "attributes": {
+    "position": {
+     "outcome": "pass"
+    },
+    "footprint": {
+     "outcome": "pass"
+    },
+    "height": {
+     "outcome": "pass"
+    },
+    "roof": {
+     "outcome": "pass"
+    },
+    "appearance": {
+     "outcome": "pass"
+    },
+    "date": {
+     "outcome": "pass"
+    }
+   },
+   "basis": "Donghi’s dimensioned section of June 1913 (100.06 m) carried forward at C. No D in the detailed site."
+  },
+  {
+   "id": "fondaco-dei-tedeschi",
+   "grades": "CCCCCC",
+   "attributes": {
+    "position": {
+     "outcome": "pass"
+    },
+    "footprint": {
+     "outcome": "pass"
+    },
+    "roof": {
+     "outcome": "pass"
+    },
+    "appearance": {
+     "outcome": "pass"
+    },
+    "date": {
+     "outcome": "pass"
+    },
+    "height": {
+     "outcome": "record-defect",
+     "basis": "C is plausible for the carried-back walls, but the record cites only the 1996 orthophoto, which cannot measure height."
+    }
+   },
+   "basis": "The courtyard roof is present in the August 1996 frame."
+  },
+  {
+   "id": "san-giorgio-maggiore",
+   "grades": "CCDDDC",
+   "attributes": {
+    "position": {
+     "outcome": "pass",
+     "basis": "Modern OpenStreetMap outline of the complex."
+    },
+    "footprint": {
+     "outcome": "pass",
+     "basis": "The 1997 walls match the August 1996 and July 1998 frames over the whole island."
+    },
+    "height": {
+     "outcome": "fail",
+     "basis": "D says nothing is known. In 1997 the bell tower follows Mazzoleni’s 1970 survey (seat 55.5 m, rise 13.3 m) and the church and monastery carry pipeline heights at C."
+    },
+    "roof": {
+     "outcome": "fail",
+     "basis": "Bon’s photograph of August 1997 shows the dome and the bell-tower cladding, and the tower card grades its roof from the tile."
+    },
+    "appearance": {
+     "outcome": "fail",
+     "basis": "Bon’s photograph of August 1997 depicts the façade, dome and bell tower (B for the depicted parts)."
+    },
+    "date": {
+     "outcome": "pass",
+     "basis": "Present on all dated plans and frames."
+    }
+   },
+   "recordDefect": "The shared note describes only the 1500 proxy. A 1997 and a Today form need their own note."
+  },
+  {
+   "id": "fenice-fire-footprint",
+   "grades": "BCDDDC",
+   "attributes": {
+    "position": {
+     "outcome": "pass",
+     "basis": "Located on the July 1998 colour frame."
+    },
+    "footprint": {
+     "outcome": "pass"
+    },
+    "height": {
+     "outcome": "hold"
+    },
+    "roof": {
+     "outcome": "hold"
+    },
+    "appearance": {
+     "outcome": "hold"
+    },
+    "date": {
+     "outcome": "pass"
+    }
+   },
+   "basis": "The extent and height of the masonry standing on 17 September 1997 remain unknown, so the D placeholders stay disclosed, as the 24 November review accepted."
+  }
+ ],
+ "eventFindings": [
+  {
+   "id": "campanile-cap-replacement",
+   "dates": "1489–1513",
+   "outcome": "pass",
+   "basis": "The first-state woodcut (Cleveland 1949.565) depicts the cap in 1500 and the Procuratoria records the 1513 spire. Two independent sources."
+  },
+  {
+   "id": "campanile-di-san-marco-1902",
+   "dates": "1902",
+   "outcome": "fail",
+   "basis": "Only the Procuratoria’s web page. Needs a primary record, such as the 1902 municipal or press report, or a second independent source like Donghi 1913, which the atlas already cites for the height."
+  },
+  {
+   "id": "campanile-di-san-marco-1912",
+   "dates": "1912",
+   "outcome": "fail",
+   "basis": "Only the Procuratoria’s web page. Needs the inauguration record or a second independent source."
+  },
+  {
+   "id": "fondaco-1505-fire",
+   "dates": "1505",
+   "outcome": "fail",
+   "basis": "Only a tourism web page. Sanudo’s diaries record the fire and would supply the primary record."
+  },
+  {
+   "id": "fondaco-2016-intervention",
+   "dates": "2016",
+   "outcome": "pass",
+   "basis": "OMA’s own project record documents the conversion it designed. A primary record of the intervention."
+  },
+  {
+   "id": "giorgio-palladian-church",
+   "dates": "1565–1611",
+   "outcome": "pass",
+   "basis": "The CISA Palladio catalogue dates the project and façade from documents. The 1500 woodcut shows the preceding complex."
+  },
+  {
+   "id": "giorgio-harbor-wall-depictions",
+   "dates": "1729–1841",
+   "outcome": "pass",
+   "basis": "Dated plans (Ughi, the 1841 correction sheet, the 1846 plan) bracket the first depiction. Period depictions."
+  },
+  {
+   "id": "san-giorgio-maggiore-1791",
+   "dates": "1791",
+   "outcome": "fail",
+   "basis": "Only a tourism web page. Levi’s 1890 survey of the campanili, which the atlas already cites for the tower, could supply an independent source."
+  },
+  {
+   "id": "san-giorgio-maggiore-1951",
+   "dates": "1951",
+   "outcome": "fail",
+   "basis": "Only a tourism web page. Needs the Fondazione Giorgio Cini’s founding record."
+  },
+  {
+   "id": "giorgio-teatro-verde-1954",
+   "dates": "1954",
+   "outcome": "fail",
+   "basis": "A tourism web page and an OpenStreetMap outline, which dates nothing. Needs a Cini Foundation or contemporary record."
+  }
+ ],
+ "aerialCheck": {
+  "consistentBothFrames": 31,
+  "consistent1996Only": 1,
+  "inconclusive": 9,
+  "contradicted": 0,
+  "island": "All 1997 walls on San Giorgio overlaid on both frames: no wall on open ground or water, Teatro Verde and the marina wing present."
+ },
+ "bakeCorrections": [
+  {
+   "ids": [
+    "osm-1388003650-8ede0ec5631879f3",
+    "osm-1388006700-0c0262ed8e4aa500",
+    "osm-1388006700-77e889127e35a22c",
+    "osm-1388006700-d7f8725196e1e5f5",
+    "osm-1388008450-f2dc27fd1b7027c9",
+    "osm-1388009322-14ea0c965d17ee2d",
+    "osm-1388009322-61cd790f59915512",
+    "osm-1388009322-6a51f742850e40be",
+    "osm-1388009322-9e6f14dd6018395a",
+    "osm-1388009322-c338dcc8fb6490db",
+    "osm-1388025550-3c331bdfe55dfc09",
+    "osm-1388025550-896f0d5c893a2990",
+    "osm-1388025550-a5990fdd7724038e",
+    "osm-1388025550-ad30c53bedd0b2e9",
+    "osm-1388040650-6130e85a78dd8992",
+    "osm-1388040650-9d75fbf78983816a",
+    "osm-1388040650-de0314bfdf2201e9",
+    "osm-1388042320-07cff2408c542e54",
+    "osm-1388042320-08868470cdaf4bc9",
+    "osm-1388042320-4f14d7184f789f2f",
+    "osm-1388042320-67fb8fba2d54cb97",
+    "osm-176512880-b7b3eb32c1406129",
+    "osm-176512910-07658f2688430445",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-176512910-b8eaaf018f5ede51",
+    "osm-18041640-e2969aa41c8d605a",
+    "osm-19270230-aaa9b8a3e0f98a0f",
+    "osm-2063332422-12c3c1843ab03ac1",
+    "osm-2063332422-cf0164ae50bc9d32",
+    "osm-20658830-5d3d78397fd95275",
+    "osm-20658830-806df2c8340f5f49",
+    "osm-20658830-b818462088a70d73",
+    "osm-20658830-dbf990945bd22d33",
+    "osm-23733090-6e7ebeb90ce0b4c2",
+    "osm-3978218522-f9e5036ee1afcec6",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4310035210-625805bb65f483db",
+    "osm-4310035210-646b55f1c06dc133",
+    "osm-4310035210-8aaf72b8900b8d48",
+    "osm-4310035210-8ce507a1911bf08b",
+    "osm-4310035210-98bce54a08550cdc",
+    "osm-4310035210-db166034ea9143d6",
+    "osm-4310036220-0596725981fdf3ca",
+    "osm-4310036220-7d6cd0d7228a44fc",
+    "osm-4316137040-2d5efd84780dbb8f",
+    "osm-4316137040-7f2229aeb077a9ba",
+    "osm-4492680980-d07a8da04fae4d6d",
+    "osm-4500894290-2f718d4352430e7a",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8108088212-fff9be87f88c691c",
+    "osm-8125565770-847111eeecd45002"
+   ],
+   "detail": [
+    {
+     "id": "osm-1388003650-8ede0ec5631879f3",
+     "class": "special:dated-stock",
+     "tileHeight": 9,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 9.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.333706,
+      45.433541
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388006700-0c0262ed8e4aa500",
+     "class": "special:dated-stock",
+     "tileHeight": 18,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.333632,
+      45.433404
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388006700-77e889127e35a22c",
+     "class": "special:dated-stock",
+     "tileHeight": 18,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.337253,
+      45.433666
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388006700-d7f8725196e1e5f5",
+     "class": "special:dated-stock",
+     "tileHeight": 18,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.338998,
+      45.434789
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388008450-f2dc27fd1b7027c9",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 21,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339895,
+      45.434392
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388009322-14ea0c965d17ee2d",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339483,
+      45.434383
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388009322-61cd790f59915512",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 24.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.339617,
+      45.434326
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388009322-6a51f742850e40be",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.33964,
+      45.434403
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388009322-9e6f14dd6018395a",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339799,
+      45.434813
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388009322-c338dcc8fb6490db",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339399,
+      45.434551
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388025550-3c331bdfe55dfc09",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 23,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.340007,
+      45.434607
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388025550-896f0d5c893a2990",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 23,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339865,
+      45.43466
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388025550-a5990fdd7724038e",
+     "class": "special:dated-stock",
+     "tileHeight": 23,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 22.75,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.33386,
+      45.433707
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388025550-ad30c53bedd0b2e9",
+     "class": "special:dated-stock",
+     "tileHeight": 23,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 22.75,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.333309,
+      45.433609
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388040650-6130e85a78dd8992",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 27,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339778,
+      45.434509
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388040650-9d75fbf78983816a",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 27,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339755,
+      45.434714
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388040650-de0314bfdf2201e9",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 27,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.340068,
+      45.434388
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388042320-07cff2408c542e54",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 38,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 41.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.340032,
+      45.43439
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388042320-08868470cdaf4bc9",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 38,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 41.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.339785,
+      45.434737
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388042320-4f14d7184f789f2f",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 38,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 41.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.340072,
+      45.434605
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-1388042320-67fb8fba2d54cb97",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 38,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 41.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.339728,
+      45.434513
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-176512880-b7b3eb32c1406129",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 28,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339802,
+      45.434571
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-176512910-07658f2688430445",
+     "class": "special:dated-stock",
+     "tileHeight": 25,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 22.97,
+     "pipelineMethod": "arpav-ctrn-edifici",
+     "anchor": [
+      12.338125,
+      45.433553
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-176512910-938545cb7f3fb40b",
+     "class": "special:dated-stock",
+     "tileHeight": 25,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 23.32,
+     "pipelineMethod": "arpav-ctrn-edifici",
+     "anchor": [
+      12.338891,
+      45.433626
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-176512910-b8eaaf018f5ede51",
+     "class": "special:dated-stock",
+     "tileHeight": 25,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 25.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.338184,
+      45.433329
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-18041640-e2969aa41c8d605a",
+     "class": "individual:held",
+     "tileHeight": 19,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 16.79,
+     "pipelineMethod": "arpav-ctrn-edifici",
+     "anchor": [
+      12.336682,
+      45.434961
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-19270230-aaa9b8a3e0f98a0f",
+     "class": "special:dated-stock",
+     "tileHeight": 16,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 16.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.339352,
+      45.433393
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-2063332422-12c3c1843ab03ac1",
+     "class": "special:dated-stock",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.53,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339245,
+      45.433486
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-2063332422-cf0164ae50bc9d32",
+     "class": "special:dated-stock",
+     "tileHeight": 13,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.53,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339034,
+      45.433073
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-20658830-5d3d78397fd95275",
+     "class": "special:dated-stock",
+     "tileHeight": 20,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.3376,
+      45.434173
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-20658830-806df2c8340f5f49",
+     "class": "special:dated-stock",
+     "tileHeight": 20,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.33841,
+      45.434554
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-20658830-b818462088a70d73",
+     "class": "special:dated-stock",
+     "tileHeight": 20,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 19.93,
+     "pipelineMethod": "arpav-ctrn-edifici",
+     "anchor": [
+      12.337176,
+      45.433587
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-20658830-dbf990945bd22d33",
+     "class": "special:dated-stock",
+     "tileHeight": 20,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 16.27,
+     "pipelineMethod": "ctrn-type-median",
+     "anchor": [
+      12.33363,
+      45.433468
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-23733090-6e7ebeb90ce0b4c2",
+     "class": "special:dated-stock",
+     "tileHeight": 14,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.53,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339224,
+      45.433436
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-3978218522-f9e5036ee1afcec6",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 38,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 45.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.339848,
+      45.434567
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-3978244582-ff984173b2dd1d17",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 38,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 40.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.343144,
+      45.42941
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-3978244592-6130e9187370a4aa",
+     "class": null,
+     "tileHeight": 55.5,
+     "tileHeightGrade": "D",
+     "heightSource": "san-giorgio-1970-local-model",
+     "pipelineHeight": 71.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.343812,
+      45.429482
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310035210-625805bb65f483db",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 30,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339906,
+      45.43439
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310035210-646b55f1c06dc133",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 30,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339767,
+      45.434509
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310035210-8aaf72b8900b8d48",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 30,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339815,
+      45.434571
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310035210-8ce507a1911bf08b",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 30,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.339914,
+      45.434733
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310035210-98bce54a08550cdc",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 30,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 18.46,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.34003,
+      45.43461
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310035210-db166034ea9143d6",
+     "class": "special:landmark-silhouette",
+     "tileHeight": 30,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 30.1536,
+     "pipelineMethod": "osm-levels",
+     "anchor": [
+      12.337448,
+      45.438043
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310036220-0596725981fdf3ca",
+     "class": "special:dated-stock",
+     "tileHeight": 24,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 24.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.338939,
+      45.43474
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4310036220-7d6cd0d7228a44fc",
+     "class": "special:dated-stock",
+     "tileHeight": 24,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.59,
+     "pipelineMethod": "arpav-ctrn-edifici",
+     "anchor": [
+      12.339296,
+      45.433223
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4316137040-2d5efd84780dbb8f",
+     "class": "special:dated-stock",
+     "tileHeight": 18,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 20.53,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.338879,
+      45.43472
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4316137040-7f2229aeb077a9ba",
+     "class": "special:dated-stock",
+     "tileHeight": 18,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 16.36,
+     "pipelineMethod": "arpav-ctrn-edifici",
+     "anchor": [
+      12.339242,
+      45.433662
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4492680980-d07a8da04fae4d6d",
+     "class": "special:parcel-2091-lane-roof",
+     "tileHeight": 17,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 17.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.337389,
+      45.436587
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-4500894290-2f718d4352430e7a",
+     "class": "special:dated-stock",
+     "tileHeight": 32,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 31.4,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.333071,
+      45.433359
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-7772233822-b93d68e722cba9d2",
+     "class": null,
+     "tileHeight": 41.7,
+     "tileHeightGrade": "D",
+     "heightSource": "san-giorgio-1970-local-model",
+     "pipelineHeight": 15.04,
+     "pipelineMethod": "ctrn-block-median",
+     "anchor": [
+      12.343812,
+      45.429481
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-8108088212-fff9be87f88c691c",
+     "class": "special:dated-stock",
+     "tileHeight": 17,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 17.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.3391,
+      45.433427
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    },
+    {
+     "id": "osm-8125565770-847111eeecd45002",
+     "class": "special:dated-stock",
+     "tileHeight": 14,
+     "tileHeightGrade": "D",
+     "heightSource": "atlas-modern-massing",
+     "pipelineHeight": 14.0,
+     "pipelineMethod": "osm-height",
+     "anchor": [
+      12.338989,
+      45.434718
+     ],
+     "fix": "Publish the pipeline height grade (C) or the kept wall’s own record, with six grades and an evidence key, instead of height D and the district fallback."
+    }
+   ],
+   "attributes": [
+    "height",
+    "appearance",
+    "date"
+   ],
+   "problem": "52 walls keep earlier massing (atlas-modern-massing or the San Giorgio 1970 model). The tile carries only height D and roof C, so the card falls back to the district record with appearance D and date D. Each has a C height in the 1997 pipeline or a measured survey reading.",
+   "fix": "Carry the six grades and an evidence key on these walls. The two San Giorgio tower parts take height C from the 1970 survey reading."
+  },
+  {
+   "ids": [
+    "osm-1388008450-50509cb743cca490",
+    "osm-1388008450-9a045e2fcc103abd",
+    "osm-1388025550-5b8d08efdc32d4f2",
+    "osm-1388025550-7207e01a226dea42",
+    "osm-1388025550-842fc5bce90d68bc",
+    "osm-1388025550-a4099f7ac3db5674",
+    "osm-1388039152-01b768420bdff8c7",
+    "osm-1388039152-67fa79dc855d598f",
+    "osm-19270180-170e6fac5deb5cbc",
+    "osm-19270180-2947ba3e35e8d172",
+    "osm-19270180-2ac8a07cd64f752a",
+    "osm-19270180-4361c273319e2667",
+    "osm-19270180-578819162f12199a",
+    "osm-19270180-59e08e0bc789bc84",
+    "osm-19270180-603d0ee5aeb32bf9",
+    "osm-19270180-6128fa1814c8a659",
+    "osm-19270180-6413c8a8887c50ba",
+    "osm-19270180-677e538cfc08775f",
+    "osm-19270180-bd29941d800bed7a",
+    "osm-19270180-e0837ac4253125ce",
+    "osm-20658830-6233f76d6269df18",
+    "osm-20658830-86ea6a13a786cba9",
+    "osm-20658890-0f937a49291e0b06",
+    "osm-4310037190-6f0b0bf09fdbd928",
+    "osm-4501127340-4340a69e5639052b",
+    "osm-4501127340-cb0c3c0598004a97",
+    "osm-8132287572-820383332f505224",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417"
+   ],
+   "attributes": [
+    "position",
+    "footprint",
+    "appearance",
+    "date"
+   ],
+   "problem": "38 tall components drawn at their OpenStreetMap render height cite the Today evidence key t1 in 1997. The card says “Ordinary building” and never states that the outline is carried back to 1997.",
+   "fix": "Give these walls a 1997 evidence key whose note records the carry-back and the kept render height."
+  },
+  {
+   "ids": [
+    "osm-1187146480-4c6625b99b41efb0",
+    "osm-1187146480-b3f0c4bd2703d101"
+   ],
+   "attributes": [
+    "height",
+    "roof",
+    "appearance"
+   ],
+   "problem": "Teatro Verde, the open-air theatre of 1954, takes the palazzo cohort median (18.96 m in 1997, 19.09 m Today) because the pipeline rejects heights under 2 m. OpenStreetMap tags the stage part at 0.75 m.",
+   "fix": "Draw the stage and cavea low and roofless from the tagged parts, with façade type none."
+  }
+ ],
+ "dataCorrections": [
+  {
+   "file": "src/evidence-landmarks.js",
+   "id": "san-giorgio-maggiore",
+   "fix": "Add 1997 and Today forms whose grades follow the drawn walls (height and roof C, appearance B or C from Bon’s August 1997 photograph and current photographs), with a note for those editions. Do this after the Today tower is re-baked."
+  },
+  {
+   "file": "data/places.json and src/evidence-landmarks.js",
+   "id": "six events",
+   "fix": "Let observations hold more than one source and add the primary records named in eventFindings."
+  }
+ ],
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Atlas historical editor · San Marco 1997 and Today (Claude)",
+  "date": "2026-11-28",
+  "note": {
+   "en": "In draw san-marco-1997-wave2-c0246a4, 41 of 813 walls and 14 mandatory records, 8 of 246 sampled attributes fail (3.3%). Four walls that keep earlier massing publish height D and date D, although the pipeline holds a grade C height for each and their presence is documented. All 37 pipeline heights match their tag, storey count or CTRN record, and the August 1996 and July 1998 frames contradict no outline. San Giorgio keeps D for height, roof and appearance with a note about 1500 only, and six of ten events lack a primary record.",
+   "it": "Nell’estrazione san-marco-1997-wave2-c0246a4, 41 degli 813 muri e 14 record obbligatori, 8 dei 246 attributi campionati non superano la verifica (3,3%). Quattro muri che conservano il volume precedente pubblicano altezza D e data D, benché la pipeline disponga per ciascuno di un’altezza di grado C e la loro presenza sia documentata. Tutte le 37 altezze della pipeline corrispondono all’attributo, al numero di piani o al record CTRN, e i fotogrammi dell’agosto 1996 e del luglio 1998 non contraddicono nessuna sagoma. San Giorgio mantiene D per altezza, copertura e aspetto con una nota che riguarda solo il 1500, e sei eventi su dieci non hanno un documento primario."
+  },
+  "record": "/reviews/district-audits/san-marco-1997-editor.json"
+ }
+}
