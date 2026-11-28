@@ -369,6 +369,30 @@ placeEvents['fondaco-dei-tedeschi'] = [
     bi('The conservation dossier shows the terrace and renovated Grand Canal façade.', 'La documentazione del restauro mostra terrazza e facciata rinnovata sul Canal Grande.'), ['fondaco-oma']),
 ]
 
+// Each Santa Croce dated change below first rested on one guide page. The plan's date rule asks for
+// a primary record or two independent sources, so each takes a second, independent account.
+addReference('costituzione-archiportale-2007', 'Venezia: le due sponde del Canal Grande unite dal quarto ponte', 'Archiportale, 29 August 2007',
+  'https://www.archiproducts.com/it/notizie/venezia-le-due-sponde-del-canal-grande-unite-dal-quarto-ponte_10329', {
+    title: bi('Venice: the two banks of the Grand Canal joined by the fourth bridge', 'Venezia: le due sponde del Canal Grande unite dal quarto ponte'),
+    publication: bi('29 August 2007', '29 agosto 2007'), acquisition: 'inspected',
+    limits: bi('Reports that the two side sections were brought on the night of 27–28 July 2007 and the central section along the Grand Canal on the night of 7–8 August.',
+      'Riferisce che i due conci laterali furono trasportati nella notte tra il 27 e il 28 luglio 2007 e il concio centrale lungo il Canal Grande nella notte tra il 7 e l’8 agosto.'),
+  })
+addReference('costituzione-conoscerevenezia', 'Ponte della Costituzione o Calatrava, sul Canal Grande', 'Conoscere Venezia', 'https://www.conoscerevenezia.it/?p=37888', {
+  acquisition: 'inspected',
+  limits: bi('States that the bridge opened to pedestrians on the night of 11 September 2008.', 'Indica che il ponte fu aperto al transito pedonale la notte dell’11 settembre 2008.'),
+})
+for (const [place, event, sourceId] of [
+  ['san-stae', 'san-stae-1127', 'san-stae-veneziamuseo'],
+  ['san-stae', 'san-stae-1709', 'san-stae-veneziamuseo'],
+  ['ponte-della-costituzione', 'ponte-della-costituzione-2007', 'costituzione-archiportale-2007'],
+  ['ponte-della-costituzione', 'ponte-della-costituzione-2008', 'costituzione-conoscerevenezia'],
+]) {
+  const dated = placeEvents[place].find(({ id }) => id === event)
+  if (!dated) throw new Error('Missing dated event ' + event)
+  dated.sourceIds.push(sourceId)
+}
+
 placeEvents['ponte-dell-accademia'].push(
   datedEvent('accademia-1986-structure', 1986, 1986, 'Wood-clad steel replaces the timber structure', 'L’acciaio rivestito in legno sostituisce la struttura lignea',
     bi('The works retained the earlier profile. The 1997 edition presents the wood-clad successor.', 'I lavori conservarono il profilo precedente. L’edizione 1997 mostra il ponte successivo rivestito in legno.'), ['accademia-revellini']),
