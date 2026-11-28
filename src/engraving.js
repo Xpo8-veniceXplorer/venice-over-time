@@ -273,6 +273,15 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
     return owner && owners.every(wall => wall.properties.building_id === owner.properties.building_id) ? owner : undefined
   }
 
+  function wallUnderRoofInterior(roof, map) {
+    // A quantized eave can overhang the wall. Sample the interior of the same roof triangle.
+    if (!(roof.object instanceof THREE.Mesh) || !roof.face) return
+    const { a, b, c } = roof.face
+    const position = roof.object.geometry.getAttribute('position')
+    const center = new THREE.Triangle().setFromAttributeAndIndices(position, a, b, c).getMidpoint(new THREE.Vector3())
+    return wallUnderRoof(roof, map, roof.object.localToWorld(center))
+  }
+
   function extrusionsForVisibleMesh(point, map, hit, wallId) {
     const layers = ['city-buildings', 'city-roofs', 'city-ridges'].filter(layer => map.getLayer(layer))
     const features = map.queryRenderedFeatures([point.x, point.y], { layers })
@@ -474,14 +483,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       if (eraId === 'today' && wall?.layer.id === 'city-buildings' && wall.properties.building_id === formentiSouthWallId) {
         const roof = pick(point, canvas, part => part.userData.ordinaryReviews)
         if (roof && !extrusionBeforeMesh(wall, roof, localToMercator)) {
-          let owner = wallUnderRoof(roof, map)
-          if (!owner && roof.object instanceof THREE.Mesh && roof.face) {
-            // A quantized eave can overhang the wall. Sample the interior of the same roof triangle.
-            const { a, b, c } = roof.face
-            const position = roof.object.geometry.getAttribute('position')
-            const center = new THREE.Triangle().setFromAttributeAndIndices(position, a, b, c).getMidpoint(new THREE.Vector3())
-            owner = wallUnderRoof(roof, map, roof.object.localToWorld(center))
-          }
+          const owner = wallUnderRoof(roof, map) ?? wallUnderRoofInterior(roof, map)
           return { building_id: owner?.properties.building_id, tier: 'roof' }
         }
       }
@@ -531,6 +533,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
             // Quantized eaves can project just outside the footprint. Use the visible vector roof.
             const vectorRoof = features.find(feature => ['city-roofs', 'city-ridges'].includes(feature.layer.id))
             if (vectorRoof?.properties.building_id) return { ...vectorRoof.properties, schematicRoof: true }
+            const inner = wallUnderRoofInterior(hit, map)?.properties
+            if (inner) return { ...pipelineTags(inner), building_id: inner.building_id, tier: 'roof', schematicRoof: true }
           }
           return { ...evidence, building_id: owner, tier: 'roof', schematicRoof: true }
         }

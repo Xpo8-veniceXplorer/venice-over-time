@@ -91,6 +91,16 @@ test('c. 1863 overview roofs open the frontmost building and its roof evidence',
   await expect(dialog.locator('a[href$="/GEO0002960"]')).toHaveCount(1)
 })
 
+test('a c. 1863 roof raised by a dated construction opens its building and cites the event', async ({ page }) => {
+  // Seen from above, the centre ray meets the Macello di San Giobbe roof next to its eave.
+  await page.goto('/?era=c1863&view=3d&cam=12.31751315,45.44434403,18,0,0')
+  await expect(map(page)).toHaveAttribute('aria-busy', 'false')
+  await clickMapCenter(page)
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('.record-id')).toHaveText('c1863 / osm-18047380-4d563db149ddc73c')
+  await expect(dialog.locator('a[href="https://www.conoscerevenezia.it/?p=44585"]').first()).toBeAttached()
+})
+
 for (const [path, roofY, wallY, title] of [
   ['/', 334, 358, 'Palazzo Dolfin in the 1912 autochrome'],
   ['/it/', 334, 358, 'Palazzo Dolfin nell’autocromia del 1912'],
