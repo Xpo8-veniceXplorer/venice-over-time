@@ -8,8 +8,8 @@
   "date": "2026-11-28",
   "record": "/reviews/district-audits/northern-lagoon-c540-artist.json",
   "note": {
-    "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
-    "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+    "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal Altinum view is unchanged. At Torcello the timber houses now appear only when the earlier reading is selected, and the Torcello card adds the reading control.",
+    "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. La vista normale di Altino resta invariata. A Torcello le case lignee compaiono ora solo se si seleziona la lettura precedente, e la scheda di Torcello aggiunge il selettore della lettura."
   },
   "provenance": {
     "en": "Run by the implementation agent that made this branch’s corrections. Independence comes from the separate independent stage, run by a reviewer from another model family.",
@@ -995,8 +995,8 @@
     "reviewer": "Atlas artist check · Northern lagoon 421–c. 840 (Claude)",
     "date": "2026-11-28",
     "note": {
-      "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal views from the fixed northern cameras are unchanged.",
-      "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. Le viste normali dalle camere fisse settentrionali restano invariate."
+      "en": "All 15 sites and 35 terrain cells carry source IDs and a grade for each attribute. This branch changed the roof grade from D to N on 23 terrain cells and 9 roofless sites. The polygon audit finds no engineering errors and all 105 water-scenario classes match. The normal Altinum view is unchanged. At Torcello the timber houses now appear only when the earlier reading is selected, and the Torcello card adds the reading control.",
+      "it": "I 15 siti e le 35 unità di terreno hanno gli identificativi delle fonti e un grado per ciascun attributo. In questo ramo è stato portato il grado del tetto da D a N su 23 unità di terreno e 9 siti senza copertura. La verifica dei poligoni non rileva errori tecnici e tutte le 105 classi degli scenari idrici corrispondono. La vista normale di Altino resta invariata. A Torcello le case lignee compaiono ora solo se si seleziona la lettura precedente, e la scheda di Torcello aggiunge il selettore della lettura."
     },
     "record": "/reviews/district-audits/northern-lagoon-c540-artist.json"
   }

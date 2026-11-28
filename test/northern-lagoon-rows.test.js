@@ -152,6 +152,8 @@ test('c. 540 Torcello follows Calaon’s warehouse reading and switches on the e
       assert.match(card, /data-torcello-houses/)
       assert.match(card, locale === 'it' ? /Calaon riconduce.*Area 5000 e compare quindi in entrambe le letture/ : /Calaon identifies these earlier reused-brick structures.*Area 5000, so it appears in both readings/)
       assert.equal(card.includes(`data-review-feature="${torcelloHouses}"`), Boolean(houses))
+      // The card cites the separate Area 5000 excavation that keeps the warehouse in both readings.
+      assert.match(card, /Torcello Scavata 2 \(2014\), §§ 2\.3\.2\.3–5/)
       const review = earlyReview(era, { ...start, houses }, locale)
       assert.equal(review.includes(`value="${torcelloHouses}"`), Boolean(houses))
     }
